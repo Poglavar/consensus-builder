@@ -13666,6 +13666,39 @@
         "tirupati": 32644
       },
       "metricSrid": 32644
+    },
+    {
+      "id": "et-addis-eland-geoserver-parcel-publish",
+      "name": "Addis Ababa e-Land published cadastral parcels",
+      "adapter": "wfs",
+      "endpoint": "https://geos.addiscadaster.gov.et/geoserver/ows",
+      "featureType": "ncrprs_cadaster:v_1_parcel_cadaster_publish",
+      "version": "1.0.0",
+      "idField": "uniqueparcelid",
+      "idType": "string",
+      "idPattern": "^AA[0-9]{12}$",
+      "idPrefix": "ET-ADDIS-ELAND-",
+      "geometryField": "geometry",
+      "requestProperties": true,
+      "outFields": [
+        "uniqueparcelid"
+      ],
+      "pageSize": 25,
+      "maxFeatures": 1000,
+      "maxBboxKm2": 2,
+      "responseSrid": 20137,
+      "projection": "+proj=utm +zone=37 +a=6378249.145 +rf=293.465 +towgs84=-166,-15,204 +units=m +no_defs",
+      "metricSrid": 32637,
+      "countryCode": "ET",
+      "cityIds": [
+        "adis_beba_addis_ababa"
+      ],
+      "scope": "Official Addis city cadastral parcel publish layer; bounded qualification only, no citywide completeness claim.",
+      "operator": "Addis Ababa City Administration Landholding Registration and Information Agency",
+      "catalogueUrl": "https://eland.addiscadaster.gov.et/",
+      "attribution": "Addis Ababa City Administration Landholding Registration and Information Agency, e-Land cadastral parcels",
+      "licenceNote": "Public read access observed; explicit geometry reuse terms not established.",
+      "defaultForCity": true
     }
   ]
 }

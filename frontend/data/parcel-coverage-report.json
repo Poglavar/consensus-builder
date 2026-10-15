@@ -10,15 +10,15 @@
     "statisticalJurisdictions": 237,
     "checkedCityCount": 2005,
     "uncheckedCityCount": 127,
-    "cityRegistryFoundCount": 1403,
-    "verifiedCitySampleCount": 724,
+    "cityRegistryFoundCount": 1404,
+    "verifiedCitySampleCount": 725,
     "nationalCadastreCount": 72,
     "countryTwoRegionCount": 50,
     "populationMatchedCount": 1536,
     "growthMatchedCount": 654,
     "checkedCitiesMissingDate": 0,
     "wikiCityCount": 282,
-    "configuredAppCityCount": 650,
+    "configuredAppCityCount": 651,
     "unmatchedStatisticalAmounts": {
       "landAreaKm2": 0,
       "builtUpAreaKm2": 0.003000000084284693,
@@ -1296,10 +1296,13 @@
       "registryCityIds": [
         "wup2025:6353"
       ],
-      "appCityIds": [],
+      "appCityIds": [
+        "adis_beba_addis_ababa"
+      ],
       "cohorts": [
         "largest200",
-        "registry"
+        "registry",
+        "app"
       ],
       "wupCityCode": 6353,
       "wupName": "Ādīs Ᾱbeba (Addis Ababa)",
@@ -1317,21 +1320,26 @@
         "confidence": "high"
       },
       "checked": true,
-      "checkedDate": "2026-10-08",
+      "checkedDate": "2026-10-14",
       "checkedDateEvidence": {
-        "date": "2026-10-08",
-        "path": "research/india-africa-batch3-2026-10-08/city-6353.json",
-        "field": "$.checkedAt"
+        "date": "2026-10-14",
+        "path": "world-parcels/research/qualification-2026-10-15-bridge-6353-164f91332df3/6353/qualification.json",
+        "field": "$.requests[0].startedAt"
       },
-      "registryFound": null,
-      "registryFindingBasis": null,
-      "registryBasis": "A city-government cadastre advertises parcel mapping, but access is through OTP-based user registration/online service workflows. No public anonymous parcel geometry endpoint was identified or sampled.",
-      "verifiedSample": false,
+      "registryFound": true,
+      "registryFindingBasis": "recorded_evidence",
+      "registryBasis": "Verified 3 parcel outlines at the recorded sample location using Addis Ababa e-Land published cadastral parcels. Coverage is bounded; citywide completeness remains unverified.",
+      "verifiedSample": true,
       "impliedParcelsTried": null,
       "integrationAttempts": [],
-      "sourceIds": [],
-      "evidenceUrls": [],
+      "sourceIds": [
+        "et-addis-eland-geoserver-parcel-publish"
+      ],
+      "evidenceUrls": [
+        "https://geos.addiscadaster.gov.et/geoserver/ows"
+      ],
       "evidenceFiles": [
+        "world-parcels/research/qualification-2026-10-15-bridge-6353-164f91332df3/6353/qualification.json",
         "research/addis-ababa.json",
         "research/retry/cities/addis-ababa.json",
         "research/india-africa-batch3-2026-10-08/city-6353.json"
@@ -140766,7 +140774,7 @@
       "statisticsYear": 2025,
       "missingStatisticsReason": null,
       "citiesChecked": 7,
-      "citiesWithRegistry": 2,
+      "citiesWithRegistry": 3,
       "checked": true,
       "checkedDate": "2026-09-30",
       "nationalCadastreFound": null,

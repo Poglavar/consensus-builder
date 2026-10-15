@@ -18663,6 +18663,35 @@
         "kharagpur",
         "krishnanagar"
       ]
+    },
+    {
+      "sourceId": "et-addis-eland-geoserver-parcel-publish",
+      "name": "Addis Ababa e-Land published cadastral parcels",
+      "operator": "Addis Ababa City Administration Landholding Registration and Information Agency",
+      "countryCode": "ET",
+      "scope": "Official Addis city cadastral parcel publish layer; bounded qualification only, no citywide completeness claim.",
+      "endpoint": "https://geos.addiscadaster.gov.et/geoserver/ows",
+      "method": "Public bounded real-adapter qualification, independent native ID rereads, explicit absence, footprint and binding",
+      "responseFormat": "Canonical GeoJSON Polygon/MultiPolygon",
+      "crs": "EPSG:4326 output; per-city UTM independent metric audit",
+      "reuseStatus": "Source conditions and data age are informational. Legal title and survey accuracy unverified; only public parcel identifiers and geometry requested.",
+      "evidenceFile": "world-parcels/research/qualification-2026-10-15-bridge-6353-164f91332df3/6353/qualification.json",
+      "verifiedCityIds": [
+        "wup2025:6353"
+      ],
+      "verificationStatus": "verified_live_city_adapter",
+      "liveIntegration": {
+        "status": "enabled",
+        "cityIds": [
+          "adis_beba_addis_ababa"
+        ],
+        "additionalCityEvidence": {
+          "adis_beba_addis_ababa": "world-parcels/research/qualification-2026-10-15-bridge-6353-164f91332df3/6353/qualification.json"
+        }
+      },
+      "appCityIds": [
+        "adis_beba_addis_ababa"
+      ]
     }
   ],
   "countryCoverage": [
@@ -21019,9 +21048,11 @@
       ],
       "citySource": "https://population.un.org/wup/",
       "researchOrder": 59,
-      "parcelStatus": "no_verified_open_endpoint_after_attempts",
-      "sourceIds": [],
-      "researchFile": "research/addis-ababa.json",
+      "parcelStatus": "verified_sample_partial_coverage",
+      "sourceIds": [
+        "et-addis-eland-geoserver-parcel-publish"
+      ],
+      "researchFile": "world-parcels/research/qualification-2026-10-15-bridge-6353-164f91332df3/6353/qualification.json",
       "previousResearchFile": "research/addis-ababa.json",
       "retryFile": "research/retry/cities/addis-ababa.json",
       "aliases": [
@@ -21066,7 +21097,13 @@
       ],
       "latestResearchFiles": [
         "research/india-africa-batch3-2026-10-08/city-6353.json"
-      ]
+      ],
+      "qualificationEvidenceFile": "world-parcels/research/qualification-2026-10-15-bridge-6353-164f91332df3/6353/qualification.json",
+      "metricReportFile": "world-parcels/research/qualification-2026-10-15-bridge-6353-164f91332df3/6353/metric-report.json",
+      "population2025": 6705705,
+      "population2015": 4577126,
+      "appCityId": "adis_beba_addis_ababa",
+      "note": "Passed all nine parcel qualification gates, including independently verified native CRS handling, at the recorded sample location for this settlement. Survey and basemap accuracy and wider coverage remain unverified."
     },
     {
       "cityId": "wup2025:3439",

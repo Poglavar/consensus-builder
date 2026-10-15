@@ -10872,6 +10872,15 @@
             parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'in-wb-amrut-tiles', idPrefix: 'IN-WB-AMRUT-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'West Bengal AMRUT urban cadastral maps (nagargispariseva.wb.gov.in, no longer reachable). Collected by the Datameet community and ramSeraph (github.com/ramSeraph/indian_cadastrals); vector tiles from indianopenmaps.com. Rebuilt from tiles and adapted to WGS84.' },
             buildings: { source: 'osm' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
         },
+        adis_beba_addis_ababa: {
+            id: 'adis_beba_addis_ababa', wupCityCode: '6353',
+            label: translateCityText('city.labels.adis_beba_addis_ababa', 'Ādīs Ᾱbeba (Addis Ababa), Ethiopia'),
+            currency: { locale: 'am-ET', code: 'ETB' },
+            map: { initialView: { type: 'center', zoom: SHARED_DEFAULT_ZOOM }, defaultCenter: [9.00578119930776, 38.7494189124444], defaultZoom: SHARED_DEFAULT_ZOOM, parcelZoomRange: { min: 17, max: Infinity }, latLngPadding: 0.08 },
+            projection: { datasetCrs: 'EPSG:4326', definition: '+proj=longlat +datum=WGS84 +no_defs', fallbackLatLng: [9.00578119930776, 38.7494189124444], fallbackDataset: [38.7494189124444, 9.00578119930776] },
+            parcels: { strategy: 'grid', gridSize: 0.001, source: 'parcel-source', sourceId: 'et-addis-eland-geoserver-parcel-publish', idPrefix: 'ET-ADDIS-ELAND-', requiresBackend: true, ownership: false, liveRadiusKm: 8, attribution: 'Addis Ababa City Administration Landholding Registration and Information Agency, e-Land cadastral parcels' },
+            buildings: { source: 'osm' }, sidebar: { disabledSections: ['parcelBlocks', 'roads', 'areaMonitor'] }, parcelBuilder: { url: 'https://urbangametheory.xyz/codechecker/' }
+        },
     };
 
     function ensureProjectionDefinitions() {

@@ -4826,11 +4826,14 @@
       "registryCityIds": [
         "wup2025:6353"
       ],
-      "appCityIds": [],
+      "appCityIds": [
+        "adis_beba_addis_ababa"
+      ],
       "wupCityCode": 6353,
       "cohorts": [
         "largest200",
-        "registry"
+        "registry",
+        "app"
       ],
       "population2015": 4577126,
       "population2025": 6705705,
@@ -4894,7 +4897,10 @@
           "distanceKm": 0
         }
       ],
-      "wikipediaLookupStatus": "verified"
+      "wikipediaLookupStatus": "verified",
+      "parcelSourceId": "et-addis-eland-geoserver-parcel-publish",
+      "parcelQualification": "technical-qualified-bounded",
+      "qualificationEvidence": "world-parcels/research/qualification-2026-10-15-bridge-6353-164f91332df3/6353/qualification.json"
     },
     {
       "id": "wup2025:3439",
