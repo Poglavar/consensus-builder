@@ -14,6 +14,7 @@ from pathlib import Path
 
 import parcel_discovery_coordination as coordination
 import parcel_discovery_outcomes as outcomes
+from parcel_checkpoint_snapshots import compact_city_histories
 
 
 def _write(path, value):
@@ -149,7 +150,8 @@ class ContinuousPipeline:
                 if saved.get("status") in {"failed", "blocked-source", "rejected-source", "integration-blocked"}:
                     continue
                 fingerprint = self.runner._qualification_fingerprint(city, saved)
-                if saved.get("status") in {"integrated", "adapter-ready"} and (code, fingerprint) in self.validated:
+                if (fingerprint is not None and saved.get("status") in {"integrated", "adapter-ready"}
+                        and (code, fingerprint) in self.validated):
                     continue
                 packet = self.runner._packet(city, self.cohort)
                 if not self.runner._reviewed_city_receipt(city, packet):
@@ -161,6 +163,8 @@ class ContinuousPipeline:
         return selected
 
     def _start(self, lane, cities):
+        compact_city_histories(self.runner.root, self.runner.state_dir,
+                               {str(city['cityCode']): self.runner._city_entry(city) for city in cities})
         runtime = self.runner._refresh_shared_runtime()
         task_id = f"{lane}-{uuid.uuid4().hex[:16]}"
         directory = self.runner.state_dir / "pipeline-tasks" / task_id
@@ -235,12 +239,16 @@ class ContinuousPipeline:
                 digest = current.get("qualification", {}).get("receiptSha256")
                 if (current.get("qualification", {}).get("status") in {"integrated", "adapter-ready"}
                         and [code, digest] in result.get("validatedStages", [])):
-                    self.validated.add((code, self.runner._qualification_fingerprint(self.by_code[code], current["qualification"])))
+                    fingerprint = self.runner._qualification_fingerprint(self.by_code[code], current["qualification"])
+                    if fingerprint is not None:
+                        self.validated.add((code, fingerprint))
             else:
                 current.update({k: v for k, v in child.items() if k not in
                                 {"qualification", "qualificationHistory", "admission", "wupIdentity", "pipelineFailures"}})
                 if current.get("status") == "running" or result.get("interrupted") and not child:
                     current["status"] = "pending" if lane == "research" else "research-complete"
+        compact_city_histories(self.runner.root, self.runner.state_dir,
+                               {code: self.runner.state['cities'][code] for code in spec['cityCodes']})
         self.runner.state.setdefault("usage", {}).update(result.get("usage", {}))
         self.runner.state.setdefault("failedItems", {}).update(result.get("failedItems", {}))
         if result.get("adapterStageBlocked"):
