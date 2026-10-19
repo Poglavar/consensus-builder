@@ -1,0 +1,40 @@
+[
+  {
+    "url": "https://cabodelgado.gov.mz/por/content/download/5485/39726/file/Pemba_Metuge.pdf",
+    "reason": "502"
+  },
+  {
+    "url": "https://cmcpemba.gov.mz/servicos/cadastro",
+    "reason": "404"
+  },
+  {
+    "url": "https://cmcpemba.gov.mz/municipio/mapa-interativo",
+    "reason": "404"
+  },
+  {
+    "url": "https://cmcpemba.gov.mz/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/portal/sharing/rest/search?f=pjson&num=100&q=Pemba",
+    "reason": "local timeout after 10 seconds; web cache inaccessible"
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/Data/CMCMPlanCadastroLayersVisualizacao/FeatureServer/0"
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/CMCV/Munic%C3%ADpio_de_Vilankulos/FeatureServer"
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/CMCP/CMCPPlanCadastroLayersVisualizacao/FeatureServer"
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/CMCP/CMCPPlanCadastroLayersExportData/MapServer"
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/serverfederated/rest/services/Municipio_de_Pemba/MapServer"
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/serverfederated/rest/services/Munic%C3%ADpio_de_Pemba/MapServer"
+  }
+]

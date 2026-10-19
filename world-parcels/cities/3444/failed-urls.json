@@ -1,0 +1,52 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "timeout after 8 seconds"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "timeout after 8 seconds"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/",
+    "reason": "timeout after 8 seconds"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "timeout/no response in bounded probe"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "timeout after 6 seconds"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/mission-documentaire/index_public_35.html",
+    "reason": "timeout after 6 seconds"
+  },
+  {
+    "url": "https://www.mf.gov.dz/images/pdf/publication/2022_S1.pdf",
+    "reason": "500"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "timeout after 8 seconds"
+  },
+  {
+    "url": "https://www.asal.dz/",
+    "reason": "500"
+  },
+  {
+    "url": "https://data.gov.dz/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.cadastre.gov.dz/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://sigh.anurb.dz/"
+  },
+  {
+    "url": "https://sigh.anurb.dz/Referentiel.php"
+  }
+]

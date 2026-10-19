@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://sumbawangamc.go.tz/api/advertisements?page=1&limit=100",
+    "reason": "timeout/provider unavailability"
+  },
+  {
+    "url": "https://www.rukwa.go.tz/infrastructure"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro%3Acurrent_tp_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&maxFeatures=3&bbox=31.573%2C-8.010%2C31.673%2C-7.910%2CEPSG%3A4326"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro%3Aqualified_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&maxFeatures=3&bbox=31.573%2C-8.010%2C31.673%2C-7.910%2CEPSG%3A4326"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro%3Acurrent_tp_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&maxFeatures=3&cql_filter=council+ILIKE+%27%25sumbawanga%25%27"
+  }
+]

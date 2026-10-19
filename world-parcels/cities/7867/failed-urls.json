@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://kebrideharcity.gov.et/ and https://www.kebrideharcity.gov.et/",
+    "reason": "200 / DNS failure"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/ethiopian-administrative-boundary",
+    "reason": "TLS verification failure/timeout"
+  },
+  {
+    "url": "https://kebrideharcity.gov.et/staff/land"
+  },
+  {
+    "url": "https://kebrideharcity.gov.et/"
+  },
+  {
+    "url": "https://kebrideharcity.gov.et/api/v1/masterdata/cities"
+  },
+  {
+    "url": "https://somali.mui.gov.et/en/home/"
+  },
+  {
+    "url": "https://srseprlab.gov.et/rural-land-admin-and-use/"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastra-lead-executive-current-projects/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows"
+  },
+  {
+    "url": "https://kebridehar.gov.et/ and https://www.kebridehar.gov.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "https://srbofed.gov.et/regional-developmental-information-population-directorate/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/main.d3525dff4b9098d6.js"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster:v_1_registered_parcel"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application/json&srsname=EPSG:4326&bbox=44.2760801410244,6.73689146767948,44.2761801410244,6.73699146767948,EPSG:4326&maxFeatures=3"
+  }
+]

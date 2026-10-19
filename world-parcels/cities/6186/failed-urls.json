@@ -1,0 +1,26 @@
+[
+  {
+    "url": "http://edogis.net:8383/GISMap/templates/edo_map.html",
+    "reason": "timeout after 10 seconds"
+  },
+  {
+    "url": "https://edogis.net:8383/GISMap/templates/edo_map.html",
+    "reason": "timeout after 10 seconds"
+  },
+  {
+    "url": "http://www.edogis.org/wp-content/uploads/2018/09/EDOGIS-Map-Request-Form.pdf"
+  },
+  {
+    "url": "https://www.edogis.org/map-viewer/",
+    "reason": "TLSV1_ALERT_INTERNAL_ERROR via ordinary curl"
+  },
+  {
+    "url": "https://www.edogis.org/wp-content/uploads/2020/06/watermark-2-27.pdf"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://edostate.gov.ng/wp-content/uploads/2022/12/Property-Registration-Guideline_Individual-EdoGIS-1.pdf"
+  }
+]

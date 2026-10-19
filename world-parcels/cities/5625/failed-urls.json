@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/"
+  },
+  {
+    "url": "https://wilaya-guelma.dz/مديرية-مسح-الأراضي-و-الحفظ-العقاري/"
+  },
+  {
+    "url": "https://wilaya-guelma.dz/مديرية-أملاك-الدولة/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/ and https://fadaeldjazair.mf.gov.dz/ar/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/ and https://fadaeldjazair.mf.gov.dz/ar/geo_services/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/"
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php"
+  },
+  {
+    "url": "https://sigh.anurb.dz/Connexion.php"
+  },
+  {
+    "url": "https://sigh.anurb.dz/Referentiel.php"
+  },
+  {
+    "url": "https://sigh.anurb.dz/geo_services/index.php"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO50NV_P/Default_BNDG.aspx"
+  },
+  {
+    "url": "https://news.radioalgerie.dz/ar/node/77428"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/",
+    "reason": "curl: (28) Failed to connect to fadaeldjazair.mf.gov.dz port 443 after 8004 ms: Timeout was reached"
+  }
+]

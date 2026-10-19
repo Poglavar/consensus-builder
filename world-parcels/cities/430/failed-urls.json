@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0"
+  },
+  {
+    "url": "https://www.behera.gov.eg/idco.aspx"
+  },
+  {
+    "url": "https://www.behera.gov.eg/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/amlak.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+  },
+  {
+    "url": "https://www.esa.gov.eg/copyrights.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=Idku&num=100&f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=%D8%A5%D8%AF%D9%83%D9%88&num=100&f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=cadastral%20OR%20parcel%20OR%20cadastre&num=100&f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/js/arcgisonline/config.js"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/sharing/rest/search"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/NEW_MOJ_WFL1/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://nplr.estrdad.gov.eg/Terms.aspx"
+  }
+]

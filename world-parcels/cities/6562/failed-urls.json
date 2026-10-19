@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf",
+    "reason": "fetch-error-400"
+  },
+  {
+    "url": "https://www.esa.gov.eg/districts/%D8%AF%D9%85%D9%8A%D8%A7%D8%B7.jpeg",
+    "reason": "unavailable-to-web-fetch"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/js/arcgisonline/config.js",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://emfuleni.gov.za/",
+    "reason": "timeout after 30 seconds"
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "TLS verification failure in curl; no exception used"
+  },
+  {
+    "url": "https://maps.geoscience.org.za/hosting/rest/services/Administrative_Boundaries_and_Cadastral_Data/MapServer/22",
+    "reason": "500"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2"
+  }
+]

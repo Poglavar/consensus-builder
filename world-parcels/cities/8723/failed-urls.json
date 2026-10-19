@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://dli.gis.yb.gov.ng/MyProperties/login.php",
+    "reason": "blocked_pending_public_parcel_route"
+  },
+  {
+    "url": "https://saber.pfm.yb.gov.ng/wp-content/uploads/2024/07/YOGIS-Law.pdf"
+  },
+  {
+    "url": "https://saber.pfm.yb.gov.ng/wp-content/uploads/2024/07/YOGIS-Guidelines.pdf"
+  },
+  {
+    "url": "https://budget.pfm.yb.gov.ng/wp-content/uploads/2025/01/Yobe-State-FY-2025-Budget-Publication-Printout-2.pdf"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://saber.pfm.yb.gov.ng/wp-content/uploads/2024/12/Yobe-Digitalisation-TOR.pdf",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.google.com/search?q=Nguru+Yobe+cadastral+parcel+map+official+land+registry+survey+GIS"
+  },
+  {
+    "url": "https://www.google.com/search?q=Nguru+Yobe+State+Ministry+Lands+Housing+cadastral+map+official"
+  },
+  {
+    "url": "https://www.google.com/search?q=Nguru+Yobe+cadastral+map+Hausa+filaye+rajistar+%C6%99asa+hukuma"
+  }
+]

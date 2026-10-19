@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://geodata.rw/server/rest/services/LAISData/Kigali_Parcels/FeatureServer/11",
+    "reason": "official_partial_geometry_held"
+  },
+  {
+    "url": "https://geodata.rw/server/rest/services/LAIS/Kigali/FeatureServer/0",
+    "reason": "provider_route_unavailable"
+  }
+]

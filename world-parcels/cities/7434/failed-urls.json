@@ -1,0 +1,63 @@
+[
+  {
+    "url": "https://www.sgriv.com/map",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.sgriv.com/viewer",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.sgriv.com/parcel",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.sgriv.com/robots.txt",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.sgriv.com/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.sgriv.com/_next/server/app-paths-manifest.json",
+    "reason": "404"
+  },
+  {
+    "url": "https://app.rsipa.riversstateapps.ng/login",
+    "reason": "404"
+  },
+  {
+    "url": "https://app.rsipa.riversstateapps.ng/register",
+    "reason": "404"
+  },
+  {
+    "url": "https://app.rsipa.riversstateapps.ng/dashboard",
+    "reason": "404"
+  },
+  {
+    "url": "https://app.rsipa.riversstateapps.ng/map",
+    "reason": "404"
+  },
+  {
+    "url": "https://app.rsipa.riversstateapps.ng/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://app.rsipa.riversstateapps.ng/robots.txt",
+    "reason": "404"
+  },
+  {
+    "url": "https://riversstate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.sgriv.com/dashboard"
+  },
+  {
+    "url": "https://geospatialworld.net/article/web-based-gis-application-for-the-rivers-state-government-in-nigeria-spatial-component-of-the-e-service-portal/"
+  },
+  {
+    "url": "https://businessday.ng/interview/article/nigeria-needs-n21trn-to-close-housing-deficit/"
+  }
+]

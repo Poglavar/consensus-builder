@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://www.oromiacommunication.gov.et/pages/Kallacha%20Oromiyaa%20Bara%2032%20Lakk.%2038.pdf",
+    "reason": "404"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geonetwork/srv/eng/csw?service=CSW&request=GetCapabilities",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://bulehora.land.et/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://bulehora.land.et/assets/api.config.json",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://eland.bulehora.gov.et/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://bulehora.gov.et/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://bulehora.oromia.gov.et/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.moa.gov.et/e-services/",
+    "reason": "TLS verification failure"
+  }
+]

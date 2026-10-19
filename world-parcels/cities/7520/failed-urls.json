@@ -1,0 +1,68 @@
+[
+  {
+    "url": "https://gis.aswan.gov.eg/"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/department.aspx"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/gis_login.aspx"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/portal/sharing/rest/portals/self?f=pjson"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/portal/sharing/rest/search?f=pjson&q=cadastral"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/portal/sharing/rest/search?f=pjson&q=parcel"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/portal/sharing/rest/search?f=pjson&q=land"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/portal/sharing/rest/search?f=pjson&q=Aswan; https://gis.aswan.gov.eg/portal/sharing/rest/search?f=pjson&q=property; https://gis.aswan.gov.eg/portal/sharing/rest/search?f=pjson&q=owner:*; https://gis.aswan.gov.eg/portal/home/"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/portal/sharing/rest/content/items/74b9f4e127dd4b11a15b4ef1758537d6/data?f=pjson"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/portal/sharing/rest/content/items/33e95309af1441ffba352a374c38f1ce/data?f=pjson"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/server/rest/services/Hosted/free_land/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/server/rest/services/Hosted/free_land/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/server/rest/services/Hosted/free_land/FeatureServer/0/query"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/server/rest/services/Hosted/free_land/FeatureServer/0/query?objectIds=637,644,999&outFields=objectid&returnGeometry=true&outSR=4326&f=geojson"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/server/rest/services/BASE/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/server/rest/services/مواقع_الاحواض/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/server/rest/services/الرفع_الميداني/FeatureServer?f=pjson and related operational service roots"
+  },
+  {
+    "url": "https://www.esa.gov.eg/services.aspx and https://www.esa.gov.eg/tyba_maps.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/main2.aspx and https://www.esa.gov.eg/amlak.aspx and https://www.esa.gov.eg/images.aspx?FileID=53"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/arcgis/rest/services?f=pjson"
+  },
+  {
+    "url": "https://gis.aswan.gov.eg/portal/sharing/rest/content/items?f=pjson"
+  }
+]

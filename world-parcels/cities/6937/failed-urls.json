@@ -1,0 +1,22 @@
+[
+  {
+    "url": "http://edogis.net:8383/GISMap/templates/edo_map.html",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://edogis.net:8383/GISMap/templates/edo_map.html",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://edostate.gov.ng/ease-of-doing-business-processes-in-edo-state/"
+  },
+  {
+    "url": "https://edostate.gov.ng/how-edo-raised-n3bn-in-less-than-three-years-through-ease-in-registration-enhanced-land-mgt-edogis/"
+  },
+  {
+    "url": "https://www.edogis.org/"
+  },
+  {
+    "url": "https://osgof.gov.ng/"
+  }
+]

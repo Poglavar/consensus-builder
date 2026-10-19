@@ -1,0 +1,8 @@
+[
+  {
+    "url": "https://giswebmaps1.kzncogta.gov.za/server/rest/services/Land_tenure_ILIS_2023/FeatureServer/0"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2"
+  }
+]

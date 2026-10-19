@@ -1,0 +1,71 @@
+[
+  {
+    "url": "http://qhkhsdd.hanoi.gov.vn/",
+    "reason": "404"
+  },
+  {
+    "url": "https://dvc.monre.gov.vn/",
+    "reason": "401"
+  },
+  {
+    "url": "https://map-vpdk.hanoi.gov.vn/"
+  },
+  {
+    "url": "https://map-vpdk.hanoi.gov.vn/auth/login"
+  },
+  {
+    "url": "https://map-vpdk.hanoi.gov.vn/static/manifest.json"
+  },
+  {
+    "url": "https://storage-vpdk.hanoi.gov.vn/"
+  },
+  {
+    "url": "https://sonnmt.hanoi.gov.vn/index.php/tin-t-c/tin-t-c-s-ki-n/21972-n-n-t-ng-d-qu-n-tr-d-t-dai-hi-n-d-i"
+  },
+  {
+    "url": "https://hanoi.gov.vn/chi-dao-cua-ubnd-thanh-pho-ha-noi/ban-hanh-dinh-muc-kinh-te-ky-thuat-do-dac-thanh-lap-ban-do-dia-chinh-4260316104353393.htm"
+  },
+  {
+    "url": "https://sonnmt.hanoi.gov.vn/"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/infomation"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/assets/config-dosm.json"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/apisdi/api/Values?urlportal="
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/hdsd-api"
+  },
+  {
+    "url": "https://gis.vn/api"
+  },
+  {
+    "url": "https://gis.vn/view-script/apimaps_api.js"
+  },
+  {
+    "url": "https://vn2000.vn/api/thongtindiachinh?vido=21.0098618850427&kinhdo=105.83552531084"
+  },
+  {
+    "url": "https://cloud.gmap.vn/en/products/parcels/"
+  },
+  {
+    "url": "https://cloud.gmap.vn/en/guides/parcel-lookup/"
+  },
+  {
+    "url": "https://cloud.gmap.vn/data/samples/parcel.json"
+  },
+  {
+    "url": "https://cloud.gmap.vn/en/"
+  },
+  {
+    "url": "https://cloud.gmap.vn/docs/"
+  },
+  {
+    "url": "https://cloud.gmap.vn/api/hasura/gql/property/parcel/get-parcel-by-lat-lon",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

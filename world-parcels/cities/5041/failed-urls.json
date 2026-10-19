@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://gis.polokwane.gov.za/portal/sharing/rest/content/items/d27a63800cba4cc6a855a712b9d1380f?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://gis.polokwane.gov.za/portal/sharing/rest/content/items/d27a63800cba4cc6a855a712b9d1380f/data?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://gis.polokwane.gov.za/server/rest/services/Land_Information_Management/Polokwane_SDF/FeatureServer/14",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

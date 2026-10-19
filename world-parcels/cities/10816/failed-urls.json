@@ -1,0 +1,27 @@
+[
+  {
+    "url": "http://data.qingdao.gov.cn/"
+  },
+  {
+    "url": "http://zrzygh.qingdao.gov.cn/"
+  },
+  {
+    "url": "https://shandong.tianditu.gov.cn/shixian/qingdao/index.html"
+  },
+  {
+    "url": "http://data.qingdao.gov.cn/ ; https://data.qingdao.gov.cn/",
+    "reason": "503"
+  },
+  {
+    "url": "https://djtcx.qdfd.com.cn:6451/",
+    "reason": "DNS failure and bounded WAF-address timeout"
+  },
+  {
+    "url": "https://djtcx.qdfd.com.cn/",
+    "reason": "422"
+  },
+  {
+    "url": "https://www.webmap.cn/catalog/index",
+    "reason": "502"
+  }
+]

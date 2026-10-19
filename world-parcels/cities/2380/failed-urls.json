@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://geoportal.cl/geoportal/catalog/download/b77b1e63-742d-335b-8649-04b5bced563e",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

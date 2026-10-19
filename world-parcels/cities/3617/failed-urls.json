@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/services.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/main.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/main2.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/paper_maps_search.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingMapRoom.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "http://www.monofeya.gov.eg/Default.aspx"
+  },
+  {
+    "url": "https://www.mudcmenofia.com/"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Egypt%20(parcel%20OR%20cadastral%20OR%20cadastre)&f=json&num=100&start=1"
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/egypt_maps.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/geo/Egyptian%20National%20Cadaster%20Information%20Systems.pdf"
+  },
+  {
+    "url": "http://www.monofeya.gov.eg/Site%20map/Pages/sitemap.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/0?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/0/query?f=json&where=1%3D1&geometry=31.0278%2C30.4365%2C31.0318%2C30.4405&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/0/query?f=json&where=1%3D1&geometry=31.0098%2C30.4302%2C31.0138%2C30.4342&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/MapServer/0/query?f=json&where=1%3D1&geometry=31.0390%2C30.4360%2C31.0430%2C30.4400&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/d183e33aadc543118ba769aa05cf5c0d?f=json"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/d183e33aadc543118ba769aa05cf5c0d/data?f=json"
+  }
+]

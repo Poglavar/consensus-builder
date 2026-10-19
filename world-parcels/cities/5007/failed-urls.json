@@ -1,0 +1,43 @@
+[
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "401"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates&limit=1000&offset=1000 (malformed copied key retry)",
+    "reason": "401"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates&limit=1000 with Range 1000-1999",
+    "reason": "416"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public (malformed copied key retry)"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public (Range 1000-1999 probe)"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://bic.cd/assets/CadastralMap-CVNYyCaG.js"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,gps_coordinates,parcel_sides,area_sqm,province,ville,commune,quartier,latitude,longitude,is_subdivided&latitude=gte.-10.39&latitude=lte.-10.37&longitude=gte.23.44&longitude=lte.46"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates&limit=1000&offset=1000 (first retry with malformed locally copied key)",
+    "reason": "401"
+  }
+]

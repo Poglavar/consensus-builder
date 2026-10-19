@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://karaj.ir/"
+  },
+  {
+    "url": "https://map.karaj.ir/"
+  },
+  {
+    "url": "https://gis.karaj.ir/"
+  },
+  {
+    "url": "https://data.karaj.ir/"
+  },
+  {
+    "url": "http://karaj.ir ; http//www.karaj.ir",
+    "reason": "503"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver",
+    "reason": "502"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "502"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/layersf",
+    "reason": "502"
+  },
+  {
+    "url": "https://ncc.gov.ir/",
+    "reason": "502"
+  },
+  {
+    "url": "https://cadastre.ssaa.ir/",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://alborz.ir/",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://data.gov.ir/",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://ztclock.ir/",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://map.karaj.ir/api/client/layer/group"
+  }
+]

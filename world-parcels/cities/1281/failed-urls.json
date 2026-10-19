@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SG_PlanningCadastre/MapServer/1"
+  },
+  {
+    "url": "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SG_PlanningCadastre/MapServer/12"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2"
+  },
+  {
+    "url": "https://www.drakenstein.gov.za/sites/dw/SitePages/Spatial-Planning-Heritage-and-GIS.aspx"
+  },
+  {
+    "url": "https://gis.westerncape.gov.za/portal/home/item.html?id=134bd00a470b421daa2932095e0f60e8"
+  },
+  {
+    "url": "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SG_PlanningCadastre/MapServer/1/query",
+    "reason": "The first-party provincial Erven layer returns four distinct complete polygon geometries for one unchanged native PRCL_KEY (W023C055000800016161000001, four OBJECTIDs). The unfiltered bounded qualifier cache also has 35 distinct-ID overlaps above 0.01 m², totaling 1,530,483.9467 m² among 55 polygons; the independent geometry metric fails. Exact-ID reread and forced paging fail closed on the same native-key conflict. No published current/historical selection semantics justify suppressing source r"
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/"
+  }
+]

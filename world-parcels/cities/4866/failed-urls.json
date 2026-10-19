@@ -1,0 +1,98 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/recherche4"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php"
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/"
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/recherche4"
+  },
+  {
+    "url": "https://www.wilayasetif.dz/"
+  },
+  {
+    "url": "https://www.wilayasetif.dz/CTOIC/Fr/Data/Dossier_html/1920/index.html"
+  },
+  {
+    "url": "https://www.wilayasetif.dz/el-eulma/"
+  },
+  {
+    "url": "https://www.interieur.gov.dz/index.php/fr/component/annuaires/annuairecommune/694.html?tmpl=component"
+  },
+  {
+    "url": "https://services.interieur.gov.dz/fr/"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=cadastre&num=100&f=json"
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=%22El%20Eulma%22&num=100&f=json"
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=Setif&num=100&f=json"
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/portals/self?f=json"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/Hosted?f=pjson"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/MapSetif_MIL1/MapServer?f=pjson"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/Forage/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php"
+  },
+  {
+    "url": "https://sigh.anurb.dz/dist/js/app.js"
+  },
+  {
+    "url": "https://anfu.dz/"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx"
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "403"
+  },
+  {
+    "url": "https://dzds.dz/search"
+  },
+  {
+    "url": "https://an-cadastre.dz/"
+  },
+  {
+    "url": "https://www.an-cadastre.dz/wathikacad/WathikaCad.php"
+  },
+  {
+    "url": "https://www.mf.gov.dz/"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "503"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/home"
+  },
+  {
+    "url": "https://armp.cm/details?id_publication=55205&type_publication=AO"
+  },
+  {
+    "url": "https://gs.geoportal.cm/geoserver/cameroon/wfs?service=WFS&version=2.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/minhduetude/public/downloaddoc?pathdoc=%2Fvar%2Fwww%2Fdocuments%2F83%2FDocs%2FPOS-BUEA-FINAL.pdf"
+  },
+  {
+    "url": "https://geoportal.cam/"
+  },
+  {
+    "url": "https://mindcaf.gov.cm/fr/"
+  },
+  {
+    "url": "https://mindcaf.gov.cm/fr/docs/"
+  },
+  {
+    "url": "https://bueacouncil.cm/"
+  }
+]

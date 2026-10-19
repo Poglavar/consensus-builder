@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://osgof.gov.ng/WEBMAP%20CONTROLS/OSGOF%20CONTROLS%20WEBMAP.html"
+  },
+  {
+    "url": "https://www.ondolandportal.org/map/",
+    "reason": "500"
+  },
+  {
+    "url": "https://odsglandministry.org/LandServices/Services"
+  },
+  {
+    "url": "https://odsglandministry.org/"
+  },
+  {
+    "url": "https://ondostate.gov.ng/wp-content/uploads/2022/12/Survey-Plan-Processess.pdf"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  }
+]

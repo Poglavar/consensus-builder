@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://gs.land.et/geoserver/wfs",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://nekemte.gov.et/"
+  },
+  {
+    "url": "https://www.nekemte.gov.et/"
+  },
+  {
+    "url": "https://nekemtecity.gov.et/"
+  },
+  {
+    "url": "https://www.nekemtecity.gov.et/"
+  },
+  {
+    "url": "https://oromialand.org/"
+  },
+  {
+    "url": "https://oromialand.org/about"
+  },
+  {
+    "url": "https://oromia.gov.et/"
+  },
+  {
+    "url": "https://oromia.mui.gov.et/"
+  },
+  {
+    "url": "https://www.uds.gov.et/index"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/"
+  },
+  {
+    "url": "https://gns.ssgi.gov.et/"
+  },
+  {
+    "url": "https://www.scribd.com/document/827553041/Report"
+  },
+  {
+    "url": "https://www.ethiogis-mapserver.org/"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster_bs%3Av_1_parcel_cadaster_publish"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  }
+]

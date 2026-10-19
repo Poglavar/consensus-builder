@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failed (curl error 6)"
+  },
+  {
+    "url": "https://sudkivu.gouv.cd/ministere-infrastructures.html",
+    "reason": "DNS resolution failed (curl error 6)"
+  }
+]

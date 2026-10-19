@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/page/4/",
+    "reason": "DNS failure: Could not resolve host"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/rest/v1/"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/catalog_config?select=config_key%2Cconfig_value&is_active=eq.true"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cparcel_type%2Cprovince%2Cville%2Ccommune%2Cquartier%2Cterritoire%2Ccollectivite%2Cgroupement%2Cvillage%2Carea_sqm%2Clatitude%2Clongitude%2Cis_subdivided&latitude=gte.-10.405,lte.-10.375&longitude=gte.28.57,lte.28.60&limit=50"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cparcel_type%2Cprovince%2Cville%2Ccommune%2Cquartier%2Cterritoire%2Ccollectivite%2Cgroupement%2Cvillage%2Carea_sqm%2Clatitude%2Clongitude%2Cis_subdivided&latitude=gte.-10.405,lte.-10.375&longitude=gte.28.60,lte.28.63&limit=50"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cparcel_type%2Cprovince%2Cville%2Ccommune%2Cquartier%2Cterritoire%2Ccollectivite%2Cgroupement%2Cvillage%2Carea_sqm%2Clatitude%2Clongitude%2Cis_subdivided&latitude=gte.-10.42,lte.-10.39&longitude=gte.28.63,lte.28.66&limit=50"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/",
+    "reason": "401"
+  }
+]

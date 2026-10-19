@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/geo_services/"
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/portals/self?f=json"
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=Saida&num=100&f=json"
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=cadastre&num=100&f=json"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/Hosted?f=pjson"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/MapSetif_MIL1/MapServer?f=pjson"
+  },
+  {
+    "url": "https://officetourisme-saida.dz/OTS/fr/information-pratiques/administration-public"
+  },
+  {
+    "url": "https://saida.mta.gov.dz/"
+  },
+  {
+    "url": "https://www.mf.gov.dz/images/pdf/publication/2022_S1.pdf"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php"
+  },
+  {
+    "url": "https://www.mf.gov.dz/images/pdf/Revue_de_presse/Decembre2024/revue_de_presse_du_lundi_16_Decembre_2024.pdf"
+  },
+  {
+    "url": "https://www.apn.dz/documents/JOD/9_legislature/jod_9leg_281.pdf"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx"
+  }
+]

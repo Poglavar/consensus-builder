@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://baghdad.gov.iq/map.html",
+    "reason": "403"
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/40227/10049/cat",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/4fc9734d03784b1b915ccbedd9bb8d30/data"
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=643bc92d-4f9d-4e4f-9e2a-c382d6b47f3d"
+  },
+  {
+    "url": "https://services1.arcgis.com/lUwoyaNpSIRMtnlf/arcgis/rest/services/Parcels/FeatureServer"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/4fc9734d03784b1b915ccbedd9bb8d30/data?f=json"
+  },
+  {
+    "url": "https://nogp.gov.iq/GEODATAA.aspx"
+  }
+]

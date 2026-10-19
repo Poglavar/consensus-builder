@@ -1,0 +1,15 @@
+[
+  {
+    "url": "https://app.bogis.bornostate.gov.ng/dashboard"
+  },
+  {
+    "url": "https://ncrs.gov.ng/services/cadastral-mapping/"
+  },
+  {
+    "url": "https://app.bogis.bornostate.gov.ng/api/properties and https://app.bogis.bornostate.gov.ng/api/map",
+    "reason": "404"
+  },
+  {
+    "url": "https://bogis.bornostate.gov.ng/"
+  }
+]

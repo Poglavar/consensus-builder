@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "2317",
+  "name": "Parakou",
+  "countryCode": "BJ",
+  "point": [
+    9.3503067221846,
+    2.62184184014862
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "bj-andf-efoncier-geoserver",
+      "adapter": "wfs",
+      "endpoint": "https://geoserver.andf.bj/geoserver/efb/wfs",
+      "version": "2.0.0",
+      "featureType": "efb:efb_parcel",
+      "idField": "nup",
+      "idType": "string",
+      "idPrefix": "BJ-ANDF-",
+      "idPattern": "^[0-9]+$",
+      "geometryField": "boundary",
+      "requestProperties": true,
+      "outFields": [
+        "nup"
+      ],
+      "pageSize": 500,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "metricSrid": 32631,
+      "name": "ANDF e-Foncier cadastral parcels — Parakou",
+      "cityIds": [
+        "parakou"
+      ],
+      "countryCode": "BJ",
+      "scope": "Parakou initial parcel availability. First-party ANDF evidence names Parakou in the digital cadastral programme; four discovery windows show distributed parcel presence. The immutable queue point has a bounded point non-hit. Neither discovery probes nor qualification samples establish municipal or citywide completeness.",
+      "licenceNote": "Reuse terms uncertain. ANDF allows public consultation and duplication with exclusions and conditions. GeoServer Fees NONE / AccessConstraints NONE are not an explicit open-data licence. Reuse clarification remains a follow-up.",
+      "licenceUrl": "https://andf.bj/cadastre/",
+      "catalogueUrl": "https://cadastre.andf.bj/",
+      "attribution": "ANDF (Agence Nationale du Domaine et du Foncier), e-Foncier cadastral parcels; publisher WFS geographic output."
+    }
+  ]
+}

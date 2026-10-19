@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://gs.land.et/geoserver/ows",
+    "reason": "200 XML ServiceException then 000 connection timeout"
+  },
+  {
+    "url": "https://www.tigrayaoc.gov.et/m_economic.php"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json and https://eland.addiscadaster.gov.et/assets/contacts.json"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities and version=1.1.0"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/"
+  },
+  {
+    "url": "https://qwiha.gov.et/ and https://quiha.gov.et/"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/ethiopian-administrative-boundary2"
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/"
+  },
+  {
+    "url": "https://www.tigray.gov.et/"
+  }
+]

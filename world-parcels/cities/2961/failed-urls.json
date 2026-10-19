@@ -1,0 +1,19 @@
+[
+  {
+    "url": "https://my.gov.sa/en/content/gis",
+    "reason": "403"
+  },
+  {
+    "url": "https://mapservice.alriyadh.gov.sa/geoportal?parcelid=14819832"
+  },
+  {
+    "url": "https://eservices.alriyadh.gov.sa/Pages/GeoMap/GeoMapV2.aspx"
+  },
+  {
+    "url": "https://remat.sa/en/Pages/IntellectualProperty.aspx"
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/if9krLUYaMWhxyMO/ArcGIS/rest/services/Riyadh_Parcel/FeatureServer/0",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

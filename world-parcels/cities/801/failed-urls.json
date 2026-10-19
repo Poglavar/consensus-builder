@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://api.geodata.gouv.tg/app/1/get_couche_glimpse",
+    "reason": "403"
+  },
+  {
+    "url": "https://api.geodata.gouv.tg/app/1/get_couche_data",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoserver.geoportail.gouv.tg/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "401"
+  },
+  {
+    "url": "https://geoserver.geoportail.gouv.tg/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "401"
+  },
+  {
+    "url": "https://geoserver.geoportail.gouv.tg/geoserver/prise/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=prise%3Acadastre_domaines_etat&maxFeatures=3&outputFormat=application%2Fjson&bbox=1.198371477024%2C6.17888506568707%2C1.238371477024%2C6.21888506568707%2CEPSG%3A4326&srsName=EPSG%3A4326",
+    "reason": "404"
+  },
+  {
+    "url": "https://dccfe.otr.tg/",
+    "reason": "500"
+  },
+  {
+    "url": "https://geodata.gouv.tg/informations-juridiques"
+  },
+  {
+    "url": "https://e-foncier.otr.tg/"
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://data2d.ecadastre.dgi.bf/geoserver/cadastre2D/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=cadastre2D%3Acadastre",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.dgi.impots.gov.bf/"
+  },
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson",
+    "reason": "held result is not proven to be a source limitation: referenced first-party evidence does not show an observable source limitation"
+  }
+]

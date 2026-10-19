@@ -1,0 +1,69 @@
+[
+  {
+    "url": "https://kangis.gov.ng/index.html"
+  },
+  {
+    "url": "https://kangis.gov.ng/sltr.html"
+  },
+  {
+    "url": "https://kangis.gov.ng/maps.html"
+  },
+  {
+    "url": "https://kanogis.com/"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/home/"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/home/js/arcgisonline/config.js"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/sharing/rest/portals/self?f=json"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/sharing/rest/search?q=Kano&f=json&num=100&start=1"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/sharing/rest/content/items/9638259495da4ac495bb8cddbb4501d1/data?f=json"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/sharing/rest/search?q=owner%3Aadmin%20(Parcels%20OR%20Parcel%20OR%20Cadastral)&f=json&num=100&start=1"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/sharing/rest/content/items/2969f44d8d9f4b5a86cae8c14717fef9?f=json"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/sharing/rest/content/items/577a6a7f44ab4be7837c1dcd800479de?f=json"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/sharing/rest/content/items/58ec282e17474c639808be237aa76fad?f=json"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/DB03_Parcels/FeatureServer/0?f=json"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/Parcel_Fabric/FeatureServer?f=json"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/Parcel_Fabric/FeatureServer/0?f=json"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/KN_Parcels/FeatureServer/0?f=json"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/Parcel_Beacon/FeatureServer/0?f=json"
+  },
+  {
+    "url": "https://knmlpponline.kangis.gov.ng/"
+  },
+  {
+    "url": "https://land.kn.gov.ng/"
+  },
+  {
+    "url": "https://kanogis.com/arcgis/rest/services/DB03_Parcels/FeatureServer/0"
+  },
+  {
+    "url": "https://services.arcgis.com/1D6fPUXAJ2SFlTrP/arcgis/rest/services/Buildings/FeatureServer?f=json",
+    "reason": "200 JSON error 499 Token Required; no features queried"
+  }
+]

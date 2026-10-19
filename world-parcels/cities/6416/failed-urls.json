@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://kogis.com.ng/GIS_Website/GISMetaData/Files/Metadata/Cadastral/Approved_Cadastre/parcels.htm",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.datacentral.com.ng/"
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/Registered_Parcels.zip"
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/UserGuide.pdf"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://ngsa.gov.ng/mgcp-topographic-maps-of-nigeria/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://ags.joburg.org.za/mobi",
+    "reason": "404"
+  },
+  {
+    "url": "https://extaddins.joburg.org.za/OnlineMaps/Home/OpenOnlineMaps",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://csggis.drdlr.gov.za/server/rest/services/CSGSearch/MapServer",
+    "reason": "timeout/502 in current anonymous web fetch; DNS resolution failure in local curl attempt"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "url": "https://data.taipei/api/v1/dataset?q=...",
+    "reason": "404"
+  },
+  {
+    "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandNo/MapServer/0",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://data.taipei/dataset/detail?id=4f3d2280-1ebc-4bba-8ebf-66953403732b"
+  },
+  {
+    "url": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=86430589-4e8b-4e21-9d5f-08b0e5c2ce3f"
+  },
+  {
+    "url": "https://3d.land.gov.taipei/cadaster/Home/InformationList"
+  },
+  {
+    "url": "https://tmap.land.gov.taipei/cloud/map/?fun=g11"
+  },
+  {
+    "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandDyn/MapServer?f=pjson"
+  },
+  {
+    "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandNo/MapServer/0?f=pjson"
+  },
+  {
+    "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandNo/MapServer/0/query?geometry=121.463758329509,25.0220284820622&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outSR=4326&outFields=THEKEY,LandNo,AA48,AA49,KCNT,TWD97E,TWD97N,mapscale&f=geojson"
+  },
+  {
+    "url": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandNo/MapServer/0/query"
+  },
+  {
+    "url": "https://wfs.nlsc.gov.tw/WFS?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetFeature&TYPENAME=WFS%3ACADAS_MERGE&SRSNAME=EPSG%3A4326&FILTER=box%20121.5145%2C25.0268%20121.5165%2C25.0280"
+  },
+  {
+    "url": "https://map.ntpc.gov.tw/Map"
+  }
+]

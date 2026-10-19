@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://www.bertoua1.cm/",
+    "reason": "TLS verification failed"
+  },
+  {
+    "url": "https://www.bertoua2.cm/ova_dep/service-durbanisme/",
+    "reason": "TLS verification failed"
+  },
+  {
+    "url": "https://communauteurbainedebertoua.org/",
+    "reason": "DNS resolution failed"
+  },
+  {
+    "url": "https://www.afdb.org/sites/default/files/documents/projects-and-operations/cameroon_support_project_for_modernisation_of_land_registration_and_improvement_of_the_business_climate_pcr.pdf",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ignfi.fr/?lang=en&portfolio=appui-modernisation-cadastre-cameroun",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.afdb.org/sites/default/files/documents/projects-and-operations/cameroun_projet_dappui_a_la_modernisation_du_cadastre_et_a_lamelioration_du_climat_des_affaires_pamocca_2_rap.pdf",
+    "reason": "403"
+  },
+  {
+    "url": "https://bertoua1.cm/",
+    "reason": "TLS verification failed"
+  },
+  {
+    "url": "https://mindcaf.gov.cm/fr/organisation/"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/home"
+  }
+]

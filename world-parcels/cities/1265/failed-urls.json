@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://lagossurveyor.ebs-rcm.com/",
+    "reason": "TLS certificate validation failure"
+  },
+  {
+    "url": "http://lagossurveyor.ebs-rcm.com/assets/JSON/postregfac.json",
+    "reason": "404"
+  },
+  {
+    "url": "https://landsbureau.lagosstate.gov.ng/",
+    "reason": "522"
+  },
+  {
+    "url": "https://landonline.lagosstate.gov.ng/",
+    "reason": "TLS certificate validation failure; web fetch 502"
+  },
+  {
+    "url": "http://landsbureau.lagosstate.gov.ng/",
+    "reason": "522"
+  },
+  {
+    "url": "https://mppud-opp.com/",
+    "reason": "401"
+  },
+  {
+    "url": "https://gisapps.lagosstate.gov.ng/Lagis/WebPages/Map/FundyViewer.aspx",
+    "reason": "522"
+  },
+  {
+    "url": "https://lagosstate.gov.ng/news/all/view/683abc195e4c9d6ceca70436"
+  },
+  {
+    "url": "https://lagosstate.gov.ng/news/all/view/688483a6fe883fedf8d5ccc6"
+  },
+  {
+    "url": "https://lagosstate.gov.ng/services/"
+  },
+  {
+    "url": "https://citizensgate.lagosstate.gov.ng/lasg_ministries.php"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/Lagos_Charting__WFL1/FeatureServer"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/Lagos_Charting__WFL1/FeatureServer/2"
+  },
+  {
+    "url": "https://www.google.com/search?q=Lagos+Nigeria+official+cadastral+parcel+map+GIS+land+registry+open+data+parcel+polygons+API+Lagos+State+Surveyor+General+LAGIS"
+  },
+  {
+    "url": "https://www.google.com/search?q=Lagos+Nigeria+%C3%ACfor%C3%BAk%E1%BB%8Ds%C3%ADl%E1%BA%B9%CC%80+il%E1%BA%B9%CC%80+maapu+GIS+k%C3%A1d%C3%A0s%C3%ADt%C3%A0+%C3%A0w%E1%BB%8Dn+p%C3%A1p%C3%A1+il%E1%BA%B9%CC%80+Lagos+State+official"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure, curl exit 6"
+  },
+  {
+    "url": "https://lomami.gouv.cd/",
+    "reason": "DNS resolution failure, curl exit 6"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/circonscriptions",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/assets2/img/DocumentCad/demande_extrait_cadastral_fran%C3%A7ais.pdf"
+  },
+  {
+    "url": "https://www.mf.gov.dz/images/pdf/publication/BO_2021_S1_BIS.pdf"
+  },
+  {
+    "url": "https://www.wilaya-bejaia.dz/"
+  },
+  {
+    "url": "http://www.wilaya-bejaia.dz/"
+  },
+  {
+    "url": "http://wilaya-bejaia.dz/"
+  },
+  {
+    "url": "https://monographie.interieur.gov.dz/article_detail.php?lien=5066&type=potentialite&wilaya=6"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://geoportail.asal.dz/portal/sharing/rest/search?q=cadastre&num=100&f=json"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/Hosted?f=pjson"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/test?f=pjson"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/Utilities?f=pjson"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/MapSetif_MIL1/MapServer?f=pjson"
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php"
+  },
+  {
+    "url": "https://sigh.anurb.dz/dist/js/app.js"
+  },
+  {
+    "url": "https://sigh.anurb.dz/geo_services/index.php"
+  },
+  {
+    "url": "https://www.anfu.dz/"
+  },
+  {
+    "url": "https://www.anfu.dz/assets/vendor/index.html"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx"
+  },
+  {
+    "url": "https://www.mjustice.gov.dz/ar/map-dgapr/ (direct curl)"
+  }
+]

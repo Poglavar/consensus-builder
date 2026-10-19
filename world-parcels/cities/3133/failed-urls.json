@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aspatial_units37&resultType=hits&srsName=EPSG%3A4326&bbox=36.6441032162482%2C-3.42643947086754%2C36.7441032162482%2C-3.32643947086754%2CEPSG%3A4326",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aspatial_units37&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&startIndex=0&sortBy=uid&propertyName=uid%2Cgeom&CQL_FILTER=INTERSECTS%28geom%2CPOINT%2836.6941032162482%20-3.37643947086754%29%29",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3Aspatial_units37&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&startIndex=5&sortBy=uid&propertyName=uid%2Cgeom&bbox=36.6841032162482%2C-3.38643947086754%2C36.7041032162482%2C-3.36643947086754%2CEPSG%3A4326",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro%3A%20spatial_units37&resultType=hits&srsName=EPSG%3A4326&bbox=36.6941032162482%2C-3.37643947086754%2C36.6941032162482%2C-3.37643947086754%2CEPSG%3A4326",
+    "reason": "request timeout/no usable response"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows",
+    "reason": "held result is not proven to be a source limitation: referenced first-party evidence does not show an observable source limitation"
+  }
+]

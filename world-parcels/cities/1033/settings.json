@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "1033",
+  "name": "Ségou",
+  "countryCode": "ML",
+  "point": [
+    13.4286099987787,
+    -6.25080382642436
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "ml-sprdf-ninacad-parcelle-wfs",
+      "adapter": "wfs",
+      "endpoint": "https://geodata.sprdf.ml/geoserver/sifMali/ows",
+      "featureType": "sifMali:parcelle",
+      "version": "2.0.0",
+      "name": "SPRDF / NINACAD cadastral parcels",
+      "countryCode": "ML",
+      "cityIds": [
+        "segou"
+      ],
+      "idField": "ninacad",
+      "idType": "string",
+      "idPattern": "^[0-9]{11}$",
+      "idPrefix": "ML-NINACAD-",
+      "geometryField": "geom",
+      "outFields": [
+        "ninacad"
+      ],
+      "requestProperties": true,
+      "pageSize": 100,
+      "idBatchSize": 80,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "metricSrid": 32629,
+      "wireCrs": "CRS:84",
+      "wireAxisOrder": "longitude,latitude",
+      "returnsWGS84": true,
+      "scope": "Ségou commune 04101 is exposed by the official portal with 11 sections. Initial qualification verifies only three distributed exact parcel reads; no municipal or section completeness claim. Adjacent Pelengana 04121 is excluded from the city coverage claim. The shared WFS layer serves multiple communes; commune filtering and exhaustive coverage require follow-up.",
+      "catalogueUrl": "https://ninacad.sprdf.ml/",
+      "licenceUrl": "https://ninacad.sprdf.ml/",
+      "licenceNote": "Anonymous public geometry service. Explicit geometry redistribution permission and attribution terms remain unverified; initial technical qualification does not establish a reuse licence.",
+      "attribution": "SPRDF / NINACAD cadastral parcels; see publisher conditions.",
+      "capabilities": {
+        "areaEnumeration": true,
+        "exactIds": true
+      }
+    }
+  ]
+}

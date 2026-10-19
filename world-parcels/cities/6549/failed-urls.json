@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://api.oromialand.et/",
+    "reason": "404"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://data.moa.gov.et/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://ziway.land.et/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://batu.land.et/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://ziwaycity.gov.et/ and https://ziway.gov.et/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://oromialand.et/"
+  },
+  {
+    "url": "https://oromiaplan.gov.et/om/content/xillannoo-fi-imaammataa"
+  },
+  {
+    "url": "https://www.sco.gov.et/wp-content/uploads/2024/08/MURTIILEEBARSIISOOJILDII11FFAA2.pdf"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows"
+  }
+]

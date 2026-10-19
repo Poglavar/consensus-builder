@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://mawlr.gov.na/directorate-of-survey-and-mapping",
+    "reason": "web timeout; direct curl TLS connection timeout"
+  },
+  {
+    "url": "https://map.nsa.org.na/mapserv.ashx?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0&gui=27",
+    "reason": "405"
+  },
+  {
+    "url": "https://services9.arcgis.com/gWyguONsWr81ViQt/arcgis/rest/services/Cadastral1/FeatureServer/0",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer",
+    "reason": "TLS certificate verification failure"
+  },
+  {
+    "url": "https://www.communekhouribga.ma/"
+  },
+  {
+    "url": "https://aubm.ma/ar"
+  },
+  {
+    "url": "https://www.aubm.ma/fr/content/situation-des-documents-durbanisme-en-ligne-et-pdf-de-chaque-province"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ReseauBlocsFonciers/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastreAr/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastreAr/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Content/carto/PLAN-CATALOGUE-2022.pdf"
+  },
+  {
+    "url": "https://data.gov.ma/data/api/3/action/package_search"
+  },
+  {
+    "url": "https://ancfcc.gov.ma/ar"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage"
+  },
+  {
+    "url": "https://ancfcc.gov.ma/ReseauBlocsFonciersAr/"
+  },
+  {
+    "url": "https://ancfcc.gov.ma/fr"
+  },
+  {
+    "url": "https://ancfcc.gov.ma/CartographiePage"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/portail"
+  },
+  {
+    "url": "https://espaceigt.ancfcc.gov.ma/"
+  },
+  {
+    "url": "https://cadastre.ancfcc.gov.ma/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastre/"
+  }
+]

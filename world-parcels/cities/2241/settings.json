@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "2241",
+  "name": "Porto-Novo",
+  "countryCode": "BJ",
+  "point": [
+    6.50766879735021,
+    2.62222651952885
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "bj-andf-efoncier-geoserver",
+      "adapter": "wfs",
+      "endpoint": "https://geoserver.andf.bj/geoserver/efb/wfs",
+      "version": "2.0.0",
+      "featureType": "efb:efb_parcel",
+      "idField": "nup",
+      "idType": "string",
+      "idPrefix": "BJ-ANDF-",
+      "idPattern": "^[0-9]+$",
+      "geometryField": "boundary",
+      "requestProperties": true,
+      "outFields": [
+        "nup"
+      ],
+      "pageSize": 500,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "metricSrid": 32631,
+      "name": "ANDF e-Foncier cadastral parcels — Porto-Novo",
+      "cityIds": [
+        "porto-novo"
+      ],
+      "countryCode": "BJ",
+      "scope": "Porto-Novo initial parcel availability candidate. The publisher names the commune; discovery found polygons in separated urban windows. No authoritative municipal clipping rule or citywide completeness is established.",
+      "licenceNote": "Reuse terms uncertain. Public consultation and duplication have exclusions and conditions. GeoServer service defaults do not establish an open-data licence.",
+      "licenceUrl": "https://andf.bj/cadastre/",
+      "catalogueUrl": "https://cadastre.andf.bj/",
+      "attribution": "ANDF (Agence Nationale du Domaine et du Foncier), e-Foncier cadastral parcels; publisher WFS geographic output."
+    }
+  ]
+}

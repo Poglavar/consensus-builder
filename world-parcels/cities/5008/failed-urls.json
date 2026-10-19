@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+    "reason": "Saved the candidate using the existing production adapter. Qualifier exited 0: classification, exact IDs and stable geometry passed for three unchanged usable polygons. Metric audit and six adapter tests passed. Coverage, binding, alignment, currentness and reuse remain follow-ups; citywide completeness is unverified."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2"
+  },
+  {
+    "url": "https://www.etenders.gov.za/home/Download/?blobName=b43cfb81-5ba0-42e4-8276-cd3db231ba64.pdf&downloadedFileName=ETC+-+Cadastral.pdf"
+  },
+  {
+    "url": "https://gis.kznpidh.gov.za/home/"
+  },
+  {
+    "url": "https://gis.kznpidh.gov.za/portal/apps/dashboards/e51a0410b7dc46e09088c44d50ec1a46"
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/"
+  },
+  {
+    "url": "https://gis.durban.gov.za/server/rest/services/WebViewers/EXT_Cadastral/MapServer"
+  },
+  {
+    "url": "https://gis.durban.gov.za/server/rest/services/WebViewers/EXT_Cadastral/MapServer/17/query"
+  },
+  {
+    "url": "https://csggis.drdlr.gov.za/portal/apps/mapviewer/index.html?webmap=8dc745dca75849b3be0952916253af22"
+  }
+]

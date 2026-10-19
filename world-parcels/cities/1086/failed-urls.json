@@ -1,0 +1,33 @@
+[
+  {
+    "url": "https://my.gov.sa/en/content/gis",
+    "reason": "403"
+  },
+  {
+    "url": "https://nationalgeoplatform.gov.sa/"
+  },
+  {
+    "url": "https://maps.balady.gov.sa/"
+  },
+  {
+    "url": "https://gis.jeddah.gov.sa/"
+  },
+  {
+    "url": "https://open.data.gov.sa/data/api/datasets?version=-1&dataset=&query=parcels"
+  },
+  {
+    "url": "https://momah.gov.sa/ar/e-services/alkhrayt-alhdryt"
+  },
+  {
+    "url": "https://www.spa.gov.sa/2390894"
+  },
+  {
+    "url": "https://www.jeddah.gov.sa/"
+  },
+  {
+    "url": "https://maps.jeddah.gov.sa/"
+  },
+  {
+    "url": "https://umaps.momah.gov.sa/server/rest/services"
+  }
+]

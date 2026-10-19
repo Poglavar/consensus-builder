@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://www.afatcongo-cg.com/detail_parcelle.php",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/0f076f10ff2c42c9bddcdd9293d52587?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.finances.gouv.cg/fr/directions-g%C3%A9n%C3%A9rales",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://finances.gouv.cg/fr/node/73",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://services3.arcgis.com/eiweID3pQa2f99qp/arcgis/rest/services/Brazzaville_Parcels/FeatureServer?f=pjson",
+    "reason": "200 with ArcGIS error 499"
+  },
+  {
+    "url": "https://services3.arcgis.com/eiweID3pQa2f99qp/arcgis/rest/services/Brazzaville_Parcels/FeatureServer"
+  }
+]

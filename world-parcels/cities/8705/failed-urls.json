@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://land.jg.gov.ng/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jg.gov.ng/parcel/0",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jg.gov.ng/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jg.gov.ng/map",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jg.gov.ng/maps",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jg.gov.ng/gis",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jg.gov.ng/wfs",
+    "reason": "404"
+  },
+  {
+    "url": "https://land.jg.gov.ng/arcgis/rest/services",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.jigawastate.gov.ng/uploads/saber/Jigawa%20State%20Government_Budget%20Implementation%20Report%20%28BIR%29_First%20Quarter%20%28Q1st%29%202025.pdf",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://land.jg.gov.ng/api/parcel/29",
+    "reason": "404"
+  }
+]

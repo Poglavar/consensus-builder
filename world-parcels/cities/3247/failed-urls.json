@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro:tp_spatial_units&resultType=hits&srsName=EPSG:4326&CQL_FILTER=status%3D%27CURRENT%27&bbox=37.354,-3.367,37.394,-3.327,EPSG:4326",
+    "reason": "500"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/main.js"
+  },
+  {
+    "url": "https://www.lands.go.tz/services/surveys-and-mapping-2"
+  },
+  {
+    "url": "https://www.lands.go.tz/uploads/documents/sw-1682065961-HUDUMA%20YA%20UPIMAJI%20NA%20RAMANI.pdf"
+  },
+  {
+    "url": "https://moshimc.go.tz/urban-planning-commitee"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows",
+    "reason": "ValueError: excluded result lacks positive first-party non-parcel evidence"
+  }
+]

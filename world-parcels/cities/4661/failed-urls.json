@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://www.southethiopiarspo.gov.et/overview/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.southethiopiarspo.gov.et/adminstration/",
+    "reason": "403"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?organization=space-science-and-geospatial-institute-ssgi",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows"
+  },
+  {
+    "url": "https://ssgi.gov.et/edas-for-three-cities/"
+  },
+  {
+    "url": "https://www.arbaminchmuni.org.et/"
+  },
+  {
+    "url": "https://www.arbaminchmuni.org.et/weblink/services"
+  },
+  {
+    "url": "https://www.arbaminchmuni.org.et/weblink/srvreg"
+  },
+  {
+    "url": "https://www.arbaminchmuni.org.et/weblink/reglogin"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  },
+  {
+    "url": "https://nrlais.gov.et/"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster_bs%3Av_1_parcel_cadaster_publish"
+  }
+]

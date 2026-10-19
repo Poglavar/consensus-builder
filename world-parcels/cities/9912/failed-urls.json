@@ -1,0 +1,64 @@
+[
+  {
+    "url": "https://data.jinan.gov.cn/"
+  },
+  {
+    "url": "https://zrzyghj.jinan.gov.cn/"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/ and https://data.gov.cn/"
+  },
+  {
+    "url": "https://www.jinan.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/geoesb/proxy/services/maps/rest/d64a919b08dd4710bf57fc1bb0b1028e/886e60bb7e014f22a707de23e6f6505d"
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/col80660/art/2024/art_80660_4938881.html"
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/nav/"
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/map/static/config/mapmanage-config.js"
+  },
+  {
+    "url": "https://lbs.sdmap.gov.cn/"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1"
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/"
+  },
+  {
+    "url": "http://60.208.121.161:8083/bdcApiNew/index.html"
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/map/"
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/geoesb/proxy/services/maps/rest/d64a919b08dd4710bf57fc1bb0b1028e/886e60bb7e014f22a707de23e6f6505d/layers.json"
+  },
+  {
+    "url": "https://zrzyt.shandong.gov.cn/"
+  },
+  {
+    "url": "https://www.shandong.gov.cn/"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/"
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/map/static/config/app-config.js"
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/geoesb/proxy/services/maps/rest/d64a919b08dd4710bf57fc1bb0b1028e/886e60bb7e014f22a707de23e6f6505d/queryResults.json?returnContent=true"
+  }
+]

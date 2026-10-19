@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://www.luxor.gov.eg/",
+    "reason": "timeout after 10 seconds"
+  },
+  {
+    "url": "https://www.esa.gov.eg/NewsContent2.aspx?id=1513"
+  },
+  {
+    "url": "https://www.esa.gov.eg/NewsContent2.aspx?id=1521"
+  },
+  {
+    "url": "https://www.esa.gov.eg/NewsContent2.aspx?id=1512"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/MOC_DELayer/MapServer/1"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/GISAssetsManagement/FeatureServer/0"
+  }
+]

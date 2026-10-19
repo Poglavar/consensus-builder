@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://ecadastre.dgi.bf/api/locations/geojson",
+    "reason": "The current official viewer and API were anonymously reachable and returned valid EPSG:4326 FeatureCollections, but exact-WUP, nearby, wider, distributed urban and outer Banfora windows all returned zero features. No safe native parcel ID plus polygon was observed for Banfora, so this is not an actionable qualification candidate."
+  },
+  {
+    "url": "https://sif.bf/",
+    "reason": "The current portal recognized Banfora in the public commune lookup, but public parcel autocomplete requests returned HTTP 400 and /api/geoserver returned HTTP 401. No anonymous polygon or safe ID response was exposed; no access-control bypass was attempted."
+  },
+  {
+    "url": "https://sif.bf/api/public/commune/autocomplete?search=Banfora"
+  },
+  {
+    "url": "https://sif.bf/api/public/parcelles/autocomplete"
+  },
+  {
+    "url": "https://sif.bf/api/geoserver"
+  },
+  {
+    "url": "https://www.dgi.impots.gov.bf/"
+  }
+]

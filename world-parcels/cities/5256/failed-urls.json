@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://psm.gov.eg/Services/OpenMaps?district_id=85&providerId=68",
+    "reason": "502"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/All_Layers?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GIS_2025?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Group_GIS_2025?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Hosted?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/NewFolder?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/NRIPS?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Utilities?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://mediadr.sis.gov.eg/bitstream/handle/123456789/106177/WQ183_20250819_3372.pdf?sequence=2&isAllowed=y"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+  },
+  {
+    "url": "https://www.esa.gov.eg/NewsContent2.aspx?id=1502"
+  }
+]

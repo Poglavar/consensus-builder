@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/php/dbaction.php",
+    "reason": "500"
+  },
+  {
+    "url": "https://gis.berryict.com/gis/gis/sma/propertyidentification.php",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.berryict.com/gis/gis/sunyani/propertyidentification.php",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.lc.gov.gh/arcgis/rest/services?f=pjson"
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LRE/login2.php?app=dlplan"
+  },
+  {
+    "url": "https://sma.gov.gh/departments/physical_planning.html"
+  },
+  {
+    "url": "https://data.gov.gh/dataset/shapefiles-all-districts-ghana-170-districts"
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=pjson&num=100&q=Ebonyi"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=pjson&num=100&q=Afikpo"
+  },
+  {
+    "url": "https://services.arcgis.com/ovln19YRWV44nBqV/arcgis/rest/services/Cadastral/FeatureServer"
+  },
+  {
+    "url": "https://www.ebonyistate.gov.ng/ministries/lands-and-survey/MIN-88RUZ7R6"
+  },
+  {
+    "url": "https://eblands.online/"
+  },
+  {
+    "url": "https://eblands.online/data_list.php?search=Afikpo"
+  },
+  {
+    "url": "https://eblands.online/property.php"
+  },
+  {
+    "url": "https://eblands.online/beacon.php"
+  },
+  {
+    "url": "https://ebsmeda.eb.gov.ng/cat_doc/lands/"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://osgof.gov.ng/services/"
+  },
+  {
+    "url": "https://ebonyistate.gov.ng/ministries/lands-and-survey/MIN-88RUZ7R6"
+  },
+  {
+    "url": "https://osgof.gov.ng/"
+  }
+]

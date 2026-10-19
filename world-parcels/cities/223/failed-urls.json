@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://api.geodata.gouv.tg/app/1/get_couche_glimpse",
+    "reason": "403"
+  },
+  {
+    "url": "https://api.geodata.gouv.tg/app/1/get_couche_data",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoserver.geoportail.gouv.tg/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "401"
+  },
+  {
+    "url": "https://geoserver.geoportail.gouv.tg/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "401"
+  },
+  {
+    "url": "https://geoserver.geoportail.gouv.tg/geoserver/prise/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=prise%3Acadastre_domaines_etat&maxFeatures=3&outputFormat=application%2Fjson&bbox=0.182410967618096%2C10.8453115109985%2C0.222410967618096%2C10.8853115109985%2CEPSG%3A4326&srsName=EPSG%3A4326",
+    "reason": "404"
+  },
+  {
+    "url": "https://dccfe.otr.tg/",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.dadc.gouv.tg/index.php/services-dccfe/cadastre/vision-et-missions-du-cadastre.html"
+  },
+  {
+    "url": "https://www.otr.tg/index.php/fr/blog/avis-communiques/1342-communique-n-021-2024-otr-cg-ci-dccf-relatif-au-numero-unique-parcellaire-nup.html"
+  },
+  {
+    "url": "https://www.otr.tg/index.php/en/cadastre/documents-juridiques/journal-officiel-rt/jort-2023/jo-region-des-savanes-2023/404-01-jo-n-05-quarto-du-24-janvier-2023-rs/file.html"
+  }
+]

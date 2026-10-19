@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "2556",
+  "name": "Bloemfontein",
+  "countryCode": "ZA",
+  "point": [
+    -29.1652013339971,
+    26.2428621568224
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "za-csg-dffe-erven",
+      "adapter": "arcgis",
+      "endpoint": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+      "idPrefix": "ZA-CSG-DFFE-ERVEN-",
+      "idField": "PRCL_KEY",
+      "objectIdField": "OBJECTID",
+      "idType": "string",
+      "outFields": [
+        "OBJECTID",
+        "PRCL_KEY"
+      ],
+      "queryFormat": "esri-json",
+      "boundsQueryMode": "object-ids",
+      "idsQueryMode": "object-ids",
+      "pageSize": 1000,
+      "idBatchSize": 80,
+      "maxFeatures": 2000,
+      "maxBboxKm2": 2,
+      "name": "Chief Surveyor-General public Erven polygons",
+      "operator": "Chief Surveyor-General; Department of Forestry, Fisheries and the Environment service host",
+      "catalogueUrl": "https://csg.dlrrd.gov.za/data.htm",
+      "attribution": "Chief Surveyor-General · DFFE hosted Erven · adapted",
+      "countryCode": "ZA",
+      "sourceCrs": "EPSG:4148",
+      "metricSrid": 32735,
+      "cityIds": [
+        "bloemfontein"
+      ],
+      "metricSridByCity": {
+        "bloemfontein": 32735
+      },
+      "scope": "National cadastral Erven reference polygons, with exact native-key Bloemfontein samples. Initial parcel availability only; citywide completeness, currentness, title and survey accuracy are not established.",
+      "licenceNote": "Anonymous public access observed; service item licenseInfo is empty. Reuse and redistribution permission remain unverified."
+    }
+  ]
+}

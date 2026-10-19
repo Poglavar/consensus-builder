@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-boudaries",
+    "reason": "500"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wfs?service=WFS%26version=2.0.0%26request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typename=portal:portal_mzo&outputFormat=application/json&srsname=EPSG:21096&bbox=632093,119597,633093,120597,EPSG:21096",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/portal/wfs?service=WFS&version=1.1.0&request=GetFeature&typename=portal:portal_mzo&outputFormat=application/json&srsname=EPSG:21096&bbox=632093,119597,633093,120597,EPSG:21096",
+    "reason": "404"
+  },
+  {
+    "url": "https://mlhud.go.ug/mbale/"
+  },
+  {
+    "url": "https://mbalecity.go.ug/department/physical-planning-and-housing"
+  },
+  {
+    "url": "https://mlhud.go.ug/ugnlis/"
+  },
+  {
+    "url": "https://ugnlis.mlhud.go.ug/public"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/portal/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/portal/wms?service=WMS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/web/",
+    "reason": "404"
+  }
+]

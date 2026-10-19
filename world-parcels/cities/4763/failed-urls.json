@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/rest/v1/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.provincelualaba.cd/territoires.php",
+    "reason": "Timeout after 8-second connect timeout"
+  },
+  {
+    "url": "https://www.provincelualaba.cd/",
+    "reason": "Timeout after 8-second connect timeout"
+  }
+]

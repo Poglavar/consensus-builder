@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.ekitigeospatial.com/",
+    "reason": "TLS certificate verification failed"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/surveys/stats",
+    "reason": "401"
+  }
+]

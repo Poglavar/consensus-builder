@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://www.ssnbss.org/home/geographical-information-system/"
+  },
+  {
+    "url": "https://mofp.gov.ss/wp-content/uploads/2024/07/C4007224-Final-Full-ESIA-Report-SOUTH-SUDAN_18-July-2024.pdf"
+  },
+  {
+    "url": "https://www.mofp.gov.ss/laws/LandAct2009.pdf"
+  },
+  {
+    "url": "https://services6.arcgis.com/nEMEkLg8rZV7Ijyb/ArcGIS/rest/services/SudanMap/FeatureServer/0"
+  },
+  {
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Land_Ownership/FeatureServer"
+  },
+  {
+    "url": "https://geoportal.icpac.net/layers/geonode%3Assd_adm2"
+  },
+  {
+    "url": "https://www.eservices.gov.ss/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://jccssd.com/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://mlhud.gov.ss/",
+    "reason": "DNS failure"
+  }
+]

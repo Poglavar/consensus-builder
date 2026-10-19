@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://datacatalog.cookcountyil.gov/resource/2yvh-uwrw.json",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://gis.cookcountyil.gov/hosting/rest/services/hosted/parcel/FeatureServer/0",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gis.cookcountyil.gov/traditional/rest/services/DOTHlayers/MapServer/7"
+  },
+  {
+    "url": "https://maps.cookcountyil.gov/files/opendata/parcels/Parcels2020.gdb.zip",
+    "reason": "timeout"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://geo.surabaya.go.id/geoserver/satupeta/ows",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

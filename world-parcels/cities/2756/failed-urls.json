@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure; curl exit 6"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Clatitude%2Clongitude&latitude=gte.-5.04816001307394&latitude=lte.-5.04456001307394&longitude=gte.18.8137153663698&longitude=lte.18.8177153663698&limit=3"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Clatitude%2Clongitude&latitude=gte.-5.06636001307394&latitude=lte.-5.02636001307394&longitude=gte.18.7957153663698&longitude=lte.18.8357153663698&limit=3"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "Initial qualification passed for three unchanged parcel outlines using documented native-key-plus-geometry-hash references. Six tests pass. Prior overlaps, version semantics, alignment, licence, currentness and citywide completeness remain follow-ups."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2?f=pjson"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query"
+  },
+  {
+    "url": "https://gis.ecotp.gov.za/geoserver/ecpg/wfs?service=WFS&version=2.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://buffalocity.gov.za/department_view.php?id=91c2fd1"
+  },
+  {
+    "url": "https://www.buffalocity.gov.za/folder.php?id=zGBnm9etu"
+  },
+  {
+    "url": "http://gis.bcmm.gov.za/"
+  },
+  {
+    "url": "https://gis.ecotp.gov.za/pages/gis_api_documentation.html"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/a9a8f908e82c443b9cb7bede69f5985e?f=pjson"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/a9a8f908e82c443b9cb7bede69f5985e/data?f=json"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/8dc745dca75849b3be0952916253af22/data?f=json"
+  },
+  {
+    "url": "https://arcgis.bvm.gov.za/arcgis/rest/services/Directorates/PublicServices_Internal/MapServer/17"
+  }
+]

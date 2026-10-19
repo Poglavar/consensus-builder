@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://ekitigeospatial.com/",
+    "reason": "TLS certificate failure"
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/openapi.json"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/surveys/search?q=Otun&status=validated&page=1&limit=1",
+    "reason": "401"
+  }
+]

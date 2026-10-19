@@ -1,0 +1,27 @@
+[
+  {
+    "url": "https://www.kebbistate.gov.ng/sites/default/files/PROCESS%20FOR%20OBTAINING%20SURVEY%20RECORDINGS.pdf"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/catalogue/"
+  },
+  {
+    "url": "https://kebgis.ng/",
+    "reason": "blocked_pending_public_or_sanctioned_parcel_route"
+  },
+  {
+    "url": "https://www.kebbistate.gov.ng/node/721"
+  },
+  {
+    "url": "https://www.kebbistate.gov.ng/sites/default/files/Kebbi%20State%20Land-Use-Regulations-2022.%20Final%20Copy%20docx.pdf"
+  },
+  {
+    "url": "https://kebgis.com/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0"
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure, curl exit 6"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cgps_coordinates&latitude=gte.-10.8604019713408&latitude=lte.-10.7604019713408&longitude=gte.26.6928836347459&longitude=lte.26.7928836347459&limit=3",
+    "reason": "401"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://rivgis.gov.ng/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/layers/?page_size=100",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.riversstate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.sgriv.com/dashboard"
+  },
+  {
+    "url": "https://app.rsipa.riversstateapps.ng/"
+  },
+  {
+    "url": "https://www.sgriv.com/"
+  },
+  {
+    "url": "https://urban.riversstateapps.ng/"
+  },
+  {
+    "url": "https://riversstate.gov.ng/"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://www.sgriv.com/_next/static/chunks/app/page-f0f5c57fe34fc0b3.js"
+  }
+]

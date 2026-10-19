@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://gs.land.et/geoserver/ows"
+  },
+  {
+    "url": "https://land.et/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel&rows=20",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://nrlais.gov.et/geoserver/nrlais/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=nrlais:v_replication_count_by_woreda&outputFormat=application/json&bbox=39.17,6.96,39.20,7.00,urn:ogc:def:crs:EPSG::4326",
+    "reason": "400"
+  },
+  {
+    "url": "https://nrlais.gov.et/pub-api/v1/parcel-data?upid=TEST",
+    "reason": "401"
+  },
+  {
+    "url": "https://nrlais.gov.et/n/api/pubapi/third-parties",
+    "reason": "403"
+  },
+  {
+    "url": "https://dodola-official-website.vercel.app/"
+  },
+  {
+    "url": "https://oromialand.org/"
+  },
+  {
+    "url": "https://oromiaplan.gov.et/om/content/xillannoo-fi-imaammataa"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster_bs:v_1_parcel_cadaster_publish"
+  },
+  {
+    "url": "https://nrlais.gov.et/"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?tags=parcel_v3_test"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  }
+]

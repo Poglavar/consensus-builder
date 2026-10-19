@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/surveyservice/api/v2/shared-service/parcels/parcel_details?parcel_number=&srid=4326",
+    "reason": "403"
+  },
+  {
+    "url": "https://lands.embu.go.ke/login",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://www.embu.go.ke/lands-housing-and-urban-development",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://ardhisasa.lands.go.ke/home"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=%22Embu%22%20Kenya%20%28parcel%20OR%20cadastral%20OR%20cadastre%29%20type%3A%22Feature%20Service%22&f=json&num=100&start=1"
+  },
+  {
+    "url": "https://lands.embu.go.ke/"
+  },
+  {
+    "url": "https://services1.arcgis.com/PGZ6rHy9gfyUWIVY/arcgis/rest/services/Embu_County_Land_use_Map_WFL1/FeatureServer",
+    "reason": "rejected_as_nonparcel"
+  },
+  {
+    "url": "https://services2.arcgis.com/vxSS9LwJ1wu0pgAd/arcgis/rest/services/Kenya_Parcels_MAP_DB/FeatureServer",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://wwfke-giscoe.wwfkenya.org/arcgis/rest/services/General/ParcelAreas/MapServer/1"
+  },
+  {
+    "url": "https://embu.go.ke/sites/default/files/2025-01/REQUEST%20FOR%20PROPOSAL.pdf",
+    "reason": "request failed"
+  }
+]

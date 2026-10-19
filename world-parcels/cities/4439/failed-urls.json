@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://gs.land.et/geoserver/ows",
+    "reason": "timeout then 200 on retry"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://debark.gov.et/"
+  },
+  {
+    "url": "https://www.debark.gov.et/"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Debark&rows=50"
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/"
+  }
+]

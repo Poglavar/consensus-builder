@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Moxico_Leste_AGT_gdb/FeatureServer/0",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://moxicoleste.gov.ao/"
+  },
+  {
+    "url": "https://moxicoleste.gov.ao/web/provincias-detalhes/22"
+  },
+  {
+    "url": "https://moxicoleste.gov.ao/web/contactos"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Luanda_AGT_Oficial_2_gdb/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Moxico%20Leste%20AGT&f=pjson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/f9876ea431bc402eb282dcedf78a9159?f=pjson"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Moxico_Leste_AGT_gdb/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Moxico_Leste_AGT_gdb/FeatureServer/0/query"
+  }
+]

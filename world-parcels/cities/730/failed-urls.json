@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://cadastraltemplate.org/eritrea.php"
+  },
+  {
+    "url": "https://www.fig.net/resources/monthly_articles/2009/september_2009/september_2009_weldegiorgis.pdf"
+  },
+  {
+    "url": "https://shabait.com/2012/07/19/ministry-opens-cadastre-office-in-keren-city/"
+  },
+  {
+    "url": "https://researchspace.ukzn.ac.za/items/342ab818-e21f-4e96-8a06-f79f75b0090b"
+  },
+  {
+    "url": "https://researchspace.ukzn.ac.za/bitstreams/b04b142d-2404-4e1b-84f5-05ccab46072b/download"
+  },
+  {
+    "url": "https://geonode.igad.int/"
+  },
+  {
+    "url": "https://geonode.igad.int/api/v2/resources/?filter%7Btitle__icontains%7D=Eritrea&page=1&page_size=100"
+  },
+  {
+    "url": "https://grid3.africageoportal.com/datasets/GRID3%3A%3Agrid3-eri-settlement-extents-v3-0/about"
+  },
+  {
+    "url": "https://tiles.arcgis.com/tiles/6A16OGWeO5n9jAWS/arcgis/rest/services/ERI_Asmara_1997/MapServer?f=pjson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/9017b2d3564e43e691e6445f4b89e14e/data?f=pjson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=pjson&num=100&start=1&q=Asmara"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/1580137b1df4455b9bfcade4b5d1a121/data?f=pjson"
+  }
+]

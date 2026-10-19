@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://www.matsf.gov.mg/?page_id=398"
+  },
+  {
+    "url": "https://observatoire-territoire.mg/siloat/plofinfo"
+  },
+  {
+    "url": "https://observatoire-territoire.mg/carte/p/oatmap/web/ajax.php"
+  },
+  {
+    "url": "https://observatoire-territoire.mg/cgi-bin/mapserv?MAP=/var/www/html/siloat-mada/carte/p/oatmap/mapserv/siloat/PUDI_majunga.map&SERVICE=WMS&VERSION=1.1.0&REQUEST=GetCapabilities"
+  },
+  {
+    "url": "https://www.resiliencemada.gov.mg/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://zilas.gsb.gov.zm/"
+  },
+  {
+    "url": "https://gis.mlgzambia.com/geoserver/wfs?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/wfs",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://ekitigeospatial.com/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/docs",
+    "reason": "404"
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/openapi.json"
+  },
+  {
+    "url": "https://lmis.ekitistate.gov.ng/api/"
+  }
+]

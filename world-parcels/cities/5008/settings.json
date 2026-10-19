@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "5008",
+  "name": "Edendale",
+  "countryCode": "ZA",
+  "point": [
+    -29.6564531242963,
+    30.3431977067269
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "za-csg-dffe-erven",
+      "adapter": "arcgis",
+      "endpoint": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+      "idPrefix": "ZA-CSG-DFFE-ERVEN-",
+      "idField": "PRCL_KEY",
+      "objectIdField": "OBJECTID",
+      "idType": "string",
+      "outFields": [
+        "OBJECTID",
+        "PRCL_KEY"
+      ],
+      "queryFormat": "esri-json",
+      "boundsQueryMode": "object-ids",
+      "idsQueryMode": "object-ids",
+      "pageSize": 1000,
+      "idBatchSize": 80,
+      "maxFeatures": 2000,
+      "maxBboxKm2": 2,
+      "name": "Chief Surveyor-General public Erven polygons",
+      "operator": "Chief Surveyor-General; Department of Forestry, Fisheries and the Environment service host",
+      "catalogueUrl": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/info/iteminfo",
+      "attribution": "Chief Surveyor-General · DFFE hosted Erven · adapted",
+      "countryCode": "ZA",
+      "metricSrid": 32736,
+      "cityIds": [
+        "5008"
+      ],
+      "sourceCrs": "EPSG:4148",
+      "scope": "DFFE-hosted CSG Erven cadastral reference polygons. Edendale qualification uses three previously observed native PRCL_KEY samples in separate local windows; no citywide completeness, current title or survey accuracy is claimed.",
+      "licenceNote": "The current public item metadata has empty licenseInfo and accessInformation. An explicit geometry redistribution licence has not been established; retain Chief Surveyor-General attribution. Reuse review is a follow-up."
+    }
+  ]
+}

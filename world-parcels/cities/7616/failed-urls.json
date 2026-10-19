@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://kogis.com.ng/documentx/Approved_Parcels.zip",
+    "reason": "404"
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/Proposed_Parcels.zip",
+    "reason": "404"
+  },
+  {
+    "url": "https://kogis.com.ng/documentx/Registered_Parcels.zip",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.datacentral.com.ng/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://datacentral.com.ng/",
+    "reason": "DNS resolution failure/timeout"
+  }
+]

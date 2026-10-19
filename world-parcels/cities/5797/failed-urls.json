@@ -1,0 +1,31 @@
+[
+  {
+    "url": "https://www.halabamun.gov.et/",
+    "reason": "timeout after 20s"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "timeout after 15s"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows"
+  },
+  {
+    "url": "http://www.halabamun.gov.et/"
+  },
+  {
+    "url": "https://www.halabamun.gov.et/weblink/news_view/DC365970-A088-4D2A-998C-6E57AD9348D3"
+  },
+  {
+    "url": "https://www.halabamun.gov.et/weblink/news_view/1F3BC03B-51F1-4E86-B894-8AD783517FAB"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  }
+]

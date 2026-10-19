@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "HTTP 000 / DNS resolution failure"
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "HTTP 000 / DNS resolution failure"
+  },
+  {
+    "url": "https://www.ssa.gov.sd/",
+    "reason": "HTTP 000 / DNS resolution failure"
+  }
+]

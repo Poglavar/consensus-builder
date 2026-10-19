@@ -1,0 +1,91 @@
+[
+  {
+    "url": "https://cadastre.gouv.ne/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.ign.ne/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://minurbanisme.gouv.ne/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://geoportail.gouv.ne/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://sif.gouv.ne/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.gouv.ne/index.php/component/content/category/98-le-niger"
+  },
+  {
+    "url": "http://www.agadezville.com/"
+  },
+  {
+    "url": "https://www.agadez-niger.com/"
+  },
+  {
+    "url": "https://www.bnee.ne/wp-content/uploads/2025/10/REIES-LPA-AGADEZ-version-clean-du-02102025-Ahmed-II-.pdf"
+  },
+  {
+    "url": "https://www.demarches.gouv.ne/index.php/communiques-de-presse/657-communique-relatif-a-l-ouverture-de-bureaux-de-la-conservation-fonciere-et-des-hypotheques-a-maradi-tahoua-et-zinder"
+  },
+  {
+    "url": "https://www.demarches.gouv.ne/index.php/direction-services/les-services-techniques-deconcentres/des-services-exterieurs"
+  },
+  {
+    "url": "https://www.impots.gouv.ne/media/telech/PLAN%20STRATEGIQUE%202022-2024_221006_153627.pdf"
+  },
+  {
+    "url": "https://www.impots.gouv.ne/media/telech/Arrete%20N%20231%20MF%20DGI%20DFFC%20du%2025%20juin%202020.pdf"
+  },
+  {
+    "url": "https://ignniger.org/service-cartographie.html"
+  },
+  {
+    "url": "https://ignniger.org/le-systeme-dinformations-geographiques-sig.html"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Niger%20cadastre&f=json&num=100"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Agadez%20parcel&f=json&num=100"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Agadez%20cadastre&f=json&num=100"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Niger%20parcel&f=json&num=100"
+  },
+  {
+    "url": "https://ressources.ingall-niger.org/documents/cartes/ign/AGADEZ.tar.gz"
+  },
+  {
+    "url": "https://itieniger.ne/cadastre-2/"
+  },
+  {
+    "url": "https://www.nigerchain.com/fr/cartographie"
+  },
+  {
+    "url": "https://salb.un.org/en/data/ner"
+  },
+  {
+    "url": "https://ignniger.org/produits-a-lign-n.html"
+  },
+  {
+    "url": "https://www.impots.gouv.ne/"
+  },
+  {
+    "url": "https://www.demarches.gouv.ne/index.php/direction-services/administration-centrale/les-directions-generales/la-direction-generale-des-impots"
+  },
+  {
+    "url": "https://www.arse.gouv.ne/index.php/communiques-de-presse/657-communique-relatif-a-l-ouverture-de-bureaux-de-la-conservation-fonciere-et-des-hypotheques-a-maradi-tahoua-et-zinder"
+  },
+  {
+    "url": "https://whc.unesco.org/document/152220"
+  }
+]

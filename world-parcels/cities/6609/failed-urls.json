@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://gopp.gov.eg/%D8%A7%D9%84%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9-%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9-%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal"
+  },
+  {
+    "url": "https://www.sharkia.gov.eg/"
+  },
+  {
+    "url": "https://eta.gov.eg/ar/node/1042"
+  },
+  {
+    "url": "https://www.esa.gov.eg/main.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/services.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/survey/MapServer?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/sharing/rest/search?q=Kafr%20Saqr%20OR%20%D9%83%D9%81%D8%B1%20%D8%B5%D9%82%D8%B1&num=20&f=pjson"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/sharing/rest/search?q=cadastre%20OR%20parcel&num=20&f=pjson"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=%22Kafr%20Saqr%22%20Egypt%20%28parcel%20OR%20cadastral%20OR%20cadastre%29%20type%3A%22Feature%20Service%22&f=json&num=10&start=1"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://www.justice.gov.tn/index.php?id=257"
+  },
+  {
+    "url": "https://www.otc.nat.tn/district"
+  },
+  {
+    "url": "https://www.otc.nat.tn/geoportail"
+  },
+  {
+    "url": "https://sigf.domainetat.tn/geoserver/web/wicket/bookmarkable/org.geoserver.web.sigf.Map",
+    "reason": "tls_verification_failure"
+  },
+  {
+    "url": "https://www.cpf.gov.tn/CPFWebSiteFinal/Arabe/ServiceEnLigne.php",
+    "reason": "tls_verification_failure"
+  },
+  {
+    "url": "https://geopau.gov.tn/arcgisserver/rest/services/public/OSM_FS/FeatureServer?f=pjson",
+    "reason": "timeout_25s"
+  }
+]

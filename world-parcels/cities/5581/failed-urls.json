@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "HTTPSConnectionPool(host='www.geoportal.gov.sd', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection object at 0x7d56290b6000>: Failed to resolve 'www.geoportal.gov.sd' ([Errno -3] Temporary failure in name resolution)\"))"
+  }
+]

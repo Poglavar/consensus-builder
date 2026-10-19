@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://www.chengdu.gov.cn/gkml/",
+    "reason": "412"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://mpnr.chengdu.gov.cn/bdcdjdtx/",
+    "reason": "412"
+  },
+  {
+    "url": "https://dnr.sc.gov.cn/; https://sichuan.tianditu.gov.cn/; https://www.scgis.net.cn/"
+  },
+  {
+    "url": "https://www.webmap.cn/tempStore.do?dataId=2189&method=siteDetail&sss=&storeId=25"
+  },
+  {
+    "url": "https://mpnr.chengdu.gov.cn/",
+    "reason": "412"
+  },
+  {
+    "url": "https://mpnr.chengdu.gov.cn/bdc",
+    "reason": "412"
+  },
+  {
+    "url": "https://mpnr.chengdu.gov.cn/bdcdjdtx",
+    "reason": "412"
+  }
+]

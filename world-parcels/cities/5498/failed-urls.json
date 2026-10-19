@@ -1,0 +1,85 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://wilayadeskikda-dz.com/"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php"
+  },
+  {
+    "url": "https://www.elakkar.com/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/includes/statics/Fadaeldjazair.mp4",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "provider_unavailable"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/assets2/img/DocumentCad/demande_extrait_cadastral_fran%C3%A7ais.pdf",
+    "reason": "provider_unavailable"
+  },
+  {
+    "url": "https://a.dgdn.dz/skikda.html",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://a.dgdn.dz/wilaya.html",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://dzds.dz/",
+    "reason": "access_failure"
+  },
+  {
+    "url": "https://willaya-skikda-dz.dz/",
+    "reason": "dns_failure"
+  },
+  {
+    "url": "https://www.willaya-skikda-dz.dz/",
+    "reason": "dns_failure"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.anfu.dz/",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.mf.gov.dz/"
+  }
+]

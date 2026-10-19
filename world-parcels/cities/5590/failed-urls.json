@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://bhumi.atrbpn.go.id/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/ows?service=WFS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/bhumigs/umum/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer"
+  },
+  {
+    "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer/9/query",
+    "reason": "400"
+  },
+  {
+    "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer/{9,10,8}/query?where=1%3D1&geometry=...&returnGeometry=true&resultRecordCount=3&f=pjson",
+    "reason": "400"
+  }
+]

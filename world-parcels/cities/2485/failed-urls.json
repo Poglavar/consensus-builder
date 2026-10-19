@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://nspd.gov.ru/",
+    "reason": "Connection timed out after 20 seconds"
+  },
+  {
+    "url": "https://data.mos.ru/",
+    "reason": "Connection timed out after 20 seconds"
+  },
+  {
+    "url": "https://apidata.mos.ru/",
+    "reason": "401"
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "TLS validation failure"
+  },
+  {
+    "url": "https://api.crftr.net/open/rawapi/v3/datamos/delimitedland"
+  },
+  {
+    "url": "https://gisogd.mos.ru/"
+  },
+  {
+    "url": "https://data.mos.ru/opendata"
+  },
+  {
+    "url": "https://data.mos.ru/datasets/521"
+  },
+  {
+    "url": "https://api.crftr.net/open/rawapi/v3/datamos/delimitedland?where=%7B%22CadastralNumber%22%3A%2277%3A01%3A0004019%3A158%22%7D&limit=3"
+  },
+  {
+    "url": "https://api.crftr.net/open/rawapi/v3/datamos/delimitedland?where=%7B%22CadastralNumber%22%3A%2277%3A02%3A0018011%3A207%22%7D&limit=1"
+  },
+  {
+    "url": "https://nspd.gov.ru/map?thematic=PKK; https://rosreestr.gov.ru/"
+  }
+]

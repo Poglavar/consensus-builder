@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://services.arcgis.com/qovwaCdMoEzUUFzS/arcgis/rest/services/Blocks_Hagadera/FeatureServer/0"
+  },
+  {
+    "url": "https://gis.garissa.go.ke/portal/sharing/rest/community/users?f=pjson&start=1&num=100",
+    "reason": "403"
+  },
+  {
+    "url": "https://garissa.go.ke/wp-json/wp/v2/search?search=cadastral&per_page=100",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/surveyservice/api/v2/shared-service/parcels/parcel_details?parcel_number=&srid=4326",
+    "reason": "403"
+  },
+  {
+    "url": "https://ardhisasa-api.lands.go.ke/surveyservice/api/v2/shared-service/parcels/parcel_details?parcel_number={parcel_number}&srid={srid}"
+  }
+]

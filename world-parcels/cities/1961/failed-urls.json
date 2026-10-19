@@ -1,0 +1,15 @@
+[
+  {
+    "url": "https://observatoire-territoire.mg/cgi-bin/mapserv",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://foncier.gov.mg/"
+  },
+  {
+    "url": "https://mataf.gov.mg/"
+  },
+  {
+    "url": "http://www.observatoire-foncier.mg/"
+  }
+]

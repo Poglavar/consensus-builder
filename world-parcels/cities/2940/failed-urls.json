@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://www.dgi.gouv.ne/index.php/communiques-de-presse/657-communique-relatif-a-l-ouverture-de-bureaux-de-la-conservation-fonciere-et-des-hypotheques-a-maradi-tahoua-et-zinder",
+    "reason": "TLS certificate hostname mismatch (curl status 60). No certificate-verification exception was used."
+  },
+  {
+    "url": "https://www.demarches.gouv.ne/index.php/communiques-de-presse/657-communique-relatif-a-l-ouverture-de-bureaux-de-la-conservation-fonciere-et-des-hypotheques-a-maradi-tahoua-et-zinder",
+    "reason": "TLS certificate hostname mismatch (curl status 60); the no-www hostname failed DNS resolution. No TLS exception or retry was used."
+  },
+  {
+    "url": "https://www.cadhp-niger.ne/index.php/direction-services/les-services-techniques-deconcentres/des-services-exterieurs",
+    "reason": "TLS certificate hostname mismatch (curl status 60). No certificate-verification exception was used."
+  },
+  {
+    "url": "https://cadhp-niger.ne/index.php/direction-services/les-services-techniques-deconcentres/des-services-exterieurs",
+    "reason": "DNS resolution failure (curl status 6). No retry was used."
+  },
+  {
+    "url": "https://impots.gouv.ne/index.php/plan-strategique-de-la-dgi",
+    "reason": "Expired TLS certificate (curl status 60). No certificate-verification exception was used."
+  },
+  {
+    "url": "https://www.impots.gouv.ne/media/telech/CGI%202013%20MAJ%20LF%20%202022.pdf"
+  },
+  {
+    "url": "https://www.gouv.ne/"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://services.arcgis.com/zzgO2rn5aErCs9Wb/arcgis/rest/services/Kitale/FeatureServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://lands.go.ke/land-registries"
+  },
+  {
+    "url": "https://transnzoia.go.ke/"
+  },
+  {
+    "url": "https://kmcboard.transnzoia.go.ke/"
+  },
+  {
+    "url": "https://lands.services/"
+  },
+  {
+    "url": "https://ardhisasa.lands.go.ke/home/faqs"
+  },
+  {
+    "url": "https://lands.go.ke/services-0"
+  },
+  {
+    "url": "https://www.lands.go.ke/sites/default/files/2025-04/SDLPP%20Kiswahili%20Service%20Charter.pdf"
+  },
+  {
+    "url": "https://portal.miningcadastre.go.ke/arcgis/rest/services"
+  }
+]

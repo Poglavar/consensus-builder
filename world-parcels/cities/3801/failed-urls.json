@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Timeout after 12 seconds; DNS resolved 41.111.165.232; no HTTP response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Timeout after 12 seconds; no HTML or JavaScript returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Timeout after 12 seconds; no HTML or JavaScript returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Timeout after 12 seconds; no service page or endpoint configuration returned."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "Timeout after 12 seconds; no form, protocol, schema or geometry returned."
+  },
+  {
+    "url": "https://a.dgdn.dz/blida.html",
+    "reason": "Timeout after 12 seconds; no HTML or viewer configuration."
+  },
+  {
+    "url": "http://a.dgdn.dz/blida.html",
+    "reason": "Timeout after 12 seconds; no HTTP response."
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/",
+    "reason": "Timeout after 12 seconds; no HTTP response."
+  },
+  {
+    "url": "https://www.wilayadeblida.dz/",
+    "reason": "Web/terminal access timed out before HTML."
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.anfu.dz/",
+    "reason": "500"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/Forage/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/"
+  },
+  {
+    "url": "https://www.an-cadastre.dz/"
+  },
+  {
+    "url": "https://www.an-cadastre.dz/wathikacad/WathikaCad.php"
+  },
+  {
+    "url": "https://www.mf.gov.dz/"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx"
+  },
+  {
+    "url": "https://services.interieur.gov.dz/fr/"
+  }
+]

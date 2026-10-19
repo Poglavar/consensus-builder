@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/Data/RCPlanCadastroLayersVisualizacao/MapServer/2/query"
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/Data/RCPlanCadastroProjectosDB/MapServer/7/query"
+  },
+  {
+    "url": "https://geoportal.dndt.gov.mz/",
+    "reason": "curl: (28) Resolving timed out after 5000 milliseconds"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "1629",
+  "name": "Kuala Lumpur",
+  "countryCode": "MY",
+  "point": [
+    3.10136688137099,
+    101.643811960075
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "my-kl-dbkl-cps-lotkadaster-jupem",
+      "name": "DBKL CPS / GeoKL LotKadaster_JUPEM",
+      "adapter": "arcgis",
+      "endpoint": "https://cps.dbkl.gov.my/server/rest/services/CPS_Public/CPS_Public/FeatureServer/3",
+      "idField": "UPI",
+      "objectIdField": "OBJECTID",
+      "idType": "string",
+      "idPattern": "^[0-9]+$",
+      "idPrefix": "MY-KL-DBKL-CPS-UPI-",
+      "outFields": [
+        "OBJECTID",
+        "UPI"
+      ],
+      "queryFormat": "geojson",
+      "boundsQueryMode": "object-ids",
+      "idsQueryMode": "single-equality",
+      "pageSize": 500,
+      "idBatchSize": 1,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "maxConcurrentQueries": 2,
+      "countryCode": "MY",
+      "metricSrid": 32647,
+      "cityIds": [],
+      "operator": "Dewan Bandaraya Kuala Lumpur (DBKL); cadastral source layer labelled JUPEM",
+      "catalogueUrl": "https://cps.dbkl.gov.my/server/rest/services/CPS_Public/CPS_Public/FeatureServer/3?f=json",
+      "attribution": "Dewan Bandaraya Kuala Lumpur (DBKL); LotKadaster_JUPEM / JUPEM cadastral lots",
+      "licenceNote": "No machine-readable reuse licence established; DBKL/JUPEM attribution retained. Reuse and redistribution terms require second-pass review before activation.",
+      "scope": "Bounded discovery sample in central/eastern Federal Territory Kuala Lumpur. Exact immutable queue-point window was empty; citywide coverage, currentness and completeness unproven.",
+      "requestTimeoutMs": 40000
+    }
+  ]
+}

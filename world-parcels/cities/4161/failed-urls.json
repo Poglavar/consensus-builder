@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://csg.dlrrd.gov.za/spatial.htm",
+    "reason": "TLS verification failure in local curl"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/CSGSearch/MapServer/2",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://www.gauteng.gov.za/"
+  },
+  {
+    "url": "https://ags.joburg.org.za/cgis/config.json",
+    "reason": "404"
+  },
+  {
+    "url": "https://screening.environment.gov.za/server/rest/services/Corp/Planning_Cadastre/MapServer/0/query",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://ags.joburg.org.za/cgismobi"
+  }
+]

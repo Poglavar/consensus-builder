@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://cuanzanorte.gov.ao/web/provincias-detalhes/6"
+  },
+  {
+    "url": "https://cuanzanorte.gov.ao/web/mapa-de-angola"
+  },
+  {
+    "url": "https://igca.gov.ao/index.php"
+  },
+  {
+    "url": "https://inscrevaja.minfin.gov.ao/"
+  },
+  {
+    "url": "https://mapcarta.com/pt/16823830"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Cuanza_Norte_AGT_gdb/FeatureServer/0",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

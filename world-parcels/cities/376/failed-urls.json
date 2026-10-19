@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://sigfu.gouv.ci/public",
+    "reason": "TLS validation failure"
+  },
+  {
+    "url": "https://www.sigfu.gouv.ci/parcelles",
+    "reason": "TLS validation failure"
+  },
+  {
+    "url": "https://www.idufci.gouv.ci/index.html",
+    "reason": "TLS validation failure"
+  },
+  {
+    "url": "https://geoportail2.anstat.ci/",
+    "reason": "403"
+  },
+  {
+    "url": "https://construction.gouv.ci/",
+    "reason": "403"
+  }
+]

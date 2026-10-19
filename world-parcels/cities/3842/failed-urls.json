@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://ancfcc.gov.ma/Home/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastreAr/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastreAr/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastre/",
+    "reason": "403"
+  }
+]

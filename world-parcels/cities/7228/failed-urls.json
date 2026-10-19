@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/js/arcgisonline/config.js",
+    "reason": "500"
+  },
+  {
+    "url": "https://mediadr.sis.gov.eg/bitstream/handle/123456789/117440/WQ295_20251230_9062.pdf?isAllowed=y&sequence=2",
+    "reason": "TLS certificate verification failed (curl error 60: unable to get local issuer certificate)"
+  },
+  {
+    "url": "https://www.alamiria.com/Sec/TashTxt?id=pNWUcSFkHsA%3D",
+    "reason": "TLS certificate verification failed (self-signed certificate)"
+  },
+  {
+    "url": "https://www.alamiria.com/Sec/TashTxt?id=w2%2Bkg4dtC1Y%3D",
+    "reason": "TLS certificate verification failed (self-signed certificate)"
+  },
+  {
+    "url": "https://itda.gov.eg/en/offices-sgl-en.html",
+    "reason": "Connection timed out after 25 seconds"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/amlak.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/benya.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/images.aspx?FileID=83"
+  },
+  {
+    "url": "https://www.esa.gov.eg/services.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx"
+  },
+  {
+    "url": "https://sohag.gov.eg/"
+  }
+]

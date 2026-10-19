@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://gis.lc.gov.gh/arcgis/rest/services?f=pjson",
+    "reason": "curl DNS resolution failure"
+  },
+  {
+    "url": "https://tamalemetro.gov.gh/ova_dep/physical-planning-department/",
+    "reason": "404"
+  },
+  {
+    "url": "https://luspa.gov.gh/northern-regional-office/",
+    "reason": "TLS connection timeout after 8 seconds"
+  },
+  {
+    "url": "https://oasl.gov.gh/contact-us/",
+    "reason": "DNS/SSL connection timeout after bounded attempts"
+  },
+  {
+    "url": "https://cadis.citizen.gov.gh/",
+    "reason": "TLS certificate hostname mismatch"
+  },
+  {
+    "url": "https://www.lc.gov.gh/contact-us/csau/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/survey-mapping-division-smd/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/land-registration-division-lrd/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/2025/05/14/our-quest-to-transform-the-economy-hinges-on-effective-land-administration-deputy-lands-minister/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/storage/2025/01/RTI-Manual-2025-LANDS-COMMISSION.pdf"
+  },
+  {
+    "url": "https://www.lc.gov.gh/fees-charges/"
+  },
+  {
+    "url": "https://tamalemetro.gov.gh/"
+  },
+  {
+    "url": "https://tamalemetro.gov.gh/departments/"
+  },
+  {
+    "url": "https://tamalemetro.gov.gh/construction-building-permit/"
+  }
+]

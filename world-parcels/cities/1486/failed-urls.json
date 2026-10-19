@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cgps_coordinates&latitude=gte.-5.52&latitude=lte.-5.48&longitude=gte.14.66&longitude=lte.14.71&limit=3",
+    "reason": "401"
+  }
+]

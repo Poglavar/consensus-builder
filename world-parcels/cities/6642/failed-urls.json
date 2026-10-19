@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://www.oromiacommunication.gov.et/pages/kallacha%20Oromiyaa%20Bara%2030%20Lakk.%2016.pdf",
+    "reason": "404"
+  },
+  {
+    "url": "https://oromialand.et/"
+  },
+  {
+    "url": "https://oromiaplan.gov.et/om/content/xillannoo-fi-imaammataa"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster_bs%3Av_1_parcel_cadaster_publish&srsName=EPSG%3A4326&bbox=38.774817%2C7.065149%2C38.794817%2C7.085149%2CEPSG%3A4326&maxFeatures=1&propertyName=uniqueparcelid%2Cgeometry&outputFormat=application%2Fjson"
+  }
+]

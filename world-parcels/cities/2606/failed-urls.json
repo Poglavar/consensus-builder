@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://portail.sigfu.ci/accueil",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/parcelles",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://www.idufci.gouv.ci/index.html",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://divo.ecommunes.ci/Communication/Index"
+  },
+  {
+    "url": "https://divo.ecommunes.ci/MapServer/AgentLot.aspx"
+  },
+  {
+    "url": "https://www.marchespublics.ci/activite_region/activiteregion/direction-regionale-du-goh-et-du-loh-djiboua289"
+  },
+  {
+    "url": "https://geoportail.afor.ci/"
+  },
+  {
+    "url": "https://dgi.gouv.ci/SITE_CADASTRE/index.php"
+  },
+  {
+    "url": "https://www.opf.gouv.ci/annuaire-services-cadastre-pdf"
+  },
+  {
+    "url": "https://divo.ecommunes.ci/MapServer/AgentLot.aspx/Query",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://portail.sigfu.ci/accueil; https://sigfu.gouv.ci/parcelles; https://www.idufci.gouv.ci/index.html",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/filters"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-5.37,5.82,-5.35,5.84&limit=3&detail=full"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?bbox=-5.3608,5.8310,-5.3598,5.8320&limit=3&detail=full"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/extent"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/extent?department=DIVO"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels?department=DIVO&page=1&pageSize=3"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?department=DIVO&limit=1&detail=full"
+  }
+]

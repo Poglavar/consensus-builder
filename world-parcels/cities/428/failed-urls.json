@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://bofinetarcgisportal.bofinet.co.bw/server/rest/services/PUBLIC/GABORONE_PLOTS/MapServer/0/query?resultRecordCount=1&...",
+    "reason": "400"
+  },
+  {
+    "url": "https://bofinetarcgisportal.bofinet.co.bw/server/rest/services/PUBLIC/BOTSWANA_PLOTS/MapServer/0",
+    "reason": "Qualifier exited 0: three native FIDs returned usable polygons with identical geometry across fresh reads. Metric audit and six adapter tests passed. Existing production adapter required no changes. Reuse, CRS lineage, coverage and admission remain follow-ups."
+  }
+]

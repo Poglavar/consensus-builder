@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://data.sh.gov.cn/view/",
+    "reason": "412"
+  },
+  {
+    "url": "https://hd.ghzyj.sh.gov.cn/2009/kxgh/",
+    "reason": "not fetched: TLS unsafe legacy renegotiation error; no certificate exception used"
+  },
+  {
+    "url": "https://biz.ghzyj.sh.gov.cn/bdcdj/forwardHouseStateQuery",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.fengxian.gov.cn/gtj/gzdt/20250521/89288.html"
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://www.impots.gouv.ne/",
+    "reason": "TLS certificate validation failed; curl status 60 because the certificate was expired."
+  },
+  {
+    "url": "https://www.gouv.ne/index.php/actualite-des-ministeres/879-compte-rendu-de-la-reunion-presidee-par-le-ministre-de-l-urbanisme-et-du-logement",
+    "reason": "Connection failed; curl status 7."
+  },
+  {
+    "url": "http://www.impots.gouv.ne/"
+  }
+]

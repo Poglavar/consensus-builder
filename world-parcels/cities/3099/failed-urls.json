@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://datos.guadalajara.gob.mx/api/3/action/package_search?q=predio&rows=5",
+    "reason": "404"
+  },
+  {
+    "url": "https://iieg.gob.mx/ns/wp-content/uploads/2019/11/Guadalajara_2017_Catastro.zip",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

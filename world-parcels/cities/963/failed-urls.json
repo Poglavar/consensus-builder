@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro:current_tp_spatial_units&outputFormat=application/json&srsName=EPSG:4326&propertyName=id,uid,geom&bbox=31.7992415567,-1.3386554676,31.8192415567,-1.3186554676,EPSG:4326&startIndex=5&count=3",
+    "reason": "400"
+  },
+  {
+    "url": "https://bukobamc.go.tz/"
+  },
+  {
+    "url": "https://kagera.go.tz/"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/"
+  },
+  {
+    "url": "https://lands.go.tz/index.php/services"
+  },
+  {
+    "url": "https://www.lands.go.tz/uploads/documents/sw-1682065961-HUDUMA%20YA%20UPIMAJI%20NA%20RAMANI.pdf"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://bukobamc.go.tz/storage/app/media/uploaded-files/TAARIFA%20YA%20MWAKA%202022-2023.pdf"
+  }
+]

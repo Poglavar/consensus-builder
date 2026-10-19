@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://djougou.mairie.bj/fr/direction-daaf",
+    "reason": "HTTP 200 via HTTP/1.1 after curl HTTP/2 transport error"
+  },
+  {
+    "url": "https://cadastre.bj/",
+    "reason": "TLS verification failed"
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs",
+    "reason": "400"
+  },
+  {
+    "url": "https://djougou.mairie.bj/fr/actualite/245115154",
+    "reason": "HTTP 200 via HTTP/1.1 after curl HTTP/2 transport error"
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=efb%3Aefb_parcel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=boundary%2Cnup%2Ccommune_name&count=5&startIndex=0&cql_filter=nup%3D%27100436681%27",
+    "reason": "400"
+  }
+]

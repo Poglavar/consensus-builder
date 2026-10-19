@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cquartier%2Ccreated_at%2Cupdated_at%2Cis_subdivided%2Cdeleted_at&province=eq.Nord-Kivu&limit=1&order=id",
+    "reason": "400"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.ncc.gov.ir/",
+    "reason": "502"
+  },
+  {
+    "url": "https://gis.mashhad.ir/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://www.mashhad.ir/"
+  },
+  {
+    "url": "https://map.mashhad.ir/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://data.mashhad.ir/"
+  },
+  {
+    "url": "https://www.nlso.ir/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://sabteahval.ir/"
+  },
+  {
+    "url": "https://ncc.gov.ir/",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.ssaa.ir/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://www.sabteahval.ir/"
+  }
+]

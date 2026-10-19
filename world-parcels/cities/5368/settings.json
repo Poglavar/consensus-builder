@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "5368",
+  "name": "Kanyamazane",
+  "countryCode": "ZA",
+  "point": [
+    -25.3932903572785,
+    31.1640581037001
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "za-csg-dffe-erven",
+      "adapter": "arcgis",
+      "endpoint": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+      "name": "Chief Surveyor-General public Erven polygons",
+      "operator": "Chief Surveyor-General; Department of Forestry, Fisheries and the Environment service host",
+      "countryCode": "ZA",
+      "cityIds": [
+        "kanyamazane"
+      ],
+      "defaultForCity": true,
+      "idPrefix": "ZA-CSG-DFFE-ERVEN-",
+      "idField": "PRCL_KEY",
+      "objectIdField": "OBJECTID",
+      "idType": "string",
+      "outFields": [
+        "OBJECTID",
+        "PRCL_KEY"
+      ],
+      "queryFormat": "esri-json",
+      "boundsQueryMode": "object-ids",
+      "idsQueryMode": "object-ids",
+      "pageSize": 1000,
+      "idBatchSize": 80,
+      "maxFeatures": 2000,
+      "maxBboxKm2": 2,
+      "sourceCrs": "EPSG:4148",
+      "metricSrid": 32736,
+      "catalogueUrl": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/info/iteminfo?f=pjson",
+      "attribution": "Chief Surveyor-General · DFFE hosted Erven · adapted",
+      "scope": "National cadastral Erven reference polygons. Kanyamazane discovery shows bounded coverage in three separated settlement areas south of the unchanged WUP locator. Exact sample reads do not establish citywide completeness or a city boundary.",
+      "licenceNote": "Anonymous government parcel access and custodian attribution verified. Item licence/access fields are blank; reuse terms, currentness, legal title and survey accuracy remain unresolved."
+    }
+  ]
+}

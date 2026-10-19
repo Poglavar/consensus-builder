@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public",
+    "reason": "The current catalog advertises Nord-Kivu and Sud-Kivu only. Kabongo filtering and three distributed WUP-centred windows returned zero rows; the only Haut-Lomami response was 130 Kamina TEST-* fixtures, so no production target geometry exists to qualify."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/documents?view=catalog",
+    "reason": "The official catalog exposes a scanned pilot document and administrative material, not an anonymous parcel-vector endpoint. The older official cadastre.gouv.cd hostname failed DNS resolution."
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records/BE-RMCA-EARTHS-040358",
+    "reason": "TLS certificate validation failure / web fetch 502"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://www.caid.cd/cartes/downloads/87.pdf"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "url": "https://zimgeoportal.org.zw/",
+    "reason": "403"
+  },
+  {
+    "url": "https://zimgeoportal.org.zw/datasets/?theme=15",
+    "reason": "403"
+  },
+  {
+    "url": "https://zimgeoportal.org.zw/datasets/marondera-property-cadastral-stands-layer/",
+    "reason": "403"
+  },
+  {
+    "url": "https://mysurveyor.kms.co.zw/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.hararecity.co.zw/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://cadastral.kms.co.zw/configs/config_widgets.json",
+    "reason": "404"
+  },
+  {
+    "url": "https://zimcadastre.co.zw/"
+  },
+  {
+    "url": "https://deeds.gov.zw/; https://lands.gov.zw/; https://surveyorgeneral.gov.zw/; https://mlgpwnh.gov.zw/"
+  },
+  {
+    "url": "https://www.hararecity.co.zw/map; https://www.hararecity.co.zw/gis; https://www.hararecity.co.zw/ArcGIS; https://www.hararecity.co.zw/arcgis; https://www.hararecity.co.zw/api"
+  },
+  {
+    "url": "https://zimcadastre.co.zw/; https://www.zimcadastre.co.zw/; http://zimcadastre.co.zw/"
+  },
+  {
+    "url": "https://deeds.gov.zw/"
+  },
+  {
+    "url": "https://lands.gov.zw/"
+  },
+  {
+    "url": "https://surveyorgeneral.gov.zw/"
+  },
+  {
+    "url": "https://mlgpwnh.gov.zw/"
+  }
+]

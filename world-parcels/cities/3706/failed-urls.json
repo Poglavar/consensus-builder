@@ -1,0 +1,36 @@
+[
+  {
+    "url": "http://www.ocofofasttrack.osun.gov.ng/",
+    "reason": "DNS resolution failed / curl code 6"
+  },
+  {
+    "url": "https://www.ocofofasttrack.osun.gov.ng/",
+    "reason": "DNS resolution failed / curl code 6; public web open also reported URL inaccessible"
+  },
+  {
+    "url": "https://ocofofasttrack.osun.gov.ng/",
+    "reason": "DNS resolution failed / curl code 6"
+  },
+  {
+    "url": "https://lands.osunstate.gov.ng/",
+    "reason": "TLS certificate validation failed / curl code 60"
+  },
+  {
+    "url": "https://cofo.osunstate.gov.ng/"
+  },
+  {
+    "url": "https://3uj5gmztd2.eu-west-2.awsapprunner.com/api/v1"
+  },
+  {
+    "url": "https://www.osunstate.gov.ng/ministries/office-of-surveyor-general/"
+  },
+  {
+    "url": "https://www.osunstate.gov.ng/directory/links/"
+  },
+  {
+    "url": "https://www.osunstate.gov.ng/iwo/"
+  },
+  {
+    "url": "https://www.google.com/"
+  }
+]

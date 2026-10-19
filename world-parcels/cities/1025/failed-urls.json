@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://www.geoplanplus.com/index.php/lizmap/service/getProjectList",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.geoplanplus.com/index.php/lizmap/service/getProjectConfig",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.geoplanplus.com/index.php/lizmap/service/getProjectData",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.georepertoire.gouv.sn/catalog/search/resource/details.page?uuid=%7BF8264ED8-8268-4F69-8BAB-64F0BC72E453%7D",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://villedesaintlouis.org/telechargement/2011/system-dinfo-geo-cartog.pdf",
+    "reason": "404"
+  },
+  {
+    "url": "https://pgiis.sec.gouv.sn/"
+  },
+  {
+    "url": "https://www.geoplanplus.com/index.php/view/"
+  }
+]

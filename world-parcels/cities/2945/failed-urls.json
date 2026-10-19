@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://e-tchad.com/",
+    "reason": "DNS resolution failure in request environment"
+  },
+  {
+    "url": "https://www.anats.td/map"
+  },
+  {
+    "url": "https://journalofficiel.gouv.td/"
+  },
+  {
+    "url": "https://www.finances.gouv.td/index.php/component/k2/item/download/438_afa372566d4acca63cb857e846d67eef",
+    "reason": "TLS certificate hostname mismatch (curl status 60). No certificate-verification exception was used."
+  },
+  {
+    "url": "https://finances.gouv.td/index.php/component/k2/item/download/438_afa372566d4acca63cb857e846d67eef",
+    "reason": "TLS certificate hostname mismatch (curl status 60). No certificate-verification exception was used."
+  },
+  {
+    "url": "https://www.anats.td/static/js/main.257a64ae.js.map",
+    "reason": "403"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://gis.szi.gov.zm/gn/wfs"
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0"
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0?f=pjson",
+    "reason": "provider-unavailable"
+  }
+]

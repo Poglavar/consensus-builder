@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://api.geodata.gouv.tg/app/1/get_couche_glimpse",
+    "reason": "403"
+  },
+  {
+    "url": "https://api.geodata.gouv.tg/app/1/get_couche_data",
+    "reason": "403"
+  },
+  {
+    "url": "https://api.geodata.gouv.tg/app/1/get_couche_file",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoserver.geoportail.gouv.tg/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "401"
+  }
+]

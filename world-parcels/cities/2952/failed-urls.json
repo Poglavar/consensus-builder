@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0",
+    "reason": "rejected_no_chipata_features"
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/wfs",
+    "reason": "rejected_no_chipata_features_identity_unestablished"
+  },
+  {
+    "url": "https://zilas.gsb.gov.zm/"
+  },
+  {
+    "url": "https://ngdr.gsb.gov.zm/"
+  }
+]

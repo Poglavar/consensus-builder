@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "Timeout after 10 seconds; no HTTP response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "Timeout after 10 seconds; no HTTP response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Timeout after 10 seconds; no HTTP response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Timeout after 10 seconds; no HTTP response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "Timeout after 12 seconds; no HTTP response."
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/test?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://sigh.anurb.dz/geo_services/index.php",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.anfu.dz/",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.dcw-chlef.dz/fr/index.php/wil34/admins-liens"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/assets2/img/DocumentCad/demande_extrait_cadastral_fran%C3%A7ais.pdf",
+    "reason": "503"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx"
+  }
+]

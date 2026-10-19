@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://cairo.gov.eg/api/maps/get-areas?id=0&culture=ar-EG",
+    "reason": "404"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/js/arcgisonline/config.js",
+    "reason": "500"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/UIPMS/GOVDistrubutionNew/MapServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/UIPMS/UIPMS_Dashboard/MapServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/arcgis/rest/services?f=pjson",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://geoportal.gov.eg/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/benya.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://cairo.gov.eg/ar/about-governorate/maps/"
+  },
+  {
+    "url": "https://cairo.gov.eg/scripts/governorate-maps.js?v=JsbymScgP22L3W8aXgom9hwOJ0JFl-5_a1MJpvzUfKQ"
+  },
+  {
+    "url": "https://cairo.gov.eg/ar/governorate-entities/projects/cairo-utilities-networks-information-center/services/"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal"
+  },
+  {
+    "url": "https://www.cairo.gov.eg/ar/this-month-news/2024/0607ba6140de4307a5eb5866bdcd9466"
+  },
+  {
+    "url": "https://www.google.com/search?q=Cairo+Egypt+official+cadastral+parcel+map+GIS+open+data+Egyptian+Survey+Authority+parcel+polygons+API"
+  },
+  {
+    "url": "https://www.google.com/search?q=%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9+%D9%85%D8%B5%D8%B1+%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9+%D9%83%D8%A7%D8%AF%D8%B3%D8%AA%D8%B1%D9%8A%D8%A9+%D9%82%D8%B7%D8%B9+%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A+GIS+%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9+%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9+%D9%84%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9+%D8%AE%D8%AF%D9%85%D8%A9+WFS"
+  }
+]

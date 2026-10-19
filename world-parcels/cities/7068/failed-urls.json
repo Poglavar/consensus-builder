@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://awakt.ch/services",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records/BE-RMCA-EARTHS-040368",
+    "reason": "TLS certificate failure"
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records/BE-RMCA-EARTHS-017099",
+    "reason": "TLS certificate failure"
+  },
+  {
+    "url": "https://cami.cd/"
+  }
+]

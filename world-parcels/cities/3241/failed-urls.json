@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://www.nic.gov.sd/public/projectDetails/3",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "web-fetch-timeout; direct-DNS-failure"
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "http://geoportal.gov.sd/about_en.html",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://geoportal.gov.sd/about_en.html",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://sj.gov.sd/sites/default/files/decisions/%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1%20498.pdf",
+    "reason": "404"
+  },
+  {
+    "url": "https://cbos.gov.sd/ar/content/%D9%81%D8%B1%D8%B9-%D8%A7%D9%84%D8%B6%D8%B9%D9%8A%D9%86",
+    "reason": "robots-fetch-failure"
+  },
+  {
+    "url": "https://cbos.gov.sd/en/content/el-daein-branch"
+  },
+  {
+    "url": "https://sj.gov.sd/ar/content/page/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A"
+  },
+  {
+    "url": "https://nic.gov.sd/public/projectDetails/3"
+  }
+]

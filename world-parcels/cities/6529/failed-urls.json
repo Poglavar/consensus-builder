@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "401"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=deleted_at&province=eq.Tanganyika&limit=1",
+    "reason": "400"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=valid_from&province=eq.Tanganyika&limit=1",
+    "reason": "400"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=valid_to&province=eq.Tanganyika&limit=1",
+    "reason": "400"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure / curl exit 6"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://www.caid.cd/cartes/downloads/96.pdf"
+  },
+  {
+    "url": "https://bic.cd/"
+  }
+]

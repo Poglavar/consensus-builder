@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "3067",
+  "name": "Reeston",
+  "countryCode": "ZA",
+  "point": [
+    -33.0021744275905,
+    27.8660738634439
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "za-csg-csggis-property-viewer-erven",
+      "adapter": "arcgis",
+      "endpoint": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+      "name": "Chief Surveyor-General Property Viewer Erven",
+      "operator": "Chief Surveyor-General, South Africa",
+      "countryCode": "ZA",
+      "cityIds": [
+        "reeston"
+      ],
+      "defaultForCity": true,
+      "idPrefix": "ZA-CSG-CURRENT-PROPERTY-VIEWER-ERVEN-",
+      "idField": "PRCL_KEY",
+      "objectIdField": "OBJECTID",
+      "idType": "string",
+      "idPattern": "^[A-Z0-9]{26}$",
+      "outFields": [
+        "OBJECTID",
+        "PRCL_KEY"
+      ],
+      "identityKind": "native-key-geometry-sha256-v1",
+      "queryFormat": "geojson",
+      "boundsQueryMode": "object-ids",
+      "idsQueryMode": "object-ids",
+      "pageSize": 500,
+      "idBatchSize": 80,
+      "maxFeatures": 2000,
+      "maxBboxKm2": 2,
+      "maxConcurrentQueries": 1,
+      "metricSrid": 32735,
+      "sourceCrs": "EPSG:4148",
+      "nativeCrs": "EPSG:4148",
+      "responseCrs": "EPSG:4326",
+      "coordinateOrder": "longitude,latitude",
+      "capabilities": {
+        "areaEnumeration": true,
+        "exactIds": true
+      },
+      "catalogueUrl": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2?f=pjson",
+      "attribution": "Chief Surveyor-General — Property Viewer Erven",
+      "licenceNote": "Anonymous access and publisher attribution verified; explicit geometry reuse/redistribution permission remains unestablished.",
+      "scope": "National surveyed urban cadastral Erven; observed partial coverage around the unchanged Reeston WUP locality. Three full exact-read sample polygons and four historical bounded windows establish availability only. No citywide completeness, current-ground, legal-title or registration claim."
+    }
+  ]
+}

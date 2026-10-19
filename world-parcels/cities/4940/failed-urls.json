@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://stlm.gov.za/geographical-info/"
+  },
+  {
+    "url": "https://stlm.gov.za/valuations/"
+  },
+  {
+    "url": "https://ndagis.nda.agric.za/arcgis/rest/services/Mpumalanga/MapServer/30?f=pjson"
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/data.htm"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/8dc745dca75849b3be0952916253af22/data?f=json"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2?f=pjson"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/info/iteminfo"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query"
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/"
+  }
+]

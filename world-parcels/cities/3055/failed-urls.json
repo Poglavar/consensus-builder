@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://las.oysglands.com/search/property-search",
+    "reason": "403"
+  },
+  {
+    "url": "https://oyostate.gov.ng/oyo-govt-records-over-438000-properties-with-new-technology/",
+    "reason": "500"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://dspr.oysglands.com/"
+  },
+  {
+    "url": "https://maps-server.oysglands.com/"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

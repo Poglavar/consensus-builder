@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/0/query",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://tgeodata.emra.gov.eg/en",
+    "reason": "TLS verification failure / browser timeout"
+  },
+  {
+    "url": "https://services5.arcgis.com/OesGQ9lCC4iHd7Hh/ArcGIS/rest/services/%D8%A8%D9%86%D9%8A_%D8%B3%D9%88%D9%8A%D9%81/FeatureServer/2"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services"
+  },
+  {
+    "url": "https://www.benisuef.gov.eg/"
+  },
+  {
+    "url": "https://services5.arcgis.com/OesGQ9lCC4iHd7Hh/ArcGIS/rest/services/%D8%A8%D9%86%D9%8A_%D8%B3%D9%88%D9%8A%D9%81/FeatureServer/2/query"
+  }
+]

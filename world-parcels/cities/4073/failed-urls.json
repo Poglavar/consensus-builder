@@ -1,0 +1,28 @@
+[
+  {
+    "url": "https://lundanorte.gov.ao/",
+    "reason": "search-current; direct timeout"
+  },
+  {
+    "url": "https://igca.gov.ao/home",
+    "reason": "current search result; direct transport timeout"
+  },
+  {
+    "url": "https://igca.gov.ao/contactos",
+    "reason": "current search result; direct transport timeout"
+  },
+  {
+    "url": "https://igca.gov.ao/atribuicoes",
+    "reason": "current search result; direct transport timeout"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Lunda_Norte_AGT_gdb/FeatureServer/0",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://www.igca.gov.ao/home"
+  },
+  {
+    "url": "https://www.lundanorte.gov.ao/"
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/js/arcgisonline/config.js",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.esa.gov.eg/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/alexDigitalMaps.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/services.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+  },
+  {
+    "url": "https://www.alexandria.gov.eg/Home.aspx"
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/home/"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GOVDistMapnew_MIL1/MapServer/0"
+  },
+  {
+    "url": "https://www.esa.gov.eg/main.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx"
+  }
+]

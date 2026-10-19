@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.dgi.gouv.ne/index.php/communiques-de-presse/657-communique-relatif-a-l-ouverture-de-bureaux-de-la-conservation-fonciere-et-des-hypotheques-a-maradi-tahoua-et-zinder",
+    "reason": "TLS certificate hostname mismatch (curl status 60) on initial request and one bounded retry."
+  },
+  {
+    "url": "https://www.demarches.gouv.ne/index.php/communiques-de-presse/657-communique-relatif-a-l-ouverture-de-bureaux-de-la-conservation-fonciere-et-des-hypotheques-a-maradi-tahoua-et-zinder",
+    "reason": "TLS certificate hostname mismatch (curl status 60) on initial request and one bounded retry."
+  },
+  {
+    "url": "https://ignniger.org/domaines-de-competences-de-lign-n.html",
+    "reason": "403"
+  },
+  {
+    "url": "https://ignniger.org/le-systeme-dinformations-geographiques-sig.html"
+  },
+  {
+    "url": "https://ignniger.org/service-cartographie.html"
+  },
+  {
+    "url": "https://ignn.net/"
+  },
+  {
+    "url": "https://interieur.gouv.ne/wp-content/uploads/2022/10/brochure_information_decentralisation.pdf"
+  }
+]

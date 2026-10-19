@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://cofo.bauchistate.gov.ng/map",
+    "reason": "404"
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://bagisbauchistategov.ng/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.bauchistate.gov.ng/sdm_categories/bagis-reports/"
+  },
+  {
+    "url": "https://www.bauchistate.gov.ng/wp-content/uploads/2022/11/BAGIS_2019_LAW.pdf"
+  },
+  {
+    "url": "https://www.bauchistate.gov.ng/wp-content/uploads/2024/07/Bauchi-State-BERAP-2023_Progress-Report-1.pdf"
+  },
+  {
+    "url": "https://home.bauchistate.gov.ng/mda-apps/"
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/"
+  },
+  {
+    "url": "https://sites.google.com/view/bagisbauchistategovng/home"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://ngsa.gov.ng/geodata-centre/"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/local/staticpage/view.php?page=Resource2",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/about-us"
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/services"
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/login"
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/search"
+  },
+  {
+    "url": "https://osgof.gov.ng/introduction/"
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/public-maps"
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/maps"
+  }
+]

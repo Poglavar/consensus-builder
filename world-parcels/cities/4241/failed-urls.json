@@ -1,0 +1,64 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.rdc-cadastre.cd/",
+    "reason": "connection failure"
+  },
+  {
+    "url": "https://www.zeroconflit.com/enregistrer-parcelle",
+    "reason": "404"
+  },
+  {
+    "url": "https://foncier-backend.onrender.com/api/v1/documents?page=1&limit=5",
+    "reason": "timeout after 20s with no response"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.minepst.gouv.cd/provinces-educationnelles"
+  },
+  {
+    "url": "https://www.cepordc.com/documents/13/download"
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-json/"
+  },
+  {
+    "url": "https://ins.gouv.cd/cartographie"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://www.fonciers360.com/"
+  },
+  {
+    "url": "https://salb.un.org/en/data/cod"
+  },
+  {
+    "url": "https://cadastreforestier.org/"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=DRC%20Mweka%20cadastre%20parcel&f=json"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/demandes-foncieres",
+    "reason": "405"
+  }
+]

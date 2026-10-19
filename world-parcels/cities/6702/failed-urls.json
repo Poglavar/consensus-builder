@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://sidama.mui.gov.et/"
+  },
+  {
+    "url": "https://sidama.mui.gov.et/en/cities/"
+  },
+  {
+    "url": "https://sidamacomb.gov.et/"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://bishoftu.land.et/assets/api.config.json"
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://bishoftu.land.et:8080/geoserver/wfs?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "http://bishoftu.land.et:8080/geoserver/wfs"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?_tags_limit=0&tags=parcel_v3_test"
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/"
+  },
+  {
+    "url": "https://shagar.land.et/assets/api.config.json"
+  },
+  {
+    "url": "https://bishoftu.land.et:8080/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/maps"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/main.d3525dff4b9098d6.js"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster:v_1_registered_parcel"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application/json&srsname=EPSG:4326&bbox=38.8283,6.5248,38.8289,6.5254,EPSG:4326&maxFeatures=3"
+  }
+]

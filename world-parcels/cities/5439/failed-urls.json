@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://sig.cdmx.gob.mx/datos/descarga",
+    "reason": "Sandboxed request could not resolve the host; unrestricted direct request timed out after 25 seconds, and browser navigation also timed out. Indexed official page text was inspected."
+  },
+  {
+    "url": "https://sieg.cdmx.gob.mx/geoserver/ows"
+  },
+  {
+    "url": "https://www.datos.cdmx.gob.mx/api/3/action/package_show?id=informacion-catastral-de-la-ciudad-de-mexico"
+  },
+  {
+    "url": "https://dev-sieg.cdmx.gob.mx/layers/geonode%3Apredios_cdmx_07_2020_bd4/layer_info_metadata"
+  },
+  {
+    "url": "https://sieg.cdmx.gob.mx/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://sieg.cdmx.gob.mx/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_cdmx_07_2020_bd4&outputFormat=application%2Fjson&maxFeatures=3&BBOX=-99.103,-19.451,-99.100,-19.447"
+  }
+]

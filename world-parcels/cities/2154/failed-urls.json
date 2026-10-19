@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/api/parcelles/map",
+    "reason": "401"
+  },
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/api/parcelles?limit=8",
+    "reason": "401"
+  },
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/api/sig/geo/11.4220738497567/-9.17429913758961",
+    "reason": "401"
+  },
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/tiles/v_parcelles/{z}/{x}/{y}.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/tiles/v_parcelles/14/7774/7668.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/tiles/v_parcelles/14/7775/7668.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/tiles/v_parcelles/14/7773/7669.pbf",
+    "reason": "404"
+  }
+]

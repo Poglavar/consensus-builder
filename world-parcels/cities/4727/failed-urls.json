@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS failure / curl exit 6"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/page/4/",
+    "reason": "DNS failure / curl exit 6"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://bic.cd/cadastral-map"
+  },
+  {
+    "url": "https://ins.gouv.cd/cartographie"
+  }
+]

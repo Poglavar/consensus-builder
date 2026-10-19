@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3/api/parsel/1/1/1",
+    "reason": "404"
+  },
+  {
+    "url": "https://cbs.pursaklar.bel.tr/webgis/rest/services/REHBER/mulkiyet/MapServer/1?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://baskentcbs.ankara.bel.tr/server/rest/services/ortak/ParselAktifCached/MapServer/0"
+  }
+]

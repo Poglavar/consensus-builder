@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://app.kebgis.com/robots.txt",
+    "reason": "404"
+  },
+  {
+    "url": "https://app.kebgis.com/sitemap.xml",
+    "reason": "404"
+  },
+  {
+    "url": "https://app.kebgis.com/?bbox=4.3600,12.2220,4.3700,12.2320",
+    "reason": "403"
+  },
+  {
+    "url": "https://app.kebgis.com/?bbox=4.3710,12.2210,4.3810,12.2310",
+    "reason": "403"
+  },
+  {
+    "url": "https://app.kebgis.com/?bbox=4.3820,12.2220,4.3920,12.2320",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.kebbistate.gov.ng/jega-local-government-2026-budget"
+  },
+  {
+    "url": "https://www.kebbistate.gov.ng/kebbi-state-e-services"
+  },
+  {
+    "url": "https://www.kebbistate.gov.ng/sites/default/files/Kebbi%20State%20Land-Use-Regulations-2022.%20Final%20Copy%20docx.pdf"
+  },
+  {
+    "url": "https://kebbistate.gov.ng/sites/default/files/PROCESS%20FOR%20OBTAINING%20SURVEY%20RECORDINGS.pdf"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://app.kebgis.com/"
+  },
+  {
+    "url": "https://kebgis.com/about.html"
+  },
+  {
+    "url": "https://kebbistate.gov.ng/kebbi-state-e-services"
+  }
+]

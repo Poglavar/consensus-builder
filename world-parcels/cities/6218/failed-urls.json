@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://sig.nl.gob.mx/arcgis/rest/services",
+    "reason": "404"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/api/v2/resources?page=N&page_size=10"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/geoserver/ows?service=WFS&request=GetCapabilities&version=1.0.0"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.36%2C25.66%2C-100.35%2C25.67%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.32%2C25.68%2C-100.31%2C25.69%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.3%2C25.58%2C-100.29%2C25.59%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.285%2C25.712%2C-100.279%2C25.717%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.25%2C25.7%2C-100.24%2C25.71%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Ccpsgn7ufm7%2Cgeom&bbox=-100.3%2C25.75%2C-100.29%2C25.76%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Apredios_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=fid%2Cgeom&featureid=predios_2023.372221"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/geoserver/rest/layers/geonode:predios_2023.json"
+  },
+  {
+    "url": "https://mide.monterrey.gob.mx/"
+  }
+]

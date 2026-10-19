@@ -1,0 +1,19 @@
+[
+  {
+    "url": "https://data.beijing.gov.cn/",
+    "reason": "DNS resolution failed in direct request; indexed official portal and policy pages inspected"
+  },
+  {
+    "url": "http://bdc.ghzrzyw.beijing.gov.cn/eo/wizard/mainMenu.go",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://www.beijing.gov.cn/zhengce/gfxwj/202004/t20200408_1798073.html"
+  },
+  {
+    "url": "https://www.beijing.gov.cn/zhengce/gfxwj/202205/t20220523_2718876.html"
+  },
+  {
+    "url": "https://data.beijing.gov.cn/publish/bjdata/zyml/ajg/sgtj/b9fdb3b131bf4f8b9785e124cfa24496.htm"
+  }
+]

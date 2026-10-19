@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/city_maps2.aspx",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.sersallayan.gov.eg/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GOVDistMapnew_MIL1/MapServer/0"
+  },
+  {
+    "url": "https://moj.gov.eg/"
+  }
+]

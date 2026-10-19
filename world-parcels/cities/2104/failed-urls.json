@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://www.ndolacouncil.gov.zm/?page_id=770",
+    "reason": "TLS request failed"
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/wfs"
+  },
+  {
+    "url": "https://znsdi.szi.gov.zm/srv/api/records/e6a52b47-0c0a-433b-9fd4-c1222dc3eec2"
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0",
+    "reason": "prior_bounded_evidence_current_direct_access_timeout"
+  }
+]

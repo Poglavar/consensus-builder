@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=efb%3Aefb_parcel&count=3&startIndex=3&outputFormat=application%2Fjson&bbox=2.36088497254073%2C6.39149045855659%2C2.38088497254073%2C6.41149045855659%2CCRS%3A84&srsName=CRS%3A84&propertyName=nup%2Ccommune_name%2Cquartier_name%2Carrondissement_name",
+    "reason": "400"
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs"
+  },
+  {
+    "url": "https://andf.bj/cadastre/"
+  }
+]

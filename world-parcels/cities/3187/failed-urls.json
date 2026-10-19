@@ -1,0 +1,31 @@
+[
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/js/arcgisonline/config.js",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/MOC_DELayer/MapServer/identify",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segelz.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.eta.gov.eg/ar/node/999"
+  },
+  {
+    "url": "https://www.monofeya.gov.eg/"
+  }
+]

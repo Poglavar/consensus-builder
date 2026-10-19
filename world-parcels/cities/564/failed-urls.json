@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://impots.gouv.cf/",
+    "reason": "503"
+  },
+  {
+    "url": "https://www.urbanisme-habitat.gouv.cf/",
+    "reason": "503"
+  },
+  {
+    "url": "https://www.urbanisme-habitat.gouv.cf/robots.txt",
+    "reason": "503"
+  },
+  {
+    "url": "https://www.urbanisme-habitat.gouv.cf/sitemap.xml",
+    "reason": "503"
+  },
+  {
+    "url": "https://services.arcgis.com/E0faZ6PgESWV5xBq/arcgis/rest/services/CAR_administratives_levels_4/FeatureServer?f=pjson",
+    "reason": "200 with ArcGIS error 499"
+  }
+]

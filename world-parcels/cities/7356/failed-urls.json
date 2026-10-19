@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "timeout / web fetch 400 timeout"
+  },
+  {
+    "url": "https://www.sgriv.com/dashboard"
+  },
+  {
+    "url": "https://www.sgriv.com/_next/static/chunks/app/page-f0f5c57fe34fc0b3.js?dpl=dpl_46nxKTUGKcRoK9SNsXs3H5vdqp2g"
+  },
+  {
+    "url": "https://rivgis.gov.ng/"
+  },
+  {
+    "url": "https://riversstate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.sgriv.com/"
+  },
+  {
+    "url": "https://er.researchfloor.org/wp-content/uploads/2025/01/Modellingof-the-Procedures-of-Land-Titling-in-Port-Harcourt-Urban-Area-of-Rivers-State-Nigeria.pdf"
+  }
+]

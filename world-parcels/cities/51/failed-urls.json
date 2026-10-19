@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://www.wilaya-bechar.gov.dz/"
+  },
+  {
+    "url": "https://www.joradp.dz/FTP/Jo-Francais/2002/F2002042.pdf"
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/"
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/Hosted?f=pjson"
+  },
+  {
+    "url": "https://monographie.interieur.gov.dz/detail_wilaya.php?dossier_id=5&wil=8",
+    "reason": "official search result; direct fetch unavailable in web reader"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/"
+  },
+  {
+    "url": "https://www.mf.gov.dz/index.php/fr/notes-et-rapports/notes/50-particuliers"
+  },
+  {
+    "url": "https://www.apn.dz/documents/JOD/9_legislature/jod_9leg_281.pdf"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/recherche4"
+  }
+]

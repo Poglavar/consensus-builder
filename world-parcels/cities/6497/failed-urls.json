@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "401"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure, curl exit 6"
+  },
+  {
+    "url": "https://haut-lomami.gouv.cd/",
+    "reason": "DNS resolution failure, curl exit 6"
+  },
+  {
+    "url": "https://haut-lomami.gouv.cd/services",
+    "reason": "DNS resolution failure, curl exit 6"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cgps_coordinates&latitude=gte.-8.112&latitude=lte.-8.106&longitude=gte.27.049&longitude=lte.27.055&limit=3",
+    "reason": "401"
+  }
+]

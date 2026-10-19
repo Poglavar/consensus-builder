@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://apidemande.kaolackcommune.sn/api/localite/liste",
+    "reason": "401"
+  },
+  {
+    "url": "https://apidemande.kaolackcommune.sn/api/localite/1",
+    "reason": "401"
+  },
+  {
+    "url": "https://apidemande.kaolackcommune.sn/api/lotissements?page=1&pageSize=200",
+    "reason": "401"
+  },
+  {
+    "url": "https://apidemande.kaolackcommune.sn/api/lots?page=1&pageSize=200",
+    "reason": "401"
+  },
+  {
+    "url": "https://apidemande.kaolackcommune.sn/api/parcelles?page=1&pageSize=200",
+    "reason": "401"
+  },
+  {
+    "url": "https://apidemande.kaolackcommune.sn/api/plan-lotissements?page=1&size=200",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.basegeoweb.gouv.sn/arcgis/rest/services/vecteur/BaseGeo_WMS/MapServer?f=pjson",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.basegeoweb.gouv.sn/arcgis/rest/services/vecteur/BaseGeo_WMTS/MapServer?f=pjson",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.basegeoweb.gouv.sn/arcgis/rest/services?f=pjson",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.basegeoweb.gouv.sn/arcgis/services/vecteur/BaseGeo_WMS/MapServer/WMSServer?request=GetCapabilities&service=WMS",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "http://www.basegeoweb.gouv.sn/arcgis/rest/services/vecteur/BaseGeo_WMS/MapServer?f=pjson",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "http://basegeoweb.gouv.sn/arcgis/rest/services/vecteur/BaseGeo_WMS/MapServer?f=pjson",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://basegeoweb.gouv.sn/arcgis/rest/services/vecteur/BaseGeo_WMS/MapServer?f=pjson",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "http://basegeoweb.gouv.sn/arcgis/services/vecteur/BaseGeo_WMS/MapServer/WMSServer?request=GetCapabilities&service=WMS",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://apidemande.kaolackcommune.sn/api/parcelles?bbox=-16.08298%2C14.14622%2C-16.06438%2C14.16422&fields=id%2Cgeometry&page=1&pageSize=4",
+    "reason": "401"
+  },
+  {
+    "url": "https://www.dgid.sn/"
+  },
+  {
+    "url": "https://www.dgid.sn/fiches/nicad"
+  },
+  {
+    "url": "https://geosenegal.gouv.sn/kaolack-bati-2019.html"
+  },
+  {
+    "url": "https://sig.onddl.sn/"
+  }
+]

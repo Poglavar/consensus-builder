@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://www.southethiopiarspo.gov.et/adminstration/",
+    "reason": "403"
+  },
+  {
+    "url": "https://southethiopiaportal.gov.et/government",
+    "reason": "502"
+  },
+  {
+    "url": "https://data.gov.et/api/3/action/package_search?q=Jinka&rows=100",
+    "reason": "local DNS failure"
+  },
+  {
+    "url": "https://eland.jinka.gov.et/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://eland.hawassacity.gov.et/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/wfs"
+  },
+  {
+    "url": "https://ssgi.gov.et/edas-for-three-cities/"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/wfs?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster_bs%3Av_1_parcel_cadaster_publish"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/"
+  },
+  {
+    "url": "https://data.gov.et/am/dataset/spacescienceandgeospatial"
+  },
+  {
+    "url": "https://ethiopian.miningcadastre.com/arcgis/rest/services"
+  },
+  {
+    "url": "http://ethionsdi.gov.et/geoserver/ows?service=WFS&request=GetCapabilities"
+  }
+]

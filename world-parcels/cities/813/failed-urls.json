@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://plateforme-urbaine.cm/api/qgis/ogc/cadastre_polyvalent?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetCapabilities",
+    "reason": "500"
+  },
+  {
+    "url": "https://mindcaf.gov.cm/fr/docs/"
+  },
+  {
+    "url": "https://mindcaf.gov.cm/fr/publications/359/"
+  },
+  {
+    "url": "https://mindcaf.gov.cm/fr/contact/"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/home"
+  },
+  {
+    "url": "https://plateforme-urbaine.cm/"
+  },
+  {
+    "url": "https://plateforme-urbaine.cm/files/puc-livrable-1-cadastre-polyvalent-wfs-cdp-ce-vf-67b5bed5a4aee292619362.pdf"
+  }
+]

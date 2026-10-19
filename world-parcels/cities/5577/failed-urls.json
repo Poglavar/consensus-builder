@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://lomami.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/page/4/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.lomami.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://lomami.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.lomami.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://salb.un.org/en/data/cod"
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services"
+  },
+  {
+    "url": "https://formation.gouv.cd/geoportail/"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.afdb.org/sites/default/files/rapport._eies_fsrdc-pcn-pdc-pta_rdc_pool_2_lomami-kasai_oriental_juin_2023_v-pr1_final_27_09_23_compressed_1.pdf"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cparcel_type%2Clatitude%2Clongitude%2Ccreated_at%2Cupdated_at&ville=ilike.*Kabinda*&order=id.asc&offset=0&limit=50"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cparcel_type%2Clatitude%2Clongitude%2Ccreated_at%2Cupdated_at&ville=ilike.*Kabinda*&order=id.asc&offset=50&limit=50"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cgps_coordinates%2Cprovince%2Cville%2Ccommune%2Cparcel_type%2Clatitude%2Clongitude%2Ccreated_at%2Cupdated_at&ville=ilike.*Kabinda*&order=id.asc&offset=100&limit=50"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/directions"
+  }
+]

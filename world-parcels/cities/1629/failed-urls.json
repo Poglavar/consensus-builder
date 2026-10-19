@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://cps.dbkl.gov.my/server/rest/services/CPS_Public/CPS_Public/FeatureServer/3",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

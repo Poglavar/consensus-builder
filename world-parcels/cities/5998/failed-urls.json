@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://budgetplan-hautlomami.cd/",
+    "reason": "DNS failure after two bounded retries"
+  },
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/rest/v1/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  }
+]

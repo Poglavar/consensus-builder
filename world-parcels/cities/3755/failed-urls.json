@@ -1,0 +1,50 @@
+[
+  {
+    "url": "http://www.ocofofasttrack.osun.gov.ng/",
+    "reason": "DNS resolution failure / curl error 6"
+  },
+  {
+    "url": "https://www.ocofofasttrack.osun.gov.ng/",
+    "reason": "DNS resolution failure / curl error 6"
+  },
+  {
+    "url": "https://lands.osunstate.gov.ng/",
+    "reason": "TLS certificate validation failure: certificate expired"
+  },
+  {
+    "url": "https://www.osunstate.gov.ng/directory/links/"
+  },
+  {
+    "url": "https://www.cofo.onegov.os.gov.ng/"
+  },
+  {
+    "url": "https://www.osunstate.gov.ng/ministries/office-of-surveyor-general/"
+  },
+  {
+    "url": "https://www.osunstate.gov.ng/ministries/ministry-of-lands-and-physical-planning/"
+  },
+  {
+    "url": "https://www.osunstate.gov.ng/ikire/"
+  },
+  {
+    "url": "https://geoinfotech.ng/project/osun-state-project/"
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows"
+  },
+  {
+    "url": "https://lands.oyostate.gov.ng/survey-search.html"
+  },
+  {
+    "url": "https://www.google.com/search?q=Ikire+Osun+State+Nigeria+official+cadastral+parcel+map+GIS+land+registry+surveyor+general+parcel+polygons"
+  },
+  {
+    "url": "https://www.google.com/search?q=%C3%8Ckir%C3%A8+il%E1%BA%B9%CC%80+%C3%ACfor%C3%BAk%E1%BB%8Ds%C3%ADl%E1%BA%B9%CC%80+il%E1%BA%B9%CC%80+%C3%A0w%C3%B2r%C3%A1n+kadasita+GIS+%C3%8Cp%C3%ADnl%E1%BA%B9%CC%80+%E1%BB%8C%E1%B9%A3un"
+  }
+]

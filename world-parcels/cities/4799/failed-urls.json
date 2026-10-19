@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "401"
+  },
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failed (curl exit 6); no insecure retry or TLS exception used."
+  },
+  {
+    "url": "https://www.provincelualaba.cd/territoires.php",
+    "reason": "Two serial bounded requests each timed out at 20 seconds; no repeated retry was made. Search results identify the page as the official Sandoa territory route, but it is not a parcel service."
+  }
+]

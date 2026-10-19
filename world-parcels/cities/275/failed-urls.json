@@ -1,0 +1,27 @@
+[
+  {
+    "url": "https://www.alexandria.gov.eg/mainhome.aspx",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://www.esa.gov.eg/alexDigitalMaps.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx"
+  },
+  {
+    "url": "https://www.mwri.gov.eg/mwri2/?p=16089"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GOVDistMapnew_MIL1/MapServer/0"
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/egypt_maps.aspx"
+  }
+]

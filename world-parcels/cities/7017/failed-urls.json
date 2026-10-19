@@ -1,0 +1,52 @@
+[
+  {
+    "url": "https://gismaps.pulse.gop.pk/arcgis/rest/services/Islamabad/CDA_GIS/MapServer?f=json"
+  },
+  {
+    "url": "https://gismaps.pulse.gop.pk/arcgis/rest/services?f=json"
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/arcgis/rest/services?f=json",
+    "reason": "404"
+  },
+  {
+    "url": "https://data.gov.pk/",
+    "reason": "404"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/30"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/25"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/35"
+  },
+  {
+    "url": "https://www.cda.gov.pk/public/technologyWing"
+  },
+  {
+    "url": "https://www.cda.gov.pk/public/onlinePropertyVerification"
+  },
+  {
+    "url": "https://ictadministration.gov.pk/registration-of-deed/"
+  },
+  {
+    "url": "https://ictadministration.gov.pk/transfer-of-land-sanction-of-mutation/"
+  },
+  {
+    "url": "https://www.cda.gov.pk/storage/public_notices/gxcQRVgMqFp3mMXoEByzttHzvscDJ9sotI5tfIjS.pdf"
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/"
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/detail/NDMyMmM3ODYtMzI3OC00NTg4LWE2ZWMtODExZjdmNGQ1MDY0"
+  },
+  {
+    "url": "https://sop.gov.pk/SiteImage/Tender/rfp_cadastral_mapping.pdf"
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/Detail/ZmU3MTg4NWYtNGRlYy00M2UyLWJkOTMtNDNhOTAwMDQ1Yjli"
+  }
+]

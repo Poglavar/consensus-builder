@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/ad113de97cde423d81271eb3ca1fcbe2?f=pjson",
+    "reason": "403"
+  },
+  {
+    "url": "https://data.gov.ma/data/dataset/schema-regional-d-amenagement-du-territoire-de-la-region-casablanca-settat-2022_",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastreAr/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/ad113de97cde423d81271eb3ca1fcbe2/data?f=pjson"
+  }
+]

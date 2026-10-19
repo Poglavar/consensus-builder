@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://www.afdb.org/fileadmin/uploads/afdb/Documents/Project-and-Operations/Cameroon%20-%20Diagnostic%20Study%20for%20Modernization%20of%20the%20Lands%20and%20Surveys%20Sectors%20FR.pdf",
+    "reason": "Excluded from adapter qualification as unavailable historical map inventory."
+  },
+  {
+    "url": "https://www.communedefoumban.org/votre-ville/urbanisme/plu-cadastre/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/listcoms?search=Foumban",
+    "reason": "timeout/inaccessible"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/search_logement"
+  },
+  {
+    "url": "https://plateforme-urbaine.cm/api/qgis/ogc/cadastre_polyvalent?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetCapabilities"
+  }
+]

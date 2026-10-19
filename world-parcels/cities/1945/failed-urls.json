@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://gis.mlgzambia.com/geoserver/wfs",
+    "reason": "promising_but_blocked_stale_feature_types"
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/wms"
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GIS_2025?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/All_Layers?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Hosted?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/NRIPS?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "blocked-not-parcel-vector"
+  },
+  {
+    "url": "https://portal.eta.gov.eg/ar/node/1098"
+  },
+  {
+    "url": "https://assiut.gov.eg/"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://nplr.estrdad.gov.eg/"
+  },
+  {
+    "url": "https://alamiria.com/Sec/TashTxt?id=1PGwEzSTiCg%3D"
+  },
+  {
+    "url": "https://psm.gov.eg/Services/234?serviceName=%D8%B7%D9%84%D8%A8-%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%83%D8%B4%D9%81-%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D9%8A--%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D9%8A%D9%85-"
+  },
+  {
+    "url": "https://www.esa.gov.eg/"
+  },
+  {
+    "url": "https://www.esa.gov.eg/services.aspx"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://sigfu.gouv.ci/parcelles",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/api-sigfu-portail/api-sigfu-portail/query-parcelle/query-parcelle/localites",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://cadastrenational.dgi.gouv.ci/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://econsultation.dgi.gouv.ci/life_beta/accueil.jsp",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://geoportail2.anstat.ci/",
+    "reason": "403"
+  },
+  {
+    "url": "https://api-public.anstat.ci/api/v1/districts",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://gouv.ci/index.php/actualite/district-dabidjan-loperation-de-renforcement-du-cadastrage-officiellement-lancee-2460",
+    "reason": "TLS certificate-name failure"
+  },
+  {
+    "url": "https://www.gouv.ci/impact-developpement/numero/17/PDF.pdf",
+    "reason": "403"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/public"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/mentions-legales"
+  },
+  {
+    "url": "https://www.dgi.gouv.ci/SITE_CADASTRE/"
+  },
+  {
+    "url": "https://anstat.ci/public/api"
+  },
+  {
+    "url": "http://sigfu.gouv.ci/parcelles"
+  },
+  {
+    "url": "http://sigfu.gouv.ci/api-sigfu-portail/api-sigfu-portail/query-parcelle/query-parcelle/localites"
+  },
+  {
+    "url": "https://geoportail.anstat.ci/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ccia.ci/"
+  },
+  {
+    "url": "https://www.anafor.ci/"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/api-sigfu-portail-data/query-parcelle/query-parcelle/localites",
+    "reason": "502"
+  }
+]

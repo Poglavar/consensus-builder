@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer",
+    "reason": "Exclude from Ait Melloul qualification due to explicit wrong geographic scope and unavailable TLS-verified feature access. This is not evidence of cadastral absence."
+  },
+  {
+    "url": "https://ancfcc.gov.ma/ReseauBlocsFonciersAr/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/cadastre/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastre/"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Content/carto/PLAN-CATALOGUE-2022.pdf"
+  },
+  {
+    "url": "https://aua.ma/planificationurbaine/6432/"
+  },
+  {
+    "url": "https://taamir.gov.ma/karazal/"
+  },
+  {
+    "url": "http://visor.grafcan.es/agadir/"
+  },
+  {
+    "url": "https://aitmelloul.ma/"
+  },
+  {
+    "url": "https://data.gov.ma/data/api/3/action/package_search?q=Ait%20Melloul&rows=20"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Ait%20Melloul%20parcel&f=json&num=100"
+  },
+  {
+    "url": "https://sigdef.eauxetforets.gov.ma/server/rest/services/Hosted/Parcellaire_view_cs/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ChiffreCles/"
+  },
+  {
+    "url": "https://agadir.karaz.org/karazortal/kas/signup.jsp"
+  },
+  {
+    "url": "https://data.gov.ma/data/api/3/action/package_search?q=parcelle&rows=20"
+  }
+]

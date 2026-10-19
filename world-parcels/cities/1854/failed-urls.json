@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "401"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-json/"
+  },
+  {
+    "url": "https://www.google.com/search?q=Kinshasa+official+cadastral+parcels+map+API+cadastre+e-Foncier+Gombe+site%3Agouv.cd"
+  },
+  {
+    "url": "https://www.google.com/search?q=RDC+donn%C3%A9es+cadastrales+parcelles+Kinshasa+WFS+GeoServer+g%C3%A9oportail+officiel"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/api/parcelles/map/summary",
+    "reason": "401"
+  },
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/api/parcelles/tiles/10/485/482.pbf",
+    "reason": "401"
+  },
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/api/parcelles/tiles/10/484/482.pbf",
+    "reason": "401"
+  },
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/api/parcelles/tiles/10/486/482.pbf",
+    "reason": "401"
+  },
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/chunk-DB5WGHS.js",
+    "reason": "404"
+  },
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/api/parcelles"
+  },
+  {
+    "url": "https://cadastre.mines.gov.gn/arcgis/rest/services/SSRSMaps_SOE/MapServer"
+  },
+  {
+    "url": "https://cadastre.mines.gov.gn/arcgis/rest/services/MapPortal/GuineaPortal_ApplicationLayer/MapServer"
+  },
+  {
+    "url": "https://habitat-guinee.timbi-dev.com/"
+  }
+]

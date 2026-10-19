@@ -1,0 +1,79 @@
+[
+  {
+    "url": "https://www.esa.gov.eg/SellingMapRoomdigital.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf"
+  },
+  {
+    "url": "https://www.esa.gov.eg/segel.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/amlak.aspx"
+  },
+  {
+    "url": "https://www.dakahliya.gov.eg/"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/home/"
+  },
+  {
+    "url": "https://www.mwri.gov.eg/mwritest/?p=26093"
+  },
+  {
+    "url": "https://www.esa.gov.eg/paper_maps_search.aspx",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.esa.gov.eg/city_maps2.aspx",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.esa.gov.eg/zemam_maps.aspx",
+    "reason": "500"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/js/arcgisonline/config.js",
+    "reason": "500"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GOVDistMapnew_MIL1/MapServer?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/MapServer/0?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=pjson"
+  },
+  {
+    "url": "https://portal.kfs.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "http://www.dakahliya.gov.eg/",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.esa.gov.eg/main2.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/main.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1/query"
+  }
+]

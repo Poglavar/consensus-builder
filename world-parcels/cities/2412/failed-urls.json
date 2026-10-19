@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://www.mansacouncil.gov.zm/?page_id=2435",
+    "reason": "official discovery; direct TLS fetch blocked"
+  },
+  {
+    "url": "https://www.mansacouncil.gov.zm/?page_id=4865",
+    "reason": "official discovery; direct TLS fetch blocked"
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query",
+    "reason": "HTTP 400 protocol rejection"
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/wfs"
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0?f=pjson"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://moihs.so/wp-json/wp/v2/search?search=dhul&per_page=100",
+    "reason": "404"
+  },
+  {
+    "url": "https://hirshabelle.gov.so/",
+    "reason": "503"
+  },
+  {
+    "url": "https://mpwr.gov.so/",
+    "reason": "403"
+  },
+  {
+    "url": "https://mpwr.gov.so/services/",
+    "reason": "403"
+  },
+  {
+    "url": "https://mopmr.gov.so/maps/",
+    "reason": "403"
+  }
+]

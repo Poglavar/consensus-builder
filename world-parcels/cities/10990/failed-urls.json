@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://stb.hfzrzy.com/portal.html"
+  },
+  {
+    "url": "http://sjzyj.hefei.gov.cn/"
+  },
+  {
+    "url": "http://61.190.58.227:5007/proof-server/mapplat"
+  },
+  {
+    "url": "http://61.190.58.227:5007/proof-server/static/mock/mockdata/tpl.json"
+  },
+  {
+    "url": "https://www.hfzrzy.com/arcgis/rest/services/HFQYDJT/HFQYDJT1/MapServer?f=pjson"
+  },
+  {
+    "url": "https://www.hfzrzy.com/arcgis/rest/services/HFQYDJT/HFQYDJT1/MapServer/1?f=pjson"
+  },
+  {
+    "url": "https://www.hfzrzy.com/"
+  },
+  {
+    "url": "https://www.hfyaohai.gov.cn/zwdt/bmts/11148367.html"
+  },
+  {
+    "url": "https://zrzyt.ah.gov.cn/"
+  },
+  {
+    "url": "https://www.ahjx.gov.cn/OpennessContent/show/2567500.html"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/"
+  },
+  {
+    "url": "https://www.gov.cn/xinwen/2019-11/23/5454833/files/29f2c1b9186a4d798d677dfc2bc8021d.pdf"
+  },
+  {
+    "url": "https://hf.bendibao.com/live/20221227/88359.shtm"
+  },
+  {
+    "url": "https://www.hfzrzy.com/arcgis/rest/services/HFQYDJT/HFQYDJT1/MapServer/1/query"
+  },
+  {
+    "url": "https://www.hfzrzy.com/arcgis/rest/services/HFQYDJT/HFQYDJT1/MapServer/1",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  }
+]

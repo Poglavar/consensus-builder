@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://landportal.org/library/resources/afghanistan-cadastre",
+    "reason": "403"
+  },
+  {
+    "url": "https://promis.km.gov.af/login"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Afghanistan%20(cadastre%20OR%20cadastral%20OR%20parcel%20OR%20land%20plot)&f=json&num=100&start=1"
+  },
+  {
+    "url": "http://180.94.71.61/cfa/pages/Home.aspx"
+  },
+  {
+    "url": "https://www.arazi.gov.af/english/index"
+  },
+  {
+    "url": "https://www.amis.gov.af/"
+  }
+]

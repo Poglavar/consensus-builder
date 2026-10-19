@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://lagossurveyor.ebs-rcm.com/",
+    "reason": "TLS certificate validation failure"
+  },
+  {
+    "url": "http://lagossurveyor.ebs-rcm.com/assets/JSON/postregfac.json",
+    "reason": "404"
+  },
+  {
+    "url": "https://landonline.lagosstate.gov.ng/",
+    "reason": "TLS certificate validation failure; HTTP route timed out"
+  },
+  {
+    "url": "https://landsbureau.lagosstate.gov.ng/",
+    "reason": "522"
+  },
+  {
+    "url": "https://landsbureau.lagosstate.gov.ng/directorate-of-land-registry/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://ossgdeposit.lagosstate.gov.ng/survey/check.php",
+    "reason": "522"
+  },
+  {
+    "url": "https://gisapps.lagosstate.gov.ng/Lagis/WebPages/Map/FundyViewer.aspx",
+    "reason": "522"
+  },
+  {
+    "url": "https://surveyorgeneral.lagosstate.gov.ng/"
+  },
+  {
+    "url": "https://lasiec.gov.ng/electoral-wards/"
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/Lagos_Charting__WFL1/FeatureServer/2"
+  },
+  {
+    "url": "https://lasbca.lagosstate.gov.ng/district-offices/"
+  },
+  {
+    "url": "https://lasbca.lagosstate.gov.ng/ikorodu-division/"
+  }
+]

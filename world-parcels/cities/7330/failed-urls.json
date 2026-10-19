@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://smart.anambrastate.gov.ng/services/anamgis",
+    "reason": "403"
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/home",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.onlineservices.mol.anambrastate.org/",
+    "reason": "403"
+  },
+  {
+    "url": "https://anamgis.anambrastate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.mol.anambrastate.gov.ng/anamgis/"
+  },
+  {
+    "url": "https://www.mol.anambrastate.gov.ng/governor-soludo-commissions-anamgis/"
+  },
+  {
+    "url": "https://www.mol.anambrastate.gov.ng/october-2024-newsletter/"
+  },
+  {
+    "url": "https://anambrastate.gov.ng/wp-content/uploads/Ministry-of-Lands-Property-Registration-Guideline.pdf"
+  },
+  {
+    "url": "https://www.mol.anambrastate.gov.ng/the-registry-department/"
+  },
+  {
+    "url": "https://www.mol.anambrastate.gov.ng/survey/"
+  },
+  {
+    "url": "https://www.anambrastate.gov.ng/",
+    "reason": "526"
+  },
+  {
+    "url": "https://overpass-api.de/api/interpreter",
+    "reason": "504 timeout; no empty-result inference"
+  }
+]

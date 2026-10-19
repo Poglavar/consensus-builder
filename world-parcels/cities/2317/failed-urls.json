@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://www.cadastre.bj/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://andf.bj/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://geoserver.andf.bj/geoserver/efb/wfs",
+    "reason": "Parakou’s production WFS candidate passed classification, exactIds and stableGeometry checks. Two live reads returned five unchanged usable polygons; metric checks and four focused tests passed. Projection alignment, lifecycle, reuse, completeness and binding remain follow-ups. Citywide completeness is unverified."
+  }
+]

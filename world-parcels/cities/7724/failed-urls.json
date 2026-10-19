@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/30"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/25"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/35"
+  },
+  {
+    "url": "https://fda.gov.pk/schemes"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/Faisalabad/FDA_Societies/MapServer"
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/"
+  },
+  {
+    "url": "https://www.punjab-zameen.gov.pk/"
+  },
+  {
+    "url": "https://faisalabad.punjab.gov.pk/geography"
+  },
+  {
+    "url": "https://pmu-lgcdd.gop.pk/fasilabad/"
+  },
+  {
+    "url": "https://faisalabaddivision.punjab.gov.pk/"
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/"
+  },
+  {
+    "url": "https://jamabandi.punjab.gov.in/CadastralMap.aspx"
+  },
+  {
+    "url": "https://fda.gov.pk/"
+  },
+  {
+    "url": "https://jamabandi.punjab.gov.pk/CadastralMap.aspx"
+  }
+]

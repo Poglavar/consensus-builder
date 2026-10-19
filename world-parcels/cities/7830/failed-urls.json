@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://engis.enugustate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://surveyorgeneral.enugustate.gov.ng/about-us",
+    "reason": "403"
+  },
+  {
+    "url": "https://surveyorgeneral.enugustate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://eshdcapi.enugustate.gov.ng/api/v1/estates",
+    "reason": "403"
+  },
+  {
+    "url": "https://survey.engis.en.gov.ng/maps/"
+  },
+  {
+    "url": "https://eshdc.en.gov.ng/"
+  },
+  {
+    "url": "https://survey.engis.en.gov.ng/survey/sg-survey-plans/"
+  },
+  {
+    "url": "https://survey.engis.en.gov.ng/api/surveys/{id}/geojson/"
+  },
+  {
+    "url": "https://survey.engis.en.gov.ng/api/layouts-visible/?in_bbox=7.37%2C6.85%2C7.41%2C6.89&limit=60",
+    "reason": "503"
+  },
+  {
+    "url": "https://enugustate.gov.ng/lgas/"
+  }
+]

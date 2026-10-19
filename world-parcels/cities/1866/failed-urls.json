@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://camcamv.kcca.go.ug/GisWebApp/rest/layer/json/layers/KCCA/",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.kcca.go.ug/server/rest/services/Kampala_Webmap_MIL1/MapServer?f=pjson",
+    "reason": "499"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-boudaries",
+    "reason": "500"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.kcca.go.ug/gis"
+  },
+  {
+    "url": "https://camcamv.kcca.go.ug/GisWebApp/gis/home"
+  },
+  {
+    "url": "https://ugnlis.mlhud.go.ug/"
+  },
+  {
+    "url": "https://gis.kcca.go.ug/portal/sharing/portals/self"
+  },
+  {
+    "url": "https://gis.kcca.go.ug/server/rest/services/Hosted/Kampala_All_Arrears_26/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://gis.kcca.go.ug/arcgis/rest/services?f=json",
+    "reason": "404"
+  },
+  {
+    "url": "https://camcamv.kcca.go.ug/GisWebApp/rest/layer/KCCA",
+    "reason": "500"
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "url": "https://www.awma.gov.gh/theassembly.php"
+  },
+  {
+    "url": "https://lgs.gov.gh/central/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/"
+  },
+  {
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/survey-mapping-division-smd/"
+  },
+  {
+    "url": "https://dlrev.org/"
+  },
+  {
+    "url": "https://igf.dlrev.org/php/dbaction.php",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://igf.dlrev.org/assets/js/portal_new.js"
+  },
+  {
+    "url": "https://igf.mlgrd.gov.gh/LREinit.php?region=3"
+  }
+]

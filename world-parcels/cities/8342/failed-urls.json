@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://apis.portal.crossriverstate.gov.ng/api/v1/lands",
+    "reason": "401"
+  },
+  {
+    "url": "https://apis.portal.crossriverstate.gov.ng/api/v1",
+    "reason": "404"
+  },
+  {
+    "url": "https://apis.portal.crossriverstate.gov.ng/api/v1/land_acquisitions",
+    "reason": "404"
+  },
+  {
+    "url": "https://crgia.crossriverstate.gov.ng/"
+  },
+  {
+    "url": "https://apis.portal.crossriverstate.gov.ng/api/v1/lands?bbox=8.07943966784854%2C5.81094327172541%2C8.08143966784854%2C5.81294327172541&fields=id%2Cgeometry&limit=1",
+    "reason": "401"
+  }
+]

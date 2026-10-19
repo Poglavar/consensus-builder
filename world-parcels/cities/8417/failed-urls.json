@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://portal.kadgis.kd.gov.ng/",
+    "reason": "DNS_ERROR"
+  },
+  {
+    "url": "https://gis.kadgis.org/",
+    "reason": "DNS_ERROR"
+  },
+  {
+    "url": "https://map.kadgis.org/",
+    "reason": "DNS_ERROR"
+  },
+  {
+    "url": "https://www.kadgis.org/"
+  }
+]

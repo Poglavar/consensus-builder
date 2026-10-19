@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/a9a8f908e82c443b9cb7bede69f5985e?f=pjson"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/a9a8f908e82c443b9cb7bede69f5985e/data?f=json"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/8dc745dca75849b3be0952916253af22"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer?f=pjson"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2?f=pjson"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer"
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query"
+  },
+  {
+    "url": "https://e-gis003.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer?f=pjson"
+  },
+  {
+    "url": "http://e-gis003.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer?f=pjson"
+  },
+  {
+    "url": "https://www.tshwane.gov.za/server/rest/services/Other_WS/Land_Parcel/MapServer?f=pjson"
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/data.htm"
+  }
+]

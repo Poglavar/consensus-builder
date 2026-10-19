@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://www.sindhzameen.gos.pk/",
+    "reason": "Connection timed out after 20 seconds"
+  },
+  {
+    "url": "https://map.sindhzameen.gos.pk/",
+    "reason": "502"
+  },
+  {
+    "url": "https://mfr.sindhzameen.gos.pk/",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.e-registration.gos.pk/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.sindhzameen.gos.pk/PropertyRegister.aspx"
+  },
+  {
+    "url": "https://www.sindhzameen.gos.pk/maps.aspx"
+  },
+  {
+    "url": "https://bor.sindh.gov.pk/geodatabase"
+  },
+  {
+    "url": "https://click.gos.pk/kps"
+  },
+  {
+    "url": "https://www.kda.gos.pk/contents/?id=94"
+  },
+  {
+    "url": "https://www.sindhzameen.gos.pk/Default.aspx"
+  },
+  {
+    "url": "https://www.sindhzameen.gos.pk/map/Sindh_Map.aspx"
+  },
+  {
+    "url": "https://sindh.gov.pk/map"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster_bs:v_1_parcel_cadaster_publish",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster_bs:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&bbox=37.8507792486057,7.55063002855833,37.8707792486057,7.57063002855833,EPSG:4326&propertyName=uniqueparcelid,geometry&maxFeatures=3&sortBy=id",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Hosaena&rows=100",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://www.hosanamun.gov.et/"
+  },
+  {
+    "url": "https://www.hosanamun.gov.et/weblink/srvstandard/F728BD3B-D1AB-41D3-80D0-26589A65DE74"
+  },
+  {
+    "url": "https://www.hosanamun.gov.et/weblink/srvstandard/9592AFD7-8015-4CFF-9CA7-7A07E8E30F81"
+  },
+  {
+    "url": "https://cerspo.gov.et/file/Rule%20and%20regulation/%E1%8B%A8%E1%88%98%E1%88%AC%E1%89%B5%20%E1%88%8C%E1%88%9B%E1%89%B5%E1%8A%93%20%E1%88%9B%E1%8A%94%E1%8C%85%E1%88%98%E1%8A%95%E1%89%B5%20%E1%8A%A4%E1%8C%80%E1%8A%95%E1%88%B2.pdf"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?organization=space-science-and-geospatia-institute-ssgi"
+  },
+  {
+    "url": "https://wcu.edu.et/HIPP/UrbanDevelop/SurveyMapping/ObjectiveS.aspx"
+  },
+  {
+    "url": "https://www.hosanamun.gov.et/weblink/srvreg_add/9592AFD7-8015-4CFF-9CA7-7A07E8E30F81/A8E9B40A-3828-4754-B517-80A639F637F9"
+  },
+  {
+    "url": "http://ethionsdi.gov.et/"
+  },
+  {
+    "url": "https://www.hosanamun.gov.et/weblink/services"
+  },
+  {
+    "url": "https://www.hosanamun.gov.et/weblink/srvstandard/9016E550-DF50-43AD-82A8-EFEAB85FE652"
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "url": "https://moic.rv.gov.ng/category/lgas/okrika/",
+    "reason": "timeout_after_20s"
+  },
+  {
+    "url": "https://www.sgriv.com/dashboard"
+  },
+  {
+    "url": "https://www.sgriv.com/_next/static/chunks/app/page-f0f5c57fe34fc0b3.js?dpl=dpl_46nxKTUGKcRoK9SNsXs3H5vdqp2g"
+  },
+  {
+    "url": "https://riversstate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://urban.riversstateapps.ng/"
+  }
+]

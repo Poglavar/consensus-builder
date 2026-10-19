@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://www.sigfu.gouv.ci/parcelles",
+    "reason": "TLS-verification-failed"
+  },
+  {
+    "url": "https://geoportail2.anstat.ci/",
+    "reason": "403"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/parcels/map?department=KORHOGO&limit=5&detail=full",
+    "reason": "400"
+  },
+  {
+    "url": "https://portail.sigfu.ci/accueil",
+    "reason": "TLS-verification-failed"
+  },
+  {
+    "url": "https://www.idufci.gouv.ci/index.html",
+    "reason": "TLS-verification-failed"
+  },
+  {
+    "url": "https://api.geoportail.afor.ci/",
+    "reason": "404"
+  },
+  {
+    "url": "https://indgs-ci.com/MapServer/RessortCommunalEtConnaissanceDuTerritoire/Agent-RessortCommunalEtConnaissanceDuTerritoire.aspx/",
+    "reason": "500"
+  },
+  {
+    "url": "https://indgs-ci.com/MapServer/RessortCommunalEtConnaissanceDuTerritoire/Agent-RessortCommunalEtConnaissanceDuTerritoire.aspx/GetLayers",
+    "reason": "500"
+  },
+  {
+    "url": "https://indgs-ci.com/MapServer/RessortCommunalEtConnaissanceDuTerritoire/Agent-RessortCommunalEtConnaissanceDuTerritoire.aspx/GetLayer?Layer=PARCELLAIRE",
+    "reason": "500"
+  },
+  {
+    "url": "https://indgs-ci.com/MapServer/RessortCommunalEtConnaissanceDuTerritoire/Agent-RessortCommunalEtConnaissanceDuTerritoire.aspx/GetMapInfo",
+    "reason": "500"
+  },
+  {
+    "url": "http://sigfu.gouv.ci/"
+  },
+  {
+    "url": "https://api-public.anstat.ci/api/v1"
+  }
+]

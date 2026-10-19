@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://www.ancfcc.gov.ma/ReseauBlocsFonciers/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Plancadastralpage",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/Content/carto/PLAN-CATALOGUE-2022.pdf"
+  },
+  {
+    "url": "https://www.auks.ma/"
+  },
+  {
+    "url": "https://www.auks.ma/note-de-renseignement-urbanistique/"
+  },
+  {
+    "url": "https://www.auks.ma/activites-juridiques-et-foncieres/"
+  },
+  {
+    "url": "https://www.auks.ma/aukss-planification-urbaine/"
+  },
+  {
+    "url": "https://www.auks.ma/urba-douar/"
+  },
+  {
+    "url": "https://aukenitra.org/qgis2web_2024_10_23-17_07_51_413094/"
+  },
+  {
+    "url": "https://aut.gov.ma/services/"
+  },
+  {
+    "url": "https://data.gov.ma/data/api/3/action/package_search?q=parcelle%20K%C3%A9nitra&rows=20"
+  },
+  {
+    "url": "https://data.gov.ma/data/api/3/action/package_search?q=%D8%A7%D9%84%D9%82%D9%86%D9%8A%D8%B7%D8%B1%D8%A9%20%D9%82%D8%B7%D8%B9%20%D8%A3%D8%B1%D8%A7%D8%B6&rows=20"
+  },
+  {
+    "url": "http://15414424558:70/urbadouar/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://taamir.gov.ma/karazal/",
+    "reason": "connection failure"
+  },
+  {
+    "url": "https://www.ancfcc.gov.ma/ProduitsCadastreAr/"
+  }
+]

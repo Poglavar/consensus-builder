@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://ggpen-maps.onrender.com/api/embed-url",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.igca.gov.ao/home",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Luanda_AGT_Oficial_2_gdb/FeatureServer/0"
+  }
+]

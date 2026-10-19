@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.ethiomet.gov.et/stations/18/"
+  },
+  {
+    "url": "https://srbofed.gov.et/regional-developmental-information-population-directorate/"
+  },
+  {
+    "url": "https://srseprlab.gov.et/rural-land-admin-and-use/"
+  },
+  {
+    "url": "https://data.gov.et/en_GB/dataset/spacescienceandgeospatial"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://gs.land.et/geoserver/ows"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/geonode/wfs"
+  }
+]

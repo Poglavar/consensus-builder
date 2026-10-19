@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://masdap.gov.mw/",
+    "reason": "TLS certificate validation failed because the certificate was expired (curl status 60). No certificate-verification exception was used."
+  },
+  {
+    "url": "http://masdap.gov.mw/",
+    "reason": "The plain-HTTP request returned an empty reply (curl status 52); it did not produce usable service content."
+  },
+  {
+    "url": "https://masdap.gov.mw/api/datasets/",
+    "reason": "The public web fetcher reported the URL inaccessible; direct access was not retried with TLS disabled."
+  },
+  {
+    "url": "https://www.masdap.mw/developer/",
+    "reason": "The current page was available through first-party indexed discovery, but direct fetch timed out in the research environment."
+  },
+  {
+    "url": "https://www.masdap.mw/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "TLS certificate validation failed because the certificate was expired (curl status 60). No certificate-verification exception was used."
+  },
+  {
+    "url": "http://www.masdap.mw/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities"
+  }
+]
