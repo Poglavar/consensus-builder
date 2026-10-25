@@ -316,6 +316,7 @@ in commits.
 
 ## World parcel research and qualification
 
+- 2026-10-25: Parcel processing isolates city-specific failures, including artifact and cleanup errors, so one city cannot abort unrelated queued work; successful integrations survive cleanup failures.
 - 2026-10-21: Qualification owns each city end to end (source verification, config, adapter, integration, real-app test); fixable failures go back to the worker; genuine blockers are fine after a real attempt.
 - 2026-10-19: Continuous learning across discovery, review and qualification: independent stage queues share the latest tested code and findings; per-job checkpoints; adapter changes publish only after validated admission.
 - 2026-10-19: Only per-city failed URL lists, working settings and shared adapter code are permanent; stage evidence and worktrees are disposable. 2026-10-25: source checks download bounded inputs on demand and delete raw data after each stage.

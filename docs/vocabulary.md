@@ -1576,6 +1576,10 @@ Whether a query has supplied all records promised for its stated source and boun
 
 A bounded observation used to check a city's cadastral source and its integration, consisting of safe request/result metadata and unchanged sample polygons. Downloaded datasets and extracted archives are disposable inputs, fetched only for a current check and deleted afterward. Source proof is temporary until the city's result is accepted; working source configuration and adapter code preserve a successful integration, and the city's failed-URL list preserves unsuccessful source attempts.
 
+### Parcel city processing failure
+
+An operational failure of one city’s research, review, integration, artifact handling or cleanup. It is recorded against that city and leaves unrelated cities eligible to run. Cleanup alone does not revoke a verified integration. Evidence or private files that cannot be safely removed remain retained for recovery. Queue-wide authentication, checkpoint persistence and shared-runtime integrity failures can still stop processing.
+
 ### City integration task
 
 The work of bringing one city's discovered parcel source into the app: verifying the source, writing its source and city configuration, implementing the backend and browser adapters, admitting the city and checking it in the app. It completes only when the app reads live polygons, fetches repeatable exact-ID geometry, renders parcels and selects them; technical source qualification alone does not complete it. A city worker gets at most three implementation turns. A remaining implementation problem is an `integration-blocked` outcome with its reason; only an evidenced publisher limitation is `blocked-source`. A city whose qualification inputs are missing or invalid stays `pending-inputs` until they validate, without consuming model calls or source-failure retries. An implementation failure never adds the endpoint to the city's failed URLs.
