@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy the consensus-builder backend to the `do` server: the server pulls the
+# Deploy the consensus-builder backend to the `prod-de` server: the server pulls the
 # latest commit from GitHub, reinstalls deps, and restarts the PM2 process, then
 # a public smoke test confirms the API is healthy. (Migrated from the old
 # rsync-based flow to git-pull; the repo is cloned at $DEPLOY_DIR on the server.)
@@ -7,7 +7,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SSH_HOST="${SSH_HOST:-do}"
+SSH_HOST="${SSH_HOST:-prod-de}"
 DEPLOY_DIR="${DEPLOY_DIR:-/root/code/consensus-builder/backend}"
 PM2_APP="${PM2_APP:-consensus-builder-api}"
 DEPLOY_SMOKE_RETRIES="${DEPLOY_SMOKE_RETRIES:-5}"

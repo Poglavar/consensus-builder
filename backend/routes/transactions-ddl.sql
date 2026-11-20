@@ -11,7 +11,7 @@
 --
 --   local:  psql "$DATABASE_URL" -f backend/routes/transactions-ddl.sql   (DATABASE_URL from backend/.env)
 --   docker: docker exec -i consensus-builder-db-1 psql -U zagreb_user -d geodata < backend/routes/transactions-ddl.sql
---   server: ssh do "psql \"\$DATABASE_URL\" -f /root/code/consensus-builder/backend/routes/transactions-ddl.sql"
+--   server: ssh prod-de "psql \"\$DATABASE_URL\" -f /root/code/consensus-builder/backend/routes/transactions-ddl.sql"
 --
 -- Idempotent: safe to re-run.
 
