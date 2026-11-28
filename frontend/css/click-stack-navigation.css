@@ -1,7 +1,8 @@
 /* One content tab bar in either inspector; object tabs and explicit sizing on phones. */
-.click-stack__object-tabs, .click-stack__size, .click-stack__dismiss { display: none; }
-.click-stack__content-tabs { flex: 0 0 auto; overflow-x: auto; flex-wrap: nowrap; position: sticky; top: 0; z-index: var(--cb-z-local-2); background: var(--cb-surface); }
-.click-stack__content-tabs > .cb-tab { flex: 0 0 auto; white-space: nowrap; }
+.click-stack__object-tabs, .click-stack__size { display: none; }
+.click-stack__dismiss { display: inline-flex; flex: 0 0 auto; }
+.click-stack__content-tabs { flex: 0 0 auto; flex-wrap: wrap; overflow-x: visible; row-gap: 0; column-gap: var(--cb-space-1); position: sticky; top: 0; z-index: var(--cb-z-local-2); background: var(--cb-surface); }
+.click-stack__content-tabs > .cb-tab { flex: 0 0 auto; white-space: nowrap; padding: var(--cb-space-2); }
 .click-stack__plan-analysis { display: grid; gap: var(--cb-space-2); justify-items: start; }
 .click-stack__plan-analysis > .lists-critics { width: 100%; }
 .click-stack__revision { display: inline-block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; vertical-align: bottom; }

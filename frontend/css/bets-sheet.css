@@ -6,7 +6,7 @@
 .bets-sheet-body {
     display: flex;
     flex-direction: column;
-    gap: var(--cb-space-3);
+    gap: var(--cb-space-2);
 }
 
 /* This city | World bets: a scroll container (cb-tabs), which a column flex box would squash. */
@@ -14,15 +14,16 @@
 
 .bets-tagline {
     margin: 0;
-    font-size: var(--cb-text-base);
+    font-size: var(--cb-text-sm);
     line-height: var(--cb-leading);
-    color: var(--cb-text);
+    color: var(--cb-text-muted);
 }
 
 .bets-tagline strong {
-    display: block;
-    font-size: var(--cb-text-xl);
-    font-weight: var(--cb-weight-bold);
+    display: inline;
+    margin-inline-end: var(--cb-space-1);
+    font-size: var(--cb-text-base);
+    font-weight: var(--cb-weight-semibold);
     color: var(--cb-text-strong);
 }
 
@@ -39,7 +40,7 @@
 .bets-content {
     display: flex;
     flex-direction: column;
-    gap: var(--cb-space-3);
+    gap: var(--cb-space-2);
 }
 
 /* Betting account controls, notices, standings and receipts reuse the app's semantic buttons,
@@ -48,10 +49,10 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: var(--cb-space-2);
+    gap: var(--cb-space-1);
     border: 1px solid var(--cb-line);
-    border-radius: var(--cb-radius-lg);
-    padding: var(--cb-space-3);
+    border-radius: var(--cb-radius-md);
+    padding: var(--cb-space-2) var(--cb-space-3);
     background: var(--cb-surface);
 }
 .bets-account__asset {
@@ -60,22 +61,32 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--cb-space-2);
+    font-size: var(--cb-text-sm);
     font-weight: var(--cb-weight-semibold);
 }
 .bets-asset-select {
+    width: auto;
+    flex: 1 1 12rem;
     max-width: 100%;
     min-width: 0;
     border: 1px solid var(--cb-line);
     border-radius: var(--cb-radius-sm);
     background: var(--cb-surface);
     color: var(--cb-text);
-    padding: var(--cb-space-2);
+    padding: var(--cb-space-1) var(--cb-space-2);
     font: inherit;
+}
+.bets-account__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cb-space-1) var(--cb-space-2);
 }
 .bets-account__note, .bets-contest__independent {
     margin: 0;
     color: var(--cb-text-muted);
-    font-size: var(--cb-text-sm);
+    font-size: var(--cb-text-xs);
     line-height: var(--cb-leading);
 }
 .bets-account__simulation, .bets-account__balance {
@@ -83,8 +94,8 @@
     font-size: var(--cb-text-sm);
     color: var(--cb-text-strong);
 }
-.bets-account__simulation { color: var(--cb-warning); }
-.bets-account__tokens { margin: 0; font-size: var(--cb-text-sm); color: var(--cb-text-strong); }
+.bets-account__simulation { color: var(--cb-warning); font-size: var(--cb-text-xs); }
+.bets-account__tokens { margin: 0; font-size: var(--cb-text-xs); color: var(--cb-text-muted); }
 .bets-account__tokens:empty { display: none; }
 .bets-account__wallet-actions { display: grid; grid-template-columns: auto minmax(0, max-content); justify-content: start; align-items: center; }
 .bets-account__faucets { display: flex; flex-wrap: wrap; align-items: center; gap: inherit; }

@@ -790,6 +790,7 @@
             filters.append(actions); box.append(filters);
             // Where every tab reads from: the app-wide choice of Settings (chain/read-source.js), shown
             // here because it decides what the rows are. Changing it here changes it everywhere.
+            const sourceRow = node('div', 'lists-source-row');
             const readFrom = node('label', 'lists-read-from', t('readSource.short'));
             const source = node('select');
             for (const value of win.ReadSource.SOURCES) {
@@ -798,8 +799,13 @@
             source.dataset.listsReadFrom = '';
             source.value = win.ReadSource.get();
             source.addEventListener('change', () => win.ReadSource.set(source.value));
-            readFrom.append(source); box.append(readFrom);
-            box.append(button(t('agreement.minted.refresh'), () => load({ force: true }), 'lists-refresh', 'arrows-rotate'));
+            readFrom.append(source);
+            const refreshLabel = t('agreement.minted.refresh');
+            const refreshButton = button('', () => load({ force: true }), 'btn-icon lists-refresh', 'arrows-rotate');
+            refreshButton.setAttribute('aria-label', refreshLabel);
+            refreshButton.title = refreshLabel;
+            sourceRow.append(readFrom, refreshButton);
+            box.append(sourceRow);
         }
         function init() {
             if (ready) return;

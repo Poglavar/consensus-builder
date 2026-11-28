@@ -656,7 +656,8 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
    share the resize controls in mobile-sheets.css. */
 .map-sheet--dock {
     width: 560px;
-    height: min(var(--sheet-max-height, 70vh), 80vh, 880px);
+    height: auto;
+    max-height: min(var(--sheet-max-height, 70vh), 80vh, 880px);
 }
 
 /* Sections share the same spacing whether their controls fold or stay visible. */

@@ -321,7 +321,8 @@
             list.appendChild(wrap);
         });
         el.appendChild(list);
-        global.ClickStackNavigation?.frame(el, stack, ICONS, rowTitle, expand, close);
+        const dismiss = () => (state.stack?.topRef === 'selection:current' ? dismissSelection() : close());
+        global.ClickStackNavigation?.frame(el, stack, ICONS, rowTitle, expand, dismiss);
         if (keepBody) global.ClickStackNavigation?.content(keepBody, stack.expanded, model.selectedInstance(stack, stack.expanded)?.id);
         syncAgreements();
         if (restoreCriticFocus) queueMicrotask(restoreCriticFocus);

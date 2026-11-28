@@ -21,4 +21,7 @@ describe('desktop dock clearance', () => {
         expect(bottomInset({ ...viewport, obstacles: [rect(1000, 850.5, 182, 40)] })).toBe(10);
         expect(bottomInset({ ...viewport, obstacles: [rect(1000, 850.5, 183, 40)] })).toBe(58);
     });
+    it('clears a bottom-right scale control even when centred navigation clears the dock', () => {
+        expect(bottomInset({ ...viewport, obstacles: [rect(650, 850, 300, 40), rect(1480, 856, 110, 34)] })).toBe(52);
+    });
 });

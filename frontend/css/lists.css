@@ -1,46 +1,47 @@
 /* Common list chrome; colours and controls come from the shared theme. */
 #proposals-sheet > .map-sheet-body.lists-body { padding: var(--cb-space-3); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--cb-space-2); overflow: auto; }
-.lists-controls { display: grid; gap: var(--cb-space-2); padding: var(--cb-space-3); border: 1px solid var(--cb-line); border-radius: var(--cb-radius-md); }
+.lists-controls { display: grid; gap: var(--cb-space-2); padding: var(--cb-space-2); border: 1px solid var(--cb-line); border-radius: var(--cb-radius-md); }
 .lists-filters { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cb-space-2); }
 .lists-filters label { display: grid; gap: 4px; min-width: 0; color: var(--cb-text-muted); font-size: .85rem; }
 
 .lists-controls input, .lists-filters select { width: 100%; min-width: 0; }
-.lists-actions { display: grid; gap: var(--cb-space-2); }
+.lists-actions { display: grid; gap: var(--cb-space-1); }
 /* Create, Compare, Import, Imported: two to a row, every button the same size. */
-.lists-actions__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cb-space-2); }
+.lists-actions__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cb-space-1); }
 .lists-actions__grid > .btn, .lists-actions__selecting > .btn { width: 100%; min-width: 0; justify-content: center; white-space: normal; }
 .lists-actions__selecting { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
 .lists-actions__selecting .lists-selection-count { grid-column: 1 / -1; }
 /* While ticking, the selection bar stays in view above a long list. */
 #proposals-sheet .lists-actions:has(.lists-actions__selecting) { position: sticky; top: calc(-1 * var(--cb-space-3)); z-index: var(--cb-z-local-1); padding-block: var(--cb-space-2); background: var(--cb-surface); }
-.lists-actions__help { justify-self: start; font-size: .85rem; }
+.lists-actions__help { justify-self: start; font-size: var(--cb-text-xs); }
 .lists-search-row { display: flex; gap: var(--cb-space-2); align-items: center; }
 .lists-search-row input { flex: 1; }
 .lists-filter-toggle { flex: none; }
-.lists-map-row { display: flex; flex-wrap: wrap; gap: var(--cb-space-2); }
-/* Read from: the app-wide source choice, label beside its select (wrapping on a narrow sheet). */
-.lists-read-from { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-2); color: var(--cb-text-muted); font-size: .85rem; }
-.lists-read-from select { flex: 1 1 10rem; min-width: 0; }
+.lists-map-row { display: flex; flex-wrap: wrap; gap: var(--cb-space-1); }
+/* Read from + Refresh share one compact row so more list cards sit above the fold. */
+.lists-source-row { display: flex; align-items: center; gap: var(--cb-space-2); min-width: 0; }
+.lists-read-from { flex: 1 1 auto; display: flex; align-items: center; gap: var(--cb-space-2); min-width: 0; color: var(--cb-text-muted); font-size: var(--cb-text-xs); white-space: nowrap; }
+.lists-read-from select { flex: 1 1 8rem; min-width: 0; }
 .lists-filter-panel:not([hidden]) { display: grid; gap: var(--cb-space-2); }
 .lists-rows { display: grid; gap: var(--cb-space-2); align-content: start; }
 #proposals-sheet #designs-plans { padding: 0; overflow: visible; flex: none; }
 #proposals-sheet [role="tabpanel"][hidden] { display: none; }
 #proposals-sheet #designs-browse { overflow: visible; flex: none; }
-.lists-item { border: 1px solid var(--cb-line); border-radius: var(--cb-radius-md); padding: var(--cb-space-3); display: grid; gap: var(--cb-space-2); min-width: 0; cursor: pointer; }
+.lists-item { border: 1px solid var(--cb-line); border-radius: var(--cb-radius-md); padding: var(--cb-space-2) var(--cb-space-3); display: grid; gap: var(--cb-space-1); min-width: 0; cursor: pointer; }
 .lists-item.is-selected { border-color: var(--cb-primary); }
 .lists-item__heading { display: flex; align-items: start; gap: var(--cb-space-2); }
 .lists-item__heading { align-items: center; }
 .lists-item__title { margin: 0; overflow-wrap: anywhere; flex: 1; font-size: 1rem; font-weight: 600; }
 .lists-item:focus-visible { outline: 2px solid var(--cb-primary); outline-offset: 2px; }
 .lists-item__selection { padding-block: var(--cb-space-2); }
-.lists-item__badges { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cb-space-2); }
+.lists-item__badges { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cb-space-1) var(--cb-space-2); }
 .lists-item__timestamp { color: var(--cb-text-muted); font-size: var(--cb-text-sm); font-variant-numeric: tabular-nums; }
 .lists-item p, #lists-status { margin: 0; }
-.lists-item__actions { flex-wrap: wrap; }
+.lists-item__actions { flex-wrap: wrap; gap: var(--cb-space-1); }
 #proposals-sheet .designs-panel-tabs { flex-shrink: 0; }
 #proposals-sheet .designs-panel-tabs > button { min-width: 0; flex: 1; }
 
-.lists-refresh { justify-self: end; }
+.lists-refresh { flex: 0 0 auto; }
 
 /* Every tab uses the same inset and spacing, including empty states and file actions. */
 #proposals-sheet #proposal-list-host { display: grid; overflow: visible; flex: none; }

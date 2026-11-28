@@ -83,8 +83,10 @@
             : t('bets.trade.usdcIntro', 'Devnet USDC is test money with no cash value. Prices and positions are separate from points.'));
         section.append(note);
         if (trading.simulationRun()) section.append(el('p', 'bets-account__simulation', t('bets.trade.simulated', 'Simulated test activity · excluded from public standings')));
+        const bar = el('div', 'bets-account__bar');
         const balance = el('p', 'bets-account__balance');
-        balance.setAttribute('aria-live', 'polite'); section.append(balance);
+        balance.setAttribute('aria-live', 'polite'); bar.append(balance);
+        section.append(bar);
         // The line holds a spinner while the balance is read, so the controls below do not move when it lands.
         root.BusyControl.track(balance, trading.readStakeBalance()).then(value => {
             if (!section.isConnected || selected !== trading.asset()) return;
@@ -100,7 +102,7 @@
                 : t('bets.cityToken.none', 'Correct calls earn city tokens: the earlier and cheaper, the more.');
         }).catch(error => { console.error(`[${new Date().toISOString()}] [bets] city token balances failed`, error); });
         if (selected === 'points') {
-            const link = el('button', 'btn btn-quiet', t('bets.trade.linkWallet', 'Link wallet to points history'));
+            const link = el('button', 'btn btn-sm btn-quiet', t('bets.trade.linkWallet', 'Link wallet to points history'));
             link.type = 'button';
             link.addEventListener('click', async () => {
                 track('action_start', { action: 'link-wallet', result: 'started' });
@@ -121,7 +123,8 @@
                     balance.textContent = errorText(error); link.disabled = false;
                 }
             });
-            section.append(link, el('p', 'bets-account__note', t('bets.trade.publicPositions', 'Points positions are public.')));
+            bar.append(link);
+            section.append(el('p', 'bets-account__note', t('bets.trade.publicPositions', 'Points positions are public.')));
             trading.pending().then(value => {
                 if (!section.isConnected || !value) return;
                 const retry = el('button', 'btn btn-quiet', t('bets.trade.checkPending', 'Check pending receipt'));

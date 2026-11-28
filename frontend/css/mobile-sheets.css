@@ -94,8 +94,9 @@
     }
     body.mobile-context-sheet-open #map-shell-bottom-right { visibility: hidden; }
 
-    /* Keep dismissal available to keyboard/assistive navigation without a second visible X. */
-    .mobile-sheet-ready > :is(.panel-header, .map-sheet-header, .cb-dialog__header, .on-map-editor__header, .grain-score-panel__header, .road-panel-header, .site-panel__head, .urban-block-panel-header) .close-circle-btn {
+    /* Keep dismissal available to keyboard/assistive navigation on editors/panels that already carry
+       footer actions; map sheets and dialogs keep a visible 44 px close button beside the drag handle. */
+    .mobile-sheet-ready > :is(.panel-header, .on-map-editor__header, .grain-score-panel__header, .road-panel-header, .site-panel__head, .urban-block-panel-header) .close-circle-btn {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -110,6 +111,11 @@
         width: 44px;
         height: 44px;
         clip-path: none;
+    }
+    .mobile-sheet-ready > :is(.map-sheet-header, .cb-dialog__header) .close-circle-btn {
+        flex: 0 0 auto;
+        min-width: 44px;
+        min-height: 44px;
     }
 
     .mobile-sheet-ready > :is(.map-sheet-body, .cb-dialog__body, .panel-body) {
