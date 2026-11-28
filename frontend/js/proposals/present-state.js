@@ -145,13 +145,14 @@
      * (corridor pieces apart in `corridors`); cadastral: the parcels themselves. A corridor piece and
      * a park, square or lake piece are public; another design piece is private. A parcel no piece
      * covers is untouched and splits as it is today: a road parcel is public, the rest is public
-     * where OpenStreetMap parks and squares cover it and private elsewhere.
+     * where OpenStreetMap parks and squares cover it and private elsewhere. keptOpenSpaceM2 is that
+     * mapped park and square land of the untouched non-road parcels: the open space the plan keeps.
      */
     function splitLand({ pieces = [], corridors = [], cadastral = [], isRoad = () => false, spaces = [], ops }) {
         const anchorsOf = feature => (feature && feature.properties && Array.isArray(feature.properties.cadastreParcelIds) ? feature.properties.cadastreParcelIds : []).map(String);
         const idOf = feature => String(feature && feature.properties && (feature.properties.parcelId ?? feature.properties.id));
         const covered = new Set();
-        let publicM2 = 0, privateM2 = 0;
+        let publicM2 = 0, privateM2 = 0, keptOpenM2 = 0;
         corridors.forEach(piece => { anchorsOf(piece).forEach(id => covered.add(id)); publicM2 += ops.areaOf(piece); });
         pieces.forEach(piece => {
             const props = piece.properties || {};
@@ -167,11 +168,13 @@
         cadastral.forEach(parcel => {
             if (covered.has(idOf(parcel))) return;
             const area = ops.areaOf(parcel);
-            const open = isRoad(idOf(parcel)) ? area : coveredM2(parcel, spaces, ops);
+            const road = isRoad(idOf(parcel));
+            const open = road ? area : coveredM2(parcel, spaces, ops);
             publicM2 += open;
             privateM2 += area - open;
+            if (!road) keptOpenM2 += open;
         });
-        return { publicLandM2: publicM2, privateLandM2: privateM2 };
+        return { publicLandM2: publicM2, privateLandM2: privateM2, keptOpenSpaceM2: keptOpenM2 };
     }
 
     /**
@@ -449,17 +452,16 @@
             if (!parcels.length) throw new Error('The chosen land has no cadastral parcels.');
             const [spaces, isRoad, records] = await Promise.all([publicSpaces(box), roadTest(box), existingOn(parcels, assumptions.floorHeightM)]);
             const land = splitLand({ cadastral: parcels, isRoad, spaces, ops });
-            // Nothing is designed here: the designs' yield is empty but for today's parks and squares,
-            // and every existing building is one that remains.
+            // Nothing is designed here: the designs' yield is empty, every existing building is one that
+            // remains, and today's parks and squares are open space kept (land.keptOpenSpaceM2).
             const designs = win.__planYield.planYield([], assumptions);
-            designs.total.openSpaceM2 = parcels.reduce((sum, parcel) => sum + (isRoad(keyOf(parcel)) ? 0 : coveredM2(parcel, spaces, ops)), 0);
             const parcelAreaM2 = parcels.reduce((sum, parcel) => sum + ops.areaOf(parcel), 0);
             const landAreaM2 = ops.areaOf(landFeature);
             log(`${title}: ${parcels.length} parcels, ${records.length} buildings, ${Math.round(land.publicLandM2)} m² public`);
             return { unavailable: false, planTitle: title, proposalsTotal: 0, proposalsCounted: 0, yield: designs,
                 remainingYield: win.__planYield.planYield(records, assumptions), remainingRecords: records,
                 parcelCount: parcels.length, parcelProduced: 0, parcelConsumed: 0, parcelMeasuredCount: parcels.length,
-                parcelMeasuredArea: parcelAreaM2, openGroundM2: null, planAreaM2: landAreaM2, ...land };
+                parcelMeasuredArea: parcelAreaM2, openGroundM2: null, planAreaM2: landAreaM2, landFeature, ...land };
         }
 
         // Compare's unapplied plan sides clear standing buildings with the same ground and rule.

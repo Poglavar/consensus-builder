@@ -235,6 +235,8 @@
             // buildings (or why not): the land split, and the existing buildings the plan leaves standing.
             publicLandM2: snapshot.land ? snapshot.land.publicLandM2 : null,
             privateLandM2: snapshot.land ? snapshot.land.privateLandM2 : null,
+            // The mapped parks and squares on the land the plan leaves untouched: open space it keeps.
+            keptOpenSpaceM2: snapshot.land && finiteNumber(snapshot.land.keptOpenSpaceM2) ? snapshot.land.keptOpenSpaceM2 : null,
             remainingYield: Array.isArray(snapshot.remaining) ? api.planYield(snapshot.remaining, { ...assumptions, unitsOf: units?.standing?.unitsOf }) : null,
             unitsCounting: snapshot.unitsCounting === true, unitsError: units?.error || null,
             groundError: snapshot.groundError || null,
@@ -261,11 +263,11 @@
         "buildings-new": "Buildings the designs add that are not redrawn existing ones, with their whole floor area (mansard storeys included). A building with no height counts but adds no floor area.",
         "buildings-extended": "Existing buildings a design redraws on their own footprint (adding a mansard, say), with only the floor area added: the redrawn building less what it had. Reads — while any of them has no known existing height.",
         "demolished": "Existing buildings on the plan's land that its designs and roads clear, whole (under 10 m² or 15% left) or in part, with the footprint and floor area removed. Extended buildings are not counted.",
-        "height": "The tallest building the designs draw, to the top of any mansard roof, and the most storeys of any building (possibly a different one). Extended existing buildings count; untouched existing ones do not.",
+        "height": "The tallest building the designs draw, new or extended, to the top of any mansard roof, and the most storeys of any of them (possibly a different one). Existing buildings the plan leaves untouched are not included, so the Present state column reads —.",
         "floor-area": "Gross floor area of every building standing after the plan: new buildings, extended ones in full (existing storeys included) and existing ones that remain. Not new floor area alone. Buildings with no known height are left out.",
-        "far": "Gross floor area standing after the plan (existing buildings that remain included) divided by the plan area. Reads — when existing buildings could not be read.",
-        "coverage": "Share of the plan area under the footprints of every building standing after the plan, new and existing, with overlaps counted once.",
-        "open-space": "Parks, squares and lakes the designs create, as built (less any road through them). Existing parks the plan keeps are not counted. Present state: parks and squares OpenStreetMap maps on non-road parcels; water is not counted.",
+        "far": "Gross floor area standing after the plan (existing buildings that remain included) divided by the plan area. Reads — when existing buildings could not be read. Present state: today's floor area on the same land.",
+        "coverage": "Share of the plan area under the footprints of every building standing after the plan, new and existing, with overlaps counted once. Present state: today's buildings.",
+        "open-space": "Parks, squares and lakes the designs create, as built (less any road through them), plus the parks and squares OpenStreetMap maps on land the plan leaves untouched. Existing water is not read. Present state: today's mapped parks and squares.",
         "green-area": "Parks the designs draw on the plan's land, as drawn (a road through one is not subtracted). Squares, lakes and existing parks are not counted.",
         "road-area": "Road corridors the designs draw on the plan's land, with overlaps counted once. Existing roads the plan does not redraw are not counted.",
         "public-land": "Parcel land in public use after the plan: designed roads, parks, squares and lakes, plus untouched road parcels and parts of other untouched parcels that OpenStreetMap maps as parks or squares. Open ground on no parcel is not counted.",
@@ -274,7 +276,7 @@
         "people": "Apartments × people per apartment, rounded: the residents of all buildings standing after the plan, not only of new ones.",
         "jobs": "Workplaces in every building standing after the plan, existing ones included, not new jobs alone: non-housing floor area × net share, plus laid-out shop and work space, ÷ 30 m² per job.",
         "build-out": "The first and last year in which the designs' construction windows end, how many distinct such years there are, and how many designs have no schedule.",
-        "permitted": "Each building the designs draw (extended ones included) checked against the Permitted layer's limits where it stands: how many break them, with their floor area, how many are within, and how many are unclear.",
+        "permitted": "Each building the designs draw (extended ones included) checked against the Permitted layer's limits where it stands: how many break them, with their floor area, how many are within, and how many are unclear. On one parcel (Measure on), only the part of each building on that parcel.",
         "sales-value": "Gross floor area of every building standing after the plan, existing floor area that is kept included, × the sale price. Not the value of the new floor area alone, which Profit and Profit share use.",
         "total-cost": "Construction, development charge, plot acquisition and the sale tax inside the new floor area's value, less any reclaimed tax. New floor area means new buildings plus what extensions add; kept existing floor area costs nothing.",
         "cost-construction": "New floor area (new buildings plus what extensions add) × the construction cost per m². Existing floor area that is kept costs nothing.",
@@ -318,7 +320,7 @@
         { key: 'buildings-new', i18nKey: 'sidebar.proposals.planStats.buildingsNew', label: 'of which new (floor area m²)' },
         { key: 'buildings-extended', i18nKey: 'sidebar.proposals.planStats.buildingsExtended', label: 'of which existing, extended (floor area added m²)' },
         { key: 'floor-area', i18nKey: 'sidebar.proposals.planStats.floorArea', label: 'Gross floor area (m²)' },
-        { key: 'open-space', i18nKey: 'sidebar.proposals.planStats.openSpace', label: 'Open space — parks, squares, water (m²)' },
+        { key: 'open-space', i18nKey: 'sidebar.proposals.planStats.openSpace', label: 'Open space — parks, squares, designed lakes (m²)' },
         { key: 'public-land', i18nKey: 'sidebar.proposals.planStats.publicLand', label: 'Public land — roads, parks, squares (m²)' },
         { key: 'private-land', i18nKey: 'sidebar.proposals.planStats.privateLand', label: 'Private land (m²)' },
         { key: 'apartments', i18nKey: 'sidebar.proposals.planStats.apartments', label: 'Apartments' },
@@ -337,7 +339,7 @@
     const DECISION_ROWS = {
         'parcels-taken': { i18nKey: 'planCompare.rows.parcelsTaken', label: 'Existing parcels taken' },
         demolished: { i18nKey: 'planCompare.rows.demolished', label: 'Existing buildings replaced (footprint, floor area)' },
-        height: { i18nKey: 'planCompare.rows.height', label: 'New buildings: maximum height · most storeys' },
+        height: { i18nKey: 'planCompare.rows.height', label: 'Designed buildings (new and extended): tallest · most storeys' },
         far: { i18nKey: 'planCompare.rows.far', label: 'Floor-area ratio (gross floor area ÷ land)' },
         coverage: { i18nKey: 'planCompare.rows.coverage', label: 'Site coverage (buildings ÷ land)' },
         'green-area': { i18nKey: 'planCompare.rows.greenArea', label: 'Green area — parks (m²)' },
@@ -780,7 +782,9 @@
                 : designs.extendedUnmeasured > 0 ? `${formatNumber(designs.extendedBuildings)} (—)`
                 : built(designs.extendedBuildings, Math.max(0, designs.extendedGrossM2 - designs.keptFloorAreaM2)),
             'floor-area': formatNumber(total.grossFloorAreaM2),
-            'open-space': formatNumber(total.openSpaceM2),
+            // What the designs create, and the mapped parks and squares on the land they leave untouched
+            // (the present state's are all of that kind).
+            'open-space': formatNumber(total.openSpaceM2 + (finiteNumber(stats.keptOpenSpaceM2) ? stats.keptOpenSpaceM2 : 0)),
             'public-land': measured(stats.publicLandM2),
             'private-land': measured(stats.privateLandM2),
             apartments: stats.unitsCounting ? tPlanStats('sidebar.proposals.planStats.countingUnits', 'Counting…')
@@ -1230,14 +1234,13 @@
                 whole: formatNumber(demolition.buildingsRemoved), cut: formatNumber(demolition.buildingsCut),
                 footprint: formatSquareMetres(demolition.removedFootprintM2),
                 floorArea: finiteNumber(demolition.removedFloorAreaM2) ? formatSquareMetres(demolition.removedFloorAreaM2) : '—' }),
-            height: !d ? '—' : d.buildings === 0 ? tPlanStats('planCompare.noNewBuildings', 'No new buildings')
-                : !finiteNumber(d.maxHeightM) ? '—'
+            height: !d ? '—' : !finiteNumber(d.maxHeightM) ? (d.buildings === 0 && !entry.present ? tPlanStats('planCompare.noNewBuildings', 'No new buildings') : '—')
                 : tPlanStats('planCompare.heightValue', '{{height}} m · {{storeys}} storeys', { height: formatNumber(d.maxHeightM, 1), storeys: measured(d.maxStoreys) }),
             far: d ? measured(d.floorAreaRatio, 2) : '—',
             coverage: d && finiteNumber(d.siteCoveragePercent) ? CbFormat.formatPercent(d.siteCoveragePercent, { ofHundred: true, maxFractionDigits: 1, missing: '—' }) : '—',
             'green-area': d ? measured(d.greenAreaM2) : '—',
             'road-area': d ? measured(d.roadAreaM2) : '—',
-            'build-out': !d ? '—' : !periods ? tPlanStats('planCompare.noSchedule', 'No schedule')
+            'build-out': !d || entry.present ? '—' : !periods ? tPlanStats('planCompare.noSchedule', 'No schedule')
                 : tPlanStats(periods.unscheduled ? 'planCompare.periodsUnscheduled' : 'planCompare.periods',
                     periods.unscheduled ? '{{first}}–{{last}} · {{count}} periods · {{unscheduled}} designs unscheduled' : '{{first}}–{{last}} · {{count}} periods',
                     { first: String(periods.first), last: String(periods.last), count: formatNumber(periods.periods), unscheduled: formatNumber(periods.unscheduled) }),
@@ -1270,6 +1273,22 @@
                 periods: api.periodSummary(stats.yield) };
         } catch (error) {
             console.error(`[${new Date().toISOString()}] [PlanCompare] the built form of ${snapshot.plan?.content?.title || 'a plan'} could not be measured`, error);
+            return null;
+        }
+    }
+
+    // The present state's built form: the coverage and floor-area ratio of what stands on the land now.
+    // Nothing is designed there, so it has no designed height, road or green area.
+    function presentDecision(stats) {
+        const api = decisionApi();
+        if (!api || !stats?.landFeature) return null;
+        try {
+            const form = api.builtForm({ records: [], standing: stats.remainingRecords || [], landFeature: stats.landFeature, turf: window.turf });
+            const land = form.landAreaM2, gfa = standingTotal(stats).grossFloorAreaM2;
+            return { ...form, roadAreaM2: null, greenAreaM2: null, periods: null,
+                floorAreaRatio: finiteNumber(land) && land > 0 && finiteNumber(gfa) ? gfa / land : null };
+        } catch (error) {
+            console.error(`[${new Date().toISOString()}] [PlanCompare] the present state's built form could not be measured`, error);
             return null;
         }
     }
@@ -1480,13 +1499,14 @@
                 const stats = await window.PresentState.measure({ title: present.title, basis: basisPlans, assumptions });
                 if (token !== measuring) return;
                 present.stats = { ...stats, unitsCounting: true };
+                present.stats.decision = presentDecision(present.stats);
                 present.measuring = false;
                 figure(present, rederiveStats(present.stats, current()));
                 draw();
                 // Today's buildings laid out as the plans' are, so the columns count alike.
                 const units = await countUnits([], stats.remainingRecords, [], signal);
                 if (token !== measuring) return;
-                present.stats = { ...stats, unitsCounting: false, unitsError: units.error || null,
+                present.stats = { ...stats, decision: present.stats.decision, unitsCounting: false, unitsError: units.error || null,
                     remainingYield: yieldApi().planYield(stats.remainingRecords, { ...assumptions, unitsOf: units.standing?.unitsOf }) };
                 figure(present, rederiveStats(present.stats, current()));
             } catch (error) {
@@ -1538,6 +1558,8 @@
                 row.entry.measuring = false;
                 draw();
             }
+            if (token !== scoping) return;
+            void checkPermitted(prepared);
             await countPlans(token);
         }
         scopeSelect.addEventListener('change', () => { void rescope(scopeSelect.value); });
@@ -1708,12 +1730,13 @@
         }
 
         // Each plan's new buildings against the Permitted limits where they stand, one plan after
-        // another once the core figures are in (planning/permitted-advisor.js checkPlan). The whole
-        // plan is checked, whatever the scope.
+        // another once the core figures are in (planning/permitted-advisor.js checkPlan). On one parcel
+        // (Measure on), the part of each building on it; a newer scope stops an older check.
         async function checkPermitted(rows) {
             const api = decisionApi();
+            const token = scoping;
             for (const row of rows) {
-                if (signal.aborted) return;
+                if (signal.aborted || token !== scoping) return;
                 const entry = row.entry;
                 if (!window.PermittedAdvisor?.checkPlan || !window.PermittedCheck || !api) {
                     entry.permitted = { state: 'notChecked', reason: tPlanStats('planCompare.permitted.noChecker', 'the rule check is not loaded') };
@@ -1725,17 +1748,19 @@
                 refresh(entry);
                 draw();
                 try {
-                    const buildings = api.permittedBuildings(row.base.records);
-                    if (!buildings.length) entry.permitted = { state: 'noBuildings' };
-                    else {
+                    const buildings = api.permittedBuildings(scopeOf(row.base).records);
+                    let verdict = { state: 'noBuildings' };
+                    if (buildings.length) {
                         const result = await window.PermittedAdvisor.checkPlan({ buildings, site: null });
                         const floorArea = new Map(buildings.map(building => [building.id, building.floorAreaM2]));
-                        entry.permitted = !result ? { state: 'notChecked', reason: tPlanStats('planCompare.permitted.superseded', 'the check was stopped') }
+                        verdict = !result ? { state: 'notChecked', reason: tPlanStats('planCompare.permitted.superseded', 'the check was stopped') }
                             : result.status === 'unavailable' ? { state: 'notChecked', reason: result.reason || tPlanStats('permittedCheck.status.unavailable', 'The Permitted source could not be read') }
                                 : api.permittedSummary(result, id => floorArea.get(id) ?? null);
                     }
+                    if (token !== scoping) return;
+                    entry.permitted = verdict;
                 } catch (error) {
-                    if (signal.aborted) return;
+                    if (signal.aborted || token !== scoping) return;
                     console.error(`[${new Date().toISOString()}] [PlanCompare] the Permitted limits of ${entry.title} could not be checked`, error);
                     entry.permitted = { state: 'notChecked', reason: error && error.message ? error.message : String(error) };
                 }

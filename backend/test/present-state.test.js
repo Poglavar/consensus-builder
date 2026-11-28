@@ -53,6 +53,8 @@ describe('public and private land', () => {
         const split = State.splitLand({ cadastral: [parcelA, parcelB, road], isRoad: id => id === 'R', spaces: [park], ops });
         expect(split.publicLandM2).toBeCloseTo(area(road) + area(park), 0);
         expect(split.privateLandM2).toBeCloseTo(area(parcelA) - area(park) + area(parcelB), 0);
+        // The park on untouched land is open space kept; a road parcel is not open space.
+        expect(split.keptOpenSpaceM2).toBeCloseTo(area(park), 0);
     });
 
     it('counts a design’s corridor and park pieces as public and its plots as private', () => {
@@ -65,6 +67,8 @@ describe('public and private land', () => {
             isRoad: id => id === 'R', spaces: [box(15.9, 45.8, 0.01)], ops });
         expect(split.publicLandM2).toBeCloseTo(area(corridor) + area(park) + area(road), 0);
         expect(split.privateLandM2).toBeCloseTo(area(plot), 0);
+        // Every parcel is touched by a design or a road: no mapped park is kept as it is.
+        expect(split.keptOpenSpaceM2).toBe(0);
     });
 
     it('never counts more park cover than the parcel has', () => {

@@ -1,6 +1,6 @@
 // proposals/plan-decision.js — the decision-sheet figures of Compare plans (plan-stats.js) that MCP
-// ugt_compare (backend/agents/mcp-compare.js) reads by the same rules: built form (tallest new
-// building, site coverage, floor-area ratio), road and green area, the totals of what a plan
+// ugt_compare (backend/agents/mcp-compare.js) reads by the same rules: built form (tallest building
+// the designs draw, site coverage, floor-area ratio), road and green area, the totals of what a plan
 // demolishes, the plots its money buys, its build-out periods in brief, its Permitted-limit verdict and
 // the agreements backing it. Pure: features and records in, figures out; geometry operations (turf) come from the caller.
 // A figure that cannot be measured is null with its reason, never 0. window.__planDecision.
@@ -44,8 +44,9 @@
     }
 
     /**
-     * The built form of a plan: its tallest new building (height and storeys by plan-yield's rules),
-     * and over its land the site coverage of every building standing after it (building-density-stats
+     * The built form of a plan: the tallest building its designs draw, new or extended (height and
+     * storeys by plan-yield's rules), and over its land the site coverage of every building standing
+     * after it (building-density-stats
      * summarizeDensity: the union of their footprints ÷ the land) and the floor-area ratio (the gross
      * floor area standing ÷ the land, the GFA row's own number). records: the plan's designs;
      * standing: the existing building records it leaves. Without land the ratios are null.

@@ -520,6 +520,13 @@ describe('comparing plans', () => {
         const east = parcel('E-1', rect(15.8860, 43.7350, 15.8870, 43.7365));
         const onBoth = cid => ({ ...block(cid), cadastreParcelIds: ['W-1', 'E-1'] });
         const window = openDialog(plan);
+        // The Permitted check gets the buildings of the chosen parcel only (their floor area there).
+        const checked = [];
+        window.PermittedCheck = {};
+        window.PermittedAdvisor = { checkPlan: async ({ buildings }) => {
+            checked.push(buildings.reduce((sum, building) => sum + building.floorAreaM2, 0));
+            return { status: 'pass', buildings: {}, checks: [] };
+        } };
         await window.comparePlanStats([
             { content: { title: 'Two blocks' }, records: [onBoth('d-1'), onBoth('d-2')], parcels: [west, east] },
             { content: { title: 'One block' }, records: [onBoth('d-1')], parcels: [west, east] }
@@ -544,6 +551,9 @@ describe('comparing plans', () => {
         // Half of each building stands on the west parcel.
         expect(onWest[0] / whole[0]).toBeCloseTo(0.5, 1);
         expect(onWest[1] / whole[1]).toBeCloseTo(0.5, 1);
+        expect(checked).toHaveLength(4);
+        expect(checked[2] / checked[0]).toBeCloseTo(0.5, 1);
+        expect(checked[3] / checked[1]).toBeCloseTo(0.5, 1);
         expect(find('planCompareBasis')).not.toBeNull();
         const note = (function walk(node) { if (String(node.className || '').includes('plan-compare__scope-note')) return node; for (const child of node.children) { const hit = walk(child); if (hit) return hit; } return null; })(window.openedDialog.body);
         expect(note.hidden).toBe(false);
@@ -697,7 +707,7 @@ describe('Compare plans as a decision sheet', () => {
             records: [block('d-1'), block('d-2')],
             cleared: [{ before: { ...block(null), proposalId: 'built:x' }, after: null }] }]);
         await settle();
-        expect(row(window, 'New buildings: maximum height')[2]).toBe('17.5 m · 5 storeys');
+        expect(row(window, 'Designed buildings')[2]).toBe('17.5 m · 5 storeys');
         // Two 5-storey blocks over the same land: twice the land in floor area per storey.
         expect(row(window, 'Floor-area ratio')[2]).toBe('10.00');
         expect(row(window, 'Site coverage')[2]).toContain('100');
@@ -719,13 +729,30 @@ describe('Compare plans as a decision sheet', () => {
         expect(lead.href).toBe(`https://explorer.solana.com/address/${SPONSOR}?cluster=devnet`);
     });
 
+    // Today's figures where they exist: coverage and floor-area ratio of what stands on the land now;
+    // nothing is designed, so no designed height, green or road area or build-out.
+    it('gives the present state today\'s built form', async () => {
+        const window = decisionWindow();
+        const measure = window.PresentState.measure;
+        window.PresentState.measure = async options => ({ ...(await measure(options)), landFeature: land });
+        await window.comparePlanStats([{ cid: 'plan-1', landFeature: land, content: { title: 'Two blocks' }, records: [block('d-1'), block('d-2')] }]);
+        await settle();
+        expect(row(window, 'Designed buildings')[1]).toBe('—');
+        // Three 5-storey blocks stand there today, each over the whole land.
+        expect(row(window, 'Floor-area ratio')[1]).toBe('15.00');
+        expect(row(window, 'Site coverage')[1]).toContain('100');
+        expect(row(window, 'Green area')[1]).toBe('—');
+        expect(row(window, 'Road area')[1]).toBe('—');
+        expect(row(window, 'Build-out by period')[1]).toBe('—');
+    });
+
     it('says why a figure is missing instead of a 0', async () => {
         const window = decisionWindow({ permitted: async () => ({ status: 'unavailable', buildings: {}, checks: [], reason: 'Planning sources HTTP 503' }) });
         await window.comparePlanStats([{ content: { title: 'Unpublished' }, records: [{ ...block('d-1'), buildingProposal: { buildings: [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: SIBENIK } }] } }] },
             { cid: 'plan-1', content: { title: 'Published' }, records: [block('d-1')] }]);
         await settle();
         // A building that states no height has no tallest height; a plan without land has no ratios.
-        expect(row(window, 'New buildings: maximum height')[2]).toBe('—');
+        expect(row(window, 'Designed buildings')[2]).toBe('—');
         expect(row(window, 'Floor-area ratio')[2]).toBe('—');
         expect(row(window, 'Build-out by period')[2]).toBe('No schedule');
         expect(row(window, 'Permitted limits')[2]).toBe('Not checked: Planning sources HTTP 503');
@@ -778,7 +805,7 @@ describe('Compare plans as a decision sheet', () => {
         const lines = window.saved.content.replace(/^\uFEFF/, '').trim().split('\r\n');
         expect(window.saved.name).toMatch(/^compare-plans-\d{4}-\d{2}-\d{2}\.csv$/);
         expect(lines[0]).toBe(',Present state,"Two blocks, east (plan-1)",One block');
-        expect(lines.filter(line => line.startsWith('New buildings: maximum height · most storeys,'))).toHaveLength(1);
+        expect(lines.filter(line => line.startsWith('Designed buildings (new and extended): tallest · most storeys,'))).toHaveLength(1);
         expect(lines.find(line => line.startsWith('Agreements backing the plan,'))).toContain('Not minted');
         expect(lines).toContain('Assumptions');
         expect(lines.some(line => /^m² per apartment,65$/.test(line))).toBe(true);
@@ -819,6 +846,19 @@ describe('public and private land in Plan stats', () => {
         expect(digits(slot(window, 'buildings'))).toBe(4);
         expect(digits(slot(window, 'buildings-remaining'))).toBe(1);
         expect(digits(slot(window, 'buildings-new'))).toBe(3);
+    });
+
+    // Open space is what the designs create plus the mapped parks and squares on land they leave
+    // untouched, as the present state counts today's.
+    it('counts the parks and squares the plan keeps as open space', async () => {
+        const window = openDialog(plan);
+        const groundOf = window.PresentState.groundOf;
+        window.PresentState.groundOf = async snapshot => {
+            const ground = await groundOf(snapshot);
+            return { ...ground, land: { ...ground.land, keptOpenSpaceM2: 250 } };
+        };
+        await window.showPlanStatsModal({ content: { title: 'Garden plan' } });
+        expect(slot(window, 'open-space')).toBe('250');
     });
 
     it('says why when they cannot be read, and keeps every other figure', async () => {
