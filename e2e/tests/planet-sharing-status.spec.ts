@@ -34,6 +34,7 @@ test('city button shows the localized World view action on hover and keyboard fo
   await expect(city).toBeHidden();
   await page.evaluate(() => (window as any).i18n.setLanguage('fr'));
   await expect(action).toHaveText('Vue du monde');
+  expect(await action.evaluate(label => label.scrollWidth <= label.clientWidth)).toBe(true);
   await expect(chip).toHaveAccessibleName(/Vue du monde/);
   await page.keyboard.press('Enter');
   await expect(page.locator('#world-view')).toBeVisible({ timeout: 15_000 });

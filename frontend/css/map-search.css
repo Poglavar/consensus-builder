@@ -53,7 +53,7 @@ body.app-loading .map-search {
     align-items: center;
     align-content: center;
     column-gap: 6px;
-    max-width: 140px;
+    max-width: 12em;
     height: 34px;
     padding: 0 12px;
     border: none;
@@ -104,13 +104,13 @@ body.three-mode-active .map-search :is(.map-search__chip-label, .map-search__chi
 /* Both labels size the same cell, so the magnifier stays put when the destination appears. */
 .map-search__chip-action { visibility: hidden; }
 
-@media (hover: hover) {
+@media (hover: hover) and (min-width: 768px) {
     .map-search__chip:is(:hover, :focus-visible) .map-search__chip-label { visibility: hidden; }
     .map-search__chip:is(:hover, :focus-visible) .map-search__chip-action { visibility: visible; }
 }
 
-/* Without hover, the destination gets the whole width under the globe and city. */
-@media (hover: none) {
+/* On touchscreens and in the compact toolbar, show the destination below the globe and city. */
+@media (hover: none), (max-width: 767.98px) {
     .map-search__chip-action {
         grid-area: 2 / 1 / auto / -1;
         visibility: visible;
@@ -355,8 +355,12 @@ body.three-mode-active .map-search :is(.map-search__chip-label, .map-search__chi
     .map-search__chip {
         min-width: 0;
         max-width: 96px;
-        padding: 0 10px;
+        height: 100%;
+        padding: 0 2px;
+        gap: 0 3px;
     }
+
+    .map-search__chip-label { font-size: var(--cb-text-sm); }
 
     /* Exploring: compass + the place name ("Explore · Tokyo" truncated to "Explor…" before). */
     body.explore-city {
@@ -370,7 +374,6 @@ body.three-mode-active .map-search :is(.map-search__chip-label, .map-search__chi
 
     .map-search__chip.is-explore {
         max-width: 106px;
-        padding: 0 8px;
     }
 
     .map-search__chip.is-explore .map-search__chip-label {
@@ -436,21 +439,11 @@ body.three-mode-active .map-search :is(.map-search__chip-label, .map-search__chi
     :root { --map-search-compact-width: 120px; }
     body.explore-city { --map-search-compact-width: 120px; }
     .map-search__chip,
-    .map-search__chip.is-explore { max-width: 76px; padding: 0 4px; gap: 4px; }
-}
-
-@media (hover: none) and (max-width: 767.98px) {
-    .map-search__chip,
-    .map-search__chip.is-explore {
-        height: 100%;
-        padding-inline: 2px;
-        gap: 0 3px;
-    }
-    .map-search__chip-label { font-size: var(--cb-text-sm); }
+    .map-search__chip.is-explore { max-width: 76px; }
 }
 
 /* The smallest phones only have room for one name. Keep it above a globe and picker arrow. */
-@media (hover: none) and (max-width: 374.98px) {
+@media (max-width: 374.98px) {
     .map-search__chip { grid-template-columns: 1fr 1fr; }
     .map-search__chip-label { grid-area: 1 / 1 / auto / -1; }
     .map-search__chip-action { display: none; }
