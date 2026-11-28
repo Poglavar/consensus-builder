@@ -4,9 +4,10 @@
 // [x, y] rings in any unit with `metresPerUnit` to convert, heights are metres. The 3D view turns
 // the result into meshes (three-rule-roofs.js); tests run it without a browser.
 //
-// The ridge runs along the side the building faces: the orientation holding the most exterior wall
-// length, where walls shared with neighbouring buildings of the same design (party walls) do not
-// count. For a free-standing house that is its longer side. The roof starts at the top of the last
+// The ridge runs along the side the building faces. A building with walls shared with neighbouring
+// buildings of the same design (party walls) faces across them, so its ridge runs at right angles to
+// its party walls and a terrace keeps one ridge line, its end houses too, however deep they are. A
+// free-standing building faces along the orientation holding the most wall length: its longer side. The roof starts at the top of the last
 // floor, so the attic has walls only where the roof rises above that line, which is the gables.
 //
 // A roof is a profile: its height as a function of the distance in from its nearest sloping side.
@@ -99,11 +100,23 @@
         });
     }
 
-    // The facade direction: the edge orientation (mod 180°) carrying the most exterior length.
+    // The facade direction. With party walls: at right angles to them (their dominant orientation).
+    // Free-standing: the edge orientation (mod 180°) carrying the most wall length.
     function ridgeAxis(ring, party) {
         const edges = edgesOf(ring);
-        const exterior = edges.filter((e, i) => !party[i] && e.length > 0);
-        const candidates = exterior.length ? exterior : edges.filter(e => e.length > 0);
+        const shared = edges.filter((e, i) => party[i] && e.length > 0);
+        if (shared.length) {
+            const [x, y] = dominantAxis(shared);
+            // The perpendicular, in the same half-turn [0°, 180°) every axis is given in.
+            const turned = ((Math.atan2(x, -y) % Math.PI) + Math.PI) % Math.PI;
+            return [Math.cos(turned), Math.sin(turned)];
+        }
+        return dominantAxis(edges.filter(e => e.length > 0));
+    }
+
+    // The edge orientation (mod 180°) carrying the most length among `candidates`, averaged over the
+    // edges within AXIS_TOLERANCE_DEG of it.
+    function dominantAxis(candidates) {
         const tolerance = AXIS_TOLERANCE_DEG * Math.PI / 180;
         const angle = e => ((Math.atan2(e.dir[1], e.dir[0]) % Math.PI) + Math.PI) % Math.PI;
         let best = null;

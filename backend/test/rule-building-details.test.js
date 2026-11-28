@@ -32,6 +32,16 @@ describe('the ridge', () => {
         expect(D.roofFrame(narrow).axis[1]).not.toBeCloseTo(0, 3); // alone, it would turn
     });
 
+    // The end of a terrace keeps the terrace's ridge: its one party wall decides, not its long free
+    // side wall (5 m frontage, 14 m deep: front and back walls add up to less than the side wall).
+    it('runs at right angles to the party wall at the end of a deep terrace', () => {
+        const end = [[0, 0], [5, 0], [5, 14], [0, 14]];
+        const party = D.partyEdges(D.ccw(end), [[[-5, 0], [0, 0], [0, 14], [-5, 14]]], 1);
+        expect(party).toEqual([false, false, false, true]);
+        expect(Math.abs(D.roofFrame(end, { party }).axis[0])).toBeCloseTo(1, 6);
+        expect(Math.abs(D.roofFrame(end, { party, kind: 'mansard' }).axis[0])).toBeCloseTo(1, 6);
+    });
+
     it('scales heights by metresPerUnit when plan units are not metres', () => {
         const frame = D.roofFrame(house.map(([x, y]) => [x * 2, y * 2]), { metresPerUnit: 0.5 });
         expect(frame.riseM).toBeCloseTo(5 * tan, 6);
