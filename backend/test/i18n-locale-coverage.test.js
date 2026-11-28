@@ -18,6 +18,7 @@ const PLURAL_FORMS = ['zero', 'one', 'two', 'few', 'many', 'other'];
 const DYNAMIC_KEY_PREFIXES = [
     'sidebar.parcels.stateLand.stage.', // state-land.js STAGES; each stage has a key in every locale
     'planDialog.',
+    'statDefinitions.',            // plan-stats.js: each figure's definition by its row key (DEFINITIONS)
     'lists.critics.',              // the picker shares the animal id across display and localized labels
     'squareCritic.',               // the Cat selects labels for results with and without building data
     'beaverCritic.',               // the Beaver labels opening outcomes and scenario controls

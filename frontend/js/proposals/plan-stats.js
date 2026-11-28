@@ -250,6 +250,66 @@
         return node;
     }
 
+    // What each figure counts, in a sentence or two (statDefinitions.<key>): opened from its label, so
+    // what a number covers is never guessed from its name. Filled per row key below.
+    const DEFINITIONS = {
+        "plan-area": "The land the plan's designs take: each design's site, or its declared parcels where it has none, joined. Open ground is included; the untouched rest of a parcel it touches is not. Present state: the same land.",
+        "resulting-parcels": "How many parcels lie on the plan's land once it is built (cut remainders and new plots; slivers under 1 m² ignored), and their average area there. Road corridors and open ground are not parcels. Present state: today's parcels.",
+        "parcels-taken": "Existing parcels the designs declare that no longer exist under their own number: merged, replaced or fully re-divided. A parcel only cut, whose remainder keeps its number, is not counted.",
+        "buildings": "Every building standing on the plan's land afterwards (the designs' buildings, extended ones included, plus existing buildings kept whole or in part) and their summed footprint. Buildings with no known height are counted too.",
+        "buildings-remaining": "Existing buildings the plan neither clears nor extends, including what is left of ones it cuts, with their floor area. A building with no known height counts but adds no floor area.",
+        "buildings-new": "Buildings the designs add that are not redrawn existing ones, with their whole floor area (mansard storeys included). A building with no height counts but adds no floor area.",
+        "buildings-extended": "Existing buildings a design redraws on their own footprint (adding a mansard, say), with only the floor area added: the redrawn building less what it had. Reads — while any of them has no known existing height.",
+        "demolished": "Existing buildings on the plan's land that its designs and roads clear, whole (under 10 m² or 15% left) or in part, with the footprint and floor area removed. Extended buildings are not counted.",
+        "height": "The tallest building the designs draw, to the top of any mansard roof, and the most storeys of any building (possibly a different one). Extended existing buildings count; untouched existing ones do not.",
+        "floor-area": "Gross floor area of every building standing after the plan: new buildings, extended ones in full (existing storeys included) and existing ones that remain. Not new floor area alone. Buildings with no known height are left out.",
+        "far": "Gross floor area standing after the plan (existing buildings that remain included) divided by the plan area. Reads — when existing buildings could not be read.",
+        "coverage": "Share of the plan area under the footprints of every building standing after the plan, new and existing, with overlaps counted once.",
+        "open-space": "Parks, squares and lakes the designs create, as built (less any road through them). Existing parks the plan keeps are not counted. Present state: parks and squares OpenStreetMap maps on non-road parcels; water is not counted.",
+        "green-area": "Parks the designs draw on the plan's land, as drawn (a road through one is not subtracted). Squares, lakes and existing parks are not counted.",
+        "road-area": "Road corridors the designs draw on the plan's land, with overlaps counted once. Existing roads the plan does not redraw are not counted.",
+        "public-land": "Parcel land in public use after the plan: designed roads, parks, squares and lakes, plus untouched road parcels and parts of other untouched parcels that OpenStreetMap maps as parks or squares. Open ground on no parcel is not counted.",
+        "private-land": "The rest of the plan's parcel land: design pieces that are not road, park, square or lake, and untouched non-road parcels outside mapped parks and squares. With Public land it can fall short of Plan area (open ground).",
+        "apartments": "Homes in every building standing after the plan, existing ones included, not new homes alone. From generated floor layouts where a building has one; otherwise floor area × net share × housing share ÷ apartment size.",
+        "people": "Apartments × people per apartment, rounded: the residents of all buildings standing after the plan, not only of new ones.",
+        "jobs": "Workplaces in every building standing after the plan, existing ones included, not new jobs alone: non-housing floor area × net share, plus laid-out shop and work space, ÷ 30 m² per job.",
+        "build-out": "The first and last year in which the designs' construction windows end, how many distinct such years there are, and how many designs have no schedule.",
+        "permitted": "Each building the designs draw (extended ones included) checked against the Permitted layer's limits where it stands: how many break them, with their floor area, how many are within, and how many are unclear.",
+        "sales-value": "Gross floor area of every building standing after the plan, existing floor area that is kept included, × the sale price. Not the value of the new floor area alone, which Profit and Profit share use.",
+        "total-cost": "Construction, development charge, plot acquisition and the sale tax inside the new floor area's value, less any reclaimed tax. New floor area means new buildings plus what extensions add; kept existing floor area costs nothing.",
+        "cost-construction": "New floor area (new buildings plus what extensions add) × the construction cost per m². Existing floor area that is kept costs nothing.",
+        "cost-dev-charge": "New floor area (new buildings plus what extensions add) × the development charge per m². Existing floor area that is kept is not charged.",
+        "cost-acquisition": "Each parcel's part of the plan's land (less land used only by designs that extend buildings), plus open ground, bought once at the higher of land area × land price and the floor area cleared there × sale price.",
+        "cost-tax": "The sale tax contained in the new floor area's sales value: new floor area × sale price × tax ÷ (1 + tax). Not tax on the whole Sales value row.",
+        "cost-reclaimed": "Tax contained in a construction cost that includes it, reclaimed against the sale tax: construction × tax ÷ (1 + tax). Shown only where the city's construction rate includes tax.",
+        "profit": "The new floor area's sales value (new buildings plus what extensions add, × sale price) less the all-in cost. Not the Sales value row less cost: kept existing floor area earns nothing here.",
+        "profit-share": "Profit ÷ the sales value of the new floor area alone, not ÷ the Sales value row, which includes existing floor area.",
+        "annual-rent": "New floor area (new buildings plus what extensions add) × monthly rent per m² × 12, on gross floor area, with no allowance for common parts or vacancy. Existing floor area is not counted.",
+        "rent-yield": "Annual rent ÷ (construction + development charge + acquisition), sale tax left out of the cost. A gross yield, before running costs.",
+        "backing": "Agreements published on this exact plan revision, plus this browser's drafts: title, decision rule and stage, and for crowdfunding the lead, lens rule, target and funding read from Solana.",
+    };
+    const definitionOf = key => (DEFINITIONS[key] ? tPlanStats(`statDefinitions.${key}`, DEFINITIONS[key]) : null);
+    // A figure's label that opens its definition: a native disclosure (click, tap, keyboard), with the
+    // definition also as the label's hover title. Without a definition it is the plain label.
+    function termLabel(node, key, text, i18nKey = null) {
+        const definition = definitionOf(key);
+        if (!definition) {
+            node.textContent = text;
+            if (i18nKey) node.setAttribute('data-i18n-key', i18nKey);
+            return node;
+        }
+        const details = el('details', 'stat-term');
+        const summary = el('summary', 'stat-term__label', text);
+        summary.title = definition;
+        if (i18nKey) summary.setAttribute('data-i18n-key', i18nKey);
+        const body = el('p', 'stat-term__definition', definition);
+        body.setAttribute('data-i18n-key', `statDefinitions.${key}`);
+        details.appendChild(summary);
+        details.appendChild(body);
+        node.appendChild(details);
+        return node;
+    }
+
     const SUMMARY_ROWS = [
         { key: 'plan-area', i18nKey: 'sidebar.proposals.planStats.planArea', label: 'Plan area (m²)' },
         { key: 'resulting-parcels', i18nKey: 'sidebar.proposals.planStats.resultingParcels', label: 'Resulting parcels (avg m²)' },
@@ -493,8 +553,7 @@
         const summaryList = el('div', 'plan-stats-grid');
         SUMMARY_ROWS.forEach(row => {
             const wrapper = el('div', 'plan-stats-figure');
-            const label = el('div', 'plan-stats-figure__label', tPlanStats(row.i18nKey, row.label));
-            label.setAttribute('data-i18n-key', row.i18nKey);
+            const label = termLabel(el('div', 'plan-stats-figure__label'), row.key, tPlanStats(row.i18nKey, row.label), row.i18nKey);
             const value = el('div', 'plan-stats-figure__value', '—');
             value.dataset.planStat = row.key;
             wrapper.appendChild(label);
@@ -509,8 +568,7 @@
         costDetails.appendChild(costSummary);
         const costList = el('dl', 'plan-stats-cost-list');
         COST_PARTS.forEach(part => {
-            const term = el('dt', null, tPlanStats(part.i18nKey, part.label));
-            term.setAttribute('data-i18n-key', part.i18nKey);
+            const term = termLabel(el('dt'), part.key, tPlanStats(part.i18nKey, part.label), part.i18nKey);
             const amount = el('dd', null, '—');
             amount.dataset.planStat = part.key;
             if (part.taxIncludedOnly) [term, amount].forEach(node => { node.dataset.costPart = part.key; });
@@ -579,7 +637,28 @@
             hidePlanStatsModal();
             await comparePlans([plan]);
         });
-        body.appendChild(today);
+        // Copy link: the page's address opening Plan stats of this plan (stats-link.js), enabled once
+        // the plan is read and can be named in a link (syncPlanStatsLink).
+        const link = el('button', 'btn btn-sm plan-stats-copy-link', tPlanStats('planningViews.compare.copyLink', 'Copy link'));
+        link.type = 'button';
+        link.dataset.planStatsCopyLink = '';
+        link.disabled = true;
+        link.setAttribute('data-i18n-key', 'planningViews.compare.copyLink');
+        link.addEventListener('click', () => window.BusyControl.track(link, async () => {
+            const plan = await planStatsRead();
+            await window.StatsLink.copy({ planStats: plan.cid });
+        }).catch(error => window.showStyledAlert(error.message)));
+        const linkNote = el('p', 'sheet-note plan-stats-link-note', tPlanStats('planCompare.linkUnavailable',
+            'Only published plans and designs, and the plan this page\'s own link opens, can be named in a link. Publish the others to share this table.'));
+        linkNote.id = 'plan-stats-link-note';
+        linkNote.dataset.planStatsLinkNote = '';
+        linkNote.setAttribute('data-i18n-key', 'planCompare.linkUnavailable');
+        linkNote.hidden = true;
+        const actions = el('div', 'cb-actions plan-stats-actions');
+        actions.appendChild(today);
+        actions.appendChild(link);
+        body.appendChild(actions);
+        body.appendChild(linkNote);
         body.appendChild(summaryList);
         body.appendChild(costDetails);
         body.appendChild(assumptions);
@@ -900,6 +979,17 @@
     }
 
     let statsController = null;
+    // Copy link in Plan stats: enabled when this plan can be named in a link, else the note says why.
+    function syncPlanStatsLink(modal, plan) {
+        const button = modal.querySelector('[data-plan-stats-copy-link]');
+        const note = modal.querySelector('[data-plan-stats-link-note]');
+        const shareable = !!window.StatsLink?.linkable({ kind: 'plan', cid: plan?.cid, published: plan?.published === true });
+        button.disabled = !shareable;
+        note.hidden = shareable;
+        if (shareable) button.removeAttribute('aria-describedby');
+        else button.setAttribute('aria-describedby', note.id);
+    }
+
     async function openPlanStats(summary, { readPlan = () => summary, returnFocus = null } = {}) {
         statsController?.abort();
         const { signal } = statsController = new AbortController();
@@ -909,6 +999,8 @@
         planStatsTrigger = returnFocus;
         planStatsRead = readPlan;
         latestStats = null;
+        modal.querySelector('[data-plan-stats-copy-link]').disabled = true;
+        modal.querySelector('[data-plan-stats-link-note]').hidden = true;
         const status = modal.querySelector('[data-plan-stat="scope"]');
         const waiting = tPlanStats('planCompare.measuring', 'Measuring…');
         const count = summary?.content?.designCids?.length ?? summary?.designCount;
@@ -930,6 +1022,7 @@
             if (signal.aborted) return;
             const plan = await readPlan();
             if (signal.aborted) return;
+            syncPlanStatsLink(modal, plan);
             const snapshot = await measureGeometry(await window.PlanAnalysis.prepare(plan, { signal }), signal);
             if (signal.aborted) return;
             planLocation = window.EconomicSources.locationOf(snapshot.landFeature);
@@ -1014,7 +1107,7 @@
         head.appendChild(el('th', null, plansAsColumns ? '' : rowLabel));
         if (plansAsColumns) entries.forEach(entry => head.appendChild(planHeader(entry, 'col')));
         else metrics.forEach(metric => {
-            const th = el('th', 'plan-stats-table__number', metric.label); th.setAttribute('scope', 'col');
+            const th = termLabel(el('th', 'plan-stats-table__number'), metric.key, metric.label); th.setAttribute('scope', 'col');
             if (differs.has(metric.key)) { th.className += ' plan-compare__figure--differs'; th.appendChild(differsBadge()); }
             head.appendChild(th);
         });
@@ -1022,7 +1115,7 @@
         if (plansAsColumns) {
             metrics.forEach(metric => {
                 const tr = document.createElement('tr');
-                const th = el('th', null, metric.label); th.setAttribute('scope', 'row'); th.dataset.planCompareRow = metric.key; tr.appendChild(th);
+                const th = termLabel(el('th'), metric.key, metric.label); th.setAttribute('scope', 'row'); th.dataset.planCompareRow = metric.key; tr.appendChild(th);
                 if (differs.has(metric.key)) { tr.className = 'plan-compare__row--differs'; tr.dataset.planCompareDiffers = ''; th.appendChild(differsBadge()); }
                 entries.forEach(entry => tr.appendChild(value(entry, metric.key)));
                 table.appendChild(tr);
@@ -1261,7 +1354,7 @@
     // each plan (three-compare.js values, null where it has none), by default the plan itself;
     // titles: each plan's column title (an agreement's own), by default the plan's; terms: with
     // agreements, the agreements themselves, whose terms are compared above what their plans build.
-    async function comparePlans(plans, { subject = 'plans', sides = null, titles = null, terms = null } = {}) {
+    async function comparePlans(plans, { subject = 'plans', sides = null, titles = null, terms = null, links = null } = {}) {
         const [titleText, basisText, headingText] = COMPARE_SUBJECTS[subject].map(([key, fallback]) => tPlanStats(key, fallback));
         const grid = assumptionGrid('plan-compare', () => refigure());
         const assumptions = readAssumptionsFromModal(grid, { prefix: 'plan-compare' });
@@ -1350,8 +1443,23 @@
         print.type = 'button';
         print.dataset.planComparePrint = '';
         print.addEventListener('click', () => printComparison());
+        // Copy link: the page's address opening this comparison (stats-link.js), once every item can be
+        // named in a link. `links` names each item ({ kind, cid, published }); plans name themselves.
+        const linkItems = links || plans.map(plan => (subject === 'plans' && plan?.cid ? { kind: 'plan', cid: plan.cid, published: plan.published === true } : null));
+        const copyLink = el('button', 'btn btn-sm plan-compare__copy-link', tPlanStats('planningViews.compare.copyLink', 'Copy link'));
+        copyLink.type = 'button';
+        copyLink.dataset.planCompareCopyLink = '';
+        const linkNote = el('p', 'sheet-note plan-compare__hint', tPlanStats('planCompare.linkUnavailable',
+            'Only published plans and designs, and the plan this page\'s own link opens, can be named in a link. Publish the others to share this table.'));
+        linkNote.id = 'plan-compare-link-note';
+        const shareable = linkItems.every(item => !!window.StatsLink?.linkable(item));
+        copyLink.disabled = !shareable;
+        linkNote.hidden = shareable;
+        if (!shareable) copyLink.setAttribute('aria-describedby', linkNote.id);
+        copyLink.addEventListener('click', () => window.BusyControl.track(copyLink, () => window.StatsLink.copy({ compare: linkItems }))
+            .catch(error => window.showStyledAlert(error.message)));
         const tools = el('div', 'cb-actions plan-compare__tools');
-        [swap, sideBySide, exportCsv, print].forEach(button => tools.appendChild(button));
+        [swap, sideBySide, exportCsv, print, copyLink].forEach(button => tools.appendChild(button));
         const scroll = el('div', 'plan-compare__scroll');
         const draw = () => {
             if (signal.aborted) return;
@@ -1483,6 +1591,7 @@
         body.appendChild(basisField);
         body.appendChild(basisHint);
         body.appendChild(tools);
+        body.appendChild(linkNote);
         body.appendChild(scroll);
         body.appendChild(assumptionsSection);
         body.appendChild(definition);

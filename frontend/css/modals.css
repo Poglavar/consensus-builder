@@ -501,6 +501,30 @@ body.site-intro-open { overflow: hidden; }
     max-width: 28rem;
 }
 
+/* A stats figure's label opens its definition (plan-stats.js termLabel): dotted like a defined
+   term, the definition small and wrapping under it. */
+.stat-term > summary {
+    display: inline;
+    list-style: none;
+    cursor: help;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+}
+
+.stat-term > summary::-webkit-details-marker {
+    display: none;
+}
+
+.stat-term__definition {
+    margin: var(--cb-space-1) 0 0;
+    max-width: 22rem;
+    white-space: normal;
+    font-weight: normal;
+    font-style: normal;
+    font-size: var(--cb-text-sm);
+    color: var(--cb-text-muted);
+}
+
 /* What a field's choices mean, under the field. */
 .plan-compare__hint {
     margin: 0;
@@ -567,8 +591,8 @@ body.site-intro-open { overflow: hidden; }
     color: var(--cb-warning-soft-ink);
 }
 
-.plan-stats-compare-today {
-    justify-self: start;
+/* Compare with what stands today and Copy link, above the figures. */
+.plan-stats-actions {
     margin-block-end: var(--cb-space-2);
 }
 

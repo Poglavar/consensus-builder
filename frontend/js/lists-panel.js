@@ -457,7 +457,9 @@
                 const run = {
                     designs: records => win.comparePlanStats(records.map(designPlan), { subject: 'designs',
                         // A stored design is also a side on the map's Compare; one fetched only for this is not.
-                        sides: records.map(record => win.proposalStorage.getProposal(record.proposalId) ? `design:${record.proposalId}` : null) }),
+                        sides: records.map(record => win.proposalStorage.getProposal(record.proposalId) ? `design:${record.proposalId}` : null),
+                        // A published design is named by its CID in Copy link (stats-link.js).
+                        links: records.map(record => { const cid = win.DesignSync.publishedCid(record); return cid ? { kind: 'design', cid, published: true } : null; }) }),
                     plans: plans => win.comparePlanStats(plans),
                     agreements: rows => win.comparePlanStats(rows.map(row => row.plan), { subject: 'agreements',
                         titles: rows.map(row => row.title), sides: rows.map(row => row.side), terms: rows.map(row => row.agreement) })

@@ -42,6 +42,7 @@ function makeNode(tag) {
         appendChild(child) { this.children.push(child); child.parentNode = this; return child; },
         setAttribute(name, value) { this.attributes[name] = String(value); },
         getAttribute(name) { return this.attributes[name] ?? null; },
+        removeAttribute(name) { delete this.attributes[name]; },
         addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); },
         removeEventListener() { },
         focus() { },
@@ -203,6 +204,37 @@ describe('opening the dialog', () => {
         await Promise.all(today.listeners.click.map(fn => fn()));
         expect(window.document.getElementById('plan-stats-modal').hidden).toBe(true);
         expect(window.openedDialog.title).toBe('Compare plans');
+    });
+
+    // A figure's label opens what it counts: Sales value is all standing floor area, unlike Profit.
+    it('opens each figure\'s definition from its label', async () => {
+        const window = openDialog(plan);
+        await window.showPlanStatsModal({ content: { title: 'Garden plan' } });
+        const label = window.document.querySelector('[data-i18n-key="sidebar.proposals.planStats.salesValue"]');
+        expect(label.tagName).toBe('SUMMARY');
+        expect(label.parentNode.tagName).toBe('DETAILS');
+        const definition = label.parentNode.querySelector('[data-i18n-key="statDefinitions.sales-value"]');
+        expect(definition.textContent).toMatch(/Not the value of the new floor area alone/);
+        expect(label.title).toBe(definition.textContent);
+    });
+
+    // Copy link names the plan in the address (stats-link.js) once it is read and can be linked.
+    it('copies a link to this Plan stats, or says why it cannot', async () => {
+        const window = openDialog(plan);
+        const copied = [];
+        window.BusyControl = { track: (_button, run) => Promise.resolve().then(run) };
+        window.StatsLink = { linkable: item => item.published, copy: async request => { copied.push(request); return true; } };
+        const button = () => window.document.querySelector('[data-plan-stats-copy-link]');
+        const note = () => window.document.querySelector('[data-plan-stats-link-note]');
+        await window.showPlanStatsModal({ cid: 'bafkreiplan', content: { title: 'Draft only' } });
+        expect(button().disabled).toBe(true);
+        expect(note().hidden).toBe(false);
+        expect(button().getAttribute('aria-describedby')).toBe('plan-stats-link-note');
+        await window.showPlanStatsModal({ cid: 'bafkreiplan', published: true, content: { title: 'Published' } });
+        expect(button().disabled).toBe(false);
+        expect(note().hidden).toBe(true);
+        await Promise.all(button().listeners.click.map(fn => fn()));
+        expect(copied).toEqual([{ planStats: 'bafkreiplan' }]);
     });
 
     // The sales price is the city's money: a UK plan is priced per m² in pounds from the UK default.
@@ -388,6 +420,27 @@ describe('comparing plans', () => {
     const rowsOf = table => table.children.map(tr => tr.children.map(textOf));
     const tableOf = window => window.openedDialog.body.querySelectorAll('[data-plan-compare]')[0]
         || (function find(node) { if (node.dataset?.planCompare) return node; for (const child of node.children) { const hit = find(child); if (hit) return hit; } return null; })(window.openedDialog.body);
+
+    // Copy link opens the same comparison elsewhere; an item without a name in a link (an agreement,
+    // an unpublished plan) leaves it disabled with the note saying why.
+    it('copies a link to the comparison only when every item can be named in one', async () => {
+        const window = openDialog(plan);
+        const copied = [];
+        window.BusyControl = { track: (_button, run) => Promise.resolve().then(run) };
+        window.StatsLink = { linkable: item => !!item?.published, copy: async request => { copied.push(request); return true; } };
+        const button = () => window.openedDialog.body.querySelector('[data-plan-compare-copy-link]');
+        const note = () => window.openedDialog.body.querySelector('#plan-compare-link-note');
+        await window.comparePlanStats([{ cid: 'bafkreia', published: true, content: { title: 'A' } }, { cid: 'bafkreib', content: { title: 'B' } }]);
+        expect(button().disabled).toBe(true);
+        expect(note().hidden).toBe(false);
+        await window.comparePlanStats([{ cid: 'bafkreia', published: true, content: { title: 'A' } }, { cid: 'bafkreib', published: true, content: { title: 'B' } }]);
+        expect(button().disabled).toBe(false);
+        expect(note().hidden).toBe(true);
+        await Promise.all(button().listeners.click.map(fn => fn()));
+        expect(copied).toEqual([{ compare: [{ kind: 'plan', cid: 'bafkreia', published: true }, { kind: 'plan', cid: 'bafkreib', published: true }] }]);
+        await window.comparePlanStats([{ cid: 'bafkreia', published: true, content: { title: 'A' } }], { subject: 'agreements' });
+        expect(button().disabled).toBe(true);
+    });
 
     it('cancels delayed comparison preparation without allowing stale completion', async () => {
         const window = openDialog(plan);
@@ -582,7 +635,8 @@ describe('comparing plans', () => {
         await window.comparePlanStats([{ content: { title: 'Two blocks' }, records: [block('d-1'), block('d-2')], withExisting: true }]);
         await new Promise(resolve => setImmediate(resolve));
         const body = window.openedDialog.body;
-        const apartments = () => rowsOf(tableOf(window)).find(row => row[0] === 'Apartments').slice(1).map(digits);
+        // The label cell holds its definition after the label.
+        const apartments = () => rowsOf(tableOf(window)).find(row => row[0].startsWith('Apartments')).slice(1).map(digits);
         const before = apartments();
         expect(before.every(count => count > 0)).toBe(true);
         expect(textOf(body.querySelector('[data-plan-compare-rule]'))).toBe(

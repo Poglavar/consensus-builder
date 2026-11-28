@@ -670,7 +670,11 @@
         };
         const plans = chosen.sides.map(planOf);
         const terms = chosen.subject === 'agreements' ? chosen.sides.map(side => global.AgreementStore.get(side.id)) : null;
-        return global.comparePlanStats(plans, { subject: chosen.subject, sides: chosen.sides.map(side => side.value),
+        // Each side's name in a Copy link (stats-link.js): a plan by its CID, a published design by its
+        // own; an agreement has none.
+        const links = chosen.sides.map(side => (side.kind === 'plan' ? { kind: 'plan', cid: side.id, published: side.published === true }
+            : side.kind === 'design' && side.publishedCid ? { kind: 'design', cid: side.publishedCid, published: true } : null));
+        return global.comparePlanStats(plans, { subject: chosen.subject, sides: chosen.sides.map(side => side.value), links,
             titles: chosen.sides.map(side => side.title), terms });
     }
 

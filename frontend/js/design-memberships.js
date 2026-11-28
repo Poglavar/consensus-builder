@@ -319,6 +319,8 @@
             analysisPage.dataset.planCid = instance.cid;
             const getPlan = async () => ({ ...(instance.content ? planRow() : await win.NamedPlans.fetchPlan(instance.cid)),
                 ...(!instance.draft ? { published: true } : {}) });
+            // A link that asks for this plan's Plan stats or a comparison with it opens once it is here.
+            win.StatsLink?.planShown(instance.cid, getPlan, instance);
             analysisPage.append(analysis.stats(win, doc, getPlan, instance), analysis.effects(win, doc, getPlan), analysis.critics(win, doc, getPlan, {
                 open: true,
                 returnTo: async (plan, critic) => {
