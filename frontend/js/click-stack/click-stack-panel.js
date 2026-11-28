@@ -477,6 +477,8 @@
                 const actions = global.ClickStackRelations.renderDesignActions(instance, doc, global);
                 const selector = body.querySelector('.click-stack__selector-wrap');
                 body.insertBefore(actions, selector ? selector.nextSibling : body.firstChild);
+                // A published design's buildings: their plots, flats, holders and offers (building-ownership.js).
+                global.BuildingOwnership?.mountDesign(body, instance);
             }
             if (kind === 'designs' && instance.serverId) {
                 openPublishedDesign(instance);

@@ -7171,6 +7171,11 @@
       "dispatchEvidence": "Each polygon geometry vertex is a button that selects the vertex for coordinate editing."
     },
     {
+      "id": "control-e519377cd9ed16-1",
+      "source": "js/building-ownership.js",
+      "markup": "doc.createElement(tag)"
+    },
+    {
       "id": "control-b1166ac4057908-1",
       "source": "js/property-asset-dialog.js",
       "markup": "document.createElement(tag)"

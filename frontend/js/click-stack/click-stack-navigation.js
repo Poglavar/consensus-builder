@@ -173,15 +173,16 @@
             if ((fundingOverview && !remembered.has(memoryKey)) || !pages.some(page => page.key === active)) {
                 active = pages[0].key;
             }
-            // A parcel's Ownership tab carries a coin while the plot has an offer on chain (ownership-tab.js).
-            const coined = page => page.native?.dataset?.liveOffers === 'true';
+            // An Ownership tab carries a coin while its plot, building or flats have an offer on chain: the
+            // parcel panel's tab (ownership-tab.js) or a page that says so (building-ownership.js, 3D's plot page).
+            const coined = page => (page.native || page.nodes[0])?.dataset?.liveOffers === 'true';
             const next = pages.map(page => `${page.key}:${page.label}:${coined(page)}`).join('|');
             if (signature !== next) {
                 signature = next;
                 nav.replaceChildren(...pages.map(page => {
                     const tab = button(page.label, 'cb-tab', () => select(page.key));
                     tab.textContent = page.label; tab.dataset.page = page.key;
-                    if (coined(page)) tab.append(page.native.querySelector('.parcel-ownership-coin').cloneNode(true));
+                    if (coined(page)) tab.append(win.PropertyAssetDialog.coin());
                     tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', body.id);
                     return tab;
                 }));
@@ -195,7 +196,7 @@
         const observer = new win.MutationObserver(mutations => {
             if (mutations.some(mutation => mutation.target !== nav && !nav.contains(mutation.target))) sync();
         });
-        sessions.set(body, { sync, observer, select }); sync(); observer.observe(body, { childList: true, subtree: true });
+        sessions.set(body, { sync, observer, select }); sync(); observer.observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-live-offers'] });
     }
     function release(el, keepBody) {
         el?.querySelectorAll('.click-stack__body').forEach(body => {

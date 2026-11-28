@@ -728,23 +728,28 @@ export function setupAgreementsRoute(app, deps) {
     // route remains the source of drawings, terms and on-chain availability. Without a unit it finds
     // every minted round offering apartments of the building, executed ones too (their reservations
     // stand), for the X-ray's reservation colours; their states are read from Solana, not from here.
+    // `design` (a published design's CID) in place of xrayBuilding finds the rounds of all its buildings
+    // (a design's Ownership page, frontend/js/building-ownership.js).
     app.get('/agreements/apartment-offers', async (req, res) => {
-        const { city: rawCity, xrayBuilding, unit } = req.query;
-        const building = agreementRecord.apartmentLocator(xrayBuilding);
-        if (typeof rawCity !== 'string' || !rawCity.trim() || !building || (unit !== undefined && !agreementRecord.apartmentUnitLocator(unit))) {
-            return res.status(400).json({ error: 'city and xrayBuilding are required; unit must be an X-ray unit address.', code: 'bad-request' });
+        const { city: rawCity, xrayBuilding, unit, design } = req.query;
+        const building = xrayBuilding === undefined ? null : agreementRecord.apartmentLocator(xrayBuilding);
+        const byDesign = xrayBuilding === undefined && design !== undefined;
+        if (typeof rawCity !== 'string' || !rawCity.trim() || (byDesign ? !isCid(String(design)) || unit !== undefined : !building || design !== undefined)
+            || (unit !== undefined && !agreementRecord.apartmentUnitLocator(unit))) {
+            return res.status(400).json({ error: 'city and xrayBuilding (or a design CID) are required; unit must be an X-ray unit address.', code: 'bad-request' });
         }
         const city = normalizeCityCode(rawCity);
         if (!city) return res.status(400).json({ error: 'Unknown city.', code: 'bad-city' });
-        const buildingCity = building[0] === 'design' ? null : normalizeCityCode(building[0]);
+        const buildingCity = byDesign || building[0] === 'design' ? null : normalizeCityCode(building[0]);
         const statuses = unit === undefined ? `IN ('active', 'executed')` : `= 'active'`;
         try {
-            const { rows } = await pool.query(`SELECT cid, title, city, item->>'unitId' AS "unitId", item->>'label' AS label,
+            // A CID is base32 letters and digits, so the design's prefix holds no LIKE wildcard.
+            const { rows } = await pool.query(`SELECT cid, title, city, item->>'unitId' AS "unitId", item->>'xrayBuilding' AS "xrayBuilding", item->>'unit' AS unit, item->>'label' AS label,
                     item->>'depositUsdcAtomic' AS "depositUsdcAtomic"
                 FROM ${AGREEMENT_TABLE} CROSS JOIN LATERAL jsonb_array_elements(content->'funding'->'apartments'->'units') item
                 WHERE COALESCE($4::text, city) = $1 AND onchain IS NOT NULL AND ${STATUS_SQL} ${statuses}
-                  AND item->>'xrayBuilding' = $2 AND ($3::text IS NULL OR item->>'unit' = $3)
-                ORDER BY created_at DESC, cid`, [city, xrayBuilding, unit ?? null, buildingCity]);
+                  AND item->>'xrayBuilding' ${byDesign ? 'LIKE' : '='} $2 AND ($3::text IS NULL OR item->>'unit' = $3)
+                ORDER BY created_at DESC, cid`, [city, byDesign ? `design::${design}::%` : xrayBuilding, unit ?? null, buildingCity]);
             return res.json({ offers: rows });
         } catch (error) {
             console.error(`[${new Date().toISOString()}] Error in GET /agreements/apartment-offers:`, error);

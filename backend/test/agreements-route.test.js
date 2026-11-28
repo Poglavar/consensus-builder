@@ -535,7 +535,23 @@ describe('GET /agreements', () => {
         expect(res.body).toEqual({ offers: [] });
         const [call] = pool.getCalls();
         expect(call.sql).toMatch(/END IN \('active', 'executed'\)/);
+        // Each row names its flat, so a building's Ownership page can list the round's flats.
+        expect(call.sql).toContain(`item->>'xrayBuilding' AS "xrayBuilding", item->>'unit' AS unit`);
         expect(call.params).toEqual([query.city, query.xrayBuilding, null, query.city]);
+    });
+
+    it('finds the rounds offering apartments of every building of a design', async () => {
+        const pool = createMockPool();
+        const design = cidOf(park);
+        pool.answer(/CROSS JOIN LATERAL jsonb_array_elements/, { rows: [] });
+        const { app } = appFor(pool);
+        expect((await request(app).get('/agreements/apartment-offers').query({ city: 'alatau', design })).status).toBe(200);
+        const [call] = pool.getCalls();
+        expect(call.sql).toContain(`item->>'xrayBuilding' LIKE $2`);
+        expect(call.params).toEqual(['alatau', `design::${design}::%`, null, null]);
+        for (const query of [{ city: 'alatau', design: 'x%' }, { city: 'alatau', design, unit: '1::1' }, { city: 'alatau', design, xrayBuilding: 'zagreb::gdi-3d::1' }])
+            expect((await request(app).get('/agreements/apartment-offers').query(query)).status).toBe(400);
+        expect(pool.getCalls()).toHaveLength(1);
     });
     const listed = async (query) => {
         const pool = createMockPool();

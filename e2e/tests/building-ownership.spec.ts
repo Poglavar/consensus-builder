@@ -1,0 +1,71 @@
+// A standing building's Ownership tab (js/building-ownership.js): the plots it stands on and the flats the
+// offer, developer-round and holding-request indexes name for that building, with a coin on the tab
+// while one of them has a live offer, and a link that opens the building in X-ray.
+import { test, expect } from '../helpers/fixtures';
+import { openCity, clickMapPoint, stackSection, setExistingBuildings } from '../helpers/runtime';
+import { mockFootprintCells } from '../helpers/mocks/building-data';
+
+const SELLER = '3KcgcFoHeSD7ev64Wq6G1CgmBaec6MRwzHmmqNL4s9o5';
+const CLAIMANT = '5SyQkBPpcNmZeXBm46nVMR4FRDF7dRYXy8qLF5vKtcEJ';
+const LISTING = 'bafkrei' + 'e'.repeat(52);
+
+test('a building’s Ownership tab lists its plot and the flats the indexes name, with a coin while one is for sale', async ({ mockApi: page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await mockFootprintCells(page, () => [{ id: 'observed-house', name: 'Existing house', building: 'yes',
+    geometry: { type: 'Polygon', coordinates: [[[15.98272,45.80015],[15.98290,45.80015],[15.98290,45.80035],[15.98272,45.80035],[15.98272,45.80015]]] } }]);
+  const asked: Record<string, string[]> = { offers: [], rounds: [], requests: [] };
+  const flat = (building: string, unit: string) => ({ kind: 'flat', xrayBuilding: building, unit, at: '45.80025,15.98281,19' });
+  await page.route('**/property-offers?**', route => {
+    const q = new URL(route.request().url()).searchParams;
+    const building = q.get('xrayBuilding');
+    if (building) asked.offers.push(building);
+    const propertyOffers = building ? [{ cid: LISTING, status: 'open', onchain: null, content: { schema: 'property-offer/v2', city: 'zg', direction: 'sell', currency: 'USDC',
+      price: '2410000', asset: flat(building, '4::2'), expiresAt: '2030-01-01T00:00:00.000Z', proposer: SELLER, lens: { members: [], threshold: 0 }, payouts: [{ recipient: SELLER, amount: '2410000' }] } }] : [];
+    return route.fulfill({ json: { hasMore: false, propertyOffers } });
+  });
+  await page.route('**/agreements/apartment-offers?**', route => {
+    const building = new URL(route.request().url()).searchParams.get('xrayBuilding') || '';
+    asked.rounds.push(building);
+    return route.fulfill({ json: { offers: [{ cid: 'round', title: 'Round', city: 'zg', unitId: 'u1', xrayBuilding: building, unit: '1::3', label: 'A-1-3', depositUsdcAtomic: '1' }] } });
+  });
+  await page.route('**/holding-requests?**', route => {
+    const building = new URL(route.request().url()).searchParams.get('xrayBuilding') || '';
+    asked.requests.push(building);
+    return route.fulfill({ json: { hasMore: false, nextOffset: null, holdingRequests: [{ id: 'r1', request: { city: 'zg', asset: flat(building, '2::1'), claimant: CLAIMANT, lensMembers: [SELLER] } }] } });
+  });
+
+  await openCity(page);
+  await setExistingBuildings(page);
+  await page.locator('#planning-views-button').click();
+  await expect.poll(() => page.evaluate(() => (window as any).buildingFeaturePool.some((f: any) => f.properties.id === 'observed-house'))).toBe(true);
+  await clickMapPoint(page, 15.98281, 45.80025);
+  await expect(stackSection(page, 'built')).toContainText('Existing house');
+
+  // The page asks each index for this building's flats by its flat address, and the tab carries the coin.
+  const building = await page.evaluate(() => {
+    const w = window as any, feature = w.buildingFeaturePool.find((f: any) => f.properties.id === 'observed-house');
+    // X-ray names a standing building by the city's id (three-mode.js nativeApartmentBuilding).
+    return w.BuildingOwnership.buildingAddress(w.BuildingUnitLinks, w.CityConfigManager.getCurrentCityId(), feature.properties);
+  });
+  expect(building).toBeTruthy();
+  await expect.poll(() => [asked.offers.includes(building), asked.rounds.includes(building), asked.requests.includes(building)]).toEqual([true, true, true]);
+  const tab = page.locator('#click-stack [role="tab"][data-page="building-ownership"]');
+  await expect(tab).toContainText('Ownership');
+  await expect(tab.getByRole('img', { name: 'offers on chain' })).toBeVisible();
+
+  await tab.click();
+  const sheet = page.locator('#click-stack [data-stack-page-key="building-ownership"]');
+  await expect(sheet.getByRole('heading', { name: 'The land it stands on' })).toBeVisible();
+  await expect(sheet.locator('.building-ownership__row').first()).toContainText('Plot');
+  const flats = sheet.locator('section').nth(1).locator('.building-ownership__row');
+  // The flat for sale first, then by storey: the round's flat on floor 1, the asked one on floor 2.
+  await expect(flats).toHaveCount(3);
+  await expect(flats.nth(0)).toContainText('For sale');
+  await expect(flats.nth(1)).toContainText('Developer round');
+  await expect(flats.nth(2)).toContainText('Holder asked');
+  const xray = new URL(await sheet.getByRole('link', { name: 'Open the building in X-ray' }).getAttribute('href') as string);
+  expect([xray.searchParams.get('xrayBuilding'), xray.searchParams.has('unit')]).toEqual([building, false]);
+  // Who holds it, offers opens the flat's own sheet.
+  await flats.nth(0).getByRole('button', { name: /Who holds it, offers/ }).click();
+  await expect(page.getByRole('dialog').getByRole('heading', { name: 'Offers on it' })).toBeVisible();
+});

@@ -52,7 +52,9 @@
      * `conflict` lists the different holders they name; members who state nothing are `silent`.
      */
     async function lensView({ members, assetHash, ...deps }) {
-        const views = await Promise.all((members || []).map(member => viewOf({ member, assetHash, ...deps })));
+        return summary(await Promise.all((members || []).map(member => viewOf({ member, assetHash, ...deps }))));
+    }
+    function summary(views) {
         const named = views.filter(view => view.holder);
         const holders = [...new Set(named.map(view => view.holder))];
         return { views, holder: holders.length === 1 ? holders[0] : null, conflict: holders.length > 1 ? holders : null,
@@ -128,5 +130,13 @@
         return views;
     }
 
-    return { viewOf, viewsOf, lensView, MAX_SALES };
+    /** One lens's answer for each of many assets, in their order: viewsOf batched, then summarised per asset. */
+    async function lensViews({ members, assetHashes, getAccounts, statements, offers }) {
+        const lens = [...new Set(members || [])];
+        if (!lens.length || !assetHashes?.length) return (assetHashes || []).map(() => summary([]));
+        const views = await viewsOf({ items: assetHashes.flatMap(assetHash => lens.map(member => ({ member, assetHash }))), getAccounts, statements, offers });
+        return assetHashes.map((_, i) => summary(views.slice(i * lens.length, (i + 1) * lens.length)));
+    }
+
+    return { viewOf, viewsOf, lensView, lensViews, summary, MAX_SALES };
 });

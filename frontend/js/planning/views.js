@@ -968,6 +968,8 @@
         }
         const options = sourceResult && item.configurations?.length ? page('options', root.i18n.t('planningViews.tabs.options')) : null;
         const rules = sourceResult ? page('rules', root.i18n.t('proposalDrafts.approval.policyType')) : null;
+        // A standing building's Ownership page: its plots and flats, holders and offers (building-ownership.js).
+        if (hostedBuilt && root.BuildingOwnership) root.BuildingOwnership.mount(page(root.BuildingOwnership.PAGE_KEY, root.i18n.t('panel.parcel.tabOwnership')), item);
         const badges = element('div', 'planning-inspector__badges');
         badges.append(element('span', `cb-badge${isParcelTooSmall(item) ? ' cb-badge--danger' : ''}`,
             isParcelTooSmall(item) ? t('parcelTooSmall') : t(inspectorBadgeKey(item))));

@@ -130,4 +130,22 @@ describe('holder according to a lens', () => {
         // 1 initial batch (holdings + hop-0 confirmations) + 1 offer batch + 1 hop-1 confirmation + 1 hop-1 offer = 4 batches total for all 3 assets.
         expect(batchCalls).toBe(4);
     });
+
+    it('answers a lens for many assets at once, per asset in order: agreed holder, conflict, or nobody stating', async () => {
+        const [one, two, three] = ['44', '55', '66'].map(b => b.repeat(32));
+        const accounts = new Map();
+        const first = (member, assetHash, holder) => accounts.set(statements.holdingAddress(member, assetHash).toBase58(), new Uint8Array(attestation(member, 'holding', Buffer.from(assetHash, 'hex'),
+            statements.encodeHoldingPayload({ assetHash, asset: 'k', holder: holder.toBase58(), basis: 'developer', observedAt: 1 }))));
+        first(M, one, A); first(N, one, A);
+        first(M, two, A); first(N, two, B);
+        let calls = 0;
+        const getAccounts = async addresses => { calls += 1; return new Map(addresses.map(address => [address, accounts.get(address) || null])); };
+        const answers = await Holders.lensViews({ members: [M.toBase58(), N.toBase58(), M.toBase58()], assetHashes: [one, two, three], getAccounts, statements, offers });
+        expect(answers.map(a => a.holder)).toEqual([A.toBase58(), null, null]);
+        expect(answers[1].conflict).toEqual([A.toBase58(), B.toBase58()]);
+        expect(answers[2]).toMatchObject({ stating: 0, silent: [M.toBase58(), N.toBase58()] });
+        expect(answers[0].views.map(v => v.member)).toEqual([M.toBase58(), N.toBase58()]);
+        expect(calls).toBe(1);
+        expect(await Holders.lensViews({ members: [], assetHashes: [one], getAccounts, statements, offers })).toEqual([{ views: [], holder: null, conflict: null, silent: [], stating: 0 }]);
+    });
 });
