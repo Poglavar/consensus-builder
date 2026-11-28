@@ -121,11 +121,21 @@ describe('three-mode Xray wiring', () => {
             this.materials = ${buildingMaterialInitializer};
             this.clone = cloneBuildingMaterial;
         `, context);
-        const { massing, flagged, solid } = context.materials;
+        const { massing, flagged, solid, ghost, builtSolid, builtGhost, demolishedSolid, demolishedGhost } = context.materials;
         for (const actual of [flagged, solid]) {
             expect(massing.polygonOffsetFactor).toBeGreaterThan(actual.polygonOffsetFactor);
             expect(massing.polygonOffsetUnits).toBeGreaterThan(actual.polygonOffsetUnits);
         }
+        // An existing building a design redraws on its own footprint (Corbyn Street mansards) shares
+        // its walls with the redraw: the existing materials sit behind, so the design's surface wins.
+        for (const existing of [builtSolid, builtGhost, demolishedSolid, demolishedGhost]) {
+            for (const design of [solid, ghost]) {
+                expect(existing.polygonOffsetFactor).toBeGreaterThan(design.polygonOffsetFactor);
+                expect(existing.polygonOffsetUnits).toBeGreaterThan(design.polygonOffsetUnits);
+            }
+        }
+        expect(builtGhost.opacity).toBe(ghost.opacity);
+        expect(builtSolid.color).toBe(solid.color);
         // Parcel slicing clones the material before the invisible depth pass is attached.
         for (const original of [massing, flagged]) {
             const color = context.clone(original);
@@ -148,7 +158,8 @@ describe('three-mode Xray wiring', () => {
             scope, built, planned, isolated, existingGroup: existingBuildingsGroup, proposedGroup: proposedBuildingsGroup, ineligibleGroup: ineligibleBuildingsGroup,
             clearGroupChildren: clear, retireGroupAfterFrame: group => clear(group), disposeFloorPlans: vi.fn(),
             buildingDisplayPolicy: { resolveBuiltDisplayPolicy: mode => ({ visible: mode !== 'off', material: mode, showSurviving: true, showDemolished: false }) },
-            buildingMaterials: { xray: 'xray-material', solid: 'solid-material', ghost: 'ghost-material' },
+            // Existing buildings draw in their own pair, pushed back in depth so a redraw on the same footprint wins.
+            buildingMaterials: { xray: 'xray-material', solid: 'solid-material', ghost: 'ghost-material', builtSolid: 'built-solid-material', builtGhost: 'built-ghost-material' },
             buildNearbyProposalBuildings3D: vi.fn(async () => {}), buildProposedBuildings3D: vi.fn(async () => {}),
             suggestedExisting: { material: null }, updateSuggestedExistingLayouts: vi.fn(),
             applyUseHighlight3D: vi.fn(), reconcileExistingFloorPlans: vi.fn(),
@@ -182,7 +193,7 @@ describe('three-mode Xray wiring', () => {
         const [rebuild, c] = rebuildHarness(scope);
         await rebuild();
         expect(c.disposeFloorPlans).toHaveBeenCalledOnce();
-        expect(c.buildNearbyProposalBuildings3D.mock.calls.map(call => call[1])).toEqual(scope === 'proposed' ? [] : ['ghost-material']);
+        expect(c.buildNearbyProposalBuildings3D.mock.calls.map(call => call[1])).toEqual(scope === 'proposed' ? [] : ['built-ghost-material']);
         expect(c.buildProposedBuildings3D.mock.calls.map(call => call[1])).toEqual(scope === 'built' ? [] : ['solid-material']);
         expect(c.updateXrayControls).toHaveBeenCalledOnce();
         expect(c.applyUseHighlight3D).toHaveBeenCalledOnce();
@@ -217,7 +228,7 @@ describe('three-mode Xray wiring', () => {
         expect(c.reconcileExistingFloorPlans).toHaveBeenCalledOnce();
         // Estimated layouts of existing buildings are asked for once the build has committed, in its material.
         expect(c.updateSuggestedExistingLayouts).toHaveBeenCalledExactlyOnceWith(true);
-        expect(c.suggestedExisting.material).toBe('ghost-material');
+        expect(c.suggestedExisting.material).toBe('built-ghost-material');
     });
 
     it('switches the active family and restores the exterior view on close', () => {

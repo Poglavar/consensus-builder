@@ -480,10 +480,21 @@
     const buildingMaterials = {
         solid: makeBuildingMaterial({ color: 0x9aa4ad, specular: 0x333333, shininess: 20 }),
         ghost: makeBuildingMaterial({ color: 0x6b7682, specular: 0x333333, shininess: 20 }, 0.5),
+        // The same two for existing (built) buildings, pushed back in depth: a design that redraws
+        // an existing building on its own footprint (Based on existing buildings) keeps it drawn
+        // inside the redraw, and the shared walls z-fought. The design's surface wins a tie, in the
+        // color and cloned depth passes alike, as an example build-out wins over its massing.
+        builtSolid: makeBuildingMaterial({ color: 0x9aa4ad, specular: 0x333333, shininess: 20,
+            polygonOffsetFactor: 2, polygonOffsetUnits: 2 }),
+        builtGhost: makeBuildingMaterial({ color: 0x6b7682, specular: 0x333333, shininess: 20,
+            polygonOffsetFactor: 2, polygonOffsetUnits: 2 }, 0.5),
         // Buildings an applied proposal demolishes stay reddish in inclusive Built modes; Removed
-        // also uses the solid variant so the isolated demolition footprint reads clearly.
-        demolishedSolid: makeBuildingMaterial({ color: 0xa2645a, specular: 0x333333, shininess: 12 }),
-        demolishedGhost: makeBuildingMaterial({ color: 0xa2645a, specular: 0x333333, shininess: 12 }, 0.3),
+        // also uses the solid variant so the isolated demolition footprint reads clearly. Existing
+        // buildings too, so they yield to a design's surface in the same place.
+        demolishedSolid: makeBuildingMaterial({ color: 0xa2645a, specular: 0x333333, shininess: 12,
+            polygonOffsetFactor: 2, polygonOffsetUnits: 2 }),
+        demolishedGhost: makeBuildingMaterial({ color: 0xa2645a, specular: 0x333333, shininess: 12,
+            polygonOffsetFactor: 2, polygonOffsetUnits: 2 }, 0.3),
         // The permitted envelope behind an example build-out: a cool translucent hull, distinct
         // from `ghost` (which means built context) so the two never read as the same thing.
         // An example can touch its envelope. Give its actual roof/facades depth priority over
@@ -496,6 +507,10 @@
     };
 
     for (const [role, material] of Object.entries(buildingMaterials)) material.userData.cbBuildingMaterialRole = role;
+    // The built pair plays the solid and ghost roles (retained display, night windows) for existing buildings.
+    buildingMaterials.builtSolid.userData.cbBuildingMaterialRole = 'solid';
+    buildingMaterials.builtGhost.userData.cbBuildingMaterialRole = 'ghost';
+    const existingBuildingMaterials = { ...buildingMaterials, solid: buildingMaterials.builtSolid, ghost: buildingMaterials.builtGhost };
 
     // Highlight by use (building-use-highlight.js): one opaque material per storey use, one faded
     // material for everything not ticked, and a band material (three-use-bands.js) for a building lit
@@ -11404,7 +11419,7 @@
         existingBuildingsGroup.visible = existingVisible;
         proposedBuildingsGroup.visible = proposedVisible;
         const update = (group, opacity, existing) => buildingDisplayPolicy.updateRetainedBuildingMaterials(group, {
-            opacity, demolishedOpacity: opacity < 1 ? 0.3 : 1, existing, materials: buildingMaterials,
+            opacity, demolishedOpacity: opacity < 1 ? 0.3 : 1, existing, materials: existing ? existingBuildingMaterials : buildingMaterials,
             configureMaterial: configureBuildingMaterial, attachDepthPrepass: attachBuildingDepthPrepass,
             depthFlag: smoothTransparency.DEPTH_PREPASS_FLAG
         });
@@ -11692,7 +11707,7 @@
         nextExisting.visible = showExisting;
         nextProposed.visible = showProposed;
         if (existingTransitAlignmentGroup) existingTransitAlignmentGroup.visible = builtPolicy.showExistingRail && !realisticLayerActive;
-        const existingMaterial = builtPolicy.material === 'solid' ? buildingMaterials.solid : buildingMaterials.ghost;
+        const existingMaterial = builtPolicy.material === 'solid' ? buildingMaterials.builtSolid : buildingMaterials.builtGhost;
         const proposedMaterial = plannedDisplay === 'solid' ? buildingMaterials.solid : buildingMaterials.ghost;
         try {
             if (showExisting && rebuildExisting) {
