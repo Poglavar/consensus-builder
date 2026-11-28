@@ -232,7 +232,7 @@ A chain location identified by network or cluster, program or contract, and acco
 
 ### Reading network
 
-The one network whose records the map's chain layers show (minted anchors, plots and flats for sale on chain): a connected wallet's network, else the reader's own choice under Select network, Solana Devnet by default. Choosing it needs no wallet. Each kind of chain has its own reader, so one network that cannot be read affects only itself. Every view of chain data carries a network tag naming the network it reads; data that exists on one network only (property offers: Solana Devnet) carries that network's tag whatever the reading network is.
+The one network whose records the map's chain layers show (minted anchors, plots and flats for sale on chain): a connected wallet's network, else the reader's own choice under Select network, Solana Devnet by default. Choosing it needs no wallet. Each kind of chain has its own reader, so one network that cannot be read affects only itself. Chain data carries a network mark, the chain's own logo with the network's full name on hover and for assistive technology: a view that reads the reading network shows its mark; data that exists on one network only (property offers: Solana Devnet) shows that network's mark whatever the reading network is; and every block-explorer link shows the mark of the network in its address.
 
 ## Data sources
 

@@ -231,14 +231,10 @@ function getChainIconMarkup(chainId) {
     if (normalized === 'none') {
         return '<i class="fas fa-unlink"></i>';
     }
-    if (typeof normalized === 'string' && normalized.startsWith('solana')) {
-        return '<svg width="16" height="16" viewBox="0 0 128 128" style="vertical-align:middle;display:inline-block"><defs><linearGradient id="sol-g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#9945FF"/><stop offset="100%" stop-color="#14F195"/></linearGradient></defs><rect width="128" height="128" rx="24" fill="url(#sol-g)"/><path d="M36 82h42l14-14H50L36 82zm0-22h56l14-14H50L36 60zm56 30H50L36 106h56l14-14z" fill="#fff"/></svg>';
-    }
-    if (normalized === '0x1' || normalized === '0x5' || normalized === '0xaa36a7') {
-        return '<i class="fab fa-ethereum"></i>';
-    }
-    if (normalized === '0x2105' || normalized === '0x14a34') {
-        return '<i class="fas fa-layer-group"></i>';
+    // The chain's own logo, as on every other mark of chain data (js/reading-network.js).
+    const logo = window.ReadingNetwork.logo(normalized);
+    if (logo) {
+        return `<span class="cb-chain-mark" aria-hidden="true"><img class="cb-chain-mark__logo" src="${logo}" alt=""></span>`;
     }
     return '<i class="fas fa-link"></i>';
 }

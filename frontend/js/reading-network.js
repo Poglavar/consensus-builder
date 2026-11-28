@@ -1,7 +1,9 @@
 // The network whose records the map's on-chain layers read (minted parcels, offers for sale): the
 // connected wallet's network, else the reader's own choice, Solana Devnet by default. Reading is
-// public, so choosing a network needs no wallet. Elements marked [data-network-tag] show the network
-// they read: the chosen one, or the fixed one named in the attribute's value.
+// public, so choosing a network needs no wallet. Chain data carries its network's mark, the chain's
+// own logo named in full on hover and to assistive technology: elements marked [data-network-tag]
+// show the network they read (the chosen one, or the fixed one named in the attribute's value), and
+// every block-explorer link on the page gets the mark of the network in its address.
 (function (root, factory) {
     const api = factory(root);
     if (typeof module === 'object' && module.exports) module.exports = api;
@@ -23,6 +25,31 @@
         'solana-devnet': { label: 'Solana Devnet', shortLabel: 'Solana Devnet' },
         'solana-mainnet-beta': { label: 'Solana Mainnet', shortLabel: 'Solana Mainnet' }
     });
+
+    // The chain's own logo (images/chains/*.svg); a network without one shows a link glyph.
+    const LOGOS = Object.freeze({ solana: 'images/chains/solana.svg', ethereum: 'images/chains/ethereum.svg', base: 'images/chains/base.svg' });
+    const ETHEREUM = new Set(['0x1', '0x5', '0xaa36a7']);
+    const BASE = new Set(['0x2105', '0x14a34']);
+    function logo(network) {
+        const id = normalize(network);
+        if (kind(id) === 'solana') return LOGOS.solana;
+        if (ETHEREUM.has(id)) return LOGOS.ethereum;
+        if (BASE.has(id)) return LOGOS.base;
+        return null;
+    }
+
+    // The network a block-explorer link points into, from its address alone.
+    function networkOfExplorerUrl(href) {
+        let url;
+        try { url = new URL(href, 'https://invalid.example'); } catch (_) { return null; }
+        const host = url.hostname.toLowerCase();
+        if (host === 'explorer.solana.com' || host === 'solscan.io') {
+            const cluster = url.searchParams.get('cluster');
+            return normalize(`solana-${cluster && cluster !== 'mainnet' ? cluster : 'mainnet-beta'}`);
+        }
+        const evm = { 'etherscan.io': '0x1', 'sepolia.etherscan.io': '0xaa36a7', 'goerli.etherscan.io': '0x5', 'basescan.org': '0x2105', 'sepolia.basescan.org': '0x14a34' }[host];
+        return evm || null;
+    }
 
     // One spelling per network: 'solana-<cluster>', a lower-case hex EVM chain id, or 'none'.
     function normalize(value) {
@@ -72,21 +99,61 @@
     }
     function get() { return effective({ ...walletStates(), stored: storage()?.getItem(STORAGE_KEY) }); }
 
-    function tagText(element) {
-        const fixed = element.getAttribute('data-network-tag');
-        const t = root?.i18n?.t?.('wallet.noNetwork');
-        return label(fixed || get(), { noNetwork: t && t !== 'wallet.noNetwork' ? t : 'No network' });
+    function noNetworkText() { const t = root?.i18n?.t?.('wallet.noNetwork'); return t && t !== 'wallet.noNetwork' ? t : 'No network'; }
+    // Fill a mark element for its network: the logo, with the full name as its accessible name and hover text.
+    function paintMark(element, network) {
+        const name = label(network, { noNetwork: noNetworkText() });
+        const src = logo(network);
+        element.className = 'cb-chain-mark';
+        element.setAttribute('role', 'img');
+        element.setAttribute('aria-label', name);
+        element.title = name;
+        element.dataset.network = normalize(network) || NONE;
+        element.replaceChildren();
+        if (src) {
+            const img = root.document.createElement('img');
+            img.className = 'cb-chain-mark__logo'; img.src = src; img.alt = ''; img.width = 14; img.height = 14;
+            element.append(img);
+        } else {
+            const glyph = root.document.createElement('i');
+            glyph.className = `fas ${normalize(network) === NONE ? 'fa-link-slash' : 'fa-link'} cb-chain-mark__glyph`;
+            glyph.setAttribute('aria-hidden', 'true');
+            element.append(glyph);
+        }
+        return element;
     }
     function syncTags(scope = root?.document) {
-        scope?.querySelectorAll?.('[data-network-tag]').forEach(element => { element.textContent = tagText(element); });
+        scope?.querySelectorAll?.('[data-network-tag]').forEach(element => paintMark(element, element.getAttribute('data-network-tag') || get()));
     }
-    // A tag element for a reader-built surface; `fixed` names the network when the data is on one chain only.
+    // A mark for a reader-built surface; `fixed` names the network when the data is on one chain only,
+    // and without it the mark follows the reading network.
     function tag(fixed = '') {
         const element = root.document.createElement('span');
-        element.className = 'cb-badge cb-badge--network';
         element.setAttribute('data-network-tag', fixed);
-        element.textContent = tagText(element);
-        return element;
+        return paintMark(element, fixed || get());
+    }
+
+    // Every block-explorer link carries the mark of the network it points into, wherever it is drawn.
+    const EXPLORER_LINKS = 'a[href*="explorer.solana.com"], a[href*="solscan.io"], a[href*="etherscan.io"], a[href*="basescan.org"]';
+    function markExplorerLinks(scope) {
+        const links = scope.matches?.(EXPLORER_LINKS) ? [scope] : [...(scope.querySelectorAll?.(EXPLORER_LINKS) || [])];
+        for (const link of links) {
+            const network = networkOfExplorerUrl(link.getAttribute('href'));
+            if (!network || link.querySelector(':scope > .cb-chain-mark')) continue;
+            link.prepend(paintMark(root.document.createElement('span'), network));
+        }
+    }
+    function watchExplorerLinks() {
+        const body = root.document.body;
+        if (!body || typeof root.MutationObserver !== 'function') return;
+        markExplorerLinks(body);
+        new root.MutationObserver(records => {
+            for (const record of records) {
+                // A link given its href later, or whose text was replaced (taking the mark with it).
+                if (record.type === 'attributes' || record.target.matches?.(EXPLORER_LINKS)) markExplorerLinks(record.target);
+                if (record.type === 'childList') record.addedNodes.forEach(node => { if (node.nodeType === 1) markExplorerLinks(node); });
+            }
+        }).observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
     }
 
     let last = null;
@@ -107,10 +174,11 @@
         return refresh();
     }
     if (root?.document) {
-        if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', () => refresh());
-        else refresh();
+        const start = () => { refresh(); watchExplorerLinks(); };
+        if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', start);
+        else start();
         root.addEventListener('i18n:translationsLoaded', () => syncTags());
     }
 
-    return Object.freeze({ STORAGE_KEY, DEFAULT_NETWORK, NONE, CHANGE_EVENT, LABELS, normalize, kind, cluster, chainIdDecimal, label, effective, get, choose, refresh, syncTags, tag });
+    return Object.freeze({ STORAGE_KEY, DEFAULT_NETWORK, NONE, CHANGE_EVENT, LABELS, normalize, kind, cluster, chainIdDecimal, label, logo, networkOfExplorerUrl, effective, get, choose, refresh, syncTags, tag, markExplorerLinks });
 });

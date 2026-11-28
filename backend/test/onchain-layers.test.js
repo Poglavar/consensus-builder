@@ -39,6 +39,21 @@ describe('reading network', () => {
         expect(network.label('0x1f')).toBe('Chain 31');
         expect(network.label('none', { noNetwork: 'Bez mreže' })).toBe('Bez mreže');
     });
+
+    it('marks each network with its chain\'s logo, and reads the network of an explorer link from its address', () => {
+        expect(['solana-devnet', 'solana-mainnet-beta', '0x1', '0xaa36a7', '0x14a34', '0x2105', '0x7a69', 'none'].map(network.logo)).toEqual([
+            'images/chains/solana.svg', 'images/chains/solana.svg', 'images/chains/ethereum.svg', 'images/chains/ethereum.svg',
+            'images/chains/base.svg', 'images/chains/base.svg', null, null]);
+        expect([
+            'https://explorer.solana.com/tx/abc?cluster=devnet',
+            'https://explorer.solana.com/address/abc',
+            'https://sepolia.etherscan.io/tx/0x1',
+            'https://sepolia.basescan.org/address/0x2',
+            'https://basescan.org/tx/0x3',
+            'https://example.org/tx/abc',
+            'not a url at all ::'
+        ].map(network.networkOfExplorerUrl)).toEqual(['solana-devnet', 'solana-mainnet-beta', '0xaa36a7', '0x14a34', '0x2105', null, null]);
+    });
 });
 
 describe('For sale on chain coins', () => {

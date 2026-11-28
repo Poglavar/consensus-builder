@@ -30,7 +30,8 @@ test('For sale on chain shows a coin per offered plot or flat, on the network it
   await openLayerSection(page, 'parcels');
   const toggle = page.locator('#showOnchainOffersCheckbox');
   const tag = page.locator('label', { has: toggle }).locator('[data-network-tag]');
-  await expect(tag).toHaveText('Solana Devnet');
+  await expect(tag).toHaveAttribute('aria-label', 'Solana Devnet');
+  await expect(tag.locator('img')).toHaveAttribute('src', 'images/chains/solana.svg');
   await toggle.check();
   await expect(page.locator('.property-offer-marker')).toHaveCount(2);
   await expect(page.locator('.property-offer-marker--sell')).toHaveCount(1);
@@ -42,10 +43,11 @@ test('For sale on chain shows a coin per offered plot or flat, on the network it
   await page.evaluate(() => (window as any).openChainSelectionModal());
   await page.locator('.chain-modal .chain-option', { hasText: 'Base Sepolia' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).ReadingNetwork.get())).toBe('0x14a34');
-  await expect(tag).toHaveText('Base Sepolia');
+  await expect(tag).toHaveAttribute('aria-label', 'Base Sepolia');
+  await expect(tag.locator('img')).toHaveAttribute('src', 'images/chains/base.svg');
   await expect(page.locator('.property-offer-marker')).toHaveCount(0);
   await expect(page.locator('#onchain-offers-note')).toContainText('Solana Devnet');
-  await expect(page.locator('label', { has: page.locator('#markMintedCheckbox') }).locator('[data-network-tag]')).toHaveText('Base Sepolia');
+  await expect(page.locator('label', { has: page.locator('#markMintedCheckbox') }).locator('[data-network-tag]')).toHaveAttribute('aria-label', 'Base Sepolia');
 
   // Back on Solana Devnet the coins return; the Market sheet's switch is the same layer.
   await page.evaluate(() => (window as any).ReadingNetwork.choose('solana-devnet'));
