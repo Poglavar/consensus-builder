@@ -5,7 +5,6 @@ import * as turf from '@turf/turf';
 import { clipToBounds } from '../display-clip.js';
 import { createPublicSourceFetch } from '../../parcels/public-source-fetch.js';
 import { validateGeometry } from '../../parcels/source-contract.js';
-import { wgs84BboxAreaKm2 } from '../../utils/helpers.js';
 import { withSourceProposal, sourceRevision } from '../source-proposal.js';
 import { interpretTreatment, antejardinConstraint, parcelReading, incentiveCandidacy, BOGOTA_RULES } from './bogota-pot-rules.js';
 
@@ -91,10 +90,20 @@ export function createBogotaPotProvider(descriptor = bogotaPotSource, { fetchImp
     }
     // Polygons of a per-lot layer (front yards, activity areas) covering an area, kept so every
     // parcel of one envelope load reads the same page. A page the service cut short covers nothing.
+    // Snap tiny per-lot requests outward to at least one 0.0025° display cell so un-prefetched
+    // parcel reads share one cover instead of firing one ArcGIS query per lot.
+    const COVER_CELL_DEG = 0.0025;
+    const snapCover = ([w, s, e, n]) => [
+        Number((Math.floor(w / COVER_CELL_DEG) * COVER_CELL_DEG).toFixed(7)),
+        Number((Math.floor(s / COVER_CELL_DEG) * COVER_CELL_DEG).toFixed(7)),
+        Number((Math.ceil(e / COVER_CELL_DEG) * COVER_CELL_DEG).toFixed(7)),
+        Number((Math.ceil(n / COVER_CELL_DEG) * COVER_CELL_DEG).toFixed(7))
+    ];
     function layerUnder(layer, bbox) {
         const fresh = covers.find(cover => cover.layer === layer && now() - cover.at < TTL_MS && contains(cover.bbox, bbox));
         if (fresh) return fresh.promise;
-        const cover = { layer, bbox, at: now(), promise: readBounds(layer, bbox, { count: 2000 }).then(page => {
+        const requestBox = (bbox[2] - bbox[0] < COVER_CELL_DEG && bbox[3] - bbox[1] < COVER_CELL_DEG) ? snapCover(bbox) : bbox;
+        const cover = { layer, bbox: requestBox, at: now(), promise: readBounds(layer, requestBox, { count: 2000 }).then(page => {
             if (page.more) { covers.splice(covers.indexOf(cover), 1); throw upstream(`Bogotá POT layer ${layer} returned an incomplete page.`); }
             return page.features;
         }).catch(error => { const index = covers.indexOf(cover); if (index >= 0) covers.splice(index, 1); throw error; }) };
@@ -170,12 +179,12 @@ export function createBogotaPotProvider(descriptor = bogotaPotSource, { fetchImp
     }
     return {
         descriptor,
-        async query(_pool, { bbox, limit, after = null, scenario = descriptor.scenario, city }) {
+        async query(_pool, { bbox, limit, after = null, scenario = descriptor.scenario, city, study = false }) {
             if (after !== null && !/^\d{1,10}$/.test(String(after))) throw Object.assign(new Error('Invalid source cursor'), { status: 400 });
             const page = await readBounds(layers.treatment, bbox, { after, count: limit + 1 });
-            // Prefetch per-lot layers only for envelope-sized cells (<= 0.5 km²); a wide viewport
-            // zoning query does not need front-yard polygons and would exceed ArcGIS's 2,000-row cap.
-            if (wgs84BboxAreaKm2(...bbox) <= 0.5) {
+            // Prefetch per-lot layers only when called by a parcel study / envelope load (study: true);
+            // plain zoning viewport reads (/planning/representations) never need front-yard polygons.
+            if (study) {
                 antejardinUnder(bbox).catch(() => {});
                 if (scenario === 'sustainable') activityUnder(bbox).catch(() => {});
             }

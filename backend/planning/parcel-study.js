@@ -38,7 +38,7 @@ export async function readStudyZoning(provider, query, bbox) {
     for (let page = 0; ; page++) {
         if (page === STUDY_ZONING_PAGES) fail('study-zoning-incomplete');
         const limit = provider.descriptor?.zoningPageLimit ?? 200;
-        const answer = await provider.query(null, { ...query, bbox, limit, ...(after === null ? {} : { after }) });
+        const answer = await provider.query(null, { ...query, bbox, limit, study: true, ...(after === null ? {} : { after }) });
         if (answer.omitted) fail('study-zoning-incomplete');
         items.push(...answer.items);
         if (answer.nextAfter == null) break;

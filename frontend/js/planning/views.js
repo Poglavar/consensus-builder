@@ -1441,7 +1441,9 @@
     const zoningViewportCache = core.createViewportCache({ limit: 12, maxAgeMs: 10 * 60 * 1000 });
     // Upstream parcel services slow down under parallel reads (Bogotá's times cells out at four), so
     // two cells at a time, and a cell that fails is asked once more, alone, after the rest.
-    const CELL_CONCURRENCY = 4;
+    // Keep concurrency at 2 so cold server-side envelope cells do not starve each other on the
+    // single API worker past nginx's 60 s upstream timeout.
+    const CELL_CONCURRENCY = 2;
     const MOVE_REFRESH_DELAY_MS = 300;
     // A zone's pieces from neighbouring cells, joined back into its one shape (scene.js mergeAnswers).
     function joinAreas(areas) {
