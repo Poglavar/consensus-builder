@@ -69,11 +69,13 @@ function bootMapShell({ phone = false, editors = null } = {}) {
     ];
     const measureSheet = new FakeElement({ id: 'measurement-sheet', classes: ['map-sheet'], attributes: { 'data-map-modes': '2d' }, hidden: true });
     const activitySheet = new FakeElement({ id: 'activity-sheet', classes: ['map-sheet', 'map-sheet--dock'], hidden: true });
+    const marketSheet = new FakeElement({ id: 'market-sheet', classes: ['map-sheet', 'map-sheet--dock'], hidden: true });
     const settingsSheet = new FakeElement({ id: 'settings-sheet', classes: ['map-sheet'], hidden: true });
     const trigger = new FakeElement({ id: 'measurement-trigger', attributes: { 'data-sheet-target': 'measurement-sheet' } });
+    const marketButton = new FakeElement({ id: 'market-button', attributes: { 'data-sheet-target': 'market-sheet' } });
     const nav = ['proposals', 'bets', 'activity'].map(id => new FakeElement({ id }));
-    const elements = new Map([[measureSheet.id, measureSheet], [activitySheet.id, activitySheet], [settingsSheet.id, settingsSheet]]);
-    for (const element of [...modes, ...nav, trigger]) elements.set(element.id, element);
+    const elements = new Map([[measureSheet.id, measureSheet], [activitySheet.id, activitySheet], [marketSheet.id, marketSheet], [settingsSheet.id, settingsSheet]]);
+    for (const element of [...modes, ...nav, trigger, marketButton]) elements.set(element.id, element);
 
     const doc = {
         body,
@@ -81,7 +83,7 @@ function bootMapShell({ phone = false, editors = null } = {}) {
         listeners: documentListeners,
         getElementById: id => elements.get(id) || null,
         querySelectorAll(selector) {
-            if (selector === '.map-sheet') return [measureSheet, activitySheet, settingsSheet];
+            if (selector === '.map-sheet') return [measureSheet, activitySheet, marketSheet, settingsSheet];
             if (selector === '[data-sheet-target]') return [trigger];
             if (selector === '[data-sheet-close]') return [];
             if (selector === '[data-map-modes]') return [...modes, measureSheet];
@@ -122,7 +124,7 @@ function bootMapShell({ phone = false, editors = null } = {}) {
     if (editors) win.ResizeObserver = class { observe() {} unobserve() {} };
     vm.runInNewContext(fs.readFileSync(path.join(FRONTEND, 'js/ui/map-shell.js'), 'utf8'), { window: win, console });
     win.MapShell.initializeMapShell();
-    return { win, doc, body, modes, measureSheet, activitySheet, settingsSheet, trigger, nav, windowListeners, elements };
+    return { win, doc, body, modes, measureSheet, activitySheet, marketSheet, settingsSheet, trigger, nav, windowListeners, elements };
 }
 
 describe('MapShell mode capabilities', () => {
@@ -229,5 +231,17 @@ describe('MapShell mode capabilities', () => {
         const { win, activitySheet } = bootMapShell();
         win.MapShell.openSheet(activitySheet, { focus: false });
         expect(win.MapShell.coversMap()).toBe(false);
+    });
+
+    it('closes market-sheet when design editing starts', () => {
+        const { win, marketSheet } = bootMapShell();
+        win.MapShell.openSheet(marketSheet, { focus: false });
+        expect(win.MapShell.isOpen('market-sheet')).toBe(true);
+
+        win.roadDrawingMode = true;
+        win.MapShell.syncModeAvailability();
+
+        expect(win.MapShell.isOpen('market-sheet')).toBe(false);
+        expect(marketSheet.hidden).toBe(true);
     });
 });

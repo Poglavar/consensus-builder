@@ -337,9 +337,9 @@
                     <h2 id="urban-block-panel-title">Blocks in this area</h2>
                     <span id="urban-block-panel-summary"></span>
                 </div>
-                <button type="button" id="urban-block-copy" class="btn-quiet" data-i18n-key="urbanBlocks.copyLink" data-i18n-attr="title,aria-label" title="Copy block link" aria-label="Copy block link"><i class="fas fa-link" aria-hidden="true"></i></button>
-                <button type="button" id="urban-block-fit" class="btn-quiet" data-i18n-key="urbanBlocks.fit" data-i18n-attr="title,aria-label" title="Fit whole block" aria-label="Fit whole block"><i class="fas fa-expand" aria-hidden="true"></i></button>
-                <button type="button" id="urban-block-collapse" class="btn-quiet" aria-controls="urban-block-list-view urban-block-details-view" aria-expanded="true"></button>
+                <button type="button" id="urban-block-copy" class="btn btn-quiet btn-icon" data-i18n-key="urbanBlocks.copyLink" data-i18n-attr="title,aria-label" title="Copy block link" aria-label="Copy block link"><i class="fas fa-link" aria-hidden="true"></i></button>
+                <button type="button" id="urban-block-fit" class="btn btn-quiet btn-icon" data-i18n-key="urbanBlocks.fit" data-i18n-attr="title,aria-label" title="Fit whole block" aria-label="Fit whole block"><i class="fas fa-expand" aria-hidden="true"></i></button>
+                <button type="button" id="urban-block-collapse" class="btn btn-quiet btn-icon" aria-controls="urban-block-list-view urban-block-details-view" aria-expanded="true"></button>
                 <button type="button" id="urban-block-close" class="close-circle-btn" data-i18n-key="urbanBlocks.close" data-i18n-attr="title,aria-label" title="Close block details" aria-label="Close block details">×</button>
             </header>
             <div id="urban-block-list-view" class="urban-block-list-view">
@@ -363,13 +363,13 @@
                 <div id="urban-blocks-legend" class="urban-blocks-legend" hidden></div>
                 <div class="urban-block-list-status-row">
                     <p id="urban-block-list-status" class="urban-block-info-note"></p>
-                    <button type="button" id="urban-block-list-refresh" class="btn-quiet" data-i18n-key="urbanBlocks.refresh" data-i18n-attr="title,aria-label" title="Refresh this area" aria-label="Refresh this area"><i class="fas fa-sync-alt" aria-hidden="true"></i></button>
+                    <button type="button" id="urban-block-list-refresh" class="btn btn-quiet btn-icon" data-i18n-key="urbanBlocks.refresh" data-i18n-attr="title,aria-label" title="Refresh this area" aria-label="Refresh this area"><i class="fas fa-sync-alt" aria-hidden="true"></i></button>
                 </div>
                 <ol id="urban-block-list" class="urban-block-list"></ol>
                 <p class="urban-block-info-note" data-i18n-key="urbanBlocks.listNote">Complete blocks in the loaded area, including its edges. Walking estimates use the outer perimeter at 5 km/h.</p>
             </div>
             <div id="urban-block-details-view" class="urban-block-details-view" hidden>
-                <button type="button" id="urban-block-back" class="btn-quiet urban-block-back"><span aria-hidden="true">←</span> <span data-i18n-key="urbanBlocks.listTitle">Blocks in this area</span></button>
+                <button type="button" id="urban-block-back" class="btn btn-quiet urban-block-back"><span aria-hidden="true">←</span> <span data-i18n-key="urbanBlocks.listTitle">Blocks in this area</span></button>
                 <div id="urban-block-panel-body" class="urban-block-info"></div>
             </div>
         </section>
@@ -1010,24 +1010,24 @@
                                 </label>
                             </div>
                             <div class="cb-actions cb-actions--grid">
-                                <button type="button" class="btn btn-primary btn-block" onclick="countBlocks()"
+                                <button type="button" class="btn btn-block" onclick="countBlocks()"
                                     data-i18n-key="sidebar.blocks.reformTooltip" data-i18n-attr="title">
                                     <i class="fas fa-shapes" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.blocks.reformButton">(Re)form Blocks</span>
+                                    <span data-i18n-key="sidebar.blocks.reformButton">(Re)form blocks</span>
                                 </button>
-                                <button type="button" class="btn btn-primary btn-block" onclick="animateFloodfillFromSelected()"
+                                <button type="button" class="btn btn-block" onclick="animateFloodfillFromSelected()"
                                     data-i18n-key="sidebar.blocks.fromSelectedTooltip" data-i18n-attr="title">
                                     <i class="fas fa-fill-drip" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.blocks.fromSelectedButton">From Selected Parcel</span>
+                                    <span data-i18n-key="sidebar.blocks.fromSelectedButton">From selected parcel</span>
                                 </button>
                                 <button type="button" id="showBlockListButton" class="btn btn-block" onclick="showBlocksList()" disabled>
                                     <i class="fas fa-list" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.blocks.showListButton">Show Block List</span>
+                                    <span data-i18n-key="sidebar.blocks.showListButton">Show block list</span>
                                 </button>
                             </div>
                             <div id="blocks-list-container">
                             <div class="blocks-list-header">
-                                <span data-i18n-key="sidebar.blocks.listHeader">Blocks List</span>
+                                <span data-i18n-key="sidebar.blocks.listHeader">Blocks list</span>
                                 <button type="button" onclick="hideBlocksList()"
                                     class="blocks-list-close close-circle-btn close-circle-btn--lg"
                                     aria-label="Close blocks list" data-i18n-key="sidebar.blocks.closeList"
@@ -1108,45 +1108,45 @@
                                     data-i18n-key="sidebar.roads.detectExistingTooltip" data-i18n-attr="title"
                                     onclick="detectExistingRoads()">
                                     <i class="fas fa-road" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.detectExisting">Detect Existing Roads</span>
+                                    <span data-i18n-key="sidebar.roads.detectExisting">Detect existing roads</span>
                                 </button>
-                                <button type="button" class="btn btn-primary btn-block" onclick="detectRoadsUsingAI()" disabled hidden
+                                <button type="button" class="btn btn-block" onclick="detectRoadsUsingAI()" disabled hidden
                                     data-i18n-key="sidebar.roads.detectAiTooltip" data-i18n-attr="title">
                                     <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.detectAi">Detect Roads using AI</span>
+                                    <span data-i18n-key="sidebar.roads.detectAi">Detect roads using AI</span>
                                 </button>
-                                <button type="button" class="btn btn-primary btn-block" onclick="algorithmicRoads()" disabled hidden
+                                <button type="button" class="btn btn-block" onclick="algorithmicRoads()" disabled hidden
                                     data-i18n-key="sidebar.roads.drawAlgorithmicTooltip" data-i18n-attr="title">
                                     <i class="fas fa-diagram-project" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.drawAlgorithmic">Draw New Roads
-                                        Algorithmically</span>
+                                    <span data-i18n-key="sidebar.roads.drawAlgorithmic">Draw new roads
+                                        algorithmically</span>
                                 </button>
-                                <button type="button" class="btn btn-primary btn-block" onclick="drawOSMRoads()"
+                                <button type="button" class="btn btn-block" onclick="drawOSMRoads()"
                                     data-i18n-key="sidebar.roads.drawOsmTooltip" data-i18n-attr="title">
                                     <i class="fas fa-pen" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.drawOsm">Draw Roads from OSM</span>
+                                    <span data-i18n-key="sidebar.roads.drawOsm">Draw roads from OSM</span>
                                 </button>
-                                <button type="button" class="btn btn-primary btn-block" onclick="detectRoadsFromOSM()"
+                                <button type="button" class="btn btn-block" onclick="detectRoadsFromOSM()"
                                     data-i18n-key="sidebar.roads.detectOsmTooltip" data-i18n-attr="title">
                                     <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.detectOsm">Detect Roads from OSM</span>
+                                    <span data-i18n-key="sidebar.roads.detectOsm">Detect roads from OSM</span>
                                 </button>
-                                <button type="button" class="btn btn-primary btn-block" onclick="drawGUPRoads()"
+                                <button type="button" class="btn btn-block" onclick="drawGUPRoads()"
                                     data-i18n-key="sidebar.roads.drawGupTooltip" data-i18n-attr="title">
                                     <i class="fas fa-pen" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.drawGup">Draw Roads from GUP</span>
+                                    <span data-i18n-key="sidebar.roads.drawGup">Draw roads from GUP</span>
                                 </button>
-                                <button type="button" class="btn btn-primary btn-block" onclick="detectRoadsFromGUP()"
+                                <button type="button" class="btn btn-block" onclick="detectRoadsFromGUP()"
                                     data-i18n-key="sidebar.roads.detectGupTooltip" data-i18n-attr="title">
                                     <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.detectGup">Detect Roads from GUP</span>
+                                    <span data-i18n-key="sidebar.roads.detectGup">Detect roads from GUP</span>
                                 </button>
-                                <button type="button" class="btn btn-primary btn-block" onclick="drawWFSRoadParcels()"
+                                <button type="button" class="btn btn-block" onclick="drawWFSRoadParcels()"
                                     data-i18n-key="sidebar.roads.drawDguTooltip" data-i18n-attr="title">
                                     <i class="fas fa-pen" aria-hidden="true"></i>
                                     <span data-i18n-key="sidebar.roads.drawDgu">Draw roads from DGU</span>
                                 </button>
-                                <button type="button" class="btn btn-primary btn-block" onclick="detectRoadsFromWFS()"
+                                <button type="button" class="btn btn-block" onclick="detectRoadsFromWFS()"
                                     data-i18n-key="sidebar.roads.detectDguTooltip" data-i18n-attr="title">
                                     <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
                                     <span data-i18n-key="sidebar.roads.detectDgu">Detect roads from DGU</span>
@@ -1158,10 +1158,10 @@
                                 designs
                             </div>
                             <div class="cb-actions">
-                                <button type="button" id="applyGovernmentRoadPlanButton" class="btn btn-primary btn-block"
+                                <button type="button" id="applyGovernmentRoadPlanButton" class="btn btn-block"
                                     data-i18n-key="sidebar.roads.applyGovPlanTooltip" data-i18n-attr="title">
                                     <i class="fas fa-map-location-dot" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.applyGovPlan">Apply Government Road Plan</span>
+                                    <span data-i18n-key="sidebar.roads.applyGovPlan">Apply official road plan</span>
                                 </button>
                             </div>
                         </div>
@@ -1171,14 +1171,14 @@
                                 <div id="progressFill" class="progress-fill"></div>
                             </div>
                             <div id="progressText" class="progress-text" data-i18n-key="sidebar.roads.progressText">
-                                Processing...</div>
+                                Processing…</div>
                         </div>
                         <div class="cb-actions road-analysis-actions">
-                            <button type="button" id="analyzeAllRoadsButton" class="btn btn-primary btn-block"
+                            <button type="button" id="analyzeAllRoadsButton" class="btn btn-block"
                                 data-i18n-key="sidebar.roads.analyzeOsmTooltip" data-i18n-attr="title"
                                 onclick="analyzeAllOSMRoadSegmentsInView()">
                                 <i class="fas fa-chart-line" aria-hidden="true"></i>
-                                <span data-i18n-key="sidebar.roads.analyzeOsm">Analyze Roads OSM</span>
+                                <span data-i18n-key="sidebar.roads.analyzeOsm">Analyze roads OSM</span>
                             </button>
                         </div>
                         <div class="checkbox-group" id="road-analysis-toggle" style="display: none;">
@@ -1191,7 +1191,7 @@
                         <!-- Road Legend -->
                         <div class="control-group-title" id="road-legend-title" style="margin-top: 12px; display: none;"
                             data-i18n-key="sidebar.roads.legendTitle">
-                            Road Legend</div>
+                            Road legend</div>
                         <div class="road-legend" id="road-legend" style="display: none;">
                             <div>
                                 <span class="legend-swatch" style="background:white; border:1px solid #ccc;"></span>
@@ -1240,7 +1240,10 @@
                     </div>
                 </details>
                 <details class="accordion-section" data-section="scenery">
-                    <summary class="sheet-section-title" data-i18n-key="mapShell.layerActions.scenery">Scenery and sound</summary>
+                    <summary class="sheet-section-title">
+                        <i class="fas fa-mountain-sun" aria-hidden="true"></i>
+                        <span data-i18n-key="mapShell.layerActions.scenery">Scenery and sound</span>
+                    </summary>
                     <div class="sheet-section-body">
                         <button type="button" class="cb-link" data-map-modes="2d" data-open-mode="model" data-i18n-key="planningViews.openModel">Open 3D model view</button>
                         <div id="model-layer-controls" class="model-view-controls" data-map-modes="3d photo" hidden></div>
@@ -1286,7 +1289,7 @@
                                 <button id="clearMeasurementsButton" class="btn"
                                     onclick="clearAllMeasurements()" hidden>
                                     <i class="fas fa-eraser" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.measurement.clearButton">Clear Measurements</span>
+                                    <span data-i18n-key="sidebar.measurement.clearButton">Clear measurements</span>
                                 </button>
                             </div>
                         </div>
@@ -1564,7 +1567,7 @@
                                     onclick="(window.Parcels?.fetch?.clearLocalParcelData || window.clearLocalParcelData || function(){})()"
                                     data-i18n-key="sidebar.parcels.clearTooltip" data-i18n-attr="title">
                                     <i class="fas fa-trash" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.parcels.clearButton">Clear Parcel Data From Local Storage</span>
+                                    <span data-i18n-key="sidebar.parcels.clearButton">Clear parcel data from local storage</span>
                                 </button>
                             </div>
                         </div>
@@ -1573,7 +1576,7 @@
                                 <button type="button" class="btn btn-danger debug-only-control" onclick="clearBlocks()"
                                     data-i18n-key="sidebar.blocks.clearTooltip" data-i18n-attr="title">
                                     <i class="fas fa-trash" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.blocks.clearButton">Clear Blocks From Local Storage</span>
+                                    <span data-i18n-key="sidebar.blocks.clearButton">Clear blocks from local storage</span>
                                 </button>
                             </div>
                         </div>
@@ -1582,7 +1585,7 @@
                                 <button type="button" class="btn btn-danger debug-only-control" onclick="clearDetectedRoads()"
                                     data-i18n-key="sidebar.roads.clearTooltip" data-i18n-attr="title">
                                     <i class="fas fa-trash" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.clearButton">Clear Roads from Local Storage</span>
+                                    <span data-i18n-key="sidebar.roads.clearButton">Clear roads from local storage</span>
                                 </button>
                             </div>
                         </div>
@@ -1681,7 +1684,7 @@
         <!-- Parcel Info Panel -->
         <div id="parcel-info-panel" class="info-panel right-dock-panel right-screen-panel">
             <div class="panel-header">
-                <h3 id="parcel-info-title" data-i18n-key="panel.parcel.title">Parcel Info</h3>
+                <h3 id="parcel-info-title" data-i18n-key="panel.parcel.title">Parcel info</h3>
                 <button type="button" id="parcel-info-minimize" class="close-circle-btn close-circle-btn--lg"
                     aria-label="Minimize" title="Minimize" aria-expanded="true"
                     data-i18n-key="sidebar.areaMonitor.minimize" data-i18n-attr="aria-label,title">&#8722;</button>
@@ -1827,7 +1830,7 @@
         <!-- Proposal Details Panel -->
         <div id="proposal-details-panel" class="info-panel right-dock-panel right-screen-panel" role="region" aria-labelledby="proposal-details-title">
             <div class="panel-header">
-                <h3 id="proposal-details-title">Design Details</h3>
+                <h3 id="proposal-details-title">Design details</h3>
                 <div class="panel-header__actions">
                     <button id="proposal-details-minimize" type="button"
                         class="close-circle-btn close-circle-btn--lg proposal-details-toggle"
@@ -1851,7 +1854,7 @@
         <!-- Block Info Panel -->
         <div id="block-info-panel" class="right-screen-panel info-panel">
             <div class="panel-header">
-                <h3 id="block-info-title">Block Info</h3>
+                <h3 id="block-info-title">Block info</h3>
                 <button type="button" class="close-circle-btn close-circle-btn--lg close-button"
                     aria-label="Close block info" onclick="hideBlockInfo()">×</button>
             </div>
@@ -1917,59 +1920,59 @@
 
             <div class="road-metrics-grid">
                 <div class="metric-group">
-                    <div class="metric-label" id="road-length-label" data-i18n-key="panel.road.lengthLabel">Road Length:
+                    <div class="metric-label" id="road-length-label" data-i18n-key="panel.road.lengthLabel">Road length
                     </div>
                     <div class="metric-value" id="road-length">0 m</div>
                 </div>
                 <div class="metric-group">
-                    <div class="metric-label" id="road-area-label" data-i18n-key="panel.road.areaLabel">Road Area:</div>
+                    <div class="metric-label" id="road-area-label" data-i18n-key="panel.road.areaLabel">Road area</div>
                     <div class="metric-value" id="road-area">0 m²</div>
                 </div>
                 <div class="metric-group">
-                    <div class="metric-label" data-i18n-key="panel.road.parcelCountLabel">Parcel count:</div>
+                    <div class="metric-label" data-i18n-key="panel.road.parcelCountLabel">Parcel count</div>
                     <div class="metric-value" id="road-parcels-count">—</div>
                 </div>
                 <div class="metric-group">
-                    <div class="metric-label" data-i18n-key="panel.road.parcelAreaLabel">Parcel area:</div>
+                    <div class="metric-label" data-i18n-key="panel.road.parcelAreaLabel">Parcel area</div>
                     <div class="metric-value" id="road-parcels-area">—</div>
                 </div>
                 <div class="metric-group" hidden>
-                    <div class="metric-label" data-i18n-key="panel.road.openGroundLabel">Open ground:</div>
+                    <div class="metric-label" data-i18n-key="panel.road.openGroundLabel">Open ground</div>
                     <div class="metric-value" id="road-open-ground">—</div>
                 </div>
                 <div class="metric-group">
-                    <div class="metric-label" data-i18n-key="panel.road.individualOwnersLabel">Listed owner entries:</div>
+                    <div class="metric-label" data-i18n-key="panel.road.individualOwnersLabel">Listed owner entries</div>
                     <div class="metric-value" id="road-individual-owners">—</div>
                 </div>
                 <div class="metric-group">
-                    <div class="metric-label" data-i18n-key="panel.road.ownedByIndividualsLabel">Owned by individuals:
+                    <div class="metric-label" data-i18n-key="panel.road.ownedByIndividualsLabel">Owned by individuals
                     </div>
                     <div class="metric-value" id="road-owned-individuals">—</div>
                 </div>
                 <div class="metric-group">
-                    <div class="metric-label" data-i18n-key="panel.road.ownedByCompaniesLabel">Owned by companies:</div>
+                    <div class="metric-label" data-i18n-key="panel.road.ownedByCompaniesLabel">Owned by companies</div>
                     <div class="metric-value" id="road-owned-companies">—</div>
                 </div>
                 <div class="metric-group">
-                    <div class="metric-label" data-i18n-key="panel.road.ownedByGovernmentLabel">Owned by government:
+                    <div class="metric-label" data-i18n-key="panel.road.ownedByGovernmentLabel">Owned by government
                     </div>
                     <div class="metric-value" id="road-owned-government">—</div>
                 </div>
                 <div class="metric-group">
-                    <div class="metric-label" data-i18n-key="panel.road.ownedByInstitutionLabel">Owned by institution:
+                    <div class="metric-label" data-i18n-key="panel.road.ownedByInstitutionLabel">Owned by institution
                     </div>
                     <div class="metric-value" id="road-owned-institution">—</div>
                 </div>
                 <div class="metric-group">
-                    <div class="metric-label" data-i18n-key="panel.road.ownershipMixedLabel">Ownership mixed:</div>
+                    <div class="metric-label" data-i18n-key="panel.road.ownershipMixedLabel">Ownership mixed</div>
                     <div class="metric-value" id="road-owned-mixed">—</div>
                 </div>
                 <div class="metric-group">
-                    <div class="metric-label" data-i18n-key="panel.road.unknownOwnershipLabel">Ownership category unknown:</div>
+                    <div class="metric-label" data-i18n-key="panel.road.unknownOwnershipLabel">Ownership category unknown</div>
                     <div class="metric-value" id="road-ownership-unknown">—</div>
                 </div>
                 <div class="metric-group">
-                    <div class="metric-label" data-i18n-key="panel.road.costLabel">Estimated parcel value:</div>
+                    <div class="metric-label" data-i18n-key="panel.road.costLabel">Estimated parcel value</div>
                     <div class="metric-value" id="road-market-price">—</div>
                 </div>
                 <div class="metric-group">

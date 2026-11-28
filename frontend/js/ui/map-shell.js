@@ -68,7 +68,7 @@
     // Buildings and massing and Measure stay: they help with the drawing.
     const EDIT_LOCKED_CONTROLS = Object.freeze(['proposals-button', 'bets-button', 'market-button', 'activity-button', 'shareAppliedProposalsButton', 'settings-button', 'username-display']);
     const EDIT_LOCKED_SELECTORS = '.map-search__chip, .map-search__icon-button, .map-search__input';
-    const EDIT_LOCKED_SHEETS = Object.freeze(['proposals-sheet', 'bets-sheet', 'activity-sheet', 'settings-sheet']);
+    const EDIT_LOCKED_SHEETS = Object.freeze(['proposals-sheet', 'bets-sheet', 'market-sheet', 'activity-sheet', 'settings-sheet']);
 
     function isEditingDesign(global) {
         if (!global) return false;

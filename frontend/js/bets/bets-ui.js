@@ -20,10 +20,13 @@
         return asset === 'points' ? t('bets.trade.pointsAmount', '{{amount}} points', { amount }) : `${amount} USDC`;
     }
     const shares = amount => t('bets.trade.sharesAmount', '{{amount}} shares', { amount });
-    // The cutoff is a whole-second chain timestamp. Show its timezone wherever a trade names it.
+    // The cutoff is a whole-second chain timestamp. Format in the viewer's locale while keeping UTC explicit.
     const deadline = value => {
         const date = new Date(value);
-        return Number.isFinite(date.getTime()) ? date.toISOString().replace('T', ' ').replace('.000Z', ' UTC') : '';
+        if (!Number.isFinite(date.getTime())) return '';
+        const formatted = root.CbFormat?.formatDateTime?.(date, { timeZone: 'UTC' });
+        if (formatted) return `${formatted} UTC`;
+        return date.toISOString().replace('T', ' ').replace('.000Z', ' UTC');
     };
     const price = row => row.chanceYes === null ? t('bets.row.closed', 'Not open for bets')
         : t('bets.trade.yesPrice', 'YES price {{amount}}', { amount: money(String(row.chanceYes / 100), row.asset) });

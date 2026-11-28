@@ -52,4 +52,23 @@ describe('inspector content routing', () => {
         expect(f.body.querySelector('[data-stack-page-key="info"]').hasAttribute('data-stack-hidden')).toBe(true);
         expect(f.body.querySelector('.click-stack__actions').hasAttribute('data-stack-hidden')).toBe(true);
     });
+
+    it('omits the mobile object tab bar when only one section is present', () => {
+        const runFrame = sections => {
+            const document = makeDocument();
+            const el = document.createElement('div'); el.id = 'click-stack';
+            el.innerHTML = `<div class="click-stack__sections"><div class="is-selected"><div class="click-stack__heading"></div></div></div>`;
+            document.body.appendChild(el);
+            const window = { i18n: { t: key => key.split('.').pop() } };
+            vm.runInNewContext(readFileSync(new URL('../../frontend/js/click-stack/click-stack-navigation.js', import.meta.url), 'utf8'), { window, document });
+            window.ClickStackNavigation.frame(el, { sections, selectedKind: sections[0].kind, expanded: false }, { parcels: 'fas fa-draw-polygon', designs: 'fas fa-layer-group' }, s => s.kind, () => {}, () => {});
+            return el;
+        };
+
+        const single = runFrame([{ kind: 'parcels' }]);
+        expect(single.querySelector('.click-stack__object-tabs')).toBeNull();
+
+        const multi = runFrame([{ kind: 'parcels' }, { kind: 'designs' }]);
+        expect(multi.querySelectorAll('.click-stack__object-tab')).toHaveLength(2);
+    });
 });

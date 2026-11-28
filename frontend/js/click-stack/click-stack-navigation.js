@@ -39,27 +39,29 @@
     function frame(el, stack, icons, labelOf, select, close) {
         const list = el.querySelector('.click-stack__sections');
         list.id = `${el.id}-sections`;
-        const nav = document.createElement('div'); nav.className = 'click-stack__object-tabs';
-        nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', t('objects'));
         const sections = [...stack.sections].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
-        sections.forEach((section, index) => {
-            const selected = stack.selectedKind === section.kind;
-            const tab = button(labelOf(section), 'click-stack__object-tab', () => {
-                select(section.kind);
-                el.querySelector(`.click-stack__object-tab[data-kind="${section.kind}"]`)?.focus({ preventScroll: true });
+        if (sections.length > 1) {
+            const nav = document.createElement('div'); nav.className = 'click-stack__object-tabs';
+            nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', t('objects'));
+            sections.forEach((section, index) => {
+                const selected = stack.selectedKind === section.kind;
+                const tab = button(labelOf(section), 'click-stack__object-tab', () => {
+                    select(section.kind);
+                    el.querySelector(`.click-stack__object-tab[data-kind="${section.kind}"]`)?.focus({ preventScroll: true });
+                });
+                tab.dataset.kind = section.kind; tab.setAttribute('role', 'tab');
+                tab.setAttribute('aria-selected', String(selected)); tab.tabIndex = selected ? 0 : -1;
+                tab.setAttribute('aria-controls', list.id);
+                tab.appendChild(icon(icons[section.kind] || 'fas fa-circle'));
+                const next = sections[index + 1];
+                if (next && hierarchy.includes(section.kind) && hierarchy.indexOf(next.kind) > hierarchy.indexOf(section.kind)) {
+                    const mark = document.createElement('span'); mark.className = 'click-stack__progression';
+                    mark.textContent = '›'; mark.setAttribute('aria-hidden', 'true'); tab.appendChild(mark);
+                }
+                nav.appendChild(tab);
             });
-            tab.dataset.kind = section.kind; tab.setAttribute('role', 'tab');
-            tab.setAttribute('aria-selected', String(selected)); tab.tabIndex = selected ? 0 : -1;
-            tab.setAttribute('aria-controls', list.id);
-            tab.appendChild(icon(icons[section.kind] || 'fas fa-circle'));
-            const next = sections[index + 1];
-            if (next && hierarchy.includes(section.kind) && hierarchy.indexOf(next.kind) > hierarchy.indexOf(section.kind)) {
-                const mark = document.createElement('span'); mark.className = 'click-stack__progression';
-                mark.textContent = '›'; mark.setAttribute('aria-hidden', 'true'); tab.appendChild(mark);
-            }
-            nav.appendChild(tab);
-        });
-        keyboardTabs(nav); el.insertBefore(nav, el.firstChild);
+            keyboardTabs(nav); el.insertBefore(nav, el.firstChild);
+        }
         const heading = el.querySelector('.is-selected .click-stack__heading');
         if (heading) {
             if (stack.expanded) {

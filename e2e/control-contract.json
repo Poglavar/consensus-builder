@@ -614,23 +614,23 @@
       "controlType": "button"
     },
     {
-      "id": "control-252962f7f6f853-1",
+      "id": "control-3689fea70e0400-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"urban-block-copy\" class=\"btn-quiet\" data-i18n-key=\"urbanBlocks.copyLink\" data-i18n-attr=\"title,aria-label\" title=\"Copy block link\" aria-label=\"Copy block link\">",
+      "markup": "<button type=\"button\" id=\"urban-block-copy\" class=\"btn btn-quiet btn-icon\" data-i18n-key=\"urbanBlocks.copyLink\" data-i18n-attr=\"title,aria-label\" title=\"Copy block link\" aria-label=\"Copy block link\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-2219d5c2f284c4-1",
+      "id": "control-c33407c006dab4-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"urban-block-fit\" class=\"btn-quiet\" data-i18n-key=\"urbanBlocks.fit\" data-i18n-attr=\"title,aria-label\" title=\"Fit whole block\" aria-label=\"Fit whole block\">",
+      "markup": "<button type=\"button\" id=\"urban-block-fit\" class=\"btn btn-quiet btn-icon\" data-i18n-key=\"urbanBlocks.fit\" data-i18n-attr=\"title,aria-label\" title=\"Fit whole block\" aria-label=\"Fit whole block\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-719e3b0e984e39-1",
+      "id": "control-4d22e6f6590b83-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"urban-block-collapse\" class=\"btn-quiet\" aria-controls=\"urban-block-list-view urban-block-details-view\" aria-expanded=\"true\">",
+      "markup": "<button type=\"button\" id=\"urban-block-collapse\" class=\"btn btn-quiet btn-icon\" aria-controls=\"urban-block-list-view urban-block-details-view\" aria-expanded=\"true\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -656,16 +656,16 @@
       "controlType": "select"
     },
     {
-      "id": "control-bfdf993e18d4de-1",
+      "id": "control-f6fe9cac5be344-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"urban-block-list-refresh\" class=\"btn-quiet\" data-i18n-key=\"urbanBlocks.refresh\" data-i18n-attr=\"title,aria-label\" title=\"Refresh this area\" aria-label=\"Refresh this area\">",
+      "markup": "<button type=\"button\" id=\"urban-block-list-refresh\" class=\"btn btn-quiet btn-icon\" data-i18n-key=\"urbanBlocks.refresh\" data-i18n-attr=\"title,aria-label\" title=\"Refresh this area\" aria-label=\"Refresh this area\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-53b4cab2301e8e-1",
+      "id": "control-4d01116f834e9a-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"urban-block-back\" class=\"btn-quiet urban-block-back\">",
+      "markup": "<button type=\"button\" id=\"urban-block-back\" class=\"btn btn-quiet urban-block-back\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -1310,16 +1310,16 @@
       "controlType": "checkbox"
     },
     {
-      "id": "control-6b4f51dab5a05f-1",
+      "id": "control-56aed4e315f1d3-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"btn btn-primary btn-block\" onclick=\"countBlocks()\" data-i18n-key=\"sidebar.blocks.reformTooltip\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" class=\"btn btn-block\" onclick=\"countBlocks()\" data-i18n-key=\"sidebar.blocks.reformTooltip\" data-i18n-attr=\"title\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-14b35093351ce5-1",
+      "id": "control-78e6e446c53215-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"btn btn-primary btn-block\" onclick=\"animateFloodfillFromSelected()\" data-i18n-key=\"sidebar.blocks.fromSelectedTooltip\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" class=\"btn btn-block\" onclick=\"animateFloodfillFromSelected()\" data-i18n-key=\"sidebar.blocks.fromSelectedTooltip\" data-i18n-attr=\"title\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -1394,15 +1394,15 @@
       "controlType": "button"
     },
     {
-      "id": "control-4ec847677f2e5b-1",
+      "id": "control-fa2b62530b5f83-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"btn btn-primary btn-block\" onclick=\"detectRoadsUsingAI()\" disabled hidden data-i18n-key=\"sidebar.roads.detectAiTooltip\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" class=\"btn btn-block\" onclick=\"detectRoadsUsingAI()\" disabled hidden data-i18n-key=\"sidebar.roads.detectAiTooltip\" data-i18n-attr=\"title\">",
       "exempt": "The AI road placeholder is permanently disabled and hidden; no implementation exists.",
       "mustRemainInactive": true,
       "guards": [
         {
           "source": "index.html",
-          "pattern": "<button\\s+type=\"button\"\\s+class=\"btn\\s+btn-primary\\s+btn-block\"\\s+onclick=\"detectRoadsUsingAI\\(\\)\"\\s+disabled\\s+hidden\\s+data-i18n-key=\"sidebar\\.roads\\.detectAiTooltip\"\\s+data-i18n-attr=\"title\">",
+          "pattern": "<button\\s+type=\"button\"\\s+class=\"btn\\s+btn-block\"\\s+onclick=\"detectRoadsUsingAI\\(\\)\"\\s+disabled\\s+hidden\\s+data-i18n-key=\"sidebar\\.roads\\.detectAiTooltip\"\\s+data-i18n-attr=\"title\">",
           "occurrences": 1
         }
       ],
@@ -1410,15 +1410,15 @@
       "controlType": "button"
     },
     {
-      "id": "control-021f71725cc47b-1",
+      "id": "control-a084e63d668c75-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"btn btn-primary btn-block\" onclick=\"algorithmicRoads()\" disabled hidden data-i18n-key=\"sidebar.roads.drawAlgorithmicTooltip\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" class=\"btn btn-block\" onclick=\"algorithmicRoads()\" disabled hidden data-i18n-key=\"sidebar.roads.drawAlgorithmicTooltip\" data-i18n-attr=\"title\">",
       "exempt": "The algorithmic road placeholder is permanently disabled and hidden; no implementation exists.",
       "mustRemainInactive": true,
       "guards": [
         {
           "source": "index.html",
-          "pattern": "<button\\s+type=\"button\"\\s+class=\"btn\\s+btn-primary\\s+btn-block\"\\s+onclick=\"algorithmicRoads\\(\\)\"\\s+disabled\\s+hidden\\s+data-i18n-key=\"sidebar\\.roads\\.drawAlgorithmicTooltip\"\\s+data-i18n-attr=\"title\">",
+          "pattern": "<button\\s+type=\"button\"\\s+class=\"btn\\s+btn-block\"\\s+onclick=\"algorithmicRoads\\(\\)\"\\s+disabled\\s+hidden\\s+data-i18n-key=\"sidebar\\.roads\\.drawAlgorithmicTooltip\"\\s+data-i18n-attr=\"title\">",
           "occurrences": 1
         }
       ],
@@ -1426,58 +1426,58 @@
       "controlType": "button"
     },
     {
-      "id": "control-eb13acb214394b-1",
+      "id": "control-1601dcee11f775-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"btn btn-primary btn-block\" onclick=\"drawOSMRoads()\" data-i18n-key=\"sidebar.roads.drawOsmTooltip\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" class=\"btn btn-block\" onclick=\"drawOSMRoads()\" data-i18n-key=\"sidebar.roads.drawOsmTooltip\" data-i18n-attr=\"title\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-61110d8f4c8c0f-1",
+      "id": "control-29c2d789e330e9-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"btn btn-primary btn-block\" onclick=\"detectRoadsFromOSM()\" data-i18n-key=\"sidebar.roads.detectOsmTooltip\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" class=\"btn btn-block\" onclick=\"detectRoadsFromOSM()\" data-i18n-key=\"sidebar.roads.detectOsmTooltip\" data-i18n-attr=\"title\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-9885c9c49efd08-1",
+      "id": "control-fb7d87f303643d-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"btn btn-primary btn-block\" onclick=\"drawGUPRoads()\" data-i18n-key=\"sidebar.roads.drawGupTooltip\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" class=\"btn btn-block\" onclick=\"drawGUPRoads()\" data-i18n-key=\"sidebar.roads.drawGupTooltip\" data-i18n-attr=\"title\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-0c6a542dd8610d-1",
+      "id": "control-887261fe6b6974-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"btn btn-primary btn-block\" onclick=\"detectRoadsFromGUP()\" data-i18n-key=\"sidebar.roads.detectGupTooltip\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" class=\"btn btn-block\" onclick=\"detectRoadsFromGUP()\" data-i18n-key=\"sidebar.roads.detectGupTooltip\" data-i18n-attr=\"title\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-0f55aaf30475bf-1",
+      "id": "control-549955a6e07bed-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"btn btn-primary btn-block\" onclick=\"drawWFSRoadParcels()\" data-i18n-key=\"sidebar.roads.drawDguTooltip\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" class=\"btn btn-block\" onclick=\"drawWFSRoadParcels()\" data-i18n-key=\"sidebar.roads.drawDguTooltip\" data-i18n-attr=\"title\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-5406b09751d248-1",
+      "id": "control-0d17a7d5946bdf-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"btn btn-primary btn-block\" onclick=\"detectRoadsFromWFS()\" data-i18n-key=\"sidebar.roads.detectDguTooltip\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" class=\"btn btn-block\" onclick=\"detectRoadsFromWFS()\" data-i18n-key=\"sidebar.roads.detectDguTooltip\" data-i18n-attr=\"title\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-1209215a9fdd83-1",
+      "id": "control-027effc9cf5cb8-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"applyGovernmentRoadPlanButton\" class=\"btn btn-primary btn-block\" data-i18n-key=\"sidebar.roads.applyGovPlanTooltip\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" id=\"applyGovernmentRoadPlanButton\" class=\"btn btn-block\" data-i18n-key=\"sidebar.roads.applyGovPlanTooltip\" data-i18n-attr=\"title\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-b2127fac2faf6e-1",
+      "id": "control-869502069db3d6-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"analyzeAllRoadsButton\" class=\"btn btn-primary btn-block\" data-i18n-key=\"sidebar.roads.analyzeOsmTooltip\" data-i18n-attr=\"title\" onclick=\"analyzeAllOSMRoadSegmentsInView()\">",
+      "markup": "<button type=\"button\" id=\"analyzeAllRoadsButton\" class=\"btn btn-block\" data-i18n-key=\"sidebar.roads.analyzeOsmTooltip\" data-i18n-attr=\"title\" onclick=\"analyzeAllOSMRoadSegmentsInView()\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -4470,6 +4470,11 @@
       "exhaustiveVariants": true
     },
     {
+      "id": "control-e519377cd9ed16-1",
+      "source": "js/building-ownership.js",
+      "markup": "doc.createElement(tag)"
+    },
+    {
       "id": "control-ff274afced601a-1",
       "source": "js/building-surroundings-editor.js",
       "markup": "document.createElement('select')"
@@ -7169,11 +7174,6 @@
       "interaction": "click",
       "controlType": "button",
       "dispatchEvidence": "Each polygon geometry vertex is a button that selects the vertex for coordinate editing."
-    },
-    {
-      "id": "control-e519377cd9ed16-1",
-      "source": "js/building-ownership.js",
-      "markup": "doc.createElement(tag)"
     },
     {
       "id": "control-b1166ac4057908-1",

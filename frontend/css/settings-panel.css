@@ -2,6 +2,7 @@
 #settings-sheet .settings-header { flex: 0 0 auto; }
 #settings-sheet .settings-brand { flex: 1; min-width: 0; flex-wrap: nowrap; margin: 0; gap: var(--cb-space-2); }
 #settings-sheet .settings-brand-logo { flex: 0 0 24px; width: 24px; height: 24px; object-fit: contain; }
+:root[data-theme="dark"] #settings-sheet .settings-brand-logo { filter: brightness(0) invert(1); opacity: 0.92; }
 #settings-sheet .settings-brand-title { min-width: 0; font-size: var(--cb-text-base); font-weight: var(--cb-weight-semibold); white-space: nowrap; }
 #settings-sheet .settings-brand .cb-badge { flex-shrink: 0; font-size: var(--cb-text-xs); white-space: nowrap; }
 #settings-sheet .settings-content { min-height: 0; flex: 1 1 auto; overflow-y: auto; }

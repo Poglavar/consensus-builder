@@ -14,7 +14,7 @@
     const tt = (key, fallback, params = {}) => { const value = root.i18n?.t?.(key, params); return value && value !== key ? value : String(fallback).replace(/\{\{\s*(\w+)\s*\}\}/g, (m, n) => params[n] ?? m); };
     const el = (tag, className, text) => { const e = doc.createElement(tag); if (className) e.className = className; if (text !== undefined) e.textContent = text; return e; };
     // side: '' (all), 'sell' or 'buy' among live offers; transactions: settled sales instead.
-    const state = { side: '', transactions: false, kind: '', area: true, mine: false, rows: [], hasMore: false, offset: 0, loading: false, error: null };
+    const state = { side: '', transactions: false, kind: '', area: true, mine: false, needsWallet: false, rows: [], hasMore: false, offset: 0, loading: false, error: null };
     const city = () => root.resolveCurrentCityCode?.() || '';
 
     function filters() {
@@ -28,6 +28,12 @@
     }
     async function load({ more = false } = {}) {
         if (!more) { state.offset = 0; state.rows = []; }
+        if (state.mine && !root.PropertyOfferSolanaBridge?.connectedWallet?.()) {
+            state.needsWallet = true; state.loading = false; state.error = null; state.hasMore = false;
+            render();
+            return;
+        }
+        state.needsWallet = false;
         state.loading = true; state.error = null; render();
         try {
             const result = await root.PropertyOfferSync.list(filters());
@@ -97,14 +103,23 @@
         }
         // The same switch as the Layers sheet's "For sale on chain": a coin on each offered plot and flat.
         const onMap = el('label', 'property-offer-form__choice'); const mapBox = el('input'); mapBox.type = 'checkbox';
-        mapBox.checked = root.PropertyOfferLayer.isVisible();
-        mapBox.addEventListener('change', () => { void root.PropertyOfferLayer.setVisible(mapBox.checked); });
+        mapBox.checked = Boolean(root.PropertyOfferLayer?.isVisible?.());
+        mapBox.addEventListener('change', () => { void root.PropertyOfferLayer?.setVisible?.(mapBox.checked); });
         onMap.append(mapBox, el('span', '', t('market.showOnMap', 'Show on the map')));
         toggles.append(onMap);
         body.append(toggles);
         const status = el('p', 'property-market__status'); status.setAttribute('role', 'status');
-        status.textContent = state.loading ? (root.i18n?.t?.('common.busy.loading') || 'Loading…') : state.error || (state.rows.length ? t('market.count', '{{count}} shown', { count: state.rows.length }) : t('market.empty', 'Nothing here yet. Move the map, change the filters, or put something up for sale from a plot or a flat.'));
+        status.textContent = state.loading ? (root.i18n?.t?.('common.busy.loading') || 'Loading…')
+            : state.needsWallet ? t('errors.wallet', 'Connect a Solana wallet first.')
+            : state.error || (state.rows.length ? t('market.count', '{{count}} shown', { count: state.rows.length }) : t('market.empty', 'Nothing here yet. Move the map, change the filters, or put something up for sale from a plot or a flat.'));
         body.append(status);
+        if (state.needsWallet) {
+            const connect = el('button', 'btn btn-primary', tt('bets.trade.connect', 'Connect wallet'));
+            connect.type = 'button';
+            connect.addEventListener('click', () => root.handleWalletButtonClick?.());
+            body.append(connect);
+            return;
+        }
         const list = el('ul', 'property-market__list');
         state.rows.forEach(offer => list.append(row(offer)));
         body.append(list);
@@ -116,6 +131,7 @@
         root.KeyLabel?.loadNames?.().then(() => { if (root.MapShell?.isOpen?.(SHEET_ID)) render(); });
         root.map?.on?.('moveend', () => { if (state.area && !state.loading && root.MapShell?.isOpen?.(SHEET_ID)) void load(); });
         doc.addEventListener('cb:onchainofferslayer', () => { if (root.MapShell?.isOpen?.(SHEET_ID)) render(); });
+        root.solanaWalletManager?.on?.('stateChanged', () => { if (state.mine && root.MapShell?.isOpen?.(SHEET_ID)) void load(); });
     }
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
     root.PropertyMarket = Object.freeze({ SHEET_ID, load, render });

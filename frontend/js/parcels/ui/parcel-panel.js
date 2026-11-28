@@ -223,16 +223,16 @@
             ? 'N/A'
             : CbFormat.formatMoney(estimate.amount, estimate.currency, { maxFractionDigits: 0 });
 
-        const ownerLabel = tParcel('panel.parcel.metrics.owner', {}, 'Owner:');
-        const shareLabel = tParcel('panel.parcel.metrics.share', {}, 'Share:');
-        const ownersLabel = tParcel('panel.parcel.metrics.owners', {}, 'Owners:');
-        const blockLabel = tParcel('panel.parcel.metrics.block', {}, 'Block:');
+        const ownerLabel = tParcel('panel.parcel.metrics.owner', {}, 'Owner');
+        const shareLabel = tParcel('panel.parcel.metrics.share', {}, 'Share');
+        const ownersLabel = tParcel('panel.parcel.metrics.owners', {}, 'Owners');
+        const blockLabel = tParcel('panel.parcel.metrics.block', {}, 'Block');
         const notPartOfBlockLabel = tParcel('panel.parcel.block.notPart', {}, 'Not part of a block');
-        const areaLabel = tParcel('panel.parcel.metrics.area', {}, 'Area:');
+        const areaLabel = tParcel('panel.parcel.metrics.area', {}, 'Area');
         const marketPriceLabel = estimate.basis === 'area-model'
             ? tParcel('economicSources.modeled', { rate: CbFormat.formatMoney(estimate.rate, estimate.currency, { maxFractionDigits: 2 }) },
-                `Modeled area estimate (${CbFormat.formatMoney(estimate.rate, estimate.currency, { maxFractionDigits: 2 })}/m²):`)
-            : tParcel('panel.parcel.metrics.marketPrice', {}, 'Est. Mkt. Price:');
+                `Modeled area estimate (${CbFormat.formatMoney(estimate.rate, estimate.currency, { maxFractionDigits: 2 })}/m²)`)
+            : tParcel('panel.parcel.metrics.marketPrice', {}, 'Est. price');
         const economicEvidence = global.EconomicSourceSettings?.describe(estimate.economicSource, global) || '';
 
         const normalizedParcelId = resolveParcelId(feature);

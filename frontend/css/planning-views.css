@@ -75,10 +75,10 @@ body:is([data-planning-proposed="solid"], [data-planning-proposed="ghost"]) .pla
 .planning-loading-bar--proposed { color: var(--cb-planning-proposed); }
 @keyframes planning-loading-slide { to { transform: translateX(340%); } }
 @media (prefers-reduced-motion: reduce) { .planning-loading-bar::after { animation: none; transform: none; width: 100%; background: currentColor; } }
-.planning-layer-summary::before { content: ''; width: .42em; height: .42em; border-block-end: 2px solid; border-inline-end: 2px solid; transform: rotate(-45deg); }
-[dir="rtl"] .planning-layer-summary::before { transform: rotate(45deg); }
-.planning-role-disclosure[open] > summary::before { transform: rotate(45deg); }
-[dir="rtl"] .planning-role-disclosure[open] > summary::before { transform: rotate(-45deg); }
+.planning-layer-summary::before { content: '▸'; font-size: var(--cb-text-sm); line-height: 1; color: var(--cb-text-muted); }
+[dir="rtl"] .planning-layer-summary::before { content: '◂'; }
+.planning-role-disclosure[open] > summary::before { content: '▾'; }
+[dir="rtl"] .planning-role-disclosure[open] > summary::before { content: '▾'; }
 .planning-layer-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cb-space-2); min-width: 0; border-top: 1px solid var(--cb-line); padding: var(--cb-space-2) 0; }
 .planning-layer-source-note { margin: 0; font-size: var(--cb-text-xs); line-height: var(--cb-leading); color: var(--cb-text-muted); }
 .planning-layer-name { display: flex; align-items: center; gap: var(--cb-space-2); font-size: var(--cb-text-sm); font-weight: var(--cb-weight-semibold); }

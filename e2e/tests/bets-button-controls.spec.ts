@@ -71,8 +71,9 @@ test.describe('Bets shared button variants @features', () => {
     const content = page.locator('#bets-sheet-content');
     await expect(content).toContainText('Bets could not be loaded.', { timeout: 30_000 });
     await content.getByRole('button', { name: 'Try again' }).click();
-    // A USDC market row is titled by its question (ae6ac4142).
-    await expect(content.locator('.bets-row__title')).toHaveText(`Will ${TITLE} execute by 2026-12-31 00:00:00 UTC?`, { timeout: 30_000 });
+    // A USDC market row is titled by its question (ae6ac4142), with locale-formatted UTC deadline.
+    const expectedDeadline = await page.evaluate(() => `${(window as any).CbFormat.formatDateTime('2026-12-31T00:00:00Z', { timeZone: 'UTC' })} UTC`);
+    await expect(content.locator('.bets-row__title')).toHaveText(`Will ${TITLE} execute by ${expectedDeadline}?`, { timeout: 30_000 });
     expect(attempts).toBe(2);
   });
 

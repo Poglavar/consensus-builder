@@ -1367,9 +1367,9 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     overflow: visible;
 }
 
-/* The expanded card already names its item in the hosted details or agreement summary. */
+/* The expanded card already names its item in the hosted details or agreement summary.
+   Plans keep their title in the header because Actions opens first without repeating the title. */
 #click-stack .click-stack__section.is-expanded[data-kind="designs"] .click-stack__row-detail,
-.click-stack__section.is-expanded[data-kind="plans"] .click-stack__row-detail,
 .click-stack__section.is-expanded[data-kind="agreements"]:has(.click-stack__selector) .click-stack__row-detail,
 .click-stack__section.is-expanded[data-kind="built"] .click-stack__row-detail {
     display: none;

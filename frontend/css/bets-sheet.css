@@ -276,8 +276,6 @@
     margin-right: auto;
     background: var(--cb-map-highlight);
     color: var(--cb-map-highlight-ink);
-    text-transform: uppercase;
-    letter-spacing: var(--cb-tracking-caps);
 }
 
 /* ---- The list as a catalogue ----
