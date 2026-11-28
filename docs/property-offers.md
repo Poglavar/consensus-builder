@@ -44,6 +44,14 @@ asset form). A plot's or a flat's sheet lists the offers on that asset and who h
 to the reader's lens. Lens requests lists the committed offers and the self-declaration
 requests that wait for the connected wallet (`GET /property-offers/awaiting`, `GET /holding-requests`).
 
+The Layers sheet's "For sale on chain" (also the Market sheet's "Show on the map") puts a coin on
+each plot and flat with an offer for sale, wanted or in progress in the map area
+(`frontend/js/property-offer-layer.js`); a coin opens the asset's sheet. Offers are on Solana Devnet,
+so on another [reading network](vocabulary.md#reading-network) the layer is empty and says why. A
+link from the Market, an offer sheet or Activity carries `offer=<cid>`: the map arrives with the
+layer on and that offer's coin marked, sold or not. "For sale online" is a different layer: Croatian
+property-portal ads matched to cadastral parcels (`GET /ads`).
+
 ## Identity and index
 
 The CID commits the canonical terms; the program commits their SHA-256 and the offer address is

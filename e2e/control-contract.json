@@ -1162,6 +1162,13 @@
       "controlType": "checkbox"
     },
     {
+      "id": "control-4b23123de1308f-1",
+      "source": "index.html",
+      "markup": "<input type=\"checkbox\" id=\"showOnchainOffersCheckbox\" data-section-independent=\"true\">",
+      "interaction": "change",
+      "controlType": "checkbox"
+    },
+    {
       "id": "control-453ad575cc4d17-1",
       "source": "index.html",
       "markup": "<input type=\"checkbox\" id=\"showParcelNumbers\" onchange=\"(window.Parcels?.uiLabels?.toggleParcelNumbers || window.toggleParcelNumbers || function(){})();\">",

@@ -78,8 +78,9 @@
             body.replaceChildren();
             const head = el('div', 'property-offer-panel__head');
             head.append(el('h3', '', `${c.direction === 'sell' ? t('forSale', 'For sale') : t('wanted', 'Wanted')}: ${D().assetLabel(c.asset)}`));
+            head.append(root.ReadingNetwork.tag(root.PropertyOfferLayer.OFFER_NETWORK));
             const link = el('a', 'cb-link', c.asset.kind === 'flat' ? t('viewFlat', 'View the flat in X-ray') : t('viewPlot', 'Show the plot on the map'));
-            link.href = D().assetHref(c.asset, c.city); head.append(link);
+            link.href = D().assetHref(c.asset, c.city, { offer: record.published?.cid || null }); head.append(link);
             if (c.title) head.append(el('p', 'sheet-note', c.title));
             body.append(head);
             const facts = el('dl', 'property-offer-panel__facts');

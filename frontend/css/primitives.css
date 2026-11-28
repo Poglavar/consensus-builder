@@ -741,6 +741,9 @@ textarea {
 .cb-badge--published, .cb-badge--info { background: var(--cb-info-soft); color: var(--cb-info-soft-ink); }
 /* A count on a control (the dock's proposal count): filled, so it reads at a glance. */
 .cb-badge--count { background: var(--cb-primary); color: var(--cb-primary-ink); min-width: 20px; justify-content: center; padding: 0 var(--cb-space-1); }
+/* The network on-chain data is read from (js/reading-network.js [data-network-tag]). */
+.cb-badge--network { background: var(--cb-surface-2); color: var(--cb-text-muted); border: 1px solid var(--cb-line); font-weight: var(--cb-weight-medium); }
+.cb-badge--network:empty { display: none; }
 
 /* ---- Section kicker ----
    The small uppercase label above a group of controls (the sheets' "Highlight by ownership type"). */

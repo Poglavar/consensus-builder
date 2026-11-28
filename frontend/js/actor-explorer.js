@@ -26,7 +26,7 @@
     });
     // What an event can be about, by its entity type, and the words its link and scope use.
     const ENTITY_LABELS = Object.freeze({ agreement: 'Agreement', design: 'Design', 'property-offer': 'Offer' });
-    // The plot or flat a property action trades links to it, through the host's `assetHref(asset, cityId)`.
+    // The plot or flat a property action trades links to it, through the host's `assetHref(asset, cityId, offerCid)`.
     const ASSET_LINK = Object.freeze({ flat: ['propertyOffer.viewFlat', 'View the flat in X-ray'], parcel: ['propertyOffer.viewPlot', 'Show the plot on the map'] });
     const shortCid = value => {
         const text = string(value);
@@ -167,6 +167,8 @@
     // what acted is provenance and only appears once Details is opened. Simulation `messageHtml` is
     // app-authored markup (agent/local design/parcel links); every other field is escaped.
     // `translate(key, fallback, params)` lets the map localize labels; the standalone page has no i18n.
+    // The offer an offer step belongs to, which the asset link marks on the map.
+    const offerOf = event => (event.entity?.type === 'property-offer' && event.entity.id ? event.entity.id : null);
     function activityRowHtml(event = {}, { translate = (_key, fallback, params = {}) => fallback.replace(/\{\{(\w+)\}\}/g, (_m, name) => string(params[name])), assetHref = null } = {}) {
         const tr = (key, fallback, params) => translate(`gameDialogs.log.row.${key}`, fallback, params);
         const body = event.source === 'simulation' && event.messageHtml
@@ -182,7 +184,7 @@
         const entityLink = ENTITY_LABELS[entityType] && event.entity.id
             ? `<button type="button" class="cb-link activity-entity-link" data-entity-type="${escapeHtml(entityType)}" data-entity-id="${escapeHtml(event.entity.id)}">${escapeHtml(openLabel())}</button>`
             : '';
-        const assetUrl = ASSET_LINK[event.asset?.kind] && typeof assetHref === 'function' ? assetHref(event.asset, event.cityId || null) : null;
+        const assetUrl = ASSET_LINK[event.asset?.kind] && typeof assetHref === 'function' ? assetHref(event.asset, event.cityId || null, offerOf(event)) : null;
         const assetLink = assetUrl ? `<a class="cb-link activity-asset-link" href="${escapeHtml(assetUrl)}">${escapeHtml(translate(...ASSET_LINK[event.asset.kind]))}</a>` : '';
         const transactionLink = event.transaction
             ? `<a class="cb-link cb-link--external" href="https://explorer.solana.com/tx/${encodeURIComponent(event.transaction)}?cluster=devnet" target="_blank" rel="noopener noreferrer">${escapeHtml(tr('transaction', 'Transaction'))}</a>`
@@ -288,7 +290,7 @@
 
     // openEntity({ type, id }): when the host can open an agreement, a design or a property offer in place
     // (the map), an event's entity is a button that calls it; the standalone page has no opener, so there
-    // it is a plain label. assetHref(asset, cityId) links the plot or flat a property action trades.
+    // it is a plain label. assetHref(asset, cityId, offerCid) links the plot or flat a property action trades.
     function mount(element, { events = [], loadRun = null, openEntity = null, assetHref = null, showFilters = true, onVisibleCount = null, translate = null, onSelectActor = null, showActivityWithoutActor = false } = {}) {
         if (!element || !root?.document) throw new Error('ActorExplorer.mount needs an element and a document');
         const doc = root.document;
@@ -442,7 +444,7 @@
                         meta.append(text(doc, 'span', label));
                     }
                 }
-                const assetUrl = ASSET_LINK[event.asset?.kind] && typeof assetHref === 'function' ? assetHref(event.asset, event.cityId) : null;
+                const assetUrl = ASSET_LINK[event.asset?.kind] && typeof assetHref === 'function' ? assetHref(event.asset, event.cityId, offerOf(event)) : null;
                 if (assetUrl) { const link = text(doc, 'a', t(...ASSET_LINK[event.asset.kind]), 'cb-link'); link.href = assetUrl; meta.append(link); }
                 if (event.transaction) {
                     const transaction = text(doc, 'a', t('gameDialogs.log.actors.transaction', 'Transaction {{id}}', { id: short(event.transaction) }), 'cb-link cb-link--external ae-wallet');

@@ -70,3 +70,20 @@
 .property-market__status { margin: 0; color: var(--cb-text-muted); }
 .property-market__status:empty { display: none; }
 @media (max-width: 34rem) { .property-market__row { grid-template-columns: 1fr; } .property-market__price { justify-self: start; } }
+/* The "For sale on chain" map layer (js/property-offer-layer.js): a coin per offered plot or flat. */
+.property-offer-marker { position: relative; display: flex; align-items: center; justify-content: center; }
+.property-offer-marker__coin {
+    display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--cb-warning-soft); color: var(--cb-warning-soft-ink); border: 2px solid var(--cb-warning);
+    font-weight: var(--cb-weight-semibold); font-size: 14px; line-height: 1; box-shadow: var(--cb-shadow-sm); cursor: pointer;
+}
+.property-offer-marker--buy .property-offer-marker__coin { background: var(--cb-info-soft); color: var(--cb-info-soft-ink); border-color: var(--cb-info); }
+.property-offer-marker--committed .property-offer-marker__coin { background: var(--cb-primary-soft); color: var(--cb-primary-soft-ink); border-color: var(--cb-primary); }
+.property-offer-marker--settled .property-offer-marker__coin { background: var(--cb-success-soft); color: var(--cb-success-soft-ink); border-color: var(--cb-success); }
+.property-offer-marker--focused .property-offer-marker__coin { width: 28px; height: 28px; outline: 3px solid var(--cb-primary); outline-offset: 2px; }
+.property-offer-marker__count {
+    position: absolute; top: -6px; right: -6px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px;
+    background: var(--cb-primary); color: var(--cb-primary-ink); font-size: 10px; line-height: 16px; text-align: center;
+}
+.layer-note { margin: 0 0 var(--cb-space-2); }
+.layer-note[hidden] { display: none; }

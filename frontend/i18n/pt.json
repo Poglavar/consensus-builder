@@ -284,7 +284,7 @@
             "title": "Parcelas",
             "titleZoomHint": "Parcelas (aproxime mais o mapa)",
             "showParcels": "Mostrar parcelas",
-            "showAdParcels": "Mostrar parcelas anunciadas",
+            "showAdParcels": "À venda na internet",
             "forSale": "À venda",
             "showParcelNumbers": "Mostrar identificadores das parcelas",
             "showOwnerCounts": "Mostrar número de proprietários (O)",
@@ -303,9 +303,9 @@
             "inViewTemplate": "Parcelas visíveis no mapa / total: {{visible}} / {{total}}",
             "coverageButton": "Mostrar cobertura das parcelas carregadas",
             "coverageTooltip": "Visualizar as células da grelha de parcelas em cache em relação à vista atual",
-            "adsLoading": "A carregar parcelas anunciadas…",
-            "adsLoaded": "{{count}} parcelas anunciadas carregadas",
-            "adsError": "Não foi possível carregar as parcelas anunciadas.",
+            "adsLoading": "A carregar parcelas anunciadas na internet…",
+            "adsLoaded": "{{count}} parcelas anunciadas na internet carregadas",
+            "adsError": "Não foi possível carregar as parcelas anunciadas na internet.",
             "highlightOwnershipTitle": "Destacar por tipo de proprietário (T)",
             "stateLand": {
                 "title": "Terrenos públicos",
@@ -336,7 +336,8 @@
                 "institution": "Instituição",
                 "company": "Empresa",
                 "privateIndividual": "Pessoa singular"
-            }
+            },
+            "showOnchainOffers": "À venda na cadeia"
         },
         "gameDialogs": {
             "agents": {
@@ -1685,7 +1686,7 @@
             "unknown_path": "Não existe nenhuma página neste endereço. Será mostrado o mapa.",
             "local_save_failed": "Não foi possível guardar neste navegador ({{error}}). As alterações feitas desde então perder-se-ão quando a página for recarregada. Liberte espaço de armazenamento do navegador e tente novamente.",
             "agent_location_unavailable": "Não é possível ir para a ação {{action}} de {{agent}}: os dados das parcelas ainda não estão carregados.",
-            "minted_parcels_failed": "Não foi possível carregar as âncoras emitidas: {{error}}",
+            "minted_parcels_failed": "Não foi possível carregar as âncoras emitidas em {{network}}: {{error}}",
             "cannot_apply_building_proposal_missing_parents": "Não é possível aplicar o projeto de edifícios, faltam parcelas necessárias: {{missing}}",
             "cannot_apply_proposal_missing_parents": "Não é possível aplicar o projeto, faltam parcelas necessárias: {{missing}}",
             "proposal_conflict_title": "Conflito entre projetos — mesma área geográfica",
@@ -1730,7 +1731,9 @@
             "profile_personalized": "Ótimo, {{name}}! O seu perfil está agora personalizado.",
             "name_to_publish": "Escolha um nome de perfil para publicar: os projetos publicados incluem o respetivo autor. Tudo o que é guardado neste dispositivo funciona sem nome.",
             "name_to_share": "Escolha um nome de perfil para partilhar: uma ligação de partilha inclui o respetivo autor. Tudo o que é guardado neste dispositivo funciona sem nome.",
-            "all_parcels_in_block_selected": "Todas as parcelas do quarteirão foram selecionadas!"
+            "all_parcels_in_block_selected": "Todas as parcelas do quarteirão foram selecionadas!",
+            "minted_parcels_no_network": "Escolha uma rede para ver as âncoras emitidas nela.",
+            "minted_parcels_no_registry": "Não há âncoras emitidas em {{network}}: não tem registo de parcelas."
         }
     },
     "siteTool": {
@@ -6387,7 +6390,10 @@
                 "connectFailed": "Não foi possível ligar à carteira."
             }
         },
-        "selectNetwork": "Selecionar rede"
+        "selectNetwork": "Selecionar rede",
+        "chooseNetworkWallet": "Escolha uma rede e pediremos à sua carteira que mude. O mapa mostra o que está registado nela.",
+        "chooseNetworkRead": "Escolha a rede cujos registos o mapa mostra. Para ler não é preciso carteira.",
+        "readingNetworkTitle": "O mapa mostra o que está registado em {{network}}. Clique para escolher outra rede."
     },
     "cityToken": {
         "title": "Token da cidade",
@@ -11187,7 +11193,8 @@
       "requests": "Pedidos à lente",
       "side": "Lado",
       "sold": "Vendido",
-      "yourLens": "Em quem confia"
+      "yourLens": "Em quem confia",
+      "showOnMap": "Mostrar no mapa"
     },
     "memberViewNone": "Não declarou quem é o titular; declare o primeiro titular antes de confirmar.",
     "memberViewOther": "As suas declarações indicam outro titular; não pode confirmar esta venda.",
@@ -11264,6 +11271,12 @@
     "wrongNetwork": "Mude a carteira para Solana {{cluster}}.",
     "yourLens": "Segundo a sua lente",
     "yourStatement": "A sua declaração como membro da lente",
-    "youStated": "Declarou como primeiro titular: "
+    "youStated": "Declarou como primeiro titular: ",
+    "layer": {
+      "otherNetwork": "As ofertas de parcelas e apartamentos estão na Solana Devnet. Escolha-a em Selecionar rede para as ver.",
+      "newest": "A mostrar as {{count}} ofertas mais recentes na área do mapa.",
+      "failed": "Não foi possível carregar as ofertas na cadeia: {{error}}",
+      "offerCount": "{{count}} ofertas"
+    }
   }
 }

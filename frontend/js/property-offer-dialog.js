@@ -32,15 +32,21 @@
         }
         return '';
     }
-    /** A link that opens the asset: the flat in X-ray, or the plot on the map. */
-    function assetHref(asset, city) {
+    /**
+     * A link that opens the asset: the flat in X-ray, or the plot on the map. With `offer` (its CID) the
+     * link also shows the "For sale on chain" layer with that offer's coin on the asset.
+     */
+    function assetHref(asset, city, { offer = null } = {}) {
         const backend = new URL(root.location.href).searchParams.get('backend');
+        let url;
         if (asset.kind === 'flat') {
-            return root.BuildingUnitLinks.offerLink(root.location.href, root.MapShare, { city, language: root.i18n?.getLanguage?.(), ...(backend ? { backend } : {}) }, asset);
+            url = new URL(root.BuildingUnitLinks.offerLink(root.location.href, root.MapShare, { city, language: root.i18n?.getLanguage?.(), ...(backend ? { backend } : {}) }, asset));
+        } else {
+            url = new URL(`/parcel/${encodeURIComponent(asset.id)}`, root.location.href);
+            url.searchParams.set('city', city); url.searchParams.set('at', asset.at);
+            if (backend) url.searchParams.set('backend', backend);
         }
-        const url = new URL(`/parcel/${encodeURIComponent(asset.id)}`, root.location.href);
-        url.searchParams.set('city', city); url.searchParams.set('at', asset.at);
-        if (backend) url.searchParams.set('backend', backend);
+        if (offer) url.searchParams.set('offer', offer);
         return url.href;
     }
     // A plot as an offer names it: its parcel source, id and centre, from the live parcel fabric.

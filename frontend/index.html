@@ -856,8 +856,14 @@
                         <div class="checkbox-group" data-map-modes="2d">
                                 <label>
                                     <input type="checkbox" id="showAdParcelsCheckbox" data-section-independent="true">
-                                    <span data-i18n-key="sidebar.parcels.showAdParcels">Show ad parcels</span>
+                                    <span data-i18n-key="sidebar.parcels.showAdParcels">For sale online</span>
                                 </label>
+                                <label>
+                                    <input type="checkbox" id="showOnchainOffersCheckbox" data-section-independent="true">
+                                    <span data-i18n-key="sidebar.parcels.showOnchainOffers">For sale on chain</span>
+                                    <span class="cb-badge cb-badge--network" data-network-tag></span>
+                                </label>
+                                <p id="onchain-offers-note" class="sheet-note layer-note" role="status" hidden></p>
                                 <label>
                                     <input type="checkbox" id="showParcelNumbers"
                                         onchange="(window.Parcels?.uiLabels?.toggleParcelNumbers || window.toggleParcelNumbers || function(){})();">
@@ -876,6 +882,7 @@
                                 <label>
                                     <input type="checkbox" id="markMintedCheckbox">
                                     <span data-i18n-key="sidebar.parcels.markMinted">Mark minted anchors</span>
+                                    <span class="cb-badge cb-badge--network" data-network-tag></span>
                                 </label>
                         </div>
 
@@ -2197,6 +2204,8 @@
             // Highlight by use in Buildings and massing feeds the 2D and 3D building styles.
             'js/building-use-highlight.js',
             'js/map-core.js?v=20261127-extended',
+            // The network the map's on-chain layers read; user-management.js uses its network names.
+            'js/reading-network.js',
             'js/user-management.js?v=20261126-live-links',
             'js/site-intro.js',
             'js/map-controls.js?v=20261030-source-lists',
@@ -2527,6 +2536,7 @@
             'js/property-offer-panel.js',
             'js/property-asset-dialog.js',
             'js/property-market.js',
+            'js/property-offer-layer.js',
             'js/suggested-layouts-2d.js?v=20261124-estimated-layouts',
             'js/proposals/replay-status.js',
             // bundle:end plans-agreements

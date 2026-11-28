@@ -65,7 +65,7 @@
             item.append(parties);
         }
         const asset = el('a', 'cb-link property-market__asset', c.asset.kind === 'flat' ? t('viewFlat', 'View the flat in X-ray') : t('viewPlot', 'Show the plot on the map'));
-        asset.href = D.assetHref(c.asset, c.city);
+        asset.href = D.assetHref(c.asset, c.city, { offer: offer.cid });
         item.append(asset, open);
         return item;
     }
@@ -78,7 +78,8 @@
         lens.addEventListener('click', () => root.LensPicker.show());
         const requests = el('button', 'btn btn-quiet', t('market.requests', 'Lens requests')); requests.type = 'button';
         requests.addEventListener('click', () => root.PropertyAssetDialog.openRequests());
-        tools.append(lens, requests);
+        // Offers are recorded on Solana Devnet only; the tag says so whichever network the map reads.
+        tools.append(lens, requests, root.ReadingNetwork.tag(root.PropertyOfferLayer.OFFER_NETWORK));
         body.append(tools);
         body.append(segmented(t('market.side', 'Side'), [['sell', t('forSale', 'For sale')], ['buy', t('wanted', 'Wanted')], ['sold', t('market.sold', 'Sold')]], state.side, v => { state.side = v; void load(); }));
         body.append(segmented(t('market.kind', 'What'), [['', t('market.all', 'All')], ['flat', t('market.flats', 'Flats')], ['parcel', t('market.plots', 'Plots')]], state.kind, v => { state.kind = v; void load(); }));
@@ -88,6 +89,12 @@
             box.addEventListener('change', () => { state[key] = box.checked; void load(); });
             l.append(box, el('span', '', label)); toggles.append(l);
         }
+        // The same switch as the Layers sheet's "For sale on chain": a coin on each offered plot and flat.
+        const onMap = el('label', 'property-offer-form__choice'); const mapBox = el('input'); mapBox.type = 'checkbox';
+        mapBox.checked = root.PropertyOfferLayer.isVisible();
+        mapBox.addEventListener('change', () => { void root.PropertyOfferLayer.setVisible(mapBox.checked); });
+        onMap.append(mapBox, el('span', '', t('market.showOnMap', 'Show on the map')));
+        toggles.append(onMap);
         body.append(toggles);
         const status = el('p', 'property-market__status'); status.setAttribute('role', 'status');
         status.textContent = state.loading ? (root.i18n?.t?.('common.busy.loading') || 'Loading…') : state.error || (state.rows.length ? t('market.count', '{{count}} shown', { count: state.rows.length }) : t('market.empty', 'Nothing here yet. Move the map, change the filters, or put something up for sale from a plot or a flat.'));
@@ -102,6 +109,7 @@
         // Buyers and sellers are shown by name once the key names are known.
         root.KeyLabel?.loadNames?.().then(() => { if (root.MapShell?.isOpen?.(SHEET_ID)) render(); });
         root.map?.on?.('moveend', () => { if (state.area && !state.loading && root.MapShell?.isOpen?.(SHEET_ID)) void load(); });
+        doc.addEventListener('cb:onchainofferslayer', () => { if (root.MapShell?.isOpen?.(SHEET_ID)) render(); });
     }
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
     root.PropertyMarket = Object.freeze({ SHEET_ID, load, render });

@@ -1365,7 +1365,10 @@
                 "bodyConnected": "A wallet is connected. Use it to mint on-chain or create an in-memory design?"
             }
         },
-        "selectNetwork": "Select network"
+        "selectNetwork": "Select network",
+        "chooseNetworkWallet": "Choose a network and we will ask your wallet to switch. The map shows what is recorded on it.",
+        "chooseNetworkRead": "Choose the network whose records the map shows. Reading needs no wallet.",
+        "readingNetworkTitle": "The map shows what is recorded on {{network}}. Click to choose another network."
     },
     "cityToken": {
         "title": "City token",
@@ -1570,7 +1573,7 @@
             "title": "Parcels",
             "titleZoomHint": "Parcels (zoom in more)",
             "showParcels": "Show parcels",
-            "showAdParcels": "Show ad parcels",
+            "showAdParcels": "For sale online",
             "forSale": "For sale",
             "showParcelNumbers": "Show parcel ids",
             "showOwnerCounts": "Show number of owners (O)",
@@ -1589,9 +1592,9 @@
             "inViewTemplate": "Parcels in map view / total: {{visible}} / {{total}}",
             "coverageButton": "Show loaded parcels cover",
             "coverageTooltip": "Visualize cached parcel grid cells compared to the current view",
-            "adsLoading": "Loading ad parcels…",
-            "adsLoaded": "Loaded {{count}} ad parcels",
-            "adsError": "Unable to load ad parcels.",
+            "adsLoading": "Loading parcels advertised online…",
+            "adsLoaded": "Loaded {{count}} parcels advertised online",
+            "adsError": "Unable to load parcels advertised online.",
             "highlightOwnershipTitle": "Highlight by ownership type (T)",
             "stateLand": {
                 "title": "State land",
@@ -1622,7 +1625,8 @@
                 "institution": "Institution",
                 "company": "Company",
                 "privateIndividual": "Private individual"
-            }
+            },
+            "showOnchainOffers": "For sale on chain"
         },
         "parcel": {
             "forSale": "For sale"
@@ -6598,7 +6602,7 @@
             "unknown_path": "There is no page at this address. Showing the map instead.",
             "local_save_failed": "Could not save to this browser ({{error}}). Changes since then will be lost when the page reloads. Free some browser storage and try again.",
             "agent_location_unavailable": "Cannot go to {{agent}}'s {{action}}: the parcel data is not loaded yet.",
-            "minted_parcels_failed": "Minted anchors could not be loaded: {{error}}",
+            "minted_parcels_failed": "Minted anchors on {{network}} could not be loaded: {{error}}",
             "cannot_apply_building_proposal_missing_parents": "Can't apply building design, prerequisite parcels are missing: {{missing}}",
             "cannot_apply_proposal_missing_parents": "Can't apply design, prerequisite parcels are missing: {{missing}}",
             "proposal_conflict_title": "Design conflict — same geography",
@@ -6646,7 +6650,9 @@
             "profile_personalized": "Great, {{name}}! Your profile is now personalized.",
             "name_to_publish": "Choose a profile name to publish: published designs carry their author. Everything kept on this device works without one.",
             "name_to_share": "Choose a profile name to share: a share link carries its author. Everything kept on this device works without one.",
-            "all_parcels_in_block_selected": "All parcels in the block selected!"
+            "all_parcels_in_block_selected": "All parcels in the block selected!",
+            "minted_parcels_no_network": "Choose a network to see the anchors minted on it.",
+            "minted_parcels_no_registry": "No anchors are minted on {{network}}: it has no parcel registry."
         }
     },
     "threeMode": {
@@ -11136,7 +11142,8 @@
       "requests": "Lens requests",
       "side": "Side",
       "sold": "Sold",
-      "yourLens": "Whom you trust"
+      "yourLens": "Whom you trust",
+      "showOnMap": "Show on the map"
     },
     "memberViewNone": "You have not stated who holds this; state the first holder before confirming.",
     "memberViewOther": "Your statements name another holder; you cannot confirm this sale.",
@@ -11213,6 +11220,12 @@
     "wrongNetwork": "Switch the wallet to Solana {{cluster}}.",
     "yourLens": "According to your lens",
     "yourStatement": "Your statement as a lens member",
-    "youStated": "You stated the first holder: "
+    "youStated": "You stated the first holder: ",
+    "layer": {
+      "otherNetwork": "Plot and flat offers are on Solana Devnet. Choose it under Select network to see them.",
+      "newest": "Showing the newest {{count}} offers in the map area.",
+      "failed": "Offers on chain could not be loaded: {{error}}",
+      "offerCount": "{{count}} offers"
+    }
   }
 }
