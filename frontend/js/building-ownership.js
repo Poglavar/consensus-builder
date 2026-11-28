@@ -144,6 +144,8 @@
         state.groups = flatGroups({ scope, at: `${lat.toFixed(6)},${lng.toFixed(6)},19`, offers, rounds, requests });
         state.status = 'ready';
         draw(state);
+        // The parcels may have loaded while the indexes were read.
+        void refindPlots(state);
         if (state.visible) void readHolders(state);
     }
 
