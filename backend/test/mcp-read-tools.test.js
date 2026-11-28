@@ -248,6 +248,18 @@ describe('MCP public source reads', () => {
         const partialReads = createMcpReadTools({ apiBase: 'https://api.example', appOrigin: 'https://app.example', fetchImpl: partial });
         await expect(partialReads.parcels({ parcelSourceId: 'test', parcelIds: ids })).rejects.toMatchObject({ code: 'parcel-coverage-incomplete' });
     });
+    // Real HMLR ground arrives with full float coordinates; the map rounds it to the 1e-9° grid as it
+    // arrives, so an MCP draft must too, or its agreement outputs hash differently from the map's.
+    it('puts parcels on the shared coordinate grid as they arrive, as the map does', async () => {
+        const raw = { type: 'Polygon', coordinates: [[[0.20153236950298853, 51.5461941188587], [0.201580782875883, 51.546226034832024], [0.20166497149470136, 51.54628201018766], [0.20153236950298853, 51.5461941188587]]] };
+        const fetchImpl = vi.fn(async url => json({ complete: true, features: [{ type: 'Feature', id: 'P', properties: { parcelId: 'P' }, geometry: raw }] }));
+        const reads = createMcpReadTools({ apiBase: 'https://api.example', appOrigin: 'https://app.example', fetchImpl });
+        for (const query of [{ parcelIds: ['P'] }, { point: [0.2016, 51.5462] }, { geometry: raw }]) {
+            const [ring] = (await reads.parcels({ parcelSourceId: 'test', ...query })).features[0].geometry.coordinates;
+            expect(ring[0]).toEqual([0.20153237, 51.546194119]);
+            expect(ring.flat().every(n => Math.round(n * 1e9) / 1e9 === n)).toBe(true);
+        }
+    });
     it('refuses partial coverage and omitted exact ids', async () => {
         const fetchImpl = vi.fn().mockResolvedValueOnce(json({ complete: false, features: [] })).mockResolvedValueOnce(json({ complete: true, features: [] }));
         const reads = createMcpReadTools({ apiBase: 'https://api.example', appOrigin: 'https://app.example', fetchImpl });

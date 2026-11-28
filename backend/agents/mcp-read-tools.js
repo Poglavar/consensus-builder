@@ -17,6 +17,7 @@ const { locationOf } = require('../../frontend/js/economic-sources.js');
 const { featureArea } = require('../../frontend/js/ui/parcel-menu-model.js');
 const { buildParcelPriceEstimate } = require('../../frontend/js/financials.js');
 const { cadastralPartOf, cadastralParts } = require('../../frontend/js/parcels/live-fabric.js');
+const { snapFeature } = require('../../frontend/js/geometry-tolerances.js');
 const catalog = JSON.parse(readFileSync(new URL('../../frontend/data/source-catalog.json', import.meta.url), 'utf8'));
 const databaseSources = catalog.databaseSources;
 // Parcels are read by id in batches, as the map reads them (frontend/js/parcels/fetch.js): at most
@@ -167,6 +168,10 @@ export function createMcpReadTools({ apiBase, appOrigin, fetchImpl }) {
                 ...(answers.some(answer => Array.isArray(answer.absentIds)) ? { absentIds: answers.flatMap(answer => answer.absentIds || []) } : {}) };
         }
         if (result.complete !== true) throw failure('parcel-coverage-incomplete', 'The parcel source did not return complete coverage.', { action: 'Retry when the parcel source is available; do not draft from partial ground.' });
+        // Parcels go on the one grid as they arrive, as the map's ground service puts them
+        // (geometry-tolerances.js): a site, piece or agreement output drafted here then hashes as
+        // the browser derives it. Unrounded HMLR ground made 9 of 77 Calbourne outputs differ.
+        result = { ...result, features: result.features.map(feature => snapFeature(feature)) };
         const found = new Set(result.features.map(f => String(f.id ?? f.properties?.parcelId)));
         if (parcelIds && parcelIds.some(id => !found.has(id))) {
             throw failure('parcel-missing', 'One or more requested parcels are absent.', { action: 'Correct the parcel ids using ugt_find_place.' });
