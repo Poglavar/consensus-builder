@@ -30,15 +30,16 @@ const parcel = (id = 'CO-BOGOTA-008101001001', box = [centre[0] - 0.0001, centre
 const streets = () => ({ near: async () => ({ type: 'FeatureCollection', source: 'overpass', partial: false, truncated: false,
     features: [turf.lineString([[centre[0] - 0.001, centre[1] - 0.00025], [centre[0] + 0.001, centre[1] - 0.00025]], { osm_id: 'w1', name: 'Calle', highway: 'residential' })] }) });
 
-// A fake service: layer 15 answers treatment queries, layer 22 front yards, layer 14 activity areas; every request is recorded.
-function service({ treatments = [treatment()], antejardines = [antejardin()], activities = [activity()], fail = null } = {}) {
+// A fake service: layer 15 answers treatment queries, layer 22 front yards, layer 14 activity areas and
+// layers 35–37 street surfaces; every request is recorded.
+function service({ treatments = [treatment()], antejardines = [antejardin()], activities = [activity()], surfaces = [], fail = null } = {}) {
     const calls = [];
     const fetchImpl = vi.fn(async href => {
         const url = new URL(href);
         calls.push(url);
         const layer = Number(url.pathname.split('/').at(-2));
         if (fail === layer) throw new Error('network');
-        const pool = layer === 15 ? treatments : layer === 14 ? activities : antejardines;
+        const pool = layer === 15 ? treatments : layer === 14 ? activities : layer >= 35 && layer <= 37 ? surfaces.filter(f => f.layer === layer) : antejardines;
         const ids = url.searchParams.get('objectIds');
         const after = /OBJECTID > (\d+)/.exec(url.searchParams.get('where') || '');
         let features = ids ? pool.filter(f => ids.split(',').includes(String(f.properties.OBJECTID))) : pool.filter(f => !after || f.properties.OBJECTID > Number(after[1]));
@@ -240,6 +241,19 @@ const lotSize = () => {
 const tierArea = volume => turf.area(turf.feature(volume.geometry));
 
 describe('Bogotá parcel envelopes', () => {
+    it('gives a cadastral lot the plan\'s street surfaces mostly cover no envelope and no omission; a lot they graze keeps its envelope', async () => {
+        // UAECD lots include the street network. Here a street lot lies south of the building lot,
+        // under a carriageway, and the sidewalk beside it reaches 1 m into the building lot.
+        const surface = (layer, objectId, box) => ({ ...turf.bboxPolygon(box), layer, properties: { OBJECTID: objectId } });
+        const street = parcel('CO-BOGOTA-008101001098', [centre[0] - 0.0001, centre[1] - 0.0004, centre[0] + 0.0001, centre[1] - 0.00012]);
+        const { provider } = service({ surfaces: [surface(36, 1, [centre[0] - 0.0003, centre[1] - 0.00038, centre[0] + 0.0003, centre[1] - 0.00013]),
+            surface(35, 2, [centre[0] - 0.0003, centre[1] - 0.00013, centre[0] + 0.0003, centre[1] - 0.000091])] });
+        expect(await provider.streetShare(street)).toBeGreaterThan(0.85);
+        expect(await provider.streetShare(parcel())).toBeLessThan(0.1);
+        const result = await loadParcelEnvelopes({ city: 'bogota', source: 'bogota-pot-555', bbox }, envelopeOptions(provider, [parcel(), street]));
+        expect(result.items.map(item => item.source.parcel)).toEqual([parcel().id]);
+        expect(result.unavailable).toEqual([]);
+    });
     it('derives a tiered volume from storeys, the front yard under the lot and the decree yards, with the incentive storeys as a conditional configuration', async () => {
         const { provider } = service();
         const result = await loadParcelEnvelopes({ city: 'bogota', source: 'bogota-pot-555', bbox }, envelopeOptions(provider));
@@ -326,7 +340,8 @@ describe('Bogotá parcel envelopes', () => {
         await provider.query({}, { bbox: wideBbox, limit: 1000, city: 'bogota', scenario: 'general' });
         expect(calls.map(url => Number(url.pathname.split('/').at(-2)))).toEqual([15]);
         await provider.query({}, { bbox: wideBbox, limit: 1000, city: 'bogota', scenario: 'sustainable', study: true });
-        expect(calls.map(url => Number(url.pathname.split('/').at(-2)))).toEqual([15, 22, 14]);
+        // Front yards, activity areas, then the street surfaces (sidewalk, carriageway, median).
+        expect(calls.map(url => Number(url.pathname.split('/').at(-2)))).toEqual([15, 22, 14, 35, 36, 37]);
     });
     it('fails the whole read when the front-yard map cannot be read, instead of blaming parcel geometry', async () => {
         const { provider } = service({ fail: 22 });

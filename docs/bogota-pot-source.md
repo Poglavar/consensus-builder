@@ -16,7 +16,7 @@ The city configuration pins it (`planning.sourceIds: ['bogota-pot-555']`) with t
 | Item | [arcgis.com item `88e7cfb1cbd24dabba9cf2df7587903b`](https://www.arcgis.com/home/item.html?id=88e7cfb1cbd24dabba9cf2df7587903b), "Decreto_555_2021_POT_2_2022_05036_gdb" |
 | Publisher of the copy | A Universidad de Manizales account on ArcGIS Online (org `l23kE3b7uPnZIuaB`), uploaded 2024-06-30 and not maintained since; the item states no licence. The IDEC copy used before (item `ee7fed3b93dd4d52b8d00bcc81ce0ea0`, CC BY 4.0) went private in November 2026 |
 | Issuer | Secretaría Distrital de Planeación de Bogotá (SDP); `ACTO_ADMINISTRATIVO` "Decreto 555 de 29 de diciembre de 2021", `FECHA_CAPTURA` 2021-12-29 |
-| Layers read | 15 "Tratamiento urbanístico" (5,630 published polygons, read with `TRATAMIENTO NOT IN ('SUELO PROTEGIDO','AEROPUERTO')`: the geodatabase also holds 356 working polygons the published map leaves out; `TRATAMIENTO`, `TIPOLOGIA`, `ALTURA_MAXIMA`), 22 "Antejardín" (4,191 polygons; `DIMENSION`, `NOTA`), 14 "Área de actividad" (1,143 polygons; `CODIGO_AREA_ACTIVIDAD`), read under a lot for the sustainability configuration |
+| Layers read | 15 "Tratamiento urbanístico" (5,630 published polygons, read with `TRATAMIENTO NOT IN ('SUELO PROTEGIDO','AEROPUERTO')`: the geodatabase also holds 356 working polygons the published map leaves out; `TRATAMIENTO`, `TIPOLOGIA`, `ALTURA_MAXIMA`), 22 "Antejardín" (4,191 polygons; `DIMENSION`, `NOTA`), 14 "Área de actividad" (1,143 polygons; `CODIGO_AREA_ACTIVIDAD`), read under a lot for the sustainability configuration; 35 "Andén", 36 "Calzada" and 37 "Separador", the plan's street surfaces, which mark street land |
 | Archived copy | Snapshot of 2026-11-25 on the Hetzner Storage Box, `hbox-db:source-archive/bogota-pot-555/2026-11-25/` (read through prod-de's rclone): layers 15, 22 and 14 complete as gzipped GeoJSON (5,986, 4,191 and 1,143 features), SDP's own 5,630-polygon `Tratamiento_Urbanistico` layer, the service and item descriptions, a README and `SHA256SUMS`. The app reads the live service, not this copy |
 | Spatial reference | Web Mercator on the service; requested as `outSR=4326`, GeoJSON |
 | Limits | 2,000 features per page; `resultOffset`/`OBJECTID` ordering; `CODIGO_ID` is empty, so `OBJECTID` is the record identity and the record `version` is a hash of geometry and attributes |
@@ -71,6 +71,11 @@ so lots at its edge find theirs) and recorded under `sourceEvidence.streetWidth`
 `sourceEvidence.streetWall`. Street frontage comes from the shared frontage source (OSM through
 Overpass in Bogotá); without it the bound joins every front-edge interpretation and no street
 wall applies.
+
+**Street land.** The UAECD lot layer also holds the street network as lots (often lot numbers
+095–099 and the district flag `LotDistrit`, but both also mark schools and parks). A lot at least
+half covered by the plan's street surfaces (layers 35–37, `streetShare`) gets no envelope. Measured
+around Parque de la 93: street lots 73–100 % covered, building lots at most 12 %.
 
 **Renovación.** The resulting height is solved per lot (`solveRenovacion`): for each storey count
 the lot's floors, each bounded by the rear yard of that height, the side yards above the third

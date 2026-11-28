@@ -1028,6 +1028,10 @@ The geographic area to which supplied zoning evidence refers. It is distinct fro
 
 The land a zoning area's rules are applied to when Permitted massing is derived. By default it is the registered parcels as they stand: the plan regulates building on existing land, and each parcel under the area gets its own envelope. Where the plan lays the land out anew, with streets and blocks of its own drawn over parcels it does not keep (a plan that presupposes land readjustment), the zoning area itself is the lot (`landBasis: "zone"`): it gets one envelope per polygon of its outline, and a parcel wholly under such areas gets none. A parcel lying partly under an area that keeps its parcels keeps the envelope of that part. The provider states the basis per zoning area from the plan's own evidence; it is never inferred from geometry, because a zone line crossing a parcel occurs under both kinds of plan. The zoning area and the envelopes derived on it carry the statement; absent, the basis is the parcel. A parcel study of a parcel wholly under such areas studies the plan's lot that holds most of it and names the parcel asked for (`requestedParcel`). The land basis says which land the source's rules are read on. It forms no parcels and is not a parcel layout: the map's ground stays the cadastre.
 
+### Street land
+
+A cadastral lot that is the street itself: some cadastres register the street network as lots. A source that publishes the plan's street surfaces (`streetShare`) marks a lot at least half covered by them as street land, and Permitted massing derives no envelope on it; it is not counted as a parcel without massing. Plan plots and zone lots are never treated as street land.
+
 ### Plan plot
 
 A parcel in the applied design’s land layout. Its identity and shape come from the live parcel fabric. Its permitted massing uses the selected planning source’s rules. A plot drawn on a government-plan site keeps the source-area reference, including where the site has no cadastral parcels.

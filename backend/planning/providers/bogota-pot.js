@@ -12,7 +12,9 @@ export const BOGOTA_POT_SERVICE = 'https://services5.arcgis.com/l23kE3b7uPnZIuaB
 // The copy's geodatabase also holds 356 working polygons the published map leaves out (protected land
 // and the airport, some overlapping published treatments); this keeps the published 5,630.
 const PUBLISHED_TREATMENTS = "TRATAMIENTO NOT IN ('SUELO PROTEGIDO','AEROPUERTO')";
-export const BOGOTA_POT_LAYERS = Object.freeze({ treatment: 15, antejardin: 22, activity: 14 });
+export const BOGOTA_POT_LAYERS = Object.freeze({ treatment: 15, antejardin: 22, activity: 14, sidewalk: 35, carriageway: 36, median: 37 });
+// The plan's street surfaces: andén (sidewalk), calzada (carriageway) and separador (median).
+const STREET_SURFACE_LAYERS = Object.freeze(['sidewalk', 'carriageway', 'median']);
 // `general` is the treatment map as it stands; `sustainable` adds the Decreto 676/2025 storeys a
 // project earns by adopting every ecourbanismo measure, decided per lot.
 export const BOGOTA_POT_SCENARIOS = Object.freeze(['general', 'sustainable']);
@@ -113,6 +115,7 @@ export function createBogotaPotProvider(descriptor = bogotaPotSource, { fetchImp
     }
     const antejardinUnder = bbox => layerUnder(layers.antejardin, bbox);
     const activityUnder = bbox => layerUnder(layers.activity, bbox);
+    const streetSurfacesUnder = bbox => Promise.all(STREET_SURFACE_LAYERS.map(key => layerUnder(layers[key], bbox))).then(pages => pages.flat());
     // The polygon of a layer with the largest overlap under a lot, with the share it covers.
     function largestUnder(features, parcel) {
         const bounds = turf.bbox(parcel), candidates = features.filter(feature => intersects(boundsOf(feature), bounds));
@@ -187,6 +190,7 @@ export function createBogotaPotProvider(descriptor = bogotaPotSource, { fetchImp
             if (study) {
                 antejardinUnder(bbox).catch(() => {});
                 if (scenario === 'sustainable') activityUnder(bbox).catch(() => {});
+                streetSurfacesUnder(bbox).catch(() => {});
             }
             const visible = page.features.slice(0, limit);
             const items = visible.map(feature => record(feature, clipToBounds(feature, bbox), city, scenario));
@@ -202,6 +206,19 @@ export function createBogotaPotProvider(descriptor = bogotaPotSource, { fetchImp
             const feature = recalled(layers.treatment, recordId)
                 || (await fetchLayer(layers.treatment, { objectIds: recordId })).features.find(item => String(item.properties.OBJECTID) === String(recordId));
             return feature ? [record(feature, feature.geometry, city, scenario)] : [];
+        },
+        // The share of a lot the plan's street surfaces cover (parcel-envelopes.js, street land). The
+        // UAECD lot layer also holds the street network as lots; their district flag and lot numbers
+        // (095, 098, 099…) also mark schools and parks, so the plan's own surfaces decide.
+        async streetShare(parcel) {
+            const bounds = turf.bbox(parcel), lot = turf.feature(parcel.geometry);
+            let coveredM2 = 0;
+            for (const surface of await streetSurfacesUnder(bounds)) {
+                if (!intersects(boundsOf(surface), bounds)) continue;
+                const overlap = turf.intersect(lot, surface);
+                if (overlap) coveredM2 += turf.area(overlap);
+            }
+            return Math.min(1, coveredM2 / turf.area(parcel));
         },
         // `context` comes from the envelope load: the lot's street width across its front edge and
         // a measure of the floor area a set of constraints leaves on it (Renovación's height).

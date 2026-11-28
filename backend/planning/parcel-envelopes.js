@@ -13,6 +13,8 @@ const require = createRequire(import.meta.url);
 const core = require('../../frontend/js/planning/parcel-assessment.js');
 const plots = require('../../frontend/js/proposals/site-plots.js');
 const fail = (code, status = 422) => { throw Object.assign(new Error(code), { code, status }); };
+// Street lots measured in Bogotá are 73–100 % covered by the plan's street surfaces, building lots at most 12 %.
+const STREET_LAND_SHARE = 0.5;
 const knownReasons = ['overlapping-parcel-identities', 'use-prohibited', 'use-not-recorded', 'status-not-configurable', 'missing-direct-height', 'empty-supported-bound',
     'unsupported-parcel-shape', 'study-multiple-zoning-areas', 'study-zoning-missing', 'envelope-geometry-error', 'plan-plot-source-conflict'];
 
@@ -331,6 +333,9 @@ export async function loadParcelEnvelopes(query, { sources, parcelProvider = des
             const usesPart = part => !formsLand(part.source) || plot && !keepsGovernmentLot(plot, query.source, part.source.source.recordId);
             const replaced = () => !zone && found.major.length > 0 && !found.major.some(usesPart);
             if (found && replaced()) continue;
+            // Street land: a cadastral lot the plan's own street surfaces mostly cover is the street,
+            // which no zoning area lets anyone build on, so it gets no envelope (and is no omission).
+            if (!zone && !plot && provider.streetShare && await provider.streetShare(parcel) >= STREET_LAND_SHARE) continue;
             if (++evaluated > 1000) fail('envelope-area-too-large', 400);
             if (overlapProblems.has(parcel.id)) fail(overlapProblems.get(parcel.id));
             if (turf.area(parcel) > STUDY_MAX_PARCEL_M2) fail('unsupported-parcel-shape');
