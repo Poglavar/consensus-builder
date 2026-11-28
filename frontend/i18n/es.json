@@ -2088,7 +2088,9 @@
                 "previewUnavailable": "Vista previa no disponible",
                 "previewAlt": "Vista previa de la parcela {{id}}"
             },
-            "closeAria": "Cerrar el panel de información de la parcela"
+            "closeAria": "Cerrar el panel de información de la parcela",
+            "tabOwnership": "Propiedad",
+            "ownershipLive": "ofertas en cadena"
         },
         "proposal": {
             "copyId": "Copiar ID local",
@@ -11215,7 +11217,8 @@
       "side": "Lado",
       "sold": "Vendido",
       "yourLens": "En quién confías",
-      "showOnMap": "Mostrar en el mapa"
+      "showOnMap": "Mostrar en el mapa",
+      "transactions": "Transacciones (compra/venta)"
     },
     "memberViewNone": "No has declarado quién es el titular; declara el primer titular antes de confirmar.",
     "memberViewOther": "Tus declaraciones indican otro titular; no puedes confirmar esta venta.",

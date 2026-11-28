@@ -3684,7 +3684,9 @@
                 "previewUnavailable": "Pré-visualização indisponível",
                 "previewAlt": "Pré-visualização da parcela {{id}}"
             },
-            "closeAria": "Fechar o painel de informações da parcela"
+            "closeAria": "Fechar o painel de informações da parcela",
+            "tabOwnership": "Propriedade",
+            "ownershipLive": "ofertas na cadeia"
         },
         "proposal": {
             "market": {
@@ -11194,7 +11196,8 @@
       "side": "Lado",
       "sold": "Vendido",
       "yourLens": "Em quem confia",
-      "showOnMap": "Mostrar no mapa"
+      "showOnMap": "Mostrar no mapa",
+      "transactions": "Transações (compra/venda)"
     },
     "memberViewNone": "Não declarou quem é o titular; declare o primeiro titular antes de confirmar.",
     "memberViewOther": "As suas declarações indicam outro titular; não pode confirmar esta venda.",

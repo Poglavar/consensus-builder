@@ -2080,7 +2080,9 @@
                 "previewUnavailable": "Pregled nije dostupan",
                 "previewAlt": "Pregled čestice {{id}}"
             },
-            "closeAria": "Zatvori panel s podacima o čestici"
+            "closeAria": "Zatvori panel s podacima o čestici",
+            "tabOwnership": "Vlasništvo",
+            "ownershipLive": "ponude na lancu"
         },
         "proposal": {
             "copyId": "Kopiraj lokalni ID",
@@ -11247,7 +11249,8 @@
       "side": "Strana",
       "sold": "Prodano",
       "yourLens": "Kome vjerujete",
-      "showOnMap": "Prikaži na karti"
+      "showOnMap": "Prikaži na karti",
+      "transactions": "Transakcije (kupnja/prodaja)"
     },
     "memberViewNone": "Niste izjavili tko je imatelj; izjavite prvog imatelja prije potvrde.",
     "memberViewOther": "Vaše izjave navode drugog imatelja; ne možete potvrditi ovu prodaju.",

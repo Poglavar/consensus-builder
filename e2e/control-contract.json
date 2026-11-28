@@ -2067,6 +2067,32 @@
       ]
     },
     {
+      "id": "control-6530acf3e8681a-1",
+      "source": "index.html",
+      "markup": "<button type=\"button\" class=\"cb-tab parcel-tab-btn parcel-tab-btn--icon\" role=\"tab\" aria-selected=\"false\" id=\"parcel-ownership-tab-button\" aria-controls=\"ownership-tab\" data-parcel-tab-id=\"ownership-tab\" data-live-offers=\"false\" onclick=\"(window.Parcels?.proposals?.switchParcelTab || window.switchParcelTab || function(){})(this, 'ownership-tab')\" aria-label=\"Ownership\" title=\"Ownership\" data-i18n-key=\"panel.parcel.tabOwnership\" data-i18n-attr=\"aria-label,title\">",
+      "interaction": "click",
+      "controlType": "button",
+      "exempt": "Hosted parcel tabs are proxy entries in ClickStackNavigation; every 2D parcel-panel entry routes through ClickStack, and 3D uses its own parcel panel.",
+      "guards": [
+        {
+          "source": "css/click-stack-navigation.css",
+          "includes": ".has-content-tabs .parcel-tabs,"
+        },
+        {
+          "source": "js/click-stack/click-stack-navigation.js",
+          "includes": "selected.native?.getAttribute('aria-selected') !== 'true' && selected.native?.click();"
+        },
+        {
+          "source": "js/parcels/ui/parcel-panel.js",
+          "includes": "return global.ClickStack.showParcel(feature);"
+        },
+        {
+          "source": "js/click-stack/click-stack-panel.js",
+          "includes": "global.ClickStackNavigation?.content(body, kind, instance.id);"
+        }
+      ]
+    },
+    {
       "id": "control-2050c53bb25da0-1",
       "source": "index.html",
       "markup": "<button type=\"button\" class=\"cb-tab parcel-tab-btn parcel-tab-btn--icon\" role=\"tab\" aria-selected=\"false\" id=\"parcel-tools-tab-button\" aria-controls=\"tools-tab\" data-parcel-tab-id=\"tools-tab\" onclick=\"(window.Parcels?.proposals?.switchParcelTab || window.switchParcelTab || function(){})(this, 'tools-tab')\" aria-label=\"Tools\" title=\"Tools\" data-i18n-key=\"panel.parcel.tabTools\" data-i18n-attr=\"aria-label,title\">",
@@ -6743,11 +6769,6 @@
       "dispatchEvidence": "buildPaletteHtml reuses this source for the parcel palette and SiteTool palette. Each tool key and handler context has a separate assertion-backed click requirement; the SiteTool palette omits Ownership.",
       "interaction": "click",
       "controlType": "button"
-    },
-    {
-      "id": "control-dbc85f52ca947f-1",
-      "source": "js/parcels/ui/proposal-actions.js",
-      "markup": "<button type=\"button\" class=\"cb-tile parcel-build-btn parcel-ownership-btn parcel-ownership-btn--${tool.key}\" onclick=\"BusyControl.track(this, () =>"
     },
     {
       "id": "control-d1208daa7a9022-1",

@@ -173,12 +173,15 @@
             if ((fundingOverview && !remembered.has(memoryKey)) || !pages.some(page => page.key === active)) {
                 active = pages[0].key;
             }
-            const next = pages.map(page => `${page.key}:${page.label}`).join('|');
+            // A parcel's Ownership tab carries a coin while the plot has an offer on chain (ownership-tab.js).
+            const coined = page => page.native?.dataset?.liveOffers === 'true';
+            const next = pages.map(page => `${page.key}:${page.label}:${coined(page)}`).join('|');
             if (signature !== next) {
                 signature = next;
                 nav.replaceChildren(...pages.map(page => {
                     const tab = button(page.label, 'cb-tab', () => select(page.key));
                     tab.textContent = page.label; tab.dataset.page = page.key;
+                    if (coined(page)) tab.append(page.native.querySelector('.parcel-ownership-coin').cloneNode(true));
                     tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', body.id);
                     return tab;
                 }));

@@ -70,6 +70,8 @@
 .property-market__status { margin: 0; color: var(--cb-text-muted); }
 .property-market__status:empty { display: none; }
 @media (max-width: 34rem) { .property-market__row { grid-template-columns: 1fr; } .property-market__price { justify-self: start; } }
+/* The Market sheet's network logo sits right after its title. */
+.map-sheet-header .map-sheet-title-mark { margin-inline: var(--cb-space-1) auto; }
 /* The "For sale on chain" map layer (js/property-offer-layer.js): a coin per offered plot or flat. */
 .property-offer-marker { position: relative; display: flex; align-items: center; justify-content: center; }
 .property-offer-marker__coin {
@@ -86,4 +88,17 @@
     background: var(--cb-primary); color: var(--cb-primary-ink); font-size: 10px; line-height: 16px; text-align: center;
 }
 .layer-note { margin: 0 0 var(--cb-space-2); }
+/* The coin beside a tab whose plot has an offer on chain (js/parcels/ui/ownership-tab.js). */
+.property-offer-coin {
+    display: inline-flex; align-items: center; justify-content: center; width: 1.15em; height: 1.15em; margin-inline-start: 0.3em;
+    border-radius: 50%; background: var(--cb-warning-soft); color: var(--cb-warning-soft-ink); border: 1.5px solid var(--cb-warning);
+    font-size: 0.8em; font-weight: var(--cb-weight-semibold); line-height: 1; vertical-align: middle;
+}
+.property-offer-coin[hidden] { display: none; }
+/* Live coins turn like a coin on a table; settled ones and reduced motion stay still. */
+@keyframes property-offer-coin-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+    html:not(.cb-reduced-motion) .property-offer-marker:not(.property-offer-marker--settled) .property-offer-marker__coin,
+    html:not(.cb-reduced-motion) .property-offer-coin { animation: property-offer-coin-spin 2.4s linear infinite; }
+}
 .layer-note[hidden] { display: none; }

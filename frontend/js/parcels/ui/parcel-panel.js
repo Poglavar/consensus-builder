@@ -209,6 +209,7 @@
         global.PlanningViews?.select(null);
         bindParcelPanelControls();
         renderParcelHistory(feature);
+        void global.ParcelOwnershipTab?.show(feature);
         const props = feature?.properties || {};
         // The record's area, else its geometry's (a provider with no area field, such as HMLR).
         const area = global.ParcelMenuModel.featureArea(feature, global.turf) ?? 0;
@@ -920,6 +921,7 @@
         const parcelInfoPanel = global.document.getElementById('parcel-info-panel');
         if (parcelInfoPanel) parcelInfoPanel.classList.remove('visible');
         renderParcelHistory(null);
+        void global.ParcelOwnershipTab?.show(null);
         if (typeof global.clearRoadVisualization === 'function') {
             global.clearRoadVisualization();
         }

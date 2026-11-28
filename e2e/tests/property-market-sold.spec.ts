@@ -25,7 +25,9 @@ test('Market lists sold flats with buyer, seller and a link to the flat', async 
   await page.locator('#market-button').click();
   const sheet = page.locator('#market-sheet');
   await expect(sheet).toBeVisible();
-  await sheet.getByRole('button', { name: 'Sold' }).click();
+  // Settled sales are their own row, Transactions, under All / For sale / Wanted.
+  await sheet.getByRole('button', { name: 'Transactions (buy/sell)' }).click();
+  await expect(sheet.getByRole('button', { name: 'Transactions (buy/sell)' })).toHaveAttribute('aria-pressed', 'true');
   const row = sheet.locator('.property-market__row');
   await expect(row).toContainText('Sold');
   await expect(row).toContainText(`Buyer: ${BUYER.slice(0, 4)}…${BUYER.slice(-4)}`);

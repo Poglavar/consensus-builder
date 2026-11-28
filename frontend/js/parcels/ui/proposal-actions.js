@@ -61,11 +61,6 @@
 
     // Offers are for exactly one plot, as its parcel source gives it. Unlike build tools, they never
     // expand a one-parcel selection to a block.
-    const PARCEL_OWNERSHIP_TOOLS = [
-        { key: 'offerSell', action: 'sell', icon: 'fa-tag', labelKey: 'panel.parcel.build.offerSell', fallback: 'Put up for sale' },
-        { key: 'offerBuy', action: 'buy', icon: 'fa-cart-shopping', labelKey: 'panel.parcel.build.offerBuy', fallback: 'Offer to buy' },
-        { key: 'holder', action: 'asset', icon: 'fa-key', labelKey: 'panel.parcel.build.holderAndOffers', fallback: 'Who holds it, offers' }
-    ];
 
     function roadToolsEnabled() {
         return (typeof global.CityConfigManager !== 'undefined'
@@ -89,26 +84,6 @@
         const stationType = PARCEL_TRANSPORT_TOOLS.find(tool => tool.key === key)?.stationType;
         if (stationType === 'track') return global.chooseTrackStationType?.();
         if (stationType) return global.startTransitStationPlacement?.(stationType);
-    }
-
-    // 'sell' or 'buy' opens the offer form; 'asset' the plot's holder-and-offers sheet.
-    function startPropertyOffer(action) {
-        const parcelIds = parcelBuildSelectionIds();
-        if (!parcelIds.length) {
-            global.updateStatus?.(tParcel('panel.parcel.build.selectParcelFirst', {}, 'Select a parcel first.'));
-            return;
-        }
-        if (parcelIds.length > 1) {
-            global.showStyledAlert?.(tParcel('propertyOffer.errors.onePlot', {}, 'Offers are for one plot at a time. Select a single plot.'));
-            return;
-        }
-        if (!global.PropertyOfferDialog?.open || !global.PropertyAssetDialog?.open) {
-            global.showStyledAlert?.(tParcel('propertyOffer.errors.unavailable', {}, 'Property offers are not available yet.'));
-            return;
-        }
-        const asset = global.PropertyOfferDialog.plotAsset(parcelIds[0]);
-        if (action === 'asset') return global.PropertyAssetDialog.open({ asset, city: global.resolveCurrentCityCode?.() });
-        return global.PropertyOfferDialog.open({ direction: action, asset });
     }
 
     let parcelBuildContextId = null;
@@ -278,16 +253,6 @@
                 `;
             }).join('');
         const transportTitle = tParcel('panel.parcel.build.transport', {}, 'Transport');
-        const ownershipTitle = tParcel('panel.parcel.build.ownership', {}, 'Ownership');
-        const ownershipButtons = PARCEL_OWNERSHIP_TOOLS.map(tool => {
-            const label = tParcel(tool.labelKey, {}, tool.fallback);
-            return `
-                <button type="button" class="cb-tile parcel-build-btn parcel-ownership-btn parcel-ownership-btn--${tool.key}"
-                    onclick="BusyControl.track(this, () => startPropertyOffer('${tool.action}'))" title="${escapeAttr(label)}">
-                    <i class="cb-tile__icon fas ${tool.icon}" aria-hidden="true"></i>
-                    <span class="cb-tile__label">${label}</span>
-                </button>`;
-        }).join('');
         return `
             <div class="parcel-build-palette">
                 <section class="parcel-structures-group">
@@ -306,10 +271,6 @@
                 <section class="parcel-transport-group">
                     <h4 class="cb-kicker">${transportTitle}</h4>
                     <div class="cb-tiles parcel-transport-grid">${transportButtons}</div>
-                </section>
-                <section class="parcel-ownership-group">
-                    <h4 class="cb-kicker">${ownershipTitle}</h4>
-                    <div class="cb-tiles parcel-ownership-grid">${ownershipButtons}</div>
                 </section>
             </div>
         `;
@@ -390,7 +351,6 @@
     global.maybeSuggestWholeBlockForFreshProposal = maybeSuggestWholeBlockForFreshProposal;
     global.startParcelBuildTool = startParcelBuildTool;
     global.startParcelTransportTool = startParcelTransportTool;
-    global.startPropertyOffer = startPropertyOffer;
     global.renderParcelProposalActions = renderParcelProposalActions;
     global.buildProposalPaletteHtml = buildPaletteHtml;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -39,11 +39,10 @@ test.describe('Parcel info panel tabs @core', () => {
     await openDetails(page);
     await parcelTab(page, 'propose-tab').click();
     await expect(page.locator('#propose-tab')).toBeVisible();
-    // 16 tools: 8 design tiles; transport Road, Road in parcel, Track, Road station, Track station;
-    // ownership Put up for sale, Offer to buy, Who holds it, offers (property market, c582eaa31).
-    await expect(page.locator('#propose-content .parcel-build-btn')).toHaveCount(16);
-    await expect(page.locator('#propose-content .parcel-ownership-btn')).toHaveCount(3);
-    await expect(page.locator('#propose-content .parcel-ownership-btn--holder')).toBeVisible();
+    // 13 tools: 8 design tiles; transport Road, Road in parcel, Track, Road station, Track station.
+    // Ownership has its own tab (js/parcels/ui/ownership-tab.js).
+    await expect(page.locator('#propose-content .parcel-build-btn')).toHaveCount(13);
+    await expect(page.locator('#propose-content .parcel-ownership-btn')).toHaveCount(0);
   });
 
   test('a parcel with no proposals keeps an empty Designs tab', async ({ mockApi: page }) => {

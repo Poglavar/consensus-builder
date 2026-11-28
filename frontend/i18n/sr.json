@@ -2080,7 +2080,9 @@
                 "previewUnavailable": "Pregled nije dostupan",
                 "previewAlt": "Pregled parcele {{id}}"
             },
-            "closeAria": "Zatvori panel sa podacima o parceli"
+            "closeAria": "Zatvori panel sa podacima o parceli",
+            "tabOwnership": "Vlasništvo",
+            "ownershipLive": "ponude na lancu"
         },
         "proposal": {
             "copyId": "Kopiraj lokalni ID",
@@ -11247,7 +11249,8 @@
       "side": "Strana",
       "sold": "Prodato",
       "yourLens": "Kome verujete",
-      "showOnMap": "Prikaži na mapi"
+      "showOnMap": "Prikaži na mapi",
+      "transactions": "Transakcije (kupovina/prodaja)"
     },
     "memberViewNone": "Niste izjavili ko je imalac; izjavite prvog imaoca pre potvrde.",
     "memberViewOther": "Vaše izjave navode drugog imaoca; ne možete da potvrdite ovu prodaju.",

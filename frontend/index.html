@@ -1364,6 +1364,8 @@
         <section id="market-sheet" class="map-sheet map-sheet--dock" role="dialog" aria-labelledby="market-sheet-title" hidden>
             <div class="map-sheet-header">
                 <h2 id="market-sheet-title" class="map-sheet-title" data-i18n-key="mapShell.market">Market</h2>
+                <!-- Offers are recorded on Solana Devnet only (js/reading-network.js draws its logo). -->
+                <span class="cb-chain-mark map-sheet-title-mark" data-network-tag="solana-devnet"></span>
                 <button type="button" class="map-sheet-close close-circle-btn close-circle-btn--lg" data-sheet-close
                     aria-label="Close" title="Close" data-i18n-key="common.close" data-i18n-attr="aria-label,title">×</button>
             </div>
@@ -1713,6 +1715,13 @@
                     onclick="(window.Parcels?.proposals?.switchParcelTab || window.switchParcelTab || function(){})(this, 'proposals-tab')"><span
                         class="parcel-tab-label" data-i18n-key="panel.parcel.tabProposals">Designs</span><span
                         class="cb-badge cb-badge--count parcel-tab-count" hidden></span></button>
+                <!-- Ownership: the plot's holder and offers (js/parcels/ui/ownership-tab.js); a spinning coin
+                     while the plot has an offer on chain. -->
+                <button type="button" class="cb-tab parcel-tab-btn parcel-tab-btn--icon" role="tab" aria-selected="false"
+                    id="parcel-ownership-tab-button" aria-controls="ownership-tab" data-parcel-tab-id="ownership-tab" data-live-offers="false"
+                    onclick="(window.Parcels?.proposals?.switchParcelTab || window.switchParcelTab || function(){})(this, 'ownership-tab')"
+                    aria-label="Ownership" title="Ownership" data-i18n-key="panel.parcel.tabOwnership" data-i18n-attr="aria-label,title"><i
+                        class="fas fa-key" aria-hidden="true"></i></button>
                 <button type="button" class="cb-tab parcel-tab-btn parcel-tab-btn--icon" role="tab" aria-selected="false"
                     id="parcel-tools-tab-button" aria-controls="tools-tab" data-parcel-tab-id="tools-tab"
                     onclick="(window.Parcels?.proposals?.switchParcelTab || window.switchParcelTab || function(){})(this, 'tools-tab')"
@@ -1752,6 +1761,11 @@
                 <div id="proposals-tab" class="parcel-tab-content" role="tabpanel" aria-labelledby="parcel-proposals-tab-button" hidden>
                     <!-- The parcel's proposals; js/parcels/ui/parcel-panel.js fills it. -->
                     <div id="proposals-content"></div>
+                </div>
+
+                <!-- Ownership Tab: js/parcels/ui/ownership-tab.js renders the plot's sheet into it. -->
+                <div id="ownership-tab" class="parcel-tab-content" role="tabpanel" aria-labelledby="parcel-ownership-tab-button" hidden>
+                    <div id="ownership-content"></div>
                 </div>
 
                 <!-- The selected-parcel rows are separate from selection facts so the map remains
@@ -2537,6 +2551,7 @@
             'js/property-asset-dialog.js',
             'js/property-market.js',
             'js/property-offer-layer.js',
+            'js/parcels/ui/ownership-tab.js',
             'js/suggested-layouts-2d.js?v=20261124-estimated-layouts',
             'js/proposals/replay-status.js',
             // bundle:end plans-agreements

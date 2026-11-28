@@ -13,13 +13,14 @@
     };
     const tt = (key, fallback, params = {}) => { const value = root.i18n?.t?.(key, params); return value && value !== key ? value : String(fallback).replace(/\{\{\s*(\w+)\s*\}\}/g, (m, n) => params[n] ?? m); };
     const el = (tag, className, text) => { const e = doc.createElement(tag); if (className) e.className = className; if (text !== undefined) e.textContent = text; return e; };
-    const state = { side: 'sell', kind: '', area: true, mine: false, rows: [], hasMore: false, offset: 0, loading: false, error: null };
+    // side: '' (all), 'sell' or 'buy' among live offers; transactions: settled sales instead.
+    const state = { side: '', transactions: false, kind: '', area: true, mine: false, rows: [], hasMore: false, offset: 0, loading: false, error: null };
     const city = () => root.resolveCurrentCityCode?.() || '';
 
     function filters() {
-        // Sold: offers settled on chain, whichever side made them.
-        const f = state.side === 'sold' ? { city: city(), status: 'settled', limit: 30, offset: state.offset }
-            : { city: city(), direction: state.side, status: 'open,committed', limit: 30, offset: state.offset };
+        // Transactions: offers settled on chain, whichever side made them.
+        const f = state.transactions ? { city: city(), status: 'settled', limit: 30, offset: state.offset }
+            : { city: city(), status: 'open,committed', limit: 30, offset: state.offset, ...(state.side ? { direction: state.side } : {}) };
         if (state.kind) f.kind = state.kind;
         if (state.mine) { const wallet = root.PropertyOfferSolanaBridge?.connectedWallet?.(); if (wallet) f.maker = wallet; }
         if (state.area && root.map?.getBounds) { const b = root.map.getBounds(); f.bbox = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(v => v.toFixed(5)).join(','); }
@@ -78,11 +79,16 @@
         lens.addEventListener('click', () => root.LensPicker.show());
         const requests = el('button', 'btn btn-quiet', t('market.requests', 'Lens requests')); requests.type = 'button';
         requests.addEventListener('click', () => root.PropertyAssetDialog.openRequests());
-        // Offers are recorded on Solana Devnet only; the tag says so whichever network the map reads.
-        tools.append(lens, requests, root.ReadingNetwork.tag(root.PropertyOfferLayer.OFFER_NETWORK));
+        tools.append(lens, requests);
         body.append(tools);
-        body.append(segmented(t('market.side', 'Side'), [['sell', t('forSale', 'For sale')], ['buy', t('wanted', 'Wanted')], ['sold', t('market.sold', 'Sold')]], state.side, v => { state.side = v; void load(); }));
+        // Live offers by side; choosing one leaves Transactions. No side is pressed while Transactions is.
+        body.append(segmented(t('market.side', 'Side'), [['', t('market.all', 'All')], ['sell', t('forSale', 'For sale')], ['buy', t('wanted', 'Wanted')]],
+            state.transactions ? null : state.side, v => { state.side = v; state.transactions = false; void load(); }));
         body.append(segmented(t('market.kind', 'What'), [['', t('market.all', 'All')], ['flat', t('market.flats', 'Flats')], ['parcel', t('market.plots', 'Plots')]], state.kind, v => { state.kind = v; void load(); }));
+        const transactions = el('button', 'btn btn-quiet property-market__transactions', t('market.transactions', 'Transactions (buy/sell)')); transactions.type = 'button';
+        transactions.setAttribute('aria-pressed', String(state.transactions));
+        transactions.addEventListener('click', () => { state.transactions = !state.transactions; void load(); });
+        body.append(transactions);
         const toggles = el('div', 'property-market__toggles');
         for (const [key, label] of [['area', t('market.inArea', 'Only in the map area')], ['mine', t('market.mine', 'Only mine')]]) {
             const l = el('label', 'property-offer-form__choice'); const box = el('input'); box.type = 'checkbox'; box.checked = state[key];

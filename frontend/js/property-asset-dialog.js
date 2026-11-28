@@ -104,10 +104,13 @@
         return dialog;
     }
 
-    /** The asset's sheet: ownership according to your lens, its offers, and the actions. */
-    function open({ asset, city }) {
-        let dialog;
-        const body = el('div', 'property-offer-panel');
+    /**
+     * The asset's sheet: ownership according to your lens, its offers, and the actions, rendered into
+     * `body` (the dialog's, or a plot's Ownership tab). `leave` closes the surface before another
+     * dialog takes over; `parent` hosts the request dialog.
+     */
+    function mount(body, { asset, city, leave = () => {}, parent = undefined }) {
+        body.classList.add('property-offer-panel');
         const render = async () => {
             const mine = wallet();
             body.replaceChildren();
@@ -117,9 +120,9 @@
             const own = el('section', 'property-offer-panel__section'); body.append(own);
             const actions = el('div', 'cb-actions property-offer-panel__actions'); body.append(actions);
             const action = (label, run, primary) => { const b = el('button', `btn${primary ? ' btn-primary' : ''}`, label); b.type = 'button'; b.addEventListener('click', run); actions.append(b); };
-            action(t('sellIt', 'Put up for sale'), () => { dialog.close(); D().open({ direction: 'sell', asset, city }); }, true);
-            action(t('bidOnIt', 'Offer to buy'), () => { dialog.close(); D().open({ direction: 'buy', asset, city }); });
-            action(t('askConfirm', 'Ask lens members to confirm you hold it'), () => requestHolding({ asset, city, parent: dialog.overlay }));
+            action(t('sellIt', 'Put up for sale'), () => { leave(); D().open({ direction: 'sell', asset, city }); }, true);
+            action(t('bidOnIt', 'Offer to buy'), () => { leave(); D().open({ direction: 'buy', asset, city }); });
+            action(t('askConfirm', 'Ask lens members to confirm you hold it'), () => requestHolding({ asset, city, parent: parent?.() }));
             action(t('stateHolder', 'State who holds it (as a lens member)'), () => stateHolder({ asset, onDone: render }));
             const hash = root.PropertyOfferRecord.assetHash(asset);
             const members = (root.LensPicker?.getEntries?.() || []).map(entry => entry.address).filter(Boolean);
@@ -150,11 +153,18 @@
             }
             if (rows.status === 'rejected') list.append(el('li', 'sheet-note', rows.reason.message));
             else if (!rows.value.propertyOffers?.length) list.append(el('li', 'sheet-note', t('noOffers', 'No offers on it yet.')));
-            else rows.value.propertyOffers.forEach(row => list.append(offerRow(row, r => { dialog.close(); void openRow(r); })));
+            else rows.value.propertyOffers.forEach(row => list.append(offerRow(row, r => { leave(); void openRow(r); })));
         };
-        dialog = root.CbDialog.open({ title: D().assetLabel(asset), size: 'md', className: 'property-offer-dialog', body, actions: [] });
         void render();
-        root.KeyLabel.loadNames().then(() => render());
+        root.KeyLabel.loadNames().then(() => { if (body.isConnected) void render(); });
+        return { refresh: render };
+    }
+
+    /** The asset's sheet in a dialog (a flat, or a coin on the map). */
+    function open({ asset, city }) {
+        const body = el('div');
+        const dialog = root.CbDialog.open({ title: D().assetLabel(asset), size: 'md', className: 'property-offer-dialog', body, actions: [] });
+        mount(body, { asset, city, leave: () => dialog.close(), parent: () => dialog.overlay });
         return dialog;
     }
 
@@ -199,5 +209,5 @@
         return dialog;
     }
 
-    root.PropertyAssetDialog = Object.freeze({ open, openRequests, requestHolding, stateHolder });
+    root.PropertyAssetDialog = Object.freeze({ open, mount, openRequests, requestHolding, stateHolder });
 })(typeof window !== 'undefined' ? window : globalThis);

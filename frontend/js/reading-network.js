@@ -104,7 +104,7 @@
     function paintMark(element, network) {
         const name = label(network, { noNetwork: noNetworkText() });
         const src = logo(network);
-        element.className = 'cb-chain-mark';
+        element.classList.add('cb-chain-mark');
         element.setAttribute('role', 'img');
         element.setAttribute('aria-label', name);
         element.title = name;

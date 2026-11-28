@@ -26,6 +26,9 @@
 
     if (!reduce) return;
 
+    // CSS animations (a spinning coin) stop under this class as under the media query.
+    if (global.document && global.document.documentElement) global.document.documentElement.classList.add('cb-reduced-motion');
+
     var L = global.L;
     if (L && L.Map && typeof L.Map.mergeOptions === 'function') {
         L.Map.mergeOptions({

@@ -113,15 +113,14 @@ describe('whole-block fresh-proposal suggestion', () => {
         expect(html).toContain('Track station');
         expect(html).not.toContain('Tram station');
         expect(html).not.toContain('Metro station');
-        expect(html).toContain("startPropertyOffer('buy')");
-        expect(html).toContain("startPropertyOffer('sell')");
-        expect(html.indexOf('parcel-transport-group')).toBeLessThan(html.indexOf('parcel-ownership-group'));
+        // Ownership left the palette for the parcel panel's Ownership tab (js/parcels/ui/ownership-tab.js).
+        expect(html).not.toContain('parcel-ownership-group');
         // Transport follows the construction tools and parcel-layout section.
         expect(html.indexOf('parcel-build-btn--park')).toBeGreaterThan(-1);
         expect(html.indexOf('parcel-build-btn--park')).toBeLessThan(html.indexOf('parcel-transport-group'));
     });
 
-    it('offers structures, rules, parcel layout, transport and ownership, and opens the layout tool', async () => {
+    it('offers structures, rules, parcel layout and transport, and opens the layout tool', async () => {
         const container = { innerHTML: '' };
         const document = {
             querySelector: vi.fn(() => null),
@@ -136,19 +135,11 @@ describe('whole-block fresh-proposal suggestion', () => {
         expect(html).toContain('Lay out parcels');
         expect(html).not.toContain('parcel-build-btn--reparcellization');
         expect([...html.matchAll(/<section class="(parcel-[\w-]+-group)">/g)].map(match => match[1]))
-            .toEqual(['parcel-structures-group', 'parcel-rules-group', 'parcel-layout-group', 'parcel-transport-group', 'parcel-ownership-group']);
+            .toEqual(['parcel-structures-group', 'parcel-rules-group', 'parcel-layout-group', 'parcel-transport-group']);
         expect(html.indexOf('parcel-build-btn--parcel-layout')).toBeGreaterThan(html.indexOf('parcel-layout-group'));
 
         await window.startParcelBuildTool('parcel-layout');
         expect(startInstantProposalDesign).toHaveBeenCalledWith('parcel-layout', ['parcel-1']);
-    });
-
-    it('opens an offer on exactly the selected parcel, never asking for the whole block', async () => {
-        const open = vi.fn(), askScope = vi.fn();
-        const window = loadActions({ currentParcel: { id: 'parcel-1' }, PropertyOfferDialog: { open, plotAsset: id => ({ parcelId: id }) }, PropertyAssetDialog: { open: vi.fn() }, CbDialog: { choice: askScope } });
-        await window.startPropertyOffer('sell');
-        expect(open).toHaveBeenCalledWith({ direction: 'sell', asset: { parcelId: 'parcel-1' } });
-        expect(askScope).not.toHaveBeenCalled();
     });
 
     it('routes transport palette icons to the existing corridor and station tools', () => {

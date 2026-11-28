@@ -3,7 +3,7 @@
 // names an offer arrives with the layer on and that offer's coin marked; the Market sheet's
 // "Show on the map" is the same switch.
 import { test, expect } from '../helpers/fixtures';
-import { openCity } from '../helpers/runtime';
+import { openCity, openParcel, parcelTab } from '../helpers/runtime';
 import { waitForMapReady } from '../helpers/app';
 import { openLayerSection } from '../helpers/layers';
 
@@ -67,4 +67,19 @@ test('a link that names an offer arrives with the layer on and that offer marked
   await expect(page.locator('.property-offer-marker--focused')).toHaveCount(1);
   await expect(page.locator('.property-offer-marker--focused')).toHaveClass(/property-offer-marker--sell/);
   await expect(page.locator('#showOnchainOffersCheckbox')).toBeChecked();
+});
+
+test('a plot with an offer on chain shows a coin on its Ownership tab, and the tab lists the offer', async ({ mockApi: page }) => {
+  const queries = await routeOffers(page);
+  await openCity(page);
+  await openParcel(page);
+  const tab = parcelTab(page, 'ownership-tab');
+  // The tab asks for this plot's live offers by its asset hash and shows a coin while there is one.
+  await expect.poll(() => queries.some(q => !!q.get('asset') && q.get('status') === 'open,committed')).toBe(true);
+  await expect(tab.locator('.property-offer-coin')).toBeVisible();
+  await tab.click();
+  const sheet = page.locator('#ownership-content');
+  await expect(sheet.getByRole('heading', { name: 'Offers on it' })).toBeVisible();
+  await expect(sheet.locator('.property-market__list li').first()).toContainText('For sale');
+  await expect(sheet.getByRole('button', { name: 'Put up for sale' })).toBeVisible();
 });

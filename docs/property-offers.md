@@ -7,7 +7,7 @@ each reader sees it through the lens members they trust ([holder according to a 
 
 ## Making, taking and settling an offer
 
-1. **Make.** From a plot (Actions → Ownership: Put up for sale, Offer to buy) or a flat in X-ray
+1. **Make.** From a plot (its Ownership tab: Put up for sale, Offer to buy) or a flat in X-ray
    (Put up for sale, Offer to buy), choose USDC or SOL, the price and the deadline. A buyer names the
    lens members it trusts to confirm the seller holds the asset (its lens, one to eight lens members
    and how many must confirm; the person's lens preference fills it in). A seller may name lens
@@ -36,9 +36,12 @@ from the same sheet.
 
 ## Where offers are listed
 
-The Market sheet lists offers for sale, wanted or sold (settled, with buyer and seller), flats or
-plots, in the map area or the whole city (`GET /property-offers`); each row links the flat in X-ray
-or the plot on the map. The Activity sheet shows each offer step and flat reservation as it happens:
+The Market sheet lists live offers (all, for sale or wanted) or, under Transactions (buy/sell), the
+settled ones with buyer and seller, flats or plots, in the map area or the whole city
+(`GET /property-offers`); each row links the flat in X-ray or the plot on the map. A plot's panel
+has an Ownership tab (`js/parcels/ui/ownership-tab.js`, also a page of the 3D parcel section): who
+holds it according to the reader's lens, the offers on it and the ownership actions; while the plot
+has an offer on chain the tab carries a turning coin (still under reduced motion). The Activity sheet shows each offer step and flat reservation as it happens:
 the row opens the offer and links the plot or flat it trades (the activity's `asset`, in the offer's
 asset form). A plot's or a flat's sheet lists the offers on that asset and who holds it according
 to the reader's lens. Lens requests lists the committed offers and the self-declaration

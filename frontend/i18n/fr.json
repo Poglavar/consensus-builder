@@ -3684,7 +3684,9 @@
                 "previewUnavailable": "Aperçu indisponible",
                 "previewAlt": "Aperçu de la parcelle {{id}}"
             },
-            "closeAria": "Fermer le panneau d’informations de la parcelle"
+            "closeAria": "Fermer le panneau d’informations de la parcelle",
+            "tabOwnership": "Propriété",
+            "ownershipLive": "offres sur la chaîne"
         },
         "proposal": {
             "market": {
@@ -11194,7 +11196,8 @@
       "side": "Côté",
       "sold": "Vendu",
       "yourLens": "À qui vous faites confiance",
-      "showOnMap": "Afficher sur la carte"
+      "showOnMap": "Afficher sur la carte",
+      "transactions": "Transactions (achat/vente)"
     },
     "memberViewNone": "Vous n’avez pas déclaré qui le détient ; déclarez le premier détenteur avant de confirmer.",
     "memberViewOther": "Vos déclarations désignent un autre détenteur ; vous ne pouvez pas confirmer cette vente.",
