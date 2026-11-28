@@ -8,11 +8,13 @@ import { isPlainObject } from '../utils/request-validation.js';
 import { normalizeCityCode } from '../utils/city-code.js';
 import { verifyWalletSignature } from '../lens/identity/devnet-registry.js';
 import { assetPoint, limitOf, offsetOf } from './property-offers.js';
+import { isCid } from '../cid.js';
 
 const require = createRequire(import.meta.url);
 const HoldingRequest = require('../../frontend/js/holding-request.js');
 const PropertyOfferRecord = require('../../frontend/js/property-offer-record.js');
 const LensCore = require('../../frontend/js/lens-core.js');
+const BuildingUnitLinks = require('../../frontend/js/building-unit-links.js');
 export const HOLDING_REQUEST_TABLE = 'consensus.holding_request';
 const COLUMNS = 'id, city, asset, claimant, lens_members, note, requested_at, message, signature, created_at';
 // A request dated later than this is refused: the claimant's clock, not ours, dates it.
@@ -58,16 +60,22 @@ export function setupHoldingRequestsRoute(app, { pool, now = () => Date.now() } 
     app.get('/holding-requests', async (req, res) => {
         const where = [], params = [];
         const add = (sql, value) => { params.push(value); where.push(sql.replace('?', `$${params.length}`)); };
-        const { member, asset, claimant, city } = req.query;
+        const { member, asset, claimant, city, xrayBuilding, design } = req.query;
         const limit = limitOf(req.query.limit), offset = offsetOf(req.query.offset);
         if ((member !== undefined && !isKey(member)) || (claimant !== undefined && !isKey(claimant)) || (asset !== undefined && !/^[0-9a-f]{64}$/.test(String(asset)))
-            || (city !== undefined && (typeof city !== 'string' || !normalizeCityCode(city))) || limit === null || offset === null) {
-            return res.status(400).json({ code: 'bad-request', error: 'member, claimant (Solana keys), asset (asset hash), city, limit or offset is invalid.' });
+            || (city !== undefined && (typeof city !== 'string' || !normalizeCityCode(city)))
+            || (xrayBuilding !== undefined && !BuildingUnitLinks.apartmentLocator(xrayBuilding)) || (design !== undefined && (!isCid(design) || xrayBuilding !== undefined))
+            || limit === null || offset === null) {
+            return res.status(400).json({ code: 'bad-request', error: 'member, claimant (Solana keys), asset (asset hash), city, xrayBuilding (a flat\'s building) or design (a design CID), limit or offset is invalid.' });
         }
         if (member !== undefined) add('? = ANY(lens_members)', member);
         if (claimant !== undefined) add('claimant = ?', claimant);
         if (asset !== undefined) add('asset_hash = ?', asset);
         if (city !== undefined) add('city = ?', normalizeCityCode(city));
+        // The requests about the flats of one building, or of a published design's buildings (their
+        // Ownership page). A CID is base32 letters and digits, so its prefix holds no LIKE wildcard.
+        if (xrayBuilding !== undefined) add(`asset->>'xrayBuilding' = ?`, xrayBuilding);
+        if (design !== undefined) add(`asset->>'xrayBuilding' LIKE ?`, `design::${design}::%`);
         try {
             const n = params.length;
             const { rows } = await pool.query(`SELECT ${COLUMNS} FROM ${HOLDING_REQUEST_TABLE}${where.length ? ` WHERE ${where.join(' AND ')}` : ''}

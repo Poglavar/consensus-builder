@@ -51,8 +51,11 @@
     }
     // A plot as an offer names it: its parcel source, id and centre, from the live parcel fabric.
     function plotAsset(parcelId, city = currentCity()) {
-        const feature = root.LiveParcelFabric?.get?.(String(parcelId));
+        // A plot as its source gives it: the live fabric's copy, or the cadastral one where a design's
+        // parcels now cover it. A parcel a design forms is on no register, so nothing can be sold as it.
+        const feature = root.LiveParcelFabric?.get?.(String(parcelId)) || root.CadastralParcelRepository?.get?.(String(parcelId));
         const properties = feature?.properties || {};
+        if (properties.isProposed || properties.producedByProposalId) throw new Error(t('errors.proposedParcel', 'A design forms this plot, so it is on no register yet. Offers and holders are for the plots the design takes.'));
         const id = properties.parcelId ?? properties.id ?? feature?.id;
         const sourceId = properties.parcelSource?.sourceId || root.DesignSync?.parcelSourceIdOf?.(city);
         if (!feature?.geometry || id == null || !sourceId) throw new Error(t('errors.parcel', 'This plot is not loaded. Reload parcels and try again.'));

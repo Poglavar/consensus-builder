@@ -11160,7 +11160,8 @@
       "dialog": "El diálogo de la oferta aún no está disponible.",
       "holder": "Introduce la dirección de la cartera de Solana del titular.",
       "onePlot": "Las ofertas son para una parcela cada vez. Selecciona una sola parcela.",
-      "parcel": "Esta parcela no está cargada. Vuelve a cargar las parcelas e inténtalo de nuevo."
+      "parcel": "Esta parcela no está cargada. Vuelve a cargar las parcelas e inténtalo de nuevo.",
+      "proposedParcel": "Un diseño forma esta parcela, así que aún no está en ningún registro. Las ofertas y los titulares son de las parcelas que toma el diseño."
     },
     "acceptBid": "Aceptar esta oferta",
     "alreadyConfirmed": "Ya has confirmado esta oferta.",
@@ -11301,6 +11302,21 @@
       "newest": "Se muestran las {{count}} ofertas más recientes de la zona del mapa.",
       "failed": "No se pudieron cargar las ofertas en cadena: {{error}}",
       "offerCount": "{{count}} ofertas"
+    },
+    "building": {
+        "land": "El terreno sobre el que se alza",
+        "noPlots": "Ninguna parcela cargada está bajo este edificio. Acerca el mapa para cargar las parcelas.",
+        "flats": "Apartamentos",
+        "noAddress": "La fuente de este edificio no le da identificador, así que sus apartamentos no tienen dirección.",
+        "noFlats": "Ningún apartamento de este edificio ha tenido una oferta, una ronda del promotor ni una solicitud de titularidad.",
+        "flatsNote": "Se listan los apartamentos con una oferta, una ronda del promotor o una solicitud de titularidad. La vista de rayos X muestra todos los apartamentos, con quién los tiene y sus ofertas.",
+        "openXray": "Abrir el edificio en rayos X",
+        "noStatement": "Ningún miembro de tu lente indica quién lo tiene.",
+        "loading": "Leyendo las ofertas y solicitudes de este edificio…",
+        "partlyFailed": "No se pudieron leer algunas ofertas o solicitudes de este edificio.",
+        "inRound": "Ronda del promotor",
+        "requested": "Titularidad solicitada",
+        "numbered": "Edificio {{number}}"
     }
   }
 }

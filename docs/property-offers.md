@@ -41,7 +41,19 @@ settled ones with buyer and seller, flats or plots, in the map area or the whole
 (`GET /property-offers`); each row links the flat in X-ray or the plot on the map. A plot's panel
 has an Ownership tab (`js/parcels/ui/ownership-tab.js`, also a page of the 3D parcel section): who
 holds it according to the reader's lens, the offers on it and the ownership actions; while the plot
-has an offer on chain the tab carries a turning coin (still under reduced motion). The Activity sheet shows each offer step and flat reservation as it happens:
+has an offer on chain the tab carries a turning coin (still under reduced motion). A plot a design
+forms is on no register, so it has no sheet: its land is the plots the design takes.
+
+A standing building's section and a published design's section have an Ownership page too
+(`js/building-ownership.js`, 2D and 3D). A building is not an asset: one held whole is held through
+its plot, so the page lists the cadastral plots under the building (or under the design's buildings)
+and the flats the indexes name for it: flats with an offer (`GET /property-offers?xrayBuilding=` or
+`?design=<CID>`), in a developer round (`GET /agreements/apartment-offers`, same filters) or with a
+holding request (`GET /holding-requests`, same filters). Each row shows who holds it according to
+the reader's lens (read in one batch when the page is first shown) and links the plot or the flat
+and its sheet; a link opens the building in X-ray, which shows every flat. A flat whose holder a lens
+member stated with no request, offer or round is listed only in X-ray. The tab carries the coin
+while any of them has a live offer. The Activity sheet shows each offer step and flat reservation as it happens:
 the row opens the offer and links the plot or flat it trades (the activity's `asset`, in the offer's
 asset form). A plot's or a flat's sheet lists the offers on that asset and who holds it according
 to the reader's lens. Lens requests lists the committed offers and the self-declaration

@@ -2081,6 +2081,10 @@
         try {
             const asset = window.PropertyOfferDialog.plotAsset(instance.id);
             window.PropertyAssetDialog.mount(page, { asset, city: window.resolveCurrentCityCode?.() });
+            // The section's tab carries the turning coin while the plot has an offer on chain (click-stack-navigation.js).
+            window.PropertyOfferSync.list({ asset: window.PropertyOfferRecord.assetHash(asset), status: 'open,committed', limit: 1 })
+                .then(result => { page.dataset.liveOffers = String(!!result.propertyOffers?.length); })
+                .catch(error => console.warn(`[${new Date().toISOString()}] [three-mode] offers on plot ${instance.id} could not be read`, error));
         } catch (error) {
             const note = document.createElement('p');
             note.className = 'click-stack__facts';
@@ -2107,6 +2111,8 @@
                 // Editing actions use the same Design section in the map view, never a second
                 // inspector floating beside this scene's figures.
                 appendMapActions(body, () => window.ClickStack.showDesign(instance.id));
+                // The same Ownership page as the map's Design section (building-ownership.js).
+                window.BuildingOwnership?.mountDesign(body, instance);
             } else if (kind === 'parcels' || kind === 'formed') {
                 isolateParcel(instance.id);
                 if (updateParcelInfoPanel(instance.id)) body.appendChild(parcelInfoPanelEl);

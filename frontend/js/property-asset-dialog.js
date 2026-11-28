@@ -209,5 +209,15 @@
         return dialog;
     }
 
-    root.PropertyAssetDialog = Object.freeze({ open, mount, openRequests, requestHolding, stateHolder });
+    /**
+     * The turning $ coin an Ownership tab carries while its plot, building or flats have an offer on
+     * chain; named for assistive technology, so a tab reads "Ownership, offers on chain".
+     */
+    function coin(name = tt('panel.parcel.ownershipLive', 'offers on chain')) {
+        const mark = el('span', 'property-offer-coin parcel-ownership-coin', '$');
+        mark.setAttribute('role', 'img'); mark.setAttribute('aria-label', name); mark.title = name;
+        return mark;
+    }
+
+    root.PropertyAssetDialog = Object.freeze({ open, mount, openRequests, requestHolding, stateHolder, coin });
 })(typeof window !== 'undefined' ? window : globalThis);

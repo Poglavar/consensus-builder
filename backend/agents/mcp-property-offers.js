@@ -31,7 +31,7 @@ export function createPropertyOfferTools({ apiBase, appOrigin, fetchImpl = fetch
         },
         // `awaiting` lists the committed offers waiting for that lens member's confirmation.
         list: (args = {}) => {
-            const params = query({ limit: 20, offset: 0, ...args }, ['city', 'kind', 'direction', 'status', 'bbox', 'asset', 'maker', 'member', 'currency', 'limit', 'offset']);
+            const params = query({ limit: 20, offset: 0, ...args }, ['city', 'kind', 'direction', 'status', 'bbox', 'asset', 'xrayBuilding', 'design', 'maker', 'member', 'currency', 'limit', 'offset']);
             if (args.awaiting) return request(`/property-offers/awaiting?${query({ member: args.awaiting, limit: args.limit ?? 20, offset: args.offset ?? 0 }, ['member', 'limit', 'offset'])}`);
             return request(`/property-offers?${params}`);
         },
@@ -55,7 +55,7 @@ export function createPropertyOfferTools({ apiBase, appOrigin, fetchImpl = fetch
             if (typeof signature !== 'string' || !signature) throw new Error('Relaying a holding request needs the claimant’s signature over message.');
             return { ...(await request('/holding-requests', { request: prepared, signature })), publication: 'published' };
         },
-        listHoldingRequests: (args = {}) => request(`/holding-requests?${query({ limit: 20, offset: 0, ...args }, ['member', 'asset', 'claimant', 'city', 'limit', 'offset'])}`)
+        listHoldingRequests: (args = {}) => request(`/holding-requests?${query({ limit: 20, offset: 0, ...args }, ['member', 'asset', 'claimant', 'city', 'xrayBuilding', 'design', 'limit', 'offset'])}`)
     };
 }
 
@@ -79,13 +79,13 @@ export function registerPropertyOfferTools(server, { handler, env, fetchImpl }) 
     const specs = [
         ['ugt_draft_property_offer', 'draft', 'Create private property-offer/v2 terms to buy or sell one plot or one flat for SOL or USDC (price in base units). The maker names its side’s lens (members and threshold): a buyer’s lens confirms the seller holds the asset; a seller’s optional lens qualifies the buyer. A sale lists its payouts. Returns canonical content for review or browser import.', z.object({ offer })],
         ['ugt_edit_property_offer', 'edit', 'Edit explicit fields of an inspected revision; published terms keep their CID. No wallet signature or publication.', z.object({ offer, expectedCid: cid, changes })],
-        ['ugt_list_property_offer', 'list', 'List published property offers, newest first. Without status: open or committed offers not past expiry. Filter by city, kind (parcel|flat), direction, status (comma list of unminted, open, committed, settled, cancelled, expired), bbox (west,south,east,north), asset (asset hash), maker, member (a lens member key) and currency. awaiting=<lens member key> lists the committed offers waiting for that member’s confirmation.',
+        ['ugt_list_property_offer', 'list', 'List published property offers, newest first. Without status: open or committed offers not past expiry. Filter by city, kind (parcel|flat), direction, status (comma list of unminted, open, committed, settled, cancelled, expired), bbox (west,south,east,north), asset (asset hash), xrayBuilding (the flats of one building) or design (the flats of every building of a published design CID), maker, member (a lens member key) and currency. awaiting=<lens member key> lists the committed offers waiting for that member’s confirmation.',
             z.object({ city: z.string().optional(), kind: z.enum(['parcel', 'flat']).optional(), direction: z.enum(['buy', 'sell']).optional(), status: z.string().optional(),
-                bbox: z.string().optional(), asset: z.string().regex(/^[0-9a-f]{64}$/).optional(), maker: key.optional(), member: key.optional(), currency: z.enum(['SOL', 'USDC']).optional(), awaiting: key.optional(), ...paging })],
+                bbox: z.string().optional(), asset: z.string().regex(/^[0-9a-f]{64}$/).optional(), xrayBuilding: z.string().optional(), design: z.string().optional(), maker: key.optional(), member: key.optional(), currency: z.enum(['SOL', 'USDC']).optional(), awaiting: key.optional(), ...paging })],
         ['ugt_get_property_offer', 'get', 'Read canonical offer terms with their status and the Solana state the index last read (counterparty, lenses, confirmations, escrow).', z.object({ cid })],
         ['ugt_publish_property_offer', 'publish', 'Publish the exact reviewed offer. Requires confirm=true and expectedCid; does not sign, fund or settle anything.', z.object({ offer, expectedCid: cid, confirm: z.literal(true) })],
         ['ugt_request_holding', 'requestHolding', 'Ask lens members to state that a person (the claimant) holds one plot or one flat. Without confirm: returns the canonical request and the exact message the claimant’s wallet must sign. With confirm=true and that signature: relays the request to the lens members’ request list. Never signs. Whether a member answered is its PropertyHolding-v1 statement on Solana.', z.object({ request: holding, signature: z.string().max(128).optional(), confirm: z.boolean().optional() })],
-        ['ugt_list_holding_requests', 'listHoldingRequests', 'List signed holding requests, newest first, by lens member, asset hash, claimant or city.', z.object({ member: key.optional(), asset: z.string().regex(/^[0-9a-f]{64}$/).optional(), claimant: key.optional(), city: z.string().optional(), ...paging })]
+        ['ugt_list_holding_requests', 'listHoldingRequests', 'List signed holding requests, newest first, by lens member, asset hash, claimant, city, xrayBuilding (one building\'s flats) or design (every building of a published design CID).', z.object({ member: key.optional(), asset: z.string().regex(/^[0-9a-f]{64}$/).optional(), claimant: key.optional(), city: z.string().optional(), xrayBuilding: z.string().optional(), design: z.string().optional(), ...paging })]
     ];
     // Publishing terms and relaying a wallet-signed request are public writes like ugt_publish_design:
     // nothing here signs, funds or settles, so none is destructive (the hosted server's signing/paid

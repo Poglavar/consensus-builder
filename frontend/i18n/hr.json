@@ -11192,7 +11192,8 @@
       "dialog": "Dijalog ponude još nije dostupan.",
       "holder": "Unesite adresu Solana novčanika imatelja.",
       "onePlot": "Ponude se daju za jednu česticu odjednom. Odaberite jednu česticu.",
-      "parcel": "Ova čestica nije učitana. Osvježite čestice i pokušajte ponovno."
+      "parcel": "Ova čestica nije učitana. Osvježite čestice i pokušajte ponovno.",
+      "proposedParcel": "Ovu česticu oblikuje dizajn, pa još nije ni u jednom registru. Ponude i vlasnici odnose se na čestice koje dizajn uzima."
     },
     "acceptBid": "Prihvati ovu ponudu",
     "alreadyConfirmed": "Već ste potvrdili ovu ponudu.",
@@ -11333,6 +11334,21 @@
       "newest": "Prikazano je {{count}} najnovijih ponuda u području karte.",
       "failed": "Ponude na lancu nisu se mogle učitati: {{error}}",
       "offerCount": "ponuda: {{count}}"
+    },
+    "building": {
+        "land": "Zemljište na kojem stoji",
+        "noPlots": "Nijedna učitana čestica nije ispod ove zgrade. Približi kartu da se čestice učitaju.",
+        "flats": "Stanovi",
+        "noAddress": "Izvor ove zgrade ne daje joj oznaku, pa njezini stanovi nemaju adresu.",
+        "noFlats": "Nijedan stan u ovoj zgradi nije imao ponudu, krug investitora ni zahtjev za potvrdu vlasnika.",
+        "flatsNote": "Navedeni su stanovi s ponudom, krugom investitora ili zahtjevom za potvrdu vlasnika. Rendgenski prikaz pokazuje svaki stan, s vlasnikom i ponudama.",
+        "openXray": "Otvori zgradu u rendgenskom prikazu",
+        "noStatement": "Nijedan član leće kojem vjeruješ ne navodi tko ga drži.",
+        "loading": "Čitam ponude i zahtjeve za ovu zgradu…",
+        "partlyFailed": "Neke ponude ili zahtjevi za ovu zgradu nisu se mogli pročitati.",
+        "inRound": "Krug investitora",
+        "requested": "Zatražena potvrda vlasnika",
+        "numbered": "Zgrada {{number}}"
     }
   }
 }

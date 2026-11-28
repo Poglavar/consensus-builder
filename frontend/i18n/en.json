@@ -11088,7 +11088,8 @@
       "dialog": "The offer dialog is not available yet.",
       "holder": "Enter the holder’s Solana wallet address.",
       "onePlot": "Offers are for one plot at a time. Select a single plot.",
-      "parcel": "This plot is not loaded. Reload parcels and try again."
+      "parcel": "This plot is not loaded. Reload parcels and try again.",
+      "proposedParcel": "A design forms this plot, so it is on no register yet. Offers and holders are for the plots the design takes."
     },
     "acceptBid": "Accept this offer",
     "alreadyConfirmed": "You have already confirmed this offer.",
@@ -11229,6 +11230,21 @@
       "newest": "Showing the newest {{count}} offers in the map area.",
       "failed": "Offers on chain could not be loaded: {{error}}",
       "offerCount": "{{count}} offers"
+    },
+    "building": {
+        "land": "The land it stands on",
+        "noPlots": "No loaded plot lies under this building. Zoom in to load the plots.",
+        "flats": "Flats",
+        "noAddress": "This building’s source gives it no id, so its flats have no address.",
+        "noFlats": "No flat in this building has had an offer, a developer round or a holding request.",
+        "flatsNote": "Listed: flats with an offer, a developer round or a holding request. X-ray shows every flat, with who holds it and its offers.",
+        "openXray": "Open the building in X-ray",
+        "noStatement": "No lens member you trust states who holds it.",
+        "loading": "Reading the offers and requests for this building…",
+        "partlyFailed": "Some offers or requests for this building could not be read.",
+        "inRound": "Developer round",
+        "requested": "Holder asked",
+        "numbered": "Building {{number}}"
     }
   }
 }

@@ -77,7 +77,8 @@
         const url = new URL(designCid ? `/designs/${designCid}` : '/', base);
         url.searchParams.set('xray', designCid ? 'proposed' : 'built');
         url.searchParams.set('xrayBuilding', building);
-        url.searchParams.set('unit', unit);
+        // Without a unit the link opens the building in X-ray, to choose any of its flats.
+        if (unit) url.searchParams.set('unit', unit);
         if (designCid) url.searchParams.set('proposed', 'solid');
         else url.searchParams.set('existing', 'ghost');
         if (suggested && access && access !== 'auto') url.searchParams.set('access', access);

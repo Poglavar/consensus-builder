@@ -11139,7 +11139,8 @@
       "dialog": "A caixa de diálogo da oferta ainda não está disponível.",
       "holder": "Introduza o endereço da carteira Solana do titular.",
       "onePlot": "As ofertas são para uma parcela de cada vez. Selecione uma única parcela.",
-      "parcel": "Esta parcela não está carregada. Recarregue as parcelas e tente novamente."
+      "parcel": "Esta parcela não está carregada. Recarregue as parcelas e tente novamente.",
+      "proposedParcel": "Um projeto forma este lote, por isso ainda não está em nenhum registo. As ofertas e os titulares são dos lotes que o projeto toma."
     },
     "acceptBid": "Aceitar esta oferta",
     "alreadyConfirmed": "Já confirmou esta oferta.",
@@ -11280,6 +11281,21 @@
       "newest": "A mostrar as {{count}} ofertas mais recentes na área do mapa.",
       "failed": "Não foi possível carregar as ofertas na cadeia: {{error}}",
       "offerCount": "{{count}} ofertas"
+    },
+    "building": {
+        "land": "O terreno onde está",
+        "noPlots": "Nenhum lote carregado fica sob este edifício. Aproxime o mapa para carregar os lotes.",
+        "flats": "Apartamentos",
+        "noAddress": "A fonte deste edifício não lhe dá identificador, por isso os seus apartamentos não têm endereço.",
+        "noFlats": "Nenhum apartamento deste edifício teve uma oferta, uma ronda do promotor ou um pedido de titularidade.",
+        "flatsNote": "Listados: apartamentos com uma oferta, uma ronda do promotor ou um pedido de titularidade. O raio X mostra todos os apartamentos, com quem os detém e as suas ofertas.",
+        "openXray": "Abrir o edifício em raio X",
+        "noStatement": "Nenhum membro da sua lente indica quem o detém.",
+        "loading": "A ler as ofertas e pedidos deste edifício…",
+        "partlyFailed": "Não foi possível ler algumas ofertas ou pedidos deste edifício.",
+        "inRound": "Ronda do promotor",
+        "requested": "Titularidade pedida",
+        "numbered": "Edifício {{number}}"
     }
   }
 }

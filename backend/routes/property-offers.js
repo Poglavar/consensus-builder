@@ -12,6 +12,7 @@ import rateLimit from 'express-rate-limit';
 const require = createRequire(import.meta.url);
 const PropertyOfferRecord = require('../../frontend/js/property-offer-record.js');
 const LensCore = require('../../frontend/js/lens-core.js');
+const BuildingUnitLinks = require('../../frontend/js/building-unit-links.js');
 export const PROPERTY_OFFER_TABLE = 'consensus.property_offer';
 export const OFFER_STATUSES = Object.freeze(['unminted', 'open', 'committed', 'settled', 'cancelled', 'expired']);
 const COLUMNS = 'cid, content, created_at, onchain, status';
@@ -62,6 +63,12 @@ export function offerListQuery(query) {
     if (currency !== undefined) { if (!['SOL', 'USDC'].includes(currency)) throw badRequest('currency is SOL or USDC.'); add('currency = ?', currency); }
     const asset = one('asset');
     if (asset !== undefined) { if (!/^[0-9a-f]{64}$/.test(asset)) throw badRequest('asset is an asset hash (64 hex characters).'); add('asset_hash = ?', asset); }
+    // The flats of one building, or of every building of a published design (a building's or a
+    // design's Ownership page). A CID is base32 letters and digits, so its prefix holds no LIKE wildcard.
+    const xrayBuilding = one('xrayBuilding'), design = one('design');
+    if (xrayBuilding !== undefined && design !== undefined) throw badRequest('Give xrayBuilding or design, not both.');
+    if (xrayBuilding !== undefined) { if (!BuildingUnitLinks.apartmentLocator(xrayBuilding)) throw badRequest('xrayBuilding is a flat\'s building address.'); add(`content->'asset'->>'xrayBuilding' = ?`, xrayBuilding); }
+    if (design !== undefined) { if (!isCid(design)) throw badRequest('design is a published design CID.'); add(`content->'asset'->>'xrayBuilding' LIKE ?`, `design::${design}::%`); }
     const maker = one('maker');
     if (maker !== undefined) { if (!isKey(maker)) throw badRequest('maker is a Solana public key.'); add('proposer = ?', maker); }
     const member = one('member');

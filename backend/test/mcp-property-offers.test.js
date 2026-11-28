@@ -25,6 +25,12 @@ describe('hosted property-offer tools', () => {
         expect(fetchImpl.mock.calls[0][0]).toBe(`http://api.test/property-offers?city=zagreb&kind=flat&status=open%2Ccommitted&bbox=15%2C45%2C16%2C46&member=${member}&limit=5&offset=0`);
         await actions.list({ awaiting: member });
         expect(fetchImpl.mock.calls[1][0]).toBe(`http://api.test/property-offers/awaiting?member=${member}&limit=20&offset=0`);
+        // A building's or a design's flats, as the Ownership page lists them.
+        const design = 'bafkreieyimgcelmg7a3tlylacmtjngd3zefgml3plwxgesgjaj6ijaoqry';
+        await actions.list({ kind: 'flat', design });
+        expect(fetchImpl.mock.calls[2][0]).toBe(`http://api.test/property-offers?kind=flat&design=${design}&limit=20&offset=0`);
+        await actions.listHoldingRequests({ xrayBuilding: 'zagreb::gdi-3d::148972' });
+        expect(fetchImpl.mock.calls[3][0]).toBe('http://api.test/holding-requests?xrayBuilding=zagreb%3A%3Agdi-3d%3A%3A148972&limit=20&offset=0');
     });
     it('prepares a holding request’s signed text and relays it only with confirm and a signature', async () => {
         const { actions, fetchImpl } = tools();

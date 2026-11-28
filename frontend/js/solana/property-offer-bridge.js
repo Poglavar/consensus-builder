@@ -135,6 +135,20 @@
         const getAccount = async address => (await ctx.connection.getAccountInfo(new win.solanaWeb3.PublicKey(address), 'confirmed'))?.data || null;
         return win.PropertyHolders.lensView({ members, assetHash: win.PropertyOfferRecord.assetHash(asset), getAccount, statements: statements(), offers: api() });
     }
+    /** The lens's answer for many assets at once (a building's plots and flats), in batches of 100 accounts. */
+    async function lensViews(members, assets) {
+        const ctx = await network(false);
+        const getAccounts = async addresses => {
+            const found = new Map();
+            for (let i = 0; i < addresses.length; i += 100) {
+                const chunk = addresses.slice(i, i + 100);
+                const infos = await ctx.connection.getMultipleAccountsInfo(chunk.map(address => new win.solanaWeb3.PublicKey(address)), 'confirmed');
+                chunk.forEach((address, j) => found.set(address, infos[j]?.data || null));
+            }
+            return found;
+        };
+        return win.PropertyHolders.lensViews({ members, assetHashes: assets.map(asset => win.PropertyOfferRecord.assetHash(asset)), getAccounts, statements: statements(), offers: api() });
+    }
     /** What the connected wallet may do as a lens member of this committed offer, and why not. */
     async function memberActions(record) {
         const ctx = await context(record), chain = await readWith(record, ctx), wallet = connectedWallet();
@@ -218,5 +232,5 @@
         if (!(signature instanceof Uint8Array) || signature.length !== 64) throw new Error('The wallet did not return a valid message signature.');
         return win.LensCore.base58Encode(signature);
     }
-    return Object.freeze({ connectedWallet, mint, commit, confirm: confirmOffer, execute, cancel, expire, read, refresh, memberActions, lensView, stateHolding, withdraw, signMessage });
+    return Object.freeze({ connectedWallet, mint, commit, confirm: confirmOffer, execute, cancel, expire, read, refresh, memberActions, lensView, lensViews, stateHolding, withdraw, signMessage });
 });

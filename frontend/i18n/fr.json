@@ -11139,7 +11139,8 @@
       "dialog": "La fenêtre de l’offre n’est pas encore disponible.",
       "holder": "Saisissez l’adresse du portefeuille Solana du détenteur.",
       "onePlot": "Une offre porte sur une seule parcelle. Sélectionnez une seule parcelle.",
-      "parcel": "Cette parcelle n’est pas chargée. Rechargez les parcelles et réessayez."
+      "parcel": "Cette parcelle n’est pas chargée. Rechargez les parcelles et réessayez.",
+      "proposedParcel": "Un projet forme cette parcelle, elle n’est donc encore dans aucun registre. Les offres et les détenteurs portent sur les parcelles que le projet prend."
     },
     "acceptBid": "Accepter cette offre",
     "alreadyConfirmed": "Vous avez déjà confirmé cette offre.",
@@ -11280,6 +11281,21 @@
       "newest": "Affichage des {{count}} offres les plus récentes de la zone de la carte.",
       "failed": "Impossible de charger les offres sur la chaîne : {{error}}",
       "offerCount": "{{count}} offres"
+    },
+    "building": {
+        "land": "Le terrain sur lequel il se trouve",
+        "noPlots": "Aucune parcelle chargée ne se trouve sous ce bâtiment. Zoomez pour charger les parcelles.",
+        "flats": "Appartements",
+        "noAddress": "La source de ce bâtiment ne lui donne pas d’identifiant, ses appartements n’ont donc pas d’adresse.",
+        "noFlats": "Aucun appartement de ce bâtiment n’a eu d’offre, de tour du promoteur ni de demande de détention.",
+        "flatsNote": "Sont listés les appartements avec une offre, un tour du promoteur ou une demande de détention. Le rayon X montre chaque appartement, avec qui le détient et ses offres.",
+        "openXray": "Ouvrir le bâtiment en rayon X",
+        "noStatement": "Aucun membre de votre lentille n’indique qui le détient.",
+        "loading": "Lecture des offres et demandes de ce bâtiment…",
+        "partlyFailed": "Certaines offres ou demandes de ce bâtiment n’ont pas pu être lues.",
+        "inRound": "Tour du promoteur",
+        "requested": "Détention demandée",
+        "numbered": "Bâtiment {{number}}"
     }
   }
 }

@@ -93,6 +93,20 @@ describe('GET /holding-requests', () => {
         expect(params).toEqual([memberA, claimant, hash, 'zagreb', 11, 0]);
         expect((await request(server).get('/holding-requests?member=nope')).status).toBe(400);
     });
+
+    it('lists the requests about the flats of one building', async () => {
+        const { server, pool } = app();
+        expect((await request(server).get(`/holding-requests?xrayBuilding=${encodeURIComponent(FLAT.xrayBuilding)}`)).status).toBe(200);
+        const { sql, params } = pool.calls.at(-1);
+        expect(sql).toContain(`WHERE asset->>'xrayBuilding' = $1`);
+        expect(params[0]).toBe(FLAT.xrayBuilding);
+        expect((await request(server).get('/holding-requests?xrayBuilding=not-a-building')).status).toBe(400);
+        const design = 'bafkreieyimgcelmg7a3tlylacmtjngd3zefgml3plwxgesgjaj6ijaoqry';
+        expect((await request(server).get(`/holding-requests?design=${design}`)).status).toBe(200);
+        expect(pool.calls.at(-1).sql).toContain(`WHERE asset->>'xrayBuilding' LIKE $1`);
+        expect(pool.calls.at(-1).params[0]).toBe(`design::${design}::%`);
+        expect((await request(server).get('/holding-requests?design=x%25')).status).toBe(400);
+    });
 });
 
 describe('migrate-property-offers-v2', () => {

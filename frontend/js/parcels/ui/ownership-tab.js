@@ -23,17 +23,10 @@
         tab.querySelector('.parcel-ownership-coin')?.remove();
         const name = tr('panel.parcel.tabOwnership', 'Ownership');
         const live_ = tr('panel.parcel.ownershipLive', 'offers on chain');
-        if (live) tab.append(coinElement(live_));
+        if (live) tab.append(global.PropertyAssetDialog.coin(live_));
         // The tab keeps its name (the promoted tab bar shows it); hover and screen readers add the state.
         tab.title = live ? `${name}: ${live_}` : name;
         if (live) tab.setAttribute('aria-description', live_); else tab.removeAttribute('aria-description');
-    }
-
-    // The coin: named for assistive technology, so the promoted tab reads "Ownership, offers on chain".
-    function coinElement(name) {
-        const coin = doc.createElement('span');
-        coin.className = 'property-offer-coin parcel-ownership-coin'; coin.setAttribute('role', 'img'); coin.setAttribute('aria-label', name); coin.title = name; coin.textContent = '$';
-        return coin;
     }
 
     function assetOf(parcelId) {

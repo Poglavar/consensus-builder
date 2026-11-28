@@ -95,6 +95,18 @@ describe('GET /property-offers filters', () => {
             'lng >= $8', 'lat >= $9', 'lng <= $10', 'lat <= $11', 'status = ANY($12::text[])']);
         expect(params).toEqual(['zagreb', 'flat', 'buy', 'SOL', hash, seller.toBase58(), memberA.toBase58(), 15.9, 45.7, 16.1, 45.9, ['settled', 'expired']]);
     });
+    it('finds the flats of one building or of every building of a design', () => {
+        const design = 'bafkreieyimgcelmg7a3tlylacmtjngd3zefgml3plwxgesgjaj6ijaoqry';
+        const one = offerListQuery({ xrayBuilding: 'zagreb::gdi-3d::148972', status: 'settled' });
+        expect(one.where[0]).toBe(`content->'asset'->>'xrayBuilding' = $1`);
+        expect(one.params[0]).toBe('zagreb::gdi-3d::148972');
+        const all = offerListQuery({ design, status: 'settled' });
+        expect(all.where[0]).toBe(`content->'asset'->>'xrayBuilding' LIKE $1`);
+        expect(all.params[0]).toBe(`design::${design}::%`);
+        expect(() => offerListQuery({ design: 'x%' })).toThrow(/design/);
+        expect(() => offerListQuery({ xrayBuilding: 'nope' })).toThrow(/xrayBuilding/);
+        expect(() => offerListQuery({ design, xrayBuilding: 'zagreb::gdi-3d::1' })).toThrow(/not both/);
+    });
     it('answers 400 to a malformed filter and pages newest first', async () => {
         const { server, pool } = app();
         for (const query of ['kind=house', 'status=open,sold', 'bbox=1,2,3', 'bbox=10,0,5,1', 'asset=xyz', 'member=not-a-key', 'currency=EUR', 'limit=0'])
