@@ -183,7 +183,7 @@ export function createMcpNavigation({ read, random = Math.random }) {
         const pieces = sourcePieces(ground.features).map(feature => ({ id: parcelIdOf(feature), geometry: feature.geometry })).filter(row => row.id);
         // Corner plots (also along another road at a part's end) are marked in the street reference.
         const ids = [], corners = new Map();
-        for (const part of parts) for (const plot of StreetSegments.plotsAlong({ coordinates: part.coordinates, parcels: pieces, side, transparent: roads.ids || [], arms: StreetSegments.armsOf(part) })) {
+        for (const part of parts) for (const plot of StreetSegments.plotsAlong({ coordinates: part.coordinates, parcels: pieces, side, transparent: roads.ids || [], arms: StreetSegments.armsOf(part), obstacles: found.buildings || [] })) {
             if (!ids.includes(plot.id)) ids.push(plot.id);
             if (plot.corner) corners.set(plot.id, [...new Set([...(corners.get(plot.id) || []), ...plot.corner.streets])]);
         }

@@ -97,7 +97,8 @@
 
     // The plots along `parts` on `side` from the live parcels: loads the ground around them first.
     // `corners`: the plots whose boundary also runs along another road at a part's end, with its names.
-    async function plotsAlong(parts, side) {
+    // `obstacles`: the street's building footprints (GET /streets/segments buildings).
+    async function plotsAlong(parts, side, obstacles = []) {
         const all = parts.flatMap(part => part.coordinates);
         const pad = 0.0006;
         const lngs = all.map(c => c[0]), lats = all.map(c => c[1]);
@@ -113,7 +114,7 @@
         const transparent = new Set([...(roads.ids || []).map(String), ...parcels.map(row => row.id).filter(id => typeof root.isRoadParcel === 'function' && root.isRoadParcel(id))]);
         const ids = [], corners = new Map();
         for (const part of parts) {
-            for (const plot of streets().plotsAlong({ coordinates: part.coordinates, parcels, side, transparent, arms: streets().armsOf(part) })) {
+            for (const plot of streets().plotsAlong({ coordinates: part.coordinates, parcels, side, transparent, arms: streets().armsOf(part), obstacles })) {
                 if (!ids.includes(plot.id)) ids.push(plot.id);
                 if (plot.corner) corners.set(plot.id, [...new Set([...(corners.get(plot.id) || []), ...plot.corner.streets])]);
             }
@@ -134,6 +135,7 @@
         }
         const S = streets();
         const segments = found.segments;
+        const streetBuildings = found.buildings || [];
         if (!segments.length) { root.showEphemeralMessage?.(t('streets.picker.notFound', 'No named street runs here. Click on the street itself.'), 6000, 'warning'); return null; }
         const chosen = nearestSegment(segments, point);
         const fmt = metres => (root.CbFormat ? root.CbFormat.formatLength(metres, { maxFractionDigits: 0 }) : `${Math.round(metres)} m`);
@@ -185,7 +187,7 @@
             try {
                 // One busy span: reading the parcels, loading the selection applier and applying it.
                 const { ids, corners, complete } = await root.BusyControl.track(button, async () => {
-                    const found = await plotsAlong(parts, side);
+                    const found = await plotsAlong(parts, side, streetBuildings);
                     if (!found.ids.length) return found;
                     if (!root.ChatNavigation) await root.ensureOptionalTool('mapSelection');
                     const parcelSourceId = root.ChatNavigation.mapContext().parcelSourceId;

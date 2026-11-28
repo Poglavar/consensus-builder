@@ -43,6 +43,9 @@
     const PLOT_STEP_M = 2;
     const PLOT_REACH_M = 40;
     const MIN_FRONTAGE_M = 3;
+    // A ray meeting a building this much nearer than any plot boundary stops there: the building
+    // stands on ground no parcel covers (unregistered land), so no plot behind it fronts the street.
+    const OBSTACLE_MARGIN_M = 1;
     // Overpass width defaults, for a bridge over the street without a width tag.
     const DEFAULT_WIDTH_M = { railway: 5, footway: 2, path: 2, cycleway: 2.5, steps: 2, bridleway: 2.5, corridor: 2 };
     const ROAD_DEFAULT_WIDTH_M = 6;
@@ -484,9 +487,12 @@
      * plot whose boundary also runs along one of them is a corner plot and carries `corner: { streets }`,
      * the other roads' names (Strong Suburbs para 6.3: a house is on every street its plot boundary
      * runs along; paras 6.1 and 80.5: corner plots, chamfered ones included, belong to both).
+     * `obstacles`: building footprints (geometries or features) along the line. A ray that meets one
+     * more than OBSTACLE_MARGIN_M before any plot boundary stops: a house on land no parcel covers
+     * (an unregistered title) hides the garden behind it, which belongs to a plot on another street.
      * Returns [{ id, side, frontageM, corner? }] in order along the line.
      */
-    function plotsAlong({ coordinates, parcels = [], side = 'both', transparent = [], reachM = PLOT_REACH_M, stepM = PLOT_STEP_M, minFrontageM = MIN_FRONTAGE_M, arms = [] }) {
+    function plotsAlong({ coordinates, parcels = [], side = 'both', transparent = [], reachM = PLOT_REACH_M, stepM = PLOT_STEP_M, minFrontageM = MIN_FRONTAGE_M, arms = [], obstacles = [] }) {
         if (!SIDES.includes(side)) fail('The side must be left, right or both.');
         if (!Array.isArray(coordinates) || coordinates.length < 2) fail('The segment has no line.');
         const f = frame(coordinates[0][0], coordinates[0][1]);
@@ -504,6 +510,17 @@
             const all = rings.flat(), bx = [Math.min(...all.map(p => p[0])), Math.min(...all.map(p => p[1])), Math.max(...all.map(p => p[0])), Math.max(...all.map(p => p[1]))];
             if (bx[2] < box[0] || bx[0] > box[2] || bx[3] < box[1] || bx[1] > box[3]) continue;
             shapes.push({ id, polys: polys.map(rs => rs.map(ring => ring.map(f.toM))), rings, bx });
+        }
+        const blockers = [];
+        for (const obstacle of Array.isArray(obstacles) ? obstacles : []) {
+            const g = obstacle && obstacle.type === 'Feature' ? obstacle.geometry : obstacle;
+            const polys = g && g.type === 'Polygon' ? [g.coordinates] : g && g.type === 'MultiPolygon' ? g.coordinates : [];
+            const rings = polys.flatMap(rs => rs).map(ring => ring.map(f.toM)).filter(ring => ring.length >= 3);
+            if (!rings.length) continue;
+            const all = rings.flat();
+            if (Math.max(...all.map(q => q[0])) < box[0] || Math.min(...all.map(q => q[0])) > box[2]
+                || Math.max(...all.map(q => q[1])) < box[1] || Math.min(...all.map(q => q[1])) > box[3]) continue;
+            blockers.push(rings);
         }
         const inside = (polys, p) => polys.some(rs => {
             let isIn = false;
@@ -534,6 +551,12 @@
                     if (u != null && (!best || u < best.u)) best = { u, id: shape.id };
                 }
                 if (!best) continue;
+                let blocked = false;
+                for (const rings of blockers) for (const ring of rings) for (let i = 0; i < ring.length - 1 && !blocked; i++) {
+                    const u = segmentsCross(p, end, ring[i], ring[i + 1]);
+                    if (u != null && (u + OBSTACLE_MARGIN_M / reachM) < best.u) blocked = true;
+                }
+                if (blocked) continue;
                 const key = `${best.id}|${sign}`;
                 if (!hits.has(key)) hits.set(key, { id: best.id, side: sign > 0 ? 'left' : 'right', count: 0, first: s });
                 hits.get(key).count += 1;
@@ -548,7 +571,7 @@
         }
         for (const arm of Array.isArray(arms) ? arms : []) {
             if (!Array.isArray(arm?.coordinates) || arm.coordinates.length < 2 || !byId.size) continue;
-            for (const plot of plotsAlong({ coordinates: arm.coordinates, parcels, side: 'both', transparent, reachM, stepM, minFrontageM })) {
+            for (const plot of plotsAlong({ coordinates: arm.coordinates, parcels, side: 'both', transparent, reachM, stepM, minFrontageM, obstacles })) {
                 const row = byId.get(plot.id);
                 if (!row) continue;
                 row.corner ||= { streets: [] };

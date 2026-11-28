@@ -312,11 +312,12 @@
         const aroundRows = wantsAround && read.plots ? await attempt('plots', () => read.plots({ bbox: aroundBox })) : null;
         const aroundPlots = aroundRows ? plotRows(aroundRows) : null;
         // The existing buildings around, with their heights where a source states them (never guessed).
-        let existing = null;
+        let existing = null, existingFootprints = [];
         if (read.buildingsNear && read.facts) {
             existing = await attempt('buildings', async () => {
                 const blockBox = blockRows?.length ? boxAround([], [...geometries, ...blockRows.map(row => row.geometry)], 5) : null;
                 const found = await read.buildingsNear(blockBox || aroundBox);
+                existingFootprints = found.map(feature => feature?.geometry).filter(Boolean);
                 const ids = [...new Set(found.map(feature => factsApi().factIdOf(feature, feature.id)).filter(Boolean))];
                 const answers = ids.length ? await read.facts(ids) : new Map();
                 return found.filter(feature => feature?.geometry).map(feature => {
@@ -354,7 +355,7 @@
             const plane = base => ({ base, baseHeightM: 0, angle: spec.angle, raisers: [] });
             const edge = spec.from === 'blockEdge' ? P.outerEdge(plots) : null;
             const along = spec.from === 'otherStreetPlots' ? new Set(street.flatMap(line => line.length > 1 ? streetsApi().plotsAlong({ coordinates: line,
-                parcels: aroundRows.map(row => ({ id: String(row.id), geometry: row.geometry })) }).map(row => row.id) : [])) : null;
+                parcels: aroundRows.map(row => ({ id: String(row.id), geometry: row.geometry })), obstacles: existingFootprints }).map(row => row.id) : [])) : null;
             for (const building of buildings) {
                 const massing = massings.get(building.key);
                 const own = plots.filter(plot => standsOn(plot, massing)).map(plot => plot.id);
