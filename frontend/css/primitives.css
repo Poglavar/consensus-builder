@@ -741,6 +741,11 @@ textarea {
 .cb-badge--published, .cb-badge--info { background: var(--cb-info-soft); color: var(--cb-info-soft-ink); }
 /* A count on a control (the dock's proposal count): filled, so it reads at a glance. */
 .cb-badge--count { background: var(--cb-primary); color: var(--cb-primary-ink); min-width: 20px; justify-content: center; padding: 0 var(--cb-space-1); }
+/* The network chain data belongs to: the chain's logo, named on hover (js/reading-network.js). */
+.cb-chain-mark { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex: none; width: 1.1em; height: 1.1em; margin-inline: 0.15em 0.3em; line-height: 1; }
+.cb-chain-mark__logo { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cb-chain-mark__glyph { font-size: 0.85em; color: var(--cb-text-muted); }
+.cb-chain-mark:empty { display: none; }
 
 /* ---- Section kicker ----
    The small uppercase label above a group of controls (the sheets' "Highlight by ownership type"). */

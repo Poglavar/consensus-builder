@@ -43,7 +43,11 @@
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getGenesisHash', params: [] })
         });
-        if (!response.ok) throw new Error(`could not verify program-accounts RPC network (HTTP ${response.status})`);
+        if (!response.ok) {
+            const error = new Error(`could not verify program-accounts RPC network (HTTP ${response.status})`);
+            error.refusedBy = endpoint;
+            throw error;
+        }
         let payload;
         try { payload = await response.json(); } catch { throw new Error('program-accounts RPC network check returned invalid JSON'); }
         if (payload?.error || typeof payload?.result !== 'string' || !payload.result) {
@@ -75,23 +79,52 @@
         try { return typeof body === 'string' ? JSON.parse(body) : body; } catch { return null; }
     }
 
-    function createFetch(primary, programAccounts, fetchImpl = root.fetch.bind(root)) {
+    // When the program-accounts endpoint itself refuses (its quota spent, its key refused, any non-OK
+    // answer), its requests go to the primary endpoint, which also serves them, and the refusing
+    // endpoint is skipped for REFUSAL_PAUSE_MS. A secondary on another network or a failing primary
+    // still fails loudly.
+    const REFUSAL_PAUSE_MS = 10 * 60 * 1000;
+
+    function createFetch(primary, programAccounts, fetchImpl = root.fetch.bind(root), { now = () => Date.now() } = {}) {
         if (typeof fetchImpl !== 'function') throw new Error('browser fetch is unavailable');
+        let refusedUntil = 0;
+        function refused(reason) {
+            refusedUntil = now() + REFUSAL_PAUSE_MS;
+            console.warn(`[${new Date().toISOString()}] [solana-rpc] program-accounts endpoint refused (${reason}); program accounts are read from the primary endpoint for ${REFUSAL_PAUSE_MS / 60000} min`);
+        }
+        // Where program-account requests go now: the verified secondary, or the primary while it refuses.
+        async function accountsEndpoint() {
+            if (refusedUntil > now()) return primary;
+            try {
+                await ensureSameNetwork(primary, programAccounts, fetchImpl);
+                return programAccounts;
+            } catch (error) {
+                if (error?.refusedBy !== programAccounts) throw error;
+                refused(error.message);
+                return primary;
+            }
+        }
+        async function listAccounts(target, init) {
+            const response = await fetchImpl(target, init);
+            if (response.ok || target === primary) return response;
+            refused(`HTTP ${response.status}`);
+            return fetchImpl(primary, init);
+        }
         return async (input, init = {}) => {
             const parsed = parseBody(init.body);
             const requests = Array.isArray(parsed) ? parsed : (parsed ? [parsed] : []);
             const special = requests.filter(request => request?.method === 'getProgramAccounts');
             if (!special.length || !programAccounts) return fetchImpl(input, init);
 
-            await ensureSameNetwork(primary, programAccounts, fetchImpl);
+            const target = await accountsEndpoint();
             const ordinary = requests.filter(request => request?.method !== 'getProgramAccounts');
-            if (!ordinary.length) return fetchImpl(programAccounts, init);
+            if (!ordinary.length) return listAccounts(target, init);
 
             // A batched Connection call can contain several methods. Keep all non-list methods on
             // primary and reassemble responses by JSON-RPC id before returning to web3.js.
             const [ordinaryResponse, specialResponse] = await Promise.all([
                 fetchImpl(primary, { ...init, body: JSON.stringify(ordinary) }),
-                fetchImpl(programAccounts, { ...init, body: JSON.stringify(special) })
+                listAccounts(target, { ...init, body: JSON.stringify(special) })
             ]);
             if (!ordinaryResponse.ok) return ordinaryResponse;
             if (!specialResponse.ok) return specialResponse;

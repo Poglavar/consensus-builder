@@ -9,7 +9,6 @@
         visible: false,
         paneName: 'minted-parcels-pane',
         icon: null,
-        fetchInProgress: false,
         totalMinted: null
     };
 
@@ -199,86 +198,81 @@
         }
     }
 
-    async function fetchAndMarkMintedParcels() {
-        if (state.fetchInProgress) {
-            console.log('Fetch already in progress, skipping');
-            return;
+    // One reader per kind of chain, each reading only its own network's parcel registry, so a chain
+    // that cannot be read reports for itself and never stops another chain's reading.
+    const MINTED_READERS = {
+        async solana(network, { onTotal }) {
+            await global.ensureWalletVendors?.('solana');
+            const loader = global.SolanaChainDataLoader;
+            const programId = await loader.resolveProgramAddress(network, 'ParcelNFT');
+            if (!programId) return null;
+            const ids = await loader.getAllMintedParcelIds(global.ReadingNetwork.cluster(network), programId);
+            onTotal(ids.length);
+            return ids;
+        },
+        async evm(network, { onTotal, onProgress }) {
+            await global.ensureWalletVendors?.('evm');
+            const loader = global.ChainDataLoader;
+            const chainId = global.ReadingNetwork.chainIdDecimal(network);
+            const address = await loader.resolveContractAddress(chainId, 'ParcelNFT');
+            if (!address) return null;
+            onTotal(await loader.getTotalMintedParcels(chainId, address));
+            return loader.getAllMintedParcelIds(chainId, address, { batchSize: 20, onProgress });
         }
-        state.fetchInProgress = true;
+    };
 
+    /**
+     * The parcel ids minted on one network, through that network's reader.
+     * @returns {Promise<{ status: 'read', ids: string[] } | { status: 'no-network' | 'no-registry' }>}
+     */
+    async function readMintedParcelIds(network, { readers = MINTED_READERS, kindOf = n => global.ReadingNetwork.kind(n), onTotal = () => {}, onProgress = () => {} } = {}) {
+        const reader = readers[kindOf(network)];
+        if (!reader) return { status: 'no-network' };
+        const ids = await reader(network, { onTotal, onProgress });
+        return ids ? { status: 'read', ids: ids.filter(Boolean).map(String) } : { status: 'no-registry' };
+    }
+
+    function notice(key, fallback, params, kind) {
+        const translated = typeof global.i18n?.t === 'function' ? global.i18n.t(key, params) : null;
+        const text = translated && translated !== key ? translated : fallback.replace(/\{\{(\w+)\}\}/g, (m, name) => params[name] ?? m);
+        global.showEphemeralMessage?.(text, 6000, kind);
+    }
+
+    // Parcels marked from a chain belong to that chain: another network's reading starts from none.
+    function clearChainMarkers() {
+        state.markers.forEach(marker => state.layer?.removeLayer(marker));
+        state.markers.clear();
+        state.mintedIds.clear();
+        state.pending.clear();
+        state.totalMinted = null;
+    }
+
+    async function fetchAndMarkMintedParcels() {
+        const network = global.ReadingNetwork.get();
+        if (state.network !== undefined && state.network !== network) clearChainMarkers();
+        state.network = network;
+        const token = (state.readToken = (state.readToken || 0) + 1);
+        const current = () => token === state.readToken;
+        syncCheckbox();
+        const networkLabel = global.ReadingNetwork.label(network);
         try {
-            // Get parcel claim context
-            if (typeof global.resolveParcelClaimContext !== 'function') {
-                throw new Error('resolveParcelClaimContext not available');
-            }
-
-            const context = await global.resolveParcelClaimContext();
-            if (!context || !context.contractAddress || !context.chainId) {
-                throw new Error('Could not resolve parcel contract context');
-            }
-
-            // Solana path
-            if (context.chainType === 'solana' && global.SolanaChainDataLoader && typeof global.SolanaChainDataLoader.getAllMintedParcelIds === 'function') {
-                const cluster = (context.chainSlug || '').replace('solana-', '') || 'devnet';
-                const parcelIds = await global.SolanaChainDataLoader.getAllMintedParcelIds(cluster, context.contractAddress);
-                state.totalMinted = parcelIds.length;
-                syncCheckbox();
-                parcelIds.forEach(parcelId => {
-                    if (parcelId) {
-                        upsertMarker(parcelId);
-                    }
-                });
-                console.log(`Successfully loaded ${parcelIds.length} minted parcels from Solana`);
-                return;
-            }
-
-            // EVM path
-            // First, get and display the total count
-            if (global.ChainDataLoader && typeof global.ChainDataLoader.getTotalMintedParcels === 'function') {
-                try {
-                    const total = await global.ChainDataLoader.getTotalMintedParcels(
-                        context.chainId,
-                        context.contractAddress
-                    );
-                    state.totalMinted = total;
-                    syncCheckbox();
-                } catch (error) {
-                    console.warn('Failed to fetch total minted parcels:', error);
-                }
-            }
-
-            // Then fetch all minted parcel IDs in the background
-            if (global.ChainDataLoader && typeof global.ChainDataLoader.getAllMintedParcelIds === 'function') {
-                const parcelIds = await global.ChainDataLoader.getAllMintedParcelIds(
-                    context.chainId,
-                    context.contractAddress,
-                    {
-                        batchSize: 20,
-                        onProgress: (current, total) => {
-                            console.log(`Loaded ${current}/${total} minted parcels`);
-                        }
-                    }
-                );
-
-                // Mark all fetched parcels as minted
-                parcelIds.forEach(parcelId => {
-                    if (parcelId) {
-                        upsertMarker(parcelId);
-                    }
-                });
-
-                console.log(`Successfully loaded ${parcelIds.length} minted parcels`);
+            const result = await readMintedParcelIds(network, {
+                onTotal: total => { if (current()) { state.totalMinted = total; syncCheckbox(); } },
+                onProgress: (done, total) => { if (done === total || done % 500 < 20) console.log(`[${new Date().toISOString()}] [minted-layer] ${networkLabel}: ${done}/${total} minted parcels read`); }
+            });
+            if (!current()) return;
+            if (result.status === 'no-network') {
+                notice('ephemeral.messages.minted_parcels_no_network', 'Choose a network to see the anchors minted on it.', {}, 'info');
+            } else if (result.status === 'no-registry') {
+                notice('ephemeral.messages.minted_parcels_no_registry', 'No anchors are minted on {{network}}: it has no parcel registry.', { network: networkLabel }, 'info');
+            } else {
+                result.ids.forEach(parcelId => upsertMarker(parcelId));
+                console.log(`[${new Date().toISOString()}] [minted-layer] ${networkLabel}: ${result.ids.length} minted parcels`);
             }
         } catch (error) {
-            console.error('Error fetching minted parcels:', error);
-            const errorMessage = error?.message || String(error);
-            const key = 'ephemeral.messages.minted_parcels_failed';
-            const translated = typeof global.i18n?.t === 'function' ? global.i18n.t(key, { error: errorMessage }) : null;
-            if (typeof global.showEphemeralMessage === 'function') {
-                global.showEphemeralMessage(translated && translated !== key ? translated : `Minted parcels could not be loaded: ${errorMessage}`, 6000, 'error');
-            }
-        } finally {
-            state.fetchInProgress = false;
+            if (!current()) return;
+            console.error(`[${new Date().toISOString()}] [minted-layer] ${networkLabel}: minted parcels could not be read`, error);
+            notice('ephemeral.messages.minted_parcels_failed', 'Minted anchors on {{network}} could not be loaded: {{error}}', { network: networkLabel, error: error?.message || String(error) }, 'error');
         }
     }
 
@@ -325,6 +319,10 @@
     if (global && typeof global.addEventListener === 'function') {
         global.addEventListener('parcelDataLoaded', handleParcelDataLoaded);
     }
+    // Another network chosen (or a wallet switching): the layer, if shown, reads that network instead.
+    global.document?.addEventListener?.('cb:readingnetwork', () => {
+        if (state.visible) void fetchAndMarkMintedParcels();
+    });
 
     if (global && global.document && typeof global.document.addEventListener === 'function') {
         global.document.addEventListener('DOMContentLoaded', () => {
@@ -348,6 +346,8 @@
         syncCheckbox: syncCheckbox,
         fetchAndMarkMintedParcels: fetchAndMarkMintedParcels,
         getTotalMinted: () => state.totalMinted,
-        getMintedCount: () => state.mintedIds.size
+        getMintedCount: () => state.mintedIds.size,
+        readMintedParcelIds
     };
+    if (typeof module === 'object' && module.exports) module.exports = { readMintedParcelIds };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -89,6 +89,8 @@
             global.ClickStackNavigation?.selectPage(host, key);
         }
 
+        if (tabId === 'ownership-tab') global.ParcelOwnershipTab?.opened();
+
         if (tabId === 'tools-tab') {
             if (typeof global.triggerParcelToolsTabActivated === 'function') {
                 global.triggerParcelToolsTabActivated();

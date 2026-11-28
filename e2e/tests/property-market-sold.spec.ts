@@ -25,7 +25,9 @@ test('Market lists sold flats with buyer, seller and a link to the flat', async 
   await page.locator('#market-button').click();
   const sheet = page.locator('#market-sheet');
   await expect(sheet).toBeVisible();
-  await sheet.getByRole('button', { name: 'Sold' }).click();
+  // Settled sales are their own row, Transactions, under All / For sale / Wanted.
+  await sheet.getByRole('button', { name: 'Transactions (buy/sell)' }).click();
+  await expect(sheet.getByRole('button', { name: 'Transactions (buy/sell)' })).toHaveAttribute('aria-pressed', 'true');
   const row = sheet.locator('.property-market__row');
   await expect(row).toContainText('Sold');
   await expect(row).toContainText(`Buyer: ${BUYER.slice(0, 4)}…${BUYER.slice(-4)}`);
@@ -33,6 +35,10 @@ test('Market lists sold flats with buyer, seller and a link to the flat', async 
   const link = row.getByRole('link', { name: 'View the flat in X-ray' });
   const href = new URL(await link.getAttribute('href') as string);
   expect([href.searchParams.get('xrayBuilding'), href.searchParams.get('unit')]).toEqual([BUILDING, '4::2']);
+  // The link names the offer, so the map arrives with the "For sale on chain" layer marking it.
+  expect(href.searchParams.get('offer')).toBe(OFFER);
+  // Offers are on Solana Devnet only, and the sheet says so.
+  await expect(sheet.locator('[data-network-tag]')).toHaveAttribute('aria-label', 'Solana Devnet');
   // Sold reads settled offers on either side.
   const last = queries[queries.length - 1];
   expect([last.get('status'), last.get('direction')]).toEqual(['settled', null]);
@@ -56,7 +62,9 @@ test('an Activity row about an offer opens the offer and links the flat it trade
   const row = panel.locator('.activity-entry').filter({ hasText: 'took the listing' });
   const link = row.getByRole('link', { name: 'View the flat in X-ray' });
   const href = new URL(await link.getAttribute('href') as string);
-  expect([href.searchParams.get('xrayBuilding'), href.searchParams.get('unit')]).toEqual([BUILDING, '4::2']);
+  expect([href.searchParams.get('xrayBuilding'), href.searchParams.get('unit'), href.searchParams.get('offer')]).toEqual([BUILDING, '4::2', OFFER]);
+  // Its explorer link carries the logo of the network it points into.
+  await expect(row.locator('a.cb-link--external .cb-chain-mark')).toHaveAttribute('aria-label', 'Solana Devnet');
   await row.getByRole('button', { name: 'Open offer' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__openedOffers)).toEqual([OFFER, `local-${OFFER}`]);
 });

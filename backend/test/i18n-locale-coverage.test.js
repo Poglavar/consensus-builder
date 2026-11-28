@@ -108,6 +108,7 @@ const PREFIXING_HELPERS = {
     'js/property-offer-dialog.js': { fn: 't', prefix: 'propertyOffer.' },
     'js/property-offer-panel.js': { fn: 't', prefix: 'propertyOffer.' },
     'js/property-market.js': { fn: 't', prefix: 'propertyOffer.' },
+    'js/property-offer-layer.js': { fn: 't', prefix: 'propertyOffer.' },
     'js/solana/property-offer-bridge.js': { fn: 't', prefix: 'propertyOffer.' },
 };
 

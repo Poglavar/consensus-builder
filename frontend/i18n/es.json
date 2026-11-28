@@ -1366,7 +1366,10 @@
                 "useConnected": "Usar billetera conectada"
             }
         },
-        "selectNetwork": "Seleccionar red"
+        "selectNetwork": "Seleccionar red",
+        "chooseNetworkWallet": "Elige una red y pediremos a tu billetera que cambie. El mapa muestra lo que está registrado en ella.",
+        "chooseNetworkRead": "Elige la red cuyos registros muestra el mapa. Para leer no hace falta billetera.",
+        "readingNetworkTitle": "El mapa muestra lo registrado en {{network}}. Haz clic para elegir otra red."
     },
     "cityToken": {
         "title": "Token de la ciudad",
@@ -1448,7 +1451,7 @@
             "title": "Parcelas",
             "titleZoomHint": "Parcelas (acercar más)",
             "showParcels": "Mostrar parcelas",
-            "showAdParcels": "Mostrar parcelas anunciadas",
+            "showAdParcels": "En venta en internet",
             "forSale": "En venta",
             "showParcelNumbers": "Mostrar IDs de parcela",
             "showOwnerCounts": "Mostrar número de propietarios (O)",
@@ -1489,9 +1492,9 @@
                 "lotLabel": "Parcela {{index}}",
                 "lotShareAria": "Porcentaje para la parcela {{index}}"
             },
-            "adsLoading": "Cargando parcelas anunciadas…",
-            "adsLoaded": "Se cargaron {{count}} parcelas anunciadas",
-            "adsError": "No se pudieron cargar las parcelas anunciadas.",
+            "adsLoading": "Cargando parcelas anunciadas en internet…",
+            "adsLoaded": "Se cargaron {{count}} parcelas anunciadas en internet",
+            "adsError": "No se pudieron cargar las parcelas anunciadas en internet.",
             "highlightOwnershipTitle": "Resaltar por tipo de propiedad (T)",
             "stateLand": {
                 "title": "Suelo público",
@@ -1522,7 +1525,8 @@
                 "institution": "Institución",
                 "company": "Empresa",
                 "privateIndividual": "Particular"
-            }
+            },
+            "showOnchainOffers": "En venta en cadena"
         },
         "parcel": {
             "forSale": "En venta"
@@ -2084,7 +2088,9 @@
                 "previewUnavailable": "Vista previa no disponible",
                 "previewAlt": "Vista previa de la parcela {{id}}"
             },
-            "closeAria": "Cerrar el panel de información de la parcela"
+            "closeAria": "Cerrar el panel de información de la parcela",
+            "tabOwnership": "Propiedad",
+            "ownershipLive": "ofertas en cadena"
         },
         "proposal": {
             "copyId": "Copiar ID local",
@@ -6625,7 +6631,7 @@
             "unknown_path": "No hay ninguna página en esta dirección. Se muestra el mapa.",
             "local_save_failed": "No se pudo guardar en este navegador ({{error}}). Los cambios desde entonces se perderán al recargar la página. Libera espacio de almacenamiento del navegador e inténtalo de nuevo.",
             "agent_location_unavailable": "No se puede ir a {{action}} de {{agent}}: los datos de parcelas aún no están cargados.",
-            "minted_parcels_failed": "No se pudieron cargar las anclas acuñadas: {{error}}",
+            "minted_parcels_failed": "No se pudieron cargar las anclas acuñadas en {{network}}: {{error}}",
             "cannot_apply_building_proposal_missing_parents": "No se puede aplicar el diseño de edificio, faltan parcelas requisito: {{missing}}",
             "cannot_apply_proposal_missing_parents": "No se puede aplicar el diseño, faltan parcelas requisito: {{missing}}",
             "proposal_conflict_title": "Conflicto de diseños — misma geografía",
@@ -6673,7 +6679,9 @@
             "profile_personalized": "¡Genial, {{name}}! Tu perfil está personalizado.",
             "name_to_publish": "Elige un nombre de perfil para publicar: los diseños publicados llevan su autor. Todo lo que queda en este dispositivo funciona sin él.",
             "name_to_share": "Elige un nombre de perfil para compartir: un enlace compartido lleva su autor. Todo lo que queda en este dispositivo funciona sin él.",
-            "all_parcels_in_block_selected": "¡Todas las parcelas del bloque seleccionadas!"
+            "all_parcels_in_block_selected": "¡Todas las parcelas del bloque seleccionadas!",
+            "minted_parcels_no_network": "Elige una red para ver las anclas acuñadas en ella.",
+            "minted_parcels_no_registry": "No hay anclas acuñadas en {{network}}: no tiene registro de parcelas."
         }
     },
     "threeMode": {
@@ -11248,7 +11256,9 @@
       "requests": "Solicitudes a la lente",
       "side": "Lado",
       "sold": "Vendido",
-      "yourLens": "En quién confías"
+      "yourLens": "En quién confías",
+      "showOnMap": "Mostrar en el mapa",
+      "transactions": "Transacciones (compra/venta)"
     },
     "memberViewNone": "No has declarado quién es el titular; declara el primer titular antes de confirmar.",
     "memberViewOther": "Tus declaraciones indican otro titular; no puedes confirmar esta venta.",
@@ -11325,6 +11335,12 @@
     "wrongNetwork": "Cambia la cartera a Solana {{cluster}}.",
     "yourLens": "Según tu lente",
     "yourStatement": "Tu declaración como miembro de la lente",
-    "youStated": "Declaraste como primer titular a: "
+    "youStated": "Declaraste como primer titular a: ",
+    "layer": {
+      "otherNetwork": "Las ofertas de parcelas y pisos están en Solana Devnet. Elígela en Seleccionar red para verlas.",
+      "newest": "Se muestran las {{count}} ofertas más recientes de la zona del mapa.",
+      "failed": "No se pudieron cargar las ofertas en cadena: {{error}}",
+      "offerCount": "{{count}} ofertas"
+    }
   }
 }

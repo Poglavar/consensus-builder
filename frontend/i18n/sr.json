@@ -1372,7 +1372,10 @@
                 "useConnected": "Koristi povezani novčanik"
             }
         },
-        "selectNetwork": "Izaberi mrežu"
+        "selectNetwork": "Izaberi mrežu",
+        "chooseNetworkWallet": "Izaberi mrežu i zamolićemo tvoj novčanik da pređe na nju. Mapa prikazuje ono što je na njoj zabeleženo.",
+        "chooseNetworkRead": "Izaberi mrežu čije zapise mapa prikazuje. Za čitanje nije potreban novčanik.",
+        "readingNetworkTitle": "Mapa prikazuje ono što je zabeleženo na mreži {{network}}. Klikni da izabereš drugu mrežu."
     },
     "cityToken": {
         "title": "Gradski token",
@@ -1581,7 +1584,7 @@
             "title": "Parcele",
             "titleZoomHint": "Parcele (uvećaj još)",
             "showParcels": "Prikaži parcele",
-            "showAdParcels": "Prikaži oglašene parcele",
+            "showAdParcels": "Na prodaju na internetu",
             "forSale": "Na prodaju",
             "showParcelNumbers": "Prikaži ID-jeve parcela",
             "showOwnerCounts": "Prikaži broj vlasnika (O)",
@@ -1598,9 +1601,9 @@
             "inViewTemplate": "Parcele u pogledu / ukupno: {{visible}} / {{total}}",
             "coverageButton": "Prikaži pokrivenost učitanih parcela",
             "coverageTooltip": "Vizualizuj keširane ćelije rastera u odnosu na trenutni pogled",
-            "adsLoading": "Učitavam oglašene parcele…",
-            "adsLoaded": "Učitano {{count}} oglašenih parcela",
-            "adsError": "Nije moguće učitati oglašene parcele.",
+            "adsLoading": "Učitavaju se parcele oglašene na internetu…",
+            "adsLoaded": "Učitano je {{count}} parcela oglašenih na internetu",
+            "adsError": "Parcele oglašene na internetu nisu mogle da se učitaju.",
             "highlightOwnershipTitle": "Istakni po tipu vlasništva (T)",
             "stateLand": {
                 "title": "Državno zemljište",
@@ -1633,7 +1636,8 @@
                 "privateIndividual": "Privatno"
             },
             "markMinted": "Označi iskovana sidra",
-            "showClaimsCounts": "Prikaži broj zahteva (C)"
+            "showClaimsCounts": "Prikaži broj zahteva (C)",
+            "showOnchainOffers": "Na prodaju na lancu"
         },
         "parcel": {
             "forSale": "Na prodaju"
@@ -2076,7 +2080,9 @@
                 "previewUnavailable": "Pregled nije dostupan",
                 "previewAlt": "Pregled parcele {{id}}"
             },
-            "closeAria": "Zatvori panel sa podacima o parceli"
+            "closeAria": "Zatvori panel sa podacima o parceli",
+            "tabOwnership": "Vlasništvo",
+            "ownershipLive": "ponude na lancu"
         },
         "proposal": {
             "copyId": "Kopiraj lokalni ID",
@@ -6637,7 +6643,7 @@
             "unknown_path": "Na ovoj adresi nema stranice. Prikazuje se mapa.",
             "local_save_failed": "Čuvanje u ovom pregledaču nije uspelo ({{error}}). Promene od tada biće izgubljene kada se stranica ponovo učita. Oslobodite prostor za skladištenje u pregledaču i pokušajte ponovo.",
             "agent_location_unavailable": "Nije moguće otići na {{action}} agenta {{agent}}: podaci o parcelama još nisu učitani.",
-            "minted_parcels_failed": "Iskovana sidra nisu mogla da se učitaju: {{error}}",
+            "minted_parcels_failed": "Iskovana sidra na mreži {{network}} nisu mogla da se učitaju: {{error}}",
             "cannot_apply_building_proposal_missing_parents": "Nije moguće primeniti dizajn zgrade, nedostaju pretci: {{missing}}",
             "cannot_apply_proposal_missing_parents": "Nije moguće primeniti dizajn, nedostaju pretci: {{missing}}",
             "proposal_conflict_title": "Sukob dizajna — ista geografija",
@@ -6685,7 +6691,9 @@
             "profile_personalized": "Odlično, {{name}}! Tvoj profil je sada personalizovan.",
             "name_to_publish": "Izaberi ime profila za objavu: objavljeni dizajni nose ime autora. Sve što ostaje na ovom uređaju radi i bez njega.",
             "name_to_share": "Izaberi ime profila za deljenje: link za deljenje nosi ime autora. Sve što ostaje na ovom uređaju radi i bez njega.",
-            "all_parcels_in_block_selected": "Sve parcele u bloku izabrane!"
+            "all_parcels_in_block_selected": "Sve parcele u bloku izabrane!",
+            "minted_parcels_no_network": "Izaberi mrežu da vidiš sidra iskovana na njoj.",
+            "minted_parcels_no_registry": "Na mreži {{network}} nema iskovanih sidara: nema registar parcela."
         }
     },
     "threeMode": {
@@ -11280,7 +11288,9 @@
       "requests": "Zahtevi sočivu",
       "side": "Strana",
       "sold": "Prodato",
-      "yourLens": "Kome verujete"
+      "yourLens": "Kome verujete",
+      "showOnMap": "Prikaži na mapi",
+      "transactions": "Transakcije (kupovina/prodaja)"
     },
     "memberViewNone": "Niste izjavili ko je imalac; izjavite prvog imaoca pre potvrde.",
     "memberViewOther": "Vaše izjave navode drugog imaoca; ne možete da potvrdite ovu prodaju.",
@@ -11357,6 +11367,12 @@
     "wrongNetwork": "Prebacite novčanik na Solana {{cluster}}.",
     "yourLens": "Prema vašem sočivu",
     "yourStatement": "Vaša izjava kao člana sočiva",
-    "youStated": "Izjavili ste prvog imaoca: "
+    "youStated": "Izjavili ste prvog imaoca: ",
+    "layer": {
+      "otherNetwork": "Ponude parcela i stanova su na mreži Solana Devnet. Izaberi je pod Izaberi mrežu da ih vidiš.",
+      "newest": "Prikazano je {{count}} najnovijih ponuda u oblasti mape.",
+      "failed": "Ponude na lancu nisu mogle da se učitaju: {{error}}",
+      "offerCount": "ponuda: {{count}}"
+    }
   }
 }

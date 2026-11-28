@@ -284,7 +284,7 @@
             "title": "Parcelles",
             "titleZoomHint": "Parcelles (zoomez davantage)",
             "showParcels": "Afficher les parcelles",
-            "showAdParcels": "Afficher les parcelles des annonces",
+            "showAdParcels": "À vendre en ligne",
             "forSale": "À vendre",
             "showParcelNumbers": "Afficher les identifiants des parcelles",
             "showOwnerCounts": "Afficher le nombre de propriétaires (O)",
@@ -303,9 +303,9 @@
             "inViewTemplate": "Parcelles visibles sur la carte / total : {{visible}} / {{total}}",
             "coverageButton": "Afficher la couverture des parcelles chargées",
             "coverageTooltip": "Visualiser les cellules de la grille parcellaire mises en cache par rapport à la vue actuelle",
-            "adsLoading": "Chargement des parcelles des annonces…",
-            "adsLoaded": "{{count}} parcelles d’annonces chargées",
-            "adsError": "Impossible de charger les parcelles des annonces.",
+            "adsLoading": "Chargement des parcelles annoncées en ligne…",
+            "adsLoaded": "{{count}} parcelles annoncées en ligne chargées",
+            "adsError": "Impossible de charger les parcelles annoncées en ligne.",
             "highlightOwnershipTitle": "Mettre en évidence par type de propriétaire (T)",
             "stateLand": {
                 "title": "Terrains publics",
@@ -336,7 +336,8 @@
                 "institution": "Institution",
                 "company": "Entreprise",
                 "privateIndividual": "Particulier"
-            }
+            },
+            "showOnchainOffers": "À vendre sur la chaîne"
         },
         "gameDialogs": {
             "agents": {
@@ -1685,7 +1686,7 @@
             "unknown_path": "Aucune page à cette adresse. La carte s’affiche à la place.",
             "local_save_failed": "Impossible d’enregistrer dans ce navigateur ({{error}}). Les modifications faites depuis seront perdues au rechargement de la page. Libérez de l’espace de stockage du navigateur et réessayez.",
             "agent_location_unavailable": "Impossible d’accéder à l’action {{action}} de {{agent}} : les données des parcelles ne sont pas encore chargées.",
-            "minted_parcels_failed": "Impossible de charger les ancrages créés : {{error}}",
+            "minted_parcels_failed": "Impossible de charger les ancrages créés sur {{network}} : {{error}}",
             "cannot_apply_building_proposal_missing_parents": "Impossible d’appliquer le projet de bâtiment : des parcelles préalables sont manquantes : {{missing}}",
             "cannot_apply_proposal_missing_parents": "Impossible d’appliquer le projet : des parcelles préalables sont manquantes : {{missing}}",
             "proposal_conflict_title": "Conflit entre projets — même zone géographique",
@@ -1730,7 +1731,9 @@
             "profile_personalized": "Parfait, {{name}} ! Votre profil est désormais personnalisé.",
             "name_to_publish": "Choisissez un nom de profil pour publier : les projets publiés mentionnent leur auteur. Tout ce qui est conservé sur cet appareil fonctionne sans nom de profil.",
             "name_to_share": "Choisissez un nom de profil pour partager : un lien de partage mentionne son auteur. Tout ce qui est conservé sur cet appareil fonctionne sans nom de profil.",
-            "all_parcels_in_block_selected": "Toutes les parcelles de l’îlot sont sélectionnées !"
+            "all_parcels_in_block_selected": "Toutes les parcelles de l’îlot sont sélectionnées !",
+            "minted_parcels_no_network": "Choisissez un réseau pour voir les ancrages créés dessus.",
+            "minted_parcels_no_registry": "Aucun ancrage n’est créé sur {{network}} : ce réseau n’a pas de registre de parcelles."
         }
     },
     "siteTool": {
@@ -3681,7 +3684,9 @@
                 "previewUnavailable": "Aperçu indisponible",
                 "previewAlt": "Aperçu de la parcelle {{id}}"
             },
-            "closeAria": "Fermer le panneau d’informations de la parcelle"
+            "closeAria": "Fermer le panneau d’informations de la parcelle",
+            "tabOwnership": "Propriété",
+            "ownershipLive": "offres sur la chaîne"
         },
         "proposal": {
             "market": {
@@ -6387,7 +6392,10 @@
                 "connectFailed": "Échec de la connexion au portefeuille."
             }
         },
-        "selectNetwork": "Sélectionner un réseau"
+        "selectNetwork": "Sélectionner un réseau",
+        "chooseNetworkWallet": "Choisissez un réseau et nous demanderons à votre portefeuille de basculer. La carte montre ce qui y est enregistré.",
+        "chooseNetworkRead": "Choisissez le réseau dont la carte affiche les enregistrements. La lecture ne demande aucun portefeuille.",
+        "readingNetworkTitle": "La carte montre ce qui est enregistré sur {{network}}. Cliquez pour choisir un autre réseau."
     },
     "cityToken": {
         "title": "Jeton de la ville",
@@ -11227,7 +11235,9 @@
       "requests": "Demandes au prisme",
       "side": "Côté",
       "sold": "Vendu",
-      "yourLens": "À qui vous faites confiance"
+      "yourLens": "À qui vous faites confiance",
+      "showOnMap": "Afficher sur la carte",
+      "transactions": "Transactions (achat/vente)"
     },
     "memberViewNone": "Vous n’avez pas déclaré qui le détient ; déclarez le premier détenteur avant de confirmer.",
     "memberViewOther": "Vos déclarations désignent un autre détenteur ; vous ne pouvez pas confirmer cette vente.",
@@ -11304,6 +11314,12 @@
     "wrongNetwork": "Basculez le portefeuille sur Solana {{cluster}}.",
     "yourLens": "Selon votre prisme",
     "yourStatement": "Votre déclaration en tant que membre du prisme",
-    "youStated": "Vous avez déclaré le premier détenteur : "
+    "youStated": "Vous avez déclaré le premier détenteur : ",
+    "layer": {
+      "otherNetwork": "Les offres de parcelles et d’appartements sont sur Solana Devnet. Choisissez-le dans Sélectionner un réseau pour les voir.",
+      "newest": "Affichage des {{count}} offres les plus récentes de la zone de la carte.",
+      "failed": "Impossible de charger les offres sur la chaîne : {{error}}",
+      "offerCount": "{{count}} offres"
+    }
   }
 }

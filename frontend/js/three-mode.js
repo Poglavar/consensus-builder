@@ -2086,6 +2086,25 @@
         body.appendChild(tools);
     }
 
+    // The section's Ownership page, as the map's Ownership tab: the plot's holder, its offers and the
+    // ownership actions (PropertyAssetDialog.mount).
+    function appendParcelOwnership(body, instance) {
+        const page = document.createElement('div');
+        page.className = 'three-parcel-ownership';
+        page.dataset.stackPageKey = 'parcel-ownership-tab';
+        page.dataset.stackPageLabel = threeI18n('panel.parcel.tabOwnership', 'Ownership');
+        try {
+            const asset = window.PropertyOfferDialog.plotAsset(instance.id);
+            window.PropertyAssetDialog.mount(page, { asset, city: window.resolveCurrentCityCode?.() });
+        } catch (error) {
+            const note = document.createElement('p');
+            note.className = 'click-stack__facts';
+            note.textContent = error.message;
+            page.append(note);
+        }
+        body.appendChild(page);
+    }
+
     // What each section means in the scene, and what fills its body.
     const clickStackAdapter = {
         activate(kind, instance, body) {
@@ -2107,6 +2126,7 @@
                 isolateParcel(instance.id);
                 if (updateParcelInfoPanel(instance.id)) body.appendChild(parcelInfoPanelEl);
                 appendParcelTools(body, instance);
+                appendParcelOwnership(body, instance);
             } else if (kind === 'built') {
                 hostInspector(body);
                 withStackDriving(() => window.PlanningViews.inspectBuilding(instance.feature, instance.id, { hosted: true }));

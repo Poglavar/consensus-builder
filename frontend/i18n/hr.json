@@ -1372,7 +1372,10 @@
                 "useConnected": "Koristi povezani novčanik"
             }
         },
-        "selectNetwork": "Odaberi mrežu"
+        "selectNetwork": "Odaberi mrežu",
+        "chooseNetworkWallet": "Odaberi mrežu i zamolit ćemo tvoj novčanik da prijeđe na nju. Karta prikazuje ono što je na njoj zabilježeno.",
+        "chooseNetworkRead": "Odaberi mrežu čije zapise karta prikazuje. Za čitanje nije potreban novčanik.",
+        "readingNetworkTitle": "Karta prikazuje ono što je zabilježeno na mreži {{network}}. Klikni da odabereš drugu mrežu."
     },
     "cityToken": {
         "title": "Gradski token",
@@ -1581,7 +1584,7 @@
             "title": "Čestice",
             "titleZoomHint": "Čestice (uvećaj još)",
             "showParcels": "Prikaži čestice",
-            "showAdParcels": "Prikaži oglašene čestice",
+            "showAdParcels": "Na prodaju na internetu",
             "forSale": "Na prodaju",
             "showParcelNumbers": "Prikaži ID-jeve čestica",
             "showOwnerCounts": "Prikaži broj vlasnika (O)",
@@ -1598,9 +1601,9 @@
             "inViewTemplate": "Čestice u pogledu / ukupno: {{visible}} / {{total}}",
             "coverageButton": "Prikaži pokrivenost učitanih čestica",
             "coverageTooltip": "Vizualiziraj keširane ćelije rastera u odnosu na trenutni pogled",
-            "adsLoading": "Učitavam oglašene čestice…",
-            "adsLoaded": "Učitano {{count}} oglašenih čestica",
-            "adsError": "Nije moguće učitati oglašene čestice.",
+            "adsLoading": "Učitavaju se čestice oglašene na internetu…",
+            "adsLoaded": "Učitano je {{count}} čestica oglašenih na internetu",
+            "adsError": "Čestice oglašene na internetu nisu se mogle učitati.",
             "highlightOwnershipTitle": "Istakni po tipu vlasništva (T)",
             "stateLand": {
                 "title": "Državno zemljište",
@@ -1633,7 +1636,8 @@
                 "privateIndividual": "Privatno"
             },
             "markMinted": "Označi iskovana sidra",
-            "showClaimsCounts": "Prikaži broj zahtjeva (C)"
+            "showClaimsCounts": "Prikaži broj zahtjeva (C)",
+            "showOnchainOffers": "Na prodaju na lancu"
         },
         "parcel": {
             "forSale": "Na prodaju"
@@ -2076,7 +2080,9 @@
                 "previewUnavailable": "Pregled nije dostupan",
                 "previewAlt": "Pregled čestice {{id}}"
             },
-            "closeAria": "Zatvori panel s podacima o čestici"
+            "closeAria": "Zatvori panel s podacima o čestici",
+            "tabOwnership": "Vlasništvo",
+            "ownershipLive": "ponude na lancu"
         },
         "proposal": {
             "copyId": "Kopiraj lokalni ID",
@@ -6637,7 +6643,7 @@
             "unknown_path": "Na ovoj adresi nema stranice. Prikazuje se karta.",
             "local_save_failed": "Spremanje u ovaj preglednik nije uspjelo ({{error}}). Promjene od tada izgubit će se kad se stranica ponovno učita. Oslobodite prostor za pohranu u pregledniku i pokušajte ponovno.",
             "agent_location_unavailable": "Nije moguće otići na {{action}} agenta {{agent}}: podaci o česticama još nisu učitani.",
-            "minted_parcels_failed": "Iskovana sidra nisu se mogla učitati: {{error}}",
+            "minted_parcels_failed": "Iskovana sidra na mreži {{network}} nisu se mogla učitati: {{error}}",
             "cannot_apply_building_proposal_missing_parents": "Nije moguće primijeniti dizajn zgrade, nedostaju prethodnici: {{missing}}",
             "cannot_apply_proposal_missing_parents": "Nije moguće primijeniti dizajn, nedostaju prethodnici: {{missing}}",
             "proposal_conflict_title": "Sukob dizajna — ista geografija",
@@ -6685,7 +6691,9 @@
             "profile_personalized": "Odlično, {{name}}! Tvoj profil je sada personaliziran.",
             "name_to_publish": "Odaberi ime profila za objavu: objavljeni dizajni nose ime autora. Sve što ostaje na ovom uređaju radi i bez njega.",
             "name_to_share": "Odaberi ime profila za dijeljenje: poveznica za dijeljenje nosi ime autora. Sve što ostaje na ovom uređaju radi i bez njega.",
-            "all_parcels_in_block_selected": "Sve čestice u bloku odabrane!"
+            "all_parcels_in_block_selected": "Sve čestice u bloku odabrane!",
+            "minted_parcels_no_network": "Odaberi mrežu da vidiš sidra iskovana na njoj.",
+            "minted_parcels_no_registry": "Na mreži {{network}} nema iskovanih sidara: nema registar čestica."
         }
     },
     "threeMode": {
@@ -11280,7 +11288,9 @@
       "requests": "Zahtjevi leći",
       "side": "Strana",
       "sold": "Prodano",
-      "yourLens": "Kome vjerujete"
+      "yourLens": "Kome vjerujete",
+      "showOnMap": "Prikaži na karti",
+      "transactions": "Transakcije (kupnja/prodaja)"
     },
     "memberViewNone": "Niste izjavili tko je imatelj; izjavite prvog imatelja prije potvrde.",
     "memberViewOther": "Vaše izjave navode drugog imatelja; ne možete potvrditi ovu prodaju.",
@@ -11357,6 +11367,12 @@
     "wrongNetwork": "Prebacite novčanik na Solana {{cluster}}.",
     "yourLens": "Prema vašoj leći",
     "yourStatement": "Vaša izjava kao člana leće",
-    "youStated": "Izjavili ste prvog imatelja: "
+    "youStated": "Izjavili ste prvog imatelja: ",
+    "layer": {
+      "otherNetwork": "Ponude čestica i stanova su na mreži Solana Devnet. Odaberi je pod Odaberi mrežu da ih vidiš.",
+      "newest": "Prikazano je {{count}} najnovijih ponuda u području karte.",
+      "failed": "Ponude na lancu nisu se mogle učitati: {{error}}",
+      "offerCount": "ponuda: {{count}}"
+    }
   }
 }

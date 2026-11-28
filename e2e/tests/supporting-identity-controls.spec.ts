@@ -23,19 +23,22 @@ test.describe('Supporting identity controls @core', () => {
     const profile = await openProfile(page, 'Network chooser actor');
     const network = profile.locator('.wallet-chain-info');
     await expect(network).toHaveAttribute('role', 'button');
-    await expect(network).toContainText('Select network');
+    // Without a wallet it names the network the map reads, Solana Devnet until the reader chooses.
+    await expect(network).toContainText('Solana Devnet');
 
     await network.click();
     const chainModal = page.locator('.chain-modal-overlay');
     await expect(chainModal).toBeVisible();
-    // Without a wallet the networks are "No network" and the configured EVM networks; the in-app
-    // Canton mode is gone (plan-design-agreement.md, M3), even where a page still sets its old flag.
+    // Without a wallet the networks are "No network", the Solana networks and the configured EVM
+    // networks; the in-app Canton mode is gone (plan-design-agreement.md, M3), even where a page
+    // still sets its old flag.
+    await expect(chainModal.locator('[data-chain-id="solana-devnet"]')).toHaveAttribute('aria-current', 'true');
     await expect(chainModal.locator('[data-chain-id]')).not.toHaveCount(0);
     await expect(chainModal.locator('[data-chain-id="canton"]')).toHaveCount(0);
     await chainModal.getByRole('button', { name: /No network/ }).click();
     await expect(chainModal).toHaveCount(0);
     await expect(profile).toBeVisible();
-    await expect(network).toContainText('Select network');
+    await expect(network).toContainText('No network');
     expect((await getWalletStates(page)).evm?.status).not.toBe('connected');
 
     await network.click();

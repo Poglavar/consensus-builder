@@ -192,4 +192,30 @@ describe('browser Solana RPC routing', () => {
             [secondary, 'getProgramAccounts']
         ]);
     });
+
+    it('reads program accounts from the primary while the secondary refuses, and still fails on another network', async () => {
+        const primary = 'https://browser-primary.example.test/rpc';
+        const secondary = 'https://browser-spent.example.test/rpc';
+        let clock = 0;
+        const fetchImpl = vi.fn(async (endpoint, init) => {
+            const body = JSON.parse(init.body);
+            if (endpoint === secondary) return new Response('{"error":"max usage reached"}', { status: 429 });
+            return reply({ jsonrpc: '2.0', id: body.id, result: body.method === 'getGenesisHash' ? 'same-cluster' : ['from-primary'] });
+        });
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        try {
+            const fetchRpc = routing().createFetch(primary, secondary, fetchImpl, { now: () => clock });
+            const response = await fetchRpc(primary, { method: 'POST', body: JSON.stringify(request(50, 'getProgramAccounts')) });
+            expect((await response.json()).result).toEqual(['from-primary']);
+            expect(warn).toHaveBeenCalledWith(expect.stringContaining('program-accounts endpoint refused'));
+            const before = fetchImpl.mock.calls.length;
+            await fetchRpc(primary, { method: 'POST', body: JSON.stringify(request(51, 'getProgramAccounts')) });
+            expect(fetchImpl.mock.calls.slice(before).map(([endpoint]) => endpoint)).toEqual([primary]);
+        } finally { warn.mockRestore(); }
+
+        const other = 'https://browser-other-cluster.example.test/rpc';
+        const wrongNetwork = vi.fn(async (endpoint, init) => reply({ jsonrpc: '2.0', id: JSON.parse(init.body).id, result: endpoint === other ? 'mainnet' : 'devnet' }));
+        await expect(routing().createFetch(primary, other, wrongNetwork)(primary, { method: 'POST', body: JSON.stringify(request(52, 'getProgramAccounts')) }))
+            .rejects.toThrow('different Solana network');
+    });
 });

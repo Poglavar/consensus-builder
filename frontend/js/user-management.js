@@ -95,17 +95,8 @@ function ensureGuestUserAgent() {
     return guestAgent;
 }
 
-const NETWORK_LABELS = {
-    '0x1': { label: 'Ethereum Mainnet', shortLabel: 'Mainnet' },
-    '0x5': { label: 'Ethereum Goerli', shortLabel: 'Goerli' },
-    '0xaa36a7': { label: 'Ethereum Sepolia', shortLabel: 'Sepolia' },
-    '0x539': { label: 'Localhost (Chain 1337)', shortLabel: 'Localhost' },
-    '0x7a69': { label: 'Localhost (Chain 31337)', shortLabel: 'Localhost' },
-    '0x2105': { label: 'Base', shortLabel: 'Base' },
-    '0x14a34': { label: 'Base Sepolia', shortLabel: 'Base Sepolia' },
-    'solana-devnet': { label: 'Solana Devnet', shortLabel: 'Solana Devnet' },
-    'solana-mainnet-beta': { label: 'Solana Mainnet', shortLabel: 'Solana Mainnet' }
-};
+// Network names live with the network the map reads (js/reading-network.js, loaded before this file).
+const NETWORK_LABELS = window.ReadingNetwork.LABELS;
 
 function getNoNetworkChainOption() {
     return {
@@ -240,14 +231,10 @@ function getChainIconMarkup(chainId) {
     if (normalized === 'none') {
         return '<i class="fas fa-unlink"></i>';
     }
-    if (typeof normalized === 'string' && normalized.startsWith('solana')) {
-        return '<svg width="16" height="16" viewBox="0 0 128 128" style="vertical-align:middle;display:inline-block"><defs><linearGradient id="sol-g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#9945FF"/><stop offset="100%" stop-color="#14F195"/></linearGradient></defs><rect width="128" height="128" rx="24" fill="url(#sol-g)"/><path d="M36 82h42l14-14H50L36 82zm0-22h56l14-14H50L36 60zm56 30H50L36 106h56l14-14z" fill="#fff"/></svg>';
-    }
-    if (normalized === '0x1' || normalized === '0x5' || normalized === '0xaa36a7') {
-        return '<i class="fab fa-ethereum"></i>';
-    }
-    if (normalized === '0x2105' || normalized === '0x14a34') {
-        return '<i class="fas fa-layer-group"></i>';
+    // The chain's own logo, as on every other mark of chain data (js/reading-network.js).
+    const logo = window.ReadingNetwork.logo(normalized);
+    if (logo) {
+        return `<span class="cb-chain-mark" aria-hidden="true"><img class="cb-chain-mark__logo" src="${logo}" alt=""></span>`;
     }
     return '<i class="fas fa-link"></i>';
 }
@@ -1702,16 +1689,19 @@ function updateAgentDialogChainInfo() {
         chainInfoContainer.onclick = openChainSelectionModal;
     } else {
         // No wallet connected — still offer the network selector, where "No network" and the
-        // configured networks are chosen from the same place.
+        // configured networks are chosen from the same place. It names the network the map reads.
         if (existingAttestLink && chainInfoParent) chainInfoParent.removeChild(existingAttestLink);
         if (existingCityTokenButton && chainInfoParent) chainInfoParent.removeChild(existingCityTokenButton);
+        const readingNetwork = window.ReadingNetwork.get();
+        const readingLabel = window.ReadingNetwork.label(readingNetwork, { noNetwork: translateUM('wallet.noNetwork', 'No network') });
         chainInfoContainer.innerHTML = `
             <span class="wallet-chain-label">
-                <span>${translateUM('wallet.selectNetwork', 'Select network')}</span>
+                ${getChainIconMarkup(readingNetwork)}
+                <span>${readingLabel}</span>
                 <i class="fas fa-chevron-down wallet-chain-caret" aria-hidden="true"></i>
             </span>`;
-        chainInfoContainer.title = translateUM('wallet.selectNetwork', 'Select network');
-        chainInfoContainer.dataset.chainId = '';
+        chainInfoContainer.title = translateUM('wallet.readingNetworkTitle', 'The map shows what is recorded on {{network}}. Click to choose another network.', { network: readingLabel });
+        chainInfoContainer.dataset.chainId = readingNetwork === 'none' ? '' : readingNetwork;
         chainInfoContainer.onclick = openChainSelectionModal;
     }
 }
@@ -1827,6 +1817,13 @@ async function getAvailableChainOptions() {
     }
 
     const sorted = Array.from(options.values()).sort((a, b) => a.label.localeCompare(b.label));
+    // Without a connected EVM wallet, the Solana networks are a reading choice too, Solana Devnet first.
+    if (!(state && state.status === 'connected')) {
+        sorted.unshift(
+            { chainIdHex: 'solana-devnet', chainIdDec: null, label: 'Solana Devnet', tooltip: 'Solana Devnet', isKnownNetwork: true },
+            { chainIdHex: 'solana-mainnet-beta', chainIdDec: null, label: 'Solana Mainnet', tooltip: 'Solana Mainnet', isKnownNetwork: true }
+        );
+    }
     sorted.unshift(getNoNetworkChainOption()); // Leaving every network must always be possible.
     return sorted;
 }
@@ -1861,15 +1858,28 @@ async function requestChainSwitch(chainIdHex, container) {
             disconnects.push(Promise.resolve().then(() => window.walletManager.disconnect()));
         }
         await Promise.allSettled(disconnects);
+        window.ReadingNetwork.choose('none');
         closeChainSelectionModal();
         updateWalletButtonDisplay();
         updateUsernameDisplay();
         return;
     }
 
+    // No wallet on that side: the choice is only which network the map reads, and needs no wallet.
+    const isSolanaChoice = typeof chainIdHex === 'string' && chainIdHex.startsWith('solana-');
+    const evmState = window.walletManager && typeof window.walletManager.getState === 'function' ? window.walletManager.getState() : null;
+    const walletFollows = isSolanaChoice ? isSolanaWalletActive() : !!(evmState && evmState.status === 'connected');
+    if (!walletFollows) {
+        window.ReadingNetwork.choose(chainIdHex);
+        closeChainSelectionModal();
+        updateWalletButtonDisplay();
+        return;
+    }
+
     // Handle Solana cluster switching
-    if (typeof chainIdHex === 'string' && chainIdHex.startsWith('solana-')) {
+    if (isSolanaChoice) {
         const cluster = chainIdHex.replace('solana-', '');
+        window.ReadingNetwork.choose(chainIdHex);
         if (window.solanaWalletManager && typeof window.solanaWalletManager.setCluster === 'function') {
             window.solanaWalletManager.setCluster(cluster);
             closeChainSelectionModal();
@@ -1897,6 +1907,7 @@ async function requestChainSwitch(chainIdHex, container) {
 
     try {
         await window.walletManager.switchChain(chainIdHex);
+        window.ReadingNetwork.choose(chainIdHex);
         closeChainSelectionModal();
     } catch (err) {
         const message = err && err.message ? err.message : 'Failed to switch network.';
@@ -1926,16 +1937,18 @@ async function openChainSelectionModal() {
 
     closeChainSelectionModal();
 
-    const currentChainHex = hasSolanaWallet
-        ? getSolanaChainId()
-        : (normalizeChainId(hasEvmWallet ? window.walletManager.getState().chainId : null) || 'none');
+    // The network the map reads: a connected wallet's, else the reader's choice.
+    const currentChainHex = window.ReadingNetwork.get();
+    const walletConnected = hasSolanaWallet || (hasEvmWallet && window.walletManager.getState().status === 'connected');
 
     // The shared dialog with one cb-option row per network; the current one is aria-current (the
     // option's selected look) with a "Current" badge. Opened from the agent dialog, so it takes the
     // upper rung (top). wallet-modal / wallet-modal-overlay / chain-modal* are hooks, not looks.
     const content = document.createElement('div');
     content.innerHTML = `
-        <p class="wallet-modal-description">Choose a network and we will ask your wallet to switch.</p>
+        <p class="wallet-modal-description">${walletConnected
+            ? translateUM('wallet.chooseNetworkWallet', 'Choose a network and we will ask your wallet to switch. The map shows what is recorded on it.')
+            : translateUM('wallet.chooseNetworkRead', 'Choose the network whose records the map shows. Reading needs no wallet.')}</p>
         <div class="wallet-options chain-options-list">
             ${chainOptions.map(option => {
         const isCurrent = option.chainIdHex === 'none'
@@ -2016,6 +2029,7 @@ function initializeWalletIntegration() {
             updateWalletButtonDisplay();
             updateUsernameDisplay();
             refreshUserEthBalanceDisplay();
+            window.ReadingNetwork.refresh();
         }));
 
         disposers.push(window.walletManager.on('connect', ({ state }) => {
@@ -2049,6 +2063,7 @@ function initializeWalletIntegration() {
         disposers.push(window.solanaWalletManager.on('stateChanged', () => {
             updateWalletButtonDisplay();
             updateUsernameDisplay();
+            window.ReadingNetwork.refresh();
         }));
     }
 

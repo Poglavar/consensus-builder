@@ -729,8 +729,9 @@ window.ActivityData = {
     },
     bindRowActions() { setupGameLogClickListeners(); },
     openEntity: openActivityEntity,
-    // The plot or flat a property action trades: the flat in X-ray, the plot on the map.
-    assetHref: (asset, cityId) => window.PropertyOfferDialog.assetHref(asset, cityId),
+    // The plot or flat a property action trades: the flat in X-ray, the plot on the map; an offer step's
+    // link also shows that offer's coin on the "For sale on chain" layer.
+    assetHref: (asset, cityId, offer = null) => window.PropertyOfferDialog.assetHref(asset, cityId, { offer }),
     apiBase: activityApiBase
 };
 

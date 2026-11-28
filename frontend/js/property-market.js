@@ -13,13 +13,14 @@
     };
     const tt = (key, fallback, params = {}) => { const value = root.i18n?.t?.(key, params); return value && value !== key ? value : String(fallback).replace(/\{\{\s*(\w+)\s*\}\}/g, (m, n) => params[n] ?? m); };
     const el = (tag, className, text) => { const e = doc.createElement(tag); if (className) e.className = className; if (text !== undefined) e.textContent = text; return e; };
-    const state = { side: 'sell', kind: '', area: true, mine: false, rows: [], hasMore: false, offset: 0, loading: false, error: null };
+    // side: '' (all), 'sell' or 'buy' among live offers; transactions: settled sales instead.
+    const state = { side: '', transactions: false, kind: '', area: true, mine: false, rows: [], hasMore: false, offset: 0, loading: false, error: null };
     const city = () => root.resolveCurrentCityCode?.() || '';
 
     function filters() {
-        // Sold: offers settled on chain, whichever side made them.
-        const f = state.side === 'sold' ? { city: city(), status: 'settled', limit: 30, offset: state.offset }
-            : { city: city(), direction: state.side, status: 'open,committed', limit: 30, offset: state.offset };
+        // Transactions: offers settled on chain, whichever side made them.
+        const f = state.transactions ? { city: city(), status: 'settled', limit: 30, offset: state.offset }
+            : { city: city(), status: 'open,committed', limit: 30, offset: state.offset, ...(state.side ? { direction: state.side } : {}) };
         if (state.kind) f.kind = state.kind;
         if (state.mine) { const wallet = root.PropertyOfferSolanaBridge?.connectedWallet?.(); if (wallet) f.maker = wallet; }
         if (state.area && root.map?.getBounds) { const b = root.map.getBounds(); f.bbox = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(v => v.toFixed(5)).join(','); }
@@ -65,7 +66,7 @@
             item.append(parties);
         }
         const asset = el('a', 'cb-link property-market__asset', c.asset.kind === 'flat' ? t('viewFlat', 'View the flat in X-ray') : t('viewPlot', 'Show the plot on the map'));
-        asset.href = D.assetHref(c.asset, c.city);
+        asset.href = D.assetHref(c.asset, c.city, { offer: offer.cid });
         item.append(asset, open);
         return item;
     }
@@ -80,14 +81,26 @@
         requests.addEventListener('click', () => root.PropertyAssetDialog.openRequests());
         tools.append(lens, requests);
         body.append(tools);
-        body.append(segmented(t('market.side', 'Side'), [['sell', t('forSale', 'For sale')], ['buy', t('wanted', 'Wanted')], ['sold', t('market.sold', 'Sold')]], state.side, v => { state.side = v; void load(); }));
+        // Live offers by side; choosing one leaves Transactions. No side is pressed while Transactions is.
+        body.append(segmented(t('market.side', 'Side'), [['', t('market.all', 'All')], ['sell', t('forSale', 'For sale')], ['buy', t('wanted', 'Wanted')]],
+            state.transactions ? null : state.side, v => { state.side = v; state.transactions = false; void load(); }));
         body.append(segmented(t('market.kind', 'What'), [['', t('market.all', 'All')], ['flat', t('market.flats', 'Flats')], ['parcel', t('market.plots', 'Plots')]], state.kind, v => { state.kind = v; void load(); }));
+        const transactions = el('button', 'btn btn-quiet property-market__transactions', t('market.transactions', 'Transactions (buy/sell)')); transactions.type = 'button';
+        transactions.setAttribute('aria-pressed', String(state.transactions));
+        transactions.addEventListener('click', () => { state.transactions = !state.transactions; void load(); });
+        body.append(transactions);
         const toggles = el('div', 'property-market__toggles');
         for (const [key, label] of [['area', t('market.inArea', 'Only in the map area')], ['mine', t('market.mine', 'Only mine')]]) {
             const l = el('label', 'property-offer-form__choice'); const box = el('input'); box.type = 'checkbox'; box.checked = state[key];
             box.addEventListener('change', () => { state[key] = box.checked; void load(); });
             l.append(box, el('span', '', label)); toggles.append(l);
         }
+        // The same switch as the Layers sheet's "For sale on chain": a coin on each offered plot and flat.
+        const onMap = el('label', 'property-offer-form__choice'); const mapBox = el('input'); mapBox.type = 'checkbox';
+        mapBox.checked = root.PropertyOfferLayer.isVisible();
+        mapBox.addEventListener('change', () => { void root.PropertyOfferLayer.setVisible(mapBox.checked); });
+        onMap.append(mapBox, el('span', '', t('market.showOnMap', 'Show on the map')));
+        toggles.append(onMap);
         body.append(toggles);
         const status = el('p', 'property-market__status'); status.setAttribute('role', 'status');
         status.textContent = state.loading ? (root.i18n?.t?.('common.busy.loading') || 'Loading…') : state.error || (state.rows.length ? t('market.count', '{{count}} shown', { count: state.rows.length }) : t('market.empty', 'Nothing here yet. Move the map, change the filters, or put something up for sale from a plot or a flat.'));
@@ -102,6 +115,7 @@
         // Buyers and sellers are shown by name once the key names are known.
         root.KeyLabel?.loadNames?.().then(() => { if (root.MapShell?.isOpen?.(SHEET_ID)) render(); });
         root.map?.on?.('moveend', () => { if (state.area && !state.loading && root.MapShell?.isOpen?.(SHEET_ID)) void load(); });
+        doc.addEventListener('cb:onchainofferslayer', () => { if (root.MapShell?.isOpen?.(SHEET_ID)) render(); });
     }
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
     root.PropertyMarket = Object.freeze({ SHEET_ID, load, render });
