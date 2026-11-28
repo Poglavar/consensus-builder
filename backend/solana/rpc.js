@@ -55,9 +55,11 @@ function processPacer(minIntervalMs) {
     return processPacers.get(minIntervalMs);
 }
 
+const REFUSAL_PAUSE_MS = 10 * 60 * 1000;
+
 export function createRetryingRpcFetch({ fetchImpl = globalThis.fetch, onRpcRequest = null, attempts = 4,
     firstDelayMs = 1000, maxDelayMs = 10000, timeoutMs = 15000, wait,
-    programAccountsEndpoint = null, primaryEndpoint = null, minIntervalMs = rpcMinIntervalMs(), pacer = null,
+    programAccountsEndpoint = null, primaryEndpoint = null, minIntervalMs = rpcMinIntervalMs(), pacer = null, now = Date.now,
     log = message => console.warn(`[${new Date().toISOString()}] [solana-rpc] ${message}`) } = {}) {
     if (!Number.isInteger(attempts) || attempts < 1 || attempts > 6) throw new Error('RPC attempts must be between 1 and 6');
     const pace = pacer || (minIntervalMs > 0 ? processPacer(minIntervalMs) : null);
@@ -80,7 +82,11 @@ export function createRetryingRpcFetch({ fetchImpl = globalThis.fetch, onRpcRequ
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getGenesisHash', params: [] })
         });
-        if (!response.ok) throw new Error(`could not verify program-accounts RPC network (HTTP ${response.status})`);
+        if (!response.ok) {
+            const error = new Error(`could not verify program-accounts RPC network (HTTP ${response.status})`);
+            error.refusedBy = endpoint;
+            throw error;
+        }
         let payload;
         try { payload = await response.json(); } catch { throw new Error('program-accounts RPC network check returned invalid JSON'); }
         if (payload?.error || typeof payload?.result !== 'string' || !payload.result) {
@@ -101,6 +107,32 @@ export function createRetryingRpcFetch({ fetchImpl = globalThis.fetch, onRpcRequ
         }
         return networkCheck;
     }
+    // When the program-accounts endpoint itself refuses (its quota spent, its key refused, any non-OK
+    // answer), its requests go to the primary endpoint and it is skipped for REFUSAL_PAUSE_MS. A
+    // secondary on another network or a failing primary still fails loudly.
+    let refusedUntil = 0;
+    function refuse(reason) {
+        refusedUntil = now() + REFUSAL_PAUSE_MS;
+        log(`program-accounts endpoint refused (${reason}); program accounts are read from the primary endpoint for ${REFUSAL_PAUSE_MS / 60000} min`);
+    }
+    // Where program-account requests go now: the verified secondary, or the primary while it refuses.
+    async function accountsEndpoint(mainEndpoint) {
+        if (refusedUntil > now()) return mainEndpoint;
+        try {
+            await verifySecondaryNetwork(mainEndpoint);
+            return secondaryEndpoint;
+        } catch (error) {
+            if (error?.refusedBy !== secondaryEndpoint) throw error;
+            refuse(error.message);
+            return mainEndpoint;
+        }
+    }
+    async function listAccounts(target, mainEndpoint, init) {
+        const response = await retryFetch(target, init);
+        if (response.ok || target === mainEndpoint) return response;
+        refuse(`HTTP ${response.status}`);
+        return retryFetch(mainEndpoint, init);
+    }
     async function dispatch(input, init = {}) {
         const requests = parseJsonRequests(init.body);
         const rows = Array.isArray(requests) ? requests : (requests ? [requests] : []);
@@ -109,14 +141,14 @@ export function createRetryingRpcFetch({ fetchImpl = globalThis.fetch, onRpcRequ
 
         const primary = rows.filter(row => row?.method !== 'getProgramAccounts');
         const mainEndpoint = primaryEndpoint || input;
-        await verifySecondaryNetwork(mainEndpoint);
-        if (!primary.length) return retryFetch(secondaryEndpoint, init);
+        const target = await accountsEndpoint(mainEndpoint);
+        if (!primary.length) return listAccounts(target, mainEndpoint, init);
 
         // A web3 batch may mix methods. Split it so only getProgramAccounts reaches the secondary,
         // then restore the original response order for the SDK.
         const [mainResponse, secondaryResponse] = await Promise.all([
             retryFetch(mainEndpoint, { ...init, body: JSON.stringify(primary) }),
-            retryFetch(secondaryEndpoint, { ...init, body: JSON.stringify(secondary) })
+            listAccounts(target, mainEndpoint, { ...init, body: JSON.stringify(secondary) })
         ]);
         if (!mainResponse.ok) return mainResponse;
         if (!secondaryResponse.ok) return secondaryResponse;

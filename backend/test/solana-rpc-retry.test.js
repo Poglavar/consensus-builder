@@ -269,6 +269,31 @@ describe('bounded Solana RPC retries', () => {
             [secondary, ['getProgramAccounts']]
         ]);
     });
+
+    it('reads program accounts from the primary while the secondary refuses, then tries it again after the pause', async () => {
+        const primary = 'https://primary.example.test/rpc';
+        const secondary = 'https://spent-quota.example.test/rpc';
+        let clock = 0;
+        let spent = true;
+        const fetchImpl = vi.fn(async (endpoint, init) => {
+            const payload = JSON.parse(init.body);
+            if (endpoint === secondary && spent) return response({ jsonrpc: '2.0', error: { code: -32429, message: 'max usage reached' } }, 429);
+            return response({ jsonrpc: '2.0', id: payload.id, result: payload.method === 'getGenesisHash' ? 'same-cluster' : [endpoint] });
+        });
+        const log = vi.fn();
+        const retry = createRetryingRpcFetch({ fetchImpl, primaryEndpoint: primary, programAccountsEndpoint: secondary, attempts: 1, wait: vi.fn(), log, now: () => clock });
+        const list = async () => (await (await retry(primary, { method: 'POST', body: rpcRequest('getProgramAccounts') })).json()).result;
+
+        expect(await list()).toEqual([primary]);
+        expect(log).toHaveBeenCalledWith(expect.stringContaining('program-accounts endpoint refused'));
+        const afterFirst = fetchImpl.mock.calls.length;
+        expect(await list()).toEqual([primary]);
+        expect(fetchImpl.mock.calls.slice(afterFirst).map(([endpoint]) => endpoint)).toEqual([primary]);
+
+        spent = false;
+        clock += 10 * 60 * 1000 + 1;
+        expect(await list()).toEqual([secondary]);
+    });
 });
 
 describe('RPC request pacing for scheduled agents', () => {
