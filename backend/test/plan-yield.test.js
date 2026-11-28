@@ -464,5 +464,8 @@ describe('a building redrawn from an existing one is that building, extended', (
         expect(total.grossFloorAreaM2).toBeCloseTo(360, 1);
         const unknown = planYield([{ proposalId: 'p', buildingProposal: {}, geometry: { buildings: [house({ height: 12 })] } }]).total;
         expect(unknown).toMatchObject({ extendedBuildings: 1, extendedUnmeasured: 1, keptFloorAreaM2: 0 });
+        // Its floor area is still the extended building's, never new floor area.
+        expect(unknown.extendedGrossM2).toBeCloseTo(unknown.grossFloorAreaM2, 6);
+        expect(unknown.grossFloorAreaM2).toBeGreaterThan(0);
     });
 });

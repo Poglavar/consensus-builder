@@ -341,7 +341,11 @@
             if (measured.extended) {
                 bucket.extendedBuildings += 1;
                 if (measured.keptGfaM2 === null || measured.gfaM2 === null) bucket.extendedUnmeasured += 1;
-                else { bucket.keptFloorAreaM2 += measured.keptGfaM2; bucket.extendedGrossM2 += measured.gfaM2; }
+                else bucket.keptFloorAreaM2 += measured.keptGfaM2;
+                // Its floor area is an extended building's whatever is known of the existing one: an
+                // unknown existing height left it out, and Plan stats counted it under "new" (Calbourne
+                // Avenue: 0 new buildings with 15,700 m²).
+                if (measured.gfaM2 !== null) bucket.extendedGrossM2 += measured.gfaM2;
             }
             if (measured.gfaM2 === null) bucket.unmeasuredBuildings += 1;
             else {
