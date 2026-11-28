@@ -94,8 +94,10 @@ body {
 #mode-2d-toggle.map-mode-toggle { top: var(--map-mode-slot-2); }
 #mode-3d-toggle.map-mode-toggle { top: var(--map-mode-slot-3); }
 
-/* The scale bar sits in the lower right inside the clickable Measure pill (#measurement-button,
-   mounted by js/map-core.js), sharing the bottom row with the credits on the left. */
+/* The scale bar sits in the lower right inside the clickable Measure button (#measurement-button,
+   mounted by js/map-core.js), sharing the bottom row with the credits on the left. No box at rest:
+   the ruler icon, scale bar and label sit straight on the map with a halo; hovering or opening the
+   Measure sheet reveals the button surface. */
 .leaflet-bottom .leaflet-control-scale {
     margin-bottom: var(--map-shell-edge);
 }
@@ -105,6 +107,19 @@ body {
     right: var(--map-shell-edge);
     bottom: var(--map-shell-edge);
     z-index: var(--cb-z-map-chrome);
+}
+
+#measurement-button.map-shell-button:not(:hover):not([aria-expanded="true"]) {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--cb-map-scale-ink);
+    text-shadow: -1px 0 var(--cb-map-scale-halo), 1px 0 var(--cb-map-scale-halo),
+        0 -1px var(--cb-map-scale-halo), 0 1px var(--cb-map-scale-halo);
+}
+
+#measurement-button.map-shell-button:not(:hover):not([aria-expanded="true"]) i {
+    color: inherit;
 }
 
 .leaflet-control-scale-line,
@@ -118,6 +133,12 @@ body {
     font-size: var(--cb-text-xs);
     font-weight: var(--cb-weight-semibold);
     line-height: 1.1;
+    text-shadow: -1px 0 var(--cb-map-scale-halo), 1px 0 var(--cb-map-scale-halo),
+        0 -1px var(--cb-map-scale-halo), 0 1px var(--cb-map-scale-halo);
+    box-shadow: -1px 1px var(--cb-map-scale-halo), 1px 1px var(--cb-map-scale-halo);
+}
+
+#measurement-button:is(:hover, [aria-expanded="true"]) .leaflet-control-scale-line {
     text-shadow: none;
     box-shadow: none;
 }
