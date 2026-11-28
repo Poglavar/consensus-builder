@@ -69,3 +69,28 @@ test('a building’s Ownership tab lists its plot and the flats the indexes name
   await flats.nth(0).getByRole('button', { name: /Who holds it, offers/ }).click();
   await expect(page.getByRole('dialog').getByRole('heading', { name: 'Offers on it' })).toBeVisible();
 });
+
+test('a page drawn before the parcels under it loaded finds its plot when its tab is opened', async ({ mockApi: page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await mockFootprintCells(page, () => [{ id: 'observed-house', name: 'Existing house', building: 'yes',
+    geometry: { type: 'Polygon', coordinates: [[[15.98272,45.80015],[15.98290,45.80015],[15.98290,45.80035],[15.98272,45.80035],[15.98272,45.80015]]] } }]);
+  await page.route('**/property-offers?**', route => route.fulfill({ json: { hasMore: false, propertyOffers: [] } }));
+  await page.route('**/agreements/apartment-offers?**', route => route.fulfill({ json: { offers: [] } }));
+  await page.route('**/holding-requests?**', route => route.fulfill({ json: { hasMore: false, nextOffset: null, holdingRequests: [] } }));
+
+  await openCity(page);
+  await setExistingBuildings(page);
+  await page.locator('#planning-views-button').click();
+  await expect.poll(() => page.evaluate(() => (window as any).buildingFeaturePool.some((f: any) => f.properties.id === 'observed-house'))).toBe(true);
+  // As when a design is opened from a link: no parcel under the building has loaded when its page is drawn.
+  await page.evaluate(() => { const w = window as any; w.__collectParcels = w.collectParcelsIntersectingFootprint; w.collectParcelsIntersectingFootprint = () => []; });
+  await clickMapPoint(page, 15.98281, 45.80025);
+  await expect(stackSection(page, 'built')).toContainText('Existing house');
+  const sheet = page.locator('#click-stack [data-stack-page-key="building-ownership"]');
+  await expect(sheet).toContainText('No loaded plot lies under this building');
+
+  await page.evaluate(() => { const w = window as any; w.collectParcelsIntersectingFootprint = w.__collectParcels; });
+  await page.locator('#click-stack [role="tab"][data-page="building-ownership"]').click();
+  await expect(sheet.locator('.building-ownership__row').first()).toContainText('Plot');
+  await expect(sheet).not.toContainText('No loaded plot lies under this building');
+});

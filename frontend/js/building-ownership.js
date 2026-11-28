@@ -97,18 +97,41 @@
     const states = new Map();
     const polygons = geometries => geometries.filter(g => g && ['Polygon', 'MultiPolygon'].includes(g.type));
 
-    async function load(state) {
-        const { city, scope } = state;
-        // The cadastral plots under the buildings: a parcel a design forms stands for the plots it comes from.
+    // The cadastral plots under the buildings among the loaded parcels: a parcel a design forms stands for
+    // the plots it comes from.
+    function findPlots(state) {
         const touched = [...new Set(polygons(state.geometries).flatMap(geometry => root.collectParcelsIntersectingFootprint?.(geometry) || []))];
         let ids = touched;
         try { ids = root.LiveParcelFabric?.cadastreIdsForParcelIds?.(touched) || touched; } catch (error) { console.warn(`[${stamp()}] [building-ownership] the plots under ${state.id} could not be traced to the cadastre`, error); }
         ids = [...new Set(ids.map(String))].slice(0, MAX_PLOTS);
-        state.plots = ids.flatMap(id => { try { return [{ asset: D().plotAsset(id, city), offers: [] }]; } catch (_) { return []; } });
+        return ids.flatMap(id => { try { return [{ asset: D().plotAsset(id, state.city), offers: [] }]; } catch (_) { return []; } });
+    }
+    const plotOfferReads = plots => plots.map(plot => root.PropertyOfferSync.list({ asset: root.PropertyOfferRecord.assetHash(plot.asset), status: 'open,committed,settled', limit: 5 })
+        .then(result => { plot.offers = result.propertyOffers || []; }));
+
+    // A page opened before the parcels under it loaded (a design opened from a link) looks for its plots
+    // again when it is redrawn or first shown, and then reads their offers and holders.
+    async function refindPlots(state) {
+        if (state.status !== 'ready' || state.plots.length || state.refinding) return;
+        const plots = findPlots(state);
+        if (!plots.length) return;
+        state.refinding = true;
+        const failed = (await Promise.allSettled(plotOfferReads(plots))).filter(item => item.status === 'rejected');
+        failed.forEach(item => console.error(`[${stamp()}] [building-ownership] an offer read for a plot under ${state.id} failed`, item.reason));
+        state.plots = plots; state.failed += failed.length; state.refinding = false;
+        // Holders read without these plots are read again, now or when that read ends.
+        if (state.holders?.status === 'reading') state.rereadHolders = true;
+        else state.holders = null;
+        draw(state);
+        if (state.visible) void readHolders(state);
+    }
+
+    async function load(state) {
+        const { city, scope } = state;
+        state.plots = findPlots(state);
         const filter = scope.design ? { design: scope.design } : { xrayBuilding: scope.building };
         let offers = [], rounds = [], requests = [];
-        const reads = state.plots.map(plot => root.PropertyOfferSync.list({ asset: root.PropertyOfferRecord.assetHash(plot.asset), status: 'open,committed,settled', limit: 5 })
-            .then(result => { plot.offers = result.propertyOffers || []; }));
+        const reads = plotOfferReads(state.plots);
         if (scope.design || scope.building) reads.push(
             root.PropertyOfferSync.list({ kind: 'flat', ...filter, status: 'open,committed,settled', limit: 100 }).then(result => { offers = result.propertyOffers || []; }),
             getJson(`/agreements/apartment-offers?${new URLSearchParams({ city, ...filter })}`).then(result => { rounds = result.offers || []; }),
@@ -138,6 +161,7 @@
             console.error(`[${stamp()}] [building-ownership] holders for ${state.scope.design || state.scope.building || state.id} could not be read`, error);
             state.holders = { lens, status: 'failed', error: error.message, byHash: new Map() };
         }
+        if (state.rereadHolders) { state.rereadHolders = false; state.holders = null; return readHolders(state); }
         draw(state);
     }
 
@@ -237,11 +261,13 @@
         // A changed lens reads the holders again when the page is next shown.
         if (state.holders && state.holders.status !== 'reading' && state.holders.lens !== lensMembers().join(',')) { state.holders = null; state.visible = false; }
         draw(state);
+        void refindPlots(state);
         // Holders are read when the page is first shown (its tab opened), not on every click.
         state.observer?.disconnect();
         state.observer = new root.IntersectionObserver(entries => {
             if (!entries.some(entry => entry.isIntersecting)) return;
             state.visible = true; state.observer.disconnect();
+            void refindPlots(state);
             void readHolders(state);
         });
         state.observer.observe(page);
