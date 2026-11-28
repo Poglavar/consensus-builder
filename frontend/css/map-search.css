@@ -47,10 +47,12 @@ body.app-loading .map-search {
 }
 
 .map-search__chip {
-    display: inline-flex;
+    display: inline-grid;
+    grid-template-columns: auto minmax(0, 1fr);
     flex: 0 1 auto;
     align-items: center;
-    gap: 6px;
+    align-content: center;
+    column-gap: 6px;
     max-width: 140px;
     height: 34px;
     padding: 0 12px;
@@ -61,10 +63,6 @@ body.app-loading .map-search {
     font: inherit;
     font-weight: 600;
     cursor: pointer;
-}
-
-.map-search__chip:hover {
-    background: var(--cb-primary-soft);
 }
 
 .map-search__chip[data-share-state="shared"] .map-search__planet { color: var(--cb-success); }
@@ -85,19 +83,41 @@ body.three-mode-active .map-search .map-search__chip {
     padding: 0;
     background: transparent;
 }
-body.three-mode-active .map-search :is(.map-search__chip-label, .map-search__field, .map-search__back, .map-search__results) {
+body.three-mode-active .map-search :is(.map-search__chip-label, .map-search__chip-action, .map-search__field, .map-search__back, .map-search__results) {
     display: none;
 }
 
-.map-search__chip-label {
+.map-search__chip-label,
+.map-search__chip-action {
+    grid-area: 1 / 2;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    line-height: 1.1;
 }
 
 .map-search__chip-label--short {
     display: none;
+}
+
+/* Both labels size the same cell, so the magnifier stays put when the destination appears. */
+.map-search__chip-action { visibility: hidden; }
+
+@media (hover: hover) {
+    .map-search__chip:is(:hover, :focus-visible) .map-search__chip-label { visibility: hidden; }
+    .map-search__chip:is(:hover, :focus-visible) .map-search__chip-action { visibility: visible; }
+}
+
+/* Without hover, the destination gets the whole width under the globe and city. */
+@media (hover: none) {
+    .map-search__chip-action {
+        grid-area: 2 / 1 / auto / -1;
+        visibility: visible;
+        font-size: var(--cb-text-xs);
+        font-weight: var(--cb-weight-medium);
+        white-space: normal;
+    }
 }
 
 .map-search__field {
@@ -417,4 +437,32 @@ body.three-mode-active .map-search :is(.map-search__chip-label, .map-search__fie
     body.explore-city { --map-search-compact-width: 120px; }
     .map-search__chip,
     .map-search__chip.is-explore { max-width: 76px; padding: 0 4px; gap: 4px; }
+}
+
+@media (hover: none) and (max-width: 767.98px) {
+    .map-search__chip,
+    .map-search__chip.is-explore {
+        height: 100%;
+        padding-inline: 2px;
+        gap: 0 3px;
+    }
+    .map-search__chip-label { font-size: var(--cb-text-sm); }
+}
+
+/* The smallest phones only have room for one name. Keep it above a globe and picker arrow. */
+@media (hover: none) and (max-width: 374.98px) {
+    .map-search__chip { grid-template-columns: 1fr 1fr; }
+    .map-search__chip-label { grid-area: 1 / 1 / auto / -1; }
+    .map-search__chip-action { display: none; }
+    .map-search__planet { grid-area: 2 / 1; justify-self: end; }
+    body:not(.three-mode-active) .map-search__chip::after {
+        content: "";
+        grid-area: 2 / 2;
+        justify-self: start;
+        width: 5px;
+        height: 5px;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg);
+    }
 }

@@ -22,6 +22,7 @@
         chipIcon: null,
         chipLabel: null,
         chipShortLabel: null,
+        chipAction: null,
         query: '',
         mode: 'search',          // 'search' | 'cities' (the chip's city list)
         open: false,
@@ -905,6 +906,8 @@
         state.chipIcon.className = `map-search__planet ${exploring ? 'fas fa-compass' : 'fas fa-earth-europe'}`;
         state.chipLabel.textContent = label;
         state.chipShortLabel.textContent = shortLabel;
+        const actionLabel = t('mapShell.commands.worldView', 'World view');
+        state.chipAction.textContent = actionLabel;
         const shareState = win.MapShare.compositionStatus(win);
         state.chip.dataset.shareState = shareState;
         const shareHint = shareState === 'local'
@@ -912,7 +915,7 @@
             : shareState === 'shared' ? t('mapSearch.sharing.shared', 'This view is ready to share.') : '';
         const title = [t('mapSearch.cityChip', 'Current city: {{city}}. Open the globe to choose another place', { city: label }), shareHint].filter(Boolean).join(' ');
         state.chip.title = title;
-        state.chip.setAttribute('aria-label', title);
+        state.chip.setAttribute('aria-label', `${actionLabel}. ${title}`);
     }
 
     function syncTexts() {
@@ -942,11 +945,10 @@
         const chip = el('button', 'map-search__chip', { type: 'button' });
         const chipIcon = icon('fas fa-earth-europe');
         chip.appendChild(chipIcon);
-        // The full label, and the short one phones show while exploring (the place, no prefix).
         const chipLabel = el('span', 'map-search__chip-label');
-        chip.appendChild(chipLabel);
         const chipShortLabel = el('span', 'map-search__chip-label map-search__chip-label--short', { 'aria-hidden': 'true' });
-        chip.appendChild(chipShortLabel);
+        const chipAction = el('span', 'map-search__chip-action');
+        chip.append(chipLabel, chipShortLabel, chipAction);
         const field = el('div', 'map-search__field');
         const searchButton = el('button', 'map-search__icon-button', { type: 'button' });
         searchButton.appendChild(icon('fas fa-magnifying-glass'));
@@ -976,7 +978,7 @@
         // Let the result list scroll, without zooming or dragging the map underneath it.
         root.addEventListener('wheel', event => event.stopPropagation(), { passive: true });
         root.addEventListener('pointerdown', event => event.stopPropagation());
-        Object.assign(state, { root, input, list, chip, chipIcon, chipLabel, chipShortLabel, clear, back, searchButton });
+        Object.assign(state, { root, input, list, chip, chipIcon, chipLabel, chipShortLabel, chipAction, clear, back, searchButton });
 
         input.addEventListener('focus', () => { expand(); openList(); });
         input.addEventListener('paste', () => { state.pastePending = true; });

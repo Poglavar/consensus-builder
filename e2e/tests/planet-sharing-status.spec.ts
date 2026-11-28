@@ -10,6 +10,60 @@ import { mockPhotoTiles } from '../helpers/mocks/photo-data';
 const plans = require('../../frontend/js/plan-record.js');
 const ENTRY_MS = 20_000;
 
+test('city button shows the localized World view action on hover and keyboard focus', async ({ mockApi: page }) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await openCity(page);
+  const chip = page.locator('.map-search__chip');
+  const action = chip.locator('.map-search__chip-action');
+  const city = chip.locator('.map-search__chip-label').first();
+  const magnifier = page.locator('.map-search__icon-button');
+  await expect(city).toBeVisible();
+  await expect(action).toBeHidden();
+  const initial = await magnifier.boundingBox();
+  await chip.hover();
+  await expect(action).toBeVisible();
+  await expect(action).toHaveText('World view');
+  await expect(city).toBeHidden();
+  expect(await magnifier.boundingBox()).toEqual(initial);
+  await magnifier.hover();
+  await expect(city).toBeVisible();
+  await magnifier.focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(chip).toBeFocused();
+  await expect(action).toBeVisible();
+  await expect(city).toBeHidden();
+  await page.evaluate(() => (window as any).i18n.setLanguage('fr'));
+  await expect(action).toHaveText('Vue du monde');
+  await expect(chip).toHaveAccessibleName(/Vue du monde/);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#world-view')).toBeVisible({ timeout: 15_000 });
+});
+
+test.describe('touch navigation', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('city button opens the globe from the name and from the planet on a narrow phone', async ({ mockApi: page }) => {
+    await openCity(page);
+    const chip = page.locator('.map-search__chip');
+    const city = chip.locator('.map-search__chip-label').first();
+    const action = chip.locator('.map-search__chip-action');
+    await expect(city).toBeVisible();
+    await expect(action).toBeVisible();
+    await expect(action).toHaveText('World view');
+    expect(await action.evaluate(label => label.scrollWidth <= label.clientWidth)).toBe(true);
+    await city.tap();
+    const world = page.locator('#world-view');
+    await expect(world).toBeVisible({ timeout: 15_000 });
+    await world.getByRole('button', { name: 'Back to map' }).tap();
+    await page.setViewportSize({ width: 320, height: 757 });
+    await expect(city).toBeVisible();
+    await expect(action).toBeHidden();
+    await expect(chip).toHaveAccessibleName(/World view/);
+    await chip.locator('.map-search__planet').tap();
+    await expect(world).toBeVisible({ timeout: 15_000 });
+  });
+});
+
 test('planet follows local creation, exact plan membership, edits, application and deletion', async ({ mockApi: page }) => {
   await stubBasemapTiles(page);
   await openCity(page);
@@ -75,6 +129,7 @@ for (const mode of ['model', 'photo'] as const) {
     await expect(planet).toBeVisible();
     await expect(planet.locator('.map-search__planet')).toBeVisible();
     await expect(planet.locator('.map-search__chip-label').first()).toBeHidden();
+    await expect(planet.locator('.map-search__chip-action')).toBeHidden();
     await expect(page.locator('.map-search__field')).toBeHidden();
     const box = await planet.boundingBox();
     expect(box).toBeTruthy();
