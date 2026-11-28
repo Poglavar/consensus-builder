@@ -1030,7 +1030,7 @@ The land a zoning area's rules are applied to when Permitted massing is derived.
 
 ### Street land
 
-A cadastral lot that is the street itself: some cadastres register the street network as lots. A source that publishes the plan's street surfaces (`streetShare`) marks a lot at least half covered by them as street land, and Permitted massing derives no envelope on it; it is not counted as a parcel without massing. Plan plots and zone lots are never treated as street land.
+A cadastral lot that is the street itself: some cadastres register the street network as lots. A source that publishes the plan's street surfaces (`streetShare`) marks a lot at least half covered by them as street land, and Permitted massing derives no envelope on it; it is not counted as a parcel without massing. A parcel study of street land answers `study-street-land`. Plan plots and zone lots are never treated as street land.
 
 ### Plan plot
 

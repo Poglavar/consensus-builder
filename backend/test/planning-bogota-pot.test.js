@@ -252,7 +252,10 @@ describe('Bogotá parcel envelopes', () => {
         expect(await provider.streetShare(parcel())).toBeLessThan(0.1);
         const result = await loadParcelEnvelopes({ city: 'bogota', source: 'bogota-pot-555', bbox }, envelopeOptions(provider, [parcel(), street]));
         expect(result.items.map(item => item.source.parcel)).toEqual([parcel().id]);
-        expect(result.unavailable).toEqual([]);
+        expect(result.unavailable).toEqual([]);        // A parcel study of the street lot (as MCP asks for one) refuses it the same way.
+        const study = query => loadParcelStudy({ city: 'bogota', source: 'bogota-pot-555', scenario: 'general', parcel: query.id }, envelopeOptions(provider, [query]));
+        await expect(study(street)).rejects.toMatchObject({ code: 'study-street-land', status: 422 });
+        await expect(study(parcel())).resolves.toBeTruthy();
     });
     it('derives a tiered volume from storeys, the front yard under the lot and the decree yards, with the incentive storeys as a conditional configuration', async () => {
         const { provider } = service();

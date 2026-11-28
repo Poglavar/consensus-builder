@@ -92,6 +92,8 @@ export async function loadParcelStudy(query, { sources, parcelProvider = descrip
     if (!parcels.length) fail('study-parcel-missing');
     if (parcels.length !== 1) fail('study-parcel-ambiguous');
     const parcel = asPolygonParcel(parcels[0]);
+    // As on the map: street land gets no study, whatever zoning area the plan drew over it.
+    if (provider.streetShare && await provider.streetShare(parcel) >= STREET_LAND_SHARE) fail('study-street-land');
     const records = await readStudyZoning(provider, query, turf.bbox(parcel));
     // As on the map: a parcel wholly under zoning areas that lay the land out anew does not survive
     // the plan, so the study reads the plan's lot that holds most of it and names the parcel asked
@@ -127,6 +129,9 @@ export async function parcelRecords(provider, parcel, records, context = {}) {
 
 // The largest lot a study accepts (1 km²); a larger one is a field or a district, not a building lot.
 export const STUDY_MAX_PARCEL_M2 = 1000000;
+// Street land (docs/vocabulary.md): a lot at least this share covered by the plan's street surfaces.
+// Street lots measured in Bogotá are 73–100 % covered, building lots at most 12 %.
+export const STREET_LAND_SHARE = 0.5;
 
 // A zone under less than this share of the lot is boundary digitising noise: evidence, not a part.
 export const MINOR_ZONE_SHARE = 0.02;

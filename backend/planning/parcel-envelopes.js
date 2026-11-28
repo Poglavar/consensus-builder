@@ -3,7 +3,7 @@
 import * as turf from '@turf/turf';
 import { createRequire } from 'node:module';
 import { sourcesFor } from './sources.js';
-import { STUDY_MAX_PARCEL_M2, asPolygonParcel, assembleParcelStudy, formsLand, parcelRecords, parcelZones, readStudyZoning, studyParcelSource, withScenarioSource, zoneLots } from './parcel-study.js';
+import { STUDY_MAX_PARCEL_M2, STREET_LAND_SHARE, asPolygonParcel, assembleParcelStudy, formsLand, parcelRecords, parcelZones, readStudyZoning, studyParcelSource, withScenarioSource, zoneLots } from './parcel-study.js';
 import { runtimeParcelSource } from '../parcels/sources.js';
 import { validateBounds } from '../parcels/source-contract.js';
 import { configurationTreatments } from './providers/atlas.js';
@@ -13,8 +13,6 @@ const require = createRequire(import.meta.url);
 const core = require('../../frontend/js/planning/parcel-assessment.js');
 const plots = require('../../frontend/js/proposals/site-plots.js');
 const fail = (code, status = 422) => { throw Object.assign(new Error(code), { code, status }); };
-// Street lots measured in Bogotá are 73–100 % covered by the plan's street surfaces, building lots at most 12 %.
-const STREET_LAND_SHARE = 0.5;
 const knownReasons = ['overlapping-parcel-identities', 'use-prohibited', 'use-not-recorded', 'status-not-configurable', 'missing-direct-height', 'empty-supported-bound',
     'unsupported-parcel-shape', 'study-multiple-zoning-areas', 'study-zoning-missing', 'envelope-geometry-error', 'plan-plot-source-conflict'];
 
