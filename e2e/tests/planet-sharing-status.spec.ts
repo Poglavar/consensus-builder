@@ -49,9 +49,8 @@ test.describe('touch navigation', () => {
     const city = chip.locator('.map-search__chip-label').first();
     const action = chip.locator('.map-search__chip-action');
     await expect(city).toBeVisible();
-    await expect(action).toBeVisible();
-    await expect(action).toHaveText('World view');
-    expect(await action.evaluate(label => label.scrollWidth <= label.clientWidth)).toBe(true);
+    await expect(action).toBeHidden();
+    await expect(chip).toHaveAccessibleName(/World view/);
     await city.tap();
     const world = page.locator('#world-view');
     await expect(world).toBeVisible({ timeout: 15_000 });

@@ -101,23 +101,13 @@ body.three-mode-active .map-search :is(.map-search__chip-label, .map-search__chi
     display: none;
 }
 
-/* Both labels size the same cell, so the magnifier stays put when the destination appears. */
-.map-search__chip-action { visibility: hidden; }
+.map-search__chip-action { display: none; }
 
 @media (hover: hover) and (min-width: 768px) {
+    /* Reserve the destination's width so the magnifier stays put on hover or focus. */
+    .map-search__chip-action { display: block; visibility: hidden; }
     .map-search__chip:is(:hover, :focus-visible) .map-search__chip-label { visibility: hidden; }
     .map-search__chip:is(:hover, :focus-visible) .map-search__chip-action { visibility: visible; }
-}
-
-/* On touchscreens and in the compact toolbar, show the destination below the globe and city. */
-@media (hover: none), (max-width: 767.98px) {
-    .map-search__chip-action {
-        grid-area: 2 / 1 / auto / -1;
-        visibility: visible;
-        font-size: var(--cb-text-xs);
-        font-weight: var(--cb-weight-medium);
-        white-space: normal;
-    }
 }
 
 .map-search__field {
@@ -446,7 +436,6 @@ body.three-mode-active .map-search :is(.map-search__chip-label, .map-search__chi
 @media (max-width: 374.98px) {
     .map-search__chip { grid-template-columns: 1fr 1fr; }
     .map-search__chip-label { grid-area: 1 / 1 / auto / -1; }
-    .map-search__chip-action { display: none; }
     .map-search__planet { grid-area: 2 / 1; justify-self: end; }
     body:not(.three-mode-active) .map-search__chip::after {
         content: "";
