@@ -206,6 +206,9 @@ export function createStreetSegments(pool, options = {}) {
         return {
             street: { name: result.name, wayIds: result.wayIds, lengthM: result.lengthM, official: identityAll.official, officialIds: identityAll.officialIds, complete },
             points: result.points, segments, ...(range ? { range } : {}),
+            // The building footprints along it (null when unread): plotsAlong's obstacles, so a house on
+            // land no parcel covers hides the garden behind it from the street.
+            buildings: buildings ? buildings.map(feature => feature.geometry).filter(Boolean) : null,
             coverage: { ways: loaded.source, waysComplete: complete, buildings: buildings ? 'osm' : 'unavailable', numbers: addresses ? (addresses.partial ? 'partial' : 'osm') : 'unavailable' }
         };
     }

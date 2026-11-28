@@ -191,6 +191,21 @@ describe('plots along a side', () => {
         expect(left).toEqual(['n0', 'n1', 'n2', 'behind']);
     });
 
+    // Calbourne Avenue (Havering): a house on land with no registered title left a 37 m gap, and the
+    // first boundary the rays met was the back fence of a garden on Arbour Way, the next street.
+    it('stops at a house standing on land no parcel covers, so the garden behind it is not along the street', () => {
+        const behindGap = box(70, -36, 100, -70, 'next-street');
+        const withGap = [...parcels, behindGap];
+        const right = obstacles => S.plotsAlong({ coordinates, parcels: withGap, side: 'right', obstacles }).map(p => p.id);
+        expect(right([])).toEqual(['s0', 's1', 'next-street']);
+        const unregistered = box(68, -12, 102, -24, 'house').geometry;
+        expect(right([unregistered])).toEqual(['s0', 's1']);
+        // Houses on the plots themselves, one reaching 0.5 m over its front boundary, take nothing away.
+        const own = [box(5, -10, 25, -20, 'a').geometry, box(35, -5.5, 55, -15, 'b').geometry];
+        expect(right([unregistered, ...own])).toEqual(['s0', 's1']);
+        expect(S.plotsAlong({ coordinates, parcels, side: 'left', obstacles: [box(5, 10, 15, 20, 'n').geometry] }).map(p => p.id)).toEqual(['n0', 'n1', 'n2', 'walk']);
+    });
+
     it('is cut by the segment: plots beyond its ends are not along it', () => {
         const short = line(0, 30).map(ll);
         expect(S.plotsAlong({ coordinates: short, parcels, side: 'left' }).map(p => p.id)).toEqual(['n0', 'n1']);

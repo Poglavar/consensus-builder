@@ -30,7 +30,7 @@ The two real overlaps in the source (1,577 and 1,855 m²) are data defects, not 
 
 | | |
 | --- | --- |
-| `GRID_DECIMALS` = 9 (~0.1 mm) and `snap()` | Parcels are snapped when they arrive (server or DGU fallback alike, so both deliver identical coordinates), every clip runs on the grid, and authored geometry is saved on it. Integer rounding (`Math.round(v·1e9)/1e9`), never `toFixed`. |
+| `GRID_DECIMALS` = 9 (~0.1 mm) and `snap()` | Parcels are snapped when they arrive (server or DGU fallback alike, so both deliver identical coordinates; the MCP snaps what its parcel reader receives, so its drafts and agreement outputs hash as the map derives them), every clip runs on the grid, and authored geometry is saved on it. Integer rounding (`Math.round(v·1e9)/1e9`), never `toFixed`. |
 | `reachesInto(shape, parcel)` | The one answer to "does this shape take, stand on, consume or anchor to this parcel", and, negated, "is this piece debris". The intersection must be wider than the noise threshold (the inward-buffer rule `site-binding.js` already uses). Binding, apply hosts and provenance, plot ownership, re-basing, road crossings, sliver drops and editor checks all call it. |
 | `NOISE_M` = 1 mm and `isGround(feature, toleranceM)` | The noise value, measured (step 3), and the test that uses it: ground is anything wider than max(toleranceM, NOISE_M) (a circle that wide fits inside). Debris is the rest. A shape whose area exceeds the stadiums around its edges (2rP + nπr²) is ground without the buffer. |
 | `uncoveredBy(shape, covers)` | The part of a shape its covers leave, by the shared clip. "Does it stand wholly on these" (a footprint on its parcels or site, a parcel taken whole, a piece on its host) is `!isGround(uncoveredBy(...))`. |
