@@ -192,6 +192,19 @@ describe('opening the dialog', () => {
         expect(window.document.getElementById('plan-stats-modal').hidden).toBe(false);
     });
 
+    // Plan stats alone has nothing to read its figures against: one button puts the plan beside
+    // what stands on its land today (Compare plans' Present state column).
+    it('compares the plan with what stands today in one click', async () => {
+        const window = openDialog(plan);
+        const shown = { content: { title: 'Garden plan' } };
+        await window.showPlanStatsModal(shown);
+        const today = window.document.querySelector('[data-plan-stats-compare-today]');
+        expect(today.textContent).toBe('Compare with what stands today');
+        await Promise.all(today.listeners.click.map(fn => fn()));
+        expect(window.document.getElementById('plan-stats-modal').hidden).toBe(true);
+        expect(window.openedDialog.title).toBe('Compare plans');
+    });
+
     // The sales price is the city's money: a UK plan is priced per m² in pounds from the UK default.
     it('prices the floor area in the city currency', async () => {
         const uk = openDialog(plan, { city: { currency: { code: 'GBP' } } });
@@ -422,6 +435,17 @@ describe('comparing plans', () => {
         expect(rows).toHaveLength(1 + 29);
         expect(rows.find(row => row[0].startsWith('Public land')).slice(1, 3)).toEqual(['300', '1,200']);
         expect(rows.find(row => row[0].startsWith('Private land')).slice(1, 3)).toEqual(['600', '3,400']);
+        // A figure the measured columns do not all share is marked Differs; one they share is not.
+        const trs = tableOf(window).children;
+        const trOf = start => trs.find(tr => textOf(tr.children[0]).startsWith(start));
+        expect(trOf('Buildings').className).toBe('plan-compare__row--differs');
+        expect(textOf(trOf('Buildings').children[0])).toMatch(/Differs$/);
+        expect(trOf('Open space').className || '').toBe('');
+        expect(textOf(trOf('Open space').children[0])).not.toMatch(/Differs/);
+        // The two choices are explained under their fields and read with them, not in their names.
+        const hint = (function find(node) { if (node.id === 'plan-compare-basis-hint') return node; for (const child of node.children) { const hit = find(child); if (hit) return hit; } return null; })(window.openedDialog.body);
+        expect(hint.textContent).toMatch(/what stands today/);
+        expect(basis.getAttribute('aria-describedby')).toBe('plan-compare-basis-hint');
 
         const swap = (function find(node) { if (node.dataset && 'planCompareSwap' in node.dataset) return node; for (const child of node.children) { const hit = find(child); if (hit) return hit; } return null; })(window.openedDialog.body);
         swap.listeners.click.forEach(fn => fn());

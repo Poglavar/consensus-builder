@@ -9,6 +9,8 @@
 
     let latestStats = null;
     let planStatsTrigger = null;
+    // The plan the open Plan stats measures (openPlanStats readPlan), for Compare with today.
+    let planStatsRead = null;
     let periodView = 'added';
     function yieldApi() {
         return (typeof window !== 'undefined' && window.__planYield) ? window.__planYield : null;
@@ -565,6 +567,19 @@
         notes.dataset.planStat = 'notes';
 
         body.appendChild(scope);
+        // The plan beside what stands on its land today, in Compare plans (its Present state column).
+        const today = el('button', 'btn btn-sm plan-stats-compare-today', tPlanStats('planCompare.compareToday', 'Compare with what stands today'));
+        today.type = 'button';
+        today.dataset.planStatsCompareToday = '';
+        today.setAttribute('data-i18n-key', 'planCompare.compareToday');
+        today.addEventListener('click', async () => {
+            const read = planStatsRead;
+            if (!read) return;
+            const plan = await read();
+            hidePlanStatsModal();
+            await comparePlans([plan]);
+        });
+        body.appendChild(today);
         body.appendChild(summaryList);
         body.appendChild(costDetails);
         body.appendChild(assumptions);
@@ -892,6 +907,7 @@
         restoreAssumptions(modal);
         bindAssumptionInputs(modal);
         planStatsTrigger = returnFocus;
+        planStatsRead = readPlan;
         latestStats = null;
         const status = modal.querySelector('[data-plan-stat="scope"]');
         const waiting = tPlanStats('planCompare.measuring', 'Measuring…');
@@ -985,15 +1001,29 @@
             }
             return td;
         };
+        // A figure the measured columns (the present state's included) do not all share differs: its
+        // row is marked as the agreements' differing terms are, so what a plan changes stands out. A
+        // column not measured, or a figure that reads "—", is no evidence either way.
+        const differs = new Set(metrics.filter(metric => {
+            const texts = entries.filter(entry => entry.stats && entry.figures && !entry.error && !entry.measuring && !counting(entry, metric.key))
+                .map(entry => entry.figures[metric.key]).filter(text => typeof text === 'string' && text !== '—');
+            return texts.length > 1 && texts.some(text => text !== texts[0]);
+        }).map(metric => metric.key));
+        const differsBadge = () => el('span', 'cb-badge cb-badge--warning plan-compare__differs', tPlanStats('planCompare.differs', 'Differs'));
         const head = document.createElement('tr');
         head.appendChild(el('th', null, plansAsColumns ? '' : rowLabel));
         if (plansAsColumns) entries.forEach(entry => head.appendChild(planHeader(entry, 'col')));
-        else metrics.forEach(metric => { const th = el('th', 'plan-stats-table__number', metric.label); th.setAttribute('scope', 'col'); head.appendChild(th); });
+        else metrics.forEach(metric => {
+            const th = el('th', 'plan-stats-table__number', metric.label); th.setAttribute('scope', 'col');
+            if (differs.has(metric.key)) { th.className += ' plan-compare__figure--differs'; th.appendChild(differsBadge()); }
+            head.appendChild(th);
+        });
         table.appendChild(head);
         if (plansAsColumns) {
             metrics.forEach(metric => {
                 const tr = document.createElement('tr');
                 const th = el('th', null, metric.label); th.setAttribute('scope', 'row'); th.dataset.planCompareRow = metric.key; tr.appendChild(th);
+                if (differs.has(metric.key)) { tr.className = 'plan-compare__row--differs'; tr.dataset.planCompareDiffers = ''; th.appendChild(differsBadge()); }
                 entries.forEach(entry => tr.appendChild(value(entry, metric.key)));
                 table.appendChild(tr);
             });
@@ -1001,7 +1031,11 @@
             entries.forEach(entry => {
                 const tr = document.createElement('tr');
                 tr.appendChild(planHeader(entry, 'row'));
-                metrics.forEach(metric => tr.appendChild(value(entry, metric.key)));
+                metrics.forEach(metric => {
+                    const td = value(entry, metric.key);
+                    if (differs.has(metric.key)) td.className += ' plan-compare__figure--differs';
+                    tr.appendChild(td);
+                });
                 table.appendChild(tr);
             });
         }
@@ -1273,7 +1307,16 @@
         scopeOption('all', tPlanStats('planCompare.scopeAll', 'All their land'));
 
         scopeField.appendChild(scopeSelect);
-        scopeField.hidden = !scopeParcels.length;
+        // What each choice means, under its field and read with it (aria-describedby), not in its name.
+        const hintFor = (select, id, key, fallback) => {
+            const hint = el('p', 'sheet-note plan-compare__hint', tPlanStats(key, fallback));
+            hint.id = id;
+            select.setAttribute('aria-describedby', id);
+            return hint;
+        };
+        const scopeHint = hintFor(scopeSelect, 'plan-compare-scope-hint', 'planCompare.scopeHint',
+            'Which land every column is measured on: all the land the compared items stand on, or one parcel, to see what each does to that parcel alone.');
+        scopeField.hidden = scopeHint.hidden = !scopeParcels.length;
         const basisField = el('label', 'proposal-editor-field plan-compare__basis');
         basisField.appendChild(el('span', null, tPlanStats('planCompare.basis', 'Present state over the land of')));
         const basis = el('select');
@@ -1282,6 +1325,8 @@
         const option = (value, text) => { const node = el('option', null, text); node.value = value; basis.appendChild(node); };
 
         basisField.appendChild(basis);
+        const basisHint = hintFor(basis, 'plan-compare-basis-hint', 'planCompare.basisHint',
+            'The Present state column is what stands today, before any of these is built. Choose whose land it covers: all the compared items together, one of them, or another saved plan.');
         const swap = el('button', 'btn btn-sm plan-compare__swap', tPlanStats('planCompare.swap', 'Swap rows and columns'));
         swap.type = 'button';
         swap.dataset.planCompareSwap = '';
@@ -1434,7 +1479,9 @@
             body.appendChild(el('div', 'plan-stats-heading', tPlanStats('planCompare.figures', 'What the plans build')));
         }
         body.appendChild(scopeField);
+        body.appendChild(scopeHint);
         body.appendChild(basisField);
+        body.appendChild(basisHint);
         body.appendChild(tools);
         body.appendChild(scroll);
         body.appendChild(assumptionsSection);
@@ -1525,7 +1572,7 @@
                     { number: parcel.number, area: formatNumber(parcel.areaM2), count: formatNumber(parcel.plans), total: formatNumber(prepared.length) })));
             const chosenScope = scope ? scopeParcels.findIndex(parcel => parcel.id === scope.id) : -1;
             scopeSelect.value = chosenScope >= 0 ? `parcel:${chosenScope}` : 'all';
-            scopeField.hidden = !scopeParcels.length;
+            scopeField.hidden = scopeHint.hidden = !scopeParcels.length;
             const chosenBasis = basis.value;
             basis.innerHTML = '';
             if (prepared.length > 1) option('compared', basisText);

@@ -496,8 +496,14 @@ body.site-intro-open { overflow: hidden; }
 }
 
 .plan-compare__basis,
-.plan-compare__scope {
+.plan-compare__scope,
+.plan-compare__hint {
     max-width: 28rem;
+}
+
+/* What a field's choices mean, under the field. */
+.plan-compare__hint {
+    margin: 0;
 }
 
 /* The present state is the baseline the plans are read against. */
@@ -549,6 +555,21 @@ body.site-intro-open { overflow: hidden; }
 .plan-compare__terms-table tr.plan-compare__term--differs td {
     color: var(--cb-text-strong);
     font-weight: 600;
+}
+
+/* What a compared plan changes: a figure the columns do not all share, as a row (plans as columns)
+   or a column (plans as rows), tinted under its Differs badge. */
+.plan-compare__table tr.plan-compare__row--differs td,
+.plan-compare__table tr.plan-compare__row--differs th,
+.plan-compare__table .plan-compare__figure--differs,
+.plan-compare__terms-table tr.plan-compare__term--differs td {
+    background: var(--cb-warning-soft);
+    color: var(--cb-warning-soft-ink);
+}
+
+.plan-stats-compare-today {
+    justify-self: start;
+    margin-block-end: var(--cb-space-2);
 }
 
 .plan-compare__differs {
