@@ -12,6 +12,12 @@
     width: min(1100px, calc(100vw - 32px));
 }
 
+/* Its views scroll inside the sheet, so it keeps the dock sheets' full height: sized to its content
+   (map-shell.css) the Watched areas and Actors views had no height at all. */
+@media (min-width: 768px) {
+    #activity-sheet.map-sheet--dock { height: min(var(--sheet-max-height, 70vh), 80vh, 880px); }
+}
+
 #activity-panel-expand {
     margin-left: auto;
 }

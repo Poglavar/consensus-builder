@@ -338,11 +338,11 @@ test('chat applies a private plan revision and undo removes its first draft @cor
       composerVisible: element.querySelector('.chat-input')!.getBoundingClientRect().bottom <= element.getBoundingClientRect().bottom + 1 };
   });
   expect(greetingLayout).toEqual({ greetingFirst: true, composerVisible: true });
-  const centreTip = restoredSheet.getByRole('button', { name: 'Show me the city centre.' });
+  const centreTip = restoredSheet.getByRole('button', { name: 'Show me the city center.' });
   await centreTip.focus();
   await centreTip.press('Enter');
   await expect(restoredSheet.getByRole('textbox')).toBeFocused();
-  await expect(restoredSheet.getByRole('textbox')).toHaveValue('Show me the city centre.');
+  await expect(restoredSheet.getByRole('textbox')).toHaveValue('Show me the city center.');
   expect(turnCount).toBe(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(turnCount).toBe(1);
