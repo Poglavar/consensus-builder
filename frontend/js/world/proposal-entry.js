@@ -124,21 +124,11 @@
     // address (selection-address.js) has written that ?design= into the live address. Read live,
     // it would reopen the reader's own pick as a link arrival and reset what they were doing.
     const openedWith = global.location.search;
-    // An X-ray address of a published design's building (?xrayBuilding=design::<cid>::…) shows its
-    // interior, which is drawn only for an applied design. Its X-ray link (/designs/<cid>?xrayBuilding=)
-    // applies it, and the address that link becomes (?design=, selection-address.js) applies it too in
-    // a browser that has not yet: a shared X-ray address opens the same interior there.
-    async function applyXrayDesign(cid) {
-        const proposal = global.getProposalByIdOrHash(cid) || global.DesignSync?.localCopyOf?.(cid) || await global.importServerProposal(cid);
-        if (global.isApplied(proposal)) return;
-        if (!await global.applyProposalToMap(global.getProposalKey(proposal))) throw new Error(`The design ${cid} of the X-ray address could not be applied`);
-    }
     async function fromUrl() {
         const params = new URLSearchParams(openedWith);
         const id = params.get('design');
-        const xrayBuilding = params.get('xrayBuilding');
-        if (!id && !xrayBuilding) return;
-        const arrive = id && params.get('arrive');
+        if (!id) return;
+        const arrive = params.get('arrive');
         if (arrive) {
             // Consumed once: a reload of this URL reopens the design without diving again.
             params.delete('arrive');
@@ -151,14 +141,11 @@
             if (global.i18n.t('world.activity.title') === 'world.activity.title') {
                 await new Promise(resolve => global.addEventListener('i18n:translationsLoaded', resolve, { once: true }));
             }
-            // building-unit-links.js is one of the scripts the boot loads.
-            const xrayDesign = global.BuildingUnitLinks.designCidOf(xrayBuilding);
-            if (xrayDesign) await applyXrayDesign(xrayDesign);
-            if (id) await open({ proposalId: id, cityId: global.CityConfigManager.getCurrentCityId(), href: '/?' + params }, { fromUrl: true, arrive });
+            await open({ proposalId: id, cityId: global.CityConfigManager.getCurrentCityId(), href: '/?' + params }, { fromUrl: true, arrive });
         } catch (error) {
             console.warn('[world] Proposal route could not open', error);
             global.updateStatus(global.i18n.t('world.activity.openError'));
-            if (id) global.WorldHandoff.proposalReady(id);
+            global.WorldHandoff.proposalReady(id);
         }
     }
     // From DOMContentLoaded (it then waits for the app's boot), not window `load`, which also waits

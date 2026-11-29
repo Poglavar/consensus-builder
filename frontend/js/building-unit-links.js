@@ -29,12 +29,6 @@
         return parts;
     }
 
-    // The published design CID a design building's address names (design::<cid>::<building>), else null.
-    function designCidOf(value) {
-        const parts = apartmentLocator(value);
-        return parts && parts[0] === 'design' ? parts[1] : null;
-    }
-
     // `level::flat`: the storey level (0 at street level, negative below) and the flat's number on it.
     function apartmentUnitLocator(value) {
         const parts = locatorParts(value);
@@ -104,5 +98,5 @@
             suggested: !!offer.access, access: offer.access || 'auto', center: [lng, lat] });
     }
 
-    return { nativeBuilding, designBuilding, unitsForStorey, read, link, offerLink, apartmentLocator, apartmentUnitLocator, designCidOf, apartmentLocation, flatKey, flatHash };
+    return { nativeBuilding, designBuilding, unitsForStorey, read, link, offerLink, apartmentLocator, apartmentUnitLocator, apartmentLocation, flatKey, flatHash };
 });
