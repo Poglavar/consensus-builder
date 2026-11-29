@@ -10240,9 +10240,18 @@
             if (apartmentsButton) apartmentsButton.hidden = true;
             return;
         }
-        const groups = floorPlanGroup.children.filter(group => group.userData.apartmentBuilding === apartmentAddress.building
-            || group.userData.floorPlanKey === apartmentAddress.building);
+        const groups = floorPlanGroup.children.filter(group => group.visible && (group.userData.apartmentBuilding === apartmentAddress.building
+            || group.userData.floorPlanKey === apartmentAddress.building));
         const units = groups.flatMap(apartmentCatalog).sort((a, b) => a.level - b.level || a.ordinal - b.ordinal);
+        // Keep the apartments panel hidden until the chosen building's floor plans have actually loaded
+        // (the X-ray bar's progress indicator shows while layouts are still calculating).
+        if (!units.length) {
+            apartmentHover?.select(null);
+            paintApartmentStates([], null);
+            apartmentPanel?.hide();
+            if (apartmentsButton) apartmentsButton.hidden = true;
+            return;
+        }
         const matches = units.filter(unit => unit.key === apartmentAddress.unit);
         const unit = matches.length === 1 ? matches[0] : null;
         const region = unit?.floor?.userData.apartmentRegions.find(region => region.id === unit.regionId);

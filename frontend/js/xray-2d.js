@@ -787,14 +787,14 @@
         if (levels.length) parts.storeySelect.value = String(open ?? '');
         parts.upButton.disabled = global.__floorPlanProximity.stepLevel(levels, state.cut, 1) === undefined;
         parts.downButton.disabled = global.__floorPlanProximity.stepLevel(levels, state.cut, -1) === undefined;
-        // The apartments panel: the chosen building's flats while it is drawn.
+        // The apartments panel: only once the chosen building's floor plans have loaded units.
         const chosenEntries = entries.filter(entry => entry.building === chosen);
-        if (!on || !chosenEntries.length) {
+        const units = on && chosenEntries.length ? catalogOf(chosenEntries, links()) : [];
+        if (!on || !units.length) {
             parts.apartmentsButton.hidden = true;
             parts.panel.hide();
             return;
         }
-        const units = catalogOf(chosenEntries, links());
         const matches = units.filter(unit => unit.key === state.address.unit);
         const unit = matches.length === 1 ? matches[0] : null;
         const suggested = chosenEntries.some(entry => entry.suggested);
