@@ -2,18 +2,20 @@
 (function (root) {
     'use strict';
     // The floor-plan contract and the shared planner (vendor/interior-viewer, the same release the Iskaznica
-    // uses: generator, rooms, central core, context and worker client): the model view's X-ray and the 2D
-    // "Estimated layouts" layer (suggested-layouts-2d.js) read them; they are not in the boot list.
-    const floorPlans = ['js/building-floor-plans.js', 'vendor/interior-viewer/interior-planner.js'];
+    // uses: generator, rooms, central core, context and worker client), with what a building's layout
+    // inputs read (estimated-layout-inputs.js: height, facade bay width): the model view's X-ray and the
+    // 2D "Estimated layouts" layer (suggested-layouts-2d.js) read them; they are not in the boot list.
+    const floorPlans = ['js/building-floor-plans.js', 'vendor/interior-viewer/interior-planner.js',
+        'js/building-height.js', 'js/three-building-facades.js', 'js/estimated-layout-inputs.js'];
     const groups = {
         floorPlans,
         // Photo always enters through the model view (map-mode-transition.js), so the terrain-following
         // road formation that photoreal-mode.js also reads loads here only.
         model: [
             ...floorPlans, 'js/corridor-terrain-formation.js',
-            'js/building-height.js', 'js/proposals/gain.js', 'js/three-mesh-sanitize.js',
+            'js/proposals/gain.js', 'js/three-mesh-sanitize.js',
             'js/three-screen-door.js', 'js/three-smooth-transparency.js', 'js/three-building-display.js?v=20261127-extended', 'js/three-use-bands.js',
-            'js/three-floor-plans.js?v=20261124-solid-xray', 'js/three-apartment-hover.js?v=20261126-apartment-rounds', 'js/three-storey-drag.js', 'js/three-apartment-panel.js?v=20261126-storey-numbering', 'js/floor-plan-proximity.js', 'js/model-section.js', 'js/three-building-facades.js', 'js/three-rule-roofs.js?v=20261127-mansard', 'js/three-resources.js',
+            'js/three-floor-plans.js?v=20261124-solid-xray', 'js/three-apartment-hover.js?v=20261126-apartment-rounds', 'js/three-storey-drag.js', 'js/three-apartment-panel.js?v=20261126-storey-numbering', 'js/floor-plan-proximity.js', 'js/model-section.js', 'js/three-rule-roofs.js?v=20261127-mansard', 'js/three-resources.js',
             'js/three-scene-work.js', 'js/three-scene-readiness.js', 'js/three-structure-refresh.js', 'js/three-square-paving.js', 'js/three-lake-basin.js',
             'js/three-snapshot-navigation.js', 'js/three-regional-water.js', 'js/three-keyboard-context.js?v=20261126-building-overview', 'js/three-scene-isolation.js',
             'js/elevated-rail-3d.js', 'js/three-focus-plan.js', 'js/three-click-plan.js', 'js/three-click-stack.js?v=20261121-stack-body-classes',

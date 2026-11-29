@@ -121,6 +121,8 @@
     // centrelines fetched per cell so entrances face the street. Never written to any proposal.
     const suggestedFloorPlans = window.__defaultFloorPlans || null;
     const suggestedPlanContext = window.__defaultFloorPlanContext || null;
+    // A building's layout inputs, gathered the same way as on the 2D map (estimated-layout-inputs.js).
+    const layoutInputs = window.EstimatedLayoutInputs;
     // How the suggested layouts reach the flats in this view (`?access=`): 'auto' follows each
     // building's own Access (building-use.js), else point cores or a corridor for every building.
     // A view setting: no design is changed.
@@ -9141,7 +9143,7 @@
             // Its old solid proxy would otherwise hide the rooms in the depth buffer.
             if (await appendBuildingFloorPlans(feat, buildingMaterial, estimateBuildingHeightMeters(feat))) return;
             // Without evidence, X-ray can still show a generated default layout per parcel slice.
-            if (await appendSuggestedFloorPlans(feat, buildingMaterial, targetGroup, variationDeps)) return;
+            if (await appendSuggestedFloorPlans(feat, buildingMaterial, targetGroup)) return;
             try {
                 // Uploaded buildings carry a glTF model URL — render the real mesh instead of an extruded box.
                 if (feat.properties && feat.properties.modelUrl) {
@@ -10219,41 +10221,11 @@
         suggestedSteppedDone.clear();
     }
 
-    // The regulation region of the current city, read from the locale its configuration carries.
-    function suggestedRegion() {
-        try { return suggestedPlanContext?.regionOf?.(window.CityConfigManager?.getCurrentCityConfig?.()) || null; } catch (_) { return null; }
-    }
-
-    // Everything that counts as a road for choosing an entrance side: street centrelines for the
-    // building's cell (fetched once), the plan's own applied corridors, and road parcels of the
-    // fabric. Each source is optional; a city with none of them falls back to the longest facade.
-    function suggestedRoadsFor(feature) {
-        const roads = [];
-        const streets = suggestedStreetsFor(feature);
-        if (Array.isArray(streets)) roads.push(...streets);
-        try {
-            if (typeof proposalStorage !== 'undefined' && typeof isAppliedCorridorProposal === 'function' && typeof corridorProposalDefinition === 'function') {
-                proposalStorage.getAllProposals().filter(isAppliedCorridorProposal).forEach(proposal => {
-                    corridorRenderEntriesForDefinition(corridorProposalDefinition(proposal)).forEach(entry => {
-                        const coordinates = entry.points.map(point => [Number(point.lng), Number(point.lat)]).filter(p => p.every(Number.isFinite));
-                        if (coordinates.length >= 2) roads.push({ type: 'Feature', geometry: { type: 'LineString', coordinates },
-                            properties: { proposalId: proposal.proposalId ?? proposal.id ?? null, title: proposal.title || proposal.name || null, source: 'corridor' } });
-                    });
-                });
-            }
-        } catch (_) { }
-        try {
-            const bbox = turf.bbox(feature);
-            const pad = 0.0006; // about 50 m
-            (window.LiveParcelFabric?.queryBounds?.([bbox[0] - pad, bbox[1] - pad, bbox[2] + pad, bbox[3] + pad], { includeCorridors: true }) || []).forEach(parcel => {
-                const props = parcel?.properties || {};
-                const id = props.parcelId ?? props.parcel_id ?? props.id;
-                const road = props.isCorridor === true || props.isRoad === true || props.isTrack === true
-                    || (typeof window.isRoadParcel === 'function' && id != null && window.isRoadParcel(String(id)));
-                if (road && parcel.geometry) roads.push(parcel);
-            });
-        } catch (_) { }
-        return roads;
+    // The env of a building's layout request in this view: its streets (suggestedStreetsFor), Access and
+    // the Planned form and variation it shows; everything else is read from the page as in 2D.
+    function layoutEnv() {
+        return layoutInputs.pageEnv(window, { streetsFor: suggestedStreetsFor, accessOverride: suggestedAccess,
+            representation: plannedRepresentation, salt: buildOutDisplaySalt });
     }
 
     // Record one planned slice for the panels: by parcel (the clicked building) and by proposal.
@@ -10330,13 +10302,7 @@
             if (!xrayFrustum.intersectsBox(xrayBox) || xrayBox.distanceToPoint(camera.position)/lifeMercatorK() > floorPlanProximity.DETAIL_DEFAULTS.radiusM) return null;
         } catch (_) { return null; }
         if (!suggestedStreetLoader) suggestedStreetLoader = suggestedPlanContext.createStreetLoader({
-            read: async (key, signal) => {
-                const base = typeof window.getBackendBase === 'function' ? window.getBackendBase() : '';
-                const bbox = suggestedPlanContext.streetCellBbox(key);
-                const response = await fetch(`${base}/streets/near?bbox=${encodeURIComponent(bbox.join(','))}`, { signal });
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const data = await response.json(); return Array.isArray(data?.features) ? data.features : [];
-            },
+            read: layoutInputs.streetReader(window, suggestedPlanContext),
             onIdle: () => { suggestedStreetRefreshPending = true; refreshSettledSuggestedStreets(); },
             onError: (error, key) => console.warn(`[${new Date().toISOString()}] [3D] Street lookup for layouts failed in ${key}; entrances face the longest facade.`, error)
         });
@@ -10355,43 +10321,17 @@
         });
         return suggestedPlanner.plan(feature, context);
     }
-    async function appendSuggestedFloorPlans(feature, buildingMaterial, targetGroup, variationDeps) {
+    async function appendSuggestedFloorPlans(feature, buildingMaterial, targetGroup) {
         if (xrayScope !== 'proposed' || !floorPlanGroup || !suggestedFloorPlans || !suggestedPlanContext) return false;
-        if (!feature?.geometry || feature.properties?.modelUrl || feature.properties?.floorPlans) return false;
-        // Housing and offices have suggested layouts: a building stated for another use gets none, and
-        // a stated housing use sets its ground floor (building-use.js).
-        const parts = suggestedSteppedParts(feature);
-        const uses = parts.map(part => window.BuildingUse.statedUse(part.properties));
-        if (uses.some(stated => stated && !window.BuildingUse.hasSuggestedLayout(stated))) return false;
+        const request = layoutInputs.planned(feature, layoutEnv());
+        if (!request) return false;
         const generation = buildingsWorkGeneration;
         const current = () => isActive && xrayScope === 'proposed' && generation === buildingsWorkGeneration;
-        const use = uses[0];
-        const steppedKey = parts.length > 1 ? `${feature.properties.proposalId}|${feature.properties.buildingId}` : null;
+        const { subject, parts, steppedKey, plan, heightM: height } = request;
         if (steppedKey && suggestedSteppedDone.has(steppedKey)) return suggestedSteppedDone.get(steppedKey);
-        let plan;
-        try { plan = window.UrbanRuleVariation.plannedDrawPlan(feature, plannedRepresentation, variationDeps, buildOutDisplaySalt); } catch (_) { return false; }
-        const subject = plan.buildOut || plan.massing;
-        if (!subject?.geometry) return false;
-        const height = estimateBuildingHeightMeters(subject);
-        let parcels = [];
-        try { parcels = window.LiveParcelFabric?.queryBounds?.(turf.bbox(subject), { includeCorridors: true }) || []; } catch (_) { parcels = []; }
-        // The facade design's bay width sets the room rhythm, so interior windows and the painted
-        // exterior fall into the same bays when both are shown.
-        let facadeBayWidthM = null;
-        try {
-            const city = window.CityConfigManager?.getCurrentCityId?.() || '';
-            facadeBayWidthM = buildingFacades.buildingDesign(buildingFacades.buildingKey(feature, city), height, window.STOREY_HEIGHT_M || 3.3).bayWidth;
-        } catch (_) { facadeBayWidthM = null; }
         let planned;
         try {
-            planned = await planSuggestedBuilding(subject, {
-                owner: feature, parcels, turf, generator: suggestedFloorPlans, region: suggestedRegion(),
-                roads: suggestedRoadsFor(subject), heightM: height, storeyFallbackM: window.STOREY_HEIGHT_M || 3.3,
-                neighbours: suggestedPlanContext.neighbourPool(feature, window.proposedBuildings, window.buildingFeaturePool, turf),
-                rules: facadeBayWidthM || use ? { ...(facadeBayWidthM ? { facadeBayWidthM } : {}), ...(use ? window.BuildingUse.layoutRules(use) || {} : {}) } : undefined,
-                accessOverride: suggestedAccess,
-                ...(parts.length > 1 ? { parts: parts.map(part => ({ feature: part, heightM: estimateBuildingHeightMeters(part) })) } : {})
-            });
+            planned = await planSuggestedBuilding(subject, { ...request.context, turf, generator: suggestedFloorPlans });
         } catch (error) {
             if (error.name === 'AbortError') return false;
             floorPlanErrors++;
@@ -10436,17 +10376,6 @@
         }
         if (steppedKey) suggestedSteppedDone.set(steppedKey, true);
         return true;
-    }
-
-    // The parts of the feature's building: the proposed buildings of its design sharing its
-    // buildingId (a stepped building), else the feature alone.
-    function suggestedSteppedParts(feature) {
-        const props = feature.properties || {};
-        if (!props.buildingId || props.proposalId === undefined || props.proposalId === null) return [feature];
-        const parts = (window.proposedBuildings || []).filter(other => other?.geometry && other.properties
-            && String(other.properties.proposalId) === String(props.proposalId) && other.properties.buildingId === props.buildingId
-            && !other.properties.modelUrl && !other.properties.floorPlans);
-        return parts.length > 1 && parts.includes(feature) ? parts : [feature];
     }
 
     function nativeApartmentBuilding(feature) {
@@ -10928,15 +10857,10 @@
         try {
             const proposed = Array.isArray(window.proposedBuildings) ? window.proposedBuildings : [];
             if (!suggestedExistingInScope(feature, window.PlanningViews?.getState()?.existingScope || 'all', proposed)) return settle(null);
-            const pool = Array.isArray(window.buildingFeaturePool) ? window.buildingFeaturePool : [];
             // The layout worker takes one calculation at a time: plans wait their turn, also behind
             // one a previous build left running, and one no longer wanted is skipped.
-            const run = state.queue.then(() => current() ? planSuggestedBuilding(feature, {
-                owner: feature, existing: true, parcels: [], turf, generator: suggestedFloorPlans, region: suggestedRegion(),
-                roads: suggestedRoadsFor(feature), heightM, storeyFallbackM: window.STOREY_HEIGHT_M,
-                neighbours: suggestedPlanContext.neighbourPool(feature, proposed, pool, turf),
-                accessOverride: suggestedAccess
-            }) : null);
+            const run = state.queue.then(() => current() ? planSuggestedBuilding(feature,
+                { ...layoutInputs.existing(feature, heightM, layoutEnv()).context, turf, generator: suggestedFloorPlans }) : null);
             state.queue = run.catch(() => {
                 // The awaiting caller handles this building's error. Let the next queued building start.
             });

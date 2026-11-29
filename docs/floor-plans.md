@@ -272,6 +272,11 @@ sequenceDiagram
   and the worker client (`window.__defaultFloorPlanWorker`). Its sources, rules and tests are in the interior-viewer
   repository (`src/planner`, `test/planner`, README "Planner" and its release notes); copies here are never edited.
   `frontend/js/default-floor-plan-worker.js` is the app's worker that loads it.
+- `frontend/js/estimated-layout-inputs.js` — a building's layout request, built one way for every view:
+  the subject the Planned form draws (its build-out), stepped parts, height, the facade design's bay
+  width, the stated use's rules, parcels, neighbours from the whole footprint pools, the view's Access
+  and the roads below. A building planned in two views gets the same flats, so a flat's number in an
+  X-ray address names the same flat in both.
 - `frontend/js/three-mode.js` draws the **Proposed** and **Built** X-ray views and provides the
   persistent scope buttons. The URL carries `xray=proposed` or `xray=built`. The **Access** select
   in Layers passes `accessOverride` to the planner. North-only apartments receive a red overlay. Roads for

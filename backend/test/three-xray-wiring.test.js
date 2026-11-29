@@ -471,12 +471,16 @@ describe('three-mode Xray wiring', () => {
             suggestedFloorPlans: {}, suggestedPlanContext: { planBuilding: vi.fn(() => ({ slices, floors: 4 })), neighbourPool: vi.fn(() => []) },
             window: { UrbanRuleVariation: { plannedDrawPlan: feature => ({ buildOut: feature, massing: null }) }, LiveParcelFabric: { queryBounds: () => ['parcel'] },
                 proposedBuildings: [], buildingFeaturePool: [], STOREY_HEIGHT_M: 3.3, BuildingUse: require('../../frontend/js/building-use.js') },
-            turf: { bbox: () => [0, 0, 1, 1] }, estimateBuildingHeightMeters: () => 12, suggestedRoadsFor: vi.fn(() => ['road']), suggestedRegion: () => 'HR',
+            turf: { bbox: () => [0, 0, 1, 1] }, estimateBuildingHeightMeters: () => 12, suggestedStreetsFor: vi.fn(() => ['road']),
             recordSuggestedSlice: vi.fn(), buildingFacades: { buildingKey: () => 'k', buildingDesign: () => ({ bayWidth: 3.2 }) },
             appendBuildingFloorPlans: vi.fn(() => true), polygonFeatureToMeshes: vi.fn(() => [{ userData: {} }]), createBuildingSlices: vi.fn(), appendFlaggedFlats: vi.fn(),
             ...(overrides.stubs || {})
         };
         stubs.planSuggestedBuilding = (feature, context) => stubs.suggestedPlanContext.planBuilding(feature, context);
+        // The layout inputs read the page as the 2D map does (estimated-layout-inputs.js): the same stubs, on window.
+        stubs.layoutInputs = require('../../frontend/js/estimated-layout-inputs.js');
+        stubs.window = { ...stubs.window, turf: stubs.turf, estimateBuildingHeightMeters: stubs.estimateBuildingHeightMeters,
+            __threeBuildingFacades: stubs.buildingFacades, __defaultFloorPlanContext: { regionOf: () => 'HR', ...stubs.suggestedPlanContext } };
         const [append, c] = extracted('appendSuggestedFloorPlans', `
             let xrayScope=${JSON.stringify(overrides.scope === undefined ? 'proposed' : overrides.scope)}, floorPlanGroup={}, floorPlanErrors=0, buildingsWorkGeneration=0, isActive=true;
             let plannedRepresentation='both', buildOutDisplaySalt=0, suggestedAccess='${overrides.access || 'auto'}';
@@ -484,7 +488,7 @@ describe('three-mode Xray wiring', () => {
             const suggestedPlanTotals={buildings:0,slices:0,flagged:0,apartments:0,cores:0,northFlats:0,pendingStreets:false};
             const buildingMaterials={flagged:'flagged-material',massing:'massing-material'};
             this.totals=suggestedPlanTotals;
-        `, stubs, ['suggestedSteppedParts']);
+        `, stubs, ['layoutEnv']);
         return { append, c, slices };
     }
     it('appendSuggestedFloorPlans stays out of the way outside Proposed X-ray, and never second-guesses evidence', async () => {
@@ -622,7 +626,8 @@ describe('three-mode Xray wiring', () => {
             let suggestedStreetLoader=null;
             const suggestedPlanTotals={pendingStreets:false}; this.totals=suggestedPlanTotals;`, {
             suggestedPlanContext: { streetCellKey: feature => feature.cell, streetCellBbox: () => [1, 2, 3, 4], createStreetLoader },
-            turf: { bbox: () => [0, 0, 1, 1] }, fetch, window: { getBackendBase: () => 'http://api' },
+            turf: { bbox: () => [0, 0, 1, 1] }, window: { getBackendBase: () => 'http://api', fetch },
+            layoutInputs: require('../../frontend/js/estimated-layout-inputs.js'),
             camera: { updateMatrixWorld() {}, projectionMatrix: {}, matrixWorldInverse: {}, position: {} },
             xrayBox: { min: { set() {} }, max: { set() {} }, distanceToPoint: () => 0 },
             xrayViewProjection: { multiplyMatrices() {} }, xrayFrustum: { setFromProjectionMatrix() {}, intersectsBox: () => true },
@@ -697,6 +702,7 @@ describe('three-mode Xray wiring', () => {
         const [update, c] = extracted('updateSuggestedExistingLayouts', `
             let xrayScope='built', isActive=true, realisticLayerActive=false, floorPlanGroup={}, buildingsWorkGeneration=0, buildingBuildPending=false;
             let nearbyBuildingsRevision=0, nearbyProposalBuildingsKey='near', floorPlanErrors=0, suggestedAccess='corridor';
+            let plannedRepresentation='both', buildOutDisplaySalt='';
             let existingBuildingsGroup={ visible: true }, origin3857={ x: 0, y: 0 }, apartmentAddress=null, nearbyProposalBuildings=this.records;
             const SUGGESTED_EXISTING_CAP=3, FLOOR_MODEL_RECHECK_M=20, suggestedFloorPlans={}, renderedFloorPlanKeys=new Set();
             const suggestedPlanTotals={ existing: 0, existingCapped: false }; this.totals=suggestedPlanTotals;
@@ -707,16 +713,18 @@ describe('three-mode Xray wiring', () => {
             const suggestedExistingCentres = new WeakMap();`, {
             records, camera, floorPlanProximity: require('../../frontend/js/floor-plan-proximity.js'),
             window: { buildingFeaturePool: pool, proposedBuildings: [], STOREY_HEIGHT_M: 3, ensureBuildingFootprintsForBounds: ensure,
-                BuildingUse: require('../../frontend/js/building-use.js'), BuildingHeight: require('../../frontend/js/building-height.js') },
+                BuildingUse: require('../../frontend/js/building-use.js'), BuildingHeight: require('../../frontend/js/building-height.js'),
+                turf: { bbox: feature => feature === 'circle' ? [-1, -1, 1, 1] : [feature.x, 0, feature.x, 0] }, __defaultFloorPlanContext: { neighbourPool: () => [] } },
+            layoutInputs: require('../../frontend/js/estimated-layout-inputs.js'), suggestedStreetsFor: () => null,
             L: { latLng: (lat, lng) => ({ lat, lng }), CRS: { EPSG3857: { project: ({ lat, lng }) => ({ x: lng, y: lat }) } } },
             turf: { bbox: feature => feature === 'circle' ? [-1, -1, 1, 1] : [feature.x, 0, feature.x, 0], circle: () => 'circle', point: c => c },
             lifeMercatorK: () => 1, xyToLatLng: (x, y) => ({ lng: x, lat: y }), building3DHeightMeters: bld => bld.z_max - bld.z_min,
             planSuggestedBuilding: (feature, context) => planBuilding(feature, context), suggestedPlanContext: { neighbourPool: () => [] },
-            suggestedRegion: () => 'KZ', suggestedRoadsFor: () => [], reportThreeClip: vi.fn(), updateXrayControls: vi.fn(), invalidateThreeView: vi.fn(),
+            reportThreeClip: vi.fn(), updateXrayControls: vi.fn(), invalidateThreeView: vi.fn(),
             floorPlanRenderer: { disposeGroup: group => disposed.push(group.userData.id) },
             appendBuildingFloorPlans: vi.fn(async feature => ({ isObject3D: true, parent, userData: { id: feature.properties.id, floorPlanKey: feature.properties.id } }))
         }, ['ensureSuggestedExistingPool', 'suggestedExistingCandidates', 'suggestedExistingRecords', 'planSuggestedExisting',
-            'suggestedExistingInScope', 'removeSuggestedExistingGroups', 'syncSuggestedExistingTotals', 'resetSuggestedExisting']);
+            'suggestedExistingInScope', 'removeSuggestedExistingGroups', 'syncSuggestedExistingTotals', 'resetSuggestedExisting', 'layoutEnv']);
         // X-ray Built switched on from a high overview: nothing is planned, no footprints are asked for.
         update(true);
         await flush();
