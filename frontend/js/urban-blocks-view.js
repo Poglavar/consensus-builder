@@ -329,7 +329,7 @@
                 const rect = node.getBoundingClientRect();
                 if (rect.width && rect.height) obstacles.push({ edge, rect });
             });
-            add('#map-search-slot, #username-display, #map-shell-top-right', 'top');
+            add('#map-search-slot, #username-display, #map-shell-top-right, #chat-button', 'top');
             add('#map-shell-bottom-right, .leaflet-bottom', 'bottom');
             add('.map-mode-toggle, .map-mode-walk-btn, .map-mode-realistic-btn, .map-mode-ai-btn', 'left');
             add('#urban-block-panel', win.matchMedia('(max-width: 767.98px)').matches ? 'bottom' : 'right');

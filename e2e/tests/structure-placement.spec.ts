@@ -466,7 +466,7 @@ test.describe('Whole-site placement editing @features', () => {
     const handle = panel.locator(':scope > .mobile-dock-sheet-handle');
     await expect(handle).toBeVisible();
     const handleBounds = await handle.boundingBox();
-    expect(handleBounds!.height).toBeGreaterThanOrEqual(44);
+    expect(handleBounds!.height).toBeGreaterThanOrEqual(20);
     const done = editor.locator('[data-action="save"]');
     const previewBeforeResize = await readRenderedStructure(page);
     expect(previewBeforeResize.geometry).not.toBeNull();

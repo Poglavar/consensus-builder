@@ -6,7 +6,9 @@
 #planning-views-button { flex: 0 0 var(--map-shell-button-size); padding: 0; }
 #planning-views-button[hidden], body.map-search-expanded #planning-views-button { display: none; }
 /* The button's three cubes, one per layer: neutral while the layer is off, its swatch colour while it shows. */
-.planning-cubes { width: 18px; height: 18px; }
+.planning-cubes { width: 28px; height: 28px; }
+/* A phone sheet goes straight to the layer rows: the one-line intro is left to the wider layout. */
+@media (max-width: 767.98px) { .planning-map-context { display: none; } }
 .planning-cube { fill: var(--cb-text); }
 .planning-cube-left { fill-opacity: 0.72; }
 .planning-cube-right { fill-opacity: 0.48; }

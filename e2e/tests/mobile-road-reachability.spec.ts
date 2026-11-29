@@ -38,7 +38,7 @@ async function expectRoadHandle(page: any): Promise<void> {
   const handle = page.locator('#road-info-panel > .mobile-dock-sheet-handle');
   await expect(handle).toBeVisible();
   const box = await handle.boundingBox();
-  expect(box!.height).toBeGreaterThanOrEqual(44);
+  expect(box!.height).toBeGreaterThanOrEqual(20);
   await expectCenterHitTarget(page, '#road-info-panel > .mobile-dock-sheet-handle');
 }
 

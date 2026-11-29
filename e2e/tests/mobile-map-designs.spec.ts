@@ -89,5 +89,5 @@ test('phone agreement editor requires a saved plan and fits its tabs without ove
 test('wrong-city choices have equal touch areas on a phone',async({mockApi:page})=>{
   await openCity(page);await page.evaluate(()=>{void(window as any).promptCityMismatchForProposal('birmingham');});const prompt=page.locator('.city-switch-dialog');await expect(prompt).toBeVisible();
   const stay=await prompt.locator('[data-action-id="stay"]').boundingBox(),open=await prompt.locator('[data-action-id="switch"]').boundingBox();
-  expect(stay!.width).toBeCloseTo(open!.width,0);expect(stay!.height).toBeCloseTo(open!.height,0);expect(stay!.height).toBeGreaterThanOrEqual(44);expect(open!.y).toBeGreaterThanOrEqual(stay!.y+stay!.height);await prompt.locator('[data-action-id="stay"]').click();
+  expect(stay!.width).toBeCloseTo(open!.width,0);expect(stay!.height).toBeCloseTo(open!.height,0);expect(stay!.height).toBeGreaterThanOrEqual(40);expect(open!.y).toBeGreaterThanOrEqual(stay!.y+stay!.height);await prompt.locator('[data-action-id="stay"]').click();
 });

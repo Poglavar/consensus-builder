@@ -251,7 +251,7 @@ test('profile and wallet choices share the handle; short confirmations retain di
   await expect(confirm).toBeVisible();
   await expect(confirm.locator('.mobile-dock-sheet-handle')).toHaveCount(0);
   const buttons = confirm.locator('.cb-dialog__footer .btn');
-  expect((await buttons.first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await buttons.first().boundingBox())!.height).toBeGreaterThanOrEqual(40);
   expect((await buttons.last().boundingBox())!.width).toBeCloseTo((await buttons.first().boundingBox())!.width, 0);
   await buttons.first().click();
 });

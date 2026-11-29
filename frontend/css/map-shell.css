@@ -123,6 +123,19 @@ body.three-mode-active .map-view-pill--2d {
     right: var(--map-shell-edge);
 }
 
+/* Ask Hippodamus sits under Settings, out of the top row. Its sheet covers where it was, so it is
+   hidden while that sheet is open; visibility keeps its box, which map-shell.js anchors the
+   desktop popover to. */
+.map-shell-cluster--top-right #chat-button {
+    position: absolute;
+    top: calc(100% + var(--map-shell-gap));
+    right: 0;
+}
+
+.map-shell-cluster--top-right #chat-button[aria-expanded="true"] {
+    visibility: hidden;
+}
+
 /* Wide map: three pills on the bottom edge, the same chrome as the top-right cluster, so the map
    keeps its bottom edge and the credits and scale bar share the row from the corners. */
 .map-shell-cluster--bottom-right {
@@ -386,14 +399,24 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
     color: var(--cb-text);
 }
 
+/* The top-row round buttons (Buildings and zoning, Layers, user, Settings, build-out): the glyph
+   fills most of the button, as the Hippodamus portrait does, instead of a small icon in padding. */
+:root {
+    --map-shell-icon-size: 20px;
+}
+
+:is(#map-search-slot, #map-shell-top-right) > .map-shell-button > i.fas {
+    font-size: var(--map-shell-icon-size);
+}
+
 /* A button whose content is a portrait fills the round button instead of padding an icon. */
 .map-shell-button--avatar {
     padding: 0;
 }
 
 .map-shell-button--avatar .cb-avatar-hippodamus {
-    width: calc(var(--map-shell-button-size) - 8px);
-    height: calc(var(--map-shell-button-size) - 8px);
+    width: calc(var(--map-shell-button-size) - 6px);
+    height: calc(var(--map-shell-button-size) - 6px);
 }
 
 /* The view's zoom, a small bubble pinned to the Layers button's corner (js/ui/view-zoom.js). */
@@ -523,11 +546,11 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
     }
 }
 
-/* The user button sits beside Chat and Settings. */
+/* The user button sits beside Settings. */
 #map-container .username-display {
     position: absolute;
     top: var(--map-shell-edge);
-    right: calc(var(--map-shell-edge) + 2 * (var(--map-shell-button-size) + var(--map-shell-gap)));
+    right: calc(var(--map-shell-edge) + var(--map-shell-button-size) + var(--map-shell-gap));
     height: var(--map-shell-button-size);
     box-sizing: border-box;
     min-width: 0;
@@ -915,11 +938,35 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
 
 @media (max-width: 767.98px) {
     .map-sheet {
-        --sheet-row-height: 44px;
+        --sheet-row-height: 40px;
     }
 
     .map-sheet .checkbox-group label {
-        min-height: 44px;
+        min-height: 40px;
+    }
+
+    /* Tighter sheet rhythm on a phone: less body padding and section spacing, and a folded
+       section's title is one 32 px row with no gap under it. */
+    .map-sheet-body {
+        padding: var(--cb-space-1) var(--cb-space-3) var(--cb-space-3);
+    }
+
+    .map-sheet-body > .accordion-section + .accordion-section {
+        margin-top: var(--cb-space-1);
+        padding-top: var(--cb-space-1);
+    }
+
+    .sheet-section-title {
+        min-height: 32px;
+        margin-bottom: var(--cb-space-1);
+    }
+
+    details:not([open]) > summary.sheet-section-title {
+        margin-bottom: 0;
+    }
+
+    .map-sheet-position {
+        padding: var(--cb-space-1) var(--cb-space-3) 0;
     }
 }
 
@@ -1086,7 +1133,7 @@ body.app-loading .map-shell-cluster {
     #map-container .username-display {
         padding: 6px 8px;
         gap: 4px;
-        max-width: calc(100vw - 2 * var(--map-shell-edge) - 3 * var(--map-shell-button-size) - 4 * var(--map-shell-gap) - var(--map-search-compact-width));
+        max-width: calc(100vw - 2 * var(--map-shell-edge) - 2 * var(--map-shell-button-size) - 3 * var(--map-shell-gap) - var(--map-search-compact-width));
     }
 }
 
@@ -1097,13 +1144,13 @@ body.app-loading .map-shell-cluster {
     #map-container .username-display {
         width: var(--map-shell-button-size);
         min-width: var(--map-shell-button-size);
-        padding: 6px;
+        padding: 3px;
         gap: 0;
         justify-content: center;
     }
     #map-container #username-display .user-avatar {
-        width: 28px;
-        height: 28px;
+        width: 34px;
+        height: 34px;
         box-sizing: border-box;
         border: 2px dashed var(--cb-line-strong);
     }

@@ -525,20 +525,20 @@
 
         <!-- Phase 3 hook: the selection tray mounts here, bottom-centre, while parcels are selected. -->
 
-        <!-- Chat and Settings beside the user button -->
+        <!-- Settings beside the user button, Ask Hippodamus under Settings (css/map-shell.css #chat-button) -->
         <div id="map-shell-top-right" class="map-shell-cluster map-shell-cluster--top-right">
-            <button type="button" id="chat-button" class="map-shell-button map-shell-button--avatar" data-sheet-target="chat-sheet" aria-controls="chat-sheet" aria-expanded="false" data-i18n-key="chat.title" data-i18n-attr="title,aria-label">
-                <i class="cb-avatar-hippodamus" aria-hidden="true"></i>
+            <!-- Build-out time control (js/buildout-clock.js): shown while a plan with a construction schedule is in view. -->
+            <button type="button" id="buildout-clock-button" class="map-shell-button" aria-controls="buildout-clock" aria-expanded="false"
+                title="Build-out over time" aria-label="Build-out over time" data-i18n-key="buildout.open" data-i18n-attr="title,aria-label" hidden>
+                <i class="fas fa-hourglass-half" aria-hidden="true"></i>
             </button>
             <button type="button" id="settings-button" class="map-shell-button" data-sheet-target="settings-sheet"
                 aria-controls="settings-sheet" aria-expanded="false" title="Settings" aria-label="Settings"
                 data-i18n-key="mapShell.settings" data-i18n-attr="title,aria-label">
                 <i class="fas fa-gear" aria-hidden="true"></i>
             </button>
-            <!-- Build-out time control (js/buildout-clock.js): shown while a plan with a construction schedule is in view. -->
-            <button type="button" id="buildout-clock-button" class="map-shell-button" aria-controls="buildout-clock" aria-expanded="false"
-                title="Build-out over time" aria-label="Build-out over time" data-i18n-key="buildout.open" data-i18n-attr="title,aria-label" hidden>
-                <i class="fas fa-hourglass-half" aria-hidden="true"></i>
+            <button type="button" id="chat-button" class="map-shell-button map-shell-button--avatar" data-sheet-target="chat-sheet" aria-controls="chat-sheet" aria-expanded="false" data-i18n-key="chat.title" data-i18n-attr="title,aria-label">
+                <i class="cb-avatar-hippodamus" aria-hidden="true"></i>
             </button>
         </div>
 
