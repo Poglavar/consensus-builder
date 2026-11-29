@@ -3,21 +3,20 @@ import { openCity } from '../helpers/runtime';
 import { injectMockSolanaWallet } from '../helpers/blockchain';
 
 for (const width of [1280, 375]) {
-  test(`agent setup precedes the product introduction at ${width}px`, async ({ mockApi: page }, testInfo) => {
+  test(`profile dialog focuses on identity without hackathon chrome at ${width}px`, async ({ mockApi: page }, testInfo) => {
     await page.setViewportSize({ width, height: 812 });
     await openCity(page);
     await page.locator('#username-display').click();
     const welcome = page.locator('#welcome-modal');
     await expect(welcome).toBeVisible();
-    await expect(welcome.locator('#welcome-modal-title')).toHaveText('Your agent');
+    await expect(welcome.locator('#welcome-modal-title')).toHaveText('Profile');
     await expect(welcome.locator('.welcome-identity-prompt')).toHaveCount(0);
+    await expect(welcome.locator('.welcome-product')).toHaveCount(0);
+    await expect(welcome.locator('.welcome-language-picker')).toHaveCount(0);
     const avatar = await welcome.locator('#selected-avatar').boundingBox();
     const username = await welcome.locator('#username-input').boundingBox();
-    const introduction = await welcome.locator('.welcome-product').boundingBox();
     expect(username!.y).toBeGreaterThan(avatar!.y + avatar!.height);
-    expect(introduction!.y).toBeGreaterThan(username!.y + username!.height);
-    await expect(welcome.locator('.welcome-product a')).toHaveCount(2);
-    await expect(welcome.locator('#welcome-submit-btn')).toBeVisible();
+    await expect(welcome.locator('#welcome-submit-btn')).toHaveText('Save profile');
     await page.screenshot({ path: testInfo.outputPath('agent-setup.png') });
   });
 }
@@ -70,14 +69,16 @@ for (const control of ['inactive', 'ai'] as const) {
   });
 }
 
-test('welcome links navigate and its language picker changes the active language', async ({ mockApi: page }) => {
+test('Settings language picker shows native names and changes the active language', async ({ mockApi: page }) => {
   await openCity(page);
-  await page.locator('#username-display').click();
-  const welcome = page.locator('#welcome-modal');
-  await expect(welcome).toBeVisible();
+  await page.locator('#settings-button').click();
+  const settings = page.locator('#settings-sheet');
+  await expect(settings).toBeVisible();
 
   // The picker is one cb-segmented row (no toggle): exactly the chosen language is pressed.
-  const languagePicker = welcome.locator('.welcome-language-picker');
+  const languagePicker = settings.locator('#settings-language-picker');
+  await expect(languagePicker.locator('[data-language="hr-HR"]')).toHaveText('Hrvatski');
+  await expect(languagePicker.locator('[data-language="en-GB"]')).toHaveText('English (UK)');
   // Options carry the full locale; the app language is its language part.
   for (const locale of ['es-ES', 'sr-Latn-RS', 'hr-HR', 'en-GB']) {
     const option = languagePicker.locator(`[data-language="${locale}"]`);
@@ -86,9 +87,6 @@ test('welcome links navigate and its language picker changes the active language
     await expect(option).toHaveAttribute('aria-pressed', 'true');
     await expect(languagePicker.locator('[data-language][aria-pressed="true"]')).toHaveCount(1);
   }
-
-  await welcome.locator('a[href="/hackathon-demo.html"]').click();
-  await expect(page).toHaveURL(/\/hackathon-demo\.html$/);
 });
 
 test('the profile wallet button opens the connector modal and its close button returns to the profile', async ({ mockApi: page }) => {

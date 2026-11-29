@@ -366,6 +366,7 @@
     --cb-z-dialog-top: 13000;       /* a dialog opened from a dialog */
     --cb-z-intro: 14500;           /* introduction above recovery dialogs */
     --cb-z-world: 20000;            /* the world view (globe), over every dialog */
+    --cb-z-world-dialog: 21000;     /* dialogs opened from the world view (e.g. How it works) */
     --cb-z-world-handoff: 25000;    /* the boot-time frame handing the world view over to the map */
     --cb-z-confirm: 30000;          /* confirm / alert over everything */
     --cb-z-banner: 100000;          /* multi-tab and explore banners */

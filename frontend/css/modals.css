@@ -192,6 +192,7 @@
 }
 
 body.site-intro-open { overflow: hidden; }
+body.world-view-open .cb-dialog-overlay.site-intro-overlay { z-index: var(--cb-z-world-dialog); }
 
 @media (max-width: 767.98px) {
     .cb-dialog-overlay.site-intro-overlay { padding: var(--cb-space-2); }

@@ -2501,9 +2501,9 @@
       "controlType": "button"
     },
     {
-      "id": "control-14aadbecd39c85-1",
+      "id": "control-2caab14767a4d0-1",
       "source": "index.html",
-      "markup": "<input type=\"text\" id=\"username-input\" placeholder=\"Your username\" aria-label=\"Your username\" required data-i18n-key=\"modal.welcome.usernamePlaceholder\" data-i18n-attr=\"placeholder,aria-label\">",
+      "markup": "<input type=\"text\" id=\"username-input\" placeholder=\"Profile name\" aria-label=\"Profile name\" required data-i18n-key=\"modal.welcome.usernamePlaceholder\" data-i18n-attr=\"placeholder,aria-label\">",
       "interaction": "change",
       "controlType": "text"
     },

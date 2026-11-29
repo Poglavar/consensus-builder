@@ -1517,6 +1517,14 @@
                             </div>
                         </div>
                     </div></section>
+                <section class="settings-section" data-section="language"><h3 class="settings-section-title" id="settings-language-title">
+                        <i class="fas fa-globe" aria-hidden="true"></i>
+                        <span data-i18n-key="modal.welcome.languageLabel">Language and region</span>
+                    </h3>
+                    <div class="sheet-section-body">
+                        <div id="settings-language-picker" class="cb-segmented settings-language-picker" data-language-switcher
+                            role="group" aria-labelledby="settings-language-title"></div>
+                    </div></section>
                 <!-- Where published agreements, plans and designs are read from (js/chain/read-source.js,
                      wired in js/ui/settings-panel.js); the Lists show the same choice. -->
                 <section class="settings-section" data-section="read-source"><h3 class="settings-section-title" id="read-source-title">
@@ -2987,7 +2995,7 @@
             aria-labelledby="welcome-modal-title">
             <div class="cb-dialog__header">
                 <div class="welcome-modal__heading">
-                    <h2 id="welcome-modal-title" class="cb-dialog__title" data-i18n-key="modal.welcome.profileTitle">Your agent</h2>
+                    <h2 id="welcome-modal-title" class="cb-dialog__title" data-i18n-key="modal.welcome.profileTitle">Profile</h2>
                 </div>
                 <button type="button" id="welcome-close-btn" class="close-circle-btn" aria-label="Close welcome dialog"
                     title="Close welcome dialog" data-i18n-key="modal.welcome.closeLabel" data-i18n-attr="aria-label,title"
@@ -3013,13 +3021,8 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <input type="text" id="username-input" placeholder="Your username" aria-label="Your username" required
+                        <input type="text" id="username-input" placeholder="Profile name" aria-label="Profile name" required
                             data-i18n-key="modal.welcome.usernamePlaceholder" data-i18n-attr="placeholder,aria-label">
-                    </div>
-                    <div class="form-group">
-                        <div id="welcome-language-label" class="welcome-field-label" data-i18n-key="modal.welcome.languageLabel">Language and region</div>
-                        <div id="welcome-language-picker" class="cb-segmented welcome-language-picker" data-language-switcher
-                            role="group" aria-labelledby="welcome-language-label"></div>
                     </div>
                     <div id="takeover-section" class="takeover-section" hidden>
                         <p id="takeover-message"></p>
@@ -3031,23 +3034,6 @@
                         </div>
                     </div>
                 </form>
-                <section class="welcome-product" aria-labelledby="welcome-product-title">
-                    <p class="cb-kicker" data-i18n-key="modal.welcome.kicker">Consensus Builder · Urban Game Theory</p>
-                    <h3 id="welcome-product-title" class="welcome-product__title" data-i18n-key="modal.welcome.title">Hyperstition: Markets for Possible Cities</h3>
-                    <p class="welcome-product-statement" data-i18n-key="modal.welcome.statement">Humans and agents imagine, propose, fund and forecast changes to real parcels. Public records decide which possible futures became real.</p>
-                    <div class="welcome-product-flow" role="list" aria-label="Product flow" data-i18n-key="modal.welcome.flowLabel" data-i18n-attr="aria-label">
-                        <span class="cb-badge" role="listitem" data-i18n-key="modal.welcome.flowImagine">Imagine</span>
-                        <span class="cb-badge" role="listitem" data-i18n-key="modal.welcome.flowPropose">Propose</span>
-                        <span class="cb-badge" role="listitem" data-i18n-key="modal.welcome.flowBack">Back</span>
-                        <span class="cb-badge" role="listitem" data-i18n-key="modal.welcome.flowForecast">Forecast</span>
-                        <span class="cb-badge" role="listitem" data-i18n-key="modal.welcome.flowAttest">Attest</span>
-                        <span class="cb-badge" role="listitem" data-i18n-key="modal.welcome.flowRealize">Realize</span>
-                    </div>
-                    <div class="cb-link-row welcome-hackathon-links">
-                        <a class="cb-link" href="/hackathon-demo.html" data-i18n-key="modal.welcome.demoLink">Open the live hackathon demo</a>
-                        <a class="cb-link" href="/deck.html" data-i18n-key="modal.welcome.deckLink">Read the pitch deck</a>
-                    </div>
-                </section>
                 <div class="welcome-wallet-entry" aria-live="polite">
                     <button type="button" id="welcome-wallet-connect-btn" class="btn btn-secondary btn-block"
                         onclick="handleWalletButtonClick()">
@@ -3058,7 +3044,7 @@
             </div>
             <div class="cb-dialog__footer">
                 <button type="submit" form="welcome-form" class="btn btn-primary btn-block cb-shimmer" id="welcome-submit-btn"
-                    data-i18n-key="modal.welcome.submit">Get Started</button>
+                    data-i18n-key="modal.welcome.submit">Save profile</button>
             </div>
         </div>
     </div>

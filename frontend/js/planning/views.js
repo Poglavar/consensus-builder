@@ -1394,7 +1394,10 @@
             lastSettings = signature;
             try { root.PersistentStorage.setItem('cb_planning_display', JSON.stringify(core.settings(state))); } catch (_) { }
             const url = new URL(location.href); url.searchParams.delete('planning');
-            for (const [key, value] of Object.entries(core.settings(state))) url.searchParams.set(key, value);
+            for (const [key, value] of Object.entries(core.settings(state))) {
+                if (value === core.defaults[key]) url.searchParams.delete(key);
+                else url.searchParams.set(key, value);
+            }
             history.replaceState(history.state, '', url);
             const proposed = document.getElementById('showProposedBuildings');
             if (proposed && !proposed.checked && view.proposed !== 'off') { proposed.checked = true; root.toggleLayer?.('proposedBuildings'); }

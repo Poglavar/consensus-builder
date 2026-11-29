@@ -46,5 +46,16 @@
     win.i18n.onChange(syncReadSource);
     win.addEventListener('i18n:translationsLoaded', syncReadSource);
     syncReadSource();
+    // Language and region picker lives beside Appearance in Settings (shared with the Profile dialog).
+    const languagePicker = doc.getElementById('settings-language-picker');
+    if (languagePicker && typeof win.renderLanguageOptionsHtml === 'function' && typeof win.bindLanguageSegmented === 'function') {
+        const renderLanguages = () => {
+            const active = win.i18n.getLocale?.() || 'en-GB';
+            languagePicker.innerHTML = win.renderLanguageOptionsHtml(active);
+        };
+        renderLanguages();
+        win.bindLanguageSegmented(languagePicker);
+        win.addEventListener('i18n:translationsLoaded', renderLanguages);
+    }
     win.SettingsPanel = Object.freeze({ openReference });
 })(window);

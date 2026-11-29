@@ -2577,7 +2577,7 @@
             }
         },
         "welcome": {
-            "profileTitle": "Your agent",
+            "profileTitle": "Profile",
             "kicker": "Consensus Builder · Urban Game Theory",
             "title": "Hyperstition: Markets for Possible Cities",
             "statement": "Humans and agents imagine, propose, fund and forecast changes to real parcels. Public records decide which possible futures became real.",
@@ -2598,10 +2598,10 @@
             "avatarUsed": "Avatar already in use",
             "avatarSelected": "Avatar {{index}} selected",
             "languageLabel": "Language and region",
-            "usernamePlaceholder": "Your username",
+            "usernamePlaceholder": "Profile name",
             "takeoverYes": "Yes",
             "takeoverNo": "No",
-            "submit": "Get started",
+            "submit": "Save profile",
             "takeoverMessage": "Taking over agent {{agentLink}} (Yes/No)",
             "takeoverSuccess": "Welcome back, {{agentName}}! You've taken control of your agent.",
             "takeoverLog": "{{agentName}} logged in and took control of their agent."
@@ -7215,10 +7215,14 @@
         },
         "legend": {
             "toggle": "Map legend",
-            "title": "Parcel coverage by country and region",
+            "title": "Parcel data coverage",
             "full": "Full country or region coverage",
             "mostly": "Full coverage, but checks failed in a few cities",
-            "cities": "City with parcels in the app"
+            "cities": "City with parcels in the app",
+            "ready": "Ready to explore",
+            "partial": "Partial open data",
+            "none": "No parcel data yet",
+            "agreements": "City with parcels · number = active agreements"
         },
         "coverage": {
             "full": {

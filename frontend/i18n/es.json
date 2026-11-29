@@ -2602,7 +2602,7 @@
             }
         },
         "welcome": {
-            "profileTitle": "Tu agente",
+            "profileTitle": "Perfil",
             "kicker": "Consensus Builder · Urban Game Theory",
             "title": "Un mercado para cambios reales del suelo",
             "statement": "Personas y agentes proponen, financian y pronostican cambios en parcelas reales, mientras los registros públicos resuelven qué ocurrió.",
@@ -2621,10 +2621,10 @@
             "avatarUsed": "Avatar ya en uso",
             "avatarSelected": "Avatar {{index}} seleccionado",
             "languageLabel": "Idioma y región",
-            "usernamePlaceholder": "Tu nombre de usuario",
+            "usernamePlaceholder": "Nombre del perfil",
             "takeoverYes": "Sí",
             "takeoverNo": "No",
-            "submit": "Comenzar",
+            "submit": "Guardar perfil",
             "takeoverMessage": "Tomar control del agente {{agentLink}} (Sí/No)",
             "takeoverSuccess": "¡Bienvenido de nuevo, {{agentName}}! Has retomado el control de tu agente.",
             "takeoverLog": "{{agentName}} inició sesión y tomó el control de su agente.",
@@ -7242,10 +7242,14 @@
         },
         "legend": {
             "toggle": "Leyenda del mapa",
-            "title": "Cobertura catastral por país y región",
+            "title": "Cobertura de datos catastrales",
             "full": "Cobertura completa del país o la región",
             "mostly": "Cobertura completa, pero la comprobación falló en algunas ciudades",
-            "cities": "Ciudad con parcelas en la app"
+            "cities": "Ciudad con parcelas en la app",
+            "ready": "Listo para explorar",
+            "partial": "Datos abiertos parciales",
+            "none": "Aún sin datos de parcelas",
+            "agreements": "Ciudad con parcelas · número = acuerdos activos"
         },
         "coverage": {
             "full": {

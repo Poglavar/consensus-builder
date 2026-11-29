@@ -455,10 +455,18 @@
         });
         legendToggle.appendChild(el('i', 'fas fa-list-ul', { 'aria-hidden': 'true' }));
         const legendContent = el('div', 'world-legend__content', { id: 'world-legend-content' });
+        const legendBrand = el('div', 'world-legend__brand');
+        const legendBrandInfo = el('span', 'world-legend__brand-info');
+        const legendLogo = el('img', 'world-legend__logo', { src: 'images/consensus-builder-logo.png', alt: '' });
+        const legendName = el('span', 'world-legend__name');
+        legendBrandInfo.append(legendLogo, legendName);
+        const legendHow = el('button', 'cb-link world-legend__how', { type: 'button' });
+        legendHow.addEventListener('click', () => { global.openSiteIntro?.(); });
+        legendBrand.append(legendBrandInfo, legendHow);
         const legendTitle = el('p', 'world-legend__title');
         const legendList = el('ul', 'world-legend__list');
         const legendCities = el('p', 'world-legend__cities');
-        legendContent.append(legendTitle, legendList, legendCities);
+        legendContent.append(legendBrand, legendTitle, legendList, legendCities);
         legend.append(legendToggle, legendContent);
         overview.appendChild(legend);
         const activity = global.WorldActivity.mount(overview, { t, reducedMotion: reduce, coverage });
@@ -515,19 +523,23 @@
             const legendLabel = t('world.legend.toggle', 'Map legend');
             legendToggle.setAttribute('aria-label', legendLabel);
             legendToggle.title = legendLabel;
-            legendTitle.textContent = t('world.legend.title', 'Parcel coverage by country and region');
+            legendName.textContent = t('sidebar.header.title', 'Consensus Builder');
+            legendHow.textContent = t('siteIntro.reopen', 'How it works');
+            legendTitle.textContent = t('world.legend.title', 'Parcel data coverage');
             legendList.textContent = '';
-            global.WorldCoverage.COVERAGE_LEVELS.forEach(level => {
+            [
+                ['full', t('world.legend.ready', 'Ready to explore')],
+                ['partial', t('world.legend.partial', 'Partial open data')],
+                ['unknown', t('world.legend.none', 'No parcel data yet')]
+            ].forEach(([tier, label]) => {
                 const li = el('li', 'world-legend__item');
-                // Regions are painted too, so the green entry cannot say "country".
-                const label = level === 'full' ? t('world.legend.full', 'Full country or region coverage')
-                    : level === 'mostly' ? t('world.legend.mostly', 'Full coverage, but checks failed in a few cities')
-                    : t('world.coverage.' + level + '.short', COVERAGE_LABELS[level]);
-                li.append(el('span', 'world-tier-dot world-tier-dot--' + level), el('span', '', { text: label }));
+                li.append(el('span', 'world-tier-dot world-tier-dot--' + tier), el('span', '', { text: label }));
                 legendList.appendChild(li);
             });
             legendCities.textContent = '';
-            legendCities.append(el('span', 'world-tier-dot world-tier-dot--city'), el('span', '', { text: t('world.legend.cities', 'City with parcels in the app') }));
+            const sample = el('span', 'world-legend__badge-sample', { 'aria-hidden': 'true' });
+            sample.append(el('span', 'world-tier-dot world-tier-dot--city'), el('span', 'world-legend__badge-count', { text: '12' }));
+            legendCities.append(sample, el('span', '', { text: t('world.legend.agreements', 'City with parcels · number = active agreements') }));
             activity.render();
             if (selected) renderPopup();
         }

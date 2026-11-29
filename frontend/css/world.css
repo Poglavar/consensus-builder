@@ -291,6 +291,44 @@ body.world-view-open {
     display: none;
 }
 
+.world-legend__brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cb-space-3);
+    padding-bottom: var(--cb-space-2);
+    margin-bottom: var(--cb-space-2);
+    border-bottom: 1px solid var(--cb-line-glass);
+}
+
+.world-legend__brand-info {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cb-space-2);
+    min-width: 0;
+}
+
+.world-legend__logo {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: 0.92;
+}
+
+.world-legend__name {
+    font-size: var(--cb-text-sm);
+    font-weight: var(--cb-weight-semibold);
+    color: var(--cb-text-strong);
+    white-space: nowrap;
+}
+
+.world-legend__how {
+    flex: none;
+    white-space: nowrap;
+}
+
 .world-legend__title {
     margin: 0 0 8px;
     font-size: 11px;
@@ -336,11 +374,26 @@ body.world-view-open {
     padding-top: 8px;
     border-top: 1px solid var(--cb-line-glass);
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 9px;
-    max-width: 260px;
+    max-width: 270px;
     font-size: 12px;
     line-height: 1.35;
+}
+
+.world-legend__badge-sample {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cb-space-1);
+    padding: 2px 7px;
+    border: 1px solid var(--cb-success);
+    border-radius: var(--cb-radius-pill);
+    background: var(--cb-glass-sheet);
+    font-size: var(--cb-text-xs);
+    font-weight: var(--cb-weight-semibold);
+    color: var(--cb-success);
+    font-variant-numeric: tabular-nums;
 }
 
 .world-tier-dot--city {

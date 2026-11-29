@@ -108,7 +108,7 @@ test.describe('Browser-readable controls', () => {
 
   test('account and avatar controls expose their purpose and support native keyboard activation', async ({ mockApi: page }) => {
     await openCity(page);
-    const account = page.getByRole('button', { name: /^Your agent:/ });
+    const account = page.getByRole('button', { name: /^Profile:/ });
     await expect(account).toHaveJSProperty('tagName', 'BUTTON');
     await account.press('Space');
     const welcome = page.locator('#welcome-modal');
@@ -120,10 +120,12 @@ test.describe('Browser-readable controls', () => {
     await welcome.locator('.avatar-option').nth(1).press('Enter');
     await expect(avatar).toHaveAccessibleName(/Choose your avatar Avatar 1 selected/);
     await expect(avatar).toBeFocused();
-    await welcome.getByRole('button', { name: 'Switch to French', exact: true }).click();
-    await expect(welcome.getByRole('button', { name: 'Choisissez votre avatar Avatar 1 sélectionné', exact: true })).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('button', { name: /^Votre agent:/ })).toBeFocused();
+    await expect(page.getByRole('button', { name: /^Profile:/ })).toBeFocused();
+    await page.locator('#settings-button').click();
+    await page.locator('#settings-sheet').getByRole('button', { name: 'Switch to French', exact: true }).click();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: /^Profil:/ })).toBeVisible();
   });
 
   test('parcel tabs navigate only visible tabs and expose their associated panels', async ({ mockApi: page }) => {

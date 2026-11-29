@@ -1425,7 +1425,7 @@
             "flowBack": "Retour",
             "avatarAlt": "Avatar",
             "flowPropose": "Proposer",
-            "profileTitle": "Votre agent",
+            "profileTitle": "Profil",
             "kicker": "Consensus Builder · Urban Game Theory",
             "title": "Hyperstition : des marchés pour les villes possibles",
             "statement": "Humains et agents imaginent, proposent, financent et prévoient des transformations de parcelles réelles. Les registres publics déterminent quels futurs possibles sont devenus réalité.",
@@ -1443,8 +1443,8 @@
             "avatarUsed": "Avatar déjà utilisé",
             "avatarSelected": "Avatar {{index}} sélectionné",
             "languageLabel": "Langue et région",
-            "usernamePlaceholder": "Votre nom d’utilisateur",
-            "submit": "Commencer",
+            "usernamePlaceholder": "Nom du profil",
+            "submit": "Enregistrer le profil",
             "takeoverMessage": "Prendre le contrôle de l’agent {{agentLink}} (Oui/Non)",
             "takeoverSuccess": "Bon retour, {{agentName}} ! Vous avez pris le contrôle de votre agent.",
             "takeoverLog": "{{agentName}} s’est connecté et a pris le contrôle de son agent."
@@ -6217,10 +6217,14 @@
         },
         "legend": {
             "toggle": "Légende de la carte",
-            "title": "Couverture parcellaire par pays et par région",
+            "title": "Couverture des données parcellaires",
             "full": "Couverture complète du pays ou de la région",
             "mostly": "Couverture complète, mais vérifications infructueuses dans quelques villes",
-            "cities": "Ville avec des parcelles dans l’application"
+            "cities": "Ville avec des parcelles dans l’application",
+            "ready": "Prêt à explorer",
+            "partial": "Données ouvertes partielles",
+            "none": "Pas encore de données parcellaires",
+            "agreements": "Ville avec parcelles · nombre = accords actifs"
         },
         "coverage": {
             "full": {

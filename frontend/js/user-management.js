@@ -532,13 +532,22 @@ function currentLocaleUM() {
     return i18nApi && typeof i18nApi.getLocale === 'function' ? i18nApi.getLocale() : 'en-GB';
 }
 
+// Compact native name for locale pills so every choice shows its real script/region without flag soup.
+function shortLocaleLabel(choice) {
+    if (choice.locale === 'en-GB') return 'English (UK)';
+    if (choice.locale === 'en-US') return 'English (US)';
+    if (choice.locale === 'es-ES') return 'Español (ES)';
+    if (choice.locale === 'es-CO') return 'Español (CO)';
+    return choice.name;
+}
+
 // The options of a picker, for a container that already is the cb-segmented group.
 function renderLanguageOptionsHtml(activeLocale) {
     return getI18nApiUM().getLocaleChoices().map(choice => {
         const label = escapeHtml(translateUM(choice.key, choice.name));
         const pressed = choice.locale === activeLocale ? 'true' : 'false';
-        const code = choice.locale.split('-')[0].toUpperCase();
-        return `<button type="button" class="cb-segmented__option" data-language="${choice.locale}" aria-pressed="${pressed}" title="${label}" aria-label="${label}" data-i18n-key="${choice.key}" data-i18n-attr="title,aria-label"><span aria-hidden="true">${choice.flag}</span> <bdi>${code}</bdi></button>`;
+        const visibleName = escapeHtml(shortLocaleLabel(choice));
+        return `<button type="button" class="cb-segmented__option" data-language="${choice.locale}" aria-pressed="${pressed}" title="${label}" aria-label="${label}" data-i18n-key="${choice.key}" data-i18n-attr="title,aria-label"><bdi>${visibleName}</bdi></button>`;
     }).join('');
 }
 
@@ -834,16 +843,16 @@ function updateUsernameDisplay() {
         const badgeHtml = unseenCount > 0 ?
             `<span class="cb-badge cb-badge--count notification-badge">${unseenCount}</span>` : '';
 
-        // Get wallet status for icon
+        // Show the wallet link icon only once a wallet is connected; an unconnected guest is normal.
         const walletState = window.walletManager ? window.walletManager.getState() : null;
         const isConnected = walletState && walletState.status === 'connected';
         const statusIcon = isConnected
             ? '<i class="fa-solid fa-link wallet-status-icon connected" title="Wallet connected"></i>'
-            : '<i class="fa-solid fa-link-slash wallet-status-icon disconnected" title="Wallet disconnected"></i>';
+            : '';
 
         // The phone bubble shows the avatar alone and reads the state off this attribute.
         usernameDisplay.dataset.wallet = isConnected ? 'connected' : 'disconnected';
-        usernameDisplay.setAttribute('aria-label', `${translateUM('modal.welcome.profileTitle', 'Your agent')}: ${currentUserAgent.name}`);
+        usernameDisplay.setAttribute('aria-label', `${translateUM('modal.welcome.profileTitle', 'Profile')}: ${currentUserAgent.name}`);
         // Replace content with avatar, name, and status icon
         usernameDisplay.innerHTML = `
             <img src="${getAvatarImagePath(currentUserAgent.avatarIndex)}" alt="" class="user-avatar">
@@ -2230,6 +2239,7 @@ window.updateAgentDialogWalletButton = updateAgentDialogWalletButton;
 window.updateAgentDialogChainInfo = updateAgentDialogChainInfo;
 window.refreshUserEthBalanceDisplay = refreshUserEthBalanceDisplay;
 window.openTakeoverAgentDialog = openTakeoverAgentDialog;
+window.renderLanguageOptionsHtml = renderLanguageOptionsHtml;
 window.renderLanguagePickerHtml = renderLanguagePickerHtml;
 window.bindLanguageSegmented = bindLanguageSegmented;
 window.isProposalDeepLink = isProposalDeepLinkPath;

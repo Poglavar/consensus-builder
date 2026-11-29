@@ -2599,7 +2599,7 @@
             }
         },
         "welcome": {
-            "profileTitle": "Vaš agent",
+            "profileTitle": "Profil",
             "kicker": "Consensus Builder · Urban Game Theory",
             "title": "Tržište za stvarne promjene zemljišta",
             "statement": "Ljudi i agenti predlažu, financiraju i prognoziraju promjene na stvarnim česticama, dok javni registri potvrđuju što se doista dogodilo.",
@@ -2618,10 +2618,10 @@
             "avatarUsed": "Avatar je već u upotrebi",
             "avatarSelected": "Avatar {{index}} odabran",
             "languageLabel": "Jezik i regija",
-            "usernamePlaceholder": "Vaše korisničko ime",
+            "usernamePlaceholder": "Ime profila",
             "takeoverYes": "Da",
             "takeoverNo": "Ne",
-            "submit": "Započni",
+            "submit": "Spremi profil",
             "takeoverMessage": "Preuzimanje agenta {{agentLink}} (Da/Ne)",
             "takeoverSuccess": "Dobrodošao natrag, {{agentName}}! Preuzeo si kontrolu nad svojim agentom.",
             "takeoverLog": "{{agentName}} se prijavio i preuzeo kontrolu nad svojim agentom.",
@@ -7255,10 +7255,14 @@
         },
         "legend": {
             "toggle": "Legenda karte",
-            "title": "Pokrivenost česticama po državama i regijama",
+            "title": "Pokrivenost podacima o česticama",
             "full": "Potvrđeno za cijelu državu ili regiju",
             "mostly": "Cijela pokrivenost, ali provjera nije prošla u nekoliko gradova",
-            "cities": "Grad s česticama u aplikaciji"
+            "cities": "Grad s česticama u aplikaciji",
+            "ready": "Spremno za istraživanje",
+            "partial": "Djelomični otvoreni podaci",
+            "none": "Još nema podataka o česticama",
+            "agreements": "Grad s česticama · broj = aktivni sporazumi"
         },
         "coverage": {
             "full": {

@@ -92,7 +92,7 @@ test('all locale buttons fit in a phone dialog and support Arabic, Russian and K
   await expect(page.locator('#proposals-button .map-shell-button-label')).toHaveText('القوائم');
   await expect(picker.locator('[aria-busy="true"]')).toHaveCount(0);
   const russian = picker.locator('[data-language="ru-RU"]');
-  await expect(russian).toContainText('RU');
+  await expect(russian).toContainText('Русский');
   await russian.focus();
   await russian.press('Enter');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');

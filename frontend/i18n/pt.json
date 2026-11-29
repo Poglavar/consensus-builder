@@ -1425,7 +1425,7 @@
             "flowBack": "Voltar",
             "avatarAlt": "Avatar",
             "flowPropose": "Propor",
-            "profileTitle": "O seu agente",
+            "profileTitle": "Perfil",
             "kicker": "Consensus Builder · Urban Game Theory",
             "title": "Hiperstição: mercados para cidades possíveis",
             "statement": "Pessoas e agentes imaginam, propõem, financiam e preveem alterações a parcelas reais. Os registos públicos determinam quais dos futuros possíveis se tornaram realidade.",
@@ -1443,8 +1443,8 @@
             "avatarUsed": "Avatar já em utilização",
             "avatarSelected": "Avatar {{index}} selecionado",
             "languageLabel": "Idioma e região",
-            "usernamePlaceholder": "O seu nome de utilizador",
-            "submit": "Começar",
+            "usernamePlaceholder": "Nome do perfil",
+            "submit": "Guardar perfil",
             "takeoverMessage": "Assumir o controlo do agente {{agentLink}} (Sim/Não)",
             "takeoverSuccess": "Bem-vindo de volta, {{agentName}}! Assumiu o controlo do seu agente.",
             "takeoverLog": "{{agentName}} iniciou sessão e assumiu o controlo do seu agente."
@@ -6217,10 +6217,14 @@
         },
         "legend": {
             "toggle": "Legenda do mapa",
-            "title": "Cobertura de parcelas por país e região",
+            "title": "Cobertura de dados de parcelas",
             "full": "Cobertura total do país ou da região",
             "mostly": "Cobertura total, mas as verificações falharam em algumas cidades",
-            "cities": "Cidade com parcelas na aplicação"
+            "cities": "Cidade com parcelas na aplicação",
+            "ready": "Pronto para explorar",
+            "partial": "Dados abertos parciais",
+            "none": "Ainda sem dados de parcelas",
+            "agreements": "Cidade com parcelas · número = acordos ativos"
         },
         "coverage": {
             "full": {

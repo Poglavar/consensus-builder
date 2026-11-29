@@ -7,6 +7,8 @@
 #settings-sheet .settings-brand .cb-badge { flex-shrink: 0; font-size: var(--cb-text-xs); white-space: nowrap; }
 #settings-sheet .settings-content { min-height: 0; flex: 1 1 auto; overflow-y: auto; }
 .settings-section { min-width: 0; }
+.settings-language-picker { gap: var(--cb-space-1); }
+.settings-language-picker > .cb-segmented__option { font-size: var(--cb-text-sm); padding: var(--cb-space-1) var(--cb-space-2); }
 .settings-section + .settings-section, .settings-advanced { margin-top: var(--cb-space-4); padding-top: var(--cb-space-4); border-top: 1px solid var(--cb-line); }
 #settings-sheet .settings-section-title { display: flex; align-items: center; gap: var(--cb-space-2); margin: 0 0 var(--cb-space-2); font-size: var(--cb-text-base); font-weight: var(--cb-weight-semibold); line-height: var(--cb-leading); }
 .settings-links { display: grid; gap: var(--cb-space-2); }
