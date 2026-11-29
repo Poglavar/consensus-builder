@@ -1,4 +1,4 @@
-/* InteriorPlanner 1.20.0 — generated from the interior-viewer repository; do not edit. */
+/* InteriorPlanner 1.21.0 — generated from the interior-viewer repository; do not edit. */
 var InteriorGeometryDependency = typeof module === "object" && module.exports ? require("./interior-geometry.js") : globalThis.InteriorGeometry;
 "use strict";
 var InteriorPlanner = (() => {
@@ -887,7 +887,7 @@ var InteriorPlanner = (() => {
           }
           const service = [["bathroom", BATH_WIDTH_M]];
           const restW = Wx - hallW - P - BATH_WIDTH_M - P;
-          if (restW >= KITCHEN_WIDTH_M - 0.4 && beds > 0) service.push(["kitchen", restW]);
+          if (restW >= KITCHEN_WIDTH_M - 0.4 && beds > 0 && !env.reconstruct) service.push(["kitchen", restW]);
           else if (restW >= 1) service.push(["storage", restW]);
           let cursor = hallW + P;
           partition(hallW, hallW + P, zoneY0, Dy);
@@ -968,7 +968,8 @@ var InteriorPlanner = (() => {
               for (let i = 0; i < pts.length && pts.length > 3; i++) {
                 const p = pts[(i + pts.length - 1) % pts.length], q = pts[i], r = pts[(i + 1) % pts.length];
                 const twice = Math.abs((q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1]));
-                if (len(vec(p, q)) < 0.02 || twice < 4e-3) {
+                const out = vec(q, p), back = vec(q, r), needle = out[0] * back[0] + out[1] * back[1] > 0.99996 * len(out) * len(back);
+                if (len(vec(p, q)) < 0.02 || twice < 4e-3 || needle) {
                   pts.splice(i, 1);
                   changed = true;
                   i--;
@@ -990,6 +991,10 @@ var InteriorPlanner = (() => {
         const HALL_SHARE = 0.18;
         const HALL_NO_LAYOUT = 0.45;
         const DOOR_RUN_M = INTERIOR_DOOR_M + 0.3;
+        const CORRIDOR_M = 1.4;
+        const SERVICE = /* @__PURE__ */ new Set(["bathroom", "wc", "storage"]);
+        const SERVICE_DOOR_M = 0.7, SERVICE_RUN_M = SERVICE_DOOR_M + 0.2;
+        const doorRun = (kind) => SERVICE.has(kind) ? SERVICE_RUN_M : DOOR_RUN_M;
         function bundle(t, features) {
           const parts = features.filter(Boolean).flatMap(polygonsOf);
           return parts.length ? t.multiPolygon(parts) : null;
@@ -1016,7 +1021,7 @@ var InteriorPlanner = (() => {
           return edges;
         }
         function sharedStretches(a, b, minM = 0.05) {
-          const others = outlineEdges(b), found = [];
+          const others = outlineEdges(b), pieces = [];
           for (const e of outlineEdges(a)) {
             const spans = [];
             for (const o of others) {
@@ -1030,7 +1035,7 @@ var InteriorPlanner = (() => {
             spans.sort((x, y) => x[0] - y[0]);
             let run = null;
             const keep = () => {
-              if (run && run[1] - run[0] >= minM) found.push({ p: add(e.a, e.d, run[0]), q: add(e.a, e.d, run[1]), d: e.d, out: e.out, lengthM: run[1] - run[0] });
+              if (run && run[1] - run[0] > 1e-3) pieces.push({ p: add(e.a, e.d, run[0]), q: add(e.a, e.d, run[1]), d: e.d, out: e.out, lengthM: run[1] - run[0] });
             };
             for (const span of spans) {
               if (run && span[0] <= run[1] + 0.02) run[1] = Math.max(run[1], span[1]);
@@ -1041,7 +1046,24 @@ var InteriorPlanner = (() => {
             }
             keep();
           }
-          return found;
+          const found = [];
+          for (const piece of pieces) {
+            const before = found.find((f) => f.d[0] * piece.d[0] + f.d[1] * piece.d[1] > 0.9995 && len(vec(f.q, piece.p)) <= 0.03);
+            const after = found.find((f) => f !== before && f.d[0] * piece.d[0] + f.d[1] * piece.d[1] > 0.9995 && len(vec(piece.q, f.p)) <= 0.03);
+            if (before) {
+              before.q = piece.q;
+              before.lengthM = len(vec(before.p, before.q));
+            }
+            if (before && after) {
+              before.q = after.q;
+              before.lengthM = len(vec(before.p, before.q));
+              found.splice(found.indexOf(after), 1);
+            } else if (!before && after) {
+              after.p = piece.p;
+              after.lengthM = len(vec(after.p, after.q));
+            } else if (!before) found.push({ ...piece });
+          }
+          return found.filter((stretch) => stretch.lengthM >= minM);
         }
         const sharedLength = (a, b) => sharedStretches(a, b).reduce((sum, stretch) => sum + stretch.lengthM, 0);
         function squeezedZones(t, feature, minM = SQUEEZE_M, minM2 = 0.2) {
@@ -1157,228 +1179,338 @@ var InteriorPlanner = (() => {
           out.partitions.push(...solid);
           const P = PARTITION_M, wallM = env.wallM, flatM2 = area(flat);
           const at = (f, s, depth) => add(add(f.a, f.d, s), f.inward, wallM + depth);
-          const depthBehind = (f, s) => {
-            let d = 0;
-            while (d < 40 && inside(flat, at(f, s, d + 0.1))) d += 0.2;
-            let lo = Math.max(0, d - 0.1), hi = d + 0.1;
-            for (let i = 0; i < 5; i++) {
-              const mid = (lo + hi) / 2;
-              if (inside(flat, at(f, s, mid))) lo = mid;
-              else hi = mid;
+          const known = typeof env.bedrooms === "number" && Number.isFinite(env.bedrooms);
+          const works = (kind, polygon) => roomWorks(env, kind, polygon);
+          const joined = (a, b) => joinedFloor(t, a, b);
+          const arrange = (floor, kept) => {
+            const depthBehind = (f, s) => {
+              let d = 0;
+              while (d < 40 && inside(floor, at(f, s, d + 0.1))) d += 0.2;
+              let lo = Math.max(0, d - 0.1), hi = d + 0.1;
+              for (let i = 0; i < 8; i++) {
+                const mid = (lo + hi) / 2;
+                if (inside(floor, at(f, s, mid))) lo = mid;
+                else hi = mid;
+              }
+              return lo;
+            };
+            const runs = [];
+            for (const f of env.facades) {
+              if (f.blind || f.party && !f.partyRuns?.length) continue;
+              const run = facadeRun(t, floor, f, wallM);
+              if (!run) continue;
+              const corners = polygonsOf(floor).flatMap((rings) => rings.flatMap((ring) => ring.map((p) => (p[0] - f.a[0]) * f.d[0] + (p[1] - f.a[1]) * f.d[1])));
+              for (const [r0, r1] of freeRuns(f, run, 1.2)) for (const { t0, t1, avail, cut0, cut1 } of evenDepths(r0, r1, (s) => depthBehind(f, s), corners)) {
+                if (avail < 1.5) continue;
+                const service = t1 - t0 >= LONG_RUN_M ? HALL_ONLY_M : SERVICE_MIN_M;
+                const depthM = avail < ROOM_MIN_DEPTH_M + HALL_ONLY_M ? avail : avail < ROOM_MIN_DEPTH_M + service ? avail - HALL_ONLY_M : avail <= ROOM_DEPTH_M + service ? avail - service : Math.min(ROOM_DEEP_M, Math.max(ROOM_DEPTH_M, (avail - service) / 2));
+                const seen = (env.observedFacades || []).filter((o) => o.facadeIndex === f.index && o.centre >= t0 && o.centre <= t1);
+                const windows = seen.filter((o) => o.kind === "window" || o.kind === "balcony_door").map((o) => o.run || [o.centre, o.centre]);
+                if (env.reconstruct && seen.length && !windows.length && seen.every((o) => ["blank", "stair_window"].includes(o.kind))) continue;
+                runs.push({ f, t0, t1, cut0, cut1, depthM, windows, distance: env.door ? len(vec(at(f, (t0 + t1) / 2, 0), env.door)) : 0 });
+              }
             }
-            return lo;
+            runs.sort((a, b) => (env.reconstruct ? Number(!!b.windows.length) - Number(!!a.windows.length) : 0) || a.distance - b.distance);
+            if (!runs.length) return null;
+            let entry = kept || null;
+            if (!kept && env.door && (flatM2 >= 40 || known && env.bedrooms > 0)) {
+              const bands = runs.map((run) => t.polygon([[
+                at(run.f, run.t0 - 0.3, -wallM - 0.35),
+                at(run.f, run.t1 + 0.3, -wallM - 0.35),
+                at(run.f, run.t1 + 0.3, run.depthM),
+                at(run.f, run.t0 - 0.3, run.depthM),
+                at(run.f, run.t0 - 0.3, -wallM - 0.35)
+              ]]));
+              const behind = withoutSqueezed(t, difference(t, flat, bundle(t, bands)), SQUEEZE_M, 0).floor;
+              const inner = behind ? polygonsOf(behind).map((rings) => t.polygon(rings)).filter((piece) => area(piece) >= 1) : [];
+              if (!inner.some((piece) => inside(piece, env.door))) {
+                const offWall = (e) => {
+                  const w = vec(e.a, env.door), s = Math.max(0, Math.min(e.L, w[0] * e.d[0] + w[1] * e.d[1]));
+                  return len(vec(add(e.a, e.d, s), env.door));
+                };
+                const wall = outlineEdges(flat).filter((e) => e.L >= 0.8).reduce((best, e) => !best || offWall(e) < offWall(best) ? e : best, null);
+                if (wall && offWall(wall) <= 0.8) {
+                  const into = [-wall.out[0], -wall.out[1]], sD = (env.door[0] - wall.a[0]) * wall.d[0] + (env.door[1] - wall.a[1]) * wall.d[1];
+                  const pt = (s, c) => add(add(wall.a, wall.d, s), into, c);
+                  const reachAlong = (origin, axis) => {
+                    const endOn = (p) => inner.some((piece) => inside(piece, p)) || runs.some((run, i) => Math.abs(run.f.d[0] * axis[0] + run.f.d[1] * axis[1]) < 0.5 && inside(bands[i], p));
+                    for (let k = 0.5; k <= 16; k += 0.25) {
+                      const p = add(origin, axis, k);
+                      if (!inside(flat, p)) return k - 0.25;
+                      if (!endOn(p)) continue;
+                      let lo = k - 0.25, hi = k;
+                      for (let i = 0; i < 5; i++) {
+                        const mid = (lo + hi) / 2;
+                        if (endOn(add(origin, axis, mid))) hi = mid;
+                        else lo = mid;
+                      }
+                      return hi;
+                    }
+                    return 16;
+                  };
+                  const strip2 = env.corridor ? (() => {
+                    const W = CORRIDOR_M, back = [-wall.d[0], -wall.d[1]];
+                    const alongWall = [reachAlong(pt(sD, W / 2), back), reachAlong(pt(sD, W / 2), wall.d)], straightIn = reachAlong(pt(sD, 0.1), into);
+                    if (Math.max(alongWall[0] + alongWall[1], straightIn) < 2.5) return null;
+                    if (alongWall[0] + alongWall[1] >= straightIn) {
+                      const a2 = sD - Math.max(0.7, alongWall[0]), b2 = sD + Math.max(0.7, alongWall[1]);
+                      return t.polygon([[pt(a2, -0.35), pt(b2, -0.35), pt(b2, W), pt(a2, W), pt(a2, -0.35)]]);
+                    }
+                    let a = sD - W / 2, b = sD + W / 2;
+                    for (let k = 0.05; k < SQUEEZE_M; k += 0.05) if (!inside(flat, pt(a - k, 1))) {
+                      a -= k + 0.05;
+                      break;
+                    }
+                    for (let k = 0.05; k < SQUEEZE_M; k += 0.05) if (!inside(flat, pt(b + k, 1))) {
+                      b += k + 0.05;
+                      break;
+                    }
+                    return t.polygon([[pt(a, -0.35), pt(b, -0.35), pt(b, straightIn + 0.1), pt(a, straightIn + 0.1), pt(a, -0.35)]]);
+                  })() : null;
+                  let reach = null;
+                  for (const dir of [-1, 1]) for (let k = 0.7; k <= 10; k += 0.25) {
+                    const sK = sD + dir * k, p = pt(sK, HALL_WIDTH_M / 2);
+                    if (sK < -HALL_WIDTH_M || sK > wall.L + HALL_WIDTH_M || !inside(flat, p)) break;
+                    if (inner.some((piece) => inside(piece, p))) {
+                      if (reach === null || k < Math.abs(reach - sD)) reach = sK + dir * 0.1;
+                      break;
+                    }
+                  }
+                  let s0 = Math.min(sD - 0.7, reach ?? sD), s1 = Math.max(sD + 0.7, reach ?? sD);
+                  for (let k = 0.05; k < SQUEEZE_M; k += 0.05) if (!inside(flat, pt(s0 - k, HALL_WIDTH_M / 2))) {
+                    s0 -= k + 0.05;
+                    break;
+                  }
+                  for (let k = 0.05; k < SQUEEZE_M; k += 0.05) if (!inside(flat, pt(s1 + k, HALL_WIDTH_M / 2))) {
+                    s1 += k + 0.05;
+                    break;
+                  }
+                  const free = intersect(t, flat, strip2 || t.polygon([[pt(s0, -0.35), pt(s1, -0.35), pt(s1, HALL_WIDTH_M), pt(s0, HALL_WIDTH_M), pt(s0, -0.35)]]));
+                  const part = free && (polygonsOf(free).map((rings) => t.polygon(rings)).find((piece) => inside(piece, env.door)) || null);
+                  if (part && area(part) >= 1) entry = part;
+                }
+              }
+            }
+            const ends = runs.map((run) => [at(run.f, run.t0, 0), at(run.f, run.t1, 0)]);
+            let frontage = runs.reduce((sum, run) => sum + run.t1 - run.t0, 0);
+            runs.forEach((run, i) => runs.forEach((other, j) => {
+              if (j <= i || run.f === other.f) return;
+              if (ends[i].some((p) => ends[j].some((q) => len(vec(p, q)) < 0.8))) frontage -= Math.min(run.depthM, other.depthM) + P;
+            }));
+            let beds = known ? Math.max(0, env.bedrooms) : flatM2 < 40 ? 0 : flatM2 < 60 ? 1 : flatM2 < 80 ? 2 : 3;
+            while (beds > 0 && LIVING_MIN_M + beds * (BEDROOM_MIN_M + P) > frontage) beds--;
+            const bayW = env.bayWidthM >= 2.8 && env.bayWidthM <= 4.5 ? env.bayWidthM : BEDROOM_WIDTH_M;
+            const queue = [
+              { kind: "living", w: LIVING_NOM_M, min: LIVING_MIN_M, max: LIVING_MAX_M },
+              ...Array.from({ length: beds }, () => ({ kind: "bedroom", w: bayW, min: BEDROOM_MIN_M, max: BEDROOM_MAX_M })),
+              // (a studio cooks in its living room)
+              ...flatM2 >= 40 && !env.openKitchen ? [{ kind: "kitchen", w: KITCHEN_WIDTH_M, min: 2.2, max: KITCHEN_MAX_M }] : []
+            ];
+            const needed = queue.filter((room) => room.kind !== "kitchen");
+            const nominal = needed.reduce((sum, room) => sum + room.w + P, 0);
+            if (frontage < nominal) needed.forEach((room) => {
+              room.w = Math.max(room.min, room.w * frontage / nominal);
+            });
+            const kitchenAt = queue.findIndex((room) => room.kind === "kitchen");
+            if (kitchenAt > 1 && frontage >= nominal + KITCHEN_WIDTH_M + P) queue.splice(1, 0, queue.splice(kitchenAt, 1)[0]);
+            let all2 = null;
+            const tiles2 = [];
+            const shapeFor = (r) => {
+              const { f, s0, s1, d } = r;
+              const along = Math.abs(f.d[0]) >= Math.abs(f.d[1]) ? 0 : 1, across = 1 - along;
+              const sign = Math.sign(f.inward[across]);
+              const back = at(f, r.runCentre, 0)[across] + sign * d;
+              const street = sign * Math.min(sign * at(f, s0, 0)[across], sign * at(f, s1, 0)[across]) - sign * (wallM + 0.35);
+              const point = (s, side) => {
+                if (!env.reconstruct) return at(f, s, side === "back" ? d : -wallM);
+                const p = at(f, s, 0);
+                p[across] = side === "back" ? back : street;
+                return p;
+              };
+              const quad = t.polygon([[point(s0, "front"), point(s1, "front"), point(s1, "back"), point(s0, "back"), point(s0, "front")]]);
+              let polygon = intersect(t, floor, quad);
+              if (polygon && all2) polygon = difference(t, polygon, all2);
+              if (polygon && entry) polygon = difference(t, polygon, entry);
+              return polygon ? mainPart(t, polygon) : null;
+            };
+            const place = (r, polygon) => {
+              const tile = { ...r, polygon };
+              tiles2.push(tile);
+              all2 = bundle(t, tiles2.map((placed) => placed.polygon));
+              return tile;
+            };
+            for (const run of runs) {
+              const free = (s2) => !all2 || !inside(all2, at(run.f, s2, Math.min(1, run.depthM / 2)));
+              let t0 = run.t0, t1 = run.t1;
+              while (t0 < t1 && !free(t0 + 0.05)) t0 += 0.1;
+              while (t1 > t0 && !free(t1 - 0.05)) t1 -= 0.1;
+              if (t0 > run.t0) t0 += P;
+              if (t1 < run.t1) t1 -= P;
+              const length = t1 - t0, here = [];
+              const [g0, g1] = [run.t0, run.t1];
+              let x = 0;
+              const headroom = (r) => r.max - r.w;
+              while (length - x >= 1.5) {
+                if (!queue.length && (flatM2 < 40 || env.reconstruct && known)) break;
+                const rest = length - x;
+                const least = (room2) => Math.max(room2.min, (MIN_ROOM_M2[room2.kind] || 0) / Math.max(1, run.depthM - P) + P);
+                const deep = (room2) => !env.reconstruct || !roomFit.limits[room2.kind] || run.depthM - P >= Math.min(roomFit.limits[room2.kind].width, roomFit.limits[room2.kind].depth);
+                const fitsRun = (room2) => rest >= least(room2) && deep(room2);
+                if (queue.length && !here.length && !fitsRun(queue[0])) {
+                  const room2 = queue.findIndex((waiting) => waiting.kind !== "kitchen" && fitsRun(waiting)), k = room2 > 0 ? room2 : queue.findIndex(fitsRun);
+                  if (k > 0) queue.unshift(queue.splice(k, 1)[0]);
+                }
+                const room = queue.length ? queue[0] : { kind: "room", w: bayW, min: BEDROOM_MIN_M, max: BEDROOM_MAX_M };
+                if (!fitsRun(room)) {
+                  if (here.length || room.kind !== "kitchen") break;
+                  queue.shift();
+                  continue;
+                }
+                if (!queue.length && here.length && (flatM2 < 40 || here.reduce((sum, r) => sum + headroom(r), 0) >= rest)) break;
+                const w = Math.min(Math.max(room.w, least(room)), rest);
+                here.push({ kind: room.kind, w, min: room.min, max: room.max, waiting: queue.length ? room : null });
+                queue.shift();
+                x += w + P;
+              }
+              if (!here.length) continue;
+              let spare = length - here.reduce((sum, r) => sum + r.w, 0) - P * (here.length - 1);
+              for (const r of here.slice().sort((a, b) => (b.kind === "living") - (a.kind === "living") || headroom(b) - headroom(a))) {
+                const add2 = Math.min(spare, Math.max(0, headroom(r)));
+                r.w += add2;
+                spare -= add2;
+              }
+              if (spare > 0) (here.find((r) => r.kind !== "kitchen") || here[0]).w += spare;
+              const forward = !env.door || len(vec(at(run.f, t0, 0), env.door)) <= len(vec(at(run.f, t1, 0), env.door));
+              if (env.reconstruct && run.windows.length) {
+                const spans = run.windows.map(([a, b]) => forward ? [a - t0, b - t0] : [t1 - b, t1 - a]).sort((a, b) => a[0] - b[0]);
+                const piers = spans.slice(1).flatMap(([edge], i) => edge - spans[i][1] >= P ? [(edge + spans[i][1]) / 2] : []);
+                const clearsGlass = (s2) => spans.every(([a, b]) => s2 <= a - P / 2 || s2 >= b + P / 2);
+                const pierEdges = spans.flatMap(([a, b]) => [a - P / 2, b + P / 2]);
+                let start = 0;
+                for (let i = 0; i + 1 < here.length; i++) {
+                  const left2 = here[i], right = here[i + 1], cut = start + left2.w;
+                  const crossesGlass = !clearsGlass(cut);
+                  const fits = (s2) => s2 >= start + left2.min && s2 <= cut + right.w - right.min && clearsGlass(s2);
+                  const candidates = piers.filter(fits);
+                  if (crossesGlass && !candidates.length) candidates.push(...pierEdges.filter(fits));
+                  const nearest = candidates.sort((a, b) => Math.abs(a - cut) - Math.abs(b - cut))[0];
+                  if (nearest !== void 0 && (crossesGlass || Math.abs(nearest - cut) <= 1.4)) {
+                    left2.w += nearest - cut;
+                    right.w -= nearest - cut;
+                  }
+                  start += left2.w;
+                }
+              }
+              let s = 0, before = null, orphan = null;
+              for (const r of here) {
+                const a = s, b = s + r.w;
+                const first2 = r === here[0], last = r === here[here.length - 1];
+                const e0 = run.cut0 ? g0 : g0 - 0.3, e1 = run.cut1 ? g1 : g1 + 0.3;
+                const s0 = forward ? first2 ? e0 : t0 + a : last ? e0 : t1 - b, s1 = forward ? last ? e1 : t0 + b : first2 ? e1 : t1 - a;
+                const spec = { kind: r.kind, f: run.f, s0, s1, d: run.depthM, runCentre: (run.t0 + run.t1) / 2 };
+                const polygon = shapeFor(spec);
+                if (works(r.kind, polygon)) {
+                  const whole2 = orphan && joined(orphan, polygon);
+                  before = place(spec, whole2 && works(r.kind, whole2) ? whole2 : polygon);
+                  orphan = null;
+                } else {
+                  if (r.waiting) queue.unshift(r.waiting);
+                  const whole2 = before && polygon && area(polygon) > 0.3 ? joined(before.polygon, polygon) : null;
+                  if (whole2 && works(before.kind, whole2)) {
+                    before.polygon = whole2;
+                    all2 = bundle(t, tiles2.map((placed) => placed.polygon));
+                  } else orphan = polygon && area(polygon) > 0.3 ? polygon : null;
+                }
+                s = b;
+              }
+            }
+            if (tiles2.length && !tiles2.some((tile) => tile.kind === "living")) {
+              const largest = tiles2.filter((tile) => works("living", tile.polygon)).sort((a, b) => area(b.polygon) - area(a.polygon))[0];
+              if (largest) largest.kind = "living";
+            }
+            return { runs, entry, tiles: tiles2, all: all2 };
           };
-          const runs = [];
-          for (const f of env.facades) {
-            if (f.blind || f.party && !f.partyRuns?.length) continue;
-            const run = facadeRun(t, flat, f, wallM);
-            if (!run) continue;
-            const corners = polygonsOf(flat).flatMap((rings) => rings.flatMap((ring) => ring.map((p) => (p[0] - f.a[0]) * f.d[0] + (p[1] - f.a[1]) * f.d[1])));
-            for (const [r0, r1] of freeRuns(f, run, 1.2)) for (const { t0, t1, avail, cut0, cut1 } of evenDepths(r0, r1, (s) => depthBehind(f, s), corners)) {
-              if (avail < 1.5) continue;
-              const service = t1 - t0 >= LONG_RUN_M ? HALL_ONLY_M : SERVICE_MIN_M;
-              const depthM = avail < ROOM_MIN_DEPTH_M + HALL_ONLY_M ? avail : avail < ROOM_MIN_DEPTH_M + service ? avail - HALL_ONLY_M : avail <= ROOM_DEPTH_M + service ? avail - service : Math.min(ROOM_DEEP_M, Math.max(ROOM_DEPTH_M, (avail - service) / 2));
-              const seen = (env.observedFacades || []).filter((o) => o.facadeIndex === f.index && o.centre >= t0 && o.centre <= t1);
-              const windows = seen.filter((o) => o.kind === "window" || o.kind === "balcony_door").map((o) => o.run || [o.centre, o.centre]);
-              if (env.reconstruct && seen.length && !windows.length && seen.every((o) => ["blank", "stair_window"].includes(o.kind))) continue;
-              runs.push({ f, t0, t1, cut0, cut1, depthM, windows, distance: env.door ? len(vec(at(f, (t0 + t1) / 2, 0), env.door)) : 0 });
-            }
-          }
-          runs.sort((a, b) => (env.reconstruct ? Number(!!b.windows.length) - Number(!!a.windows.length) : 0) || a.distance - b.distance);
-          if (!runs.length) {
+          const first = arrange(flat, null);
+          if (!first) {
             if (!env.reconstruct) out.rooms.push({ kind: "room", polygon: flat, areaM2: Math.round(flatM2 * 10) / 10 });
             return out;
           }
-          let entry = null;
-          if (env.door && flatM2 >= 40) {
-            const bands = runs.map((run) => t.polygon([[
-              at(run.f, run.t0 - 0.3, -wallM - 0.35),
-              at(run.f, run.t1 + 0.3, -wallM - 0.35),
-              at(run.f, run.t1 + 0.3, run.depthM),
-              at(run.f, run.t0 - 0.3, run.depthM),
-              at(run.f, run.t0 - 0.3, -wallM - 0.35)
-            ]]));
-            const behind = withoutSqueezed(t, difference(t, flat, bundle(t, bands)), SQUEEZE_M, 0).floor;
-            const inner = behind ? polygonsOf(behind).map((rings) => t.polygon(rings)).filter((piece) => area(piece) >= 1) : [];
-            if (!inner.some((piece) => inside(piece, env.door))) {
-              const offWall = (e) => {
-                const w = vec(e.a, env.door), s = Math.max(0, Math.min(e.L, w[0] * e.d[0] + w[1] * e.d[1]));
-                return len(vec(add(e.a, e.d, s), env.door));
-              };
-              const wall = outlineEdges(flat).filter((e) => e.L >= 0.8).reduce((best, e) => !best || offWall(e) < offWall(best) ? e : best, null);
-              if (wall && offWall(wall) <= 0.8) {
-                const into = [-wall.out[0], -wall.out[1]], sD = (env.door[0] - wall.a[0]) * wall.d[0] + (env.door[1] - wall.a[1]) * wall.d[1];
-                const pt = (s, c) => add(add(wall.a, wall.d, s), into, c);
-                let reach = null;
-                for (const dir of [-1, 1]) for (let k = 0.7; k <= 10; k += 0.25) {
-                  const sK = sD + dir * k, p = pt(sK, HALL_WIDTH_M / 2);
-                  if (sK < -HALL_WIDTH_M || sK > wall.L + HALL_WIDTH_M || !inside(flat, p)) break;
-                  if (inner.some((piece) => inside(piece, p))) {
-                    if (reach === null || k < Math.abs(reach - sD)) reach = sK + dir * 0.1;
-                    break;
-                  }
+          const leftOf = (plan2) => {
+            const rest = withoutSqueezed(t, plan2.all ? difference(t, flat, plan2.all) : flat, SQUEEZE_M, 0);
+            const pieces2 = rest.floor ? polygonsOf(rest.floor).map((rings) => t.polygon(rings)).filter((piece) => area(piece) > 0.02) : [];
+            const sizeable = pieces2.filter((piece) => area(piece) > 0.5);
+            let hall2 = env.door && sizeable.find((piece) => inside(piece, env.door)) || null;
+            if (!hall2 && sizeable.length) hall2 = sizeable.reduce((best, piece) => area(piece) > area(best) ? piece : best);
+            const corridors = plan2.kept ? sizeable.filter((piece) => {
+              const on = piece === hall2 ? null : intersect(t, piece, plan2.kept);
+              return !!on && area(on) > 0.5 * area(piece);
+            }) : [];
+            return { pieces: pieces2, hall: hall2, corridors };
+          };
+          let plan = first;
+          if (env.corridor) {
+            const W = CORRIDOR_M, less = (kept) => difference(t, flat, kept);
+            const stranded = (candidate) => {
+              const left2 = leftOf(candidate), ways2 = [left2.hall, ...left2.corridors].filter(Boolean);
+              if (!ways2.length) ways2.push(...candidate.tiles.filter((tile) => tile.kind === "living" && env.door && inside(tile.polygon, env.door)).map((tile) => tile.polygon));
+              for (let grew = true; grew; ) {
+                grew = false;
+                for (const tile of candidate.tiles) {
+                  if (tile.kind !== "living" || ways2.includes(tile.polygon) || !ways2.some((way) => sharedStretches(way, tile.polygon).some((stretch) => stretch.lengthM >= 0.6))) continue;
+                  ways2.push(tile.polygon);
+                  grew = true;
                 }
-                let s0 = Math.min(sD - 0.7, reach ?? sD), s1 = Math.max(sD + 0.7, reach ?? sD);
-                for (let k = 0.05; k < SQUEEZE_M; k += 0.05) if (!inside(flat, pt(s0 - k, HALL_WIDTH_M / 2))) {
-                  s0 -= k + 0.05;
-                  break;
-                }
-                for (let k = 0.05; k < SQUEEZE_M; k += 0.05) if (!inside(flat, pt(s1 + k, HALL_WIDTH_M / 2))) {
-                  s1 += k + 0.05;
-                  break;
-                }
-                const kept = intersect(t, flat, t.polygon([[pt(s0, -0.35), pt(s1, -0.35), pt(s1, HALL_WIDTH_M), pt(s0, HALL_WIDTH_M), pt(s0, -0.35)]]));
-                const part = kept && (polygonsOf(kept).map((rings) => t.polygon(rings)).find((piece) => inside(piece, env.door)) || null);
-                if (part && area(part) >= 1) entry = part;
               }
-            }
-          }
-          const ends = runs.map((run) => [at(run.f, run.t0, 0), at(run.f, run.t1, 0)]);
-          let frontage = runs.reduce((sum, run) => sum + run.t1 - run.t0, 0);
-          runs.forEach((run, i) => runs.forEach((other, j) => {
-            if (j <= i || run.f === other.f) return;
-            if (ends[i].some((p) => ends[j].some((q) => len(vec(p, q)) < 0.8))) frontage -= Math.min(run.depthM, other.depthM) + P;
-          }));
-          const known = typeof env.bedrooms === "number" && Number.isFinite(env.bedrooms);
-          let beds = known ? Math.max(0, env.bedrooms) : flatM2 < 40 ? 0 : flatM2 < 60 ? 1 : flatM2 < 80 ? 2 : 3;
-          while (beds > 0 && LIVING_MIN_M + beds * (BEDROOM_MIN_M + P) > frontage) beds--;
-          const bayW = env.bayWidthM >= 2.8 && env.bayWidthM <= 4.5 ? env.bayWidthM : BEDROOM_WIDTH_M;
-          const queue = [
-            { kind: "living", w: LIVING_NOM_M, min: LIVING_MIN_M, max: LIVING_MAX_M },
-            ...Array.from({ length: beds }, () => ({ kind: "bedroom", w: bayW, min: BEDROOM_MIN_M, max: BEDROOM_MAX_M })),
-            // (a studio cooks in its living room)
-            ...flatM2 >= 40 && !env.openKitchen ? [{ kind: "kitchen", w: KITCHEN_WIDTH_M, min: 2.2, max: KITCHEN_MAX_M }] : []
-          ];
-          const needed = queue.filter((room) => room.kind !== "kitchen");
-          const nominal = needed.reduce((sum, room) => sum + room.w + P, 0);
-          if (frontage < nominal) needed.forEach((room) => {
-            room.w = Math.max(room.min, room.w * frontage / nominal);
-          });
-          const kitchenAt = queue.findIndex((room) => room.kind === "kitchen");
-          if (kitchenAt > 1 && frontage >= nominal + KITCHEN_WIDTH_M + P) queue.splice(1, 0, queue.splice(kitchenAt, 1)[0]);
-          let all = null;
-          const tiles = [];
-          const shapeFor = (r) => {
-            const { f, s0, s1, d } = r;
-            const along = Math.abs(f.d[0]) >= Math.abs(f.d[1]) ? 0 : 1, across = 1 - along;
-            const sign = Math.sign(f.inward[across]);
-            const back = at(f, r.runCentre, 0)[across] + sign * d;
-            const street = sign * Math.min(sign * at(f, s0, 0)[across], sign * at(f, s1, 0)[across]) - sign * (wallM + 0.35);
-            const point = (s, side) => {
-              if (!env.reconstruct) return at(f, s, side === "back" ? d : -wallM);
-              const p = at(f, s, 0);
-              p[across] = side === "back" ? back : street;
-              return p;
+              return candidate.tiles.filter((tile) => !ways2.includes(tile.polygon) && !ways2.some((way) => doorableFloors(way, tile.polygon))).length;
             };
-            const quad = t.polygon([[point(s0, "front"), point(s1, "front"), point(s1, "back"), point(s0, "back"), point(s0, "front")]]);
-            let polygon = intersect(t, flat, quad);
-            if (polygon && all) polygon = difference(t, polygon, all);
-            if (polygon && entry) polygon = difference(t, polygon, entry);
-            return polygon ? mainPart(t, polygon) : null;
-          };
-          const works = (kind, polygon) => roomWorks(env, kind, polygon);
-          const place = (r, polygon) => {
-            const tile = { ...r, polygon };
-            tiles.push(tile);
-            all = bundle(t, tiles.map((placed) => placed.polygon));
-            return tile;
-          };
-          const joined = (a, b) => joinedFloor(t, a, b);
-          for (const run of runs) {
-            const free = (s2) => !all || !inside(all, at(run.f, s2, Math.min(1, run.depthM / 2)));
-            let t0 = run.t0, t1 = run.t1;
-            while (t0 < t1 && !free(t0 + 0.05)) t0 += 0.1;
-            while (t1 > t0 && !free(t1 - 0.05)) t1 -= 0.1;
-            if (t0 > run.t0) t0 += P;
-            if (t1 < run.t1) t1 -= P;
-            const length = t1 - t0, here = [];
-            const [g0, g1] = [run.t0, run.t1];
-            let x = 0;
-            const headroom = (r) => r.max - r.w;
-            while (length - x >= 1.5) {
-              if (!queue.length && (flatM2 < 40 || env.reconstruct && known)) break;
-              const rest2 = length - x;
-              const least = (room2) => Math.max(room2.min, (MIN_ROOM_M2[room2.kind] || 0) / Math.max(1, run.depthM - P) + P);
-              const fitsRun = (room2) => rest2 >= least(room2);
-              if (queue.length && !here.length && !fitsRun(queue[0])) {
-                const k = queue.findIndex(fitsRun);
-                if (k > 0) queue.unshift(queue.splice(k, 1)[0]);
-              }
-              const room = queue.length ? queue[0] : { kind: "room", w: bayW, min: BEDROOM_MIN_M, max: BEDROOM_MAX_M };
-              if (!fitsRun(room)) {
-                if (here.length || room.kind !== "kitchen") break;
-                queue.shift();
-                continue;
-              }
-              if (!queue.length && here.length && (flatM2 < 40 || here.reduce((sum, r) => sum + headroom(r), 0) >= rest2)) break;
-              const w = Math.min(Math.max(room.w, least(room)), rest2);
-              here.push({ kind: room.kind, w, min: room.min, max: room.max, waiting: queue.length ? room : null });
-              queue.shift();
-              x += w + P;
-            }
-            if (!here.length) continue;
-            let spare = length - here.reduce((sum, r) => sum + r.w, 0) - P * (here.length - 1);
-            for (const r of here.slice().sort((a, b) => (b.kind === "living") - (a.kind === "living") || headroom(b) - headroom(a))) {
-              const add2 = Math.min(spare, Math.max(0, headroom(r)));
-              r.w += add2;
-              spare -= add2;
-            }
-            if (spare > 0) (here.find((r) => r.kind !== "kitchen") || here[0]).w += spare;
-            const forward = !env.door || len(vec(at(run.f, t0, 0), env.door)) <= len(vec(at(run.f, t1, 0), env.door));
-            if (env.reconstruct && run.windows.length) {
-              const spans = run.windows.map(([a, b]) => forward ? [a - t0, b - t0] : [t1 - b, t1 - a]).sort((a, b) => a[0] - b[0]);
-              const piers = spans.slice(1).flatMap(([edge], i) => edge - spans[i][1] >= P ? [(edge + spans[i][1]) / 2] : []);
-              const clearsGlass = (s2) => spans.every(([a, b]) => s2 <= a - P / 2 || s2 >= b + P / 2);
-              const pierEdges = spans.flatMap(([a, b]) => [a - P / 2, b + P / 2]);
-              let start = 0;
-              for (let i = 0; i + 1 < here.length; i++) {
-                const left = here[i], right = here[i + 1], cut = start + left.w;
-                const crossesGlass = !clearsGlass(cut);
-                const fits = (s2) => s2 >= start + left.min && s2 <= cut + right.w - right.min && clearsGlass(s2);
-                const candidates = piers.filter(fits);
-                if (crossesGlass && !candidates.length) candidates.push(...pierEdges.filter(fits));
-                const nearest = candidates.sort((a, b) => Math.abs(a - cut) - Math.abs(b - cut))[0];
-                if (nearest !== void 0 && (crossesGlass || Math.abs(nearest - cut) <= 1.4)) {
-                  left.w += nearest - cut;
-                  right.w -= nearest - cut;
+            const backOf = (candidate, run) => {
+              const d = run.depthM, f = run.f;
+              if (d - W < BEDROOM_MIN_M) return null;
+              let spans = [[run.cut0 ? run.t0 : run.t0 - 0.3, run.cut1 ? run.t1 : run.t1 + 0.3]];
+              if (d - W < ROOM_MIN_DEPTH_M) {
+                for (const tile of candidate.tiles.filter((tile2) => tile2.kind === "living" && tile2.f === f)) {
+                  spans = spans.flatMap(([a2, b2]) => [[a2, Math.min(b2, tile.s0)], [Math.max(a2, tile.s1), b2]]).filter(([a2, b2]) => b2 - a2 > BEDROOM_MIN_M);
                 }
-                start += left.w;
               }
-            }
-            let s = 0, before = null, orphan = null;
-            for (const r of here) {
-              const a = s, b = s + r.w;
-              const first = r === here[0], last = r === here[here.length - 1];
-              const e0 = run.cut0 ? g0 : g0 - 0.3, e1 = run.cut1 ? g1 : g1 + 0.3;
-              const s0 = forward ? first ? e0 : t0 + a : last ? e0 : t1 - b, s1 = forward ? last ? e1 : t0 + b : first ? e1 : t1 - a;
-              const spec = { kind: r.kind, f: run.f, s0, s1, d: run.depthM, runCentre: (run.t0 + run.t1) / 2 };
-              const polygon = shapeFor(spec);
-              if (works(r.kind, polygon)) {
-                const whole2 = orphan && joined(orphan, polygon);
-                before = place(spec, whole2 && works(r.kind, whole2) ? whole2 : polygon);
-                orphan = null;
-              } else {
-                if (r.waiting) queue.unshift(r.waiting);
-                const whole2 = before && polygon && area(polygon) > 0.3 ? joined(before.polygon, polygon) : null;
-                if (whole2 && works(before.kind, whole2)) {
-                  before.polygon = whole2;
-                  all = bundle(t, tiles.map((placed) => placed.polygon));
-                } else orphan = polygon && area(polygon) > 0.3 ? polygon : null;
+              if (!spans.length) return null;
+              const [a, b] = spans.reduce((best, span) => span[1] - span[0] > best[1] - best[0] ? span : best);
+              const along = Math.abs(f.d[0]) >= Math.abs(f.d[1]) ? 0 : 1, across = 1 - along, sign = Math.sign(f.inward[across]), centre = (run.t0 + run.t1) / 2;
+              const pt = (s, depth) => {
+                if (!env.reconstruct) return at(f, s, depth);
+                const p = at(f, s, 0);
+                p[across] = at(f, centre, 0)[across] + sign * depth;
+                return p;
+              };
+              let strip2 = intersect(t, flat, t.polygon([[pt(a, d - W), pt(b, d - W), pt(b, d), pt(a, d), pt(a, d - W)]]));
+              if (strip2 && candidate.kept) strip2 = difference(t, strip2, candidate.kept);
+              strip2 = strip2 ? mainPart(t, strip2) : null;
+              return strip2 && area(strip2) >= 2 ? strip2 : null;
+            };
+            if (first.entry) plan = { ...arrange(less(first.entry), first.entry) || first, kept: first.entry, strips: [first.entry] };
+            for (let round = 0; round < 2; round++) {
+              const now = stranded(plan);
+              if (!now) break;
+              let best = null;
+              for (const run of plan.runs) {
+                const strip2 = backOf(plan, run);
+                if (!strip2) continue;
+                const kept = bundle(t, [plan.kept, strip2]), next = arrange(less(kept), kept);
+                if (!next) continue;
+                const left2 = stranded({ ...next, kept });
+                if (left2 < now && (!best || left2 < best.left)) best = { left: left2, plan: { ...next, kept, strips: [...plan.strips || [], strip2] } };
               }
-              s = b;
+              if (!best) break;
+              plan = best.plan;
             }
           }
+          const { tiles, all } = plan;
           const kitchenInside = !tiles.some((tile) => tile.kind === "kitchen");
-          const rest = withoutSqueezed(t, all ? difference(t, flat, all) : flat, SQUEEZE_M, 0);
-          const pieces = rest.floor ? polygonsOf(rest.floor).map((rings) => t.polygon(rings)).filter((piece) => area(piece) > 0.02) : [];
-          const door = env.door || null;
-          const sizeable = pieces.filter((piece) => area(piece) > 0.5);
-          let hall = door && sizeable.find((piece) => inside(piece, door)) || null;
-          if (!hall && sizeable.length) hall = sizeable.reduce((best, piece) => area(piece) > area(best) ? piece : best);
-          const others = pieces.filter((piece) => piece !== hall);
+          const door = env.door || null, left = leftOf(plan), { pieces } = left;
+          let hall = left.hall;
+          const others = pieces.filter((piece) => piece !== hall && !left.corridors.includes(piece));
           const carved = [];
-          const carve = (piece, wantM2, from, kind, minLeftM2 = 1.5, accept = null) => {
-            const [x0, y0, x1, y1] = bbox(piece);
+          const carve = (piece, wantM2, from, kind, minLeftM2 = 1.5, accept = null, within = null) => {
+            const [x0, y0, x1, y1] = bbox(within || piece);
             const tries = [];
             for (const alongU of [x1 - x0 >= y1 - y0, x1 - x0 < y1 - y0]) {
               const a0 = alongU ? x0 : y0, a1 = alongU ? x1 : y1, c0 = alongU ? y0 : x0, c1 = alongU ? y1 : x1;
@@ -1398,27 +1530,33 @@ var InteriorPlanner = (() => {
               const side = highC ? c1 - h : c0 + h, edgeC = highC ? c1 + 1 : c0 - 1;
               const clip = intersect(t, piece, whole2 ? box(cut, far, c0 - 1, c1 + 1) : box(cut, far, side, edgeC));
               const room = clip ? mainPart(t, clip) : null;
-              if (!room) continue;
+              if (!room || door && inside(room, door)) continue;
               const [r0, s0, r1, s1] = bbox(room);
-              const within = [[[r0 + P / 2, s0 + P / 2], [r1 - P / 2, s0 + P / 2], [r1 - P / 2, s1 - P / 2], [r0 + P / 2, s1 - P / 2]]];
-              if (Math.min(r1 - r0, s1 - s0) < 0.9 * minSide || area(room) < 0.9 * (r1 - r0) * (s1 - s0) || area(room) < 0.85 * Math.max(0.6 * wantM2, MIN_ROOM_M2[kind] || 0) || !roomFit.usableRoom(kind, within)) continue;
-              const left = difference(t, piece, room);
-              if (!left || polygonsOf(left).filter((rings) => area(t.polygon(rings)) > 0.05).length !== 1 || area(left) < minLeftM2) continue;
-              if (accept && !accept(room, mainPart(t, left))) continue;
+              const within2 = [[[r0 + P / 2, s0 + P / 2], [r1 - P / 2, s0 + P / 2], [r1 - P / 2, s1 - P / 2], [r0 + P / 2, s1 - P / 2]]];
+              if (Math.min(r1 - r0, s1 - s0) < 0.9 * minSide || area(room) < 0.9 * (r1 - r0) * (s1 - s0) || area(room) < 0.85 * Math.max(0.6 * wantM2, MIN_ROOM_M2[kind] || 0) || !roomFit.usableRoom(kind, within2)) continue;
+              const left2 = difference(t, piece, room);
+              if (!left2 || polygonsOf(left2).filter((rings) => area(t.polygon(rings)) > 0.05).length !== 1 || area(left2) < minLeftM2) continue;
+              const clear = withoutSqueezed(t, left2, SQUEEZE_M, 0).floor;
+              if (!clear || polygonsOf(clear).filter((rings) => area(t.polygon(rings)) > 0.3).length !== 1) continue;
+              if (accept && !accept(room, mainPart(t, clear), kind)) continue;
               carved.push({ kind, polygon: room });
-              return mainPart(t, left);
+              return mainPart(t, left2);
             }
             return null;
           };
           const doorable = doorableFloors;
           const staysHall = (piece) => {
             const served = tiles.filter((tile) => doorable(piece, tile.polygon)), living = tiles.filter((tile) => tile.kind === "living");
-            return (room, left) => (!door || inside(left, door)) && served.every((tile) => doorable(left, tile.polygon) || tile.kind !== "living" && living.some((way) => doorable(way.polygon, tile.polygon)));
+            const before = carved.filter((room) => doorable(piece, room.polygon, doorRun(room.kind)));
+            return (room, left2, kind) => (!door || inside(left2, door)) && doorable(room, left2, doorRun(kind)) && before.every((other) => doorable(left2, other.polygon, doorRun(other.kind))) && served.every((tile) => doorable(left2, tile.polygon) || tile.kind !== "living" && living.some((way) => doorable(way.polygon, tile.polygon)));
           };
           const hasBath = () => carved.some((room) => room.kind === "bathroom");
           if (hall) {
-            const afterBath = carve(hall, flatM2 < 40 ? 3.2 : BATH_M2, door, "bathroom", flatM2 < 40 ? 1 : 1.5, staysHall(hall)) || (flatM2 >= 40 ? carve(hall, 3.4, door, "bathroom", 1.5, staysHall(hall)) : null);
+            let afterBath = null;
+            for (const strip2 of plan.strips || []) for (const wantM2 of [BATH_M2, 3.4, 2.8]) afterBath = afterBath || carve(hall, wantM2, door, "bathroom", 1.5, staysHall(hall), strip2);
+            afterBath = afterBath || carve(hall, flatM2 < 40 ? 3.2 : BATH_M2, door, "bathroom", flatM2 < 40 ? 1 : 1.5, staysHall(hall)) || (flatM2 >= 40 ? carve(hall, 3.4, door, "bathroom", 1.5, staysHall(hall)) : null);
             if (afterBath) {
+              const whole2 = hall, came = carved.length;
               hall = afterBath;
               if (kitchenInside && !env.reconstruct && area(hall) > 14) hall = carve(hall, 7, door, "kitchen", 1.5, staysHall(hall)) || hall;
               const hallMaxM2 = Math.max(8, 0.12 * flatM2);
@@ -1426,11 +1564,17 @@ var InteriorPlanner = (() => {
                 if (area(hall) <= hallMaxM2 + wantM2) continue;
                 hall = carve(hall, wantM2, door, kind, 1.5, staysHall(hall)) || hall;
               }
+              if (carved.length === came && flatM2 >= 40 && area(hall) > hallMaxM2 + STORE_M2) {
+                const bath = carved.pop(), wantM2 = Math.min(SERVICE_MAX_M2.bathroom - 0.5, area(bath.polygon) + area(hall) - hallMaxM2);
+                const larger = wantM2 > area(bath.polygon) + 0.5 ? carve(whole2, wantM2, door, "bathroom", 1.5, staysHall(whole2)) : null;
+                if (larger) hall = larger;
+                else carved.push(bath);
+              }
             }
           }
           const ways = () => [hall, ...tiles.filter((tile) => tile.kind === "living").map((tile) => tile.polygon)].filter(Boolean);
           if (!hasBath()) {
-            for (const piece of others.filter((piece2) => area(piece2) >= 2.5 && ways().some((way) => doorable(piece2, way))).sort((a, b) => area(a) - area(b))) {
+            for (const piece of others.filter((piece2) => area(piece2) >= 2.5 && !(door && inside(piece2, door)) && ways().some((way) => doorable(piece2, way))).sort((a, b) => area(a) - area(b))) {
               if (area(piece) <= 8) {
                 carved.push({ kind: "bathroom", polygon: piece });
                 others.splice(others.indexOf(piece), 1);
@@ -1439,37 +1583,51 @@ var InteriorPlanner = (() => {
               const way = ways().find((w) => doorable(piece, w));
               const meet = sharedStretches(piece, way).sort((a, b) => b.lengthM - a.lengthM)[0];
               const [x0, y0, x1, y1] = bbox(piece), near = add(meet.p, meet.d, meet.lengthM / 2);
-              const left = carve(piece, BATH_M2, [x0 + x1 - near[0], y0 + y1 - near[1]], "bathroom", 1, (room) => ways().some((w) => doorable(room, w)));
-              if (!left) continue;
-              others[others.indexOf(piece)] = left;
+              const left2 = carve(piece, BATH_M2, [x0 + x1 - near[0], y0 + y1 - near[1]], "bathroom", 1, (room) => ways().some((w) => doorable(room, w)));
+              if (!left2) continue;
+              others[others.indexOf(piece)] = left2;
               break;
             }
           }
           if (!hasBath()) {
             const hosts = [...tiles.filter((room) => room.kind === "living"), ...tiles.filter((room) => room.kind !== "living").sort((a, b) => area(b.polygon) - area(a.polygon))];
             const wantM2 = flatM2 < 40 ? 3.4 : BATH_M2;
+            const access = (host, rest, room) => {
+              const added = room ? [{ kind: "bathroom", polygon: room }] : [];
+              const nodes = [
+                ...tiles.map((tile) => ({ kind: tile.kind, polygon: tile === host ? rest : tile.polygon })),
+                ...carved,
+                ...added,
+                ...[hall, ...left.corridors].filter(Boolean).map((polygon) => ({ kind: "hall", polygon }))
+              ];
+              const plan2 = waysIn(nodes, { ...env, door });
+              if (added.length && plan2.unreached.includes(added[0])) return Infinity;
+              return 10 * plan2.unreached.length + plan2.steps.filter((step) => step.through && step.to !== added[0]).length;
+            };
+            const asIs = access(null, null, null);
             for (const beside of hall ? [true, false] : [false]) {
               for (const host of hosts) {
-                const left = carve(
+                const left2 = carve(
                   host.polygon,
                   wantM2,
                   at(host.f, (host.s0 + host.s1) / 2, 0),
                   "bathroom",
                   flatM2 < 40 ? 9 : MIN_ROOM_M2[host.kind] || 8,
-                  (room, rest2) => works(host.kind, rest2) && !squeezedZones(t, rest2, SQUEEZE_M, 0.03).length && (!beside || doorable(room, hall))
+                  (room, rest) => works(host.kind, rest) && !squeezedZones(t, rest, SQUEEZE_M, 0.03).length && (!beside || doorable(room, hall)) && access(host, rest, room) <= asIs
                 );
-                if (!left) continue;
-                host.polygon = left;
+                if (!left2) continue;
+                host.polygon = left2;
                 break;
               }
               if (hasBath()) break;
             }
           }
           if (!hasBath()) {
-            const spare = others.findIndex((piece) => area(piece) >= 2.5 && area(piece) <= 8);
+            const spare = others.findIndex((piece) => area(piece) >= 2.5 && area(piece) <= 8 && !(door && inside(piece, door)));
             if (spare >= 0) carved.push({ kind: "bathroom", polygon: others.splice(spare, 1)[0] });
           }
-          settleTiles(t, flat, [...tiles, ...carved, ...hall ? [{ kind: "hall", polygon: hall }] : []], out, { ...env, door });
+          settleTiles(t, flat, [...tiles, ...carved, ...[hall, ...left.corridors].filter(Boolean).map((polygon) => ({ kind: "hall", polygon }))], out, { ...env, door });
+          if (plan.kept) out.corridor = true;
           glaze(out, { ...env, balconies: env.reconstruct && env.balconies });
           return out;
         }
@@ -1480,7 +1638,7 @@ var InteriorPlanner = (() => {
         function roomWorks(env, kind, polygon) {
           return !!polygon && area(polygon) >= (kind === "room" ? MIN_ROOM_M2.room : 3) && (!env.reconstruct || roomFit.usableRoom(kind, polygonsOf(polygon)[0]));
         }
-        const doorableFloors = (a, b) => sharedStretches(a, b).some((stretch) => stretch.lengthM >= DOOR_RUN_M);
+        const doorableFloors = (a, b, runM = DOOR_RUN_M) => sharedStretches(a, b).some((stretch) => stretch.lengthM >= runM);
         const leftoverKind = (piece) => area(piece) <= STORE_MAX_M2 ? "storage" : "hall";
         function settleTiles(t, flat, nodes, out, env) {
           const door = env.door || null, flatM2 = area(flat), wallM = env.wallM;
@@ -1489,39 +1647,39 @@ var InteriorPlanner = (() => {
           const rest = withoutSqueezed(t, taken ? difference(t, flat, taken) : flat, SQUEEZE_M, 0);
           const others = rest.floor ? polygonsOf(rest.floor).map((rings) => t.polygon(rings)).filter((piece) => area(piece) > 0.02) : [];
           const holds2 = (node, piece) => !SERVICE_MAX_M2[node.kind] || area(node.polygon) + area(piece) <= SERVICE_MAX_M2[node.kind];
+          const inset = (feature) => polygonsOf(grownBy(t, feature, -PARTITION_M / 2))[0];
+          const works = (node, floor) => !env.reconstruct || !roomFit.limits[node.kind] || roomFit.usableRoom(node.kind, inset(floor));
+          const shapely = (node, floor) => !roomFit.MIN_FILL[node.kind] || roomFit.shapeOf(polygonsOf(floor)[0]).fill >= roomFit.MIN_FILL[node.kind];
+          const keeps = [
+            (node, whole) => (works(node, whole) || !works(node, node.polygon)) && (shapely(node, whole) || !shapely(node, node.polygon)),
+            (node, whole) => works(node, whole) || !works(node, node.polygon)
+          ];
+          const takerOf = (able, anyone = false) => able.find((x) => keeps[0](x.node, x.whole)) || able.find((x) => keeps[1](x.node, x.whole)) || (anyone ? able[0] : null) || null;
           const absorb = (piece) => {
-            const takers = nodes.filter((node) => holds2(node, piece)).map((node) => ({ node, m: sharedLength(piece, node.polygon) })).filter((x) => x.m >= 0.3).sort((a, b) => (b.node.kind === "hall" && b.m >= SQUEEZE_M) - (a.node.kind === "hall" && a.m >= SQUEEZE_M) || b.m - a.m);
-            for (const { node } of takers) {
-              const whole = joined(node.polygon, piece);
-              if (!whole) continue;
-              node.polygon = whole;
-              return true;
-            }
-            return false;
+            const able = nodes.filter((node) => holds2(node, piece)).map((node) => ({ node, m: sharedLength(piece, node.polygon) })).filter((x) => x.m >= 0.3).sort((a, b) => (b.node.kind === "hall" && b.m >= SQUEEZE_M) - (a.node.kind === "hall" && a.m >= SQUEEZE_M) || b.m - a.m).map(({ node }) => ({ node, whole: joined(node.polygon, piece) })).filter((x) => x.whole);
+            const taker = takerOf(able, area(piece) <= 0.5);
+            if (taker) taker.node.polygon = taker.whole;
+            return !!taker;
           };
           const maxStores = flatM2 >= 90 ? 2 : 1;
           let stores = nodes.filter((node) => node.kind === "storage").length;
           for (const piece of others.slice().sort((a, b) => area(a) - area(b))) {
-            const kind = leftoverKind(piece);
+            const entry = !!door && inside(piece, door), kind = entry ? "hall" : leftoverKind(piece);
             const [p0, q0, p1, q1] = bbox(piece);
             const sliver = Math.min(p1 - p0, q1 - q0) < 1 || (env.facades || []).some((f) => !f.blind && !f.party && facadeRun(t, piece, f, wallM));
-            if ((area(piece) < LEFTOVER_M2 || sliver || kind === "storage" && stores >= maxStores) && absorb(piece)) continue;
+            if ((entry ? area(piece) < 1 : area(piece) < LEFTOVER_M2 || sliver || kind === "storage" && stores >= maxStores) && absorb(piece)) continue;
             if (area(piece) <= 0.5) continue;
             if (kind === "storage") stores++;
             nodes.push({ kind, polygon: piece });
           }
           const give = (zone, from) => {
-            const takers = nodes.filter((other) => other !== from).map((other) => ({ other, m: sharedLength(zone, other.polygon) })).filter((x) => x.m >= 0.5).sort((a, b) => b.m - a.m);
-            for (const { other } of takers) {
-              const whole = joined(other.polygon, zone);
-              if (!whole || squeezedZones(t, whole).some((z) => {
-                const o = intersect(t, z, zone);
-                return o && area(o) > 0.5 * area(zone);
-              })) continue;
-              other.polygon = whole;
-              return true;
-            }
-            return false;
+            const able = nodes.filter((other) => other !== from).map((other) => ({ node: other, m: sharedLength(zone, other.polygon) })).filter((x) => x.m >= 0.5).sort((a, b) => b.m - a.m).map(({ node }) => ({ node, whole: joined(node.polygon, zone) })).filter((x) => x.whole && !squeezedZones(t, x.whole).some((z) => {
+              const o = intersect(t, z, zone);
+              return o && area(o) > 0.5 * area(zone);
+            }));
+            const taker = takerOf(able, true);
+            if (taker) taker.node.polygon = taker.whole;
+            return !!taker;
           };
           for (const zone of rest.zones) {
             const [a0, b0, a1, b1] = bbox(zone);
@@ -1542,8 +1700,8 @@ var InteriorPlanner = (() => {
             for (const part of parts) {
               if (part === main) continue;
               const takers = nodes.filter((other) => other !== node && holds2(other, part)).map((other) => ({ other, m: sharedLength(part, other.polygon) })).filter((x) => x.m >= 0.3).sort((a, b) => (b.other.kind === "hall" && b.m >= SQUEEZE_M) - (a.other.kind === "hall" && a.m >= SQUEEZE_M) || b.m - a.m);
-              const taker = takers.map(({ other }) => ({ other, whole: joined(other.polygon, part) })).find((x) => x.whole);
-              if (taker) taker.other.polygon = taker.whole;
+              const taker = takerOf(takers.map(({ other }) => ({ node: other, whole: joined(other.polygon, part) })).filter((x) => x.whole), area(part) <= 0.5);
+              if (taker) taker.node.polygon = taker.whole;
               else if (area(part) > 0.5) nodes.push({ kind: leftoverKind(part), polygon: part });
             }
           };
@@ -1563,23 +1721,23 @@ var InteriorPlanner = (() => {
             }
             if (!moved) break;
           }
+          const atDoor = door && nodes.find((node) => inside(node.polygon, door));
+          if (atDoor && SERVICE.has(atDoor.kind)) atDoor.kind = "hall";
+          for (let i = 0; i < nodes.length; i++) for (let j = i + 1; nodes[i].kind === "hall" && j < nodes.length; j++) {
+            const whole = nodes[j].kind === "hall" && sharedLength(nodes[i].polygon, nodes[j].polygon) >= 0.6 ? joined(nodes[i].polygon, nodes[j].polygon) : null;
+            if (!whole) continue;
+            nodes[i].polygon = whole;
+            nodes.splice(j, 1);
+            j = i;
+          }
           const habitable = (node) => ["bedroom", "room", "kitchen"].includes(node.kind);
           const stuck = /* @__PURE__ */ new Set();
+          let joinedRooms = 0;
           for (let round = 0; round < 8; round++) {
-            const start = door && nodes.find((node) => inside(node.polygon, door)) || nodes.find((node) => node.kind === "hall") || nodes.find((node) => node.kind === "living");
-            if (!start) break;
-            const reached = /* @__PURE__ */ new Set([start]);
-            for (let grew = true; grew; ) {
-              grew = false;
-              for (const node of nodes) {
-                if (reached.has(node)) continue;
-                if ([...reached].some((from) => (from === start || from.kind === "hall" || from.kind === "living") && doorableFloors(from.polygon, node.polygon))) {
-                  reached.add(node);
-                  grew = true;
-                }
-              }
-            }
-            const hostsOf = (node) => nodes.filter((other) => other !== node && habitable(other) && doorableFloors(other.polygon, node.polygon));
+            const meet = contacts(nodes), direct = waysIn(nodes, env, meet, true);
+            if (!direct.start) break;
+            const reached = new Set(nodes.filter((node) => !direct.unreached.includes(node)));
+            const hostsOf = (node) => nodes.filter((other) => other !== node && habitable(other) && meet.stretches(other, node).some((stretch) => stretch.lengthM >= DOOR_RUN_M));
             const stranded = nodes.find((node) => habitable(node) && !reached.has(node) && !stuck.has(node) && hostsOf(node).length);
             if (!stranded) break;
             let merged = false;
@@ -1592,12 +1750,26 @@ var InteriorPlanner = (() => {
               host.kind = kind;
               nodes.splice(nodes.indexOf(stranded), 1);
               merged = true;
+              joinedRooms++;
               break;
             }
             if (!merged) stuck.add(stranded);
           }
+          for (let round = 0; round < 8; round++) {
+            const lost = waysIn(nodes, env).unreached.find((node) => !stuck.has(node));
+            if (!lost) break;
+            const taker = takerOf(nodes.filter((other) => other !== lost && holds2(other, lost.polygon)).map((other) => ({ node: other, m: sharedLength(lost.polygon, other.polygon) })).filter((x) => x.m >= 0.3).sort((a, b) => b.m - a.m).map(({ node }) => ({ node, whole: joined(node.polygon, lost.polygon) })).filter((x) => x.whole), true);
+            if (!taker && area(lost.polygon) >= LEFTOVER_M2) {
+              stuck.add(lost);
+              continue;
+            }
+            if (taker) taker.node.polygon = taker.whole;
+            if (roomFit.limits[lost.kind] || lost.kind === "bathroom") joinedRooms++;
+            nodes.splice(nodes.indexOf(lost), 1);
+          }
           nodes.sort((a, b) => (a.kind === "hall") - (b.kind === "hall"));
           finishTiles(t, flat, nodes, out, env);
+          out.merged = joinedRooms;
         }
         function grownBy(t, feature, h) {
           const outlines = polygonsOf(feature).map((rings) => {
@@ -1650,20 +1822,78 @@ var InteriorPlanner = (() => {
           settleTiles(t, floor, tilesFromRooms(t, floor, scheme.rooms), out, env);
           return out;
         }
+        function contacts(nodes) {
+          const meets = /* @__PURE__ */ new Map();
+          const stretches = (a, b) => {
+            const i = nodes.indexOf(a), j = nodes.indexOf(b), key = `${Math.min(i, j)}|${Math.max(i, j)}`;
+            if (!meets.has(key)) meets.set(key, sharedStretches(nodes[Math.min(i, j)].polygon, nodes[Math.max(i, j)].polygon));
+            return i < j ? meets.get(key) : meets.get(key).map((stretch) => ({ ...stretch, out: [-stretch.out[0], -stretch.out[1]] }));
+          };
+          const open = (a, b) => [a.kind, b.kind].sort().join() === "hall,living" && stretches(a, b).some((s) => s.lengthM >= 0.6) && !stretches(a, b).some((s) => s.lengthM >= DOOR_RUN_M);
+          return { stretches, open };
+        }
+        function joinsAt(stretch, from, to, s) {
+          const p = add(stretch.p, stretch.d, s);
+          return inside(to.polygon, add(p, stretch.out, 0.3)) && inside(from.polygon, add(p, stretch.out, -0.3));
+        }
+        function doorPlaces(stretch, from, to, pad) {
+          const n = Math.max(0, Math.floor((stretch.lengthM - 2 * pad) / 0.25));
+          return Array.from({ length: n + 1 }, (_, k) => n ? pad + k * (stretch.lengthM - 2 * pad) / n : stretch.lengthM / 2).filter((s) => joinsAt(stretch, from, to, s));
+        }
+        function waysIn(nodes, env, meet = contacts(nodes), circulationOnly = false) {
+          const door = env.door || null;
+          const hallway = nodes.find((node) => node.kind === "hall" && door && inside(node.polygon, door)) || nodes.find((node) => node.kind === "hall") || null;
+          const atDoor = door && nodes.find((node) => inside(node.polygon, door));
+          const start = env.reconstruct && atDoor || hallway || atDoor || nodes.find((node) => node.kind === "living") || null;
+          const steps = [], reached = start ? [start] : [];
+          const service = (node) => SERVICE.has(node.kind);
+          const circulation = (node) => node === start && !(env.reconstruct && service(node)) || node.kind === "hall" || node.kind === "living";
+          const order = ["hall", "living", "kitchen", "room"], rank = (node) => order.includes(node.kind) ? order.indexOf(node.kind) : order.length;
+          const link = (from, to) => {
+            if (meet.open(from, to)) return { from, to, stretch: null };
+            const stretch = meet.stretches(from, to).filter((s) => s.lengthM >= doorRun(to.kind) && doorPlaces(s, from, to, doorRun(to.kind) / 2).length).sort((x, y) => y.lengthM - x.lengthM)[0];
+            return stretch ? { from, to, stretch } : null;
+          };
+          const stages = [circulation, ...circulationOnly ? [] : [(node) => !circulation(node) && !service(node), ...env.reconstruct ? [] : [(node) => !circulation(node) && service(node)]]];
+          for (let stage = 0; stage < stages.length; ) {
+            const froms = reached.filter(stages[stage]).sort((x, y) => rank(x) - rank(y)), waiting = nodes.filter((node) => !reached.includes(node));
+            let step = null;
+            if (stage === 0) for (const to of waiting) {
+              for (const from of froms) {
+                step = link(from, to);
+                if (step) break;
+              }
+              if (step) break;
+            }
+            else for (const from of froms) {
+              for (const to of waiting) {
+                step = link(from, to);
+                if (step) break;
+              }
+              if (step) break;
+            }
+            if (!step) {
+              stage++;
+              continue;
+            }
+            steps.push({ ...step, through: stage > 0 });
+            reached.push(step.to);
+            stage = 0;
+          }
+          return { start, steps, unreached: nodes.filter((node) => !reached.includes(node)) };
+        }
+        function throughRooms(nodes, steps) {
+          const wet = nodes.filter((node) => node.kind === "bathroom" || node.kind === "wc").length;
+          return steps.filter((step) => step.through && (["bedroom", "room", "kitchen"].includes(step.to.kind) || wet === 1 && ["bathroom", "wc"].includes(step.to.kind))).length;
+        }
         function finishTiles(t, flat, nodes, out, env) {
           const P = PARTITION_M;
           const cutFor = (opening) => out.cuts.push(strip(t, opening.a, opening.b, opening.depthM + 0.06));
-          const meets = /* @__PURE__ */ new Map();
-          const stretches = (i, j) => {
-            const key = `${Math.min(i, j)}|${Math.max(i, j)}`;
-            if (!meets.has(key)) meets.set(key, sharedStretches(nodes[Math.min(i, j)].polygon, nodes[Math.max(i, j)].polygon));
-            return meets.get(key);
-          };
-          const open = (i, j) => [nodes[i].kind, nodes[j].kind].sort().join() === "hall,living" && stretches(i, j).some((s) => s.lengthM >= 0.6) && !stretches(i, j).some((s) => s.lengthM >= DOOR_RUN_M);
+          const meet = contacts(nodes);
           const walls = [];
           for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-            if (open(i, j)) continue;
-            for (const stretch of stretches(i, j)) walls.push(strip(t, add(stretch.p, stretch.d, -P / 2), add(stretch.q, stretch.d, P / 2), P));
+            if (meet.open(nodes[i], nodes[j])) continue;
+            for (const stretch of meet.stretches(nodes[i], nodes[j])) walls.push(strip(t, add(stretch.p, stretch.d, -P / 2), add(stretch.q, stretch.d, P / 2), P));
           }
           const wallUnion = walls.length ? intersect(t, flat, bundle(t, walls)) : null;
           if (wallUnion) out.partitions.push(wallUnion);
@@ -1673,48 +1903,30 @@ var InteriorPlanner = (() => {
             if (node.room && area(node.room) < 0.3) node.room = null;
             if (node.room) out.rooms.push({ kind: node.kind, polygon: node.room, areaM2: Math.round(area(node.room) * 10) / 10 });
           }
-          const door = env.door || null;
-          const doorBetween = (from, to) => {
-            const i = nodes.indexOf(from), j = nodes.indexOf(to);
-            if (open(i, j)) {
-              const gap = stretches(i, j).sort((a, b) => b.lengthM - a.lengthM)[0];
-              return add(gap.p, gap.d, gap.lengthM / 2);
-            }
-            const stretch = stretches(i, j).filter((s) => s.lengthM >= DOOR_RUN_M).sort((a, b) => b.lengthM - a.lengthM)[0];
-            if (!stretch) return null;
-            const pad = DOOR_RUN_M / 2, ref = from.entry || null;
-            const want = ref ? (ref[0] - stretch.p[0]) * stretch.d[0] + (ref[1] - stretch.p[1]) * stretch.d[1] : stretch.lengthM / 2;
-            const mid = add(stretch.p, stretch.d, Math.min(stretch.lengthM - pad, Math.max(pad, want)));
-            const into = i < j ? stretch.out : [-stretch.out[0], -stretch.out[1]];
-            const opening = doorOn(add(mid, stretch.d, -0.5), add(mid, stretch.d, 0.5), P, into);
-            out.openings.push({ ...opening, room: to.kind });
-            cutFor(opening);
-            return mid;
-          };
           const live = nodes.filter((node) => node.room);
-          const hallway = live.find((node) => node.kind === "hall" && door && inside(node.polygon, door)) || live.find((node) => node.kind === "hall") || null;
-          const entered = env.reconstruct && door && live.find((node) => inside(node.polygon, door));
-          const start = entered || hallway || live.find((node) => door && inside(node.polygon, door)) || live.find((node) => node.kind === "living");
-          const reached = start ? [start] : [];
-          if (start) start.entry = door;
-          const rank = (node) => node.kind === "hall" ? 0 : node.kind === "living" ? 1 : 2;
-          for (let progress = true; progress; ) {
-            progress = false;
-            for (const node of live) {
-              if (reached.includes(node)) continue;
-              for (const from of reached.slice().sort((a, b) => rank(a) - rank(b))) {
-                if (env.reconstruct && ["bathroom", "wc", "storage"].includes(from.kind)) continue;
-                const mid = doorBetween(from, node);
-                if (!mid) continue;
-                if (from !== start && from.kind !== "hall" && from.kind !== "living" && ["bedroom", "room", "kitchen"].includes(node.kind)) out.through = (out.through || 0) + 1;
-                node.entry = mid;
-                reached.push(node);
-                progress = true;
-                break;
-              }
+          const plan = waysIn(live, env, meet);
+          if (plan.start) plan.start.entry = env.door || null;
+          for (const { from, to, stretch } of plan.steps) {
+            if (!stretch) {
+              const gap = meet.stretches(from, to).sort((x, y) => y.lengthM - x.lengthM)[0];
+              to.entry = add(gap.p, gap.d, gap.lengthM / 2);
+              continue;
             }
+            const leafM = SERVICE.has(to.kind) ? SERVICE_DOOR_M : INTERIOR_DOOR_M, pad = doorRun(to.kind) / 2, ref = from.entry || null;
+            const want = ref ? (ref[0] - stretch.p[0]) * stretch.d[0] + (ref[1] - stretch.p[1]) * stretch.d[1] : stretch.lengthM / 2;
+            const nearest = Math.min(stretch.lengthM - pad, Math.max(pad, want));
+            const place = joinsAt(stretch, from, to, nearest) ? nearest : doorPlaces(stretch, from, to, pad).sort((x, y) => Math.abs(x - want) - Math.abs(y - want))[0];
+            const mid = add(stretch.p, stretch.d, place);
+            const opening = doorOn(add(mid, stretch.d, -pad), add(mid, stretch.d, pad), P, stretch.out, leafM);
+            const blocked = (leaf2) => [0.5, 0.85].some((k) => !inside(to.room, add(leaf2.hinge, vec(leaf2.hinge, leaf2.openTip), k)));
+            const other = { ...opening, hinge: opening.a, openTip: add(opening.a, stretch.out, leafM) };
+            const leaf = blocked(opening) && !blocked(other) ? other : opening;
+            out.openings.push({ ...leaf, room: to.kind });
+            cutFor(leaf);
+            to.entry = mid;
           }
-          if (env.reconstruct) out.unreached = live.filter((node) => roomFit.limits[node.kind] && !reached.includes(node)).length;
+          out.through = throughRooms(live, plan.steps);
+          out.unreached = plan.unreached.length;
         }
         const reconstructions = /* @__PURE__ */ new Map(), RECONSTRUCTIONS_KEPT = 800;
         function furnishReconstruction(flat, env, customary) {
@@ -1772,6 +1984,7 @@ var InteriorPlanner = (() => {
           const first = customary(flat, env);
           if (tryLayout(first)) return first;
           if (customary !== furnishByDaylight && tryLayout(furnishByDaylight(flat, env))) return best;
+          if (best && (best.through || best.unreached || best.merged) && tryLayout(furnishByDaylight(flat, { ...env, corridor: true }))) return best;
           if (best && error < 4) return best;
           if (tryLayout(furnishByDaylight(flat, { ...env, openKitchen: true }))) return best;
           if ((!best || best.unreached) && env.bedrooms !== 0) tryLayout(furnishByDaylight(flat, { ...env, bedrooms: 0, openKitchen: true }));
@@ -3007,8 +3220,12 @@ var InteriorPlanner = (() => {
               const reachesCorridor = (flat) => {
                 const contact = g.intersectOrNull(t, flat.polygon, across(side.face - (side.sign < 0 ? 0.1 : 0), side.face + (side.sign > 0 ? 0.1 : 0)));
                 if (!contact || areaOf(contact) < 0.01) return null;
-                const [a0, , a1] = bboxOf(g, contact);
-                return a1 - a0 >= doorM + 0.4 ? [a0, a1] : null;
+                const uc = (c0 + c1) / 2, offCore = ([a0, a1]) => uc < a0 ? a0 - uc : uc > a1 ? uc - a1 : 0;
+                const stretches = g.polygonsOf(contact).map((rings) => {
+                  const [a0, , a1] = bboxOf(g, t.polygon(rings));
+                  return [a0, a1];
+                }).filter(([a0, a1]) => a1 - a0 >= doorM + 0.4);
+                return stretches.length ? stretches.reduce((best, stretch) => offCore(stretch) < offCore(best) ? stretch : best) : null;
               };
               flats = flats.filter((flat) => flat.polygon && areaOf(flat.polygon) > 0.5);
               for (let i = 0; i < flats.length && flats.length > 1; i++) {
@@ -3999,8 +4216,8 @@ var InteriorPlanner = (() => {
           const [rLo, rHi] = alongU ? [ext.v0, ext.v1] : [ext.u0, ext.u1];
           const S0 = sLo + wall, S1 = sHi - wall, R0 = rLo + wall, R1 = rHi - wall;
           const fixed = c.fixed && (() => {
-            const [a, b] = c.fixed.spine, sOf = (p) => alongU ? p[0] : p[1], rOf = (p) => alongU ? p[1] : p[0];
-            return { rMid: (rOf(a) + rOf(b)) / 2, centres: c.fixed.centres.map(sOf).sort((x, y) => x - y) };
+            const [a, b] = c.fixed.spine, sOf2 = (p) => alongU ? p[0] : p[1], rOf2 = (p) => alongU ? p[1] : p[0];
+            return { rMid: (rOf2(a) + rOf2(b)) / 2, centres: c.fixed.centres.map(sOf2).sort((x, y) => x - y) };
           })();
           const offCentre = finite(c.loDepthM) || !!fixed;
           const c0 = fixed ? fixed.rMid - cw / 2 : offCentre ? R0 + wc + c.loDepthM : (R0 + R1) / 2 - cw / 2, c1 = c0 + cw, rMid = (c0 + c1) / 2;
@@ -4033,7 +4250,22 @@ var InteriorPlanner = (() => {
           });
           const open = sides.filter((side2) => !side2.party);
           if (!open.length) return failWith("corridor-no-facade", "Neighbours stand against both long sides; a corridor building needs a free facade.");
-          let coreSide = open.find((side2) => side2.pole >= northCos) || null, coreBasis = "north";
+          const sOf = (p) => alongU ? p[0] : p[1], rOf = (p) => alongU ? p[1] : p[0];
+          const facadeOf = (p) => edgesUV.reduce((best, edge) => {
+            const w = vec(edge.a, p), k = Math.max(0, Math.min(edge.lengthM, w[0] * edge.d[0] + w[1] * edge.d[1])), off = len(vec(add(edge.a, edge.d, k), p));
+            return !best || off < best.off ? { edge, off } : best;
+          }, null).edge;
+          const onGable = (p) => Math.abs(facadeOf(p).d[0] * sAxis[0] + facadeOf(p).d[1] * sAxis[1]) < 0.5;
+          const doorsOn = (side2) => (fixed ? [] : c.doors || []).filter((p) => !onGable(p) && rOf(p) < rMid === side2.sign < 0).map(sOf).sort((a, b) => a - b);
+          let coreSide = fixed && c.fixed.corePoint ? open.find((side2) => rOf(c.fixed.corePoint) < rMid === side2.sign < 0) || null : null, coreBasis = "fixed";
+          if (!coreSide) {
+            coreSide = open.filter((side2) => doorsOn(side2).length).sort((a, b) => doorsOn(b).length - doorsOn(a).length)[0] || null;
+            coreBasis = "entrances";
+          }
+          if (!coreSide) {
+            coreSide = open.find((side2) => side2.pole >= northCos) || null;
+            coreBasis = "north";
+          }
           if (!coreSide) {
             const [a, b] = open;
             if (b && Math.abs(a.pole - b.pole) > 0.2) {
@@ -4064,7 +4296,7 @@ var InteriorPlanner = (() => {
           const perFloorGuess = targets ? targets.length : Math.max(2, Math.round(2 * (S1 - S0) / 7));
           const lift = c.fixedLift !== null && c.fixedLift !== void 0 ? c.fixedLift : wantsLift(rules, floors, 1, highRise, perFloorGuess);
           const core = coreDimensions(storeyHeightM, rules, lift, highRise);
-          if (core.depthM > depthOfSide(coreSide) + wc + 1e-9) {
+          if (core.depthM > depthOfSide(coreSide) + wc + 1e-3) {
             return failWith("corridor-core-too-deep", `A ${core.widthM.toFixed(1)} \xD7 ${core.depthM.toFixed(1)} m stair core does not fit a ${rowDepthM.toFixed(1)} m corridor row.`);
           }
           const bayW = core.widthM + rules.lobbyWidthM;
@@ -4082,6 +4314,8 @@ var InteriorPlanner = (() => {
             gables = [!!(gableTargets[0] && ends[0] && room), !!(gableTargets[1] && ends[1] && room)];
           }
           if (fixed) gables = [false, false];
+          const endDoor = fixed ? [0, 1].map((end) => !!(c.fixed.endDoors && c.fixed.endDoors[end])) : [0, 1].map((end) => (c.doors || []).some((p) => onGable(p) && sOf(p) - sLo < sHi - sOf(p) === (end === 0) && Math.abs(rOf(p) - rMid) < END_DOOR_OFF_M));
+          gables = gables.map((gable, end) => gable && !endDoor[end]);
           const Sa = S0 + (gables[0] ? gWs[0] + wc : 0), Sb = S1 - (gables[1] ? gWs[1] + wc : 0), Lc = Sb - Sa;
           if (Lc < bayW + minW) return failWith("corridor-too-short", `A ${Lc.toFixed(1)} m corridor holds no stair core and flat.`);
           const D = rules.maxDeadEndM, Smax = rules.maxStairSpacingM;
@@ -4091,7 +4325,13 @@ var InteriorPlanner = (() => {
           if (c.stairCount) stairs = c.stairCount;
           if (fixed) stairs = fixed.centres.length;
           const endGap = stairs === 1 ? Lc / 2 : Math.min(D, Lc / (2 * stairs));
-          const evenCentres = fixed ? fixed.centres : stairs === 1 ? [Sa + Lc / 2] : Array.from({ length: stairs }, (_, i) => Sa + endGap + i * (Lc - 2 * endGap) / (stairs - 1));
+          const known = doorsOn(coreSide), beside = (core.widthM + rules.lobbyWidthM - wc) / 2, mid = Sa + Lc / 2;
+          const even = stairs === 1 ? [mid] : Array.from({ length: stairs }, (_, i) => Sa + endGap + i * (Lc - 2 * endGap) / (stairs - 1));
+          const byDoor = known.length === stairs ? known.map((s, k) => {
+            const lobby = Math.min(s + KNOWN_DOOR_WITHIN_M, Math.max(s - KNOWN_DOOR_WITHIN_M, even[k] + (even[k] <= mid ? beside : -beside)));
+            return lobby - beside <= mid ? lobby - beside : lobby + beside;
+          }) : null;
+          const evenCentres = fixed ? fixed.centres : byDoor || even;
           const bayClear = (q) => !c.inPassage || !c.inPassage(box(q - bayW / 2, q + bayW / 2, R0, R1));
           const centres = fixed || !c.inPassage ? evenCentres : evenCentres.map((q) => {
             if (bayClear(q)) return q;
@@ -4181,7 +4421,7 @@ var InteriorPlanner = (() => {
             if (bay.q1 < Sb - 1e-6) parts.dividerWalls.push(differenceOrNull(t, clip(box(bay.q1 - wc, bay.q1, fullRow[0], fullRow[1])), built.rect));
             const lobby = bay.lobbyHigh ? [bay.cs1, bay.q1 - wc] : [bay.q0 + wc, bay.cs0];
             const ends2 = entranceAt((lobby[0] + lobby[1]) / 2, side);
-            if (!ends2) continue;
+            if (!ends2 || endDoor.some(Boolean) && !known.length) continue;
             const entrance = {
               kind: "glazedDoor",
               a: ends2[0],
@@ -4194,6 +4434,24 @@ var InteriorPlanner = (() => {
             parts.entranceOpenings.push(entrance);
             parts.entranceCuts.push(strip(t, entrance.a, entrance.b, wall + 0.06));
           }
+          endDoor.forEach((present, end) => {
+            if (!present) return;
+            const sFace = end ? S1 : S0, sMid = (Sa + Sb) / 2, half = rules.entranceDoorM / 2, dir = end ? 1 : -1;
+            const run = runInside ? runInside(inner, P(sMid, rMid), P(sFace + dir, rMid)) : [0, Math.abs(sFace - sMid)];
+            if (!run || run[0] > 0.01) return;
+            const sWall = sMid + dir * (run[1] + wall / 2);
+            const entrance = {
+              kind: "glazedDoor",
+              a: P(sWall, rMid - half),
+              b: P(sWall, rMid + half),
+              depthM: wall,
+              sillM: 0,
+              heightM: Math.min(rules.entranceHeightM, storeyHeightM - rules.slabThicknessM - 0.3),
+              room: "entrance"
+            };
+            parts.entranceOpenings.push(entrance);
+            parts.entranceCuts.push(strip(t, entrance.a, entrance.b, wall + 0.06));
+          });
           const coreSegments = [];
           let cursor = Sa;
           for (const bay of bays) {
@@ -4398,12 +4656,15 @@ var InteriorPlanner = (() => {
               gables: gables.filter(Boolean).length,
               mix,
               spine: [P(Sa, rMid), P(Sb, rMid)],
-              stairCentres: bays.map((bay) => P(bay.uc, rMid))
+              stairCentres: bays.map((bay) => P(bay.uc, rMid)),
+              endDoors: endDoor,
+              corePoint: P(bays[0].uc, coreSide.facadeR)
             },
             garageVRange: [ext.v0 + wall, ext.v1 - wall]
           };
         }
         const KNOWN_DOOR_WITHIN_M = 3;
+        const END_DOOR_OFF_M = 3;
         function planDefaultFloorPlans(input, options = {}) {
           const t = T(options);
           if (!t) throw new Error("default-floor-plans: turf is not available");
@@ -4587,6 +4848,7 @@ var InteriorPlanner = (() => {
               front,
               frameUV: { u: frameU, v: frameV },
               stairCount: knownStairs,
+              doors: knownDoorsUV,
               sunSign,
               storeyHeightM,
               floors,
@@ -4601,7 +4863,9 @@ var InteriorPlanner = (() => {
               // The building's corridor and stairs as laid out on another storey: kept where they are.
               fixed: knownStairs && input.stairs.fixed && input.stairs.corridor ? {
                 spine: input.stairs.corridor.spine.map((p) => toUV(frame.toMeters(p))),
-                centres: input.stairs.corridor.centres.map((p) => toUV(frame.toMeters(p)))
+                centres: input.stairs.corridor.centres.map((p) => toUV(frame.toMeters(p))),
+                endDoors: input.stairs.corridor.endDoors || null,
+                corePoint: input.stairs.corridor.corePoint ? toUV(frame.toMeters(input.stairs.corridor.corePoint)) : null
               } : null
             };
             let corridorParts = planCorridorParts(corridorInput);
@@ -4889,7 +5153,7 @@ var InteriorPlanner = (() => {
               const onLeft = apartment.side !== "right";
               const wallX = onLeft ? block.x0 - rules.coreWallM / 2 : block.x1 + rules.coreWallM / 2;
               let y0 = block.doorY0 + 0.35, y1 = y0 + rules.apartmentDoorM;
-              if (y1 > block.doorY1 - 0.05) continue;
+              if (y1 > block.doorY1 - 0.05 + 1e-6) continue;
               const besideX = wallX + (onLeft ? -1 : 1) * (rules.coreWallM / 2 + 0.05);
               const run = rooms ? rooms.runInside(apartment.polygon, [besideX, block.doorY0], [besideX, block.doorY1]) : [0, block.doorY1 - block.doorY0];
               if (!run) continue;
@@ -5301,7 +5565,7 @@ var InteriorPlanner = (() => {
               rings: polygonsOf(apartment.polygon).map((rings) => rings[0].map(toLngLat)),
               ...apartment.target ? { targetId: apartment.target.id } : {}
             }));
-            if (corridor) summary.corridor = { ...corridor, spine: corridor.spine.map(toLngLat), stairCentres: corridor.stairCentres.map(toLngLat) };
+            if (corridor) summary.corridor = { ...corridor, spine: corridor.spine.map(toLngLat), stairCentres: corridor.stairCentres.map(toLngLat), corePoint: toLngLat(corridor.corePoint) };
             return { floorPlans, warnings, summary };
           }
         }
@@ -6046,6 +6310,7 @@ var InteriorPlanner = (() => {
               storeyUses.join(","),
               ...context.reconstruct ? ["reconstruct", hashText(JSON.stringify(context.observedFacades || null))] : [],
               ...context.passages?.length ? ["passages", hashText(JSON.stringify(context.passages))] : [],
+              ...context.stairs ? ["stairs", hashText(JSON.stringify(context.stairs))] : [],
               stepped ? hashText(stepped.plates.map((plate) => `${plate.floors}:${geometryHash(plate.footprint)}`).join(";")) : "-",
               context.emitRooms ? "rooms" : ""
             ].join("|");
@@ -6067,6 +6332,7 @@ var InteriorPlanner = (() => {
                 ...context.reconstruct ? { reconstruct: true, observedFacades: context.observedFacades } : {},
                 ...stepped ? { plates: stepped.plates } : {},
                 ...context.passages?.length ? { passages: context.passages } : {},
+                ...context.stairs ? { stairs: context.stairs } : {},
                 buildingId: `${baseId}/${unit2.sliceIndex}${unit2.wing !== null && unit2.wing !== void 0 ? `/w${unit2.wing}` : ""}`
               }, { turf: turf2, rules, ...context.emitRooms ? { emitRooms: true } : {} });
               if (cache) cacheResult(cache, key, result);
@@ -6236,7 +6502,7 @@ var InteriorPlanner = (() => {
   // interior-version:package-version
   var require_package_version = __commonJS({
     "interior-version:package-version"(exports, module) {
-      module.exports = { version: "1.20.0" };
+      module.exports = { version: "1.21.0" };
     }
   });
 

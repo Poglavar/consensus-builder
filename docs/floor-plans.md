@@ -125,7 +125,9 @@ write into the proposal.
 - **Rooms.** Each apartment is furnished: a hall along the core wall that turns across the back,
   a bedroom and a bathroom (or bathroom and storage when the strip is narrow) beside the hall, and
   behind the core a kitchen next to the hall, a living room and further bedrooms along the back
-  facade. Partitions are 12 cm walls with 80 cm doors into every room. Bedroom widths follow the
+  facade. Partitions are 12 cm walls with 80 cm doors into every room (70 cm into a bathroom, a
+  toilet or a store). Every room has a door: from the hall or the living room where one fits,
+  else through a kitchen or a bedroom (the package's README has the whole rule). Bedroom widths follow the
   facade design's bay width when the building has one, so interior windows and the painted
   exterior fall into the same rhythm.
 - **Windows and balconies.** Every room gets a window on each free facade it touches (bedroom
