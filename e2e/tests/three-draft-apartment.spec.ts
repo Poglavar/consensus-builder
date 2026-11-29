@@ -173,3 +173,32 @@ test('X-ray hides the apartments panel while the camera is too far for apartment
   await expect(panel).toBeHidden();
   await expect(note).toBeHidden();
 });
+
+test('a rebuild while X-ray is open keeps the floors in view instead of drawing them again', async ({ mockApi: page }) => {
+  test.setTimeout(90_000);
+  await mockBuildingScene(page);
+  await openCity(page);
+  await createBuilding(page);
+  await enter3D(page);
+  await openXray(page);
+
+  // Every floor-plan group taken out of the scene from here on is recorded.
+  const before = await page.evaluate(() => {
+    const w = window as any, scene = w.getThreeModeInternals().scene;
+    const plans = scene.getObjectByName('FloorPlans');
+    w.__removedFloorPlans = [];
+    const remove = plans.remove.bind(plans);
+    plans.remove = (...objects: any[]) => { objects.forEach(object => w.__removedFloorPlans.push(object.uuid)); return remove(...objects); };
+    return { floors: plans.children.find((group: any) => group.userData?.proposalId).uuid, proposed: scene.getObjectByName('ProposedBuildings').uuid };
+  });
+  // As when more data arrives: a planning-view change rebuilds every building while X-ray is open.
+  await page.evaluate(() => window.dispatchEvent(new Event('planningviewchange')));
+  await expect.poll(() => page.evaluate(() => (window as any).getThreeModeInternals().scene.getObjectByName('ProposedBuildings').uuid),
+    { timeout: 30_000 }).not.toBe(before.proposed);
+  const after = await page.evaluate(() => {
+    const w = window as any;
+    return { removed: w.__removedFloorPlans, shown: w.getThreeModeInternals().scene.getObjectByName('FloorPlans').children.map((group: any) => group.uuid) };
+  });
+  expect(after.removed).not.toContain(before.floors);
+  expect(after.shown).toContain(before.floors);
+});

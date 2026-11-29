@@ -98,6 +98,10 @@
     let apartmentHover = null;
     let apartmentHoverNote = null;
     const renderedFloorPlanKeys = new Set();
+    // Planned floor plans a rebuild found in view, by key: they stay drawn while it runs, it takes back
+    // the ones it draws again, and its commit removes the rest (build3DBuildingFamilies). Without this
+    // every rebuild while data arrives emptied X-ray and drew the floors again.
+    const retiringFloorPlans = new Map();
     // Suggested default layouts (default-floor-plans.js) for proposed buildings without a modelled
     // interior: a toggle inside X-ray, planned once per parcel slice and cached, with street
     // centrelines fetched per cell so entrances face the street. Never written to any proposal.
@@ -10136,18 +10140,21 @@
     // A build replaces the suggested existing layouts every time, and the designs' plans when it rebuilds
     // the planned family. Existing buildings' floor models belong to reconcileExistingFloorPlans and go
     // only with the scene (`models`).
-    function disposeFloorPlans({ planned = true, models = false } = {}) {
+    // `keepPlanned`: a rebuild's start; its planned floor plans stay in view until it commits (retiringFloorPlans).
+    function disposeFloorPlans({ planned = true, models = false, keepPlanned = false } = {}) {
         apartmentHover?.clear();
         apartmentHover?.select(null);
         if (floorPlanGroup) {
             [...floorPlanGroup.children].forEach(group => {
                 const family = group.userData.floorPlanFamily;
                 if ((family === 'existing-model' && !models) || (family === 'planned' && !planned)) return;
+                renderedFloorPlanKeys.delete(group.userData.floorPlanKey);
+                if (keepPlanned && family === 'planned') { retiringFloorPlans.set(group.userData.floorPlanKey, group); return; }
                 floorPlanRenderer.disposeGroup(group);
                 floorPlanGroup.remove(group);
-                renderedFloorPlanKeys.delete(group.userData.floorPlanKey);
             });
         }
+        if (planned && !keepPlanned) retiringFloorPlans.clear();
         if (models) existingFloorPlanGroups.clear();
         resetSuggestedExisting();
         Object.assign(suggestedPlanTotals, { existing: 0, existingCapped: false });
@@ -10157,6 +10164,18 @@
         suggestedPlanByParcel.clear();
         suggestedPlanByProposal.clear();
         suggestedSteppedDone.clear();
+    }
+
+    // A rebuild committed: the planned floor plans it did not draw again leave the scene.
+    function dropRetiringFloorPlans() {
+        if (!retiringFloorPlans.size) return;
+        apartmentHover?.clear();
+        for (const group of retiringFloorPlans.values()) {
+            floorPlanRenderer.disposeGroup(group);
+            group.parent?.remove(group);
+        }
+        retiringFloorPlans.clear();
+        xrayVisibilityDirty = true;
     }
 
     // The regulation region of the current city, read from the locale its configuration carries.
@@ -10526,7 +10545,9 @@
     // on each storey they occupy, inside that storey's group so the cutaway hides it with the storey.
     function appendFlaggedFlats(group, result) {
         const flagged = (result?.summary?.flats || []).filter(flat => flat.flag && flat.rings?.length);
-        if (!flagged.length || !group?.isObject3D) return 0;
+        // A group a rebuild kept (retiringFloorPlans) has its warnings already.
+        if (!flagged.length || !group?.isObject3D || group.userData.flaggedFlatsShown) return 0;
+        group.userData.flaggedFlatsShown = true;
         // These floor patches are opaque warnings, with ordinary depth occlusion. The building
         // ghost material uses EqualDepth/stencil and needs a separate depth prepass; carrying that
         // state into this single batched mesh rejects its pixels against the grey floor slabs.
@@ -10850,6 +10871,17 @@
             const key = JSON.stringify([feature.properties?.proposalId, feature.properties?.id ?? feature.properties?.buildingIndex,
                 plans.registration, plans.storeys?.map(storey => storey.id)]);
             if (renderedFloorPlanKeys.has(key)) return true;
+            // The same drawing is still in view from before this rebuild: it stays, unchanged.
+            const kept = retiringFloorPlans.get(key);
+            if (kept && kept.parent === floorPlanGroup && kept.userData.floorPlanFamily === family && kept.userData.floorPlanProxy === proxyMaterial) {
+                retiringFloorPlans.delete(key);
+                renderedFloorPlanKeys.add(key);
+                if (inspectionFeature) kept.userData.planningBuiltFeature = inspectionFeature;
+                registerApartmentBuilding(kept, feature, inspectionFeature);
+                floorPlanRenderer.setCutaway(kept, floorCutawayLevel);
+                xrayVisibilityDirty = true;
+                return kept;
+            }
             const generation = buildingsWorkGeneration, target = floorPlanGroup;
             const current = () => isActive && xrayScope === scope && floorPlanGroup === target && generation === buildingsWorkGeneration;
             const group = await floorPlanRenderer.createBuildingGroupCooperative(THREE, feature,
@@ -10861,6 +10893,7 @@
                 if (inspectionFeature) group.userData.planningBuiltFeature = inspectionFeature;
                 group.userData.floorPlanFamily = family;
                 group.userData.floorPlanKey = key;
+                group.userData.floorPlanProxy = proxyMaterial;
                 registerApartmentBuilding(group, feature, inspectionFeature);
                 floorPlanRenderer.setCutaway(group, floorCutawayLevel);
                 floorPlanGroup.add(group);
@@ -11720,7 +11753,7 @@
             buildingsRenderGeneration++;
             pendingModelLoads = 0;
         }
-        disposeFloorPlans({ planned: rebuildProposed });
+        disposeFloorPlans({ planned: rebuildProposed, keepPlanned: true });
         const generation = ++buildingsWorkGeneration;
         const signal = sceneAbort?.signal;
         const isCurrent = () => isActive && !signal?.aborted && generation === buildingsWorkGeneration;
@@ -11761,6 +11794,7 @@
             proposedBuildingsGroup = nextProposed;
             existingFloorPlanShells = nextShells;
             committed = true;
+            if (rebuildProposed) dropRetiringFloorPlans();
             if (rebuildExisting) {
                 existingFootprintsDirty = true;
                 syncExistingFootprints();

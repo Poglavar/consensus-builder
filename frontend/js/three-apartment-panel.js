@@ -6,12 +6,14 @@
         const panel = doc.createElement('section');
         panel.className = 'three-apartment-panel';
         panel.hidden = true;
-        const label = doc.createElement('label');
+        // A heading, not a <label>: clicking the title must not open the picker.
+        const label = doc.createElement('h2');
         label.id = 'three-apartment-title';
+        label.className = 'three-apartment-title';
         panel.setAttribute('aria-labelledby', label.id);
         const select = doc.createElement('select');
         select.id = 'three-apartment-select';
-        label.htmlFor = select.id;
+        select.setAttribute('aria-labelledby', label.id);
         const copy = doc.createElement('button');
         copy.type = 'button';
         copy.className = 'btn';

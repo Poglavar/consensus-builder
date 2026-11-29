@@ -190,15 +190,20 @@
 
     function row(state, { asset, market, linkText, notes = [] }) {
         const item = el('li', 'property-market__row building-ownership__row');
+        // One column: the name, its badges on one line, who holds it, then the link and the button on one line.
         item.append(el('span', 'property-market__what', D().assetLabel(asset)));
-        const badge = marketBadge(market); if (badge) item.append(badge);
-        notes.forEach(text => item.append(el('span', 'cb-badge', text)));
+        const badges = el('span', 'building-ownership__badges');
+        const badge = marketBadge(market); if (badge) badges.append(badge);
+        notes.forEach(text => badges.append(el('span', 'cb-badge', text)));
+        if (badges.childElementCount) item.append(badges);
         const holder = holderLine(state, asset); if (holder) item.append(holder);
         const link = el('a', 'cb-link property-market__asset', linkText); link.href = D().assetHref(asset, state.city, market ? { offer: market.cid } : {});
         const open = el('button', 'btn btn-quiet', tt('threeMode.controls.flatHolderAndOffers', 'Who holds it, offers')); open.type = 'button';
         open.setAttribute('aria-label', `${open.textContent}: ${D().assetLabel(asset)}`);
         open.addEventListener('click', () => root.PropertyAssetDialog.open({ asset, city: state.city }));
-        item.append(link, open);
+        const actions = el('span', 'building-ownership__actions');
+        actions.append(open, link);
+        item.append(actions);
         return item;
     }
 
