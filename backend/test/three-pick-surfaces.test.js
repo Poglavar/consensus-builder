@@ -88,7 +88,7 @@ describe('a road\'s raised span (addGradeSeparatedCorridors3D)', () => {
 });
 
 describe('what a click ray is cast against (pickMapSubjectFromEvent)', () => {
-    function scene(hits) {
+    function scene(hits, { spaces = [] } = {}) {
         const cast = [];
         class Raycaster {
             constructor() { this.ray = { direction: { clone: () => 'direction' } }; }
@@ -105,7 +105,10 @@ describe('what a click ray is cast against (pickMapSubjectFromEvent)', () => {
             ...groups, isolatedParcelId: null,
             renderer: { domElement: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }) } }, camera: {},
             THREE: { Raycaster, Vector2: class { } },
-            window: { __threeClickPlan: clickPlan, __threeSceneIsolation: isolation },
+            window: { __threeClickPlan: clickPlan, __threeSceneIsolation: isolation,
+                // Street and park lots under the point (views.js itemsAt), found by the map's hit index.
+                PlanningViews: { itemsAt: () => spaces }, PlanningItemLabels: { isPublicSpace: item => item.assessment?.meaning === 'public-space' } },
+            xyToLatLng: (x, y) => ({ lat: y, lng: x }),
             getParcelFeatureById: id => (id === 'A' ? parcel : null),
             turf: { point: centre => centre, booleanPointInPolygon: (centre, feature) => feature.contains(centre) }
         });
@@ -137,6 +140,13 @@ describe('what a click ray is cast against (pickMapSubjectFromEvent)', () => {
         const own = scene([hit({ proposalId: 'tower', pickVolumeCentre: 'on-parcel' }, 3), hit({ isParcel: true, parcelId: 'A' }, 8)]);
         own.api.set('isolatedParcelId', 'A');
         expect(own.api.pickMapSubjectFromEvent(event).picked).toMatchObject({ proposalId: 'tower' });
+    });
+    it('picks a street or park lot\'s item when the click lands on its ground, as the 2D map does, and never over a building', () => {
+        const park = { id: 'envelope:src:P', assessment: { meaning: 'public-space' } };
+        const ground = scene([hit({ isParcel: true, parcelId: 'P' }, 8)], { spaces: [park] });
+        expect(ground.api.pickMapSubjectFromEvent(event).picked).toEqual({ planningId: park.id, planningKind: 'permitted' });
+        const building = scene([hit({ proposalId: 'tower' }, 3), hit({ isParcel: true, parcelId: 'P' }, 8)], { spaces: [park] });
+        expect(building.api.pickMapSubjectFromEvent(event).picked).toMatchObject({ proposalId: 'tower' });
     });
 });
 

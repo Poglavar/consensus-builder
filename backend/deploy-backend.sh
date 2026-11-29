@@ -211,4 +211,25 @@ if [[ "${LIVE_SHA}" != "${LOCAL_HEAD}" ]]; then
 fi
 echo "✅ The running API reports ${LIVE_SHA:0:9}."
 
+# Cloudflare purge of the API's planning answers: routes/planning.js lets the edge keep them for up
+# to a day (s-maxage), so without this a changed answer reaches visitors only when the copy expires.
+# The keys live in the sibling frontend/.env (the frontend deploy purges its own host the same way).
+PLANNING_PREFIX="${PUBLIC_API_BASE#https://}/planning/"
+echo "Purging Cloudflare cache for ${PLANNING_PREFIX} ..."
+CF_ZONE_ID="$( (grep -E '^CF_ZONE_ID=' "$SCRIPT_DIR/../frontend/.env" 2>/dev/null || true) | head -1 | cut -d= -f2- | tr -d "\"'" )"
+CF_API_KEY="$( (grep -E '^CF_API_KEY=' "$SCRIPT_DIR/../frontend/.env" 2>/dev/null || true) | head -1 | cut -d= -f2- | tr -d "\"'" )"
+if [[ -z "${CF_ZONE_ID}" || -z "${CF_API_KEY}" ]]; then
+    echo "❌ CF_ZONE_ID / CF_API_KEY not set in frontend/.env — planning answers NOT purged; deploy NOT complete." >&2
+    exit 1
+fi
+cf_result="$(curl -s -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
+    -H "Authorization: Bearer ${CF_API_KEY}" -H "Content-Type: application/json" \
+    --data "{\"prefixes\":[\"${PLANNING_PREFIX}\"]}" || true)"
+if ! grep -q '"success":true' <<<"${cf_result}"; then
+    echo "❌ Cloudflare purge of ${PLANNING_PREFIX} failed: ${cf_result}" >&2
+    echo "❌ The API is deployed, but cached planning answers were not purged — deploy NOT complete." >&2
+    exit 1
+fi
+echo "✅ Cloudflare cache purged for ${PLANNING_PREFIX}"
+
 echo "Deployment complete!"

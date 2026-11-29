@@ -13305,6 +13305,14 @@
             const item = window.PlanningViews.getItems().find(item => item.id === subject.picked.planningId);
             subject.picked.planningKind = window.__clickStackModel.permittedKind(item);
         }
+        // A click on the ground of a street or park lot picks its item, as in 2D (views.js itemsAt),
+        // so the stack opens on why nothing may be built there rather than on the zoning area.
+        if (subject && !subject.picked.proposalId && !subject.picked.builtFeature
+            && (!subject.picked.planningId || subject.picked.planningKind === 'permittedArea')) {
+            const latlng = xyToLatLng(subject.point.x, subject.point.y);
+            const space = (window.PlanningViews.itemsAt?.(latlng) || []).find(item => window.PlanningItemLabels?.isPublicSpace(item));
+            if (space) subject.picked = { planningId: space.id, planningKind: 'permitted' };
+        }
         return subject ? { ...subject, direction: raycaster.ray.direction.clone() } : null;
     }
 
@@ -13313,9 +13321,12 @@
     function modelPlanningHits(point) {
         if (!point || !planningSourcesGroup?.visible) return null;
         const meshes = planningSourcesGroup.children.filter(mesh => mesh.isMesh && mesh.visible && mesh.userData.planningRepresentationId);
-        if (!meshes.length) return null;
         const ray = new THREE.Raycaster(new THREE.Vector3(point.x, point.y, 100000), new THREE.Vector3(0, 0, -1));
-        const ids = new Set(ray.intersectObjects(meshes, false).map(hit => hit.object.userData.planningRepresentationId));
+        const ids = new Set(meshes.length ? ray.intersectObjects(meshes, false).map(hit => hit.object.userData.planningRepresentationId) : []);
+        // A street or park lot has no mesh in either view; the map's hit index finds it under the
+        // point, so a click on it explains why nothing may be built there here as in 2D.
+        const latlng = xyToLatLng(point.x, point.y);
+        for (const item of window.PlanningViews.itemsAt?.(latlng) || []) if (window.PlanningItemLabels?.isPublicSpace(item)) ids.add(item.id);
         return ids.size ? window.ClickStackHits.planningHits(window.PlanningViews.getItems().filter(item => ids.has(item.id))) : null;
     }
 
