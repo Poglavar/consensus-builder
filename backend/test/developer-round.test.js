@@ -42,6 +42,17 @@ describe('the apartments of a design building', () => {
             expect(apartment.areaM2).toBeGreaterThan(0);
         }
     });
+
+    it('numbers a building in wings across its wings, as X-ray does, so no two apartments share an address', () => {
+        const ring = points => points.concat([points[0]]).map(lngLat);
+        const courtyard = turf.polygon([ring([[-30, -30], [30, -30], [30, 30], [-30, 30]]), ring([[-15, -15], [-15, 15], [15, 15], [15, -15]])],
+            { use: 'residential', height: 16.5, type: 'proposedBuildingSingle' });
+        const content = design('Courtyard', courtyard);
+        const laid = designApartments({ designCid: Cid.cidOfObject(content), content });
+        const units = laid.apartments.map(apartment => apartment.unit);
+        expect(units.length).toBeGreaterThan(40);
+        expect(new Set(units).size).toBe(units.length);
+    });
 });
 
 describe('planning a round', () => {

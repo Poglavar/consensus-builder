@@ -3,9 +3,10 @@
 // the shared planner behind X-ray's Suggested layouts (vendor/interior-viewer/interior-planner.js) and
 // each apartment gets the address X-ray's Copy apartment link gives (building-unit-links.js:
 // design::<cid>::<building index>, <level>::<flat>), its map location and its
-// layout region for the drawing. The browser lays a building out with more context (live parcel
-// pieces, nearby streets for the entrance, neighbouring buildings, the facade's bay width), so its
-// walls can differ while the numbered flat on the same storey keeps its address.
+// layout region for the drawing. The browser lays a building out with more context (estimated-layouts.js:
+// the Planned form's build-out, live parcel pieces, nearby streets for the entrance, neighbouring
+// buildings, the facade's bay width, the city's regional preset), so a storey's flats here can differ
+// from X-ray's, in count as well as walls: an open issue (docs/developer-crowdfunding.md).
 import { createRequire } from 'node:module';
 import * as turf from '@turf/turf';
 
@@ -42,14 +43,16 @@ export function designApartments({ designCid, content, buildingIndex = 0, deps =
         heightM: measured.heightM, storeyFallbackM: measured.floorHeightM, owner: feature, ...(rules ? { rules } : {})
     });
     const apartments = [];
-    for (const slice of planned.slices) {
+    // A building in wings numbers each storey across its wings in order, as X-ray does (building-unit-links.js storeyStarts).
+    const starts = unitLinks.storeyStarts(planned.slices.map(slice => slice.result?.floorPlans || null));
+    for (const [index, slice] of planned.slices.entries()) {
         const model = slice.result?.floorPlans;
         if (!model) continue;
         const layouts = new Map(model.layouts.map(layout => [layout.id, layout]));
         for (const storey of model.storeys) {
             const layout = layouts.get(storey.layoutId);
             const regions = layout?.architecture?.apartmentRegions || [];
-            for (const unit of unitLinks.unitsForStorey(model, storey, layout)) {
+            for (const unit of unitLinks.unitsForStorey(model, storey, layout, starts[index].get(storey.level) ?? 1)) {
                 if (!unit.key) continue;
                 const record = (storey.units || []).find(row => row.id === unit.id);
                 apartments.push({

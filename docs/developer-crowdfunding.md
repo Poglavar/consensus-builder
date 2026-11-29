@@ -56,3 +56,14 @@ The apartment inventory layout includes the qualification address. Existing expe
 Agent personas simulate rounds in Alatau on devnet: `developer-01` opens rounds on the Alatau plans and three homebuyers reserve, contribute and trade apartments in fixed-price offers ([agents](../backend/agents/README.md#developer-rounds-and-homebuyers)).
 
 The agreement account carries a lens set, a funding target and the plan CID hash; its programs moved to new addresses with that layout (devnet, 2026-11-27). Agreements minted under a retired program are not read by the current codec and are recreated. [Agreement program](../blockchain/solana/programs/agreement/README.md)
+
+### Open: agent rounds and X-ray lay buildings out differently
+
+The developer agent (`backend/agents/apartment-units.js`) lays a published design's building out in
+node with the shared planner but without X-ray's inputs (`frontend/js/estimated-layouts.js`): it takes
+the design's raw footprint and the plan-yield height, and passes no build-out form, parcels, streets,
+neighbours, bay width or regional preset. A storey's flats in its rounds can therefore differ from the
+flats X-ray shows under the same address, in number as well as shape. It numbers a building in wings
+across its wings as X-ray does; existing rounds on such a building, made while each wing started at
+flat 1, can name the same address twice. Which one computation (or which published floor plan) both should read is
+undecided.
