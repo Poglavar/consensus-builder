@@ -65,15 +65,14 @@ test('2D massing puts Permitted first and disables it cleanly when there is no s
   await page.route('**/planning/sources?**',route=>route.fulfill({json:{city:'zagreb',sources:[]}}));await openCity(page);await page.locator('#layers-button').click();
   await expect(page.locator('#layers-sheet [data-section="zoning-land-use"]')).toHaveCount(0);
   await page.locator('#layers-button').click();await page.locator('#planning-views-button').click();const panel=page.locator('#planning-views');
-  await expect(panel.locator('.planning-map-context')).toHaveText('Compare building footprints and massing on the 2D map.');const rows=panel.locator('.planning-layer-row');
+  const rows=panel.locator('.planning-layer-row');
   await expect(rows.first().locator('[data-role-label]')).toHaveAttribute('data-role-label','permitted');await expect(rows.nth(1).locator('[data-role-label]')).toHaveAttribute('data-role-label','existing');
   await expect(rows.first()).toHaveAttribute('aria-disabled','true');await expect(rows.first().locator('[data-planning-setting="permitted"]')).toBeDisabled();await expect(rows.first().locator('.planning-zoning-field')).toBeHidden();await expect(rows.nth(1).locator('[data-planning-setting="existing"]')).toBeEnabled();
   for (const role of ['permitted','existing','proposed']) {
     const details=panel.locator(`.planning-layer-row[data-role="${role}"] details.planning-role-disclosure`);
     await details.locator('> summary').press('Enter');
     await expect(details).toHaveAttribute('open','');
-    // Built names its active sources inside the Building sources button instead of a separate note.
-    await expect(details.locator(role === 'existing' ? '#building-source-settings-button' : '[data-role-source]')).toBeVisible();
+    await expect(details.locator(role === 'existing' ? '#building-source-settings-button' : role === 'proposed' ? '[data-planning-setting="proposedForm"]' : '[data-role-source]')).toBeVisible();
   }
   await expect(panel.locator('.planning-source-select')).toBeHidden();
   await panel.locator('.planning-layer-row[data-role="existing"] summary').press('Enter');

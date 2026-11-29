@@ -105,10 +105,7 @@
                 label.append(input, swatch, text);
                 group.appendChild(label);
             });
-            const note = doc.createElement('p');
-            note.className = 'sheet-note';
-            note.textContent = t('buildingUseHighlight.note');
-            host.replaceChildren(group, note);
+            host.replaceChildren(group);
         });
     }
 

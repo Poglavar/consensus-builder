@@ -68,17 +68,15 @@ describe('Pass 3: native locale labels & clean Guest pill', () => {
         return { renderOptions: win.__renderOptions, src };
     }
 
-    it('renders native language names without flag emojis or bare 2-letter codes', () => {
+    it('renders native language names with locale flag icons and no bare 2-letter codes', () => {
         const { renderOptions } = loadUserManagementHelpers();
         const html = renderOptions('hr-HR');
-        expect(html).toContain('<bdi>English (UK)</bdi>');
-        expect(html).toContain('<bdi>English (US)</bdi>');
-        expect(html).toContain('<bdi>Hrvatski</bdi>');
+        expect(html).toContain('<span class="language-option-flag" aria-hidden="true">🇬🇧</span><bdi>English (UK)</bdi>');
+        expect(html).toContain('<span class="language-option-flag" aria-hidden="true">🇺🇸</span><bdi>English (US)</bdi>');
+        expect(html).toContain('<span class="language-option-flag" aria-hidden="true">🇭🇷</span><bdi>Hrvatski</bdi>');
         expect(html).toContain('<bdi>Русский</bdi>');
         expect(html).toContain('<bdi>العربية</bdi>');
         expect(html).toContain('data-language="hr-HR" aria-pressed="true"');
-        expect(html).not.toContain('🇬🇧');
-        expect(html).not.toContain('🌐');
         expect(html).not.toContain('<bdi>EN</bdi>');
     });
 

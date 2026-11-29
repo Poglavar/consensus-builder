@@ -941,9 +941,11 @@
         const header = element('header', 'planning-inspector__header');
         const heading = element('div');
         const sourceResult = item.role === 'permitted';
-        heading.append(element('p', 'planning-eyebrow', item.assessment?.meaning === 'restriction' ? t('designation')
-            : labels.isPublicSpace(item) ? t('sourceProposal') : item.parcelEnvelope ? t('envelopeTitle')
-            : t(item.areas?.length ? (item.landBasis === 'zone' ? 'governmentPlanPlot' : 'zoningArea') : sourceResult ? (item.volumes.length ? 'sourceProposal' : 'savedResult') : 'builtRecord')));
+        if (item.role !== 'existing') {
+            heading.append(element('p', 'planning-eyebrow', item.assessment?.meaning === 'restriction' ? t('designation')
+                : labels.isPublicSpace(item) ? t('sourceProposal') : item.parcelEnvelope ? t('envelopeTitle')
+                : t(item.areas?.length ? (item.landBasis === 'zone' ? 'governmentPlanPlot' : 'zoningArea') : item.volumes.length ? 'sourceProposal' : 'savedResult')));
+        }
         // The hosted stack already supplies the object's title and parcel reference.
         if (!hosted && item.title) heading.append(element('h2', 'click-stack__title', itemTitle(item)));
         const wording = labels.sourceWording(item, fullT, resultLabel(item.assessment?.status));
@@ -960,7 +962,7 @@
         close.type = 'button'; close.setAttribute('aria-label', t('close'));
         close.addEventListener('click', () => { select(null); document.getElementById('planning-views-button').focus(); });
         header.append(heading, close);
-        inspector.append(header);
+        if (!hosted || heading.childElementCount > 0) inspector.append(header);
         const page = (key, label) => {
             const node = element('div', 'planning-inspector__page');
             node.dataset.stackPageKey = key;
@@ -988,28 +990,14 @@
         if (sourceResult && item.volumes.length) badges.append(element('span', 'cb-badge cb-badge--warning',
             t(item.assessment.meaning === 'existing-stock-estimate' ? 'stockBadge' : item.parcelEnvelope ? 'bound' : 'approximate')));
         if (item.assessment.refresh) badges.append(element('span', 'cb-badge cb-badge--warning', t('refreshPending')));
-        info.append(badges);
-        const heightOnly = labels.heightOnlyPlot(item);
-        info.append(element('p', `planning-inspector__description${isParcelTooSmall(item) ? ' planning-inspector__description--warning' : ''}`,
-            isParcelTooSmall(item) ? t('parcelTooSmallDescription', { candidateArea: area(smallParcelFacts(item).candidateAreaM2 ?? smallParcelFacts(item).areaM2),
-                parcelArea: area(smallParcelFacts(item).areaM2), minimum: area(smallParcelFacts(item).minimumM2) })
-                : t(item.assessment.meaning === 'existing-stock-estimate' ? 'stockEstimate'
-                : item.assessment.meaning === 'public-screen' ? 'evidenceOnly'
-                    : item.assessment.meaning === 'restriction' ? 'restrictionNote'
-                    : item.assessment.meaning === 'zoning-area' ? 'zoningAreaNote'
-                    : labels.isPublicSpace(item) ? `publicSpaceNote.${item.sourceEvidence?.publicSpace?.kind === 'park' ? 'park' : 'street'}`
-                        : heightOnly ? 'heightOnlyPlot' : item.parcelEnvelope ? 'envelopeNote'
-                        : sourceResult ? (item.volumes.length ? 'oneOption' : 'savedNoShape')
-                        : 'observedNote', heightOnly ? { illustration: t('configuration') } : undefined)));
-        // Explain which boundary the adapter uses for its Permitted massing calculation.
-        if (item.landBasis === 'zone' && !heightOnly) info.append(element('p', 'planning-inspector__description', t('landBasisZone')));
+        let xrayButton = null;
         if (hostedBuilt && root.XrayControls?.open) {
-            const actions = element('div', 'cb-actions planning-building-actions');
-            const xray = element('button', 'btn planning-building-xray', fullT('threeMode.controls.xray'));
-            xray.type = 'button';
-            xray.title = fullT('threeMode.controls.xrayTooltip');
-            xray.addEventListener('click', () => {
-                if (root.BusyControl.isBusy(xray)) return;
+            badges.classList.add('planning-inspector__badges--built');
+            xrayButton = element('button', 'btn planning-building-xray', fullT('threeMode.controls.xray'));
+            xrayButton.type = 'button';
+            xrayButton.title = fullT('threeMode.controls.xrayTooltip');
+            xrayButton.addEventListener('click', () => {
+                if (root.BusyControl.isBusy(xrayButton)) return;
                 const rawCity = item.source?.city || root.CityConfigManager?.getCurrentCityId?.() || '';
                 const city = typeof root.normalizeCityCodeForApi === 'function' ? root.normalizeCityCodeForApi(rawCity) : String(rawCity).toLowerCase();
                 const building = root.BuildingUnitLinks && city
@@ -1018,12 +1006,29 @@
                     : null;
                 const center = item.site && ['Polygon', 'MultiPolygon'].includes(item.site.type) && root.turf?.centroid
                     ? root.turf.centroid(item.site).geometry.coordinates : null;
-                root.BusyControl.track(xray, () => root.XrayControls.open({ scope: 'built', building, center }));
+                root.BusyControl.track(xrayButton, () => root.XrayControls.open({ scope: 'built', building, center }));
             });
-            actions.append(xray);
-            info.append(actions);
-            if (xrayActionFocused) xray.focus({ preventScroll: true });
+            badges.append(xrayButton);
         }
+        info.append(badges);
+        if (xrayActionFocused && xrayButton) xrayButton.focus({ preventScroll: true });
+        const heightOnly = labels.heightOnlyPlot(item);
+        const descriptionText = isParcelTooSmall(item)
+            ? t('parcelTooSmallDescription', { candidateArea: area(smallParcelFacts(item).candidateAreaM2 ?? smallParcelFacts(item).areaM2),
+                parcelArea: area(smallParcelFacts(item).areaM2), minimum: area(smallParcelFacts(item).minimumM2) })
+            : item.role === 'existing' ? ''
+            : t(item.assessment.meaning === 'existing-stock-estimate' ? 'stockEstimate'
+                : item.assessment.meaning === 'public-screen' ? 'evidenceOnly'
+                : item.assessment.meaning === 'restriction' ? 'restrictionNote'
+                : item.assessment.meaning === 'zoning-area' ? 'zoningAreaNote'
+                : labels.isPublicSpace(item) ? `publicSpaceNote.${item.sourceEvidence?.publicSpace?.kind === 'park' ? 'park' : 'street'}`
+                : heightOnly ? 'heightOnlyPlot' : item.parcelEnvelope ? 'envelopeNote'
+                : item.volumes.length ? 'oneOption' : 'savedNoShape', heightOnly ? { illustration: t('configuration') } : undefined);
+        if (descriptionText) {
+            info.append(element('p', `planning-inspector__description${isParcelTooSmall(item) ? ' planning-inspector__description--warning' : ''}`, descriptionText));
+        }
+        // Explain which boundary the adapter uses for its Permitted massing calculation.
+        if (item.landBasis === 'zone' && !heightOnly) info.append(element('p', 'planning-inspector__description', t('landBasisZone')));
         if (item.configurations?.some(configuration => configuration.volumes?.length)) {
             const changeForm = element('button', 'cb-link planning-change-massing', t('changeMassingView'));
             changeForm.type = 'button';
@@ -1325,9 +1330,6 @@
         }
         permittedRow.querySelector('.planning-permitted-links').hidden = !descriptor;
         const hasZoning = !!descriptor?.capabilities.areas || overviewSource(descriptor);
-        const mapContext = panel.querySelector('.planning-map-context');
-        mapContext.hidden = !!root.__mapModeState?.desired && root.__mapModeState.desired !== '2d';
-        mapContext.textContent = t('mapContext');
         permittedRow.querySelector('.planning-zoning-label').textContent = t('zoningMap');
         permittedRow.querySelector('.planning-zoning-field').hidden = !hasZoning;
         const zoom = root.ZoomGateUI?.current2dZoom?.() ?? null;
@@ -1367,7 +1369,7 @@
         }
         const permittedNote = descriptor?.parcelStudy ? 'roleSource.envelopes' : descriptor?.capabilities?.volumes
             ? 'roleSource.saved' : hasZoning ? 'roleSource.zoningOnly' : 'roleSource.evidence';
-        const sourceNotes = { permitted: t(descriptor ? permittedNote : 'noPermittedSource'), proposed: t('roleSource.proposed') };
+        const sourceNotes = { permitted: t(descriptor ? permittedNote : 'noPermittedSource') };
         for (const role of core.roles) {
             const note = panel.querySelector(`[data-role-source="${role}"]`);
             if (note) note.textContent = sourceNotes[role];
@@ -1450,8 +1452,6 @@
         retry.hidden = !(status === 'error' || status === 'ready' && failedCells) || policy().permitted === 'off' && store.get().zoningAreas === 'off';
         retry.textContent = t('retry');
         permittedRow.querySelector('.planning-permitted-footer').hidden = statusEl.hidden && retry.hidden && legendDisclosure.hidden;
-        panel.querySelector('.planning-inspect-hint').textContent = t('inspectHint');
-        panel.querySelector('.planning-inspect-hint').hidden = policy().permitted === 'off' && store.get().zoningAreas === 'off' || !sceneItems().length;
         const model = panel.querySelector('.planning-open-model');
         model.hidden = !isPhoto(); model.textContent = t('openModel');
         if (updateInspector) renderInspector();
@@ -1996,7 +1996,6 @@
         inspector = document.getElementById('planning-inspector');
         // The Display tab holds the layer controls; the Compare tab is three-compare.js's.
         const body = panel.querySelector('[data-planning-tab-panel="display"]') || panel.querySelector('.map-sheet-body');
-        body.prepend(element('p', 'planning-map-context'));
         const sourceInput = element('select', 'planning-layer-select planning-source-select');
         const configurationLink = element('a', 'cb-link cb-link--external planning-source-configuration');
         configurationLink.hidden = true; configurationLink.target = '_blank'; configurationLink.rel = 'noopener noreferrer';
@@ -2153,7 +2152,7 @@
                     disclosure.append(summary, content);
                     row.append(disclosure, roleControl, loadingBar);
                 } else {
-                    content.append(control('proposedForm'), document.getElementById('model-proposed-controls'), sourceNote);
+                    content.append(control('proposedForm'), document.getElementById('model-proposed-controls'));
                     disclosure.append(summary, content);
                     const rowControls = element('div', 'planning-row-controls');
                     rowControls.append(panel.querySelector('[data-planning-reroll="proposed"]'), roleControl);

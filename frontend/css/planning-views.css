@@ -7,8 +7,6 @@
 #planning-views-button[hidden], body.map-search-expanded #planning-views-button { display: none; }
 /* The button's three cubes, one per layer: neutral while the layer is off, its swatch colour while it shows. */
 .planning-cubes { width: 28px; height: 28px; }
-/* A phone sheet goes straight to the layer rows: the one-line intro is left to the wider layout. */
-@media (max-width: 767.98px) { .planning-map-context { display: none; } }
 .planning-cube { fill: var(--cb-text); transform-box: fill-box; transform-origin: center; }
 .planning-cube.is-loading { animation: planning-cube-loading 0.9s ease-in-out infinite; }
 .planning-cube-left { fill-opacity: 0.72; }
@@ -154,15 +152,14 @@ body:is([data-planning-proposed="solid"], [data-planning-proposed="ghost"]) .pla
 /* The inspector's key to the colours of the item shown, above the full legend. */
 .planning-colour-key { grid-template-columns: 1fr; }
 .planning-view-status { margin: var(--cb-space-2) 0 0; font-size: var(--cb-text-sm); line-height: var(--cb-leading); color: var(--cb-text-muted); }
-.planning-view-status:empty, .planning-inspect-hint:empty, .planning-open-model[hidden] { display: none; }
-.planning-inspect-hint { font-size: var(--cb-text-xs); line-height: var(--cb-leading); color: var(--cb-text-muted); margin: 0; }
+.planning-view-status:empty, .planning-open-model[hidden] { display: none; }
 .planning-open-model { margin-top: 0; justify-self: start; }
 .planning-source-field { display: flex; align-items: center; gap: var(--cb-space-2); margin-top: var(--cb-space-2); font-size: var(--cb-text-sm); }
 .planning-source-field[hidden] { display: none; }
 .planning-source-label { flex: 0 0 auto; color: var(--cb-text-muted); }
 .planning-source-configuration, .planning-published-reference { justify-self: start; min-width: 0; max-width: 100%; color: var(--cb-text-muted); font-size: var(--cb-text-xs); }
 .planning-source-url { color: inherit; overflow-wrap: anywhere; }
-.planning-source-note, .planning-map-context { font-size: var(--cb-text-xs); color: var(--cb-text-muted); margin: var(--cb-space-1) 0 0; }
+.planning-source-note { font-size: var(--cb-text-xs); color: var(--cb-text-muted); margin: var(--cb-space-1) 0 0; }
 .planning-source-note:empty { display: none; }
 .planning-parcel-evidence { border-top: 1px solid var(--cb-line); padding-top: var(--cb-space-3); margin-top: var(--cb-space-3); font-size: var(--cb-text-sm); }
 .planning-inspector__parcel { margin: var(--cb-space-1) 0 0; font-size: var(--cb-text-sm); color: var(--cb-text-muted); overflow-wrap: anywhere; }
@@ -244,8 +241,9 @@ body[data-planning-existing-scope="removed"] .leaflet-observedReferences-pane { 
 .planning-inspector__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--cb-space-3); }
 .planning-inspector__header h2 { margin: 0; font-size: var(--cb-text-lg); font-weight: var(--cb-weight-semibold); color: var(--cb-text-strong); }
 .planning-inspector__badges { display: flex; flex-wrap: wrap; gap: var(--cb-space-2); margin: var(--cb-space-4) 0 var(--cb-space-3); }
+.planning-inspector__badges--built { align-items: center; justify-content: space-between; margin-block: var(--cb-space-2) var(--cb-space-3); }
+.planning-building-xray { flex: 0 1 50%; width: 50%; max-width: 50%; }
 .planning-inspector__description { font-size: var(--cb-text-base); line-height: var(--cb-leading); color: var(--cb-text-muted); margin: 0; }
-.planning-building-actions { margin-block: var(--cb-space-2) 0; }
 .planning-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cb-space-4); padding: var(--cb-space-4) 0; margin: var(--cb-space-3) 0; border-block: 1px solid var(--cb-line); }
 .planning-metrics dt { color: var(--cb-text-muted); font-size: var(--cb-text-sm); margin-bottom: var(--cb-space-1); }
 .planning-metrics dd { margin: 0; font-size: var(--cb-text-base); font-weight: var(--cb-weight-semibold); color: var(--cb-text-strong); }
@@ -347,7 +345,6 @@ body[data-planning-existing-scope="removed"] .leaflet-observedReferences-pane { 
     color: var(--cb-text-muted);
     white-space: normal;
 }
-.planning-map-context { margin: 0 0 var(--cb-space-3); }
 
 /* Compare tab: two sides of the model view, drawn either side of a divider (js/three-compare.js). */
 .planning-compare { display: grid; gap: var(--cb-space-3); }

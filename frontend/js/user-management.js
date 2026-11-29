@@ -532,7 +532,7 @@ function currentLocaleUM() {
     return i18nApi && typeof i18nApi.getLocale === 'function' ? i18nApi.getLocale() : 'en-GB';
 }
 
-// Compact native name for locale pills so every choice shows its real script/region without flag soup.
+// Compact native name for locale pills alongside each locale's flag icon.
 function shortLocaleLabel(choice) {
     if (choice.locale === 'en-GB') return 'English (UK)';
     if (choice.locale === 'en-US') return 'English (US)';
@@ -547,7 +547,8 @@ function renderLanguageOptionsHtml(activeLocale) {
         const label = escapeHtml(translateUM(choice.key, choice.name));
         const pressed = choice.locale === activeLocale ? 'true' : 'false';
         const visibleName = escapeHtml(shortLocaleLabel(choice));
-        return `<button type="button" class="cb-segmented__option" data-language="${choice.locale}" aria-pressed="${pressed}" title="${label}" aria-label="${label}" data-i18n-key="${choice.key}" data-i18n-attr="title,aria-label"><bdi>${visibleName}</bdi></button>`;
+        const flag = choice.flag ? `<span class="language-option-flag" aria-hidden="true">${escapeHtml(choice.flag)}</span>` : '';
+        return `<button type="button" class="cb-segmented__option" data-language="${choice.locale}" aria-pressed="${pressed}" title="${label}" aria-label="${label}" data-i18n-key="${choice.key}" data-i18n-attr="title,aria-label">${flag}<bdi>${visibleName}</bdi></button>`;
     }).join('');
 }
 

@@ -77,8 +77,8 @@ test('Settings language picker shows native names and changes the active languag
 
   // The picker is one cb-segmented row (no toggle): exactly the chosen language is pressed.
   const languagePicker = settings.locator('#settings-language-picker');
-  await expect(languagePicker.locator('[data-language="hr-HR"]')).toHaveText('Hrvatski');
-  await expect(languagePicker.locator('[data-language="en-GB"]')).toHaveText('English (UK)');
+  await expect(languagePicker.locator('[data-language="hr-HR"]')).toHaveText('🇭🇷Hrvatski');
+  await expect(languagePicker.locator('[data-language="en-GB"]')).toHaveText('🇬🇧English (UK)');
   // Options carry the full locale; the app language is its language part.
   for (const locale of ['es-ES', 'sr-Latn-RS', 'hr-HR', 'en-GB']) {
     const option = languagePicker.locator(`[data-language="${locale}"]`);

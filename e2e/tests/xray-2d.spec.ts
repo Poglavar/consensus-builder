@@ -245,6 +245,15 @@ test('Built X-ray on the 2D map draws existing buildings from their own floor mo
   const buildingXray = page.locator('#click-stack button.planning-building-xray');
   await expect(buildingXray).toBeVisible();
   await expect(buildingXray).toHaveAccessibleName('X-ray');
+  const inspectorText = await page.locator('#click-stack #planning-inspector').textContent();
+  expect(inspectorText).not.toMatch(/Observed building|Missing measurements remain unknown/);
+  const [badgeRowBox, xrayBox, builtBadgeBox] = await Promise.all([
+    page.locator('#click-stack .planning-inspector__badges--built').boundingBox(),
+    buildingXray.boundingBox(),
+    page.locator('#click-stack .planning-inspector__badges--built .cb-badge').first().boundingBox(),
+  ]);
+  expect(xrayBox!.width).toBeLessThanOrEqual(badgeRowBox!.width * 0.55);
+  expect(Math.abs((builtBadgeBox!.y + builtBadgeBox!.height / 2) - (xrayBox!.y + xrayBox!.height / 2))).toBeLessThan(6);
   await buildingXray.click();
   await expect(page.locator('#three-xray-toolbar')).toBeVisible();
   await expect(page.locator('#three-xray-built')).toHaveAttribute('aria-pressed', 'true');
