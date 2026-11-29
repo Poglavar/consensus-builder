@@ -113,6 +113,8 @@ describe('ApartmentRound model', () => {
         expect(rows[0].cells[1]).toMatchObject({ state: 'unavailable', reason: 'unlisted' });
         expect(rows.map(item => model.cellText(item.cells[0]))).toEqual(['B-202', 'A-101', 'X-1']);
         expect(model.cellText({ label: 'Tower 2 · 201', ordinal: null })).toBe('201');
+        // A label ending in its area: the unit address names the apartment.
+        expect(model.cellText({ key: '5::3', label: 'Storey 5, flat 3 (78 m²)', ordinal: null })).toBe('3');
     });
 
     it('gives an empty round no overview rows, and a round over two buildings rows per building', () => {

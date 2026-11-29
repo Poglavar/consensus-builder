@@ -170,9 +170,15 @@
             || (a.floor === null) - (b.floor === null) || (b.floor ?? 0) - (a.floor ?? 0));
     }
 
-    /** The short visible label of an overview cell: its apartment number in X-ray, else the last word of its label. */
+    /**
+     * The short visible label of an overview cell: its apartment number in X-ray, else the apartment
+     * part of its unit address ("5::3" → "3"), else the last word of its label. A label's last word
+     * can be its area ("Storey 5, flat 3 (78 m²)"), so the address comes first.
+     */
     function cellText(cell) {
         if (cell.ordinal !== null && cell.ordinal !== undefined) return String(cell.ordinal);
+        const apartment = String(cell.key || '').split('::')[1];
+        if (apartment) return apartment;
         return String(cell.label || cell.unitId || '').split(/[\s·]+/).filter(Boolean).pop() || '';
     }
 
