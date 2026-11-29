@@ -4,6 +4,7 @@
     function create({ translate: t, onChoose, onClose, linkFor }) {
         const doc = win.document;
         const panel = doc.createElement('section');
+        panel.id = 'three-apartment-panel';
         panel.className = 'three-apartment-panel';
         panel.hidden = true;
         // A heading, not a <label>: clicking the title must not open the picker.
@@ -57,6 +58,9 @@
         doc.body.appendChild(panel);
 
         let shown = null, selected = null, message = '', addressable = false, roundsShown = '';
+        // Folded away (its × or the X-ray bar's apartments button): it keeps its content and scroll
+        // and goes on following the chosen building, so it opens again as it is now.
+        let active = false, collapsed = false;
         const openRounds = new Set();
         function resetOffers() {
             status.textContent = '';
@@ -193,7 +197,8 @@
         // `roundData` ({ entry: ApartmentRound.buildingRounds(...), states: buildingStates(...) }) adds
         // the reservation state to each choice and the round's stats; null when nothing is offered here.
         function show(units, unit, suggested, requested, roundData = null) {
-            panel.hidden = false;
+            active = true;
+            panel.hidden = collapsed;
             const changedUnit = selected?.key !== unit?.key || selected?.group !== unit?.group;
             if (changedUnit) {
                 resetOffers();
@@ -227,7 +232,9 @@
             if (next !== message || changedUnit) status.textContent = message = next;
             drawRounds(roundData, unit, units);
         }
-        return { show, hide() { if (!panel.hidden) resetOffers(); panel.hidden = true; message = ''; drawRounds(null, null); }, dispose() { resetOffers(); panel.remove(); } };
+        return { show, hide() { if (!panel.hidden) resetOffers(); active = false; panel.hidden = true; message = ''; drawRounds(null, null); },
+            setCollapsed(value) { collapsed = !!value; panel.hidden = !active || collapsed; },
+            dispose() { resetOffers(); panel.remove(); } };
     }
 
     win.ThreeApartmentPanel = { create };

@@ -118,12 +118,37 @@ test('a private proposed residential building selects apartments in X-ray withou
   await expect(panel.getByRole('button', { name: 'Who holds it, offers', exact: true })).toBeDisabled();
   await expect(panel.getByRole('button', { name: 'Copy apartment link' })).toBeDisabled();
   await expect(panel.getByRole('status')).toContainText('Publish this design');
+  // Sun and shadows opens over the docked panel, as sheets open over the right-dock panels. The
+  // mock building's panel is short, so the sheet is moved onto it before reading what is on top.
+  await page.locator('#sun-button').click();
+  const sunSheet = page.locator('#sun-sheet');
+  await expect(sunSheet).toBeVisible();
+  expect(await sunSheet.evaluate(sheet => {
+    const panelBox = document.getElementById('three-apartment-panel')!.getBoundingClientRect();
+    sheet.style.setProperty('--sheet-top', `${panelBox.top}px`);
+    sheet.style.setProperty('--sheet-bottom', 'auto');
+    const sheetBox = sheet.getBoundingClientRect();
+    const x = (Math.max(sheetBox.left, panelBox.left) + Math.min(sheetBox.right, panelBox.right)) / 2;
+    const y = (Math.max(sheetBox.top, panelBox.top) + Math.min(sheetBox.bottom, panelBox.bottom)) / 2;
+    return sheet.contains(document.elementFromPoint(x, y));
+  })).toBe(true);
+  await closeSheets(page);
   await page.setViewportSize({ width: 390, height: 844 });
   const bounds = await panel.boundingBox();
   expect(bounds!.x).toBeGreaterThanOrEqual(0);
   expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(390);
+  // The × folds the panel into the X-ray bar's apartments button, which opens it again on the same apartment.
+  const chosen = await select.inputValue();
+  const apartmentsButton = page.locator('#three-xray-toolbar').getByRole('button', { name: 'Estimated apartments' });
+  await expect(apartmentsButton).toHaveAttribute('aria-expanded', 'true');
   await panel.getByRole('button', { name: 'Close', exact: true }).press('Enter');
   await expect(panel).toBeHidden();
+  await expect(apartmentsButton).toHaveAttribute('aria-expanded', 'false');
+  await expect(apartmentsButton).toBeFocused();
+  await apartmentsButton.press('Enter');
+  await expect(panel).toBeVisible();
+  await expect(select).toHaveValue(chosen);
+  await expect(select).toBeFocused();
   await page.reload({ waitUntil: 'commit' });
   await expect(page.locator('#three-mode-xray')).toHaveAttribute('aria-pressed', 'true', { timeout: 20_000 });
   await expect(page.locator('#three-xray-proposed')).toHaveAttribute('aria-pressed', 'true');
@@ -162,6 +187,8 @@ test('X-ray hides the apartments panel while the camera is too far for apartment
   await expect(note).toBeVisible();
   await expect(note).toContainText('Apartments are not visible at this zoom.');
   await expect(panel).toBeHidden();
+  // Nothing to open from the X-ray bar either.
+  await expect(page.locator('#three-xray-apartments')).toBeHidden();
 
   // Zoom in brings the camera close enough: the note goes and the chosen building's panel is back.
   await note.getByRole('button', { name: 'Zoom in' }).click();

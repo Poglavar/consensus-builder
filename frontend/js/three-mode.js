@@ -72,8 +72,11 @@
     }
     const buildingUnitLinks = window.BuildingUnitLinks;
     let apartmentAddress = buildingUnitLinks.read(window.location.search);
-    let dismissedApartmentDesign = null;
     let apartmentPanel = null;
+    // The apartments panel folded into the X-ray bar's apartments button (its × or the button);
+    // the building and apartment stay chosen, and the button opens the panel again as it is.
+    let apartmentPanelCollapsed = false;
+    let apartmentsButton = null;
     const apartmentCatalogs = new WeakMap();
     const requestedXray = new URLSearchParams(window.location.search).get('xray');
     let xrayScope = apartmentAddress ? (apartmentAddress.building.startsWith('design::') ? 'proposed' : 'built')
@@ -2607,7 +2610,20 @@
             setFloorCutaway(level === floorCutawayLevels[0] ? null : level);
         });
         floorCutawayControl.append(storeyUpButton, floorCutawaySelect, storeyDownButton);
-        xrayToolbar.appendChild(floorCutawayControl);
+        // The apartments panel's button: shown while a building's apartments are up close; the
+        // panel's × folds the panel into it and it opens the panel again (refreshApartmentSelection).
+        apartmentsButton = document.createElement('button');
+        apartmentsButton.type = 'button';
+        apartmentsButton.id = 'three-xray-apartments';
+        apartmentsButton.className = 'btn three-xray-apartments';
+        apartmentsButton.hidden = true;
+        apartmentsButton.setAttribute('aria-controls', 'three-apartment-panel');
+        const apartmentsIcon = document.createElement('i');
+        apartmentsIcon.className = 'fas fa-table-cells';
+        apartmentsIcon.setAttribute('aria-hidden', 'true');
+        apartmentsButton.appendChild(apartmentsIcon);
+        apartmentsButton.addEventListener('click', () => setApartmentPanelCollapsed(!apartmentPanelCollapsed));
+        xrayToolbar.append(apartmentsButton, floorCutawayControl);
         const closeXray = document.createElement('button');
         closeXray.type = 'button';
         closeXray.id = 'three-xray-close';
@@ -10472,7 +10488,7 @@
         if (xrayScope === 'proposed' && !apartmentAddress) {
             const design = stackFocusGroup ? (stackFocusGroup.userData.kind === 'designs' && stackFocusGroup.userData.id)
                 : window.ProposalSelection?.getKey?.();
-            const building = design !== dismissedApartmentDesign && apartmentBuildingForDesign(design);
+            const building = apartmentBuildingForDesign(design);
             if (building) setApartmentAddress({ building, unit: null, openFloor: false, storey: null });
         }
         // Off outside the model view, and while no building is close enough to show its apartments
@@ -10482,6 +10498,7 @@
             apartmentHover?.select(null);
             paintApartmentStates([], null);
             apartmentPanel?.hide();
+            if (apartmentsButton) apartmentsButton.hidden = true;
             return;
         }
         const groups = floorPlanGroup.children.filter(group => group.userData.apartmentBuilding === apartmentAddress.building
@@ -10494,8 +10511,19 @@
         const rounds = apartmentRoundsFor(apartmentAddress.building);
         const states = rounds?.status === 'ready' ? window.ApartmentRound.model.buildingStates(rounds.rounds, apartmentAddress.building) : null;
         paintApartmentStates(units, states);
-        apartmentPanel.show(units, unit, groups.some(group => group.userData.suggested), units.length > 0 && apartmentAddress.unit !== null,
+        const suggested = groups.some(group => group.userData.suggested);
+        apartmentPanel.setCollapsed(apartmentPanelCollapsed);
+        apartmentPanel.show(units, unit, suggested, units.length > 0 && apartmentAddress.unit !== null,
             rounds && { entry: rounds, states });
+        if (apartmentsButton) {
+            // Named as the panel is titled.
+            const name = suggested ? threeI18n('threeMode.controls.suggestedApartments', 'Estimated apartments')
+                : threeI18n('threeMode.controls.apartments', 'Apartments');
+            if (apartmentsButton.title !== name) apartmentsButton.title = name;
+            apartmentsButton.setAttribute('aria-label', name);
+            apartmentsButton.setAttribute('aria-expanded', String(!apartmentPanelCollapsed));
+            apartmentsButton.hidden = false;
+        }
         if (unit && apartmentAddress.openFloor) {
             apartmentAddress.openFloor = false;
             window.ThreeClickStack?.close({ silent: true });
@@ -10503,6 +10531,15 @@
             if (window.PlanningViews?.getSelected()?.role === 'existing') window.PlanningViews.select(null);
             if (floorCutawayLevel !== unit.level) setFloorCutaway(unit.level);
         }
+    }
+
+    // Folds the apartments panel into the X-ray bar's button, or opens it again as it was; focus
+    // follows it, so the keyboard lands where the panel went.
+    function setApartmentPanelCollapsed(collapsed) {
+        apartmentPanelCollapsed = collapsed;
+        refreshApartmentSelection();
+        if (collapsed) apartmentsButton?.focus();
+        else document.getElementById('three-apartment-select')?.focus();
     }
 
     // The crowdfunding rounds offering apartments of a shareable building (ApartmentRound, loaded
@@ -11597,7 +11634,6 @@
         const previous = xrayScope;
         xrayScope = scope;
         apartmentAddress = null;
-        dismissedApartmentDesign = null;
         floorCutawayLevel = null;
         suggestedStreetLoader?.cancel();
         suggestedStreetRefreshPending = false;
@@ -12408,13 +12444,7 @@
         apartmentPanel = window.ThreeApartmentPanel.create({
             translate: threeI18n,
             onChoose: key => selectApartment(apartmentAddress.building, key),
-            onClose: () => {
-                dismissedApartmentDesign = stackFocusGroup?.userData.id || window.ProposalSelection?.getKey?.();
-                setApartmentAddress(null);
-                refreshApartmentSelection();
-                renderer.domElement.focus();
-                queueThreeFrame();
-            },
+            onClose: () => setApartmentPanelCollapsed(true),
             linkFor: unit => unit.group.userData.apartmentBuilding && buildingUnitLinks.link(window.location.href, window.MapShare, window.MapShare.capture(window), {
                 building: unit.group.userData.apartmentBuilding, unit: unit.key,
                 suggested: unit.group.userData.suggested, access: suggestedAccess, center: unit.group.userData.footprintLatLng
@@ -12892,6 +12922,7 @@
         floorCutawaySelect = null;
         storeyUpButton = null;
         storeyDownButton = null;
+        apartmentsButton = null;
         floorCutawayLevels = [];
         sunLayer?.detach();
         sunLayer = null;

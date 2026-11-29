@@ -24,7 +24,7 @@ function extracted(name, variables = '', stubs = {}, helpers = []) {
     // Functions are extracted from a long-lived closure. Keep its inert runtime state
     // available to the VM, while each characterization supplies the dependencies it uses.
     const context = { console, window: {}, apartmentHover: { clear() {}, invalidate() {}, select() {} }, refreshSettledSuggestedStreets() {},
-        apartmentAddress: null, dismissedApartmentDesign: null, stackFocusGroup: null, writeXrayView() {},
+        apartmentAddress: null, stackFocusGroup: null, writeXrayView() {},
         builtDisplay: 'solid', nativeApartmentBuilding: () => null, registerApartmentBuilding() {}, refreshApartmentSelection() {},
         buildingUnitLinks: require('../../frontend/js/building-unit-links.js'),
         realisticLayerActive: false, buildingsWorkGeneration: 0, xrayVisibilityDirty: false,

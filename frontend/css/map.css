@@ -363,9 +363,17 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     border-radius: 999px;
     white-space: nowrap;
 }
-#three-xray-toolbar .three-xray-close {
+#three-xray-toolbar .three-xray-close,
+#three-xray-toolbar .three-xray-apartments {
     min-width: 32px;
     padding-inline: 8px;
+}
+#three-xray-toolbar .three-xray-apartments[hidden] { display: none; }
+/* While the apartments panel is open it looks like an on toggle (.btn[aria-pressed] in primitives.css). */
+#three-xray-toolbar .three-xray-apartments[aria-expanded="true"] {
+    border-color: var(--cb-primary);
+    background-color: var(--cb-primary-soft);
+    color: var(--cb-primary-soft-ink);
 }
 /* The open storey: ▲ / storey / ▼ (three-mode.js). */
 .three-xray-storey:not([hidden]) {
@@ -400,9 +408,15 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     }
     .three-xray-label { padding-inline-start: 6px; }
     #three-xray-toolbar .btn { padding-inline: 8px; }
-    /* The storey control takes a second row under the scope buttons. */
+    /* The apartments button and the storey control take a second row under the scope buttons: a
+       full-width break (::after) ends the first row while either shows. */
     #three-xray-toolbar.three-xray-toolbar { flex-wrap: wrap; justify-content: center; border-radius: 20px; }
-    .three-xray-storey:not([hidden]) { flex-basis: 100%; justify-content: center; order: 1; }
+    #three-xray-toolbar.three-xray-toolbar:has(> .three-xray-apartments:not([hidden]), > .three-xray-storey:not([hidden]))::after {
+        content: '';
+        order: 1;
+        flex-basis: 100%;
+    }
+    #three-xray-toolbar .three-xray-apartments, .three-xray-storey { order: 2; }
     /* Below the toolbar, which sits under the top buttons here. */
     .three-xray-zoom-note {
         inset-block-start: calc(max(8px, env(safe-area-inset-top)) + 58px + var(--cb-control-height) + 16px);
@@ -412,10 +426,11 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 
 /* Docked on the left, right of the view strip and under the top buttons, so the building stays in
    view while the flats are browsed; it scrolls when the building has many floors. Phones: the
-   lower half of the screen, under the view strip. */
+   lower half of the screen, under the view strip. A docked panel: sheets opened over it (Sun and
+   shadows, Layers) cover it, as they do the right-dock panels. */
 .three-apartment-panel {
     position: fixed;
-    z-index: var(--cb-z-editor-popup);
+    z-index: var(--cb-z-panel);
     left: var(--map-mode-strip);
     top: var(--map-shell-top-clearance);
     width: min(380px, calc(100vw - var(--map-mode-strip) - 12px));
