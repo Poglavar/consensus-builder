@@ -4128,6 +4128,10 @@
             "segmentSubtitle": "Ordenados por largura média (decrescente). Clique para centrar o mapa."
         }
     },
+    "zoomGate": {
+        "notVisible": "Não visível com este zoom ({{current}}).",
+        "zoomInTo": "Aproximar para {{target}}"
+    },
     "mapCredits": {
         "title": "Fontes e software",
         "mapData": "Dados do mapa",
@@ -9914,7 +9918,6 @@
         },
         "zoningAndLandUse": "Zonamento e uso do solo",
         "roleSource": {
-            "built": "Os contornos e alturas dos edifícios vêm das fontes de edifícios da cidade.",
             "proposed": "Os projetos aplicados fornecem os edifícios propostos e as regras de construção.",
             "envelopes": "A UGT estima a altura e a implantação do edifício com base nas regras deste plano.",
             "saved": "As formas dos edifícios vêm de cálculos guardados para parcelas individuais.",

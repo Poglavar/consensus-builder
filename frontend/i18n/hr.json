@@ -319,6 +319,10 @@
         "unknown": "Nepoznat",
         "link": "Pročitajte informacije i uvjete izvora"
     },
+    "zoomGate": {
+        "notVisible": "Nije vidljivo na ovom uvećanju ({{current}}).",
+        "zoomInTo": "Uvećaj na {{target}}"
+    },
     "mapCredits": {
         "title": "Izvori i softver",
         "mapData": "Podaci karte",
@@ -9790,7 +9794,6 @@
         },
         "zoningAndLandUse": "Zoniranje i namjena zemljišta",
         "roleSource": {
-            "built": "Obrisi i visine zgrada dolaze iz gradskih izvora podataka o zgradama.",
             "proposed": "Primijenjeni projekti daju predložene zgrade i pravila gradnje.",
             "envelopes": "UGT procjenjuje visinu i tlocrt zgrade prema pravilima ovog plana.",
             "saved": "Oblici zgrada dolaze iz spremljenih izračuna za pojedinačne čestice.",

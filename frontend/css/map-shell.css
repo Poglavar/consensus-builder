@@ -684,10 +684,32 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
 }
 
 /* Sections share the same spacing whether their controls fold or stay visible. */
-.map-sheet-body > .accordion-section + .accordion-section {
+.map-sheet-body > .accordion-section + .accordion-section,
+.map-sheet-body > .zoom-gate-notice + .accordion-section {
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid var(--cb-line);
+}
+
+.accordion-section.is-zoom-gated > .sheet-section-title,
+.accordion-section.is-zoom-gated > .sheet-section-body {
+    opacity: 0.52;
+}
+
+.zoom-gate-notice {
+    margin: var(--cb-space-1) 0 0;
+    font-size: var(--cb-text-xs);
+    line-height: var(--cb-leading);
+    color: var(--cb-text-muted);
+}
+
+.zoom-gate-notice[hidden] {
+    display: none;
+}
+
+.zoom-gate__action {
+    font-size: inherit;
+    font-weight: var(--cb-weight-medium);
 }
 
 .sheet-section-title {
@@ -951,7 +973,8 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
         padding: var(--cb-space-1) var(--cb-space-3) var(--cb-space-3);
     }
 
-    .map-sheet-body > .accordion-section + .accordion-section {
+    .map-sheet-body > .accordion-section + .accordion-section,
+    .map-sheet-body > .zoom-gate-notice + .accordion-section {
         margin-top: var(--cb-space-1);
         padding-top: var(--cb-space-1);
     }

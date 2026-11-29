@@ -1325,9 +1325,12 @@
         mapContext.textContent = t('mapContext');
         permittedRow.querySelector('.planning-zoning-label').textContent = t('zoningMap');
         permittedRow.querySelector('.planning-zoning-field').hidden = !hasZoning;
+        const zoom = root.ZoomGateUI?.current2dZoom?.() ?? null;
+        const buildingsGated = zoom !== null && zoom < MASSING_ZOOM;
+        const permittedGated = Boolean(descriptor) && buildingsGated;
         const zoningCheckbox = permittedRow.querySelector('#planning-zoning-areas');
         zoningCheckbox.checked = store.get().zoningAreas !== 'off';
-        zoningCheckbox.disabled = !descriptor;
+        zoningCheckbox.disabled = !descriptor || (zoom !== null && !overviewSource(descriptor) && zoom < ZONING_ZOOM);
         permittedRow.querySelector('.planning-zoning-photo-action').textContent = t('openModel');
         // One unified colour key covering visible zoning areas and use-coloured permitted massing.
         const legendItems = labels.legend(sceneItems().filter(item => appearance(item) !== 'off'), fullT);
@@ -1359,11 +1362,7 @@
         }
         const permittedNote = descriptor?.parcelStudy ? 'roleSource.envelopes' : descriptor?.capabilities?.volumes
             ? 'roleSource.saved' : hasZoning ? 'roleSource.zoningOnly' : 'roleSource.evidence';
-        const centre = root.map?.getCenter?.();
-        const buildingNames = (root.CityConfigManager.getBuildingSources?.(centre?.lat, centre?.lng) || [])
-            .filter(source => source.use).map(source => source.name || source.id);
-        const sourceNotes = { existing: [t('roleSource.built'), buildingNames.join(' · ')].filter(Boolean).join(' '),
-            permitted: t(descriptor ? permittedNote : 'noPermittedSource'), proposed: t('roleSource.proposed') };
+        const sourceNotes = { permitted: t(descriptor ? permittedNote : 'noPermittedSource'), proposed: t('roleSource.proposed') };
         for (const role of core.roles) {
             const note = panel.querySelector(`[data-role-source="${role}"]`);
             if (note) note.textContent = sourceNotes[role];
@@ -1389,9 +1388,49 @@
         }
         permittedForm.value = permittedControl.value;
         permittedForm.hidden = false;
-        permittedForm.disabled = permittedControl.disabled;
+        permittedForm.disabled = permittedControl.disabled || permittedGated;
         panel.querySelector('[data-planning-setting="permittedMap"]').hidden = !descriptor || root.__mapModeState?.desired === 'model' || isPhoto()
             || descriptor?.capabilities.volumes === false;
+        if (root.ZoomGateUI) {
+            const builtRow = panel.querySelector('.planning-layer-row[data-role="existing"]');
+            const proposedRow = panel.querySelector('.planning-layer-row[data-role="proposed"]');
+            permittedRow.classList.toggle('is-zoom-gated', permittedGated);
+            if (permittedGated) {
+                for (const sel of ['#planning-permitted-appearance', '#planning-reroll-permitted', '[data-planning-setting="permittedScope"]', '[data-planning-setting="permittedMap"]', '.planning-scenario-select']) {
+                    const el = permittedRow.querySelector(sel);
+                    if (el) el.disabled = true;
+                }
+            }
+            root.ZoomGateUI.renderNotice(root.ZoomGateUI.ensureNotice(permittedRow), { gated: permittedGated, currentZoom: zoom, targetZoom: MASSING_ZOOM });
+            if (builtRow) {
+                builtRow.classList.toggle('is-zoom-gated', buildingsGated);
+                for (const sel of ['#planning-existing-appearance', '#planning-existing-scope', '[data-planning-setting="existingHeights"]', '#building-source-settings-button']) {
+                    const el = builtRow.querySelector(sel);
+                    if (el) el.disabled = buildingsGated;
+                }
+                root.ZoomGateUI.renderNotice(root.ZoomGateUI.ensureNotice(builtRow), { gated: buildingsGated, currentZoom: zoom, targetZoom: MASSING_ZOOM });
+            }
+            if (proposedRow) {
+                proposedRow.classList.toggle('is-zoom-gated', buildingsGated);
+                for (const sel of ['#planning-proposed-appearance', '[data-planning-setting="proposedForm"]']) {
+                    const el = proposedRow.querySelector(sel);
+                    if (el) el.disabled = buildingsGated;
+                }
+                if (buildingsGated) {
+                    const die = proposedRow.querySelector('#planning-reroll');
+                    if (die) die.disabled = true;
+                }
+                root.ZoomGateUI.renderNotice(root.ZoomGateUI.ensureNotice(proposedRow), { gated: buildingsGated, currentZoom: zoom, targetZoom: MASSING_ZOOM });
+            }
+            const useHighlight = panel.querySelector('#planning-use-highlight');
+            if (useHighlight) {
+                useHighlight.classList.toggle('is-zoom-gated', buildingsGated);
+                root.ZoomGateUI.setControlsDisabled(useHighlight.querySelector('.sheet-section-body'), buildingsGated);
+                const notice = root.ZoomGateUI.ensureNotice(useHighlight.parentElement, useHighlight);
+                notice.dataset.zoomGateFor = 'use-highlight';
+                root.ZoomGateUI.renderNotice(notice, { gated: buildingsGated, currentZoom: zoom, targetZoom: MASSING_ZOOM });
+            }
+        }
         const fit = permittedRow.querySelector('.planning-fit-plan');
         if (fit) {
             fit.hidden = !overviewSource(descriptor) || root.isThreeModeActive?.() === true;
@@ -1538,9 +1577,8 @@
     // The cells drawn now (scene.js retainDrawn): a cell stays until its replacement lands or it
     // leaves the range around the view, so a camera tilt or pan never takes down what is in range.
     const drawn = new Map();
-    // The 2D zoom from which zoning areas load, and the one from which massing does too: a zone is one
-    // light request per cell, a massing a parcel read and a solve per lot.
-    const ZONING_ZOOM = 15, MASSING_ZOOM = 16;
+    // The 2D zoom from which zoning areas load, and the shared building zoom for Permitted, Built, and Proposed.
+    const ZONING_ZOOM = 15, MASSING_ZOOM = root.BUILDING_MIN_ZOOM || 16;
     // Zoning areas are drawn while massing waits for a closer zoom (stateText says so).
     let massingWaits = false;
     // The model view below its loading gate: what is drawn stays, nothing new loads.
@@ -2105,7 +2143,8 @@
                     const heights = element('label', 'planning-source-field planning-existing-heights');
                     heights.hidden = true;
                     heights.append(element('span', 'planning-existing-heights-label'), control('existingHeights'));
-                    content.append(scope, heights, document.getElementById('model-built-controls'), document.getElementById('planning-built-sources'), sourceNote);
+                    // The Building sources button names the active sources; no separate note repeats them.
+                    content.append(scope, heights, document.getElementById('model-built-controls'), document.getElementById('planning-built-sources'));
                     disclosure.append(summary, content);
                     row.append(disclosure, roleControl, loadingBar);
                 } else {
@@ -2210,6 +2249,10 @@
         root.addEventListener('buildingsLayerUpdated', restoreSelection);
         root.addEventListener('i18n:translationsLoaded', render);
         root.addEventListener('mapmodechange', render);
+        root.map.on('zoomend', () => render({ updateInspector: false }));
+        document.addEventListener('mapshell:sheetopened', ({ detail }) => {
+            if (detail?.id === 'planning-views') render({ updateInspector: false });
+        });
         // Built → Heights appears once the height surveys are read, and follows the map to where one covers it.
         root.HeightSurveyClient?.ready?.then(() => renderHeightsChoice());
         root.map.on('moveend', renderHeightsChoice);

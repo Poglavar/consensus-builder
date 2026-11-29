@@ -318,6 +318,10 @@
         "unknown": "Unknown",
         "link": "Read source information and terms"
     },
+    "zoomGate": {
+        "notVisible": "Not visible at this zoom ({{current}}).",
+        "zoomInTo": "Zoom in to {{target}}"
+    },
     "mapCredits": {
         "title": "Sources & software",
         "mapData": "Map data",
@@ -9690,7 +9694,6 @@
         },
         "zoningAndLandUse": "Zoning and land use",
         "roleSource": {
-            "built": "Building outlines and heights come from the city’s building sources.",
             "proposed": "Applied designs supply the proposed buildings and building rules.",
             "envelopes": "UGT estimates building height and footprint from this plan’s rules.",
             "saved": "Building forms come from saved calculations for individual parcels.",

@@ -210,7 +210,8 @@ body:is([data-planning-proposed="solid"], [data-planning-proposed="ghost"]) .pla
 .leaflet-pane.planning-failed-pane { z-index: var(--cb-z-map-pane-planning-failed); pointer-events: none; }
 .map-comparing .planning-failed-pane { display: none; }
 body[data-planning-proposed="ghost"] .leaflet-proposedBuildings-pane { opacity: 0.4; }
-body[data-planning-proposed="off"] .leaflet-proposedBuildings-pane { visibility: hidden; }
+body[data-planning-proposed="off"] .leaflet-proposedBuildings-pane,
+body[data-buildings-zoom-gated="true"] .leaflet-proposedBuildings-pane { visibility: hidden; pointer-events: none; }
 body[data-planning-existing="ghost"] :is(.leaflet-observedBuildings-pane, .leaflet-observedReferences-pane) { opacity: 0.5; }
 body[data-planning-existing="solid"] :is(.leaflet-observedBuildings-pane, .leaflet-observedReferences-pane) path { stroke-opacity: 1; }
 body[data-planning-existing="off"] :is(.leaflet-observedBuildings-pane, .leaflet-observedReferences-pane),
@@ -305,6 +306,39 @@ body[data-planning-existing-scope="removed"] .leaflet-observedReferences-pane { 
 /* No source is a disabled comparison row, without an empty source-information section. */
 .planning-layer-row.is-unavailable { opacity: 0.45; }
 .planning-layer-row.is-unavailable select { cursor: not-allowed; }
+.planning-layer-row.is-zoom-gated > select,
+.planning-layer-row.is-zoom-gated > .planning-row-controls,
+.planning-layer-row.is-zoom-gated > .planning-role-disclosure > summary { opacity: 0.52; }
+.planning-layer-row.is-zoom-gated > .planning-role-disclosure > .planning-layer-detail > :not(.planning-zoning-field) { opacity: 0.52; }
+.planning-layer-row.is-zoom-gated > .zoom-gate-notice {
+    border-top: 1px solid var(--cb-line);
+    padding-top: var(--cb-space-1);
+}
+#planning-views-display > .zoom-gate-notice[data-zoom-gate-for] {
+    margin-top: calc(-1 * var(--cb-space-1));
+    padding-inline: var(--cb-space-2);
+}
+.planning-sources-button {
+    width: 100%;
+    height: auto;
+    display: grid;
+    gap: 2px;
+    justify-items: start;
+    text-align: start;
+    padding: var(--cb-space-2) var(--cb-space-3);
+}
+.planning-sources-button__title {
+    font-size: var(--cb-text-sm);
+    font-weight: var(--cb-weight-medium);
+    color: var(--cb-text);
+}
+.planning-sources-button__summary {
+    font-size: var(--cb-text-xs);
+    font-weight: var(--cb-weight-normal);
+    line-height: var(--cb-leading);
+    color: var(--cb-text-muted);
+    white-space: normal;
+}
 .planning-map-context { margin: 0 0 var(--cb-space-3); }
 
 /* Compare tab: two sides of the model view, drawn either side of a divider (js/three-compare.js). */

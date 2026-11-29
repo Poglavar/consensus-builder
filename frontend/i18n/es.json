@@ -318,6 +318,10 @@
         "unknown": "Desconocida",
         "link": "Consultar información y condiciones de la fuente"
     },
+    "zoomGate": {
+        "notVisible": "No visible con este zoom ({{current}}).",
+        "zoomInTo": "Acercar a {{target}}"
+    },
     "mapCredits": {
         "title": "Fuentes y software",
         "mapData": "Datos del mapa",
@@ -9762,7 +9766,6 @@
         },
         "zoningAndLandUse": "Zonificación y uso del suelo",
         "roleSource": {
-            "built": "Las siluetas y alturas de los edificios proceden de las fuentes de edificios de la ciudad.",
             "proposed": "Los diseños aplicados proporcionan los edificios propuestos y las reglas de construcción.",
             "envelopes": "UGT estima la altura y la huella del edificio a partir de las reglas de este plan.",
             "saved": "Las formas de los edificios proceden de cálculos guardados para parcelas individuales.",

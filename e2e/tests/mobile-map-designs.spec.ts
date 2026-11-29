@@ -72,7 +72,8 @@ test('2D massing puts Permitted first and disables it cleanly when there is no s
     const details=panel.locator(`.planning-layer-row[data-role="${role}"] details.planning-role-disclosure`);
     await details.locator('> summary').press('Enter');
     await expect(details).toHaveAttribute('open','');
-    await expect(details.locator('[data-role-source]')).toBeVisible();
+    // Built names its active sources inside the Building sources button instead of a separate note.
+    await expect(details.locator(role === 'existing' ? '#building-source-settings-button' : '[data-role-source]')).toBeVisible();
   }
   await expect(panel.locator('.planning-source-select')).toBeHidden();
   await panel.locator('.planning-layer-row[data-role="existing"] summary').press('Enter');

@@ -35,9 +35,10 @@ const CURRENT_CITY_CONFIG = MapCityConfigManager ? MapCityConfigManager.getCurre
 const CITY_MAP_CONFIG = MapCityConfigManager ? MapCityConfigManager.getMapConfig() : {};
 const CITY_LATLNG_PADDING = MapCityConfigManager ? MapCityConfigManager.getLatLngPadding() : 0.12;
 const GLOBAL_PARCEL_ZOOM_RANGE = { min: 15, max: Infinity };
-// Buildings load and show from zoom 17, two steps closer than parcels (the city's parcelZoomRange,
-// 15 by default): a view at 15 holds 16 times the ground of one at 17.
-const BUILDING_MIN_ZOOM = 17;
+// Permitted massing, built buildings and proposed buildings all load and show from zoom 16
+// (one step closer than parcels, which default to 15).
+const BUILDING_MIN_ZOOM = 16;
+window.BUILDING_MIN_ZOOM = BUILDING_MIN_ZOOM;
 const DEFAULT_FALLBACK_LATLNG = CURRENT_CITY_CONFIG?.projection?.fallbackLatLng || [45.815, 15.982];
 const DEFAULT_FALLBACK_DATASET = CURRENT_CITY_CONFIG?.projection?.fallbackDataset || [458900, 5074000];
 
@@ -964,8 +965,15 @@ function isTwoDimensionalViewportActive() {
     return typeof window.isThreeModeActive !== 'function' || !window.isThreeModeActive();
 }
 
+function syncBuildingZoomGate() {
+    if (document?.body && typeof map !== 'undefined' && map?.getZoom) {
+        document.body.dataset.buildingsZoomGated = String(isTwoDimensionalViewportActive() && !(map.getZoom() >= BUILDING_MIN_ZOOM));
+    }
+}
+
 // Showing Built can reuse an already loaded layer even when every requested cell is cached.
 function syncBuiltLayerVisibility() {
+    syncBuildingZoomGate();
     const shown = window.PlanningViews?.isBuiltVisible();
     if (buildingLayer && map.hasLayer(buildingLayer) && !shown) map.removeLayer(buildingLayer);
     if (!shown || !isTwoDimensionalViewportActive()) return;
@@ -975,6 +983,7 @@ function syncBuiltLayerVisibility() {
 }
 window.syncBuiltLayerVisibility = syncBuiltLayerVisibility;
 window.addEventListener('mapmodechange', event => {
+    if (!event.detail?.pending) syncBuildingZoomGate();
     if (event.detail?.desired === '2d' && !event.detail.pending) syncBuiltLayerVisibility();
 });
 
@@ -1015,6 +1024,8 @@ function setupMapEventHandlers() {
     // Add event listener for zoom
     const handleZoomEnd = () => {
         if (!isTwoDimensionalViewportActive()) return;
+        if (document?.body) document.body.dataset.buildingsZoomGated = String(!(map.getZoom() >= BUILDING_MIN_ZOOM));
+        if (typeof window.syncLayersSheetZoomGates === 'function') window.syncLayersSheetZoomGates();
         // No cadastre in the explore city: only a chosen session plan has parcel layers to show or hide.
         if (MapCityConfigManager && typeof MapCityConfigManager.hasParcelData === 'function'
             && !MapCityConfigManager.hasParcelData()
@@ -1170,6 +1181,7 @@ function initializeMapCore() {
     // cadastre offers the fallback choices without making a register request.
     const shouldSkipInitialFetch = typeof window !== 'undefined' && window.skipParcelFetchUntilProposalLoaded;
     const within = isZoomWithinParcelRange();
+    syncBuildingZoomGate();
     window.updateParcelsCheckboxByZoom?.(within);
     const parcelsVisible = window.ParcelsUIVisibility?.syncParcelLayerVisibility?.();
     if (!shouldSkipInitialFetch && parcelsVisible && isTwoDimensionalViewportActive()) {

@@ -4128,6 +4128,10 @@
             "segmentSubtitle": "Triés par largeur moyenne décroissante. Cliquez pour centrer la carte."
         }
     },
+    "zoomGate": {
+        "notVisible": "Non visible à ce zoom ({{current}}).",
+        "zoomInTo": "Zoomer à {{target}}"
+    },
     "mapCredits": {
         "title": "Sources et logiciels",
         "mapData": "Données cartographiques",
@@ -9914,7 +9918,6 @@
         },
         "zoningAndLandUse": "Zonage et usage des sols",
         "roleSource": {
-            "built": "Les contours et hauteurs des bâtiments proviennent des sources de bâtiments de la ville.",
             "proposed": "Les projets appliqués fournissent les bâtiments proposés et les règles de construction.",
             "envelopes": "UGT estime la hauteur et l’emprise du bâtiment à partir des règles de ce plan.",
             "saved": "Les formes des bâtiments proviennent de calculs enregistrés pour chaque parcelle.",

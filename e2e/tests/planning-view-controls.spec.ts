@@ -735,3 +735,58 @@ test('Buildings and zoning unifies Permitted controls, always-visible reroll dic
   await nonBuildable.click();
   expect(await nonBuildable.isChecked()).toBe(!initialChecked);
 });
+
+test('Buildings and zoning and Layers grey out zoom-gated layers with a Zoom in link that unlocks them @features', async ({ mockApi: page }) => {
+  await page.route('**/planning/**', route => {
+    if (!['xhr', 'fetch'].includes(route.request().resourceType())) return route.fallback();
+    const path = new URL(route.request().url()).pathname;
+    if (path.endsWith('/sources')) return route.fulfill({ json: { city: 'zagreb', sources: [sources[0]] } });
+    return route.fulfill({ json: payload([massing(sources[0])], [sources[0]]) });
+  });
+  await openCity(page);
+
+  // Below zoom 16, Permitted, Built and Proposed are all zoom-gated together.
+  await page.evaluate(() => (window as any).map.setView([45.80025, 15.9822], 14.5, { animate: false }));
+  expect(await page.evaluate(() => document.body.dataset.buildingsZoomGated)).toBe('true');
+  await page.locator('#planning-views-button').click();
+  const sheet = page.locator('#planning-views');
+  for (const role of ['permitted', 'existing', 'proposed']) {
+    const row = sheet.locator(`.planning-layer-row[data-role="${role}"]`);
+    await expect(row).toHaveClass(/is-zoom-gated/);
+    await expect(row.locator(`select[data-planning-setting="${role}"]`)).toBeDisabled();
+    await expect(row.locator('> .zoom-gate-notice')).toContainText('Not visible at this zoom (14.5).');
+    await expect(row.locator('> .zoom-gate-notice .zoom-gate__action')).toHaveText('Zoom in to 16');
+  }
+  await sheet.locator('.planning-layer-row[data-role="existing"] > .zoom-gate-notice .zoom-gate__action').click();
+  await expect.poll(() => page.evaluate(() => (window as any).map.getZoom())).toBeGreaterThanOrEqual(16);
+  expect(await page.evaluate(() => document.body.dataset.buildingsZoomGated)).toBe('false');
+  for (const role of ['permitted', 'existing', 'proposed']) {
+    const row = sheet.locator(`.planning-layer-row[data-role="${role}"]`);
+    await expect(row).not.toHaveClass(/is-zoom-gated/);
+    await expect(row.locator(`select[data-planning-setting="${role}"]`)).toBeEnabled();
+    await expect(row.locator('> .zoom-gate-notice')).toBeHidden();
+  }
+
+  // Built keeps the active building sources summary inside the Building sources button without repeating it in the note.
+  const builtRow = sheet.locator('.planning-layer-row[data-role="existing"]');
+  await builtRow.locator('details.planning-role-disclosure > summary').click();
+  await expect(builtRow.locator('#building-source-settings-button #building-sources-summary')).toHaveText('Zagreb 3D model (GDI)');
+  await expect(builtRow.locator('[data-role-source="existing"]')).toHaveCount(0);
+
+  // Layers panel uses the same zoom-gate pattern for Parcels, Parcel blocks, and Roads.
+  const parcelMin = await page.evaluate(() => (window as any).parcelZoomRange().min);
+  await page.evaluate(() => (window as any).map.setView([45.80025, 15.9822], 13.5, { animate: false }));
+  await page.locator('#layers-button').click();
+  const layers = page.locator('#layers-sheet');
+  await expect(layers.locator('details[data-section="parcels"]')).toHaveClass(/is-zoom-gated/);
+  await expect(layers.locator('[data-zoom-gate-for="parcels"]')).toContainText('Not visible at this zoom (13.5).');
+  await expect(layers.locator('[data-zoom-gate-for="parcels"] .zoom-gate__action')).toHaveText(`Zoom in to ${parcelMin}`);
+  await expect(layers.locator('details[data-section="blocks"]')).toHaveClass(/is-zoom-gated/);
+  await expect(layers.locator('[data-zoom-gate-for="roads"] .zoom-gate__action')).toHaveText('Zoom in to 14');
+  await layers.locator('[data-zoom-gate-for="parcels"] .zoom-gate__action').click();
+  await expect.poll(() => page.evaluate(() => (window as any).map.getZoom())).toBeGreaterThanOrEqual(parcelMin);
+  await expect(layers.locator('details[data-section="parcels"]')).not.toHaveClass(/is-zoom-gated/);
+  await expect(layers.locator('[data-zoom-gate-for="parcels"]')).toBeHidden();
+  await expect(layers.locator('[data-zoom-gate-for="blocks"]')).toBeHidden();
+  await expect(layers.locator('[data-zoom-gate-for="roads"]')).toBeHidden();
+});

@@ -36,16 +36,92 @@ function toggleAccordion(checkbox) {
     }
 }
 
-// Every building survey loads only from zoom 17 (map-core.js fetchBuildings / fetchDguBuildings /
-// fetchOsmBuildings), and the layer then follows the map. Ticking a box further out used to do
-// nothing visible at all, so say why; the layer appears by itself once the map is zoomed in.
+// Every building layer loads and shows from BUILDING_MIN_ZOOM (16). Ticking a box further out
+// used to do nothing visible at all, so say why; the layer appears by itself once the map is zoomed in.
 function announceBuildingZoomGate() {
+    const minZoom = window.BUILDING_MIN_ZOOM ?? 16;
     const z = (typeof map !== 'undefined' && map && typeof map.getZoom === 'function') ? map.getZoom() : null;
-    if (typeof z !== 'number' || !Number.isFinite(z) || z >= 17 || typeof updateStatus !== 'function') return;
+    if (typeof z !== 'number' || !Number.isFinite(z) || z >= minZoom || typeof updateStatus !== 'function') return;
     const key = 'status.messages.zoom_in_to_see_buildings';
     const text = window.i18n && typeof window.i18n.t === 'function' ? window.i18n.t(key) : null;
     updateStatus(text && text !== key ? text : 'Zoom in closer to see buildings.');
 }
+
+// Shared zoom-gate helper for 2D layers in both Layers (#layers-sheet) and Buildings and zoning (#planning-views).
+const ZoomGateUI = (() => {
+    const formatZoom = z => {
+        const rounded = Math.round(Number(z) * 10) / 10;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+    };
+    function tr(key, fallback, params) {
+        const full = `zoomGate.${key}`;
+        const text = window.i18n?.t?.(full, params);
+        if (text && text !== full) return text;
+        return fallback.replace(/\{\{(\w+)\}\}/g, (_, k) => String(params?.[k] ?? ''));
+    }
+    function current2dZoom() {
+        if ((window.__mapModeState?.desired ?? '2d') !== '2d') return null;
+        if (typeof window.isThreeModeActive === 'function' && window.isThreeModeActive()) return null;
+        const z = typeof map !== 'undefined' && map?.getZoom ? map.getZoom() : null;
+        return typeof z === 'number' && Number.isFinite(z) ? z : null;
+    }
+    function zoomTo(targetZoom) {
+        if (typeof map === 'undefined' || !map?.setZoom) return;
+        const next = Math.max(Number(targetZoom), map.getZoom?.() ?? 0);
+        map.setZoom(next, { animate: false });
+    }
+    function ensureNotice(host, afterElement = null) {
+        let notice = afterElement
+            ? (afterElement.nextElementSibling?.classList?.contains('zoom-gate-notice') ? afterElement.nextElementSibling : null)
+            : host.querySelector(':scope > .zoom-gate-notice');
+        if (!notice) {
+            notice = document.createElement('div');
+            notice.className = 'zoom-gate-notice';
+            notice.hidden = true;
+            const text = document.createElement('span');
+            text.className = 'zoom-gate-notice__text';
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'cb-link zoom-gate__action';
+            button.addEventListener('click', event => {
+                event.stopPropagation();
+                const target = Number(button.dataset.targetZoom);
+                if (Number.isFinite(target)) zoomTo(target);
+            });
+            notice.append(text, ' ', button);
+            if (afterElement) afterElement.insertAdjacentElement('afterend', notice);
+            else host.append(notice);
+        }
+        return notice;
+    }
+    function renderNotice(notice, { gated, currentZoom, targetZoom }) {
+        notice.hidden = !gated;
+        if (!gated) return;
+        const current = formatZoom(currentZoom);
+        const target = formatZoom(targetZoom);
+        notice.querySelector('.zoom-gate-notice__text').textContent = tr('notVisible', 'Not visible at this zoom ({{current}}).', { current });
+        const button = notice.querySelector('.zoom-gate__action');
+        button.textContent = tr('zoomInTo', 'Zoom in to {{target}}', { target });
+        button.dataset.targetZoom = String(targetZoom);
+    }
+    function setControlsDisabled(container, disabled, selector = 'input, select, button:not(.zoom-gate__action), textarea') {
+        if (!container) return;
+        container.querySelectorAll(selector).forEach(el => {
+            if (el.dataset.sectionIndependent === 'true') return;
+            if (disabled) {
+                if (!el.disabled) {
+                    el.disabled = true;
+                    el.dataset.zoomDisabled = '1';
+                }
+            } else if (el.dataset.zoomDisabled === '1') {
+                el.disabled = false;
+                delete el.dataset.zoomDisabled;
+            }
+        });
+    }
+    return { formatZoom, current2dZoom, zoomTo, ensureNotice, renderNotice, setControlsDisabled };
+})();
+window.ZoomGateUI = ZoomGateUI;
 
 // Update enabled/disabled state for controls inside a section based on its layer checkbox. Sections
 // live in always-open sheets, so an unchecked section (game off, parcels off or zoomed out) greys
@@ -502,32 +578,50 @@ function initializeMapControls() {
     }
 }
 
+function syncLayersSheetZoomGates() {
+    const sheet = document.getElementById('layers-sheet');
+    if (!sheet) return;
+    const zoom = ZoomGateUI.current2dZoom();
+    const parcelMin = Number.isFinite(window.parcelZoomRange?.().min) ? window.parcelZoomRange().min : 15;
+    const hasParcels = !window.CityConfigManager?.hasParcelData || window.CityConfigManager.hasParcelData()
+        || Boolean(window.ParcelGroundFallback?.activeSource?.(window.CityConfigManager?.getCurrentCityId?.()));
+    const rules = [
+        ...(hasParcels ? [{ section: 'parcels', minZoom: parcelMin, manageControls: false }] : []),
+        { section: 'blocks', minZoom: Math.max(15, parcelMin), manageControls: true },
+        { section: 'roads', minZoom: window.LegacyRoadCenterlines?.MIN_ZOOM ?? 14, manageControls: true },
+        { section: 'schelling-plan', minZoom: 11, manageControls: true }
+    ];
+    for (const rule of rules) {
+        const el = sheet.querySelector(`details.accordion-section[data-section="${rule.section}"]`);
+        if (!el) continue;
+        const hidden = el.hidden || el.style.display === 'none';
+        const gated = !hidden && zoom !== null && zoom < rule.minZoom;
+        el.classList.toggle('is-zoom-gated', gated);
+        const notice = ZoomGateUI.ensureNotice(el.parentElement, el);
+        notice.dataset.zoomGateFor = rule.section;
+        ZoomGateUI.renderNotice(notice, { gated, currentZoom: zoom, targetZoom: rule.minZoom });
+        if (rule.manageControls) ZoomGateUI.setControlsDisabled(el.querySelector('.sheet-section-body'), gated);
+    }
+}
+window.syncLayersSheetZoomGates = syncLayersSheetZoomGates;
+
 // Manage parcels checkbox state based on zoom policy
 function updateParcelsCheckboxByZoom(within) {
     try {
         const parcelsCheckbox = document.getElementById('parcelsCheckbox');
-        if (!parcelsCheckbox) return;
-
-        // Find the parcels section header (checkbox is now inside content)
-        const parcelsSection = parcelsCheckbox.closest('.accordion-section');
-        const parcelsHeader = parcelsSection ? parcelsSection.querySelector('[data-section-title="parcels"]') : null;
-        const i18nApi = (typeof window !== 'undefined') ? window.i18n : null;
-
-        // The model and aerial views can show parcel ground independently of Leaflet's zoom.
-        const available = within || (window.__mapModeState?.desired ?? '2d') !== '2d';
-        parcelsCheckbox.disabled = !available;
-        if (parcelsHeader) {
-            parcelsHeader.setAttribute('data-i18n-key', available ? 'sidebar.parcels.title' : 'sidebar.parcels.titleZoomHint');
-            if (typeof i18nApi?.applyTranslations === 'function') i18nApi.applyTranslations(parcelsHeader);
-            else parcelsHeader.textContent = available ? 'Parcels' : 'Parcels (zoom in more)';
+        if (parcelsCheckbox) {
+            const parcelsSection = parcelsCheckbox.closest('.accordion-section');
+            // The model and aerial views can show parcel ground independently of Leaflet's zoom.
+            const available = within || (window.__mapModeState?.desired ?? '2d') !== '2d';
+            parcelsCheckbox.disabled = !available;
+            if (parcelsSection && typeof updateSectionControlsState === 'function') {
+                updateSectionControlsState(parcelsSection);
+            }
         }
-        if (parcelsSection && typeof updateSectionControlsState === 'function') {
-            updateSectionControlsState(parcelsSection);
-        }
-
         // Leaflet building overlays require building zoom.
         const showProposedBuildingsCheckbox = document.getElementById('showProposedBuildings');
         if (showProposedBuildingsCheckbox) showProposedBuildingsCheckbox.disabled = !within;
+        syncLayersSheetZoomGates();
     } catch (_) { }
 }
 
@@ -537,6 +631,10 @@ window.addEventListener('mapmodechange', ({ detail }) => {
     updateParcelsCheckboxByZoom(isZoomWithinParcelRange());
     if (detail?.desired === '2d') window.ParcelsUIVisibility?.syncParcelLayerVisibility();
 });
+document.addEventListener('mapshell:sheetopened', ({ detail }) => {
+    if (detail?.id === 'layers-sheet') syncLayersSheetZoomGates();
+});
+window.addEventListener('i18n:translationsLoaded', syncLayersSheetZoomGates);
 
 // Make functions globally available
 window.toggleAccordion = toggleAccordion;
