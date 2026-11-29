@@ -1588,6 +1588,7 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 
 /* A multi-design selector already names the selected item; singleton cards retain their title. */
 #click-stack .click-stack__section[data-kind="designs"]:has(.click-stack__selector) #proposal-details-panel.is-hosted > .panel-header,
+#three-click-stack .click-stack__section[data-kind="designs"]:has(.click-stack__selector) #proposal-details-panel.is-hosted > .panel-header,
 #three-click-stack .click-stack__section.is-expanded[data-kind="designs"]:has(.click-stack__selector) .click-stack__row-detail {
     display: none;
 }
@@ -1704,6 +1705,7 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
    its own. Two ids each, so these win over each panel's own id rules. */
 #click-stack #parcel-info-panel.is-hosted,
 #click-stack #proposal-details-panel.is-hosted,
+#three-click-stack #proposal-details-panel.is-hosted,
 #click-stack #planning-inspector.is-hosted,
 #three-click-stack #planning-inspector.is-hosted {
     position: static;
@@ -1731,25 +1733,34 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     display: none;
 }
 
+#three-click-stack .is-hosted .mobile-dock-sheet-handle {
+    display: none;
+}
+
 /* The section body supplies the outer inset; hosted readers supply only their internal rhythm. */
 #click-stack #parcel-info-panel.is-hosted .panel-body,
-#click-stack #proposal-details-panel.is-hosted .panel-body {
+#click-stack #proposal-details-panel.is-hosted .panel-body,
+#three-click-stack #proposal-details-panel.is-hosted .panel-body {
     padding: var(--cb-space-3) 0;
     font-size: var(--cb-text-base);
 }
 
-#click-stack #proposal-details-panel.is-hosted .panel-header {
+#click-stack #proposal-details-panel.is-hosted .panel-header,
+#three-click-stack #proposal-details-panel.is-hosted .panel-header {
     padding: 0 0 var(--cb-space-3);
 }
 
-#click-stack #proposal-details-panel.is-hosted .panel-footer {
+#click-stack #proposal-details-panel.is-hosted .panel-footer,
+#three-click-stack #proposal-details-panel.is-hosted .panel-footer {
     padding: var(--cb-space-3) 0 0;
 }
 
 /* In the stack, Add to plan and Download head the design card (.click-stack__actions--design), so
    the hosted panel's footer does not repeat them. */
 #click-stack #proposal-details-panel.is-hosted .proposal-primary-actions > .btn.btn-add-to-plan,
-#click-stack #proposal-details-panel.is-hosted .proposal-primary-actions > .btn.btn-download-design {
+#click-stack #proposal-details-panel.is-hosted .proposal-primary-actions > .btn.btn-download-design,
+#three-click-stack #proposal-details-panel.is-hosted .proposal-primary-actions > .btn.btn-add-to-plan,
+#three-click-stack #proposal-details-panel.is-hosted .proposal-primary-actions > .btn.btn-download-design {
     display: none;
 }
 
@@ -1776,6 +1787,7 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 /* The same for a design's panel and the inspector (Built, Permitted): the section row folds them
    and Escape closes the spot, so their own − and × are not shown. */
 #click-stack #proposal-details-panel.is-hosted .panel-header__actions,
+#three-click-stack #proposal-details-panel.is-hosted .panel-header__actions,
 #click-stack #planning-inspector.is-hosted .planning-inspector__header .close-circle-btn,
 #three-click-stack #planning-inspector.is-hosted .planning-inspector__header .close-circle-btn {
     display: none;
@@ -1788,12 +1800,14 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
    its header and a three-row footer: uncapped, a parcel layout's plots squeezed the panel to
    nothing and drew over its buttons. The section body scrolls what still does not fit. */
 @media (min-width: 768px) {
-    #click-stack .click-stack__body > #proposal-details-panel.is-hosted {
+    #click-stack .click-stack__body > #proposal-details-panel.is-hosted,
+    #three-click-stack .click-stack__body > #proposal-details-panel.is-hosted {
         flex: 1 1 auto;
         min-height: 0;
     }
 
-    #click-stack .click-stack__body > #proposal-details-panel.is-hosted:not(:last-child) {
+    #click-stack .click-stack__body > #proposal-details-panel.is-hosted:not(:last-child),
+    #three-click-stack .click-stack__body > #proposal-details-panel.is-hosted:not(:last-child) {
         min-height: 14rem;
     }
 

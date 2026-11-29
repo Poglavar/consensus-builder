@@ -1215,34 +1215,6 @@
         return `<section class="three-mode-parcel-page" data-stack-page-key="${key}" data-stack-page-label="${escapeHtml(label)}">${content}</section>`;
     }
 
-    // The 3D Design page keeps the same basic identity facts as 2D; geometry and money comparison
-    // stay in Stats so the map-facing summary does not become a second details panel.
-    function proposalInfoHtml(proposal, lines) {
-        const type = window.ClickStackRelations?.designType?.({ proposal }, window);
-        const state = window.__proposalDisplayState?.of?.(proposal, {
-            applied: proposalApplied3D(proposal), serial: window.DesignSync?.publishedCid?.(proposal)
-        });
-        const translate = (key, fallback, params) => threeI18n(key, fallback, params);
-        const rung = state?.rung && window.__proposalDisplayState?.rungLabel
-            ? window.__proposalDisplayState.rungLabel(state.rung, translate) : '';
-        const badges = [
-            type?.label ? `<span class="cb-badge cb-badge--${escapeHtml(type.tone || 'neutral')}">${escapeHtml(type.label)}</span>` : '',
-            state?.applied ? `<span class="cb-badge cb-badge--applied">${escapeHtml(threeI18n('panel.proposal.mapStatus.applied', 'Applied'))}</span>` : '',
-            rung ? `<span class="cb-badge">${escapeHtml(rung)}</span>` : ''
-        ].filter(Boolean).join('');
-        const author = typeof proposal.author === 'string' && proposal.author.trim() ? proposal.author.trim() : '';
-        const created = proposal.createdAt ? new Date(proposal.createdAt) : null;
-        const createdLabel = created && Number.isFinite(created.getTime()) ? CbFormat.formatDate(created) : '';
-        const id = proposal.proposalId || proposal.id || '';
-        return `${badges ? `<div class="proposal-badges-row">${badges}</div>` : ''}
-            ${proposal.description ? `<p class="parcel-panel-subnote">${escapeHtml(proposal.description)}</p>` : ''}
-            ${author ? `<p class="parcel-panel-subnote">${escapeHtml(threeI18n('panel.proposal.metrics.author', 'Author:'))} ${escapeHtml(author)}</p>` : ''}
-            ${lines.map(line => `<p class="parcel-panel-subnote">${escapeHtml(line)}</p>`).join('')}
-            ${id ? `<details class="parcel-panel-record"><summary>${escapeHtml(threeI18n('panel.proposal.detailsSections.record', 'Design record'))}</summary>
-                ${createdLabel ? `<p class="parcel-panel-subnote">${escapeHtml(threeI18n('panel.proposal.metrics.created', 'Created:'))} ${escapeHtml(createdLabel)}</p>` : ''}
-                <code title="${escapeHtml(String(id))}">${escapeHtml(String(id))}</code></details>` : ''}`;
-    }
-
     function panelLabels() {
         return {
             built: threeI18n('threeMode.parcelPanel.built', 'Built'),
@@ -1361,10 +1333,9 @@
         }
         const suggestedLine = suggestedProposalPanelText(proposal);
         if (suggestedLine) lines.push(suggestedLine);
+        const summaryLinesHtml = lines.map(line => `<p class="parcel-panel-subnote">${escapeHtml(line)}</p>`).join('');
         panel.innerHTML = `
-            ${panelPage('info', threeI18n('clickStackNavigation.info', 'Info'),
-                proposalInfoHtml(proposal, lines))}
-            ${panelPage('stats', threeI18n('threeMode.parcelPanel.stats', 'Stats'), `${metricsTableHtml(L, {
+            ${panelPage('stats', threeI18n('threeMode.parcelPanel.stats', 'Stats'), `${summaryLinesHtml}${metricsTableHtml(L, {
                 built: { volume: summary.builtVolume, floorArea: summary.builtFloorArea },
                 planned,
                 proposed: hasProposed ? { volume: summary.proposedVolume, floorArea: summary.proposedFloorArea } : null
@@ -1753,6 +1724,7 @@
     // Inspector selection follows stack sections; those changes must not end the scene selection.
     let stackDriving = false;
     let stackInspector = null;   // { el, parent, next, selectedId } while the stack hosts the inspector
+    let stackProposalDetails = null; // { el, parent, next } while the stack hosts #proposal-details-panel
     function withStackDriving(run) {
         const previous = stackDriving;
         stackDriving = true;
@@ -1768,6 +1740,16 @@
         stackInspector.selectedId = window.PlanningViews?.getSelected()?.id || null;
         el.classList.add('is-hosted');
         body.appendChild(el);
+    }
+
+    function hostProposalDetails(body) {
+        const el = document.getElementById('proposal-details-panel') || stackProposalDetails?.el;
+        if (!el || !body) return null;
+        if (stackProposalDetails?.el !== el) stackProposalDetails = { el, parent: el.parentNode, next: el.nextSibling };
+        el.classList.add('is-hosted');
+        el.classList.remove('is-minimized');
+        body.appendChild(el);
+        return el;
     }
 
     let stackFocusGroup = null;
@@ -2042,19 +2024,6 @@
     }
     window.addEventListener('neighbourEffectsChanged', syncNeighbourEffects3D);
 
-    function appendMapActions(body, select) {
-        const actions = document.createElement('button');
-        actions.type = 'button';
-        actions.className = 'btn';
-        actions.textContent = threeI18n('threeMode.proposalPanel.openActions2d', 'Open actions in 2D');
-        actions.addEventListener('click', () => window.BusyControl.track(actions, async () => {
-            await window.requestMapMode('2d');
-            await select();
-            window.ClickStackNavigation?.selectPage(document.querySelector('#click-stack .is-selected .click-stack__body'), 'actions');
-        }).catch(error => window.showStyledAlert(error.message)));
-        body.appendChild(actions);
-    }
-
     // A parcel in the scene offers the map's own design tools (parcels/ui/proposal-actions.js).
     // Designs are drawn on the map, so a tool opens the map on this parcel and starts there.
     let stackToolsParcel = null;
@@ -2143,10 +2112,12 @@
                 clearIsolation();
                 withStackDriving(() => window.selectAndHighlightProposal?.(instance.id, null, false, false, true));
                 const proposal = window.proposalStorage?.getProposal?.(instance.id);
+                // Host the exact same #proposal-details-panel as 2D (Apply/Unapply, Share, Info,
+                // Effects on neighbours, Drive, and 2D-gated editing buttons with a Switch to 2D link).
+                if (proposal && hostProposalDetails(body)) {
+                    withStackDriving(() => window.showProposalInfo?.(proposal, null, null, { hosted: true, presentation: 'details' }));
+                }
                 if (proposal && updateProposalInfoPanel(proposal)) body.appendChild(parcelInfoPanelEl);
-                // Editing actions use the same Design section in the map view, never a second
-                // inspector floating beside this scene's figures.
-                appendMapActions(body, () => window.ClickStack.showDesign(instance.id));
                 // The same Ownership page as the map's Design section (building-ownership.js).
                 window.BuildingOwnership?.mountDesign(body, instance);
             } else if (kind === 'parcels' || kind === 'formed') {
@@ -2178,6 +2149,14 @@
             endParcelView();
             clearStackFocus();
             parcelInfoPanelEl?.remove();
+            if (stackProposalDetails) {
+                const details = stackProposalDetails;
+                stackProposalDetails = null;
+                details.el.classList.remove('is-hosted');
+                details.parent?.insertBefore(details.el, details.next && details.next.parentNode === details.parent ? details.next : null);
+                if (keepSelection) details.el.classList.remove('visible');
+                else withStackDriving(() => window.hideProposalDetailsPanel?.(false));
+            }
             const hosted = stackInspector;
             if (!hosted) return;
             stackInspector = null;
@@ -13186,8 +13165,25 @@
         window.addEventListener(event, () => { sceneRevision++; });
     }
 
-    window.addEventListener('parcelFabricCommitted', rebuildTreesOnly);
-    window.addEventListener('parcelFabricCommitted', rebuildFurnitureOnly);
+    let parcelFabricRefreshQueued = false;
+    window.addEventListener('parcelFabricCommitted', () => {
+        rebuildTreesOnly();
+        rebuildFurnitureOnly();
+        if (!isActive || parcelFabricRefreshQueued) return;
+        parcelFabricRefreshQueued = true;
+        Promise.resolve().then(() => {
+            parcelFabricRefreshQueued = false;
+            if (!isActive) return;
+            if (lifeQueryBounds && window.LiveParcelFabric?.queryBounds) {
+                sceneParcelSnapshot = window.LiveParcelFabric.queryBounds(lifeQueryBounds, { includeCorridors: true });
+                if (!realisticLayerActive && window.ParcelPresenter?.isEnabled?.() !== false) rebuildParcelGround3D();
+            }
+            rebuildCorridors3D();
+            rebuildPlannedParcelLayout3D();
+            rebuildProposalInteraction3D();
+            refreshClickStackFigures();
+        });
+    });
 
     window.addEventListener('buildingsLayerUpdated', () => {
         if (!isActive) return;

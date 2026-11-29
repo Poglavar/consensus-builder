@@ -321,10 +321,14 @@ closes on Escape, a click on nothing, another selection, or the mobile close but
   the camera in or out over the object while keeping heading and tilt.
 - Expanded cards fit their content. On desktop, long content scrolls within the dock height after
   reserving room for neighbouring headers. Mobile uses the viewport limits described above.
-- Design open: the composition stays visible and the section shows the whole design's info
-  and Built / Planned / Proposed figures with the price sliders. **Proposal actions** switches to
-  the same design in the 2D click panel. Restoring a design or entering through a shared model link
-  opens this section; authored selections never open the Buildings and massing inspector.
+- Design open: the composition stays visible and the section hosts the same design details panel
+  as 2D (`#proposal-details-panel`) alongside the 3D **Stats** figures (Built / Planned / Proposed
+  with price sliders) and **Ownership**. Actions that work in 3D (**Apply to map / Unapply**,
+  **Share / Publish…**, **Add to plan**, **Download**, **Drive**, **Effects on neighbours**) run
+  in place without leaving 3D; 2D-only editing and swipe actions stay in the same positions,
+  disabled with a `2D` tag and a **Switch to 2D** link that opens the same design's Actions tab
+  in 2D. Restoring a design or entering through a shared model link opens this section; authored
+  selections never open the Buildings and massing inspector.
   Parcel open: the same figures for the one parcel.
 - Built and Permitted host the Buildings and massing inspector.
 - Selecting an observed building shows only Built and its cadastral parcel, with the same explicit

@@ -57,13 +57,13 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
     const activeActionsContent = document.getElementById('proposal-details-content');
     const refreshingActions = activeActionsPanel?.classList.contains('visible')
         && activeActionsContent?.dataset.proposalId === String(getProposalKey(proposal))
-        && !!activeActionsPanel.closest?.('#click-stack');
+        && !!activeActionsPanel.closest?.('#click-stack, #three-click-stack');
     if (!options.hosted && !refreshingActions) {
         return window.ClickStack.showDesign(getProposalKey(proposal));
     }
-    // The proposal action panel is 2D-only for now: in 3D the selection/isolation machinery
-    // still runs, but the button box would float context-less over the scene.
-    if (typeof document !== 'undefined' && document.body?.classList?.contains('three-mode-active')) {
+    const isThreeMode = typeof document !== 'undefined' && !!document.body?.classList?.contains('three-mode-active');
+    // Unhosted floating rendering stays 2D-only; in 3D the panel renders only when hosted inside #three-click-stack.
+    if (isThreeMode && !options.hosted && !activeActionsPanel?.closest?.('#three-click-stack')) {
         try { hideProposalDetailsPanel(true); } catch (_) { }
         return;
     }
@@ -488,15 +488,36 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
         </button>
     ` : '';
 
-    const duplicateButtonHtml = proposalKey && window.ProposalDesignGoals.canDuplicate(fullProposal)
-        ? `
-        <button type="button" class="btn btn-duplicate-design"
-            onclick="startDesignDuplication(${inlineJsArg(proposalKey)})"
-            title="${tProposal('panel.proposal.actions.duplicateDesignHint', 'Move a copy with the pointer and click to place a new design.')}"
-            aria-label="${tProposal('panel.proposal.actions.duplicateDesign', 'Duplicate')}">
-            <i class="fas fa-copy" aria-hidden="true"></i> ${tProposal('panel.proposal.actions.duplicateDesign', 'Duplicate')}
+    let gated2DActionCount = 0;
+    const modeGateNoteId = 'proposal-mode-gate-2d-note';
+    const modeGate2dTitle = safeAgentText(tProposal('panel.proposal.actions.requires2dHint', 'Switch to 2D to use this function'));
+    const modeGate2dTag = '<span class="proposal-action-mode-tag" aria-hidden="true">2D</span>';
+    const gate2dButton = ({ className, iconClass, label, onclick, title = '', extraAttrs = '' }) => {
+        if (isThreeMode) {
+            gated2DActionCount += 1;
+            return `
+        <button type="button" class="${className}" disabled aria-disabled="true" data-mode-gate="2d" aria-describedby="${modeGateNoteId}" title="${modeGate2dTitle}" ${extraAttrs}>
+            <i class="fas ${iconClass}" aria-hidden="true"></i> ${label} ${modeGate2dTag}
         </button>
-    `
+    `;
+        }
+        const titleAttr = title ? `title="${title}"` : '';
+        return `
+        <button type="button" class="${className}" onclick="${onclick}" ${titleAttr} ${extraAttrs}>
+            <i class="fas ${iconClass}" aria-hidden="true"></i> ${label}
+        </button>
+    `;
+    };
+
+    const duplicateButtonHtml = proposalKey && window.ProposalDesignGoals.canDuplicate(fullProposal)
+        ? gate2dButton({
+            className: 'btn btn-duplicate-design',
+            iconClass: 'fa-copy',
+            label: tProposal('panel.proposal.actions.duplicateDesign', 'Duplicate'),
+            onclick: `startDesignDuplication(${inlineJsArg(proposalKey)})`,
+            title: tProposal('panel.proposal.actions.duplicateDesignHint', 'Move a copy with the pointer and click to place a new design.'),
+            extraAttrs: `aria-label="${tProposal('panel.proposal.actions.duplicateDesign', 'Duplicate')}"`
+        })
         : '';
     // A road's cross-section is edited like its nodes are: directly, on the applied road the click
     // selected (proposals/road-actions-model.js decides when). Unlike Fork it does not clone the
@@ -509,14 +530,14 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
     const crossSectionHint = tProposal('panel.road.crossSectionHint', 'Edit this road\'s lanes and widths. An edit of a published road is saved as a counterproposal; the published version stays unchanged.');
     const crossSectionButtonHtml = (roadActionFacts && window.RoadActionsModel
         && window.RoadActionsModel.isActionAvailable('crossSection', roadActionFacts))
-        ? `
-        <button type="button" class="btn btn-quiet btn-cross-section"
-            onclick="RoadActions.runAction('crossSection', RoadActions.factsFor(${inlineJsArg(proposalKey)}))"
-            title="${safeAgentText(crossSectionHint)}"
-            aria-label="${safeAgentText(crossSectionHint)}">
-            <i class="fas fa-road"></i> ${tProposal('panel.road.crossSectionButton', 'Edit cross-section')}
-        </button>
-    `
+        ? gate2dButton({
+            className: 'btn btn-quiet btn-cross-section',
+            iconClass: 'fa-road',
+            label: tProposal('panel.road.crossSectionButton', 'Edit cross-section'),
+            onclick: `RoadActions.runAction('crossSection', RoadActions.factsFor(${inlineJsArg(proposalKey)}))`,
+            title: safeAgentText(crossSectionHint),
+            extraAttrs: isThreeMode ? '' : `aria-label="${safeAgentText(crossSectionHint)}"`
+        })
         : '';
 
     // An unapplied road keeps the action in view, disabled, with what makes it available.
@@ -534,12 +555,12 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
         && typeof editProposalGeometry === 'function'
         && canEditProposalGeometry(fullProposal || proposal);
     const editGeometryButtonHtml = geometryEditable
-        ? `
-        <button type="button" class="btn btn-edit-geometry"
-            onclick="editProposalGeometry(${inlineJsArg(proposalKey)})">
-            <i class="fas fa-draw-polygon" aria-hidden="true"></i> ${tProposal('panel.proposal.actions.editGeometry', 'Edit geometry')}
-        </button>
-    `
+        ? gate2dButton({
+            className: 'btn btn-edit-geometry',
+            iconClass: 'fa-draw-polygon',
+            label: tProposal('panel.proposal.actions.editGeometry', 'Edit geometry'),
+            onclick: `editProposalGeometry(${inlineJsArg(proposalKey)})`
+        })
         : '';
 
     // A block with an enclosed courtyard: its parcels' ground stays private (fenced) until the
@@ -548,26 +569,26 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
     const courtyardLayoutButtonHtml = (proposalKey && geometryEditable && courtyardOf
         && typeof window.startCourtyardParcelLayout === 'function'
         && courtyardOf(fullProposal || proposal, window.turf)?.courtyard)
-        ? `
-        <button type="button" class="btn btn-courtyard-layout"
-            onclick="BusyControl.track(this, () => startCourtyardParcelLayout(${inlineJsArg(proposalKey)}))"
-            title="${safeAgentText(tProposal('panel.proposal.actions.courtyardParcelHint', 'Parcels keep their own fenced ground. Lay out the courtyard as a parcel of its own to share it.'))}">
-            <i class="fas fa-vector-square" aria-hidden="true"></i> ${tProposal('panel.proposal.actions.courtyardParcel', 'Courtyard as a parcel')}
-        </button>
-    `
+        ? gate2dButton({
+            className: 'btn btn-courtyard-layout',
+            iconClass: 'fa-vector-square',
+            label: tProposal('panel.proposal.actions.courtyardParcel', 'Courtyard as a parcel'),
+            onclick: `BusyControl.track(this, () => startCourtyardParcelLayout(${inlineJsArg(proposalKey)}))`,
+            title: safeAgentText(tProposal('panel.proposal.actions.courtyardParcelHint', 'Parcels keep their own fenced ground. Lay out the courtyard as a parcel of its own to share it.'))
+        })
         : '';
 
     // Before / after (dividers.md, M2): the ground without this proposal beside the map with it.
     // Only an applied record with a footprint has an "after" to show.
     const beforeAfter = (typeof window !== 'undefined') ? window.ProposalBeforeAfter : null;
     const compareButtonHtml = (appliedState && proposalKey && beforeAfter && beforeAfter.canCompare(fullProposal || proposal))
-        ? `
-        <button type="button" class="btn btn-compare-proposal"
-            aria-pressed="${beforeAfter.isActive(proposalKey) ? 'true' : 'false'}"
-            onclick="BusyControl.track(this, () => toggleProposalBeforeAfter(${inlineJsArg(proposalKey)}))">
-            <i class="fas fa-left-right" aria-hidden="true"></i> ${tProposal('mapCompare.toggle', 'Before / after')}
-        </button>
-    `
+        ? gate2dButton({
+            className: 'btn btn-compare-proposal',
+            iconClass: 'fa-left-right',
+            label: tProposal('mapCompare.toggle', 'Before / after'),
+            onclick: `BusyControl.track(this, () => toggleProposalBeforeAfter(${inlineJsArg(proposalKey)}))`,
+            extraAttrs: isThreeMode ? '' : `aria-pressed="${beforeAfter.isActive(proposalKey) ? 'true' : 'false'}"`
+        })
         : '';
 
     // "Drive this track" — opens the external 3D tram sim in a new tab with the
@@ -593,13 +614,19 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
         && typeof convertProposalToFreeform === 'function'
         && window.__freeformConversion?.convertsToFreeform(fullProposal || proposal) === true;
     const convertToFreeformButtonHtml = convertsToFreeform
-        ? `
-        <button type="button" class="btn btn-convert-freeform"
-            onclick="convertProposalToFreeform(${inlineJsArg(proposalKey)})"
-            title="${safeAgentText(tProposal('panel.proposal.actions.convertToFreeformHint', 'Keep the rule\'s massing at the greatest height it allows, as one building you edit directly. The rule\'s parameters no longer apply afterwards.'))}">
-            <i class="fas fa-shapes" aria-hidden="true"></i> ${tProposal('proposalDrafts.freeform.title', 'Convert to freeform building')}
-        </button>
-    `
+        ? gate2dButton({
+            className: 'btn btn-convert-freeform',
+            iconClass: 'fa-shapes',
+            label: tProposal('proposalDrafts.freeform.title', 'Convert to freeform building'),
+            onclick: `convertProposalToFreeform(${inlineJsArg(proposalKey)})`,
+            title: safeAgentText(tProposal('panel.proposal.actions.convertToFreeformHint', 'Keep the rule\'s massing at the greatest height it allows, as one building you edit directly. The rule\'s parameters no longer apply afterwards.'))
+        })
+        : '';
+    const switch2dLinkLabel = gated2DActionCount === 1
+        ? tProposal('panel.proposal.actions.switchTo2dSingle', 'Switch to 2D to use this function')
+        : tProposal('panel.proposal.actions.switchTo2dMany', 'Switch to 2D to use these functions');
+    const modeGate2dNoteHtml = (isThreeMode && gated2DActionCount > 0 && proposalKey)
+        ? `<p class="proposal-action-note proposal-mode-gate-note" id="${modeGateNoteId}"><button type="button" class="cb-link proposal-mode-gate-link" data-action="switch-to-2d-design" onclick="switchDesignActionsTo2D(${inlineJsArg(proposalKey)}, this)">${safeAgentText(switch2dLinkLabel)}</button></p>`
         : '';
     const additionalActionsHtml = crossSectionButtonHtml + crossSectionApplyFirstHtml + editGeometryButtonHtml + courtyardLayoutButtonHtml + convertToFreeformButtonHtml + compareButtonHtml + driveButtonHtml;
     // Map actions remain available in the compact card and the reader. Details is an explicit
@@ -616,6 +643,7 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
             </button>
             ${additionalActionsHtml}
             ${effectsButtonHtml}
+            ${modeGate2dNoteHtml}
             ${shareRefusalNote ? `<p class="proposal-publish-later" id="proposal-publish-later-note">${safeAgentText(shareRefusalNote)}</p>` : ''}
             ${crossSectionApplyFirst ? `<p class="proposal-action-note" id="proposal-cross-section-note">${safeAgentText(tProposal('panel.road.crossSectionApplyFirst', 'Apply this road to the map to edit its lanes and widths.'))}</p>` : ''}
         </div>
@@ -1010,16 +1038,18 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
     };
     restoreProposalDetailsScroll(combinedPreserveState);
 
-    // Show dashed building outlines while the details modal is open (only for unapplied building proposals)
-    try {
-        if (isBuildingProposal && !appliedState) {
-            renderProposalBuildingPreview(fullProposal || proposal);
-        } else {
-            const groups = ensureProposalOverlayGroups();
-            if (groups.buildingPreview) groups.buildingPreview.clearLayers();
+    // Show dashed building outlines while the details modal is open (only for unapplied building proposals in 2D)
+    if (!isThreeMode) {
+        try {
+            if (isBuildingProposal && !appliedState) {
+                renderProposalBuildingPreview(fullProposal || proposal);
+            } else {
+                const groups = ensureProposalOverlayGroups();
+                if (groups.buildingPreview) groups.buildingPreview.clearLayers();
+            }
+        } catch (error) {
+            console.warn('Failed to render building preview overlay', error);
         }
-    } catch (error) {
-        console.warn('Failed to render building preview overlay', error);
     }
 
     // A hover outline left by the previous render goes; the lists' own behaviour is bound once to
@@ -1246,6 +1276,22 @@ function copyProposalIdToClipboard(id) {
     }
 }
 window.copyProposalIdToClipboard = copyProposalIdToClipboard;
+
+function switchDesignActionsTo2D(proposalKey, trigger = null) {
+    const run = async () => {
+        await window.requestMapMode('2d');
+        await window.ClickStack.showDesign(proposalKey);
+        window.ClickStackNavigation?.selectPage(
+            document.querySelector('#click-stack .is-selected .click-stack__body'),
+            'actions'
+        );
+    };
+    const promise = (trigger && window.BusyControl)
+        ? window.BusyControl.track(trigger, run)
+        : run();
+    return promise.catch(error => window.showStyledAlert?.(error.message));
+}
+window.switchDesignActionsTo2D = switchDesignActionsTo2D;
 
 function hideProposalDetailsPanel(clearHighlights = false, { preserveCorridorSegment = false } = {}) {
     const proposalPanel = document.getElementById('proposal-details-panel');

@@ -85,7 +85,7 @@ test('global 3D mode keeps the selected parcel while inspecting its unapplied de
   const design = page.locator('#three-click-stack .click-stack__section[data-kind="designs"]');
   await expect(design.locator('.click-stack__row-detail')).toHaveText('3D parcel proposal');
   await design.locator('[data-action="row"]').click();
-  await design.locator('[data-page="info"]').click();
+  await design.locator('[data-page="stats"]').click();
   await expect(design.locator('.three-mode-parcel-panel')).toBeVisible();
   await expect(page.locator('.three-mode-isolation-banner')).toContainText('Selected parcel');
   await expect.poll(() => page.evaluate(() => (window as any).getThreeSceneSummary().isolatedProposal)).toBe(false);

@@ -31,12 +31,12 @@ const renderEnd = source.indexOf('\nfunction rerenderProposalDetailsForLanguage(
 if (renderStart < 0 || renderEnd <= renderStart) throw new Error('Could not isolate proposal details renderer');
 const renderSource = `let proposalDetailsEscapeHandler = null;\n${source.slice(renderStart, renderEnd)}`;
 
-function render(proposal, { applied = false, road = false, lifecycle = 'Active', actionError = '', forkOffer = false, sourceFeature = null, sourceFeatures = null, sourceReplaced = false, relatedProposals = null, formed = null } = {}) {
+function render(proposal, { applied = false, road = false, lifecycle = 'Active', actionError = '', forkOffer = false, sourceFeature = null, sourceFeatures = null, sourceReplaced = false, relatedProposals = null, formed = null, threeMode = false } = {}) {
     // Model the renderer's deferred HTML mount as well as its direct innerHTML path.
     const timers = [];
     const htmlContainer = () => ({ innerHTML: '', appendChild(node) { this.innerHTML += node.innerHTML; } });
     const content = { ...htmlContainer(), dataset: {}, scrollTop: 0, querySelectorAll: () => [], querySelector: () => null, addEventListener() {} };
-    const body = { scrollTop: 0, classList: { contains: () => false, add() {} } };
+    const body = { scrollTop: 0, classList: { contains: name => threeMode && name === 'three-mode-active', add() {} } };
     const footer = { innerHTML: '', querySelector: () => null };
     const panelClasses = new Set();
     const panel = {
@@ -417,6 +417,35 @@ describe('proposal details action footer', () => {
         const garden = render(published({ proposalId: 'garden-1', goal: 'park', title: 'Garden', cadastreParcelIds: [] }));
         expect(parse(garden.footer.innerHTML)('.btn-edit-geometry').length).toBe(1);
         expect(parse(garden.footer.innerHTML)('.btn-donate-proposal, .btn-pledge-proposal, .proposal-support-actions').length).toBe(0);
+    });
+
+    it('keeps 3D-compatible actions active in 3D while disabling 2D-only edits in place with a Switch to 2D link', () => {
+        const proposal = published({ proposalId: 'london-1', goal: 'park', title: 'London tower', cadastreParcelIds: [] });
+        const result = render(proposal, { threeMode: true });
+        const $ = parse(result.footer.innerHTML);
+        expect($('#proposal-action-btn-london-1').attr('disabled')).toBeUndefined();
+        expect(result.footer.innerHTML).toContain('applyProposalToMap("london-1")');
+        expect($('.btn-share-proposal').attr('disabled')).toBeUndefined();
+        for (const selector of ['.btn-duplicate-design', '.btn-edit-geometry']) {
+            expect($(selector).length).toBe(1);
+            expect($(selector).attr('disabled')).toBe('disabled');
+            expect($(selector).attr('aria-disabled')).toBe('true');
+            expect($(selector).attr('data-mode-gate')).toBe('2d');
+            expect($(selector).attr('aria-describedby')).toBe('proposal-mode-gate-2d-note');
+            expect($(selector).find('.proposal-action-mode-tag').text().trim()).toBe('2D');
+            expect($(selector).attr('onclick')).toBeUndefined();
+        }
+        const link = $('#proposal-mode-gate-2d-note [data-action="switch-to-2d-design"]');
+        expect(link.length).toBe(1);
+        expect(link.text().trim()).toBe('Switch to 2D to use these functions');
+        expect(result.footer.innerHTML).toContain('switchDesignActionsTo2D("london-1", this)');
+
+        const track = published({ proposalId: 'track-3d', goal: 'road-track', title: 'Tram', cadastreParcelIds: [], roadProposal: { definition: { points: [[[15.96, 45.8], [15.961, 45.8]]] } } });
+        const $track = parse(render(track, { applied: true, road: true, threeMode: true }).footer.innerHTML);
+        expect($track('#proposal-action-btn-track-3d').attr('disabled')).toBeUndefined();
+        expect($track('.btn-drive-proposal').attr('disabled')).toBeUndefined();
+        expect($track('.btn-cross-section').attr('disabled')).toBe('disabled');
+        expect($track('.btn-cross-section').attr('data-mode-gate')).toBe('2d');
     });
 
     // Proposal 781 on the local stack: Cancelled on the server, applied in this browser. The panel

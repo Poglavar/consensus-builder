@@ -177,6 +177,29 @@
 #proposal-details-panel .proposal-primary-actions > .btn { grid-column: auto; order: 0; min-width: 0; white-space: normal; }
 #proposal-details-panel .proposal-primary-actions > .proposal-publish-later,
 #proposal-details-panel .proposal-primary-actions > .proposal-action-note { grid-column: 1 / -1; order: 1; margin: 0; }
+#proposal-details-panel .proposal-primary-actions > .btn[data-mode-gate="2d"] { opacity: 0.58; }
+#proposal-details-panel .proposal-action-mode-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--cb-space-1);
+    border-radius: var(--cb-radius-sm);
+    border: 1px solid currentColor;
+    font-size: var(--cb-text-xs);
+    font-weight: var(--cb-weight-semibold);
+    line-height: 1.25;
+    opacity: 0.8;
+    margin-inline-start: auto;
+}
+#proposal-details-panel .proposal-mode-gate-note {
+    font-size: var(--cb-text-sm);
+    color: var(--cb-text-muted);
+    line-height: 1.4;
+}
+#proposal-details-panel .proposal-mode-gate-link {
+    font-size: inherit;
+    font-weight: var(--cb-weight-semibold);
+    text-align: start;
+}
 
 #proposal-details-panel:not(.is-minimized) .btn-proposal-details { display: none; }
 @media (max-width: 767.98px) {

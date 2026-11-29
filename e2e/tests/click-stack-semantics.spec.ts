@@ -166,9 +166,27 @@ for (const width of [1280, 390]) {
     await page.screenshot({ path: screenshot });
     await testInfo.attach(`Click stack semantics ${width}px`, { path: screenshot, contentType: 'image/png' });
     await page.evaluate(id => (window as any).showThreeModeDesign(id), proposalId);
-    await stack3d.locator('[data-page="actions"]').click();
-    await stack3d.getByRole('button', { name: 'Open actions in 2D', exact: true }).click();
+    const design3d = stack3d.locator('.click-stack__section[data-kind="designs"]');
+    await expect(design3d.locator('#proposal-details-panel')).toBeVisible();
+    await design3d.locator('[data-page="actions"]').click();
+    // Apply to map and Unapply work directly inside 3D without leaving 3D mode.
+    const apply3d = design3d.locator(`#proposal-action-btn-${proposalId}`);
+    await expect(apply3d).toBeVisible();
+    await expect(apply3d).toBeEnabled();
+    await expect(apply3d).toContainText('Apply to map');
+    await apply3d.click();
+    await expect.poll(() => page.evaluate(id => !!(window as any).proposalStorage.getProposal(id)?.applied, proposalId)).toBe(true);
+    await expect(page.locator('body')).toHaveClass(/three-mode-active/);
+    await expect(design3d.locator(`#proposal-action-btn-${proposalId}`)).toContainText('Unapply');
+    await design3d.locator(`#proposal-action-btn-${proposalId}`).click();
+    await expect.poll(() => page.evaluate(id => !(window as any).proposalStorage.getProposal(id)?.applied, proposalId)).toBe(true);
+    await expect(page.locator('body')).toHaveClass(/three-mode-active/);
+    // 2D-only editing buttons stay in place, disabled, with a Switch to 2D link.
+    await expect(design3d.locator('.btn-edit-geometry')).toBeDisabled();
+    await expect(design3d.locator('.btn-edit-geometry')).toHaveAttribute('data-mode-gate', '2d');
+    await design3d.locator('[data-action="switch-to-2d-design"]').click();
     await expect(stack2d.locator('[data-page="actions"]')).toHaveAttribute('aria-selected', 'true');
     await expect(stack2d.locator('.proposal-primary-actions')).toBeVisible();
+    await expect(stack2d.locator('.btn-edit-geometry')).toBeEnabled();
   });
 }

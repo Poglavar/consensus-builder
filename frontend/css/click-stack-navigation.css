@@ -8,7 +8,10 @@
 .click-stack__revision { display: inline-block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; vertical-align: bottom; }
 .parcel-panel-record code { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .has-content-tabs [data-stack-persistent] { flex: 0 0 auto; }
-#click-stack .has-content-tabs #proposal-details-panel.is-hosted > .panel-header { display: none; }
+#click-stack .has-content-tabs #proposal-details-panel.is-hosted > .panel-header,
+#three-click-stack .has-content-tabs #proposal-details-panel.is-hosted > .panel-header { display: none; }
+#click-stack .has-content-tabs > #proposal-details-panel.is-hosted:not(:last-child),
+#three-click-stack .has-content-tabs > #proposal-details-panel.is-hosted:not(:last-child) { min-height: 0; }
 #click-stack .has-content-tabs [data-stack-hidden], #three-click-stack .has-content-tabs [data-stack-hidden] { display: none; }
 .has-content-tabs .proposal-details-tabs,
 .has-content-tabs .agreement-properties-tabs,
@@ -66,4 +69,7 @@
     .click-stack__content-tabs { min-height: 44px; margin-inline: calc(-1 * var(--cb-space-2)); }
     .click-stack__content-tabs > .cb-tab { min-height: 44px; }
     .click-stack__selector-wrap { padding: 0; }
+    #three-click-stack .is-hosted .panel-body { flex: none; max-height: none; overflow: visible; }
+    #three-click-stack #proposal-details-panel.is-hosted .proposal-primary-actions > button:not(.btn-proposal-details) { display: inline-flex; }
+    #three-click-stack #proposal-details-panel.is-hosted .proposal-primary-actions > button[hidden] { display: none; }
 }
