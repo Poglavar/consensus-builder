@@ -452,6 +452,7 @@ async function fetchBuildingCells(bounds, { announce = false } = {}) {
     buildingFetchesInFlight += 1;
     window.PlanningLoading?.set('existing', 'map', true);
     let landed = 0;
+    let poolChanged = false;
     const generation = buildingReconcileGeneration;
     try {
         const summary = await loader.load({ kind: 'footprints', sources, combine, cells, onCell: (cell, result) => {
@@ -461,11 +462,14 @@ async function fetchBuildingCells(bounds, { announce = false } = {}) {
             // A cached answer already in the pool changes nothing.
             if (known && known.source === result.source && known.items === result.items) return;
             const changed = mergeCellIntoPool(cell, result, sources);
+            if (changed.size) poolChanged = true;
             changed.forEach(id => dirtyBuildingIds.add(id));
             scheduleBuildingRepaint();
         } });
         try { window.buildingLayer = buildingLayer; } catch (_) { }
-        try { window.dispatchEvent(new CustomEvent('buildingsLayerUpdated')); } catch (_) { }
+        if (poolChanged) {
+            try { window.dispatchEvent(new CustomEvent('buildingsLayerUpdated')); } catch (_) { }
+        }
         if (summary.failed) {
             reportBuildingsUnavailable(summary.retryAfter, () => {
                 loader.retry();

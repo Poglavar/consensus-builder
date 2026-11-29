@@ -10016,16 +10016,17 @@
         return result;
     }
 
-    // A build replaces the suggested existing layouts every time, and the designs' plans when it rebuilds
-    // the planned family. Existing buildings' floor models belong to reconcileExistingFloorPlans and go
-    // only with the scene (`models`).
-    function disposeFloorPlans({ planned = true, models = false, keepPlanned = false } = {}) {
+    // A build keeps existing buildings' interiors (models and estimated layouts) in place so arrivals
+    // simply add instead of redrawing everything; only scene teardown or an explicit scope/setting
+    // change disposes them.
+    function disposeFloorPlans({ planned = true, models = false, existingSuggested = false, keepPlanned = false } = {}) {
+        if (!planned && !models && !existingSuggested) return;
         apartmentHover?.clear();
         apartmentHover?.select(null);
         if (floorPlanGroup) {
             [...floorPlanGroup.children].forEach(group => {
                 const family = group.userData.floorPlanFamily;
-                if ((family === 'existing-model' && !models) || (family === 'planned' && !planned)) return;
+                if ((family === 'existing-model' && !models) || (family === 'existing-suggested' && !existingSuggested) || (family === 'planned' && !planned)) return;
                 renderedFloorPlanKeys.delete(group.userData.floorPlanKey);
                 if (keepPlanned && family === 'planned') return retainedFloorPlans.keep(group);
                 floorPlanRenderer.disposeGroup(group);
@@ -10033,8 +10034,10 @@
             });
         }
         if (models) existingFloorPlanGroups.clear();
-        resetSuggestedExisting();
-        Object.assign(suggestedPlanTotals, { existing: 0, existingCapped: false });
+        if (existingSuggested) {
+            resetSuggestedExisting();
+            Object.assign(suggestedPlanTotals, { existing: 0, existingCapped: false });
+        }
         if (!planned) return;
         floorPlanErrors = 0;
         Object.assign(suggestedPlanTotals, { buildings: 0, slices: 0, flagged: 0, apartments: 0, cores: 0, northFlats: 0, unavailable: 0 });
@@ -10433,7 +10436,8 @@
         if (next === suggestedAccess) return;
         suggestedAccess = next;
         writeXrayView();
-        rebuild3DBuildingsOnly({ family: 'planned' });
+        if (xrayScope === 'built') { disposeFloorPlans({ planned: false, existingSuggested: true }); updateSuggestedExistingLayouts(true); }
+        else rebuild3DBuildingsOnly({ family: 'planned' });
         updateXrayControls();
     }
 
@@ -10473,13 +10477,15 @@
     // `answers`: key → { groups, heightEstimated } or null (no layout fits); `pending`: key → token.
     const suggestedExisting = { answers: new Map(), pending: new Map(), camera: null, revision: null, enabled: null,
         material: null, poolKey: null, poolRevision: 0, records: null, recordsRevision: null,
-        candidates: new Map(), candidatesSignature: null, candidatesPool: null, queue: Promise.resolve() };    // Each footprint's centre in absolute Web Mercator metres, once: the pool holds up to 12,000.
+        candidates: new Map(), candidatesSignature: null, candidatesPool: null, queue: Promise.resolve(), generation: 0, contextKey: null };    // Each footprint's centre in absolute Web Mercator metres, once: the pool holds up to 12,000.
     const suggestedExistingCentres = new WeakMap();
     function resetSuggestedExisting() {
+        suggestedExisting.generation++;
         suggestedExisting.answers.clear();
         suggestedExisting.pending.clear();
         suggestedExisting.camera = null;
         suggestedExisting.candidatesSignature = null;
+        suggestedExisting.contextKey = null;
     }
     // Which footprint pool buildings a proposed building replaces, for the Built scope filter
     // (estimated-layout-inputs.js existingInScope, which the 2D map's X-ray applies too).
@@ -10567,7 +10573,14 @@
         const state = suggestedExisting;
         const enabled = xrayScope === 'built' && isActive && !realisticLayerActive && !!floorPlanGroup && !!state.material
             && !!suggestedFloorPlans && !!suggestedPlanContext && existingBuildingsGroup?.visible !== false;
-        if (!enabled && !state.answers.size && !state.pending.size) { state.enabled = false; return; }
+        const contextKey = enabled ? `${suggestedAccess}|${window.PlanningViews?.getState()?.existingScope || 'all'}|${state.material?.uuid ?? state.material ?? ''}` : null;
+        if (enabled && state.contextKey !== null && state.contextKey !== contextKey) {
+            for (const answer of state.answers.values()) removeSuggestedExistingGroups(answer?.groups);
+            resetSuggestedExisting();
+            force = true;
+        }
+        if (enabled) state.contextKey = contextKey;
+        if (!enabled && !state.answers.size && !state.pending.size) { state.enabled = false; state.contextKey = null; return; }
         const k = lifeMercatorK();
         const position = [camera.position.x / k, camera.position.y / k, camera.position.z / k];
         const last = state.camera;
@@ -10606,9 +10619,9 @@
         }
     }
     async function planSuggestedExisting({ key, feature }) {
-        const state = suggestedExisting, token = {}, generation = buildingsWorkGeneration, material = state.material;
+        const state = suggestedExisting, token = {}, generation = state.generation, material = state.material;
         state.pending.set(key, token);
-        const current = () => state.pending.get(key) === token && generation === buildingsWorkGeneration && isActive && xrayScope === 'built';
+        const current = () => state.pending.get(key) === token && generation === state.generation && isActive && xrayScope === 'built';
         const groups = [];
         const settle = answer => {
             if (!current()) {
@@ -10752,8 +10765,10 @@
             const key = JSON.stringify([feature.properties?.proposalId, feature.properties?.id ?? feature.properties?.buildingIndex,
                 plans.registration, plans.storeys?.map(storey => storey.id)]);
             if (renderedFloorPlanKeys.has(key)) return true;
-            const generation = buildingsWorkGeneration, target = floorPlanGroup;
-            const current = () => isActive && xrayScope === scope && floorPlanGroup === target && generation === buildingsWorkGeneration;
+            const isExisting = family === 'existing-suggested';
+            const generation = isExisting ? suggestedExisting.generation : buildingsWorkGeneration, target = floorPlanGroup;
+            const current = () => isActive && xrayScope === scope && floorPlanGroup === target
+                && (isExisting ? suggestedExisting.generation : buildingsWorkGeneration) === generation;
             const group = retainedFloorPlans.take(key, floorPlanGroup, family, proxyMaterial) || await floorPlanRenderer.createBuildingGroupCooperative(THREE, feature,
                 (lng, lat) => latLngToXY(lat, lng), floorPlanGeometry,
                 { proxyMaterial, proxyHeightM, useSourceShellAtDistance: family === 'existing-suggested', turf },
@@ -11326,19 +11341,16 @@
             return total;
         }, { floors: 0, buildings: 0, estimatedFloors: 0, apartments: 0 });
         const openedModels = xrayScope === 'proposed' ? [...sectionedModels].filter(wrapper => wrapper.parent && wrapper.visible !== false).length : 0;
-        const lines = totals.floors
-            ? [threeI18n('threeMode.controls.xrayCount', `Storeys: ${totals.floors} · Buildings: ${totals.buildings}`, totals)]
-            : openedModels ? [] : [threeI18n('threeMode.controls.xrayEmpty', 'No floor plans available for the visible buildings.')];
+        const lines = totals.floors || openedModels
+            ? []
+            : [threeI18n('threeMode.controls.xrayEmpty', 'No floor plans available for the visible buildings.')];
         if (openedModels) lines.push(threeI18n('threeMode.controls.xrayModels',
             `Building models cut open at the chosen storey: ${openedModels}.`, { count: openedModels }));
-        if (totals.estimatedFloors) lines.push(threeI18n('threeMode.controls.xrayEstimated',
-            'Heights and opening types are inferred.'));
         if (floorPlanGroup?.children.some(group => group.visible && group.userData.registrationAccuracy === 'approximate')) {
             lines.push(threeI18n('threeMode.controls.xrayAlignment', 'Plan alignment is approximate.'));
         }
         if (floorPlanErrors) lines.push(threeI18n('threeMode.controls.xrayError',
             'Some floor plans could not be displayed.'));
-        lines.push(threeI18n('threeMode.controls.suggestedNote', 'Estimated layouts use building dimensions and typical floor plans.'));
         const buildings = suggestedPlanTotals.slices - suggestedPlanTotals.flagged;
         if (buildings) lines.push(threeI18n('threeMode.controls.suggestedCount',
             `Estimated: ${buildings} buildings · ${suggestedPlanTotals.apartments} apartments per storey`,
@@ -11353,9 +11365,8 @@
         if (suggestedPlanTotals.unavailable) lines.push(threeI18n('threeMode.controls.suggestedInputsUnavailable',
             `${suggestedPlanTotals.unavailable} buildings have no estimated layout: their street data or neighbouring buildings could not be loaded.`,
             { count: suggestedPlanTotals.unavailable }));
-        if (xrayScope === 'built' && suggestedPlanTotals.existing) lines.push(threeI18n('threeMode.controls.suggestedExistingCount',
-            `Existing: ${suggestedPlanTotals.existing} buildings with estimated layouts.`, { count: suggestedPlanTotals.existing }));
         xrayNote.textContent = lines.join(' ');
+        xrayNote.hidden = !lines.length;
     }
 
     function writeXrayView() {
@@ -11397,6 +11408,17 @@
             window.BusyControl.track(xrayScopeButtons[scope], () => openXrayScope(scope));
         },
         scope: openXrayScope,
+        async open({ scope = 'built', building = null } = {}) {
+            if (scope === 'built' && window.__mapModeState?.desired === 'photo' && !await window.requestMapMode('model', { restoreView: getGeoCameraView() })) return;
+            if (!isActive) return;
+            const work = scope !== xrayScope ? setXrayScope(scope) : Promise.resolve();
+            if (building) setApartmentAddress({ building, unit: null, openFloor: false, storey: null });
+            await work;
+            window.ThreeClickStack?.close({ silent: true }); clearStackFocus();
+            if (scope === 'built' && window.PlanningViews?.getSelected()?.role === 'existing') window.PlanningViews.select(null);
+            if (building && xrayScope === scope) { refreshApartmentSelection(); applyFloorCutaway(); updateXrayControls(); }
+            xrayScopeButtons?.[scope]?.focus();
+        },
         access: value => setSuggestedAccess(value),
         step: delta => stepStorey(delta),
         // The top storey open is the whole building: nothing is cut.
@@ -11475,6 +11497,7 @@
         apartmentAddress = null;
         floorCutawayLevel = null;
         stopLayoutWaits();
+        if (scope !== 'built') disposeFloorPlans({ planned: false, existingSuggested: true });
         const focused = stackFocusGroup?.userData.kind;
         if ((previous && scope) || (scope === 'built' && focused === 'designs') || (scope === 'proposed' && focused === 'built')) {
             window.ThreeClickStack?.close({ silent: true });
@@ -12687,7 +12710,7 @@
         stopLayoutWaits();
         apartmentHoverNote?.remove();
         apartmentHoverNote = null;
-        disposeFloorPlans({ planned: true, models: true });
+        disposeFloorPlans({ planned: true, models: true, existingSuggested: true });
         existingFloorPlanShells = new Map();
         // Full scene eviction releases every attached resource. Source caches release separately.
         threeResources.disposeSharedSubtree(scene);
@@ -13146,6 +13169,7 @@
     window.addEventListener('demolitionsChanged', () => {
         sceneRevision++;
         if (!isActive) return;
+        if ((window.PlanningViews?.getState()?.existingScope || 'all') !== 'all') disposeFloorPlans({ planned: false, existingSuggested: true });
         rebuild3DBuildingsOnly({ family: 'existing' });
         rebuildProposalGrounds3D();
     });

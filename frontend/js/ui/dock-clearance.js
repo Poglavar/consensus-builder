@@ -24,15 +24,19 @@
         const navigation = doc.getElementById('map-shell-bottom-right');
         const feedback = doc.getElementById('map-feedback-stack');
         if (!navigation || !feedback) return;
-        let observedCorner = null;
+        let observedCorner = null, lastCornerHeight = -1, pendingFrame = null;
         const update = () => {
+            pendingFrame = null;
             if (win.innerWidth < 768) { variables.removeProperty('--right-dock-clearance'); return; }
             const style = win.getComputedStyle(body);
             const corner = doc.querySelector('.leaflet-bottom.leaflet-right');
             if (corner && corner !== observedCorner) {
                 observedCorner = corner;
+                lastCornerHeight = -1;
                 resize.observe(corner);
-                mutation.observe(corner, { attributes: true, childList: true, subtree: true });
+                // Watch only control additions/removals in the corner — never subtree attribute
+                // mutations, which fire on every zoom/pan frame as Leaflet's scale bar updates width.
+                mutation.observe(corner, { childList: true });
             }
             const cornerControls = corner ? Array.from(corner.children) : [];
             const obstacles = [navigation, ...feedback.children, ...cornerControls].flatMap(element => {
@@ -47,19 +51,32 @@
                 gap: parseFloat(style.getPropertyValue('--map-shell-gap')), obstacles })}px`;
             if (variables.getPropertyValue('--right-dock-clearance') !== value) variables.setProperty('--right-dock-clearance', value);
         };
-        const resize = new win.ResizeObserver(update);
+        const scheduleUpdate = () => {
+            if (pendingFrame !== null) return;
+            if (typeof win.requestAnimationFrame === 'function') pendingFrame = win.requestAnimationFrame(update);
+            else update();
+        };
+        const resize = new win.ResizeObserver(entries => {
+            // Scale-bar width changes during continuous zoom/pan do not change bottom clearance.
+            const onlyCornerWidth = observedCorner && entries.length > 0 && entries.every(entry =>
+                entry.target === observedCorner && Math.round(entry.contentRect.height) === lastCornerHeight);
+            if (onlyCornerWidth) return;
+            const cornerEntry = observedCorner && entries.find(entry => entry.target === observedCorner);
+            if (cornerEntry) lastCornerHeight = Math.round(cornerEntry.contentRect.height);
+            scheduleUpdate();
+        });
         resize.observe(navigation); resize.observe(feedback);
         // The app updates its viewport height after window resize; controls can move without
         // changing their own sizes. Recheck once their containing map has actually resized.
         const map = doc.getElementById('map-container');
         if (map) resize.observe(map);
-        const mutation = new win.MutationObserver(update);
+        const mutation = new win.MutationObserver(scheduleUpdate);
         mutation.observe(navigation, { attributes: true, childList: true, subtree: true, characterData: true });
         mutation.observe(feedback, { attributes: true, childList: true, subtree: true, characterData: true });
         mutation.observe(body, { attributes: true, attributeFilter: ['class'] });
-        win.addEventListener('resize', update);
-        if (typeof win.whenAppBooted === 'function') win.whenAppBooted().then(update);
-        doc.fonts?.ready.then(update);
+        win.addEventListener('resize', scheduleUpdate);
+        if (typeof win.whenAppBooted === 'function') win.whenAppBooted().then(scheduleUpdate);
+        doc.fonts?.ready.then(scheduleUpdate);
         update();
     }
 

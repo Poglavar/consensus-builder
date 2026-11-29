@@ -681,20 +681,8 @@
                             </button>
                         </div>
                     </div>
-                    <details id="planning-use-highlight" class="accordion-section">
-                        <summary class="sheet-section-title" data-i18n-key="buildingUseHighlight.highlight">Highlight by use</summary>
-                        <div class="sheet-section-body" data-use-highlight data-map-modes="2d 3d"></div>
-                        <button type="button" class="cb-link sheet-mode-action" data-map-modes="photo" data-open-mode="model" data-reveal-control="highlight-use-residential" data-i18n-key="planningViews.openModel" hidden>Open 3D model view</button>
-                    </details>
-                    <details id="planning-building-appearance" class="accordion-section">
-                        <summary class="sheet-section-title" data-i18n-key="threeMode.controls.facades">Facades</summary>
-                        <div class="sheet-section-body">
-                            <button type="button" class="cb-link" data-map-modes="2d" data-open-mode="model" data-reveal-control="three-mode-facades" data-i18n-key="planningViews.openModel">Open 3D model view</button>
-                            <div id="model-building-appearance" class="model-view-controls" data-map-modes="3d photo" hidden></div>
-                        </div>
-                    </details>
                     <details id="planning-floor-plans" class="accordion-section">
-                        <summary class="sheet-section-title" data-i18n-key="mapShell.layerActions.floorPlans">Floor plans</summary>
+                        <summary class="sheet-section-title" data-i18n-key="mapShell.layerActions.floorPlans">Floor plans and X-ray</summary>
                         <div class="sheet-section-body">
                             <!-- X-ray, on the 2D map and in the model view alike (js/xray-controls.js). -->
                             <div id="model-floor-controls" class="model-view-controls">
@@ -712,6 +700,18 @@
                                 </div>
                             </div>
                         </div>
+                    </details>
+                    <details id="planning-building-appearance" class="accordion-section">
+                        <summary class="sheet-section-title" data-i18n-key="threeMode.controls.facades">Facades</summary>
+                        <div class="sheet-section-body">
+                            <button type="button" class="cb-link" data-map-modes="2d" data-open-mode="model" data-reveal-control="three-mode-facades" data-i18n-key="planningViews.openModel">Open 3D model view</button>
+                            <div id="model-building-appearance" class="model-view-controls" data-map-modes="3d photo" hidden></div>
+                        </div>
+                    </details>
+                    <details id="planning-use-highlight" class="accordion-section">
+                        <summary class="sheet-section-title" data-i18n-key="buildingUseHighlight.highlight">Highlight by use</summary>
+                        <div class="sheet-section-body" data-use-highlight data-map-modes="2d 3d"></div>
+                        <button type="button" class="cb-link sheet-mode-action" data-map-modes="photo" data-open-mode="model" data-reveal-control="highlight-use-residential" data-i18n-key="planningViews.openModel" hidden>Open 3D model view</button>
                     </details>
                     <p class="planning-view-status"></p>
                     <button type="button" id="planning-view-retry" class="cb-link planning-view-retry" hidden></button>

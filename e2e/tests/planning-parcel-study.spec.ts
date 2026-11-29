@@ -111,8 +111,10 @@ test('Permitted keeps its envelope controls and ignores retired parcel-study lin
   const panel=page.locator('#planning-views');
   for (const role of ['permitted', 'proposed']) {
     const section = panel.locator(`[data-role="${role}"] details.planning-role-disclosure`);
-    if (!await section.evaluate(element => (element as HTMLDetailsElement).open)) await section.locator('summary').press('Enter');
+    if (!await section.evaluate(element => (element as HTMLDetailsElement).open)) await section.locator('> summary').press('Enter');
   }
+  const massing = panel.locator('[data-role="permitted"] details.planning-massing-disclosure');
+  if (!await massing.evaluate(element => (element as HTMLDetailsElement).open)) await massing.locator('> summary').press('Enter');
   await expect(panel.locator('.planning-scenario-select')).toHaveValue('all');
   await expect(panel.locator('.planning-view-status')).toHaveAttribute('aria-busy', 'false');
   const initialEnvelopeReads = envelopeReads;

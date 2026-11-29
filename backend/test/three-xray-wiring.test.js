@@ -254,7 +254,8 @@ describe('three-mode Xray wiring', () => {
         const rebuild = vi.fn();
         const [set, context] = extracted('setXrayScope', '', {
             rebuild3DBuildingsOnly: rebuild, updateFloorModelLoads: vi.fn(), reconcileExistingFloorPlans: vi.fn(),
-            applyModelSections: vi.fn(), updateXrayControls: vi.fn(), invalidateThreeView: vi.fn(), stopLayoutWaits: vi.fn()
+            applyModelSections: vi.fn(), updateXrayControls: vi.fn(), invalidateThreeView: vi.fn(), stopLayoutWaits: vi.fn(),
+            disposeFloorPlans: vi.fn()
         });
         for (const scope of ['proposed', 'built', null]) {
             set(scope);
@@ -262,6 +263,8 @@ describe('three-mode Xray wiring', () => {
         }
         set(null);
         expect(rebuild).toHaveBeenCalledTimes(3);
+        expect(context.disposeFloorPlans).toHaveBeenCalledTimes(2);
+        expect(context.disposeFloorPlans).toHaveBeenCalledWith({ planned: false, existingSuggested: true });
         // The layouts the old scope was waiting for are no longer waited for.
         expect(context.stopLayoutWaits).toHaveBeenCalledTimes(3);
     });
@@ -377,7 +380,7 @@ describe('three-mode Xray wiring', () => {
         const plans = { children, add: item => { if (!children.includes(item)) children.push(item); item.parent = plans; }, remove: item => { children.splice(children.indexOf(item), 1); item.parent = null; } };
         children.forEach(item => { item.parent = plans; });
         const retained = plansApi.createRetainedPlans();
-        const [disposePlans, c] = extracted('disposeFloorPlans', 'let floorPlanGroup=this.plans; let renderedFloorPlanKeys=new Set(); let floorPlanErrors=0; const existingFloorPlanGroups=new Map(); const suggestedPlanTotals={}; const suggestedPlanByParcel=new Map(); const suggestedPlanByProposal=new Map(); const suggestedSteppedDone=new Map(); let xrayScope="proposed"; let floorCutawayLevel=null; let buildingsWorkGeneration=0;',
+        const [disposePlans, c] = extracted('disposeFloorPlans', 'let floorPlanGroup=this.plans; let renderedFloorPlanKeys=new Set(); let floorPlanErrors=0; const existingFloorPlanGroups=new Map(); const suggestedPlanTotals={}; const suggestedPlanByParcel=new Map(); const suggestedPlanByProposal=new Map(); const suggestedSteppedDone=new Map(); let xrayScope="proposed"; let floorCutawayLevel=null; let buildingsWorkGeneration=0; const suggestedExisting={generation:0};',
             { plans, retainedFloorPlans: retained, isActive: true, THREE: {}, turf: {}, sceneWork, floorPlanGeometry: {}, latLngToXY: () => [0, 0], resetSuggestedExisting: vi.fn(),
                 floorPlanRenderer: { disposeGroup: vi.fn(), setCutaway: vi.fn(), createBuildingGroupCooperative: create } },
             ['appendBuildingFloorPlans']);
@@ -452,19 +455,25 @@ describe('three-mode Xray wiring', () => {
         await build(group,'solid');
         expect(draw).toHaveBeenCalledExactlyOnceWith(ordinary,9,'solid',group,ordinary,null);
     });
-    it('disposeFloorPlans disposes the families a build replaces and keeps existing buildings\' interiors to the scene', () => {
+    it('disposeFloorPlans keeps existing buildings\' interiors across builds until explicitly disposed', () => {
         const group = (family, key) => ({ userData: { floorPlanFamily: family, floorPlanKey: key } });
         const planned = group('planned', 'p'), suggested = group('existing-suggested', 's'), model = group('existing-model', 'm');
         const children = [planned, suggested, model], dispose = vi.fn(), keys = new Set(['p', 's', 'm']);
         const remove = item => children.splice(children.indexOf(item), 1);
         const [disposePlans, c] = extracted('disposeFloorPlans', 'let floorPlanGroup={children:this.children,remove:this.remove}; let renderedFloorPlanKeys=this.keys; const retainedFloorPlans={keep() {}}; let floorPlanErrors=3; const existingFloorPlanGroups=new Map([["m",1]]); const suggestedPlanTotals={buildings:2,slices:3,flagged:1,apartments:4,cores:2,pendingStreets:true}; const suggestedPlanByParcel=new Map([["a",1]]); const suggestedPlanByProposal=new Map([["p",1]]); const suggestedSteppedDone=new Map([["p|t",true]]);', { children, remove, keys, floorPlanRenderer: { disposeGroup: dispose }, resetSuggestedExisting: vi.fn() });
+        // A build of existing shells leaves planned, existing-suggested and existing-model floor plans in place (no flicker).
         disposePlans({ planned: false });
-        expect(children).toEqual([planned, model]); expect([...keys]).toEqual(['p', 'm']);
-        // The estimated layouts of existing buildings go with every build, and are asked for again after it.
-        expect(c.resetSuggestedExisting).toHaveBeenCalledOnce();
+        expect(children).toEqual([planned, suggested, model]); expect([...keys]).toEqual(['p', 's', 'm']);
+        expect(c.resetSuggestedExisting).not.toHaveBeenCalled();
+        // A build of planned buildings disposes only planned, keeping existing interiors untouched.
         disposePlans();
-        expect(children).toEqual([model]);
-        disposePlans({ planned: true, models: true });
+        expect(children).toEqual([suggested, model]); expect([...keys]).toEqual(['s', 'm']);
+        expect(c.resetSuggestedExisting).not.toHaveBeenCalled();
+        // Explicit existingSuggested disposal (scope off, access change, teardown) clears existing-suggested.
+        disposePlans({ planned: false, existingSuggested: true });
+        expect(children).toEqual([model]); expect([...keys]).toEqual(['m']);
+        expect(c.resetSuggestedExisting).toHaveBeenCalledOnce();
+        disposePlans({ planned: true, models: true, existingSuggested: true });
         expect(children).toEqual([]); expect(keys.size).toBe(0); expect(dispose).toHaveBeenCalledTimes(3);
     });
     it('applyIsolationVisibility filters floor-plan wrappers by parcel identity', () => {
@@ -706,7 +715,7 @@ describe('three-mode Xray wiring', () => {
             const suggestedPlanTotals={ existing: 0, existingCapped: false }; this.totals=suggestedPlanTotals;
             const suggestedExisting = { answers: new Map(), pending: new Map(), camera: null, revision: null, enabled: null,
                 material: 'ghost-material', poolKey: null, poolRevision: 0, records: null, recordsRevision: null,
-                candidates: new Map(), candidatesSignature: null, candidatesPool: null, queue: Promise.resolve() };
+                candidates: new Map(), candidatesSignature: null, candidatesPool: null, queue: Promise.resolve(), generation: 0, contextKey: null };
             this.state=suggestedExisting;
             const suggestedExistingCentres = new WeakMap();`, {
             records, camera, floorPlanProximity: require('../../frontend/js/floor-plan-proximity.js'),
@@ -741,6 +750,12 @@ describe('three-mode Xray wiring', () => {
         expect(c.state.answers.get('osm:atlas20').groups[0].userData.heightEstimated).toBe('satellite');
         expect(c.state.answers.get('osm:b5').heightEstimated).toBeNull();
         expect(c.totals).toEqual({ existing: 3, existingCapped: true });
+        // A building-shell rebuild (bumps buildingsWorkGeneration) keeps already-planned buildings without redrawing them.
+        c.buildingsWorkGeneration = 99;
+        update(true);
+        await flush();
+        expect(planBuilding).toHaveBeenCalledTimes(3);
+        expect(disposed).toEqual([]);
         // A small move asks nothing; leaving them more than 300 m behind drops their groups, and only theirs.
         camera.position.x = 10;
         update();

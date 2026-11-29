@@ -6750,10 +6750,8 @@
             "xrayZoomIn": "Približi",
             "xrayNotApplied": "Stanovi ovog projekta ne mogu se ovdje prikazati: projekt nije primijenjen na ovu kartu. Za dijeljenje stana koristite Kopiraj poveznicu u X-rayu, a ne adresnu traku.",
             "xraySection": "Tlocrti u rendgenskom prikazu",
-            "xrayCount": "Etaže: {{floors}} · Zgrade: {{buildings}}",
             "xrayEmpty": "Za vidljive zgrade nema dostupnih tlocrta etaža.",
             "xrayModels": "Modeli zgrada presječeni na odabranoj etaži: {{count}}.",
-            "xrayEstimated": "Visine i vrste otvora su pretpostavljene.",
             "xrayAlignment": "Položaj tlocrta je približan.",
             "storeyPicker": "Otvoreni kat",
             "storeyPickerTooltip": "Kat na kojem rendgenski prikaz otvara zgrade; kad je zgrada odabrana, samo nju. Page Up i Page Down ga mijenjaju.",
@@ -6763,7 +6761,6 @@
             "floorBasement": "Podrum {{level}}",
             "floorLevel": "{{level}}. kat",
             "xrayError": "Neke tlocrte nije moguće prikazati.",
-            "suggestedNote": "Procijenjeni tlocrti temelje se na dimenzijama zgrade i tipičnim tlocrtima etaža.",
             "suggestedCount": "Procjena: {{buildings}} zgrada · {{apartments}} stanova po etaži",
             "suggestedFlagged": "{{count}} crveno: premalo za minimalnu stubišnu jezgru.",
             "suggestedWaitingInputs": "Podaci o ulicama se učitavaju; procijenjeni tlocrti pojavit će se kad stignu.",
@@ -6793,7 +6790,6 @@
             "apartmentUnavailable": "Stan s poveznice nije u trenutačnom rasporedu.",
             "apartmentsLoading": "Učitavanje tlocrta…",
             "suggestedNorthFlats": "{{count}} stanova po etaži gleda samo na sjever (jednostrano), prikazano crveno.",
-            "suggestedExistingCount": "Postojeće zgrade s procijenjenim tlocrtom: {{count}}.",
             "facadeStyles": {
                 "mixed": "Mješovito",
                 "brick": "Opeka",
@@ -7454,7 +7450,7 @@
         "layerActions": {
             "open2d": "Otvori u 2D-u",
             "ownershipIn2d": "Otvori isticanje vlasništva u 2D-u",
-            "floorPlans": "Tlocrti",
+            "floorPlans": "Tlocrti i X-ray",
             "buildingAppearance": "Izgled zgrada",
             "scenery": "Okolina i zvuk",
             "mapOnlyLayers": "Podloga, blokovi, parkovi, ceste i Schellingov plan"

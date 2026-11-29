@@ -237,8 +237,9 @@
             const tab = doc.getElementById(tabPanel.getAttribute('aria-labelledby'));
             if (typeof tab?.click === 'function') tab.click();
         }
-        const folded = el.closest('details');
-        if (folded && !folded.open) folded.open = true;
+        for (let folded = el.closest('details'); folded; folded = folded.parentElement?.closest('details')) {
+            if (!folded.open) folded.open = true;
+        }
         let target = el;
         if (!isVisible(el) && el.parentElement) {
             target = Array.from(el.parentElement.querySelectorAll('button, input, select, textarea, [tabindex]'))

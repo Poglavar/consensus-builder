@@ -766,12 +766,30 @@ test('X-ray built scope reveals an initially hidden existing layer and restores 
   expect(toolbarBox).not.toBeNull();
   expect(toolbarBox!.x).toBeGreaterThanOrEqual(0);
   expect(toolbarBox!.x + toolbarBox!.width).toBeLessThanOrEqual(390);
+  // On mobile the X-ray box hugs its widest row rather than stretching to max-width with wide empty margins.
+  for (const width of [390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    const metrics = await page.locator('#three-xray-toolbar').evaluate(toolbar => {
+      const box = toolbar.getBoundingClientRect();
+      const rows = [...toolbar.querySelectorAll('.three-xray-row')].filter(r => getComputedStyle(r).display !== 'none');
+      const contentWidth = Math.max(...rows.map(row => {
+        const items = [...row.children].filter(el => !(el as HTMLElement).hidden && getComputedStyle(el).display !== 'none')
+          .map(el => el.getBoundingClientRect());
+        if (!items.length) return 0;
+        return Math.max(...items.map(r => r.right)) - Math.min(...items.map(r => r.left));
+      }));
+      return { width: box.width, contentWidth };
+    });
+    expect(metrics.width - metrics.contentWidth).toBeLessThanOrEqual(20);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   const existingFloorPlans = () => page.evaluate(() => {
     const floors = (window as any).getThreeModeInternals().scene.getObjectByName('FloorPlans');
     return floors?.children.filter((group: any) => group.userData?.suggested
       && group.userData?.proposalId == null && group.userData?.parcelId == null).length || 0;
   });
   await expect.poll(existingFloorPlans).toBeGreaterThan(0);
+  expect(await page.locator('#three-mode-xray-note').textContent()).not.toMatch(/Storeys:|Heights and opening types|Estimated layouts use|buildings with estimated layouts/);
   await expect(page.locator('[data-planning-setting="existing"]')).toHaveValue('off');
 
   // The open storey is chosen in the toolbar; with no building chosen it applies to every building.

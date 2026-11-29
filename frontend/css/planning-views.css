@@ -43,11 +43,9 @@ body:is([data-planning-proposed="solid"], [data-planning-proposed="ghost"]) .pla
 #planning-views-display > .accordion-section[open] > summary { margin-block-end: var(--cb-space-2); }
 #planning-floor-plans .cb-link { margin-block-start: var(--cb-space-2); }
 .planning-layer-row { position: relative; border: 1px solid var(--cb-line); border-radius: var(--cb-radius-md); padding: var(--cb-space-1) var(--cb-space-2) calc(var(--cb-space-1) + 3px); }
-.planning-layer-row--permitted { display: grid; gap: var(--cb-space-2); padding: var(--cb-space-2); border-color: color-mix(in srgb, var(--cb-planning-permitted) 38%, var(--cb-line)); background: color-mix(in srgb, var(--cb-planning-permitted) 3%, var(--cb-surface)); }
-.planning-permitted-header { display: flex; align-items: center; justify-content: space-between; gap: var(--cb-space-2); min-height: var(--cb-control-height); }
-.planning-permitted-header .planning-source-select { flex: 1 1 auto; max-width: 64%; height: var(--cb-control-height); }
+.planning-layer-row--permitted { border-color: color-mix(in srgb, var(--cb-planning-permitted) 38%, var(--cb-line)); background: color-mix(in srgb, var(--cb-planning-permitted) 3%, var(--cb-surface)); }
+.planning-layer-row--permitted > .planning-source-select { width: 48%; }
 .planning-subrow { position: relative; border: 1px solid var(--cb-line); border-radius: var(--cb-radius-md); padding: var(--cb-space-1) var(--cb-space-2); background: var(--cb-surface); }
-.planning-subrow--massing { padding-block-end: calc(var(--cb-space-1) + 3px); }
 .planning-subrow--zoning { display: flex; align-items: center; justify-content: space-between; gap: var(--cb-space-2); min-height: var(--cb-control-height); }
 .planning-subrow--zoning[hidden] { display: none; }
 .planning-zoning-toggle { display: flex; align-items: center; gap: var(--cb-space-2); min-width: 0; font-size: var(--cb-text-sm); font-weight: var(--cb-weight-medium); color: var(--cb-text); cursor: pointer; }
@@ -79,8 +77,10 @@ body:is([data-planning-proposed="solid"], [data-planning-proposed="ghost"]) .pla
 @media (prefers-reduced-motion: reduce) { .planning-loading-bar::after { animation: none; transform: none; width: 100%; background: currentColor; } }
 .planning-layer-summary::before { content: '▸'; font-size: var(--cb-text-sm); line-height: 1; color: var(--cb-text-muted); }
 [dir="rtl"] .planning-layer-summary::before { content: '◂'; }
-.planning-role-disclosure[open] > summary::before { content: '▾'; }
-[dir="rtl"] .planning-role-disclosure[open] > summary::before { content: '▾'; }
+.planning-role-disclosure[open] > summary::before,
+.planning-massing-disclosure[open] > summary::before { content: '▾'; }
+[dir="rtl"] .planning-role-disclosure[open] > summary::before,
+[dir="rtl"] .planning-massing-disclosure[open] > summary::before { content: '▾'; }
 .planning-layer-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cb-space-2); min-width: 0; border-top: 1px solid var(--cb-line); padding: var(--cb-space-2) 0; }
 .planning-layer-source-note { margin: 0; font-size: var(--cb-text-xs); line-height: var(--cb-leading); color: var(--cb-text-muted); }
 .planning-layer-name { display: flex; align-items: center; gap: var(--cb-space-2); font-size: var(--cb-text-sm); font-weight: var(--cb-weight-semibold); }
@@ -201,6 +201,7 @@ body[data-planning-existing-scope="removed"] .leaflet-observedReferences-pane { 
 .planning-inspector__header h2 { margin: 0; font-size: var(--cb-text-lg); font-weight: var(--cb-weight-semibold); color: var(--cb-text-strong); }
 .planning-inspector__badges { display: flex; flex-wrap: wrap; gap: var(--cb-space-2); margin: var(--cb-space-4) 0 var(--cb-space-3); }
 .planning-inspector__description { font-size: var(--cb-text-base); line-height: var(--cb-leading); color: var(--cb-text-muted); margin: 0; }
+.planning-building-actions { margin-block: var(--cb-space-2) 0; }
 .planning-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cb-space-4); padding: var(--cb-space-4) 0; margin: var(--cb-space-3) 0; border-block: 1px solid var(--cb-line); }
 .planning-metrics dt { color: var(--cb-text-muted); font-size: var(--cb-text-sm); margin-bottom: var(--cb-space-1); }
 .planning-metrics dd { margin: 0; font-size: var(--cb-text-base); font-weight: var(--cb-weight-semibold); color: var(--cb-text-strong); }

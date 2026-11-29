@@ -113,8 +113,11 @@ test('Built X-ray on the 2D map draws existing buildings from their own floor mo
     await route.fulfill({ json: { supported: true, kind: body.kind, bbox: body.bbox, complete: true, items } });
   });
   const modelRequests: string[] = [];
+  let releaseModel!: () => void;
+  const modelGate = new Promise<void>(resolve => { releaseModel = resolve; });
   await page.route('**/buildings/floor-model?**', async route => {
     modelRequests.push(route.request().url());
+    await modelGate;
     await route.fulfill({ json: { model } });
   });
   await openCity(page);
@@ -137,11 +140,24 @@ test('Built X-ray on the 2D map draws existing buildings from their own floor mo
   await expect(built).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => new URL(page.url()).searchParams.get('xray')).toBe('built');
   await page.evaluate(() => (window as any).map.setView([45.80028, 15.98325], 19, { animate: false }));
+  // Wait for E to draw first while M's model is still in flight, record E's SVG paths, then let M arrive:
+  // M simply adds itself without clearing or redrawing E's existing DOM elements.
+  await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().entries), { timeout: 60_000 }).toBe(1);
+  const firstFlatsCount = await page.evaluate(() => {
+    const nodes = [...document.querySelectorAll('path.cb-xray-flat')];
+    (window as any).__firstBuildingFlats = nodes;
+    return nodes.length;
+  });
+  expect(firstFlatsCount).toBeGreaterThan(0);
+  releaseModel();
   await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().built), { timeout: 60_000 })
     .toMatchObject({ estimates: 1, models: 1 });
   await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().entries), { timeout: 60_000 }).toBe(2);
+  expect(await page.evaluate(() => (window as any).__firstBuildingFlats.every((node: Element) => node.isConnected))).toBe(true);
   expect(modelRequests).toHaveLength(1);
   expect(new URL(modelRequests[0]).searchParams.get('buildingId')).toBe(String(MODELLED.id));
+  const xrayNote2D = await page.locator('#three-mode-xray-note').textContent();
+  expect(xrayNote2D).not.toMatch(/Storeys:|Heights and opening types|Estimated layouts use|buildings with estimated layouts/);
 
   // The centre of the first drawn flat inside a building's box, in page coordinates.
   const flatIn = (box: number[]) => page.evaluate(box => {
@@ -187,7 +203,40 @@ test('Built X-ray on the 2D map draws existing buildings from their own floor mo
   const modelGroups = () => page.evaluate(building => ((window as any).getThreeModeInternals().scene.getObjectByName('FloorPlans')?.children || [])
     .filter((group: any) => group.userData?.apartmentBuilding === building).map((group: any) => group.userData.floorPlanFamily), chosen.xrayBuilding);
   await expect.poll(modelGroups, { timeout: 60_000 }).toEqual(['existing-suggested']);
+  // A cached footprint fetch or existing-buildings refresh must not dispose and redraw already-shown 3D floor plans.
+  const floorGroupUuids = () => page.evaluate(building => ((window as any).getThreeModeInternals().scene.getObjectByName('FloorPlans')?.children || [])
+    .filter((group: any) => group.userData?.apartmentBuilding === building).map((group: any) => group.uuid), chosen.xrayBuilding);
+  const uuidsBefore = await floorGroupUuids();
+  expect(uuidsBefore.length).toBeGreaterThan(0);
+  await page.evaluate(async ([w, s, e, n]) => {
+    const win = window as any;
+    await win.ensureBuildingFootprintsForBounds([[s, w], [n, e]]);
+    win.dispatchEvent(new CustomEvent('buildingsLayerUpdated'));
+    await new Promise(resolve => setTimeout(resolve, 250));
+  }, EXISTING.box);
+  expect(await floorGroupUuids()).toEqual(uuidsBefore);
   await expect(panel).toBeVisible({ timeout: 30_000 });
   await expect(select).toHaveValue(chosen.unit!);
   expect(await select.locator('option').evaluateAll(options => options.map((option: any) => option.value + '|' + option.textContent))).toEqual(flats2D);
+  const xrayNote3D = await page.locator('#three-mode-xray-note').textContent();
+  expect(xrayNote3D).not.toMatch(/Storeys:|Heights and opening types|Estimated layouts use|buildings with estimated layouts/);
+
+  // Closing X-ray and inspecting an existing building in the click stack exposes its X-ray button,
+  // which reopens Built X-ray on that building and closes the click stack.
+  await page.locator('#three-xray-close').click();
+  await expect(page.locator('#three-xray-toolbar')).toBeHidden();
+  await page.locator('#mode-2d-toggle').click();
+  await page.evaluate(({ id, box, ring }) => {
+    const w = window as any;
+    const feature = { type: 'Feature', properties: { id, object_id: id, source: 'test-footprints', floors: 4, building: 'yes' },
+      geometry: { type: 'Polygon', coordinates: [ring] } };
+    w.ClickStack.showBuilding(feature, String(id));
+  }, { id: EXISTING.id, box: EXISTING.box, ring: ring(EXISTING.box[0], EXISTING.box[1], EXISTING.box[2], EXISTING.box[3]) });
+  const buildingXray = page.locator('#click-stack button.planning-building-xray');
+  await expect(buildingXray).toBeVisible();
+  await expect(buildingXray).toHaveAccessibleName('X-ray');
+  await buildingXray.click();
+  await expect(page.locator('#three-xray-toolbar')).toBeVisible();
+  await expect(page.locator('#three-xray-built')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#click-stack')).toBeHidden();
 });

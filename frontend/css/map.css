@@ -335,6 +335,9 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     backdrop-filter: blur(12px);
 }
 #three-xray-toolbar[hidden] { display: none; }
+/* Desktop stays one horizontal flex row; mobile switches to stacked rows so max-content fits the widest row. */
+#three-xray-toolbar .three-xray-row { display: contents; }
+#three-xray-toolbar .three-xray-close { order: 1; }
 /* Under the toolbar while the view is too far for apartments, with Zoom in, or while the chosen
    design is not applied here (xray-controls.js). */
 .three-xray-zoom-note {
@@ -404,22 +407,25 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 @media (max-width: 500px) {
     #three-xray-toolbar.three-xray-toolbar {
         inset-block-start: calc(max(8px, env(safe-area-inset-top)) + 58px);
-        /* Clear of the mode buttons down the left edge. */
+        /* Clear of the mode buttons down the left edge, sized to the wider of the two rows. */
         max-width: calc(100vw - 112px);
+        flex-direction: column;
         gap: 4px;
         padding: 4px;
+        border-radius: 20px;
     }
+    #three-xray-toolbar .three-xray-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        max-width: 100%;
+    }
+    #three-xray-toolbar .three-xray-row--detail:not(:has(> :not([hidden]))) { display: none; }
+    #three-xray-toolbar .three-xray-close { order: 0; }
     .three-xray-label { padding-inline-start: 6px; }
     #three-xray-toolbar .btn { padding-inline: 8px; }
-    /* The apartments button and the storey control take a second row under the scope buttons: a
-       full-width break (::after) ends the first row while either shows. */
-    #three-xray-toolbar.three-xray-toolbar { flex-wrap: wrap; justify-content: center; border-radius: 20px; }
-    #three-xray-toolbar.three-xray-toolbar:has(> .three-xray-apartments:not([hidden]), > .three-xray-storey:not([hidden]))::after {
-        content: '';
-        order: 1;
-        flex-basis: 100%;
-    }
-    #three-xray-toolbar .three-xray-apartments, .three-xray-storey { order: 2; }
     /* Below the toolbar, which sits under the top buttons here. */
     .three-xray-zoom-note {
         inset-block-start: calc(max(8px, env(safe-area-inset-top)) + 58px + var(--cb-control-height) + 16px);
@@ -513,6 +519,7 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     line-height: var(--cb-leading);
     color: var(--cb-text-muted);
 }
+.model-view-controls .three-mode-xray-note:empty { display: none; }
 
 /* Labelled select in the X-ray row: estimated-layout access. */
 .model-view-controls .three-mode-suggested-access:not([hidden]) {

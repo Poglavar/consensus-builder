@@ -22,9 +22,9 @@
     let restoreId = new URLSearchParams(location.search).get('planningSelection'), restoring = false, catalogReady = false, parcelPanel = null;
     // Per-item configuration pins chosen in the inspector; cleared with the source, housing type or city.
     let pins = {}, sourcesKey = '';
-    let overviewSourceId = '', overviewOnly = false, overview = null, overviewRead = null, overviewLayer = null, overviewDisplay = '';
+    let overviewSourceId = '', overviewOnly = false, overviewActive = false, overview = null, overviewRead = null, overviewLayer = null, overviewRenderer = null, overviewDisplay = '';
     const overviewSource = source => root.ZoningOverview?.supports(source);
-    const showingOverview = () => overview?.sourceId === sourceId && store.get().zoningAreas !== 'off'
+    const showingOverview = () => overviewActive && overview?.sourceId === sourceId && store.get().zoningAreas !== 'off'
         && (root.__mapModeState?.desired ?? '2d') === '2d';
     // A source that is a zoning map shows its zones when chosen, unless the address or the person
     // already chose whether zones show.
@@ -684,7 +684,7 @@
     function openMassingForm() {
         if (!root.MapShell.openSheet(panel, { focus: false })) return;
         const form = panel.querySelector('[data-planning-setting="permittedForm"]');
-        form.closest('details').open = true;
+        for (let fold = form.closest('details'); fold; fold = fold.parentElement?.closest('details')) fold.open = true;
         form.focus();
     }
     // Add only evidence actually returned by the cache. An absent row adds no diagnosis.
@@ -789,13 +789,18 @@
             root.L.marker([point.geometry.coordinates[1], point.geometry.coordinates[0]], { pane: 'planningSources', interactive: false, icon }).addTo(sourceBoundaryLayer);
         } catch (_) { /* The outline remains sufficient source evidence. */ }
     }
+    function detachOverviewLayer() {
+        if (overviewLayer && root.map.hasLayer(overviewLayer)) root.map.removeLayer(overviewLayer);
+        // Leaflet keeps custom L.Canvas renderers attached after removing GeoJSON layers; detach it too so canvases never pile up.
+        if (overviewRenderer && root.map.hasLayer(overviewRenderer)) root.map.removeLayer(overviewRenderer);
+    }
     function drawOverview() {
         if (!showingOverview()) {
-            if (overviewLayer && root.map.hasLayer(overviewLayer)) root.map.removeLayer(overviewLayer);
+            detachOverviewLayer();
             return;
         }
         if (!overviewLayer) {
-            const renderer = root.L.canvas({ pane: 'planningSources' });
+            if (!overviewRenderer) overviewRenderer = root.L.canvas({ pane: 'planningSources' });
             const colours = new Map();
             const geometry = { type: 'FeatureCollection', features: overview.entries.map(({ feature, item }) => {
                 const role = labels.colourRole(item);
@@ -803,7 +808,7 @@
                 feature.properties.colour = colours.get(role);
                 return feature;
             }) };
-            overviewLayer = root.L.geoJSON(geometry, { pane: 'planningSources', renderer, interactive: false,
+            overviewLayer = root.L.geoJSON(geometry, { pane: 'planningSources', renderer: overviewRenderer, interactive: false,
                 style: feature => ({ stroke: false, fillColor: feature.properties.colour }) });
         }
         const display = store.get().zoningAreas;
@@ -925,6 +930,7 @@
             ? inspector.querySelector('.planning-map-colours') : null;
         const previousSiteAction = inspector.dataset.planningItem === item?.id ? inspector.querySelector('.planning-area-site') : null;
         const siteActionFocused = previousSiteAction?.contains(document.activeElement);
+        const xrayActionFocused = inspector.dataset.planningItem === item?.id && document.activeElement?.classList.contains('planning-building-xray');
         const formActionFocused = inspector.dataset.planningItem === item?.id && document.activeElement?.classList.contains('planning-change-massing');
         const legendOpen = previousLegend?.open === true;
         const legendFocused = previousLegend && previousLegend.firstElementChild === document.activeElement;
@@ -997,6 +1003,27 @@
                         : 'observedNote', heightOnly ? { illustration: t('configuration') } : undefined)));
         // Explain which boundary the adapter uses for its Permitted massing calculation.
         if (item.landBasis === 'zone' && !heightOnly) info.append(element('p', 'planning-inspector__description', t('landBasisZone')));
+        if (hostedBuilt && root.XrayControls?.open) {
+            const actions = element('div', 'cb-actions planning-building-actions');
+            const xray = element('button', 'btn planning-building-xray', fullT('threeMode.controls.xray'));
+            xray.type = 'button';
+            xray.title = fullT('threeMode.controls.xrayTooltip');
+            xray.addEventListener('click', () => {
+                if (root.BusyControl.isBusy(xray)) return;
+                const rawCity = item.source?.city || root.CityConfigManager?.getCurrentCityId?.() || '';
+                const city = typeof root.normalizeCityCodeForApi === 'function' ? root.normalizeCityCodeForApi(rawCity) : String(rawCity).toLowerCase();
+                const building = root.BuildingUnitLinks && city
+                    ? (root.BuildingOwnership?.buildingAddress?.(root.BuildingUnitLinks, city, item.sourceEvidence || {})
+                        ?? root.BuildingUnitLinks.nativeBuilding(city, item.sourceEvidence?.source, item.sourceEvidence?.object_id ?? item.sourceEvidence?.id))
+                    : null;
+                const center = item.site && ['Polygon', 'MultiPolygon'].includes(item.site.type) && root.turf?.centroid
+                    ? root.turf.centroid(item.site).geometry.coordinates : null;
+                root.BusyControl.track(xray, () => root.XrayControls.open({ scope: 'built', building, center }));
+            });
+            actions.append(xray);
+            info.append(actions);
+            if (xrayActionFocused) xray.focus({ preventScroll: true });
+        }
         if (item.configurations?.some(configuration => configuration.volumes?.length)) {
             const changeForm = element('button', 'cb-link planning-change-massing', t('changeMassingView'));
             changeForm.type = 'button';
@@ -1520,19 +1547,23 @@
     }
     function resetOverview(id = '') {
         if (id === overviewSourceId) return;
-        if (overviewLayer && root.map.hasLayer(overviewLayer)) root.map.removeLayer(overviewLayer);
+        detachOverviewLayer();
         overviewSourceId = id;
-        overview = null; overviewRead = null; overviewLayer = null; overviewDisplay = ''; overviewOnly = false;
+        overview = null; overviewRead = null; overviewLayer = null; overviewRenderer = null; overviewDisplay = ''; overviewOnly = false; overviewActive = false;
     }
     async function refreshOverview(descriptor, { only }) {
         resetOverview(descriptor.id);
+        const becameActive = !overviewActive;
         const becameOnly = only && !overviewOnly;
+        overviewActive = true;
         overviewOnly = only;
-        if (becameOnly) {
-            request++;
-            viewCache.abortExcept([]); zoningViewportCache.abortExcept([]);
-            invalidate(); drawn.clear(); items = []; payload = null; progress = null;
-            markFailed();
+        if (becameOnly || (becameActive && overview)) {
+            if (becameOnly) {
+                request++;
+                viewCache.abortExcept([]); zoningViewportCache.abortExcept([]);
+                invalidate(); drawn.clear(); items = []; payload = null; progress = null;
+                markFailed();
+            }
             status = overview ? 'ready' : 'loading'; drawMap(); render({ updateInspector: false }); notifyGeometry();
         }
         if (overview || overviewRead) return;
@@ -1567,6 +1598,11 @@
             const only = view.zoom < MASSING_ZOOM || policy().permitted === 'off';
             const load = refreshOverview(currentSource, { only });
             if (only) return load;
+        } else if (overviewSourceId && currentSource?.id === overviewSourceId && store.get().zoningAreas !== 'off') {
+            if (overviewActive || overviewOnly) {
+                overviewActive = false; overviewOnly = false;
+                detachOverviewLayer();
+            }
         } else resetOverview();
         // In 3D a camera tilted toward straight down reads as a lower zoom: what is drawn stays (it is
         // all still in range), only new cells stop loading below the lowest gate of what is shown
@@ -1959,8 +1995,11 @@
             const roleControl = control(role, document.getElementById(`planning-${role}-appearance`));
             const sourceNote = element('p', 'planning-layer-source-note'); sourceNote.dataset.roleSource = role;
             if (role === 'permitted') {
-                const header = element('div', 'planning-permitted-header');
-                header.append(name, sourceInput);
+                const sectionDisclosure = element('details', 'planning-role-disclosure planning-permitted-disclosure');
+                const sectionSummary = element('summary', 'planning-layer-summary');
+                const sectionHeading = element('span', 'planning-layer-heading'); sectionHeading.append(name, counter);
+                sectionSummary.append(sectionHeading);
+                const sectionBody = element('div', 'planning-layer-detail planning-permitted-detail');
                 const zoningRow = element('div', 'planning-subrow planning-subrow--zoning planning-zoning-field');
                 const zoningToggle = element('label', 'planning-zoning-toggle');
                 zoningToggle.dataset.mapModes = '2d 3d';
@@ -2010,10 +2049,10 @@
                 });
                 zoningRow.append(zoningToggle, zoningActions, photoAction);
                 const massingRow = element('div', 'planning-subrow planning-subrow--massing');
-                const disclosure = element('details', 'planning-role-disclosure');
+                const disclosure = element('details', 'planning-massing-disclosure');
                 const summary = element('summary', 'planning-layer-summary');
                 const massingLabel = element('span', 'planning-layer-name'); massingLabel.dataset.massingLabel = '';
-                const heading = element('span', 'planning-layer-heading'); heading.append(massingLabel, counter);
+                const heading = element('span', 'planning-layer-heading'); heading.append(massingLabel);
                 summary.append(heading);
                 const content = element('div', 'planning-layer-detail');
                 const coverage = element('label', 'planning-source-field');
@@ -2027,7 +2066,7 @@
                 disclosure.append(summary, content);
                 const rowControls = element('div', 'planning-row-controls');
                 rowControls.append(panel.querySelector('[data-planning-reroll="permitted"]'), roleControl);
-                massingRow.append(disclosure, rowControls, loadingBar);
+                massingRow.append(disclosure, rowControls);
                 const footer = element('div', 'planning-permitted-footer');
                 const statusRow = element('div', 'planning-permitted-status-row');
                 if (statusNode) statusRow.append(statusNode);
@@ -2038,7 +2077,9 @@
                 const legend = element('ul', 'planning-zone-legend'); legend.hidden = true;
                 legendDisclosure.append(legend);
                 footer.append(statusRow, legendDisclosure);
-                row.append(header, zoningRow, massingRow, footer);
+                sectionBody.append(zoningRow, massingRow, footer);
+                sectionDisclosure.append(sectionSummary, sectionBody);
+                row.append(sectionDisclosure, sourceInput, loadingBar);
             } else {
                 const disclosure = element('details', 'planning-role-disclosure');
                 const summary = element('summary', 'planning-layer-summary');

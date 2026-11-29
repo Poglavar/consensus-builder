@@ -46,14 +46,15 @@
         const toolbar = dress(doc.createElement('div'), { id: 'three-xray-toolbar', className: 'three-xray-toolbar', label: name });
         toolbar.setAttribute('role', 'group');
         toolbar.hidden = true;
-        toolbar.appendChild(dress(doc.createElement('span'), { className: 'three-xray-label', text: name }));
+        const scopeRow = dress(doc.createElement('div'), { className: 'three-xray-row three-xray-row--scope' });
+        scopeRow.appendChild(dress(doc.createElement('span'), { className: 'three-xray-label', text: name }));
         const scopeButtons = {};
         for (const scope of ['proposed', 'built']) {
             const button = dress(doc.createElement('button'), { id: `three-xray-${scope}`, className: 'btn',
                 text: scope === 'built' ? t('threeMode.parcelPanel.built', 'Built') : t('threeMode.parcelPanel.proposed', 'Proposed') });
             button.addEventListener('click', () => win.BusyControl.track(button, () => send('scope', scope)));
             scopeButtons[scope] = button;
-            toolbar.appendChild(button);
+            scopeRow.appendChild(button);
         }
         // The open storey: ▲ / storey / ▼ (and Page Up / Page Down). Shown while floor plans are up close.
         const storeyName = t('threeMode.controls.storeyPicker', 'Open storey');
@@ -85,7 +86,10 @@
             win.BusyControl.track(closeButton, () => send('close'));
             doc.getElementById('planning-views-button')?.focus();
         });
-        toolbar.append(apartmentsButton, storeyControl, closeButton);
+        scopeRow.appendChild(closeButton);
+        const detailRow = dress(doc.createElement('div'), { className: 'three-xray-row three-xray-row--detail' });
+        detailRow.append(apartmentsButton, storeyControl);
+        toolbar.append(scopeRow, detailRow);
 
         const zoomNote = dress(doc.createElement('p'), { id: 'three-xray-zoom-note', className: 'three-xray-zoom-note' });
         zoomNote.setAttribute('role', 'status');
@@ -130,6 +134,7 @@
             rowParts.button.setAttribute('aria-pressed', 'false');
             rowParts.accessControl.hidden = true;
             rowParts.note.textContent = '';
+            rowParts.note.hidden = true;
         }
         if (barParts) {
             barParts.toolbar.hidden = true;
@@ -175,5 +180,5 @@
         return body?.model?.floorPlans ? body.model : null;
     }
 
-    win.XrayControls = { row, bar, use, release, current: () => view, roundsFor, floorModel };
+    win.XrayControls = { row, bar, use, release, current: () => view, open: options => send('open', options), roundsFor, floorModel };
 })(window);

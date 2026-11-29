@@ -223,6 +223,7 @@
         installed: false, active: false, drawn: 0, scope: null, access: 'auto', address: null, cut: null, collapsed: false,
         hoverLevel: null, plans: new WeakMap(), asking: 0, idleWaiters: [], abort: new AbortController(), layoutsUnsubscribe: null,
         drawQueued: false, layers: null, renderer: null, flagged: [], tooltip: null, hovered: null, entries: [], modulesLoading: null,
+        drawnEntries: new Map(), entryIds: new WeakMap(), nextEntryId: 0,
         flatLayers: [], summary: { buildings: 0, apartments: 0, flagged: 0, waiting: 0, unavailable: 0, models: 0, storeys: 0 },
         // Built: the 3D blocks around the centre (heights, floor-model marks), and per building
         // (`source:id`) an answer ({ entry, unavailable }) or a pending AbortController, for estimated
@@ -530,11 +531,24 @@
 
     function clearLayers() {
         state.drawn = 0;
+        state.drawnEntries.clear();
         state.layers?.plan.clearLayers();
         state.layers?.flats.clearLayers();
         state.flagged = [];
         state.flatLayers = [];
         hideTooltip();
+    }
+
+    function removeDrawnEntry(drawn) {
+        for (const layer of drawn.planLayers) state.layers?.plan.removeLayer(layer);
+        for (const layer of drawn.flatLayers) state.layers?.flats.removeLayer(layer);
+    }
+
+    function entryRenderKey(entry) {
+        if (entry.building) return `${entry.suggested ? 's' : 'm'}|${entry.building}`;
+        let id = state.entryIds.get(entry);
+        if (id === undefined) { id = ++state.nextEntryId; state.entryIds.set(entry, id); }
+        return `anon|${id}`;
     }
 
     function hideTooltip() {
@@ -580,6 +594,7 @@
     }
 
     function drawFlats(entry, plans, level, flatsDeps, isChosen, states, starts) {
+        const layers = [];
         for (const flat of flatsOf(plans, level, links(), flatsDeps, starts)) {
             const known = isChosen ? states?.get(flat.key) : null;
             const chosen = isChosen && state.address?.unit === flat.key;
@@ -595,8 +610,9 @@
             layer.bindTooltip(lines.join(' · '), { sticky: true, direction: 'top', className: 'cb-xray-flat-tooltip' });
             layer.on('click', () => chooseBuilding(entry.building, flat.key, level));
             layer.addTo(state.layers.flats);
-            state.flatLayers.push(layer);
+            layers.push(layer);
         }
+        return layers;
     }
 
     function draw() {
@@ -606,8 +622,7 @@
         if (!state.active || !map || !L) return;
         if (!state.scope || !loaded) { clearLayers(); syncControls([]); return; }
         ensureLayers(map);
-        clearLayers();
-        if (!(map.getZoom() >= MIN_ZOOM)) { state.entries = []; syncControls([]); return; }
+        if (!(map.getZoom() >= MIN_ZOOM)) { clearLayers(); state.entries = []; syncControls([]); return; }
         const entries = [];
         let waiting = 0, unavailable = 0;
         if (state.scope === 'built') {
@@ -637,41 +652,81 @@
         state.entries = entries;
         const chosen = state.address?.building ?? null;
         const palette = readPalette();
+        const paletteKey = JSON.stringify(palette);
         const style = feature => styleFor(feature, palette);
         const rounds = chosen ? roundData() : null;
+        const roundsKey = rounds?.states ? [...rounds.states.entries()].map(([k, v]) => `${k}:${v.state}`).sort().join(',') : '';
         const summary = { buildings: 0, apartments: 0, flagged: 0, waiting, unavailable, models: 0, storeys: 0 };
+        state.drawn = 0;
+        state.flagged = [];
+        state.flatLayers = [];
+        const seenKeys = new Set();
+        // Reconcile per building so newly processed buildings simply add without clearing or redrawing unchanged ones.
         for (const entry of entries) {
+            const key = entryRenderKey(entry);
+            seenKeys.add(key);
             const isChosen = entry.building === chosen;
-            for (const { slice, starts } of slicesOf([entry], links())) {
-                if (!slice.floorPlans) {
-                    summary.flagged++;
-                    state.drawn++;
-                    state.flagged.push({ ...slice, bbox: bboxOf(slice.footprint, turf) });
-                    L.geoJSON({ type: 'Feature', properties: { kind: 'flagged' }, geometry: slice.footprint.geometry },
-                        { pane: PANE, renderer: state.renderer.plan, interactive: false, style }).addTo(state.layers.plan);
-                    continue;
-                }
-                if (entry.suggested) {
-                    summary.buildings++;
-                    summary.apartments += slice.apartmentsPerFloor;
-                } else {
-                    summary.models++;
-                    summary.storeys += slice.floorPlans.storeys.length;
-                }
-                state.drawn++;
+            const entrySlices = slicesOf([entry], links());
+            const sliceLevels = entrySlices.map(({ slice }) => {
+                if (!slice.floorPlans) return 'flagged';
                 const levels = slice.floorPlans.storeys.map(storey => storey.level);
-                // Hovering a floor in the Building overview shows that storey of the chosen building.
-                const level = isChosen && state.hoverLevel !== null && levels.includes(state.hoverLevel) ? state.hoverLevel
+                return isChosen && state.hoverLevel !== null && levels.includes(state.hoverLevel) ? state.hoverLevel
                     : openStoreyOf(levels, { cut: state.cut, chosen, isChosen }, global.__floorPlanProximity);
-                try {
-                    L.geoJSON(groupByStyle(loaded.plans.floorPlanToGeoJSON(slice.floorPlans, level)),
-                        { pane: PANE, renderer: state.renderer.plan, interactive: false, style }).addTo(state.layers.plan);
-                    drawFlats(entry, slice.floorPlans, level, loaded.plans, isChosen, rounds?.states, starts);
-                } catch (error) {
-                    console.error(`${stamp()} Could not draw storey ${level} of ${entry.building}`, error);
-                }
+            });
+            const signature = JSON.stringify([paletteKey, isChosen, isChosen ? state.address?.unit ?? null : null, isChosen ? roundsKey : '', sliceLevels]);
+            let drawn = state.drawnEntries.get(key);
+            if (!drawn || drawn.entry !== entry || drawn.signature !== signature) {
+                if (drawn) removeDrawnEntry(drawn);
+                const planLayers = [], flatLayers = [], flagged = [];
+                const entrySummary = { buildings: 0, apartments: 0, flagged: 0, models: 0, storeys: 0 };
+                let drawnCount = 0;
+                entrySlices.forEach(({ slice, starts }, index) => {
+                    if (!slice.floorPlans) {
+                        entrySummary.flagged++;
+                        drawnCount++;
+                        flagged.push({ ...slice, bbox: bboxOf(slice.footprint, turf) });
+                        const layer = L.geoJSON({ type: 'Feature', properties: { kind: 'flagged' }, geometry: slice.footprint.geometry },
+                            { pane: PANE, renderer: state.renderer.plan, interactive: false, style }).addTo(state.layers.plan);
+                        planLayers.push(layer);
+                        return;
+                    }
+                    if (entry.suggested) {
+                        entrySummary.buildings++;
+                        entrySummary.apartments += slice.apartmentsPerFloor;
+                    } else {
+                        entrySummary.models++;
+                        entrySummary.storeys += slice.floorPlans.storeys.length;
+                    }
+                    drawnCount++;
+                    const level = sliceLevels[index];
+                    try {
+                        const layer = L.geoJSON(groupByStyle(loaded.plans.floorPlanToGeoJSON(slice.floorPlans, level)),
+                            { pane: PANE, renderer: state.renderer.plan, interactive: false, style }).addTo(state.layers.plan);
+                        planLayers.push(layer);
+                        flatLayers.push(...drawFlats(entry, slice.floorPlans, level, loaded.plans, isChosen, rounds?.states, starts));
+                    } catch (error) {
+                        console.error(`${stamp()} Could not draw storey ${level} of ${entry.building}`, error);
+                    }
+                });
+                drawn = { entry, signature, planLayers, flatLayers, flagged, drawnCount, summary: entrySummary };
+                state.drawnEntries.set(key, drawn);
+            }
+            summary.buildings += drawn.summary.buildings;
+            summary.apartments += drawn.summary.apartments;
+            summary.flagged += drawn.summary.flagged;
+            summary.models += drawn.summary.models;
+            summary.storeys += drawn.summary.storeys;
+            state.drawn += drawn.drawnCount;
+            state.flagged.push(...drawn.flagged);
+            state.flatLayers.push(...drawn.flatLayers);
+        }
+        for (const [key, drawn] of state.drawnEntries) {
+            if (!seenKeys.has(key)) {
+                removeDrawnEntry(drawn);
+                state.drawnEntries.delete(key);
             }
         }
+        if (state.hovered && !state.flagged.some(item => item.footprint === state.hovered.footprint)) hideTooltip();
         state.summary = summary;
         syncControls(entries, rounds);
     }
@@ -692,20 +747,16 @@
             row.button.setAttribute('aria-pressed', String(on));
             row.accessControl.hidden = !on;
             row.accessSelect.value = state.access;
-            const { buildings, apartments, flagged, waiting, unavailable, models, storeys } = state.summary;
+            const { buildings, apartments, flagged, waiting, unavailable } = state.summary;
             const lines = [];
-            // Built: the buildings with floor plans of their own, then those with estimated layouts.
-            if (on && models) lines.push(t('threeMode.controls.xrayCount', `Storeys: ${storeys} · Buildings: ${models}`, { floors: storeys, buildings: models }));
-            if (on) lines.push(t('threeMode.controls.suggestedNote', 'Estimated layouts use building dimensions and typical floor plans.'));
-            if (on && buildings && state.scope === 'built') lines.push(t('threeMode.controls.suggestedExistingCount',
-                `Existing: ${buildings} buildings with estimated layouts.`, { count: buildings }));
-            else if (on && buildings) lines.push(t('threeMode.controls.suggestedCount', `Estimated: ${buildings} buildings · ${apartments} apartments per storey`, { buildings, apartments }));
+            if (on && buildings && state.scope !== 'built') lines.push(t('threeMode.controls.suggestedCount', `Estimated: ${buildings} buildings · ${apartments} apartments per storey`, { buildings, apartments }));
             if (on && flagged) lines.push(t('threeMode.controls.suggestedFlagged', `${flagged} in red: too small for a minimum stair core.`, { count: flagged }));
             // Layouts wait for their street data and neighbours, and none is drawn without them.
             if (on && waiting) lines.push(t('threeMode.controls.suggestedWaitingInputs', 'Street data is loading; estimated layouts appear once it has arrived.'));
             if (on && unavailable) lines.push(t('threeMode.controls.suggestedInputsUnavailable',
                 `${unavailable} buildings have no estimated layout: their street data or neighbouring buildings could not be loaded.`, { count: unavailable }));
             row.note.textContent = lines.join(' ');
+            row.note.hidden = !lines.length;
         }
         if (!modules()) return;
         const parts = bar();
@@ -812,6 +863,20 @@
             global.BusyControl.track(button, () => turnOn(scope));
         },
         scope: scope => (['proposed', 'built'].includes(scope) ? switchScope(scope) : undefined),
+        async open({ scope = 'built', building = null, center = null } = {}) {
+            if (center && global.map && !(global.map.getZoom() >= MIN_ZOOM)) {
+                global.map.setView([center[1], center[0]], ZOOM_IN, { animate: false });
+            }
+            const work = !state.scope ? turnOn(scope) : scope !== state.scope ? switchScope(scope) : Promise.resolve();
+            if (building) { state.address = { building, unit: null, openFloor: false, storey: null }; state.cut = null; state.collapsed = false; }
+            await work;
+            global.ClickStack?.close?.();
+            if (state.scope === scope) {
+                if (building) { state.address = { building, unit: null, openFloor: false, storey: null }; writeAddress(); }
+                draw();
+            }
+            controls().bar(t).scopeButtons?.[scope]?.focus();
+        },
         access(value) {
             state.access = ACCESS.includes(value) ? value : 'auto';
             writeAddress();

@@ -6711,10 +6711,8 @@
             "xrayZoomIn": "Zoom in",
             "xrayNotApplied": "This design's apartments can't be shown here: the design is not applied to this map. To share an apartment, use Copy link in X-ray, not the address bar.",
             "xraySection": "X-ray floor plans",
-            "xrayCount": "Storeys: {{floors}} · buildings: {{buildings}}",
             "xrayEmpty": "No floor plans available for the visible buildings.",
             "xrayModels": "Building models cut open at the chosen storey: {{count}}.",
-            "xrayEstimated": "Heights and opening types are inferred.",
             "xrayAlignment": "Plan alignment is approximate.",
             "storeyPicker": "Open storey",
             "storeyPickerTooltip": "The storey X-ray opens buildings at; with a building chosen, only that building. Page Up and Page Down move it.",
@@ -6724,7 +6722,6 @@
             "floorBasement": "Basement {{level}}",
             "floorLevel": "Floor {{level}}",
             "xrayError": "Some floor plans could not be displayed.",
-            "suggestedNote": "Estimated layouts use building dimensions and typical floor plans.",
             "suggestedCount": "Estimated: {{buildings}} buildings · {{apartments}} apartments per storey",
             "suggestedFlagged": "{{count}} in red: too small for a minimum stair core.",
             "suggestedWaitingInputs": "Street data is loading; estimated layouts appear once it has arrived.",
@@ -6754,7 +6751,6 @@
             "apartmentUnavailable": "The linked apartment is not in the current layout.",
             "apartmentsLoading": "Waiting for the floor plans…",
             "suggestedNorthFlats": "{{count}} flats per storey face only north (single aspect), shown in red.",
-            "suggestedExistingCount": "Existing: {{count}} buildings with estimated layouts.",
             "facadeStyles": {
                 "mixed": "Mixed",
                 "brick": "Brick",
@@ -7414,7 +7410,7 @@
         "layerActions": {
             "open2d": "Open in 2D",
             "ownershipIn2d": "Open ownership highlighting in 2D",
-            "floorPlans": "Floor plans",
+            "floorPlans": "Floor plans and X-ray",
             "buildingAppearance": "Building appearance",
             "scenery": "Scenery and sound",
             "mapOnlyLayers": "Base map, blocks, parks, roads and Schelling plan"
