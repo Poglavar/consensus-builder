@@ -41,7 +41,9 @@
         cat: ['js/proposals/critic-tour.js', 'js/proposals/square-enclosure.js', 'js/proposals/square-critic.js'],
         beaver: ['js/proposals/critic-tour.js', 'js/proposals/beaver-buildout.js', 'js/proposals/beaver-critic.js'],
         dog: [...travel, 'js/proposals/dog-walkability.js', 'js/proposals/dog-critic.js'],
-        hare: [...travel, 'js/proposals/hare-cycling.js', 'js/proposals/hare-critic.js']
+        hare: [...travel, 'js/proposals/hare-cycling.js', 'js/proposals/hare-critic.js'],
+        // The "OpenStreetMap, no buildings" basemap: its vector tile renderer and style (basemap.js).
+        vectorBasemap: ['vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js', 'js/basemap-vector-style.js']
     };
     const styles = {
         agreementEditor: ['css/agreement-dialog.css'],

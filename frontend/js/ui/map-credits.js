@@ -15,6 +15,7 @@
         ['Turf', 'https://turfjs.org/'],
         ['Font Awesome Free', 'https://fontawesome.com/license/free'],
         ['PMTiles', 'https://github.com/protomaps/PMTiles'],
+        ['protomaps-leaflet', 'https://github.com/protomaps/protomaps-leaflet'],
         ['leaflet-image', 'https://github.com/mapbox/leaflet-image'],
         ['ethers', 'https://docs.ethers.org/'],
         ['Solana web3.js', 'https://github.com/solana-foundation/solana-web3.js']
@@ -22,6 +23,8 @@
     const providers = {
         openstreetmap: [['© OpenStreetMap', 'https://www.openstreetmap.org/copyright']],
         maptiler: [['© MapTiler', 'https://www.maptiler.com/copyright/'],
+            ['© OpenStreetMap', 'https://www.openstreetmap.org/copyright']],
+        openfreemap: [['OpenFreeMap', 'https://openfreemap.org/'], ['© OpenMapTiles', 'https://www.openmaptiles.org/'],
             ['© OpenStreetMap', 'https://www.openstreetmap.org/copyright']]
     };
     function textOnly(value) {

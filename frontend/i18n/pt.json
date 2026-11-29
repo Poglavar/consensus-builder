@@ -1,4 +1,11 @@
 {
+    "basemap": {
+        "noBuildings": "OpenStreetMap, sem edifícios",
+        "vectorUnavailable": "Não foi possível carregar o mapa sem edifícios, por isso é mostrado o OpenStreetMap.",
+        "offerTitle": "Mapa sem edifícios",
+        "offerMessage": "Este mapa desenha os seus próprios edifícios, que aparecem ao lado dos de {{source}}. Mudar para «OpenStreetMap, sem edifícios»?",
+        "offerSwitch": "Mudar de mapa"
+    },
     "streets": {
         "end": {
             "fork": "a bifurcação",

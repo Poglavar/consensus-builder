@@ -67,13 +67,20 @@
         'xyz-basemap': config => ({ basemap: () => ({ url: config.url, options: { ...config.options } }) }),
         'maptiler-basemap': config => ({ basemap: ({ apiKey } = {}) => ({
             url: config.url + '?key=' + encodeURIComponent(apiKey || ''), options: { ...config.options }
-        }) })
+        }) }),
+        // Vector tiles drawn in the browser (basemap.js): `tilejson` names the current tile build.
+        'vector-basemap': config => ({ basemap: () => ({ vector: true, tilejson: config.tilejson,
+            maxDataZoom: config.maxDataZoom, options: { ...config.options } }) })
     }, sources: [
         Runtime.source('imagery', 'xyz-basemap', { id: 'openstreetmap', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
             options: { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' } }),
         Runtime.source('imagery', 'maptiler-basemap', { id: 'maptiler', url: 'https://api.maptiler.com/maps/basic-v2/{z}/{x}/{y}.png',
             options: { maxZoom: 22, tileSize: 512, zoomOffset: -1,
-                attribution: '© <a href="https://www.maptiler.com/copyright/">MapTiler</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' } })
+                attribution: '© <a href="https://www.maptiler.com/copyright/">MapTiler</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' } }),
+        // "OpenStreetMap, no buildings": OpenFreeMap's public vector tiles, no key, weekly builds.
+        Runtime.source('imagery', 'vector-basemap', { id: 'openfreemap', tilejson: 'https://tiles.openfreemap.org/planet', maxDataZoom: 14,
+            options: { maxZoom: 19,
+                attribution: '<a href="https://openfreemap.org/">OpenFreeMap</a> · © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' } })
     ] });
     const reality = Runtime.createRegistry({ abstraction: 'reality-mesh', runtime: 'browser', required: ['authentication'], adapters: {
         'cesium-ion-3dtiles': { custom: false, create: config => ({

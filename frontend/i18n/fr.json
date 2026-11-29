@@ -1,4 +1,11 @@
 {
+    "basemap": {
+        "noBuildings": "OpenStreetMap, sans bâtiments",
+        "vectorUnavailable": "La carte sans bâtiments n’a pas pu être chargée ; OpenStreetMap est affiché.",
+        "offerTitle": "Carte sans bâtiments",
+        "offerMessage": "Cette carte dessine ses propres bâtiments, qui apparaissent à côté de ceux de {{source}}. Passer à « OpenStreetMap, sans bâtiments » ?",
+        "offerSwitch": "Changer de carte"
+    },
     "streets": {
         "end": {
             "fork": "la fourche",

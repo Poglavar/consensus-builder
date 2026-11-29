@@ -1,4 +1,11 @@
 {
+    "basemap": {
+        "noBuildings": "OpenStreetMap, no buildings",
+        "vectorUnavailable": "The map without buildings could not be loaded, so OpenStreetMap is shown.",
+        "offerTitle": "Map without buildings",
+        "offerMessage": "This map draws its own buildings, which show beside those from {{source}}. Switch to “OpenStreetMap, no buildings”?",
+        "offerSwitch": "Switch map"
+    },
     "streets": {
         "end": {
             "fork": "the fork",

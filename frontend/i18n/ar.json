@@ -1,4 +1,11 @@
 {
+    "basemap": {
+        "noBuildings": "OpenStreetMap، بدون مبانٍ",
+        "vectorUnavailable": "تعذّر تحميل الخريطة بدون مبانٍ، لذا تُعرض OpenStreetMap.",
+        "offerTitle": "خريطة بدون مبانٍ",
+        "offerMessage": "ترسم هذه الخريطة مبانيها الخاصة، فتظهر بجانب مباني {{source}}. هل تريد التبديل إلى «OpenStreetMap، بدون مبانٍ»؟",
+        "offerSwitch": "تبديل الخريطة"
+    },
     "streets": {
         "end": {
             "fork": "التفرّع",

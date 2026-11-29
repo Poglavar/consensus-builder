@@ -1,4 +1,11 @@
 {
+    "basemap": {
+        "noBuildings": "OpenStreetMap, bez zgrada",
+        "vectorUnavailable": "Karta bez zgrada nije se mogla učitati pa je prikazan OpenStreetMap.",
+        "offerTitle": "Karta bez zgrada",
+        "offerMessage": "Ova karta crta vlastite zgrade, koje se vide uz one iz izvora {{source}}. Prebaciti na „OpenStreetMap, bez zgrada”?",
+        "offerSwitch": "Promijeni kartu"
+    },
     "streets": {
         "end": {
             "fork": "račvanje",

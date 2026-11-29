@@ -5,8 +5,12 @@
     var BASEMAP_STORAGE_KEY = 'cb_base_map';
     var BASEMAPS = {
         openstreetmap: global.BrowserSources.basemap('openstreetmap'),
-        maptiler: global.BrowserSources.basemap('maptiler', { apiKey: MAPTILER_API_KEY })
+        maptiler: global.BrowserSources.basemap('maptiler', { apiKey: MAPTILER_API_KEY }),
+        openfreemap: global.BrowserSources.basemap('openfreemap')
     };
+    // The maps that draw buildings of their own, which a city's own building source then doubles
+    // (basemap-offer.js offers the one that does not).
+    var DRAWS_BUILDINGS = ['openstreetmap', 'maptiler'];
 
     var tileErrorTracker = {
         totalErrors: 0,
@@ -53,9 +57,42 @@
         } catch (_) { }
     }
 
-    function buildBasemapLayer(key) {
+    // A vector basemap: an empty group at once, filled when its renderer and style (the optional
+    // `vectorBasemap` group) and the current tile build (its TileJSON) have loaded. If any of them
+    // fails, OpenStreetMap is shown instead and a notice says why.
+    function buildVectorLayer(map, key, config) {
+        var group = L.layerGroup([], { attribution: config.options.attribution });
+        var ensure = global.ensureOptionalTool;
+        var renderer = typeof ensure === 'function' ? ensure('vectorBasemap') : Promise.reject(new Error('Optional tool loader unavailable.'));
+        var build = global.fetch(config.tilejson).then(function (response) {
+            if (!response.ok) throw new Error('TileJSON HTTP ' + response.status);
+            return response.json();
+        });
+        Promise.all([renderer, build]).then(function (results) {
+            if (baseTileLayer !== group) return;
+            var tiles = results[1] && Array.isArray(results[1].tiles) ? results[1].tiles[0] : null;
+            if (typeof tiles !== 'string' || !tiles) throw new Error('No tile address in ' + config.tilejson);
+            var P = global.protomapsL, style = global.BasemapVectorStyle;
+            var css = global.getComputedStyle(global.document.documentElement);
+            var palette = style.readPalette(function (name) { return css.getPropertyValue(name); });
+            group.addLayer(P.leafletLayer({ url: tiles, maxDataZoom: config.maxDataZoom, maxZoom: 23, backgroundColor: palette.ground,
+                paintRules: style.paintRules(P, palette), labelRules: style.labelRules(P, palette) }));
+        }).catch(function (error) {
+            console.error('[' + new Date().toISOString() + '] [basemap] ' + key + ' could not be loaded; showing OpenStreetMap', error);
+            if (baseTileLayer !== group) return;
+            var noticeKey = 'basemap.vectorUnavailable', translated = global.i18n?.t?.(noticeKey);
+            global.showEphemeralMessage?.(translated && translated !== noticeKey ? translated
+                : 'The map without buildings could not be loaded, so OpenStreetMap is shown.', 6000, 'warning');
+            currentBaseMapKey = null;
+            applyBasemap(map, 'openstreetmap');
+        });
+        return group;
+    }
+
+    function buildBasemapLayer(key, map) {
         var source = key === 'imagery' ? imageryChoice() : null;
         var config = BASEMAPS[key] || BASEMAPS.openstreetmap;
+        if (!source && config.vector) return buildVectorLayer(map, key, config);
         var layer;
         if (source) {
             var options = { maxZoom: 23, maxNativeZoom: source.maxZoom ?? 22, minZoom: source.minZoom ?? 0,
@@ -140,13 +177,15 @@
         tileErrorTracker.errors = [];
 
         global.ParcelSourceSettings?.clearFailure(global, 'imagery');
-        baseTileLayer = buildBasemapLayer(targetKey);
+        baseTileLayer = buildBasemapLayer(targetKey, map);
         baseTileLayer.addTo(map);
         currentBaseMapKey = targetKey;
         storeBasemapKey(targetKey);
         syncBasemapSelector(targetKey);
         try { global.baseTileLayer = baseTileLayer; } catch (_) { }
         map.fire('basemapchange', { key: targetKey });
+        // Also on the window, with the map, for modules that load before it exists (basemap-offer.js).
+        global.dispatchEvent?.(new global.CustomEvent('basemapchange', { detail: { key: targetKey, map: map } }));
         return baseTileLayer;
     }
 
@@ -194,6 +233,7 @@
         getTileLoadingStats: getTileLoadingStats,
         getStoredBasemapKey: getStoredBasemapKey,
         getCurrentBasemapKey: function () { return currentBaseMapKey; },
+        drawsBuildings: function (key) { return DRAWS_BUILDINGS.indexOf(key) !== -1; },
         getCurrentSource: function () { return currentBaseMapKey === 'imagery' ? imageryChoice() : null; },
         getCurrentAttribution: function () { return baseTileLayer?.options?.attribution || ''; },
         // 256px raster for thumbnail stitching (map-screenshot.js assumes 256px tiles).

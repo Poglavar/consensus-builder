@@ -3,6 +3,8 @@ import { clearStorage } from './app';
 import { mockAllApiRoutes } from './mocks/api-routes';
 import { recordControlCoverage, ObserveContexts } from './control-coverage';
 import { serveCdnFromCache } from './cdn-cache';
+import { readdirSync } from 'node:fs';
+import path from 'node:path';
 
 /**
  * Extended test fixtures for consensus-builder E2E tests.
@@ -97,7 +99,17 @@ export const test = base.extend<{
 // a city the app stored itself (setCurrentCityId, a ?city= link) is left alone. The key and the
 // "no stored city opens the globe" rule live in frontend/js/city-config.js and
 // frontend/js/world/world-entry-model.js (bootDecision).
+// Every city's id (frontend/data/cities/<id>.js), for answering the base-map offer below.
+const CITY_IDS = readdirSync(path.join(__dirname, '../../frontend/data/cities'))
+  .filter(name => name.endsWith('.js')).map(name => name.slice(0, -3));
+
 async function seedStoredCity(page: Page, cityId: string | null): Promise<void> {
+  // The "OpenStreetMap, no buildings" offer (js/basemap-offer.js) covers the top of the map wherever a
+  // city's own buildings are shown; specs start with it answered Not now in every city.
+  // basemap-no-buildings.spec.ts clears this to test the offer.
+  await page.addInitScript((ids) => {
+    try { localStorage.setItem('cb_basemap_offer_declined', JSON.stringify(ids)); } catch (_) { /* no storage */ }
+  }, CITY_IDS);
   if (!cityId) return;
   await page.addInitScript((id) => {
     try {

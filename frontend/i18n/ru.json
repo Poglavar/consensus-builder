@@ -1,4 +1,11 @@
 {
+    "basemap": {
+        "noBuildings": "OpenStreetMap, без зданий",
+        "vectorUnavailable": "Не удалось загрузить карту без зданий, поэтому показан OpenStreetMap.",
+        "offerTitle": "Карта без зданий",
+        "offerMessage": "Эта карта рисует собственные здания, которые видны рядом со зданиями из источника {{source}}. Переключиться на «OpenStreetMap, без зданий»?",
+        "offerSwitch": "Сменить карту"
+    },
     "streets": {
         "end": {
             "fork": "развилка",

@@ -837,6 +837,7 @@
                             <select id="tile-source-select" aria-labelledby="base-map-title">
                                 <option value="openstreetmap">OpenStreetMap</option>
                                 <option value="maptiler">MapTiler</option>
+                                <option value="openfreemap" data-i18n-key="basemap.noBuildings">OpenStreetMap, no buildings</option>
                             </select>
                         </div>
                         <div class="layer-source-actions"><button type="button" id="imagery-source-settings-button" class="btn" onclick="openImagerySourceSettings()" data-i18n-key="imagerySources.title">Choose an imagery source</button></div>
@@ -2208,7 +2209,8 @@
             'js/parcels/browser-client.js?v=20261126-hmlr-nov',
             // bundle:start parcel-data-clients
             'js/data-source.js',
-            'js/basemap.js?v=20261020-estimates',
+            'js/basemap.js?v=20261129-no-buildings',
+            'js/basemap-offer.js',
             'js/parcels/source-in-view.js',
             'js/ui/map-credits.js?v=20261030-lists',
             'js/parcels/utils/fetch-config.js',
