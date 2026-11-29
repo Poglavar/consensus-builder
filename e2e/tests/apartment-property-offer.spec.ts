@@ -38,7 +38,7 @@ test('a flat’s panel lists its offers and makes a v2 offer for exactly that fl
   const panel = page.locator('.three-apartment-panel:visible').last();
   await expect(panel.getByRole('combobox')).toContainText('54 m²');
 
-  await panel.getByRole('button', { name: 'Who holds it, offers' }).press('Enter');
+  await panel.getByRole('button', { name: 'Ownership', exact: true }).press('Enter');
   const sheet = page.getByRole('dialog').filter({ hasText: 'Offers on it' });
   await expect(sheet).toContainText('For sale · 250 USDC');
   expect(new URL(listQueries[0]).searchParams.get('asset')).toMatch(/^[0-9a-f]{64}$/);

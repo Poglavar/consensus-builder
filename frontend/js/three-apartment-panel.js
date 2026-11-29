@@ -17,10 +17,11 @@
         const select = doc.createElement('select');
         select.id = 'three-apartment-select';
         select.setAttribute('aria-labelledby', label.id);
+        // The last and quietest of the flat's actions: the address it opens at, to share.
         const copy = doc.createElement('button');
         copy.type = 'button';
-        copy.className = 'btn';
-        copy.textContent = t('threeMode.controls.apartmentCopy', 'Copy apartment link');
+        copy.className = 'btn btn-quiet';
+        copy.textContent = t('threeMode.controls.apartmentCopy', 'Copy link');
         const close = doc.createElement('button');
         close.type = 'button';
         close.className = 'btn three-apartment-close';
@@ -39,7 +40,8 @@
         const offers = doc.createElement('button');
         offers.type = 'button';
         offers.className = 'btn';
-        offers.textContent = t('threeMode.controls.flatHolderAndOffers', 'Who holds it, offers');
+        // Who holds the flat and its offers on chain (PropertyAssetDialog), as a plot's Ownership tab shows them.
+        offers.textContent = t('threeMode.controls.apartmentOwnership', 'Ownership');
         function offerButton(direction) {
             const button = doc.createElement('button');
             button.type = 'button';
@@ -56,7 +58,11 @@
         // The reservation states of the building's apartments in crowdfunding rounds (ApartmentRound).
         const rounds = doc.createElement('div');
         rounds.className = 'three-apartment-rounds';
-        panel.append(label, close, select, rounds, copy, sell, buy, offers, status);
+        // The flat's actions, two by two in equal cells: buying and selling, then its ownership and link.
+        const actions = doc.createElement('div');
+        actions.className = 'three-apartment-actions';
+        actions.append(buy, sell, offers, copy);
+        panel.append(label, close, select, rounds, actions, status);
         doc.body.appendChild(panel);
 
         let shown = null, selected = null, message = '', addressable = false, roundsShown = '';

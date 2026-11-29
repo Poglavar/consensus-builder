@@ -115,8 +115,20 @@ test('a private proposed residential building selects apartments in X-ray withou
   const actions = panel.getByRole('button', { name: /^(Offer to buy|Put up for sale)$/ });
   await expect(actions).toHaveCount(2);
   for (const action of await actions.all()) await expect(action).toBeDisabled();
-  await expect(panel.getByRole('button', { name: 'Who holds it, offers', exact: true })).toBeDisabled();
-  await expect(panel.getByRole('button', { name: 'Copy apartment link' })).toBeDisabled();
+  await expect(panel.getByRole('button', { name: 'Ownership', exact: true })).toBeDisabled();
+  await expect(panel.getByRole('button', { name: 'Copy link', exact: true })).toBeDisabled();
+  // Four equal cells, two to a row: buy and sell, then Ownership and the quiet Copy link last.
+  const cells = await panel.locator('.three-apartment-actions > button').evaluateAll(buttons => buttons.map(button => {
+    const box = button.getBoundingClientRect();
+    return { name: button.textContent, top: Math.round(box.top), left: Math.round(box.left), width: Math.round(box.width), height: Math.round(box.height), quiet: button.classList.contains('btn-quiet') };
+  }));
+  expect(cells.map(cell => cell.name)).toEqual(['Offer to buy', 'Put up for sale', 'Ownership', 'Copy link']);
+  expect(cells[0].top).toBe(cells[1].top);
+  expect(cells[2].top).toBe(cells[3].top);
+  expect(cells[2].top).toBeGreaterThan(cells[0].top);
+  expect(new Set(cells.map(cell => cell.width)).size).toBe(1);
+  expect(new Set(cells.map(cell => cell.height)).size).toBe(1);
+  expect(cells.map(cell => cell.quiet)).toEqual([false, false, false, true]);
   await expect(panel.getByRole('status')).toContainText('Publish this design');
   // Sun and shadows opens over the docked panel, as sheets open over the right-dock panels. The
   // mock building's panel is short, so the sheet is moved onto it before reading what is on top.

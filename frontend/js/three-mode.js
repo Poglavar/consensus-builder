@@ -2659,7 +2659,7 @@
         xrayUnappliedPart.className = 'three-xray-note__unapplied';
         xrayUnappliedPart.hidden = true;
         xrayUnappliedPart.textContent = threeI18n('threeMode.controls.xrayNotApplied',
-            "This design's apartments can't be shown here: the design is not applied to this map. To share an apartment, use Copy apartment link in X-ray, not the address bar.");
+            "This design's apartments can't be shown here: the design is not applied to this map. To share an apartment, use Copy link in X-ray, not the address bar.");
         xrayZoomNote.append(xrayZoomPart, xrayUnappliedPart);
         threeContainer.appendChild(xrayZoomNote);
         xrayButton.addEventListener('click', () => {

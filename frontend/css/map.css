@@ -463,6 +463,11 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 .three-apartment-round-unit > .btn { justify-self: start; }
 .three-apartment-round > summary { font-size: var(--cb-text-sm); }
 .three-apartment-round[open] > .apartment-round-stats { margin-block-start: var(--cb-space-2); }
+/* Buy and sell, then Ownership and Copy link: four equal cells, two to a row on every width. */
+.three-apartment-panel .three-apartment-actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cb-space-2); }
+.three-apartment-actions > .btn { width: 100%; min-height: 36px; white-space: normal; }
+/* Copy link, the last cell, reads quieter than the three actions in both themes. */
+.three-apartment-actions > .btn-quiet:not(:hover) { color: var(--cb-text-muted); font-weight: var(--cb-weight-normal); }
 .three-apartment-panel .three-apartment-close {
     position: absolute;
     inset-block-start: var(--cb-space-2);
@@ -484,9 +489,6 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 /* The docked panel has the height for more floors of the Building overview than the agreement page's grid. */
 @media (min-width: 768px) {
     .three-apartment-panel .apartment-round-overview__floors { max-height: min(24rem, 45vh); }
-}
-@media (max-width: 500px) {
-    .three-apartment-panel select, .three-apartment-panel button:not(.three-apartment-close) { grid-column: 1 / -1; }
 }
 
 .model-view-controls .three-mode-xray-row {
