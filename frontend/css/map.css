@@ -1818,6 +1818,19 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     cursor: grabbing;
 }
 
+/* Focusable Leaflet SVG shapes (e.g. keyboard-inspectable zoning and permitted polygons) otherwise
+   get Chromium's default `:focus` bounding-box rectangle on pointer click. Suppress the rectangular
+   outline and show keyboard focus on the polygon's own stroke instead. */
+#map .leaflet-pane > svg .leaflet-interactive:focus {
+    outline: none;
+}
+
+#map .leaflet-pane > svg .leaflet-interactive:focus-visible {
+    outline: none;
+    stroke: var(--cb-focus);
+    stroke-opacity: 1;
+}
+
 
 /* View thumbnails distinguish the map, authored geometry, and aerial mesh. Labels stay readable
    over every image; the selected border never replaces the artwork with a flat fill. */
