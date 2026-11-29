@@ -79,7 +79,8 @@
         close.addEventListener('click', onClose);
         offers.addEventListener('click', () => {
             const asset = flatAsset();
-            if (asset) win.PropertyAssetDialog.open({ asset, city: new URL(linkFor(selected)).searchParams.get('city') });
+            const rawCity = new URL(linkFor(selected)).searchParams.get('city');
+            if (asset) win.PropertyAssetDialog.open({ asset, city: rawCity ? (win.normalizeCityCodeForApi?.(rawCity) || rawCity) : null });
         });
         copy.addEventListener('click', async () => {
             const unit = selected;

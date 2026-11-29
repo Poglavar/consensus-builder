@@ -425,6 +425,25 @@ describe('GET /agent/activity', () => {
         expect(bounded.calls.find(call => call.sql.includes('consensus.solana_transaction')).params).toEqual([250]);
     });
 
+    it('paginates activity pages with offset, hasMore and nextOffset', async () => {
+        const items = [1, 2, 3, 4, 5].map(n => agreementRow(cidOfObject({ pageItem: n }), {
+            city: 'zagreb', title: `Deal ${n}`, created_at: `2026-10-21T0${n}:00:00Z`
+        }));
+        const app = appFor(poolFor({ proposed: items, withAccount: [] }));
+        const first = await request(app).get('/agent/activity?limit=2&offset=0');
+        expect(first.status).toBe(200);
+        expect(first.body.events.map(e => e.agreementName)).toEqual(['Deal 4', 'Deal 5']);
+        expect(first.body).toMatchObject({ count: 2, limit: 2, offset: 0, hasMore: true, nextOffset: 2 });
+
+        const second = await request(app).get('/agent/activity?limit=2&offset=2');
+        expect(second.body.events.map(e => e.agreementName)).toEqual(['Deal 2', 'Deal 3']);
+        expect(second.body).toMatchObject({ count: 2, limit: 2, offset: 2, hasMore: true, nextOffset: 4 });
+
+        const last = await request(app).get('/agent/activity?limit=2&offset=4');
+        expect(last.body.events.map(e => e.agreementName)).toEqual(['Deal 1']);
+        expect(last.body).toMatchObject({ count: 1, limit: 2, offset: 4, hasMore: false, nextOffset: null });
+    });
+
     it('matches actors by id, wallet or name, agreements by entity or action, and ignores empty filters', () => {
         const event = { source: 'live', actor: { id: 'a1', wallet: 'w1', name: 'Mira' }, action: { type: 'claim', agreementCid: AGREEMENT }, entity: { type: 'agreement', id: AGREEMENT }, runId: 'r1' };
         for (const actor of ['a1', 'w1', 'Mira']) expect(matchesActivityFilters(event, { actor })).toBe(true);

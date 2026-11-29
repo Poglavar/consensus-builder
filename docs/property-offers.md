@@ -37,8 +37,8 @@ from the same sheet.
 ## Where offers are listed
 
 The Market sheet lists live offers (all, for sale or wanted) or, under Transactions (buy/sell), the
-settled ones with buyer and seller, flats or plots, in the map area or the whole city
-(`GET /property-offers`); each row links the flat in X-ray or the plot on the map. A plot's panel
+settled ones with buyer and seller, flats or plots, in the map area, this city or the world
+(`GET /property-offers`, 30 per page with Show more); each row links the flat in X-ray or the plot on the map. A plot's panel
 has an Ownership tab (`js/parcels/ui/ownership-tab.js`, also a page of the 3D parcel section): who
 holds it according to the reader's lens, the offers on it and the ownership actions; while the plot
 has an offer on chain the tab carries a turning coin (still under reduced motion). A plot a design

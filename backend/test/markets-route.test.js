@@ -197,6 +197,37 @@ describe('GET /markets', () => {
         expect(agreementReads(pool)).toHaveLength(1);
     });
 
+    it('paginates contests when limit or offset is given while keeping full summary totals', async () => {
+        const secondCid = cidOfObject({ schema: 'agreement/v1', city: 'split', title: 'Riva', n: 1 });
+        const secondAccount = agreementAccountOf(secondCid, SPONSOR);
+        const thirdCid = cidOfObject({ schema: 'agreement/v1', city: 'rijeka', title: 'Korzo', n: 2 });
+        const thirdAccount = agreementAccountOf(thirdCid, SPONSOR);
+        const [minted] = rows();
+        const allRows = [
+            { ...minted, city: 'zagreb' },
+            { ...minted, cid: secondCid, city: 'split', title: 'Riva', design_cids: ['d-split'], input_parcel_ids: ['HR-2'], onchain: onchain({ account: secondAccount }) },
+            { ...minted, cid: thirdCid, city: 'rijeka', title: 'Korzo', design_cids: ['d-rijeka'], input_parcel_ids: ['HR-3'], onchain: onchain({ account: thirdAccount }) }
+        ];
+        const market = [...openPool().values()][0];
+        const app = appFor({
+            pool: poolFor(allRows, APART),
+            readMarkets: async () => new Map([[ACCOUNT, market], [secondAccount, market], [thirdAccount, market]])
+        });
+        const first = await request(app).get('/markets?city=zagreb&scope=other&limit=1&offset=0');
+        expect(first.status).toBe(200);
+        expect(first.body.contests).toHaveLength(1);
+        expect(first.body).toMatchObject({ totalContests: 2, limit: 1, offset: 0, hasMore: true, nextOffset: 1 });
+        expect(first.body.summary.contests).toBe(2);
+
+        const second = await request(app).get('/markets?city=zagreb&scope=other&limit=1&offset=1');
+        expect(second.body.contests).toHaveLength(1);
+        expect(second.body).toMatchObject({ totalContests: 2, limit: 1, offset: 1, hasMore: false, nextOffset: null });
+        expect(second.body.contests[0].id).not.toBe(first.body.contests[0].id);
+
+        const bad = await request(app).get('/markets?city=zagreb&limit=0');
+        expect(bad.status).toBe(400);
+    });
+
     it('answers 502 when the chain read fails instead of serving half a payload', async () => {
         const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
         const res = await request(appFor({ readMarkets: async () => { throw new Error('rpc down'); } })).get('/markets?city=zagreb');

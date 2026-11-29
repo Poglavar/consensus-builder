@@ -11278,7 +11278,11 @@
       "sold": "Vendido",
       "yourLens": "En quién confías",
       "showOnMap": "Mostrar en el mapa",
-      "transactions": "Transacciones (compra/venta)"
+      "transactions": "Transacciones (compra/venta)",
+      "scope": "Dónde",
+      "scopeArea": "Zona del mapa",
+      "scopeCity": "Esta ciudad",
+      "scopeWorld": "Mundo"
     },
     "memberViewNone": "No has declarado quién es el titular; declara el primer titular antes de confirmar.",
     "memberViewOther": "Tus declaraciones indican otro titular; no puedes confirmar esta venta.",

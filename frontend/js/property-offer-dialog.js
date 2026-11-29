@@ -17,7 +17,12 @@
     };
     const Record = () => root.PropertyOfferRecord;
     const connectedWallet = () => root.PropertyOfferSolanaBridge?.connectedWallet?.() || '';
-    const currentCity = () => root.CityConfigManager?.getCurrentCityId?.() || root.resolveCurrentCityCode?.() || '';
+    const canonicalCity = value => {
+        const raw = String(value ?? '').trim();
+        if (!raw) return '';
+        return typeof root.normalizeCityCodeForApi === 'function' ? root.normalizeCityCodeForApi(raw) : raw.toLowerCase();
+    };
+    const currentCity = () => canonicalCity(root.CityConfigManager?.getCurrentCityId?.() || root.resolveCurrentCityCode?.());
     const localDateTime = date => new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
     /** "1.25 SOL", "250 USDC". */
@@ -51,6 +56,7 @@
     }
     // A plot as an offer names it: its parcel source, id and centre, from the live parcel fabric.
     function plotAsset(parcelId, city = currentCity()) {
+        city = canonicalCity(city) || currentCity();
         // A plot as its source gives it: the live fabric's copy, or the cadastral one where a design's
         // parcels now cover it. A parcel a design forms is on no register, so nothing can be sold as it.
         const feature = root.LiveParcelFabric?.get?.(String(parcelId)) || root.CadastralParcelRepository?.get?.(String(parcelId));
@@ -130,7 +136,8 @@
     function open({ direction, asset, city = currentCity() }) {
         if (!['buy', 'sell'].includes(direction)) throw new Error('Invalid offer direction.');
         if (!root.CbDialog?.open) throw new Error(t('errors.dialog', 'The offer dialog is not available yet.'));
-        if (asset.kind === 'flat') { const [sourceCity] = root.BuildingUnitLinks.apartmentLocator(asset.xrayBuilding); if (sourceCity !== 'design') city = sourceCity; }
+        city = canonicalCity(city) || currentCity();
+        if (asset.kind === 'flat') { const [sourceCity] = root.BuildingUnitLinks.apartmentLocator(asset.xrayBuilding); if (sourceCity !== 'design') city = canonicalCity(sourceCity) || sourceCity; }
         let dialog;
         const form = node('form', 'property-offer-form');
         form.append(node('p', 'property-offer-form__what', assetLabel(asset)));

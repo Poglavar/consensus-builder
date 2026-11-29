@@ -52,7 +52,8 @@
         const token = ++state.token;
         const id = feature ? (global.getParcelId?.(feature) ?? feature.properties?.parcelId ?? feature.properties?.id) : null;
         state.parcelId = id == null ? null : String(id);
-        state.city = global.resolveCurrentCityCode?.() || null;
+        const rawCity = global.CityConfigManager?.getCurrentCityId?.() || global.resolveCurrentCityCode?.() || null;
+        state.city = rawCity ? (global.normalizeCityCodeForApi?.(rawCity) || rawCity) : null;
         state.asset = state.parcelId ? assetOf(state.parcelId) : null;
         setLive(false);
         if (isOpen()) render();

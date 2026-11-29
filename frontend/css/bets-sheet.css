@@ -319,6 +319,12 @@
     margin-top: var(--cb-space-1);
 }
 
+.bets-load-more {
+    display: flex;
+    justify-content: center;
+    padding: var(--cb-space-3) 0;
+}
+
 /* The row of a settled pool the wallet can still collect from. */
 .bets-row__collect {
     display: flex;

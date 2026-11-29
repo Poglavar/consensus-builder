@@ -215,6 +215,26 @@ describe('betting asset trading client', () => {
         expect(chain.buy).not.toHaveBeenCalled();
     });
 
+    it('forwards limit and offset to /markets and preserves pagination metadata', async () => {
+        const urls = [];
+        const fetch = vi.fn(async url => {
+            const target = String(url);
+            urls.push(target);
+            if (target.includes('/markets?city=zagreb')) {
+                return response({
+                    contests: [{ id: 'c1', agreements: [{ account: 'acct-1', deadline: 9999999999, chainStatus: 'active' }] }],
+                    totalContests: 25, limit: 20, offset: 0, hasMore: true, nextOffset: 20
+                });
+            }
+            if (target.includes('/bets/points/markets?')) return response({ markets: {}, subjects: {} });
+            return response({});
+        });
+        const { api } = harness({ fetch });
+        const page = await api.loadCity('zagreb', { limit: 20, offset: 0 });
+        expect(urls[0]).toContain('/markets?city=zagreb&limit=20&offset=0');
+        expect(page).toMatchObject({ hasMore: true, nextOffset: 20, totalContests: 25 });
+    });
+
     it('keeps devnet explicit and delegates trade values to the wallet bridge', async () => {
         const { api, chain, storage } = harness();
         api.setAsset('devnet-usdc');

@@ -88,6 +88,12 @@ function asLimit(value) {
     return Math.min(parsed, 250);
 }
 
+function asOffset(value) {
+    const parsed = Number(value);
+    if (!Number.isInteger(parsed) || parsed < 0) return 0;
+    return Math.min(parsed, ACTIVITY_SCAN_WINDOW);
+}
+
 function accountFor(instruction, role) {
     return instruction?.accounts?.find(account => account.role === role)?.address || null;
 }
@@ -635,17 +641,18 @@ export function setupAgentActivityRoute(app, pool, {
     app.get('/agent/activity', async (req, res) => {
         try {
             const limit = asLimit(req.query.limit);
+            const offset = asOffset(req.query.offset);
             const filters = activityFilters(req.query);
-            res.json(await activityMemo.get(JSON.stringify([limit, filters]), () => readAgentActivity(limit, filters)));
+            res.json(await activityMemo.get(JSON.stringify([limit, offset, filters]), () => readAgentActivity(limit, filters, offset)));
         } catch (error) {
             console.error(`[${new Date().toISOString()}] GET /agent/activity failed:`, error);
             res.status(500).json({ error: 'Failed to read agent activity' });
         }
     });
 
-    async function readAgentActivity(limit, filters) {
+    async function readAgentActivity(limit, filters, offset = 0) {
         const filtered = Object.keys(filters).length > 0;
-        const window = filtered ? ACTIVITY_SCAN_WINDOW : limit;
+        const window = filtered ? ACTIVITY_SCAN_WINDOW : offset > 0 ? Math.min(ACTIVITY_SCAN_WINDOW, offset + limit + 1) : limit;
         const [runs, transactions, withAccount, proposed, designs] = await Promise.all([
             pool.query(
                 `SELECT run_id, persona, mode, status, stage, summary, started_at, updated_at
@@ -667,15 +674,22 @@ export function setupAgentActivityRoute(app, pool, {
         ]);
         const chain = await indexedEvents(transactions.rows, withAccount.rows);
         const subjects = { agreements: byCid([...withAccount.rows, ...proposed.rows]), designs: byCid(designs.rows) };
-        const events = mergeEvents(
+        const matched = mergeEvents(
             agreementEvents(proposed.rows),
             designEvents(designs.rows),
             chain,
             runs.rows.flatMap(row => runEvents(row, book))
         ).map(event => withSubject(event, subjects))
-            .filter(event => matchesActivityFilters(event, filters)).slice(-limit);
+            .filter(event => matchesActivityFilters(event, filters));
+        const end = Math.max(0, matched.length - offset);
+        const start = Math.max(0, end - limit);
+        const events = matched.slice(start, end);
+        const sourceHitWindow = window < ACTIVITY_SCAN_WINDOW
+            && [runs.rows, transactions.rows, proposed.rows, designs.rows].some(list => list.length >= window);
+        const hasMore = start > 0 || (events.length > 0 && sourceHitWindow);
+        const nextOffset = hasMore ? offset + events.length : null;
         return {
-            events, count: events.length, source: 'live',
+            events, count: events.length, source: 'live', limit, offset, hasMore, nextOffset,
             ...(filtered ? { filters, scanWindow: ACTIVITY_SCAN_WINDOW } : {})
         };
     }

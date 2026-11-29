@@ -281,10 +281,16 @@
         return state;
     }
 
+    const canonicalCity = value => {
+        const raw = String(value ?? '').trim();
+        if (!raw) return '';
+        return typeof root.normalizeCityCodeForApi === 'function' ? root.normalizeCityCodeForApi(raw) : raw.toLowerCase();
+    };
+
     /** A standing building's page, for its built record (PlanningRepresentations.built) in the building inspector. */
     function mount(page, item) {
         if (!page || !item?.site) return null;
-        const city = item.source?.city || root.resolveCurrentCityCode?.();
+        const city = canonicalCity(item.source?.city || root.CityConfigManager?.getCurrentCityId?.() || root.resolveCurrentCityCode?.());
         return mountScope(page, { id: item.id, city, geometries: [item.site], scope: { building: buildingAddress(root.BuildingUnitLinks, city, item.sourceEvidence || {}) } });
     }
 
@@ -302,7 +308,7 @@
         page.dataset.stackPageLabel = tt('panel.parcel.tabOwnership', 'Ownership');
         body.append(page);
         const features = root.ClickStackHits?.featuresFor?.('designs', instance) || [];
-        return mountScope(page, { id: `design:${cid}`, city: root.resolveCurrentCityCode?.(), geometries: features.map(feature => feature.geometry), scope: { design: cid } });
+        return mountScope(page, { id: `design:${cid}`, city: canonicalCity(root.CityConfigManager?.getCurrentCityId?.() || root.resolveCurrentCityCode?.()), geometries: features.map(feature => feature.geometry), scope: { design: cid } });
     }
 
     return Object.freeze({ ...pure, mount, mountDesign });

@@ -43,8 +43,16 @@
     }
     async function openRow(row) { root.PropertyOfferPanel.open((await root.PropertyOfferSync.importOffer(row.cid)).id); }
 
+    const canonicalCity = value => {
+        const raw = String(value ?? '').trim();
+        if (!raw) return '';
+        return typeof root.normalizeCityCodeForApi === 'function' ? root.normalizeCityCodeForApi(raw) : raw.toLowerCase();
+    };
+    const resolvedCity = value => canonicalCity(value) || canonicalCity(root.CityConfigManager?.getCurrentCityId?.() || root.resolveCurrentCityCode?.());
+
     /** Ask lens members to state that the connected wallet holds the asset: signed, then listed for them. */
     function requestHolding({ asset, city, parent }) {
+        const normalizedCity = resolvedCity(city);
         let dialog;
         const form = el('form', 'property-offer-form');
         form.append(el('p', 'property-offer-form__what', D().assetLabel(asset)));
@@ -60,7 +68,7 @@
             if (!claimant) throw new Error(t('errors.wallet', 'Connect a Solana wallet first.'));
             const members = lens.value().members;
             if (!members.length) throw new Error(t('errors.askLens', 'Name at least one lens member to ask.'));
-            const request = { city, asset, claimant, lensMembers: members, note: noteInput.value.trim(), createdAt: new Date().toISOString() };
+            const request = { city: normalizedCity, asset, claimant, lensMembers: members, note: noteInput.value.trim(), createdAt: new Date().toISOString() };
             const signature = await bridge().signMessage(root.HoldingRequest.message(request));
             await api('/holding-requests', { request, signature });
             dialog.close();
@@ -110,6 +118,7 @@
      * dialog takes over; `parent` hosts the request dialog.
      */
     function mount(body, { asset, city, leave = () => {}, parent = undefined }) {
+        const normalizedCity = resolvedCity(city);
         body.classList.add('property-offer-panel');
         const render = async () => {
             const mine = wallet();
@@ -120,9 +129,9 @@
             const own = el('section', 'property-offer-panel__section'); body.append(own);
             const actions = el('div', 'cb-actions property-offer-panel__actions'); body.append(actions);
             const action = (label, run, primary) => { const b = el('button', `btn${primary ? ' btn-primary' : ''}`, label); b.type = 'button'; b.addEventListener('click', run); actions.append(b); };
-            action(t('sellIt', 'Put up for sale'), () => { leave(); D().open({ direction: 'sell', asset, city }); }, true);
-            action(t('bidOnIt', 'Offer to buy'), () => { leave(); D().open({ direction: 'buy', asset, city }); });
-            action(t('askConfirm', 'Ask lens members to confirm you hold it'), () => requestHolding({ asset, city, parent: parent?.() }));
+            action(t('sellIt', 'Put up for sale'), () => { leave(); D().open({ direction: 'sell', asset, city: normalizedCity }); }, true);
+            action(t('bidOnIt', 'Offer to buy'), () => { leave(); D().open({ direction: 'buy', asset, city: normalizedCity }); });
+            action(t('askConfirm', 'Ask lens members to confirm you hold it'), () => requestHolding({ asset, city: normalizedCity, parent: parent?.() }));
             action(t('stateHolder', 'State who holds it (as a lens member)'), () => stateHolder({ asset, onDone: render }));
             const hash = root.PropertyOfferRecord.assetHash(asset);
             const members = (root.LensPicker?.getEntries?.() || []).map(entry => entry.address).filter(Boolean);

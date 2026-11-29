@@ -11257,7 +11257,11 @@
       "sold": "Vendu",
       "yourLens": "À qui vous faites confiance",
       "showOnMap": "Afficher sur la carte",
-      "transactions": "Transactions (achat/vente)"
+      "transactions": "Transactions (achat/vente)",
+      "scope": "Où",
+      "scopeArea": "Zone de la carte",
+      "scopeCity": "Cette ville",
+      "scopeWorld": "Monde"
     },
     "memberViewNone": "Vous n’avez pas déclaré qui le détient ; déclarez le premier détenteur avant de confirmer.",
     "memberViewOther": "Vos déclarations désignent un autre détenteur ; vous ne pouvez pas confirmer cette vente.",

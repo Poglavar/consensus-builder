@@ -4,9 +4,10 @@
     const model = global.ActivityPanelModel;
     const sheet = document.getElementById('activity-sheet');
     if (!sheet || !model) return;
+    const PAGE_SIZE = 30;
     let state = model.createState();
     let events = [], failures = [], metadata = {}, simulationCount = 0;
-    let requestToken = 0, loading = false, actors = null, ordinarySelection = null;
+    let requestToken = 0, loading = false, shownLimit = PAGE_SIZE, actors = null, ordinarySelection = null;
     const controls = document.getElementById('activity-panel-controls');
     const status = document.getElementById('activity-panel-status');
     const scope = document.getElementById('activity-panel-scope');
@@ -99,14 +100,23 @@
     function render() {
         syncControls();
         const visible = model.filter(events, state.filter, { matchesActivity: global.AgentActionEngine.matchesActivity, currentCity: currentCity(), normalizeCity });
+        const shown = visible.slice(0, shownLimit);
+        const serverHasMore = state.filter.source !== 'simulation' && Boolean(metadata.hasMore) && metadata.nextOffset !== null;
+        const canLoadMore = visible.length > shown.length || serverHasMore;
+        const wasOnMore = document.activeElement?.hasAttribute?.('data-activity-more');
         status.textContent = loading ? t('world.activity.loading', 'Loading activity…') : failures.length
             ? log('sourceFailed', 'Could not load: {{sources}}', { sources: failures.map(item => `${item.source || ''} (${item.error})`).join(', ') })
             : log('count', '{{count}} events', { count: visible.length });
         content.setAttribute('aria-busy', String(loading));
-        content.setAttribute('data-rendered-count', String(visible.length));
-        content.innerHTML = visible.length ? visible.map(event => global.ActorExplorer.activityRowHtml(event, { translate: t, assetHref: global.ActivityData.assetHref })).join('')
+        content.setAttribute('data-rendered-count', String(shown.length));
+        const rowsHtml = shown.length ? shown.map(event => global.ActorExplorer.activityRowHtml(event, { translate: t, assetHref: global.ActivityData.assetHref })).join('')
             : `<p class="no-logs">${escape(log('noMatch', 'No matching activity yet.'))}</p>`;
+        const moreHtml = canLoadMore && !loading
+            ? `<div class="activity-panel-more"><button type="button" class="btn btn-sm" data-activity-more>${escape(t('lists.loadMore', 'Load more'))}</button></div>`
+            : '';
+        content.innerHTML = rowsHtml + moreHtml;
         global.ActivityData?.bindRowActions();
+        if (wasOnMore) content.querySelector('[data-activity-more]')?.focus?.({ preventScroll: true });
         if (state.view === 'actors' || actors) mountActors().setEvents(visible);
         scope.replaceChildren();
         const scopeField = ['actorId', 'agreementCid', 'runId'].find(field => state.filter[field]);
@@ -126,16 +136,17 @@
         if (simulationCount && state.filter.source === 'live') notice(panel('hiddenSimulation', '{{count}} simulated events hidden', { count: simulationCount }), () => changeFilter('source', 'combined'), panel('showSimulation', 'Show'));
         if (state.filter.source !== 'live') notice(panel('localSimulation', 'Simulation history is stored on this device for the current city.'), null, null, true);
         if (state.filter.source !== 'simulation' && metadata.scanWindow) notice(panel('scanWindow', 'Scoped results scan the most recent {{count}} records per source.', { count: metadata.scanWindow }), null, null, true);
-        else if (state.filter.source !== 'simulation' && metadata.limit && metadata.loadedCount >= metadata.limit) notice(panel('recentLimit', 'Only the most recent {{count}} events are loaded.', { count: metadata.limit }), null, null, true);
+        else if (state.filter.source !== 'simulation' && !serverHasMore && metadata.limit && metadata.loadedCount >= metadata.limit) notice(panel('recentLimit', 'Only the most recent {{count}} events are loaded.', { count: metadata.loadedCount }), null, null, true);
     }
 
-    async function load(refresh = false) {
+    async function load(refresh = false, { more = false } = {}) {
         if (!isOpen() || state.view === 'watched') { render(); return; }
         const token = ++requestToken;
-        loading = true; render();
+        if (refresh) shownLimit = PAGE_SIZE;
+        if (!more) { loading = true; render(); }
         const filter = { ...state.filter, cityId: state.filter.cityScope === 'current' ? currentCity() : null };
         try {
-            const result = await global.ActivityData.load({ filter, refresh });
+            const result = await global.ActivityData.load({ filter, refresh, more });
             if (token !== requestToken) return;
             events = result.events || []; failures = result.failures || []; metadata = result.metadata || {}; simulationCount = result.simulationCount || 0;
         } catch (error) {
@@ -162,8 +173,9 @@
     // Closing the panel lets go of a kept outline: a second click on its pressed row.
     const releaseOutline = () => panes.querySelector('[aria-pressed="true"]:is(.activity-entry, .ae-event)')?.click();
 
-    function changeFilter(field, value) { state = model.setFilter(state, field, value); load(); }
+    function changeFilter(field, value) { shownLimit = PAGE_SIZE; state = model.setFilter(state, field, value); load(); }
     function clearScope() {
+        shownLimit = PAGE_SIZE;
         state = model.clearScope(state);
         actors?.selectActor(ordinarySelection?.actorKey || null);
         if (ordinarySelection?.runId) actors?.openRun(ordinarySelection.runId);
@@ -172,6 +184,7 @@
     }
     function open(options = {}) {
         const hasScope = ['actorId', 'runId', 'agreementCid'].some(field => options.filter?.[field]);
+        if (hasScope) shownLimit = PAGE_SIZE;
         if (hasScope && !state.snapshot) ordinarySelection = options.actorSelection ? null : actors?.getSelection() || null;
         state = model.open(state, options);
         capabilities();
@@ -191,8 +204,21 @@
         if (!button) return;
         if (button.dataset.activityView) { state = model.setView(state, button.dataset.activityView); load(); }
         else if (button.hasAttribute('data-activity-refresh')) load(true);
-        else if (button.hasAttribute('data-activity-clear')) { state = model.clearFilters(state); load(); }
+        else if (button.hasAttribute('data-activity-clear')) { shownLimit = PAGE_SIZE; state = model.clearFilters(state); load(); }
         else if (button.hasAttribute('data-activity-clear-scope')) clearScope();
+        else if (button.hasAttribute('data-activity-more')) {
+            const work = async () => {
+                shownLimit += PAGE_SIZE;
+                const visible = model.filter(events, state.filter, { matchesActivity: global.AgentActionEngine.matchesActivity, currentCity: currentCity(), normalizeCity });
+                if (state.filter.source !== 'simulation' && metadata.hasMore && metadata.nextOffset !== null && visible.length <= shownLimit) {
+                    await load(false, { more: true });
+                } else {
+                    render();
+                }
+            };
+            if (global.BusyControl?.track) void global.BusyControl.track(button, work);
+            else void work();
+        }
         else if (button.id === 'activity-panel-expand') { sheet.classList.toggle('activity-panel--expanded'); syncControls(); global.MapShell.openSheet(sheet, { focus: false }); }
     });
     sheet.querySelector('[role="tablist"]').addEventListener('keydown', event => {
@@ -210,7 +236,7 @@
         const url = new URL(global.location.href);
         if (url.searchParams.has('activity')) { url.searchParams.delete('activity'); global.history.replaceState(global.history.state, '', url); }
     });
-    global.addEventListener('cityChanged', () => { capabilities(); load(); });
+    global.addEventListener('cityChanged', () => { shownLimit = PAGE_SIZE; capabilities(); load(); });
     global.addEventListener('activity:updated', () => load());
     const relabel = () => { global.i18n?.applyTranslations?.(sheet); buildControls(); actors?.relabel(); render(); };
     global.i18n?.onChange?.(relabel);

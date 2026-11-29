@@ -11310,7 +11310,11 @@
       "sold": "Prodato",
       "yourLens": "Kome verujete",
       "showOnMap": "Prikaži na mapi",
-      "transactions": "Transakcije (kupovina/prodaja)"
+      "transactions": "Transakcije (kupovina/prodaja)",
+      "scope": "Gde",
+      "scopeArea": "Oblast mape",
+      "scopeCity": "Ovaj grad",
+      "scopeWorld": "Svet"
     },
     "memberViewNone": "Niste izjavili ko je imalac; izjavite prvog imaoca pre potvrde.",
     "memberViewOther": "Vaše izjave navode drugog imaoca; ne možete da potvrdite ovu prodaju.",

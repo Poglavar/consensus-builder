@@ -11206,7 +11206,11 @@
       "sold": "Sold",
       "yourLens": "Whom you trust",
       "showOnMap": "Show on the map",
-      "transactions": "Transactions (buy/sell)"
+      "transactions": "Transactions (buy/sell)",
+      "scope": "Where",
+      "scopeArea": "Map area",
+      "scopeCity": "This city",
+      "scopeWorld": "World"
     },
     "memberViewNone": "You have not stated who holds this; state the first holder before confirming.",
     "memberViewOther": "Your statements name another holder; you cannot confirm this sale.",

@@ -201,9 +201,36 @@ export function setupMarketsRoute(app, pool, options = {}) {
     const logFailure = (city, other, error) =>
         console.error(`[${new Date().toISOString()}] GET /markets?city=${city}${other ? '&scope=other' : ''} failed:`, error);
 
+    const parsePage = query => {
+        if (query.limit === undefined && query.offset === undefined) return null;
+        const limitRaw = query.limit === undefined ? 20 : typeof query.limit === 'string' && /^[1-9]\d*$/.test(query.limit) ? Number(query.limit) : NaN;
+        const offsetRaw = query.offset === undefined ? 0 : typeof query.offset === 'string' && /^(0|[1-9]\d*)$/.test(query.offset) ? Number(query.offset) : NaN;
+        if (!Number.isInteger(limitRaw) || limitRaw < 1 || limitRaw > 100 || !Number.isInteger(offsetRaw) || offsetRaw < 0 || offsetRaw > 1_000_000) {
+            return { invalid: true };
+        }
+        return { limit: limitRaw, offset: offsetRaw };
+    };
+
+    const paginatePayload = (payload, page) => {
+        if (!page) return payload;
+        const contests = payload.contests.slice(page.offset, page.offset + page.limit);
+        const hasMore = page.offset + contests.length < payload.contests.length;
+        return {
+            ...payload,
+            contests,
+            totalContests: payload.contests.length,
+            limit: page.limit,
+            offset: page.offset,
+            hasMore,
+            nextOffset: hasMore ? page.offset + contests.length : null
+        };
+    };
+
     app.get('/markets', async (req, res) => {
         const city = normalizeCityCode(req.query.city);
         if (!city) return res.status(400).json({ error: 'city query parameter is required' });
+        const page = parsePage(req.query);
+        if (page?.invalid) return res.status(400).json({ error: 'limit (1-100) or offset is invalid' });
         // ?fresh=1 skips the cache: the sheet asks for it right after a confirmed transaction, when a
         // 20-second-old answer would show the pool it just opened as missing.
         const fresh = String(req.query.fresh || '') === '1';
@@ -213,19 +240,19 @@ export function setupMarketsRoute(app, pool, options = {}) {
         if (cached && !fresh) {
             if (now().getTime() - cached.at >= cacheTtlMs) refresh(key, city).catch(error => logFailure(city, other, error));
             res.set('Cache-Control', 'public, max-age=10');
-            return res.json(payloadFor(city, other, cached));
+            return res.json(paginatePayload(payloadFor(city, other, cached), page));
         }
         try {
             const entry = await refresh(key, city, { force: fresh });
             res.set('Cache-Control', 'public, max-age=10');
-            res.json(payloadFor(city, other, entry));
+            res.json(paginatePayload(payloadFor(city, other, entry), page));
         } catch (error) {
             logFailure(city, other, error);
             if (cached) {
                 // The last good answer beats none; the header says it is older than asked for.
                 res.set('Cache-Control', 'no-store');
                 res.set('X-Markets-Stale', 'true');
-                return res.json(payloadFor(city, other, cached));
+                return res.json(paginatePayload(payloadFor(city, other, cached), page));
             }
             res.status(502).json({ error: 'Markets are unavailable right now' });
         }

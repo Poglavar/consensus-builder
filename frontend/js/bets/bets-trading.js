@@ -135,9 +135,16 @@
                 canSettle: Boolean(market && !market.resolved && (['executed', 'cancelled', 'expired'].includes(chainStatus) || chainStatus === 'active' && now > market.closesAt + market.graceSeconds)) };
         }
         // scope 'other': every city but `city`, each contest naming its own city.
-        async function loadCity(city, { fresh = false, scope = null } = {}) {
+        async function loadCity(city, { fresh = false, scope = null, limit = null, offset = null } = {}) {
             const chosen = selected;
-            const response = await fetch(`${baseUrl()}/markets?${new URLSearchParams({ city, ...(scope === 'other' ? { scope } : {}), ...(fresh ? { fresh: '1' } : {}) })}`, { cache: 'no-store' });
+            const query = new URLSearchParams({
+                city,
+                ...(scope === 'other' ? { scope } : {}),
+                ...(fresh ? { fresh: '1' } : {}),
+                ...(Number.isInteger(limit) && limit > 0 ? { limit: String(limit) } : {}),
+                ...(Number.isInteger(offset) && offset >= 0 ? { offset: String(offset) } : {})
+            });
+            const response = await fetch(`${baseUrl()}/markets?${query}`, { cache: 'no-store' });
             if (!response.ok) throw error('Markets are unavailable.', 'MARKETS_UNAVAILABLE', response.status);
             const payload = await response.json();
             if (chosen === 'devnet-usdc') return { ...payload, asset: chosen };

@@ -11310,7 +11310,11 @@
       "sold": "Prodano",
       "yourLens": "Kome vjerujete",
       "showOnMap": "Prikaži na karti",
-      "transactions": "Transakcije (kupnja/prodaja)"
+      "transactions": "Transakcije (kupnja/prodaja)",
+      "scope": "Gdje",
+      "scopeArea": "Područje karte",
+      "scopeCity": "Ovaj grad",
+      "scopeWorld": "Svijet"
     },
     "memberViewNone": "Niste izjavili tko je imatelj; izjavite prvog imatelja prije potvrde.",
     "memberViewOther": "Vaše izjave navode drugog imatelja; ne možete potvrditi ovu prodaju.",

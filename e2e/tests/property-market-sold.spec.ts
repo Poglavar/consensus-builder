@@ -44,6 +44,60 @@ test('Market lists sold flats with buyer, seller and a link to the flat', async 
   expect([last.get('status'), last.get('direction')]).toEqual(['settled', null]);
 });
 
+test('Market switches between Map area, canonical This city and World with Show more pagination', async ({ mockApi: page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  const queries: URLSearchParams[] = [];
+  const bogotaOffer = {
+    cid: 'bafkrei' + 'c'.repeat(52),
+    status: 'open',
+    content: { ...content, city: 'bogota', title: 'Chapinero loft', asset: { kind: 'parcel', id: 'CO-BOG-1', source: 'bogota-catastro', at: '4.65,-74.06,18' } },
+    onchain: null
+  };
+  const zagrebOffer = {
+    cid: 'bafkrei' + 'd'.repeat(52),
+    status: 'open',
+    content: { ...content, city: 'zagreb', title: 'Trešnjevka plot', asset: { kind: 'parcel', id: 'HR-ZG-2', source: 'hr-cadastre', at: '45.80,15.95,18' } },
+    onchain: null
+  };
+  await page.route('**/property-offers?**', route => {
+    const query = new URL(route.request().url()).searchParams;
+    queries.push(query);
+    if (!query.get('city') && !query.get('bbox')) {
+      const offset = Number(query.get('offset') || 0);
+      return route.fulfill({ json: offset === 0
+        ? { propertyOffers: [bogotaOffer], hasMore: true, nextOffset: 1 }
+        : { propertyOffers: [zagrebOffer], hasMore: false, nextOffset: null } });
+    }
+    return route.fulfill({ json: { propertyOffers: [], hasMore: false, nextOffset: null } });
+  });
+  await page.goto('/?city=zg&reduceMotion=1');
+  await page.locator('#market-button').click();
+  const sheet = page.locator('#market-sheet');
+  await expect(sheet).toBeVisible();
+  // Default scope: Map area (bbox only).
+  await expect(sheet.getByRole('button', { name: 'Map area' })).toHaveAttribute('aria-pressed', 'true');
+  expect(queries[queries.length - 1].get('bbox')).toBeTruthy();
+  expect(queries[queries.length - 1].get('city')).toBeNull();
+
+  // Switch to This city via keyboard: sends canonical city id 'zagreb', not short code 'zg'.
+  const cityBtn = sheet.getByRole('button', { name: 'This city' });
+  await cityBtn.focus();
+  await page.keyboard.press('Enter');
+  await expect(cityBtn).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => queries[queries.length - 1].get('city')).toBe('zagreb');
+  expect(queries[queries.length - 1].get('bbox')).toBeNull();
+
+  // Switch to World: omits city & bbox, shows city label on rows, and paginates with Show more.
+  await sheet.getByRole('button', { name: 'World' }).click();
+  await expect(sheet.locator('.property-market__row')).toHaveCount(1);
+  await expect(sheet.locator('.property-market__city').first()).toContainText('Bogotá');
+  const more = sheet.getByRole('button', { name: 'Show more' });
+  await expect(more).toBeVisible();
+  await more.click();
+  await expect(sheet.locator('.property-market__row')).toHaveCount(2);
+  await expect(more).toBeHidden();
+});
+
 test('an Activity row about an offer opens the offer and links the flat it trades', async ({ mockApi: page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   const event = { id: 'live:homebuyer-02:1', source: 'live', ok: true, actor: { id: 'homebuyer-02', name: 'homebuyer-02', controller: 'algorithm', wallet: BUYER },

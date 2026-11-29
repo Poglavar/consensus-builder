@@ -2116,7 +2116,7 @@
         page.dataset.stackPageLabel = threeI18n('panel.parcel.tabOwnership', 'Ownership');
         try {
             const asset = window.PropertyOfferDialog.plotAsset(instance.id);
-            window.PropertyAssetDialog.mount(page, { asset, city: window.resolveCurrentCityCode?.() });
+            window.PropertyAssetDialog.mount(page, { asset, city: window.CityConfigManager?.getCurrentCityId?.() || window.normalizeCityCodeForApi?.(window.resolveCurrentCityCode?.()) || window.resolveCurrentCityCode?.() });
             // The section's tab carries the turning coin while the plot has an offer on chain (click-stack-navigation.js).
             window.PropertyOfferSync.list({ asset: window.PropertyOfferRecord.assetHash(asset), status: 'open,committed', limit: 1 })
                 .then(result => { page.dataset.liveOffers = String(!!result.propertyOffers?.length); })

@@ -651,19 +651,21 @@ function bindSimulationBar() {
 
 // Activity data adapters for the Activity panel. The panel owns presentation and filter state;
 // this module owns source loading, cache metadata, and actions attached to shared activity rows.
+const ACTIVITY_PAGE_SIZE = 30;
 let liveAgentActivity = null; // unscoped feed; null = not fetched yet; Refresh clears it
 let liveAgentActivityMetadata = null;
 const scopedLiveActivityMetadata = new Map();
 function activityApiBase() {
     return String(window.getBackendBase()).replace(/\/+$/, '');
 }
-const scopedLiveActivity = new Map(); // server-filtered feeds keyed by query string
-const liveActivityRequests = new Map(); // one in-flight fetch per query, shared by concurrent renders
+const scopedLiveActivity = new Map(); // server-filtered feeds keyed by base filter query
+const liveActivityRequests = new Map(); // one in-flight fetch per query+offset, shared by concurrent renders
 
-// A scoped activity query asks the API to filter (it scans a wider window than the 250-event feed),
+// A scoped activity query asks the API to filter (it scans a wider window than the unscoped page),
 // so an old agreement's activity is not lost behind newer events.
-function liveActivityQuery(filter = {}) {
-    const params = new URLSearchParams({ limit: '250' });
+function liveActivityQuery(filter = {}, { limit = ACTIVITY_PAGE_SIZE, offset = 0 } = {}) {
+    const params = new URLSearchParams({ limit: String(limit) });
+    if (offset > 0) params.set('offset', String(offset));
     if (filter.actorId) params.set('actor', filter.actorId);
     if (filter.agreementCid) params.set('agreement', filter.agreementCid);
     if (filter.runId) params.set('run', filter.runId);
@@ -671,34 +673,49 @@ function liveActivityQuery(filter = {}) {
     return params.toString();
 }
 
+const UNSCOPED_ACTIVITY_KEY = `limit=${ACTIVITY_PAGE_SIZE}`;
+
 async function fetchLiveAgentActivity(filter = {}) {
-    const query = liveActivityQuery(filter);
-    const unscoped = query === 'limit=250';
-    const cached = unscoped ? liveAgentActivity : scopedLiveActivity.get(query);
-    if (cached) return cached;
-    if (!liveActivityRequests.has(query)) {
-        liveActivityRequests.set(query, (async () => {
+    const more = Boolean(filter.more);
+    const key = liveActivityQuery(filter, { limit: ACTIVITY_PAGE_SIZE, offset: 0 });
+    const unscoped = key === UNSCOPED_ACTIVITY_KEY;
+    const cached = unscoped ? liveAgentActivity : scopedLiveActivity.get(key);
+    const cachedMeta = unscoped ? liveAgentActivityMetadata : scopedLiveActivityMetadata.get(key);
+    if (!more && cached) return cached;
+    const offset = more ? (cachedMeta?.nextOffset ?? null) : 0;
+    if (more && (!cached || !cachedMeta?.hasMore || !Number.isInteger(offset))) return cached || [];
+    const query = liveActivityQuery(filter, { limit: ACTIVITY_PAGE_SIZE, offset });
+    const requestKey = `${key}:${offset}`;
+    if (!liveActivityRequests.has(requestKey)) {
+        liveActivityRequests.set(requestKey, (async () => {
             const response = await fetch(`${activityApiBase()}/agent/activity?${query}`);
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const payload = await response.json();
-            const events = Array.isArray(payload.events) ? payload.events : [];
+            const incoming = Array.isArray(payload.events) ? payload.events : [];
+            const events = more && cached
+                ? window.AgentActionEngine.mergeActivities(cached, incoming)
+                : incoming;
+            const nextOffset = payload.hasMore && Number.isInteger(payload.nextOffset) && payload.nextOffset > offset
+                ? payload.nextOffset : null;
             const metadata = {
-                limit: payload.limit ?? 250,
-                scanWindow: payload.scanWindow ?? null,
-                filters: payload.filters ?? null,
-                loadedCount: payload.count ?? events.length
+                limit: payload.limit ?? ACTIVITY_PAGE_SIZE,
+                scanWindow: payload.scanWindow ?? cachedMeta?.scanWindow ?? null,
+                filters: payload.filters ?? cachedMeta?.filters ?? null,
+                loadedCount: events.length,
+                hasMore: Boolean(payload.hasMore && nextOffset !== null),
+                nextOffset
             };
             if (unscoped) {
                 liveAgentActivity = events;
                 liveAgentActivityMetadata = metadata;
             } else {
-                scopedLiveActivity.set(query, events);
-                scopedLiveActivityMetadata.set(query, metadata);
+                scopedLiveActivity.set(key, events);
+                scopedLiveActivityMetadata.set(key, metadata);
             }
             return events;
-        })().finally(() => liveActivityRequests.delete(query)));
+        })().finally(() => liveActivityRequests.delete(requestKey)));
     }
-    return liveActivityRequests.get(query);
+    return liveActivityRequests.get(requestKey);
 }
 
 const activitySource = window.AgentActionEngine.createActivitySource({
@@ -715,16 +732,16 @@ function clearLiveActivityCache() {
 
 // The Activity panel and inline feed share source loading, cache metadata, and row actions.
 window.ActivityData = {
-    async load({ filter = {}, refresh = false } = {}) {
+    async load({ filter = {}, refresh = false, more = false } = {}) {
         if (refresh) clearLiveActivityCache();
         const normalizedFilter = { ...window.AgentActionEngine.EMPTY_ACTIVITY_FILTER, ...filter };
-        const { events, failures } = await activitySource.load(normalizedFilter.source, normalizedFilter);
-        const query = liveActivityQuery(normalizedFilter);
+        const { events, failures } = await activitySource.load(normalizedFilter.source, { ...normalizedFilter, more });
+        const key = liveActivityQuery(normalizedFilter, { limit: ACTIVITY_PAGE_SIZE, offset: 0 });
         const metadata = normalizedFilter.source === 'simulation'
             ? null
-            : query === 'limit=250'
+            : key === UNSCOPED_ACTIVITY_KEY
                 ? liveAgentActivityMetadata
-                : scopedLiveActivityMetadata.get(query) || null;
+                : scopedLiveActivityMetadata.get(key) || null;
         return { events, failures, metadata, simulationCount: gameState.gameLog.length };
     },
     bindRowActions() { setupGameLogClickListeners(); },

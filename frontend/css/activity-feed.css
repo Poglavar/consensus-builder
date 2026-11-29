@@ -191,6 +191,12 @@
     width: 100%;
 }
 
+.activity-panel-more {
+    display: flex;
+    justify-content: center;
+    padding: var(--cb-space-3) 0;
+}
+
 #activity-actors-pane [data-activity-actors] {
     flex: 1 1 auto;
     min-height: 0;

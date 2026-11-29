@@ -14,6 +14,7 @@
     const FILTER_ID = 'bets-sheet-filter';
     const SCOPE_ID = 'bets-sheet-scope';
     const FRESH_MS = 20_000;                    // matches the backend's per-city cache
+    const PAGE_SIZE = 20;
     // positions: the connected wallet's bets per agreement account (solana/market-bridge.js
     // readPositions); changed: the account a confirmed transaction just touched, marked on its row
     // after the next render; scrollTo: the contest a dialog sent the person back to;
@@ -21,7 +22,7 @@
     // scope: city | world. The world tab lists every other city's bets (GET /markets?scope=other),
     // read-only here: a row opens its bet in its own city. world/worldPositions mirror payload/positions.
     const state = { city: null, loadedAt: 0, payload: null, loading: null, positions: {}, changed: null, scrollTo: null, filter: 'all', discoveryPending: false, positionTracked: new Set(),
-        scope: 'city', world: null, worldCity: null, worldLoadedAt: 0, worldLoading: null, worldPositions: {} };
+        shown: PAGE_SIZE, scope: 'city', world: null, worldCity: null, worldLoadedAt: 0, worldLoading: null, worldPositions: {}, worldShown: PAGE_SIZE };
 
     function trackBet(name, row = null, properties = {}) {
         try {
@@ -644,6 +645,8 @@
                 button.dataset.filter = filter;
                 button.addEventListener('click', () => {
                     state.filter = filter;
+                    state.shown = PAGE_SIZE;
+                    state.worldShown = PAGE_SIZE;
                     if (state.payload) render(container, state.payload);
                 });
                 bar.append(button);
@@ -670,6 +673,7 @@
                 button.addEventListener('click', () => {
                     if (state.scope === scope) return;
                     state.scope = scope;
+                    if (scope === 'world') state.worldShown = PAGE_SIZE; else state.shown = PAGE_SIZE;
                     if (state.payload) render(container, state.payload);
                 });
                 bar.append(button);
@@ -688,6 +692,69 @@
         root.CbTabs?.sync(bar);
     }
 
+    function mergeContests(existing = [], incoming = []) {
+        const seen = new Set(existing.map(item => item.id));
+        return [...existing, ...incoming.filter(item => !seen.has(item.id))];
+    }
+
+    function appendLoadMore(container, world, visibleCount) {
+        const source = world ? state.world : state.payload;
+        const limit = world ? state.worldShown : state.shown;
+        const serverHasMore = Boolean(source?.hasMore && Number.isInteger(source?.nextOffset));
+        if (visibleCount <= limit && !serverHasMore) return;
+        const wrap = el('div', 'bets-load-more');
+        const button = el('button', 'btn btn-sm', t('lists.loadMore', 'Load more'));
+        button.type = 'button';
+        button.dataset.betsMore = world ? 'world' : 'city';
+        button.addEventListener('click', () => {
+            const work = async () => {
+                if (world) state.worldShown += PAGE_SIZE; else state.shown += PAGE_SIZE;
+                const nextLimit = world ? state.worldShown : state.shown;
+                if (serverHasMore && visibleCount <= nextLimit) {
+                    await loadMoreContests(world);
+                } else if (state.payload) {
+                    render(container, state.payload);
+                }
+            };
+            if (root.BusyControl?.track) void root.BusyControl.track(button, work);
+            else void work();
+        });
+        wrap.append(button);
+        container.append(wrap);
+    }
+
+    async function loadMoreContests(world = false) {
+        const container = doc.getElementById(CONTENT_ID);
+        const current = world ? state.world : state.payload;
+        const city = world ? (state.worldCity || cityCode()) : (state.city || cityCode());
+        const selected = root.BetsTrading.asset();
+        if (!current || !current.hasMore || !Number.isInteger(current.nextOffset)) return current;
+        const page = await root.BetsTrading.loadCity(city, {
+            ...(world ? { scope: 'other' } : {}),
+            limit: PAGE_SIZE,
+            offset: current.nextOffset
+        });
+        if (selected !== root.BetsTrading.asset() || city !== cityCode()) return null;
+        const merged = {
+            ...current,
+            ...page,
+            contests: mergeContests(current.contests, page.contests),
+            hasMore: Boolean(page.hasMore && Number.isInteger(page.nextOffset) && page.nextOffset > current.nextOffset),
+            nextOffset: page.hasMore && Number.isInteger(page.nextOffset) && page.nextOffset > current.nextOffset ? page.nextOffset : null
+        };
+        if (world) state.world = merged; else state.payload = merged;
+        if (container && state.payload) render(container, state.payload);
+        if (root.BetsTrading.readPositions) {
+            const extra = await positionsOf(page);
+            if (Object.keys(extra).length) {
+                if (world) state.worldPositions = { ...state.worldPositions, ...extra };
+                else state.positions = { ...state.positions, ...extra };
+                if (container && state.payload) render(container, state.payload);
+            }
+        }
+        return merged;
+    }
+
     // Every other city's bets, from cache while fresh; redraws the tab count and, on the world tab, the list.
     async function loadWorld(options = {}) {
         const city = cityCode();
@@ -697,9 +764,9 @@
         state.worldLoading = (async () => {
             const container = doc.getElementById(CONTENT_ID);
             try {
-                const world = await root.BetsTrading.loadCity(city, { scope: 'other', fresh: options.fresh });
+                const world = await root.BetsTrading.loadCity(city, { scope: 'other', fresh: options.fresh, limit: PAGE_SIZE, offset: 0 });
                 if (selected !== root.BetsTrading.asset() || city !== cityCode()) return null;
-                state.world = world; state.worldCity = city; state.worldLoadedAt = Date.now(); state.worldPositions = {};
+                state.world = world; state.worldCity = city; state.worldLoadedAt = Date.now(); state.worldPositions = {}; state.worldShown = PAGE_SIZE;
                 const draw = () => { if (container) { if (state.scope === 'world' && state.payload) render(container, state.payload); else renderScope(container); } };
                 draw();
                 // The person's own bets come after the list; the rows are drawn again only when there are any.
@@ -721,6 +788,7 @@
 
     function renderWorld(container) {
         if (!state.world) { renderStatus(container, t('bets.loading', 'Loading bets…')); loadWorld(); return; }
+        const wasOnMore = doc.activeElement?.dataset?.betsMore === 'world';
         const ordered = root.BetsModel.orderContests(contests(state.world));
         const articles = ordered.map(contest => renderContest(contest, true)).filter(Boolean);
         container.replaceChildren();
@@ -729,9 +797,13 @@
                 : state.filter === 'mine' && root.BetsTrading.needsWallet() && !walletConnected()
                     ? t('panel.proposal.market.connectPosition', 'Connect a Solana wallet to see your bets.')
                     : t('bets.filter.empty', 'No bets match this filter.'));
+            appendLoadMore(container, true, 0);
+            if (wasOnMore) container.querySelector('[data-bets-more]')?.focus?.({ preventScroll: true });
             return;
         }
-        articles.forEach(article => container.append(article));
+        articles.slice(0, state.worldShown).forEach(article => container.append(article));
+        appendLoadMore(container, true, articles.length);
+        if (wasOnMore) container.querySelector('[data-bets-more]')?.focus?.({ preventScroll: true });
     }
 
     // The account box is rebuilt for new data or another asset only: a filter press keeps it, so its
@@ -797,6 +869,7 @@
         renderScope(container);
         renderFilter(container);
         if (state.scope === 'world') { renderWorld(container); finishDiscovery('succeeded'); return; }
+        const wasOnMore = doc.activeElement?.dataset?.betsMore === 'city';
         const ordered = root.BetsModel.orderContests(contests(payload));
         container.replaceChildren();
         if (!ordered.length) {
@@ -809,10 +882,14 @@
             renderStatus(container, state.filter === 'mine' && root.BetsTrading.needsWallet() && !walletConnected()
                 ? t('panel.proposal.market.connectPosition', 'Connect a Solana wallet to see your bets.')
                 : t('bets.filter.empty', 'No bets match this filter.'));
+            appendLoadMore(container, false, 0);
+            if (wasOnMore) container.querySelector('[data-bets-more]')?.focus?.({ preventScroll: true });
             finishDiscovery('succeeded');
             return;
         }
-        articles.forEach(article => container.append(article));
+        articles.slice(0, state.shown).forEach(article => container.append(article));
+        appendLoadMore(container, false, articles.length);
+        if (wasOnMore) container.querySelector('[data-bets-more]')?.focus?.({ preventScroll: true });
         markChanged(container);
         finishDiscovery('succeeded');
     }
@@ -835,11 +912,12 @@
         state.attemptedAt = Date.now();
         state.loading = (async () => {
             try {
-                const payload = await root.BetsTrading.loadCity(city, { fresh: options.fresh });
+                const payload = await root.BetsTrading.loadCity(city, { fresh: options.fresh, limit: PAGE_SIZE, offset: 0 });
                 if (selected !== root.BetsTrading.asset()) return null;
                 state.payload = payload;
                 state.city = city;
                 state.loadedAt = Date.now();
+                state.shown = PAGE_SIZE;
                 render(container, payload, { refreshAccount: true });
                 state.positionsLoading = loadPositions(payload).finally(() => { state.positionsLoading = null; });
                 loadWorld({ force: options.force, fresh: options.fresh });

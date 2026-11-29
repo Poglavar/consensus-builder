@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS consensus.property_offer (
     updated_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_property_offer_city_created_at ON consensus.property_offer (city, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_property_offer_status_created_at ON consensus.property_offer (status, created_at DESC, cid);
 CREATE INDEX IF NOT EXISTS idx_property_offer_asset_hash ON consensus.property_offer (asset_hash);
 CREATE INDEX IF NOT EXISTS idx_property_offer_lens_members ON consensus.property_offer USING GIN (lens_members);
 CREATE INDEX IF NOT EXISTS idx_property_offer_status ON consensus.property_offer (status);

@@ -255,7 +255,7 @@ test.describe('Activity and simulation controls @features', () => {
     await expect(rows.filter({ hasText: 'Other city activity row was proposed.' })).toHaveCount(1);
     await expect(rows.filter({ hasText: 'Unlocated activity row was proposed.' })).toHaveCount(1);
     expect(index.requests.some(request => request.method === 'GET'
-      && request.path === `/agent/activity?limit=250&city=${currentCity}`)).toBe(true);
+      && request.path === `/agent/activity?limit=30&city=${currentCity}`)).toBe(true);
   });
 
   test('activity labels update in Spanish and Croatian, and folded filters fit on mobile', async ({ mockApi: page }) => {
@@ -297,7 +297,7 @@ test.describe('Activity and simulation controls @features', () => {
     await expect(chip.locator('span')).toHaveText(`Agreement: ${shortCid(first.cid)}`);
     // The scope is the API's: it is asked for this agreement's activity only.
     await expect.poll(() => index.requests.some(request => request.method === 'GET'
-      && request.path === `/agent/activity?limit=250&agreement=${first.cid}`)).toBe(true);
+      && request.path === `/agent/activity?limit=30&agreement=${first.cid}`)).toBe(true);
     const rows = modal.locator('#game-log-content .activity-entry');
     await expect(rows.filter({ hasText: 'Agreement North square agreement was proposed.' })).toHaveCount(1, { timeout: 30_000 });
     await expect(rows.filter({ hasText: 'South park agreement' })).toHaveCount(0);
@@ -330,7 +330,7 @@ test.describe('Activity and simulation controls @features', () => {
     await agreementRow.locator('[data-activity-scope="agreementCid"]').click();
     await expect(modal.locator('[data-activity-scope-chip] span')).toHaveText(`Agreement: ${shortCid(cid)}`);
     await expect.poll(() => index.requests.some(request => request.method === 'GET'
-      && request.path === `/agent/activity?limit=250&agreement=${cid}`)).toBe(true);
+      && request.path === `/agent/activity?limit=30&agreement=${cid}`)).toBe(true);
     await expect(rows.filter({ hasText: 'was published.' })).toHaveCount(0);
 
     // Its link opens the agreement over the map.

@@ -64,12 +64,13 @@
 .property-market__what { font-weight: var(--cb-weight-semibold); overflow-wrap: anywhere; }
 .property-market__price { justify-self: end; }
 .property-market__state { justify-self: start; }
+.property-market__city { justify-self: end; }
 .property-market__title { grid-column: 1 / -1; }
 .property-market__parties { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-1); }
 .property-market__asset { justify-self: start; }
 .property-market__status { margin: 0; color: var(--cb-text-muted); }
 .property-market__status:empty { display: none; }
-@media (max-width: 34rem) { .property-market__row { grid-template-columns: 1fr; } .property-market__price { justify-self: start; } }
+@media (max-width: 34rem) { .property-market__row { grid-template-columns: 1fr; } .property-market__price, .property-market__city { justify-self: start; } }
 /* A building's Ownership page (js/building-ownership.js): one column, so a long plot id keeps the full width. */
 .building-ownership__row { grid-template-columns: 1fr; }
 .building-ownership__badges, .building-ownership__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-1) var(--cb-space-2); }
