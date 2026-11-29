@@ -304,7 +304,49 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     font: 600 13px/1.35 system-ui, sans-serif;
     box-shadow: var(--cb-shadow-sm);
 }
+.three-apartment-hover-note--info {
+    border-color: var(--cb-line-strong);
+    background: var(--cb-glass);
+    color: var(--cb-text-strong);
+}
 .three-apartment-hover-note[hidden] { display: none; }
+.three-xray-skip-labels {
+    position: absolute;
+    inset: 0;
+    z-index: var(--cb-z-local-1);
+    pointer-events: none;
+    overflow: hidden;
+}
+.three-xray-skip-labels[hidden] { display: none; }
+.xray-skip-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 2px 7px;
+    border: 1px solid var(--cb-line-strong);
+    border-radius: var(--cb-radius-pill);
+    background: var(--cb-glass-veil);
+    color: var(--cb-text-strong);
+    font-size: var(--cb-text-xs);
+    font-weight: var(--cb-weight-semibold);
+    line-height: 1.35;
+    white-space: nowrap;
+    box-shadow: var(--cb-shadow-sm);
+    backdrop-filter: blur(var(--cb-panel-blur));
+    -webkit-backdrop-filter: blur(var(--cb-panel-blur));
+    will-change: transform;
+}
+.xray-skip-label[hidden] { display: none; }
+.leaflet-div-icon.cb-xray-skip-icon {
+    background: transparent;
+    border: 0;
+    pointer-events: none;
+}
+.cb-xray-skip-icon .xray-skip-label {
+    position: static;
+    display: inline-block;
+    transform: translate(-50%, -50%);
+}
 .three-apartment-target { cursor: pointer; }
 /* X-ray's storey drag (three-storey-drag.js): the open storey's wall is grabbed, a lower storey's clicked. */
 .three-storey-grab { cursor: ns-resize; }

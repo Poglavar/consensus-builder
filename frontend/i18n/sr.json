@@ -6779,6 +6779,16 @@
             "accessViewPoint": "Tačkasti pristup",
             "accessViewCorridor": "Hodnik",
             "northOrientationOnly": "Samo severna orijentacija",
+            "xraySkip": {
+                "public": "Javna zgrada",
+                "industrial": "Industrijska zgrada",
+                "office": "Poslovna zgrada",
+                "noHeight": "Nema podatka o visini",
+                "customModel": "3D model",
+                "tooSmall": "Premalo za osnovu",
+                "tooFar": "Približi za rendgen",
+                "unavailable": "Podaci o ulicama nedostupni"
+            },
             "apartments": "Станови",
             "suggestedApartments": "Станови из процењеног тлоцрта",
             "apartmentOption": "Спрат {{level}} · Стан {{number}}",

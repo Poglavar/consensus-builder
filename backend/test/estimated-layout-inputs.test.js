@@ -88,6 +88,30 @@ describe('estimated layout inputs', () => {
         expect(inputs.existingShape(square({}), null, page)).toBeNull();
     });
 
+    it('reports short skip reasons for buildings without X-ray in both Built and Proposed scopes', () => {
+        const page = { buildingUse, buildingHeight: require('../../frontend/js/building-height.js') };
+        expect(inputs.existingSkipReason(square({ floors: 4, use: 'public' }), null, page)).toBe('public');
+        expect(inputs.existingSkipReason(square({ use: 'public' }), null, page)).toBe('public');
+        expect(inputs.existingSkipReason(square({ floors: 4, use: 'office' }), null, page)).toBe('office');
+        expect(inputs.existingSkipReason(square({ floors: 4, use: 'industrial' }), null, page)).toBe('industrial');
+        expect(inputs.existingSkipReason(square({}), { height_source: 'estimated', z_min: 0, z_max: 9 }, page)).toBe('no-height');
+        expect(inputs.existingSkipReason(square({ floors: 4 }), null, page)).toBeNull();
+        expect(inputs.existingSkipReason(square({ floors: 4, floorPlansAvailable: {} }), null, page)).toBeNull();
+
+        expect(inputs.plannedSkipReason(square({ modelUrl: 'x.glb' }), env())).toBe('custom-model');
+        expect(inputs.plannedSkipReason(square({ use: 'public' }), env())).toBe('public');
+        expect(inputs.plannedSkipReason(square({ use: 'industrial' }), env())).toBe('industrial');
+        expect(inputs.plannedSkipReason(square({ use: 'office' }), env())).toBeNull();
+        expect(inputs.plannedSkipReason(square({ floorPlans: {} }), env())).toBeNull();
+
+        expect(inputs.skipReasonLabel('public')).toBe('Public building');
+        expect(inputs.skipReasonLabel('office')).toBe('Office building');
+        expect(inputs.skipReasonLabel('no-height')).toBe('No height data');
+        expect(inputs.skipReasonLabel('too-small')).toBe('Too small for layout');
+        expect(inputs.skipReasonLabel('too-far')).toBe('Move closer for X-ray');
+        expect(inputs.skipReasonLabel('unknown')).toBe('');
+    });
+
     it('keeps an existing building in the Built scope by whether a proposed building covers it', () => {
         const turf = require('@turf/turf');
         const old = turf.polygon([[[16, 45], [16.0002, 45], [16.0002, 45.0002], [16, 45.0002], [16, 45]]]);

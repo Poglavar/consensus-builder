@@ -5587,6 +5587,16 @@
             "accessViewPoint": "وصول نقطي",
             "accessViewCorridor": "ممر",
             "northOrientationOnly": "اتجاه شمالي فقط",
+            "xraySkip": {
+                "public": "مبنى عام",
+                "industrial": "مبنى صناعي",
+                "office": "مبنى مكاتب",
+                "noHeight": "لا توجد بيانات ارتفاع",
+                "customModel": "نموذج ثلاثي الأبعاد",
+                "tooSmall": "صغير جداً للمخطط",
+                "tooFar": "اقترب لعرض الأشعة",
+                "unavailable": "بيانات الشوارع غير متاحة"
+            },
             "apartments": "الشقق",
             "suggestedApartments": "الشقق في المخطط التقديري",
             "apartmentOption": "الطابق {{level}} · الشقة {{number}}",

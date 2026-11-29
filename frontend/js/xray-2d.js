@@ -222,7 +222,7 @@
     const state = {
         installed: false, active: false, drawn: 0, scope: null, access: 'auto', address: null, cut: null, collapsed: false,
         hoverLevel: null, plans: new WeakMap(), asking: 0, idleWaiters: [], abort: new AbortController(), layoutsUnsubscribe: null,
-        drawQueued: false, layers: null, renderer: null, flagged: [], tooltip: null, hovered: null, entries: [], modulesLoading: null,
+        drawQueued: false, layers: null, renderer: null, flagged: [], skipped: [], tooltip: null, hovered: null, entries: [], modulesLoading: null,
         drawnEntries: new Map(), entryIds: new WeakMap(), nextEntryId: 0,
         flatLayers: [], summary: { buildings: 0, apartments: 0, flagged: 0, waiting: 0, unavailable: 0, models: 0, storeys: 0 },
         // Built: the 3D blocks around the centre (heights, floor-model marks), and per building
@@ -451,7 +451,8 @@
                 // As in the model view, an existing building shows only the slices that have a layout: a
                 // shed too small for a stair core is no flagged building to point out.
                 const entry = layout ? entryOf(layout, building) : null;
-                answer({ entry: entry?.slices.some(slice => slice.floorPlans) ? { ...entry, slices: entry.slices.filter(slice => slice.floorPlans) } : null });
+                const hasPlans = !!entry?.slices.some(slice => slice.floorPlans);
+                answer({ entry: hasPlans ? { ...entry, slices: entry.slices.filter(slice => slice.floorPlans) } : null, tooSmall: !!entry && !hasPlans });
             }, error => {
                 if (error.name === 'AbortError') return;
                 // Its streets, neighbours or 3D block could not be loaded: no layout rather than one with other flats.
@@ -525,7 +526,7 @@
             if (name === PANE) pane.style.pointerEvents = 'none';
         }
         state.renderer = { plan: global.L.svg({ pane: PANE }), flats: global.L.svg({ pane: FLAT_PANE }) };
-        state.layers = { plan: global.L.layerGroup().addTo(map), flats: global.L.layerGroup().addTo(map) };
+        state.layers = { plan: global.L.layerGroup().addTo(map), flats: global.L.layerGroup().addTo(map), labels: global.L.layerGroup().addTo(map) };
         return state.layers;
     }
 
@@ -534,7 +535,9 @@
         state.drawnEntries.clear();
         state.layers?.plan.clearLayers();
         state.layers?.flats.clearLayers();
+        state.layers?.labels?.clearLayers();
         state.flagged = [];
+        state.skipped = [];
         state.flatLayers = [];
         hideTooltip();
     }
@@ -557,12 +560,15 @@
         if (state.tooltip && map && map.hasLayer(state.tooltip)) map.removeLayer(state.tooltip);
     }
 
-    // Flagged slices are not interactive (the parcel beneath keeps its clicks), so their reasons follow
-    // the pointer instead: the map reports every move, and the slice under it is looked up.
+    // Flagged slices and skipped buildings are not interactive (the parcel beneath keeps its clicks),
+    // so their reasons follow the pointer instead: the map reports every move, and what lies under it is looked up.
     function onPointerMove(event) {
         const map = global.map;
-        const hit = event && event.latlng ? flaggedAt(state.flagged, [event.latlng.lng, event.latlng.lat], global.turf) : null;
-        const lines = hit ? tooltipLines(hit.warnings) : [];
+        const point = event && event.latlng ? [event.latlng.lng, event.latlng.lat] : null;
+        const flaggedHit = point ? flaggedAt(state.flagged, point, global.turf) : null;
+        const skipHit = !flaggedHit && point ? flaggedAt(state.skipped, point, global.turf) : null;
+        const hit = flaggedHit || skipHit;
+        const lines = flaggedHit ? tooltipLines(flaggedHit.warnings) : (skipHit ? [skipHit.label] : []);
         if (!lines.length) { if (state.hovered) hideTooltip(); return; }
         if (!state.tooltip) state.tooltip = global.L.tooltip({ className: 'cb-suggested-layout-tooltip', direction: 'top', offset: [0, -12], opacity: 1 });
         if (hit !== state.hovered) {
@@ -577,6 +583,92 @@
         }
         state.tooltip.setLatLng(event.latlng);
         if (!map.hasLayer(state.tooltip)) state.tooltip.addTo(map);
+    }
+
+    function drawSkipLabels(map, turf) {
+        state.layers?.labels?.clearLayers();
+        state.skipped = [];
+        const inputs = global.EstimatedLayoutInputs;
+        if (!inputs?.skipReasonLabel || !state.scope) return;
+        const bounds = map.getBounds?.();
+        if (!bounds) return;
+        const bbox = [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()];
+        const centre = map.getCenter?.();
+        const items = [];
+        const push = (feature, reason) => {
+            if (!reason || !feature?.geometry) return;
+            const label = inputs.skipReasonLabel(reason, t);
+            if (!label) return;
+            const box = bboxOf(feature, turf);
+            if (!box) return;
+            const lng = (box[0] + box[2]) / 2, lat = (box[1] + box[3]) / 2;
+            const dist = centre ? Math.hypot(lng - centre.lng, lat - centre.lat) : 0;
+            const entry = { footprint: feature, reason, label, lat, lng, dist, priority: reason === 'too-far' ? 1 : 0 };
+            state.skipped.push(entry);
+            items.push(entry);
+        };
+
+        if (state.scope === 'built') {
+            const built = state.built;
+            const scope = global.PlanningViews?.getState?.()?.existingScope || 'all';
+            const proposed = Array.isArray(global.proposedBuildings) ? global.proposedBuildings : [];
+            const env = { buildingUse: global.BuildingUse, buildingHeight: global.BuildingHeight };
+            for (const feature of withinBbox(global.buildingFeaturePool, bbox, turf)) {
+                if (!inputs.existingInScope(feature, scope, proposed, turf)) continue;
+                const p = feature.properties || {};
+                const id = p.object_id ?? p.id ?? feature.id;
+                const key = blockKey(p.source, id);
+                if (built.estimatesPending.has(key) || built.modelsPending.has(key)) continue;
+                if (built.models.get(key)?.entry || built.estimates.get(key)?.entry) continue;
+                const record = built.blocks.get(key) || null;
+                let reason = inputs.existingSkipReason(feature, record, env);
+                if (!reason) {
+                    const ans = built.estimates.get(key);
+                    if (ans?.unavailable) reason = 'unavailable';
+                    else if (ans?.tooSmall) reason = 'too-small';
+                    else if (built.blocksReady) reason = 'too-far';
+                }
+                if (reason) push(feature, reason);
+            }
+        } else {
+            const proposed = Array.isArray(global.proposedBuildings) ? global.proposedBuildings : [];
+            const env = { buildingUse: global.BuildingUse, proposedBuildings: proposed };
+            for (const feature of withinBbox(proposed, bbox, turf)) {
+                const reason = inputs.plannedSkipReason(feature, env);
+                if (reason) push(feature, reason);
+            }
+            for (const item of state.flagged) push(item.footprint, 'too-small');
+        }
+
+        if (!items.length || typeof global.L?.divIcon !== 'function' || typeof global.L?.marker !== 'function'
+            || typeof map.latLngToContainerPoint !== 'function') return;
+        items.sort((a, b) => a.priority - b.priority || a.dist - b.dist);
+        const placed = [];
+        const maxLabels = 10, padX = 10, padY = 6, boxH = 22;
+        const size = map.getSize?.();
+        for (const item of items) {
+            if (placed.length >= maxLabels) break;
+            const pt = map.latLngToContainerPoint([item.lat, item.lng]);
+            if (size && (pt.x < 68 || pt.x > size.x - 68 || pt.y < 64 || pt.y > size.y - 40)) continue;
+            const halfW = Math.max(46, item.label.length * 3.6 + 10);
+            const left = pt.x - halfW - padX, right = pt.x + halfW + padX;
+            const top = pt.y - boxH / 2 - padY, bottom = pt.y + boxH / 2 + padY;
+            if (placed.some(box => left < box.right && right > box.left && top < box.bottom && bottom > box.top)) continue;
+            placed.push({ left, right, top, bottom });
+            const el = global.document?.createElement?.('span');
+            let html = '';
+            if (el) {
+                el.className = 'xray-skip-label';
+                el.dataset.reason = item.reason;
+                el.textContent = item.label;
+                html = el.outerHTML;
+            }
+            if (!html) continue;
+            global.L.marker([item.lat, item.lng], {
+                pane: PANE, interactive: false, keyboard: false,
+                icon: global.L.divIcon({ className: 'cb-xray-skip-icon', html, iconSize: null })
+            }).addTo(state.layers.labels);
+        }
     }
 
     const flatName = unit => {
@@ -726,7 +818,9 @@
                 state.drawnEntries.delete(key);
             }
         }
-        if (state.hovered && !state.flagged.some(item => item.footprint === state.hovered.footprint)) hideTooltip();
+        drawSkipLabels(map, turf);
+        if (state.hovered && !state.flagged.some(item => item.footprint === state.hovered.footprint)
+            && !state.skipped.some(item => item.footprint === state.hovered.footprint)) hideTooltip();
         state.summary = summary;
         syncControls(entries, rounds);
     }

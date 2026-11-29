@@ -6767,6 +6767,16 @@
             "accessViewPoint": "Acceso puntual",
             "accessViewCorridor": "Pasillo",
             "northOrientationOnly": "Orientación solo al norte",
+            "xraySkip": {
+                "public": "Edificio público",
+                "industrial": "Edificio industrial",
+                "office": "Edificio de oficinas",
+                "noHeight": "Sin datos de altura",
+                "customModel": "Modelo 3D",
+                "tooSmall": "Demasiado pequeño",
+                "tooFar": "Acércate para rayos X",
+                "unavailable": "Sin datos de calles"
+            },
             "apartments": "Apartamentos",
             "suggestedApartments": "Viviendas en la distribución estimada",
             "apartmentOption": "Planta {{level}} · Apartamento {{number}}",

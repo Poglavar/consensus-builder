@@ -6740,6 +6740,16 @@
             "accessViewPoint": "Секциялық кіру",
             "accessViewCorridor": "Дәліз",
             "northOrientationOnly": "Тек солтүстікке қарайтын",
+            "xraySkip": {
+                "public": "Қоғамдық ғимарат",
+                "industrial": "Өнеркәсіптік ғимарат",
+                "office": "Кеңсе ғимараты",
+                "noHeight": "Биіктік дерегі жоқ",
+                "customModel": "3D-модель",
+                "tooSmall": "Жоспар үшін тым шағын",
+                "tooFar": "Рентген үшін жақындатыңыз",
+                "unavailable": "Көше деректері қолжетімсіз"
+            },
             "apartments": "Пәтерлер",
             "suggestedApartments": "Болжамды пәтерлер",
             "apartmentOption": "{{level}}-қабат · Пәтер {{number}}",

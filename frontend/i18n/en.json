@@ -6740,6 +6740,16 @@
             "accessViewPoint": "Point access",
             "accessViewCorridor": "Corridor",
             "northOrientationOnly": "North orientation only",
+            "xraySkip": {
+                "public": "Public building",
+                "industrial": "Industrial building",
+                "office": "Office building",
+                "noHeight": "No height data",
+                "customModel": "3D model",
+                "tooSmall": "Too small for layout",
+                "tooFar": "Move closer for X-ray",
+                "unavailable": "Street data unavailable"
+            },
             "apartments": "Apartments",
             "suggestedApartments": "Estimated apartments",
             "apartmentOption": "Floor {{level}} · Apartment {{number}}",

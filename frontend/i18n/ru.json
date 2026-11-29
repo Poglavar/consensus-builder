@@ -6830,6 +6830,16 @@
             "accessViewPoint": "Секционный (точечный) доступ",
             "accessViewCorridor": "Коридор",
             "northOrientationOnly": "Только северная ориентация",
+            "xraySkip": {
+                "public": "Общественное здание",
+                "industrial": "Промышленное здание",
+                "office": "Офисное здание",
+                "noHeight": "Нет данных о высоте",
+                "customModel": "3D-модель",
+                "tooSmall": "Слишком мало для плана",
+                "tooFar": "Приблизьте для рентгена",
+                "unavailable": "Нет данных об улицах"
+            },
             "apartments": "Квартиры",
             "suggestedApartments": "Квартиры по расчётной планировке",
             "apartmentOption": "Этаж {{level}} · Квартира {{number}}",

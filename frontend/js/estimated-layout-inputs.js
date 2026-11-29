@@ -96,6 +96,46 @@
         return height ? { subject: feature, heightM: height.heightM, heightEstimated: height.estimated } : null;
     }
 
+    // Why an existing building is not shown in Built X-ray, or null when it has a floor model or is
+    // eligible for an estimated layout: stated non-layout use first, else missing height data.
+    function existingSkipReason(feature, record, env) {
+        const props = feature?.properties || {};
+        if (!feature?.geometry || props.floorPlansAvailable || record?.floorPlansAvailable) return null;
+        const statedUse = env.buildingUse.normalize(props.use ?? record?.use);
+        if (statedUse && !env.buildingUse.housesPeople(statedUse)) return statedUse;
+        const height = env.buildingHeight.flatsHeight(props, record, record ? env.buildingHeight.recordHeightM(record) : null);
+        return height ? null : 'no-height';
+    }
+
+    // Why a proposed building is not shown in Proposed X-ray, or null when it has floor plans or is
+    // eligible for an estimated layout.
+    function plannedSkipReason(feature, env) {
+        if (!feature?.geometry || feature.properties?.floorPlans) return null;
+        if (feature.properties?.modelUrl) return 'custom-model';
+        const parts = steppedParts(feature, env.proposedBuildings);
+        const unsupported = parts.map(part => env.buildingUse.statedUse(part.properties))
+            .find(stated => stated && !env.buildingUse.hasSuggestedLayout(stated));
+        return unsupported || null;
+    }
+
+    const SKIP_REASON_COPY = Object.freeze({
+        public: ['threeMode.controls.xraySkip.public', 'Public building'],
+        industrial: ['threeMode.controls.xraySkip.industrial', 'Industrial building'],
+        office: ['threeMode.controls.xraySkip.office', 'Office building'],
+        'no-height': ['threeMode.controls.xraySkip.noHeight', 'No height data'],
+        'custom-model': ['threeMode.controls.xraySkip.customModel', '3D model'],
+        'too-small': ['threeMode.controls.xraySkip.tooSmall', 'Too small for layout'],
+        'too-far': ['threeMode.controls.xraySkip.tooFar', 'Move closer for X-ray'],
+        unavailable: ['threeMode.controls.xraySkip.unavailable', 'Street data unavailable']
+    });
+
+    function skipReasonLabel(reason, translate) {
+        const entry = SKIP_REASON_COPY[reason];
+        if (!entry) return '';
+        const t = typeof translate === 'function' ? translate : (_key, fallback) => fallback;
+        return t(entry[0], entry[1]);
+    }
+
     // Whether an existing building belongs to the Built scope's buildings (PlanningViews existingScope):
     // 'all', 'surviving' (no proposed building covers more than 1 m² of it) or 'removed' (one does).
     // `onClipError(error, a, b)` hears a failed intersection, which counts as no overlap.
@@ -229,5 +269,5 @@
         };
     }
 
-    return { steppedParts, shape, planned, existingShape, existingInScope, existing, roads, appliedCorridorLines, corridorLines, parcelsIn, streetReader, pageEnv };
+    return { steppedParts, shape, planned, existingShape, existingSkipReason, plannedSkipReason, skipReasonLabel, existingInScope, existing, roads, appliedCorridorLines, corridorLines, parcelsIn, streetReader, pageEnv };
 });

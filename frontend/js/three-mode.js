@@ -117,6 +117,12 @@
     let suppressClickAfterStoreyDrag = false;
     const storeyPointerListeners = { pointerdown: storeyPointerDown, pointermove: storeyPointerMove, pointerup: storeyPointerUp, pointercancel: storeyPointerUp };
     let apartmentHoverNote = null;
+    let xraySkipLabelsEl = null;
+    let xraySkipLabelPool = [];
+    const MAX_XRAY_SKIP_LABELS = 10;
+    const xraySkipRaycaster = new THREE.Raycaster();
+    const xraySkipNdc = new THREE.Vector2();
+    const xraySkipProj = new THREE.Vector3();
     const renderedFloorPlanKeys = new Set();
     const retainedFloorPlans = floorPlanRenderer.createRetainedPlans();   // kept in view through a rebuild (three-floor-plans.js)
     // Suggested default layouts (default-floor-plans.js) for proposed buildings without a modelled
@@ -10632,17 +10638,19 @@
             if (!suggestedExistingInScope(feature, window.PlanningViews?.getState()?.existingScope || 'all', proposed)) return settle(null);
             // The layout worker takes one calculation at a time: plans wait their turn, also behind
             // one a previous build left running, and one no longer wanted is skipped.
+            let inputsUnavailable = false;
             const run = state.queue.then(() => current() ? layoutsPage().existing(feature, layoutOptions())
                 .then(layout => layout ?? null, error => {
                     if (error.code !== 'inputs-unavailable') throw error;
                     suggestedPlanTotals.unavailable++;
+                    inputsUnavailable = true;
                     return null;
                 }) : null);
             state.queue = run.catch(() => {
                 // The awaiting caller handles this building's error. Let the next queued building start.
             });
             const layout = await run;
-            if (!layout) return settle(null);
+            if (!layout) return settle(inputsUnavailable ? { groups: [], skipReason: 'unavailable' } : null);
             const { planned } = layout, heightEstimated = layout.request.heightEstimated;
             for (const [sliceIndex, slice] of planned.slices.entries()) {
                 if (!current()) return settle(null);
@@ -10656,7 +10664,9 @@
                     groups.push(group);
                 }
             }
-            settle(groups.length ? { groups, heightEstimated: heightEstimated || null } : null);
+            settle(groups.length
+                ? { groups, heightEstimated: heightEstimated || null }
+                : { groups: [], skipReason: 'too-small' });
         } catch (error) {
             if (error.name === 'AbortError') { if (state.pending.get(key) === token) state.pending.delete(key); removeSuggestedExistingGroups(groups); return; }
             floorPlanErrors++;
@@ -10943,6 +10953,221 @@
         if (floorCutawayControl) floorCutawayControl.hidden = !xrayOn || !floorCutawayLevels.length || !xrayZoomNote.hidden;
     }
 
+    function ensureXraySkipLabels() {
+        if (!threeContainer) return null;
+        if (xraySkipLabelsEl && xraySkipLabelsEl.parentElement === threeContainer) return xraySkipLabelsEl;
+        xraySkipLabelsEl = document.createElement('div');
+        xraySkipLabelsEl.id = 'three-xray-skip-labels';
+        xraySkipLabelsEl.className = 'three-xray-skip-labels';
+        xraySkipLabelsEl.setAttribute('aria-hidden', 'true');
+        xraySkipLabelsEl.hidden = true;
+        xraySkipLabelPool = [];
+        for (let i = 0; i < MAX_XRAY_SKIP_LABELS; i++) {
+            const pill = document.createElement('span');
+            pill.className = 'xray-skip-label';
+            pill.hidden = true;
+            xraySkipLabelsEl.appendChild(pill);
+            xraySkipLabelPool.push(pill);
+        }
+        threeContainer.appendChild(xraySkipLabelsEl);
+        return xraySkipLabelsEl;
+    }
+
+    function existingBuildingSkipReason(key, feature) {
+        if (!key || !feature) return null;
+        if (suggestedExisting.pending.has(key) || floorModelLoads.pending.has(key)) return null;
+        if (existingFloorPlanGroups.has(key)) return null;
+        const answer = suggestedExisting.answers.get(key);
+        if (answer?.groups?.some(group => group.visible && group.userData.detailVisible !== false)) return null;
+        const record = suggestedExistingRecords().get(key) || null;
+        const env = { buildingUse: window.BuildingUse, buildingHeight: window.BuildingHeight };
+        const direct = window.EstimatedLayoutInputs?.existingSkipReason?.(feature, record, env) || null;
+        if (direct) return direct;
+        if (answer?.skipReason) return answer.skipReason;
+        if (answer?.groups?.length) return 'too-far';
+        // Eligible building outside the nearby cap or load radius.
+        return 'too-far';
+    }
+
+    function meshLabelWorldPoint(mesh, target, fallbackZ = null) {
+        if (!mesh?.isMesh || !mesh.geometry) return null;
+        let bounds = mesh.userData._xrayLabelBounds;
+        if (bounds === undefined) {
+            mesh.geometry.computeBoundingBox();
+            const box = mesh.geometry.boundingBox;
+            bounds = box && (box.max.z - box.min.z) >= 0.5
+                ? { cx: (box.min.x + box.max.x) / 2, cy: (box.min.y + box.max.y) / 2, minZ: box.min.z, maxZ: box.max.z }
+                : null;
+            mesh.userData._xrayLabelBounds = bounds;
+        }
+        if (!bounds) return null;
+        mesh.updateWorldMatrix(true, false);
+        const top = target.set(bounds.cx, bounds.cy, bounds.maxZ).applyMatrix4(mesh.matrixWorld);
+        if (fallbackZ === null) return top;
+        const proj = xraySkipProj.copy(top).project(camera);
+        if (proj.z >= -1 && proj.z <= 1 && proj.y <= 0.84) return top;
+        // A tall tower whose roof rises above the top of the frame anchors at a visible height on its shaft.
+        const base = new THREE.Vector3(bounds.cx, bounds.cy, bounds.minZ).applyMatrix4(mesh.matrixWorld);
+        const clampedZ = Math.max(base.z + 2, Math.min(top.z, fallbackZ));
+        return target.set(top.x, top.y, clampedZ);
+    }
+
+    function buildingKeyOfMesh(mesh) {
+        for (let node = mesh; node && node !== scene; node = node.parent) {
+            if (node.userData?.heightKey) return node.userData.heightKey;
+            const feature = node.userData?.planningBuiltFeature;
+            if (feature) {
+                const props = feature.properties || {};
+                return threeBuildingKey({ source: props.source, object_id: props.object_id ?? props.id ?? feature.id });
+            }
+        }
+        return null;
+    }
+
+    function buildingFeatureOfMesh(mesh) {
+        for (let node = mesh; node && node !== scene; node = node.parent) {
+            if (node.userData?.planningBuiltFeature) return node.userData.planningBuiltFeature;
+        }
+        return null;
+    }
+
+    function xraySkipReasonAtPointer(pointer) {
+        if (!xrayScope || !isActive || realisticLayerActive || !camera || !renderer || !pointer) return '';
+        const group = xrayScope === 'built' ? existingBuildingsGroup : proposedBuildingsGroup;
+        if (!group || !group.visible) return '';
+        const rect = renderer.domElement.getBoundingClientRect();
+        if (!rect.width || !rect.height) return '';
+        xraySkipNdc.set((pointer.x - rect.left) / rect.width * 2 - 1, -(pointer.y - rect.top) / rect.height * 2 + 1);
+        xraySkipRaycaster.setFromCamera(xraySkipNdc, camera);
+        const meshes = [];
+        const shells = replacedXrayShells();
+        group.traverseVisible(node => {
+            if (!node.isMesh || node.isInstancedMesh) return;
+            if (shells?.size) {
+                for (let cur = node; cur && cur !== group; cur = cur.parent) if (shells.has(cur)) return;
+            }
+            meshes.push(node);
+        });
+        if (!meshes.length) return '';
+        const hit = xraySkipRaycaster.intersectObjects(meshes, false)[0];
+        if (!hit) return '';
+        if (xrayScope === 'built') {
+            const feature = buildingFeatureOfMesh(hit.object);
+            const key = buildingKeyOfMesh(hit.object);
+            const reason = existingBuildingSkipReason(key, feature);
+            return window.EstimatedLayoutInputs?.skipReasonLabel?.(reason, threeI18n) || '';
+        }
+        if (hit.object.userData?.cbSuggestedLayoutWarnings) {
+            return window.EstimatedLayoutInputs?.skipReasonLabel?.('too-small', threeI18n) || '';
+        }
+        const proposalId = hit.object.userData?.proposalId;
+        const proposed = Array.isArray(window.proposedBuildings) ? window.proposedBuildings : [];
+        const feature = proposed.find(item => proposalId != null && String(item?.properties?.proposalId) === String(proposalId)
+            && window.EstimatedLayoutInputs?.plannedSkipReason?.(item, { buildingUse: window.BuildingUse, proposedBuildings: proposed }));
+        if (!feature) return '';
+        const reason = window.EstimatedLayoutInputs.plannedSkipReason(feature, { buildingUse: window.BuildingUse, proposedBuildings: proposed });
+        return window.EstimatedLayoutInputs.skipReasonLabel(reason, threeI18n);
+    }
+
+    function updateXraySkipLabels() {
+        const container = ensureXraySkipLabels();
+        if (!container) return;
+        const active = isActive && !!xrayScope && !realisticLayerActive && !xrayBuiltOutOfReach && !!camera && !!renderer;
+        if (!active || (xrayScope === 'built' && existingBuildingsGroup?.visible === false)
+            || (xrayScope === 'proposed' && proposedBuildingsGroup?.visible === false)) {
+            container.hidden = true;
+            return;
+        }
+        const rect = renderer.domElement.getBoundingClientRect();
+        const width = rect.width, height = rect.height;
+        if (!width || !height) { container.hidden = true; return; }
+        const k = lifeMercatorK();
+        const maxDistM = xrayScope === 'built' ? floorPlanProximity.DEFAULTS.loadRadiusM : 260;
+        const camX = camera.position.x / k, camY = camera.position.y / k, camZ = camera.position.z / k;
+        const shells = replacedXrayShells();
+        const items = [];
+        const seenKeys = new Set();
+
+        const pushCandidate = (key, worldPoint, reason) => {
+            if (!reason || seenKeys.has(key)) return;
+            const distM = Math.hypot(worldPoint.x / k - camX, worldPoint.y / k - camY, worldPoint.z / k - camZ);
+            if (distM > maxDistM) return;
+            xraySkipProj.copy(worldPoint).project(camera);
+            if (xraySkipProj.z < -1 || xraySkipProj.z > 1) return;
+            const px = (xraySkipProj.x * 0.5 + 0.5) * width;
+            const py = (-xraySkipProj.y * 0.5 + 0.5) * height;
+            if (px < 68 || px > width - 68 || py < 64 || py > height - 40) return;
+            const label = window.EstimatedLayoutInputs?.skipReasonLabel?.(reason, threeI18n) || '';
+            if (!label) return;
+            seenKeys.add(key);
+            // Specific domain reasons (public, office, no-height, too-small) sort ahead of generic distance hints.
+            const priority = reason === 'too-far' ? 1 : 0;
+            items.push({ px, py, distM, priority, reason, label });
+        };
+
+        const fallbackZ = Math.max(8 * k, camera.position.z * 0.45);
+        if (xrayScope === 'built' && existingBuildingsGroup) {
+            const worldPoint = new THREE.Vector3();
+            existingBuildingsGroup.traverseVisible(node => {
+                if (!node.isMesh || node.isInstancedMesh) return;
+                if (shells?.size) {
+                    for (let cur = node; cur && cur !== existingBuildingsGroup; cur = cur.parent) if (shells.has(cur)) return;
+                }
+                const feature = buildingFeatureOfMesh(node);
+                const key = buildingKeyOfMesh(node);
+                if (!key || !feature || seenKeys.has(key)) return;
+                const reason = existingBuildingSkipReason(key, feature);
+                if (!reason) return;
+                if (!meshLabelWorldPoint(node, worldPoint, fallbackZ)) return;
+                pushCandidate(key, worldPoint, reason);
+            });
+        } else if (xrayScope === 'proposed' && proposedBuildingsGroup) {
+            const worldPoint = new THREE.Vector3();
+            proposedBuildingsGroup.traverseVisible(node => {
+                if (!node.isMesh || !node.userData?.cbSuggestedLayoutWarnings) return;
+                if (!meshLabelWorldPoint(node, worldPoint, fallbackZ)) return;
+                pushCandidate(`flagged:${node.uuid}`, worldPoint, 'too-small');
+            });
+            const proposed = Array.isArray(window.proposedBuildings) ? window.proposedBuildings : [];
+            const env = { buildingUse: window.BuildingUse, proposedBuildings: proposed };
+            for (let i = 0; i < proposed.length; i++) {
+                const feature = proposed[i];
+                const reason = window.EstimatedLayoutInputs?.plannedSkipReason?.(feature, env) || null;
+                if (!reason) continue;
+                try {
+                    const [lng, lat] = turf.centroid(feature).geometry.coordinates;
+                    const [x, y] = latLngToXY(lat, lng);
+                    const z = estimateBuildingHeightMeters(feature) * k;
+                    pushCandidate(`prop:${i}`, worldPoint.set(x, y, z), reason);
+                } catch (_) { /* skip unmeasurable geometry */ }
+            }
+        }
+
+        if (!items.length) {
+            container.hidden = true;
+            return;
+        }
+        items.sort((a, b) => a.priority - b.priority || a.distM - b.distM);
+        const placed = [];
+        let used = 0;
+        const padX = 10, padY = 6, boxH = 22;
+        for (const item of items) {
+            if (used >= xraySkipLabelPool.length) break;
+            const halfW = Math.max(46, item.label.length * 3.6 + 10);
+            const left = item.px - halfW - padX, right = item.px + halfW + padX;
+            const top = item.py - boxH - padY, bottom = item.py + padY;
+            if (placed.some(box => left < box.right && right > box.left && top < box.bottom && bottom > box.top)) continue;
+            placed.push({ left, right, top, bottom });
+            const pill = xraySkipLabelPool[used++];
+            if (pill.textContent !== item.label) pill.textContent = item.label;
+            pill.dataset.reason = item.reason;
+            pill.style.transform = `translate3d(${Math.round(item.px)}px, ${Math.round(item.py)}px, 0) translate(-50%, -100%)`;
+            pill.hidden = false;
+        }
+        for (let i = used; i < xraySkipLabelPool.length; i++) xraySkipLabelPool[i].hidden = true;
+        container.hidden = used === 0;
+    }
+
     // Zoom in: keeps the heading and pitch and brings the camera to the building whose apartments are
     // being chosen, else the floor-plan building nearest the view's centre, close enough for its storeys.
     const XRAY_ZOOM_RANGE_M = Math.round(floorPlanProximity.DETAIL_DEFAULTS.radiusM * 0.6);
@@ -11012,6 +11237,7 @@
         updateSkyAndWindows();
         updateAtmosphere(renderedSceneVisualRevision !== sceneVisualRevision);
         apartmentHover?.update(!!xrayScope);
+        updateXraySkipLabels();
         floorPlanRenderer.renderCutaway(renderer, scene, camera,
             sectionedModels.size ? [floorPlanGroup, ...[...sectionedModels].filter(wrapper => wrapper.parent)] : floorPlanGroup,
             xrayScope && floorCutawayLevel !== null && floorCutawayLevel < 0, replacedXrayShells());
@@ -12301,9 +12527,14 @@
                 showStoreyHover(storeyTargetOfHit(hit));
                 const canSelect = picked?.region.kind !== 'non-apartment' && !!apartmentSelectionKey(picked?.floor.parent);
                 renderer.domElement.classList.toggle('three-apartment-target', canSelect);
-                apartmentHoverNote.hidden = picked?.region.flag !== 'north-single-aspect';
+                const northFlag = picked?.region.flag === 'north-single-aspect';
+                const skipText = !picked && !northFlag ? xraySkipReasonAtPointer(pointer) : '';
+                const text = northFlag
+                    ? threeI18n('threeMode.controls.northOrientationOnly', 'North orientation only')
+                    : skipText;
+                apartmentHoverNote.hidden = !text || !pointer;
                 if (apartmentHoverNote.hidden) return;
-                const text = threeI18n('threeMode.controls.northOrientationOnly', 'North orientation only');
+                apartmentHoverNote.classList.toggle('three-apartment-hover-note--info', !northFlag);
                 if (apartmentHoverNote.textContent !== text) apartmentHoverNote.textContent = text;
                 apartmentHoverNote.style.left = `${Math.max(8, Math.min(pointer.x + 14, window.innerWidth - apartmentHoverNote.offsetWidth - 8))}px`;
                 apartmentHoverNote.style.top = `${Math.max(8, Math.min(pointer.y + 16, window.innerHeight - apartmentHoverNote.offsetHeight - 8))}px`;
@@ -12720,6 +12951,9 @@
         stopLayoutWaits();
         apartmentHoverNote?.remove();
         apartmentHoverNote = null;
+        xraySkipLabelsEl?.remove();
+        xraySkipLabelsEl = null;
+        xraySkipLabelPool = [];
         disposeFloorPlans({ planned: true, models: true, existingSuggested: true });
         existingFloorPlanShells = new Map();
         // Full scene eviction releases every attached resource. Source caches release separately.
