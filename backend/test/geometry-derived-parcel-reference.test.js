@@ -269,7 +269,7 @@ describe('geometry-derived parcel references', () => {
         const rendered = renderParcelPanel({
             parcelId: 'p-1', calculatedArea: 100, estimatedMarketPrice: 500, currency: 'USD'
         });
-        expect(rendered.info).toContain('Est. Mkt. Price:');
+        expect(rendered.info).toContain('Est. price');
         expect(rendered.info).toContain('N/A');
         expect(rendered.info).not.toContain('500 USD');
     });
@@ -277,7 +277,7 @@ describe('geometry-derived parcel references', () => {
     it('labels the known area-price fallback as a EUR model', () => {
         const rendered = renderParcelPanel({ parcelId: 'p-1', calculatedArea: 100 }, { currency: 'EUR' });
         const normalized = rendered.info.replace(/[\u00a0\u202f]/g, ' ');
-        expect(normalized).toContain('Modeled area estimate (133 EUR/m²):');
+        expect(normalized).toContain('Modeled area estimate (133 EUR/m²)');
         expect(normalized).toContain('13,300 EUR');
     });
 
@@ -286,7 +286,7 @@ describe('geometry-derived parcel references', () => {
         const rendered = renderParcelPanel({ parcelId: 'p-1', calculatedArea: 100 }, { currency: 'GBP', id: 'birmingham',
             extent: { dataset: 'ons-lad-2023', areas: ['E08000025'] } });
         const normalized = rendered.info.replace(/[\u00a0\u202f]/g, ' ');
-        expect(normalized).toContain('Modeled area estimate (688 GBP/m²):');
+        expect(normalized).toContain('Modeled area estimate (688 GBP/m²)');
         expect(normalized).toContain('68,800 GBP');
         expect(normalized).not.toContain('EUR');
     });

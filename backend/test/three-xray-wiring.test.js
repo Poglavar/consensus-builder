@@ -156,7 +156,7 @@ describe('three-mode Xray wiring', () => {
         const stubs = {
             window: {},
             scope, built, planned, isolated, existingGroup: existingBuildingsGroup, proposedGroup: proposedBuildingsGroup, ineligibleGroup: ineligibleBuildingsGroup,
-            clearGroupChildren: clear, retireGroupAfterFrame: group => clear(group), disposeFloorPlans: vi.fn(), dropRetiringFloorPlans: vi.fn(),
+            clearGroupChildren: clear, retireGroupAfterFrame: group => clear(group), disposeFloorPlans: vi.fn(), retainedFloorPlans: { drop: vi.fn(() => 0) },
             buildingDisplayPolicy: { resolveBuiltDisplayPolicy: mode => ({ visible: mode !== 'off', material: mode, showSurviving: true, showDemolished: false }) },
             // Existing buildings draw in their own pair, pushed back in depth so a redraw on the same footprint wins.
             buildingMaterials: { xray: 'xray-material', solid: 'solid-material', ghost: 'ghost-material', builtSolid: 'built-solid-material', builtGhost: 'built-ghost-material' },
@@ -194,7 +194,7 @@ describe('three-mode Xray wiring', () => {
         await rebuild();
         // The designs' floor plans stay in view until the rebuild commits, which removes those it did not draw again.
         expect(c.disposeFloorPlans).toHaveBeenCalledExactlyOnceWith({ planned: true, keepPlanned: true });
-        expect(c.dropRetiringFloorPlans).toHaveBeenCalledOnce();
+        expect(c.retainedFloorPlans.drop).toHaveBeenCalledOnce();
         expect(c.buildNearbyProposalBuildings3D.mock.calls.map(call => call[1])).toEqual(scope === 'proposed' ? [] : ['built-ghost-material']);
         expect(c.buildProposedBuildings3D.mock.calls.map(call => call[1])).toEqual(scope === 'built' ? [] : ['solid-material']);
         expect(c.updateXrayControls).toHaveBeenCalledOnce();
@@ -227,7 +227,7 @@ describe('three-mode Xray wiring', () => {
         expect(c.buildProposedBuildings3D).not.toHaveBeenCalled();
         expect(c.proposedGroup.children).toEqual([{ id: 'proposal-survives' }]);
         expect(c.disposeFloorPlans).toHaveBeenCalledExactlyOnceWith({ planned: false, keepPlanned: true });
-        expect(c.dropRetiringFloorPlans).not.toHaveBeenCalled();
+        expect(c.retainedFloorPlans.drop).not.toHaveBeenCalled();
         expect(c.reconcileExistingFloorPlans).toHaveBeenCalledOnce();
         // Estimated layouts of existing buildings are asked for once the build has committed, in its material.
         expect(c.updateSuggestedExistingLayouts).toHaveBeenCalledExactlyOnceWith(true);
@@ -343,32 +343,36 @@ describe('three-mode Xray wiring', () => {
         const add = vi.fn(), create = vi.fn(() => ({ userData: { cbFloorPlan: true } }));
         const feature = { properties: { floorPlans: { registration: { corners: [[1, 2]] }, storeys: [{ id: 'f1' }] } } };
         const renderer = { createBuildingGroupCooperative: vi.fn(async () => create()), setCutaway: vi.fn() };
-        const [append] = extracted('appendBuildingFloorPlans', 'let xrayScope=null; let floorPlanGroup={add:this.add}; let renderedFloorPlanKeys=new Set(); const retiringFloorPlans=new Map(); let floorPlanErrors=0; let buildingsWorkGeneration=0;', { add, THREE: {}, turf: {}, sceneWork, floorPlanRenderer: renderer, floorPlanGeometry: {}, latLngToXY: () => [0, 0], isActive: true });
+        const [append] = extracted('appendBuildingFloorPlans', 'let xrayScope=null; let floorPlanGroup={add:this.add}; let renderedFloorPlanKeys=new Set(); const retainedFloorPlans={take:()=>null}; let floorPlanErrors=0; let buildingsWorkGeneration=0;', { add, THREE: {}, turf: {}, sceneWork, floorPlanRenderer: renderer, floorPlanGeometry: {}, latLngToXY: () => [0, 0], isActive: true });
         await expect(append(feature)).resolves.toBe(false);
         expect(create).not.toHaveBeenCalled();
         expect(add).not.toHaveBeenCalled();
-        const [enabledAppend] = extracted('appendBuildingFloorPlans', 'let xrayScope="proposed"; let floorCutawayLevel=1; let floorPlanGroup={add:this.add}; let renderedFloorPlanKeys=new Set(); const retiringFloorPlans=new Map(); let floorPlanErrors=0; let buildingsWorkGeneration=0;', { add, THREE: {}, turf: {}, sceneWork, isActive: true, floorPlanRenderer: renderer, floorPlanGeometry: {}, latLngToXY: () => [0, 0] });
+        const [enabledAppend] = extracted('appendBuildingFloorPlans', 'let xrayScope="proposed"; let floorCutawayLevel=1; let floorPlanGroup={add:this.add}; let renderedFloorPlanKeys=new Set(); const retainedFloorPlans={take:()=>null}; let floorPlanErrors=0; let buildingsWorkGeneration=0;', { add, THREE: {}, turf: {}, sceneWork, isActive: true, floorPlanRenderer: renderer, floorPlanGeometry: {}, latLngToXY: () => [0, 0] });
         await expect(enabledAppend(feature)).resolves.toMatchObject({ userData: { cbFloorPlan: true, floorPlanFamily: 'planned' } });
         await expect(enabledAppend(feature)).resolves.toBe(true); expect(create).toHaveBeenCalledTimes(1); expect(add).toHaveBeenCalledTimes(1);
     });
     it('a rebuild keeps the designs\' floor plans in view, takes back the same drawing and drops the rest at its commit', async () => {
-        const group = (key, proxy = 'solid') => ({ userData: { floorPlanFamily: 'planned', floorPlanKey: key, floorPlanProxy: proxy } });
+        const plansApi = require('../../frontend/js/three-floor-plans.js');
+        const group = (key, proxy = 'solid') => ({ userData: { cbFloorPlan: true, floorPlanFamily: 'planned', floorPlanKey: key, floorPlanProxy: proxy }, children: [], traverse() {} });
         const feature = { properties: { floorPlans: { registration: { corners: [[1, 2]] }, storeys: [{ id: 'f1' }] } } };
         const key = JSON.stringify([undefined, undefined, feature.properties.floorPlans.registration, ['f1']]);
-        const same = group(key), gone = group('other'), children = [same, gone], dispose = vi.fn(), create = vi.fn();
-        const plans = { children, add: item => children.push(item), remove: item => children.splice(children.indexOf(item), 1) };
+        const same = group(key), gone = group('other'), stale = group('stale', 'ghost'), children = [same, gone, stale], create = vi.fn();
+        const plans = { children, add: item => { if (!children.includes(item)) children.push(item); item.parent = plans; }, remove: item => { children.splice(children.indexOf(item), 1); item.parent = null; } };
         children.forEach(item => { item.parent = plans; });
-        const [disposePlans, c] = extracted('disposeFloorPlans', 'let floorPlanGroup=this.plans; let renderedFloorPlanKeys=new Set(); let floorPlanErrors=0; const existingFloorPlanGroups=new Map(); const suggestedPlanTotals={}; const suggestedPlanByParcel=new Map(); const suggestedPlanByProposal=new Map(); const suggestedSteppedDone=new Map(); const retiringFloorPlans=this.retiring; let xrayScope="proposed"; let floorCutawayLevel=null; let buildingsWorkGeneration=0;',
-            { plans, retiring: new Map(), isActive: true, THREE: {}, turf: {}, sceneWork, floorPlanGeometry: {}, latLngToXY: () => [0, 0], resetSuggestedExisting: vi.fn(),
-                floorPlanRenderer: { disposeGroup: dispose, setCutaway: vi.fn(), createBuildingGroupCooperative: create } },
-            ['appendBuildingFloorPlans', 'dropRetiringFloorPlans']);
+        const retained = plansApi.createRetainedPlans();
+        const [disposePlans, c] = extracted('disposeFloorPlans', 'let floorPlanGroup=this.plans; let renderedFloorPlanKeys=new Set(); let floorPlanErrors=0; const existingFloorPlanGroups=new Map(); const suggestedPlanTotals={}; const suggestedPlanByParcel=new Map(); const suggestedPlanByProposal=new Map(); const suggestedSteppedDone=new Map(); let xrayScope="proposed"; let floorCutawayLevel=null; let buildingsWorkGeneration=0;',
+            { plans, retainedFloorPlans: retained, isActive: true, THREE: {}, turf: {}, sceneWork, floorPlanGeometry: {}, latLngToXY: () => [0, 0], resetSuggestedExisting: vi.fn(),
+                floorPlanRenderer: { disposeGroup: vi.fn(), setCutaway: vi.fn(), createBuildingGroupCooperative: create } },
+            ['appendBuildingFloorPlans']);
         disposePlans({ planned: true, keepPlanned: true });
-        expect(children).toEqual([same, gone]); expect(dispose).not.toHaveBeenCalled();
+        expect(children).toEqual([same, gone, stale]); expect(c.floorPlanRenderer.disposeGroup).not.toHaveBeenCalled();
         // The rebuild draws the same plan in the same material: the shown group is reused, nothing is built.
         await expect(c.appendBuildingFloorPlans(feature, 'solid', 9)).resolves.toBe(same);
         expect(create).not.toHaveBeenCalled();
-        c.dropRetiringFloorPlans();
-        expect(children).toEqual([same]); expect(dispose).toHaveBeenCalledExactlyOnceWith(gone);
+        // A drawing in another material is not reused.
+        expect(retained.take('stale', plans, 'planned', 'solid')).toBeNull();
+        expect(retained.drop()).toBe(2);
+        expect(children).toEqual([same]);
     });
     it('appendBuildingFloorPlans reports renderer failures without throwing', async () => {
         const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -376,7 +380,7 @@ describe('three-mode Xray wiring', () => {
         try {
             const [append] = extracted('appendBuildingFloorPlans', `
                 let xrayScope='proposed', floorPlanGroup={add() {}}, floorPlanErrors=0;
-                const renderedFloorPlanKeys=new Set(), retiringFloorPlans=new Map();`, {
+                const renderedFloorPlanKeys=new Set(), retainedFloorPlans={take:()=>null};`, {
                 THREE: {}, turf: {}, sceneWork, floorPlanGeometry: {}, latLngToXY: () => [0, 0],
                 floorPlanRenderer: { createBuildingGroupCooperative: vi.fn().mockRejectedValue(error) }
             });
@@ -413,7 +417,7 @@ describe('three-mode Xray wiring', () => {
         const planned = group('planned', 'p'), suggested = group('existing-suggested', 's'), model = group('existing-model', 'm');
         const children = [planned, suggested, model], dispose = vi.fn(), keys = new Set(['p', 's', 'm']);
         const remove = item => children.splice(children.indexOf(item), 1);
-        const [disposePlans, c] = extracted('disposeFloorPlans', 'let floorPlanGroup={children:this.children,remove:this.remove}; let renderedFloorPlanKeys=this.keys; const retiringFloorPlans=new Map(); let floorPlanErrors=3; const existingFloorPlanGroups=new Map([["m",1]]); const suggestedPlanTotals={buildings:2,slices:3,flagged:1,apartments:4,cores:2,pendingStreets:true}; const suggestedPlanByParcel=new Map([["a",1]]); const suggestedPlanByProposal=new Map([["p",1]]); const suggestedSteppedDone=new Map([["p|t",true]]);', { children, remove, keys, floorPlanRenderer: { disposeGroup: dispose }, resetSuggestedExisting: vi.fn() });
+        const [disposePlans, c] = extracted('disposeFloorPlans', 'let floorPlanGroup={children:this.children,remove:this.remove}; let renderedFloorPlanKeys=this.keys; const retainedFloorPlans={keep() {}}; let floorPlanErrors=3; const existingFloorPlanGroups=new Map([["m",1]]); const suggestedPlanTotals={buildings:2,slices:3,flagged:1,apartments:4,cores:2,pendingStreets:true}; const suggestedPlanByParcel=new Map([["a",1]]); const suggestedPlanByProposal=new Map([["p",1]]); const suggestedSteppedDone=new Map([["p|t",true]]);', { children, remove, keys, floorPlanRenderer: { disposeGroup: dispose }, resetSuggestedExisting: vi.fn() });
         disposePlans({ planned: false });
         expect(children).toEqual([planned, model]); expect([...keys]).toEqual(['p', 'm']);
         // The estimated layouts of existing buildings go with every build, and are asked for again after it.

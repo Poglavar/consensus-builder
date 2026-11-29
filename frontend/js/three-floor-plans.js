@@ -254,6 +254,35 @@
         while (group.children.length) group.remove(group.children[group.children.length-1]);
     }
 
+    // Floor plans a rebuild found in view (three-mode.js build3DBuildingFamilies): they stay drawn
+    // while it runs, it takes back each drawing it makes again (same key, family and proxy material),
+    // and its commit drops the rest. Without this every rebuild while data arrived emptied X-ray and
+    // drew the floors again. A group already taken out of the scene is never returned or disposed twice.
+    function createRetainedPlans() {
+        const groups = new Map();
+        return {
+            keep(group) { groups.set(group.userData.floorPlanKey, group); },
+            take(key, parent, family, proxy) {
+                const group = groups.get(key);
+                if (!group || group.parent !== parent || group.userData.floorPlanFamily !== family || group.userData.floorPlanProxy !== proxy) return null;
+                groups.delete(key);
+                return group;
+            },
+            // Returns how many groups left the scene.
+            drop() {
+                let dropped = 0;
+                for (const group of groups.values()) {
+                    if (!group.parent) continue;
+                    disposeGroup(group);
+                    group.parent.remove(group);
+                    dropped++;
+                }
+                groups.clear();
+                return dropped;
+            }
+        };
+    }
+
     function summarize(group) {
         if (!group?.userData?.cbFloorPlan || group.visible === false) return { floors: 0, buildings: 0, estimatedFloors: 0, apartments: 0, suggestedBuildings: 0 };
         const visible = group.children.filter(floor => floor.userData.cbFloorPlanFloor && floor.visible !== false);
@@ -344,7 +373,7 @@
             if (!completed) built.forEach(geometry => geometry.dispose());
         }
     }
-    const api = { createLocalUnitGroup, createBuildingGroup, createBuildingGroupCooperative, setCutaway, setDetailVisibility, setVisibleStoreys, createFloorOverlay, disposeGroup, summarize, renderCutaway };
+    const api = { createLocalUnitGroup, createBuildingGroup, createBuildingGroupCooperative, setCutaway, setDetailVisibility, setVisibleStoreys, createFloorOverlay, disposeGroup, createRetainedPlans, summarize, renderCutaway };
     global.__threeFloorPlans = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
