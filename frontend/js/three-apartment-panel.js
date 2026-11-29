@@ -1,7 +1,9 @@
 (function (win) {
     'use strict';
 
-    function create({ translate: t, onChoose, onClose, linkFor }) {
+    // `onFloor(level)` opens a storey from the Building overview's floor names; `onFloorHover(level | null)`
+    // follows the pointer over its rows.
+    function create({ translate: t, onChoose, onClose, linkFor, onFloor = null, onFloorHover = null }) {
         const doc = win.document;
         const panel = doc.createElement('section');
         panel.id = 'three-apartment-panel';
@@ -61,6 +63,8 @@
         // Folded away (its × or the X-ray bar's apartments button): it keeps its content and scroll
         // and goes on following the chosen building, so it opens again as it is now.
         let active = false, collapsed = false;
+        // The apartment and open floor the overview last showed: what changed is scrolled into view.
+        let overviewUnit, overviewFloor;
         const openRounds = new Set();
         function resetOffers() {
             status.textContent = '';
@@ -144,19 +148,21 @@
             }
             return card;
         }
-        // `units` are the building's apartments ([{ key, level, ordinal }]) for the Building overview.
-        function drawRounds(data, unit, units = []) {
+        // `units` are the building's apartments ([{ key, level, ordinal }]) for the Building overview;
+        // `openFloor` the level of the storey X-ray has open.
+        function drawRounds(data, unit, units = [], openFloor = null) {
             const states = data?.states || new Map();
             const entry = data?.entry;
             const signature = entry ? JSON.stringify([entry.status, entry.failed, entry.error, entry.readAt, unit?.key || null,
                 [...states].map(([key, item]) => [key, item.state, item.reason, item.unit.buyer, item.round.cid]),
-                units.map(item => [item.key, item.level, item.ordinal])]) : '';
+                units.map(item => [item.key, item.level, item.ordinal]), openFloor]) : '';
             if (signature === roundsShown) return;
             roundsShown = signature;
             const focus = rounds.contains(doc.activeElement) && doc.activeElement.dataset.apartmentRoundFocus;
             const overviewScroll = rounds.querySelector('[data-apartment-overview-floors]')?.scrollTop || 0;
             rounds.replaceChildren();
-            if (!entry) return;
+            // Drawn again from nothing, the overview brings the chosen apartment back into view.
+            if (!entry) { overviewUnit = overviewFloor = undefined; return; }
             // Most buildings have no round: nothing shows until the index names one.
             if (entry.status === 'loading') return;
             if (entry.status === 'reading') { rounds.append(hint(roundText('roundsLoading', 'Reading apartment reservations from Solana…'), true)); return; }
@@ -167,7 +173,7 @@
                 // The Building overview: every apartment of the building by floor, in its state; a cell
                 // chooses its apartment as the picker and the model do (and moves the floor cut to it).
                 overview = win.ApartmentRound.overviewView(win.ApartmentRound.model.overviewRows({ apartments: units, states }), t,
-                    { selected: unit?.key ?? null, current: focusedCell, onPick: cell => onChoose(cell.key) });
+                    { selected: unit?.key ?? null, current: focusedCell, onPick: cell => onChoose(cell.key), openFloor, onFloor, onFloorHover });
                 rounds.append(overview, win.ApartmentRound.legendView(t));
                 const known = unit && states.get(unit.key);
                 if (known) rounds.append(unitCard(known));
@@ -191,12 +197,21 @@
             if (entry.failed) rounds.append(hint(roundText('roundsPartlyFailed', '{{count}} crowdfunding round(s) could not be read.', { count: entry.failed }), true));
             const focusTarget = !focus ? null : rounds.querySelector(`[data-apartment-round-focus="${CSS.escape(focus)}"]`);
             focusTarget?.focus({ preventScroll: true });
-            if (overview) win.ApartmentRound.keepCellInView(overview, focusedCell ? focusTarget : overview.querySelector('[aria-current="true"]'), overviewScroll);
+            if (overview) {
+                // In view: the focused cell, else what just changed: the chosen apartment, else the open floor
+                // (a storey opened on the model). A redraw that changed neither keeps the scroll.
+                const changedUnit = (unit?.key ?? null) !== overviewUnit, changedFloor = openFloor !== overviewFloor;
+                const target = focusedCell ? focusTarget : changedUnit ? overview.querySelector('.apartment-round-cell[aria-current="true"]')
+                    : changedFloor ? overview.querySelector('[data-apartment-overview-open]') : null;
+                win.ApartmentRound.keepCellInView(overview, target, overviewScroll);
+                overviewUnit = unit?.key ?? null;
+                overviewFloor = openFloor;
+            }
         }
 
         // `roundData` ({ entry: ApartmentRound.buildingRounds(...), states: buildingStates(...) }) adds
         // the reservation state to each choice and the round's stats; null when nothing is offered here.
-        function show(units, unit, suggested, requested, roundData = null) {
+        function show(units, unit, suggested, requested, roundData = null, openFloor = null) {
             active = true;
             panel.hidden = collapsed;
             const changedUnit = selected?.key !== unit?.key || selected?.group !== unit?.group;
@@ -230,7 +245,7 @@
                 : unit && !addressable ? t('threeMode.controls.apartmentPublishHint', 'Publish this design to share the apartment or make an offer.')
                 : units.some(item => item.heightEstimated) ? t('threeMode.controls.storeysEstimated', 'Storeys estimated from satellite data; the flats are an estimate.') : '';
             if (next !== message || changedUnit) status.textContent = message = next;
-            drawRounds(roundData, unit, units);
+            drawRounds(roundData, unit, units, openFloor);
         }
         return { show, hide() { if (!panel.hidden) resetOffers(); active = false; panel.hidden = true; message = ''; drawRounds(null, null); },
             setCollapsed(value) { collapsed = !!value; panel.hidden = !active || collapsed; },

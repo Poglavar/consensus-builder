@@ -2004,6 +2004,7 @@
                 "roundSummary": "{{title}} : {{reserved}} sur {{offered}} réservés · {{percent}} % de l’objectif",
                 "overview": "Vue d’ensemble du bâtiment",
                 "overviewKeys": "Les flèches passent d’un appartement à l’autre.",
+                "showFloor": "Afficher cet étage",
                 "overviewNoFloor": "Étage inconnu"
             },
             "title": "Financement participatif du promoteur",
@@ -5357,7 +5358,7 @@
             "closeXray": "Fermer la vue rayons X",
             "xrayZoomNote": "Les appartements ne sont pas visibles à ce niveau de zoom.",
             "xrayZoomIn": "Zoomer",
-            "xrayNotApplied": "Ce projet n’est pas appliqué à votre carte, la vue en transparence ne peut donc pas afficher ses plans de niveau. Appliquez-le à la carte pour les voir.",
+            "xrayNotApplied": "Les appartements de ce projet ne peuvent pas être affichés ici : le projet n’est pas appliqué à cette carte. Pour partager un appartement, utilisez Copier le lien de l’appartement dans la vue en transparence, et non la barre d’adresse.",
             "xraySection": "Plans des niveaux en transparence",
             "xrayCount": "Niveaux : {{floors}} · bâtiments : {{buildings}}",
             "xrayEmpty": "Aucun plan de niveau disponible pour les bâtiments visibles.",

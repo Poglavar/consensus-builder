@@ -314,10 +314,13 @@
      * apartment and state. The rows scroll inside the chart. One cell holds the Tab stop (`current`,
      * else `selected`, else the first) and the arrow keys, Home and End move between cells.
      * `selected` is marked as the current apartment; `onPick(cell)` runs when a cell is pressed.
+     * In X-ray, `openFloor` (a level) marks the open storey's row, each floor's name is a button
+     * running `onFloor(level)`, and `onFloorHover(level | null)` follows the pointer over the rows.
      */
-    function overviewView(rows, t, { buildings = 1, selected = null, current = null, onPick }) {
+    function overviewView(rows, t, { buildings = 1, selected = null, current = null, onPick, openFloor = null, onFloor = null, onFloorHover = null }) {
         const section = el('section', 'apartment-round-overview');
         section.dataset.apartmentOverview = '';
+        if (onFloor || onFloorHover) section.classList.add('apartment-round-overview--storeys');
         const title = el('h5', 'apartment-round-overview__title', text(t, 'overview', 'Building overview'));
         title.id = `apartment-round-overview-${Math.random().toString(36).slice(2)}`;
         section.setAttribute('aria-labelledby', title.id);
@@ -334,9 +337,22 @@
         for (const row of rows) {
             const line = el('div', 'apartment-round-overview__floor');
             line.setAttribute('role', 'group');
-            const name = el('span', 'apartment-round-overview__level', floorLabel({ building: row.building, level: row.floor }, { buildings }, t));
+            const storey = onFloor && row.floor !== null;
+            const name = el(storey ? 'button' : 'span', 'apartment-round-overview__level', floorLabel({ building: row.building, level: row.floor }, { buildings }, t));
             name.id = `${title.id}-${grid.length}`;
             line.setAttribute('aria-labelledby', name.id);
+            if (storey) {
+                // Pointer only: the keyboard opens storeys from the X-ray bar's storey control.
+                name.type = 'button';
+                name.tabIndex = -1;
+                name.title = text(t, 'showFloor', 'Show this floor');
+                name.addEventListener('click', () => onFloor(row.floor));
+            }
+            if (openFloor !== null && row.floor === openFloor) {
+                line.classList.add('apartment-round-overview__floor--open');
+                line.dataset.apartmentOverviewOpen = '';
+            }
+            if (onFloorHover && row.floor !== null) line.addEventListener('pointerenter', () => onFloorHover(row.floor));
             const cells = el('div', 'apartment-round-overview__cells');
             const buttons = row.cells.map(cell => {
                 const button = el('button', `apartment-round-cell apartment-round-cell--${cell.state || 'unread'}`, model.cellText(cell));
@@ -358,6 +374,7 @@
             floors.append(line);
             grid.push(buttons);
         }
+        if (onFloorHover) floors.addEventListener('pointerleave', () => onFloorHover(null));
         const all = grid.flat();
         const stop = all.find(button => button.dataset.apartmentOverviewCell === current)
             || all.find(button => button.hasAttribute('aria-current')) || all[0];
@@ -385,7 +402,7 @@
         return section;
     }
 
-    /** Scrolls the overview's rows (not the page) so `cell` shows, keeping `scrollTop` otherwise. */
+    /** Scrolls the overview's rows (not the page) so `cell` (or a row) shows, keeping `scrollTop` otherwise. */
     function keepCellInView(section, cell, scrollTop = 0) {
         const floors = section?.querySelector('[data-apartment-overview-floors]');
         if (!floors) return;

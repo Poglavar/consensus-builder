@@ -755,25 +755,26 @@ describe('X-ray note', () => {
     it("says why a chosen design building shows no floor plans while its design is not applied here, else keeps the zoom note", () => {
         const zoom = { hidden: false }, unapplied = { hidden: true };
         const note = { hidden: true, querySelector: selector => (selector.endsWith('__zoom') ? zoom : unapplied) };
-        const proposals = new Map();
-        const window = { getProposalByIdOrHash: id => proposals.get(id) || null, isApplied: proposal => proposal?.applied === true };
+        const proposals = new Map(), copies = new Map();
+        const window = { getProposalByIdOrHash: id => proposals.get(id) || null, isApplied: proposal => proposal?.applied === true,
+            DesignSync: { localCopyOf: cid => copies.get(cid) || null } };
         const [sync, c] = extracted('syncXrayZoomNote', '', { xrayZoomNote: note, window, floorCutawayControl: { hidden: false } }, ['chosenDesignUnapplied']);
         Object.assign(c, { isActive: true, xrayScope: 'proposed', floorPlanGroup: { children: [] }, xrayDetailShown: false, floorCutawayLevels: [] });
         const shown = () => (note.hidden ? 'none' : zoom.hidden ? 'unapplied' : 'zoom');
         const cid = 'bafkrei' + 'a'.repeat(52);
         c.apartmentAddress = { building: `design::${cid}::0`, unit: null };
-        // Not in this browser at all, then here but not applied: the note says so.
+        // Not in this browser yet, then the local copy opening the address makes: not applied either way.
         sync();
         expect(shown()).toBe('unapplied');
-        proposals.set(cid, { applied: false });
+        copies.set(cid, { applied: false });
         sync();
         expect(shown()).toBe('unapplied');
-        // Applied: nothing to explain.
-        proposals.set(cid, { applied: true });
+        // Applied (as the X-ray link does): nothing to explain.
+        copies.set(cid, { applied: true });
         sync();
         expect(shown()).toBe('none');
         // Only a design building in Proposed X-ray: a source building, or Built, says nothing of designs.
-        proposals.set(cid, { applied: false });
+        copies.set(cid, { applied: false });
         c.xrayScope = 'built';
         sync();
         expect(shown()).toBe('none');
@@ -785,5 +786,21 @@ describe('X-ray note', () => {
         c.floorPlanGroup = { children: [{ visible: true, userData: { detailBounds: {} } }] };
         sync();
         expect(shown()).toBe('zoom');
+    });
+});
+
+describe('storey drag release', () => {
+    it("lets the release through to the apartment hover, which missed the drag's moves and picks again where the pointer is", () => {
+        const endStoreyDrag = vi.fn(), releasePointerCapture = vi.fn();
+        const [up, c] = extracted('storeyPointerUp', 'let suppressClickAfterStoreyDrag = false;',
+            { storeyDrag: { pointerId: 7 }, renderer: { domElement: { releasePointerCapture } }, endStoreyDrag });
+        const release = { type: 'pointerup', pointerId: 7, stopImmediatePropagation: vi.fn() };
+        up(release);
+        expect(endStoreyDrag).toHaveBeenCalledOnce();
+        expect(releasePointerCapture).toHaveBeenCalledWith(7);
+        expect(release.stopImmediatePropagation).not.toHaveBeenCalled();
+        // Another pointer's release is not the drag's.
+        up({ type: 'pointerup', pointerId: 8, stopImmediatePropagation: vi.fn() });
+        expect(endStoreyDrag).toHaveBeenCalledOnce();
     });
 });

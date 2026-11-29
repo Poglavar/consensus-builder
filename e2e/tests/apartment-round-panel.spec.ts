@@ -115,6 +115,62 @@ test('an X-ray building offered in a crowdfunding round shows each apartment’s
   expect(await panel.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
 });
 
+test('in X-ray the Building overview marks the open floor, outlines a hovered floor on the model and opens a pressed floor name', async ({ mockApi: page }) => {
+  await page.setViewportSize({ width: 390, height: 760 });
+  await stubBasemapTiles(page);
+  await page.goto('/?city=new_york&at=40.7143,-74.0085,19&lang=en', { waitUntil: 'domcontentloaded' });
+  await page.addScriptTag({ url: '/js/apartment-round.js' });
+  await page.addScriptTag({ url: '/js/three-apartment-panel.js' });
+  await page.waitForFunction(() => Boolean((window as any).ApprovalLink && (window as any).AgreementRecord && (window as any).AgreementBridge));
+  await page.evaluate(() => {
+    const w = window as any;
+    const building = 'new_york::buildings::tower-1';
+    const funding = { targetUsdcAtomic: '25000000', apartments: { projectId: 'tower', units: [{ unitId: 'a-1', label: 'Apartment A-1',
+      xrayBuilding: building, unit: '1::1', at: '40.7143,-74.0085,19', priceUsdcAtomic: '250000000', depositUsdcAtomic: '12500000' }] } };
+    const view = w.ApartmentRound.model.roundView({ cid: 'bafkrei' + 'a'.repeat(52), title: 'Tower homes', city: 'new_york', funding,
+      accepting: true, inventory: [{ unitId: 'a-1', status: 'available' }] });
+    const roundData = { entry: { status: 'ready', rounds: [view], failed: 0, error: null, readAt: 1 }, states: w.ApartmentRound.model.buildingStates([view], building) };
+    // Thirty floors of two flats: more than the overview shows without scrolling.
+    const units = Array.from({ length: 60 }, (_, i) => ({ key: `${Math.floor(i / 2) + 1}::${i % 2 + 1}`, level: Math.floor(i / 2) + 1, ordinal: i % 2 + 1 }));
+    w.__floorEvents = [];
+    const ui = w.ThreeApartmentPanel.create({ translate: (_: string, fallback: string, params: any = {}) =>
+      String(fallback).replace(/\{\{\s*(\w+)\s*\}\}/g, (match, name) => (name in params ? params[name] : match)),
+    onChoose: () => {}, onClose: () => {}, linkFor: () => null,
+    // The model view opens the pressed floor, and the panel is shown again with it open.
+    onFloor: (level: number) => { w.__floorEvents.push(['open', level]); w.__show(level); },
+    onFloorHover: (level: number | null) => w.__floorEvents.push(['hover', level]) });
+    w.__show = (openFloor: number) => ui.show(units, units[0], true, false, roundData, openFloor);
+    w.__show(1);
+  });
+  const panel = page.locator('.three-apartment-panel:visible').last();
+  const overview = panel.getByRole('region', { name: 'Building overview' });
+  const open = overview.locator('[data-apartment-overview-open]');
+  const events = () => page.evaluate(() => (window as any).__floorEvents.at(-1));
+  const inView = (row: any) => row.evaluate((node: Element) => {
+    const box = node.closest('[data-apartment-overview-floors]')!.getBoundingClientRect(), place = node.getBoundingClientRect();
+    return place.top >= box.top - 1 && place.bottom <= box.bottom + 1;
+  });
+  await expect(overview.getByRole('group')).toHaveCount(30);
+  await expect(open).toHaveAccessibleName('Floor 1');
+  expect(await inView(open)).toBe(true);
+  // A storey opened on the model: its row is marked and scrolled into view.
+  await page.evaluate(() => (window as any).__show(30));
+  await expect(open).toHaveAccessibleName('Floor 30');
+  expect(await inView(open)).toBe(true);
+  // Hovering a row outlines its floor on the model; leaving the rows clears it.
+  await overview.getByRole('group', { name: 'Floor 29', exact: true }).hover();
+  expect(await events()).toEqual(['hover', 29]);
+  await panel.getByRole('heading', { name: 'Estimated apartments' }).hover();
+  expect(await events()).toEqual(['hover', null]);
+  // A floor's name opens that floor (the keyboard has the X-ray bar's storey control instead).
+  const name = overview.getByRole('button', { name: 'Floor 28', exact: true });
+  await expect(name).toHaveAttribute('title', 'Show this floor');
+  await expect(name).toHaveAttribute('tabindex', '-1');
+  await name.click();
+  expect(await page.evaluate(() => (window as any).__floorEvents.filter((event: any) => event[0] === 'open'))).toEqual([['open', 28]]);
+  await expect(open).toHaveAccessibleName('Floor 28');
+});
+
 test('the funding section’s Building overview shows the round by floor and brings a pressed apartment’s row into view', async ({ mockApi: page }) => {
   await page.setViewportSize({ width: 360, height: 760 });
   await stubBasemapTiles(page);

@@ -6704,7 +6704,7 @@
             "closeXray": "Close X-ray",
             "xrayZoomNote": "Apartments are not visible at this zoom.",
             "xrayZoomIn": "Zoom in",
-            "xrayNotApplied": "This design is not applied to your map, so X-ray cannot show its floor plans. Apply it to the map to see them.",
+            "xrayNotApplied": "This design's apartments can't be shown here: the design is not applied to this map. To share an apartment, use Copy apartment link in X-ray, not the address bar.",
             "xraySection": "X-ray floor plans",
             "xrayCount": "Storeys: {{floors}} · buildings: {{buildings}}",
             "xrayEmpty": "No floor plans available for the visible buildings.",
@@ -8445,6 +8445,7 @@
                 "roundSummary": "{{title}}: {{reserved}} of {{offered}} reserved · {{percent}}% of the target",
                 "overview": "Building overview",
                 "overviewKeys": "Arrow keys move between apartments.",
+                "showFloor": "Show this floor",
                 "overviewNoFloor": "Floor unknown"
             },
             "title": "Developer crowdfunding",

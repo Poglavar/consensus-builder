@@ -149,6 +149,15 @@
 .apartment-round-overview__floors { display: grid; gap: 2px; max-height: min(15rem, 25vh); overflow: auto; overscroll-behavior: contain; padding: 3px; }
 .apartment-round-overview__floor { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--cb-space-2); align-items: start; }
 .apartment-round-overview__level { min-height: 1.75rem; display: flex; align-items: center; color: var(--cb-text-muted); font-size: var(--cb-text-xs); overflow-wrap: anywhere; }
+/* In X-ray (three-apartment-panel.js) a floor's name opens that storey, hovering a row outlines the
+   storey on the model, and the open storey's row is marked. */
+button.apartment-round-overview__level { margin: 0; padding: 0 var(--cb-space-1); border: 0; border-radius: var(--cb-radius-sm); background: none; font: inherit; font-size: var(--cb-text-xs); text-align: start; cursor: pointer; }
+button.apartment-round-overview__level:hover { color: var(--cb-text); text-decoration: underline; }
+button.apartment-round-overview__level:focus-visible { outline: 2px solid var(--cb-focus); outline-offset: 1px; }
+.apartment-round-overview--storeys .apartment-round-overview__floor { border-radius: var(--cb-radius-sm); }
+.apartment-round-overview--storeys .apartment-round-overview__floor:hover { background: var(--cb-surface-2); }
+.apartment-round-overview__floor--open, .apartment-round-overview--storeys .apartment-round-overview__floor--open:hover { background: var(--cb-primary-soft); }
+.apartment-round-overview__floor--open > .apartment-round-overview__level { color: var(--cb-primary-soft-ink); font-weight: var(--cb-weight-semibold); }
 .apartment-round-overview__cells { display: flex; flex-wrap: wrap; gap: 2px; min-width: 0; }
 .apartment-round-cell {
     display: inline-flex; align-items: center; justify-content: center; gap: 2px;

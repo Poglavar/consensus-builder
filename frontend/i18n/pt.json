@@ -2004,6 +2004,7 @@
                 "roundSummary": "{{title}}: {{reserved}} de {{offered}} reservados · {{percent}}% do objetivo",
                 "overview": "Visão geral do edifício",
                 "overviewKeys": "As setas movem entre apartamentos.",
+                "showFloor": "Mostrar este piso",
                 "overviewNoFloor": "Andar desconhecido"
             },
             "title": "Financiamento coletivo do promotor",
@@ -5357,7 +5358,7 @@
             "closeXray": "Fechar raio X",
             "xrayZoomNote": "Os apartamentos não são visíveis com este zoom.",
             "xrayZoomIn": "Aproximar",
-            "xrayNotApplied": "Este projeto não está aplicado ao seu mapa, por isso os Raios X não podem mostrar as suas plantas. Aplique-o ao mapa para as ver.",
+            "xrayNotApplied": "Os apartamentos deste projeto não podem ser mostrados aqui: o projeto não está aplicado a este mapa. Para partilhar um apartamento, use Copiar ligação do apartamento nos Raios X, e não a barra de endereço.",
             "xraySection": "Plantas dos pisos em raios X",
             "xrayCount": "Pisos: {{floors}} · edifícios: {{buildings}}",
             "xrayEmpty": "Não há plantas dos pisos disponíveis para os edifícios visíveis.",

@@ -6743,7 +6743,7 @@
             "closeXray": "Zatvori rendgenski prikaz",
             "xrayZoomNote": "Stanovi se ne vide na ovom povećanju.",
             "xrayZoomIn": "Približi",
-            "xrayNotApplied": "Ovaj projekt nije primijenjen na vašu kartu, pa X-ray ne može prikazati njegove tlocrte. Primijenite ga na kartu da biste ih vidjeli.",
+            "xrayNotApplied": "Stanovi ovog projekta ne mogu se ovdje prikazati: projekt nije primijenjen na ovu kartu. Za dijeljenje stana koristite Kopiraj poveznicu na stan u X-rayu, a ne adresnu traku.",
             "xraySection": "Tlocrti u rendgenskom prikazu",
             "xrayCount": "Etaže: {{floors}} · Zgrade: {{buildings}}",
             "xrayEmpty": "Za vidljive zgrade nema dostupnih tlocrta etaža.",
@@ -8491,6 +8491,7 @@
                 "roundSummary": "{{title}}: rezervirano {{reserved}} od {{offered}} · {{percent}} % cilja",
                 "overview": "Pregled zgrade",
                 "overviewKeys": "Strelicama se krećete između stanova.",
+                "showFloor": "Prikaži ovaj kat",
                 "overviewNoFloor": "Kat nepoznat"
             },
             "title": "Skupno financiranje projekta",

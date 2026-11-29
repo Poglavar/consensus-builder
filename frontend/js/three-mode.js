@@ -2653,12 +2653,13 @@
         const xrayZoomPart = document.createElement('span');
         xrayZoomPart.className = 'three-xray-note__zoom';
         xrayZoomPart.append(xrayZoomText, ' ', xrayZoomIn);
-        // The same note says why a design building the address names shows no floor plans.
+        // The same note says why a design building the address names shows no floor plans, and how an
+        // apartment is shared instead: not by the address bar, whose address never applies the design.
         const xrayUnappliedPart = document.createElement('span');
         xrayUnappliedPart.className = 'three-xray-note__unapplied';
         xrayUnappliedPart.hidden = true;
         xrayUnappliedPart.textContent = threeI18n('threeMode.controls.xrayNotApplied',
-            'This design is not applied to your map, so X-ray cannot show its floor plans. Apply it to the map to see them.');
+            "This design's apartments can't be shown here: the design is not applied to this map. To share an apartment, use Copy apartment link in X-ray, not the address bar.");
         xrayZoomNote.append(xrayZoomPart, xrayUnappliedPart);
         threeContainer.appendChild(xrayZoomNote);
         xrayButton.addEventListener('click', () => {
@@ -10521,9 +10522,11 @@
         const states = rounds?.status === 'ready' ? window.ApartmentRound.model.buildingStates(rounds.rounds, apartmentAddress.building) : null;
         paintApartmentStates(units, states);
         const suggested = groups.some(group => group.userData.suggested);
+        // The storey X-ray has open in the chosen building, marked in the panel's Building overview.
+        const openFloor = floorPlanProximity.openLevel([...new Set(groups.flatMap(group => group.userData.availableLevels || []))], floorCutawayLevel);
         apartmentPanel.setCollapsed(apartmentPanelCollapsed);
         apartmentPanel.show(units, unit, suggested, units.length > 0 && apartmentAddress.unit !== null,
-            rounds && { entry: rounds, states });
+            rounds && { entry: rounds, states }, openFloor);
         if (apartmentsButton) {
             // Named as the panel is titled.
             const name = suggested ? threeI18n('threeMode.controls.suggestedApartments', 'Estimated apartments')
@@ -10601,8 +10604,7 @@
         while (group && !group.userData.cbFloorPlan) group = group.parent;
         const building = apartmentSelectionKey(group);
         if (!group?.userData.outlineRings?.length || group.userData.detailVisible === false || !building || !apartmentCatalog(group).length) return null;
-        const bands = storeyDragApi.storeyBands(group.children.filter(child => child.userData.cbFloorPlanFloor)
-            .map(floor => ({ level: floor.userData.level, base: floor.position.z, height: floor.userData.heightM })));
+        const bands = storeyBandsOf(group);
         const openLevel = floorPlanProximity.openLevel(bands.map(band => band.level), group.userData.cutawayLevel ?? null);
         // A point just short of the hit along the view ray: outside the footprint when an outer wall was hit.
         const direction = hit.point.clone().sub(camera.position).normalize();
@@ -10610,6 +10612,20 @@
         const target = storeyDragApi.storeyTarget({ bands, openLevel, before: [before.x, before.y, before.z],
             hitZ: group.worldToLocal(hit.point.clone()).z, outline: group.userData.outlineRings });
         return target && { ...target, group, building, bands };
+    }
+
+    // A building drawing's storeys as bands (three-storey-drag.js storeyBands), lowest first.
+    function storeyBandsOf(group) {
+        return storeyDragApi.storeyBands(group.children.filter(child => child.userData.cbFloorPlanFloor)
+            .map(floor => ({ level: floor.userData.level, base: floor.position.z, height: floor.userData.heightM })));
+    }
+
+    // The apartments panel's floor rows: hovering one outlines that storey of the chosen building as a
+    // wall under the pointer is (showStoreyHover), and its name opens that storey (openStorey).
+    function chosenStoreyTarget(level) {
+        const group = level === null ? null : (floorPlanGroup?.children || []).find(item => ofChosenBuilding(item) && item.userData.outlineRings?.length);
+        const bands = group ? storeyBandsOf(group) : [];
+        return bands.some(band => band.level === level) ? { kind: 'list', level, group, building: apartmentAddress.building, bands } : null;
     }
 
     // The building is chosen first when it is not; the top storey open is the whole building.
@@ -10684,7 +10700,9 @@
 
     function storeyPointerUp(evt) {
         if (!storeyDrag || evt.pointerId !== storeyDrag.pointerId) return;
-        evt.stopImmediatePropagation();
+        // The release goes on to the apartment hover, which missed the drag's moves: it picks again where
+        // the pointer is now, not at the drag's start, which is a lower storey by then. The camera
+        // controls never saw the drag's pointerdown, so they ignore it.
         renderer.domElement.releasePointerCapture?.(evt.pointerId);
         endStoreyDrag();
         // The click that follows the release is the drag's, not a selection.
@@ -11195,9 +11213,10 @@
         }
     }
 
-    // Whether the chosen building is a published design's (design::<cid>::…) that this browser has not
-    // applied: X-ray draws floor plans for applied designs only, and an address never applies one
-    // (docs/location-first.md), so an X-ray address opened elsewhere shows the design without them.
+    // Whether the chosen building is a published design's (design::<cid>::…) that is not applied here:
+    // X-ray draws floor plans for applied designs only, and an address never applies one
+    // (docs/location-first.md), so an X-ray address copied from another browser shows the design
+    // without them. Opening that address makes a local copy, so own and shared designs look alike here.
     function chosenDesignUnapplied() {
         const parts = apartmentAddress && buildingUnitLinks.apartmentLocator(apartmentAddress.building);
         if (!parts || parts[0] !== 'design') return false;
@@ -11206,7 +11225,7 @@
     }
 
     // The note under the X-ray toolbar: while X-ray has buildings with floor plans but none of them up
-    // close (with Zoom in), or while the chosen building's design is not applied here.
+    // close (with Zoom in), or while the chosen building's design has no floor plans here.
     function syncXrayZoomNote() {
         if (!xrayZoomNote) return;
         const xrayOn = isActive && !!xrayScope && !(realisticLayerActive && xrayScope === 'built');
@@ -12468,6 +12487,8 @@
             translate: threeI18n,
             onChoose: key => selectApartment(apartmentAddress.building, key),
             onClose: () => setApartmentPanelCollapsed(true),
+            onFloor: level => { const target = chosenStoreyTarget(level); if (target) openStorey(target); },
+            onFloorHover: level => showStoreyHover(chosenStoreyTarget(level)),
             linkFor: unit => unit.group.userData.apartmentBuilding && buildingUnitLinks.link(window.location.href, window.MapShare, window.MapShare.capture(window), {
                 building: unit.group.userData.apartmentBuilding, unit: unit.key,
                 suggested: unit.group.userData.suggested, access: suggestedAccess, center: unit.group.userData.footprintLatLng
