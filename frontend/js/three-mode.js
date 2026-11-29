@@ -10621,18 +10621,21 @@
     async function planSuggestedExisting({ key, feature }) {
         const state = suggestedExisting, token = {}, generation = state.generation, material = state.material;
         state.pending.set(key, token);
+        if (typeof updateXrayControls === 'function') updateXrayControls();
         const current = () => state.pending.get(key) === token && generation === state.generation && isActive && xrayScope === 'built';
         const groups = [];
         const settle = answer => {
             if (!current()) {
                 if (state.pending.get(key) === token) state.pending.delete(key);
                 removeSuggestedExistingGroups(groups);
+                if (typeof updateXrayControls === 'function') updateXrayControls();
                 return;
             }
             state.pending.delete(key);
             state.answers.set(key, answer);
             syncSuggestedExistingTotals();
-            if (answer) { updateXrayControls(); refreshApartmentSelection(); invalidateThreeView(); }
+            if (typeof updateXrayControls === 'function') updateXrayControls();
+            if (answer) { refreshApartmentSelection(); invalidateThreeView(); }
             updateSuggestedExistingLayouts(true);
         };
         const props = feature.properties || {};
@@ -10703,6 +10706,7 @@
         const marker = bld.floorPlansAvailable;
         const controller = new AbortController();
         floorModelLoads.pending.set(key, controller);
+        if (typeof updateXrayControls === 'function') updateXrayControls();
         const settle = model => {
             if (floorModelLoads.pending.get(key) !== controller) return;
             floorModelLoads.pending.delete(key);
@@ -10710,6 +10714,7 @@
             // leaves the radius and comes back.
             floorModelLoads.models.set(key, model);
             if (model) reconcileExistingFloorPlans();
+            if (typeof updateXrayControls === 'function') updateXrayControls();
             updateFloorModelLoads(true);
         };
         window.XrayControls.floorModel(marker, bld.object_id, controller.signal)
@@ -10936,9 +10941,16 @@
         const xrayOn = isActive && !!xrayScope && !(realisticLayerActive && xrayScope === 'built');
         const planned = (floorPlanGroup?.children || []).some(group => group.visible && group.userData.detailBounds);
         const unapplied = xrayOn && xrayScope === 'proposed' && chosenDesignUnapplied();
-        xrayZoomNote.querySelector('.three-xray-note__zoom').hidden = unapplied;
-        xrayZoomNote.querySelector('.three-xray-note__unapplied').hidden = !unapplied;
-        xrayZoomNote.hidden = !(unapplied || (xrayOn && (planned || (xrayScope === 'built' && xrayBuiltOutOfReach)) && !xrayDetailShown));
+        const cameraTooFar = Boolean(typeof camera !== 'undefined' && camera && typeof floorPlanProximity !== 'undefined' && floorPlanProximity
+            && typeof lifeMercatorK === 'function' && (camera.position.z / lifeMercatorK()) > floorPlanProximity.DEFAULTS.loadRadiusM);
+        const zoomNode = xrayZoomNote.querySelector('.three-xray-note__zoom');
+        const unappliedNode = xrayZoomNote.querySelector('.three-xray-note__unapplied');
+        if (zoomNode) zoomNode.hidden = unapplied;
+        if (unappliedNode) {
+            unappliedNode.hidden = !unapplied;
+            if (unappliedNode.dataset) unappliedNode.textContent = unapplied ? (unappliedNode.dataset.text || '') : '';
+        }
+        xrayZoomNote.hidden = !(unapplied || (xrayOn && (planned || (xrayScope === 'built' && xrayBuiltOutOfReach) || cameraTooFar) && !xrayDetailShown));
         // No storey to choose while the floor plans are too far to show (the zoom note's place on phones).
         if (floorCutawayControl) floorCutawayControl.hidden = !xrayOn || !floorCutawayLevels.length || !xrayZoomNote.hidden;
     }
@@ -11303,6 +11315,16 @@
             for (const [scope, button] of Object.entries(xrayScopeButtons)) {
                 button.setAttribute('aria-pressed', String(scope === xrayScope));
             }
+            const busy = visible && Boolean(
+                (typeof buildingBuildPending !== 'undefined' && buildingBuildPending)
+                || (typeof suggestedExisting !== 'undefined' && suggestedExisting.pending.size > 0)
+                || (typeof floorModelLoads !== 'undefined' && floorModelLoads.pending.size > 0)
+                || (typeof window !== 'undefined' && window.EstimatedLayouts && typeof suggestedFloorPlans !== 'undefined' && suggestedFloorPlans && typeof layoutsPage === 'function' && layoutsPage().pending)
+            );
+            const progress = xrayToolbar.querySelector?.('.three-xray-progress');
+            if (progress) progress.hidden = !busy;
+            xrayToolbar.classList?.toggle('is-busy', busy);
+            xrayToolbar.setAttribute?.('aria-busy', String(busy));
         }
         if (suggestedAccessControl) {
             suggestedAccessControl.hidden = !visible;

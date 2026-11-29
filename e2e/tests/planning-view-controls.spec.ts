@@ -227,6 +227,10 @@ test('Buildings and massing shares its button and section loading states when op
   hold = true;
   await page.evaluate(() => (window as any).PlanningViews.configure('zoningAreas', 'ghost'));
   await expect(arcs).toHaveCount(1);
+  await expect(button.locator('.planning-cube--permitted')).toHaveClass(/is-loading/);
+  await expect(button.locator('.planning-cube--existing')).not.toHaveClass(/is-loading/);
+  await expect(button.locator('.planning-loading-track')).toBeVisible();
+  expect(await button.locator('.planning-cube--permitted').evaluate(el => getComputedStyle(el).animationName)).toBe('planning-cube-loading');
   await button.press('Enter');
   const sheet = page.locator('#planning-views');
   await expect(sheet).toBeVisible();
@@ -236,6 +240,7 @@ test('Buildings and massing shares its button and section loading states when op
   expect(await permittedBar.evaluate(el => getComputedStyle(el, '::after').animationName)).toBe('planning-loading-slide');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await permittedBar.evaluate(el => getComputedStyle(el, '::after').animationName)).toBe('none');
+  expect(await button.locator('.planning-cube--permitted').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
   await expect(arcs).toHaveAttribute('data-role', 'permitted');
   await expect(arcs).toHaveAttribute('data-slot', '0');
   await expect(button).toHaveAttribute('aria-busy', 'true');

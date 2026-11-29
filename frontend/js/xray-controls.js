@@ -89,7 +89,8 @@
         scopeRow.appendChild(closeButton);
         const detailRow = dress(doc.createElement('div'), { className: 'three-xray-row three-xray-row--detail' });
         detailRow.append(apartmentsButton, storeyControl);
-        toolbar.append(scopeRow, detailRow);
+        const main = dress(doc.createElement('div'), { className: 'three-xray-main' });
+        main.append(scopeRow, detailRow);
 
         const zoomNote = dress(doc.createElement('p'), { id: 'three-xray-zoom-note', className: 'three-xray-zoom-note' });
         zoomNote.setAttribute('role', 'status');
@@ -98,13 +99,24 @@
         zoomIn.addEventListener('click', () => send('zoomIn'));
         const zoomPart = dress(doc.createElement('span'), { className: 'three-xray-note__zoom' });
         zoomPart.append(dress(doc.createElement('span'), { text: t('threeMode.controls.xrayZoomNote', 'Apartments are not visible at this zoom.') }), ' ', zoomIn);
-        // The same note says why a design building the address names shows no floor plans, and how an
-        // apartment is shared instead: not by the address bar, whose address never applies the design.
-        const unappliedPart = dress(doc.createElement('span'), { className: 'three-xray-note__unapplied', text: t('threeMode.controls.xrayNotApplied',
-            "This design's apartments can't be shown here: the design is not applied to this map. To share an apartment, use Copy link in X-ray, not the address bar.") });
+        // Keep the unapplied message out of textContent while hidden so copying the zoom note never copies it.
+        const unappliedPart = dress(doc.createElement('span'), { className: 'three-xray-note__unapplied', text: '' });
+        unappliedPart.dataset.text = t('threeMode.controls.xrayNotApplied',
+            "This design's apartments can't be shown here: the design is not applied to this map. To share an apartment, use Copy link in X-ray, not the address bar.");
         unappliedPart.hidden = true;
         zoomNote.append(zoomPart, unappliedPart);
-        doc.body.append(toolbar, zoomNote);
+        const progress = dress(doc.createElement('span'), { className: 'three-xray-progress', label: name });
+        progress.setAttribute('role', 'progressbar');
+        progress.hidden = true;
+        toolbar.append(main, zoomNote, progress);
+        doc.body.append(toolbar);
+
+        const setBusy = busy => {
+            const active = Boolean(busy);
+            progress.hidden = !active;
+            toolbar.classList.toggle('is-busy', active);
+            toolbar.setAttribute('aria-busy', String(active));
+        };
 
         const panel = win.ThreeApartmentPanel.create({
             translate: t,
@@ -115,7 +127,7 @@
             onFloorHover: level => send('floorHover', level)
         });
         barParts = { toolbar, scopeButtons, storeyControl, storeySelect, upButton, downButton, apartmentsButton, closeButton,
-            zoomNote, zoomIn, zoomPart, unappliedPart, panel };
+            zoomNote, zoomIn, zoomPart, unappliedPart, progress, setBusy, panel };
         return barParts;
     }
 
@@ -139,6 +151,9 @@
         if (barParts) {
             barParts.toolbar.hidden = true;
             barParts.zoomNote.hidden = true;
+            barParts.unappliedPart.hidden = true;
+            barParts.unappliedPart.textContent = '';
+            barParts.setBusy(false);
             barParts.apartmentsButton.hidden = true;
             barParts.panel.hide();
         }

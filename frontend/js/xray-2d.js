@@ -765,11 +765,16 @@
         parts.scopeButtons.built.setAttribute('aria-pressed', String(state.scope === 'built'));
         parts.scopeButtons.built.hidden = false;
         const map = global.map;
-        const tooFar = on && !(map.getZoom() >= MIN_ZOOM) && (state.scope === 'built' || (global.proposedBuildings || []).length > 0);
-        const unapplied = on && links().unappliedDesign(state.address?.building, global);
+        const tooFar = on && !(map.getZoom() >= MIN_ZOOM);
+        const unapplied = on && state.scope === 'proposed' && links().unappliedDesign(state.address?.building, global);
         parts.zoomPart.hidden = unapplied;
         parts.unappliedPart.hidden = !unapplied;
+        parts.unappliedPart.textContent = unapplied ? (parts.unappliedPart.dataset?.text || '') : '';
         parts.zoomNote.hidden = !(unapplied || tooFar);
+        const busy = on && !tooFar && (Boolean(state.modulesLoading) || state.summary.waiting > 0
+            || state.built.estimatesPending.size > 0 || state.built.modelsPending.size > 0
+            || (state.scope === 'built' && !state.built.blocksReady));
+        parts.setBusy?.(busy);
         const chosen = state.address?.building ?? null;
         const levels = storeyLevels(entries, entries.some(entry => entry.building === chosen) ? chosen : null);
         const open = global.__floorPlanProximity.openLevel(levels, state.cut);

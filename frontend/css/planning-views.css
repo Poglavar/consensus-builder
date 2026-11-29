@@ -9,18 +9,21 @@
 .planning-cubes { width: 28px; height: 28px; }
 /* A phone sheet goes straight to the layer rows: the one-line intro is left to the wider layout. */
 @media (max-width: 767.98px) { .planning-map-context { display: none; } }
-.planning-cube { fill: var(--cb-text); }
+.planning-cube { fill: var(--cb-text); transform-box: fill-box; transform-origin: center; }
+.planning-cube.is-loading { animation: planning-cube-loading 0.9s ease-in-out infinite; }
 .planning-cube-left { fill-opacity: 0.72; }
 .planning-cube-right { fill-opacity: 0.48; }
 body:is([data-planning-existing="solid"], [data-planning-existing="ghost"]) .planning-cube--existing { fill: var(--cb-planning-existing); }
 body:is([data-planning-permitted="solid"], [data-planning-permitted="ghost"]) .planning-cube--permitted { fill: var(--cb-planning-permitted); }
 body:is([data-planning-proposed="solid"], [data-planning-proposed="ghost"]) .planning-cube--proposed { fill: var(--cb-planning-proposed); }
-/* The loading ring on the button's rim (planning/views.js paintLoading): a third of the circle in
-   a role's colour for each shown role still loading, packed by data-slot, the whole ring turning.
-   Reduced motion keeps the arcs still. */
-.planning-loading-ring { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); pointer-events: none; transform: rotate(-90deg); }
+/* The loading ring on the button's rim (planning/views.js paintLoading): a thicker arc in each
+   loading role's colour over a subtle contrasting track, plus the matching cube pulsing inside.
+   Reduced motion keeps the arcs and cubes still. */
+.planning-loading-ring { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); pointer-events: none; transform: rotate(-90deg); }
 .planning-loading-ring.is-loading { animation: planning-loading-spin 1.2s linear infinite; }
-.planning-loading-arc { display: none; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0.85 2.15; }
+.planning-loading-track { display: none; fill: none; stroke: color-mix(in srgb, var(--cb-surface) 82%, var(--cb-line-strong)); stroke-width: 5.2; }
+.planning-loading-ring.is-loading .planning-loading-track { display: inline; }
+.planning-loading-arc { display: none; fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 0.85 2.15; }
 .planning-loading-arc[data-slot] { display: inline; }
 .planning-loading-arc[data-slot="1"] { stroke-dashoffset: -1; }
 .planning-loading-arc[data-slot="2"] { stroke-dashoffset: -2; }
@@ -28,8 +31,13 @@ body:is([data-planning-proposed="solid"], [data-planning-proposed="ghost"]) .pla
 .planning-loading-arc--permitted { stroke: var(--cb-planning-permitted); }
 .planning-loading-arc--proposed { stroke: var(--cb-planning-proposed); }
 @keyframes planning-loading-spin { from { transform: rotate(-90deg); } to { transform: rotate(270deg); } }
+@keyframes planning-cube-loading {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+    50% { transform: translateY(-1.4px) scale(1.1); opacity: 0.55; }
+}
 @media (prefers-reduced-motion: reduce) {
-    .planning-loading-ring.is-loading { animation: none; }
+    .planning-loading-ring.is-loading,
+    .planning-cube.is-loading { animation: none; }
 }
 .planning-eyebrow {
     margin: 0 0 var(--cb-space-2);

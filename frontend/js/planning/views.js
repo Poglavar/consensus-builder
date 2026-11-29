@@ -1241,10 +1241,14 @@
             ring = document.createElementNS(ns, 'svg');
             ring.setAttribute('class', 'planning-loading-ring'); ring.setAttribute('viewBox', '0 0 40 40');
             ring.setAttribute('aria-hidden', 'true'); ring.setAttribute('focusable', 'false');
+            const track = document.createElementNS(ns, 'circle');
+            track.setAttribute('class', 'planning-loading-track');
+            track.setAttribute('cx', '20'); track.setAttribute('cy', '20'); track.setAttribute('r', '18.25');
+            ring.append(track);
             for (const role of core.roles) {
                 const arc = document.createElementNS(ns, 'circle');
                 arc.setAttribute('class', `planning-loading-arc planning-loading-arc--${role}`);
-                arc.setAttribute('cx', '20'); arc.setAttribute('cy', '20'); arc.setAttribute('r', '19'); arc.setAttribute('pathLength', '3');
+                arc.setAttribute('cx', '20'); arc.setAttribute('cy', '20'); arc.setAttribute('r', '18.25'); arc.setAttribute('pathLength', '3');
                 arc.dataset.role = role; ring.append(arc);
             }
             button.append(ring);
@@ -1254,6 +1258,7 @@
             const slot = arcs.find(entry => entry.role === arc.dataset.role)?.slot;
             if (slot === undefined) arc.removeAttribute('data-slot'); else arc.dataset.slot = String(slot);
             const role = arc.dataset.role;
+            button.querySelector(`.planning-cube--${role}`)?.classList.toggle('is-loading', slot !== undefined);
             const bar = panel.querySelector(`[data-planning-loading="${role}"]`);
             if (bar) {
                 const counter = bar.parentElement.querySelector('.planning-loading-count');

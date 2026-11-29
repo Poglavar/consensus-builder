@@ -133,7 +133,13 @@ test('Built X-ray on the 2D map draws existing buildings from their own floor mo
   expect(model.floorPlans.storeys.length).toBeGreaterThan(1);
 
   await openPlanningSection(page, 'floor-plans');
+  await page.evaluate(() => (window as any).map.setView([45.80028, 15.98325], 16, { animate: false }));
   await page.locator('#three-mode-xray').click();
+  const toolbar = page.locator('#three-xray-toolbar');
+  const attachedNote = toolbar.locator('#three-xray-zoom-note');
+  await expect(attachedNote).toBeVisible();
+  await expect(attachedNote).toContainText('Apartments are not visible at this zoom.');
+  expect(await attachedNote.textContent()).not.toContain('not applied to this map');
   const built = page.locator('#three-xray-built');
   await expect(built).toBeVisible();
   await built.click();
@@ -143,6 +149,8 @@ test('Built X-ray on the 2D map draws existing buildings from their own floor mo
   // Wait for E to draw first while M's model is still in flight, record E's SVG paths, then let M arrive:
   // M simply adds itself without clearing or redrawing E's existing DOM elements.
   await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().entries), { timeout: 60_000 }).toBe(1);
+  await expect(toolbar).toHaveAttribute('aria-busy', 'true');
+  await expect(toolbar.locator('.three-xray-progress')).toBeVisible();
   const firstFlatsCount = await page.evaluate(() => {
     const nodes = [...document.querySelectorAll('path.cb-xray-flat')];
     (window as any).__firstBuildingFlats = nodes;
@@ -153,6 +161,8 @@ test('Built X-ray on the 2D map draws existing buildings from their own floor mo
   await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().built), { timeout: 60_000 })
     .toMatchObject({ estimates: 1, models: 1 });
   await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().entries), { timeout: 60_000 }).toBe(2);
+  await expect(toolbar).toHaveAttribute('aria-busy', 'false');
+  await expect(toolbar.locator('.three-xray-progress')).toBeHidden();
   expect(await page.evaluate(() => (window as any).__firstBuildingFlats.every((node: Element) => node.isConnected))).toBe(true);
   expect(modelRequests).toHaveLength(1);
   expect(new URL(modelRequests[0]).searchParams.get('buildingId')).toBe(String(MODELLED.id));

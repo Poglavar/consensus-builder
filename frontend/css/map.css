@@ -321,8 +321,9 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     right: auto;
     transform: translateX(-50%);
     display: flex;
-    align-items: center;
-    gap: var(--cb-space-2);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     /* Its own width, not the half viewport left of its centre: it wraps only past max-width. */
     width: max-content;
     max-width: calc(100vw - 32px);
@@ -333,30 +334,60 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     color: var(--cb-text);
     box-shadow: var(--cb-shadow-sm);
     backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+#three-xray-toolbar.three-xray-toolbar:has(.three-xray-zoom-note:not([hidden])) {
+    border-radius: var(--cb-radius-lg);
 }
 #three-xray-toolbar[hidden] { display: none; }
+#three-xray-toolbar .three-xray-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cb-space-2);
+}
 /* Desktop stays one horizontal flex row; mobile switches to stacked rows so max-content fits the widest row. */
 #three-xray-toolbar .three-xray-row { display: contents; }
 #three-xray-toolbar .three-xray-close { order: 1; }
-/* Under the toolbar while the view is too far for apartments, with Zoom in, or while the chosen
-   design is not applied here (xray-controls.js). */
+/* Attached to the bottom of the X-ray toolbar while zoom is too far for apartments (with Zoom in),
+   or while the chosen design is not applied here (xray-controls.js). */
 .three-xray-zoom-note {
-    position: fixed;
-    z-index: var(--cb-z-map-chrome);
-    inset-block-start: calc(max(12px, env(safe-area-inset-top)) + var(--cb-control-height) + 24px);
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: calc(100vw - 32px);
-    margin: 0;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--cb-surface) 92%, transparent);
-    color: var(--cb-text);
-    font-size: var(--cb-text-sm);
-    box-shadow: var(--cb-shadow-sm);
+    margin: 6px 0 0;
+    padding: 6px 10px 2px;
+    border-top: 1px solid color-mix(in srgb, var(--cb-line) 72%, transparent);
+    color: var(--cb-text-muted);
+    font-size: var(--cb-text-xs);
+    line-height: var(--cb-leading);
     text-align: center;
 }
-.three-xray-zoom-note[hidden] { display: none; }
+.three-xray-zoom-note[hidden],
+.three-xray-note__zoom[hidden],
+.three-xray-note__unapplied[hidden] { display: none; }
+/* Travelling bar along the bottom edge of the X-ray toolbar while floor plans or layouts are processing. */
+.three-xray-progress {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: block;
+    height: 3px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--cb-primary) 18%, transparent);
+    pointer-events: none;
+}
+.three-xray-progress[hidden] { display: none; }
+.three-xray-progress::after {
+    content: '';
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--cb-primary) 45%, var(--cb-primary) 55%, transparent);
+    transform: translateX(-120%);
+    animation: xray-progress-slide 1.1s ease-in-out infinite;
+}
+@keyframes xray-progress-slide { to { transform: translateX(350%); } }
+@media (prefers-reduced-motion: reduce) {
+    .three-xray-progress::after { animation: none; transform: none; width: 100%; background: var(--cb-primary); }
+}
 .three-xray-label {
     padding-inline: 8px 2px;
     font-size: var(--cb-text-sm);
@@ -409,10 +440,12 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
         inset-block-start: calc(max(8px, env(safe-area-inset-top)) + 58px);
         /* Clear of the mode buttons down the left edge, sized to the wider of the two rows. */
         max-width: calc(100vw - 112px);
-        flex-direction: column;
-        gap: 4px;
         padding: 4px;
         border-radius: 20px;
+    }
+    #three-xray-toolbar .three-xray-main {
+        flex-direction: column;
+        gap: 4px;
     }
     #three-xray-toolbar .three-xray-row {
         display: flex;
@@ -426,10 +459,9 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     #three-xray-toolbar .three-xray-close { order: 0; }
     .three-xray-label { padding-inline-start: 6px; }
     #three-xray-toolbar .btn { padding-inline: 8px; }
-    /* Below the toolbar, which sits under the top buttons here. */
     .three-xray-zoom-note {
-        inset-block-start: calc(max(8px, env(safe-area-inset-top)) + 58px + var(--cb-control-height) + 16px);
-        max-width: calc(100vw - 16px);
+        margin-top: 4px;
+        padding: 5px 8px 2px;
     }
 }
 
