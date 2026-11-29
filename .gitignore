@@ -10,6 +10,8 @@ blockchain/solana/.anchor
 e2e/playwright-report*/
 e2e/test-results*/
 e2e/.cdn-cache/
+# Snapshots and screenshots the playwright-cli browser tool writes in its working folder.
+.playwright-cli/
 # Ledgers of named, resumable test runs (TEST_RUN=<name>).
 test-runs/
 test-results/
