@@ -160,32 +160,35 @@
         const geometries = new Map(lots.map(lot => [lot.id, lot.geometry]));
         const answer = { status: result.lots.length ? 'affected' : 'clear', ...result, guides, geometries,
             surveys: [...new Set(existing.map(record => record.survey).filter(Boolean))], sunshine: sunlight.station };
-        // What was measured, kept for readings taken later on demand (the no-sky line).
-        inputs.set(answer, { site, existing, proposed });
+        // What was measured, kept for readings taken later on demand (the no-sky line), with each
+        // existing building's footprint by its id (the page's footprint pool), for its layout.
+        inputs.set(answer, { site, existing, proposed, footprints: new Map(pool.map((feature, i) => [String(idOf(feature) ?? `building-${i}`), feature])) });
         return answer;
     }
 
     // ---- The no-sky line, on demand ----
     // The inputs of each assessment (by its worker result), for readings taken later.
     const inputs = new WeakMap();
-    let layoutPlanner = null;
-    const FLOOR_PLAN_WORKER = 'js/default-floor-plan-worker.js';
-    // The rooms of a plot's buildings from their suggested layouts (the shared planner, as Built X-ray
-    // and the 2D layouts use it, with its rooms; no roads, so the entrance faces the longest facade):
+    // The rooms of a plot's buildings from their estimated layouts: the layout Built X-ray shows
+    // (estimated-layouts.js, the same inputs), with its rooms. A building X-ray gives no estimated
+    // layout (a floor model of its own, another use, no height) has no rooms here either:
     // [{ buildingId, level, floorM, kind, ring, windows: [{ a, b, headM }] }] in lng/lat.
-    async function roomsOf(records) {
+    async function roomsOf(records, footprints) {
         await root.__ensureFloorPlanModules?.();
-        const context = root.__defaultFloorPlanContext, generator = root.__defaultFloorPlans, plans = root.__buildingFloorPlans;
-        if (!context || !generator || !plans) throw new Error('The floor-plan planner did not load');
-        layoutPlanner ??= root.__defaultFloorPlanWorker.create({ spawn: () => new Worker(root.appendBuildToken ? root.appendBuildToken(FLOOR_PLAN_WORKER) : FLOOR_PLAN_WORKER) });
-        const region = context.regionOf?.(root.CityConfigManager?.getCurrentCityConfig?.()) || null;
-        const pool = root.buildingFeaturePool || [];
+        const plans = root.__buildingFloorPlans, layouts = root.EstimatedLayouts?.page(root);
+        if (!plans || !layouts) throw new Error('The floor-plan planner did not load');
         const rooms = [];
         for (const record of records) {
-            const feature = { type: 'Feature', id: record.id, properties: { id: record.id, height_m: record.heightM }, geometry: record.geometry };
-            const planned = await layoutPlanner.plan(feature, { owner: feature, existing: true, parcels: [], turf: root.turf, generator, region, roads: null,
-                heightM: record.heightM, storeyFallbackM: root.STOREY_HEIGHT_M || 3.3, neighbours: context.neighbourPool(feature, [], pool, root.turf), emitRooms: true });
-            for (const slice of planned.slices || []) {
+            const footprint = footprints.get(record.id);
+            if (!footprint) continue;
+            let layout;
+            try { layout = await layouts.existing(footprint, { emitRooms: true }); }
+            catch (error) {
+                if (error.code !== 'inputs-unavailable') throw error;
+                log(`building ${record.id}: the ${error.what} its layout needs could not be loaded; its rooms are not measured`);
+                continue;
+            }
+            for (const slice of layout?.planned.slices || []) {
                 const floorPlans = slice.result?.floorPlans;
                 if (!floorPlans) continue;
                 const toLngLat = plans.registrationToLngLat(floorPlans);
@@ -215,7 +218,7 @@
         if (!input || !result.guides?.noSky) return;
         const records = input.existing.filter(record => lot.buildingIds?.includes(record.id));
         const started = performance.now();
-        const rooms = await roomsOf(records);
+        const rooms = await roomsOf(records, input.footprints);
         const reading = await inWorker({ ...input, rooms, guide: result.guides.noSky }, 'noSky');
         lot.noSky = reading || { status: 'same', rooms: 0 };
         log(`no-sky line on plot ${lot.id}: ${rooms.length} rooms, ${lot.noSky.rooms} measured, ${lot.noSky.status}, ${Math.round(performance.now() - started)} ms`);
@@ -560,5 +563,5 @@
         }
     }
 
-    root.NeighbourEffectsAdvisor = { assess, assessDesign, guidesFor, applies, render, busy, show, clear, highlight, pin, plots, setOpen, isOpen };
+    root.NeighbourEffectsAdvisor = { assess, assessDesign, guidesFor, applies, render, busy, show, clear, highlight, pin, plots, setOpen, isOpen, roomsOf };
 })(window);

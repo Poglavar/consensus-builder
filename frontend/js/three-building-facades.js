@@ -1,10 +1,10 @@
 // Deterministic architectural skins for proposed building extrusions. Wall coordinates are in
 // real metres; shared uniforms switch the skins without rebuilding geometry or adding draw calls.
 (function (root, factory) {
-    const api = factory();
+    const api = factory(root);
     if (typeof module === 'object' && module.exports) module.exports = api;
     if (root) root.__threeBuildingFacades = api;
-})(typeof window !== 'undefined' ? window : globalThis, function () {
+})(typeof window !== 'undefined' ? window : globalThis, function (root) {
     'use strict';
 
     // Masonry uses punched windows; curtain walls use metre-wide panels and rows per storey.
@@ -42,13 +42,23 @@
         return buildingIdentityKey(feature, city);
     }
 
+    // The design a building belongs to as every browser names it: its published CID, else the page's
+    // own proposal id (a design not yet published, which only this browser has). The facade's bays set
+    // the estimated layout's room rhythm (estimated-layout-inputs.js), so two browsers showing one
+    // published design must not seed them from their own ids.
+    function designIdOf(p) {
+        const proposal = p.proposalId != null ? root?.proposalStorage?.getProposal?.(p.proposalId) : null;
+        const cid = proposal?.published?.cid;
+        return typeof cid === 'string' && cid ? cid : p.proposalId;
+    }
+
     // Glass colour belongs to the original building, including when it spans parcel slices.
     function buildingIdentityKey(feature, city = '') {
         const p = feature.properties || {};
         const identity = p.buildingId ?? feature.id ?? p.id;
-        if (identity != null) return JSON.stringify([city, p.proposalId, identity]);
+        if (identity != null) return JSON.stringify([city, designIdOf(p), identity]);
         if (p.buildingIndex != null || p.variationSeed != null) {
-            return JSON.stringify([city, p.proposalId, p.parcelId, p.buildingIndex, p.variationSeed]);
+            return JSON.stringify([city, designIdOf(p), p.parcelId, p.buildingIndex, p.variationSeed]);
         }
         // Geometry is the last resort for imported anonymous shapes. Canonical point ordering
         // makes ring start, winding and MultiPolygon order irrelevant; camera origin is never used.

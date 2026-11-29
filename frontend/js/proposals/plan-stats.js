@@ -965,11 +965,11 @@
     }
 
     // Every building laid out and its apartments counted (plan-units.js): the designs' and the
-    // existing ones that remain. { units: { designs, standing } } or { units: { error } }.
+    // existing ones that remain. { units: { designs, standing } } or { units: { error } }. `parcels`
+    // are the plan's pieces and corridor pieces, as the page's parcel fabric holds them.
     async function countUnits(records, remaining, parcels, signal) {
         try {
-            const standingFeatures = (remaining || []).flatMap(record => yieldApi().buildingFeaturesOf(record));
-            const designs = await window.PlanUnits.forSnapshot(records || [], { parcels: parcels || [], standing: standingFeatures, signal });
+            const designs = await window.PlanUnits.forSnapshot(records || [], { parcels: parcels || [], signal });
             const standing = await window.PlanUnits.forSnapshot(remaining || [], { existing: true, signal });
             return { designs, standing };
         } catch (error) {
@@ -979,7 +979,8 @@
         }
     }
     async function withUnits(snapshot, signal) {
-        return { ...snapshot, unitsCounting: false, units: await countUnits(snapshot.records, snapshot.remaining, snapshot.materializedFeatures, signal) };
+        return { ...snapshot, unitsCounting: false, units: await countUnits(snapshot.records, snapshot.remaining,
+            [...(snapshot.materializedFeatures || []), ...(snapshot.corridorFeatures || [])], signal) };
     }
 
     let statsController = null;

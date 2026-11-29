@@ -20,8 +20,8 @@ const textOf = node => typeof node === 'string' ? node : [node.textContent, ...n
 const format = { formatPercent: (v, o) => `${Math.round(o?.ofHundred ? v : v * 100)}%`, formatLength: v => `${Math.round(v)} m`,
     formatNumber: v => String(v), currentLocale: () => 'en-GB' };
 
-function load() {
-    const window = { i18n: { t: (key, params = {}) => `${key}(${Object.values(params).join('|')})` }, CbFormat: format, NeighbourEffects, StoreyNumbering };
+function load(extra = {}) {
+    const window = { i18n: { t: (key, params = {}) => `${key}(${Object.values(params).join('|')})` }, CbFormat: format, NeighbourEffects, StoreyNumbering, ...extra };
     new Function('window', 'document', source)(window, { createElement: element });
     return window.NeighbourEffectsAdvisor;
 }
@@ -30,6 +30,29 @@ const GUIDES = { label: 'Test guides', binding: false, garden: { date: '03-21', 
 const AFFECTED = { status: 'affected', estimated: 2, surveys: ['EA LiDAR'], guides: GUIDES, geometries: new Map(), lots: [
     { id: 'a', status: 'fail', direction: 'n', distanceM: 4, garden: { before: 0.8, after: 0.3, status: 'fail' },
         sky: { before: 30, after: 29.9, status: 'same' }, distance: { before: null, after: 12, status: 'fail' } }] };
+
+describe('the rooms the no-sky line is measured in', () => {
+    it('are the rooms of the layout Built X-ray shows, asked for each building by its footprint', async () => {
+        const living = { kind: 'living', polygons: [[[[0, 0], [4, 0], [4, 3], [0, 3]]]] };
+        const layout = { planned: { slices: [{ result: { floorPlans: {
+            layouts: [{ id: 'L', architecture: { apartmentRegions: [{ rooms: [living] }],
+                openings: [{ kind: 'window', room: 'living', a: [0, 0], b: [1, 0], sillM: 0.9, heightM: 1.4 }, { kind: 'door', room: 'living', a: [4, 1], b: [4, 2] }] } }],
+            storeys: [{ layoutId: 'L', level: 1, elevationM: 3 }] } } }] } };
+        const footprints = new Map([['a', { id: 'fa' }], ['b', { id: 'fb' }], ['c', { id: 'fc' }]]);
+        const asked = [];
+        const existing = vi.fn(async (footprint, options) => {
+            asked.push([footprint.id, options]);
+            if (footprint.id === 'fb') throw Object.assign(new Error('down'), { code: 'inputs-unavailable', what: 'street data' });
+            return footprint.id === 'fa' ? layout : null;   // fc: a floor model of its own, or another use
+        });
+        const advisor = load({ __ensureFloorPlanModules: async () => {}, __buildingFloorPlans: { registrationToLngLat: () => (u, v) => [u, v] },
+            EstimatedLayouts: { page: () => ({ existing }) } });
+        const rooms = await advisor.roomsOf([{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'unknown' }], footprints);
+        expect(asked).toEqual([['fa', { emitRooms: true }], ['fb', { emitRooms: true }], ['fc', { emitRooms: true }]]);
+        expect(rooms).toEqual([{ buildingId: 'a', level: 1, floorM: 3, kind: 'living', ring: [[0, 0], [4, 0], [4, 3], [0, 3], [0, 0]],
+            windows: [{ a: [0, 0], b: [1, 0], headM: 2.3 }] }]);
+    });
+});
 
 describe('Effects section', () => {
     it('lists each affected plot with only its changed readings, and the basis', () => {

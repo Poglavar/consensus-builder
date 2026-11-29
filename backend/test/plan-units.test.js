@@ -1,12 +1,19 @@
-// Apartments counted from generated layouts (plan-units.js) and how plan-yield.js takes them: a
+// Apartments counted from estimated layouts (plan-units.js) and how plan-yield.js takes them: a
 // laid-out building brings its own apartments and shops, every other building keeps the per-m² rule.
-import { describe, expect, it } from 'vitest';
+// The layouts come from the page's estimated layouts (estimated-layouts.js), the source X-ray shows:
+// a building the page shows is counted from X-ray's own layout, any other from the same inputs over
+// its plan's scene.
+import { describe, expect, it, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import * as turf from '@turf/turf';
 
 const require = createRequire(import.meta.url);
 const units = require('../../frontend/js/proposals/plan-units.js');
 const planYield = require('../../frontend/js/proposals/plan-yield.js');
+const layouts = require('../../frontend/js/estimated-layouts.js');
+const inputs = require('../../frontend/js/estimated-layout-inputs.js');
+const buildingUse = require('../../frontend/js/building-use.js');
+const buildingHeight = require('../../frontend/js/building-height.js');
 const { context, generator } = require('../../frontend/vendor/interior-viewer/interior-planner.js');
 require('../../frontend/js/building-floor-plans.js');
 
@@ -14,55 +21,112 @@ const M_PER_DEG = Math.PI * 6378137 / 180, LAT = 45.8, LNG = 16.0, MX = M_PER_DE
 const lngLat = ([x, y]) => [LNG + x / MX, LAT + y / M_PER_DEG];
 const rectangle = (cx, cy, w, h, properties = {}) => turf.polygon([[[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2], [cx - w / 2, cy - h / 2]].map(lngLat)], properties);
 const design = (id, features) => ({ proposalId: id, applied: true, geometry: { buildings: features }, buildingProposal: {} });
-const deps = { context, generator, turf };
+
+// The page's estimated layouts over a page with `page` designs applied, the real planner planning in
+// place of the worker; `plan` hears every request.
+function service({ page = [], streets = async () => [], ensureFootprints = async () => undefined } = {}) {
+    const win = { turf, __defaultFloorPlanContext: context, BuildingUse: buildingUse, BuildingHeight: buildingHeight, proposedBuildings: page,
+        buildingFeaturePool: [], UrbanRuleVariation: { plannedDrawPlan: feature => ({ buildOut: feature, massing: null }) },
+        estimateBuildingHeightMeters: feature => feature.properties.height };
+    const plan = vi.fn(async (subject, request) => context.planBuilding(subject, { ...request, turf, generator }));
+    const instance = layouts.create({ inputs, context, turf, readStreets: streets, ensureFootprints, readBlocks: async () => ({ items: [], failed: 0 }), plan,
+        env: (options, streetsFor) => inputs.pageEnv(win, { ...options, streetsFor }) });
+    return { layouts: instance, plan };
+}
+const deps = (extra = {}) => ({ ...service(), options: { accessOverride: 'auto' }, hashText: context.hashText, ...extra });
+// One building of a plan of its own: its count, or the reason the rule counts it.
+async function countOne(feature, extra = {}) {
+    const result = await units.count([design('d', [feature])], deps(extra));
+    return result.unitsOf(feature) || { reason: Object.keys(result.reasons)[0] };
+}
 
 describe('counting a building', () => {
-    it('lays a residential block out and counts the apartments on every floor', () => {
-        const counted = units.countBuilding(rectangle(0, 0, 24, 12, { height: 15, use: 'residential' }), { ...deps, heightM: 15, floorHeightM: 3 });
+    it('lays a residential block out and counts the apartments on every floor', async () => {
+        const counted = await countOne(rectangle(0, 0, 24, 12, { height: 15, use: 'residential' }));
         expect(counted.reason).toBeUndefined();
         // Five storeys of the same plate: the count is a multiple of five.
         expect(counted.apartments).toBeGreaterThan(0);
         expect(counted.apartments % 5).toBe(0);
     });
-    it('counts the access the building states: a deep slab with point cores yields its own count, not the corridor\'s', () => {
+    it('counts the access the building states: a deep slab with point cores yields its own count, not the corridor\'s', async () => {
         const slab = properties => rectangle(0, 0, 60, 18.7, { height: 15, use: 'residential', ...properties });
-        const count = properties => units.countBuilding(slab(properties), { ...deps, heightM: 15, floorHeightM: 3 }).apartments;
-        const corridor = count({}), point = count({ access: 'point' });
-        expect(count({ access: 'corridor' })).toBe(corridor);
+        const count = async properties => (await countOne(slab(properties))).apartments;
+        const corridor = await count({}), point = await count({ access: 'point' });
+        expect(await count({ access: 'corridor' })).toBe(corridor);
         expect(point).not.toBe(corridor);
         expect(corridor).toBeGreaterThan(point);
     });
-    it('counts a building’s own floor plans, and leaves an uploaded model without them to the rule', () => {
+    it('counts a building’s own floor plans, and leaves an uploaded model without them to the rule', async () => {
         const apartment = { kind: 'apartment' };
         const floorPlans = { storeys: [{ units: [apartment, apartment, { kind: 'shop', areaM2: 80 }] }, { units: [apartment, apartment, apartment, { kind: 'office', areaM2: 120 }] }] };
-        expect(units.countBuilding({ type: 'Feature', properties: { floorPlans }, geometry: null }, deps)).toEqual({ apartments: 5, shopNetM2: 80, workNetM2: 120 });
-        expect(units.countBuilding(rectangle(0, 0, 24, 12, { modelUrl: 'tower.glb' }), { ...deps, heightM: 30 })).toEqual({ reason: 'uploaded-model' });
+        expect(await units.countBuilding({ type: 'Feature', properties: { floorPlans }, geometry: null }, deps())).toEqual({ apartments: 5, shopNetM2: 80, workNetM2: 120 });
+        expect(await countOne(rectangle(0, 0, 24, 12, { height: 30, modelUrl: 'tower.glb' }))).toEqual({ reason: 'uploaded-model' });
     });
-    it('says why a footprint gets no layout', () => {
-        const kiosk = units.countBuilding(rectangle(0, 0, 3, 3, { use: 'residential' }), { ...deps, heightM: 6, floorHeightM: 3 });
+    it('says why a footprint gets no layout', async () => {
+        const kiosk = await countOne(rectangle(0, 0, 3, 3, { height: 6, use: 'residential' }));
         expect(kiosk.apartments).toBeUndefined();
         expect(typeof kiosk.reason).toBe('string');
+    });
+    it('leaves a building to the rule when the streets or neighbours its layout needs cannot be loaded', async () => {
+        const block = rectangle(0, 0, 24, 12, { height: 15, use: 'residential' });
+        const down = service({ streets: async () => { throw new Error('HTTP 503'); } });
+        expect(await countOne(block, { layouts: down.layouts })).toEqual({ reason: 'inputs-unavailable' });
+        expect(down.plan).not.toHaveBeenCalled();
+    });
+});
+
+describe('the layout X-ray shows', () => {
+    const block = (x, properties = {}) => rectangle(x, 0, 24, 12, { height: 15, use: 'residential', ...properties });
+    it('counts a building the page shows from the very layout X-ray shows, and lays out no other', async () => {
+        const shown = block(0, { proposalId: 'local-7', buildingIndex: 0 });
+        const page = service({ page: [shown] });
+        const fromXray = await page.layouts.planned(shown, { accessOverride: 'auto' });
+        expect(page.plan).toHaveBeenCalledOnce();
+        // The plan's copy of the same design: the same footprint and use, under the design's CID.
+        const mine = block(0);
+        const result = await units.count([design('bafy-design', [mine])], deps({ layouts: page.layouts, pageBuildings: [shown] }));
+        expect(page.plan).toHaveBeenCalledOnce();
+        expect(result.unitsOf(mine)).toEqual(units.countLayout(fromXray, shown, 'residential'));
+    });
+    it('lays a plan that is not applied out over its own designs and parcels, not the page\'s', async () => {
+        const page = service({ page: [block(30, { proposalId: 'elsewhere' })] });
+        const a = block(0), b = block(24);
+        const parcel = rectangle(0, 0, 30, 20, { parcelId: 'p-1' }), far = rectangle(400, 0, 10, 10, { parcelId: 'p-far' });
+        await units.count([design('bafy-plan', [a, b])], deps({ layouts: page.layouts, parcels: [parcel, far] }));
+        expect(page.plan).toHaveBeenCalledTimes(2);
+        const [, request] = page.plan.mock.calls.find(([subject]) => subject.geometry === a.geometry);
+        // Its neighbour is the plan's other building, its parcels the plan's own near it.
+        expect(request.neighbours.map(feature => feature.geometry)).toEqual([b.geometry]);
+        expect(request.parcels.map(feature => feature.properties.parcelId)).toEqual(['p-1']);
+    });
+    it('counts a stepped building once, at its first part, as X-ray lays it out', async () => {
+        const podium = rectangle(0, -13, 27, 12, { buildingId: 'tower', buildingIndex: 0, height: 7, use: 'residential' });
+        const shaft = rectangle(0, 0, 27, 14, { buildingId: 'tower', buildingIndex: 1, height: 21, use: 'residential' });
+        const { layouts: instance, plan } = service();
+        const result = await units.count([design('bafy-stepped', [podium, shaft])], deps({ layouts: instance }));
+        expect(plan).toHaveBeenCalledOnce();
+        expect(result.unitsOf(podium).apartments).toBeGreaterThan(0);
+        expect(result.unitsOf(shaft)).toEqual({ apartments: 0, shopNetM2: 0, workNetM2: 0 });
     });
 });
 
 describe('the use decides what is laid out', () => {
     const block = properties => rectangle(0, 0, 24, 12, { height: 15, ...properties });
-    const at = feature => ({ ...deps, heightM: 15, floorHeightM: 3 });
-    it('lays out housing uses and a housing rule’s building, and leaves other or no stated uses to the rule', () => {
-        expect(units.countBuilding(block({ use: 'office' }), at()).reason).toBe('not-housing');
-        expect(units.countBuilding(block({ use: 'industrial' }), at()).reason).toBe('not-housing');
-        expect(units.countBuilding(block({}), at()).reason).toBe('no-use');
-        expect(units.countBuilding(block({ urbanRule: { typology: 'row' } }), at()).apartments).toBeGreaterThan(0);
+    it('lays out housing uses and a housing rule’s building, and leaves other or no stated uses to the rule', async () => {
+        expect((await countOne(block({ use: 'office' }))).reason).toBe('not-housing');
+        expect((await countOne(block({ use: 'industrial' }))).reason).toBe('not-housing');
+        expect((await countOne(block({}))).reason).toBe('no-use');
+        expect((await countOne(block({ urbanRule: { typology: 'row' } }))).apartments).toBeGreaterThan(0);
         // A rule's own use decides too: an office Block is not laid out as housing.
-        expect(units.countBuilding(block({ urbanRule: { typology: 'block', use: 'office' } }), at()).reason).toBe('not-housing');
+        expect((await countOne(block({ urbanRule: { typology: 'block', use: 'office' } }))).reason).toBe('not-housing');
         // The Detached rule's typology is 'parcelBased'.
         expect(units.useOf(block({ urbanRule: { typology: 'parcelBased' } }))).toBe('residential');
-        expect(units.countBuilding(block({ use: 'residential' }), { ...at(), existing: true }).reason).toBe('no-use');
+        expect((await countOne(block({ use: 'residential' }), { existing: true })).reason).toBe('no-use');
     });
-    it('puts shops on the ground floor for a use that has them, and counts mixed use’s first floor as offices', () => {
-        const homes = units.countBuilding(block({ use: 'residential' }), at());
-        const shops = units.countBuilding(block({ use: 'residential-shops' }), at());
-        const mixed = units.countBuilding(block({ use: 'mixed' }), at());
+    it('puts shops on the ground floor for a use that has them, and counts mixed use’s first floor as offices', async () => {
+        const homes = await countOne(block({ use: 'residential' }));
+        const shops = await countOne(block({ use: 'residential-shops' }));
+        const mixed = await countOne(block({ use: 'mixed' }));
         expect(homes.shopNetM2).toBe(0);
         expect(shops.shopNetM2).toBeGreaterThan(0);
         // Five storeys of the same plate: shops take the ground floor's apartments, offices the first's.
@@ -87,7 +151,7 @@ describe('a plan’s apartments', () => {
         const block = rectangle(0, 0, 24, 12, { height: 15, use: 'residential' });
         const kiosk = rectangle(40, 0, 3, 3, { height: 6 });
         const records = [design('d', [block, kiosk])];
-        const result = await units.count(records, deps);
+        const result = await units.count(records, deps());
         expect(result.laidOut).toBe(1);
         expect(result.estimated).toBe(1);
         const laid = result.unitsOf(block).apartments;

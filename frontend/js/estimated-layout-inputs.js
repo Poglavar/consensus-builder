@@ -1,8 +1,9 @@
 // The inputs of a building's estimated layout (the shared planner, vendor/interior-viewer), gathered
-// one way for every view: X-ray in the 3D model view and on the 2D map plan a building from the same
-// subject, parts, height, rules, roads, neighbours and parcels, so its flats, and with them the flat
-// numbers an X-ray address names, are the same in both. The request builders are pure (each view
-// passes its page state in as `env`); pageEnv() reads that state from the page.
+// one way for everything that lays a building out: X-ray in the 3D model view and on the 2D map, Plan
+// stats and the effects advisor plan a building from the same subject, parts, height, rules, roads,
+// neighbours and parcels, so its flats, and with them the flat numbers an X-ray address names, are the
+// same everywhere. The request builders are pure (each caller passes its state in as `env`); pageEnv()
+// reads that state from the page, or from a plan that is not applied (its `scene`).
 (function (root, factory) {
     const api = factory();
     if (typeof module === 'object' && module.exports) module.exports = api;
@@ -72,7 +73,8 @@
                 // A stepped building is its first part's, whichever part was asked about.
                 owner: parts[0], parcels: env.parcelsFor(subject), region: env.region, roads: env.roadsFor(subject), heightM,
                 storeyFallbackM: env.storeyFallbackM, neighbours: env.neighboursOf(feature), rules, accessOverride: env.accessOverride,
-                ...(parts.length > 1 ? { parts: parts.map((part, index) => ({ feature: part, heightM: partHeights[index] })) } : {})
+                ...(parts.length > 1 ? { parts: parts.map((part, index) => ({ feature: part, heightM: partHeights[index] })) } : {}),
+                ...(env.emitRooms ? { emitRooms: true } : {})
             }
         };
     }
@@ -121,7 +123,8 @@
     function existing(feature, { heightM, heightEstimated }, env) {
         return { subject: feature, heightM, heightEstimated, context: {
             owner: feature, existing: true, parcels: [], region: env.region, roads: env.roadsFor(feature), heightM,
-            storeyFallbackM: env.storeyFallbackM, neighbours: env.neighboursOf(feature), accessOverride: env.accessOverride
+            storeyFallbackM: env.storeyFallbackM, neighbours: env.neighboursOf(feature), accessOverride: env.accessOverride,
+            ...(env.emitRooms ? { emitRooms: true } : {})
         } };
     }
 
@@ -143,10 +146,16 @@
     // The applied corridors' centrelines as LineStrings, each segment its own (corridor-profile.js).
     function appliedCorridorLines(win) {
         const storage = win.proposalStorage;
-        if (!storage || typeof win.isAppliedCorridorProposal !== 'function' || typeof win.corridorProposalDefinition !== 'function') return [];
+        if (!storage || typeof win.isAppliedCorridorProposal !== 'function') return [];
+        return corridorLines(win, storage.getAllProposals().filter(win.isAppliedCorridorProposal));
+    }
+    // The centrelines of the corridors among `proposals` (a plan's records, or the applied ones).
+    function corridorLines(win, proposals) {
+        if (typeof win.corridorProposalDefinition !== 'function') return [];
         const lines = [];
-        for (const proposal of storage.getAllProposals().filter(win.isAppliedCorridorProposal)) {
+        for (const proposal of proposals || []) {
             const definition = win.corridorProposalDefinition(proposal);
+            if (!definition) continue;
             if (!win.corridorProfileOf?.(definition)) continue;
             for (const points of win.corridorCenterlineOf?.(definition) || []) {
                 const coordinates = (points || []).map(point => [Number(point.lng), Number(point.lat)]).filter(p => p.every(Number.isFinite));
@@ -169,26 +178,40 @@
         };
     }
 
+    // The parcels of `parcels` whose box meets `bbox`.
+    function parcelsIn(parcels, bbox, turf) {
+        return (parcels || []).filter(parcel => {
+            if (!parcel?.geometry) return false;
+            const [w, s, e, n] = turf.bbox(parcel);
+            return w <= bbox[2] && e >= bbox[0] && s <= bbox[3] && n >= bbox[1];
+        });
+    }
+
     /**
      * The env of planned()/existing() from the page. `streetsFor(subject)` gives the street loader's
      * features for the subject's cell (null while loading or when the view does not look streets up);
      * `representation` and `salt` are the Planned form and variation (PlanningViews state).
+     * `scene` ({ buildings, parcels, corridorLines }) stands for the page's designs, parcels and
+     * corridors when the building belongs to a plan that is not applied (Plan stats); the existing
+     * buildings around are the page's either way. `emitRooms` asks the planner for each flat's rooms.
      */
-    function pageEnv(win, { streetsFor = () => null, accessOverride = 'auto', representation, salt }) {
+    function pageEnv(win, { streetsFor = () => null, accessOverride = 'auto', representation, salt, scene = null, emitRooms = false }) {
         const turf = win.turf, context = win.__defaultFloorPlanContext, facades = win.__threeBuildingFacades;
         const city = win.CityConfigManager?.getCurrentCityId?.() || '';
         const storeyFallbackM = win.STOREY_HEIGHT_M || 3.3;
         let region = null;
         try { region = context?.regionOf?.(win.CityConfigManager?.getCurrentCityConfig?.()) || null; } catch (_) { region = null; }
         const pad = 0.0006; // about 50 m of road parcels around the subject
+        const designs = scene ? scene.buildings : (win.proposedBuildings || []);
+        const parcelsAt = bbox => scene ? parcelsIn(scene.parcels, bbox, turf) : (win.LiveParcelFabric?.queryBounds?.(bbox, { includeCorridors: true }) || []);
         return {
-            buildingUse: win.BuildingUse, buildingHeight: win.BuildingHeight, proposedBuildings: win.proposedBuildings || [], region, accessOverride, storeyFallbackM,
+            buildingUse: win.BuildingUse, buildingHeight: win.BuildingHeight, proposedBuildings: designs, region, accessOverride, storeyFallbackM, emitRooms,
             drawPlan: feature => win.UrbanRuleVariation.plannedDrawPlan(feature, representation, { turf }, salt),
             heightOf: feature => win.estimateBuildingHeightMeters(feature),
             parcelsFor: subject => {
-                try { return win.LiveParcelFabric?.queryBounds?.(turf.bbox(subject), { includeCorridors: true }) || []; } catch (_) { return []; }
+                try { return parcelsAt(turf.bbox(subject)); } catch (_) { return []; }
             },
-            neighboursOf: feature => context.neighbourPool(feature, win.proposedBuildings, win.buildingFeaturePool, turf),
+            neighboursOf: feature => context.neighbourPool(feature, designs, win.buildingFeaturePool, turf),
             bayWidthOf: (feature, heightM) => {
                 try { return facades.buildingDesign(facades.buildingKey(feature, city), heightM, storeyFallbackM).bayWidth; } catch (_) { return null; }
             },
@@ -196,15 +219,15 @@
                 let parcels = [];
                 try {
                     const bbox = turf.bbox(subject);
-                    parcels = win.LiveParcelFabric?.queryBounds?.([bbox[0] - pad, bbox[1] - pad, bbox[2] + pad, bbox[3] + pad], { includeCorridors: true }) || [];
+                    parcels = parcelsAt([bbox[0] - pad, bbox[1] - pad, bbox[2] + pad, bbox[3] + pad]);
                 } catch (_) { parcels = []; }
-                let corridorLines = [];
-                try { corridorLines = appliedCorridorLines(win); } catch (_) { corridorLines = []; }
-                return roads({ streets: streetsFor(subject), corridorLines, parcels,
+                let lines = [];
+                try { lines = scene ? scene.corridorLines || [] : appliedCorridorLines(win); } catch (_) { lines = []; }
+                return roads({ streets: streetsFor(subject), corridorLines: lines, parcels,
                     isRoadParcel: id => typeof win.isRoadParcel === 'function' && win.isRoadParcel(id) });
             }
         };
     }
 
-    return { steppedParts, shape, planned, existingShape, existingInScope, existing, roads, appliedCorridorLines, streetReader, pageEnv };
+    return { steppedParts, shape, planned, existingShape, existingInScope, existing, roads, appliedCorridorLines, corridorLines, parcelsIn, streetReader, pageEnv };
 });

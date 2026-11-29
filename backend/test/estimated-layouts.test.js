@@ -21,7 +21,7 @@ function harness({ readStreets = async () => [{ street: true }], ensureFootprint
     const plan = vi.fn(async (subject, request) => ({ slices: [{ subject, roads: request.roads }] }));
     const env = vi.fn((options, streetsFor) => ({
         buildingUse, buildingHeight, proposedBuildings: [], region: null, storeyFallbackM: 3.3, accessOverride: options.accessOverride ?? 'auto',
-        drawPlan: feature => ({ buildOut: feature, massing: null }), heightOf: feature => feature.properties.height, bayWidthOf: () => null,
+        emitRooms: options.emitRooms === true, drawPlan: feature => ({ buildOut: feature, massing: null }), heightOf: feature => feature.properties.height, bayWidthOf: () => null,
         parcelsFor: () => [], neighboursOf: neighbours, roadsFor: subject => inputs.roads({ streets: streetsFor(subject) })
     }));
     const blocks = vi.fn(readBlocks);
@@ -139,6 +139,27 @@ describe('estimated layouts', () => {
         answer = { items: [{ ...block, z_max: 230 }], failed: 0 };
         expect(await service.existing(feature)).toEqual(expect.objectContaining({ request }));
         expect(plan).toHaveBeenCalledOnce();
+        expect(blocks).toHaveBeenCalledOnce();
+    });
+
+    it('keeps a plan that is not applied apart from the page, and a layout with rooms apart from one without', async () => {
+        const block = { source: 'osm', object_id: 'w1', z_min: 0, z_max: 12 };
+        const { service, plan, blocks } = harness({ readBlocks: async () => ({ items: [block], failed: 0 }) });
+        const feature = building();
+        const onPage = await service.planned(feature);
+        // Plan stats measuring a plan that is not applied: its own scene, its own layout, kept for it.
+        const scene = { key: 'plan-a', buildings: [feature], parcels: [], corridorLines: [] };
+        const inPlan = await service.planned(feature, { scene });
+        expect(inPlan).not.toBe(onPage);
+        expect(await service.planned(feature, { scene: { ...scene } })).toBe(inPlan);
+        expect(plan).toHaveBeenCalledTimes(2);
+        // The effects advisor asks for an existing building's rooms: the same inputs, with rooms.
+        const existing = building({ proposalId: undefined, buildingIndex: undefined, height: undefined, source: 'osm', object_id: 'w1' });
+        const plain = await service.existing(existing);
+        const withRooms = await service.existing(existing, { emitRooms: true });
+        expect(plain.request.context.emitRooms).toBeUndefined();
+        expect(withRooms.request.context).toMatchObject({ emitRooms: true, heightM: plain.request.context.heightM });
+        expect(plan).toHaveBeenCalledTimes(4);
         expect(blocks).toHaveBeenCalledOnce();
     });
 

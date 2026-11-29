@@ -1,5 +1,7 @@
 // The page's estimated layouts: the one source of every building's estimated flats, and so of their
-// numbers (storey::flat), for every view. X-ray in the model view and on the 2D map both ask here. A
+// numbers (storey::flat), for every view. X-ray in the model view and on the 2D map both ask here, and
+// so do Plan stats (plan-units.js: the apartments it counts) and the effects advisor (the rooms of the
+// buildings around a design). A
 // building is planned once per page, under its identity, and both views get that same layout. Its
 // inputs are never a view's: before planning, its street cell and the footprints around it are loaded,
 // wherever the camera or the map is, and a building whose inputs cannot be loaded gets no layout
@@ -64,12 +66,14 @@
 
         // A building's identity: which building (its design and index, or its own id), its form, height
         // and rules, and the Access its flats are reached by. What surrounds it is not part of it: the
-        // first layout of the page stands until the designs or the parcels change (invalidate).
+        // first layout of the page stands until the designs or the parcels change (invalidate). A plan
+        // that is not applied is its own scene (its `key`), and a layout with rooms its own layout.
         function identityOf(kind, feature, known, options) {
             const p = feature.properties || {};
             return context.hashText(JSON.stringify([kind, known.steppedKey || [p.proposalId ?? null, p.buildingIndex ?? null, p.sourceFeatureId ?? feature.id ?? p.id ?? p.object_id ?? null],
                 known.subject.geometry, known.heightM, (known.parts || []).map((part, index) => [part.geometry, known.partHeights?.[index] ?? null]),
-                known.rules ?? null, options.accessOverride ?? 'auto', options.representation ?? null, options.salt ?? null]));
+                known.rules ?? null, options.accessOverride ?? 'auto', options.representation ?? null, options.salt ?? null,
+                options.scene?.key ?? null, options.emitRooms === true]));
         }
 
         // An existing building's 3D block ({ source, object_id }, as its footprint names itself), or null
@@ -136,7 +140,11 @@
         }
 
         return {
-            /** A proposed building's layout ({ request, planned }), or null when it gets none. */
+            /**
+             * A proposed building's layout ({ request, planned }), or null when it gets none. Options: the
+             * Access (accessOverride), the Planned form (representation, salt), `scene` for a building of
+             * a plan that is not applied ({ key, buildings, parcels, corridorLines }), `emitRooms`.
+             */
             planned: (feature, { signal, ...options } = {}) => layoutOf('planned', feature, e => inputs.shape(feature, e),
                 (e, known) => inputs.planned(feature, e, known), options, signal),
             /**
@@ -144,12 +152,12 @@
              * gets none: its 3D block gives a floor model of its own, another use, or no height. The block is
              * looked up here, never handed in by a view, so every view lays it out at the same height.
              */
-            // Only Access applies to it: the Planned form and its variation are proposed buildings'.
-            existing: async (feature, { signal, accessOverride = 'auto' } = {}) => {
+            // Only Access (and rooms) apply to it: the Planned form and its variation are proposed buildings'.
+            existing: async (feature, { signal, accessOverride = 'auto', emitRooms = false } = {}) => {
                 if (signal?.aborted) throw abortError();
                 const record = await blockOf(feature);
                 return layoutOf('existing', feature, e => inputs.existingShape(feature, record, e),
-                    (e, known) => inputs.existing(feature, known, e), { accessOverride }, signal);
+                    (e, known) => inputs.existing(feature, known, e), { accessOverride, ...(emitRooms ? { emitRooms } : {}) }, signal);
             },
             // The designs or the parcels changed: every building is planned again when next asked (a
             // layout being worked on still answers its askers).

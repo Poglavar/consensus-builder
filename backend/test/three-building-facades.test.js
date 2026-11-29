@@ -64,6 +64,23 @@ describe('procedural building facades', () => {
             properties: { ...anonymous.properties, buildingId: 'volume-b' } }));
     });
 
+    it('names a published design by its CID, so two browsers seed the same facade and room rhythm', () => {
+        const cid = 'bafkreif2eutfiwtennx3cldujuivgdsdlxb73wqxfspd4k4cccts547xru';
+        const proposals = { 'local-1': { published: { cid } }, 'draft-elsewhere': { published: { cid } }, 'local-2': {} };
+        globalThis.proposalStorage = { getProposal: id => proposals[id] || null };
+        try {
+            const building = proposalId => ({ ...rectangle, properties: { proposalId, buildingId: 'tower' } });
+            // This browser's copy and another browser's copy of the same published design.
+            expect(facades.buildingKey(building('local-1'), 'c')).toBe(facades.buildingKey(building('draft-elsewhere'), 'c'));
+            expect(facades.buildingDesign(facades.buildingKey(building('local-1'), 'c'), 15).bayWidth)
+                .toBe(facades.buildingDesign(facades.buildingKey(building('draft-elsewhere'), 'c'), 15).bayWidth);
+            // A design not yet published is only this browser's: its own id.
+            expect(facades.buildingKey(building('local-2'), 'c')).toBe(JSON.stringify(['c', 'local-2', 'tower']));
+            const indexed = proposalId => ({ ...rectangle, properties: { proposalId, buildingIndex: 2 } });
+            expect(facades.buildingIdentityKey(indexed('local-1'), 'c')).toBe(facades.buildingIdentityKey(indexed('draft-elsewhere'), 'c'));
+        } finally { delete globalThis.proposalStorage; }
+    });
+
     it('canonicalizes anonymous geometry regardless of ring start, winding or closing vertex', () => {
         const a = facades.buildingKey(rectangle);
         const ring = rectangle.geometry.coordinates[0].slice(0, -1);

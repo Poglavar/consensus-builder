@@ -276,13 +276,19 @@ sequenceDiagram
   and the worker client (`window.__defaultFloorPlanWorker`). Its sources, rules and tests are in the interior-viewer
   repository (`src/planner`, `test/planner`, README "Planner" and its release notes); copies here are never edited.
   `frontend/js/default-floor-plan-worker.js` is the app's worker that loads it.
-- `frontend/js/estimated-layout-inputs.js` — a building's layout request, built one way for every view:
-  the subject the Planned form draws (its build-out; a stepped building's first part), stepped parts,
-  height, the facade design's bay width, the stated use's rules, parcels, neighbours from the whole
-  footprint pools, the view's Access and the roads below.
+- `frontend/js/estimated-layout-inputs.js` — a building's layout request, built one way for every view
+  and for Plan stats and the effects advisor: the subject the Planned form draws (its build-out; a
+  stepped building's first part), stepped parts, height, the facade design's bay width, the stated
+  use's rules, parcels, neighbours from the whole footprint pools, the view's Access and the roads
+  below. The bay width is seeded by the design's published CID (three-building-facades.js), so every
+  browser showing a published design lays out the same room rhythm; an unpublished design, which only
+  its own browser has, uses its local id. A plan that is not applied (Plan stats) passes its own
+  `scene`: its designs, parcels and corridors stand for the page's; the existing buildings around are
+  the page's footprints either way.
 - `frontend/js/estimated-layouts.js` — the page's estimated layouts, the one source of a building's
-  flats and flat numbers for the model view and the 2D map. A building is planned once per page under
-  its identity (design and index, form, height, rules, Access, Planned form) and both views get that
+  flats and flat numbers for the model view, the 2D map, Plan stats and the effects advisor. A
+  building is planned once per page under its identity (design and index, form, height, rules, Access,
+  Planned form, and a plan scene's key or the rooms option when given) and every caller gets that
   layout. Before planning, its street cell and the footprints around it are loaded wherever the camera
   or the map is; a building whose streets or neighbours cannot be loaded gets no layout rather than one
   with other flats, and the note says how many. An existing building's 3D block (its height and
@@ -297,10 +303,14 @@ sequenceDiagram
   longest facade. Layouts come from estimated-layouts.js, which waits for a building's streets, so
   the note says while street data loads. Clicking a building opens the parcel panel with its suggested layout (cores,
   apartments per storey, rooms) or the reason nothing fits; the proposal panel totals its buildings.
-- `frontend/js/proposals/plan-units.js` — Plan stats and Compare plans count apartments from the
-  same generator: every new and remaining building of a plan is laid out (no roads; the entrance
-  takes the longest facade) and its apartments on every storey are counted, a building's own floor
-  plans as they are; its shops count as work. Only a building of a housing use is laid out
+- `frontend/js/proposals/plan-units.js` — Plan stats and Compare plans count apartments from
+  estimated-layouts.js, with automatic Access and the Planned form shown. A design building the page
+  shows (the same footprint and use) is counted from the very layout X-ray shows; a building of a
+  plan that is not applied is laid out from the same inputs over that plan's scene (its designs, its
+  pieces and corridor pieces, its corridors' centrelines). A stepped building is counted once, at its
+  first part. Its apartments on every storey are counted, a building's own floor plans as they are;
+  its shops count as work. A building whose streets or neighbours cannot be loaded is counted by the
+  rule (reason `inputs-unavailable`). Only a building of a housing use is laid out
   (building-use.js; a Block, Row or Detached rule building counts as housing): its use sets the
   ground floor (shops for residential-shops and mixed) and mixed use's first floor counts as
   offices. The X-ray and 2D suggestions skip a building stated for another use. A building with no
@@ -331,7 +341,9 @@ sequenceDiagram
 - Tests here: `backend/test/interior-viewer-receipt.test.js` (the copy is the release its receipt names),
   `default-floor-plan-worker.test.js` (the app's worker returns the planner's plan), `building-use.test.js` (Access
   and `set_access`), `plan-units.test.js`, `estimated-layout-inputs.test.js`, `estimated-layouts.test.js`, `xray-2d.test.js`,
-  `clip-failure-authoring.test.js`, `e2e/tests/xray-2d.spec.ts`, new cases
+  `clip-failure-authoring.test.js`, `effects-advisor.test.js` (rooms from the shared layouts),
+  `three-building-facades.test.js` (a published design's CID seeds its facade), `e2e/tests/xray-2d.spec.ts`,
+  `e2e/tests/plan-stats.spec.ts`, new cases
   in `three-xray-wiring.test.js`, `three-floor-plans.test.js`. The planner's own tests are in interior-viewer.
 
 Nothing is persisted: the generated `floorPlans` exist in the scene, the page's layouts
