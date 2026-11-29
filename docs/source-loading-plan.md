@@ -187,7 +187,7 @@ buildings: { sources: [
 ] }
 ```
 
-Bogotá lists its cadastre (`building.<base64url>`) then `osm`, both in use; New York `nyc-arcgis`
+Bogotá lists its cadastre (`building.bogota-ideca`, a named URL source) then `osm`, both in use; New York `nyc-arcgis`
 then `osm` (not in use); every OSM city `[{ id: 'osm' }]`. `source`, `sourceId`, `fallbacks`,
 `defaultSource` and the single custom-choice override in `getCityConfig` go; their readers
 (`city-config.js`, `map-credits`, `data-source.js`, `building-source-client.js`, the GDI request
@@ -225,7 +225,7 @@ show the same list instead of the three fixed checkboxes.
 #### F3. A URL source is read in the browser
 
 - **The rule.** A source that is a public URL (ArcGIS, WFS, OGC API, Socrata, GeoJSON: every
-  `building.<base64url>` descriptor, city-declared or added by the person) is read in the browser,
+  `building.<base64url>` descriptor or `building.<name>` named one, city-declared or added by the person) is read in the browser,
   by the parcel adapter worker (`frontend/assets/parcel-adapters/`). Our server answers
   `/buildings/cell` only for sources in our database: `gdi-3d`, `dgu` and `osm` (the staged table,
   else Overpass).

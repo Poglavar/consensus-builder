@@ -5,6 +5,7 @@
 import { createHash } from 'node:crypto';
 import { HttpError } from '../utils/helpers.js';
 import { validatePublicSourceUrl } from './public-source-fetch.js';
+import { namedBuildingSource } from '../buildings/named-building-sources.js';
 
 const fields = ['adapter', 'endpoint', 'cityIds', 'metricSrid', 'idField', 'objectIdField', 'idType',
     'typeName', 'featureType', 'version', 'collection', 'geometryField', 'versionField', 'idFields', 'outFields', 'parcelNumberField', 'bbox',
@@ -89,8 +90,10 @@ function decodeKind(sourceId, kindName) {
 }
 
 // A building source: the same transports and limits as a parcel source, read by the building provider.
+// A `building.<name>` id is a named source's (named-building-sources.js), its descriptor not encoded.
 export function decodeCustomBuildingSource(sourceId) {
-    const { config, idPrefix } = decodeKind(sourceId, 'building');
+    const named = namedBuildingSource(sourceId);
+    const { config, idPrefix } = named ? { config: canonicalConfig(named), idPrefix: named.idPrefix } : decodeKind(sourceId, 'building');
     return { ...config, id: sourceId, idPrefix, defaultForCity: false,
         name: new URL(config.endpoint).hostname + ' (' + config.adapter + ')',
         pageSize: 250, maxFeatures: 5000, maxBboxKm2: 1, maxSnapshotBytes: 8 * 1024 * 1024,

@@ -38,7 +38,7 @@ describe('city building sources', () => {
     it("reads Bogotá's cadastre buildings with their storey counts, OSM behind them", () => {
         const list = SourceList.cityList(manager.getCityConfig('bogota'));
         expect(SourceList.inUse(list).slice(1)).toEqual(['osm']);
-        expect(list[0]).toMatchObject({ name: 'IDECA/UAECD Construcción', use: true });
+        expect(list[0]).toMatchObject({ id: 'building.bogota-ideca', name: 'IDECA/UAECD Construcción', use: true });
         const descriptor = decodeCustomBuildingSource(list[0].id);
         expect(descriptor).toMatchObject({ adapter: 'arcgis', kind: 'building', cityIds: ['bogota'], idField: 'FID', levelsField: 'CONNPISOS' });
         expect(descriptor.endpoint).toMatch(/Construcciones_Bogota_DC_vista\/FeatureServer\/0$/);

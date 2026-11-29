@@ -103,6 +103,17 @@ describe('building source mapping shared by the server and the worker', () => {
         }
     });
 
+    it('decodes a named source (`building.<name>`) in the browser as the server does, and no unknown name', () => {
+        const server = decodeCustomBuildingSource('building.bogota-ideca');
+        const browser = decodeBuildingSourceId('building.bogota-ideca');
+        expect(server).toMatchObject({ id: 'building.bogota-ideca', adapter: 'arcgis', idPrefix: 'CO-BOGOTA-B-', levelsField: 'CONNPISOS' });
+        for (const key of [...Object.keys(BUILDING_SOURCE_LIMITS), 'id', 'idPrefix', 'adapter', 'endpoint', 'levelsField', 'outFields', 'name']) {
+            expect(browser[key], key).toEqual(server[key]);
+        }
+        expect(() => decodeCustomBuildingSource('building.no-such-source')).toThrow();
+        expect(() => decodeBuildingSourceId('building.no-such-source')).toThrow();
+    });
+
     it('converts a feet height to metres and falls back to storeys', () => {
         const descriptor = { heightField: 'H_FT', heightUnit: 'ft', levelsField: 'PISOS' };
         const read = props => customBuildingFeature(descriptor, { id: 5, geometry: square(0, 0), properties: { sourceProperties: props } }).properties;
