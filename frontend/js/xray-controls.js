@@ -163,5 +163,17 @@
         return win.ApartmentRound.buildingRounds({ city, xrayBuilding: building, onChange });
     }
 
-    win.XrayControls = { row, bar, use, release, current: () => view, roundsFor };
+    // An existing building's own floor model ({ footprint, floorPlans }, GET /buildings/floor-model), for
+    // a 3D block its cell marks `floorPlansAvailable` ({ city, source }); null when it has none. Built
+    // X-ray reads it in either view.
+    async function floorModel(marker, buildingId, signal) {
+        const base = typeof win.getBackendBase === 'function' ? win.getBackendBase() : '';
+        const params = new URLSearchParams({ city: marker.city, source: marker.source, buildingId: String(buildingId) });
+        const response = await win.fetch(`${base}/buildings/floor-model?${params}`, { signal, headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const body = await response.json();
+        return body?.model?.floorPlans ? body.model : null;
+    }
+
+    win.XrayControls = { row, bar, use, release, current: () => view, roundsFor, floorModel };
 })(window);

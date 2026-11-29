@@ -27,7 +27,7 @@ function extracted(name, variables = '', stubs = {}, helpers = []) {
         apartmentAddress: null, stackFocusGroup: null, writeXrayView() {},
         builtDisplay: 'solid', nativeApartmentBuilding: () => null, registerApartmentBuilding() {}, refreshApartmentSelection() {},
         buildingUnitLinks: require('../../frontend/js/building-unit-links.js'),
-        realisticLayerActive: false, buildingsWorkGeneration: 0, xrayVisibilityDirty: false,
+        realisticLayerActive: false, buildingsWorkGeneration: 0, xrayVisibilityDirty: false, xrayBuiltOutOfReach: false,
         xrayScope: null, suggestedPlanner: null, floorCutawayLevel: null, existingFloorPlanShells: new Map(),
         threeBuildingKey: building => [building.source, building.object_id].join(':'),
         suggestedStreetLoader: null, suggestedStreetRefreshPending: false, ...stubs, calls };
@@ -45,6 +45,8 @@ function layoutsService(page, streets, plan) {
     const service = require('../../frontend/js/estimated-layouts.js').create({
         inputs, turf: page.turf, context: { streetCellKey: () => 'cell', hashText: JSON.stringify },
         readStreets: async () => streets(), ensureFootprints: async () => undefined, plan: async (subject, context) => plan(subject, context),
+        // The 3D blocks the page's cell loader has for existing buildings (page.blocks).
+        readBlocks: async () => ({ items: page.blocks || [], failed: 0 }),
         env: (options, streetsFor) => inputs.pageEnv(page, { ...options, streetsFor })
     });
     return () => service;
@@ -281,8 +283,7 @@ describe('three-mode Xray wiring', () => {
             this.reconcile = () => reconcileExistingFloorPlans();`;
         const [request, c] = extracted('requestFloorModel', variables, { turf: {},
             existing, added, removed, floorPlanProximity: proximity, URLSearchParams, AbortController,
-            window: { getBackendBase: () => 'http://api.test' },
-            fetch: vi.fn(async () => ({ ok: true, json: async () => ({ model: modelB }) })),
+            window: { XrayControls: { floorModel: vi.fn(async () => modelB) } },
             rebuild3DBuildingsOnly: vi.fn(), updateFloorModelLoads: vi.fn(), updateXrayControls: vi.fn(), invalidateThreeView: vi.fn(),
             building3DHeightMeters: () => 29.5, THREE: {}, floorPlanGeometry: {}, latLngToXY: () => [0, 0], sceneWork, nextDrawnFrame: async () => {},
             floorPlanRenderer: { disposeGroup: group => disposed.push(group), setCutaway: vi.fn(),
@@ -290,7 +291,7 @@ describe('three-mode Xray wiring', () => {
         }, ['reconcileExistingFloorPlans', 'removeExistingFloorPlanGroup', 'queueExistingFloorPlanGroup', 'addExistingFloorPlanGroup']);
         request('s:b', { object_id: 'b', floorPlansAvailable: { city: 'c', source: 's' } });
         await vi.waitFor(() => expect(added).toHaveLength(1));
-        expect(c.fetch.mock.calls[0][0]).toBe('http://api.test/buildings/floor-model?city=c&source=s&buildingId=b');
+        expect(c.window.XrayControls.floorModel.mock.calls[0].slice(0, 2)).toEqual([{ city: 'c', source: 's' }, 'b']);
         expect(c.rebuild3DBuildingsOnly).not.toHaveBeenCalled();
         expect(c.floorPlanRenderer.createBuildingGroupCooperative).toHaveBeenCalledOnce();
         expect(c.floorPlanRenderer.createBuildingGroupCooperative.mock.calls[0][1].properties.floorPlans).toBe(modelB.floorPlans);
@@ -690,8 +691,9 @@ describe('three-mode Xray wiring', () => {
         const disposed = [];
         const parent = { remove: vi.fn() };
         const camera = { position: { x: 0, y: 0, z: 600 } };
-        const page = { buildingFeaturePool: pool, proposedBuildings: [], STOREY_HEIGHT_M: 3, ensureBuildingFootprintsForBounds: ensure,
+        const page = { buildingFeaturePool: pool, proposedBuildings: [], STOREY_HEIGHT_M: 3, ensureBuildingFootprintsForBounds: ensure, blocks: records,
             BuildingUse: require('../../frontend/js/building-use.js'), BuildingHeight: require('../../frontend/js/building-height.js'),
+            EstimatedLayoutInputs: require('../../frontend/js/estimated-layout-inputs.js'),
             turf: { bbox: feature => feature === 'circle' ? [-1, -1, 1, 1] : [feature.x, 0, feature.x, 0] }, __defaultFloorPlanContext: { neighbourPool: () => [] } };
         // The page's layouts plan one at a time, as the worker requires.
         const layouts = layoutsService(page, () => [], (subject, context) => planBuilding(subject, context))();
@@ -714,7 +716,7 @@ describe('three-mode Xray wiring', () => {
             turf: { bbox: feature => feature === 'circle' ? [-1, -1, 1, 1] : [feature.x, 0, feature.x, 0], circle: () => 'circle', point: c => c },
             lifeMercatorK: () => 1, xyToLatLng: (x, y) => ({ lng: x, lat: y }), building3DHeightMeters: bld => bld.z_max - bld.z_min,
             suggestedPlanContext: { neighbourPool: () => [] },
-            reportThreeClip: vi.fn(), updateXrayControls: vi.fn(), invalidateThreeView: vi.fn(),
+            reportThreeClip: vi.fn(), updateXrayControls: vi.fn(), invalidateThreeView: vi.fn(), syncXrayZoomNote: vi.fn(),
             floorPlanRenderer: { disposeGroup: group => disposed.push(group.userData.id) },
             appendBuildingFloorPlans: vi.fn(async feature => ({ isObject3D: true, parent, userData: { id: feature.properties.id, floorPlanKey: feature.properties.id } }))
         }, ['ensureSuggestedExistingPool', 'suggestedExistingCandidates', 'suggestedExistingRecords', 'planSuggestedExisting',
@@ -724,10 +726,14 @@ describe('three-mode Xray wiring', () => {
         await flush();
         expect(planBuilding).not.toHaveBeenCalled();
         expect(ensure).not.toHaveBeenCalled();
+        // …and the zoom note says so, with Zoom in.
+        expect(c.xrayBuiltOutOfReach).toBe(true);
+        expect(c.syncXrayZoomNote).toHaveBeenCalledOnce();
         // Zoomed in: the nearest eligible buildings, two at a time, up to the cap of three; no rebuild.
         camera.position.z = 30;
         update();
         await flush();
+        expect(c.xrayBuiltOutOfReach).toBe(false);
         expect(ensure).toHaveBeenCalledOnce();
         expect(planBuilding.mock.calls.map(([feature]) => feature.properties.id)).toEqual(['b5', 'atlas20', 'b40']);
         const atlas = planBuilding.mock.calls.find(([feature]) => feature.properties.id === 'atlas20')[1];
@@ -750,6 +756,44 @@ describe('three-mode Xray wiring', () => {
         update(true);
         expect(c.state.answers.size).toBe(0);
         expect(disposed).toContain('b400');
+    });
+});
+
+describe('Zoom in', () => {
+    it("frames the chosen building's open storey from above, at the screen's centre and within the zoom range, whatever the pitch was", () => {
+        const turf = require('@turf/turf');
+        const floor = level => ({ userData: { cbFloorPlanFloor: true, level }, getWorldPosition: v => Object.assign(v, { z: level * 3.3 }) });
+        const tower = { visible: true, children: [floor(0), floor(24), floor(25)],
+            userData: { footprintLatLng: [16, 45], apartmentBuilding: 'b', cutawayLevel: 24 } };
+        const other = { visible: true, children: [floor(0)], userData: { footprintLatLng: [16.0001, 45], apartmentBuilding: 'c' } };
+        const applyGeoCameraView = vi.fn();
+        let view = { targetLng: 16.0001, targetLat: 45, headingDeg: 90, pitchRad: -0.1, range: 400 };
+        const [zoom] = extracted('zoomToApartments', 'const XRAY_ZOOM_RANGE_M = 120;', {
+            getGeoCameraView: () => view, floorPlanGroup: { children: [other, tower] }, controls: {}, apartmentAddress: { building: 'b' },
+            floorPlanProximity: require('../../frontend/js/floor-plan-proximity.js'), turf, lifeMercatorK: () => 1,
+            THREE: { Vector3: class { constructor() { this.x = 0; this.y = 0; this.z = 0; } } },
+            stopIntroAutoRotate() {}, applyGeoCameraView, invalidateThreeView() {}
+        });
+        // Looking along the street from low down: tilted to 45°, the ground target moved on along the
+        // heading so the ray through it passes the open storey (24, 79.2 m up) 120 m from the camera.
+        zoom();
+        const placed = applyGeoCameraView.mock.calls[0][0];
+        const storeyM = 24 * 3.3, e = Math.PI / 4;
+        expect(placed.pitchRad).toBeCloseTo(-e, 9);
+        expect(placed.range).toBeCloseTo(120 + storeyM / Math.sin(e), 6);
+        expect(turf.distance([16, 45], [placed.targetLng, placed.targetLat], { units: 'meters' })).toBeCloseTo(storeyM / Math.tan(e), 1);
+        expect(turf.bearing([16, 45], [placed.targetLng, placed.targetLat])).toBeCloseTo(90, 0);
+        // Already looking down steeply and close: that pitch and distance are kept.
+        view = { ...view, pitchRad: -1.3, range: 60 };
+        zoom();
+        const steep = applyGeoCameraView.mock.calls[1][0];
+        expect(steep.pitchRad).toBe(-1.3);
+        expect(steep.range).toBeCloseTo(60 + storeyM / Math.sin(1.3), 6);
+        // Nothing loaded (Built from high up): down to the zoom range over the same point, for the buildings there to load.
+        tower.visible = false; other.visible = false;
+        view = { ...view, range: 500 };
+        zoom();
+        expect(applyGeoCameraView.mock.calls[2][0]).toEqual({ ...view, range: 120 });
     });
 });
 
@@ -782,6 +826,16 @@ describe('X-ray note', () => {
         expect(shown()).toBe('none');
         c.xrayScope = 'proposed';
         c.apartmentAddress = { building: 'almaty::osm::w1', unit: null };
+        sync();
+        expect(shown()).toBe('none');
+        // Built from too high for any existing building's plans to load: the zoom note, though nothing is loaded.
+        c.apartmentAddress = null;
+        c.xrayScope = 'built';
+        c.xrayBuiltOutOfReach = true;
+        sync();
+        expect(shown()).toBe('zoom');
+        c.xrayBuiltOutOfReach = false;
+        c.xrayScope = 'proposed';
         sync();
         expect(shown()).toBe('none');
         // Buildings with floor plans, none up close: the zoom note with Zoom in, as before.

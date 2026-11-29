@@ -138,6 +138,27 @@ describe('a building in wings', () => {
     });
 });
 
+describe('built buildings', () => {
+    it('draws an existing building\'s own floor model as one entry, its flats numbered as the model view numbers them', () => {
+        const plans = towerSlices[0].floorPlans;
+        const building = links.nativeBuilding('alatau', 'osm', 'w1');
+        const entry = xray.modelEntry({ footprint: tower.geometry, floorPlans: plans }, building);
+        expect(entry).toMatchObject({ building, suggested: false, heightEstimated: null, feature: { geometry: tower.geometry } });
+        const units = xray.catalogOf([entry], links);
+        expect(units.map(unit => unit.key)).toEqual(xray.catalogOf([towerEntry], links).map(unit => unit.key));
+        // Each flat knows its storey's elevation (a copied link looks down on it) and whether its storeys are the atlas's estimate.
+        expect(units.every(unit => unit.elevationM === plans.storeys.find(storey => storey.level === unit.level).elevationM)).toBe(true);
+        expect(xray.catalogOf([{ ...towerEntry, heightEstimated: 'satellite' }], links)[0].heightEstimated).toBe('satellite');
+    });
+
+    it('finds a 3D block\'s centre from its faces', () => {
+        const [lng, lat] = xray.blockCentre({ faces: [{ coordinates: [[[16, 45, 0], [16.002, 45, 0], [16.002, 45.001, 9]]] }] });
+        expect([lng, lat].map(value => +value.toFixed(6))).toEqual([16.001, 45.0005]);
+        expect(xray.blockCentre({ faces: [] })).toBeNull();
+        expect(xray.blockCentre(null)).toBeNull();
+    });
+});
+
 describe('withinBbox', () => {
     it('keeps the features that reach the box', () => {
         const box = turf.bbox(rectangle(0, 0, 40, 40));

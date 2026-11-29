@@ -10,20 +10,23 @@ const layouts = require('../../frontend/js/estimated-layouts.js');
 const inputs = require('../../frontend/js/estimated-layout-inputs.js');
 const { context } = require('../../frontend/vendor/interior-viewer/interior-planner.js');
 const buildingUse = require('../../frontend/js/building-use.js');
+const buildingHeight = require('../../frontend/js/building-height.js');
 
 const building = (props = {}) => turf.polygon([[[16, 45.8], [16.0003, 45.8], [16.0003, 45.8002], [16, 45.8002], [16, 45.8]]], { proposalId: 'p1', buildingIndex: 0, height: 20, ...props });
 const deferred = () => { let resolve, reject; const promise = new Promise((a, b) => { resolve = a; reject = b; }); return { promise, resolve, reject }; };
 const flush = async () => { for (let i = 0; i < 20; i++) await new Promise(resolve => setImmediate(resolve)); };
 
-function harness({ readStreets = async () => [{ street: true }], ensureFootprints = async () => ({ failed: false }), neighbours = () => [] } = {}) {
+function harness({ readStreets = async () => [{ street: true }], ensureFootprints = async () => ({ failed: false }), neighbours = () => [],
+    readBlocks = async () => ({ items: [], failed: 0 }) } = {}) {
     const plan = vi.fn(async (subject, request) => ({ slices: [{ subject, roads: request.roads }] }));
     const env = vi.fn((options, streetsFor) => ({
-        buildingUse, proposedBuildings: [], region: null, storeyFallbackM: 3.3, accessOverride: options.accessOverride ?? 'auto',
+        buildingUse, buildingHeight, proposedBuildings: [], region: null, storeyFallbackM: 3.3, accessOverride: options.accessOverride ?? 'auto',
         drawPlan: feature => ({ buildOut: feature, massing: null }), heightOf: feature => feature.properties.height, bayWidthOf: () => null,
         parcelsFor: () => [], neighboursOf: neighbours, roadsFor: subject => inputs.roads({ streets: streetsFor(subject) })
     }));
-    const service = layouts.create({ inputs, context, turf, readStreets: vi.fn(readStreets), ensureFootprints: vi.fn(ensureFootprints), plan, env });
-    return { service, plan };
+    const blocks = vi.fn(readBlocks);
+    const service = layouts.create({ inputs, context, turf, readStreets: vi.fn(readStreets), ensureFootprints: vi.fn(ensureFootprints), readBlocks: blocks, plan, env });
+    return { service, plan, blocks };
 }
 
 describe('estimated layouts', () => {
@@ -123,12 +126,33 @@ describe('estimated layouts', () => {
         expect(plan).toHaveBeenCalledTimes(2);
     });
 
-    it('plans an existing building at its source height, with no parcels', async () => {
-        const { service, plan } = harness();
-        const feature = building({ proposalId: undefined, id: 'osm-1' });
-        const { request } = await service.existing(feature, 12);
+    it('plans an existing building at the height of its own 3D block, which it looks up itself, with no parcels', async () => {
+        const block = { source: 'osm', object_id: 'w1', height_source: 'estimated', height_estimate_source: 'global-building-atlas', z_min: 200, z_max: 212 };
+        let answer = { items: [{ source: 'other', object_id: 'w1', z_min: 0, z_max: 40 }, block], failed: 0 };
+        const { service, plan, blocks } = harness({ readBlocks: async () => answer });
+        const feature = building({ proposalId: undefined, buildingIndex: undefined, height: undefined, source: 'osm', object_id: 'w1' });
+        // Whatever a view would pass besides Access (the Planned form) is not the existing building's.
+        const { request } = await service.existing(feature, { accessOverride: 'auto', representation: 'buildout', salt: 's' });
+        expect(request).toMatchObject({ heightM: 12, heightEstimated: 'satellite' });
         expect(request.context).toMatchObject({ existing: true, parcels: [], heightM: 12, roads: [{ street: true }] });
-        expect(await service.existing(feature, 12)).toEqual(expect.objectContaining({ request }));
+        // The first answer stands for the page: a source answering otherwise later gives it no second height.
+        answer = { items: [{ ...block, z_max: 230 }], failed: 0 };
+        expect(await service.existing(feature)).toEqual(expect.objectContaining({ request }));
         expect(plan).toHaveBeenCalledOnce();
+        expect(blocks).toHaveBeenCalledOnce();
+    });
+
+    it('gives an existing building with a floor model of its own no estimated layout, nor one whose 3D blocks cannot be read', async () => {
+        const feature = building({ proposalId: undefined, buildingIndex: undefined, source: 'osm', object_id: 'w2', floors: 4 });
+        const modelled = harness({ readBlocks: async () => ({ items: [{ source: 'osm', object_id: 'w2', floorPlansAvailable: { city: 'c', source: 'osm' } }] }) });
+        expect(await modelled.service.existing(feature)).toBeNull();
+        expect(modelled.plan).not.toHaveBeenCalled();
+        let failed = 1;
+        const down = harness({ readBlocks: async () => ({ items: [], failed }) });
+        await expect(down.service.existing(feature)).rejects.toMatchObject({ code: 'inputs-unavailable', what: '3D buildings' });
+        expect(down.plan).not.toHaveBeenCalled();
+        // Asked again once the cells answer.
+        failed = 0;
+        await expect(down.service.existing(feature)).resolves.toMatchObject({ request: { heightM: 4 * buildingHeight.STOREY_HEIGHT_M } });
     });
 });

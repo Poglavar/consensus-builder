@@ -1,6 +1,8 @@
-// X-ray on the 2D map: each proposed building in view drawn from above at its open storey, from its
-// estimated layout (the shared planner in its worker, asked with the same inputs as the model view,
-// estimated-layout-inputs.js), with its flats to hover and choose. It uses X-ray's one set of controls
+// X-ray on the 2D map: each building in view drawn from above at its open storey, with its flats to
+// hover and choose. Proposed: each proposed building's estimated layout. Built: the existing buildings
+// near the map's centre, each from its own floor model where it has one, else its estimated layout.
+// Estimated layouts come from the page's one source (estimated-layouts.js), so a building has the same
+// flats here as in the model view. It uses X-ray's one set of controls
 // (xray-controls.js) and the same page address (xray, xrayBuilding, unit, storey, access) as the model
 // view, so a building, flat and storey chosen here are the same there. Display only: nothing is written
 // to any proposal. Pure helpers (address, storeys, flats, styles) are tested in node; the rest wires
@@ -96,6 +98,24 @@
         });
     }
 
+    // The centre ([lng, lat]) of a 3D block record's faces' bounding box, or null when it has none.
+    function blockCentre(record) {
+        let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+        for (const face of record?.faces || []) for (const ring of face?.coordinates || []) for (const point of ring || []) {
+            if (!Array.isArray(point) || !Number.isFinite(point[0]) || !Number.isFinite(point[1])) continue;
+            w = Math.min(w, point[0]); e = Math.max(e, point[0]);
+            s = Math.min(s, point[1]); n = Math.max(n, point[1]);
+        }
+        return Number.isFinite(w) ? [(w + e) / 2, (s + n) / 2] : null;
+    }
+
+    // What this view draws of an existing building's own floor model ({ footprint, floorPlans }).
+    function modelEntry(model, building) {
+        const footprint = { type: 'Feature', properties: {}, geometry: model.footprint };
+        return { feature: footprint, building, suggested: false, heightEstimated: null,
+            slices: [{ parcelId: null, footprint, floorPlans: model.floorPlans, warnings: [], apartmentsPerFloor: 0 }] };
+    }
+
     // Each slice of a building's entries with its storeys' first flat numbers, in slice order.
     function slicesOf(entries, links) {
         const slices = entries.flatMap(entry => entry.slices.map(slice => ({ entry, slice })));
@@ -110,7 +130,7 @@
             if (!plans) return [];
             const layouts = new Map(plans.layouts.map(layout => [layout.id, layout]));
             return plans.storeys.flatMap(storey => links.unitsForStorey(plans, storey, layouts.get(storey.layoutId), starts.get(storey.level))
-                .map(unit => ({ ...unit, level: storey.level, group: entry, heightEstimated: null })));
+                .map(unit => ({ ...unit, level: storey.level, elevationM: storey.elevationM, group: entry, heightEstimated: entry.heightEstimated || null })));
         }).sort((a, b) => a.level - b.level || a.ordinal - b.ordinal);
     }
 
@@ -203,7 +223,12 @@
         installed: false, active: false, drawn: 0, scope: null, access: 'auto', address: null, cut: null, collapsed: false,
         hoverLevel: null, plans: new WeakMap(), asking: 0, idleWaiters: [], abort: new AbortController(), layoutsUnsubscribe: null,
         drawQueued: false, layers: null, renderer: null, flagged: [], tooltip: null, hovered: null, entries: [], modulesLoading: null,
-        flatLayers: [], summary: { buildings: 0, apartments: 0, flagged: 0, waiting: 0, unavailable: 0 }
+        flatLayers: [], summary: { buildings: 0, apartments: 0, flagged: 0, waiting: 0, unavailable: 0, models: 0, storeys: 0 },
+        // Built: the 3D blocks around the centre (heights, floor-model marks), and per building
+        // (`source:id`) an answer ({ entry, unavailable }) or a pending AbortController, for estimated
+        // layouts and floor models apart.
+        built: { blocksKey: null, blocksReady: false, blocks: new Map(), centres: new WeakMap(), generation: null, access: null,
+            estimates: new Map(), estimatesPending: new Map(), models: new Map(), modelsPending: new Map() }
     };
 
     function modules() {
@@ -251,15 +276,17 @@
     const entries = new WeakMap();
     const sliceOf = slice => ({ parcelId: slice.parcelId ?? null, footprint: slice.footprint, floorPlans: slice.result?.floorPlans || null,
         warnings: slice.result?.warnings || [], apartmentsPerFloor: slice.result?.summary?.apartmentsPerFloor || 0 });
-    function entryOf(layout) {
+    // `building`: an existing building's address; a proposed building's comes from its design.
+    function entryOf(layout, building = null) {
         if (!entries.has(layout)) {
             const owner = layout.request.context.owner;
-            entries.set(layout, { feature: owner, building: buildingKeyOf(owner), suggested: true, slices: layout.planned.slices.map(sliceOf) });
+            entries.set(layout, { feature: owner, building: building ?? buildingKeyOf(owner), suggested: true,
+                heightEstimated: layout.request.heightEstimated || null, slices: layout.planned.slices.map(sliceOf) });
         }
         return entries.get(layout);
     }
-    function failedEntry(feature, error) {
-        return { feature, building: buildingKeyOf(feature), suggested: true, slices: [sliceOf({ parcelId: feature.properties?.parcelId,
+    function failedEntry(feature, error, building = null) {
+        return { feature, building: building ?? buildingKeyOf(feature), suggested: true, slices: [sliceOf({ parcelId: feature.properties?.parcelId,
             footprint: { type: 'Feature', properties: {}, geometry: feature.geometry },
             result: { floorPlans: null, warnings: [{ code: 'layout-failed', severity: 'error', message: String(error?.message || error) }] } })] };
     }
@@ -304,6 +331,159 @@
         state.abort.abort();
         state.abort = new AbortController();
         state.plans = new WeakMap();
+        const built = state.built;
+        [built.estimatesPending, built.modelsPending].forEach(pending => { pending.forEach(controller => controller.abort()); pending.clear(); });
+        built.estimates.clear();
+        built.models.clear();
+    }
+
+    // ---- built buildings ----
+
+    // An existing building as the model view keys it (three-mode.js threeBuildingKey) and its address
+    // (building-unit-links.js), else a key for this page only, which is no address.
+    const blockKey = (source, id) => `${source}:${id}`;
+    function existingAddress(source, id) {
+        return links().nativeBuilding(global.CityConfigManager?.getCurrentCityId?.(), source, id) || `existing:${blockKey(source, id)}`;
+    }
+
+    // The 3D blocks of the cells around the map's centre, through the page's one cell loader (the model
+    // view reads the same cells): their floor-model marks and heights. Asked again when the centre moves
+    // to another ~100 m.
+    function ensureBlocks(centre) {
+        const built = state.built, turf = global.turf;
+        const key = `${global.CityConfigManager?.getCurrentCityId?.() || ''}|${centre.lng.toFixed(3)},${centre.lat.toFixed(3)}`;
+        if (built.blocksKey === key) return;
+        built.blocksKey = key;
+        const radiusKm = global.__floorPlanProximity.DEFAULTS.unloadRadiusM / 1000;
+        const [w, s, e, n] = turf.bbox(turf.circle([centre.lng, centre.lat], radiusKm, { units: 'kilometers' }));
+        Promise.all([global.BuildingSourceClient.loadBox({ kind: 'near', box: [w, s, e, n] }),
+            Promise.resolve(typeof global.ensureBuildingFootprintsForBounds === 'function' ? global.ensureBuildingFootprintsForBounds([[s, w], [n, e]]) : null)])
+            .then(([blocks]) => {
+                if (built.blocksKey !== key) return;
+                built.blocks = new Map(blocks.items.filter(item => item?.object_id != null).map(item => [blockKey(item.source, item.object_id), item]));
+                built.blocksReady = true;
+                scheduleDraw();
+            }, error => {
+                if (built.blocksKey === key) built.blocksKey = null;
+                console.error(`${stamp()} The buildings around the map's centre could not be loaded`, error);
+            });
+    }
+
+    // The existing buildings within the drop radius of the centre, in metres from it: those that may get
+    // an estimated layout (estimated-layout-inputs.js existingShape, the rule the page's layouts plan by)
+    // and the 3D blocks marked as having a floor model.
+    function builtCandidates(centre) {
+        const built = state.built, turf = global.turf;
+        const mx = 111320 * Math.cos(centre.lat * Math.PI / 180), my = 110540;
+        const reach = global.__floorPlanProximity.DEFAULTS.unloadRadiusM;
+        const env = { buildingUse: global.BuildingUse, buildingHeight: global.BuildingHeight };
+        const estimates = new Map(), models = new Map();
+        for (const feature of Array.isArray(global.buildingFeaturePool) ? global.buildingFeaturePool : []) {
+            if (!feature?.geometry) continue;
+            let at = built.centres.get(feature);
+            if (at === undefined) {
+                const box = bboxOf(feature, turf);
+                at = box ? [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2] : null;
+                built.centres.set(feature, at);
+            }
+            if (!at) continue;
+            const x = (at[0] - centre.lng) * mx, y = (at[1] - centre.lat) * my;
+            if (Math.hypot(x, y) > reach) continue;
+            const p = feature.properties || {};
+            const id = p.object_id ?? p.id ?? feature.id;
+            const key = blockKey(p.source, id);
+            if (!global.EstimatedLayoutInputs.existingShape(feature, built.blocks.get(key) || null, env)) continue;
+            estimates.set(key, { key, x, y, feature, building: existingAddress(p.source, id) });
+        }
+        for (const [key, record] of built.blocks) {
+            const at = record.floorPlansAvailable ? blockCentre(record) : null;
+            if (!at) continue;
+            const x = (at[0] - centre.lng) * mx, y = (at[1] - centre.lat) * my;
+            if (Math.hypot(x, y) <= reach) models.set(key, { key, x, y, record, building: existingAddress(record.source, record.object_id) });
+        }
+        return { estimates, models };
+    }
+
+    // Asks for the nearest buildings' layouts and models a few at a time, and drops those well past the
+    // radius (floor-plan-proximity.js, as the model view does around its camera).
+    function syncBuilt(centre) {
+        const built = state.built, proximity = global.__floorPlanProximity;
+        const service = global.EstimatedLayouts.page();
+        if (built.generation !== service.generation || built.access !== state.access) {
+            built.estimatesPending.forEach(controller => controller.abort());
+            built.estimatesPending.clear();
+            built.estimates.clear();
+            built.generation = service.generation;
+            built.access = state.access;
+        }
+        ensureBlocks(centre);
+        if (!built.blocksReady) return;
+        const { estimates, models } = builtCandidates(centre);
+        const requested = state.address?.building;
+        const plan = (candidates, answers, pending, ask) => {
+            const first = requested ? [...candidates.values()].find(item => item.building === requested)?.key : undefined;
+            const decided = proximity.planFloorPlanLoads({ enabled: true, camera: [0, 0, 0], candidates: [...candidates.values()], loaded: answers, pending, first });
+            decided.cancel.forEach(key => { pending.get(key)?.abort(); pending.delete(key); });
+            decided.unload.forEach(key => answers.delete(key));
+            decided.load.forEach(key => ask(candidates.get(key), answers, pending));
+        };
+        plan(estimates, built.estimates, built.estimatesPending, askEstimate);
+        plan(models, built.models, built.modelsPending, askModel);
+    }
+
+    function answerer(key, answers, pending, controller) {
+        return answer => {
+            if (pending.get(key) !== controller) return;
+            pending.delete(key);
+            answers.set(key, answer);
+            scheduleDraw();
+        };
+    }
+
+    function askEstimate({ key, feature, building }, answers, pending) {
+        const controller = new AbortController();
+        pending.set(key, controller);
+        const answer = answerer(key, answers, pending, controller);
+        state.asking++;
+        global.EstimatedLayouts.page().existing(feature, { accessOverride: state.access, signal: controller.signal })
+            .then(layout => {
+                // As in the model view, an existing building shows only the slices that have a layout: a
+                // shed too small for a stair core is no flagged building to point out.
+                const entry = layout ? entryOf(layout, building) : null;
+                answer({ entry: entry?.slices.some(slice => slice.floorPlans) ? { ...entry, slices: entry.slices.filter(slice => slice.floorPlans) } : null });
+            }, error => {
+                if (error.name === 'AbortError') return;
+                // Its streets, neighbours or 3D block could not be loaded: no layout rather than one with other flats.
+                if (error.code === 'inputs-unavailable') { answer({ entry: null, unavailable: true }); return; }
+                console.error(`${stamp()} No layout for existing building ${key}`, error);
+                answer({ entry: failedEntry(feature, error, building) });
+            }).finally(settled);
+    }
+
+    function askModel({ key, record, building }, answers, pending) {
+        const controller = new AbortController();
+        pending.set(key, controller);
+        const answer = answerer(key, answers, pending, controller);
+        state.asking++;
+        global.XrayControls.floorModel(record.floorPlansAvailable, record.object_id, controller.signal).then(model => {
+            const errors = model ? global.__buildingFloorPlans.validateFloorPlans(model.floorPlans) : [];
+            if (errors.length) console.error(`${stamp()} Invalid floor plans for building ${key}`, errors);
+            answer({ entry: model && !errors.length ? modelEntry(model, building) : null });
+        }, error => {
+            if (controller.signal.aborted) return;
+            // No model (or a failure) is an answer too: not asked again until it leaves the radius and comes back.
+            console.warn(`${stamp()} Floor model for ${key} not loaded`, error);
+            answer({ entry: null });
+        }).finally(settled);
+    }
+
+    // The Built entries to draw: answered, and within the Built scope's buildings (Planning views).
+    function builtEntries() {
+        const built = state.built, turf = global.turf;
+        const scope = global.PlanningViews?.getState?.()?.existingScope || 'all';
+        const proposed = Array.isArray(global.proposedBuildings) ? global.proposedBuildings : [];
+        return [...built.models.values(), ...built.estimates.values()].map(answer => answer?.entry).filter(Boolean)
+            .filter(entry => global.EstimatedLayoutInputs.existingInScope(entry.feature, scope, proposed, turf));
     }
 
     // ---- the address ----
@@ -317,8 +497,6 @@
     function readFromAddress() {
         const read = readAddress(global.location.search, links());
         Object.assign(state, read);
-        // Built X-ray is the model view's for now: the 2D map shows proposed buildings' layouts.
-        if (state.scope === 'built') state.scope = null;
     }
 
     function chooseBuilding(building, unit = null, storey = null) {
@@ -430,19 +608,27 @@
         ensureLayers(map);
         clearLayers();
         if (!(map.getZoom() >= MIN_ZOOM)) { state.entries = []; syncControls([]); return; }
-        const view = map.getBounds().pad(VIEW_PAD);
-        const bbox = [view.getWest(), view.getSouth(), view.getEast(), view.getNorth()];
         const entries = [];
         let waiting = 0, unavailable = 0;
-        for (const feature of withinBbox(global.proposedBuildings, bbox, turf)) {
-            const known = layoutFor(feature);
-            if (known.waiting && !known.entry) waiting++;
-            if (known.unavailable) unavailable++;
-            const entry = known.entry;
-            if (entry && !entries.includes(entry)) entries.push(entry);
+        if (state.scope === 'built') {
+            syncBuilt(map.getCenter());
+            const built = state.built;
+            entries.push(...builtEntries());
+            waiting = built.blocksReady ? built.estimatesPending.size + built.modelsPending.size : 1;
+            unavailable = [...built.estimates.values()].filter(answer => answer?.unavailable).length;
+        } else {
+            const view = map.getBounds().pad(VIEW_PAD);
+            const bbox = [view.getWest(), view.getSouth(), view.getEast(), view.getNorth()];
+            for (const feature of withinBbox(global.proposedBuildings, bbox, turf)) {
+                const known = layoutFor(feature);
+                if (known.waiting && !known.entry) waiting++;
+                if (known.unavailable) unavailable++;
+                const entry = known.entry;
+                if (entry && !entries.includes(entry)) entries.push(entry);
+            }
         }
         // Choosing the building of the selected design, as in the model view: when it has exactly one.
-        if (!state.address) {
+        if (!state.address && state.scope === 'proposed') {
             const design = global.ProposalSelection?.getKey?.();
             const buildings = new Set(entries.filter(entry => design != null && String(entry.feature.properties?.proposalId) === String(design)
                 && entry.slices.some(slice => slice.floorPlans)).map(entry => entry.building));
@@ -453,7 +639,7 @@
         const palette = readPalette();
         const style = feature => styleFor(feature, palette);
         const rounds = chosen ? roundData() : null;
-        const summary = { buildings: 0, apartments: 0, flagged: 0, waiting, unavailable };
+        const summary = { buildings: 0, apartments: 0, flagged: 0, waiting, unavailable, models: 0, storeys: 0 };
         for (const entry of entries) {
             const isChosen = entry.building === chosen;
             for (const { slice, starts } of slicesOf([entry], links())) {
@@ -465,8 +651,13 @@
                         { pane: PANE, renderer: state.renderer.plan, interactive: false, style }).addTo(state.layers.plan);
                     continue;
                 }
-                summary.buildings++;
-                summary.apartments += slice.apartmentsPerFloor;
+                if (entry.suggested) {
+                    summary.buildings++;
+                    summary.apartments += slice.apartmentsPerFloor;
+                } else {
+                    summary.models++;
+                    summary.storeys += slice.floorPlans.storeys.length;
+                }
                 state.drawn++;
                 const levels = slice.floorPlans.storeys.map(storey => storey.level);
                 // Hovering a floor in the Building overview shows that storey of the chosen building.
@@ -501,9 +692,14 @@
             row.button.setAttribute('aria-pressed', String(on));
             row.accessControl.hidden = !on;
             row.accessSelect.value = state.access;
-            const { buildings, apartments, flagged, waiting, unavailable } = state.summary;
-            const lines = on ? [t('threeMode.controls.suggestedNote', 'Estimated layouts use building dimensions and typical floor plans.')] : [];
-            if (on && buildings) lines.push(t('threeMode.controls.suggestedCount', `Estimated: ${buildings} buildings · ${apartments} apartments per storey`, { buildings, apartments }));
+            const { buildings, apartments, flagged, waiting, unavailable, models, storeys } = state.summary;
+            const lines = [];
+            // Built: the buildings with floor plans of their own, then those with estimated layouts.
+            if (on && models) lines.push(t('threeMode.controls.xrayCount', `Storeys: ${storeys} · Buildings: ${models}`, { floors: storeys, buildings: models }));
+            if (on) lines.push(t('threeMode.controls.suggestedNote', 'Estimated layouts use building dimensions and typical floor plans.'));
+            if (on && buildings && state.scope === 'built') lines.push(t('threeMode.controls.suggestedExistingCount',
+                `Existing: ${buildings} buildings with estimated layouts.`, { count: buildings }));
+            else if (on && buildings) lines.push(t('threeMode.controls.suggestedCount', `Estimated: ${buildings} buildings · ${apartments} apartments per storey`, { buildings, apartments }));
             if (on && flagged) lines.push(t('threeMode.controls.suggestedFlagged', `${flagged} in red: too small for a minimum stair core.`, { count: flagged }));
             // Layouts wait for their street data and neighbours, and none is drawn without them.
             if (on && waiting) lines.push(t('threeMode.controls.suggestedWaitingInputs', 'Street data is loading; estimated layouts appear once it has arrived.'));
@@ -515,11 +711,10 @@
         const parts = bar();
         parts.toolbar.hidden = !on;
         parts.scopeButtons.proposed.setAttribute('aria-pressed', String(state.scope === 'proposed'));
-        parts.scopeButtons.built.setAttribute('aria-pressed', 'false');
-        // Built X-ray (existing buildings' interiors) is in the model view.
-        parts.scopeButtons.built.hidden = true;
+        parts.scopeButtons.built.setAttribute('aria-pressed', String(state.scope === 'built'));
+        parts.scopeButtons.built.hidden = false;
         const map = global.map;
-        const tooFar = on && !(map.getZoom() >= MIN_ZOOM) && (global.proposedBuildings || []).length > 0;
+        const tooFar = on && !(map.getZoom() >= MIN_ZOOM) && (state.scope === 'built' || (global.proposedBuildings || []).length > 0);
         const unapplied = on && links().unappliedDesign(state.address?.building, global);
         parts.zoomPart.hidden = unapplied;
         parts.unappliedPart.hidden = !unapplied;
@@ -546,9 +741,11 @@
         const units = catalogOf(chosenEntries, links());
         const matches = units.filter(unit => unit.key === state.address.unit);
         const unit = matches.length === 1 ? matches[0] : null;
+        const suggested = chosenEntries.some(entry => entry.suggested);
         parts.panel.setCollapsed(state.collapsed);
-        parts.panel.show(units, unit, true, units.length > 0 && state.address.unit !== null, rounds, open);
-        const name = t('threeMode.controls.suggestedApartments', 'Estimated apartments');
+        parts.panel.show(units, unit, suggested, units.length > 0 && state.address.unit !== null, rounds, open);
+        // Named as the panel is titled.
+        const name = suggested ? t('threeMode.controls.suggestedApartments', 'Estimated apartments') : t('threeMode.controls.apartments', 'Apartments');
         parts.apartmentsButton.title = name;
         parts.apartmentsButton.setAttribute('aria-label', name);
         parts.apartmentsButton.setAttribute('aria-expanded', String(!state.collapsed));
@@ -579,6 +776,20 @@
         await idle();
     }
 
+    // Proposed ⇄ Built: the other scope's buildings, nothing chosen.
+    function switchScope(scope) {
+        if (!state.scope) return turnOn(scope);
+        if (scope === state.scope) return undefined;
+        state.scope = scope;
+        state.address = null;
+        state.cut = null;
+        state.hoverLevel = null;
+        stopAsking();
+        writeAddress();
+        draw();
+        return idle();
+    }
+
     function turnOff() {
         state.scope = null;
         state.entries = [];
@@ -596,9 +807,11 @@
             const button = controls().row().button;
             if (state.scope) { turnOff(); return; }
             global.MapShell?.closeSheet?.({ restoreFocus: false });
-            global.BusyControl.track(button, () => turnOn('proposed'));
+            // Built while an existing building is the one selected, as in the model view.
+            const scope = global.PlanningViews?.getSelected?.()?.role === 'existing' ? 'built' : 'proposed';
+            global.BusyControl.track(button, () => turnOn(scope));
         },
-        scope: scope => (scope === 'proposed' && !state.scope ? turnOn('proposed') : undefined),
+        scope: scope => (['proposed', 'built'].includes(scope) ? switchScope(scope) : undefined),
         access(value) {
             state.access = ACCESS.includes(value) ? value : 'auto';
             writeAddress();
@@ -630,7 +843,7 @@
             if (!links().apartmentLocator(building)) return null;
             const center = global.turf.centroid(unit.group.feature).geometry.coordinates;
             return links().link(global.location.href, global.MapShare, global.MapShare.capture(global),
-                { building, unit: unit.key, suggested: true, access: state.access, center });
+                { building, unit: unit.key, storeyM: unit.elevationM, suggested: unit.group.suggested, access: state.access, center });
         },
         floor: level => setCut(level),
         floorHover(level) {
@@ -706,10 +919,11 @@
     }
 
     const api = {
-        MIN_ZOOM, STYLES, withinBbox, requestedView, readAddress, openStoreyOf, storeyLevels, flatsOf, slicesOf, catalogOf,
+        MIN_ZOOM, STYLES, withinBbox, requestedView, readAddress, openStoreyOf, storeyLevels, flatsOf, slicesOf, catalogOf, blockCentre, modelEntry,
         styleFor, paletteFrom, groupByStyle, flaggedAt, tooltipLines,
         isOn: () => state.active && !!state.scope, snapshot: () => ({ active: state.active, scope: state.scope, cut: state.cut,
-            address: state.address, entries: state.entries.length, drawn: state.drawn, flats: state.flatLayers.length })
+            address: state.address, entries: state.entries.length, drawn: state.drawn, flats: state.flatLayers.length,
+            built: { blocks: state.built.blocks.size, estimates: state.built.estimates.size, models: state.built.models.size } })
     };
     global.__xray2D = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;

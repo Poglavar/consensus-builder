@@ -401,7 +401,7 @@ describe('three-mode (3D display)', () => {
     it('suggested interiors: an overlap with a proposed building that throws is reported', () => {
         const fns = extract(file, ['reportThreeClip', 'suggestedExistingInScope'], {
             ...base(['intersect']),
-            window: { __parcelArrangement: A }, console
+            window: { __parcelArrangement: A, EstimatedLayoutInputs: require('../../frontend/js/estimated-layout-inputs.js') }, console
         });
         const before = count('three-mode.suggestedExistingInScope');
         const degradedBefore = degraded();

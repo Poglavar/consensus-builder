@@ -6,6 +6,19 @@ import { openCity, createBuilding } from '../helpers/runtime';
 import { openPlanningSection } from '../helpers/layers';
 import { mockBuildingScene } from '../helpers/mocks/building-data';
 
+// Existing buildings for Built X-ray: E has storeys of its own (an estimated layout), M has a published
+// floor model (its 3D block is marked `floorPlansAvailable`), both near the city's opening view.
+const ring = (w: number, s: number, e: number, n: number) => [[w, s], [e, s], [e, n], [w, n], [w, s]];
+const EXISTING = { id: 91002, box: [15.98290, 45.80020, 15.98320, 45.80036] };
+const MODELLED = { id: 91003, box: [15.98330, 45.80020, 15.98360, 45.80036] };
+function block(object_id: number, [w, s, e, n]: number[], extra = {}) {
+  const at = (p: number[], z: number) => [p[0], p[1], z];
+  const corners = ring(w, s, e, n).slice(0, 4);
+  const walls = corners.map((p, i) => { const q = corners[(i + 1) % 4]; return [at(p, 0), at(q, 0), at(q, 12), at(p, 12), at(p, 0)]; });
+  return { object_id, z_min: 0, z_max: 12, faces: [corners.concat([corners[0]]).map(p => at(p, 12)), ...walls]
+    .map(coordinates => ({ type: 'Polygon', coordinates: [coordinates] })), ...extra };
+}
+
 test('X-ray on the 2D map chooses a flat by a click, steps storeys, and the model view opens the same flat and storey', async ({ mockApi: page }) => {
   test.setTimeout(150_000);
   await mockBuildingScene(page);
@@ -29,8 +42,8 @@ test('X-ray on the 2D map chooses a flat by a click, steps storeys, and the mode
   await xray.click();
   await expect(xray).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#three-xray-toolbar')).toBeVisible();
-  // Built X-ray is the model view's.
-  await expect(page.locator('#three-xray-built')).toBeHidden();
+  // Proposed is on; Built (existing buildings) is the other scope offered here too.
+  await expect(page.locator('#three-xray-built')).toHaveAttribute('aria-pressed', 'false');
   await page.evaluate(proposalId => {
     const w = window as any;
     const building = w.proposedBuildings.find((item: any) => String(item.properties?.proposalId) === String(proposalId));
@@ -84,4 +97,97 @@ test('X-ray on the 2D map chooses a flat by a click, steps storeys, and the mode
   await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().cut)).toBe(level - 2);
   await expect(page.locator('#three-mode-floor-cutaway')).toHaveValue(String(level - 2));
   await expect(select).toHaveValue(unit);
+});
+
+test('Built X-ray on the 2D map draws existing buildings from their own floor model or their estimated layout, the same flats as the model view', async ({ mockApi: page }) => {
+  test.setTimeout(150_000);
+  await mockBuildingScene(page);
+  let model: any = null;
+  await page.route('**/buildings/cell', async route => {
+    const body = route.request().postDataJSON();
+    const footprint = ({ id, box }: typeof EXISTING, extra = {}) => ({ id, floors: 4, building: 'yes', geometry: { type: 'Polygon', coordinates: [ring(box[0], box[1], box[2], box[3])] }, ...extra });
+    const items = body.kind === 'footprints' ? [footprint(EXISTING), footprint(MODELLED)]
+      : body.kind === 'near' ? [block(EXISTING.id, EXISTING.box), block(MODELLED.id, MODELLED.box, { floorPlansAvailable: { city: 'test-city', source: 'test-3d' } })]
+      : null;
+    if (!items) return route.fallback();
+    await route.fulfill({ json: { supported: true, kind: body.kind, bbox: body.bbox, complete: true, items } });
+  });
+  const modelRequests: string[] = [];
+  await page.route('**/buildings/floor-model?**', async route => {
+    modelRequests.push(route.request().url());
+    await route.fulfill({ json: { model } });
+  });
+  await openCity(page);
+  // M's published model: a georeferenced plan of its footprint, as the floor-plan publication serves one.
+  model = await page.evaluate(async ({ box, ring }) => {
+    const w = window as any;
+    await w.__ensureXrayModules();
+    const feature = { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring] } };
+    const planned = w.__defaultFloorPlanContext.planBuilding(feature, { turf: w.turf, generator: w.__defaultFloorPlans, parcels: [], neighbours: [],
+      roads: null, heightM: 12, storeyFallbackM: 3, owner: feature, existing: true });
+    return { footprint: feature.geometry, floorPlans: planned.slices[0].result.floorPlans };
+  }, { box: MODELLED.box, ring: ring(MODELLED.box[0], MODELLED.box[1], MODELLED.box[2], MODELLED.box[3]) });
+  expect(model.floorPlans.storeys.length).toBeGreaterThan(1);
+
+  await openPlanningSection(page, 'floor-plans');
+  await page.locator('#three-mode-xray').click();
+  const built = page.locator('#three-xray-built');
+  await expect(built).toBeVisible();
+  await built.click();
+  await expect(built).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => new URL(page.url()).searchParams.get('xray')).toBe('built');
+  await page.evaluate(() => (window as any).map.setView([45.80028, 15.98325], 19, { animate: false }));
+  await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().built), { timeout: 60_000 })
+    .toMatchObject({ estimates: 1, models: 1 });
+  await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().entries), { timeout: 60_000 }).toBe(2);
+  expect(modelRequests).toHaveLength(1);
+  expect(new URL(modelRequests[0]).searchParams.get('buildingId')).toBe(String(MODELLED.id));
+
+  // The centre of the first drawn flat inside a building's box, in page coordinates.
+  const flatIn = (box: number[]) => page.evaluate(box => {
+    const w = window as any;
+    const [a, b] = [w.map.latLngToContainerPoint([box[1], box[0]]), w.map.latLngToContainerPoint([box[3], box[2]])];
+    const map = w.map.getContainer().getBoundingClientRect();
+    for (const path of document.querySelectorAll('path.cb-xray-flat')) {
+      const r = path.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+      if (x >= map.x + Math.min(a.x, b.x) && x <= map.x + Math.max(a.x, b.x) && y >= map.y + Math.min(a.y, b.y) && y <= map.y + Math.max(a.y, b.y)) return { x, y };
+    }
+    return null;
+  }, box);
+  const panel = page.locator('#three-apartment-panel');
+  const select = page.locator('#three-apartment-select');
+  const address = () => Object.fromEntries(['xray', 'xrayBuilding', 'unit', 'storey'].map(key => [key, new URL(page.url()).searchParams.get(key)]));
+
+  // M: its own flats, under its source address; the panel names them as apartments, not estimates.
+  const inModel = await flatIn(MODELLED.box);
+  expect(inModel).not.toBeNull();
+  await page.mouse.click(inModel!.x, inModel!.y);
+  await expect(panel).toBeVisible();
+  await expect.poll(() => address().xrayBuilding).toMatch(new RegExp(`::${MODELLED.id}$`));
+  await expect(page.locator('#three-xray-apartments')).toHaveAttribute('aria-label', 'Apartments');
+
+  // E: its estimated flats.
+  const inEstimate = await flatIn(EXISTING.box);
+  expect(inEstimate).not.toBeNull();
+  await page.mouse.click(inEstimate!.x, inEstimate!.y);
+  await expect.poll(() => address().xrayBuilding).toMatch(new RegExp(`::${EXISTING.id}$`));
+  await expect(page.locator('#three-xray-apartments')).toHaveAttribute('aria-label', 'Estimated apartments');
+  const chosen = address();
+  expect(chosen.xray).toBe('built');
+  expect(chosen.unit).toMatch(/^\d+::\d+$/);
+  expect(chosen.storey).toBe(chosen.unit!.split('::')[0]);
+  const flats2D = await select.locator('option').evaluateAll(options => options.map((option: any) => option.value + '|' + option.textContent));
+  expect(flats2D.length).toBeGreaterThan(2);
+
+  // The model view, close to E: its own layout of E has the same flats, and the same one chosen.
+  await page.locator('#mode-3d-toggle').click();
+  await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 20_000 });
+  await expect.poll(() => page.evaluate(([w, s, e, n]) => (window as any).applyThree3DGeoView({
+    targetLat: (s + n) / 2, targetLng: (w + e) / 2, pitchRad: -1.2, range: 80 }), EXISTING.box)).toBe(true);
+  const modelGroups = () => page.evaluate(building => ((window as any).getThreeModeInternals().scene.getObjectByName('FloorPlans')?.children || [])
+    .filter((group: any) => group.userData?.apartmentBuilding === building).map((group: any) => group.userData.floorPlanFamily), chosen.xrayBuilding);
+  await expect.poll(modelGroups, { timeout: 60_000 }).toEqual(['existing-suggested']);
+  await expect(panel).toBeVisible({ timeout: 30_000 });
+  await expect(select).toHaveValue(chosen.unit!);
+  expect(await select.locator('option').evaluateAll(options => options.map((option: any) => option.value + '|' + option.textContent))).toEqual(flats2D);
 });

@@ -3,8 +3,9 @@
 // building is planned once per page, under its identity, and both views get that same layout. Its
 // inputs are never a view's: before planning, its street cell and the footprints around it are loaded,
 // wherever the camera or the map is, and a building whose inputs cannot be loaded gets no layout
-// rather than a different one. The inputs are gathered by estimated-layout-inputs.js; the planner runs
-// in one worker, one calculation at a time. create() is testable in node with its collaborators
+// rather than a different one. An existing building's height, and whether it has a floor model of its
+// own, come from its 3D block, which is looked up here too. The inputs are gathered by
+// estimated-layout-inputs.js; the planner runs in one worker, one calculation at a time. create() is testable in node with its collaborators
 // injected; page() builds the page's instance.
 (function (root, factory) {
     const api = factory(root);
@@ -21,9 +22,10 @@
     /**
      * @param deps { inputs (estimated-layout-inputs.js), context (the planner's context: streetCellKey, hashText),
      *   turf, readStreets(cellKey) → Promise<features>, ensureFootprints(bbox) → Promise<{ failed }|undefined>,
+     *   readBlocks(bbox) → Promise<{ items, failed }> (the 3D blocks of the cells over bbox),
      *   plan(subject, context) → Promise<planned> (the worker), env(options, streetsFor) → an inputs env }
      */
-    function create({ inputs, context, turf, readStreets, ensureFootprints, plan, env }) {
+    function create({ inputs, context, turf, readStreets, ensureFootprints, readBlocks, plan, env }) {
         const streets = new Map();   // cell key → { features } | { promise }
         const layouts = new Map();   // identity → { promise, waiting (askers still waiting for it) }
         let queue = Promise.resolve(), generation = 0, active = 0;
@@ -68,6 +70,25 @@
             return context.hashText(JSON.stringify([kind, known.steppedKey || [p.proposalId ?? null, p.buildingIndex ?? null, p.sourceFeatureId ?? feature.id ?? p.id ?? p.object_id ?? null],
                 known.subject.geometry, known.heightM, (known.parts || []).map((part, index) => [part.geometry, known.partHeights?.[index] ?? null]),
                 known.rules ?? null, options.accessOverride ?? 'auto', options.representation ?? null, options.salt ?? null]));
+        }
+
+        // An existing building's 3D block ({ source, object_id }, as its footprint names itself), or null
+        // when its cells have none. The first answer stands for the page, so a source answering
+        // differently later (a stand-in while it backs off) cannot give the building a second height.
+        const blocks = new Map();     // `source:id` → Promise<record|null>
+        function blockOf(feature) {
+            const p = feature.properties || {};
+            const id = p.object_id ?? p.id ?? feature.id;
+            const key = `${p.source}:${id}`;
+            if (!blocks.has(key)) {
+                const promise = Promise.resolve().then(() => readBlocks(turf.bbox(feature))).then(({ items = [], failed = 0 } = {}) => {
+                    if (failed) throw unavailable('3D buildings');
+                    return items.find(item => item?.source === p.source && item.object_id != null && String(item.object_id) === String(id)) || null;
+                }, error => { throw error.code === 'inputs-unavailable' ? error : unavailable('3D buildings', error); });
+                blocks.set(key, promise);
+                promise.catch(() => { if (blocks.get(key) === promise) blocks.delete(key); });
+            }
+            return blocks.get(key);
         }
 
         // The worker takes one calculation at a time; a layout every asker has stopped waiting for is skipped.
@@ -118,9 +139,18 @@
             /** A proposed building's layout ({ request, planned }), or null when it gets none. */
             planned: (feature, { signal, ...options } = {}) => layoutOf('planned', feature, e => inputs.shape(feature, e),
                 (e, known) => inputs.planned(feature, e, known), options, signal),
-            /** An existing building's layout at the height its source gives. */
-            existing: (feature, heightM, { signal, ...options } = {}) => layoutOf('existing', feature, () => ({ subject: feature, heightM }),
-                e => inputs.existing(feature, heightM, e), options, signal),
+            /**
+             * An existing building's layout from its footprint (the page's footprint pool), or null when it
+             * gets none: its 3D block gives a floor model of its own, another use, or no height. The block is
+             * looked up here, never handed in by a view, so every view lays it out at the same height.
+             */
+            // Only Access applies to it: the Planned form and its variation are proposed buildings'.
+            existing: async (feature, { signal, accessOverride = 'auto' } = {}) => {
+                if (signal?.aborted) throw abortError();
+                const record = await blockOf(feature);
+                return layoutOf('existing', feature, e => inputs.existingShape(feature, record, e),
+                    (e, known) => inputs.existing(feature, known, e), { accessOverride }, signal);
+            },
             // The designs or the parcels changed: every building is planned again when next asked (a
             // layout being worked on still answers its askers).
             invalidate() { generation++; layouts.clear(); changed(); },
@@ -143,6 +173,7 @@
             readStreets: inputs.streetReader(win, context),
             ensureFootprints: bbox => (typeof win.ensureBuildingFootprintsForBounds === 'function'
                 ? win.ensureBuildingFootprintsForBounds([[bbox[1], bbox[0]], [bbox[3], bbox[2]]]) : undefined),
+            readBlocks: bbox => win.BuildingSourceClient.loadBox({ kind: 'near', box: bbox }),
             plan: (subject, request) => (client ??= win.__defaultFloorPlanWorker.create({
                 spawn: () => new Worker(win.appendBuildToken('js/default-floor-plan-worker.js'))
             })).plan(subject, request),

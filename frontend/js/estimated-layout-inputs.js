@@ -77,9 +77,49 @@
         };
     }
 
-    // An existing building's layout request: no parcels, and the height its 3D or atlas source gives.
-    function existing(feature, heightM, env) {
-        return { subject: feature, heightM, context: {
+    /**
+     * What an existing building is laid out as, or null when it gets no estimated layout: it has a floor
+     * model of its own (its footprint or 3D block marks `floorPlansAvailable`), its source states a use
+     * other than housing, or no height flats may use (building-height.js flatsHeight).
+     * @param feature its footprint (the page's footprint pool); `record` its 3D block ('near' cell item) or null
+     * @param env { buildingUse, buildingHeight }
+     * @returns { subject, heightM, heightEstimated } — heightEstimated 'satellite' for the atlas's estimate
+     */
+    function existingShape(feature, record, env) {
+        const props = feature?.properties || {};
+        if (!feature?.geometry || props.floorPlansAvailable || record?.floorPlansAvailable) return null;
+        const statedUse = env.buildingUse.normalize(props.use ?? record?.use);
+        if (statedUse && !env.buildingUse.housesPeople(statedUse)) return null;
+        const height = env.buildingHeight.flatsHeight(props, record, record ? env.buildingHeight.recordHeightM(record) : null);
+        return height ? { subject: feature, heightM: height.heightM, heightEstimated: height.estimated } : null;
+    }
+
+    // Whether an existing building belongs to the Built scope's buildings (PlanningViews existingScope):
+    // 'all', 'surviving' (no proposed building covers more than 1 m² of it) or 'removed' (one does).
+    // `onClipError(error, a, b)` hears a failed intersection, which counts as no overlap.
+    function existingInScope(feature, scope, proposed, turf, onClipError = () => {}) {
+        if (scope === 'all') return true;
+        let replaced = false;
+        try {
+            const bbox = turf.bbox(feature);
+            replaced = (proposed || []).some(building => {
+                if (!building?.geometry) return false;
+                const other = turf.bbox(building);
+                if (other[2] < bbox[0] || other[0] > bbox[2] || other[3] < bbox[1] || other[1] > bbox[3]) return false;
+                let overlap = null;
+                try { overlap = turf.intersect(feature, building); } catch (error) {
+                    onClipError(error, feature, building);
+                    return false;
+                }
+                return !!overlap && turf.area(overlap) > 1;
+            });
+        } catch (_) { replaced = false; }
+        return !((scope === 'surviving' && replaced) || (scope === 'removed' && !replaced));
+    }
+
+    // An existing building's layout request: its existingShape() with no parcels.
+    function existing(feature, { heightM, heightEstimated }, env) {
+        return { subject: feature, heightM, heightEstimated, context: {
             owner: feature, existing: true, parcels: [], region: env.region, roads: env.roadsFor(feature), heightM,
             storeyFallbackM: env.storeyFallbackM, neighbours: env.neighboursOf(feature), accessOverride: env.accessOverride
         } };
@@ -142,7 +182,7 @@
         try { region = context?.regionOf?.(win.CityConfigManager?.getCurrentCityConfig?.()) || null; } catch (_) { region = null; }
         const pad = 0.0006; // about 50 m of road parcels around the subject
         return {
-            buildingUse: win.BuildingUse, proposedBuildings: win.proposedBuildings || [], region, accessOverride, storeyFallbackM,
+            buildingUse: win.BuildingUse, buildingHeight: win.BuildingHeight, proposedBuildings: win.proposedBuildings || [], region, accessOverride, storeyFallbackM,
             drawPlan: feature => win.UrbanRuleVariation.plannedDrawPlan(feature, representation, { turf }, salt),
             heightOf: feature => win.estimateBuildingHeightMeters(feature),
             parcelsFor: subject => {
@@ -166,5 +206,5 @@
         };
     }
 
-    return { steppedParts, shape, planned, existing, roads, appliedCorridorLines, streetReader, pageEnv };
+    return { steppedParts, shape, planned, existingShape, existingInScope, existing, roads, appliedCorridorLines, streetReader, pageEnv };
 });

@@ -73,13 +73,34 @@
         return null;
     }
 
+    // The height in metres of a 3D block record ({ z_min, z_max, faces[] }, a /buildings/cell 'near'
+    // item): its vertical extent, else its faces' vertices'; null when neither gives one.
+    function recordHeightM(record) {
+        const zmin = Number(record?.z_min);
+        const zmax = Number(record?.z_max);
+        if (Number.isFinite(zmin) && Number.isFinite(zmax) && zmax > zmin) return zmax - zmin;
+        let top = -Infinity;
+        let bottom = Infinity;
+        for (const face of record?.faces || []) {
+            for (const ring of face?.coordinates || []) {
+                for (const c of ring || []) {
+                    if (c && Number.isFinite(c[2])) {
+                        if (c[2] > top) top = c[2];
+                        if (c[2] < bottom) bottom = c[2];
+                    }
+                }
+            }
+        }
+        return Number.isFinite(top) && Number.isFinite(bottom) && top > bottom ? top - bottom : null;
+    }
+
     if (typeof window !== 'undefined') {
         window.estimateBuildingHeightMeters = estimateBuildingHeightMeters;
         window.STOREY_HEIGHT_M = STOREY_HEIGHT_M; // shared with three-mode's floor lines
-        window.BuildingHeight = { flatsHeight, STOREY_HEIGHT_M };
+        window.BuildingHeight = { flatsHeight, recordHeightM, STOREY_HEIGHT_M };
     }
 
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = { estimateBuildingHeightMeters, flatsHeight, STOREY_HEIGHT_M };
+        module.exports = { estimateBuildingHeightMeters, flatsHeight, recordHeightM, STOREY_HEIGHT_M };
     }
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -90,6 +90,9 @@
     let xrayZoomNote = null;
     // Whether any building shows its storeys in detail (updateXrayDetailVisibility).
     let xrayDetailShown = false;
+    // Built X-ray with the camera too high for any existing building's floor plans to load (they load
+    // within floor-plan-proximity.js's radius of it): the zoom note offers Zoom in.
+    let xrayBuiltOutOfReach = false;
     let floorCutawayControl = null;
     let floorCutawaySelect = null;
     let storeyUpButton = null;
@@ -6720,25 +6723,10 @@
         mesh.userData.passageOpened = passage.id;
     }
 
-    // Height of a { z_min, z_max, faces[] } building in metres; falls back to scanning face
-    // vertices when z_max is absent.
+    // Height of a { z_min, z_max, faces[] } building in metres (building-height.js recordHeightM), drawn
+    // 10 m tall when its record gives none.
     function building3DHeightMeters(bld) {
-        const zmin = Number(bld?.z_min);
-        const zmax = Number(bld?.z_max);
-        if (Number.isFinite(zmin) && Number.isFinite(zmax) && zmax > zmin) return zmax - zmin;
-        let top = -Infinity;
-        let bottom = Infinity;
-        (bld?.faces || []).forEach(face => {
-            (face?.coordinates || []).forEach(ring => {
-                (ring || []).forEach(c => {
-                    if (c && Number.isFinite(c[2])) {
-                        if (c[2] > top) top = c[2];
-                        if (c[2] < bottom) bottom = c[2];
-                    }
-                });
-            });
-        });
-        return (Number.isFinite(top) && Number.isFinite(bottom) && top > bottom) ? (top - bottom) : 10;
+        return window.BuildingHeight.recordHeightM(bld) ?? 10;
     }
 
     // Build a THREE.Mesh from a { object_id, z_min, faces[] } building returned by /buildings/near.
@@ -10225,7 +10213,7 @@
         const layouts = new Map(model.layouts.map(layout => [layout.id, layout]));
         const floors = new Map(group.children.filter(child => child.userData.cbFloorPlanFloor).map(floor => [floor.userData.id, floor]));
         const units = model.storeys.flatMap(storey => buildingUnitLinks.unitsForStorey(model, storey, layouts.get(storey.layoutId), starts?.get(storey.level) ?? 1)
-            .filter(unit => unit.key).map(unit => ({ ...unit, floor: floors.get(storey.id), level: storey.level, group,
+            .filter(unit => unit.key).map(unit => ({ ...unit, floor: floors.get(storey.id), level: storey.level, elevationM: storey.elevationM, group,
                 // 'satellite' when the building's storeys come from the atlas's satellite height estimate.
                 heightEstimated: group.userData.heightEstimated || null })));
         apartmentCatalogs.set(group, { startsKey, units });
@@ -10499,25 +10487,11 @@
         suggestedExisting.camera = null;
         suggestedExisting.candidatesSignature = null;
     }
-    // Which footprint pool buildings a proposed building replaces, for the Built scope filter.
+    // Which footprint pool buildings a proposed building replaces, for the Built scope filter
+    // (estimated-layout-inputs.js existingInScope, which the 2D map's X-ray applies too).
     function suggestedExistingInScope(feature, scope, proposed) {
-        if (scope === 'all') return true;
-        let replaced = false;
-        try {
-            const bbox = turf.bbox(feature);
-            replaced = proposed.some(building => {
-                if (!building?.geometry) return false;
-                const other = turf.bbox(building);
-                if (other[2] < bbox[0] || other[0] > bbox[2] || other[3] < bbox[1] || other[1] > bbox[3]) return false;
-                let overlap = null;
-                try { overlap = turf.intersect(feature, building); } catch (error) {
-                    reportThreeClip('intersect', error, 'three-mode.suggestedExistingInScope', [feature, building]);
-                    return false;
-                }
-                return !!overlap && turf.area(overlap) > 1;
-            });
-        } catch (_) { replaced = false; }
-        return !((scope === 'surviving' && replaced) || (scope === 'removed' && !replaced));
+        return window.EstimatedLayoutInputs.existingInScope(feature, scope, proposed, turf,
+            (error, a, b) => reportThreeClip('intersect', error, 'three-mode.suggestedExistingInScope', [a, b]));
     }
     // Footprints around the camera, by ~100 m cell (the cell loader caches what it has answered);
     // nothing from a high overview, where nothing is planned.
@@ -10569,13 +10543,10 @@
             const props = feature.properties || {};
             const key = threeBuildingKey({ source: props.source, object_id: props.object_id ?? props.id ?? feature.id });
             const record = records.get(key) || null;
-            if (props.floorPlansAvailable || record?.floorPlansAvailable) continue;
-            // A building its source states for another use than housing gets no housing layout.
-            const statedUse = window.BuildingUse.normalize(props.use ?? record?.use);
-            if (statedUse && !window.BuildingUse.housesPeople(statedUse)) continue;
-            const height = window.BuildingHeight.flatsHeight(props, record, record ? building3DHeightMeters(record) : null);
-            if (!height) continue;
-            candidates.set(key, { key, x, y, feature, heightM: height.heightM, heightEstimated: height.estimated });
+            // The rule the page's layouts plan by (estimated-layout-inputs.js existingShape), so the 2D map
+            // lays out the same buildings at the same heights.
+            if (!window.EstimatedLayoutInputs.existingShape(feature, record, { buildingUse: window.BuildingUse, buildingHeight: window.BuildingHeight })) continue;
+            candidates.set(key, { key, x, y, feature, record });
         }
         return candidates;
     }
@@ -10594,6 +10565,11 @@
     }
     function updateSuggestedExistingLayouts(force = false) {
         if (!floorPlanProximity || !origin3857 || !camera || buildingBuildPending) return;
+        const outOfReach = xrayScope === 'built' && isActive && camera.position.z / lifeMercatorK() > floorPlanProximity.DEFAULTS.loadRadiusM;
+        if (outOfReach !== xrayBuiltOutOfReach) {
+            xrayBuiltOutOfReach = outOfReach;
+            syncXrayZoomNote();
+        }
         const state = suggestedExisting;
         const enabled = xrayScope === 'built' && isActive && !realisticLayerActive && !!floorPlanGroup && !!state.material
             && !!suggestedFloorPlans && !!suggestedPlanContext && existingBuildingsGroup?.visible !== false;
@@ -10635,7 +10611,7 @@
             invalidateThreeView();
         }
     }
-    async function planSuggestedExisting({ key, feature, heightM, heightEstimated }) {
+    async function planSuggestedExisting({ key, feature }) {
         const state = suggestedExisting, token = {}, generation = buildingsWorkGeneration, material = state.material;
         state.pending.set(key, token);
         const current = () => state.pending.get(key) === token && generation === buildingsWorkGeneration && isActive && xrayScope === 'built';
@@ -10658,8 +10634,8 @@
             if (!suggestedExistingInScope(feature, window.PlanningViews?.getState()?.existingScope || 'all', proposed)) return settle(null);
             // The layout worker takes one calculation at a time: plans wait their turn, also behind
             // one a previous build left running, and one no longer wanted is skipped.
-            const run = state.queue.then(() => current() ? layoutsPage().existing(feature, heightM, layoutOptions())
-                .then(layout => layout?.planned ?? null, error => {
+            const run = state.queue.then(() => current() ? layoutsPage().existing(feature, layoutOptions())
+                .then(layout => layout ?? null, error => {
                     if (error.code !== 'inputs-unavailable') throw error;
                     suggestedPlanTotals.unavailable++;
                     return null;
@@ -10667,8 +10643,9 @@
             state.queue = run.catch(() => {
                 // The awaiting caller handles this building's error. Let the next queued building start.
             });
-            const planned = await run;
-            if (!planned) return settle(null);
+            const layout = await run;
+            if (!layout) return settle(null);
+            const { planned } = layout, heightEstimated = layout.request.heightEstimated;
             for (const [sliceIndex, slice] of planned.slices.entries()) {
                 if (!current()) return settle(null);
                 if (!slice.result.floorPlans) continue;
@@ -10719,8 +10696,6 @@
         const marker = bld.floorPlansAvailable;
         const controller = new AbortController();
         floorModelLoads.pending.set(key, controller);
-        const base = typeof window.getBackendBase === 'function' ? window.getBackendBase() : '';
-        const params = new URLSearchParams({ city: marker.city, source: marker.source, buildingId: String(bld.object_id) });
         const settle = model => {
             if (floorModelLoads.pending.get(key) !== controller) return;
             floorModelLoads.pending.delete(key);
@@ -10730,9 +10705,8 @@
             if (model) reconcileExistingFloorPlans();
             updateFloorModelLoads(true);
         };
-        fetch(`${base}/buildings/floor-model?${params}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
-            .then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); })
-            .then(body => settle(body?.model?.floorPlans ? body.model : null))
+        window.XrayControls.floorModel(marker, bld.object_id, controller.signal)
+            .then(settle)
             .catch(error => {
                 if (controller.signal.aborted) return;
                 console.warn(`[${new Date().toISOString()}] [3D] floor model for ${key} not loaded:`, error);
@@ -10955,7 +10929,7 @@
         const unapplied = xrayOn && xrayScope === 'proposed' && chosenDesignUnapplied();
         xrayZoomNote.querySelector('.three-xray-note__zoom').hidden = unapplied;
         xrayZoomNote.querySelector('.three-xray-note__unapplied').hidden = !unapplied;
-        xrayZoomNote.hidden = !(unapplied || (xrayOn && planned && !xrayDetailShown));
+        xrayZoomNote.hidden = !(unapplied || (xrayOn && (planned || (xrayScope === 'built' && xrayBuiltOutOfReach)) && !xrayDetailShown));
         // No storey to choose while the floor plans are too far to show (the zoom note's place on phones).
         if (floorCutawayControl) floorCutawayControl.hidden = !xrayOn || !floorCutawayLevels.length || !xrayZoomNote.hidden;
     }
@@ -10974,10 +10948,27 @@
             return { group, distance: Math.hypot((lng - view.targetLng) * Math.cos(view.targetLat * Math.PI / 180), lat - view.targetLat) };
         }).sort((a, b) => a.distance - b.distance)[0]?.group;
         const target = chosen || nearest;
-        if (!target) return;
-        const [targetLng, targetLat] = target.userData.footprintLatLng;
+        if (!target) {
+            // Nothing loaded yet (Built from high up): down to where the buildings around the view's centre load.
+            stopIntroAutoRotate();
+            applyGeoCameraView({ ...view, range: Math.min(view.range, XRAY_ZOOM_RANGE_M) });
+            xrayVisibilityDirty = true;
+            invalidateThreeView();
+            return;
+        }
+        // The open storey is framed from above, at least 45° down, at the screen's centre and within the
+        // zoom range: a storey high in a tower is in view (and so drawn in detail) whatever the pitch was.
+        const floors = target.children.filter(floor => floor.userData.cbFloorPlanFloor);
+        const open = floorPlanProximity.openLevel(floors.map(floor => floor.userData.level), target.userData.cutawayLevel ?? null);
+        const floor = floors.find(item => item.userData.level === open);
+        const storeyM = floor ? Math.max(0, floor.getWorldPosition(new THREE.Vector3()).z / lifeMercatorK()) : 0;
+        const elevation = Math.max(-view.pitchRad, Math.PI / 4);
+        // The point on the ground the view looks through the storey to, beyond the building on the heading.
+        const [targetLng, targetLat] = turf.destination(target.userData.footprintLatLng, storeyM / Math.tan(elevation) / 1000, view.headingDeg,
+            { units: 'kilometers' }).geometry.coordinates;
         stopIntroAutoRotate();
-        applyGeoCameraView({ ...view, targetLng, targetLat, range: Math.min(view.range, XRAY_ZOOM_RANGE_M) });
+        applyGeoCameraView({ ...view, targetLng, targetLat, pitchRad: -elevation,
+            range: Math.min(view.range, XRAY_ZOOM_RANGE_M) + storeyM / Math.sin(elevation) });
         xrayVisibilityDirty = true;
         invalidateThreeView();
     }
@@ -11424,7 +11415,7 @@
         floor: level => { const target = chosenStoreyTarget(level); if (target) openStorey(target); },
         floorHover: level => showStoreyHover(chosenStoreyTarget(level)),
         linkFor: unit => unit.group.userData.apartmentBuilding && buildingUnitLinks.link(window.location.href, window.MapShare, window.MapShare.capture(window), {
-            building: unit.group.userData.apartmentBuilding, unit: unit.key,
+            building: unit.group.userData.apartmentBuilding, unit: unit.key, storeyM: unit.elevationM,
             suggested: unit.group.userData.suggested, access: suggestedAccess, center: unit.group.userData.footprintLatLng
         })
     };

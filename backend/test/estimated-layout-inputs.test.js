@@ -65,8 +65,41 @@ describe('estimated layout inputs', () => {
 
     it('asks for an existing building with no parcels, at the height its source gives', () => {
         const feature = square({ id: 'b1' });
-        expect(inputs.existing(feature, 15, env()).context).toEqual({ owner: feature, existing: true, parcels: [], region: 'HR', roads: ['road'],
+        const request = inputs.existing(feature, { heightM: 15, heightEstimated: 'satellite' }, env());
+        expect(request).toMatchObject({ subject: feature, heightM: 15, heightEstimated: 'satellite' });
+        expect(request.context).toEqual({ owner: feature, existing: true, parcels: [], region: 'HR', roads: ['road'],
             heightM: 15, storeyFallbackM: 3.3, neighbours: ['neighbour'], accessOverride: 'auto' });
+    });
+
+    it('lays an existing building out at its footprint\'s height, else its 3D block\'s; none with a floor model, another use or no height', () => {
+        const page = { buildingUse, buildingHeight: require('../../frontend/js/building-height.js') };
+        const atlas = { height_source: 'estimated', height_estimate_source: 'global-building-atlas', z_min: 0, z_max: 18 };
+        expect(inputs.existingShape(square({ floors: 4 }), atlas, page)).toMatchObject({ heightM: 12, heightEstimated: null });
+        expect(inputs.existingShape(square({}), atlas, page)).toMatchObject({ heightM: 18, heightEstimated: 'satellite' });
+        expect(inputs.existingShape(square({}), { z_min: 0, z_max: 9 }, page)).toMatchObject({ heightM: 9 });
+        // Its own floor model is its flats, marked on the footprint or the block.
+        expect(inputs.existingShape(square({ floors: 4 }), { ...atlas, floorPlansAvailable: { city: 'c', source: 's' } }, page)).toBeNull();
+        expect(inputs.existingShape(square({ floors: 4, floorPlansAvailable: {} }), null, page)).toBeNull();
+        expect(inputs.existingShape(square({ floors: 4, use: 'office' }), null, page)).toBeNull();
+        expect(inputs.existingShape(square({}), { z_min: 0, z_max: 9, use: 'industrial' }, page)).toBeNull();
+        // The seeded default guess, or a block with no extent, is no height.
+        expect(inputs.existingShape(square({}), { height_source: 'estimated', z_min: 0, z_max: 9 }, page)).toBeNull();
+        expect(inputs.existingShape(square({}), {}, page)).toBeNull();
+        expect(inputs.existingShape(square({}), null, page)).toBeNull();
+    });
+
+    it('keeps an existing building in the Built scope by whether a proposed building covers it', () => {
+        const turf = require('@turf/turf');
+        const old = turf.polygon([[[16, 45], [16.0002, 45], [16.0002, 45.0002], [16, 45.0002], [16, 45]]]);
+        const over = turf.polygon([[[16.0001, 45], [16.0003, 45], [16.0003, 45.0002], [16.0001, 45.0002], [16.0001, 45]]]);
+        const away = turf.polygon([[[16.01, 45], [16.0102, 45], [16.0102, 45.0002], [16.01, 45]]]);
+        expect(['all', 'surviving', 'removed'].map(scope => inputs.existingInScope(old, scope, [over], turf))).toEqual([true, false, true]);
+        expect(['all', 'surviving', 'removed'].map(scope => inputs.existingInScope(old, scope, [away], turf))).toEqual([true, true, false]);
+        // An intersection that throws is heard, and counts as no overlap.
+        const heard = vi.fn();
+        const broken = { ...turf, intersect: () => { throw new Error('clip'); } };
+        expect(inputs.existingInScope(old, 'surviving', [over], broken, heard)).toBe(true);
+        expect(heard).toHaveBeenCalledOnce();
     });
 
     it('takes streets, then applied corridors, then road parcels as roads', () => {

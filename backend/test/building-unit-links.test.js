@@ -61,12 +61,17 @@ describe('building unit addresses', () => {
             unit: '1::1', suggested: true, access: 'corridor', center: [71.42, 51.12] };
         const url = new URL(links.link('http://localhost:8173/?draft=private', mapShare,
             { city: 'astana', backend: 'https://api.example.test', language: 'kk' }, selection));
-        expect(links.read(url.search)).toEqual({ building: selection.building, unit: selection.unit, openFloor: true, storey: null });
+        // Without a storey, the one the unit's address names is open (and its first showing opens it).
+        expect(links.read(url.search)).toEqual({ building: selection.building, unit: selection.unit, openFloor: true, storey: 1 });
         // A chosen storey is kept over the unit's own.
         url.searchParams.set('storey', '-1');
         expect(links.read(url.search)).toEqual({ building: selection.building, unit: selection.unit, openFloor: false, storey: -1 });
         url.searchParams.set('storey', 'top');
-        expect(links.read(url.search)).toMatchObject({ openFloor: true, storey: null });
+        expect(links.read(url.search)).toMatchObject({ openFloor: true, storey: 1 });
+        // A building chosen without a flat opens no storey of its own.
+        const bare = new URL(url);
+        bare.searchParams.delete('unit');
+        expect(links.read(bare.search)).toMatchObject({ unit: null, openFloor: true, storey: null });
         url.searchParams.delete('storey');
         expect(Object.fromEntries(url.searchParams)).toMatchObject({ city: 'astana', backend: 'https://api.example.test', lang: 'kk',
             at: '51.12,71.42,19', camera: '51.12,71.42,0,-1.52,95', xray: 'built', access: 'corridor', existing: 'ghost' });
@@ -83,6 +88,9 @@ describe('building unit addresses', () => {
         expect(['3d', 'camera'].filter(key => flat.searchParams.has(key))).toEqual([]);
         expect(Object.fromEntries(flat.searchParams)).toMatchObject({ at: '51.12,71.42,19', xray: 'built', unit: '1::1' });
         expect(new URL(links.link(url, mapShare, { city: 'astana', mode: 'model' }, selection)).searchParams.has('3d')).toBe(true);
+        // A flat high in a tower: the model view's camera looks down on its storey from above, not from beside it.
+        const high = new URL(links.link(url, mapShare, { city: 'astana', mode: 'model' }, { ...selection, unit: '30::2', storeyM: 99.4 }));
+        expect(high.searchParams.get('camera')).toBe('51.12,71.42,0,-1.52,194');
     });
 
     it('opens an apartment in its source city when the funding agreement is based elsewhere', () => {

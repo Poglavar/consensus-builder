@@ -8,8 +8,8 @@ pieces fit, and what is still open. The storage and import contract is specified
 [private Novogradnje producer workflow](https://github.com/Poglavar/zagreb-novogradnje/blob/main/backend/floor-plans/README.md). Dates are 2026.
 
 Open **Buildings and massing → Display → Floor plans** and choose **X-ray**, on the 2D map or in the
-model view. In X-ray, **Proposed** opens design interiors (on the 2D map, drawn from above at the open
-storey) and **Built** opens existing interiors (model view).
+model view. In X-ray, **Proposed** opens design interiors and **Built** opens existing interiors; on
+the 2D map both are drawn from above at the open storey.
 
 ## Status at a glance
 
@@ -237,7 +237,11 @@ that is settled.
 ### Existing buildings
 
 **Built** X-ray displays published floor plans where available. It estimates residential
-interiors from nearby source footprints and heights, with up to 24 in a 200 m neighbourhood.
+interiors from nearby source footprints and heights, with up to 24 in a 200 m neighbourhood (of the
+camera in the model view, of the map's centre on the 2D map; from high up the note offers Zoom in).
+A building's height is its footprint's, else its own 3D block's, which the page's estimated layouts
+look up themselves, so both views lay it out at the same height; a building whose block marks a
+floor model of its own shows that model instead.
 A footprint without a height stays a plain volume. The Built layer’s coverage filter determines
 whether to include buildings that a design replaces. Era presets choose the rules from whatever the footprint says: a construction year where
 one exists, else the storey height as a proxy. Pre-war (or storeys of 3.4 m and more): no lift,
@@ -281,8 +285,10 @@ sequenceDiagram
   its identity (design and index, form, height, rules, Access, Planned form) and both views get that
   layout. Before planning, its street cell and the footprints around it are loaded wherever the camera
   or the map is; a building whose streets or neighbours cannot be loaded gets no layout rather than one
-  with other flats, and the note says how many. One worker, one calculation at a time; a design or
-  parcel change plans again.
+  with other flats, and the note says how many. An existing building's 3D block (its height and
+  whether it has a floor model of its own) is read here from the page's cell loader, the first answer
+  standing for the page; only Access applies to its layout. One worker, one calculation at a time; a
+  design or parcel change plans again.
 - `frontend/js/three-mode.js` draws the **Proposed** and **Built** X-ray views and provides the
   persistent scope buttons. The URL carries `xray=proposed` or `xray=built`. The **Access** select
   in Layers passes `accessOverride` to the planner. North-only apartments receive a red overlay. Roads for
@@ -306,7 +312,11 @@ sequenceDiagram
   chosen), from estimated-layouts.js and `floorPlanToGeoJSON`, on its own pane above the
   proposed-buildings canvas, with its flats on a pane above that to hover (name, reservation state)
   and click (the flat is chosen; the plot below keeps its own clicks elsewhere). A slice with no
-  layout is a red dashed outline whose reasons follow the pointer. Built X-ray stays in the model view.
+  layout is a red dashed outline whose reasons follow the pointer. **Built**: the existing buildings
+  within 300 m of the map's centre, nearest first and up to 24 (floor-plan-proximity.js, as around the
+  model view's camera), from the 3D blocks of the cells around it: a block marked with a floor model
+  draws that model (`GET /buildings/floor-model`, read by xray-controls.js for both views), any other
+  housing building its estimated layout from estimated-layouts.js, only the slices that have one.
 - `frontend/js/xray-controls.js` — X-ray's one set of controls for both views: the row in Floor
   plans (X-ray, Access, the note), the bar (scope, apartments, storey ▲ select ▼, ×), the note under
   it and the apartments panel. The view on screen attaches its handlers; the page address (`xray`,

@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { estimateBuildingHeightMeters, flatsHeight, STOREY_HEIGHT_M } = require('../../frontend/js/building-height.js');
+const { estimateBuildingHeightMeters, flatsHeight, recordHeightM, STOREY_HEIGHT_M } = require('../../frontend/js/building-height.js');
 
 describe('estimateBuildingHeightMeters', () => {
     it('reads a string height (the GeoJSON-import case that read 10 in 3D)', () => {
@@ -67,5 +67,18 @@ describe('flatsHeight: the height estimated flats may use for an existing buildi
         expect(flatsHeight({}, atlas, null)).toBeNull();
         expect(flatsHeight({}, null, 12)).toBeNull();
         expect(flatsHeight(null)).toBeNull();
+    });
+});
+
+describe('recordHeightM: a 3D block record\'s height', () => {
+    it('is its vertical extent, else its faces\' vertices\'', () => {
+        expect(recordHeightM({ z_min: 100, z_max: 112.5 })).toBe(12.5);
+        expect(recordHeightM({ faces: [{ coordinates: [[[0, 0, 100], [1, 0, 100], [1, 1, 109]]] }] })).toBe(9);
+    });
+    it('is none when the record gives none, never a default a layout would take for a measurement', () => {
+        expect(recordHeightM({ faces: [{ coordinates: [[[0, 0], [1, 0], [1, 1]]] }] })).toBeNull();
+        expect(recordHeightM({ z_min: 5, z_max: 5 })).toBeNull();
+        expect(recordHeightM(null)).toBeNull();
+        expect(flatsHeight({}, {}, recordHeightM({}))).toBeNull();
     });
 });

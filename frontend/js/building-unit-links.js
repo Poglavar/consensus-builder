@@ -124,13 +124,17 @@
         const params = new URLSearchParams(search);
         const building = params.get('xrayBuilding');
         if (!apartmentLocator(building)) return null;
-        // `storey` is the open storey's level (0 = the storey at street level). Without it a unit opens its own storey.
-        const storey = /^-?\d+$/.test(params.get('storey') || '') ? Number(params.get('storey')) : null;
-        return { building, unit: params.get('unit') || null, openFloor: storey === null, storey };
+        // `storey` is the open storey's level (0 = the storey at street level). Without it a unit opens its
+        // own storey, which its address names (storey::flat), so the storey is open before its flats load.
+        const named = /^-?\d+$/.test(params.get('storey') || '') ? Number(params.get('storey')) : null;
+        const unit = params.get('unit') || null;
+        const own = /^-?\d+::/.test(unit || '') ? Number(unit.split('::')[0]) : null;
+        return { building, unit, openFloor: named === null, storey: named ?? own };
     }
 
     function link(base, mapShare, context, selection) {
-        const { building, unit, suggested, access, center } = selection;
+        // `storeyM`: the flat's storey's elevation, so the model view's camera looks down on it from above.
+        const { building, unit, suggested, access, center, storeyM = 0 } = selection;
         const [source, revision] = locatorParts(building);
         const designCid = source === 'design' ? revision : null;
         const url = new URL(designCid ? `/designs/${designCid}` : '/', base);
@@ -145,7 +149,8 @@
         // It opens in the view it was copied from: the 2D map's X-ray, else the model view looking down.
         const mode = context.mode === '2d' ? '2d' : 'model';
         return mapShare.link(url, { ...context, settings: null, rotate: false, mode, at: `${lat},${lng},19`,
-            camera: mode === '2d' ? null : { targetLat: lat, targetLng: lng, headingDeg: 0, pitchRad: -1.52, range: 95 } });
+            camera: mode === '2d' ? null : { targetLat: lat, targetLng: lng, headingDeg: 0, pitchRad: -1.52,
+                range: Math.round(95 + (Number.isFinite(storeyM) ? Math.max(0, storeyM) : 0)) } });
     }
 
     function offerLink(base, mapShare, context, offer) {
