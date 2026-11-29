@@ -138,6 +138,8 @@
         const bands = api.uncoveredFloorBands ? api.uncoveredFloorBands(feature, options.proxyHeightM) : [];
         const polygons = feature.geometry?.type === 'Polygon' ? [feature.geometry.coordinates]
             : feature.geometry?.type === 'MultiPolygon' ? feature.geometry.coordinates : [];
+        // The footprint's outer rings: X-ray's storey drag tells an outer wall from the rooms by them.
+        wrapper.userData.outlineRings = polygons.map(rings => rings[0].map(p => project(p[0], p[1])));
         if (bands.length && polygons.length && options.proxyMaterial) {
             const material = options.proxyMaterial.clone();
             const declaredLevels = props.floors ?? props.storeys;

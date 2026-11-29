@@ -50,8 +50,10 @@
         return nearest ? { floor, region: nearest } : null;
     }
 
+    // `exclude(hit)` leaves a hit unhighlighted (X-ray's storey drag owns the outer walls); onHover
+    // receives the hit too.
     function attach(THREE, { canvas, camera, floorPlanGroup, occluders = () => [], replacedShells = () => null,
-        onPointerChange = () => {}, onHover = () => {} }) {
+        onPointerChange = () => {}, onHover = () => {}, exclude = () => false }) {
         const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2(), lastCamera = new THREE.Matrix4();
         let pointer = null, dirty = true, highlight = null, current = null, selected = null, selectionMesh = null;
         const material = new THREE.MeshBasicMaterial({ color: 0x20bfff, transparent: true, opacity: .55,
@@ -166,8 +168,9 @@
             if (!dirty && lastCamera.equals(camera.matrixWorld)) return;
             dirty = false;
             lastCamera.copy(camera.matrixWorld);
-            const picked = spaceAtHit(surfaceAt(pointer));
-            onHover(picked, pointer);
+            const hit = surfaceAt(pointer);
+            const picked = hit && exclude(hit) ? null : spaceAtHit(hit);
+            onHover(picked, pointer, hit);
             if (picked?.floor === current?.floor && picked?.region === current?.region) return;
             removeHighlight();
             if (!picked) return;
@@ -187,11 +190,11 @@
         function pick(point) {
             const hit = surfaceAt(point);
             const floor = floorAtHit(hit);
-            if (floor) return { group: floor.parent, floor, region: apartmentAtHit(hit)?.region ?? null };
+            if (floor) return { group: floor.parent, floor, region: apartmentAtHit(hit)?.region ?? null, hit };
             // A distant shell or an unmodelled storey can still open the building's unit list.
             let group = hit?.object;
             while (group && !group.userData.cbFloorPlan) group = group.parent;
-            return group ? { group, floor: null, region: null } : null;
+            return group ? { group, floor: null, region: null, hit } : null;
         }
         return { update, clear, invalidate, dispose, select, pick, paint };
     }

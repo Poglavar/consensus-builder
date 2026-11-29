@@ -306,6 +306,9 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 }
 .three-apartment-hover-note[hidden] { display: none; }
 .three-apartment-target { cursor: pointer; }
+/* X-ray's storey drag (three-storey-drag.js): the open storey's wall is grabbed, a lower storey's clicked. */
+.three-storey-grab { cursor: ns-resize; }
+.three-storey-target { cursor: pointer; }
 
 /* Keep the building switch on the map while Layers is closed. */
 #three-xray-toolbar.three-xray-toolbar {

@@ -65,6 +65,7 @@
     const floorPlanGeometry = window.__buildingFloorPlans;
     const floorPlanRenderer = window.__threeFloorPlans;
     const floorPlanProximity = window.__floorPlanProximity;
+    const storeyDragApi = window.__threeStoreyDrag;
     if (!floorPlanGeometry || !floorPlanRenderer) {
         console.error('[3D] Floor-plan renderer is unavailable. Skipping 3D mode initialization.');
         return;
@@ -102,6 +103,13 @@
     let floorPlanGroup = null;
     let floorPlanErrors = 0;
     let apartmentHover = null;
+    // X-ray's storey drag (three-storey-drag.js): the outline drawn on hover and while dragging, the
+    // drag in progress ({ pointerId, group, bands }) and the click its release must not make.
+    let storeyOverlay = null;
+    let storeyDrag = null;
+    let storeyHoverKey = '';
+    let suppressClickAfterStoreyDrag = false;
+    const storeyPointerListeners = { pointerdown: storeyPointerDown, pointermove: storeyPointerMove, pointerup: storeyPointerUp, pointercancel: storeyPointerUp };
     let apartmentHoverNote = null;
     const renderedFloorPlanKeys = new Set();
     const retainedFloorPlans = floorPlanRenderer.createRetainedPlans();   // kept in view through a rebuild (three-floor-plans.js)
@@ -10539,6 +10547,113 @@
         queueThreeFrame();
     }
 
+    // What a hit means for X-ray's storeys (three-storey-drag.js storeyTarget) on a building whose
+    // apartments can be chosen and whose storeys show in detail: { kind, level, group, building, bands }.
+    function storeyTargetOfHit(hit) {
+        if (!hit || !xrayScope || !camera) return null;
+        let group = hit.object;
+        while (group && !group.userData.cbFloorPlan) group = group.parent;
+        const building = apartmentSelectionKey(group);
+        if (!group?.userData.outlineRings?.length || group.userData.detailVisible === false || !building || !apartmentCatalog(group).length) return null;
+        const bands = storeyDragApi.storeyBands(group.children.filter(child => child.userData.cbFloorPlanFloor)
+            .map(floor => ({ level: floor.userData.level, base: floor.position.z, height: floor.userData.heightM })));
+        const openLevel = floorPlanProximity.openLevel(bands.map(band => band.level), group.userData.cutawayLevel ?? null);
+        // A point just short of the hit along the view ray: outside the footprint when an outer wall was hit.
+        const direction = hit.point.clone().sub(camera.position).normalize();
+        const before = group.worldToLocal(hit.point.clone().addScaledVector(direction, -0.3));
+        const target = storeyDragApi.storeyTarget({ bands, openLevel, before: [before.x, before.y, before.z],
+            hitZ: group.worldToLocal(hit.point.clone()).z, outline: group.userData.outlineRings });
+        return target && { ...target, group, building, bands };
+    }
+
+    // The building is chosen first when it is not; the top storey open is the whole building.
+    function openStorey({ building, level, bands }) {
+        if (apartmentAddress?.building !== building) selectApartment(building);
+        setFloorCutaway(level === bands.at(-1).level ? null : level);
+    }
+
+    function showStoreyHover(target) {
+        if (storeyDrag || !storeyOverlay || !renderer) return;
+        const key = target ? `${target.group.uuid}:${target.kind}:${target.level}` : '';
+        if (key === storeyHoverKey) return;
+        storeyHoverKey = key;
+        renderer.domElement.classList.toggle('three-storey-grab', target?.kind === 'open');
+        renderer.domElement.classList.toggle('three-storey-target', target?.kind === 'below');
+        if (target) storeyOverlay.band(target.group, target.group.userData.outlineRings, target.bands.find(band => band.level === target.level));
+        else storeyOverlay.clear();
+        queueThreeFrame();
+    }
+
+    function drawStoreyGhost() {
+        const { group, bands } = storeyDrag;
+        storeyOverlay.ghost(group, group.userData.outlineRings, bands,
+            floorPlanProximity.openLevel(bands.map(band => band.level), group.userData.cutawayLevel ?? null));
+        queueThreeFrame();
+    }
+
+    // The storey at the pointer's height on a vertical plane through the dragged building, facing the camera.
+    function storeyLevelUnderPointer(evt) {
+        const { group, bands } = storeyDrag;
+        const rect = renderer.domElement.getBoundingClientRect();
+        const raycaster = new THREE.Raycaster();
+        raycaster.setFromCamera(new THREE.Vector2((evt.clientX - rect.left) / rect.width * 2 - 1, -(evt.clientY - rect.top) / rect.height * 2 + 1), camera);
+        const bounds = group.userData.detailBounds;
+        const centre = new THREE.Vector3((bounds.min[0] + bounds.max[0]) / 2, (bounds.min[1] + bounds.max[1]) / 2, 0).applyMatrix4(group.matrixWorld);
+        const facing = new THREE.Vector3();
+        camera.getWorldDirection(facing);
+        facing.z = 0;
+        // Looking straight down: the plane faces the screen's up direction instead.
+        if (facing.lengthSq() < 1e-6) { facing.set(0, 1, 0).applyQuaternion(camera.quaternion); facing.z = 0; }
+        if (facing.lengthSq() < 1e-6) return null;
+        const point = raycaster.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(facing.normalize(), centre), new THREE.Vector3());
+        return point ? storeyDragApi.levelAt(bands, group.worldToLocal(point).z) : null;
+    }
+
+    function storeyPointerDown(evt) {
+        suppressClickAfterStoreyDrag = false;
+        if (!xrayScope || evt.button !== 0 || walkPickActive || window.multiParcelSelection?.isActive) return;
+        const target = storeyTargetOfHit(apartmentHover?.pick({ x: evt.clientX, y: evt.clientY })?.hit);
+        if (target?.kind !== 'open') return;
+        // The open storey's wall is grabbed: the camera does not orbit while it is dragged.
+        evt.stopImmediatePropagation();
+        evt.preventDefault();
+        if (apartmentAddress?.building !== target.building) selectApartment(target.building);
+        renderer.domElement.setPointerCapture?.(evt.pointerId);
+        storeyDrag = { pointerId: evt.pointerId, group: target.group, bands: target.bands };
+        renderer.domElement.classList.add('three-storey-grab');
+        drawStoreyGhost();
+    }
+
+    function storeyPointerMove(evt) {
+        if (!storeyDrag || evt.pointerId !== storeyDrag.pointerId) return;
+        evt.stopImmediatePropagation();
+        // A rebuild replaced the building's drawing: the drag ends.
+        if (!storeyDrag.group.parent) { endStoreyDrag(); return; }
+        const level = storeyLevelUnderPointer(evt);
+        if (level === null) return;
+        const next = level === storeyDrag.bands.at(-1).level ? null : level;
+        if (next !== floorCutawayLevel) setFloorCutaway(next);
+        drawStoreyGhost();
+    }
+
+    function storeyPointerUp(evt) {
+        if (!storeyDrag || evt.pointerId !== storeyDrag.pointerId) return;
+        evt.stopImmediatePropagation();
+        renderer.domElement.releasePointerCapture?.(evt.pointerId);
+        endStoreyDrag();
+        // The click that follows the release is the drag's, not a selection.
+        suppressClickAfterStoreyDrag = evt.type === 'pointerup';
+    }
+
+    function endStoreyDrag() {
+        storeyDrag = null;
+        storeyHoverKey = '';
+        storeyOverlay?.clear();
+        renderer?.domElement.classList.remove('three-storey-grab', 'three-storey-target');
+        apartmentHover?.invalidate();
+        queueThreeFrame();
+    }
+
     function setSuggestedAccess(value) {
         const next = ['auto', 'point', 'corridor'].includes(value) ? value : 'auto';
         if (next === suggestedAccess) return;
@@ -12262,6 +12377,9 @@
         // pointerdown records the press position so a click that ends a drag is ignored.
         parcelPointerDownHandler = (e) => { noteInput(); if (e.button === 0) clickDownXY = { x: e.clientX, y: e.clientY }; };
         renderer.domElement.addEventListener('pointerdown', parcelPointerDownHandler);
+        // Capture: a grab on the open storey's wall is taken before the camera controls see it.
+        storeyOverlay = storeyDragApi.overlay(THREE, scene);
+        Object.entries(storeyPointerListeners).forEach(([type, listener]) => renderer.domElement.addEventListener(type, listener, { capture: true }));
         apartmentHoverNote = document.createElement('div');
         apartmentHoverNote.className = 'three-apartment-hover-note';
         apartmentHoverNote.setAttribute('role', 'tooltip');
@@ -12273,7 +12391,10 @@
                 : [builtDisplay === 'solid' ? existingBuildingsGroup : null, plannedDisplay === 'solid' ? proposedBuildingsGroup : null],
             replacedShells: replacedXrayShells,
             onPointerChange: queueThreeFrame,
-            onHover: (picked, pointer) => {
+            // An outer wall is the storey drag's, not an apartment's.
+            exclude: hit => !!storeyTargetOfHit(hit),
+            onHover: (picked, pointer, hit) => {
+                showStoreyHover(storeyTargetOfHit(hit));
                 const canSelect = picked?.region.kind !== 'non-apartment' && !!apartmentSelectionKey(picked?.floor.parent);
                 renderer.domElement.classList.toggle('three-apartment-target', canSelect);
                 apartmentHoverNote.hidden = picked?.region.flag !== 'north-single-aspect';
@@ -12698,6 +12819,11 @@
         cancelLoop();
         apartmentHover?.dispose();
         apartmentHover = null;
+        Object.entries(storeyPointerListeners).forEach(([type, listener]) => renderer?.domElement.removeEventListener(type, listener, { capture: true }));
+        storeyOverlay?.dispose();
+        storeyOverlay = null;
+        storeyDrag = null;
+        storeyHoverKey = '';
         apartmentPaintSignature = '';
         apartmentPanel?.dispose();
         apartmentPanel = null;
@@ -13438,6 +13564,7 @@
         // untouched, so users can still rotate and pan the 3D view around the live design.
         if (mapSelectionBlockedByEditor()) { clickDownXY = null; return; }
         if (suppressClickAfterRotateStop) { suppressClickAfterRotateStop = false; return; }
+        if (suppressClickAfterStoreyDrag) { suppressClickAfterStoreyDrag = false; return; }
         // Walk-pick owns clicks while it's active.
         if (walkPickActive) return;
         // Ignore the click that ends a camera drag (orbit/tilt) — only a near-stationary
@@ -13450,6 +13577,9 @@
         // A design drawn without being applied (a simulation ghost, the Agent city) opens itself.
         if (xrayScope && !window.multiParcelSelection?.isActive) {
             const picked = apartmentHover?.pick({ x: evt.clientX, y: evt.clientY });
+            // A lower storey's outer wall opens that storey (the open storey's wall is dragged instead).
+            const storey = storeyTargetOfHit(picked?.hit);
+            if (storey?.kind === 'below') { openStorey(storey); return; }
             const group = picked?.group;
             const building = apartmentSelectionKey(group);
             if (building) {
