@@ -8414,6 +8414,8 @@
                 "invalidQualification": "La aprobación no corresponde a este comprador y apartamento.",
                 "noLensService": "La lente elegida no dispone de un servicio de aprobación.",
                 "openUnit": "Ver apartamento en rayos X",
+                "openBuilding": "Abrir el edificio en rayos X",
+                "openBuildingNumber": "Abrir el edificio {{number}} en rayos X",
                 "downloadDrawing": "Descargar plano ({{name}})",
                 "list": "Publicar apartamento",
                 "reserve": "Reservar apartamento",

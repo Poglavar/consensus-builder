@@ -93,6 +93,26 @@
         root.FileDownload.save(root, Uint8Array.from(root.atob(file.data), char => char.charCodeAt(0)), file.name, file.mediaType);
     }
 
+    const xrayLinkContext = agreement => ({ city: agreement.city, backend: new URL(root.location.href).searchParams.get('backend'),
+        language: root.i18n?.getLanguage?.() });
+
+    /** One link per building of the round that opens the whole building in X-ray, numbered as the overview numbers them. */
+    function buildingLinks(agreement) {
+        const first = new Map();
+        for (const unit of agreement.funding.apartments.units) if (!first.has(unit.xrayBuilding)) first.set(unit.xrayBuilding, unit);
+        const links = el('div', 'agreement-panel-actions');
+        [...first.values()].forEach((unit, index) => {
+            const link = el('a', 'cb-link', first.size > 1
+                ? apartmentText('openBuildingNumber', 'Open building {{number}} in X-ray', { number: index + 1 })
+                : apartmentText('openBuilding', 'Open building in X-ray'));
+            // Without a unit the link opens the building, centred on one of its offered flats.
+            link.href = root.BuildingUnitLinks.offerLink(root.location.href, root.MapShare, xrayLinkContext(agreement), { ...unit, unit: null });
+            link.dataset.agreementXrayBuilding = unit.xrayBuilding;
+            links.append(link);
+        });
+        return links;
+    }
+
     function unitDetails(agreement, unit) {
         const details = el('div', 'agreement-apartment-unit__details');
         details.append(el('strong', null, unit.label), el('span', 'agreement-panel-meta',
@@ -101,8 +121,7 @@
             })));
         const links = el('div', 'agreement-panel-actions');
         const link = el('a', 'cb-link', apartmentText('openUnit', 'View apartment in X-ray'));
-        const context = { city: agreement.city, backend: new URL(root.location.href).searchParams.get('backend'), language: root.i18n?.getLanguage?.() };
-        link.href = root.BuildingUnitLinks.offerLink(root.location.href, root.MapShare, context, unit);
+        link.href = root.BuildingUnitLinks.offerLink(root.location.href, root.MapShare, xrayLinkContext(agreement), unit);
         link.dataset.agreementXrayUnit = unit.unitId;
         const drawing = actionButton(apartmentText('downloadDrawing', 'Download drawing ({{name}})', { name: unit.drawing.name }), () => downloadFile(unit.drawing));
         drawing.dataset.agreementDrawingUnit = unit.unitId;
@@ -140,7 +159,7 @@
                 const search = wrap.querySelector('[data-apartment-round-search]');
                 if (row?.hidden && search) { search.value = ''; search.dispatchEvent(new Event('input')); }
                 row?.focus();
-            } }), round.legendView(t, { offeredOnly: true }), round.statsView(view, t));
+            } }), buildingLinks(agreement), round.legendView(t, { offeredOnly: true }), round.statsView(view, t));
         }
         const searchable = [];
         for (const unit of agreement.funding.apartments.units) {

@@ -8433,6 +8433,8 @@
                 "invalidQualification": "Potvrda ne odgovara ovom kupcu i stanu.",
                 "noLensService": "Odabrana leća nema uslugu provjere.",
                 "openUnit": "Prikaži stan u rendgenskom prikazu",
+                "openBuilding": "Otvori zgradu u rendgenskom prikazu",
+                "openBuildingNumber": "Otvori zgradu {{number}} u rendgenskom prikazu",
                 "downloadDrawing": "Preuzmi nacrt ({{name}})",
                 "list": "Objavi stan",
                 "reserve": "Rezerviraj stan",

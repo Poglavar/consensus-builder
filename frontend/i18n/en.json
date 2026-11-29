@@ -8387,6 +8387,8 @@
                 "invalidQualification": "The qualification does not match this buyer and apartment.",
                 "noLensService": "The selected lens has no qualification service.",
                 "openUnit": "View apartment in X-ray",
+                "openBuilding": "Open building in X-ray",
+                "openBuildingNumber": "Open building {{number}} in X-ray",
                 "downloadDrawing": "Download drawing ({{name}})",
                 "list": "List apartment",
                 "reserve": "Reserve apartment",

@@ -158,6 +158,11 @@ test('the funding section’s Building overview shows the round by floor and bri
   await expect(cell('2::B-202')).toHaveAttribute('data-apartment-state', 'available');
   // The round's own legend has no Not offered.
   await expect(slot.getByRole('list', { name: 'Apartment states' })).not.toContainText('Not offered');
+  // The whole building opens in X-ray, without choosing a flat.
+  const open = new URL(await slot.getByRole('link', { name: 'Open building in X-ray' }).getAttribute('href') || '', page.url());
+  expect(open.searchParams.get('xrayBuilding')).toBe('new_york::buildings::tower-1');
+  expect(open.searchParams.get('xray')).toBe('built');
+  expect(open.searchParams.has('unit')).toBe(false);
   // A cell clears a search that hides its row, then focuses the row.
   await slot.getByLabel('Find an apartment').fill('A-101');
   const row = slot.locator('[data-agreement-apartment-unit="b-202"]');

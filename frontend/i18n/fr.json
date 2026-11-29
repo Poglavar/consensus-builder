@@ -1948,6 +1948,8 @@
                 "invalidQualification": "La validation ne correspond pas à cet acheteur et à cet appartement.",
                 "noLensService": "La lentille choisie ne propose pas de service de validation.",
                 "openUnit": "Voir l’appartement en rayon X",
+                "openBuilding": "Ouvrir l’immeuble en rayon X",
+                "openBuildingNumber": "Ouvrir l’immeuble {{number}} en rayon X",
                 "downloadDrawing": "Télécharger le plan ({{name}})",
                 "list": "Publier l’appartement",
                 "reserve": "Réserver l’appartement",

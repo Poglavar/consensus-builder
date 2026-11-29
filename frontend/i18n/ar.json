@@ -2040,6 +2040,8 @@
                 "invalidQualification": "الموافقة لا تطابق المشتري والشقة.",
                 "noLensService": "لا تقدم العدسة المحددة خدمة تحقق.",
                 "openUnit": "عرض الشقة بالأشعة السينية",
+                "openBuilding": "فتح المبنى بالأشعة السينية",
+                "openBuildingNumber": "فتح المبنى {{number}} بالأشعة السينية",
                 "downloadDrawing": "تنزيل المخطط ({{name}})",
                 "list": "نشر الشقة",
                 "reserve": "حجز الشقة",
