@@ -4,12 +4,16 @@
     'use strict';
 
     const travel = ['js/proposals/critic-tour.js', 'js/proposals/active-travel-network.js', 'js/proposals/active-travel-panel.js'];
+    const agreementPresentation = 'js/agreement-presentation.js';
     const groups = {
         roadAnalysis: ['js/road-analysis.js'],
         roadDetection: ['js/osm-roads-source.js', 'js/osm-road-coverage.js', 'js/road-detection.js'],
         singleBuilding: ['js/single-building.js'],
         designDuplication: ['js/design-duplication.js'],
         designMemberships: ['js/design-memberships.js?v=20261128-stats-links'],
+        agreementEditor: [agreementPresentation, 'js/agreement-dialog.js'],
+        agreementPanel: [agreementPresentation, 'js/agreement-panel.js'],
+        agreementFunding: ['js/solana/pledge-client.js', 'js/apartment-round.js', 'js/agreement-boost.js'],
         // Crowdfunding progress read from Solana (Compare plans, Compare agreements, Lists → Agreements).
         fundingProgress: ['js/solana/pledge-client.js', 'js/solana/funding-progress.js'],
         rowHouse: ['js/row-house.js'],
@@ -40,6 +44,7 @@
         hare: [...travel, 'js/proposals/hare-cycling.js', 'js/proposals/hare-critic.js']
     };
     const styles = {
+        agreementEditor: ['css/agreement-dialog.css'],
         rooster: ['css/grain-score.css'],
         cat: ['css/critic-tour.css', 'css/square-critic.css'],
         beaver: ['css/critic-tour.css', 'css/beaver-critic.css'],
@@ -103,9 +108,10 @@
         const paths = groups[group];
         if (!paths) return Promise.reject(new Error(`Unknown optional tool group: ${group}`));
         if (pending.has(group)) return pending.get(group);
-        const scripts = loadAsset(paths[0])
-            .then(() => paths.slice(1).reduce((chain, path) => chain.then(() => loadAsset(path)), Promise.resolve()));
-        const promise = Promise.all([scripts, ...(styles[group] || []).map(loadAsset)])
+        // Load the first dependency alongside the CSS. Install the UI only once its styles
+        // are ready, so a second caller cannot bypass a failed or pending stylesheet.
+        const ready = Promise.all([loadAsset(paths[0]), ...(styles[group] || []).map(loadAsset)]);
+        const promise = paths.slice(1).reduce((chain, path) => chain.then(() => loadAsset(path)), ready)
             .catch(error => {
                 // Keep successfully loaded files marked. A retry resumes at the failed file and
                 // never re-evaluates a classic script with top-level lexical declarations.
@@ -135,6 +141,39 @@
     }
 
     global.ensureOptionalTool = ensure;
+    function agreementUi(group, name, entry) {
+        return observeFailure(ensure(group).then(() => {
+            const api = global[name];
+            if (!api || api === entry) throw new Error(`Optional tool did not expose ${name}`);
+            return api;
+        }));
+    }
+    const editorEntry = {
+        open(...args) {
+            const mode = global.__mapModeState;
+            return agreementUi('agreementEditor', 'AgreementDialog', editorEntry)
+                .then(api => mode === global.__mapModeState ? api.open(...args) : null);
+        }
+    };
+    global.AgreementDialog = editorEntry;
+    // Lists, shared agreement links and approval reviews can open independently. Map cleanup
+    // and apartment funding also run on visits that never display an agreement.
+    let panelNavigation = 0;
+    const loadPanel = () => agreementUi('agreementPanel', 'AgreementPanel', panelEntry);
+    const openPanel = method => (...args) => {
+        const request = ++panelNavigation;
+        const mode = global.__mapModeState;
+        return loadPanel().then(api =>
+            request === panelNavigation && mode === global.__mapModeState ? api[method](...args) : null);
+    };
+    const panelMethod = method => (...args) => loadPanel().then(api => api[method](...args));
+    const panelEntry = {
+        open: openPanel('open'), openReadOnly: openPanel('openReadOnly'),
+        mount: panelMethod('mount'), recordTerms: panelMethod('recordTerms'), openRecordOf: panelMethod('openRecordOf'),
+        loadFundingScripts: () => ensure('agreementFunding'),
+        isOpen: () => false, current: () => null, release() {}, close() { panelNavigation++; }
+    };
+    global.AgreementPanel = panelEntry;
     forward('rooster', 'summonUrbanistRooster');
     for (const [name, group] of Object.entries({ SquareCritic: 'cat', BeaverCritic: 'beaver', DogCritic: 'dog', HareCritic: 'hare' })) {
         const facade = { async open(...args) {

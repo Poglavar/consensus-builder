@@ -55,6 +55,61 @@ function harness() {
 }
 
 describe('optional tools loader', () => {
+    it('loads apartment funding and cleans up the map without fetching either agreement UI', async () => {
+        const h = harness();
+        const panel = h.window.AgreementPanel;
+        expect(panel.isOpen()).toBe(false);
+        expect(panel.current()).toBeNull();
+        panel.release({});
+        panel.close();
+        expect(h.scripts).toHaveLength(0);
+        const funding = panel.loadFundingScripts();
+        const progress = h.window.ensureOptionalTool('fundingProgress');
+        expect(h.scripts.map(s => s.src)).toEqual(['js/solana/pledge-client.js?build=test-token']);
+        h.succeed(h.scripts[0]);
+        await flushMicrotasks();
+        expect(h.scripts.slice(1).map(s => s.src)).toEqual([
+            'js/apartment-round.js?build=test-token', 'js/solana/funding-progress.js?build=test-token'
+        ]);
+        h.succeed(h.scripts[1]); h.succeed(h.scripts[2]);
+        await flushMicrotasks();
+        expect(h.scripts[3].src).toBe('js/agreement-boost.js?build=test-token');
+        h.succeed(h.scripts[3]);
+        await Promise.all([funding, progress]);
+        expect(h.scripts).toHaveLength(4);
+    });
+
+    it('retries a failed editor stylesheet before installing the editor and shares the request with other opens', async () => {
+        const h = harness();
+        h.window.__CSS_ASSETS = { 'css/agreement-dialog.css': 'css/agreement-dialog.hash.css' };
+        const failed = h.window.AgreementDialog.open();
+        expect(h.scripts[0].src).toBe('js/agreement-presentation.js?build=test-token');
+        expect(h.scripts[1].href).toBe('css/agreement-dialog.hash.css');
+        h.succeed(h.scripts[0]); h.fail(h.scripts[1]);
+        await expect(failed).rejects.toThrow('css/agreement-dialog.css');
+        expect(h.scripts).toHaveLength(2);
+        const first = h.window.AgreementDialog.open({ plan: 'A' });
+        const second = h.window.AgreementDialog.open({ plan: 'B' });
+        expect(h.scripts[2].href).toBe('css/agreement-dialog.hash.css');
+        h.succeed(h.scripts[2]);
+        await flushMicrotasks();
+        expect(h.scripts[3].src).toBe('js/agreement-dialog.js?build=test-token');
+        h.succeed(h.scripts[3], win => { win.AgreementDialog = { open: options => options.plan }; });
+        await expect(Promise.all([first, second])).resolves.toEqual(['A', 'B']);
+        expect(h.scripts).toHaveLength(4);
+    });
+
+    it('keeps a dismissed agreement closed while its script finishes loading', async () => {
+        const h = harness();
+        const open = h.window.AgreementPanel.open('draft-id');
+        h.window.AgreementPanel.close();
+        h.succeed(h.scripts[0]);
+        await flushMicrotasks();
+        expect(h.scripts[1].src).toBe('js/agreement-panel.js?build=test-token');
+        h.succeed(h.scripts[1], win => { win.AgreementPanel = { open: () => { throw new Error('late open'); } }; });
+        await expect(open).resolves.toBeNull();
+    });
+
     it('forwards every active inline road tool after cold startup, keeping cleanup calls lazy', async () => {
         const inlineNames = [...indexSource.matchAll(/\bon(?:click|change)="\s*([A-Za-z_$][\w$]*)\s*\(/g)]
             .map(([, name]) => name);

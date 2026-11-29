@@ -8,7 +8,7 @@ import { test, expect } from '../helpers/fixtures';
 import { openCity, showProposal, stubBasemapTiles, PARCEL_ID } from '../helpers/runtime';
 import { fillNativeDateTime, selectNativeOption } from '../helpers/controls';
 import {
-  OWNER, applyLayout, agreementPanel, storedAgreements, createFromPlan, openStackAgreement, openAgreementsList, agreementListItem, openListedAgreement,
+  OWNER, proposeOverPark, applyLayout, agreementPanel, storedAgreements, createFromPlan, openStackAgreement, openAgreementsList, agreementListItem, openListedAgreement,
   closeAgreementPanel, panelStatus, editorOpen, editorClosed, editorSave, editorCancel, editorClose, openAgreementContentTab,
 } from '../helpers/agreements';
 import type { Page } from '@playwright/test';
@@ -22,6 +22,54 @@ const isLayoutApplied = (page: Page, id: string) => page.evaluate(id => {
   const w = window as any;
   return !!w.isApplied(w.proposalStorage.getProposal(id));
 }, id);
+
+test('map, agreement details and editor fetch only their own assets on first use', async ({ mockApi: page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const requests: string[] = [];
+  page.on('request', request => {
+    const file = new URL(request.url()).pathname.split('/').pop() || '';
+    const asset = /^(agreement-(?:panel|dialog|presentation))(?:\.[a-f0-9]+)?\.(js|css)$/.exec(file);
+    if (asset) requests.push(asset[1] + '.' + asset[2]);
+  });
+
+  await openCity(page);
+  expect(requests).toEqual([]);
+  const { id } = await proposeOverPark(page, { title: 'Park agreement' });
+  await page.locator('body').press('Escape'); // Close the park inspector that created the fixture.
+  const list = await openAgreementsList(page);
+  const row = agreementListItem(list, id);
+  await expect(row).toContainText('Park agreement');
+  expect(requests).toEqual([]);
+
+  await row.locator('.lists-item__open').press('Enter');
+  await expect(agreementPanel(page)).toBeVisible();
+  expect(requests).toEqual(['agreement-presentation.js', 'agreement-panel.js']);
+  await closeAgreementPanel(page);
+
+  const create = page.locator('#proposals-sheet').getByRole('button', { name: 'Create agreement', exact: true });
+  let finishDownload!: () => void;
+  const downloading = new Promise<void>(resolve => { finishDownload = resolve; });
+  await page.route(/\/agreement-dialog(?:\.[a-f0-9]+)?\.js(?:\?|$)/, async route => {
+    await downloading;
+    await route.continue();
+  }, { times: 1 });
+  for (let visit = 0; visit < 2; visit++) {
+    await openAgreementsList(page);
+    await create.press('Enter');
+    if (visit === 0) {
+      try {
+        await expect(create).toBeVisible();
+        await expect(create).toHaveAttribute('aria-busy', 'true');
+      } finally { finishDownload(); }
+    }
+    const editor = await editorOpen(page, 'Create agreement');
+    expect(requests.slice().sort()).toEqual([
+      'agreement-dialog.css', 'agreement-dialog.js', 'agreement-panel.js', 'agreement-presentation.js',
+    ]);
+    await editorCancel(editor).press('Enter');
+    await editorClosed(page);
+  }
+});
 
 test('an agreement over an applied parcel layout is created from its plan, compared, edited, listed and removed @core', async ({ mockApi: page }) => {
   test.setTimeout(180_000);

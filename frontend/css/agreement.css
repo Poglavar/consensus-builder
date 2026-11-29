@@ -86,6 +86,32 @@
     line-height: var(--cb-leading);
 }
 
+/* Shared agreement copy used by the panel, membership feed and editor. */
+.agreement-table-scroll { max-width: 100%; }
+
+.agreement-hint {
+    margin: 0;
+    color: var(--cb-text-muted);
+    font-size: var(--cb-text-sm);
+    line-height: var(--cb-leading);
+}
+.agreement-alert {
+    margin: 0;
+    padding: var(--cb-space-2) var(--cb-space-3);
+    border-radius: var(--cb-radius-md);
+    background: var(--cb-danger-soft);
+    color: var(--cb-danger-soft-ink);
+    font-size: var(--cb-text-sm);
+    line-height: var(--cb-leading);
+    overflow-wrap: anywhere;
+}
+
+/* The lens in words (editor, agreement panel, mint dialog): the confirmation rule, then every member key. */
+.agreement-lens-summary { display: grid; gap: var(--cb-space-2); min-width: 0; }
+.agreement-lens-summary__rule { margin: 0; }
+.agreement-lens-summary__members { display: grid; gap: var(--cb-space-1); margin: 0; padding: 0; list-style: none; }
+.agreement-lens-summary__member { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-2); overflow-wrap: anywhere; }
+
 .agreement-panel-status {
     display: flex;
     flex-direction: column;

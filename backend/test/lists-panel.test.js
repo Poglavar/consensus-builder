@@ -141,7 +141,7 @@ function listsSheet({ designs = [], serverDesigns = [], plans = [], serverPlans 
         previewRecordsOnMap: vi.fn(() => true), clearProposalPreview() {},
         AgreementStore: { list: () => agreements, subscribe() {} },
         AgreementSync: { localCopyOf: () => null },
-        AgreementPanel: { ruleShort: () => '' },
+        AgreementList: { ruleShort: () => '' },
         PropertyOfferStore: { list: () => offers, subscribe() {} },
         PropertyOfferSync: { localCopyOf: cid => offers.find(offer => offer.published?.cid === cid) || null, openDetails: async cid => calls.offersOpened.push(cid) },
         PropertyOfferPanel: { open: id => calls.offersOpened.push(id) },
@@ -362,7 +362,7 @@ describe('the Lists sheet', () => {
     const chainSheet = options => {
         const f = listsSheet({ chainAgreements: [chainRow], ...options });
         f.win.AgreementSync.shortCid = value => `${value.slice(0, 12)}…${value.slice(-6)}`;
-        f.win.AgreementPanel.chainStatusText = status => `Status: ${status}`;
+        f.win.AgreementList.chainStatusText = status => `Status: ${status}`;
         f.readFrom = () => f.doc.querySelector('[data-lists-read-from]');
         f.indexAsked = () => f.win.fetch.mock.calls.length + f.win.DesignSync.listPage.mock.calls.length;
         return f;

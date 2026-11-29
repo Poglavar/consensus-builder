@@ -1153,17 +1153,17 @@
                 : needed === 1 ? tPlanStats('agreement.lens.any', 'Any 1 of {{count}} must confirm.', { count })
                     : tPlanStats('agreement.lens.of', '{{needed}} of {{count}} must confirm.', { needed, count });
     }
-    // The decision rule in the agreement panel's own words (AgreementPanel.ruleShort).
+    // Use the same wording as the agreement list and details.
     function ruleText(backing) {
         const rule = backing.row?.content?.rule || backing.row?.rule || null;
-        if (rule && window.AgreementPanel?.ruleShort) return window.AgreementPanel.ruleShort(rule);
+        if (rule && window.AgreementList?.ruleShort) return window.AgreementList.ruleShort(rule);
         return `${backing.electorate || '—'} · ${backing.binding ? tPlanStats('agreement.rule.bindingShort', 'Binding') : tPlanStats('agreement.rule.nonBinding', 'Non-binding')}`;
     }
     function stageText(backing) {
         const stage = { draft: tPlanStats('common.lifecycle.draft', 'Draft'), published: tPlanStats('common.lifecycle.published', 'Published'),
             minted: tPlanStats('planCompare.backing.minted', 'Minted') }[backing.stage];
         const chain = backing.progress?.state === 'read' ? backing.progress.chainStatus : backing.indexStatus;
-        const status = chain && window.AgreementPanel?.chainStatusText ? window.AgreementPanel.chainStatusText(chain) : chain;
+        const status = chain && window.AgreementList?.chainStatusText ? window.AgreementList.chainStatusText(chain) : chain;
         return status ? `${stage} · ${status}` : stage;
     }
     // The parts of one backing agreement, each [text, node?] so the cell can link what the text names.
@@ -1374,6 +1374,7 @@
     // titles: each plan's column title (an agreement's own), by default the plan's; terms: with
     // agreements, the agreements themselves, whose terms are compared above what their plans build.
     async function comparePlans(plans, { subject = 'plans', sides = null, titles = null, terms = null, links = null } = {}) {
+        if (terms && !window.AgreementPanel?.compareTerms) await window.ensureOptionalTool('agreementPanel');
         const [titleText, basisText, headingText] = COMPARE_SUBJECTS[subject].map(([key, fallback]) => tPlanStats(key, fallback));
         const grid = assumptionGrid('plan-compare', () => refigure());
         const assumptions = readAssumptionsFromModal(grid, { prefix: 'plan-compare' });

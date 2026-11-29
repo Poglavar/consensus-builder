@@ -14,7 +14,7 @@
     const api = factory(root);
     if (typeof module === 'object' && module.exports) module.exports = api;
     if (root && typeof root.document !== 'undefined') {
-        // The panel's four calls, and the pure helpers beside them (the Agreements list words its rows with them).
+        // Install the panel and its read-only comparison and signing helpers on first use.
         const { browserPanel, ...helpers } = api;
         root.AgreementPanel = Object.freeze({ ...helpers, ...browserPanel(root) });
     }
@@ -22,7 +22,8 @@
     'use strict';
 
     const format = () => root.CbFormat || (typeof require === 'function' ? require('./format.js') : null);
-    const dialogApi = () => root.AgreementDialog || (typeof require === 'function' ? require('./agreement-dialog.js') : null);
+    const { titleOf, ruleSummary, ruleShort, shortKey, chainStatusText, CHAIN_STATUS } = root.AgreementList || require('./agreement-list.js');
+    const { ownersText, partyLabel, sponsorLine, affectedRows, lensSummaryHtml } = root.AgreementPresentation || require('./agreement-presentation.js');
     const groundApi = () => root.AgreementGround || (typeof require === 'function' ? require('./agreement-ground.js') : null);
     const recordApi = () => root.AgreementRecord || (typeof require === 'function' ? require('./agreement-record.js') : null);
     const personsApi = () => root.AgreementPersons || (typeof require === 'function' ? require('./agreement-persons.js') : null);
@@ -55,14 +56,6 @@
     const NO_VALUE = '—';
 
     // ---- pure helpers ----------------------------------------------------------------------------
-
-    // The panel's title: the agreement's own, else "Agreement of <created date>".
-    function titleOf(agreement, tr = t) {
-        const title = agreement && typeof agreement.title === 'string' ? agreement.title.trim() : '';
-        if (title) return title;
-        const date = agreement && agreement.createdAt ? format().formatDate(agreement.createdAt) : '';
-        return date ? tr('agreement.panel.untitled', 'Agreement of {{date}}', { date }) : tr('agreement.panel.title', 'Agreement');
-    }
 
     // One literal key per reason code of AgreementGround.check, so the locale coverage test sees them.
     const REASON_TEXT = {
@@ -108,11 +101,6 @@
             pieces: outputs.length,
             openGroundM2: finite(openGroundM2) ? openGroundM2 : null
         };
-    }
-
-    // The abstract party standing for an input parcel's owner(s) (AgreementRecord.partyKey).
-    function partyLabel(parcelId, tr = t) {
-        return tr('agreement.party.parcelOwners', 'Owner(s) of parcel {{parcelId}}', { parcelId });
     }
 
     // Every party's name: one abstract party per input parcel.
@@ -243,34 +231,6 @@
             : sectionHtml(heading, content);
     }
 
-    // Who decides and whether it binds; for the owners, the approval rule in one line.
-    function ruleSummary(rule, tr = t, summaryText = null) {
-        if (rule?.electorate === 'investors') return {
-            electorate: tr('agreement.funding.title', 'Developer crowdfunding'),
-            binding: tr('agreement.lens.crowdfunding', 'The program checks the funding target. The lens checks investor eligibility and any other conditions.'),
-            detail: ''
-        };
-        const owners = !!rule && rule.electorate === 'owners';
-        return {
-            electorate: owners
-                ? tr('agreement.rule.electorate.owners', 'Decided by the owners')
-                : tr('agreement.rule.electorate.community', 'Decided by a community vote'),
-            binding: rule && rule.binding === true
-                ? tr('agreement.rule.binding', 'Binding: owner approvals can authorize on-chain settlement')
-                : tr('agreement.rule.nonBinding', 'Non-binding'),
-            detail: owners && typeof summaryText === 'function' ? summaryText(rule.approvalConfig, rule.lens) : ''
-        };
-    }
-
-    // The rule in one short line, for a list row.
-    function ruleShort(rule, tr = t) {
-        const { electorate } = ruleSummary(rule, tr);
-        const binding = rule && rule.binding === true
-            ? tr('agreement.rule.bindingShort', 'Binding')
-            : tr('agreement.rule.nonBinding', 'Non-binding');
-        return `${electorate} · ${binding}`;
-    }
-
     // The designs the agreement names, as this browser holds them now: a deleted one cannot be
     // selected, an applied one carries the Applied badge.
     function designRows(agreement, { designOf, isApplied, typeLabel } = {}) {
@@ -348,22 +308,8 @@
 
     // ---- the chain (M3) --------------------------------------------------------------------------
 
-    // "AbCd…wXyZ": enough of a base58 key to recognise it; the whole key is in the title.
-    function shortKey(key) {
-        const text = idOf(key);
-        return text.length > 12 ? `${text.slice(0, 4)}…${text.slice(-4)}` : text;
-    }
-
     const solText = lamports => format().formatMoney(bridgeApi().solOf(lamports), 'SOL', { maxFractionDigits: 9, minFractionDigits: 0 });
 
-    // One literal key per chain status and decision (AgreementClient.STATUS_NAMES, DECISION_NAMES),
-    // so the locale coverage test sees them; the badge tone follows the shared badge vocabulary.
-    const CHAIN_STATUS = {
-        Active: { tone: 'minted', text: tr => tr('agreement.chain.status.active', 'Active') },
-        Executed: { tone: 'executed', text: tr => tr('agreement.chain.status.executed', 'Executed') },
-        Cancelled: { tone: 'withdrawn', text: tr => tr('agreement.chain.status.cancelled', 'Cancelled') },
-        Expired: { tone: 'expired', text: tr => tr('agreement.chain.status.expired', 'Expired') }
-    };
     // A lens attests only "satisfied": a decision is Pending until then (there are no refusals).
     const CHAIN_DECISION = {
         Pending: { tone: 'neutral', text: tr => tr('agreement.chain.decision.pending', 'Pending') },
@@ -384,14 +330,6 @@
     };
 
     const badgeHtml = (entry, label, attribute) => `<span class="cb-badge cb-badge--${entry ? entry.tone : 'neutral'}" ${attribute}>${esc(label)}</span>`;
-
-    // A chain status in words, spelled as the index records it ('active') or as the account decoder
-    // names it ('Active').
-    function chainStatusText(status, tr = t) {
-        const key = idOf(status);
-        const entry = CHAIN_STATUS[key.charAt(0).toUpperCase() + key.slice(1).toLowerCase()];
-        return entry ? entry.text(tr) : key;
-    }
 
     function chainButton(action, icon, label, { tone = '', disabled = false } = {}) {
         return `<button type="button" class="btn${tone ? ` btn-${tone}` : ''}" data-agreement-action="${action}"${disabled ? ' disabled' : ''}>`
@@ -493,7 +431,7 @@
             [tr('agreement.chain.facts.decision', 'Decision'), badgeHtml(decision, decision ? decision.text(tr) : value.decision, `data-agreement-chain-decision="${esc(value.decision)}"`)],
             ...(crowdfunding ? [] : [[tr('agreement.chain.facts.escrow', 'Escrow'), esc(escrow)]]),
             [tr('agreement.chain.facts.deadline', 'Deadline'), esc(value.deadline ? format().formatDateTime(value.deadline) : tr('agreement.chain.noDeadline', 'None'))],
-            [tr('agreement.chain.facts.lens', 'Lens'), dialogApi().lensSummaryHtml({ members: value.lenses || [], threshold: value.lensThreshold,
+            [tr('agreement.chain.facts.lens', 'Lens'), lensSummaryHtml({ members: value.lenses || [], threshold: value.lensThreshold,
                 sponsor: value.authority, confirmed: value.lensConfirmed || [], crowdfunding }, tr)],
             ...(fundingTarget ? [[tr('agreement.chain.facts.fundingTarget', 'Funding target'), esc(value.fundingMet
                 ? tr('agreement.chain.fundingTargetMet', '{{target}} USDC, confirmed on chain', { target: recordApi().formatUsdc(value.requiredFunding) })
@@ -692,7 +630,7 @@
 
     function inputsHtml(agreement, tr = t) {
         const rows = (agreement.inputs?.parcels || []).map(parcel => `<li><button type="button" class="cb-option agreement-panel-object" data-agreement-inspect="input" data-agreement-object-id="${esc(parcel.parcelId)}" aria-pressed="false">`
-            + `<span class="agreement-panel-design__text"><span>${esc(parcel.parcelId)}</span><span class="agreement-panel-design__type">${esc(dialogApi().ownersText(parcel.parcelId, agreement.rule?.approvalConfig?.rights))}</span></span>`
+            + `<span class="agreement-panel-design__text"><span>${esc(parcel.parcelId)}</span><span class="agreement-panel-design__type">${esc(ownersText(parcel.parcelId, agreement.rule?.approvalConfig?.rights))}</span></span>`
             + `<span>${esc(format().formatArea(parcel.areaM2, { missing: NO_VALUE }))}</span></button></li>`).join('');
         return `<ul class="agreement-panel-inputs">${rows}</ul>`;
     }
@@ -726,9 +664,9 @@
         return `<div class="agreement-panel-ledger-scroll"><table class="agreement-panel-ledger"${hook}><thead><tr>${head.map(label => `<th scope="col">${esc(label)}</th>`).join('')}</tr></thead>`
             + `<tbody>${rows.map(cells => `<tr><th scope="row">${esc(cells[0])}</th>${cells.slice(1).map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     }
-    // The agreement's affected neighbours and their terms (AgreementDialog.affectedRows); '' without any.
+    // The agreement's affected neighbours and their terms (affectedRows); '' without any.
     function affectedTable(agreement, tr = t) {
-        const rows = dialogApi().affectedRows(agreement, agreement?.money?.currency || '');
+        const rows = affectedRows(agreement, agreement?.money?.currency || '');
         return plainTable([tr('agreement.neighbours.party', 'Neighbour'), tr('agreement.neighbours.effectLabel', 'Case'), tr('agreement.neighbours.rights', 'Rights given'),
             tr('agreement.neighbours.lossColumn', 'Stated loss'), tr('agreement.neighbours.paymentColumn', 'Neighbour’s payment')],
         rows.map(row => [row.party, row.effect, row.rights, row.loss, row.payment]), ' data-agreement-affected-table');
@@ -767,7 +705,7 @@
         const land = landSummary(agreement);
         const inputs = plainTable([tr('agreement.record.parcel', 'Parcel'), tr('agreement.land.area', 'Area'), tr('proposalApproval.meterOwners', 'Owners')],
             (agreement.inputs?.parcels || []).map(parcel => [parcel.parcelId, format().formatArea(parcel.areaM2, { missing: NO_VALUE }),
-                dialogApi().ownersText(parcel.parcelId, agreement.rule?.approvalConfig?.rights)]));
+                ownersText(parcel.parcelId, agreement.rule?.approvalConfig?.rights)]));
         const allocations = plainTable([tr('agreement.record.piece', 'Piece'), tr('agreement.land.area', 'Area'), tr('agreement.record.to', 'To')],
             allocationLines(agreement, tr).map(line => [line.label, line.area, line.to]));
         const chainRows = chain ? [
@@ -863,7 +801,7 @@
             ? tr('agreement.funding.apartments.qualificationHint', 'The developer’s lens must qualify your wallet for this apartment before your deposit can reserve it.')
             : tr('agreement.funding.contributorEligibilityValue', 'Any wallet can contribute') + '. ' + tr('agreement.funding.noKyc', 'The protocol does not perform a KYC check.');
         const investorDisclosure = `<dl class="agreement-panel-facts agreement-funding-disclosure" data-agreement-funding-disclosure>`
-            + `<div><dt>${esc(tr('agreement.chain.facts.lens', 'Lens'))}</dt><dd>${dialogApi().lensSummaryHtml({ members: agreement.rule.lens || [],
+            + `<div><dt>${esc(tr('agreement.chain.facts.lens', 'Lens'))}</dt><dd>${lensSummaryHtml({ members: agreement.rule.lens || [],
                 threshold: recordApi().lensThresholdOf(agreement.rule), sponsor: agreement.published?.sponsor || agreement.sponsor || null, crowdfunding: true }, tr)}</dd></div>`
             + walletRow('payout', tr('agreement.funding.payoutWallet', 'Developer payout wallet'), agreement.published?.sponsor || agreement.sponsor)
             + `<div><dt>${esc(tr('agreement.funding.contributorEligibility', 'Contributor eligibility'))}</dt><dd>${esc(eligibility)}</dd></div></dl>`;
@@ -930,7 +868,7 @@
             // Money moves only under an owners' rule.
             const money = owners && ledger && ledger.currency ? ledger.money : null;
             const cash = cents => (money ? moneyText(cents, ledger.currency) : NO_VALUE);
-            const sponsor = money ? dialogApi().sponsorLine(money, ledger.currency) : null;
+            const sponsor = money ? sponsorLine(money, ledger.currency) : null;
             const status = agreement && agreement.onchain && agreement.onchain.status ? chainStatusText(agreement.onchain.status, tr)
                 : tr(agreement && agreement.published ? 'common.lifecycle.published' : 'common.lifecycle.draft', agreement && agreement.published ? 'Published' : 'Draft');
             return {
@@ -1089,7 +1027,7 @@
             try {
                 const computed = win.AgreementRecord.ledger(agreement);
                 counts.persons = computed.parties.length;
-                const sponsor = dialogApi().sponsorLine(computed.money);
+                const sponsor = sponsorLine(computed.money);
                 ledger = { rows: ledgerRows(computed), sponsor: sponsor ? sponsor.text : '', error: null };
                 persons = personRows(agreement, computed.currency);
             } catch (error) {
@@ -1183,20 +1121,8 @@
             }
         }
 
-        // Boost loads on first use: its program client and module are not in the page's script list.
-        // The X-ray apartment panel loads the same scripts for its reservation colours and stats.
-        let boostScripts = null;
-        function ensureBoostScripts() {
-            boostScripts ??= Promise.all(['js/solana/pledge-client.js', 'js/apartment-round.js?v=20261126-storey-numbering', 'js/agreement-boost.js?v=20261126-storey-numbering'].map(path => new Promise((resolve, reject) => {
-                const tag = doc.createElement('script');
-                tag.src = typeof win.appendBuildToken === 'function' ? win.appendBuildToken(path) : path;
-                tag.async = false;
-                tag.onload = resolve;
-                tag.onerror = () => reject(new Error(`${path} could not be loaded`));
-                doc.head.appendChild(tag);
-            }))).catch(error => { boostScripts = null; throw error; });
-            return boostScripts;
-        }
+        // Shared with 3D apartment reservations and Lists' funding progress.
+        const ensureBoostScripts = () => win.ensureOptionalTool('agreementFunding');
 
         function updateFundingClock(panel) {
             if (countdownTimer !== null) win.clearTimeout(countdownTimer);
@@ -1633,7 +1559,7 @@
                 body.className = 'agreement-mint';
                 body.innerHTML = `<p class="agreement-panel-meta">${esc(t('agreement.chain.mint.intro', 'Minting commits this agreement’s CID to Solana at its sponsor’s address. Its lens attests the decision; executing it then releases the escrow to the payout account.'))}</p>`
                     + '<dl class="agreement-panel-facts">'
-                    + `<div><dt>${esc(t('agreement.chain.facts.lens', 'Lens'))}</dt><dd>${dialogApi().lensSummaryHtml({ members, threshold: lens.lensThreshold, sponsor })}</dd></div>`
+                    + `<div><dt>${esc(t('agreement.chain.facts.lens', 'Lens'))}</dt><dd>${lensSummaryHtml({ members, threshold: lens.lensThreshold, sponsor })}</dd></div>`
                     + `<div><dt>${esc(t('agreement.chain.facts.deadline', 'Deadline'))}</dt><dd>${esc(agreement.deadline ? format().formatDateTime(agreement.deadline) : t('agreement.chain.noDeadline', 'None'))}</dd></div>`
                     + '</dl>'
                     + `<label class="agreement-mint__field"><span>${esc(t('agreement.chain.mint.required', 'Escrow needed to execute (SOL)'))}</span>`
@@ -1852,7 +1778,7 @@
             let persons = null;
             try {
                 const computed = win.AgreementRecord.ledger(agreement);
-                const sponsor = dialogApi().sponsorLine(computed.money);
+                const sponsor = sponsorLine(computed.money);
                 ledger = { rows: ledgerRows(computed), sponsor: sponsor ? sponsor.text : '', error: null };
                 persons = personRows(agreement, computed.currency);
             } catch (error) {

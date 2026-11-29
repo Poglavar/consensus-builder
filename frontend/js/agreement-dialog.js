@@ -21,28 +21,10 @@
     const idOf = value => (value === undefined || value === null ? '' : String(value).trim());
     const recordLabel = () => root.RecordLabel || (typeof require === 'function' ? require('./ui/record-label.js') : null);
     const isNumber = value => typeof value === 'number' && Number.isFinite(value);
+    const { t, esc, moneyText, numberText, partyLabel, ownersText, sponsorLine, readingText, affectedRows,
+        lensSummaryHtml, RIGHT_TEXT, EFFECT_TEXT, STATER_TEXT, GRADE_TEXT } = root.AgreementPresentation || require('./agreement-presentation.js');
     const setup = () => root.ProposalApprovalSetup;
     const emptyLand = () => ({ inputs: { parcels: [], openGroundM2: 0 }, outputs: [] });
-
-    function t(key, fallback, params = {}) {
-        let value = null;
-        try {
-            if (root.i18n && typeof root.i18n.t === 'function') {
-                value = root.i18n.t(key, params);
-                if (value === key) value = null;
-            }
-        } catch (_) { }
-        let output = value || fallback;
-        Object.keys(params).forEach(name => {
-            output = String(output).replace(new RegExp(`\\{\\{\\s*${name}\\s*\\}\\}|\\{${name}\\}`, 'g'), String(params[name]));
-        });
-        return output;
-    }
-
-    function esc(value) {
-        if (typeof root.escapeHtml === 'function') return root.escapeHtml(value);
-        return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
-    }
 
     // ---- formatting (js/format.js in the browser) ------------------------------------------------
 
@@ -52,41 +34,9 @@
         return format && typeof format.formatArea === 'function' ? format.formatArea(m2) : `${Math.round(m2)} m²`;
     }
 
-    function shareText(share) {
-        if (!isNumber(share)) return '';
-        const format = root.CbFormat;
-        return format && typeof format.formatPercent === 'function' ? format.formatPercent(share) : `${Math.round(share * 100)}%`;
-    }
-
-    function moneyText(cents, currency) {
-        const fraction = cents % 100 !== 0;
-        const format = root.CbFormat;
-        return format && typeof format.formatMoney === 'function'
-            ? format.formatMoney(cents / 100, currency, { maxFractionDigits: 2, minFractionDigits: fraction ? 2 : 0 })
-            : `${(cents / 100).toFixed(fraction ? 2 : 0)} ${currency}`;
-    }
-
     const recordApi = () => root.AgreementRecord || (typeof require === 'function' ? require('./agreement-record.js') : null);
     const personsApi = () => root.AgreementPersons || (typeof require === 'function' ? require('./agreement-persons.js') : null);
     const groundApi = () => root.AgreementGround || (typeof require === 'function' ? require('./agreement-ground.js') : null);
-
-    // The abstract party standing for an input parcel's owner(s) (AgreementRecord.partyKey).
-    function partyLabel(parcelId) {
-        return t('agreement.party.parcelOwners', 'Owner(s) of parcel {{parcelId}}', { parcelId });
-    }
-
-    // Who owns an input parcel: "Ana 50%, Ben 50%" from complete ownership rights, otherwise its
-    // abstract party. `names` maps owner ids to names (local owner records) where known.
-    function ownersText(parcelId, rights, names = new Map()) {
-        const row = rights && Array.isArray(rights.parcels) ? rights.parcels.find(entry => entry && idOf(entry.parcelId) === idOf(parcelId)) : null;
-        const owners = row && row.complete === true && Array.isArray(row.owners) ? row.owners : [];
-        const prefix = recordApi().PARTY_PREFIX;
-        if (!owners.length || owners.some(owner => idOf(owner.ownerId).startsWith(prefix))) return partyLabel(parcelId);
-        return owners.map(owner => {
-            const [n, d] = String(owner.share).split('/').map(Number);
-            return `${names.get(owner.ownerId) || owner.ownerId} ${shareText(n / d)}`.trim();
-        }).join(', ');
-    }
 
     // ---- designs ---------------------------------------------------------------------------------
 
@@ -231,19 +181,6 @@
         return { allocations: keptAllocations, cash: keptCash, valuation: keptValuation };
     }
 
-    // The sponsor's line of a money schedule (AgreementRecord.ledger(...).money, the schedule of
-    // ReparcellizationDeal): + receives, − pays, like the parties. null when it cannot be read.
-    function sponsorLine(money, currency) {
-        if (!money || !isNumber(money.sponsorCents)) return null;
-        const lines = Array.isArray(money.lines) ? money.lines : [];
-        const moving = lines.some(line => line && line.party !== 'sponsor' && isNumber(line.amountCents) && line.amountCents !== 0);
-        const cents = money.sponsorCents;
-        if (cents < 0) return { kind: 'funds', cents: -cents, text: t('agreement.money.sponsorFunds', 'Sponsor funds {{amount}}', { amount: moneyText(-cents, currency) }) };
-        if (cents > 0) return { kind: 'receives', cents, text: t('agreement.money.sponsorReceives', 'Sponsor receives {{amount}}', { amount: moneyText(cents, currency) }) };
-        if (!moving) return { kind: 'balanced', cents: 0, text: t('agreement.money.balanced', 'No money moves.') };
-        return { kind: 'covered', cents: 0, text: t('agreement.money.sponsorNothing', 'The parties’ payments balance; the sponsor pays nothing.') };
-    }
-
     // ---- decision rule ---------------------------------------------------------------------------
 
     // The rule's rights after the land is derived again: the default snapshot of the local owners
@@ -258,68 +195,12 @@
 
     // ---- affected neighbours ---------------------------------------------------------------------
 
-    // Literal keys, so the locale coverage test sees each one. The closed lists are the record's
-    // (AgreementRecord.AFFECTED_RIGHTS, AFFECTED_EFFECTS, LOSS_STATERS).
-    const RIGHT_TEXT = {
-        daylight: () => t('agreement.neighbours.right.daylight', 'Daylight'),
-        sunlight: () => t('agreement.neighbours.right.sunlight', 'Sunlight'),
-        outlook: () => t('agreement.neighbours.right.outlook', 'Outlook and sky'),
-        garden: () => t('agreement.neighbours.right.garden', 'Garden limit'),
-        privacy: () => t('agreement.neighbours.right.privacy', 'Privacy and overlooking'),
-        // The key is "another", not "other": i18n reads a trailing ".other" as a plural form.
-        other: () => t('agreement.neighbours.right.another', 'Another right (say which in the note)')
-    };
-    const EFFECT_TEXT = {
-        waiver: () => t('agreement.neighbours.effect.waiver', 'Waiver: they give the right and must approve'),
-        compensation: () => t('agreement.neighbours.effect.compensation', 'Compensation: owed without their consent')
-    };
-    const STATER_TEXT = {
-        sponsor: () => t('agreement.neighbours.stater.sponsor', 'Sponsor’s estimate'),
-        valuer: () => t('agreement.neighbours.stater.valuer', 'Valuer')
-    };
-    const GRADE_TEXT = {
-        fail: () => t('agreement.neighbours.grade.fail', 'beyond a guide'),
-        below: () => t('agreement.neighbours.grade.below', 'under a guide’s level, within its allowance'),
-        minor: () => t('agreement.neighbours.grade.minor', 'a minor loss'),
-        screen: () => t('agreement.neighbours.grade.screen', 'a first check crossed')
-    };
-    // The Effects on neighbours reading names, as that section words them.
-    const KIND_TEXT = {
-        garden: () => t('neighbourEffects.kind.garden', 'Garden sunlight'), sunlight: () => t('neighbourEffects.kind.sunlight', 'Sunlight to windows'),
-        sky: () => t('neighbourEffects.kind.sky', 'Sky'), noSky: () => t('neighbourEffects.kind.noSky', 'Room daylight'),
-        angle: () => t('neighbourEffects.kind.angle', 'Angle'), splay: () => t('neighbourEffects.kind.splay', 'Splay'),
-        distance: () => t('neighbourEffects.kind.distance', 'Facing distance'),
-        boundary: () => t('neighbourEffects.kind.boundary', 'Angle from the plot boundary')
-    };
     const PRESET_TEXT = {
         'gb-strong-suburbs': () => t('agreement.neighbours.multiple.strongSuburbs', 'Strong Suburbs: 150% of the loss in market value (paras 54–57)')
     };
 
-    const numberText = (value, digits = 1) => {
-        const format = root.CbFormat;
-        return format && typeof format.formatNumber === 'function' ? format.formatNumber(value, { maxFractionDigits: digits }) : String(Math.round(value * 10 ** digits) / 10 ** digits);
-    };
     // A multiple in basis points as "1.5×".
     const multipleText = basisPoints => `${numberText(basisPoints / 10000, 2)}×`;
-
-    // A snapshot reading in words, in its kind's unit: shares as percentages, the sky and sunlight in
-    // percent, angles in degrees, depths and distances in metres. Its guide is the place's.
-    function readingText(reading) {
-        const kind = reading && reading.kind;
-        const value = number => {
-            if (!isNumber(number)) return '—';
-            if (kind === 'garden' || kind === 'noSky') return shareText(number);
-            if (kind === 'sky' || kind === 'sunlight') return `${numberText(number)}%`;
-            if (kind === 'angle' || kind === 'boundary') return `${numberText(number, 0)}°`;
-            return `${numberText(number)} m`;
-        };
-        const guide = !isNumber(reading.guide) ? '—' : kind === 'noSky' ? `${numberText(reading.guide, 2)}×`
-            : kind === 'splay' ? `${numberText(reading.guide, 0)}°` : value(reading.guide);
-        return t('agreement.neighbours.reading', '{{kind}}: {{before}} → {{after}} (guide {{guide}}), {{grade}}', {
-            kind: KIND_TEXT[kind] ? KIND_TEXT[kind]() : String(kind), before: value(reading.before), after: value(reading.after), guide,
-            grade: GRADE_TEXT[reading.grade] ? GRADE_TEXT[reading.grade]() : String(reading.grade)
-        });
-    }
 
     // A plot of the Effects on neighbours result (NeighbourEffects.snapshot) as a new affected parcel:
     // a waiver with no payment yet, to be set by the sponsor. A plot built over beyond a street code's
@@ -410,20 +291,6 @@
             + `<label class="proposal-editor-field"${value === 'custom' ? '' : ' hidden'}><span>${esc(t('agreement.neighbours.multiple.value', 'Multiple of the stated loss'))}</span>`
             + `<input type="number" min="0.01" step="0.01" data-agreement-neighbour-multiple value="${esc(terms ? String(terms.multipleBasisPoints / 10000) : '')}"></label>`
             + (chosen ? `<p class="agreement-hint" data-agreement-neighbour-source><a class="cb-link cb-link--external" href="${esc(chosen.source.url)}" target="_blank" rel="noopener">${esc(chosen.source.name)}</a></p>` : '');
-    }
-
-    // An agreement's affected parcels in words, for read-only views (agreement panel, record, signing).
-    function affectedRows(agreement, currency) {
-        const rule = (agreement && agreement.rule) || {};
-        return (agreement && Array.isArray(agreement.affected) ? agreement.affected : []).map(entry => ({
-            parcelId: idOf(entry.parcelId),
-            party: ownersText(entry.parcelId, rule.approvalConfig && rule.approvalConfig.rights),
-            effect: EFFECT_TEXT[entry.effect] ? EFFECT_TEXT[entry.effect]() : String(entry.effect),
-            rights: (entry.rights || []).map(right => (RIGHT_TEXT[right] ? RIGHT_TEXT[right]() : String(right))).join(', ') + (entry.note ? ` (${entry.note})` : ''),
-            loss: entry.loss && isNumber(entry.loss.amountCents) ? `${moneyText(entry.loss.amountCents, currency)} · ${STATER_TEXT[entry.loss.statedBy] ? STATER_TEXT[entry.loss.statedBy]() : entry.loss.statedBy}${entry.loss.valuerRef ? ` (${entry.loss.valuerRef})` : ''}` : '—',
-            payment: isNumber(entry.considerationCents) ? moneyText(entry.considerationCents, currency) : '—',
-            readings: (entry.readings || []).map(readingText)
-        }));
     }
 
     // ---- details ---------------------------------------------------------------------------------
@@ -866,35 +733,6 @@
         return `<h4 class="agreement-object-heading">${esc(t('agreement.workflow.personsByRights', 'Persons by ownership rights'))}</h4>`
             + `<table class="agreement-persons-table" data-agreement-derived-persons>${head}<tbody>${rows}</tbody></table>` + unresolved;
     }
-    // The lens in plain words (editor, panel, mint dialog): how many members must confirm, every
-    // member key (marked once its confirmation is recorded on chain) and whether the sponsor (the
-    // developer of a crowdfunding round) is one of them. `members` base58 keys; `threshold` as
-    // AgreementRecord.lensThresholdOf; `confirmed` the members whose confirmation the account records.
-    const shortKey = key => (String(key).length > 12 ? `${String(key).slice(0, 4)}…${String(key).slice(-4)}` : String(key));
-    function lensSummaryHtml({ members = [], threshold = null, sponsor = null, confirmed = [], crowdfunding = false } = {}, tr = t) {
-        const count = members.length;
-        const needed = count ? Math.min(count, Math.max(1, threshold || 1)) : 0;
-        const rule = !count
-            ? (crowdfunding ? tr('agreement.lens.noneCrowdfunding', 'No lens: the round settles on its funding target alone.') : tr('agreement.lens.none', 'No lens member is named.'))
-            : count === 1 ? tr('agreement.lens.single', 'The lens member must confirm.')
-                : needed === 1 ? tr('agreement.lens.any', 'Any 1 of {{count}} must confirm.', { count })
-                    : tr('agreement.lens.of', '{{needed}} of {{count}} must confirm.', { needed, count });
-        const done = new Set(confirmed || []);
-        const sponsorLabel = crowdfunding ? tr('agreement.lens.developerBadge', 'Developer') : tr('agreement.workflow.sponsor', 'Sponsor');
-        const items = members.map(key => `<li class="agreement-lens-summary__member" data-agreement-lens-member="${esc(key)}"><code dir="ltr" title="${esc(key)}">${esc(shortKey(key))}</code>`
-            + (done.has(key) ? `<span class="cb-badge cb-badge--success" data-agreement-lens-confirmed>${esc(tr('agreement.lens.confirmed', 'Confirmed'))}</span>` : '')
-            + (sponsor && key === sponsor ? `<span class="cb-badge cb-badge--warning">${esc(sponsorLabel)}</span>` : '') + '</li>').join('');
-        const sponsorIsMember = !!sponsor && members.includes(sponsor);
-        return '<div class="agreement-lens-summary" data-agreement-lens-summary-view>'
-            + (crowdfunding ? `<p class="agreement-lens-summary__rule">${esc(tr('agreement.lens.crowdfunding', 'The program checks the funding target. The lens checks investor eligibility and any other conditions.'))}</p>` : '')
-            + `<p class="agreement-lens-summary__rule" data-agreement-lens-rule>${esc(rule)}</p>`
-            + (items ? `<ul class="agreement-lens-summary__members" aria-label="${esc(tr('agreement.lens.members', 'Lens members'))}">${items}</ul>` : '')
-            + (sponsorIsMember ? `<p class="agreement-panel-note agreement-panel-note--warning" data-agreement-lens-developer>${esc(crowdfunding
-                ? tr('agreement.lens.developerMember', 'The developer is one of the verifiers.')
-                : tr('agreement.lens.sponsorMember', 'The sponsor is one of the verifiers.'))}</p>` : '')
-            + '</div>';
-    }
-
     // The threshold choice for 2+ members: "Any 1 of N", then "k of N".
     function lensThresholdOptionsHtml(count, threshold, tr = t) {
         return Array.from({ length: count }, (_, index) => index + 1).map(needed => `<option value="${needed}"${needed === threshold ? ' selected' : ''}>`

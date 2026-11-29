@@ -614,13 +614,17 @@ describe('comparing plans', () => {
     it('puts the agreements\' terms above what their plans build, marks the ones they differ in, and can show only those', async () => {
         const window = openDialog(plan);
         const asked = [];
-        window.AgreementPanel = { compareTerms: (agreements, _tr, options) => {
+        const compareTerms = (agreements, _tr, options) => {
             asked.push({ ids: agreements.map(agreement => agreement.id), summaryText: options.summaryText });
             return [
                 { key: 'rule', label: 'Decision rule', values: ['Owners · Binding', 'Community · Non-binding'], differs: true },
                 { key: 'inputs', label: 'Input parcels', values: ['2 · 1,000 m²', '2 · 1,000 m²'], differs: false }
             ];
-        } };
+        };
+        window.ensureOptionalTool = async group => {
+            expect(group).toBe('agreementPanel');
+            window.AgreementPanel = { compareTerms };
+        };
         await window.comparePlanStats([
             { cid: 'plan-1', content: { title: 'Shared plan' }, records: [block('d-1')] },
             { cid: 'plan-1', content: { title: 'Shared plan' }, records: [block('d-1')] }
@@ -693,7 +697,7 @@ describe('Compare plans as a decision sheet', () => {
         if (permitted) { window.PermittedCheck = {}; window.PermittedAdvisor = { checkPlan: permitted }; }
         window.FileDownload = { save: (_win, content, name) => { window.saved = { content, name }; } };
         // The decision rule in the agreement panel's own words.
-        window.AgreementPanel = { ruleShort: rule => `${rule.electorate === 'investors' ? 'Developer crowdfunding' : rule.electorate} · ${rule.binding ? 'Binding' : 'Non-binding'}`,
+        window.AgreementList = { ruleShort: rule => `${rule.electorate === 'investors' ? 'Developer crowdfunding' : rule.electorate} · ${rule.binding ? 'Binding' : 'Non-binding'}`,
             chainStatusText: status => status };
         return window;
     }

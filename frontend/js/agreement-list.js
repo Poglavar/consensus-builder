@@ -3,12 +3,12 @@
     const api = factory(root);
     if (typeof module === 'object' && module.exports) module.exports = api;
     if (root && typeof root.document !== 'undefined') {
-        root.AgreementList = Object.freeze({ open: () => api.open(root), openMinted: () => api.openMinted(root) });
+        root.AgreementList = Object.freeze({ ...api, open: () => api.open(root), openMinted: () => api.openMinted(root) });
     }
 })(typeof window !== 'undefined' ? window : globalThis, function (root) {
     'use strict';
 
-    const panelApi = () => root.AgreementPanel || (typeof require === 'function' ? require('./agreement-panel.js') : null);
+    const format = () => root.CbFormat || (typeof require === 'function' ? require('./format.js') : null);
     const recordLabel = () => root.RecordLabel || (typeof require === 'function' ? require('./ui/record-label.js') : null);
 
     function t(key, fallback, params = {}) {
@@ -34,13 +34,69 @@
 
     const idOf = value => (value === undefined || value === null ? '' : String(value).trim());
 
+    // The agreement's title: the agreement's own, else "Agreement of <created date>".
+    function titleOf(agreement, tr = t) {
+        const title = agreement && typeof agreement.title === 'string' ? agreement.title.trim() : '';
+        if (title) return title;
+        const date = agreement && agreement.createdAt ? format().formatDate(agreement.createdAt) : '';
+        return date ? tr('agreement.panel.untitled', 'Agreement of {{date}}', { date }) : tr('agreement.panel.title', 'Agreement');
+    }
+
+    // Who decides and whether it binds; for the owners, the approval rule in one line.
+    function ruleSummary(rule, tr = t, summaryText = null) {
+        if (rule?.electorate === 'investors') return {
+            electorate: tr('agreement.funding.title', 'Developer crowdfunding'),
+            binding: tr('agreement.lens.crowdfunding', 'The program checks the funding target. The lens checks investor eligibility and any other conditions.'),
+            detail: ''
+        };
+        const owners = !!rule && rule.electorate === 'owners';
+        return {
+            electorate: owners
+                ? tr('agreement.rule.electorate.owners', 'Decided by the owners')
+                : tr('agreement.rule.electorate.community', 'Decided by a community vote'),
+            binding: rule && rule.binding === true
+                ? tr('agreement.rule.binding', 'Binding: owner approvals can authorize on-chain settlement')
+                : tr('agreement.rule.nonBinding', 'Non-binding'),
+            detail: owners && typeof summaryText === 'function' ? summaryText(rule.approvalConfig, rule.lens) : ''
+        };
+    }
+
+    // The rule in one short line, for a list row.
+    function ruleShort(rule, tr = t) {
+        const { electorate } = ruleSummary(rule, tr);
+        const binding = rule && rule.binding === true
+            ? tr('agreement.rule.bindingShort', 'Binding')
+            : tr('agreement.rule.nonBinding', 'Non-binding');
+        return `${electorate} · ${binding}`;
+    }
+
+    // "AbCd…wXyZ": enough of a base58 key to recognise it; the whole key is in the title.
+    function shortKey(key) {
+        const text = idOf(key);
+        return text.length > 12 ? `${text.slice(0, 4)}…${text.slice(-4)}` : text;
+    }
+
+    // The status names match AgreementClient.STATUS_NAMES and supply the tones used by rows and badges.
+    const CHAIN_STATUS = {
+        Active: { tone: 'minted', text: tr => tr('agreement.chain.status.active', 'Active') },
+        Executed: { tone: 'executed', text: tr => tr('agreement.chain.status.executed', 'Executed') },
+        Cancelled: { tone: 'withdrawn', text: tr => tr('agreement.chain.status.cancelled', 'Cancelled') },
+        Expired: { tone: 'expired', text: tr => tr('agreement.chain.status.expired', 'Expired') }
+    };
+    // A chain status in words, spelled as the index records it ('active') or as the account decoder
+    // names it ('Active').
+    function chainStatusText(status, tr = t) {
+        const key = idOf(status);
+        const entry = CHAIN_STATUS[key.charAt(0).toUpperCase() + key.slice(1).toLowerCase()];
+        return entry ? entry.text(tr) : key;
+    }
+
     // A row in words: the agreement's title (or "Agreement of <date>"), then its designs and its rule.
     function rowLabel(agreement, tr = t, peerIds = []) {
-        const panel = panelApi();
         const count = agreement && Array.isArray(agreement.designs) ? agreement.designs.length : 0;
         const designs = tr('agreement.list.designs', count === 1 ? '{{count}} design' : '{{count}} designs', { count });
         const id = idOf(agreement?.published?.cid || agreement?.id);
-        return { title: recordLabel().label(panel.titleOf(agreement, tr), id, peerIds), id, meta: `${designs} · ${panel.ruleShort(agreement && agreement.rule, tr)}` };
+        return { title: recordLabel().label(titleOf(agreement, tr), id, peerIds), id, meta: `${designs} · ${ruleShort(agreement && agreement.rule, tr)}` };
     }
 
     // What a new agreement starts from: every applied design held here.
@@ -64,16 +120,15 @@
 
     // A minted agreement as the index lists it: its title, its designs, its status on chain and its account.
     function mintedRowLabel(row, tr = t, peerIds = []) {
-        const panel = panelApi();
         const content = (row && row.content) || {};
         const count = Array.isArray(row?.designCids) ? row.designCids.length : 0;
         const designs = tr('agreement.list.designs', count === 1 ? '{{count}} design' : '{{count}} designs', { count });
         const onchain = (row && row.onchain) || {};
         const id = idOf(row?.cid);
         return {
-            title: recordLabel().label(panel.titleOf({ title: (row && row.title) || content.title || null, createdAt: content.createdAt || (row && row.createdAt) || null }, tr), id, peerIds),
+            title: recordLabel().label(titleOf({ title: (row && row.title) || content.title || null, createdAt: content.createdAt || (row && row.createdAt) || null }, tr), id, peerIds),
             id,
-            meta: `${designs} · ${panel.chainStatusText(onchain.status, tr)} · ${panel.shortKey(onchain.account)}`
+            meta: `${designs} · ${chainStatusText(onchain.status, tr)} · ${shortKey(onchain.account)}`
         };
     }
 
@@ -102,5 +157,5 @@
     function open(win) { return win.openDesignsTab('agreements'); }
     function openMinted(win) { return open(win); }
 
-    return { rowLabel, appliedDesignIds, rowsHtml, bodyHtml, mintedRowLabel, mintedRowsHtml, open, openMinted };
+    return { titleOf, ruleSummary, ruleShort, shortKey, chainStatusText, CHAIN_STATUS, rowLabel, appliedDesignIds, rowsHtml, bodyHtml, mintedRowLabel, mintedRowsHtml, open, openMinted };
 });

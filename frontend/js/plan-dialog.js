@@ -357,8 +357,16 @@
         actions.append(button(t('sharePlan'),async()=>{const latest=current();dialog.close();await share(latest);},true));
         actions.append(button(t('editPlan'),async()=>{const latest=current();dialog.close();await create({base:latest});}));
         actions.append(button(t('schedule'),async()=>{const latest=current();dialog.close();await schedule(latest);}));
-        actions.append(button(t('createAgreement'),async()=>{const latest=current();dialog.close();await win.AgreementDialog.open({plan:latest});}));
-        const crowdfunding = button(win.i18n.t('agreement.funding.title'),async()=>{const latest=current();dialog.close();await win.AgreementDialog.open({plan:latest,electorate:'investors'});});
+        async function startAgreement(investors = false) {
+            await win.ensureOptionalTool('agreementEditor');
+            if (!body.isConnected) return;
+            const latest = current();
+            dialog.close();
+            if (investors) return win.AgreementDialog.open({ plan: latest, electorate: 'investors' });
+            return win.AgreementDialog.open({plan:latest});
+        }
+        actions.append(button(t('createAgreement'), () => startAgreement()));
+        const crowdfunding = button(win.i18n.t('agreement.funding.title'), () => startAgreement(true));
         crowdfunding.dataset.planAction = 'create-crowdfunding';
         actions.append(crowdfunding);
         if (!collaborationOnly) body.append(actions,win.PlanFileUI.planControls(row, { getRow: current }));

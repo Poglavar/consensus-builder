@@ -78,12 +78,6 @@
 .agreement-editor [data-agreement-persons] { display: grid; gap: var(--cb-space-3); min-width: 0; }
 .agreement-lens__row { display: flex; justify-content: center; }
 .agreement-lens .agreement-object-heading { margin: 0; }
-/* The lens in words (editor, agreement panel, mint dialog): the confirmation rule, then every member key. */
-.agreement-lens-summary { display: grid; gap: var(--cb-space-2); min-width: 0; }
-.agreement-lens-summary__rule { margin: 0; }
-.agreement-lens-summary__members { display: grid; gap: var(--cb-space-1); margin: 0; padding: 0; list-style: none; }
-.agreement-lens-summary__member { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-2); overflow-wrap: anywhere; }
-
 .agreement-persons-table { width: 100%; border-collapse: collapse; font-size: var(--cb-text-md); }
 .agreement-persons-table th, .agreement-persons-table td {
     padding: var(--cb-space-3) var(--cb-space-2);
@@ -271,20 +265,12 @@
     color: var(--cb-text-strong);
 }
 
-.agreement-hint {
-    margin: 0;
-    color: var(--cb-text-muted);
-    font-size: var(--cb-text-sm);
-    line-height: var(--cb-leading);
-}
-
 /* What the last click on the map did: added or removed a design. */
 .agreement-pick-status {
     color: var(--cb-text);
 }
 
-.agreement-notice,
-.agreement-alert {
+.agreement-notice {
     margin: 0;
     padding: var(--cb-space-2) var(--cb-space-3);
     border-radius: var(--cb-radius-md);
@@ -296,11 +282,6 @@
 .agreement-notice {
     background: var(--cb-warning-soft);
     color: var(--cb-warning-soft-ink);
-}
-
-.agreement-alert {
-    background: var(--cb-danger-soft);
-    color: var(--cb-danger-soft-ink);
 }
 
 /* ---- Designs: one checkbox row per applied design ---- */
@@ -351,10 +332,6 @@
     display: grid;
     gap: var(--cb-space-3);
     min-width: 0;
-}
-
-.agreement-table-scroll {
-    max-width: 100%;
 }
 
 .agreement-table {

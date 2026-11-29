@@ -345,6 +345,12 @@ it removed), `backend/test/park-planting.test.js` and `backend/test/frontend-str
 
 ## Lists and authoring boundaries
 
+The agreement record, store and list labels load with the map. `optional-tools-loader.js` loads
+the details panel for inspection, signing reviews and agreement term comparisons. Creating or
+editing an agreement loads the editor and its stylesheet. Both views reuse the wording in
+`agreement-presentation.js`. Ordinary Lists rows and plan comparisons use `AgreementList`
+for labels. Apartment funding in the 3D view loads its own scripts independently.
+
 The **Lists panel** contains **Designs**, **Plans**, and **Agreements** tabs. Each tab is one list: the
 server's published objects and this browser's drafts, one row per object (a browser's copy of a
 published object is its cache and joins that object's row). One **filters** section keeps the search,

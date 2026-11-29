@@ -360,7 +360,6 @@
                 win.MapShell.closeSheets();
                 return win.ClickStack.showPlan(plan, { designs: win.PlanComposition.localRecords(plan, { apiBase: win.DesignSync.apiBase() }), draft: !row.published });
             }
-            win.MapShell.closeSheets();
             return row.local ? win.AgreementPanel.open(row.local.id) : win.AgreementSync.openDetails(row.key);
         }
         async function share(row, kind) {
@@ -473,9 +472,7 @@
             }
             const grid = node('div', 'lists-actions__grid');
             if (kind !== 'agreements') grid.append(button(t('planDialog.createPlan'), () => choosePlanDesigns(), 'btn-primary', 'cb-icon-plan'));
-            if (kind === 'agreements') grid.append(button(t('agreement.list.create'), () => {
-                win.MapShell.closeSheets(); return win.AgreementDialog.open();
-            }, 'btn-primary', 'cb-icon-agreement'));
+            if (kind === 'agreements') grid.append(button(t('agreement.list.create'), () => win.AgreementDialog.open(), 'btn-primary', 'cb-icon-agreement'));
             grid.append(button(t({ designs: 'planCompare.titleDesigns', plans: 'planCompare.title', agreements: 'planCompare.titleAgreements' }[kind]), () => {
                 state.selecting = kind; state.purpose = 'compare'; state.selected.clear(); renderActions(); renderRows();
             }, '', 'table-columns'));
@@ -615,7 +612,7 @@
                 else badges.append(node('span', `cb-badge cb-badge--${row.published ? 'published' : 'draft'}`, t(row.published ? 'common.lifecycle.published' : 'common.lifecycle.draft')));
                 if (kind === 'agreements' && (row.record.onchain || row.record.status)) {
                     const status = row.record.onchain?.status || row.record.status;
-                    badges.append(node('span', 'cb-badge', win.AgreementPanel.chainStatusText(status)));
+                    badges.append(node('span', 'cb-badge', win.AgreementList.chainStatusText(status)));
                 }
                 // Read from the chain, alone or with our server, a row says which sources hold it.
                 if (marked && row.heldBy) {
@@ -636,7 +633,7 @@
                 }
                 item.append(badges);
                 if (kind === 'plans') item.append(node('p', 'sheet-note', t('agreement.list.designs', { count: row.record.content?.designCids.length ?? row.record.designCount })));
-                if (kind === 'agreements' && row.local) item.append(node('p', 'sheet-note', win.AgreementPanel.ruleShort(row.local.rule)));
+                if (kind === 'agreements' && row.local) item.append(node('p', 'sheet-note', win.AgreementList.ruleShort(row.local.rule)));
                 if (kind === 'agreements' && fundingRoundOf(row)) {
                     const funding = node('p', 'sheet-note lists-item__funding', t('planCompare.backing.chainReading'));
                     funding.dataset.fundingProgress = '';
@@ -661,11 +658,11 @@
                     actions.append(analysis.stats(win, doc, () => planOf(row), row.record));
                     actions.append(button(t('planDialog.createAgreement'), async () => {
                         const plan = await win.PlanWorkspace.resolve(await planOf(row));
-                        win.MapShell.closeSheets(); return win.AgreementDialog.open({ plan });
+                        return win.AgreementDialog.open({ plan });
                     }, '', 'cb-icon-agreement'));
                     actions.append(button(t('agreement.funding.title'), async () => {
                         const plan = await win.PlanWorkspace.resolve(await planOf(row));
-                        win.MapShell.closeSheets(); return win.AgreementDialog.open({ plan, electorate: 'investors' });
+                        return win.AgreementDialog.open({ plan, electorate: 'investors' });
                     }, '', 'cb-icon-agreement'));
                     actions.append(button(t('planDialog.schedule'), async () => {
                         const plan = await planOf(row);
