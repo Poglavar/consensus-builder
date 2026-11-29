@@ -2650,7 +2650,16 @@
         xrayZoomIn.className = 'cb-link';
         xrayZoomIn.textContent = threeI18n('threeMode.controls.xrayZoomIn', 'Zoom in');
         xrayZoomIn.addEventListener('click', zoomToApartments);
-        xrayZoomNote.append(xrayZoomText, ' ', xrayZoomIn);
+        const xrayZoomPart = document.createElement('span');
+        xrayZoomPart.className = 'three-xray-note__zoom';
+        xrayZoomPart.append(xrayZoomText, ' ', xrayZoomIn);
+        // The same note says why a design building the address names shows no floor plans.
+        const xrayUnappliedPart = document.createElement('span');
+        xrayUnappliedPart.className = 'three-xray-note__unapplied';
+        xrayUnappliedPart.hidden = true;
+        xrayUnappliedPart.textContent = threeI18n('threeMode.controls.xrayNotApplied',
+            'This design is not applied to your map, so X-ray cannot show its floor plans. Apply it to the map to see them.');
+        xrayZoomNote.append(xrayZoomPart, xrayUnappliedPart);
         threeContainer.appendChild(xrayZoomNote);
         xrayButton.addEventListener('click', () => {
             const fromPhoto = window.__mapModeState?.desired === 'photo';
@@ -11186,12 +11195,26 @@
         }
     }
 
-    // The zoom note shows while X-ray has buildings with floor plans but none of them up close.
+    // Whether the chosen building is a published design's (design::<cid>::…) that this browser has not
+    // applied: X-ray draws floor plans for applied designs only, and an address never applies one
+    // (docs/location-first.md), so an X-ray address opened elsewhere shows the design without them.
+    function chosenDesignUnapplied() {
+        const parts = apartmentAddress && buildingUnitLinks.apartmentLocator(apartmentAddress.building);
+        if (!parts || parts[0] !== 'design') return false;
+        const proposal = window.getProposalByIdOrHash?.(parts[1]) || window.DesignSync?.localCopyOf?.(parts[1]);
+        return !window.isApplied?.(proposal);
+    }
+
+    // The note under the X-ray toolbar: while X-ray has buildings with floor plans but none of them up
+    // close (with Zoom in), or while the chosen building's design is not applied here.
     function syncXrayZoomNote() {
         if (!xrayZoomNote) return;
         const xrayOn = isActive && !!xrayScope && !(realisticLayerActive && xrayScope === 'built');
         const planned = (floorPlanGroup?.children || []).some(group => group.visible && group.userData.detailBounds);
-        xrayZoomNote.hidden = !(xrayOn && planned && !xrayDetailShown);
+        const unapplied = xrayOn && xrayScope === 'proposed' && chosenDesignUnapplied();
+        xrayZoomNote.querySelector('.three-xray-note__zoom').hidden = unapplied;
+        xrayZoomNote.querySelector('.three-xray-note__unapplied').hidden = !unapplied;
+        xrayZoomNote.hidden = !(unapplied || (xrayOn && planned && !xrayDetailShown));
         // No storey to choose while the floor plans are too far to show (the zoom note's place on phones).
         if (floorCutawayControl) floorCutawayControl.hidden = !xrayOn || !floorCutawayLevels.length || !xrayZoomNote.hidden;
     }

@@ -6704,6 +6704,7 @@
             "closeXray": "Close X-ray",
             "xrayZoomNote": "Apartments are not visible at this zoom.",
             "xrayZoomIn": "Zoom in",
+            "xrayNotApplied": "This design is not applied to your map, so X-ray cannot show its floor plans. Apply it to the map to see them.",
             "xraySection": "X-ray floor plans",
             "xrayCount": "Storeys: {{floors}} · buildings: {{buildings}}",
             "xrayEmpty": "No floor plans available for the visible buildings.",

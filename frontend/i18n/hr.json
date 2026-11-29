@@ -6743,6 +6743,7 @@
             "closeXray": "Zatvori rendgenski prikaz",
             "xrayZoomNote": "Stanovi se ne vide na ovom povećanju.",
             "xrayZoomIn": "Približi",
+            "xrayNotApplied": "Ovaj projekt nije primijenjen na vašu kartu, pa X-ray ne može prikazati njegove tlocrte. Primijenite ga na kartu da biste ih vidjeli.",
             "xraySection": "Tlocrti u rendgenskom prikazu",
             "xrayCount": "Etaže: {{floors}} · Zgrade: {{buildings}}",
             "xrayEmpty": "Za vidljive zgrade nema dostupnih tlocrta etaža.",

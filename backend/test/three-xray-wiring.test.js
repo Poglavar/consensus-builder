@@ -638,7 +638,7 @@ describe('three-mode Xray wiring', () => {
         expect(fetch).toHaveBeenCalledExactlyOnceWith('http://api/streets/near?bbox=1%2C2%2C3%2C4', { signal: expect.any(AbortSignal) });
     });
     it('keeps one scope pressed and exposes access options while X-ray is active', () => {
-        const access = {}, select = {}, toolbar = {}, note = { hidden: true }, buttons = Object.fromEntries(['proposed', 'built']
+        const access = {}, select = {}, toolbar = {}, note = { hidden: true, querySelector: () => ({}) }, buttons = Object.fromEntries(['proposed', 'built']
             .map(scope => [scope, { setAttribute: vi.fn() }]));
         const [update, c] = extracted('updateXrayControls', `
             let xrayButton=null, xrayToolbar=this.toolbar, xrayScopeButtons=this.buttons;
@@ -646,7 +646,7 @@ describe('three-mode Xray wiring', () => {
             let floorCutawayControl=null, floorCutawaySelect=null, storeyUpButton=null, storeyDownButton=null, floorCutawayLevels=[], xrayNote=null;
             const sectionedModels=new Set();
             let xrayZoomNote=this.note, xrayDetailShown=false, isActive=true;
-            const floorPlanGroup={ children: [{ visible: true, userData: { detailBounds: {} } }] };`, { toolbar, buttons, access, select, note }, ['syncXrayZoomNote']);
+            const floorPlanGroup={ children: [{ visible: true, userData: { detailBounds: {} } }] };`, { toolbar, buttons, access, select, note }, ['syncXrayZoomNote', 'chosenDesignUnapplied']);
         for (const scope of ['built', 'proposed', null]) {
             c.xrayScope = scope;
             update();
@@ -748,5 +748,42 @@ describe('three-mode Xray wiring', () => {
         update(true);
         expect(c.state.answers.size).toBe(0);
         expect(disposed).toContain('b400');
+    });
+});
+
+describe('X-ray note', () => {
+    it("says why a chosen design building shows no floor plans while its design is not applied here, else keeps the zoom note", () => {
+        const zoom = { hidden: false }, unapplied = { hidden: true };
+        const note = { hidden: true, querySelector: selector => (selector.endsWith('__zoom') ? zoom : unapplied) };
+        const proposals = new Map();
+        const window = { getProposalByIdOrHash: id => proposals.get(id) || null, isApplied: proposal => proposal?.applied === true };
+        const [sync, c] = extracted('syncXrayZoomNote', '', { xrayZoomNote: note, window, floorCutawayControl: { hidden: false } }, ['chosenDesignUnapplied']);
+        Object.assign(c, { isActive: true, xrayScope: 'proposed', floorPlanGroup: { children: [] }, xrayDetailShown: false, floorCutawayLevels: [] });
+        const shown = () => (note.hidden ? 'none' : zoom.hidden ? 'unapplied' : 'zoom');
+        const cid = 'bafkrei' + 'a'.repeat(52);
+        c.apartmentAddress = { building: `design::${cid}::0`, unit: null };
+        // Not in this browser at all, then here but not applied: the note says so.
+        sync();
+        expect(shown()).toBe('unapplied');
+        proposals.set(cid, { applied: false });
+        sync();
+        expect(shown()).toBe('unapplied');
+        // Applied: nothing to explain.
+        proposals.set(cid, { applied: true });
+        sync();
+        expect(shown()).toBe('none');
+        // Only a design building in Proposed X-ray: a source building, or Built, says nothing of designs.
+        proposals.set(cid, { applied: false });
+        c.xrayScope = 'built';
+        sync();
+        expect(shown()).toBe('none');
+        c.xrayScope = 'proposed';
+        c.apartmentAddress = { building: 'almaty::osm::w1', unit: null };
+        sync();
+        expect(shown()).toBe('none');
+        // Buildings with floor plans, none up close: the zoom note with Zoom in, as before.
+        c.floorPlanGroup = { children: [{ visible: true, userData: { detailBounds: {} } }] };
+        sync();
+        expect(shown()).toBe('zoom');
     });
 });

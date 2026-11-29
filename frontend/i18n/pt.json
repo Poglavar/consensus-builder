@@ -5357,6 +5357,7 @@
             "closeXray": "Fechar raio X",
             "xrayZoomNote": "Os apartamentos não são visíveis com este zoom.",
             "xrayZoomIn": "Aproximar",
+            "xrayNotApplied": "Este projeto não está aplicado ao seu mapa, por isso os Raios X não podem mostrar as suas plantas. Aplique-o ao mapa para as ver.",
             "xraySection": "Plantas dos pisos em raios X",
             "xrayCount": "Pisos: {{floors}} · edifícios: {{buildings}}",
             "xrayEmpty": "Não há plantas dos pisos disponíveis para os edifícios visíveis.",

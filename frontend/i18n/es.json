@@ -6731,6 +6731,7 @@
             "closeXray": "Cerrar rayos X",
             "xrayZoomNote": "Los apartamentos no se ven con este zoom.",
             "xrayZoomIn": "Acercar",
+            "xrayNotApplied": "Este diseño no está aplicado en tu mapa, así que X-ray no puede mostrar sus planos. Aplícalo al mapa para verlos.",
             "xraySection": "Planos en vista de rayos X",
             "xrayCount": "Plantas: {{floors}} · Edificios: {{buildings}}",
             "xrayEmpty": "No hay planos disponibles para los edificios visibles.",
