@@ -310,10 +310,12 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 .three-storey-grab { cursor: ns-resize; }
 .three-storey-target { cursor: pointer; }
 
-/* Keep the building switch on the map while Layers is closed. */
+/* Keep the building switch on the map while Layers is closed. The bar and its note are the page's,
+   for the 2D map and the model view alike (xray-controls.js): map chrome, which sheets and the
+   docked panels open over. */
 #three-xray-toolbar.three-xray-toolbar {
     position: fixed;
-    z-index: var(--cb-z-editor-popup);
+    z-index: var(--cb-z-map-chrome);
     inset-block-start: max(12px, env(safe-area-inset-top));
     left: 50%;
     right: auto;
@@ -333,10 +335,11 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     backdrop-filter: blur(12px);
 }
 #three-xray-toolbar[hidden] { display: none; }
-/* Under the toolbar while the camera is too far for apartments, with Zoom in (three-mode.js). */
+/* Under the toolbar while the view is too far for apartments, with Zoom in, or while the chosen
+   design is not applied here (xray-controls.js). */
 .three-xray-zoom-note {
     position: fixed;
-    z-index: var(--cb-z-editor-popup);
+    z-index: var(--cb-z-map-chrome);
     inset-block-start: calc(max(12px, env(safe-area-inset-top)) + var(--cb-control-height) + 24px);
     left: 50%;
     transform: translateX(-50%);
@@ -1905,9 +1908,9 @@ body.three-scene-drawn #three-container.active {
     color: var(--cb-text-muted);
 }
 
-/* Suggested layouts on the 2D map (js/suggested-layouts-2d.js): the ground floor of the default
-   layout of each proposed building without a modelled interior, on its own SVG pane. The roles are
-   custom properties so the script can read the same values back for its inline path colours. */
+/* X-ray on the 2D map (js/xray-2d.js): the open storey of each proposed building's estimated layout,
+   on its own SVG pane. The roles are custom properties so the script can read the same values back
+   for its inline path colours. */
 :root {
     --suggested-layout-slab: var(--cb-surface);
     --suggested-layout-line: var(--cb-line-strong);
@@ -1969,6 +1972,24 @@ body.three-scene-drawn #three-container.active {
     color: var(--cb-text);
     border-color: var(--suggested-layout-flagged);
 }
+
+/* The open storey's flats, on a pane over the plan: a faint tint to hover and choose, the chosen flat
+   outlined, an offered flat in its reservation state's colour (as the Building overview's cells),
+   and a north-only flat outlined red as the model view paints it. */
+.cb-xray-flat {
+    stroke: var(--cb-primary);
+    stroke-opacity: 0.35;
+    fill: var(--cb-primary);
+    fill-opacity: 0.08;
+    cursor: pointer;
+}
+.cb-xray-flat:hover { fill-opacity: 0.3; stroke-opacity: 1; }
+.cb-xray-flat--reserved { fill: var(--cb-map-state-application); fill-opacity: 0.5; }
+.cb-xray-flat--available { fill: var(--cb-map-state-free); fill-opacity: 0.5; }
+.cb-xray-flat--unavailable { fill: var(--cb-map-state-stopped); fill-opacity: 0.5; }
+.cb-xray-flat--flagged { stroke: var(--suggested-layout-flagged); }
+.cb-xray-flat--chosen { stroke: var(--cb-primary); stroke-opacity: 1; fill-opacity: 0.4; }
+.leaflet-tooltip.cb-xray-flat-tooltip { font-size: var(--cb-text-sm); }
 
 /* ---- Before/after divider (js/ui/map-before-after.js) ----
    A second map clipped by a draggable divider inside a Leaflet container, above the host's panes.

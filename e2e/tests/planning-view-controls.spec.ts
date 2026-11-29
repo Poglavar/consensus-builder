@@ -81,10 +81,12 @@ test('layer shortcuts keep display settings, map location and keyboard focus acr
   await openPlanningSection(page, 'use-highlight');
   const shops = page.getByRole('checkbox', { name: 'Shops', exact: true });
   await shops.check();
+  // Floor plans holds X-ray on the 2D map too (it no longer sends to the model view); the model
+  // view, entered from its tile, keeps the planning state.
   await openPlanningSection(page, 'floor-plans');
-  await page.getByRole('button', { name: 'Explore floors in 3D' }).press('Enter');
-  await expect(page.locator('#three-mode-xray')).toBeFocused({ timeout: 15_000 });
-  await expect(page.locator('#three-container canvas')).toBeVisible();
+  await expect(page.locator('#three-mode-xray')).toBeVisible();
+  await page.locator('#mode-3d-toggle').click();
+  await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 15_000 });
   await expect.poll(selected).toBe(building.id);
   await openPlanningSection(page, 'use-highlight');
   await expect(shops).toBeChecked();

@@ -51,7 +51,24 @@
         return Math.abs(lat) <= 85.0511 && Math.abs(lng) <= 180 && zoom <= 24;
     }
 
-    function unitsForStorey(model, storey, layout) {
+    // A building laid out in several slices (the wings of a courtyard block, the parts of a stepped
+    // building) numbers each storey's flats across them, slice after slice, so each of its flats has its
+    // own `level::flat`. For each model in slice order: its storeys' first flat numbers (level → number).
+    function storeyStarts(models) {
+        const next = new Map();
+        return models.map(model => {
+            const starts = new Map();
+            for (const storey of model?.storeys || []) {
+                const first = next.get(storey.level) ?? 1;
+                starts.set(storey.level, first);
+                next.set(storey.level, first + (storey.units || []).filter(unit => unit.kind === 'apartment').length);
+            }
+            return starts;
+        });
+    }
+
+    // A storey's flats, numbered from `first` (storeyStarts) in the order of the layout.
+    function unitsForStorey(model, storey, layout, first = 1) {
         const suggested = model.suggested === true;
         const regions = layout.architecture.apartmentRegions || [];
         return (storey.units || []).filter(unit => unit.kind === 'apartment').map((unit, index) => {
@@ -59,9 +76,48 @@
                 : region.id === unit.id || region.targetId === unit.id);
             const region = candidates.length === 1 ? candidates[0] : null;
             // The flat keeps its number when an estimated layout is redrawn; the walls may move.
-            return { key: pack([storey.level, index + 1]), id: unit.id, ordinal: index + 1, areaM2: unit.areaM2,
+            return { key: pack([storey.level, index + first]), id: unit.id, ordinal: index + first, areaM2: unit.areaM2,
                 rooms: unit.rooms ?? null, regionId: region?.id ?? null };
         });
+    }
+
+    // A proposed building's address in its published design (design::cid::id), from the page: the
+    // design's published CID and the building's authored feature ID, else its index in the immutable
+    // revision (generated rule features and older designs). Null for an unpublished design.
+    function designBuildingOf(feature, win) {
+        const props = feature?.properties || {};
+        const proposal = props.proposalId != null && win.proposalStorage?.getProposal?.(props.proposalId);
+        const cid = proposal && win.DesignSync?.publishedCid(proposal, win.getBackendBase?.());
+        return designBuilding(cid, props.sourceFeatureId ?? feature?.id ?? props.id ?? props.buildingIndex);
+    }
+
+    // Whether `building` is a published design's (design::<cid>::…) that is not applied on this map:
+    // X-ray draws floor plans for applied designs only, and an address never applies one
+    // (docs/location-first.md), so an X-ray address copied from another browser shows the design
+    // without them. Opening that address makes a local copy, so own and shared designs look alike here.
+    function unappliedDesign(building, win) {
+        const parts = apartmentLocator(building);
+        if (!parts || parts[0] !== 'design') return false;
+        const proposal = win.getProposalByIdOrHash?.(parts[1]) || win.DesignSync?.localCopyOf?.(parts[1]);
+        return !win.isApplied?.(proposal);
+    }
+
+    // Writes X-ray's view into a page address (URL): the scope, a view-wide Access, and the chosen
+    // building, apartment and open storey while the building has a shareable address.
+    function writeXray(url, { scope, access, building, unit, storey }) {
+        const params = url.searchParams;
+        if (scope) params.set('xray', scope);
+        else params.delete('xray');
+        if (!scope || !access || access === 'auto') params.delete('access');
+        else params.set('access', access);
+        const shared = !!building && !!apartmentLocator(building);
+        if (shared) params.set('xrayBuilding', building);
+        else params.delete('xrayBuilding');
+        if (shared && unit) params.set('unit', unit);
+        else params.delete('unit');
+        if (shared && storey !== null && storey !== undefined) params.set('storey', String(storey));
+        else params.delete('storey');
+        return url;
     }
 
     function read(search) {
@@ -86,8 +142,10 @@
         else url.searchParams.set('existing', 'ghost');
         if (suggested && access && access !== 'auto') url.searchParams.set('access', access);
         const [lng, lat] = center;
-        return mapShare.link(url, { ...context, settings: null, rotate: false, mode: 'model', at: `${lat},${lng},19`,
-            camera: { targetLat: lat, targetLng: lng, headingDeg: 0, pitchRad: -1.52, range: 95 } });
+        // It opens in the view it was copied from: the 2D map's X-ray, else the model view looking down.
+        const mode = context.mode === '2d' ? '2d' : 'model';
+        return mapShare.link(url, { ...context, settings: null, rotate: false, mode, at: `${lat},${lng},19`,
+            camera: mode === '2d' ? null : { targetLat: lat, targetLng: lng, headingDeg: 0, pitchRad: -1.52, range: 95 } });
     }
 
     function offerLink(base, mapShare, context, offer) {
@@ -98,5 +156,6 @@
             suggested: !!offer.access, access: offer.access || 'auto', center: [lng, lat] });
     }
 
-    return { nativeBuilding, designBuilding, unitsForStorey, read, link, offerLink, apartmentLocator, apartmentUnitLocator, apartmentLocation, flatKey, flatHash };
+    return { nativeBuilding, designBuilding, designBuildingOf, unappliedDesign, writeXray, storeyStarts, unitsForStorey, read, link, offerLink,
+        apartmentLocator, apartmentUnitLocator, apartmentLocation, flatKey, flatHash };
 });

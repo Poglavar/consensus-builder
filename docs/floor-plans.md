@@ -7,9 +7,9 @@ pieces fit, and what is still open. The storage and import contract is specified
 [`docs/building-floor-models.md`](building-floor-models.md); the agency evidence pipeline in
 [private Novogradnje producer workflow](https://github.com/Poglavar/zagreb-novogradnje/blob/main/backend/floor-plans/README.md). Dates are 2026.
 
-Open **Buildings and massing → Display → Floor plans**. In 2D, turn on estimated ground floors
-or choose **Explore floors in 3D**. In X-ray, **Built** opens existing interiors and **Proposed**
-opens design interiors.
+Open **Buildings and massing → Display → Floor plans** and choose **X-ray**, on the 2D map or in the
+model view. In X-ray, **Proposed** opens design interiors (on the 2D map, drawn from above at the open
+storey) and **Built** opens existing interiors (model view).
 
 ## Status at a glance
 
@@ -273,17 +273,23 @@ sequenceDiagram
   repository (`src/planner`, `test/planner`, README "Planner" and its release notes); copies here are never edited.
   `frontend/js/default-floor-plan-worker.js` is the app's worker that loads it.
 - `frontend/js/estimated-layout-inputs.js` — a building's layout request, built one way for every view:
-  the subject the Planned form draws (its build-out), stepped parts, height, the facade design's bay
-  width, the stated use's rules, parcels, neighbours from the whole footprint pools, the view's Access
-  and the roads below. A building planned in two views gets the same flats, so a flat's number in an
-  X-ray address names the same flat in both.
+  the subject the Planned form draws (its build-out; a stepped building's first part), stepped parts,
+  height, the facade design's bay width, the stated use's rules, parcels, neighbours from the whole
+  footprint pools, the view's Access and the roads below.
+- `frontend/js/estimated-layouts.js` — the page's estimated layouts, the one source of a building's
+  flats and flat numbers for the model view and the 2D map. A building is planned once per page under
+  its identity (design and index, form, height, rules, Access, Planned form) and both views get that
+  layout. Before planning, its street cell and the footprints around it are loaded wherever the camera
+  or the map is; a building whose streets or neighbours cannot be loaded gets no layout rather than one
+  with other flats, and the note says how many. One worker, one calculation at a time; a design or
+  parcel change plans again.
 - `frontend/js/three-mode.js` draws the **Proposed** and **Built** X-ray views and provides the
   persistent scope buttons. The URL carries `xray=proposed` or `xray=built`. The **Access** select
   in Layers passes `accessOverride` to the planner. North-only apartments receive a red overlay. Roads for
   the entrance side are street centrelines from `GET /streets/near` once per ~500 m cell, the plan's
-  own applied corridors, and road parcels of the fabric; each source is optional. Until streets
-  arrive the entrance takes the longest facade and the note says so; their arrival drops the cache
-  and rebuilds once. Clicking a building opens the parcel panel with its suggested layout (cores,
+  own applied corridors, and road parcels of the fabric; a city without them gets an entrance on the
+  longest facade. Layouts come from estimated-layouts.js, which waits for a building's streets, so
+  the note says while street data loads. Clicking a building opens the parcel panel with its suggested layout (cores,
   apartments per storey, rooms) or the reason nothing fits; the proposal panel totals its buildings.
 - `frontend/js/proposals/plan-units.js` — Plan stats and Compare plans count apartments from the
   same generator: every new and remaining building of a plan is laid out (no roads; the entrance
@@ -295,13 +301,17 @@ sequenceDiagram
   layout (too small for a stair core, another or no stated use, an existing building, an uploaded
   model without floor plans, no height) keeps the per-m² rule of plan-yield.js.
   The cells spin until the count arrives.
-- `frontend/js/suggested-layouts-2d.js` — the 2D counterpart: the "Estimated layouts (ground
-  floor)" toggle in Buildings and massing → Display → Floor plans (`?suggested2d=1`) draws the ground
-  floor of every suggested layout on the map from the same generator and `floorPlanToGeoJSON`, on
-  its own pane above the proposed-buildings canvas, from zoom 17 for the buildings in view plus a
-  margin. A slice with no layout is a red dashed outline whose reasons follow the pointer. It
-  rebuilds when proposals or the parcel fabric change and when the map moves; street data is not
-  fetched in 2D, so the entrance takes the longest facade there.
+- `frontend/js/xray-2d.js` — X-ray on the 2D map: from zoom 17, each proposed building in view at
+  its open storey (the chosen building's cut, the others' tops, or every building's cut while none is
+  chosen), from estimated-layouts.js and `floorPlanToGeoJSON`, on its own pane above the
+  proposed-buildings canvas, with its flats on a pane above that to hover (name, reservation state)
+  and click (the flat is chosen; the plot below keeps its own clicks elsewhere). A slice with no
+  layout is a red dashed outline whose reasons follow the pointer. Built X-ray stays in the model view.
+- `frontend/js/xray-controls.js` — X-ray's one set of controls for both views: the row in Floor
+  plans (X-ray, Access, the note), the bar (scope, apartments, storey ▲ select ▼, ×), the note under
+  it and the apartments panel. The view on screen attaches its handlers; the page address (`xray`,
+  `xrayBuilding`, `unit`, `storey`, `access`) carries the choice across views, and a copied link
+  opens the view it was copied from.
 - `frontend/js/three-floor-plans.js` — a cooler palette for `suggested: true` models and a
   `suggestedBuildings` count in summaries.
 - `frontend/js/building-floor-plans.js` — the validator accepts `source.kind = 'generated'` only
@@ -310,11 +320,15 @@ sequenceDiagram
   derived at display time and never stored.
 - Tests here: `backend/test/interior-viewer-receipt.test.js` (the copy is the release its receipt names),
   `default-floor-plan-worker.test.js` (the app's worker returns the planner's plan), `building-use.test.js` (Access
-  and `set_access`), `plan-units.test.js`, `suggested-layouts-2d.test.js`, `clip-failure-authoring.test.js`, new cases
+  and `set_access`), `plan-units.test.js`, `estimated-layout-inputs.test.js`, `estimated-layouts.test.js`, `xray-2d.test.js`,
+  `clip-failure-authoring.test.js`, `e2e/tests/xray-2d.spec.ts`, new cases
   in `three-xray-wiring.test.js`, `three-floor-plans.test.js`. The planner's own tests are in interior-viewer.
 
-Nothing is persisted: the generated `floorPlans` exist in the scene and an in-memory cache keyed by
-proposal, building index, slice geometry, storeys, storey height, front and neighbours.
+Nothing is persisted: the generated `floorPlans` exist in the scene, the page's layouts
+(estimated-layouts.js, one per building identity) and the worker's cache keyed by proposal, building
+index, slice geometry, storeys, storey height, front and neighbours. So a flat number in an address
+is the same in both views of a page, and the same in another browser only while the planner, the
+street data and the neighbouring footprints it was planned from are the same.
 
 ### Limitations
 

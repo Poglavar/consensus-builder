@@ -330,13 +330,6 @@ function toggleLayer(layerType) {
         }
     }
 
-    // Ground-floor layouts in Buildings and massing draw from building zoom.
-    if (layerType === 'suggestedLayouts') {
-        const showSuggested = !!document.getElementById('showSuggestedLayouts')?.checked;
-        if (showSuggested) announceBuildingZoomGate();
-        window.__suggestedLayouts2D.setEnabled(showSuggested);
-    }
-
     if (layerType === 'blocks') {
         // This is now primarily handled by toggleAccordion for the 'blocks' section.
         // updateBlockButtonStates() is called from there.
@@ -534,11 +527,7 @@ function updateParcelsCheckboxByZoom(within) {
 
         // Leaflet building overlays require building zoom.
         const showProposedBuildingsCheckbox = document.getElementById('showProposedBuildings');
-        const showSuggestedLayoutsCheckbox = document.getElementById('showSuggestedLayouts');
-        [showProposedBuildingsCheckbox, showSuggestedLayoutsCheckbox].forEach(cb => {
-            if (!cb) return;
-            cb.disabled = !within;
-        });
+        if (showProposedBuildingsCheckbox) showProposedBuildingsCheckbox.disabled = !within;
     } catch (_) { }
 }
 

@@ -85,6 +85,10 @@ describe('current-map sharing', () => {
         });
         expect(url.searchParams.has('suggested')).toBe(false);
         expect(url.searchParams.has('suggestedExisting')).toBe(false);
+        // X-ray shows on the 2D map too, so its share keeps it; the photo view's does not.
+        const flat = capture({ map: { getCenter: () => ({ lat: 45, lng: 16 }), getZoom: () => 19 },
+            __mapModeState: { desired: '2d' }, PlanningScene: { settings: () => ({}) }, location: { search: '?xray=proposed&access=corridor' } });
+        expect(Object.fromEntries(new URL(link('https://app.example.test/', flat)).searchParams)).toMatchObject({ xray: 'proposed', access: 'corridor' });
     });
     it('writes the zoom the 3D camera stands for, the one the 2D map takes on leaving 3D', () => {
         const context = capture({

@@ -40,8 +40,8 @@
         const offers = doc.createElement('button');
         offers.type = 'button';
         offers.className = 'btn';
-        // Who holds the flat and its offers on chain (PropertyAssetDialog), as a plot's Ownership tab shows them.
-        offers.textContent = t('threeMode.controls.apartmentOwnership', 'Ownership');
+        // Who holds the flat and its offers on chain (PropertyAssetDialog): named as a plot's Ownership tab.
+        offers.textContent = t('panel.parcel.tabOwnership', 'Ownership');
         function offerButton(direction) {
             const button = doc.createElement('button');
             button.type = 'button';

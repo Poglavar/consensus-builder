@@ -34,7 +34,8 @@
         if (settings) for (const key of ['planningSource', 'planningScenario']) {
             if (source.has(key)) settings[key] = source.get(key);
         }
-        if (settings && mode === 'model') for (const key of ['xray', 'access']) {
+        // X-ray is shown on the 2D map and in the model view.
+        if (settings && (mode === 'model' || mode === '2d')) for (const key of ['xray', 'access']) {
             if (source.has(key)) settings[key] = source.get(key);
         }
         return { mode, at: [lat, lng, Math.round(zoom * 100) / 100].join(','),

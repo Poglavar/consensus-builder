@@ -318,6 +318,8 @@ function drawRoadVisualization(metrics) {
 // building cells under it, each from the city's sources (cached cells answer at once). Corridor tools
 // load the buildings along DRAWN geometry this way — the pool otherwise only covers viewports the user
 // happened to view, and a building never loaded can never be detected, prompted for, or demolished.
+// It answers { failed: true } when a cell could not be loaded (estimated layouts wait rather than plan
+// without their neighbours), otherwise { failed: false } or nothing (no sources here).
 async function ensureBuildingFootprintsForBounds(rawBounds) {
     if (!rawBounds) return;
     let bounds = null;
@@ -475,9 +477,11 @@ async function fetchBuildingCells(bounds, { announce = false } = {}) {
             updateStatus(landed || summary.cached ? `Loaded existing buildings in ${summary.loaded} of ${summary.total} areas${standIn}`
                 : 'No existing buildings surveyed here');
         }
+        return { failed: !!summary.failed };
     } catch (error) {
-        if (error?.name === 'AbortError') return;
+        if (error?.name === 'AbortError') return { failed: true };
         console.error(`[${new Date().toISOString()}] [buildings] cell load failed`, error);
+        return { failed: true };
     } finally {
         buildingFetchesInFlight -= 1;
         if (!buildingFetchesInFlight) window.PlanningLoading?.set('existing', 'map', false);

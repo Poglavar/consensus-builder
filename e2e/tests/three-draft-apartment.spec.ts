@@ -167,7 +167,7 @@ test('a private proposed residential building selects apartments in X-ray withou
   await expect.poll(() => page.evaluate(id => !!(window as any).proposalStorage?.getProposal(id), designId)).toBe(true);
 });
 
-test('X-ray hides the apartments panel while the camera is too far for apartments, says so, and Zoom in brings them back; 2D never shows it', async ({ mockApi: page }) => {
+test('X-ray hides the apartments panel while the camera is too far for apartments, says so, and Zoom in brings them back; X-ray goes on on the 2D map', async ({ mockApi: page }) => {
   test.setTimeout(90_000);
   await mockBuildingScene(page);
   await openCity(page);
@@ -207,8 +207,11 @@ test('X-ray hides the apartments panel while the camera is too far for apartment
   await expect(note).toBeHidden();
   await expect(panel).toBeVisible();
 
-  // Leaving the model view takes the panel with it, though X-ray stays on for the next visit.
+  // Leaving the model view, X-ray goes on on the 2D map with the same bar. The private design's
+  // building has no address to carry across, so no panel until a flat is chosen there.
   await page.locator('#mode-2d-toggle').click();
+  await expect(page.locator('#three-xray-toolbar')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().scope)).toBe('proposed');
   await expect(panel).toBeHidden();
   await expect(note).toBeHidden();
 });

@@ -23,7 +23,7 @@ function extracted(name, variables = '', stubs = {}, helpers = []) {
     const calls = [];
     // Functions are extracted from a long-lived closure. Keep its inert runtime state
     // available to the VM, while each characterization supplies the dependencies it uses.
-    const context = { console, window: {}, apartmentHover: { clear() {}, invalidate() {}, select() {} }, refreshSettledSuggestedStreets() {},
+    const context = { console, AbortController, window: {}, apartmentHover: { clear() {}, invalidate() {}, select() {} }, refreshSettledSuggestedStreets() {},
         apartmentAddress: null, stackFocusGroup: null, writeXrayView() {},
         builtDisplay: 'solid', nativeApartmentBuilding: () => null, registerApartmentBuilding() {}, refreshApartmentSelection() {},
         buildingUnitLinks: require('../../frontend/js/building-unit-links.js'),
@@ -36,6 +36,18 @@ function extracted(name, variables = '', stubs = {}, helpers = []) {
     const code = `${variables}\n${Array.from(Object.entries(stubs)).map(([key]) => `const ${key}=this.${key};`).join('\n')}\n${[name, ...helpers, ...shared].map(helper => declarations.get(helper)).join('\n')}\nthis.fn=${name};`;
     vm.runInNewContext(code, context);
     return [context.fn, context];
+}
+
+// The page's estimated layouts (estimated-layouts.js) for a stubbed page: one cell of `streets`, the
+// page's footprint loader, and `plan` standing in for the worker.
+function layoutsService(page, streets, plan) {
+    const inputs = require('../../frontend/js/estimated-layout-inputs.js');
+    const service = require('../../frontend/js/estimated-layouts.js').create({
+        inputs, turf: page.turf, context: { streetCellKey: () => 'cell', hashText: JSON.stringify },
+        readStreets: async () => streets(), ensureFootprints: async () => undefined, plan: async (subject, context) => plan(subject, context),
+        env: (options, streetsFor) => inputs.pageEnv(page, { ...options, streetsFor })
+    });
+    return () => service;
 }
 
 describe('building hue', () => {
@@ -240,7 +252,7 @@ describe('three-mode Xray wiring', () => {
         const rebuild = vi.fn();
         const [set, context] = extracted('setXrayScope', '', {
             rebuild3DBuildingsOnly: rebuild, updateFloorModelLoads: vi.fn(), reconcileExistingFloorPlans: vi.fn(),
-            applyModelSections: vi.fn(), updateXrayControls: vi.fn(), invalidateThreeView: vi.fn()
+            applyModelSections: vi.fn(), updateXrayControls: vi.fn(), invalidateThreeView: vi.fn(), stopLayoutWaits: vi.fn()
         });
         for (const scope of ['proposed', 'built', null]) {
             set(scope);
@@ -248,6 +260,8 @@ describe('three-mode Xray wiring', () => {
         }
         set(null);
         expect(rebuild).toHaveBeenCalledTimes(3);
+        // The layouts the old scope was waiting for are no longer waited for.
+        expect(context.stopLayoutWaits).toHaveBeenCalledTimes(3);
     });
     it("an arriving floor model adds only its building's group, rebuilds nothing, and its drop restores only that shell", async () => {
         const proximity = require('../../frontend/js/floor-plan-proximity.js');
@@ -476,19 +490,19 @@ describe('three-mode Xray wiring', () => {
             appendBuildingFloorPlans: vi.fn(() => true), polygonFeatureToMeshes: vi.fn(() => [{ userData: {} }]), createBuildingSlices: vi.fn(), appendFlaggedFlats: vi.fn(),
             ...(overrides.stubs || {})
         };
-        stubs.planSuggestedBuilding = (feature, context) => stubs.suggestedPlanContext.planBuilding(feature, context);
-        // The layout inputs read the page as the 2D map does (estimated-layout-inputs.js): the same stubs, on window.
-        stubs.layoutInputs = require('../../frontend/js/estimated-layout-inputs.js');
+        // The page's layouts (estimated-layouts.js), the one source of flats the 2D map uses too: the real
+        // service, reading the page as both views do (estimated-layout-inputs.js) from the same stubs.
         stubs.window = { ...stubs.window, turf: stubs.turf, estimateBuildingHeightMeters: stubs.estimateBuildingHeightMeters,
             __threeBuildingFacades: stubs.buildingFacades, __defaultFloorPlanContext: { regionOf: () => 'HR', ...stubs.suggestedPlanContext } };
+        stubs.layoutsPage = layoutsService(stubs.window, () => stubs.suggestedStreetsFor(), (subject, context) => stubs.suggestedPlanContext.planBuilding(subject, context));
         const [append, c] = extracted('appendSuggestedFloorPlans', `
             let xrayScope=${JSON.stringify(overrides.scope === undefined ? 'proposed' : overrides.scope)}, floorPlanGroup={}, floorPlanErrors=0, buildingsWorkGeneration=0, isActive=true;
-            let plannedRepresentation='both', buildOutDisplaySalt=0, suggestedAccess='${overrides.access || 'auto'}';
+            let plannedRepresentation='both', buildOutDisplaySalt=0, suggestedAccess='${overrides.access || 'auto'}', layoutAbort=new AbortController();
             const suggestedPlanCache=new Map(), suggestedSteppedDone=new Map();
             const suggestedPlanTotals={buildings:0,slices:0,flagged:0,apartments:0,cores:0,northFlats:0,pendingStreets:false};
             const buildingMaterials={flagged:'flagged-material',massing:'massing-material'};
             this.totals=suggestedPlanTotals;
-        `, stubs, ['layoutEnv']);
+        `, stubs, ['layoutOptions']);
         return { append, c, slices };
     }
     it('appendSuggestedFloorPlans stays out of the way outside Proposed X-ray, and never second-guesses evidence', async () => {
@@ -619,29 +633,6 @@ describe('three-mode Xray wiring', () => {
         expect(paint(group, { summary: { flats: [] }, floorPlans: result.floorPlans })).toBe(0);
         expect(paint(true, result)).toBe(0); // an already drawn model is not repainted
     });
-    it('suggestedStreetsFor fetches a missing cell once, reports the wait and reuses the result', async () => {
-        const { createStreetLoader } = require('../../frontend/vendor/interior-viewer/interior-planner.js').context;
-        const fetch = vi.fn(async () => ({ ok: true, json: async () => ({ features: ['loaded-street'] }) }));
-        const [streetsFor, c] = extracted('suggestedStreetsFor', `
-            let suggestedStreetLoader=null;
-            const suggestedPlanTotals={pendingStreets:false}; this.totals=suggestedPlanTotals;`, {
-            suggestedPlanContext: { streetCellKey: feature => feature.cell, streetCellBbox: () => [1, 2, 3, 4], createStreetLoader },
-            turf: { bbox: () => [0, 0, 1, 1] }, window: { getBackendBase: () => 'http://api', fetch },
-            layoutInputs: require('../../frontend/js/estimated-layout-inputs.js'),
-            camera: { updateMatrixWorld() {}, projectionMatrix: {}, matrixWorldInverse: {}, position: {} },
-            xrayBox: { min: { set() {} }, max: { set() {} }, distanceToPoint: () => 0 },
-            xrayViewProjection: { multiplyMatrices() {} }, xrayFrustum: { setFromProjectionMatrix() {}, intersectsBox: () => true },
-            lifeMercatorK: () => 1, floorPlanProximity: { DETAIL_DEFAULTS: { radiusM: 200 } },
-            latLngToXY: (lat, lng) => [lng, lat], estimateBuildingHeightMeters: () => 1
-        });
-        const feature = { cell: 'fresh', geometry: {} };
-        expect(c.totals.pendingStreets).toBe(false);
-        expect(streetsFor(feature)).toBeNull();
-        expect(streetsFor(feature)).toBeNull();
-        expect(c.totals.pendingStreets).toBe(true);
-        await vi.waitFor(() => expect(streetsFor(feature)).toEqual(['loaded-street']));
-        expect(fetch).toHaveBeenCalledExactlyOnceWith('http://api/streets/near?bbox=1%2C2%2C3%2C4', { signal: expect.any(AbortSignal) });
-    });
     it('keeps one scope pressed and exposes access options while X-ray is active', () => {
         const access = {}, select = {}, toolbar = {}, note = { hidden: true, querySelector: () => ({}) }, buttons = Object.fromEntries(['proposed', 'built']
             .map(scope => [scope, { setAttribute: vi.fn() }]));
@@ -699,10 +690,15 @@ describe('three-mode Xray wiring', () => {
         const disposed = [];
         const parent = { remove: vi.fn() };
         const camera = { position: { x: 0, y: 0, z: 600 } };
+        const page = { buildingFeaturePool: pool, proposedBuildings: [], STOREY_HEIGHT_M: 3, ensureBuildingFootprintsForBounds: ensure,
+            BuildingUse: require('../../frontend/js/building-use.js'), BuildingHeight: require('../../frontend/js/building-height.js'),
+            turf: { bbox: feature => feature === 'circle' ? [-1, -1, 1, 1] : [feature.x, 0, feature.x, 0] }, __defaultFloorPlanContext: { neighbourPool: () => [] } };
+        // The page's layouts plan one at a time, as the worker requires.
+        const layouts = layoutsService(page, () => [], (subject, context) => planBuilding(subject, context))();
         const [update, c] = extracted('updateSuggestedExistingLayouts', `
             let xrayScope='built', isActive=true, realisticLayerActive=false, floorPlanGroup={}, buildingsWorkGeneration=0, buildingBuildPending=false;
             let nearbyBuildingsRevision=0, nearbyProposalBuildingsKey='near', floorPlanErrors=0, suggestedAccess='corridor';
-            let plannedRepresentation='both', buildOutDisplaySalt='';
+            let plannedRepresentation='both', buildOutDisplaySalt='', layoutAbort=new AbortController();
             let existingBuildingsGroup={ visible: true }, origin3857={ x: 0, y: 0 }, apartmentAddress=null, nearbyProposalBuildings=this.records;
             const SUGGESTED_EXISTING_CAP=3, FLOOR_MODEL_RECHECK_M=20, suggestedFloorPlans={}, renderedFloorPlanKeys=new Set();
             const suggestedPlanTotals={ existing: 0, existingCapped: false }; this.totals=suggestedPlanTotals;
@@ -712,19 +708,17 @@ describe('three-mode Xray wiring', () => {
             this.state=suggestedExisting;
             const suggestedExistingCentres = new WeakMap();`, {
             records, camera, floorPlanProximity: require('../../frontend/js/floor-plan-proximity.js'),
-            window: { buildingFeaturePool: pool, proposedBuildings: [], STOREY_HEIGHT_M: 3, ensureBuildingFootprintsForBounds: ensure,
-                BuildingUse: require('../../frontend/js/building-use.js'), BuildingHeight: require('../../frontend/js/building-height.js'),
-                turf: { bbox: feature => feature === 'circle' ? [-1, -1, 1, 1] : [feature.x, 0, feature.x, 0] }, __defaultFloorPlanContext: { neighbourPool: () => [] } },
-            layoutInputs: require('../../frontend/js/estimated-layout-inputs.js'), suggestedStreetsFor: () => null,
+            window: page, layoutsPage: () => layouts,
+
             L: { latLng: (lat, lng) => ({ lat, lng }), CRS: { EPSG3857: { project: ({ lat, lng }) => ({ x: lng, y: lat }) } } },
             turf: { bbox: feature => feature === 'circle' ? [-1, -1, 1, 1] : [feature.x, 0, feature.x, 0], circle: () => 'circle', point: c => c },
             lifeMercatorK: () => 1, xyToLatLng: (x, y) => ({ lng: x, lat: y }), building3DHeightMeters: bld => bld.z_max - bld.z_min,
-            planSuggestedBuilding: (feature, context) => planBuilding(feature, context), suggestedPlanContext: { neighbourPool: () => [] },
+            suggestedPlanContext: { neighbourPool: () => [] },
             reportThreeClip: vi.fn(), updateXrayControls: vi.fn(), invalidateThreeView: vi.fn(),
             floorPlanRenderer: { disposeGroup: group => disposed.push(group.userData.id) },
             appendBuildingFloorPlans: vi.fn(async feature => ({ isObject3D: true, parent, userData: { id: feature.properties.id, floorPlanKey: feature.properties.id } }))
         }, ['ensureSuggestedExistingPool', 'suggestedExistingCandidates', 'suggestedExistingRecords', 'planSuggestedExisting',
-            'suggestedExistingInScope', 'removeSuggestedExistingGroups', 'syncSuggestedExistingTotals', 'resetSuggestedExisting', 'layoutEnv']);
+            'suggestedExistingInScope', 'removeSuggestedExistingGroups', 'syncSuggestedExistingTotals', 'resetSuggestedExisting', 'layoutOptions']);
         // X-ray Built switched on from a high overview: nothing is planned, no footprints are asked for.
         update(true);
         await flush();

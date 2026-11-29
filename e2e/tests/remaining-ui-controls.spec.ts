@@ -372,7 +372,7 @@ test.describe('Remaining UI controls @features', () => {
     await expect.poll(() => page.evaluate(() => (window as any).__mintedParcelIds)).toEqual(['TEST-PARCEL-2']);
   });
 
-  test('suggested-layout checkbox draws and clears the generated 2D floor plan', async ({ mockApi: page }) => {
+  test('X-ray on the 2D map draws a proposed building\'s estimated storey and clears it on close', async ({ mockApi: page }) => {
     await openCity(page);
     await page.evaluate(async ({ parcelId, geometry }) => {
       const w = window as any;
@@ -384,16 +384,19 @@ test.describe('Remaining UI controls @features', () => {
       w.dispatchEvent(new Event('proposedBuildingsUpdated'));
     }, { parcelId: PARCEL_ID, geometry: PARCEL_GEOMETRY });
     await openPlanningSection(page, 'floor-plans');
-    const checkbox = page.locator('#showSuggestedLayouts');
-    await expect(checkbox).toBeVisible();
-    await expect(checkbox).not.toBeChecked();
-    expect(await page.evaluate(() => (window as any).__suggestedLayouts2D.isEnabled())).toBe(false);
-    await checkbox.check();
-    await expect.poll(() => page.evaluate(() => (window as any).__suggestedLayouts2D.isEnabled())).toBe(true);
-    await expect.poll(() => page.evaluate(() => (window as any).__suggestedLayouts2D.snapshot().drawn)).toBeGreaterThan(0);
-    await checkbox.uncheck();
-    await expect.poll(() => page.evaluate(() => (window as any).__suggestedLayouts2D.isEnabled())).toBe(false);
-    await expect.poll(() => page.evaluate(() => (window as any).__suggestedLayouts2D.snapshot().drawn)).toBe(0);
+    const xray = page.locator('#three-mode-xray');
+    await expect(xray).toBeVisible();
+    await expect(xray).toHaveAttribute('aria-pressed', 'false');
+    await xray.click();
+    await expect(xray).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#three-xray-toolbar')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().drawn)).toBeGreaterThan(0);
+    await expect.poll(() => new URL(page.url()).searchParams.get('xray')).toBe('proposed');
+    await page.locator('#three-xray-close').click();
+    await expect(xray).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#three-xray-toolbar')).toBeHidden();
+    await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().drawn)).toBe(0);
+    expect(new URL(page.url()).searchParams.has('xray')).toBe(false);
   });
 
   test('station height and bearing controls synchronize and save their new values', async ({ mockApi: page }) => {

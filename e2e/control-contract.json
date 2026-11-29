@@ -794,11 +794,9 @@
       "controlType": "button"
     },
     {
-      "id": "control-d4df161a4e2117-1",
+      "id": "control-668630620fcf16-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"chat-button\" class=\"map-shell-button map-shell-button--avatar\" data-sheet-target=\"chat-sheet\" aria-controls=\"chat-sheet\" aria-expanded=\"false\" data-i18n-key=\"chat.title\" data-i18n-attr=\"title,aria-label\">",
-      "interaction": "click",
-      "controlType": "button"
+      "markup": "<button type=\"button\" id=\"buildout-clock-button\" class=\"map-shell-button\" aria-controls=\"buildout-clock\" aria-expanded=\"false\" title=\"Build-out over time\" aria-label=\"Build-out over time\" data-i18n-key=\"buildout.open\" data-i18n-attr=\"title,aria-label\" hidden>"
     },
     {
       "id": "control-596613e7756a54-1",
@@ -808,9 +806,11 @@
       "controlType": "button"
     },
     {
-      "id": "control-668630620fcf16-1",
+      "id": "control-d4df161a4e2117-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"buildout-clock-button\" class=\"map-shell-button\" aria-controls=\"buildout-clock\" aria-expanded=\"false\" title=\"Build-out over time\" aria-label=\"Build-out over time\" data-i18n-key=\"buildout.open\" data-i18n-attr=\"title,aria-label\" hidden>"
+      "markup": "<button type=\"button\" id=\"chat-button\" class=\"map-shell-button map-shell-button--avatar\" data-sheet-target=\"chat-sheet\" aria-controls=\"chat-sheet\" aria-expanded=\"false\" data-i18n-key=\"chat.title\" data-i18n-attr=\"title,aria-label\">",
+      "interaction": "click",
+      "controlType": "button"
     },
     {
       "id": "control-54cec8d0212fae-1",
@@ -1018,16 +1018,14 @@
       "markup": "<button type=\"button\" class=\"cb-link\" data-map-modes=\"2d\" data-open-mode=\"model\" data-reveal-control=\"three-mode-facades\" data-i18n-key=\"planningViews.openModel\">"
     },
     {
-      "id": "control-f7e2b1924333ef-1",
+      "id": "control-e6bc2219d344fa-1",
       "source": "index.html",
-      "markup": "<input id=\"showSuggestedLayouts\" type=\"checkbox\">",
-      "interaction": "change",
-      "controlType": "checkbox"
+      "markup": "<button type=\"button\" id=\"three-mode-xray\" class=\"btn three-mode-xray-button\" aria-controls=\"three-xray-toolbar\" aria-describedby=\"three-mode-xray-note\" aria-pressed=\"false\" title=\"Look inside proposed or built buildings using floor plans and estimated layouts.\" data-i18n-key=\"threeMode.controls.xrayTooltip\" data-i18n-attr=\"title\">"
     },
     {
-      "id": "control-2f96bd0ebdc677-1",
+      "id": "control-9fd17d5518d75f-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"cb-link\" data-map-modes=\"2d\" data-open-mode=\"model\" data-reveal-control=\"three-mode-xray\" data-i18n-key=\"mapShell.layerActions.floorsIn3d\">"
+      "markup": "<select id=\"three-mode-suggested-access\" class=\"three-mode-display-select\">"
     },
     {
       "id": "control-e3c4389c7e1336-1",
@@ -9717,40 +9715,6 @@
       "exhaustiveVariants": true
     },
     {
-      "id": "control-0f72c2ba2aa79f-3",
-      "source": "js/three-mode.js",
-      "markup": "document.createElement('button')",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-0f72c2ba2aa79f-4",
-      "source": "js/three-mode.js",
-      "markup": "document.createElement('button')"
-    },
-    {
-      "id": "control-0f72c2ba2aa79f-5",
-      "source": "js/three-mode.js",
-      "markup": "document.createElement('button')"
-    },
-    {
-      "id": "control-0f72c2ba2aa79f-6",
-      "source": "js/three-mode.js",
-      "markup": "document.createElement('button')"
-    },
-    {
-      "id": "control-6a112c1395ce50-2",
-      "source": "js/three-mode.js",
-      "markup": "document.createElement('select')",
-      "interaction": "change",
-      "controlType": "select"
-    },
-    {
-      "id": "control-6a112c1395ce50-3",
-      "source": "js/three-mode.js",
-      "markup": "document.createElement('select')"
-    },
-    {
       "id": "control-46b5da01d9d0cc-3",
       "source": "js/three-mode.js",
       "markup": "document.createElement('input')",
@@ -10560,6 +10524,36 @@
       "dispatchEvidence": "The globe element factory creates the return button, the search field's Show my location button, legend toggle, pooled live-city labels, popup close button, and one of the live-city, exploration, or data-request actions. Each action is matched by its stable class and, where those are shared, its action label.",
       "interaction": "auto",
       "controlType": "dynamic"
+    },
+    {
+      "id": "control-eb947ea1fca5d8-1",
+      "source": "js/xray-controls.js",
+      "markup": "doc.createElement('button')"
+    },
+    {
+      "id": "control-eb947ea1fca5d8-2",
+      "source": "js/xray-controls.js",
+      "markup": "doc.createElement('button')"
+    },
+    {
+      "id": "control-d619f86a964067-1",
+      "source": "js/xray-controls.js",
+      "markup": "doc.createElement('select')"
+    },
+    {
+      "id": "control-eb947ea1fca5d8-3",
+      "source": "js/xray-controls.js",
+      "markup": "doc.createElement('button')"
+    },
+    {
+      "id": "control-eb947ea1fca5d8-4",
+      "source": "js/xray-controls.js",
+      "markup": "doc.createElement('button')"
+    },
+    {
+      "id": "control-eb947ea1fca5d8-5",
+      "source": "js/xray-controls.js",
+      "markup": "doc.createElement('button')"
     },
     {
       "id": "control-b9efd144205df8-1",

@@ -22,38 +22,57 @@
     }
 
     /**
-     * A proposed building's layout request, or null when it gets no estimated layout: it has an interior
-     * or a model of its own, a stated use without one, or no drawable subject.
+     * What a proposed building is laid out as, or null when it gets no estimated layout: it has an
+     * interior or a model of its own, a stated use without one, or no drawable subject. Cheap: no
+     * neighbours, parcels or roads (planned() adds them).
      * @param env { buildingUse, proposedBuildings, drawPlan(feature) → { buildOut, massing, massingStyle },
-     *   heightOf(feature), parcelsFor(subject), roadsFor(subject), neighboursOf(feature), bayWidthOf(feature, heightM),
-     *   region, accessOverride, storeyFallbackM }
-     * @returns { subject, parts, steppedKey, plan, heightM, context } — `context` is planBuilding's, less turf and generator.
+     *   heightOf(feature), bayWidthOf(feature, heightM) }
+     * @returns { subject, parts, steppedKey, plan, heightM, rules }
      */
-    function planned(feature, env) {
+    function shape(feature, env) {
         if (!feature?.geometry || feature.properties?.modelUrl || feature.properties?.floorPlans) return null;
         // Housing and offices have suggested layouts: a building stated for another use gets none, and
         // a stated housing use sets its ground floor (building-use.js).
         const parts = steppedParts(feature, env.proposedBuildings);
         const uses = parts.map(part => env.buildingUse.statedUse(part.properties));
         if (uses.some(stated => stated && !env.buildingUse.hasSuggestedLayout(stated))) return null;
+        // A stepped building is its first part's, whichever part was asked about.
+        const lead = parts[0];
         let plan;
-        try { plan = env.drawPlan(feature); } catch (_) { return null; }
+        try { plan = env.drawPlan(lead); } catch (_) { return null; }
         const subject = plan.buildOut || plan.massing;
         if (!subject?.geometry) return null;
         const heightM = env.heightOf(subject);
         const use = uses[0];
         // The facade design's bay width sets the room rhythm, so interior windows and the painted
         // exterior fall into the same bays when both are shown.
-        const bayWidth = env.bayWidthOf(feature, heightM);
+        const bayWidth = env.bayWidthOf(lead, heightM);
         const rules = bayWidth || use ? { ...(bayWidth ? { facadeBayWidthM: bayWidth } : {}), ...(use ? env.buildingUse.layoutRules(use) || {} : {}) } : undefined;
         return {
-            subject, parts, plan, heightM,
+            subject, parts, plan, heightM, rules,
             // A stepped building is laid out once, as a whole, at its first part.
             steppedKey: parts.length > 1 ? `${feature.properties.proposalId}|${feature.properties.buildingId}` : null,
+            partHeights: parts.length > 1 ? parts.map(part => env.heightOf(part)) : null
+        };
+    }
+
+    /**
+     * A proposed building's layout request: its shape() with the planner's context (what surrounds it
+     * included), or null when it gets no estimated layout.
+     * @param env shape()'s, and { parcelsFor(subject), roadsFor(subject), neighboursOf(feature), region,
+     *   accessOverride, storeyFallbackM }
+     * @returns { subject, parts, steppedKey, plan, heightM, context } — `context` is planBuilding's, less turf and generator.
+     */
+    function planned(feature, env, known = shape(feature, env)) {
+        if (!known) return null;
+        const { subject, parts, heightM, rules, partHeights } = known;
+        return {
+            ...known,
             context: {
-                owner: feature, parcels: env.parcelsFor(subject), region: env.region, roads: env.roadsFor(subject), heightM,
+                // A stepped building is its first part's, whichever part was asked about.
+                owner: parts[0], parcels: env.parcelsFor(subject), region: env.region, roads: env.roadsFor(subject), heightM,
                 storeyFallbackM: env.storeyFallbackM, neighbours: env.neighboursOf(feature), rules, accessOverride: env.accessOverride,
-                ...(parts.length > 1 ? { parts: parts.map(part => ({ feature: part, heightM: env.heightOf(part) })) } : {})
+                ...(parts.length > 1 ? { parts: parts.map((part, index) => ({ feature: part, heightM: partHeights[index] })) } : {})
             }
         };
     }
@@ -147,5 +166,5 @@
         };
     }
 
-    return { steppedParts, planned, existing, roads, appliedCorridorLines, streetReader, pageEnv };
+    return { steppedParts, shape, planned, existing, roads, appliedCorridorLines, streetReader, pageEnv };
 });

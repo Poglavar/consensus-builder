@@ -60,7 +60,7 @@ An immutable offer to buy or sell one plot or one flat (`property-offer/v2`): th
 
 ### Flat address
 
-The one identity of a flat for every use (X-ray, links, offers, lens statements): its building (a source building `city::source::id`, or a published design's building `design::<cid>::<id>`), its storey level and its number on that storey (`level::flat`, numbered from 1 in the order of the layout). Its identity hash is the SHA-256 of `["flat/v1", building, level, flat]`. An estimated layout that is redrawn keeps its flats' numbers, though their walls may move.
+The one identity of a flat for every use (X-ray, links, offers, lens statements): its building (a source building `city::source::id`, or a published design's building `design::<cid>::<id>`), its storey level and its number on that storey (`level::flat`, numbered from 1 in the order of the layout; a building laid out in several slices, such as the wings of a courtyard block, numbers each storey across its slices in order). Its identity hash is the SHA-256 of `["flat/v1", building, level, flat]`. An estimated layout that is redrawn keeps its flats' numbers, though their walls may move.
 
 ### First holder statement
 

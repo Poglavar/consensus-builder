@@ -121,17 +121,15 @@
     // centrelines fetched per cell so entrances face the street. Never written to any proposal.
     const suggestedFloorPlans = window.__defaultFloorPlans || null;
     const suggestedPlanContext = window.__defaultFloorPlanContext || null;
-    // A building's layout inputs, gathered the same way as on the 2D map (estimated-layout-inputs.js).
-    const layoutInputs = window.EstimatedLayoutInputs;
     // How the suggested layouts reach the flats in this view (`?access=`): 'auto' follows each
     // building's own Access (building-use.js), else point cores or a corridor for every building.
     // A view setting: no design is changed.
     let suggestedAccess = (value => (['auto', 'point', 'corridor'].includes(value) ? value : 'auto'))(new URLSearchParams(window.location.search).get('access'));
     let suggestedAccessControl = null;
     let suggestedAccessSelect = null;
-    let suggestedPlanner = null;
-    let suggestedStreetLoader = null, suggestedStreetRefreshPending = false;
-    const suggestedPlanTotals = { buildings: 0, slices: 0, flagged: 0, apartments: 0, cores: 0, northFlats: 0, pendingStreets: false, existing: 0, existingCapped: false };
+    // This view's waits for the page's estimated layouts (estimated-layouts.js), stopped when X-ray leaves it.
+    let layoutAbort = new AbortController(), layoutsUnsubscribe = null;
+    const suggestedPlanTotals = { buildings: 0, slices: 0, flagged: 0, apartments: 0, cores: 0, northFlats: 0, unavailable: 0, existing: 0, existingCapped: false };
     // What the panels say when a parcel or a proposal is clicked: per parcel the slice's result,
     // per proposal the totals over its buildings. Rebuilt with the scene.
     const suggestedPlanByParcel = new Map();
@@ -2436,18 +2434,17 @@
     function ensureBuildingModeControls() {
         const layersHost = document.getElementById('model-layer-controls');
         const appearanceHost = document.getElementById('model-building-appearance');
-        const floorHost = document.getElementById('model-floor-controls');
         const builtHost = document.getElementById('model-built-controls');
         const proposedHost = document.getElementById('model-proposed-controls');
-        if (!threeContainer || !layersHost || !appearanceHost || !floorHost || !builtHost || !proposedHost) return;
+        if (!threeContainer || !layersHost || !appearanceHost || !builtHost || !proposedHost) return;
         if (modelControlGroups.length) return;
-        modelControlGroups = [layersHost, appearanceHost, floorHost, builtHost, proposedHost].map(host => {
+        modelControlGroups = [layersHost, appearanceHost, builtHost, proposedHost].map(host => {
             const group = document.createElement('div');
             group.className = 'three-mode-ui-panel';
             host.appendChild(group);
             return group;
         });
-        const [sceneryControls, appearanceControls, floorControls, builtControls, proposedControls] = modelControlGroups;
+        const [sceneryControls, appearanceControls, builtControls, proposedControls] = modelControlGroups;
 
         // Radius row — controls how wide a band of built context is loaded/rendered.
         const radiusRow = document.createElement('div');
@@ -2540,171 +2537,9 @@
         appearanceControls.appendChild(facadeNote);
         setFacadeAppearance(facadesEnabled, facadeStyle, false);
 
-        const xrayRow = document.createElement('div');
-        xrayRow.className = 'three-mode-xray-row';
-        xrayRow.setAttribute('aria-label', threeI18n('threeMode.controls.xraySection', 'X-ray floor plans'));
-        xrayButton = document.createElement('button');
-        xrayButton.type = 'button';
-        xrayButton.id = 'three-mode-xray';
-        xrayButton.className = 'btn three-mode-xray-button';
-        xrayButton.textContent = threeI18n('threeMode.controls.xray', 'X-ray');
-        xrayButton.title = threeI18n('threeMode.controls.xrayTooltip', 'Look inside proposed or built buildings using floor plans and estimated layouts.');
-        xrayButton.setAttribute('aria-controls', 'three-xray-toolbar');
-        xrayRow.appendChild(xrayButton);
-
-        xrayToolbar = document.createElement('div');
-        xrayToolbar.id = 'three-xray-toolbar';
-        xrayToolbar.className = 'three-xray-toolbar';
-        xrayToolbar.setAttribute('role', 'group');
-        xrayToolbar.setAttribute('aria-label', xrayButton.textContent);
-        const xrayLabel = document.createElement('span');
-        xrayLabel.className = 'three-xray-label';
-        xrayLabel.textContent = xrayButton.textContent;
-        xrayToolbar.appendChild(xrayLabel);
-        xrayScopeButtons = {};
-        async function openXrayScope(scope) {
-            // Photo has proposed design meshes. Existing interiors need the building model.
-            if (scope === 'built' && window.__mapModeState?.desired === 'photo') {
-                if (!await window.requestMapMode('model', { restoreView: getGeoCameraView() })) return;
-            }
-            if (!isActive) return;
-            const work = setXrayScope(scope);
-            xrayScopeButtons[scope].focus();
-            await work;
-        }
-        for (const scope of ['proposed', 'built']) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'btn';
-            button.id = 'three-xray-' + scope;
-            button.textContent = scope === 'built' ? threeI18n('threeMode.parcelPanel.built', 'Built')
-                : threeI18n('threeMode.parcelPanel.proposed', 'Proposed');
-            button.addEventListener('click', () => window.BusyControl.track(button, () => openXrayScope(scope)));
-            xrayScopeButtons[scope] = button;
-            xrayToolbar.appendChild(button);
-        }
-        // The open storey: ▲ / storey / ▼ (and Page Up / Page Down). Shown while floor plans are up close.
-        floorCutawayControl = document.createElement('div');
-        floorCutawayControl.className = 'three-xray-storey';
-        floorCutawayControl.setAttribute('role', 'group');
-        floorCutawayControl.setAttribute('aria-label', threeI18n('threeMode.controls.storeyPicker', 'Open storey'));
-        floorCutawayControl.title = threeI18n('threeMode.controls.storeyPickerTooltip',
-            'The storey X-ray opens buildings at; with a building chosen, only that building. Page Up and Page Down move it.');
-        const storeyStepButton = (delta, text, label) => {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'btn three-xray-storey__step';
-            button.textContent = text;
-            button.setAttribute('aria-label', label);
-            button.title = label;
-            button.addEventListener('click', () => stepStorey(delta));
-            return button;
-        };
-        storeyUpButton = storeyStepButton(1, '▲', threeI18n('threeMode.controls.storeyUp', 'One storey up'));
-        storeyDownButton = storeyStepButton(-1, '▼', threeI18n('threeMode.controls.storeyDown', 'One storey down'));
-        floorCutawaySelect = document.createElement('select');
-        floorCutawaySelect.id = 'three-mode-floor-cutaway';
-        floorCutawaySelect.className = 'three-xray-storey__select';
-        floorCutawaySelect.setAttribute('aria-label', threeI18n('threeMode.controls.storeyPicker', 'Open storey'));
-        floorCutawaySelect.addEventListener('change', () => {
-            const level = Number(floorCutawaySelect.value);
-            // The top storey open is the whole building: nothing is cut.
-            setFloorCutaway(level === floorCutawayLevels[0] ? null : level);
-        });
-        floorCutawayControl.append(storeyUpButton, floorCutawaySelect, storeyDownButton);
-        // The apartments panel's button: shown while a building's apartments are up close; the
-        // panel's × folds the panel into it and it opens the panel again (refreshApartmentSelection).
-        apartmentsButton = document.createElement('button');
-        apartmentsButton.type = 'button';
-        apartmentsButton.id = 'three-xray-apartments';
-        apartmentsButton.className = 'btn three-xray-apartments';
-        apartmentsButton.hidden = true;
-        apartmentsButton.setAttribute('aria-controls', 'three-apartment-panel');
-        const apartmentsIcon = document.createElement('i');
-        apartmentsIcon.className = 'fas fa-table-cells';
-        apartmentsIcon.setAttribute('aria-hidden', 'true');
-        apartmentsButton.appendChild(apartmentsIcon);
-        apartmentsButton.addEventListener('click', () => setApartmentPanelCollapsed(!apartmentPanelCollapsed));
-        xrayToolbar.append(apartmentsButton, floorCutawayControl);
-        const closeXray = document.createElement('button');
-        closeXray.type = 'button';
-        closeXray.id = 'three-xray-close';
-        closeXray.className = 'btn three-xray-close';
-        closeXray.textContent = '×';
-        closeXray.title = threeI18n('threeMode.controls.closeXray', 'Close X-ray');
-        closeXray.setAttribute('aria-label', closeXray.title);
-        closeXray.addEventListener('click', () => {
-            window.BusyControl.track(closeXray, () => setXrayScope(null));
-            document.getElementById('planning-views-button')?.focus();
-        });
-        xrayToolbar.appendChild(closeXray);
-        threeContainer.appendChild(xrayToolbar);
-        xrayZoomNote = document.createElement('p');
-        xrayZoomNote.id = 'three-xray-zoom-note';
-        xrayZoomNote.className = 'three-xray-zoom-note';
-        xrayZoomNote.setAttribute('role', 'status');
-        xrayZoomNote.hidden = true;
-        const xrayZoomText = document.createElement('span');
-        xrayZoomText.textContent = threeI18n('threeMode.controls.xrayZoomNote', 'Apartments are not visible at this zoom.');
-        const xrayZoomIn = document.createElement('button');
-        xrayZoomIn.type = 'button';
-        xrayZoomIn.id = 'three-xray-zoom-in';
-        xrayZoomIn.className = 'cb-link';
-        xrayZoomIn.textContent = threeI18n('threeMode.controls.xrayZoomIn', 'Zoom in');
-        xrayZoomIn.addEventListener('click', zoomToApartments);
-        const xrayZoomPart = document.createElement('span');
-        xrayZoomPart.className = 'three-xray-note__zoom';
-        xrayZoomPart.append(xrayZoomText, ' ', xrayZoomIn);
-        // The same note says why a design building the address names shows no floor plans, and how an
-        // apartment is shared instead: not by the address bar, whose address never applies the design.
-        const xrayUnappliedPart = document.createElement('span');
-        xrayUnappliedPart.className = 'three-xray-note__unapplied';
-        xrayUnappliedPart.hidden = true;
-        xrayUnappliedPart.textContent = threeI18n('threeMode.controls.xrayNotApplied',
-            "This design's apartments can't be shown here: the design is not applied to this map. To share an apartment, use Copy link in X-ray, not the address bar.");
-        xrayZoomNote.append(xrayZoomPart, xrayUnappliedPart);
-        threeContainer.appendChild(xrayZoomNote);
-        xrayButton.addEventListener('click', () => {
-            const fromPhoto = window.__mapModeState?.desired === 'photo';
-            if (xrayScope && !(fromPhoto && xrayScope === 'built')) {
-                window.BusyControl.track(xrayButton, () => setXrayScope(null));
-                return;
-            }
-            const inspectBuilt = stackFocusGroup?.userData.kind === 'built' || window.PlanningViews?.getSelected()?.role === 'existing'
-                || (plannedDisplay === 'off' && builtDisplay !== 'off');
-            const scope = !fromPhoto && inspectBuilt ? 'built' : 'proposed';
-            window.MapShell.closeSheet({ restoreFocus: false });
-            window.BusyControl.track(xrayScopeButtons[scope], () => openXrayScope(scope));
-        });
-        // Point cores or a corridor for the suggested layouts in this view; Automatic keeps each building's own.
-        suggestedAccessControl = document.createElement('label');
-        suggestedAccessControl.className = 'three-mode-suggested-access';
-        suggestedAccessControl.setAttribute('data-map-modes', '3d');
-        const suggestedAccessText = document.createElement('span');
-        suggestedAccessText.textContent = threeI18n('threeMode.controls.accessView', 'Access');
-        suggestedAccessSelect = document.createElement('select');
-        suggestedAccessSelect.id = 'three-mode-suggested-access';
-        suggestedAccessSelect.className = 'three-mode-display-select';
-        [['auto', threeI18n('threeMode.controls.accessViewAuto', 'Each building\'s own')], ['point', threeI18n('threeMode.controls.accessViewPoint', 'Point access')],
-            ['corridor', threeI18n('threeMode.controls.accessViewCorridor', 'Corridor')]].forEach(([value, label]) => {
-            const option = document.createElement('option');
-            option.value = value;
-            option.textContent = label;
-            suggestedAccessSelect.appendChild(option);
-        });
-        suggestedAccessSelect.value = suggestedAccess;
-        suggestedAccessControl.title = threeI18n('threeMode.controls.accessViewTooltip',
-            'Access to the apartments in estimated layouts. The default follows the design\'s Access setting or uses a corridor from 15 m deep. The other options apply to all buildings in this view.');
-        suggestedAccessSelect.title = suggestedAccessControl.title;
-        suggestedAccessSelect.addEventListener('change', () => setSuggestedAccess(suggestedAccessSelect.value));
-        suggestedAccessControl.append(suggestedAccessText, suggestedAccessSelect);
-        xrayRow.appendChild(suggestedAccessControl);
-        xrayNote = document.createElement('div');
-        xrayNote.id = 'three-mode-xray-note';
-        xrayNote.className = 'three-mode-xray-note';
-        xrayNote.setAttribute('role', 'status');
-        xrayButton.setAttribute('aria-describedby', xrayNote.id);
-        xrayRow.appendChild(xrayNote);
+        // X-ray's controls are the page's one set, shared with the 2D map (xray-controls.js): the row in
+        // the Floor plans section, the bar, the note under it and the apartments panel.
+        attachXrayControls();
         updateXrayControls();
 
         // Scenery toggles — populated dynamically from GET /decor/layers (see refreshDecorToggles),
@@ -2815,7 +2650,6 @@
         sourceNoteHost.appendChild(buildingsSourceNoteEl);
         builtControls.appendChild(sourceNoteHost);
         updateBuildingsSourceNote();
-        floorControls.appendChild(xrayRow);
 
         // These layers describe the flat model context. Google supplies its own ground and
         // existing scenery; proposed-building appearance and inspection work in both views.
@@ -10215,17 +10049,21 @@
         Object.assign(suggestedPlanTotals, { existing: 0, existingCapped: false });
         if (!planned) return;
         floorPlanErrors = 0;
-        Object.assign(suggestedPlanTotals, { buildings: 0, slices: 0, flagged: 0, apartments: 0, cores: 0, northFlats: 0, pendingStreets: false });
+        Object.assign(suggestedPlanTotals, { buildings: 0, slices: 0, flagged: 0, apartments: 0, cores: 0, northFlats: 0, unavailable: 0 });
         suggestedPlanByParcel.clear();
         suggestedPlanByProposal.clear();
         suggestedSteppedDone.clear();
     }
 
-    // The env of a building's layout request in this view: its streets (suggestedStreetsFor), Access and
-    // the Planned form and variation it shows; everything else is read from the page as in 2D.
-    function layoutEnv() {
-        return layoutInputs.pageEnv(window, { streetsFor: suggestedStreetsFor, accessOverride: suggestedAccess,
-            representation: plannedRepresentation, salt: buildOutDisplaySalt });
+    // The page's estimated layouts: the one source of every building's flats, for this view and the 2D
+    // map alike (estimated-layouts.js). This view asks with its Access and the Planned form it shows.
+    const layoutsPage = () => window.EstimatedLayouts.page();
+    function layoutOptions() {
+        return { accessOverride: suggestedAccess, representation: plannedRepresentation, salt: buildOutDisplaySalt, signal: layoutAbort.signal };
+    }
+    function stopLayoutWaits() {
+        layoutAbort.abort();
+        layoutAbort = new AbortController();
     }
 
     // Record one planned slice for the panels: by parcel (the clicked building) and by proposal.
@@ -10280,77 +10118,45 @@
         return totals.flagged ? `${line} ${threeI18n('threeMode.controls.suggestedFlagged', `${totals.flagged} in red: too small for a minimum stair core.`, { count: totals.flagged })}` : line;
     }
 
-    // Street centrelines for the cell a building sits in, fetched once per cell. Until they arrive the
-    // entrance faces the longest facade; their arrival drops the plan cache and rebuilds once.
-    function refreshSettledSuggestedStreets() {
-        if (!suggestedStreetRefreshPending || buildingBuildPending || suggestedStreetLoader?.pending
-            || !isActive || !xrayScope) return;
-        suggestedStreetRefreshPending = false;
-        // Frontage is already in each layout's cache key: retain unrelated cached layouts.
-        rebuild3DBuildingsOnly({ family: 'planned' }).catch(error =>
-            console.error(`[${new Date().toISOString()}] [3D] Layout refresh after street loading failed`, error));
-    }
-    function suggestedStreetsFor(feature) {
-        if (!suggestedPlanContext || !camera) return null;
-        try {
-            const bbox = turf.bbox(feature), a = latLngToXY(bbox[1],bbox[0]), b = latLngToXY(bbox[3],bbox[2]);
-            xrayBox.min.set(Math.min(a[0],b[0]),Math.min(a[1],b[1]),0);
-            xrayBox.max.set(Math.max(a[0],b[0]),Math.max(a[1],b[1]),estimateBuildingHeightMeters(feature));
-            camera.updateMatrixWorld();
-            xrayViewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
-            xrayFrustum.setFromProjectionMatrix(xrayViewProjection);
-            if (!xrayFrustum.intersectsBox(xrayBox) || xrayBox.distanceToPoint(camera.position)/lifeMercatorK() > floorPlanProximity.DETAIL_DEFAULTS.radiusM) return null;
-        } catch (_) { return null; }
-        if (!suggestedStreetLoader) suggestedStreetLoader = suggestedPlanContext.createStreetLoader({
-            read: layoutInputs.streetReader(window, suggestedPlanContext),
-            onIdle: () => { suggestedStreetRefreshPending = true; refreshSettledSuggestedStreets(); },
-            onError: (error, key) => console.warn(`[${new Date().toISOString()}] [3D] Street lookup for layouts failed in ${key}; entrances face the longest facade.`, error)
-        });
-        const streets = suggestedStreetLoader.get(suggestedPlanContext.streetCellKey(feature, turf));
-        if (streets === null) suggestedPlanTotals.pendingStreets = true;
-        return streets;
-    }
-
     // One generated default layout per proposed building (per parcel slice for a rule building: one
     // parcel, one building; the stepped parts of one building together), or a red volume where the
-    // minimum core does not fit. The floorPlans object exists only in the scene and the cache; the
-    // proposal's own record is never touched.
-    function planSuggestedBuilding(feature, context) {
-        if (!suggestedPlanner) suggestedPlanner = window.__defaultFloorPlanWorker.create({
-            spawn: () => new Worker(window.appendBuildToken('js/default-floor-plan-worker.js'))
-        });
-        return suggestedPlanner.plan(feature, context);
-    }
+    // minimum core does not fit. The floorPlans object exists only in the scene and the page's
+    // layouts; the proposal's own record is never touched.
     async function appendSuggestedFloorPlans(feature, buildingMaterial, targetGroup) {
         if (xrayScope !== 'proposed' || !floorPlanGroup || !suggestedFloorPlans || !suggestedPlanContext) return false;
-        const request = layoutInputs.planned(feature, layoutEnv());
-        if (!request) return false;
         const generation = buildingsWorkGeneration;
         const current = () => isActive && xrayScope === 'proposed' && generation === buildingsWorkGeneration;
-        const { subject, parts, steppedKey, plan, heightM: height } = request;
-        if (steppedKey && suggestedSteppedDone.has(steppedKey)) return suggestedSteppedDone.get(steppedKey);
-        let planned;
+        let layout;
         try {
-            planned = await planSuggestedBuilding(subject, { ...request.context, turf, generator: suggestedFloorPlans });
+            layout = await layoutsPage().planned(feature, layoutOptions());
         } catch (error) {
             if (error.name === 'AbortError') return false;
+            // Its streets or neighbours could not be loaded: no layout rather than one with other flats.
+            if (error.code === 'inputs-unavailable') { suggestedPlanTotals.unavailable++; return false; }
             floorPlanErrors++;
             console.error(`[${new Date().toISOString()}] [3D] Suggested layout failed for building`, feature.properties?.name, error);
             return false;
         }
+        if (!layout) return false;
+        const { request: { parts, steppedKey, plan, heightM: height, context: { owner } }, planned } = layout;
+        // A stepped building is laid out once, as a whole, and drawn at its first part.
+        if (steppedKey && suggestedSteppedDone.has(steppedKey)) return suggestedSteppedDone.get(steppedKey);
         if (!current()) return false;
         suggestedPlanTotals.buildings++;
-        for (const slice of planned.slices) {
+        for (const [sliceIndex, slice] of planned.slices.entries()) {
             if (!current()) return false;
             suggestedPlanTotals.slices++;
             const result = slice.result;
             recordSuggestedSlice(feature, slice, planned.floors);
             if (result.floorPlans) {
+                // Addressed as its building: a stepped building as its first part, in every view.
                 const modelled = { type: 'Feature', geometry: slice.footprint.geometry, properties: {
-                    ...feature.properties, parcelId: slice.parcelId ?? feature.properties?.parcelId ?? null, floorPlans: result.floorPlans
+                    ...owner.properties, parcelId: slice.parcelId ?? owner.properties?.parcelId ?? null, floorPlans: result.floorPlans
                 } };
                 const group = await appendBuildingFloorPlans(modelled, buildingMaterial, result.summary.heightM);
                 if (group) {
+                    // Its place among the building's slices, which number each storey's flats in turn.
+                    if (group.isObject3D) group.userData.layoutSlice = sliceIndex;
                     suggestedPlanTotals.cores += result.summary.cores;
                     suggestedPlanTotals.apartments += result.summary.apartmentsPerFloor;
                     suggestedPlanTotals.northFlats += result.summary.flaggedFlats || 0;
@@ -10385,14 +10191,8 @@
     }
 
     function registerApartmentBuilding(group, feature, nativeFeature, nativeReference) {
-        const props = feature.properties;
-        const proposal = props.proposalId && window.proposalStorage?.getProposal?.(props.proposalId);
-        const designCid = proposal && window.DesignSync?.publishedCid(proposal, window.getBackendBase());
-        // A building's authored feature ID is preferred. Generated rule features and older designs
-        // use their index inside the immutable design revision.
-        const id = props.sourceFeatureId ?? feature.id ?? props.id ?? props.buildingIndex;
-        const building = nativeReference || nativeApartmentBuilding(nativeFeature) || buildingUnitLinks.designBuilding(designCid, id);
-        Object.assign(group.userData, { apartmentBuilding: building, apartmentModel: props.floorPlans });
+        const building = nativeReference || nativeApartmentBuilding(nativeFeature) || buildingUnitLinks.designBuildingOf(feature, window);
+        Object.assign(group.userData, { apartmentBuilding: building, apartmentModel: feature.properties.floorPlans });
     }
 
     // The render key identifies an unpublished building inside this workspace. Only a
@@ -10410,17 +10210,26 @@
         return buildings.size === 1 ? [...buildings][0] : null;
     }
 
+    // A group's flats. A building laid out in several slices (wings) has a group per slice, and numbers
+    // each storey's flats across them in slice order (building-unit-links.js storeyStarts).
     function apartmentCatalog(group) {
-        if (!apartmentCatalogs.has(group)) {
-            const model = group.userData.apartmentModel;
-            const layouts = new Map(model.layouts.map(layout => [layout.id, layout]));
-            const floors = new Map(group.children.filter(child => child.userData.cbFloorPlanFloor).map(floor => [floor.userData.id, floor]));
-            apartmentCatalogs.set(group, model.storeys.flatMap(storey => buildingUnitLinks.unitsForStorey(model, storey, layouts.get(storey.layoutId))
-                .filter(unit => unit.key).map(unit => ({ ...unit, floor: floors.get(storey.id), level: storey.level, group,
-                    // 'satellite' when the building's storeys come from the atlas's satellite height estimate.
-                    heightEstimated: group.userData.heightEstimated || null }))));
-        }
-        return apartmentCatalogs.get(group);
+        const building = apartmentSelectionKey(group);
+        const siblings = building ? (floorPlanGroup?.children || []).filter(item => apartmentSelectionKey(item) === building && item.userData.apartmentModel)
+            .sort((a, b) => (a.userData.layoutSlice ?? 0) - (b.userData.layoutSlice ?? 0)) : [];
+        const index = siblings.indexOf(group);
+        const starts = index > 0 ? buildingUnitLinks.storeyStarts(siblings.slice(0, index + 1).map(item => item.userData.apartmentModel))[index] : null;
+        const startsKey = starts ? JSON.stringify([...starts]) : '';
+        const cached = apartmentCatalogs.get(group);
+        if (cached?.startsKey === startsKey) return cached.units;
+        const model = group.userData.apartmentModel;
+        const layouts = new Map(model.layouts.map(layout => [layout.id, layout]));
+        const floors = new Map(group.children.filter(child => child.userData.cbFloorPlanFloor).map(floor => [floor.userData.id, floor]));
+        const units = model.storeys.flatMap(storey => buildingUnitLinks.unitsForStorey(model, storey, layouts.get(storey.layoutId), starts?.get(storey.level) ?? 1)
+            .filter(unit => unit.key).map(unit => ({ ...unit, floor: floors.get(storey.id), level: storey.level, group,
+                // 'satellite' when the building's storeys come from the atlas's satellite height estimate.
+                heightEstimated: group.userData.heightEstimated || null })));
+        apartmentCatalogs.set(group, { startsKey, units });
+        return units;
     }
 
     function refreshApartmentSelection() {
@@ -10485,22 +10294,12 @@
 
     // The crowdfunding rounds offering apartments of a shareable building (ApartmentRound, loaded
     // with the agreement panel's funding scripts on first use); null for an unpublished building.
-    let apartmentRoundScripts = null;
     function onApartmentRounds() {
         refreshApartmentSelection();
         queueThreeFrame();
     }
     function apartmentRoundsFor(building) {
-        const city = window.CityConfigManager?.getCurrentCityId?.();
-        if (!city || !buildingUnitLinks.apartmentLocator(building) || !window.AgreementPanel?.loadFundingScripts) return null;
-        if (!window.ApartmentRound) {
-            apartmentRoundScripts ??= window.AgreementPanel.loadFundingScripts().then(onApartmentRounds, error => {
-                console.error(`[${new Date().toISOString()}] [ThreeMode] the apartment round scripts could not be loaded`, error);
-                apartmentRoundScripts = null;
-            });
-            return null;
-        }
-        return window.ApartmentRound.buildingRounds({ city, xrayBuilding: building, onChange: onApartmentRounds });
+        return window.XrayControls.roundsFor(building, onApartmentRounds);
     }
 
     // Paints each offered apartment of the shown building in its reservation state's colour.
@@ -10859,14 +10658,18 @@
             if (!suggestedExistingInScope(feature, window.PlanningViews?.getState()?.existingScope || 'all', proposed)) return settle(null);
             // The layout worker takes one calculation at a time: plans wait their turn, also behind
             // one a previous build left running, and one no longer wanted is skipped.
-            const run = state.queue.then(() => current() ? planSuggestedBuilding(feature,
-                { ...layoutInputs.existing(feature, heightM, layoutEnv()).context, turf, generator: suggestedFloorPlans }) : null);
+            const run = state.queue.then(() => current() ? layoutsPage().existing(feature, heightM, layoutOptions())
+                .then(layout => layout?.planned ?? null, error => {
+                    if (error.code !== 'inputs-unavailable') throw error;
+                    suggestedPlanTotals.unavailable++;
+                    return null;
+                }) : null);
             state.queue = run.catch(() => {
                 // The awaiting caller handles this building's error. Let the next queued building start.
             });
             const planned = await run;
             if (!planned) return settle(null);
-            for (const slice of planned.slices) {
+            for (const [sliceIndex, slice] of planned.slices.entries()) {
                 if (!current()) return settle(null);
                 if (!slice.result.floorPlans) continue;
                 const modelled = { type: 'Feature', geometry: slice.footprint.geometry, properties: { ...props, floorPlans: slice.result.floorPlans } };
@@ -10874,6 +10677,7 @@
                 if (group?.isObject3D) {
                     // The apartment panel says when the storeys come from the atlas's satellite estimate.
                     group.userData.heightEstimated = heightEstimated || null;
+                    group.userData.layoutSlice = sliceIndex;
                     groups.push(group);
                 }
             }
@@ -11137,15 +10941,9 @@
         }
     }
 
-    // Whether the chosen building is a published design's (design::<cid>::…) that is not applied here:
-    // X-ray draws floor plans for applied designs only, and an address never applies one
-    // (docs/location-first.md), so an X-ray address copied from another browser shows the design
-    // without them. Opening that address makes a local copy, so own and shared designs look alike here.
+    // Whether the chosen building is a published design's not applied here (building-unit-links.js).
     function chosenDesignUnapplied() {
-        const parts = apartmentAddress && buildingUnitLinks.apartmentLocator(apartmentAddress.building);
-        if (!parts || parts[0] !== 'design') return false;
-        const proposal = window.getProposalByIdOrHash?.(parts[1]) || window.DesignSync?.localCopyOf?.(parts[1]);
-        return !window.isApplied?.(proposal);
+        return buildingUnitLinks.unappliedDesign(apartmentAddress?.building, window);
     }
 
     // The note under the X-ray toolbar: while X-ray has buildings with floor plans but none of them up
@@ -11564,27 +11362,20 @@
             `${suggestedPlanTotals.flagged} in red: too small for a minimum stair core.`, { count: suggestedPlanTotals.flagged }));
         if (suggestedPlanTotals.northFlats) lines.push(threeI18n('threeMode.controls.suggestedNorthFlats',
             `${suggestedPlanTotals.northFlats} flats per storey face only north (single aspect), shown in red.`, { count: suggestedPlanTotals.northFlats }));
-        if (suggestedPlanTotals.pendingStreets) lines.push(threeI18n('threeMode.controls.suggestedPendingStreets',
-            'Street data is loading; entrances face the longest facade until it arrives.'));
+        // Layouts wait for their street data and neighbours, and none is drawn without them.
+        if (window.EstimatedLayouts && suggestedFloorPlans && layoutsPage().pending) lines.push(threeI18n('threeMode.controls.suggestedWaitingInputs',
+            'Street data is loading; estimated layouts appear once it has arrived.'));
+        if (suggestedPlanTotals.unavailable) lines.push(threeI18n('threeMode.controls.suggestedInputsUnavailable',
+            `${suggestedPlanTotals.unavailable} buildings have no estimated layout: their street data or neighbouring buildings could not be loaded.`,
+            { count: suggestedPlanTotals.unavailable }));
         if (xrayScope === 'built' && suggestedPlanTotals.existing) lines.push(threeI18n('threeMode.controls.suggestedExistingCount',
             `Existing: ${suggestedPlanTotals.existing} buildings with estimated layouts.`, { count: suggestedPlanTotals.existing }));
         xrayNote.textContent = lines.join(' ');
     }
 
     function writeXrayView() {
-        const url = new URL(window.location.href);
-        if (xrayScope) url.searchParams.set('xray', xrayScope);
-        else url.searchParams.delete('xray');
-        if (!xrayScope || suggestedAccess === 'auto') url.searchParams.delete('access');
-        else url.searchParams.set('access', suggestedAccess);
-        // The chosen building, apartment and open storey, when the building has a shareable address.
-        const shared = !!apartmentAddress && !!buildingUnitLinks.apartmentLocator(apartmentAddress.building);
-        if (shared) url.searchParams.set('xrayBuilding', apartmentAddress.building);
-        else url.searchParams.delete('xrayBuilding');
-        if (shared && apartmentAddress.unit) url.searchParams.set('unit', apartmentAddress.unit);
-        else url.searchParams.delete('unit');
-        if (shared && floorCutawayLevel !== null) url.searchParams.set('storey', String(floorCutawayLevel));
-        else url.searchParams.delete('storey');
+        const url = buildingUnitLinks.writeXray(new URL(window.location.href), { scope: xrayScope, access: suggestedAccess,
+            building: apartmentAddress?.building, unit: apartmentAddress?.unit, storey: floorCutawayLevel });
         if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
     }
 
@@ -11595,16 +11386,110 @@
         return display === 'off' ? 'ghost' : display;
     }
 
+    async function openXrayScope(scope) {
+        // Photo has proposed design meshes. Existing interiors need the building model.
+        if (scope === 'built' && window.__mapModeState?.desired === 'photo') {
+            if (!await window.requestMapMode('model', { restoreView: getGeoCameraView() })) return;
+        }
+        if (!isActive) return;
+        const work = setXrayScope(scope);
+        xrayScopeButtons[scope].focus();
+        await work;
+    }
+
+    // What X-ray's shared controls (xray-controls.js) do in this view while it is on screen.
+    const xrayView = {
+        toggle() {
+            const fromPhoto = window.__mapModeState?.desired === 'photo';
+            if (xrayScope && !(fromPhoto && xrayScope === 'built')) {
+                window.BusyControl.track(xrayButton, () => setXrayScope(null));
+                return;
+            }
+            const inspectBuilt = stackFocusGroup?.userData.kind === 'built' || window.PlanningViews?.getSelected()?.role === 'existing'
+                || (plannedDisplay === 'off' && builtDisplay !== 'off');
+            const scope = !fromPhoto && inspectBuilt ? 'built' : 'proposed';
+            window.MapShell.closeSheet({ restoreFocus: false });
+            window.BusyControl.track(xrayScopeButtons[scope], () => openXrayScope(scope));
+        },
+        scope: openXrayScope,
+        access: value => setSuggestedAccess(value),
+        step: delta => stepStorey(delta),
+        // The top storey open is the whole building: nothing is cut.
+        storey: level => setFloorCutaway(level === floorCutawayLevels[0] ? null : level),
+        apartments: () => setApartmentPanelCollapsed(!apartmentPanelCollapsed),
+        close: () => setXrayScope(null),
+        zoomIn: () => zoomToApartments(),
+        choose: key => selectApartment(apartmentAddress.building, key),
+        closePanel: () => setApartmentPanelCollapsed(true),
+        floor: level => { const target = chosenStoreyTarget(level); if (target) openStorey(target); },
+        floorHover: level => showStoreyHover(chosenStoreyTarget(level)),
+        linkFor: unit => unit.group.userData.apartmentBuilding && buildingUnitLinks.link(window.location.href, window.MapShare, window.MapShare.capture(window), {
+            building: unit.group.userData.apartmentBuilding, unit: unit.key,
+            suggested: unit.group.userData.suggested, access: suggestedAccess, center: unit.group.userData.footprintLatLng
+        })
+    };
+
+    // Takes the page's X-ray controls for this view and keeps its references to their parts.
+    function attachXrayControls() {
+        const controls = window.XrayControls;
+        const row = controls.row(), bar = controls.bar(threeI18n);
+        xrayButton = row.button;
+        suggestedAccessControl = row.accessControl;
+        suggestedAccessSelect = row.accessSelect;
+        xrayNote = row.note;
+        xrayToolbar = bar.toolbar;
+        xrayScopeButtons = bar.scopeButtons;
+        floorCutawayControl = bar.storeyControl;
+        floorCutawaySelect = bar.storeySelect;
+        storeyUpButton = bar.upButton;
+        storeyDownButton = bar.downButton;
+        apartmentsButton = bar.apartmentsButton;
+        xrayZoomNote = bar.zoomNote;
+        apartmentPanel = bar.panel;
+        controls.use(xrayView);
+        // The note says while layouts wait for their street data, and when some could not have it.
+        layoutsUnsubscribe ??= layoutsPage().onChange(() => { if (isActive && xrayScope) updateXrayControls(); });
+    }
+
+    // On coming back to this view: the X-ray the page address names now, which X-ray on the 2D map may
+    // have changed meanwhile (scope, Access, building, apartment, open storey). `scene` is a scene kept
+    // warm, which changes to it; otherwise the scene about to be built reads it.
+    function syncXrayFromAddress(scene) {
+        const params = new URLSearchParams(window.location.search);
+        const address = buildingUnitLinks.read(window.location.search);
+        const requested = params.get('xray');
+        const scope = address ? (address.building.startsWith('design::') ? 'proposed' : 'built')
+            : ['proposed', 'built'].includes(requested) ? requested : null;
+        const access = ['auto', 'point', 'corridor'].includes(params.get('access')) ? params.get('access') : 'auto';
+        const storey = address ? address.storey : floorCutawayLevel;
+        if (scope === xrayScope && access === suggestedAccess && (address?.building ?? null) === (apartmentAddress?.building ?? null)
+            && (address?.unit ?? null) === (apartmentAddress?.unit ?? null) && storey === floorCutawayLevel) return;
+        if (!scene) {
+            xrayScope = scope;
+            suggestedAccess = access;
+            apartmentAddress = address;
+            floorCutawayLevel = address ? address.storey : null;
+            return;
+        }
+        if (scope !== xrayScope || access !== suggestedAccess) {
+            suggestedAccess = access;
+            // A changed Access lays the same scope out again.
+            if (scope === xrayScope && scope) xrayScope = null;
+            setXrayScope(scope);
+        }
+        apartmentAddress = address;
+        floorCutawayLevel = address ? address.storey : null;
+        applyFloorCutaway();
+        updateXrayControls();
+    }
+
     function setXrayScope(scope) {
         if (scope === xrayScope || ![null, 'proposed', 'built'].includes(scope)) return;
         const previous = xrayScope;
         xrayScope = scope;
         apartmentAddress = null;
         floorCutawayLevel = null;
-        suggestedStreetLoader?.cancel();
-        suggestedStreetRefreshPending = false;
-        suggestedPlanner?.dispose();
-        suggestedPlanner = null;
+        stopLayoutWaits();
         const focused = stackFocusGroup?.userData.kind;
         if ((previous && scope) || (scope === 'built' && focused === 'designs') || (scope === 'proposed' && focused === 'built')) {
             window.ThreeClickStack?.close({ silent: true });
@@ -11988,7 +11873,6 @@
                     reconcileExistingFloorPlans();
                     updateSuggestedExistingLayouts(true);
                 }
-                refreshSettledSuggestedStreets();
             }
         }
     }
@@ -12407,17 +12291,6 @@
                 apartmentHoverNote.style.top = `${Math.max(8, Math.min(pointer.y + 16, window.innerHeight - apartmentHoverNote.offsetHeight - 8))}px`;
             }
         });
-        apartmentPanel = window.ThreeApartmentPanel.create({
-            translate: threeI18n,
-            onChoose: key => selectApartment(apartmentAddress.building, key),
-            onClose: () => setApartmentPanelCollapsed(true),
-            onFloor: level => { const target = chosenStoreyTarget(level); if (target) openStorey(target); },
-            onFloorHover: level => showStoreyHover(chosenStoreyTarget(level)),
-            linkFor: unit => unit.group.userData.apartmentBuilding && buildingUnitLinks.link(window.location.href, window.MapShare, window.MapShare.capture(window), {
-                building: unit.group.userData.apartmentBuilding, unit: unit.key,
-                suggested: unit.group.userData.suggested, access: suggestedAccess, center: unit.group.userData.footprintLatLng
-            })
-        });
         refreshApartmentSelection();
         parcelClickHandler = handleParcelClick;
         renderer.domElement.addEventListener('click', parcelClickHandler);
@@ -12823,12 +12696,10 @@
         storeyDrag = null;
         storeyHoverKey = '';
         apartmentPaintSignature = '';
-        apartmentPanel?.dispose();
+        // X-ray's controls are the page's (xray-controls.js): released, not removed.
+        window.XrayControls.release(xrayView);
         apartmentPanel = null;
-        suggestedStreetLoader?.cancel(true);
-        suggestedPlanner?.dispose();
-        suggestedPlanner = null;
-        suggestedStreetRefreshPending = false;
+        stopLayoutWaits();
         apartmentHoverNote?.remove();
         apartmentHoverNote = null;
         disposeFloorPlans({ planned: true, models: true });
@@ -12878,10 +12749,10 @@
         facadeCheckbox = null;
         facadeStyleSelect = null;
         facadeNote = null;
-        xrayToolbar?.remove();
         xrayToolbar = null;
-        xrayZoomNote?.remove();
         xrayZoomNote = null;
+        suggestedAccessControl = null;
+        suggestedAccessSelect = null;
         xrayDetailShown = false;
         xrayScopeButtons = null;
         xrayButton = null;
@@ -13089,6 +12960,10 @@
             && !options.focusProposalIds && !options.restoreView;
         warmSceneKey = null;
         isActive = true;
+        // X-ray's controls are this view's again (a new scene takes them as it builds them), at the
+        // X-ray the address names: a kept scene changes to it, a new one is built with it.
+        if (xrayButton) attachXrayControls();
+        syncXrayFromAddress(reuse);
         scheduleViewAngleHint('model');
         // 3D takes the full stage: fold away an open sheet so the canvas and its in-view controls
         // get the whole viewport.
@@ -13202,12 +13077,8 @@
         xrayDetailShown = false;
         xrayVisibilityDirty = true;
         apartmentHover?.select(null);
-        apartmentPanel?.hide();
-        syncXrayZoomNote();
-        suggestedPlanner?.dispose();
-        suggestedPlanner = null;
-        suggestedStreetLoader?.cancel();
-        suggestedStreetRefreshPending = false;
+        window.XrayControls.release(xrayView);
+        stopLayoutWaits();
         window.ThreeCompare?.detach?.();
         compareSplit = null;
         compareUnappliedKey = null;

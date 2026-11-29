@@ -1,0 +1,721 @@
+// X-ray on the 2D map: each proposed building in view drawn from above at its open storey, from its
+// estimated layout (the shared planner in its worker, asked with the same inputs as the model view,
+// estimated-layout-inputs.js), with its flats to hover and choose. It uses X-ray's one set of controls
+// (xray-controls.js) and the same page address (xray, xrayBuilding, unit, storey, access) as the model
+// view, so a building, flat and storey chosen here are the same there. Display only: nothing is written
+// to any proposal. Pure helpers (address, storeys, flats, styles) are tested in node; the rest wires
+// Leaflet and the page.
+(function (global) {
+    'use strict';
+
+    const PANE = 'xrayPlanPane', FLAT_PANE = 'xrayFlatPane';
+    // Just above the proposed-buildings canvas (645, building-blocks.js): beneath it the plan would sit
+    // under a 45 % blue fill. Below the tooltips (650) and the corridor panes (655+). The plan takes no
+    // pointer events, so the parcels below keep their clicks; only the flats, a pane above it, take them.
+    const PANE_Z_INDEX = '646', FLAT_PANE_Z_INDEX = '647';
+    const MIN_ZOOM = 17;          // the zoom the parcels and every building layer load from (map-core.js)
+    const ZOOM_IN = 19;           // Zoom in: a flat is a few dozen pixels across
+    const VIEW_PAD = 0.25;        // plan a quarter viewport past each edge, so a short pan shows them at once
+    const ACCESS = ['auto', 'point', 'corridor'];
+
+    // Path options per style, listed bottom to top. Colours are roles: css/map.css maps each role to a
+    // token (--suggested-layout-<role>) and colours the class; the wiring reads the same properties back
+    // for the inline colour Leaflet writes, so a renderer without classes draws the same thing.
+    const STYLES = {
+        slab: { stroke: 'line', fill: 'slab', options: { weight: 0.5, opacity: 1, fillOpacity: 0.85 } },
+        landing: { fill: 'core', options: { stroke: false, fillOpacity: 0.5 } },
+        wall: { stroke: 'wall', fill: 'wall', options: { weight: 1, opacity: 1, fillOpacity: 1 } },
+        stair: { stroke: 'core', options: { weight: 3, opacity: 0.9, dashArray: '2 2', lineCap: 'butt', fill: false } },
+        railing: { stroke: 'core', options: { weight: 1, opacity: 0.9, fill: false } },
+        window: { stroke: 'window', options: { weight: 3, opacity: 1, lineCap: 'butt', fill: false } },
+        door: { stroke: 'door', options: { weight: 3, opacity: 1, lineCap: 'butt', fill: false } },
+        'glazed-door': { stroke: 'entrance', options: { weight: 4, opacity: 1, lineCap: 'butt', fill: false } },
+        'sliding-door': { stroke: 'lift', options: { weight: 3, opacity: 1, lineCap: 'butt', fill: false } },
+        flagged: { stroke: 'flagged', fill: 'flagged', options: { weight: 2, opacity: 1, dashArray: '6 4', fillOpacity: 0.15 } }
+    };
+    const DRAW_ORDER = Object.keys(STYLES);
+    const OPENING_STYLES = { window: 'window', door: 'door', glazedDoor: 'glazed-door', slidingDoor: 'sliding-door' };
+    const PALETTE_ROLES = ['slab', 'line', 'wall', 'core', 'window', 'door', 'entrance', 'lift', 'flagged'];
+
+    // ---- pure helpers -------------------------------------------------------------------------
+
+    function bboxOf(feature, turf) { try { return turf.bbox(feature); } catch (_) { return null; } }
+    const overlaps = (a, b) => !!a && !!b && a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
+
+    // The features whose bounding box reaches `bbox` ([w, s, e, n]).
+    function withinBbox(features, bbox, turf) {
+        return (Array.isArray(features) ? features : []).filter(feature => feature && feature.geometry && overlaps(bbox, bboxOf(feature, turf)));
+    }
+
+    // The view a page address asks for: the model or photo view, else the 2D map.
+    function requestedView(search) {
+        const params = new URLSearchParams(search || '');
+        if (['photo', 'real', 'rl', 'rw'].some(key => params.has(key))) return 'photo';
+        if (['3d', 'model', 'mode3d'].some(key => params.has(key))) return 'model';
+        return '2d';
+    }
+
+    // X-ray as the page address names it: an apartment address brings its own scope (a design's is
+    // Proposed), else `xray`; `access` is the view's Access; the address's `storey` is the open storey.
+    function readAddress(search, links) {
+        const params = new URLSearchParams(search || '');
+        const address = links.read(search || '');
+        const requested = params.get('xray');
+        const scope = address ? (address.building.startsWith('design::') ? 'proposed' : 'built')
+            : ['proposed', 'built'].includes(requested) ? requested : null;
+        const access = ACCESS.includes(params.get('access')) ? params.get('access') : 'auto';
+        return { scope, access, address, cut: address ? address.storey : null };
+    }
+
+    // A building's cut: the open storey while it is the chosen building, or while none is chosen; null
+    // opens its top storey. The storey drawn is the highest at or below the cut (floor-plan-proximity.js).
+    function openStoreyOf(levels, { cut, chosen, isChosen }, proximity) {
+        return proximity.openLevel(levels, !chosen || isChosen ? cut : null);
+    }
+
+    // The storeys the storey control steps through, top first: the chosen building's, else every drawn one's.
+    function storeyLevels(entries, chosenBuilding) {
+        const shown = chosenBuilding ? entries.filter(entry => entry.building === chosenBuilding) : entries;
+        return [...new Set(shown.flatMap(entry => entry.slices.flatMap(slice => slice.floorPlans ? slice.floorPlans.storeys.map(storey => storey.level) : [])))]
+            .sort((a, b) => b - a);
+    }
+
+    // The flats of one storey of a model, as the apartment panel and addresses number them
+    // (building-unit-links.js unitsForStorey; `starts`, the slice's storeyStarts in a building laid out
+    // in several slices), each with its outline in WGS84.
+    function flatsOf(plans, level, links, floorPlans, starts = null) {
+        const storey = plans.storeys.find(item => item.level === level);
+        if (!storey) return [];
+        const layout = plans.layouts.find(item => item.id === storey.layoutId);
+        const regions = new Map((layout.architecture.apartmentRegions || []).map(region => [region.id, region]));
+        const toLngLat = floorPlans.registrationToLngLat(plans);
+        return links.unitsForStorey(plans, storey, layout, starts?.get(level) ?? 1).filter(unit => unit.regionId && regions.has(unit.regionId)).map(unit => {
+            const region = regions.get(unit.regionId);
+            return { ...unit, level, flag: region.flag || null,
+                polygons: region.polygons.map(polygon => polygon.map(ring => ring.map(p => toLngLat(p[0], p[1])).concat([toLngLat(ring[0][0], ring[0][1])]))) };
+        });
+    }
+
+    // Each slice of a building's entries with its storeys' first flat numbers, in slice order.
+    function slicesOf(entries, links) {
+        const slices = entries.flatMap(entry => entry.slices.map(slice => ({ entry, slice })));
+        const starts = links.storeyStarts(slices.map(item => item.slice.floorPlans));
+        return slices.map((item, index) => ({ ...item, starts: starts[index] }));
+    }
+
+    // Every flat of a building's entries, lowest storey first, for the apartments panel.
+    function catalogOf(entries, links) {
+        return slicesOf(entries, links).flatMap(({ entry, slice, starts }) => {
+            const plans = slice.floorPlans;
+            if (!plans) return [];
+            const layouts = new Map(plans.layouts.map(layout => [layout.id, layout]));
+            return plans.storeys.flatMap(storey => links.unitsForStorey(plans, storey, layouts.get(storey.layoutId), starts.get(storey.level))
+                .map(unit => ({ ...unit, level: storey.level, group: entry, heightEstimated: null })));
+        }).sort((a, b) => a.level - b.level || a.ordinal - b.ordinal);
+    }
+
+    // The style of a floorPlanToGeoJSON feature (its kind, and the opening type for openings) or of a
+    // flagged footprint ({ kind: 'flagged' }). An unknown kind draws as slab.
+    function styleKeyOf(properties) {
+        const p = properties || {};
+        if (p.kind === 'opening') return OPENING_STYLES[p.opening] || 'door';
+        return Object.prototype.hasOwnProperty.call(STYLES, p.kind) ? p.kind : 'slab';
+    }
+
+    // Leaflet path options for a feature: the classes css/map.css colours, line weights and dashes, and,
+    // when a palette is given, the same colours inline.
+    function styleFor(feature, palette) {
+        const key = styleKeyOf(feature && feature.properties);
+        const style = STYLES[key];
+        const options = { className: `cb-suggested-layout cb-suggested-layout--${key}`, ...style.options };
+        if (style.stroke && palette && palette[style.stroke]) options.color = palette[style.stroke];
+        if (style.fill && palette && palette[style.fill]) options.fillColor = palette[style.fill];
+        return options;
+    }
+
+    // The palette roles from a CSS custom-property reader (name → value).
+    function paletteFrom(readProperty) {
+        const palette = {};
+        for (const role of PALETTE_ROLES) {
+            const value = String(readProperty(`--suggested-layout-${role}`) || '').trim();
+            if (value) palette[role] = value;
+        }
+        return palette;
+    }
+
+    const GROUPED = { Polygon: 'MultiPolygon', MultiPolygon: 'MultiPolygon', LineString: 'MultiLineString', MultiLineString: 'MultiLineString' };
+    // One feature per style, so a storey draws as a handful of SVG paths rather than one per wall piece
+    // and opening (a 60 m slice has ~45 wall pieces and ~50 openings), stacked slab → walls → openings.
+    function groupByStyle(collection) {
+        const groups = new Map();
+        for (const feature of (collection && collection.features) || []) {
+            const geometry = feature && feature.geometry;
+            const type = geometry && GROUPED[geometry.type];
+            if (!type) continue;
+            const key = styleKeyOf(feature.properties);
+            if (!groups.has(key)) {
+                const p = feature.properties || {};
+                groups.set(key, { type: 'Feature', properties: { kind: p.kind, ...(p.opening ? { opening: p.opening } : {}), level: p.level, suggested: p.suggested === true },
+                    geometry: { type, coordinates: [] } });
+            }
+            const group = groups.get(key);
+            if (group.geometry.type !== type) throw new Error(`xray-2d: style ${key} mixes ${group.geometry.type} and ${geometry.type}`);
+            if (geometry.type === type) group.geometry.coordinates.push(...geometry.coordinates);
+            else group.geometry.coordinates.push(geometry.coordinates);
+        }
+        const features = [...groups.entries()].sort((a, b) => DRAW_ORDER.indexOf(a[0]) - DRAW_ORDER.indexOf(b[0])).map(([, feature]) => feature);
+        return { type: 'FeatureCollection', features };
+    }
+
+    // The flagged slice under a point ([lng, lat]), or null. Slices with a layout are not flagged.
+    function flaggedAt(slices, lngLat, turf) {
+        for (const slice of Array.isArray(slices) ? slices : []) {
+            if (!slice || slice.floorPlans || !slice.footprint) continue;
+            const box = slice.bbox || bboxOf(slice.footprint, turf);
+            if (!box || lngLat[0] < box[0] || lngLat[0] > box[2] || lngLat[1] < box[1] || lngLat[1] > box[3]) continue;
+            try { if (turf.booleanPointInPolygon(lngLat, slice.footprint)) return slice; } catch (_) { /* a degenerate footprint holds no point */ }
+        }
+        return null;
+    }
+
+    // What a flagged slice's tooltip says: the reasons it has no layout (errors), else every message.
+    function tooltipLines(warnings) {
+        const list = Array.isArray(warnings) ? warnings.filter(w => w && w.message) : [];
+        const errors = list.filter(w => w.severity === 'error');
+        return [...new Set((errors.length ? errors : list).map(w => String(w.message)))];
+    }
+
+    // ---- the page -------------------------------------------------------------------------------
+
+    const stamp = () => `[${new Date().toISOString()}] [xray-2d]`;
+    const links = () => global.BuildingUnitLinks;
+    function t(key, fallback, params) {
+        const i18n = global.i18n;
+        let value = i18n && typeof i18n.t === 'function' ? i18n.t(key, params) : null;
+        if (!value || value === key) {
+            value = fallback;
+            for (const [name, replacement] of Object.entries(params || {})) value = value.split(`{{${name}}}`).join(String(replacement));
+        }
+        return value;
+    }
+
+    const state = {
+        installed: false, active: false, drawn: 0, scope: null, access: 'auto', address: null, cut: null, collapsed: false,
+        hoverLevel: null, plans: new WeakMap(), asking: 0, idleWaiters: [], abort: new AbortController(), layoutsUnsubscribe: null,
+        drawQueued: false, layers: null, renderer: null, flagged: [], tooltip: null, hovered: null, entries: [], modulesLoading: null,
+        flatLayers: [], summary: { buildings: 0, apartments: 0, flagged: 0, waiting: 0, unavailable: 0 }
+    };
+
+    function modules() {
+        const context = global.__defaultFloorPlanContext, plans = global.__buildingFloorPlans, layouts = global.EstimatedLayouts;
+        return context && plans && layouts && global.EstimatedLayoutInputs && global.__defaultFloorPlanWorker && global.ThreeApartmentPanel
+            && global.__floorPlanProximity ? { context, plans, layouts } : null;
+    }
+
+    // The planner, the floor-plan contract, the layout inputs, the storey rules and the apartments
+    // panel are not in the boot list: X-ray loads them the first time it is turned on here.
+    function ensureModules() {
+        if (modules()) return Promise.resolve(true);
+        if (!state.modulesLoading) {
+            const ensure = global.__ensureXrayModules;
+            if (typeof ensure !== 'function') return Promise.reject(new Error('xray-2d: window.__ensureXrayModules is missing (map-mode-loader.js)'));
+            state.modulesLoading = Promise.resolve(ensure()).then(() => {
+                if (!modules()) throw new Error('xray-2d: the X-ray modules loaded without defining their globals');
+                return true;
+            }).finally(() => { state.modulesLoading = null; });
+        }
+        return state.modulesLoading;
+    }
+
+    function controls() { return global.XrayControls; }
+    function bar() { return controls().bar(t); }
+
+    // ---- layouts ----
+
+    // The page's estimated layouts (estimated-layouts.js) are the one source of a building's flats, for
+    // this view and the model view alike. This view asks with its Access and the Planned form shown.
+    function layoutOptions() {
+        const view = global.PlanningViews?.getState?.() || {};
+        return { accessOverride: state.access, representation: view.proposedForm, salt: view.proposedVariation };
+    }
+
+    // The building's address in its published design, else a key for this page only, which is no
+    // address (single colons): it is never written to the page address or offered as a link.
+    function buildingKeyOf(feature) {
+        const props = feature.properties || {};
+        return links().designBuildingOf(feature, global) || `unpublished:${props.proposalId ?? ''}:${props.sourceFeatureId ?? feature.id ?? props.id ?? props.buildingIndex ?? ''}`;
+    }
+
+    // What this view draws of a layout: its slices, under its building's address (a stepped building's
+    // first part's). One entry per layout, so a stepped building's parts draw it once.
+    const entries = new WeakMap();
+    const sliceOf = slice => ({ parcelId: slice.parcelId ?? null, footprint: slice.footprint, floorPlans: slice.result?.floorPlans || null,
+        warnings: slice.result?.warnings || [], apartmentsPerFloor: slice.result?.summary?.apartmentsPerFloor || 0 });
+    function entryOf(layout) {
+        if (!entries.has(layout)) {
+            const owner = layout.request.context.owner;
+            entries.set(layout, { feature: owner, building: buildingKeyOf(owner), suggested: true, slices: layout.planned.slices.map(sliceOf) });
+        }
+        return entries.get(layout);
+    }
+    function failedEntry(feature, error) {
+        return { feature, building: buildingKeyOf(feature), suggested: true, slices: [sliceOf({ parcelId: feature.properties?.parcelId,
+            footprint: { type: 'Feature', properties: {}, geometry: feature.geometry },
+            result: { floorPlans: null, warnings: [{ code: 'layout-failed', severity: 'error', message: String(error?.message || error) }] } })] };
+    }
+
+    function settled() {
+        state.asking--;
+        if (!state.asking) state.idleWaiters.splice(0).forEach(resolve => resolve());
+    }
+    const idle = () => (state.asking ? new Promise(resolve => state.idleWaiters.push(resolve)) : Promise.resolve());
+
+    // A building's layout as this view has it: asked once per Access, Planned form and generation of the
+    // page's layouts; the layout before stays drawn until the new one is answered.
+    function layoutFor(feature) {
+        const service = global.EstimatedLayouts.page();
+        const options = layoutOptions();
+        const key = [service.generation, options.accessOverride, options.representation, options.salt].join('|');
+        const known = state.plans.get(feature);
+        if (known?.key === key) return known;
+        const record = { key, entry: known?.entry ?? null, waiting: true, unavailable: false };
+        state.plans.set(feature, record);
+        state.asking++;
+        service.planned(feature, { ...options, signal: state.abort.signal }).then(layout => {
+            if (state.plans.get(feature) !== record) return;
+            Object.assign(record, { waiting: false, entry: layout ? entryOf(layout) : null });
+            scheduleDraw();
+        }, error => {
+            if (state.plans.get(feature) !== record) return;
+            if (error.name === 'AbortError') { state.plans.delete(feature); return; }
+            // Its streets or neighbours could not be loaded: no layout rather than one with other flats.
+            if (error.code === 'inputs-unavailable') Object.assign(record, { waiting: false, entry: null, unavailable: true });
+            else {
+                console.error(`${stamp()} No layout for proposed building ${feature.properties?.name || ''} (proposal ${feature.properties?.proposalId ?? '?'})`, error);
+                Object.assign(record, { waiting: false, entry: failedEntry(feature, error) });
+            }
+            scheduleDraw();
+        }).finally(settled);
+        return record;
+    }
+
+    // This view stops waiting for layouts (X-ray off, or another view on screen).
+    function stopAsking() {
+        state.abort.abort();
+        state.abort = new AbortController();
+        state.plans = new WeakMap();
+    }
+
+    // ---- the address ----
+
+    function writeAddress() {
+        const url = links().writeXray(new URL(global.location.href), { scope: state.scope, access: state.access,
+            building: state.address?.building, unit: state.address?.unit, storey: state.cut });
+        if (url.href !== global.location.href) global.history.replaceState(global.history.state, '', url);
+    }
+
+    function readFromAddress() {
+        const read = readAddress(global.location.search, links());
+        Object.assign(state, read);
+        // Built X-ray is the model view's for now: the 2D map shows proposed buildings' layouts.
+        if (state.scope === 'built') state.scope = null;
+    }
+
+    function chooseBuilding(building, unit = null, storey = null) {
+        const moved = building !== (state.address?.building ?? null);
+        state.address = building ? { building, unit, openFloor: false, storey } : null;
+        if (moved || storey !== null) state.cut = storey;
+        writeAddress();
+        scheduleDraw();
+    }
+
+    // ---- drawing ----
+
+    function readPalette() {
+        const doc = global.document;
+        if (!doc || typeof global.getComputedStyle !== 'function') return {};
+        const computed = global.getComputedStyle(doc.documentElement);
+        return paletteFrom(name => computed.getPropertyValue(name));
+    }
+
+    function ensureLayers(map) {
+        if (state.layers) return state.layers;
+        for (const [name, z] of [[PANE, PANE_Z_INDEX], [FLAT_PANE, FLAT_PANE_Z_INDEX]]) {
+            const pane = map.getPane(name) || map.createPane(name);
+            pane.style.zIndex = z;
+            if (name === PANE) pane.style.pointerEvents = 'none';
+        }
+        state.renderer = { plan: global.L.svg({ pane: PANE }), flats: global.L.svg({ pane: FLAT_PANE }) };
+        state.layers = { plan: global.L.layerGroup().addTo(map), flats: global.L.layerGroup().addTo(map) };
+        return state.layers;
+    }
+
+    function clearLayers() {
+        state.drawn = 0;
+        state.layers?.plan.clearLayers();
+        state.layers?.flats.clearLayers();
+        state.flagged = [];
+        state.flatLayers = [];
+        hideTooltip();
+    }
+
+    function hideTooltip() {
+        state.hovered = null;
+        const map = global.map;
+        if (state.tooltip && map && map.hasLayer(state.tooltip)) map.removeLayer(state.tooltip);
+    }
+
+    // Flagged slices are not interactive (the parcel beneath keeps its clicks), so their reasons follow
+    // the pointer instead: the map reports every move, and the slice under it is looked up.
+    function onPointerMove(event) {
+        const map = global.map;
+        const hit = event && event.latlng ? flaggedAt(state.flagged, [event.latlng.lng, event.latlng.lat], global.turf) : null;
+        const lines = hit ? tooltipLines(hit.warnings) : [];
+        if (!lines.length) { if (state.hovered) hideTooltip(); return; }
+        if (!state.tooltip) state.tooltip = global.L.tooltip({ className: 'cb-suggested-layout-tooltip', direction: 'top', offset: [0, -12], opacity: 1 });
+        if (hit !== state.hovered) {
+            const box = global.document.createElement('div');
+            lines.forEach(line => {
+                const row = global.document.createElement('div');
+                row.textContent = line;
+                box.appendChild(row);
+            });
+            state.tooltip.setContent(box);
+            state.hovered = hit;
+        }
+        state.tooltip.setLatLng(event.latlng);
+        if (!map.hasLayer(state.tooltip)) state.tooltip.addTo(map);
+    }
+
+    const flatName = unit => {
+        const figure = global.StoreyNumbering ? global.StoreyNumbering.storeyFigure(unit.level) : String(unit.level);
+        const area = Number.isFinite(unit.areaM2) ? ` · ${Math.round(unit.areaM2)} m²` : '';
+        return t('threeMode.controls.apartmentOption', `Floor ${figure} · Apartment ${unit.ordinal}`, { level: figure, number: unit.ordinal }) + area;
+    };
+
+    // The reservation states of the chosen building's apartments in crowdfunding rounds, when it has any.
+    function roundData() {
+        const building = state.address?.building;
+        const rounds = building ? controls().roundsFor(building, scheduleDraw) : null;
+        const states = rounds?.status === 'ready' ? global.ApartmentRound.model.buildingStates(rounds.rounds, building) : null;
+        return rounds ? { entry: rounds, states } : null;
+    }
+
+    function drawFlats(entry, plans, level, flatsDeps, isChosen, states, starts) {
+        for (const flat of flatsOf(plans, level, links(), flatsDeps, starts)) {
+            const known = isChosen ? states?.get(flat.key) : null;
+            const chosen = isChosen && state.address?.unit === flat.key;
+            const classes = ['cb-xray-flat', known ? `cb-xray-flat--${known.state}` : '', flat.flag ? 'cb-xray-flat--flagged' : '', chosen ? 'cb-xray-flat--chosen' : '']
+                .filter(Boolean).join(' ');
+            const layer = global.L.geoJSON({ type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: flat.polygons } }, {
+                pane: FLAT_PANE, renderer: state.renderer.flats, bubblingMouseEvents: false,
+                style: () => ({ className: classes, weight: chosen ? 3 : 1, fillOpacity: 0.12 })
+            });
+            const lines = [flatName(flat)];
+            if (known) lines.push(global.ApartmentRound.stateLabel(known.unit, t));
+            if (flat.flag === 'north-single-aspect') lines.push(t('threeMode.controls.northOrientationOnly', 'North orientation only'));
+            layer.bindTooltip(lines.join(' · '), { sticky: true, direction: 'top', className: 'cb-xray-flat-tooltip' });
+            layer.on('click', () => chooseBuilding(entry.building, flat.key, level));
+            layer.addTo(state.layers.flats);
+            state.flatLayers.push(layer);
+        }
+    }
+
+    function draw() {
+        state.drawQueued = false;
+        const map = global.map, L = global.L, turf = global.turf;
+        const loaded = modules();
+        if (!state.active || !map || !L) return;
+        if (!state.scope || !loaded) { clearLayers(); syncControls([]); return; }
+        ensureLayers(map);
+        clearLayers();
+        if (!(map.getZoom() >= MIN_ZOOM)) { state.entries = []; syncControls([]); return; }
+        const view = map.getBounds().pad(VIEW_PAD);
+        const bbox = [view.getWest(), view.getSouth(), view.getEast(), view.getNorth()];
+        const entries = [];
+        let waiting = 0, unavailable = 0;
+        for (const feature of withinBbox(global.proposedBuildings, bbox, turf)) {
+            const known = layoutFor(feature);
+            if (known.waiting && !known.entry) waiting++;
+            if (known.unavailable) unavailable++;
+            const entry = known.entry;
+            if (entry && !entries.includes(entry)) entries.push(entry);
+        }
+        // Choosing the building of the selected design, as in the model view: when it has exactly one.
+        if (!state.address) {
+            const design = global.ProposalSelection?.getKey?.();
+            const buildings = new Set(entries.filter(entry => design != null && String(entry.feature.properties?.proposalId) === String(design)
+                && entry.slices.some(slice => slice.floorPlans)).map(entry => entry.building));
+            if (buildings.size === 1) { state.address = { building: [...buildings][0], unit: null, openFloor: false, storey: null }; writeAddress(); }
+        }
+        state.entries = entries;
+        const chosen = state.address?.building ?? null;
+        const palette = readPalette();
+        const style = feature => styleFor(feature, palette);
+        const rounds = chosen ? roundData() : null;
+        const summary = { buildings: 0, apartments: 0, flagged: 0, waiting, unavailable };
+        for (const entry of entries) {
+            const isChosen = entry.building === chosen;
+            for (const { slice, starts } of slicesOf([entry], links())) {
+                if (!slice.floorPlans) {
+                    summary.flagged++;
+                    state.drawn++;
+                    state.flagged.push({ ...slice, bbox: bboxOf(slice.footprint, turf) });
+                    L.geoJSON({ type: 'Feature', properties: { kind: 'flagged' }, geometry: slice.footprint.geometry },
+                        { pane: PANE, renderer: state.renderer.plan, interactive: false, style }).addTo(state.layers.plan);
+                    continue;
+                }
+                summary.buildings++;
+                summary.apartments += slice.apartmentsPerFloor;
+                state.drawn++;
+                const levels = slice.floorPlans.storeys.map(storey => storey.level);
+                // Hovering a floor in the Building overview shows that storey of the chosen building.
+                const level = isChosen && state.hoverLevel !== null && levels.includes(state.hoverLevel) ? state.hoverLevel
+                    : openStoreyOf(levels, { cut: state.cut, chosen, isChosen }, global.__floorPlanProximity);
+                try {
+                    L.geoJSON(groupByStyle(loaded.plans.floorPlanToGeoJSON(slice.floorPlans, level)),
+                        { pane: PANE, renderer: state.renderer.plan, interactive: false, style }).addTo(state.layers.plan);
+                    drawFlats(entry, slice.floorPlans, level, loaded.plans, isChosen, rounds?.states, starts);
+                } catch (error) {
+                    console.error(`${stamp()} Could not draw storey ${level} of ${entry.building}`, error);
+                }
+            }
+        }
+        state.summary = summary;
+        syncControls(entries, rounds);
+    }
+
+    function scheduleDraw() {
+        if (!state.active || state.drawQueued) return;
+        state.drawQueued = true;
+        queueMicrotask(draw);
+    }
+
+    // ---- the controls ----
+
+    // The bar, its notes, the apartments panel and the Floor plans row, as this view stands.
+    function syncControls(entries, rounds = null) {
+        const row = controls().row();
+        const on = !!state.scope;
+        if (row) {
+            row.button.setAttribute('aria-pressed', String(on));
+            row.accessControl.hidden = !on;
+            row.accessSelect.value = state.access;
+            const { buildings, apartments, flagged, waiting, unavailable } = state.summary;
+            const lines = on ? [t('threeMode.controls.suggestedNote', 'Estimated layouts use building dimensions and typical floor plans.')] : [];
+            if (on && buildings) lines.push(t('threeMode.controls.suggestedCount', `Estimated: ${buildings} buildings · ${apartments} apartments per storey`, { buildings, apartments }));
+            if (on && flagged) lines.push(t('threeMode.controls.suggestedFlagged', `${flagged} in red: too small for a minimum stair core.`, { count: flagged }));
+            // Layouts wait for their street data and neighbours, and none is drawn without them.
+            if (on && waiting) lines.push(t('threeMode.controls.suggestedWaitingInputs', 'Street data is loading; estimated layouts appear once it has arrived.'));
+            if (on && unavailable) lines.push(t('threeMode.controls.suggestedInputsUnavailable',
+                `${unavailable} buildings have no estimated layout: their street data or neighbouring buildings could not be loaded.`, { count: unavailable }));
+            row.note.textContent = lines.join(' ');
+        }
+        if (!modules()) return;
+        const parts = bar();
+        parts.toolbar.hidden = !on;
+        parts.scopeButtons.proposed.setAttribute('aria-pressed', String(state.scope === 'proposed'));
+        parts.scopeButtons.built.setAttribute('aria-pressed', 'false');
+        // Built X-ray (existing buildings' interiors) is in the model view.
+        parts.scopeButtons.built.hidden = true;
+        const map = global.map;
+        const tooFar = on && !(map.getZoom() >= MIN_ZOOM) && (global.proposedBuildings || []).length > 0;
+        const unapplied = on && links().unappliedDesign(state.address?.building, global);
+        parts.zoomPart.hidden = unapplied;
+        parts.unappliedPart.hidden = !unapplied;
+        parts.zoomNote.hidden = !(unapplied || tooFar);
+        const chosen = state.address?.building ?? null;
+        const levels = storeyLevels(entries, entries.some(entry => entry.building === chosen) ? chosen : null);
+        const open = global.__floorPlanProximity.openLevel(levels, state.cut);
+        parts.storeyControl.hidden = !on || !levels.length || !parts.zoomNote.hidden;
+        const signature = levels.join(',');
+        if (parts.storeySelect.dataset.levels !== signature) {
+            parts.storeySelect.replaceChildren(...levels.map(level => new Option(global.StoreyNumbering.storeyLabel(level, t), String(level))));
+            parts.storeySelect.dataset.levels = signature;
+        }
+        if (levels.length) parts.storeySelect.value = String(open ?? '');
+        parts.upButton.disabled = global.__floorPlanProximity.stepLevel(levels, state.cut, 1) === undefined;
+        parts.downButton.disabled = global.__floorPlanProximity.stepLevel(levels, state.cut, -1) === undefined;
+        // The apartments panel: the chosen building's flats while it is drawn.
+        const chosenEntries = entries.filter(entry => entry.building === chosen);
+        if (!on || !chosenEntries.length) {
+            parts.apartmentsButton.hidden = true;
+            parts.panel.hide();
+            return;
+        }
+        const units = catalogOf(chosenEntries, links());
+        const matches = units.filter(unit => unit.key === state.address.unit);
+        const unit = matches.length === 1 ? matches[0] : null;
+        parts.panel.setCollapsed(state.collapsed);
+        parts.panel.show(units, unit, true, units.length > 0 && state.address.unit !== null, rounds, open);
+        const name = t('threeMode.controls.suggestedApartments', 'Estimated apartments');
+        parts.apartmentsButton.title = name;
+        parts.apartmentsButton.setAttribute('aria-label', name);
+        parts.apartmentsButton.setAttribute('aria-expanded', String(!state.collapsed));
+        parts.apartmentsButton.hidden = false;
+    }
+
+    function setCut(level) {
+        state.cut = level;
+        if (state.address) state.address = { ...state.address, storey: level };
+        writeAddress();
+        scheduleDraw();
+    }
+
+    function levelsNow() {
+        const chosen = state.address?.building ?? null;
+        return storeyLevels(state.entries, state.entries.some(entry => entry.building === chosen) ? chosen : null);
+    }
+
+    async function turnOn(scope = 'proposed') {
+        await ensureModules();
+        if (!state.active) return;
+        state.scope = scope;
+        global.XrayControls.use(view);
+        state.layoutsUnsubscribe ??= global.EstimatedLayouts.page().onChange(scheduleDraw);
+        writeAddress();
+        draw();
+        // The button spins until the layouts in view are planned.
+        await idle();
+    }
+
+    function turnOff() {
+        state.scope = null;
+        state.entries = [];
+        state.address = null;
+        state.cut = null;
+        state.hoverLevel = null;
+        stopAsking();
+        writeAddress();
+        draw();
+    }
+
+    // What X-ray's shared controls do on the 2D map.
+    const view = {
+        toggle() {
+            const button = controls().row().button;
+            if (state.scope) { turnOff(); return; }
+            global.MapShell?.closeSheet?.({ restoreFocus: false });
+            global.BusyControl.track(button, () => turnOn('proposed'));
+        },
+        scope: scope => (scope === 'proposed' && !state.scope ? turnOn('proposed') : undefined),
+        access(value) {
+            state.access = ACCESS.includes(value) ? value : 'auto';
+            writeAddress();
+            scheduleDraw();
+        },
+        step(delta) {
+            const next = global.__floorPlanProximity.stepLevel(levelsNow(), state.cut, delta);
+            if (next !== undefined) setCut(next);
+        },
+        // The top storey open is the whole building: nothing is cut.
+        storey: level => setCut(level === levelsNow()[0] ? null : level),
+        apartments() { state.collapsed = !state.collapsed; scheduleDraw(); },
+        close: () => turnOff(),
+        zoomIn() {
+            const map = global.map;
+            const chosen = state.entries.find(entry => entry.building === state.address?.building);
+            const center = chosen ? global.turf.centroid(chosen.feature).geometry.coordinates : null;
+            map.setView(center ? [center[1], center[0]] : map.getCenter(), Math.max(map.getZoom(), ZOOM_IN));
+        },
+        choose(key) {
+            const unit = catalogOf(state.entries.filter(entry => entry.building === state.address?.building), links()).find(item => item.key === key);
+            if (!state.address) return;
+            if (!key) { chooseBuilding(state.address.building, null, state.cut); return; }
+            chooseBuilding(state.address.building, key, unit ? unit.level : state.cut);
+        },
+        closePanel() { state.collapsed = true; scheduleDraw(); },
+        linkFor(unit) {
+            const building = unit.group.building;
+            if (!links().apartmentLocator(building)) return null;
+            const center = global.turf.centroid(unit.group.feature).geometry.coordinates;
+            return links().link(global.location.href, global.MapShare, global.MapShare.capture(global),
+                { building, unit: unit.key, suggested: true, access: state.access, center });
+        },
+        floor: level => setCut(level),
+        floorHover(level) {
+            if (state.hoverLevel === level) return;
+            state.hoverLevel = level;
+            scheduleDraw();
+        }
+    };
+
+    // Page Up and Page Down move the open storey, as in the model view.
+    function onKeyDown(event) {
+        if (!state.active || !state.scope || event.defaultPrevented || !['PageUp', 'PageDown'].includes(event.key)) return;
+        const target = event.target;
+        if (target && (target.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName))) return;
+        const next = global.__floorPlanProximity?.stepLevel(levelsNow(), state.cut, event.key === 'PageUp' ? 1 : -1);
+        if (next === undefined) return;
+        event.preventDefault();
+        setCut(next);
+    }
+
+    // The 2D map is on screen: X-ray here takes the controls and follows the address.
+    function activate() {
+        if (state.active) return;
+        state.active = true;
+        readFromAddress();
+        const map = global.map;
+        map.on('moveend', scheduleDraw);
+        map.on('mousemove', onPointerMove);
+        map.on('mouseout', hideTooltip);
+        if (state.scope) {
+            const scope = state.scope;
+            const button = controls().row()?.button;
+            const work = turnOn(scope).catch(error => console.error(`${stamp()} X-ray could not start on the 2D map`, error));
+            if (button) global.BusyControl.track(button, () => work);
+        } else {
+            controls().use(view);
+            syncControls([]);
+        }
+    }
+
+    // Another view is on screen: its X-ray takes over from the address this one wrote.
+    function deactivate() {
+        if (!state.active) return;
+        state.active = false;
+        const map = global.map;
+        map.off('moveend', scheduleDraw);
+        map.off('mousemove', onPointerMove);
+        map.off('mouseout', hideTooltip);
+        clearLayers();
+        stopAsking();
+        controls().release(view);
+    }
+
+    function onModeChange(event) {
+        const mode = event?.detail;
+        if (!mode) return;
+        if (mode.desired === '2d' && !mode.pending) activate();
+        else deactivate();
+    }
+
+    function install() {
+        if (state.installed || !global.XrayControls || !global.map) return;
+        state.installed = true;
+        controls().row();
+        global.addEventListener('mapmodechange', onModeChange);
+        // A design or the parcels changing makes the page's layouts plan again (estimated-layouts.js),
+        // and another Planned form asks for other layouts: both are drawn again.
+        global.addEventListener('proposedBuildingsUpdated', scheduleDraw);
+        global.addEventListener('planningviewchange', scheduleDraw);
+        global.document.addEventListener('keydown', onKeyDown);
+        const mode = global.__mapModeState;
+        if (mode ? mode.desired === '2d' && !mode.pending : requestedView(global.location.search) === '2d') activate();
+    }
+
+    const api = {
+        MIN_ZOOM, STYLES, withinBbox, requestedView, readAddress, openStoreyOf, storeyLevels, flatsOf, slicesOf, catalogOf,
+        styleFor, paletteFrom, groupByStyle, flaggedAt, tooltipLines,
+        isOn: () => state.active && !!state.scope, snapshot: () => ({ active: state.active, scope: state.scope, cut: state.cut,
+            address: state.address, entries: state.entries.length, drawn: state.drawn, flats: state.flatLayers.length })
+    };
+    global.__xray2D = api;
+    if (typeof module !== 'undefined' && module.exports) module.exports = api;
+    const doc = global.document;
+    if (doc && typeof doc.addEventListener === 'function' && typeof global.addEventListener === 'function') {
+        if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', install, { once: true });
+        else install();
+    }
+})(typeof window !== 'undefined' ? window : globalThis);

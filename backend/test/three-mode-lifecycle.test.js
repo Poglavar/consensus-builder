@@ -120,9 +120,12 @@ it('resolves a caller waiting on scene readiness as false when the pending scene
         xrayToolbar: null,
         xrayZoomNote: null,
         apartmentHoverNote: null,
-        suggestedStreetLoader: null,
-        suggestedPlanner: null,
-        suggestedStreetRefreshPending: false,
+        // X-ray's controls are the page's (xray-controls.js), and its layouts the page's (estimated-layouts.js).
+        XrayControls: { release() {} },
+        xrayView: {},
+        xrayButton: null,
+        syncXrayFromAddress() {},
+        stopLayoutWaits() {},
         existingFloorPlanShells: new Map(),
         disposeLife() {},
         disposeBirds() {},
@@ -362,6 +365,8 @@ function warmEnterFixture() {
     const calls = { init: 0, startLoop: 0, retained: 0, rebuild: 0, syncModeAvailability: 0, syncPlanningView: 0 };
     const context = loadInContext(threeModeDeclarations(['currentSceneKey', 'enter3D']), {
         map: { getCenter: () => center, getZoom: () => 12 },
+        xrayButton: null,
+        syncXrayFromAddress() {},
         window: null,
         CityConfigManager: null,
         sceneRevision: 4,

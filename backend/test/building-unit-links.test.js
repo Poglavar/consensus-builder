@@ -24,6 +24,26 @@ describe('building unit addresses', () => {
         revised.architecture.apartmentRegions[0].polygons[0][0][1][0] = .9;
         expect(keys(1, revised)).toEqual(keys(1));
         expect(links.unitsForStorey(model, storey(1), layout)[0]).toMatchObject({ areaM2: 54, rooms: 2, ordinal: 1, regionId: 'flat-a' });
+        // A building laid out in wings numbers each storey across them, wing after wing: no flat shares an address.
+        const wing = levels => ({ storeys: levels.map(storey) });
+        const starts = links.storeyStarts([wing([0, 1]), null, wing([1, 2]), wing([1])]);
+        expect(starts.map(map => Object.fromEntries(map))).toEqual([{ 0: 1, 1: 1 }, {}, { 1: 3, 2: 1 }, { 1: 5 }]);
+        expect(links.unitsForStorey(model, storey(1), layout, starts[2].get(1)).map(unit => [unit.key, unit.ordinal])).toEqual([['1::3', 3], ['1::4', 4]]);
+    });
+
+    it('addresses a proposed building in its published design, by its feature ID or its index, and only once published', () => {
+        const revision = 'bafkrei' + 'c'.repeat(52);
+        const proposals = { p1: { proposalId: 'p1' } };
+        const win = { proposalStorage: { getProposal: id => proposals[id] || null }, getBackendBase: () => 'https://api.example.test',
+            DesignSync: { publishedCid: (record, base) => (record === proposals.p1 && base === 'https://api.example.test' ? revision : null) } };
+        expect(links.designBuildingOf({ properties: { proposalId: 'p1', sourceFeatureId: 'tower-a', buildingIndex: 2 } }, win)).toBe(`design::${revision}::tower-a`);
+        expect(links.designBuildingOf({ properties: { proposalId: 'p1', buildingIndex: 0 } }, win)).toBe(`design::${revision}::0`);
+        expect(links.designBuildingOf({ properties: { proposalId: 'p2', buildingIndex: 0 } }, win)).toBeNull();
+        // A chosen design building not applied here (no local copy either): X-ray says so instead of drawing it.
+        const applied = { ...win, getProposalByIdOrHash: id => (id === revision ? proposals.p1 : null), isApplied: proposal => proposal === proposals.p1 };
+        expect(links.unappliedDesign(`design::${revision}::0`, applied)).toBe(false);
+        expect(links.unappliedDesign(`design::${revision}::0`, { ...applied, getProposalByIdOrHash: () => null })).toBe(true);
+        expect(links.unappliedDesign('astana::osm::1', applied)).toBe(false);
     });
 
     it('gives every use of a flat one identity: building, storey and flat number', () => {
@@ -58,6 +78,11 @@ describe('building unit addresses', () => {
         expect(design.pathname).toBe('/designs/' + revision);
         expect(design.searchParams.get('xray')).toBe('proposed');
         expect(design.searchParams.has('suggestedExisting')).toBe(false);
+        // Copied on the 2D map, it opens the 2D map's X-ray there; copied in the model view, the model view.
+        const flat = new URL(links.link(url, mapShare, { city: 'astana', mode: '2d' }, selection));
+        expect(['3d', 'camera'].filter(key => flat.searchParams.has(key))).toEqual([]);
+        expect(Object.fromEntries(flat.searchParams)).toMatchObject({ at: '51.12,71.42,19', xray: 'built', unit: '1::1' });
+        expect(new URL(links.link(url, mapShare, { city: 'astana', mode: 'model' }, selection)).searchParams.has('3d')).toBe(true);
     });
 
     it('opens an apartment in its source city when the funding agreement is based elsewhere', () => {

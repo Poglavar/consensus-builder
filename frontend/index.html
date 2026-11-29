@@ -696,14 +696,21 @@
                     <details id="planning-floor-plans" class="accordion-section">
                         <summary class="sheet-section-title" data-i18n-key="mapShell.layerActions.floorPlans">Floor plans</summary>
                         <div class="sheet-section-body">
-                            <div class="checkbox-group" data-map-modes="2d">
-                                <label data-i18n-key="sidebar.buildings.showSuggestedLayoutsTooltip" data-i18n-attr="title">
-                                    <input id="showSuggestedLayouts" type="checkbox">
-                                    <span data-i18n-key="sidebar.buildings.showSuggestedLayouts">Estimated layouts (ground floor)</span>
-                                </label>
+                            <!-- X-ray, on the 2D map and in the model view alike (js/xray-controls.js). -->
+                            <div id="model-floor-controls" class="model-view-controls">
+                                <div class="three-mode-xray-row" role="group" aria-label="X-ray floor plans" data-i18n-key="threeMode.controls.xraySection" data-i18n-attr="aria-label">
+                                    <button type="button" id="three-mode-xray" class="btn three-mode-xray-button" aria-controls="three-xray-toolbar" aria-describedby="three-mode-xray-note" aria-pressed="false" title="Look inside proposed or built buildings using floor plans and estimated layouts." data-i18n-key="threeMode.controls.xrayTooltip" data-i18n-attr="title"><span data-i18n-key="threeMode.controls.xray">X-ray</span></button>
+                                    <label class="three-mode-suggested-access" hidden title="Access to the apartments in estimated layouts. The default follows the design's Access setting or uses a corridor from 15 m deep. The other options apply to all buildings in this view." data-i18n-key="threeMode.controls.accessViewTooltip" data-i18n-attr="title">
+                                        <span data-i18n-key="threeMode.controls.accessView">Access</span>
+                                        <select id="three-mode-suggested-access" class="three-mode-display-select">
+                                            <option value="auto" data-i18n-key="threeMode.controls.accessViewAuto">Each building's own</option>
+                                            <option value="point" data-i18n-key="threeMode.controls.accessViewPoint">Point access</option>
+                                            <option value="corridor" data-i18n-key="threeMode.controls.accessViewCorridor">Corridor</option>
+                                        </select>
+                                    </label>
+                                    <div id="three-mode-xray-note" class="three-mode-xray-note" role="status"></div>
+                                </div>
                             </div>
-                            <button type="button" class="cb-link" data-map-modes="2d" data-open-mode="model" data-reveal-control="three-mode-xray" data-i18n-key="mapShell.layerActions.floorsIn3d">Explore floors in 3D</button>
-                            <div id="model-floor-controls" class="model-view-controls" data-map-modes="3d photo" hidden></div>
                         </div>
                     </details>
                     <p class="planning-view-status"></p>
@@ -2552,7 +2559,8 @@
             'js/property-offer-layer.js',
             'js/parcels/ui/ownership-tab.js',
             'js/building-ownership.js',
-            'js/suggested-layouts-2d.js?v=20261124-estimated-layouts',
+            'js/xray-controls.js',
+            'js/xray-2d.js',
             'js/proposals/replay-status.js',
             // bundle:end plans-agreements
             'js/proposals/sharing-routes.js?v=20261127-read-source',
