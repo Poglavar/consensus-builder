@@ -2,7 +2,9 @@
 // wall a hit is on, and the outline segments drawn for a storey and for the storeys above the cut.
 import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
-const drag = createRequire(import.meta.url)('../../frontend/js/three-storey-drag.js');
+const require = createRequire(import.meta.url);
+const drag = require('../../frontend/js/three-storey-drag.js');
+const THREE = require('three');
 
 const floors = [{ level: 1, base: 3, height: 2.8 }, { level: 0, base: 0, height: 2.8 }, { level: 2, base: 6, height: 2.8 }];
 const bands = drag.storeyBands(floors);
@@ -29,6 +31,29 @@ describe('storey drag', () => {
         expect(drag.storeyTarget({ bands, openLevel: 1, before: outside, hitZ: 7, outline: square })).toBeNull();
         expect(drag.storeyTarget({ bands, openLevel: 1, before: outside, hitZ: 4, outline: [] })).toBeNull();
         expect(drag.storeyTarget({ bands, openLevel: null, before: outside, hitZ: 4, outline: square })).toBeNull();
+    });
+
+    it('starts at the grabbed point on a deep building and follows it between storeys', () => {
+        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
+        camera.position.set(0, -30, 24);
+        camera.up.set(0, 0, 1);
+        camera.lookAt(0, 10, 4);
+        camera.updateMatrixWorld(true);
+        const grab = new THREE.Vector3(2, 0, 4);
+        const plane = drag.planeThroughHit(THREE, camera, grab);
+        const raycaster = new THREE.Raycaster();
+        const cursor = grab.clone().project(camera);
+        const rayAt = (x, y) => {
+            raycaster.setFromCamera(new THREE.Vector2(x, y), camera);
+            return raycaster.ray.intersectPlane(plane, new THREE.Vector3());
+        };
+
+        expect(rayAt(cursor.x, cursor.y).distanceTo(grab)).toBeLessThan(1e-8);
+        expect(drag.levelAt(bands, rayAt(cursor.x, cursor.y - 0.002).z)).toBe(1);
+        for (const [z, level] of [[1, 0], [7, 2]]) {
+            const end = new THREE.Vector3(grab.x, grab.y, z).project(camera);
+            expect(drag.levelAt(bands, rayAt(end.x, end.y).z)).toBe(level);
+        }
     });
 
     it('outlines a ring at each height and an edge up each corner', () => {

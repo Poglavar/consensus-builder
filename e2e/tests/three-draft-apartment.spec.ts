@@ -55,6 +55,32 @@ async function apartmentPoint(page: Page) {
   return point!;
 }
 
+// Project a point on the rendered outer wall at the top storey. This keeps the regression tied to
+// the actual façade and camera rather than to a canvas coordinate that changes with viewport size.
+async function storeyDragPoints(page: Page) {
+  return page.evaluate(() => {
+    const w = window as any, { scene, camera, renderer } = w.getThreeModeInternals();
+    const group = scene.getObjectByName('FloorPlans').children.find((item: any) => item.userData?.proposalId);
+    const ring = group.userData.outlineRings[0];
+    const cameraLocal = camera.position.clone();
+    group.worldToLocal(cameraLocal);
+    const edge = ring.slice(0, -1).map((point: number[], index: number) => {
+      const next = ring[(index + 1) % (ring.length - 1)];
+      const midpoint = [(point[0] + next[0]) / 2, (point[1] + next[1]) / 2];
+      return { midpoint, distance: (midpoint[0] - cameraLocal.x) ** 2 + (midpoint[1] - cameraLocal.y) ** 2 };
+    }).sort((a: any, b: any) => a.distance - b.distance)[0].midpoint;
+    const floors = group.children.filter((item: any) => item.userData?.cbFloorPlanFloor).sort((a: any, b: any) => a.userData.level - b.userData.level);
+    const rect = renderer.domElement.getBoundingClientRect();
+    const project = (floor: any, fraction: number) => {
+      const point = group.localToWorld(new w.THREE.Vector3(edge[0], edge[1], floor.position.z + floor.userData.heightM * fraction));
+      const ndc = point.project(camera);
+      return { x: rect.left + (ndc.x + 1) * rect.width / 2, y: rect.top + (1 - ndc.y) * rect.height / 2 };
+    };
+    const below = floors.at(-2);
+    return { start: project(floors.at(-1), 0.35), end: project(below, 0.5), expectedLevel: below.userData.level };
+  });
+}
+
 test('a private proposed residential building selects apartments in X-ray without a building outline', async ({ mockApi: page }) => {
   test.setTimeout(90_000);
   await mockBuildingScene(page);
@@ -165,6 +191,43 @@ test('a private proposed residential building selects apartments in X-ray withou
   await expect(page.locator('#three-mode-xray')).toHaveAttribute('aria-pressed', 'true', { timeout: 20_000 });
   await expect(page.locator('#three-xray-proposed')).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => page.evaluate(id => !!(window as any).proposalStorage?.getProposal(id), designId)).toBe(true);
+});
+
+test('X-ray keeps the grabbed storey on a tiny façade move before a larger drag changes it', async ({ mockApi: page }) => {
+  test.setTimeout(90_000);
+  await mockBuildingScene(page);
+  await openCity(page);
+  await createBuilding(page);
+  await enter3D(page);
+  await openXray(page);
+  await closeSheets(page);
+  await page.evaluate(() => {
+    const w = window as any;
+    const group = w.getThreeModeInternals().scene.getObjectByName('FloorPlans').children.find((g: any) => g.userData.proposalId);
+    const [targetLng, targetLat] = group.userData.footprintLatLng;
+    w.ThreeClickStack.close();
+    w.applyThree3DGeoView({ targetLat, targetLng, headingDeg: 38, pitchRad: -0.92, range: 125 });
+    w.invalidateThreeView();
+  });
+  await expect.poll(() => page.evaluate(() => {
+    const group = (window as any).getThreeModeInternals().scene.getObjectByName('FloorPlans').children.find((g: any) => g.userData?.proposalId);
+    return group?.children.some((f: any) => f.visible && f.userData?.cbFloorPlanFloor && f.userData.apartmentRegions?.length) || false;
+  })).toBe(true);
+
+  const { start, end, expectedLevel } = await storeyDragPoints(page);
+  await page.mouse.move(start.x, start.y);
+  await expect(page.locator('#three-container canvas')).toHaveClass(/three-storey-grab/);
+  const cutaway = () => page.evaluate(() => {
+    const group = (window as any).getThreeModeInternals().scene.getObjectByName('FloorPlans').children.find((g: any) => g.userData?.proposalId);
+    return group?.userData.cutawayLevel ?? null;
+  });
+  await page.mouse.down();
+  await page.mouse.move(start.x + 1, start.y + 1);
+  expect(await cutaway()).toBeNull();
+  await page.mouse.move(end.x, end.y);
+  await expect.poll(cutaway).toBe(expectedLevel);
+  await page.mouse.up();
+  expect(await cutaway()).toBe(expectedLevel);
 });
 
 test('X-ray hides the apartments panel while the camera is too far for apartments, says so, and Zoom in brings them back; X-ray goes on on the 2D map', async ({ mockApi: page }) => {

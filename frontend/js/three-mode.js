@@ -10306,8 +10306,8 @@
         queueThreeFrame();
     }
 
-    function selectApartment(building, unit = null) {
-        setApartmentAddress({ building, unit, openFloor: true, storey: null });
+    function selectApartment(building, unit = null, storey = null) {
+        setApartmentAddress({ building, unit, openFloor: true, storey });
         refreshApartmentSelection();
         queueThreeFrame();
     }
@@ -10369,35 +10369,29 @@
         queueThreeFrame();
     }
 
-    // The storey at the pointer's height on a vertical plane through the dragged building, facing the camera.
+    // Read the pointer on the same plane for the entire drag, even as the cut hides walls.
     function storeyLevelUnderPointer(evt) {
-        const { group, bands } = storeyDrag;
+        const { group, bands, plane } = storeyDrag;
         const rect = renderer.domElement.getBoundingClientRect();
         const raycaster = new THREE.Raycaster();
         raycaster.setFromCamera(new THREE.Vector2((evt.clientX - rect.left) / rect.width * 2 - 1, -(evt.clientY - rect.top) / rect.height * 2 + 1), camera);
-        const bounds = group.userData.detailBounds;
-        const centre = new THREE.Vector3((bounds.min[0] + bounds.max[0]) / 2, (bounds.min[1] + bounds.max[1]) / 2, 0).applyMatrix4(group.matrixWorld);
-        const facing = new THREE.Vector3();
-        camera.getWorldDirection(facing);
-        facing.z = 0;
-        // Looking straight down: the plane faces the screen's up direction instead.
-        if (facing.lengthSq() < 1e-6) { facing.set(0, 1, 0).applyQuaternion(camera.quaternion); facing.z = 0; }
-        if (facing.lengthSq() < 1e-6) return null;
-        const point = raycaster.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(facing.normalize(), centre), new THREE.Vector3());
+        const point = raycaster.ray.intersectPlane(plane, new THREE.Vector3());
         return point ? storeyDragApi.levelAt(bands, group.worldToLocal(point).z) : null;
     }
 
     function storeyPointerDown(evt) {
         suppressClickAfterStoreyDrag = false;
         if (!xrayScope || evt.button !== 0 || walkPickActive || window.multiParcelSelection?.isActive) return;
-        const target = storeyTargetOfHit(apartmentHover?.pick({ x: evt.clientX, y: evt.clientY })?.hit);
+        const hit = apartmentHover?.pick({ x: evt.clientX, y: evt.clientY })?.hit;
+        const target = storeyTargetOfHit(hit);
         if (target?.kind !== 'open') return;
+        const plane = storeyDragApi.planeThroughHit(THREE, camera, hit.point);
         // The open storey's wall is grabbed: the camera does not orbit while it is dragged.
         evt.stopImmediatePropagation();
         evt.preventDefault();
-        if (apartmentAddress?.building !== target.building) selectApartment(target.building);
+        if (apartmentAddress?.building !== target.building) selectApartment(target.building, null, target.group.userData.cutawayLevel);
         renderer.domElement.setPointerCapture?.(evt.pointerId);
-        storeyDrag = { pointerId: evt.pointerId, group: target.group, bands: target.bands };
+        storeyDrag = { pointerId: evt.pointerId, group: target.group, bands: target.bands, plane };
         renderer.domElement.classList.add('three-storey-grab');
         drawStoreyGhost();
     }

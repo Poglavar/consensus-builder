@@ -22,6 +22,19 @@
         return band ? band.level : bands.at(-1).level;
     }
 
+    // Keep the vertical drag plane at the point picked on the wall. A plane farther into the
+    // building would read a lower height on the same ray when the camera looks down.
+    function planeThroughHit(THREE, camera, point) {
+        const facing = camera.getWorldDirection(new THREE.Vector3());
+        facing.z = 0;
+        // Looking straight down: use the camera's screen-up direction.
+        if (facing.lengthSq() < 1e-6) {
+            facing.set(0, 1, 0).applyQuaternion(camera.getWorldQuaternion(new THREE.Quaternion()));
+            facing.z = 0;
+        }
+        return new THREE.Plane().setFromNormalAndCoplanarPoint(facing.normalize(), point);
+    }
+
     function inRing(x, y, ring) {
         let inside = false;
         for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -108,7 +121,7 @@
         };
     }
 
-    const api = { storeyBands, levelAt, storeyTarget, outlineSegments, overlay };
+    const api = { storeyBands, levelAt, planeThroughHit, storeyTarget, outlineSegments, overlay };
     global.__threeStoreyDrag = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
