@@ -31,7 +31,9 @@ function extracted(name, variables = '', stubs = {}, helpers = []) {
         xrayScope: null, suggestedPlanner: null, floorCutawayLevel: null, existingFloorPlanShells: new Map(),
         threeBuildingKey: building => [building.source, building.object_id].join(':'),
         suggestedStreetLoader: null, suggestedStreetRefreshPending: false, ...stubs, calls };
-    const code = `${variables}\n${Array.from(Object.entries(stubs)).map(([key]) => `const ${key}=this.${key};`).join('\n')}\n${[name, ...helpers].map(helper => declarations.get(helper)).join('\n')}\nthis.fn=${name};`;
+    // Every building's cut goes through cutawayFor (the chosen building's floor, or every building's).
+    const shared = ['cutawayFor', 'ofChosenBuilding'].filter(helper => helper !== name && !helpers.includes(helper));
+    const code = `${variables}\n${Array.from(Object.entries(stubs)).map(([key]) => `const ${key}=this.${key};`).join('\n')}\n${[name, ...helpers, ...shared].map(helper => declarations.get(helper)).join('\n')}\nthis.fn=${name};`;
     vm.runInNewContext(code, context);
     return [context.fn, context];
 }
@@ -391,14 +393,37 @@ describe('three-mode Xray wiring', () => {
         }
     });
     it('cutaway changes visibility without rebuilding mesh geometry', () => {
-        const groups = [{ id: 'a' }, { id: 'b' }], setCutaway = vi.fn(), update = vi.fn(), sections = vi.fn();
+        const groups = [{ id: 'a', userData: {} }, { id: 'b', userData: {} }], setCutaway = vi.fn(), update = vi.fn(), sections = vi.fn(), write = vi.fn();
         const [cut] = extracted('setFloorCutaway', 'let floorCutawayLevel=null; let floorPlanGroup={children:this.groups};',
-            { groups, floorPlanRenderer: { setCutaway }, applyModelSections: sections, updateXrayControls: update, invalidateThreeView: vi.fn() });
+            { groups, floorPlanRenderer: { setCutaway }, applyModelSections: sections, updateXrayControls: update, invalidateThreeView: vi.fn(), writeXrayView: write },
+            ['applyFloorCutaway']);
         cut(2);
         expect(setCutaway.mock.calls).toEqual([[groups[0],2],[groups[1],2]]);
         cut(null);
         expect(setCutaway.mock.calls.slice(2)).toEqual([[groups[0],null],[groups[1],null]]);
         cut(NaN); expect(setCutaway).toHaveBeenCalledTimes(4); expect(update).toHaveBeenCalledTimes(2); expect(sections).toHaveBeenCalledTimes(2);
+        // The open storey is written to the address with the chosen building.
+        expect(write).toHaveBeenCalledTimes(2);
+    });
+    it('cuts only the chosen building; choosing another building, or none, opens every building at its top storey', () => {
+        const groups = [{ userData: { apartmentBuilding: 'a' } }, { userData: { floorPlanKey: 'b' } }], setCutaway = vi.fn();
+        const [choose, c] = extracted('setApartmentAddress', 'let floorPlanGroup={children:this.groups};',
+            { groups, floorPlanRenderer: { setCutaway }, applyModelSections: vi.fn(), updateXrayControls: vi.fn(), invalidateThreeView: vi.fn() },
+            ['applyFloorCutaway', 'setFloorCutaway']);
+        const cutOf = () => groups.map(group => setCutaway.mock.calls.filter(call => call[0] === group).at(-1)?.[1]);
+        choose({ building: 'b', unit: null, storey: null });
+        vm.runInContext('setFloorCutaway(3)', c);
+        expect(cutOf()).toEqual([null, 3]);
+        // The same building with an apartment keeps its cut; another building opens at its top floor.
+        vm.runInContext("setApartmentAddress({ building: 'b', unit: '3::1', storey: null })", c);
+        expect(cutOf()).toEqual([null, 3]);
+        vm.runInContext("setApartmentAddress({ building: 'a', unit: null, storey: null })", c);
+        expect(cutOf()).toEqual([null, null]);
+        // A link's storey opens its building there.
+        vm.runInContext("setApartmentAddress({ building: 'b', unit: null, storey: -1 })", c);
+        expect(cutOf()).toEqual([null, -1]);
+        vm.runInContext('setApartmentAddress(null)', c);
+        expect(cutOf()).toEqual([null, null]);
     });
     it('a rendered architectural model replaces its opaque proxy and leaves other buildings intact', async () => {
         const model={properties:{name:'model'},geometry:{}}, ordinary={properties:{name:'ordinary'},geometry:{}};
@@ -618,7 +643,8 @@ describe('three-mode Xray wiring', () => {
         const [update, c] = extracted('updateXrayControls', `
             let xrayButton=null, xrayToolbar=this.toolbar, xrayScopeButtons=this.buttons;
             let suggestedAccessControl=this.access, suggestedAccessSelect=this.select, suggestedAccess='point';
-            let floorCutawayControl=null, floorCutawaySelect=null, xrayNote=null;
+            let floorCutawayControl=null, floorCutawaySelect=null, storeyUpButton=null, storeyDownButton=null, floorCutawayLevels=[], xrayNote=null;
+            const sectionedModels=new Set();
             let xrayZoomNote=this.note, xrayDetailShown=false, isActive=true;
             const floorPlanGroup={ children: [{ visible: true, userData: { detailBounds: {} } }] };`, { toolbar, buttons, access, select, note }, ['syncXrayZoomNote']);
         for (const scope of ['built', 'proposed', null]) {

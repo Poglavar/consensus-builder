@@ -41,7 +41,13 @@ describe('building unit addresses', () => {
             unit: '1::1', suggested: true, access: 'corridor', center: [71.42, 51.12] };
         const url = new URL(links.link('http://localhost:8173/?draft=private', mapShare,
             { city: 'astana', backend: 'https://api.example.test', language: 'kk' }, selection));
-        expect(links.read(url.search)).toEqual({ building: selection.building, unit: selection.unit, openFloor: true });
+        expect(links.read(url.search)).toEqual({ building: selection.building, unit: selection.unit, openFloor: true, storey: null });
+        // A chosen storey is kept over the unit's own.
+        url.searchParams.set('storey', '-1');
+        expect(links.read(url.search)).toEqual({ building: selection.building, unit: selection.unit, openFloor: false, storey: -1 });
+        url.searchParams.set('storey', 'top');
+        expect(links.read(url.search)).toMatchObject({ openFloor: true, storey: null });
+        url.searchParams.delete('storey');
         expect(Object.fromEntries(url.searchParams)).toMatchObject({ city: 'astana', backend: 'https://api.example.test', lang: 'kk',
             at: '51.12,71.42,19', camera: '51.12,71.42,0,-1.52,95', xray: 'built', access: 'corridor', existing: 'ghost' });
         expect(url.searchParams.has('draft')).toBe(false);

@@ -105,9 +105,28 @@ it('bounds visible storeys and triangle submission across tall buildings', () =>
     const { visibleStoreyDetails } = createRequire(import.meta.url)('../../frontend/js/floor-plan-proximity.js');
     const candidates=Array.from({length:24},(_,key)=>Array.from({length:60},(_,level)=>({key,level,visible:true,distanceM:key+level/100,triangles:100}))).flat();
     const shown=visibleStoreyDetails(candidates);
-    expect([...shown.values()].reduce((n,levels)=>n+levels.size,0)).toBe(96);
-    expect([...shown.values()].every(levels=>levels.size<=8)).toBe(true);
+    // One storey per building: its open floor.
+    expect([...shown.values()].reduce((n,levels)=>n+levels.size,0)).toBe(24);
+    expect([...shown.values()].every(levels=>levels.size===1)).toBe(true);
     const heavy=visibleStoreyDetails(candidates.map(c=>({...c,triangles:300000})));
     expect([...heavy.values()].reduce((n,levels)=>n+levels.size,0)).toBe(3);
     expect(visibleStoreyDetails(candidates.map(c=>({...c,visible:false}))).size).toBe(0);
+});
+
+it('opens a building at the highest floor under its cut and steps the open floor up and down', () => {
+    const { openLevel, stepLevel } = createRequire(import.meta.url)('../../frontend/js/floor-plan-proximity.js');
+    const levels = [-1, 0, 1, 2, 5];
+    expect(openLevel(levels, null)).toBe(5);
+    expect(openLevel(levels, 3)).toBe(2);
+    expect(openLevel(levels, -1)).toBe(-1);
+    expect(openLevel(levels, -2)).toBeNull();
+    expect(openLevel([], null)).toBeNull();
+    // From the top (nothing cut) down, and back up to the top, which cuts nothing.
+    expect(stepLevel(levels, null, -1)).toBe(2);
+    expect(stepLevel(levels, 2, -1)).toBe(1);
+    expect(stepLevel(levels, 2, 1)).toBeNull();
+    expect(stepLevel(levels, 3, 1)).toBeNull();
+    expect(stepLevel(levels, null, 1)).toBeUndefined();
+    expect(stepLevel(levels, -1, -1)).toBeUndefined();
+    expect(stepLevel([], null, -1)).toBeUndefined();
 });

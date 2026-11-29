@@ -67,7 +67,10 @@
     function read(search) {
         const params = new URLSearchParams(search);
         const building = params.get('xrayBuilding');
-        return apartmentLocator(building) ? { building, unit: params.get('unit') || null, openFloor: true } : null;
+        if (!apartmentLocator(building)) return null;
+        // `storey` is the open storey's level (0 = the storey at street level). Without it a unit opens its own storey.
+        const storey = /^-?\d+$/.test(params.get('storey') || '') ? Number(params.get('storey')) : null;
+        return { building, unit: params.get('unit') || null, openFloor: storey === null, storey };
     }
 
     function link(base, mapShare, context, selection) {

@@ -64,7 +64,29 @@
         return { add, remove };
     }
 
-    const DETAIL_DEFAULTS = Object.freeze({ radiusM: 200, maxBuildings: 24, maxStoreys: 96, maxStoreysPerBuilding: 8, maxTriangles: 1000000 });
+    // One detailed storey per building: its open storey, the only one whose plan shows from outside
+    // (the storeys below it are under its slab; the rest of the building is its plain shell).
+    const DETAIL_DEFAULTS = Object.freeze({ radiusM: 200, maxBuildings: 24, maxStoreys: 96, maxStoreysPerBuilding: 1, maxTriangles: 1000000 });
+
+    /** The open storey of a building with storeys `levels`: the highest at or below `cutawayLevel` (null: the top one). */
+    function openLevel(levels, cutawayLevel = null) {
+        const below = levels.filter(level => Number.isInteger(level) && (cutawayLevel === null || level <= cutawayLevel));
+        return below.length ? Math.max(...below) : null;
+    }
+
+    /**
+     * The cutaway after moving the open storey `delta` storeys (+1 up, -1 down) through `levels`, from
+     * `cutawayLevel` (null: the top storey is open). Reaching the top storey gives null (nothing is cut);
+     * undefined when there is no storey that way.
+     */
+    function stepLevel(levels, cutawayLevel, delta) {
+        const sorted = [...new Set(levels.filter(Number.isInteger))].sort((a, b) => a - b);
+        const open = openLevel(sorted, cutawayLevel);
+        if (open === null) return undefined;
+        const next = sorted[sorted.indexOf(open) + Math.sign(delta)];
+        if (next === undefined) return undefined;
+        return next === sorted.at(-1) ? null : next;
+    }
     function visibleFloorDetails(candidates, options = {}) {
         const { radiusM, maxBuildings } = { ...DETAIL_DEFAULTS, ...options };
         return new Set(candidates.filter(item => item.visible && Number.isFinite(item.distanceM) && item.distanceM <= radiusM)
@@ -85,7 +107,7 @@
         }
         return byBuilding;
     }
-    const api = { DEFAULTS, DETAIL_DEFAULTS, visibleFloorDetails, visibleStoreyDetails, planFloorPlanLoads, reconcileFloorPlanGroups };
+    const api = { DEFAULTS, DETAIL_DEFAULTS, visibleFloorDetails, visibleStoreyDetails, openLevel, stepLevel, planFloorPlanLoads, reconcileFloorPlanGroups };
     global.__floorPlanProximity = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

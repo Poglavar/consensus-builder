@@ -1,7 +1,7 @@
 <!-- Storage, source-adapter and rendering contract for optional architectural interiors. -->
 # Building floor models
 
-**X-ray** opens from **Buildings and massing → Display → Floor plans**. The planning sheet closes and the map shows **Proposed**, **Built** and **Close X-ray**. Proposed shows interiors of design buildings, including in Photo view. Built uses the 3D model to show interiors of existing buildings. Both use available floor models and estimate residential layouts where possible. Select a flat on the map or in the apartment picker. Reopen **Buildings and massing → Display → Floor plans** to change **Cut above** or choose **Access** in the 3D model. Closing X-ray restores the shared Built appearance selected in **Buildings and massing → Display**.
+**X-ray** opens from **Buildings and massing → Display → Floor plans**. The planning sheet closes and the map shows **Proposed**, **Built** and **Close X-ray**. Proposed shows interiors of design buildings, including in Photo view. Built uses the 3D model to show interiors of existing buildings. Both use available floor models and estimate residential layouts where possible. Select a flat on the map or in the apartment picker. The bar's **Open storey** control (▲, the storey, ▼; also Page Up and Page Down) chooses the storey X-ray opens: the chosen building's, or every building's while none is chosen, and the top storey until one is chosen. Reopen **Buildings and massing → Display → Floor plans** to choose **Access** in the 3D model. Closing X-ray restores the shared Built appearance selected in **Buildings and massing → Display**.
 
 ## Where floor plans are stored
 
@@ -69,9 +69,9 @@ Design, parameters and their regulatory basis: [`floor-plans.md`](floor-plans.md
 ## X-ray display and work limits
 
 Detailed interiors are selected by camera distance and frustum before drawing: at most 24 buildings
-within 200 m, 96 storeys in total, eight storeys per building, and one million architectural and
-warning-overlay triangles. The nearest eligible storeys win. The selected cutaway remains an upper
-limit. Other storeys and distant buildings keep coarse massing; these limits do not change authored
+within 200 m, one storey per building (its open storey: the highest at or below the building's cut,
+the only one whose plan shows from outside), and one million architectural and warning-overlay
+triangles. The nearest buildings win. Other storeys and distant buildings keep coarse massing; these limits do not change authored
 models, unit counts or calculated quantities. Camera movement changes visibility and shared coarse
 bands in place, without generating layouts or rebuilding exterior buildings.
 
@@ -114,7 +114,10 @@ opens the same building and unit in X-ray. Shared space retains the usual map se
 `xrayBuilding` names the building by city, building source and source ID, or by published design CID
 and building feature ID (the immutable revision's building index when no feature ID is available).
 `unit` selects the numbered apartment on that storey. For example, `6::1` opens the first
-apartment on level 6. Apartments are numbered from 1 in storey order, skipping other uses such as
+apartment on level 6. `storey` is the open storey's level; without it a `unit` opens its own storey.
+X-ray keeps all three in the page address as the building, apartment and storey change, so the view
+can be shared and survives a reload. The cut belongs to the chosen building: other buildings stay
+whole, and choosing another building, or none, opens it at its top storey again. Apartments are numbered from 1 in storey order, skipping other uses such as
 shops. Redrawing the walls of a suggested layout preserves the address of each numbered flat.
 The floor model keeps its internal unit IDs. Crowdfunding rounds also assign a permanent `unitId`
 to each apartment in their inventory. Estimated layouts and links are read-only.

@@ -129,8 +129,8 @@ test('Google 3D shares proposed-building layer controls and retains choices in m
   await expect(page.locator('body')).toHaveClass(/realistic-mode-active/);
   const floorPlans = () => page.evaluate(() => (window as any).getThreeModeInternals().scene.getObjectByName('FloorPlans')?.children.length || 0);
   await expect.poll(floorPlans, { timeout: 15_000 }).toBeGreaterThan(0);
-  await openPlanningSection(page, 'floor-plans');
-  await expect(page.locator('#three-mode-floor-cutaway')).toBeVisible();
+  // The open-storey control is in the toolbar, not the Layers sheet.
+  await expect(toolbar.locator('#three-mode-floor-cutaway')).toBeAttached();
   await page.screenshot({ path: '/tmp/google-shared-layer-controls.png' });
 
   await page.locator('#mode-3d-toggle').click();

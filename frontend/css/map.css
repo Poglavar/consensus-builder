@@ -318,6 +318,8 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     display: flex;
     align-items: center;
     gap: var(--cb-space-2);
+    /* Its own width, not the half viewport left of its centre: it wraps only past max-width. */
+    width: max-content;
     max-width: calc(100vw - 32px);
     padding: 6px;
     border: 1px solid color-mix(in srgb, var(--cb-line) 82%, transparent);
@@ -362,15 +364,42 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     min-width: 32px;
     padding-inline: 8px;
 }
+/* The open storey: ▲ / storey / ▼ (three-mode.js). */
+.three-xray-storey:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+.three-xray-storey[hidden] { display: none; }
+#three-xray-toolbar .three-xray-storey__step {
+    min-width: 32px;
+    padding-inline: 6px;
+    font-size: var(--cb-text-xs);
+}
+.three-xray-storey__select {
+    min-height: 32px;
+    max-width: 10rem;
+    padding: 4px 8px;
+    border: 1px solid var(--cb-line);
+    border-radius: 999px;
+    background: var(--cb-surface);
+    color: var(--cb-text);
+    font: inherit;
+    font-size: var(--cb-text-sm);
+}
 @media (max-width: 500px) {
     #three-xray-toolbar.three-xray-toolbar {
         inset-block-start: calc(max(8px, env(safe-area-inset-top)) + 58px);
-        max-width: calc(100vw - 16px);
+        /* Clear of the mode buttons down the left edge. */
+        max-width: calc(100vw - 112px);
         gap: 4px;
         padding: 4px;
     }
     .three-xray-label { padding-inline-start: 6px; }
     #three-xray-toolbar .btn { padding-inline: 8px; }
+    /* The storey control takes a second row under the scope buttons. */
+    #three-xray-toolbar.three-xray-toolbar { flex-wrap: wrap; justify-content: center; border-radius: 20px; }
+    .three-xray-storey:not([hidden]) { flex-basis: 100%; justify-content: center; order: 1; }
     /* Below the toolbar, which sits under the top buttons here. */
     .three-xray-zoom-note {
         inset-block-start: calc(max(8px, env(safe-area-inset-top)) + 58px + var(--cb-control-height) + 16px);
@@ -462,8 +491,7 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     color: var(--cb-text-muted);
 }
 
-/* Labelled selects in the X-ray row: cutaway and estimated-layout access. */
-.model-view-controls .three-mode-floor-cutaway:not([hidden]),
+/* Labelled select in the X-ray row: estimated-layout access. */
 .model-view-controls .three-mode-suggested-access:not([hidden]) {
     display: flex;
     align-items: center;
@@ -472,7 +500,6 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     font-size: var(--cb-text-sm);
 }
 
-.model-view-controls .three-mode-floor-cutaway select,
 .model-view-controls .three-mode-suggested-access select {
     flex: 1;
     min-width: 0;

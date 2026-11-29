@@ -88,7 +88,13 @@
     let xrayDetailShown = false;
     let floorCutawayControl = null;
     let floorCutawaySelect = null;
-    let floorCutawayLevel = null;
+    let storeyUpButton = null;
+    let storeyDownButton = null;
+    // The open storey: storeys above it are cut away. It belongs to the chosen building (apartmentAddress),
+    // or to every building while none is chosen; null opens the top storey. A link's `storey` sets it.
+    let floorCutawayLevel = apartmentAddress?.storey ?? null;
+    // The levels the storey control steps through (updateXrayControls), top first.
+    let floorCutawayLevels = [];
     // Uploaded building models X-ray opens with a horizontal section (model-section.js): each placed
     // model's wrapper, carrying the storeys found in its geometry (userData.cbModelStoreys).
     const modelSection = window.__modelSection || null;
@@ -2564,6 +2570,36 @@
             xrayScopeButtons[scope] = button;
             xrayToolbar.appendChild(button);
         }
+        // The open storey: ▲ / storey / ▼ (and Page Up / Page Down). Shown while floor plans are up close.
+        floorCutawayControl = document.createElement('div');
+        floorCutawayControl.className = 'three-xray-storey';
+        floorCutawayControl.setAttribute('role', 'group');
+        floorCutawayControl.setAttribute('aria-label', threeI18n('threeMode.controls.storeyPicker', 'Open storey'));
+        floorCutawayControl.title = threeI18n('threeMode.controls.storeyPickerTooltip',
+            'The storey X-ray opens buildings at; with a building chosen, only that building. Page Up and Page Down move it.');
+        const storeyStepButton = (delta, text, label) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'btn three-xray-storey__step';
+            button.textContent = text;
+            button.setAttribute('aria-label', label);
+            button.title = label;
+            button.addEventListener('click', () => stepStorey(delta));
+            return button;
+        };
+        storeyUpButton = storeyStepButton(1, '▲', threeI18n('threeMode.controls.storeyUp', 'One storey up'));
+        storeyDownButton = storeyStepButton(-1, '▼', threeI18n('threeMode.controls.storeyDown', 'One storey down'));
+        floorCutawaySelect = document.createElement('select');
+        floorCutawaySelect.id = 'three-mode-floor-cutaway';
+        floorCutawaySelect.className = 'three-xray-storey__select';
+        floorCutawaySelect.setAttribute('aria-label', threeI18n('threeMode.controls.storeyPicker', 'Open storey'));
+        floorCutawaySelect.addEventListener('change', () => {
+            const level = Number(floorCutawaySelect.value);
+            // The top storey open is the whole building: nothing is cut.
+            setFloorCutaway(level === floorCutawayLevels[0] ? null : level);
+        });
+        floorCutawayControl.append(storeyUpButton, floorCutawaySelect, storeyDownButton);
+        xrayToolbar.appendChild(floorCutawayControl);
         const closeXray = document.createElement('button');
         closeXray.type = 'button';
         closeXray.id = 'three-xray-close';
@@ -2627,20 +2663,6 @@
         suggestedAccessSelect.addEventListener('change', () => setSuggestedAccess(suggestedAccessSelect.value));
         suggestedAccessControl.append(suggestedAccessText, suggestedAccessSelect);
         xrayRow.appendChild(suggestedAccessControl);
-        floorCutawayControl = document.createElement('label');
-        floorCutawayControl.className = 'three-mode-floor-cutaway';
-        const cutawayLabel = document.createElement('span');
-        cutawayLabel.textContent = threeI18n('threeMode.controls.floorCutaway', 'Cut above');
-        floorCutawaySelect = document.createElement('select');
-        floorCutawaySelect.id = 'three-mode-floor-cutaway';
-        floorCutawaySelect.className = 'three-mode-display-select';
-        floorCutawaySelect.title = threeI18n('threeMode.controls.floorCutawayTooltip', 'Choose which storeys remain visible in X-ray view');
-        floorCutawayControl.title = floorCutawaySelect.title;
-        floorCutawaySelect.addEventListener('change', () => {
-            setFloorCutaway(floorCutawaySelect.value === 'all' ? null : Number(floorCutawaySelect.value));
-        });
-        floorCutawayControl.append(cutawayLabel, floorCutawaySelect);
-        xrayRow.appendChild(floorCutawayControl);
         xrayNote = document.createElement('div');
         xrayNote.id = 'three-mode-xray-note';
         xrayNote.className = 'three-mode-xray-note';
@@ -9307,8 +9329,10 @@
     function applyModelSection(wrapper) {
         const storeys = wrapper?.userData?.cbModelStoreys;
         if (!storeys || !modelSection) return;
-        const heightM = xrayScope === 'proposed' ? modelSection.sectionHeightM(storeys, floorCutawayLevel) : null;
-        const basementShown = xrayScope === 'proposed' && floorCutawayLevel !== null && floorCutawayLevel < 0;
+        // A model is never the chosen building (it has no apartments): it is cut only while none is chosen.
+        const level = apartmentAddress ? null : floorCutawayLevel;
+        const heightM = xrayScope === 'proposed' ? modelSection.sectionHeightM(storeys, level) : null;
+        const basementShown = xrayScope === 'proposed' && level !== null && level < 0;
         const planes = [];
         if (heightM !== null) planes.push(new THREE.Plane(new THREE.Vector3(0, 0, -1), heightM));
         if (!basementShown && storeys.some(storey => storey.level < 0)) planes.push(new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.05));
@@ -10441,7 +10465,7 @@
             const design = stackFocusGroup ? (stackFocusGroup.userData.kind === 'designs' && stackFocusGroup.userData.id)
                 : window.ProposalSelection?.getKey?.();
             const building = design !== dismissedApartmentDesign && apartmentBuildingForDesign(design);
-            if (building) apartmentAddress = { building, unit: null, openFloor: false };
+            if (building) setApartmentAddress({ building, unit: null, openFloor: false, storey: null });
         }
         // Off outside the model view, and while no building is close enough to show its apartments
         // (the zoom note says so); the chosen building is kept for when they show again.
@@ -10510,7 +10534,7 @@
     }
 
     function selectApartment(building, unit = null) {
-        apartmentAddress = { building, unit, openFloor: true };
+        setApartmentAddress({ building, unit, openFloor: true, storey: null });
         refreshApartmentSelection();
         queueThreeFrame();
     }
@@ -10864,7 +10888,7 @@
                 if (inspectionFeature) group.userData.planningBuiltFeature = inspectionFeature;
                 Object.assign(group.userData, { floorPlanFamily: family, floorPlanKey: key, floorPlanProxy: proxyMaterial });
                 registerApartmentBuilding(group, feature, inspectionFeature);
-                floorPlanRenderer.setCutaway(group, floorCutawayLevel);
+                floorPlanRenderer.setCutaway(group, cutawayFor(group));
                 if (group.parent !== floorPlanGroup) floorPlanGroup.add(group);
                 xrayVisibilityDirty = true;
                 renderedFloorPlanKeys.add(key);
@@ -10933,7 +10957,7 @@
         const city = window.CityConfigManager?.getCurrentCityId?.();
         const ref = buildingUnitLinks.nativeBuilding(city, shell.building.source, shell.building.object_id);
         registerApartmentBuilding(group, feature, shell.inspectionFeature, ref);
-        floorPlanRenderer.setCutaway(group, floorCutawayLevel);
+        floorPlanRenderer.setCutaway(group, cutawayFor(group));
         floorPlanGroup.add(group);
         existingFloorPlanGroups.set(key, group);
         existingFloorPlanShells.get(key)?.meshes.forEach(mesh => { mesh.visible = false; });
@@ -10984,8 +11008,11 @@
         for (const item of candidates) {
             if (!detailed.has(item.key)) continue;
             const bounds = item.group.userData.detailBounds;
-            for (const floor of item.group.children) {
-                if (!floor.userData.cbFloorPlanFloor || (floorCutawayLevel !== null && floor.userData.level > floorCutawayLevel)) continue;
+            // Only the open storey is drawn in detail: the storeys below are under its slab.
+            const floors = item.group.children.filter(floor => floor.userData.cbFloorPlanFloor);
+            const open = floorPlanProximity.openLevel(floors.map(floor => floor.userData.level), item.group.userData.cutawayLevel ?? null);
+            for (const floor of floors) {
+                if (floor.userData.level !== open) continue;
                 xrayBox.min.set(bounds.min[0], bounds.min[1], floor.position.z - .25);
                 xrayBox.max.set(bounds.max[0], bounds.max[1], floor.position.z + floor.userData.heightM);
                 xrayBox.applyMatrix4(item.group.matrixWorld);
@@ -11013,6 +11040,8 @@
         const xrayOn = isActive && !!xrayScope && !(realisticLayerActive && xrayScope === 'built');
         const planned = (floorPlanGroup?.children || []).some(group => group.visible && group.userData.detailBounds);
         xrayZoomNote.hidden = !(xrayOn && planned && !xrayDetailShown);
+        // No storey to choose while the floor plans are too far to show (the zoom note's place on phones).
+        if (floorCutawayControl) floorCutawayControl.hidden = !xrayOn || !floorCutawayLevels.length || !xrayZoomNote.hidden;
     }
 
     // Zoom in: keeps the heading and pitch and brings the camera to the building whose apartments are
@@ -11303,13 +11332,48 @@
         else { compareSplit = null; renderScene(fullFrame); }
     }
 
+    function ofChosenBuilding(group) {
+        return !!apartmentAddress && (group.userData.apartmentBuilding === apartmentAddress.building
+            || group.userData.floorPlanKey === apartmentAddress.building);
+    }
+    // A building's cut: the open storey while it is the chosen building, or while none is chosen.
+    function cutawayFor(group) {
+        return !apartmentAddress || ofChosenBuilding(group) ? floorCutawayLevel : null;
+    }
+
+    function applyFloorCutaway() {
+        (floorPlanGroup?.children || []).forEach(group => floorPlanRenderer.setCutaway(group, cutawayFor(group)));
+        applyModelSections();
+        xrayVisibilityDirty = true;
+        invalidateThreeView();
+    }
+
     function setFloorCutaway(level) {
         if (level !== null && !Number.isInteger(level)) return;
         floorCutawayLevel = level;
-        (floorPlanGroup?.children || []).forEach(group => floorPlanRenderer.setCutaway(group, level));
-        applyModelSections();
+        applyFloorCutaway();
+        writeXrayView();
         updateXrayControls();
-        invalidateThreeView();
+    }
+
+    // Moves the open storey one up (+1) or down (-1); false at the top or bottom.
+    function stepStorey(delta) {
+        const next = floorPlanProximity.stepLevel(floorCutawayLevels, floorCutawayLevel, delta);
+        if (next === undefined) return false;
+        setFloorCutaway(next);
+        return true;
+    }
+
+    // The chosen building. The cut belongs to it: choosing another building, or none, opens every
+    // building at its top storey again (an address read from a link brings its own storey).
+    function setApartmentAddress(next) {
+        const moved = (next?.building ?? null) !== (apartmentAddress?.building ?? null);
+        apartmentAddress = next;
+        if (moved) {
+            floorCutawayLevel = next?.storey ?? null;
+            applyFloorCutaway();
+        }
+        writeXrayView();
     }
 
     function updateXrayControls() {
@@ -11328,28 +11392,29 @@
             suggestedAccessControl.hidden = !visible;
             if (suggestedAccessSelect) suggestedAccessSelect.value = suggestedAccess;
         }
-        if (floorCutawayControl) floorCutawayControl.hidden = !visible;
+        // The chosen building's floors, else every building's and model's.
+        const chosen = apartmentAddress && (floorPlanGroup?.children || []).filter(ofChosenBuilding);
+        floorCutawayLevels = !visible ? [] : [...new Set([...(chosen || (floorPlanGroup?.children || []).filter(group => group.visible !== false))
+            .flatMap(group => group.userData.availableLevels || []),
+            ...(chosen ? [] : [...sectionedModels].filter(wrapper => wrapper.parent).flatMap(wrapper => wrapper.userData.cbModelStoreys.map(storey => storey.level)))])]
+            .sort((a,b) => b-a);
         syncXrayZoomNote();
-        if (visible && floorCutawaySelect) {
-            const levels = [...new Set([...(floorPlanGroup?.children || []).filter(group => group.visible !== false)
-                .flatMap(group => group.userData.availableLevels || []),
-                ...[...sectionedModels].filter(wrapper => wrapper.parent).flatMap(wrapper => wrapper.userData.cbModelStoreys.map(storey => storey.level))])]
-                .sort((a,b) => a-b);
-            const signature = levels.join(',');
+        if (floorCutawaySelect && floorCutawayLevels.length) {
+            const signature = floorCutawayLevels.join(',');
             if (floorCutawaySelect.dataset.levels !== signature) {
                 floorCutawaySelect.replaceChildren();
-                [null, ...levels].forEach(level => {
+                floorCutawayLevels.forEach(level => {
                     const option = document.createElement('option');
-                    option.value = level === null ? 'all' : String(level);
                     // The option value stays the level; its words follow the locale's storey numbering.
-                    option.textContent = level === null ? threeI18n('threeMode.controls.floorAll', 'All storeys')
-                        : window.StoreyNumbering.storeyLabel(level, threeI18n);
+                    option.value = String(level);
+                    option.textContent = window.StoreyNumbering.storeyLabel(level, threeI18n);
                     floorCutawaySelect.appendChild(option);
                 });
                 floorCutawaySelect.dataset.levels = signature;
             }
-            floorCutawaySelect.disabled = levels.length === 0;
-            floorCutawaySelect.value = floorCutawayLevel === null ? 'all' : String(floorCutawayLevel);
+            floorCutawaySelect.value = String(floorPlanProximity.openLevel(floorCutawayLevels, floorCutawayLevel) ?? '');
+            storeyUpButton.disabled = floorPlanProximity.stepLevel(floorCutawayLevels, floorCutawayLevel, 1) === undefined;
+            storeyDownButton.disabled = floorPlanProximity.stepLevel(floorCutawayLevels, floorCutawayLevel, -1) === undefined;
         }
         if (!xrayNote) return;
         xrayNote.hidden = !visible;
@@ -11394,10 +11459,14 @@
         else url.searchParams.delete('xray');
         if (!xrayScope || suggestedAccess === 'auto') url.searchParams.delete('access');
         else url.searchParams.set('access', suggestedAccess);
-        if (!apartmentAddress) {
-            url.searchParams.delete('xrayBuilding');
-            url.searchParams.delete('unit');
-        }
+        // The chosen building, apartment and open storey, when the building has a shareable address.
+        const shared = !!apartmentAddress && !!buildingUnitLinks.apartmentLocator(apartmentAddress.building);
+        if (shared) url.searchParams.set('xrayBuilding', apartmentAddress.building);
+        else url.searchParams.delete('xrayBuilding');
+        if (shared && apartmentAddress.unit) url.searchParams.set('unit', apartmentAddress.unit);
+        else url.searchParams.delete('unit');
+        if (shared && floorCutawayLevel !== null) url.searchParams.set('storey', String(floorCutawayLevel));
+        else url.searchParams.delete('storey');
         if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
     }
 
@@ -12220,7 +12289,7 @@
             onChoose: key => selectApartment(apartmentAddress.building, key),
             onClose: () => {
                 dismissedApartmentDesign = stackFocusGroup?.userData.id || window.ProposalSelection?.getKey?.();
-                apartmentAddress = null;
+                setApartmentAddress(null);
                 refreshApartmentSelection();
                 renderer.domElement.focus();
                 queueThreeFrame();
@@ -12695,6 +12764,9 @@
         xrayNote = null;
         floorCutawayControl = null;
         floorCutawaySelect = null;
+        storeyUpButton = null;
+        storeyDownButton = null;
+        floorCutawayLevels = [];
         sunLayer?.detach();
         sunLayer = null;
         if (renderer) {
@@ -13489,6 +13561,10 @@
         if (action === 'pass') return;
         if (action === 'cancel-walk') cancelWalkPick();
         else if (action === 'clear-isolation') deselectScene();
+        // Page Up / Page Down move X-ray's open storey while its control shows.
+        else if (action === 'block-2d' && (evt.key === 'PageUp' || evt.key === 'PageDown') && floorCutawayControl && !floorCutawayControl.hidden) {
+            stepStorey(evt.key === 'PageUp' ? 1 : -1);
+        }
         if (action !== 'block-2d-native') evt.preventDefault();
         evt.stopImmediatePropagation();
     }

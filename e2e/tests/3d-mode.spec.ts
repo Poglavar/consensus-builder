@@ -774,23 +774,32 @@ test('X-ray built scope reveals an initially hidden existing layer and restores 
   await expect.poll(existingFloorPlans).toBeGreaterThan(0);
   await expect(page.locator('[data-planning-setting="existing"]')).toHaveValue('off');
 
-  await openPlanningSection(page, 'floor-plans');
-  const floorCutaway = page.locator('#three-mode-floor-cutaway');
-  await expect(floorCutaway).toBeEnabled();
-  const visibleFloorCount = () => page.evaluate(() => {
+  // The open storey is chosen in the toolbar; with no building chosen it applies to every building.
+  const floorControl = page.locator('#three-xray-toolbar').getByRole('group', { name: 'Open storey' });
+  await expect(floorControl).toBeVisible();
+  const floorCutaway = floorControl.locator('#three-mode-floor-cutaway');
+  // Each building draws one storey in detail, its open storey, wherever the camera is.
+  const openFloors = () => page.evaluate(() => {
     const plans = (window as any).getThreeModeInternals().scene.getObjectByName('FloorPlans');
-    return plans?.children.reduce((count: number, group: any) => count
-      + group.children.filter((floor: any) => floor.userData?.cbFloorPlanFloor && floor.visible !== false).length, 0) || 0;
+    return (plans?.children || []).map((group: any) => [...new Set(group.children
+      .filter((floor: any) => floor.userData?.cbFloorPlanFloor && floor.visible !== false).map((floor: any) => floor.userData.level))])
+      .filter((levels: number[]) => levels.length);
   });
-  const allFloors = await visibleFloorCount();
-  expect(allFloors).toBeGreaterThan(1);
-  const levels = await floorCutaway.locator('option').evaluateAll(options => options.map((option: any) => option.value).filter((value: string) => value !== 'all'));
-  expect(levels.length).toBeGreaterThan(0);
-  await selectNativeOption(floorCutaway, levels[Math.floor(levels.length / 2)]);
-  await expect.poll(visibleFloorCount).toBeLessThan(allFloors);
-  await selectNativeOption(floorCutaway, 'all');
-  await expect.poll(visibleFloorCount).toBe(allFloors);
-  await closeSheets(page);
+  const topFloors = await openFloors();
+  expect(topFloors.length).toBeGreaterThan(0);
+  expect(topFloors.every(levels => levels.length === 1)).toBe(true);
+  // Top storey first.
+  const levels = await floorCutaway.locator('option').evaluateAll(options => options.map((option: any) => Number(option.value)));
+  expect(levels.length).toBeGreaterThan(1);
+  expect(levels).toEqual([...levels].sort((a, b) => b - a));
+  const middle = levels[Math.floor(levels.length / 2)];
+  await selectNativeOption(floorCutaway, String(middle));
+  await expect.poll(async () => (await openFloors()).flat().every(level => level <= middle)).toBe(true);
+  await floorControl.getByRole('button', { name: 'One storey up' }).click();
+  await expect(floorCutaway).toHaveValue(String(levels[Math.floor(levels.length / 2) - 1]));
+  await selectNativeOption(floorCutaway, String(levels[0]));
+  await expect(floorControl.getByRole('button', { name: 'One storey up' })).toBeDisabled();
+  await expect.poll(openFloors).toEqual(topFloors);
   await page.locator('#three-xray-close').click();
   await expect(page.locator('#three-xray-toolbar')).toBeHidden();
   await openPlanningSection(page, 'building-appearance');
