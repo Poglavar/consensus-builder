@@ -321,6 +321,7 @@
     },
     "mapCredits": {
         "title": "Izvori i softver",
+        "mapData": "Podaci karte",
         "basemap": "Karta",
         "parcel": "Izvor čestica za {{city}}",
         "software": "Softver otvorenog koda",

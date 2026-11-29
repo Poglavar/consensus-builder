@@ -73,7 +73,57 @@
         return withSelection(href, { kind, id: String(to) });
     }
 
-    const pure = { PARAMS, idOf, selectionOf, read, withSelection, renamed };
+    const LINKABLE = Object.freeze(new Set(['parcels', 'formed', 'built', 'permitted', 'permittedArea', 'designs', 'plans', 'agreements']));
+
+    // Builds a direct shareable link for a single click-stack object that opens it centered with its
+    // panel expanded. Parcels, designs, plans and agreements omit ?at= so arrival frames them;
+    // built and permitted items carry their centroid in ?at= and the layer flag that loads them.
+    function objectLink(href, { kind, instance, city = null, publishedCid = () => null, center = null, zoom = null, planning = null } = {}) {
+        if (!LINKABLE.has(kind) || !instance) return null;
+        const source = new URL(href);
+        const url = new URL('/', source.origin);
+        const resolvedCity = city || source.searchParams.get('city');
+        if (resolvedCity) url.searchParams.set('city', resolvedCity);
+        for (const keep of ['lang', 'backend']) {
+            const value = source.searchParams.get(keep);
+            if (value) url.searchParams.set(keep, value);
+        }
+        if (kind === 'parcels' || kind === 'formed') {
+            const id = idOf('parcels', instance);
+            if (!id) return null;
+            url.searchParams.set('parcel', id);
+        } else if (kind === 'designs' || kind === 'plans' || kind === 'agreements') {
+            const id = idOf(kind, instance, publishedCid);
+            if (!id) return null;
+            url.searchParams.set(PARAMS[kind], id);
+        } else if (kind === 'built') {
+            const rawId = instance.id == null ? '' : String(instance.id);
+            if (!rawId || !resolvedCity) return null;
+            const selectionId = rawId.startsWith('built:') ? rawId : `built:${resolvedCity}:${rawId}`;
+            url.searchParams.set('planningSelection', selectionId);
+            url.searchParams.set('existing', planning?.existing && planning.existing !== 'off' ? planning.existing : 'solid');
+            if (Array.isArray(center) && center.length >= 2 && Number.isFinite(center[0]) && Number.isFinite(center[1])) {
+                url.searchParams.set('at', `${center[1].toFixed(6)},${center[0].toFixed(6)},${zoom || 19}`);
+            }
+        } else if (kind === 'permitted' || kind === 'permittedArea') {
+            const rawId = instance.id == null ? '' : String(instance.id);
+            if (!rawId) return null;
+            url.searchParams.set('planningSelection', rawId);
+            if (planning?.source) url.searchParams.set('planningSource', planning.source);
+            if (planning?.scenario) url.searchParams.set('planningScenario', planning.scenario);
+            if (kind === 'permittedArea') {
+                url.searchParams.set('zoningAreas', planning?.zoningAreas && planning.zoningAreas !== 'off' ? planning.zoningAreas : 'ghost');
+            } else {
+                url.searchParams.set('permitted', planning?.permitted && planning.permitted !== 'off' ? planning.permitted : 'solid');
+            }
+            if (Array.isArray(center) && center.length >= 2 && Number.isFinite(center[0]) && Number.isFinite(center[1])) {
+                url.searchParams.set('at', `${center[1].toFixed(6)},${center[0].toFixed(6)},${zoom || (kind === 'permittedArea' ? 16 : 18)}`);
+            }
+        }
+        return url.toString().replace(/([?&]at=)([^&#]*)/, (match, key, value) => key + value.replace(/%2C/gi, ','));
+    }
+
+    const pure = { PARAMS, LINKABLE, idOf, selectionOf, read, withSelection, renamed, objectLink };
     if (!global || !global.document) return Object.freeze(pure);
 
     function write(selection) {
@@ -133,6 +183,57 @@
     if (global.document.readyState !== 'loading') restore();
     else global.document.addEventListener('DOMContentLoaded', restore, { once: true });
 
-    return Object.freeze({ ...pure, write, rename, restore, keepsView,
+    function centerOf(kind, instance) {
+        const features = global.ClickStackHits?.featuresFor?.(kind, instance) || [];
+        const target = features.find(feature => feature?.geometry) || (instance?.feature?.geometry ? instance.feature : null);
+        if (!target || !global.turf) return null;
+        try {
+            const point = (global.turf.centroid || global.turf.pointOnFeature)(target);
+            return point?.geometry?.coordinates || null;
+        } catch (error) {
+            console.warn(`[${new Date().toISOString()}] [SelectionAddress] could not find centre for ${kind}`, error);
+            return null;
+        }
+    }
+
+    async function copyObjectLink(kind, instance, button = null) {
+        const city = global.CityConfigManager?.getCurrentCityId?.() || null;
+        const planningState = global.PlanningViews?.getState?.() || {};
+        const params = new URLSearchParams(global.location.search);
+        const source = global.document.querySelector('#planning-views .planning-source-select')?.value || params.get('planningSource') || null;
+        const scenario = global.document.querySelector('#planning-views .planning-scenario-select')?.value || params.get('planningScenario') || null;
+        const href = objectLink(global.location.href, {
+            kind, instance, city,
+            publishedCid: record => global.DesignSync?.publishedCid?.(record) || null,
+            center: centerOf(kind, instance),
+            planning: { ...planningState, source, scenario }
+        });
+        if (!href) return false;
+        let copied = false;
+        if (global.navigator?.clipboard?.writeText) {
+            try { await global.navigator.clipboard.writeText(href); copied = true; } catch (_) { /* Fallback below. */ }
+        }
+        if (!copied && typeof global.copyTextWithFeedback === 'function') copied = await global.copyTextWithFeedback(href);
+        if (!copied) return false;
+        const copiedKey = 'sidebar.areaMonitor.copied';
+        const translated = global.i18n?.t?.(copiedKey);
+        const label = translated && translated !== copiedKey ? translated : 'Copied!';
+        global.showEphemeralMessage?.(label, 1500);
+        if (button) {
+            button.dataset.copied = 'true';
+            button.dataset.copiedLabel = label;
+            const icon = button.querySelector('i');
+            if (icon) icon.className = 'fas fa-check';
+            clearTimeout(button._copyTimer);
+            button._copyTimer = setTimeout(() => {
+                delete button.dataset.copied;
+                delete button.dataset.copiedLabel;
+                if (icon) icon.className = 'fas fa-link';
+            }, 1500);
+        }
+        return true;
+    }
+
+    return Object.freeze({ ...pure, write, rename, restore, keepsView, copyObjectLink,
         selectionOf: (stack, selectedInstance) => selectionOf(stack, selectedInstance, record => global.DesignSync?.publishedCid?.(record) || null) });
 });

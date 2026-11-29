@@ -2173,6 +2173,24 @@ body.three-scene-drawn #three-container.active {
 .click-stack__heading { display: flex; align-items: center; margin: 0; font: inherit; }
 .click-stack__heading > .click-stack__row { flex: 1; min-width: 0; width: auto; }
 /* Focus: frames the expanded section's object on the map (2D and model view). */
+.click-stack__heading > .click-stack__copy-link { position: relative; flex: 0 0 auto; }
+.click-stack__copy-link[data-copied="true"]::after {
+    content: attr(data-copied-label);
+    position: absolute;
+    bottom: calc(100% + var(--cb-space-1));
+    inset-inline-end: 0;
+    padding: 2px var(--cb-space-2);
+    border: 1px solid var(--cb-line);
+    border-radius: var(--cb-radius-sm);
+    background: var(--cb-surface);
+    color: var(--cb-text-strong);
+    font-size: var(--cb-text-xs);
+    font-weight: var(--cb-weight-semibold);
+    white-space: nowrap;
+    box-shadow: var(--cb-shadow-sm);
+    pointer-events: none;
+    z-index: var(--cb-z-local-2);
+}
 .click-stack__heading > .click-stack__focus { flex: 0 0 auto; margin-inline-end: var(--cb-space-2); }
 
 /* Agreement terms are context for the selected plan and share the stack's section rhythm. */

@@ -70,7 +70,7 @@ test('2D massing puts Permitted first and disables it cleanly when there is no s
   await expect(rows.first()).toHaveAttribute('aria-disabled','true');await expect(rows.first().locator('[data-planning-setting="permitted"]')).toBeDisabled();await expect(rows.first().locator('.planning-zoning-field')).toBeHidden();await expect(rows.nth(1).locator('[data-planning-setting="existing"]')).toBeEnabled();
   for (const role of ['permitted','existing','proposed']) {
     const details=panel.locator(`.planning-layer-row[data-role="${role}"] details.planning-role-disclosure`);
-    await details.locator('summary').press('Enter');
+    await details.locator('> summary').press('Enter');
     await expect(details).toHaveAttribute('open','');
     await expect(details.locator('[data-role-source]')).toBeVisible();
   }

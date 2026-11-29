@@ -199,13 +199,40 @@
             software.forEach(([name, url]) => softwareList.appendChild(makeLink(name, url)));
         }
         const control = root.L.control({ position: 'bottomleft' });
-        let container;
+        let container, popoverOpen = false;
+        function closePopover(restoreFocus = false) {
+            if (!popoverOpen || !container) return;
+            popoverOpen = false;
+            const toggle = container.querySelector('.map-credits-toggle');
+            const popover = container.querySelector('.map-credits-popover');
+            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+            if (popover) popover.hidden = true;
+            if (restoreFocus) toggle?.focus();
+        }
         function renderControl() {
             if (!container) return;
             container.replaceChildren();
+            const toggle = doc.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'cb-link cb-link--quiet map-credits-toggle';
+            toggle.textContent = tr('mapData', 'Map data');
+            toggle.setAttribute('aria-expanded', String(popoverOpen));
+            toggle.setAttribute('aria-controls', 'map-credits-popover');
+            const popover = doc.createElement('div');
+            popover.id = 'map-credits-popover';
+            popover.className = 'map-credits-popover';
+            popover.setAttribute('role', 'region');
+            popover.setAttribute('aria-label', toggle.textContent);
+            popover.hidden = !popoverOpen;
             providerCredits(root.BasemapManager.getCurrentBasemapKey(), root.BasemapManager.getCurrentSource()).forEach(([name, url]) => {
-                container.appendChild(makeLink(name, url, true));
+                popover.appendChild(makeLink(name, url, false));
             });
+            toggle.addEventListener('click', () => {
+                popoverOpen = !popoverOpen;
+                toggle.setAttribute('aria-expanded', String(popoverOpen));
+                popover.hidden = !popoverOpen;
+            });
+            container.append(toggle, popover);
             renderDetails();
         }
         control.onAdd = () => {
@@ -216,6 +243,12 @@
             return container;
         };
         control.addTo(map);
+        doc.addEventListener('click', event => {
+            if (popoverOpen && container && !container.contains(event.target)) closePopover(false);
+        });
+        doc.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && popoverOpen) { closePopover(true); event.preventDefault(); }
+        });
         map.on('basemapchange', renderControl);
         root.i18n?.onChange(renderControl);
         // The details render when Settings opens (the map control carries only the basemap credit).

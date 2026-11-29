@@ -18,11 +18,6 @@ export async function openPlanningRole(page: Page, role: 'permitted' | 'existing
   const disclosure = page.locator(`#planning-views .planning-layer-row[data-role="${role}"] details.planning-role-disclosure`);
   if (!(await disclosure.evaluate((element: HTMLDetailsElement) => element.open))) await disclosure.locator('> summary').click();
   await expect(disclosure).toHaveAttribute('open', '');
-  if (role === 'permitted') {
-    const massing = disclosure.locator('details.planning-massing-disclosure');
-    if (!(await massing.evaluate((element: HTMLDetailsElement) => element.open))) await massing.locator('> summary').click();
-    await expect(massing).toHaveAttribute('open', '');
-  }
 }
 
 export async function openLayerSection(page: Page, section: string): Promise<void> {

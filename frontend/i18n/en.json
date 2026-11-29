@@ -320,6 +320,7 @@
     },
     "mapCredits": {
         "title": "Sources & software",
+        "mapData": "Map data",
         "basemap": "Map",
         "parcel": "Parcel source for {{city}}",
         "software": "Open-source software",

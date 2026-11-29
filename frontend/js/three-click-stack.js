@@ -213,6 +213,17 @@
             const heading = doc.createElement('h2');
             heading.className = 'click-stack__heading';
             heading.appendChild(row);
+            if (expanded && global.SelectionAddress?.LINKABLE?.has(section.kind)) {
+                const copy = button('btn btn-quiet btn-icon click-stack__copy-link', undefined, { action: 'copy-link', kind: section.kind });
+                const label = t('planningViews.compare.copyLink', 'Copy link');
+                copy.title = label;
+                copy.setAttribute('aria-label', label);
+                const linkIcon = doc.createElement('i');
+                linkIcon.className = 'fas fa-link';
+                linkIcon.setAttribute('aria-hidden', 'true');
+                copy.appendChild(linkIcon);
+                heading.appendChild(copy);
+            }
             // The model view frames through its adapter; the 2D stack has the same button.
             if (expanded && state.adapter?.frame) {
                 const focus = button('btn btn-quiet btn-icon click-stack__focus', undefined, { action: 'focus', kind: section.kind });
@@ -454,6 +465,11 @@
         const target = event.target.closest('[data-action]');
         if (!target || !state.el.contains(target)) return;
         const { action, kind, id } = target.dataset;
+        if (action === 'copy-link') {
+            const instance = selectedInstance(state.stack, kind);
+            global.SelectionAddress?.copyObjectLink?.(kind, instance, target);
+            return;
+        }
         if (action === 'focus') {
             global.ClickStackNavigation?.showMap(state.el);
             const instance = selectedInstance(state.stack, kind);

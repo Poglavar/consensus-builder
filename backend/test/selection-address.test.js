@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
 
 const SelectionAddress = createRequire(import.meta.url)('../../frontend/js/selection-address.js');
-const { selectionOf, withSelection, read, idOf } = SelectionAddress;
+const { selectionOf, withSelection, read, idOf, objectLink } = SelectionAddress;
 const selectedInstance = (stack, kind) => {
     const section = stack.sections.find(item => item.kind === kind);
     return section ? section.instances[section.selectedIndex] : null;
@@ -58,6 +58,56 @@ describe('the address with a selection', () => {
         expect(withSelection('http://x/plans/bafyp?at=45.8,15.9,17', { kind: 'plans', id: 'bafyp' })).toBe('http://x/?at=45.8,15.9,17&plan=bafyp');
         expect(withSelection('http://x/designs/bafyd', null)).toBe('http://x/');
         expect(withSelection('http://x/bets/acct', null)).toBeNull();
+    });
+});
+
+describe('objectLink for click-stack shareable links', () => {
+    it('builds a framing link without ?at= for parcels, designs, plans and agreements', () => {
+        const parcelUrl = new URL(objectLink('http://x/?at=45.8,15.9,17&city=zagreb&lang=en&planningSelection=old', {
+            kind: 'parcels', instance: { id: 'HR-335258-4341/2' }, city: 'zagreb'
+        }));
+        expect(parcelUrl.searchParams.get('parcel')).toBe('HR-335258-4341/2');
+        expect(parcelUrl.searchParams.get('city')).toBe('zagreb');
+        expect(parcelUrl.searchParams.has('at')).toBe(false);
+        expect(parcelUrl.searchParams.has('planningSelection')).toBe(false);
+
+        const designUrl = new URL(objectLink('http://x/?at=45.8,15.9,17&parcel=old', {
+            kind: 'designs', instance: { id: 'design-1', proposal: { published: true } }, city: 'zagreb',
+            publishedCid: record => record.published ? 'bafyd' : null
+        }));
+        expect(designUrl.searchParams.get('design')).toBe('bafyd');
+        expect(designUrl.searchParams.has('at')).toBe(false);
+        expect(designUrl.searchParams.has('parcel')).toBe(false);
+    });
+
+    it('builds a centred planningSelection link with layer visibility for built, permitted and zoning items', () => {
+        const builtUrl = new URL(objectLink('http://x/?at=45.8,15.9,15&parcel=old', {
+            kind: 'built', instance: { id: 'way/123' }, city: 'astana', center: [71.42, 51.12],
+            planning: { existing: 'off' }
+        }));
+        expect(builtUrl.searchParams.get('planningSelection')).toBe('built:astana:way/123');
+        expect(builtUrl.searchParams.get('existing')).toBe('solid');
+        expect(builtUrl.searchParams.get('city')).toBe('astana');
+        expect(builtUrl.searchParams.get('at')).toBe('51.120000,71.420000,19');
+        expect(builtUrl.searchParams.has('parcel')).toBe(false);
+
+        const permittedUrl = new URL(objectLink('http://x/?at=45.8,15.9,15', {
+            kind: 'permitted', instance: { id: 'env-7' }, city: 'astana', center: [71.42, 51.12],
+            planning: { permitted: 'off', source: 'astana-genplan', scenario: 'general' }
+        }));
+        expect(permittedUrl.searchParams.get('planningSelection')).toBe('env-7');
+        expect(permittedUrl.searchParams.get('permitted')).toBe('solid');
+        expect(permittedUrl.searchParams.get('planningSource')).toBe('astana-genplan');
+        expect(permittedUrl.searchParams.get('planningScenario')).toBe('general');
+
+        const zoningUrl = new URL(objectLink('http://x/?at=45.8,15.9,15', {
+            kind: 'permittedArea', instance: { id: 'zone-m1' }, city: 'astana', center: [71.42, 51.12],
+            planning: { zoningAreas: 'off', source: 'astana-genplan' }
+        }));
+        expect(zoningUrl.searchParams.get('planningSelection')).toBe('zone-m1');
+        expect(zoningUrl.searchParams.get('zoningAreas')).toBe('ghost');
+
+        expect(objectLink('http://x/', { kind: 'ground', instance: { id: 'g1' } })).toBeNull();
     });
 });
 

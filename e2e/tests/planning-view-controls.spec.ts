@@ -159,7 +159,7 @@ for (const blocksEnabled of [false, true]) test(`planning source, scenario, disp
   await expect(retry).toBeHidden();
   expect(requests.length).toBeGreaterThan(failedRequests);
   await expect.poll(() => page.evaluate(() => (window as any).PlanningViews.getItems().length)).toBe(1);
-  for (const summary of await panel.locator('[data-role="existing"] .planning-role-disclosure > summary, [data-role="proposed"] .planning-role-disclosure > summary, .planning-massing-disclosure > summary').all()) await summary.press('Enter');
+  for (const summary of await panel.locator('[data-role="existing"] .planning-role-disclosure > summary, [data-role="proposed"] .planning-role-disclosure > summary').all()) await summary.press('Enter');
   for (const [key, value] of Object.entries({
     existing: 'off', existingScope: 'removed', permitted: 'solid', permittedMap: 'steps',
     proposed: 'ghost', proposedForm: 'massing',
@@ -317,7 +317,6 @@ test('Surviving gives an applied building its full site in the map and model', a
   await page.locator('#planning-views-button').press('Enter');
   const sheet = page.locator('#planning-views');
   await sheet.locator('[data-role="permitted"] .planning-role-disclosure > summary').press('Enter');
-  await sheet.locator('[data-role="permitted"] .planning-massing-disclosure > summary').press('Enter');
   const scope = sheet.getByRole('combobox', { name: 'Permitted massing coverage' });
   await scope.focus();
   await selectNativeOption(scope, 'surviving');
@@ -376,7 +375,6 @@ test('Permitted keeps its Illustration dropdown enabled for a single-option sour
   const panel = page.locator('#planning-views');
   const permitted = panel.locator('.planning-layer-row[data-role="permitted"]');
   await permitted.locator('.planning-role-disclosure > summary').press('Enter');
-  await permitted.locator('.planning-massing-disclosure > summary').press('Enter');
   const sourceSelect = panel.locator('.planning-source-select');
   const form = panel.locator('[data-planning-setting="permittedForm"]');
   await expect(form).toBeVisible();
@@ -412,7 +410,6 @@ test('Permitted links to the registered source and distinguishes its published r
   const panel = page.locator('#planning-views');
   const permitted = panel.locator('.planning-layer-row[data-role="permitted"]');
   await permitted.locator('.planning-role-disclosure > summary').press('Enter');
-  await permitted.locator('.planning-massing-disclosure > summary').press('Enter');
   const sourceSelect = permitted.getByRole('combobox', { name: 'Source / edition', exact: true });
   await expect(sourceSelect).toBeEnabled();
   await expect(sourceSelect.locator('option')).toHaveCount(1);
@@ -438,7 +435,6 @@ test('Permitted links to the registered source and distinguishes its published r
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.locator('#planning-views-button').click();
   await permitted.locator('.planning-role-disclosure > summary').press('Enter');
-  await permitted.locator('.planning-massing-disclosure > summary').press('Enter');
   await selectNativeOption(sourceSelect, unavailable.id);
   await expect(config).toHaveAttribute('href', new RegExp(unavailable.id));
   await expect(sourceUrl).toBeHidden();
@@ -459,12 +455,24 @@ test('Permitted and Proposed keep dice beside appearance on the collapsed row an
   await openCity(page);
   await page.locator('#planning-views-button').click();
   const panel = page.locator('#planning-views');
-  // Permitted starts collapsed like the other sections; expanding it reveals its Massing row with dice beside appearance.
-  await expect(panel.locator('[data-role="permitted"] details.planning-role-disclosure')).not.toHaveAttribute('open');
-  await panel.locator('[data-role="permitted"] details.planning-role-disclosure > summary').press('Enter');
+  // Permitted starts collapsed with dice and Solid/Ghost/Off directly on the collapsed header row, matching Built and Proposed.
+  const permittedDisclosure = panel.locator('[data-role="permitted"] details.planning-role-disclosure');
+  await expect(permittedDisclosure).not.toHaveAttribute('open');
+  await expect(panel.locator('.planning-source-select')).toBeHidden();
 
   for (const width of [1280, 390, 320]) {
     await page.setViewportSize({ width, height: 844 });
+    const [permBox, builtBox, propBox, permDie, propDie] = await Promise.all([
+      panel.locator('#planning-permitted-appearance').boundingBox(),
+      panel.locator('#planning-existing-appearance').boundingBox(),
+      panel.locator('#planning-proposed-appearance').boundingBox(),
+      panel.locator('#planning-reroll-permitted').boundingBox(),
+      panel.locator('#planning-reroll').boundingBox(),
+    ]);
+    if (!permBox || !builtBox || !propBox || !permDie || !propDie) throw new Error(`Missing row controls at ${width}px`);
+    expect(Math.abs(permBox.width - builtBox.width)).toBeLessThan(1);
+    expect(Math.abs(propBox.width - builtBox.width)).toBeLessThan(1);
+    expect(Math.abs(permDie.x - propDie.x)).toBeLessThan(1);
     for (const role of ['permitted', 'proposed']) {
       const controls = panel.locator(`.planning-layer-row[data-role="${role}"] .planning-row-controls`);
       const reroll = controls.locator(`button[data-planning-reroll="${role}"]`);
@@ -482,7 +490,9 @@ test('Permitted and Proposed keep dice beside appearance on the collapsed row an
       await expect(appearance).toBeFocused();
     }
   }
-  // Switching to a source without parcel-study rolling keeps the Permitted dice on the row, greyed out.
+  // Expanding Permitted reveals the Source / edition dropdown; switching to a non-rollable source disables only the Permitted dice.
+  await permittedDisclosure.locator('> summary').press('Enter');
+  await expect(panel.locator('.planning-source-select')).toBeVisible();
   await selectNativeOption(panel.locator('.planning-source-select'), available[1].id);
   await expect(panel.locator('#planning-reroll-permitted')).toBeVisible();
   await expect(panel.locator('#planning-reroll-permitted')).toBeDisabled();
@@ -664,6 +674,22 @@ test('Buildings and zoning unifies Permitted controls, always-visible reroll dic
     { id: 'planning-building-appearance', title: 'Facades' },
     { id: 'planning-use-highlight', title: 'Highlight by use' },
   ]);
+  const sectionStyles = await sheet.locator('#planning-views-display').evaluate(root => {
+    const cards = [...root.querySelectorAll('.planning-layer-row, #planning-views-display > details.accordion-section')];
+    return cards.map(card => {
+      const style = getComputedStyle(card);
+      const summary = card.querySelector('summary')!;
+      const before = getComputedStyle(summary, '::before');
+      const label = summary.querySelector('.planning-layer-name') || summary;
+      const font = getComputedStyle(label);
+      return {
+        bg: style.backgroundColor, border: style.borderTopColor, chevron: before.content,
+        fontSize: font.fontSize, fontWeight: font.fontWeight
+      };
+    });
+  });
+  expect(sectionStyles).toHaveLength(6);
+  for (const style of sectionStyles) expect(style).toEqual(sectionStyles[0]);
   await permittedDisclosure.locator('> summary').click();
   await expect(permittedDisclosure).toHaveAttribute('open', '');
   const zoningCheck = permittedCard.locator('#planning-zoning-areas');

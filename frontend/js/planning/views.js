@@ -1281,11 +1281,16 @@
         if (!ready) return;
         panel.querySelector('.map-sheet-title').textContent = t('title');
         const sourceSelect = panel.querySelector('.planning-source-select');
+        const sourceField = sourceSelect.closest('.planning-source-field');
         sourceSelect.setAttribute('aria-label', t('sourceEdition'));
         sourceSelect.value = sourceId;
         const descriptor = sourceOptions.find(source => source.id === sourceId);
         const noPermittedSource = catalogReady && !descriptor;
         sourceSelect.hidden = !descriptor;
+        if (sourceField) {
+            sourceField.hidden = !descriptor;
+            sourceField.querySelector('.planning-source-label').textContent = t('sourceEdition');
+        }
         const permittedRow = panel.querySelector('[data-role-label="permitted"]').closest('.planning-layer-row');
         permittedRow.classList.toggle('is-unavailable', !descriptor);
         permittedRow.setAttribute('aria-disabled', String(!descriptor));
@@ -1324,7 +1329,6 @@
         zoningCheckbox.checked = store.get().zoningAreas !== 'off';
         zoningCheckbox.disabled = !descriptor;
         permittedRow.querySelector('.planning-zoning-photo-action').textContent = t('openModel');
-        permittedRow.querySelector('[data-massing-label]').textContent = fullT('planningViews.massing');
         // One unified colour key covering visible zoning areas and use-coloured permitted massing.
         const legendItems = labels.legend(sceneItems().filter(item => appearance(item) !== 'off'), fullT);
         const legendDisclosure = permittedRow.querySelector('.planning-legend-disclosure');
@@ -1341,6 +1345,7 @@
         for (const option of scenario.options) option.textContent = t(`scenario.${option.value}`);
         // A change that re-reads the viewport shows its wait beside the control it came from.
         sourceSelect.setAttribute('aria-busy', String(status === 'loading'));
+        sourceField?.setAttribute('aria-busy', String(status === 'loading'));
         scenario.parentElement.setAttribute('aria-busy', String(status === 'loading'));
         for (const reroll of panel.querySelectorAll('[data-planning-reroll]')) {
             const role = reroll.dataset.planningReroll;
@@ -1826,14 +1831,26 @@
         if (keepView) root.ClickStack?.keepNextView();
         try { await reopenSelection(id); } finally { if (keepView) root.ClickStack?.keepNextView(false); }
     }
+    function openPermittedInStack(item) {
+        const kind = root.__clickStackModel?.permittedKind?.(item);
+        const geom = item.site || item.areas?.[0]?.geometry || item.volumes?.[0]?.geometry;
+        let latlng = null;
+        if (geom && root.turf?.pointOnFeature && root.L) {
+            const [lng, lat] = root.turf.pointOnFeature({ type: 'Feature', properties: {}, geometry: geom }).geometry.coordinates;
+            latlng = root.L.latLng(lat, lng);
+        }
+        const opened = Boolean(latlng && kind && root.ClickStack?.resume?.(latlng, { selected: { [kind]: item.id }, expanded: kind, allowUrbanBlocks: true }));
+        if (opened) restoreId = null;
+        return opened;
+    }
     async function reopenSelection(id) {
         const found = items.find(item => item.id === id);
-        if (found) { select(found.id); return; }
+        if (found) { if (!openPermittedInStack(found)) select(found.id); return; }
         const city = root.CityConfigManager.getCurrentCityId();
         if (id.startsWith(`built:${city}:`)) {
             const key = id.slice(`built:${city}:`.length);
             const feature = root.buildingFeaturePool?.find(feature => root.buildingPoolFeatureKey(feature) === key);
-            if (feature) inspectBuilding(feature, key);
+            if (feature && inspectBuilding(feature, key)) restoreId = null;
             return;
         }
         const provider = sourceOptions.find(source => id.startsWith(`${source.id}:`));
@@ -1841,7 +1858,10 @@
         restoring = true;
         try {
             const records = await sourceRecord({ recordId: id.slice(provider.id.length + 1), city, providerId: provider.id, scenario: scenarioParam() });
-            if (restoreId === id) { const record = records.find(item => item.id === id); if (record) selectRecord(record); }
+            if (restoreId === id) {
+                const record = records.find(item => item.id === id);
+                if (record && !openPermittedInStack(record)) selectRecord(record);
+            }
         } catch (error) { console.error('[planning] Could not restore source selection', error); }
         finally { restoring = false; }
     }
@@ -2048,13 +2068,8 @@
                     });
                 });
                 zoningRow.append(zoningToggle, zoningActions, photoAction);
-                const massingRow = element('div', 'planning-subrow planning-subrow--massing');
-                const disclosure = element('details', 'planning-massing-disclosure');
-                const summary = element('summary', 'planning-layer-summary');
-                const massingLabel = element('span', 'planning-layer-name'); massingLabel.dataset.massingLabel = '';
-                const heading = element('span', 'planning-layer-heading'); heading.append(massingLabel);
-                summary.append(heading);
-                const content = element('div', 'planning-layer-detail');
+                const sourceField = element('label', 'planning-source-field planning-plan-field');
+                sourceField.append(element('span', 'planning-source-label'), sourceInput);
                 const coverage = element('label', 'planning-source-field');
                 const scope = control('permittedScope');
                 const help = element('p', 'planning-layer-source-note');
@@ -2062,11 +2077,6 @@
                 coverage.append(element('span', 'planning-permitted-scope-label'), scope);
                 const links = element('div', 'planning-permitted-links');
                 links.append(configurationLink, reference);
-                content.append(control('permittedForm'), coverage, help, scenarioField, control('permittedMap'), links, sourceNote);
-                disclosure.append(summary, content);
-                const rowControls = element('div', 'planning-row-controls');
-                rowControls.append(panel.querySelector('[data-planning-reroll="permitted"]'), roleControl);
-                massingRow.append(disclosure, rowControls);
                 const footer = element('div', 'planning-permitted-footer');
                 const statusRow = element('div', 'planning-permitted-status-row');
                 if (statusNode) statusRow.append(statusNode);
@@ -2077,9 +2087,11 @@
                 const legend = element('ul', 'planning-zone-legend'); legend.hidden = true;
                 legendDisclosure.append(legend);
                 footer.append(statusRow, legendDisclosure);
-                sectionBody.append(zoningRow, massingRow, footer);
+                sectionBody.append(sourceField, zoningRow, control('permittedForm'), coverage, help, scenarioField, control('permittedMap'), links, sourceNote, footer);
                 sectionDisclosure.append(sectionSummary, sectionBody);
-                row.append(sectionDisclosure, sourceInput, loadingBar);
+                const rowControls = element('div', 'planning-row-controls');
+                rowControls.append(panel.querySelector('[data-planning-reroll="permitted"]'), roleControl);
+                row.append(sectionDisclosure, rowControls, loadingBar);
             } else {
                 const disclosure = element('details', 'planning-role-disclosure');
                 const summary = element('summary', 'planning-layer-summary');

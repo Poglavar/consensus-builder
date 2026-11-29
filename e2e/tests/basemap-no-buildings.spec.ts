@@ -40,6 +40,20 @@ test.describe('OpenStreetMap, no buildings @features', () => {
     // No raster tiles remain under it.
     expect(await page.evaluate(() => document.querySelectorAll('.leaflet-tile-pane img.leaflet-tile').length)).toBe(0);
     expect(await page.evaluate(() => (window as any).BasemapManager.getCurrentAttribution())).toContain('OpenFreeMap');
+    const creditsToggle = page.locator('.map-credits-control .map-credits-toggle');
+    const creditsPopover = page.locator('#map-credits-popover');
+    await expect(creditsToggle).toHaveText('Map data');
+    await expect(creditsToggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(creditsPopover).toBeHidden();
+    await creditsToggle.click();
+    await expect(creditsToggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(creditsPopover).toBeVisible();
+    await expect(creditsPopover).toContainText('OpenFreeMap');
+    await expect(creditsPopover).toContainText('OpenMapTiles');
+    await expect(creditsPopover).toContainText('OpenStreetMap');
+    await page.keyboard.press('Escape');
+    await expect(creditsPopover).toBeHidden();
+    await expect(creditsToggle).toHaveAttribute('aria-expanded', 'false');
 
     // waitForMapReady waits for image tiles, which a vector map has none of.
     await page.reload();

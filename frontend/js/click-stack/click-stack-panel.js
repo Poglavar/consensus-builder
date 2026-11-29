@@ -187,6 +187,18 @@
         return global._parcelIdLabel(global.ParcelMenuModel?.displayParcelId?.(instance?.feature?.properties || {}, instance?.id) || instance?.id || '');
     }
 
+    function copyLinkButton(kind) {
+        const link = button('btn btn-quiet btn-icon click-stack__copy-link', undefined, { action: 'copy-link', kind });
+        const label = t('planningViews.compare.copyLink', 'Copy link');
+        link.title = label;
+        link.setAttribute('aria-label', label);
+        const icon = doc.createElement('i');
+        icon.className = 'fas fa-link';
+        icon.setAttribute('aria-hidden', 'true');
+        link.appendChild(icon);
+        return link;
+    }
+
     function focusButton(kind) {
         const focus = button('btn btn-quiet btn-icon click-stack__focus', undefined, { action: 'focus', kind });
         const label = t('modal.roadWidth.polygonError.showOnMap', 'Show on map');
@@ -295,6 +307,7 @@
             const heading = doc.createElement('h2');
             heading.className = 'click-stack__heading';
             heading.appendChild(row);
+            if (expanded && global.SelectionAddress?.LINKABLE?.has(section.kind)) heading.appendChild(copyLinkButton(section.kind));
             if (expanded && FRAMEABLE.has(section.kind)) heading.appendChild(focusButton(section.kind));
             card.appendChild(heading);
             if (expanded) {
@@ -840,6 +853,9 @@
                 if (state.stack.expanded === kind) return;
             }
             if (state.stack.expanded === kind) collapse(); else expand(kind);
+        } else if (action === 'copy-link') {
+            const instance = model.selectedInstance(state.stack, kind);
+            global.SelectionAddress?.copyObjectLink?.(kind, instance, target);
         } else if (action === 'focus') {
             focusSection(kind);
         } else if (action === 'related') {

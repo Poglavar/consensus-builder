@@ -66,3 +66,32 @@ test('Focus brings the design back into view, and Lists frames a design only whe
   // Framed, not merely panned: a park this size fills the view at a street-level zoom.
   expect(await page.evaluate(() => (window as any).map.getZoom())).toBeGreaterThanOrEqual(18);
 });
+
+test('Click-stack header link button copies a link that reopens the object centred and expanded', async ({ mockApi: page }) => {
+  await page.addInitScript(() => {
+    (window as any).__copiedText = '';
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (text: string) => { (window as any).__copiedText = text; } }
+    });
+  });
+  await openCity(page);
+  const id = await createSpace(page, 'park');
+  const section = stackSection(page, 'designs');
+  const copyButton = section.locator('.click-stack__copy-link[data-action="copy-link"]');
+  await expect(copyButton).toBeVisible();
+  await expect(copyButton).toHaveAccessibleName('Copy link');
+  await copyButton.click();
+  await expect(copyButton).toHaveAttribute('data-copied', 'true');
+  await expect(copyButton).toHaveAttribute('data-copied-label', 'Copied!');
+  const copied = await page.evaluate(() => (window as any).__copiedText as string);
+  const url = new URL(copied);
+  expect(url.searchParams.get('design')).toBe(id);
+  expect(url.searchParams.has('at')).toBe(false);
+
+  // Move away and clear selection, then arrive via the copied link: object opens centred and expanded.
+  await page.evaluate(() => (window as any).map.setView([45.8040, 15.9870], 15, { animate: false }));
+  await page.goto(url.pathname + url.search);
+  await expect(stackSection(page, 'designs').locator('.click-stack__row')).toHaveAttribute('aria-expanded', 'true', { timeout: 15_000 });
+  await expect.poll(() => designInView(page, id), { timeout: 10_000 }).toBe(true);
+});

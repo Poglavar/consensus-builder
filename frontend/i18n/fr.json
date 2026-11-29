@@ -4130,6 +4130,7 @@
     },
     "mapCredits": {
         "title": "Sources et logiciels",
+        "mapData": "Données cartographiques",
         "basemap": "Carte",
         "parcel": "Source des parcelles pour {{city}}",
         "software": "Logiciels libres",
