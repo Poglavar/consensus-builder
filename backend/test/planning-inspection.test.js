@@ -161,6 +161,8 @@ describe('shared building and proposal representations', () => {
         const badgeKey = vm.runInContext('inspectorBadgeKey', context);
         expect(badgeKey({ role: 'permitted', assessment: { meaning: 'public-screen' } })).toBe('sourceEvidenceBadge');
         expect(badgeKey({ role: 'permitted', assessment: { meaning: 'zoning-area' } })).toBe('sourceEvidenceBadge');
+        // A street or park lot: nothing may be built there (backend parcel-envelopes.js publicSpaceItem).
+        expect(badgeKey({ role: 'permitted', parcelEnvelope: true, assessment: { meaning: 'public-space' } })).toBe('publicSpaceBadge');
         const gup = gupRecord({ gup_id: 2025, parcel_id: 'HR-1-17', floors: [], result_status: 'evidence_missing' });
         expect(gup.volumes).toEqual([]);
         expect(badgeKey(gup)).toBe('obligatory');
@@ -177,7 +179,8 @@ describe('shared building and proposal representations', () => {
         renderContext.renderInspector();
         expect(panel.hidden).toBe(true);
         expect(panel.replaceChildren).toHaveBeenCalledOnce();
-        expect(inspectorSource).toContain("const rules = sourceResult ? page('rules', root.i18n.t('proposalDrafts.approval.policyType')) : null;");
+        // A street or park lot (public space) has no Rules page.
+        expect(inspectorSource).toContain("const rules = sourceResult && !labels.isPublicSpace(item) ? page('rules', root.i18n.t('proposalDrafts.approval.policyType')) : null;");
         expect(inspectorSource).toContain('if (sourceResult && item.volumes.length) (rules || info).append(assessment);');
     });
     it('separates a permitted result into Info, Options and Rules pages without moving evidence out of Info', () => {

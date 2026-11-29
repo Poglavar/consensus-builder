@@ -615,6 +615,7 @@
     }
     function inspectorBadgeKey(item) {
         if (item.role !== 'permitted') return item.role;
+        if (item.assessment?.meaning === 'public-space') return 'publicSpaceBadge';
         return ['public-screen', 'zoning-area', 'partial-envelope', 'outer-bound', 'source-rule-warning', 'source-rule-precondition'].includes(item.assessment?.meaning) ? 'sourceEvidenceBadge' : 'obligatory';
     }
     async function parcelRecords(parcel, signal, context = {}) {
@@ -815,6 +816,9 @@
     // One item's massing shapes, added to `group`; returns its click-stack hit shapes.
     function drawItem(item, display, group) {
         const hits = [];
+        // A street or park lot draws nothing, but a click on it still finds its item (the click stack
+        // then says no building is permitted there).
+        if (labels.isPublicSpace(item)) return ['Polygon', 'MultiPolygon'].includes(item.site?.type) ? [{ item, feature: { type: 'Feature', properties: {}, geometry: item.site } }] : hits;
         let features;
         try { features = envelopes.mapFeatures(item, { detail: store.get().permittedMap, deps: geometryDeps(), realized: permittedFeatures(item) }); }
         catch (error) { console.error('[planning] Could not project massing', item.id, error); return hits; }
@@ -906,7 +910,7 @@
         if (!payload?.sources?.length && payload?.restrictions) return t('designationsLoaded', { count: items.length }) + restrictionNote();
         if (!payload?.sources?.length) return t('unavailable');
         const failedNote = (failedCells ? ` · ${t('cellsFailed')}` : '') + (frozen || massingWaits ? ` · ${t('zoomInForMore')}` : '') + restrictionNote();
-        if (payload.envelopes) return t('envelopesLoaded', { count: items.filter(item => item.parcelEnvelope).length,
+        if (payload.envelopes) return t('envelopesLoaded', { count: items.filter(item => item.parcelEnvelope && !labels.isPublicSpace(item)).length,
             missing: payload.unavailable.length }) + failedNote;
         if (!items.length) return t('empty');
         const text = t(payload.omitted ? 'partial' : payload.sources.some(source => source.capabilities.areas) ? 'areasLoaded' : 'loaded', { count: items.length });
@@ -931,7 +935,8 @@
         const header = element('header', 'planning-inspector__header');
         const heading = element('div');
         const sourceResult = item.role === 'permitted';
-        heading.append(element('p', 'planning-eyebrow', item.assessment?.meaning === 'restriction' ? t('designation') : item.parcelEnvelope ? t('envelopeTitle')
+        heading.append(element('p', 'planning-eyebrow', item.assessment?.meaning === 'restriction' ? t('designation')
+            : labels.isPublicSpace(item) ? t('sourceProposal') : item.parcelEnvelope ? t('envelopeTitle')
             : t(item.areas?.length ? (item.landBasis === 'zone' ? 'governmentPlanPlot' : 'zoningArea') : sourceResult ? (item.volumes.length ? 'sourceProposal' : 'savedResult') : 'builtRecord')));
         // The hosted stack already supplies the object's title and parcel reference.
         if (!hosted && item.title) heading.append(element('h2', 'click-stack__title', itemTitle(item)));
@@ -967,11 +972,12 @@
             if (siteActionFocused) button.focus({ preventScroll: true });
         }
         const options = sourceResult && item.configurations?.length ? page('options', root.i18n.t('planningViews.tabs.options')) : null;
-        const rules = sourceResult ? page('rules', root.i18n.t('proposalDrafts.approval.policyType')) : null;
+        // A street or park lot has no rules to list: its Info page says why nothing may be built.
+        const rules = sourceResult && !labels.isPublicSpace(item) ? page('rules', root.i18n.t('proposalDrafts.approval.policyType')) : null;
         // A standing building's Ownership page: its plots and flats, holders and offers (building-ownership.js).
         if (hostedBuilt && root.BuildingOwnership) root.BuildingOwnership.mount(page(root.BuildingOwnership.PAGE_KEY, root.i18n.t('panel.parcel.tabOwnership')), item);
         const badges = element('div', 'planning-inspector__badges');
-        badges.append(element('span', `cb-badge${isParcelTooSmall(item) ? ' cb-badge--danger' : ''}`,
+        badges.append(element('span', `cb-badge${isParcelTooSmall(item) || labels.isPublicSpace(item) ? ' cb-badge--danger' : ''}`,
             isParcelTooSmall(item) ? t('parcelTooSmall') : t(inspectorBadgeKey(item))));
         if (sourceResult && item.volumes.length) badges.append(element('span', 'cb-badge cb-badge--warning',
             t(item.assessment.meaning === 'existing-stock-estimate' ? 'stockBadge' : item.parcelEnvelope ? 'bound' : 'approximate')));
@@ -985,6 +991,7 @@
                 : item.assessment.meaning === 'public-screen' ? 'evidenceOnly'
                     : item.assessment.meaning === 'restriction' ? 'restrictionNote'
                     : item.assessment.meaning === 'zoning-area' ? 'zoningAreaNote'
+                    : labels.isPublicSpace(item) ? `publicSpaceNote.${item.sourceEvidence?.publicSpace?.kind === 'park' ? 'park' : 'street'}`
                         : heightOnly ? 'heightOnlyPlot' : item.parcelEnvelope ? 'envelopeNote'
                         : sourceResult ? (item.volumes.length ? 'oneOption' : 'savedNoShape')
                         : 'observedNote', heightOnly ? { illustration: t('configuration') } : undefined)));

@@ -31,7 +31,7 @@ const streets = () => ({ near: async () => ({ type: 'FeatureCollection', source:
     features: [turf.lineString([[centre[0] - 0.001, centre[1] - 0.00025], [centre[0] + 0.001, centre[1] - 0.00025]], { osm_id: 'w1', name: 'Calle', highway: 'residential' })] }) });
 
 // A fake service: layer 15 answers treatment queries, layer 22 front yards, layer 14 activity areas and
-// layers 35–37 street surfaces; every request is recorded.
+// layers 35–37 street surfaces and 189 parks; every request is recorded.
 function service({ treatments = [treatment()], antejardines = [antejardin()], activities = [activity()], surfaces = [], fail = null } = {}) {
     const calls = [];
     const fetchImpl = vi.fn(async href => {
@@ -39,7 +39,7 @@ function service({ treatments = [treatment()], antejardines = [antejardin()], ac
         calls.push(url);
         const layer = Number(url.pathname.split('/').at(-2));
         if (fail === layer) throw new Error('network');
-        const pool = layer === 15 ? treatments : layer === 14 ? activities : layer >= 35 && layer <= 37 ? surfaces.filter(f => f.layer === layer) : antejardines;
+        const pool = layer === 15 ? treatments : layer === 14 ? activities : [35, 36, 37, 189].includes(layer) ? surfaces.filter(f => f.layer === layer) : antejardines;
         const ids = url.searchParams.get('objectIds');
         const after = /OBJECTID > (\d+)/.exec(url.searchParams.get('where') || '');
         let features = ids ? pool.filter(f => ids.split(',').includes(String(f.properties.OBJECTID))) : pool.filter(f => !after || f.properties.OBJECTID > Number(after[1]));
@@ -241,21 +241,37 @@ const lotSize = () => {
 const tierArea = volume => turf.area(turf.feature(volume.geometry));
 
 describe('Bogotá parcel envelopes', () => {
-    it('gives a cadastral lot the plan\'s street surfaces mostly cover no envelope and no omission; a lot they graze keeps its envelope', async () => {
-        // UAECD lots include the street network. Here a street lot lies south of the building lot,
-        // under a carriageway, and the sidewalk beside it reaches 1 m into the building lot.
-        const surface = (layer, objectId, box) => ({ ...turf.bboxPolygon(box), layer, properties: { OBJECTID: objectId } });
-        const street = parcel('CO-BOGOTA-008101001098', [centre[0] - 0.0001, centre[1] - 0.0004, centre[0] + 0.0001, centre[1] - 0.00012]);
-        const { provider } = service({ surfaces: [surface(36, 1, [centre[0] - 0.0003, centre[1] - 0.00038, centre[0] + 0.0003, centre[1] - 0.00013]),
-            surface(35, 2, [centre[0] - 0.0003, centre[1] - 0.00013, centre[0] + 0.0003, centre[1] - 0.000091])] });
-        expect(await provider.streetShare(street)).toBeGreaterThan(0.85);
-        expect(await provider.streetShare(parcel())).toBeLessThan(0.1);
-        const result = await loadParcelEnvelopes({ city: 'bogota', source: 'bogota-pot-555', bbox }, envelopeOptions(provider, [parcel(), street]));
-        expect(result.items.map(item => item.source.parcel)).toEqual([parcel().id]);
-        expect(result.unavailable).toEqual([]);        // A parcel study of the street lot (as MCP asks for one) refuses it the same way.
-        const study = query => loadParcelStudy({ city: 'bogota', source: 'bogota-pot-555', scenario: 'general', parcel: query.id }, envelopeOptions(provider, [query]));
-        await expect(study(street)).rejects.toMatchObject({ code: 'study-street-land', status: 422 });
-        await expect(study(parcel())).resolves.toBeTruthy();
+    // UAECD lots include streets and parks. Here a public lot lies south of the building lot, and the
+    // sidewalk beside it reaches 1 m into the building lot.
+    const surface = (layer, objectId, box, properties = {}) => ({ ...turf.bboxPolygon(box), layer, properties: { OBJECTID: objectId, ...properties } });
+    const southLot = parcel('CO-BOGOTA-008101001098', [centre[0] - 0.0001, centre[1] - 0.0004, centre[0] + 0.0001, centre[1] - 0.00012]);
+    const southBox = [centre[0] - 0.0003, centre[1] - 0.00038, centre[0] + 0.0003, centre[1] - 0.00013];
+    const sidewalk = surface(35, 2, [centre[0] - 0.0003, centre[1] - 0.00013, centre[0] + 0.0003, centre[1] - 0.000091]);
+    const study = (provider, lot) => loadParcelStudy({ city: 'bogota', source: 'bogota-pot-555', scenario: 'general', parcel: lot.id }, envelopeOptions(provider, [lot]));
+    it('gives a lot the plan\'s street surfaces mostly cover a public-space item with no volume; a lot they graze keeps its envelope', async () => {
+        const { provider } = service({ surfaces: [surface(36, 1, southBox), sidewalk] });
+        expect((await provider.publicSpace(southLot))).toMatchObject({ kind: 'street', streetRecords: [2, 1], parkRecords: [] });
+        expect((await provider.publicSpace(southLot)).share).toBeGreaterThan(0.85);
+        expect((await provider.publicSpace(parcel())).share).toBeLessThan(0.1);
+        const result = await loadParcelEnvelopes({ city: 'bogota', source: 'bogota-pot-555', bbox }, envelopeOptions(provider, [parcel(), southLot]));
+        const [envelope, street] = result.items;
+        expect(envelope.source.parcel).toBe(parcel().id);
+        expect(envelope.volumes.length).toBeGreaterThan(0);
+        expect(street).toMatchObject({ id: `envelope:bogota-pot-555:${southLot.id}`, role: 'permitted', parcelEnvelope: true, volumes: [], configurations: [],
+            use: { key: 'roads' }, site: southLot.geometry, source: { id: 'bogota-pot-555', parcel: southLot.id },
+            assessment: { meaning: 'public-space', status: 'prohibited' }, sourceEvidence: { publicSpace: { kind: 'street' } } });
+        expect(result.items).toHaveLength(2);
+        expect(result.unavailable).toEqual([]);
+        // A parcel study of the street lot (as MCP asks for one) refuses it the same way.
+        await expect(study(provider, southLot)).rejects.toMatchObject({ code: 'study-street-land', status: 422 });
+        await expect(study(provider, parcel())).resolves.toBeTruthy();
+    });
+    it('treats a lot the plan\'s park mostly covers as a park, named as the plan names it', async () => {
+        const { provider } = service({ surfaces: [surface(189, 7, southBox, { NOMBRE: 'CHICO NORTE' }), sidewalk] });
+        const result = await loadParcelEnvelopes({ city: 'bogota', source: 'bogota-pot-555', bbox }, envelopeOptions(provider, [parcel(), southLot]));
+        expect(result.items.find(item => item.source.parcel === southLot.id)).toMatchObject({ title: 'Parque CHICO NORTE', use: { key: 'parks' },
+            assessment: { meaning: 'public-space' }, sourceEvidence: { publicSpace: { kind: 'park', parkRecords: [7] } } });
+        await expect(study(provider, southLot)).rejects.toMatchObject({ code: 'study-park-land' });
     });
     it('derives a tiered volume from storeys, the front yard under the lot and the decree yards, with the incentive storeys as a conditional configuration', async () => {
         const { provider } = service();
@@ -343,8 +359,8 @@ describe('Bogotá parcel envelopes', () => {
         await provider.query({}, { bbox: wideBbox, limit: 1000, city: 'bogota', scenario: 'general' });
         expect(calls.map(url => Number(url.pathname.split('/').at(-2)))).toEqual([15]);
         await provider.query({}, { bbox: wideBbox, limit: 1000, city: 'bogota', scenario: 'sustainable', study: true });
-        // Front yards, activity areas, then the street surfaces (sidewalk, carriageway, median).
-        expect(calls.map(url => Number(url.pathname.split('/').at(-2)))).toEqual([15, 22, 14, 35, 36, 37]);
+        // Front yards, activity areas, then the public space: street surfaces (sidewalk, carriageway, median) and parks.
+        expect(calls.map(url => Number(url.pathname.split('/').at(-2)))).toEqual([15, 22, 14, 35, 36, 37, 189]);
     });
     it('fails the whole read when the front-yard map cannot be read, instead of blaming parcel geometry', async () => {
         const { provider } = service({ fail: 22 });

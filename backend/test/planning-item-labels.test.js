@@ -19,6 +19,17 @@ const envelope = { role: 'permitted', parcelEnvelope: true, title: 'Средне
     assessment: { meaning: 'outer-bound', status: 'unresolved' }, metrics: { conditional: { heightM: 18, condition: '6* этажей по легенде генплана', conditionCode: 'legend-asterisk' } } };
 
 describe('names in the reader\'s language', () => {
+    it('names a street or park lot by its land, keeps the plan\'s name apart, and gives it no colour (nothing is drawn)', () => {
+        const park = { role: 'permitted', parcelEnvelope: true, title: 'Parque CHICO NORTE', use: { key: 'parks', label: 'Parque CHICO NORTE' },
+            assessment: { meaning: 'public-space', status: 'prohibited' }, volumes: [] };
+        expect(labels.isPublicSpace(park)).toBe(true);
+        expect(labels.isPublicSpace(envelope)).toBe(false);
+        expect(labels.title(park, t)).toBe('Parks and squares');
+        expect(labels.sourceWording(park, t)).toBe('Parque CHICO NORTE');
+        expect(labels.colourKey(park, t)).toEqual([]);
+        expect(labels.legend([park], t)).toEqual([]);
+        expect(t('planningViews.publicSpaceNote.park')).toMatch(/no building is permitted/);
+    });
     it('names a zone by its use, height class and stage, and keeps the plan\'s words apart', () => {
         expect(labels.title(zone, t)).toBe('Mid-rise housing (4–6 floors) · up to 5 floors (6 on a condition) · planned zone');
         expect(labels.sourceWording(zone, t)).toBe(zone.title);

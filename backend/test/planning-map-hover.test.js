@@ -28,7 +28,7 @@ describe('planning 2D map hover behavior', () => {
             appearance: () => 'solid', envelopes: { mapFeatures: vi.fn(() => [feature]), sourceSiteGeometry: item => item?.site }, geometryDeps: () => ({}),
             proposedSiteIndex: () => null, permittedFeatures: () => ({ bound: [], body: [feature] }),
             color: () => '#fff', itemColor: () => '#fff', itemTitle: value => value.title, unbuildableZone: () => false,
-            labels: { colourRole: value => value.role },
+            labels: { colourRole: value => value.role, isPublicSpace: value => value?.assessment?.meaning === 'public-space' },
             select, t: key => key, lotNote: () => '', scenarioLabel: () => '',
             rootMap: root.map, console, core: { roles: ['existing', 'permitted', 'proposed'] }, drawnItems: new Map(), sourceBoundaryLayer: null, drawSourceBoundary() {},
             scenarioId: '', pins: {} });

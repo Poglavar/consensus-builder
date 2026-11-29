@@ -18,6 +18,8 @@
         return text && text !== key ? text : null;
     }
     const isZone = item => item?.assessment?.meaning === 'zoning-area';
+    // A lot the plan's streets or parks cover (backend parcel-envelopes.js): nothing is drawn for it.
+    const isPublicSpace = item => item?.assessment?.meaning === 'public-space';
     function heightOnlyPlot(item) {
         if (!item?.parcelEnvelope || item.landBasis !== 'zone' || item.sourceEvidence?.parts !== 1) return false;
         const drawable = item.configurations?.filter(configuration => configuration.volumes?.length);
@@ -70,7 +72,7 @@
     // order (zoning areas and the massing on them share it), then the dashed edge.
     function legend(items, t) {
         const groups = new Set(items.map(useGroup).filter(Boolean));
-        return [...(items.some(item => item.parcelEnvelope && !useGroup(item)) ? [envelopeRow(t)] : []),
+        return [...(items.some(item => item.parcelEnvelope && !isPublicSpace(item) && !useGroup(item)) ? [envelopeRow(t)] : []),
             ...ZONE_GROUPS.filter(group => groups.has(group)).map(group => zoneRow(group, t)),
             ...(items.some(unbuildableZone) ? [dashedRow(t)] : [])];
     }
@@ -78,10 +80,11 @@
     // source states no use has the Permitted colour.
     function colourKey(item, t) {
         const group = useGroup(item);
+        if (isPublicSpace(item)) return [];
         if (item?.parcelEnvelope) return [group ? zoneRow(group, t) : envelopeRow(t)];
         if (item?.assessment?.meaning === 'restriction') return [dashedRow(t)];
         if (!isZone(item) || !group) return [];
         return [zoneRow(group, t), ...(unbuildableZone(item) ? [dashedRow(t)] : [])];
     }
-    return { ZONE_GROUPS, title, sourceWording, reason, condition, heightOnlyPlot, unbuildableZone, colourRole, legend, colourKey };
+    return { ZONE_GROUPS, isPublicSpace, title, sourceWording, reason, condition, heightOnlyPlot, unbuildableZone, colourRole, legend, colourKey };
 });

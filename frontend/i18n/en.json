@@ -9672,6 +9672,11 @@
         "referenceUnavailable": "The referenced source record is unavailable.",
         "scenarioLabel": "Housing type",
         "zoningAreaNote": "The plan assigns a land use to this area.",
+        "publicSpaceBadge": "No building",
+        "publicSpaceNote": {
+            "street": "The plan's street surfaces cover this parcel: it is street, and no building is permitted on it.",
+            "park": "The plan's parks cover this parcel: it is a public park, and no building is permitted on it."
+        },
         "zoningAndLandUse": "Zoning and land use",
         "roleSource": {
             "built": "Building outlines and heights come from the city’s building sources.",

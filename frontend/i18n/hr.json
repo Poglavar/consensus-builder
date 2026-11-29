@@ -9772,6 +9772,11 @@
         "referenceUnavailable": "Navedeni izvorni zapis nije dostupan.",
         "scenarioLabel": "Vrsta stanovanja",
         "zoningAreaNote": "Plan određuje namjenu ovog područja.",
+        "publicSpaceBadge": "Bez gradnje",
+        "publicSpaceNote": {
+            "street": "Prometne površine plana pokrivaju ovu česticu: to je ulica i na njoj nije dopuštena gradnja.",
+            "park": "Parkovi plana pokrivaju ovu česticu: to je javni park i na njoj nije dopuštena gradnja."
+        },
         "zoningAndLandUse": "Zoniranje i namjena zemljišta",
         "roleSource": {
             "built": "Obrisi i visine zgrada dolaze iz gradskih izvora podataka o zgradama.",

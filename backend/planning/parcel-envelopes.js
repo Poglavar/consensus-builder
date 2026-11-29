@@ -3,7 +3,7 @@
 import * as turf from '@turf/turf';
 import { createRequire } from 'node:module';
 import { sourcesFor } from './sources.js';
-import { STUDY_MAX_PARCEL_M2, STREET_LAND_SHARE, asPolygonParcel, assembleParcelStudy, formsLand, parcelRecords, parcelZones, readStudyZoning, studyParcelSource, withScenarioSource, zoneLots } from './parcel-study.js';
+import { STUDY_MAX_PARCEL_M2, publicSpaceOf, asPolygonParcel, assembleParcelStudy, formsLand, parcelRecords, parcelZones, readStudyZoning, studyParcelSource, withScenarioSource, zoneLots } from './parcel-study.js';
 import { runtimeParcelSource } from '../parcels/sources.js';
 import { validateBounds } from '../parcels/source-contract.js';
 import { configurationTreatments } from './providers/atlas.js';
@@ -257,6 +257,21 @@ async function savedParcelEnvelopes(provider, pool, query, authored, streetProvi
         summaries: [{ ...stored, sourceId: provider.descriptor.id, ...(summary ? { planPlots: summary, withGeometry: items.length } : {}) }] };
 }
 
+// A public-space lot's Permitted item: no volume, nothing drawn, the lot as its site so the click
+// stack can outline it, and the land's use (roads or parks) and the source's name for it.
+const share = value => Math.round(value * 1000) / 1000;
+function publicSpaceItem(descriptor, parcel, space) {
+    return { id: `envelope:${descriptor.id}:${parcel.id}`, role: 'permitted', proposalId: null, parcelEnvelope: true, title: space.label,
+        use: { key: space.kind === 'park' ? 'parks' : 'roads', label: space.label },
+        source: { ...descriptor, scenario: null, parcel: parcel.id }, site: parcel.geometry, areas: [], volumes: [], configurations: [],
+        spatialReference: { horizontal: 'OGC:CRS84', vertical: 'relative-ground', unit: 'm' },
+        authority: { effect: 'obligatory', applicability: 'unresolved' },
+        assessment: { meaning: 'public-space', status: 'prohibited', geometry: 'derived-parcel', constraints: 'not-evaluated', current: true },
+        metrics: { footprintM2: null, heightM: null }, constraints: [],
+        sourceEvidence: { parcelReference: { sourceId: descriptor.parcelSourceId ?? null, parcelId: parcel.id },
+            publicSpace: { kind: space.kind, share: share(space.share), streetShare: share(space.streetShare), parkShare: share(space.parkShare),
+                streetRecords: space.streetRecords, parkRecords: space.parkRecords } } };
+}
 export async function loadParcelEnvelopes(query, { sources, parcelProvider = descriptor => runtimeParcelSource(descriptor), streetProvider, pool } = {}) {
     validateBounds(query.bbox, 0.5);
     const provider = sourcesFor(query, sources)[0];
@@ -331,9 +346,10 @@ export async function loadParcelEnvelopes(query, { sources, parcelProvider = des
             const usesPart = part => !formsLand(part.source) || plot && !keepsGovernmentLot(plot, query.source, part.source.source.recordId);
             const replaced = () => !zone && found.major.length > 0 && !found.major.some(usesPart);
             if (found && replaced()) continue;
-            // Street land: a cadastral lot the plan's own street surfaces mostly cover is the street,
-            // which no zoning area lets anyone build on, so it gets no envelope (and is no omission).
-            if (!zone && !plot && provider.streetShare && await provider.streetShare(parcel) >= STREET_LAND_SHARE) continue;
+            // Public space: a cadastral lot the plan's own streets or parks mostly cover gets no
+            // envelope, whatever zoning area the plan drew over it, and says so (publicSpaceItem).
+            const space = !zone && !plot ? await publicSpaceOf(provider, parcel) : null;
+            if (space) { items.push(publicSpaceItem(provider.descriptor, parcel, space)); continue; }
             if (++evaluated > 1000) fail('envelope-area-too-large', 400);
             if (overlapProblems.has(parcel.id)) fail(overlapProblems.get(parcel.id));
             if (turf.area(parcel) > STUDY_MAX_PARCEL_M2) fail('unsupported-parcel-shape');

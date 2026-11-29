@@ -9896,6 +9896,11 @@
         "referenceUnavailable": "La fiche source référencée est indisponible.",
         "scenarioLabel": "Type de logement",
         "zoningAreaNote": "Le plan définit l’usage du sol dans cette zone.",
+        "publicSpaceBadge": "Aucune construction",
+        "publicSpaceNote": {
+            "street": "Les surfaces de voirie du plan couvrent cette parcelle : c'est une rue, et aucune construction n'y est permise.",
+            "park": "Les parcs du plan couvrent cette parcelle : c'est un parc public, et aucune construction n'y est permise."
+        },
         "zoningAndLandUse": "Zonage et usage des sols",
         "roleSource": {
             "built": "Les contours et hauteurs des bâtiments proviennent des sources de bâtiments de la ville.",
