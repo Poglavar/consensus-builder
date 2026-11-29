@@ -88,7 +88,10 @@ made before that is written to the address but is not opened a second time. With
 link that opened a record (`/designs/<cid>`, `/plans/<cid>`, `/agreements/<cid>`, `/parcel/<id>`)
 gives way to the selection parameter as soon as the stack shows it, so a reload does not import and
 apply its designs again. A design, plan or agreement that exists only in this browser reopens only
-here; a link for others is the Share button's.
+here; a link for others is the Share button's. One address does apply: X-ray's, when it names a
+published design's building (`?xrayBuilding=design::<cid>::…`). Interiors are drawn only for an
+applied design, so a browser that has not applied that design yet applies it on arrival, as the
+X-ray link it came from (`/designs/<cid>?xrayBuilding=…`) does (`world/proposal-entry.js`).
 
 Moving the camera across a coverage edge inside a session: geography follows the camera without
 asking (phase 2). Parcels, proposals and the local database stay with the boot jurisdiction until

@@ -4,6 +4,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { createRequire } from 'node:module';
 const source = readFileSync(new URL('../../frontend/js/world/proposal-entry.js', import.meta.url), 'utf8');
 function setup(proposal, { keepsView = false, search = '' } = {}) {
     const win = {
@@ -19,6 +20,7 @@ function setup(proposal, { keepsView = false, search = '' } = {}) {
         whenAppBooted: vi.fn(async () => {}), openBetDialog: vi.fn(async () => ({})),
         AgreementSync: { handleAgreementRoute: vi.fn(async () => true) },
         SelectionAddress: { keepsView: () => keepsView }, ClickStack: { keepNextView: vi.fn() },
+        BuildingUnitLinks: createRequire(import.meta.url)('../../frontend/js/building-unit-links.js'),
     };
     win.location.assign = vi.fn();
     vm.runInNewContext(source, { window: win, URL, URLSearchParams });
@@ -219,5 +221,36 @@ describe('opening a globe bet', () => {
         const win = setup(null); win.openBetDialog.mockResolvedValue(null);
         await expect(win.WorldProposalEntry.openBet(bet)).rejects.toThrow('Bet dialog could not open');
         expect(win.WorldProposalEntry.isOpening()).toBe(false);
+    });
+});
+
+describe('an X-ray address of a design building', () => {
+    const xray = `?xray=proposed&xrayBuilding=${encodeURIComponent(`design::${DESIGN}::0`)}&storey=12&design=${DESIGN}`;
+    // The opening runs from DOMContentLoaded; the stub document is still loading, so it is fired here.
+    const arrive = async win => {
+        win.isApplied = proposal => proposal.applied === true;
+        win.applyProposalToMap = vi.fn(async () => true);
+        win.i18n = { t: key => `${key} text` };
+        win.updateStatus = vi.fn();
+        await win.document.addEventListener.mock.calls.find(call => call[0] === 'DOMContentLoaded')[1]();
+    };
+    it('applies the design in a browser that has it only unapplied or not at all, then opens its selection', async () => {
+        for (const proposal of [{ proposalId: `design-${DESIGN}`, applied: false }, null]) {
+            const win = setup(proposal, { search: xray });
+            await arrive(win);
+            if (!proposal) expect(win.importServerProposal).toHaveBeenCalledWith(DESIGN);
+            expect(win.applyProposalToMap).toHaveBeenCalledExactlyOnceWith(`design-${DESIGN}`);
+            expect(win.openProposalFromList).toHaveBeenCalledOnce();
+            expect(win.applyProposalToMap.mock.invocationCallOrder[0]).toBeLessThan(win.openProposalFromList.mock.invocationCallOrder[0]);
+        }
+    });
+    it('leaves an applied design as it is, and a plain selection address unapplied', async () => {
+        const applied = setup({ proposalId: `design-${DESIGN}`, applied: true }, { search: xray });
+        await arrive(applied);
+        expect(applied.applyProposalToMap).not.toHaveBeenCalled();
+        const plain = setup({ proposalId: `design-${DESIGN}`, applied: false }, { search: `?design=${DESIGN}` });
+        await arrive(plain);
+        expect(plain.applyProposalToMap).not.toHaveBeenCalled();
+        expect(plain.openProposalFromList).toHaveBeenCalledOnce();
     });
 });
