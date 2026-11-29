@@ -962,7 +962,7 @@
                 liveRadiusKm: 8,
                 attribution: 'Almaty municipal land-cadastral map / GZK'
             },
-            planning: { sourceIds: ['almaty-pdp-cadastre-2026-11-24'] },
+            planning: { sourceIds: ['almaty-genplan-2040-drawing-2026-11-29', 'almaty-pdp-cadastre-2026-11-24'] },
             // Merged in list order: the national survey's footprints and storeys, then OpenStreetMap's, then the atlas's
             // (Microsoft's machine-learning footprints) where neither has one; the atlas's predicted heights for the rest.
             buildings: { sources: [{ id: 'kz-nsdi-buildings', name: 'Kazakhstan NSDI buildings', attribution: 'Kazakhstan National Spatial Data Infrastructure' }, { id: 'osm' }, { id: 'global-building-atlas', name: 'GlobalBuildingAtlas footprints', attribution: 'GlobalBuildingAtlas, TU Munich (CC BY-NC 4.0)' }], combine: 'union', heightEstimates: 'global-building-atlas' },

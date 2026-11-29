@@ -1,23 +1,29 @@
 #!/usr/bin/env node
-// Build a cadastre general plan's exact backend snapshot and simplified browser overview together.
+// Build the source snapshot and simplified browser overview together for a Kazakhstan planning edition.
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { bbox, coordReduce, simplify } from '@turf/turf';
+import initGeos from 'geos-wasm';
+import { geojsonToGeosGeom, geosGeomToGeojson } from 'geos-wasm/helpers';
 import { createHttpsJsonFetch } from '../parcels/https-json-fetch.js';
 import { validateGeometry } from '../parcels/source-contract.js';
 import { alatauGenplanSource, interpretZone } from '../planning/providers/alatau-genplan.js';
 import { astanaGenplanSource, interpretAstanaZone } from '../planning/providers/astana-genplan.js';
 import { almatyDetailedPlanSource, interpretAlmatyDetailedZone } from '../planning/providers/almaty-detailed-plan.js';
+import { almatyGenplanSource, interpretAlmatyDrawing } from '../planning/providers/almaty-genplan.js';
+import { genplanRecordId, compareGenplanIds } from '../planning/providers/kz-genplan.js';
 
 const [sourceId, input] = process.argv.slice(2);
 const sources = new Map([
     [alatauGenplanSource.id, { descriptor: alatauGenplanSource, interpret: interpretZone }],
     [astanaGenplanSource.id, { descriptor: astanaGenplanSource, interpret: interpretAstanaZone }],
-    [almatyDetailedPlanSource.id, { descriptor: almatyDetailedPlanSource, interpret: interpretAlmatyDetailedZone }]
+    [almatyDetailedPlanSource.id, { descriptor: almatyDetailedPlanSource, interpret: interpretAlmatyDetailedZone }],
+    [almatyGenplanSource.id, { descriptor: almatyGenplanSource, interpret: interpretAlmatyDrawing }]
 ]);
 const source = sources.get(sourceId);
-if (!source || !input) throw new Error('Pass a source ID followed by a complete WFS FeatureCollection file or --fetch.');
+if (!source || !input) throw new Error('Pass a source ID followed by a complete FeatureCollection (.json or .gz), or --fetch.');
 const { descriptor, interpret } = source;
+const recordId = feature => genplanRecordId(feature, descriptor);
 if (input === '--fetch' && descriptor.kind === 'reference') throw new Error('Rebuild a dated reference from its captured FeatureCollection.');
 const snapshotDir = new URL('../planning/data/', import.meta.url);
 const overviewDir = new URL('../../frontend/data/planning/', import.meta.url);
@@ -57,28 +63,41 @@ async function fetchAllZones() {
 }
 
 function validateSource(source) {
-    const matched = Number(source.numberMatched ?? source.totalFeatures);
+    const matched = source.numberMatched ?? source.totalFeatures;
     if (source.type !== 'FeatureCollection' || !Array.isArray(source.features) || !source.features.length
-        || matched !== source.features.length) throw new Error('Expected a complete FeatureCollection with its WFS match count.');
+        || ((descriptor.admterrId || matched !== undefined) && Number(matched) !== source.features.length)) {
+        throw new Error('Expected the complete source FeatureCollection.');
+    }
     const ids = new Set();
     for (const feature of source.features) {
-        const id = feature.properties?.object_id_i32;
-        if (feature.type !== 'Feature' || !Number.isSafeInteger(id) || id < 0 || ids.has(id)
-            || String(feature.properties.admterr_id) !== descriptor.admterrId || !validateGeometry(feature.geometry)) {
+        const id = recordId(feature);
+        if (feature.type !== 'Feature' || id === null || ids.has(id)
+            || (descriptor.admterrId && String(feature.properties.admterr_id) !== descriptor.admterrId) || !validateGeometry(feature.geometry)) {
             throw new Error(`Invalid or duplicate zone ${id} for ${descriptor.id}`);
         }
         ids.add(id);
     }
-    return source.features.toSorted((a, b) => a.properties.object_id_i32 - b.properties.object_id_i32);
+    return source.features.toSorted((a, b) => compareGenplanIds(recordId(a), recordId(b)));
 }
 
+const geos = await initGeos();
 function overviewGeometry(feature) {
     // The 2D overview stops at zoom 15. Simplify at roughly 10 m, then round to roughly 1 m.
     const simplified = simplify(feature, { tolerance: 0.0001, highQuality: true });
     const rounded = coords => Array.isArray(coords[0]) ? coords.map(rounded) : coords.map(n => Math.round(n * 1e5) / 1e5);
     const geometry = { type: simplified.geometry.type, coordinates: rounded(simplified.geometry.coordinates) };
-    if (!validateGeometry(geometry)) throw new Error(`Invalid overview geometry for ${feature.properties.object_id_i32}`);
-    return geometry;
+    const candidate = geojsonToGeosGeom(geometry, geos);
+    try {
+        if (geos.GEOSisValid(candidate) === 1) return geometry;
+    } finally { geos.GEOSGeom_destroy(candidate); }
+    // Independent ring simplification or rounding can close a narrow channel or cross a hole.
+    const exact = geojsonToGeosGeom(feature.geometry, geos);
+    try {
+        const preserved = geos.GEOSTopologyPreserveSimplify(exact, 0.0001);
+        if (!preserved) throw new Error(`Cannot simplify zone ${recordId(feature)}`);
+        try { return geosGeomToGeojson(preserved, geos); }
+        finally { geos.GEOSGeom_destroy(preserved); }
+    } finally { geos.GEOSGeom_destroy(exact); }
 }
 
 function buildOverview(collection) {
@@ -92,7 +111,7 @@ function buildOverview(collection) {
             useIndexes.set(key, uses.length);
             uses.push(use);
         }
-        return [String(feature.properties.object_id_i32), useIndexes.get(key), overviewGeometry(feature)];
+        return [String(recordId(feature)), useIndexes.get(key), overviewGeometry(feature)];
     });
     return { sourceId, bbox: bbox(collection), uses, zones };
 }
@@ -103,9 +122,10 @@ function writeAsset(file, bytes) {
     renameSync(temporary, file);
 }
 
-const data = input === '--fetch' ? await fetchAllZones() : JSON.parse(readFileSync(input, 'utf8'));
+const data = input === '--fetch' ? await fetchAllZones()
+    : JSON.parse(input.endsWith('.gz') ? gunzipSync(readFileSync(input)) : readFileSync(input, 'utf8'));
 const features = validateSource(data).map(feature => ({
-    type: 'Feature', id: feature.properties.object_id_i32, properties: feature.properties, geometry: feature.geometry
+    type: 'Feature', id: recordId(feature), properties: feature.properties, geometry: feature.geometry
 }));
 const collection = { type: 'FeatureCollection', source: sourceId, numberMatched: features.length, features };
 const overview = buildOverview(collection);

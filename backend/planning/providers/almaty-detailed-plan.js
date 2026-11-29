@@ -3,7 +3,7 @@ import { createKzGenplanProvider, genplanService, genplanStoreyLimits } from './
 const edition = '2026-11-24';
 const id = `almaty-pdp-cadastre-${edition}`;
 export const almatyDetailedPlanSource = Object.freeze({
-    id, city: 'almaty', edition, default: true, language: 'ru', kind: 'reference', coverage: 'zoning-areas', scope: 'city',
+    id, city: 'almaty', edition, default: false, language: 'ru', kind: 'reference', coverage: 'zoning-areas', scope: 'city',
     label: 'ПДП Алматы · три территории из кадастра (24.11.2026)', url: 'https://map.gov4c.kz/egkn/',
     storage: 'bundled-snapshot', snapshotFilename: `${id}.geojson.gz`,
     service: genplanService, layer: 'kz:pdpzone', admterrId: '750000000',

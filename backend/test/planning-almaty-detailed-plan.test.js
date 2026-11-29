@@ -16,7 +16,7 @@ const recordId = '656373';
 describe('Almaty detailed plans', () => {
     it('registers the configured source and preserves all three detailed plans in the overview', () => {
         const config = parseCityConfigs(read('../../frontend/data/city-configs.js').toString());
-        expect(config.almaty.planning.sourceIds).toEqual([source]);
+        expect(config.almaty.planning.sourceIds).toContain(source);
         const family = sourceSystemCatalogue().abstractions.find(item => item.id === 'planning');
         expect(family.sources.find(item => item.id === source)).toMatchObject({ adapter: 'kz-detailed-plan' });
         const snapshot = JSON.parse(gunzipSync(read(`../planning/data/${snapshotFilename}`)));

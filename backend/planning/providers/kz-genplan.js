@@ -1,4 +1,4 @@
-// The public Kazakh cadastre uses the same functional-zone geometry and IDs in every city.
+// Read a bundled Kazakhstan planning source, preserving the edition's own zone identifiers.
 import { bbox as geometryBounds } from '@turf/turf';
 import { clipToBounds } from '../display-clip.js';
 import { readFile } from 'node:fs/promises';
@@ -10,9 +10,22 @@ import { withSourceProposal, sourceRevision } from '../source-proposal.js';
 export const genplanService = 'https://map.gov4c.kz/ggkgs/ows';
 export const genplanLayer = 'kz:gpzone';
 
-export function genplanStoreyLimits(storeys, rules, { evidence = 'direct', basis } = {}) {
+export function genplanRecordId(feature, descriptor) {
+    if (descriptor.admterrId) {
+        const id = feature?.properties?.object_id_i32;
+        return Number.isSafeInteger(id) && id >= 0 ? id : null;
+    }
+    const id = feature?.id;
+    return typeof id === 'string' && /^[\w.-]{1,120}$/.test(id) ? id : null;
+}
+
+export function compareGenplanIds(a, b) {
+    return a < b ? -1 : a > b ? 1 : 0;
+}
+
+export function genplanStoreyLimits(storeys, rules, { evidence = 'direct', basis, sourceField = 'functional' } = {}) {
     const heightM = Math.round(storeys * rules.storeyHeightM * 100) / 100;
-    const source = { bound: 'maximum', evaluation: 'not-evaluated', sourceField: 'functional' };
+    const source = { bound: 'maximum', evaluation: 'not-evaluated', sourceField };
     return { heightM, constraints: [
         { quantity: 'storeys', value: storeys, unit: 'count', ...source, evidence, basis },
         { quantity: 'height', value: heightM, unit: 'm', ...source, evidence: 'derived',
@@ -33,14 +46,14 @@ export function createKzGenplanProvider(descriptor, { interpretZone, rulesEviden
             if (data?.type !== 'FeatureCollection' || !Array.isArray(data.features)) throw new Error('Invalid feature collection');
             const byId = new Map();
             for (const feature of data.features) {
-                const id = feature?.properties?.object_id_i32;
-                if (String(feature?.properties?.admterr_id) !== admterrId) continue;
-                if (feature.type !== 'Feature' || !Number.isSafeInteger(id) || id < 0 || byId.has(String(id)) || !validateGeometry(feature.geometry)) {
+                const id = genplanRecordId(feature, descriptor);
+                if (admterrId && String(feature?.properties?.admterr_id) !== admterrId) continue;
+                if (feature?.type !== 'Feature' || id === null || byId.has(String(id)) || !validateGeometry(feature.geometry)) {
                     throw new Error('Invalid or duplicate zone');
                 }
-                byId.set(String(id), { feature, bbox: geometryBounds(feature) });
+                byId.set(String(id), { id, feature, bbox: geometryBounds(feature) });
             }
-            const rows = [...byId.values()].sort((a, b) => a.feature.properties.object_id_i32 - b.feature.properties.object_id_i32);
+            const rows = [...byId.values()].sort((a, b) => compareGenplanIds(a.id, b.id));
             return { rows, byId };
         }).catch(error => {
             index = null;
@@ -49,7 +62,7 @@ export function createKzGenplanProvider(descriptor, { interpretZone, rulesEviden
     }
     const versions = new WeakMap();
     function record(feature, displayGeometry, city = descriptor.city, scenario = descriptor.scenario) {
-        const p = feature.properties, reading = interpretZone(p), recordId = String(p.object_id_i32);
+        const p = feature.properties, reading = interpretZone(p), recordId = String(genplanRecordId(feature, descriptor));
         const id = `${descriptor.id}:${recordId}`;
         const site = validateGeometry(displayGeometry) ? displayGeometry : null;
         const title = [reading.use, reading.heightLabel, reading.implementationLabel].filter(Boolean).join(' · ');
@@ -97,7 +110,7 @@ export function createKzGenplanProvider(descriptor, { interpretZone, rulesEviden
                 summary: { sourceId: descriptor.id, cachedResults: items.length, withGeometry: items.length, withoutGeometry: 0, statuses } };
         },
         async record(_pool, { recordId, city, scenario }) {
-            if (!/^\d{1,10}$/.test(String(recordId))) return [];
+            if (!/^[\w.-]{1,120}$/.test(String(recordId))) return [];
             const { byId } = await load();
             const feature = byId.get(String(recordId))?.feature;
             return feature ? [record(feature, feature.geometry, city, scenario)] : [];

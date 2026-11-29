@@ -9,6 +9,7 @@ import { createBogotaPotProvider, bogotaPotSource } from './providers/bogota-pot
 import { createAlatauGenplanProvider, alatauGenplanSource } from './providers/alatau-genplan.js';
 import { createAstanaGenplanProvider, astanaGenplanSource } from './providers/astana-genplan.js';
 import { almatyDetailedPlanSource, createAlmatyDetailedPlanProvider } from './providers/almaty-detailed-plan.js';
+import { almatyGenplanSource, createAlmatyGenplanProvider } from './providers/almaty-genplan.js';
 import { createHash } from 'node:crypto';
 import configuredSources from '../../frontend/data/planning-sources.json' with { type: 'json' };
 import { parseAtlasSources, createAtlasUrlProvider } from './atlas-url-sources.js';
@@ -24,6 +25,7 @@ builtInDefinitions.push(SourceRuntime.source('planning', 'bogota-pot', bogotaPot
 builtInDefinitions.push(SourceRuntime.source('planning', 'alatau-genplan', alatauGenplanSource, { label: alatauGenplanSource.label }));
 builtInDefinitions.push(SourceRuntime.source('planning', 'astana-genplan', astanaGenplanSource, { label: astanaGenplanSource.label }));
 builtInDefinitions.push(SourceRuntime.source('planning', 'kz-detailed-plan', almatyDetailedPlanSource, { label: almatyDetailedPlanSource.label }));
+builtInDefinitions.push(SourceRuntime.source('planning', 'kz-genplan-drawing', almatyGenplanSource, { label: almatyGenplanSource.label }));
 export const planningSourceRegistry = SourceRuntime.createRegistry({
     abstraction: 'planning',
     adapters: {
@@ -54,7 +56,8 @@ export const planningSourceRegistry = SourceRuntime.createRegistry({
         'bogota-pot': { custom: false, create: (descriptor, context) => createBogotaPotProvider(descriptor, context) },
         'alatau-genplan': { custom: false, create: createAlatauGenplanProvider },
         'astana-genplan': { custom: false, create: createAstanaGenplanProvider },
-        'kz-detailed-plan': { custom: false, create: createAlmatyDetailedPlanProvider }
+        'kz-detailed-plan': { custom: false, create: createAlmatyDetailedPlanProvider },
+        'kz-genplan-drawing': { custom: false, create: createAlmatyGenplanProvider }
     },
     sources: [...builtInDefinitions, ...parseAtlasSources(JSON.stringify(configuredSources.sources))
         .map(metadata => SourceRuntime.source('planning', 'atlas-url', metadata, { label: metadata.label }))],
