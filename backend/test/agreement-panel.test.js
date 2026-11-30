@@ -486,7 +486,7 @@ describe('panel HTML', () => {
         expect(panel.actionsHtml({ readOnly: true })).not.toContain('data-agreement-action="edit"');
         expect(actions).not.toContain('data-agreement-action="delete"');
         expect(actions).not.toContain('data-agreement-action="bet"');
-        expect(panel.publishedHtml({ published: PUBLISHED, readOnly: true })).toContain('data-agreement-read-only');
+        expect(panel.statusHtml({ readOnly: true })).toBe('');
         expect(panel.publishedHtml({ published: PUBLISHED, readOnly: true })).not.toContain('data-approval-card-slot');
         expect(panel.designsHtml([{ proposalId: 'd1', title: 'Layout', type: 'Layout', missing: false }]))
             .toContain('data-agreement-inspect="design"');
@@ -559,8 +559,7 @@ describe('panel HTML', () => {
         expect(store.get).not.toHaveBeenCalled();
         expect(store.save).not.toHaveBeenCalled();
         expect(title.textContent).toBe('Read-only view');
-        expect(panelBody.innerHTML).toContain('data-agreement-read-only');
-        expect(panelBody.innerHTML).toContain('data-agreement-read-only-status');
+        expect(panelBody.innerHTML).not.toContain('Read-only');
         expect(panelBody.innerHTML).toContain('data-agreement-action="plan"');
         expect(panelBody.innerHTML).toContain('data-agreement-action="plan"');
         expect(panelBody.innerHTML).not.toContain('data-agreement-design=');

@@ -2378,8 +2378,6 @@
             "statusUnavailable": "État du serveur indisponible : {{reason}}",
             "communityNote": "Les votes de la communauté sont comptabilisés sans transaction sur la blockchain.",
             "rederive": "Ses portions ne sont connues ici que par leurs empreintes : appliquez ses projets sur le même terrain pour les recalculer et les comparer.",
-            "readOnly": "Accord publié en lecture seule",
-            "readOnlyStatus": "Vue en lecture seule. L’état de la carte locale n’est pas évalué.",
             "readOnlyPieces": "Dans cette vue en lecture seule, ses portions ne sont accessibles que par leur empreinte.",
             "linkCopied": "Accord proposé. Son lien a été copié.",
             "proposedAt": "Accord proposé : {{link}}",

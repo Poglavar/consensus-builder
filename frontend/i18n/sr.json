@@ -8866,8 +8866,6 @@
             "statusActive": "Aktivan",
             "communityNote": "Glasovi zajednice broje se bez transakcije na blokčejnu.",
             "rederive": "Ovde su njegovi delovi poznati samo po heševima: primenite njegove dizajne na istom tlu da biste ih ponovo izveli i uporedili.",
-            "readOnly": "Objavljeni sporazum samo za čitanje",
-            "readOnlyStatus": "Prikaz samo za čitanje. Stanje lokalne karte se ne proverava.",
             "readOnlyPieces": "Delovi su u ovom prikazu samo za čitanje dostupni samo po sažecima.",
             "linkCopied": "Sporazum je predložen. Njegov link je kopiran.",
             "proposedAt": "Sporazum je predložen: {{link}}",

@@ -8846,8 +8846,6 @@
             "statusActive": "Activo",
             "communityNote": "Los votos de la comunidad se cuentan sin una transacción en la cadena de bloques.",
             "rederive": "Aquí sus porciones solo se conocen por sus hashes: aplica sus diseños sobre el mismo terreno para volver a derivarlas y comparar.",
-            "readOnly": "Acuerdo publicado de solo lectura",
-            "readOnlyStatus": "Vista de solo lectura. No se evalúa el estado del mapa local.",
             "readOnlyPieces": "En esta vista de solo lectura, las piezas solo están disponibles por su hash.",
             "linkCopied": "Acuerdo propuesto. Se ha copiado su enlace.",
             "proposedAt": "Acuerdo propuesto: {{link}}",

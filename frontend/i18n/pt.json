@@ -2378,8 +2378,6 @@
             "statusUnavailable": "Estado do servidor indisponível: {{reason}}",
             "communityNote": "Os votos da comunidade são contados sem uma transação na blockchain.",
             "rederive": "As suas porções são aqui conhecidas apenas pelos respetivos hashes: aplique os projetos no mesmo terreno para as voltar a derivar e comparar.",
-            "readOnly": "Acordo publicado só de leitura",
-            "readOnlyStatus": "Vista só de leitura. O estado do mapa local não é avaliado.",
             "readOnlyPieces": "As suas porções estão disponíveis apenas por hash nesta vista só de leitura.",
             "linkCopied": "Acordo proposto. A ligação foi copiada.",
             "proposedAt": "Acordo proposto: {{link}}",

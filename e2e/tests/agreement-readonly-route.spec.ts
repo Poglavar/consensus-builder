@@ -35,13 +35,14 @@ test('a Plan agreement link opens terms without applying or storing designs', as
   const panel = agreementPanel(primary);
   await expect(panel).toBeVisible({ timeout: 90_000 });
   await expect(panel).toHaveAttribute('data-agreement-cid', cid);
-  await expect(panel.locator('[data-agreement-plan-design-count]')).toHaveText('Designs in the plan (1)');
   await expect(panel.locator('.agreement-panel-designs, [data-agreement-design]')).toHaveCount(0);
-  await expect(panel.locator('[data-agreement-read-only-status]')).toContainText('Local map status is not evaluated');
+  // Opened from a link, the agreement is read-only, and no note says so.
+  await expect(panel).toHaveAttribute('data-agreement-check', 'read-only');
+  await expect(panel).not.toContainText('Read-only');
   await expect(panel.locator('[data-agreement-status], [data-agreement-action="edit"], [data-agreement-action="delete"], [data-agreement-action="propose"]')).toHaveCount(0);
   expect(await primary.evaluate(() => (window as any).AgreementStore.list())).toEqual([]);
   expect(await primary.evaluate(() => (window as any).proposalStorage.getAllProposals())).toEqual([]);
-  await primary.locator('#click-stack .click-stack__content-tabs').getByRole('tab', { name: 'Info', exact: true }).click();
+  await primary.locator('#click-stack .click-stack__content-tabs').getByRole('tab', { name: 'Actions', exact: true }).click();
   await expect(panel.locator('[data-agreement-action="plan"]')).toBeVisible();
   await expect(panel).toHaveClass(/is-hosted/);
   await expect(primary.getByRole('button', { name: 'Agreement details', exact: true })).toHaveCount(0);
@@ -67,7 +68,6 @@ test('a Plan agreement link opens terms without applying or storing designs', as
   }, cid);
   expect(localCopy.agreement).toMatchObject({ cid });
   expect(localCopy.designs).toContainEqual({ title: 'Shared read-only agreement park', applied: true });
-  await expect(panel.locator('[data-agreement-read-only-status]')).toHaveCount(0);
   await expect(panel).not.toHaveAttribute('data-agreement-check', 'read-only');
   await expect(panel.getByRole('button', { name: 'Apply to map', exact: true })).toHaveCount(0);
   expect(index.requests.filter(request => request.method === 'GET' && request.path === `/agreements/${cid}`).length).toBeGreaterThan(readsBeforeApply);

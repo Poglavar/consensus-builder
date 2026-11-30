@@ -272,8 +272,9 @@
     const sectionHtml = (title, content) => `<section class="agreement-panel-section"><h3 class="agreement-panel-heading">${esc(title)}</h3>${content}</section>`;
 
     // Nothing while the agreement matches the map; otherwise one warning saying why and what waits on it.
+    // A read-only view (opened from a link, not on this device) is not checked against the map, and says nothing.
     function statusHtml({ checking, error, status, designTitles, readOnly = false, published = false }, tr = t) {
-        if (readOnly) return `<p class="agreement-panel-note" data-agreement-read-only-status>${esc(tr('agreement.publish.readOnlyStatus', 'Read-only view. Local map status is not evaluated.'))}</p>`;
+        if (readOnly) return '';
         if (error) {
             return `<p class="agreement-panel-note agreement-panel-note--danger" role="alert">${esc(tr('agreement.panel.status.error', 'The agreement could not be checked against the map: {{reason}}', { reason: error }))}</p>`;
         }
@@ -527,8 +528,7 @@
         if (!published) return '';
         const status = remoteStatusOf(remote, tr);
         const news = remote && !remote.loading && (remote.error || ['expired', 'executed', 'cancelled'].includes(remote.status));
-        const decide = readOnly
-            ? `<p class="agreement-panel-note" data-agreement-read-only>${esc(tr('agreement.publish.readOnly', 'Read-only published agreement'))}</p>`
+        const decide = readOnly ? ''
             : electorate === 'owners'
             ? '<div class="approval-card-slot" data-approval-card-slot></div>'
             : electorate !== 'community' || consultation ? '' : `<p class="agreement-panel-note" data-agreement-community-note>${esc(tr('agreement.publish.communityNote', 'Community votes are counted without a blockchain transaction.'))}</p>`;
