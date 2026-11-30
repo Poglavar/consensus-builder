@@ -936,9 +936,9 @@
       "controlType": "button"
     },
     {
-      "id": "control-5dc38e6ab90a3c-1",
+      "id": "control-05b229ff6196c6-1",
       "source": "index.html",
-      "markup": "<button id=\"mode-3d-toggle\" class=\"map-mode-toggle map-mode-tile\" title=\"3D models\" aria-label=\"3D models\" aria-pressed=\"false\" data-i18n-key=\"threeMode.toggle.switchTo3d\" data-i18n-attr=\"title,aria-label\">",
+      "markup": "<button id=\"mode-3d-toggle\" class=\"map-mode-toggle map-mode-tile\" title=\"3D model view\" aria-label=\"3D model view\" aria-pressed=\"false\" data-i18n-key=\"threeMode.toggle.switchTo3d\" data-i18n-attr=\"title,aria-label\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -1012,14 +1012,14 @@
       "controlType": "button"
     },
     {
-      "id": "control-c063ad8e7817e9-1",
+      "id": "control-467b58d67321b3-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"cb-link sheet-mode-action\" data-map-modes=\"photo\" data-open-mode=\"model\" data-reveal-control=\"highlight-use-residential\" data-i18n-key=\"planningViews.openModel\" hidden>"
+      "markup": "<button type=\"button\" class=\"cb-link sheet-mode-action\" data-map-modes=\"photo\" data-open-mode=\"model\" data-reveal-control=\"highlight-use-residential\" data-i18n-key=\"threeMode.toggle.switchTo3d\" hidden>"
     },
     {
-      "id": "control-0e935e9ae177f6-1",
+      "id": "control-f6075a0d6e3e35-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"cb-link\" data-map-modes=\"2d\" data-open-mode=\"model\" data-reveal-control=\"three-mode-facades\" data-i18n-key=\"planningViews.openModel\">"
+      "markup": "<button type=\"button\" class=\"cb-link\" data-map-modes=\"2d\" data-open-mode=\"model\" data-reveal-control=\"three-mode-facades\" data-i18n-key=\"threeMode.toggle.switchTo3d\">"
     },
     {
       "id": "control-e6bc2219d344fa-1",
@@ -1074,9 +1074,9 @@
       "markup": "<button type=\"button\" id=\"planning-compare-copy-link\" class=\"btn planning-compare-copy-link\" aria-describedby=\"planning-compare-link-note\">"
     },
     {
-      "id": "control-bd61597e374f24-1",
+      "id": "control-89af66f814d525-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"planning-compare-open-model\" class=\"cb-link\" data-i18n-key=\"planningViews.openModel\">"
+      "markup": "<button type=\"button\" id=\"planning-compare-open-model\" class=\"cb-link\" data-i18n-key=\"threeMode.toggle.switchTo3d\">"
     },
     {
       "id": "control-8be057f29ea7fe-1",
@@ -1575,9 +1575,9 @@
       "controlType": "checkbox"
     },
     {
-      "id": "control-00acd242fd48f0-1",
+      "id": "control-7a71eeb5e209a9-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" class=\"cb-link\" data-map-modes=\"2d\" data-open-mode=\"model\" data-i18n-key=\"planningViews.openModel\">"
+      "markup": "<button type=\"button\" class=\"cb-link\" data-map-modes=\"2d\" data-open-mode=\"model\" data-i18n-key=\"threeMode.toggle.switchTo3d\">"
     },
     {
       "id": "control-02014c717897d8-1",
@@ -2821,9 +2821,9 @@
       "controlType": "button"
     },
     {
-      "id": "control-1c67902128853b-1",
+      "id": "control-57a0692132b7c9-1",
       "source": "js/agents.js",
-      "markup": "<button type=\"button\" class=\"btn btn-icon btn-sm lens-pattern-button\" data-lens-pattern onclick=\"showLensModal()\" title=\"${lensButtonTitle}\" aria-label=\"${lensButtonTitle}\" data-i18n-key=\"modal.lens.triggerDescription\" data-i18n-attr=\"title,aria-label\">",
+      "markup": "<button type=\"button\" class=\"btn btn-icon btn-sm lens-pattern-button\" data-lens-pattern onclick=\"showLensModal()\" title=\"${lensButtonTitle}\" aria-label=\"${lensButtonTitle}\" data-i18n-key=\"propertyOffer.editLens\" data-i18n-attr=\"title,aria-label\">",
       "interaction": "click",
       "controlType": "button"
     },

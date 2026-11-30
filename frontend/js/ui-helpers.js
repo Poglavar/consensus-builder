@@ -367,7 +367,7 @@ function endStatusActivity() {
     touchFloatingStatus();
 }
 
-// The Copy all and Open log buttons, created on first expand and reused. Built here rather than in
+// The Copy all and Open status log buttons, created on first expand and reused. Built here rather than in
 // index.html so the collapsed bar carries nothing it cannot use.
 // One row for both, so a longer translation of either cannot push them on top of each other.
 function statusBarActions(statusBar) {
@@ -400,7 +400,7 @@ function ensureStatusBarButton(statusBar, marker, key, fallback, onClick) {
 
 function ensureStatusCopyAllButton(statusBar) {
     ensureStatusBarButton(statusBar, 'data-status-copy-all', 'hud.copyStatusLog', 'Copy all', copyStatusLog);
-    ensureStatusBarButton(statusBar, 'data-status-open-log', 'hud.openStatusLog', 'Open log', openStatusLogDialog);
+    ensureStatusBarButton(statusBar, 'data-status-open-log', 'hud.openStatusLog', 'Open status log', openStatusLogDialog);
 }
 
 function toggleStatusExpanded() {

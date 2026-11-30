@@ -18,7 +18,13 @@ test('Layers groups Roads controls by source and names the detection strategy', 
   await openLayerSection(page, 'roads');
   const roads = page.locator('#layers-sheet [data-section="roads"]');
   const combined = roads.locator('#detectExistingRoadsButton');
+  const commandLabel = () => page.evaluate(() => {
+    const win = window as any;
+    const commands = win.UiCommands;
+    return commands.rankCommands('roads.detectExisting', commands.createBrowserContext(win), (key: string) => win.i18n.t(key))[0]?.label;
+  });
   await expect(combined).toHaveAccessibleName('Load existing roads');
+  expect(await commandLabel()).toBe('Load existing roads');
 
   const osm = roads.locator('[data-road-source="osm"]');
   const dgu = roads.locator('[data-road-source="dgu"]');
@@ -43,6 +49,7 @@ test('Layers groups Roads controls by source and names the detection strategy', 
   });
   await expect(combined).toBeFocused();
   await expect(combined).toHaveAccessibleName('Detect roads using all sources');
+  expect(await commandLabel()).toBe('Detect roads using all sources');
 });
 
 const reference = {

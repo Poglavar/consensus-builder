@@ -102,7 +102,6 @@
         "agreementPreview": "«{{title}}»: اتفاق على الخطة «{{plan}}» يضم {{count}} تصاميم. يضيف الاستيراد التصاميم كمسودات محلية غير مطبقة والاتفاق كمسودة محلية. لا يُقترح ولا يُنشر، ولا يُستورد أي تصويت أو توقيع.",
         "agreementImported": "تم استيراد الاتفاق",
         "agreementImportedBody": "حُفظ الاتفاق وتصاميم خطته هنا كمسودات. طبّق تصاميم الخطة لقراءة أرضها.",
-        "openAgreement": "فتح الاتفاق المستورد",
         "review": "مراجعة ملف المخطط",
         "cancel": "إلغاء",
         "importDrafts": "استيراد كمسودات",
@@ -171,6 +170,9 @@
         "accessCorridor": "ممر (شقق على الجانبين)"
     },
     "common": {
+        "openAgreement": "فتح الاتفاق",
+        "openDesign": "فتح التصميم",
+        "openOffer": "فتح العرض",
         "modelFileFormats": "glTF أو CityGML أو CityJSON أو IFC",
         "cityModelCrsUnsupported": "لا يمكننا بعد قراءة نظام إحداثيات الملف ({{crs}}).",
         "cityModelCrsMissing": "لا يذكر الملف نظام الإحداثيات الذي يستخدمه.",
@@ -548,7 +550,6 @@
             "detectExistingTooltip": "تحقّق من OpenStreetMap والسجل المساحي ومخطط المدينة حيث تتوفر بياناتها.",
             "loadExisting": "حمّل الطرق القائمة",
             "loadExistingTooltip": "حمّل الطرق من سجل الطرق المُراجع.",
-            "findExisting": "اعثر على الطرق القائمة",
             "source": {
                 "osm": "OpenStreetMap (OSM)",
                 "dgu": "DGU",
@@ -1151,7 +1152,6 @@
                 "multiple": "ملاك متعددون"
             },
             "ownerTooltip": "المالك: {{name}}",
-            "lensTooltip": "افتح نافذة العدسة",
             "authorPlaceholder": "اسمك",
             "typeLabel": "النوع",
             "authorLabel": "المؤلف",
@@ -1522,7 +1522,6 @@
             "patternTitle": "نمط العدسة",
             "emptyPattern": "لا توجد عدسة",
             "triggerTitle": "افتح نافذة العدسة",
-            "triggerDescription": "عدسة لرؤية العالم",
             "iconLabel": "أيقونة العدسة",
             "readOnlyTitle": "عدسة التصميم",
             "readOnlySubtitle": "محفوظة مع هذا التصميم؛ التعديل معطل.",
@@ -4355,7 +4354,6 @@
             "plots": "المقاسم الناتجة عنها",
             "ceded": "الأرض المتنازل عنها → إلى"
         },
-        "openDetails": "التفاصيل",
         "corridor": {
             "road": "طريق",
             "track": "مسار",
@@ -5356,9 +5354,6 @@
                 "model": "النموذج:",
                 "run": "التشغيل",
                 "batch": "الدفعة",
-                "openAgreement": "فتح الاتفاق",
-                "openDesign": "فتح التصميم",
-                "openOffer": "فتح العرض",
                 "scopeAgreement": "جميع الأنشطة المتعلقة بهذا الاتفاق"
             },
             "kindHuman": "السكان",
@@ -5654,7 +5649,6 @@
             "apartmentCopy": "نسخ الرابط",
             "apartmentCopyFailed": "تعذّر نسخ رابط الشقة.",
             "apartmentPublishHint": "انشر هذا التصميم لمشاركة الشقة أو تقديم عرض.",
-            "flatHolderAndOffers": "الحائز والعروض",
             "storeysEstimated": "عدد الطوابق مقدَّر من بيانات الأقمار الصناعية؛ والشقق تقديرية.",
             "offerToBuyApartment": "قدّم عرض شراء",
             "offerToSellApartment": "اعرضه للبيع",
@@ -5687,7 +5681,7 @@
         },
         "toggle": {
             "switchTo2d": "خريطة ثنائية الأبعاد",
-            "switchTo3d": "نماذج ثلاثية الأبعاد",
+            "switchTo3d": "عرض النموذج ثلاثي الأبعاد",
             "preparing3d": "جار إعداد العرض ثلاثي الأبعاد",
             "walk": "تجول بين التغييرات التي أجريتها",
             "realistic": "صور جوية ثلاثية الأبعاد (Google)",
@@ -5965,7 +5959,6 @@
             "toWinNote": "يتحدد العائد النهائي وفق مجمع الأموال عند التسوية.",
             "overlappingGroundCount": "{{entries}} على أرض متداخلة",
             "agreementAccount": "حساب الاتفاق",
-            "openAgreement": "فتح الاتفاق",
             "noBets": "ليس لديك مراهنات على هذا الاتفاق.",
             "settledMessage": "تمت التسوية استنادا إلى حالة الاتفاق على السلسلة.",
             "reclaimStake": "استرداد حصتي ({{amount}})",
@@ -6127,7 +6120,6 @@
     "parcelMenu": {
         "actions": {
             "street": "الشارع هنا",
-            "details": "التفاصيل",
             "tools": "أدوات",
             "history": "السجل",
             "detectBlock": "اكتشاف الكتلة العمرانية",
@@ -6419,7 +6411,7 @@
         "copyStatusLog": "نسخ الكل",
         "statusLinesCopied": "تم نسخ {{count}} سطر",
         "statusLogTitle": "سجل الحالة",
-        "openStatusLog": "فتح السجل",
+        "openStatusLog": "فتح سجل الحالة",
         "statusLogCount": "{{count}} سطر",
         "statusLogEmpty": "لا توجد رسائل حالة بعد",
         "showThisProposal": "إظهار هذا التصميم"
@@ -6747,11 +6739,9 @@
             "areaMonitorDraw": "رسم منطقة للمراقبة",
             "areaMonitorFromPlan": "رسم منطقة للمراقبة انطلاقا من المخطط",
             "proposalsList": "فتح التصاميم",
-            "statusLog": "فتح سجل الحالة",
             "chooseCity": "اختيار مدينة",
             "dataSource": "مصدر البيانات",
-            "baseMap": "خريطة الأساس",
-            "openBets": "فتح الرهانات"
+            "baseMap": "خريطة الأساس"
         },
         "settingsSections": {
             "navigation": "التنقل"
@@ -10032,7 +10022,6 @@
             "naturalTerrain": "الحد الأدنى للأرض الطبيعية"
         },
         "photoNote": "استكشف الكتل البنائية المسموحة على الخريطة أو في عرض النموذج ثلاثي الأبعاد.",
-        "openModel": "فتح عرض النموذج ثلاثي الأبعاد",
         "displayLabel": "مظهر {{role}}",
         "existingScope": "تحديد المباني القائمة",
         "existingHeights": "الارتفاعات",
@@ -11101,7 +11090,6 @@
         "openNamed": "فتح {{title}}",
         "noPlace": "ليس لهذا مكان على الخريطة.",
         "agreementNoPlan": "{{title}} ليس له مخطط للمقارنة.",
-        "proposeFirst": "افتح الاتفاقية لمراجعتها واقتراحها قبل مشاركتها.",
         "loading": "جارٍ التحميل…",
         "count": "المعروض: {{count}}",
         "empty": "لا يوجد شيء هنا بعد.",
@@ -11429,7 +11417,6 @@
         "none": "لم يُعثر على اتفاقات منشورة لهذه المدينة.",
         "chooseError": "تعذّر تحميل قائمة الاتفاقات.",
         "noMatches": "لا توجد اتفاقات مطابقة لهذا البحث.",
-        "openAgreement": "فتح الاتفاق على الخريطة",
         "follow": "متابعة قرار العدسة",
         "browse": "عرض البيانات الصادرة",
         "operator": "أدوات مشغّل عضو العدسة",
@@ -11523,7 +11510,6 @@
         "offerClaim": "استوفى الطرف المقابل شروط العرض {{offer}}.",
         "unknownMember": "لا يذكر عضو العدسة هذا أي خدمة بيانات في الدليل.",
         "wrongMember": "أجابت الخدمة عن عضو عدسة مختلف.",
-        "allStatements": "عرض جميع بيانات عضو العدسة هذا",
         "details": "تفاصيل البيان",
         "raw": "حمولة البيان",
         "empty": "لا تذكر خدمة عضو العدسة هذا أي بيانات مطابقة.",
@@ -11649,7 +11635,6 @@
             "requests": "طلبات العدسة",
             "side": "الجانب",
             "sold": "مُباع",
-            "yourLens": "من تثق بهم",
             "showOnMap": "إظهار على الخريطة",
             "transactions": "المعاملات (شراء/بيع)",
             "scope": "أين",

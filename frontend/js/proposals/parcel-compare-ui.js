@@ -335,7 +335,7 @@
             wrap.appendChild(caption);
             wrap.appendChild(select);
             if (type) wrap.appendChild(el('span', 'parcel-compare__type', type));
-            const details = el('button', 'btn btn-sm parcel-compare__details', t('parcelCompare.openDetails', 'Details'));
+            const details = el('button', 'btn btn-sm parcel-compare__details', t('common.openDesign', 'Open design'));
             details.type = 'button';
             details.addEventListener('click', event => {
                 event.preventDefault();

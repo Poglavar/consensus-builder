@@ -242,16 +242,16 @@ test.describe('Bets sheet @features', () => {
   });
 
   // bets.open (js/ui/commands.js) is a palette-only command: it is the keyboard way into the sheet.
-  test('the command palette "Open bets" command opens the Bets sheet with its contests', async ({ mockApi: page }) => {
+  test('the command palette Bets command opens the Bets sheet with its contests', async ({ mockApi: page }) => {
     fileContest(page);
     await openCity(page);
     await expect(page.locator('#bets-sheet')).toBeHidden();
     const palette = page.locator('.command-palette-backdrop');
     await page.keyboard.press('Meta+k');
     await expect(palette).toBeVisible();
-    await page.locator('.command-palette__input').fill('Open bets');
-    const option = palette.locator('.command-palette__item[role="option"]').filter({ hasText: /^Open bets/ });
-    await expect(option).toHaveCount(1);
+    await page.locator('.command-palette__input').fill('Bets');
+    const option = palette.locator('[data-command="bets.open"]');
+    await expect(option.locator('.command-palette__label')).toHaveText('Bets');
     await option.click();
     await expect(palette).toBeHidden();
     const sheet = page.locator('#bets-sheet');
@@ -423,7 +423,7 @@ test.describe('Bets sheet @features', () => {
     await expect(links).toHaveCount(3);
     await expect(links.nth(1)).toHaveAttribute('href', `https://explorer.solana.com/address/${ACCOUNT}?cluster=devnet`);
     await expect(dialog.locator('.bets-dialog__footer .btn-market-yes')).toContainText('Pays 1.');
-    await expect(dialog.locator('.bets-dialog__footer').getByRole('button', { name: 'Open the agreement', exact: true })).toBeVisible();
+    await expect(dialog.locator('.bets-dialog__footer').getByRole('button', { name: 'Open agreement', exact: true })).toBeVisible();
     await dialog.locator('.bets-dialog__footer').getByRole('button', { name: 'Copy link' }).click();
     await expect.poll(() => page.evaluate(() => (window as any).__copied)).toEqual([await expectedLink(page)]);
     await expect(dialog.locator('.bets-dialog__contest')).toHaveText('2 agreements on overlapping ground');

@@ -365,10 +365,6 @@
         async function share(row, kind) {
             if (kind === 'designs') return win.shareSingleProposal(await designOf(row));
             if (kind === 'plans') return win.PlanDialog.share(await planOf(row));
-            if (!row.published) {
-                // Publication commits agreement terms; inspect/propose in its established editor.
-                await inspect(row, kind); return;
-            }
             const cid = row.local?.published?.cid || row.record.cid;
             const link = win.AgreementSync.agreementLink(cid, { city: row.record.city });
             return win.ShareDialog.open({ kind: 'agreement', title: row.title, link });
@@ -642,13 +638,15 @@
                     fundingLines.push({ agreement: fundingRoundOf(row), line: funding });
                 }
                 const actions = node('div', 'cb-actions lists-item__actions');
-                const open = button(t('lists.open'), () => inspect(row, kind), 'btn-primary lists-item__open', 'arrow-pointer');
-                open.setAttribute('aria-label', t('lists.openNamed', { title: recordLabel }));
+                const openLabel = t(kind === 'designs' ? 'common.openDesign' : kind === 'agreements' ? 'common.openAgreement' : 'lists.open');
+                const open = button(openLabel, () => inspect(row, kind), 'btn-primary lists-item__open', 'arrow-pointer');
+                open.setAttribute('aria-label', kind === 'plans' ? t('lists.openNamed', { title: recordLabel }) : `${openLabel}: ${recordLabel}`);
                 actions.append(open);
-                const shareButton = button(t('panel.proposal.actions.share'), () => share(row, kind), '', 'share-nodes');
-                shareButton.querySelector('i').classList.add('lists-share-icon');
-                if (kind === 'agreements' && !row.published) shareButton.title = t('lists.proposeFirst');
-                actions.append(shareButton);
+                if (kind !== 'agreements' || row.published) {
+                    const shareButton = button(t('panel.proposal.actions.share'), () => share(row, kind), '', 'share-nodes');
+                    shareButton.querySelector('i').classList.add('lists-share-icon');
+                    actions.append(shareButton);
+                }
                 if (kind === 'designs') actions.append(button(t('common.download'), async () => win.PlanFileUI.design(await designRecord(row)), '', 'download'));
                 if (kind === 'plans') actions.append(button(t('common.download'), async () => win.PlanFileUI.plan(await planOf(row)), '', 'download'));
                 if (kind === 'agreements') actions.append(button(t('common.download'), async () => {

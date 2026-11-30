@@ -53,7 +53,7 @@ test.describe('Proposal browsing @features', () => {
     await expect(northBadge).toHaveAttribute('title', northId!);
     const otherShortId = await rows.nth(1).locator('.record-id').innerText();
     expect(northShortId).not.toBe(otherShortId);
-    await expect(north.getByRole('button', { name: `Open North park plan · ${northShortId}`, exact: true })).toBeVisible();
+    await expect(north.getByRole('button', { name: `Open design: North park plan · ${northShortId}`, exact: true })).toBeVisible();
     await list.getByRole('searchbox').fill(northId!);
     // A collision-derived local key can be another key's prefix; searching the full key still
     // finds the named record, while the peer-aware badges keep both visible rows distinct.
@@ -172,7 +172,7 @@ test.describe('Proposal browsing @features', () => {
     await runParcelCommand(page, 15.9822, 45.80025, 'parcel.compare');
     await expect(comparison).toBeVisible();
     const selectedId = await comparison.locator('.parcel-compare__picker--a select').inputValue();
-    await comparison.locator('.parcel-compare__picker--a .parcel-compare__details').click();
+    await comparison.locator('.parcel-compare__picker--a').getByRole('button', { name: 'Open design', exact: true }).click();
     await expect(comparison).toBeHidden();
     await showProposal(page, selectedId);
     await expect(page.locator('#proposal-details-panel')).toBeVisible();

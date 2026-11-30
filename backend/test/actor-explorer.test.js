@@ -212,12 +212,14 @@ describe('actor explorer view model', () => {
         const translate = (key, _fallback, params) => { seen.push(key); return `[${key}${params?.turn ?? ''}]`; };
         const row = activityRowHtml(event, { translate });
         expect(row).toContain('[gameDialogs.log.row.turn3]');
-        expect(row).toContain('[gameDialogs.log.row.openAgreement]');
+        expect(row).toContain('[common.openAgreement]');
         expect(row).not.toMatch(/Open agreement|All activity on this agreement|>Details</);
         expect(seen).toEqual(expect.arrayContaining(['gameDialogs.log.row.scopeAgreement', 'gameDialogs.log.row.details']));
         const designRow = activityRowHtml({ ...event, entity: { type: 'design', id: DESIGN } }, { translate });
-        expect(designRow).toContain('[gameDialogs.log.row.openDesign]');
+        expect(designRow).toContain('[common.openDesign]');
         expect(designRow).not.toContain('Open design');
+        const offerRow = activityRowHtml({ ...event, entity: { type: 'property-offer', id: DESIGN } }, { translate });
+        expect(offerRow).toContain('[common.openOffer]');
     });
 
     // i18n-locale-coverage.test.js cannot see these keys (the row assembles them from a prefix), so
@@ -225,7 +227,7 @@ describe('actor explorer view model', () => {
     it('has every row label in every locale, and no label the row no longer asks for', () => {
         const source = readFileSync(new URL('../../frontend/js/actor-explorer.js', import.meta.url), 'utf8');
         const keys = [...new Set([...source.matchAll(/(?:\btr\('|\bgameDialogs\.log\.row\.)([A-Za-z]+)'/g)].map(match => match[1]))];
-        expect(keys).toEqual(expect.arrayContaining(['openAgreement', 'openDesign', 'openOffer', 'scopeAgreement', 'details', 'turn']));
+        expect(keys).toEqual(expect.arrayContaining(['scopeAgreement', 'details', 'turn']));
         for (const lang of ['ar', 'en', 'es', 'fr', 'hr', 'kk', 'pt', 'ru', 'sr']) {
             const row = JSON.parse(readFileSync(new URL(`../../frontend/i18n/${lang}.json`, import.meta.url), 'utf8')).gameDialogs.log.row || {};
             expect(keys.filter(key => !row[key]), `${lang} lacks`).toEqual([]);

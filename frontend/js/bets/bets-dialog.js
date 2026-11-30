@@ -541,7 +541,7 @@
             }
         }
         if (row.cid && sheet() && typeof sheet().openAgreement === 'function') {
-            p.footer.append(button('btn', t('bets.dialog.openAgreement', 'Open the agreement'), () => {
+            p.footer.append(button('btn', t('common.openAgreement', 'Open agreement'), () => {
                 const target = row;
                 close();
                 sheet().openAgreement(target, { entryPoint: 'dialog' });

@@ -601,7 +601,7 @@ function showProposalDialog(overrides = null) {
     const similarTitle = t('modal.createProposal.similar.title', 'Similar designs:');
     const similarUnknownTitle = t('modal.createProposal.similar.unknownTitle', 'Untitled design');
     const similarUnknownAuthor = t('modal.createProposal.similar.unknownAuthor', 'Unknown');
-    const lensTooltip = t('modal.createProposal.lensTooltip', 'Open lens modal');
+    const lensTooltip = t('propertyOffer.editLens', 'Edit lens');
     const submitLabel = isEditingExisting
         ? window.ProposalLineage.forkSubmitLabel(window.pendingProposalReplacementSource.proposalId,
             { fork: window.pendingProposalReplacementSource.fork === true })

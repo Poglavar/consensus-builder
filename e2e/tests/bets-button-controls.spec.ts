@@ -96,7 +96,7 @@ test.describe('Bets shared button variants @features', () => {
     await expect.poll(() => page.evaluate(() => (window as any).__betsClipboard)).toEqual([expected, expected]);
   });
 
-  test('Open the agreement closes Bets and opens the agreement panel, from this device or from the index', async ({ mockApi: page }) => {
+  test('Open agreement closes Bets and opens the agreement panel, from this device or from the index', async ({ mockApi: page }) => {
     test.setTimeout(150_000);
     // The panel reads the minted account from the chain: no account answers here.
     await routeSolanaReads(page);
@@ -111,7 +111,7 @@ test.describe('Bets shared button variants @features', () => {
       await page.locator('#bets-button').click();
       await page.locator(`#bets-sheet .bets-row[data-cid="${cid}"] .bets-row__title`).click({ timeout: 30_000 });
       await expect(dialog.locator('.cb-dialog__title')).toContainText(`Will ${title} execute by`);
-      await dialog.getByRole('button', { name: 'Open the agreement', exact: true }).click();
+      await dialog.getByRole('button', { name: 'Open agreement', exact: true }).click();
       await expect(dialog).toHaveCount(0);
       await expect(page.locator('#bets-sheet')).toBeHidden();
       await expect(panel).toBeVisible({ timeout: 30_000 });

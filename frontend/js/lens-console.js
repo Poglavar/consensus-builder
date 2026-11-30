@@ -219,7 +219,7 @@
         const ul = el('ul', 'lc-list');
         for (const att of list) ul.append(receiptCard(att, exact));
         target.replaceChildren(list.length ? ul : el('p', 'lc-muted', t('lensActivity.empty', 'This lens member’s service lists no matching statements.')));
-        if (exact) target.append(internalLink(t('lensActivity.allStatements', 'See all statements by this lens member'), { member: state.status.key }));
+        if (exact) target.append(internalLink(t('lensWalk.browse', 'See issued statements'), { member: state.status.key }));
         for (const id of open) { const d = doc.getElementById(id); if (d) d.open = true; }
         if (focus) doc.getElementById(focus)?.querySelector('summary')?.focus({ preventScroll: true });
     }

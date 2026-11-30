@@ -41,7 +41,8 @@ test('map, agreement details and editor fetch only their own assets on first use
   await expect(row).toContainText('Park agreement');
   expect(requests).toEqual([]);
 
-  await row.locator('.lists-item__open').press('Enter');
+  await expect(row.getByRole('button', { name: 'Share', exact: true })).toBeVisible();
+  await row.getByRole('button', { name: /^Open agreement: Park agreement/ }).press('Enter');
   await expect(agreementPanel(page)).toBeVisible();
   expect(requests).toEqual(['agreement-presentation.js', 'agreement-panel.js']);
   await closeAgreementPanel(page);
@@ -204,6 +205,7 @@ test('an agreement over an applied parcel layout is created from its plan, edite
   const item = agreementListItem(list, saved.id);
   await expect(item).toContainText(TITLE);
   await expect(item).toContainText('Decided by a community vote · Non-binding');
+  await expect(item.getByRole('button', { name: 'Share', exact: true })).toHaveCount(0);
   await openListedAgreement(list, saved.id);
   await expect(list).toBeHidden();
   await panelStatus(page, 'current');

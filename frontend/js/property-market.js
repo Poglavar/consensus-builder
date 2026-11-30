@@ -111,8 +111,9 @@
         const price = el('strong', 'property-market__price', D.money(c.price, c.currency));
         const stateBadge = el('span', `cb-badge property-market__state property-market__state--${offer.status}`, offer.status === 'settled' ? t('market.sold', 'Sold')
             : offer.status === 'committed' ? t('status.committed', 'Sale in progress') : c.direction === 'sell' ? t('forSale', 'For sale') : t('wanted', 'Wanted'));
-        const open = el('button', 'btn btn-quiet', t('open', 'Open')); open.type = 'button';
-        open.setAttribute('aria-label', `${t('open', 'Open')}: ${D.assetLabel(c.asset)}, ${D.money(c.price, c.currency)}`);
+        const openLabel = tt('common.openOffer', 'Open offer');
+        const open = el('button', 'btn btn-quiet', openLabel); open.type = 'button';
+        open.setAttribute('aria-label', `${openLabel}: ${D.assetLabel(c.asset)}, ${D.money(c.price, c.currency)}`);
         open.addEventListener('click', () => root.BusyControl.track(open, async () => root.PropertyOfferPanel.open((await root.PropertyOfferSync.importOffer(offer.cid)).id)));
         item.append(what, price, stateBadge);
         const offerCity = canonicalCity(c.city);
@@ -140,7 +141,7 @@
         const focusKey = active && body.contains?.(active) ? active.dataset?.marketControl || null : null;
         body.replaceChildren();
         const tools = el('div', 'property-market__tools');
-        const lens = el('button', 'btn btn-quiet', t('market.yourLens', 'Whom you trust')); lens.type = 'button';
+        const lens = el('button', 'btn btn-quiet', t('editLens', 'Edit lens')); lens.type = 'button';
         lens.dataset.marketControl = 'tool:lens';
         lens.addEventListener('click', () => root.LensPicker.show());
         const requests = el('button', 'btn btn-quiet', t('market.requests', 'Lens requests')); requests.type = 'button';

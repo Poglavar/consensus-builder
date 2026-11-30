@@ -100,7 +100,7 @@ test.describe('proposal button controls sixth pass @features', () => {
     const designIdBadge = row.locator('.record-id');
     await expect(designIdBadge).toHaveAttribute('title', cid);
     const designShortId = await designIdBadge.textContent();
-    await row.getByRole('button', { name: `Open Downloadable design · ${designShortId}`, exact: true }).click();
+    await row.getByRole('button', { name: `Open design: Downloadable design · ${designShortId}`, exact: true }).click();
     await expect.poll(() => page.evaluate(id => {
       const w = window as any;
       const record = w.proposalStorage.getProposal(id);

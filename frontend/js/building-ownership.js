@@ -198,7 +198,7 @@
         if (badges.childElementCount) item.append(badges);
         const holder = holderLine(state, asset); if (holder) item.append(holder);
         const link = el('a', 'cb-link property-market__asset', linkText); link.href = D().assetHref(asset, state.city, market ? { offer: market.cid } : {});
-        const open = el('button', 'btn btn-quiet', tt('threeMode.controls.flatHolderAndOffers', 'Who holds it, offers')); open.type = 'button';
+        const open = el('button', 'btn btn-quiet', tt('panel.parcel.tabOwnership', 'Ownership')); open.type = 'button';
         open.setAttribute('aria-label', `${open.textContent}: ${D().assetLabel(asset)}`);
         open.addEventListener('click', () => root.PropertyAssetDialog.open({ asset, city: state.city }));
         const actions = el('span', 'building-ownership__actions');

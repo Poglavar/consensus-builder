@@ -333,7 +333,7 @@
                     const agreement = await importAgreement(parsed);
                     win.updateShowProposalsButton?.(); win.refreshProposalsLayer?.();
                     win.showSimpleShareModal({ title: t('agreementImported', 'Agreement imported'), body: t('agreementImportedBody', 'The agreement and its plan’s designs are saved here as drafts. Apply the plan’s designs to read its land.'),
-                        actions: [{ label: t('openAgreement', 'Open imported agreement'), primary: true, onClick: () => Promise.resolve(win.AgreementPanel.open(agreement.id)).catch(e => error(e)) }] });
+                        actions: [{ label: win.getProposalI18nHelper()('common.openAgreement', 'Open agreement'), primary: true, onClick: () => Promise.resolve(win.AgreementPanel.open(agreement.id)).catch(e => error(e)) }] });
                     return;
                 }
                 const plan = await commitImport(parsed, { keepPlan: !designsOnly });

@@ -288,7 +288,8 @@ test('Buildings and massing opens the model from photo view and returns through 
   await page.getByRole('button', { name: 'Buildings and zoning', exact: true }).click();
   const openModel = page.locator('#planning-open-model');
   await expect(openModel).toBeVisible();
-  await expect(openModel).toHaveText('Open 3D model view');
+  await expect(openModel).toHaveText('3D model view');
+  await expect(page.locator('#mode-3d-toggle')).toHaveAccessibleName('3D model view');
   await openModel.click();
   await expect.poll(() => page.evaluate(() => (window as any).__mapModeState.desired)).toBe('model');
   await expect(page.locator('body')).not.toHaveClass(/realistic-mode-active/);

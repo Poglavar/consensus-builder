@@ -98,7 +98,6 @@
         "agreementPreview": "« {{title}} » : un accord sur le plan « {{plan}} » avec {{count}} projets. L’import ajoute les projets comme brouillons locaux non appliqués et l’accord comme brouillon local. Il n’est ni proposé ni publié, et aucun vote ni signature n’est importé.",
         "agreementImported": "Accord importé",
         "agreementImportedBody": "L’accord et les projets de son plan sont enregistrés ici comme brouillons. Appliquez les projets du plan pour lire son terrain.",
-        "openAgreement": "Ouvrir l’accord importé",
         "review": "Examiner le fichier de plan",
         "cancel": "Annuler",
         "importDrafts": "Importer comme brouillons",
@@ -167,6 +166,9 @@
         "accessCorridor": "Couloir (logements des deux côtés)"
     },
     "common": {
+        "openAgreement": "Ouvrir l’accord",
+        "openDesign": "Ouvrir le projet",
+        "openOffer": "Ouvrir l’offre",
         "modelFileFormats": "glTF, CityGML, CityJSON ou IFC",
         "cityModelCrsUnsupported": "Nous ne savons pas encore lire le système de coordonnées du fichier ({{crs}}).",
         "cityModelCrsMissing": "Le fichier n'indique pas quel système de coordonnées il utilise.",
@@ -528,7 +530,6 @@
             "detectExistingTooltip": "Consulter OpenStreetMap, le cadastre et le plan de la ville selon les données disponibles.",
             "loadExisting": "Charger les voies existantes",
             "loadExistingTooltip": "Charger les voies depuis l’inventaire vérifié.",
-            "findExisting": "Trouver les voies existantes",
             "source": {
                 "osm": "OpenStreetMap (OSM)",
                 "dgu": "DGU",
@@ -1099,7 +1100,6 @@
                 "multiple": "Plusieurs propriétaires"
             },
             "ownerTooltip": "Propriétaire : {{name}}",
-            "lensTooltip": "Ouvrir la fenêtre du prisme",
             "authorPlaceholder": "Votre nom",
             "typeLabel": "Type",
             "authorLabel": "Auteur",
@@ -1450,7 +1450,6 @@
             "patternTitle": "Motif du prisme",
             "emptyPattern": "Aucun prisme",
             "triggerTitle": "Ouvrir la fenêtre du prisme",
-            "triggerDescription": "Prisme pour voir le monde",
             "iconLabel": "Icône du prisme",
             "readOnlyTitle": "Prisme du projet",
             "readOnlySubtitle": "Enregistré avec ce projet ; la modification est désactivée.",
@@ -4211,7 +4210,6 @@
             "plots": "Lots résultants",
             "ceded": "Terrain cédé → à"
         },
-        "openDetails": "Détails",
         "corridor": {
             "road": "Route",
             "track": "Voie ferrée",
@@ -5167,9 +5165,6 @@
                 "model": "Modèle :",
                 "run": "Exécution",
                 "batch": "Lot",
-                "openAgreement": "Ouvrir l’accord",
-                "openDesign": "Ouvrir le projet",
-                "openOffer": "Ouvrir l’offre",
                 "scopeAgreement": "Toute l’activité liée à cet accord"
             },
             "kindHuman": "Personnes",
@@ -5461,7 +5456,6 @@
             "apartmentCopy": "Copier le lien",
             "apartmentCopyFailed": "Impossible de copier le lien de l’appartement.",
             "apartmentPublishHint": "Publiez ce projet pour partager l’appartement ou faire une offre.",
-            "flatHolderAndOffers": "Détenteur et offres",
             "storeysEstimated": "Nombre d’étages estimé à partir de données satellitaires ; les appartements sont une estimation.",
             "offerToBuyApartment": "Proposer un achat",
             "offerToSellApartment": "Mettre en vente",
@@ -5494,7 +5488,7 @@
         },
         "toggle": {
             "switchTo2d": "Carte 2D",
-            "switchTo3d": "Modèles 3D",
+            "switchTo3d": "Vue du modèle 3D",
             "preparing3d": "Préparation de la vue 3D",
             "walk": "Promenez-vous au milieu de vos modifications",
             "realistic": "Imagerie aérienne 3D (Google)",
@@ -5772,7 +5766,6 @@
             "toWinNote": "Le versement final dépend de la cagnotte au moment du règlement.",
             "overlappingGroundCount": "{{entries}} sur des emprises qui se chevauchent",
             "agreementAccount": "Compte de l’accord",
-            "openAgreement": "Ouvrir l’accord",
             "noBets": "Vous n’avez aucun pari sur cet accord.",
             "settledMessage": "Réglé à partir du statut de l’accord sur la blockchain.",
             "reclaimStake": "Récupérer ma mise ({{amount}})",
@@ -5930,7 +5923,6 @@
     "parcelMenu": {
         "actions": {
             "street": "Rue ici",
-            "details": "Détails",
             "tools": "Outils",
             "history": "Historique",
             "detectBlock": "Détecter l’îlot",
@@ -6214,7 +6206,7 @@
         "copyStatusLog": "Tout copier",
         "statusLinesCopied": "{{count}} lignes copiées",
         "statusLogTitle": "Journal d’état",
-        "openStatusLog": "Ouvrir le journal",
+        "openStatusLog": "Ouvrir le journal d’état",
         "statusLogCount": "{{count}} lignes",
         "statusLogEmpty": "Aucun message d’état pour le moment",
         "showThisProposal": "Afficher ce projet"
@@ -6538,11 +6530,9 @@
             "areaMonitorDraw": "Dessiner une zone surveillée",
             "areaMonitorFromPlan": "Dessiner une zone surveillée à partir du plan",
             "proposalsList": "Ouvrir les projets",
-            "statusLog": "Ouvrir le journal d’état",
             "chooseCity": "Choisir une ville",
             "dataSource": "Source de données",
-            "baseMap": "Fond de carte",
-            "openBets": "Ouvrir les paris"
+            "baseMap": "Fond de carte"
         },
         "settingsSections": {
             "navigation": "Navigation"
@@ -9745,7 +9735,6 @@
             "naturalTerrain": "Surface minimale de pleine terre"
         },
         "photoNote": "Explorez la volumétrie autorisée sur la carte ou dans la vue du modèle 3D.",
-        "openModel": "Ouvrir la vue du modèle 3D",
         "displayLabel": "Apparence de {{role}}",
         "existingScope": "Sélection des bâtiments existants",
         "existingHeights": "Hauteurs",
@@ -10810,7 +10799,6 @@
         "openNamed": "Ouvrir {{title}}",
         "noPlace": "Cet élément n’a pas de place sur la carte.",
         "agreementNoPlan": "{{title}} n’a pas de plan à comparer.",
-        "proposeFirst": "Ouvrez l’accord pour le vérifier et le proposer avant de le partager.",
         "loading": "Chargement…",
         "count": "Affichés : {{count}}",
         "empty": "Rien ici pour l’instant.",
@@ -11126,7 +11114,6 @@
         "none": "Aucun accord publié n’a été trouvé pour cette ville.",
         "chooseError": "La liste des accords n’a pas pu être chargée.",
         "noMatches": "Aucun accord ne correspond à la recherche.",
-        "openAgreement": "Ouvrir l’accord sur la carte",
         "follow": "Suivre la décision du prisme",
         "browse": "Voir les déclarations émises",
         "operator": "Outils de l’opérateur du membre du prisme",
@@ -11220,7 +11207,6 @@
         "offerClaim": "La contrepartie remplissait les conditions de l'offre {{offer}}.",
         "unknownMember": "Ce membre du prisme n’indique aucun service de déclarations dans l’annuaire.",
         "wrongMember": "Le service a répondu pour un autre membre du prisme.",
-        "allStatements": "Voir toutes les déclarations de ce membre du prisme",
         "details": "Détails de la déclaration",
         "raw": "Contenu de la déclaration",
         "empty": "Le service de ce membre du prisme n’indique aucune déclaration correspondante.",
@@ -11346,7 +11332,6 @@
             "requests": "Demandes au prisme",
             "side": "Côté",
             "sold": "Vendu",
-            "yourLens": "À qui vous faites confiance",
             "showOnMap": "Afficher sur la carte",
             "transactions": "Transactions (achat/vente)",
             "scope": "Où",

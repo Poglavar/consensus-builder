@@ -84,8 +84,10 @@ test.describe('Search and command palette @features', () => {
     await page.keyboard.press('Escape');
     await page.locator('#settings-button').focus();
     await page.keyboard.press('Meta+k');
-    await input.fill('Propose here');
-    await expect(page.locator('.command-palette__item').filter({ hasText: 'Propose here' })).toHaveAttribute('aria-disabled', 'true');
+    await input.fill('Design');
+    const design = palette.locator('[data-command="parcel.propose"]');
+    await expect(design.locator('.command-palette__label')).toHaveText('Design');
+    await expect(design).toHaveAttribute('aria-disabled', 'true');
     await input.fill('zzzz nonexistent action');
     await expect(page.locator('.command-palette__empty')).toBeVisible();
     await page.keyboard.press('Escape');
@@ -109,7 +111,7 @@ test.describe('Search and command palette @features', () => {
     await cta.click();
     await expect(page.locator('#site-intro-modal')).toBeHidden();
     await page.keyboard.press('Meta+k');
-    await page.locator('.command-palette__input').fill('Open the status log');
+    await page.locator('.command-palette__input').fill('Open status log');
     await page.keyboard.press('Enter');
     await expect(page.locator('#status-log-modal')).toBeVisible();
     await expect(page.locator('#status-log-modal-list')).not.toBeEmpty();

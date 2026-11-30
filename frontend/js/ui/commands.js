@@ -370,7 +370,9 @@
         { id: 'stations.cancel', group: 'stations', surfaces: ['palette'], modes: ['2d'], when: ctx => !!(ctx && ctx.global && typeof ctx.global.isTransitStationPlacementActive === 'function' && ctx.global.isTransitStationPlacementActive()), run: callGlobal('cancelTransitStationPlacement'),
             labelKey: 'sidebar.stations.cancel', fallbackLabel: 'Cancel placement', icon: 'fas fa-xmark' },
         control('detectExistingRoadsButton', { id: 'roads.detectExisting', group: 'roads', surfaces: ['layers'],
-            labelKey: 'sidebar.roads.findExisting', fallbackLabel: 'Find existing roads', icon: 'fas fa-road' }),
+            labelKey: 'sidebar.roads.detectExisting', fallbackLabel: 'Detect roads using all sources', icon: 'fas fa-road',
+            labelOverride: ctx => ctx?.global?.curatedRoadsAvailable?.()
+                ? { labelKey: 'sidebar.roads.loadExisting', fallbackLabel: 'Load existing roads' } : null }),
         { id: 'roads.drawOsm', group: 'roads', surfaces: ['layers'], run: callGlobal('drawOSMRoads'),
             labelKey: 'sidebar.roads.drawOsm', fallbackLabel: 'Draw Roads from OSM', icon: 'fas fa-road' },
         { id: 'roads.detectOsm', group: 'roads', surfaces: ['layers'], run: callGlobal('detectRoadsFromOSM'),
@@ -417,20 +419,20 @@
 
         // ---- Settings > Diagnostics: the status log ----
         { id: 'settings.statusLog', group: 'settings', surfaces: ['settings'], run: callGlobal('openStatusLogDialog'),
-            labelKey: 'mapShell.commands.statusLog', fallbackLabel: 'Open the status log', icon: 'fas fa-terminal' },
+            labelKey: 'hud.openStatusLog', fallbackLabel: 'Open status log', icon: 'fas fa-terminal' },
 
         // ---- Bets sheet (js/bets/bets-sheet.js): its rows are rendered on open, so the only registered
         // command is the way in, for the palette. ----
         { id: 'bets.open', group: 'bets', surfaces: ['palette'], run: callGlobal('openBetsSheet'),
-            labelKey: 'mapShell.commands.openBets', fallbackLabel: 'Open bets', icon: 'fas fa-coins' },
+            labelKey: 'mapShell.bets', fallbackLabel: 'Bets', icon: 'fas fa-coins' },
 
         // ---- Parcel actions (ui/parcel-menu.js), in menu order ----
-        // The click stack's parcel section hosts the parcel panel, whose tabs (Info, Propose,
-        // Proposals, Tools) and Info-tab controls (Select multiple, Detect block, History) already
+        // The click stack's parcel section hosts the parcel panel, whose tabs (Measurements, Design,
+        // Designs, Tools) and controls (Select multiple, Detect block, History) already
         // offer these; they stay in the palette only (surfaces: []).
-        parcelCommand('propose', { surfaces: [], modes: ['2d'], labelKey: 'parcelMenu.actions.propose', fallbackLabel: 'Propose here', icon: 'fas fa-pen-ruler' }),
+        parcelCommand('propose', { surfaces: [], modes: ['2d'], labelKey: 'proposalDrafts.tabs.design', fallbackLabel: 'Design', icon: 'fas fa-pen-ruler' }),
         parcelCommand('selectMore', { surfaces: [], labelKey: 'parcelMenu.actions.selectMore', fallbackLabel: 'Select more', icon: 'fas fa-object-group' }),
-        parcelCommand('details', { surfaces: [], labelKey: 'parcelMenu.actions.details', fallbackLabel: 'Details', icon: 'fas fa-circle-info' }),
+        parcelCommand('details', { surfaces: [], labelKey: 'panel.parcel.tabMeasurements', fallbackLabel: 'Measurements', icon: 'fas fa-ruler-combined' }),
         parcelCommand('proposals', { surfaces: [], labelKey: 'panel.parcel.tabProposals', fallbackLabel: 'Designs', icon: 'fas cb-icon-design' }),
         parcelCommand('history', { surfaces: [], labelKey: 'parcelMenu.actions.history', fallbackLabel: 'History', icon: 'fas fa-clock-rotate-left' }),
         parcelCommand('tools', { surfaces: [], labelKey: 'parcelMenu.actions.tools', fallbackLabel: 'Tools', icon: 'fas fa-screwdriver-wrench' }),
@@ -584,12 +586,13 @@
 
     // The label a person sees: the translation when there is one, else the English fallback.
     // i18n.t returns the key itself when a translation is missing.
-    function labelOf(entry, t) {
+    function labelOf(entry, t, ctx) {
+        const { labelKey, fallbackLabel } = entry.labelOverride?.(ctx) || entry;
         if (typeof t === 'function') {
-            const translated = t(entry.labelKey);
-            if (typeof translated === 'string' && translated && translated !== entry.labelKey) return translated;
+            const translated = t(labelKey);
+            if (typeof translated === 'string' && translated && translated !== labelKey) return translated;
         }
-        return entry.fallbackLabel;
+        return fallbackLabel;
     }
 
     const normalize = value => String(value || '')
@@ -631,7 +634,7 @@
     function rankCommands(query, ctx, t) {
         const needle = normalize(query).trim();
         const scored = COMMANDS.filter(entry => entry.surfaces.includes('palette') && supportsMode(entry, ctx)).map(entry => {
-            const label = labelOf(entry, t);
+            const label = labelOf(entry, t, ctx);
             const groupKey = `commandPalette.groups.${entry.group}`;
             const translated = typeof t === 'function' ? t(groupKey, entry.group) : null;
             const groupLabel = translated && translated !== groupKey ? translated : '';

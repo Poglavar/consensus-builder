@@ -124,8 +124,8 @@ test('a building’s Ownership tab lists its plot and the flats the indexes name
   await expect(flats.nth(2)).toContainText('Holder asked');
   const xray = new URL(await sheet.getByRole('link', { name: 'Open the building in X-ray' }).getAttribute('href') as string);
   expect([xray.searchParams.get('xrayBuilding'), xray.searchParams.has('unit')]).toEqual([building, false]);
-  // Who holds it, offers opens the flat's own sheet.
-  await flats.nth(0).getByRole('button', { name: /Who holds it, offers/ }).click();
+  // Ownership opens the flat's own sheet.
+  await flats.nth(0).getByRole('button', { name: /^Ownership:/ }).click();
   await expect(page.getByRole('dialog').getByRole('heading', { name: 'Offers on it' })).toBeVisible();
 });
 

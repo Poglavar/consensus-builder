@@ -36,7 +36,7 @@
         const c = row.content;
         const text = el('span', 'property-market__text', `${c.direction === 'sell' ? t('forSale', 'For sale') : t('wanted', 'Wanted')} · ${D().money(c.price, c.currency)}`);
         const state = el('span', 'cb-badge', statusLabel(row.status));
-        const open = el('button', 'btn btn-quiet', t('open', 'Open')); open.type = 'button';
+        const open = el('button', 'btn btn-quiet', tt('common.openOffer', 'Open offer')); open.type = 'button';
         open.addEventListener('click', () => onOpen(row));
         item.append(text, state, open);
         return item;

@@ -218,7 +218,11 @@
         // Opening an agreement or a design runs script (the host handles .activity-entity-link), so it
         // is a button that looks like a link; the transaction leaves the app and carries the external mark.
         const entityType = event.entity?.type;
-        const openLabel = { agreement: () => tr('openAgreement', 'Open agreement'), design: () => tr('openDesign', 'Open design'), 'property-offer': () => tr('openOffer', 'Open offer') }[entityType];
+        const openLabel = {
+            agreement: () => translate('common.openAgreement', 'Open agreement'),
+            design: () => translate('common.openDesign', 'Open design'),
+            'property-offer': () => translate('common.openOffer', 'Open offer')
+        }[entityType];
         const entityLink = ENTITY_LABELS[entityType] && event.entity.id
             ? `<button type="button" class="cb-link activity-entity-link" data-entity-type="${escapeHtml(entityType)}" data-entity-id="${escapeHtml(event.entity.id)}">${escapeHtml(openLabel())}</button>`
             : '';

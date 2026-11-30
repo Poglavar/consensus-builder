@@ -997,7 +997,7 @@ async function showAgentDialog(agentId, options = {}) {
         : parcelDetails;
     const languageSwitcherHtml = renderAgentLanguageSwitcher();
 
-    const lensButtonTitle = translateText('modal.lens.triggerDescription', 'Lens for viewing the world');
+    const lensButtonTitle = translateText('propertyOffer.editLens', 'Edit lens');
     const labelEthBalance = translateText('agentDialog.ethBalance', 'ETH balance');
     const labelPortfolioValue = translateText('agentDialog.portfolioValue', 'Modeled land estimate (ETH)');
     const labelTotalWealth = translateText('agentDialog.totalWealth', 'Modeled total (ETH)');
@@ -1055,7 +1055,7 @@ async function showAgentDialog(agentId, options = {}) {
                     </div>
                     ${isUserAgent ? `
                         <div class="agent-header-bottom">
-                            <button type="button" class="btn btn-icon btn-sm lens-pattern-button" data-lens-pattern onclick="showLensModal()" title="${lensButtonTitle}" aria-label="${lensButtonTitle}" data-i18n-key="modal.lens.triggerDescription" data-i18n-attr="title,aria-label">
+                            <button type="button" class="btn btn-icon btn-sm lens-pattern-button" data-lens-pattern onclick="showLensModal()" title="${lensButtonTitle}" aria-label="${lensButtonTitle}" data-i18n-key="propertyOffer.editLens" data-i18n-attr="title,aria-label">
                                 <i class="fa-solid fa-glasses" aria-hidden="true"></i>
                             </button>
                             <div class="agent-wallet-actions">
