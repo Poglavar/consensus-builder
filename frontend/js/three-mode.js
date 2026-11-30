@@ -1263,17 +1263,15 @@
         const suggestedText = suggestedParcelPanelText(parcelId);
         const suggestedRow = suggestedText ? `
             <p class="parcel-panel-subnote parcel-panel-suggested">${escapeHtml(threeI18n('threeMode.parcelPanel.suggestedLayout', 'Estimated layout'))}: ${escapeHtml(suggestedText)}</p>` : '';
-        // The full cadastral id: the stack's row shows the short number.
         panel.innerHTML = `
-            ${panelPage('info', threeI18n('clickStackNavigation.info', 'Info'), `
-                <p class="parcel-panel-subnote parcel-id-text">${escapeHtml(String(parcelId))}</p>
-                ${suggestedRow}`)}
+            ${panelPage('info', threeI18n('clickStackNavigation.info', 'Info'), suggestedRow)}
             ${panelPage('stats', threeI18n('threeMode.parcelPanel.stats', 'Stats'), metricsTableHtml(L, {
                 built: { volume: m.builtVolume, floorArea: m.builtFloorArea },
                 planned,
                 proposed: hasProposed ? { volume: m.proposedVolume, floorArea: m.proposedFloorArea } : null
             }))}
         `;
+        panel.querySelector('[data-stack-page-key="info"]').prepend(window.ParcelsUIParcelPanel.createParcelIdCopyButton(parcelId));
 
         wireSliderAndGain(panel);
         return true;

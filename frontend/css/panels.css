@@ -210,6 +210,14 @@ from .right-dock-panel — do not re-declare one here.
     max-width: 100%;
 }
 
+button.cb-link.parcel-info-id {
+    max-inline-size: 100%;
+    min-block-size: var(--cb-control-height-sm);
+    font-size: var(--cb-text-sm);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 #parcel-info-panel.visible {
     display: flex;
     flex-direction: column;

@@ -127,7 +127,7 @@
             const offers = el('section', 'property-offer-panel__section'); offers.append(el('h4', '', t('offersOnIt', 'Offers on it')));
             const list = el('ul', 'property-market__list'); offers.append(list); body.append(offers);
             const own = el('section', 'property-offer-panel__section'); body.append(own);
-            const actions = el('div', 'cb-actions property-offer-panel__actions'); body.append(actions);
+            const actions = el('div', 'cb-actions cb-actions--grid'); body.append(actions);
             const action = (label, run, primary) => { const b = el('button', `btn${primary ? ' btn-primary' : ''}`, label); b.type = 'button'; b.addEventListener('click', run); actions.append(b); };
             action(t('sellIt', 'Put up for sale'), () => { leave(); D().open({ direction: 'sell', asset, city: normalizedCity }); }, true);
             action(t('bidOnIt', 'Offer to buy'), () => { leave(); D().open({ direction: 'buy', asset, city: normalizedCity }); });

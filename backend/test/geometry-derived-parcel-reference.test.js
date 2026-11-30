@@ -42,6 +42,7 @@ class Element {
     set textContent(value) { this._textContent = String(value ?? ''); this.children = []; }
     get textContent() { return this._textContent + this.children.map(child => child.textContent || '').join(''); }
     appendChild(child) { this.children.push(child); return child; }
+    prepend(child) { this.children.unshift(child); }
     setAttribute(key, value) { this.attributes[key] = String(value); }
     removeAttribute(key) { delete this.attributes[key]; }
     getAttribute(key) { return this.attributes[key] || ''; }
@@ -112,6 +113,7 @@ function renderParcelPanel(properties, { currency = 'EUR', id = 'test-city', pro
     return {
         title: elements.get('parcel-info-title').textContent,
         titleElement: elements.get('parcel-info-title'),
+        infoCopy: elements.get('info-content').children.find(child => child.className === 'cb-link parcel-info-id'),
         copied,
         info: elements.get('info-content').innerHTML,
         proposals: elements.get('proposals-content').innerHTML
@@ -153,6 +155,8 @@ describe('geometry-derived parcel references', () => {
         expect(rendered.title).toContain(displayId);
         expect(rendered.title).not.toContain(canonicalId);
         expect(rendered.title).not.toContain('0123456789abcdef0123456789abcdef');
+        expect(rendered.infoCopy.textContent).toBe(displayId);
+        expect(rendered.infoCopy.value).toBe(canonicalId);
         expect(rendered.info).toContain('role="note"');
         expect(rendered.info).toContain('panel.parcel.geometryReferenceNote');
         expect(rendered.info).toContain('Application reference derived from geometry. Source registry number unavailable; boundary changes create a new reference.');
@@ -251,6 +255,7 @@ describe('geometry-derived parcel references', () => {
         const copyTarget = rendered.titleElement.children.find(child => child.className === 'parcel-title-id');
 
         expect(copyTarget.textContent).toBe(canonicalId);
+        expect(rendered.infoCopy.textContent).toBe(canonicalId);
         expect(copyTarget.listeners.click).toBeTypeOf('function');
         copyTarget.listeners.click();
         expect(rendered.copied).toEqual([canonicalId]);

@@ -46,6 +46,27 @@
         return id !== undefined && id !== null ? id.toString() : null;
     };
 
+    function createParcelIdCopyButton(parcelId, label = String(parcelId)) {
+        const doc = global.document;
+        const id = String(parcelId);
+        const copyHint = tParcel('common.copyToClipboard', {}, 'Copy to clipboard');
+        const button = doc.createElement('button');
+        button.type = 'button';
+        button.className = 'cb-link parcel-info-id';
+        button.textContent = label;
+        button.value = id;
+        button.title = copyHint;
+        button.setAttribute('aria-label', `${copyHint}: ${label}`);
+        button.addEventListener('click', async () => {
+            const focused = doc.activeElement === button;
+            if (!(await global.copyTextWithFeedback(id))) {
+                global.showEphemeralMessage(tParcel('chat.copyFailed', {}, 'Could not copy the text.'), 3000, 'error');
+            }
+            if (focused && doc.activeElement === doc.body) button.focus({ preventScroll: true });
+        });
+        return button;
+    }
+
     const findParcelTabButton = (tabId) => global.document
         .querySelector(`#parcel-info-panel .parcel-tab-btn[data-parcel-tab-id="${tabId}"]`);
 
@@ -686,7 +707,15 @@
             }
         }
 
-        global.document.getElementById('info-content').innerHTML = infoContent;
+        const infoPanel = global.document.getElementById('info-content');
+        const previousCopy = infoPanel.querySelector('.parcel-info-id');
+        const focusedId = global.document.activeElement === previousCopy ? previousCopy?.value : null;
+        infoPanel.innerHTML = infoContent;
+        if (parcelKey) {
+            const copyButton = createParcelIdCopyButton(parcelKey, displayId || parcelKey);
+            infoPanel.prepend(copyButton);
+            if (focusedId === parcelKey) copyButton.focus({ preventScroll: true });
+        }
         // The estimate's land rate source as visible text (the 3D panel and Plan stats show theirs alike).
         const priceSource = global.document.getElementById('parcel-price-source');
         if (priceSource) global.EconomicSourceSettings?.renderSource(priceSource, estimate.economicSource, global);
@@ -992,6 +1021,7 @@
 
     global.ParcelsUIParcelPanel = {
         showParcelInfoPanel,
+        createParcelIdCopyButton,
         renderParcelHistory,
         setProposalsTabCount,
         setSelectedParcelsTabCount,

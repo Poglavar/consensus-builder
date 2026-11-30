@@ -364,7 +364,14 @@
 
     // Re-run the expanded section (the scene rebuilt and its figures may have changed).
     function refresh() {
-        if (isOpen()) activate();
+        if (!isOpen()) return;
+        const previousCopy = state.el.querySelector('.parcel-info-id');
+        const focusedId = doc.activeElement === previousCopy ? previousCopy?.value : null;
+        activate();
+        if (focusedId) {
+            const copyButton = state.el.querySelector('.parcel-info-id');
+            if (copyButton?.value === focusedId) copyButton.focus({ preventScroll: true });
+        }
     }
 
     // The stack is built from the selected object outward (click-stack.md "Neighbours"): the

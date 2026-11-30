@@ -1,5 +1,6 @@
 import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel, createSpace, publishOn, parcelTab, stackSection, PARCEL_ID } from '../helpers/runtime';
+import { mockBuildingScene } from '../helpers/mocks/building-data';
 
 async function openDetails(page: any) {
   await openCity(page);
@@ -11,6 +12,57 @@ async function openDetails(page: any) {
 // In the click stack the parcel panel promotes its native tabs. A single parcel has no selected-
 // parcels page, and the stack controls folding and closing instead of the panel's − and ×.
 test.describe('Parcel info panel tabs @core', () => {
+  for (const width of [1280, 350]) {
+    test(`parcel Ownership pairs its actions and Info copies the full ID in both views at ${width}px`, async ({ mockApi: page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+      await mockBuildingScene(page);
+      await page.route('**/property-offers?**', route => route.fulfill({ json: { propertyOffers: [] } }));
+      await openDetails(page);
+
+      const expectOwnershipGrid = async (host: ReturnType<typeof page.locator>) => {
+        const actions = host.locator('.cb-actions--grid');
+        const buttons = actions.getByRole('button');
+        await expect(buttons).toHaveCount(4);
+        const boxes = await buttons.evaluateAll(elements => elements.map(element => {
+          const { x, y, width } = element.getBoundingClientRect();
+          return { x, y, width };
+        }));
+        expect(boxes[0].y).toBeCloseTo(boxes[1].y);
+        expect(boxes[2].y).toBeCloseTo(boxes[3].y);
+        expect(boxes[2].y).toBeGreaterThan(boxes[0].y);
+        expect(boxes[0].x).toBeCloseTo(boxes[2].x);
+        expect(boxes[0].width).toBeCloseTo(boxes[1].width);
+        expect(await actions.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      };
+      const expectCopiesId = async (button: ReturnType<typeof page.locator>, key: string) => {
+        await expect(button).toHaveText(PARCEL_ID);
+        await page.evaluate(() => navigator.clipboard.writeText('clipboard check'));
+        await button.press(key);
+        await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(PARCEL_ID);
+        await expect(button).toBeFocused();
+      };
+
+      const copyName = `Copy to clipboard: ${PARCEL_ID}`;
+      const parcel = stackSection(page, 'parcels');
+      await expectCopiesId(parcel.getByRole('button', { name: copyName }), 'Space');
+      await parcelTab(page, 'ownership-tab').press('Enter');
+      await expectOwnershipGrid(parcel);
+
+      await page.locator('#mode-3d-toggle').click();
+      await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 20_000 });
+      await expect.poll(() => page.evaluate(id => (window as any).showThreeModeParcel(id), PARCEL_ID)).toBe(true);
+      const modelParcel = page.locator('#three-click-stack .click-stack__section[data-kind="parcels"]');
+      await modelParcel.getByRole('tab', { name: 'Ownership' }).press('Enter');
+      await expectOwnershipGrid(modelParcel);
+      await modelParcel.getByRole('tab', { name: 'Info' }).press('Enter');
+      const copyInModel = modelParcel.getByRole('button', { name: copyName });
+      await expectCopiesId(copyInModel, 'Enter');
+      await page.evaluate(() => (window as any).ThreeClickStack.refresh());
+      await expect(copyInModel).toBeFocused();
+    });
+  }
+
   test('Info tab ends with the collapsed History section', async ({ mockApi: page }) => {
     await openDetails(page);
     await expect(page.locator('#info-tab')).toBeVisible();
