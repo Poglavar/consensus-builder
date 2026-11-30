@@ -3,8 +3,8 @@ import { gunzipSync } from 'node:zlib';
 import { bbox } from '@turf/turf';
 import { describe, expect, it } from 'vitest';
 import { parseCityConfigs } from '../../scripts/lib/city-configs.mjs';
-import { shymkentZoningSource } from '../planning/providers/shymkent-zoning.js';
-import { planningRecord, planningRepresentations } from '../planning/sources.js';
+import { createShymkentZoningProvider, shymkentZoningSource } from '../planning/providers/shymkent-zoning.js';
+import { planningParcel, planningRecord, planningRepresentations } from '../planning/sources.js';
 import { createMcpDraftTools } from '../agents/mcp-drafts.js';
 import { sourceSystemCatalogue } from '../routes/source-system.js';
 
@@ -47,5 +47,31 @@ describe('Shymkent municipal zoning', () => {
         const draft = await tools.draftParcelLayout({ city, planningArea: { source, recordId }, algorithm: 'equal', count: 2 });
         expect(draft.design.site).toEqual(record.site);
         expect(draft.design.sourceReferences[0]).toMatchObject({ providerId: source, recordId, edition });
+    });
+
+    it('returns the overlapping municipal zones for a cadastral parcel with the approved plan link', async () => {
+        const { items: [zone] } = await planningRecord(null, { source, city, recordId });
+        const parcel = { type: 'Feature', id: 'KZ-SHYMKENT-PKK-sample', properties: {}, geometry: zone.site };
+        const provider = createShymkentZoningProvider(shymkentZoningSource, {
+            snapshot: async () => ({ type: 'FeatureCollection', features: [
+                { ...parcel, id: recordId, properties: zone.sourceEvidence.properties }
+            ] }),
+            parcelProvider: descriptor => {
+                expect(descriptor.id).toBe('kz-shymkent-pkk');
+                return { queryIds: async ids => {
+                    expect(ids).toEqual([parcel.id]);
+                    return { complete: true, features: [parcel] };
+                } };
+            }
+        });
+        const { items: [record] } = await planningParcel(null, { source, city, parcel: parcel.id }, [provider]);
+        expect(record).toMatchObject({
+            source: { recordId, url: 'https://primeminister.kz/ru/decisions/17102023-916' },
+            constraints: [], volumes: [],
+            sourceEvidence: { parcelOverlap: { parcelId: parcel.id }, rules: { revisionVerification: 'unverified' } }
+        });
+        expect(record.sourceEvidence.parcelOverlap.share).toBeCloseTo(1);
+        expect(record.proposal).toEqual(zone.proposal);
+        expect((await planningParcel(null, { source, city, parcel: 'OTHER-SOURCE-1' }, [provider])).items).toEqual([]);
     });
 });

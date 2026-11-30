@@ -1058,7 +1058,7 @@ A functional zone in one of the named Almaty detailed plans in the state urban-p
 
 ### Functional zone (Shymkent)
 
-A polygon in the municipal functional-zoning layer. The snapshot edition and municipal placemark ID identify the record. It carries the municipality's use label and any stated existing or planned stage. The plan revision and parcel-level dimensions remain unresolved. The polygon can supply a design site by reference. See [Shymkent functional zoning](reports/Kazakhstan%20planning%20and%20building%20sources.md#shymkent-functional-zoning).
+A polygon in the municipal functional-zoning layer. The snapshot edition and municipal placemark ID identify the record. It carries the municipality's use label and any stated existing or planned stage. Its intersection with a cadastral parcel supplies zoning evidence for that parcel. The approved 2023 plan is the published reference, and the municipal geometry's revision and parcel-level dimensions remain unresolved. The polygon can supply a design site by reference. See [Shymkent functional zoning](reports/Kazakhstan%20planning%20and%20building%20sources.md#shymkent-functional-zoning).
 
 ### Treatment area (Bogotá)
 

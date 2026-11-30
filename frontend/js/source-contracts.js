@@ -190,6 +190,7 @@
 
     const standardOperations = clone(operations);
     const nativeOperations = {};
+    nativeOperations['planning/kz-municipal-zoning'] = standardOperations.planning;
     const request = obj({ query: obj({}, [], true), body: obj({}, [], true), params: obj({}, [], true) }, []);
     const nativeLookup = operation(obj({ input: request }), fc,
         'lookup({query,body,params}) preserves the named dataset route query, provider properties and native FeatureCollection metadata. No conversion to queryBounds reader results.', ['input?']);

@@ -60,7 +60,7 @@ export const planningSourceRegistry = SourceRuntime.createRegistry({
         'astana-genplan': { custom: false, create: createAstanaGenplanProvider },
         'kz-detailed-plan': { custom: false, create: createAlmatyDetailedPlanProvider },
         'kz-genplan-drawing': { custom: false, create: createAlmatyGenplanProvider },
-        'kz-municipal-zoning': { custom: false, create: createShymkentZoningProvider }
+        'kz-municipal-zoning': { custom: false, required: ['parcel'], create: createShymkentZoningProvider }
     },
     sources: [...builtInDefinitions, ...parseAtlasSources(JSON.stringify(configuredSources.sources))
         .map(metadata => SourceRuntime.source('planning', 'atlas-url', metadata, { label: metadata.label }))],

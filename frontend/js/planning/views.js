@@ -687,12 +687,12 @@
         for (let fold = form.closest('details'); fold; fold = fold.parentElement?.closest('details')) fold.open = true;
         form.focus();
     }
-    // Add only evidence actually returned by the cache. An absent row adds no diagnosis.
+    // Add only evidence actually returned by the selected provider.
     async function showParcelEvidence(container, parcel) {
         if (!container || !parcel) return;
         parcelPanel = { container, parcel };
         container.querySelector('.planning-parcel-evidence')?.remove();
-        // Saved results exist only for cadastral parcels; a design-formed piece has none to ask for.
+        // The provider's parcel lookup uses an original cadastral ID.
         if (root.PersistentStorage.isDerivedParcelId(parcel)) return;
         const section = element('section', 'planning-parcel-evidence'); section.hidden = true;
         container.append(section);
@@ -701,11 +701,16 @@
             if (!section.isConnected) return;
             for (const record of records) {
                 section.hidden = false;
-                section.append(element('h3', '', t('savedResult')),
-                    element('p', '', `${record.source.label} · ${resultLabel(record.assessment.status)}`));
+                const zoningArea = record.assessment.meaning === 'zoning-area';
+                section.append(element('h3', '', t(zoningArea ? 'zoningArea' : 'savedResult')),
+                    element('p', '', zoningArea ? itemTitle(record) : `${record.source.label} · ${resultLabel(record.assessment.status)}`));
                 if (record.assessment.reason) section.append(element('p', 'planning-cache-reason', record.assessment.reason));
                 const inspect = element('button', 'btn', t('inspectResult'));
-                inspect.type = 'button'; inspect.addEventListener('click', () => selectRecord(record));
+                inspect.type = 'button'; inspect.addEventListener('click', () => {
+                    if (zoningArea) root.ClickStack?.close();
+                    selectRecord(record);
+                    if (zoningArea) inspector.querySelector('.planning-evidence > summary')?.focus({ preventScroll: true });
+                });
                 section.append(inspect);
             }
         } catch (error) {

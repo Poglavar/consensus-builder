@@ -1,16 +1,21 @@
+import { bbox } from '@turf/turf';
+import { resolveParcelSourceDescriptor, runtimeParcelSource } from '../../parcels/sources.js';
 import { createKzGenplanProvider } from './kz-genplan.js';
 
 const edition = '2026-11-30';
 const id = `shymkent-municipal-zoning-${edition}`;
+const publishedPlan = 'https://primeminister.kz/ru/decisions/17102023-916';
+const municipalMap = 'https://geo-shym.kz/map/';
 export const shymkentZoningSource = Object.freeze({
     id, city: 'shymkent', edition, default: true, language: 'ru', kind: 'reference',
     label: 'Генплан Шымкента · функциональные зоны',
     scope: 'city', coverage: 'zoning-areas',
-    url: 'https://geo-shym.kz/map/',
+    url: publishedPlan,
     service: 'https://geo-shym.kz/geoserver/gis_shymkent/wms', layer: 'genplan_polygon_funczones',
     storage: 'bundled-snapshot', snapshotFilename: `${id}.geojson.gz`,
     attribution: 'Геопортал города Шымкент · функциональные зоны · срез от 30 ноября 2026 г.',
-    capabilities: { volumes: false, areas: true, parcelEvidence: false, constraintEvaluation: false },
+    capabilities: { volumes: false, areas: true, parcelEvidence: true, constraintEvaluation: false },
+    parcelSourceId: 'kz-shymkent-pkk',
     zoningPageLimit: 1000, viewportZoning: true, zoningOverview: { detailZoom: 15 },
     scenarios: ['general'], scenario: 'general', cacheSeconds: 86400
 });
@@ -19,7 +24,9 @@ const evidence = Object.freeze({
     snapshotDate: edition,
     geometryBasis: 'Polygon placemarks from the municipal WMS KMZ export.',
     revisionVerification: 'unverified',
-    publishedPlan: 'https://primeminister.kz/ru/decisions/17102023-916'
+    publishedPlan,
+    publishedDrawing: 'https://primeminister.kz/assets/media/prilozhenie-rus-916.pdf#page=33',
+    municipalMap
 });
 
 const uses = {
@@ -61,8 +68,23 @@ export function interpretShymkentZone({ description_ru: use, status }) {
         status: null, reason: null, heightM: null, constraints: [] };
 }
 
-export function createShymkentZoningProvider(descriptor = shymkentZoningSource, { snapshot } = {}) {
-    return createKzGenplanProvider(descriptor, {
+export function createShymkentZoningProvider(descriptor = shymkentZoningSource, { snapshot, parcelProvider = runtimeParcelSource } = {}) {
+    const provider = createKzGenplanProvider(descriptor, {
         snapshot, interpretZone: interpretShymkentZone, rulesEvidence: evidence, effect: 'unknown'
     });
+    const parcelSource = resolveParcelSourceDescriptor(descriptor.parcelSourceId);
+    if (!parcelSource) throw new Error('The Shymkent planning adapter needs a registered parcel source.');
+    return { ...provider, async parcel(_pool, query) {
+        if ((query.city && query.city !== descriptor.city) || !query.parcel.startsWith(parcelSource.idPrefix)) return [];
+        const answer = await parcelProvider(parcelSource).queryIds([query.parcel]);
+        if (answer.complete !== true) throw Object.assign(new Error('The parcel source returned an incomplete lookup.'), { status: 503 });
+        const parcel = answer.features.find(feature => feature.id === query.parcel);
+        if (!parcel) return [];
+        // The shared study reader itself imports the planning registry.
+        const { parcelZones, readStudyZoning } = await import('../parcel-study.js');
+        const records = await readStudyZoning(provider, query, bbox(parcel));
+        return parcelZones(parcel, records).overlaps.map(({ source, areaM2, share }) => ({
+            ...source, sourceEvidence: { ...source.sourceEvidence, parcelOverlap: { parcelId: parcel.id, areaM2, share } }
+        }));
+    } };
 }
