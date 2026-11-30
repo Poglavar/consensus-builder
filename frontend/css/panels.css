@@ -1022,17 +1022,19 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
     color: var(--cb-text);
 }
 
-/* The Tools tab (index.html): the NFT status line, then rows of two equal btn buttons
-   (.button-row is claim.js's hook for hiding rows while several parcels are selected). */
-.parcel-info-buttons {
-    display: flex;
-    flex-direction: column;
+/* Parcel Tools uses the same two columns in Map, Model and Photo. The status line spans both. */
+:is(.parcel-info-buttons, .three-parcel-tool-controls) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--cb-space-2);
-    margin-bottom: 10px;
 }
 
-.parcel-info-buttons .cb-actions > .btn {
-    flex: 1 1 0;
+.parcel-info-buttons { margin-bottom: 10px; }
+.parcel-info-buttons > .button-row-5 { grid-column: 1 / -1; }
+:is(.parcel-info-buttons, .three-parcel-tool-controls) > .cb-actions { display: contents; }
+:is(.parcel-info-buttons, .three-parcel-tool-controls) .cb-actions .btn {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .claim-status-indicator {

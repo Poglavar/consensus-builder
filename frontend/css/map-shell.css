@@ -731,8 +731,7 @@ details > .map-mode-switch { margin: var(--cb-space-2) var(--cb-space-3); }
 }
 .map-action-gate__pill > .cb-badge { height: calc(var(--cb-space-3) - 1px); padding: 0 var(--cb-space-1); }
 .map-action-gate__pill.cb-busy::before { margin: 0 var(--cb-space-1); }
-.three-parcel-tools > .cb-actions, .three-parcel-tool-controls > .cb-actions { gap: var(--cb-space-2); }
-.three-parcel-tool-controls { display: grid; gap: var(--cb-space-2); }
+.three-parcel-tools > .cb-actions { gap: var(--cb-space-2); }
 
 details[data-mode-unavailable] > .sheet-section-body,
 .map-sheet[data-mode-unavailable] > .map-sheet-body > :not(.map-mode-bridge),

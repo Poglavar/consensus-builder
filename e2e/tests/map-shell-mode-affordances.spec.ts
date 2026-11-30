@@ -1,7 +1,21 @@
 import { test, expect } from '../helpers/fixtures';
+import type { Locator } from '@playwright/test';
 import { createSpace, openCity, openParcel, PARCEL_ID, showProposal } from '../helpers/runtime';
 import { mockBuildingScene } from '../helpers/mocks/building-data';
 import { mockPhotoTiles } from '../helpers/mocks/photo-data';
+
+async function expectHalfWidthTools(tools: Locator) {
+  const layout = await tools.evaluate(grid => {
+    const width = grid.getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(grid).columnGap);
+    const buttons = [...grid.querySelectorAll('.cb-actions .btn')].filter(button => button.getClientRects().length);
+    return { width: (width - gap) / 2, buttons: buttons.map(button => button.getBoundingClientRect().toJSON()) };
+  });
+  expect(layout.buttons.length).toBeGreaterThan(2);
+  for (const button of layout.buttons) expect(button.width).toBeCloseTo(layout.width, 0);
+  expect(layout.buttons[0].y).toBeCloseTo(layout.buttons[1].y, 0);
+  expect(layout.buttons[1].left).toBeGreaterThan(layout.buttons[0].right);
+}
 
 test('a parcel and its tab carry across Map, Model and Photo', async ({ mockApi: page }) => {
   test.setTimeout(90_000);
@@ -30,6 +44,8 @@ test('a parcel and its tab carry across Map, Model and Photo', async ({ mockApi:
   await expect(mapParcel.getByRole('button', { name: 'Park', exact: true })).toBeFocused();
 
   await page.locator('#mode-3d-toggle').click();
+  await sceneParcel.getByRole('tab', { name: 'Tools', exact: true }).press('Enter');
+  await expectHalfWidthTools(sceneParcel.locator('.three-parcel-tool-controls'));
   await measurements.press('Enter');
   await measurements.press('ArrowRight');
   await expect(sceneParcel.getByRole('tab', { name: 'Designs (0)' })).toHaveAttribute('aria-selected', 'true');
@@ -39,12 +55,16 @@ test('a parcel and its tab carry across Map, Model and Photo', async ({ mockApi:
   await expect(page.locator('body')).toHaveClass(/realistic-mode-active/, { timeout: 25_000 });
   await expect(sceneParcel.getByRole('tab', { name: 'Designs (0)' })).toHaveAttribute('aria-selected', 'true');
   await sceneParcel.getByRole('tab', { name: 'Tools', exact: true }).press('Enter');
+  await expectHalfWidthTools(sceneParcel.locator('.three-parcel-tool-controls'));
   await expect(sceneParcel.getByRole('button', { name: 'Mint anchor', exact: true })).toBeDisabled();
   await expect(sceneParcel.getByRole('button', { name: 'Switch to 2D to use this function (Mint anchor)' })).toBeVisible();
   await sceneParcel.getByRole('button', { name: 'Switch to 2D to use this function (Vertices)' }).press('Enter');
   await expect(mapParcel.getByRole('tab', { name: 'Tools', exact: true })).toHaveAttribute('aria-selected', 'true');
   await expect(mapParcel.getByRole('button', { name: 'Mint anchor' })).toBeVisible();
   await expect(mapParcel.getByRole('button', { name: 'Vertices', exact: true })).toBeFocused();
+  await expectHalfWidthTools(mapParcel.locator('.parcel-info-buttons'));
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await expectHalfWidthTools(mapParcel.locator('.parcel-info-buttons'));
 });
 
 test('Compare, Measure, Sun and Layers show the destination when their controls need another view', async ({ mockApi: page }) => {
