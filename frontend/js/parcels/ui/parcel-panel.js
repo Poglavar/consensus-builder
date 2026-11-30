@@ -15,15 +15,7 @@
         return fallback || key || '';
     };
 
-    const ownershipUi = global?.Parcels?.ownershipUi || {};
     const uiProposals = global?.Parcels?.uiProposals || {};
-
-    const buildSimulatedOwnerHtml = (parcelId) => {
-        const fn = global?.Parcels?.ownership?.buildSimulatedOwnerHtml || global.buildSimulatedOwnerHtml;
-        return typeof fn === 'function' ? fn(parcelId) : '';
-    };
-
-    const PARCEL_OWNER_VALUE_ELEMENT_ID = global.PARCEL_OWNER_VALUE_ELEMENT_ID || 'parcel-owner-value';
 
     const applyParcelTranslations = (root) => {
         const i18nApply = global?.i18n?.applyTranslations;
@@ -69,37 +61,6 @@
 
     const findParcelTabButton = (tabId) => global.document
         .querySelector(`#parcel-info-panel .parcel-tab-btn[data-parcel-tab-id="${tabId}"]`);
-
-    const buildRawOwnershipList = (props) => {
-        if (Array.isArray(props?.ownershipList) && props.ownershipList.length > 0) {
-            return props.ownershipList;
-        }
-
-        if (!Array.isArray(props?.owners) || props.owners.length === 0) {
-            return null;
-        }
-
-        return props.owners.map(owner => {
-            const name = owner?.name || owner?.ownerLabel || owner?.possessorName || '';
-            const share = owner?.actualShareText || owner?.ownership || owner?.shareText || owner?.share || '100%';
-            return {
-                ...owner,
-                name,
-                ownerLabel: owner?.ownerLabel || name,
-                actualShareText: share,
-                ownership: owner?.ownership || share,
-                shareText: owner?.shareText || share
-            };
-        });
-    };
-
-    const deriveOwnershipTypeFromSummary = (summary) => {
-        if (!summary || typeof summary !== 'object') return null;
-        const activeTypes = ['government', 'institution', 'company'].filter(type => summary[type] === true);
-        if (activeTypes.length === 1) return activeTypes[0];
-        if (activeTypes.length > 1) return 'mixed';
-        return null;
-    };
 
     function bindParcelPanelControls() {
         const panel = global.document && global.document.getElementById('parcel-info-panel');
@@ -230,7 +191,6 @@
         global.PlanningViews?.select(null);
         bindParcelPanelControls();
         renderParcelHistory(feature);
-        void global.ParcelOwnershipTab?.show(feature);
         const props = feature?.properties || {};
         // The record's area, else its geometry's (a provider with no area field, such as HMLR).
         const area = global.ParcelMenuModel.featureArea(feature, global.turf) ?? 0;
@@ -244,9 +204,6 @@
             ? 'N/A'
             : CbFormat.formatMoney(estimate.amount, estimate.currency, { maxFractionDigits: 0 });
 
-        const ownerLabel = tParcel('panel.parcel.metrics.owner', {}, 'Owner');
-        const shareLabel = tParcel('panel.parcel.metrics.share', {}, 'Share');
-        const ownersLabel = tParcel('panel.parcel.metrics.owners', {}, 'Owners');
         const blockLabel = tParcel('panel.parcel.metrics.block', {}, 'Block');
         const notPartOfBlockLabel = tParcel('panel.parcel.block.notPart', {}, 'Not part of a block');
         const areaLabel = tParcel('panel.parcel.metrics.area', {}, 'Area');
@@ -305,67 +262,6 @@
             ? `<div class="parcel-identity-note" role="note" data-original-parcel-boundary data-i18n-key="${sourceNoteKey}">${tParcel(sourceNoteKey, {}, 'This is the original cadastral parcel. Applied designs have replaced it in the working map. Its original boundary is highlighted.')}</div>`
             : '';
 
-        // Check if ownership data is already in feature properties (from backend)
-        const simulatedOwnershipMode = !!global.gameState?.isRunning;
-        const ownershipSupported = simulatedOwnershipMode
-            || global.CityConfigManager?.getCurrentCityConfig?.()?.parcels?.ownership !== false;
-        const rawOwnershipListFromProps = ownershipSupported ? buildRawOwnershipList(feature.properties) : null;
-        let ownershipListFromProps = rawOwnershipListFromProps;
-
-        // Normalize ownership data from backend format (ownerLabel, percentageShare) to frontend format (name, actualShareText)
-        if (ownershipListFromProps && ownershipListFromProps.length > 0) {
-            const formatPercentValueFn = global.formatPercentValue
-                || (global.ParcelsOwnershipUi && global.ParcelsOwnershipUi.formatPercentValue);
-
-            ownershipListFromProps = ownershipListFromProps.map(owner => {
-                // Convert ownerLabel to name
-                const name = owner.name || owner.ownerLabel || owner.possessorName || '';
-
-                // Convert percentageShare to actualShareText
-                // percentageShare is already a percentage (0-100), not a decimal (0-1)
-                // Always prefer percentageShare if it exists, as it's the authoritative source from backend
-                let actualShareText = null;
-                if (Number.isFinite(owner.percentageShare)) {
-                    const pctValue = owner.percentageShare;
-                    // Ensure we're working with the actual numeric value, not a string
-                    const numValue = typeof pctValue === 'string' ? parseFloat(pctValue) : pctValue;
-                    if (Number.isFinite(numValue)) {
-                        // Use formatPercentValue if available (it expects percentage values 0-100)
-                        if (typeof formatPercentValueFn === 'function') {
-                            actualShareText = formatPercentValueFn(numValue);
-                        } else {
-                            // Fallback formatting - percentageShare is already 0-100 range
-                            const abs = Math.abs(numValue);
-                            const decimals = abs >= 10 ? 0 : (abs >= 1 ? 1 : 2);
-                            const formatted = numValue.toFixed(decimals);
-                            // Remove trailing zeros only after the decimal point, not from whole numbers
-                            const cleaned = formatted.includes('.') ? formatted.replace(/\.?0+$/, '') : formatted;
-                            actualShareText = `${cleaned}%`;
-                        }
-                    }
-                }
-                // Fall back to existing actualShareText if percentageShare is not available or invalid
-                if (!actualShareText) {
-                    actualShareText = owner.actualShareText || owner.ownership || owner.shareText || '100%';
-                }
-
-                // Return normalized owner object
-                return {
-                    ...owner,
-                    name: name,
-                    ownerLabel: owner.ownerLabel || name,
-                    actualShareText: actualShareText,
-                    ownership: owner.ownership || actualShareText,
-                    shareText: owner.shareText || actualShareText
-                };
-            });
-        }
-
-        const rawOwnershipType = feature.properties.ownershipType;
-        const ownershipTypeFromProps = ownershipSupported
-            ? (rawOwnershipType || deriveOwnershipTypeFromSummary(feature.properties.ownership_summary) || null)
-            : null;
-
         const blockName = typeof global.parcelBlockNameForId === 'function'
             ? global.parcelBlockNameForId(parcelId)
             : null;
@@ -392,73 +288,6 @@
         const parcelProposals = allParcelProposals.slice();
         // Design membership comes from the live fabric. Decision rules and allocations are
         // inspected on the agreements that reference each design's plan.
-
-        const shouldUseRealOwnersFn = ownershipUi.shouldUseRealParcelOwners
-            || (global.Parcels && global.Parcels.ownership && global.Parcels.ownership.shouldUseRealParcelOwners)
-            || global.shouldUseRealParcelOwners;
-        const shouldFetchRealOwners = ownershipSupported && typeof shouldUseRealOwnersFn === 'function'
-            ? shouldUseRealOwnersFn()
-            : false;
-        const unknownOwnershipType = typeof feature?.properties?.ownershipType === 'string'
-            && ['unknown', 'unavailable', 'not available'].includes(feature.properties.ownershipType.trim().toLowerCase());
-        const ownershipIsUnknown = !ownershipSupported
-            || (unknownOwnershipType && !ownershipListFromProps && !shouldFetchRealOwners && !simulatedOwnershipMode);
-        const unknownOwnerLabel = tParcel('common.unknown', {}, 'Unknown');
-        const unknownOwnerHtml = `<span data-i18n-key="common.unknown">${unknownOwnerLabel}</span>`;
-        const simulatedOwnerHtml = ownershipIsUnknown ? '' : buildSimulatedOwnerHtml(parcelId);
-        const fallbackOwnerName = tParcel('panel.parcel.owner.single', {}, 'Single owner');
-        const fallbackOwnerHtml = ownershipIsUnknown ? unknownOwnerHtml : (simulatedOwnerHtml || `
-            <div class="owner-row parcel-owner-row">
-                <span data-i18n-key="panel.parcel.owner.single">${fallbackOwnerName}</span>
-                <span class="parcel-owner-share">100%</span>
-            </div>
-        `);
-        let ownershipHtml = fallbackOwnerHtml;
-
-        // If ownership data is available from feature properties, use it directly
-        let initialOwnerCount = ownershipIsUnknown ? null : 1;
-        if (ownershipListFromProps && ownershipListFromProps.length > 0) {
-            const buildRealOwnerRowsHtmlFn = global.buildRealOwnerRowsHtml
-                || (global.ParcelsOwnershipUi && global.ParcelsOwnershipUi.buildRealOwnerRowsHtml)
-                || (ownershipUi && ownershipUi.buildRealOwnerRowsHtml);
-            if (typeof buildRealOwnerRowsHtmlFn === 'function') {
-                ownershipHtml = buildRealOwnerRowsHtmlFn(ownershipListFromProps);
-                initialOwnerCount = ownershipListFromProps.length;
-            } else {
-                // Fallback: build simple HTML from ownership list
-                ownershipHtml = ownershipListFromProps.map(owner => {
-                    const name = (owner.name || owner.ownerLabel || owner.possessorName || fallbackOwnerName).trim();
-                    let share = owner.actualShareText || owner.ownership || owner.shareText;
-                    // Handle percentageShare if actualShareText is not available. Route through the
-                    // shared formatter — the old inline copy stripped zeros from whole numbers too,
-                    // so 100 rendered as "1%".
-                    if (!share && Number.isFinite(owner.percentageShare)) {
-                        share = (typeof global.formatPercentValue === 'function')
-                            ? global.formatPercentValue(owner.percentageShare)
-                            : `${owner.percentageShare}%`;
-                    }
-                    share = share || '100%';
-                    const safeName = escapeHtml(name);
-                    const safeShare = escapeHtml(share);
-                    return `
-                        <div class="owner-row parcel-owner-row">
-                            <span>${safeName}</span>
-                            <span class="parcel-owner-share">${safeShare}</span>
-                        </div>
-                    `;
-                }).join('');
-                initialOwnerCount = ownershipListFromProps.length;
-            }
-            // Cache the ownership data for future use
-            const ownershipUiCache = ownershipUi.parcelOwnerDataCache
-                || (global.Parcels && global.Parcels.ownershipUi && global.Parcels.ownershipUi.parcelOwnerDataCache)
-                || (global.ParcelsOwnershipUi && global.ParcelsOwnershipUi.parcelOwnerDataCache);
-            if (ownershipUiCache && typeof ownershipUiCache.set === 'function') {
-                ownershipUiCache.set(parcelId.toString(), ownershipListFromProps);
-            }
-        } else if (shouldFetchRealOwners) {
-            ownershipHtml = `<span class="owner-loading" data-i18n-key="panel.parcel.owner.loading">${tParcel('panel.parcel.owner.loading', {}, 'Loading real ownership data...')}</span>`;
-        }
 
         let proposalsHtml = tParcel('panel.parcel.proposalsSection.empty', {}, 'No designs');
         const proposalFallbackTitle = tParcel('panel.parcel.proposalsSection.fallbackTitle', {}, 'Design');
@@ -562,14 +391,11 @@
         const adLink = resolveAdLink();
         const adButtonHtml = adLink ? `
             <button type="button" class="btn btn-success btn-sm parcel-ad-link-btn"
-                onclick="(window.toggleAdActionsDialog || function(){} )('${adLink}'); return false;"
+                onclick="(window.toggleAdActionsDialog || function(){}) (${inlineJsArg(adLink)}); return false;"
                 data-i18n-key="panel.parcel.forSale">
                 ${tParcel('panel.parcel.forSale', {}, 'For sale')}
             </button>
         ` : '';
-
-        // Determine ownership type for display - will be updated when owners are fetched
-        const ownershipTypeLabel = '<span class="cb-badge parcel-ownership-type-label" hidden></span>';
 
         const infoContent = `
         ${identityNoteHtml}
@@ -588,31 +414,6 @@
             <dl class="metric-group">
                 <dt class="metric-label" data-i18n-key="panel.parcel.metrics.block">${blockLabel}</dt>
                 <dd class="metric-value">${blockHtml}</dd>
-            </dl>
-        </div>
-        <div class="parcel-owner-section${ownershipIsUnknown ? ' parcel-owner-section--unknown' : ''}">
-            <div class="parcel-owner-header">
-                <div class="parcel-owner-header-label" data-i18n-key="panel.parcel.metrics.owner">${ownerLabel}</div>
-                ${ownershipTypeLabel}
-                ${adButtonHtml}
-                ${ownershipIsUnknown ? '' : `<div class="parcel-owner-header-label parcel-owner-header-share" data-i18n-key="panel.parcel.metrics.share">${shareLabel}</div>`}
-                ${ownershipIsUnknown ? `<div class="parcel-owners-container parcel-owners-container--unknown" id="${PARCEL_OWNER_VALUE_ELEMENT_ID}">${ownershipHtml}</div>` : ''}
-            </div>
-            ${adLink ? `
-            <div class="parcel-ad-dialog" id="parcel-ad-dialog" data-ad-link="${adLink}" hidden>
-                <button type="button" class="btn btn-sm"
-                    onclick="window.open(${inlineJsArg(adLink)}, '_blank', 'noopener,noreferrer'); return false;">
-                    <i class="fas fa-cart-shopping" aria-hidden="true"></i>
-                    <span data-i18n-key="panel.parcel.marketplace">${tParcel('panel.parcel.marketplace', {}, 'Marketplace')}</span>
-                </button>
-            </div>
-            ` : ''}
-            ${ownershipIsUnknown ? '' : `<div class="parcel-owners-container" id="${PARCEL_OWNER_VALUE_ELEMENT_ID}">${ownershipHtml}</div>`}
-        </div>
-        <div class="parcel-metric-row">
-            <dl class="metric-group">
-                <dt class="metric-label" data-i18n-key="panel.parcel.metrics.owners">${ownersLabel}</dt>
-                <dd class="metric-value" id="parcel-owners-count">-</dd>
             </dl>
         </div>
         ${sourceNoteHtml}
@@ -723,161 +524,20 @@
         setSelectedParcelsTabCount(0);
         global.PlanningViews?.showParcelEvidence(global.document.getElementById('info-content'), parcelId);
 
-        const ownersCountElement = global.document.getElementById('parcel-owners-count');
-        if (ownersCountElement) {
-            if (shouldFetchRealOwners) {
-                const ownerLoadingLabel = tParcel('panel.parcel.owner.loading', {}, 'Loading real ownership data...');
-                ownersCountElement.innerHTML = '<span class="metric-spinner" aria-hidden="true"></span>';
-                ownersCountElement.setAttribute('role', 'status');
-                ownersCountElement.setAttribute('aria-label', ownerLoadingLabel);
-            } else {
-                ownersCountElement.removeAttribute('role');
-                ownersCountElement.removeAttribute('aria-label');
-                ownersCountElement.textContent = initialOwnerCount === null
-                    ? tParcel('common.unknown', {}, 'Unknown')
-                    : initialOwnerCount.toString();
-            }
+        const adContent = global.document.getElementById('parcel-ad-content');
+        if (adContent) {
+            adContent.hidden = !adLink;
+            adContent.innerHTML = adLink ? `${adButtonHtml}
+            <div class="parcel-ad-dialog" id="parcel-ad-dialog" data-ad-link="${escapeHtml(adLink)}" hidden>
+                <button type="button" class="btn btn-sm"
+                    onclick="window.open(${inlineJsArg(adLink)}, '_blank', 'noopener,noreferrer'); return false;">
+                    <i class="fas fa-cart-shopping" aria-hidden="true"></i>
+                    <span data-i18n-key="panel.parcel.marketplace">${tParcel('panel.parcel.marketplace', {}, 'Marketplace')}</span>
+                </button>
+            </div>
+            ` : '';
         }
-
-        // Update ownership type label - use from feature properties first, then check cache
-        // Use requestAnimationFrame to ensure DOM is ready after innerHTML update
-        global.requestAnimationFrame(() => {
-            const getOwnershipTypeFn = global?.Parcels?.ownershipUi?.getOwnershipType || global?.getOwnershipType;
-            const infoContentEl = global.document.getElementById('info-content');
-            const ownershipTypeLabelEl = infoContentEl ? infoContentEl.querySelector('.parcel-ownership-type-label') : null;
-
-            if (!ownershipTypeLabelEl) {
-                return;
-            }
-            if (!ownershipSupported) {
-                ownershipTypeLabelEl.hidden = true;
-                return;
-            }
-
-            let typeLabel = '';
-
-            // Re-check feature properties directly in case variables weren't set correctly
-            const directOwnershipType = ownershipSupported ? feature?.properties?.ownershipType : null;
-            const directOwnershipList = ownershipSupported && Array.isArray(feature?.properties?.ownershipList)
-                ? feature.properties.ownershipList : null;
-
-            // First priority: use ownershipType directly from feature properties (from backend)
-            const ownershipTypeToUse = ownershipTypeFromProps || directOwnershipType;
-            if (ownershipTypeToUse && typeof ownershipTypeToUse === 'string') {
-                const type = ownershipTypeToUse.trim();
-                if (type && !['unknown', 'unavailable', 'not available'].includes(type.toLowerCase())) {
-                    // Normalize the type to match expected values
-                    const normalizedType = type === 'private individual' ? 'individual' : type;
-                    typeLabel = tParcel(`panel.parcel.ownershipType.${normalizedType}`, {},
-                        normalizedType === 'government' ? 'Government' :
-                            normalizedType === 'institution' ? 'Institution' :
-                                normalizedType === 'company' ? 'Company' :
-                                    normalizedType === 'mixed' ? 'Mixed' : 'Individual');
-                }
-            }
-            // Second priority: calculate from ownershipList in feature properties (from backend)
-            const ownershipListToUse = rawOwnershipListFromProps || directOwnershipList;
-            if (!typeLabel && ownershipListToUse && ownershipListToUse.length > 0 && typeof getOwnershipTypeFn === 'function') {
-                // Use raw ownership list from backend (before normalization) to get ownerLabels
-                // Extract ownerLabel from owner objects before calling getOwnershipType
-                const types = ownershipListToUse.map(owner => {
-                    const ownerLabel = owner?.ownerLabel || owner?.name || owner?.possessorName || '';
-                    if (!ownerLabel) return null;
-                    // getOwnershipType expects a string (ownerLabel), not an object
-                    return getOwnershipTypeFn(ownerLabel);
-                }).filter(Boolean);
-                const uniqueTypes = Array.from(new Set(types));
-                if (uniqueTypes.length === 1) {
-                    const type = uniqueTypes[0];
-                    // Normalize the type to match expected values
-                    const normalizedType = type === 'private individual' ? 'individual' : type;
-                    typeLabel = tParcel(`panel.parcel.ownershipType.${normalizedType}`, {},
-                        normalizedType === 'government' ? 'Government' :
-                            normalizedType === 'institution' ? 'Institution' :
-                                normalizedType === 'company' ? 'Company' : 'Individual');
-                } else if (uniqueTypes.length > 1) {
-                    typeLabel = tParcel('panel.parcel.ownershipType.mixed', {}, 'Mixed');
-                }
-            }
-            // Third priority: check cache
-            else if (typeof getOwnershipTypeFn === 'function') {
-                const ownershipUi = global?.Parcels?.ownershipUi || {};
-                const parcelOwnerDataCache = ownershipUi.parcelOwnerDataCache || new Map();
-                if (parcelOwnerDataCache.has(parcelId.toString())) {
-                    const cachedOwners = parcelOwnerDataCache.get(parcelId.toString());
-                    if (Array.isArray(cachedOwners) && cachedOwners.length > 0) {
-                        // Extract ownerLabel from owner objects before calling getOwnershipType
-                        const types = cachedOwners.map(owner => {
-                            const ownerLabel = owner?.ownerLabel || owner?.name || owner?.possessorName || '';
-                            if (!ownerLabel) return null;
-                            // getOwnershipType expects a string (ownerLabel), not an object
-                            return getOwnershipTypeFn(ownerLabel);
-                        }).filter(Boolean);
-                        const uniqueTypes = Array.from(new Set(types));
-                        if (uniqueTypes.length === 1) {
-                            const type = uniqueTypes[0];
-                            // Normalize the type to match expected values
-                            const normalizedType = type === 'private individual' ? 'individual' : type;
-                            typeLabel = tParcel(`panel.parcel.ownershipType.${normalizedType}`, {},
-                                normalizedType === 'government' ? 'Government' :
-                                    normalizedType === 'institution' ? 'Institution' :
-                                        normalizedType === 'company' ? 'Company' : 'Individual');
-                        } else if (uniqueTypes.length > 1) {
-                            typeLabel = tParcel('panel.parcel.ownershipType.mixed', {}, 'Mixed');
-                        }
-                    }
-                }
-            }
-
-            if (typeLabel) {
-                ownershipTypeLabelEl.textContent = typeLabel;
-                ownershipTypeLabelEl.hidden = false;
-
-                // Add color class based on ownership type
-                // Remove any existing ownership type classes
-                ownershipTypeLabelEl.classList.remove(
-                    'ownership-type-government',
-                    'ownership-type-institution',
-                    'ownership-type-company',
-                    'ownership-type-mixed',
-                    'ownership-type-individual'
-                );
-
-                // Determine the type for class assignment
-                let typeForClass = null;
-                if (ownershipTypeToUse && typeof ownershipTypeToUse === 'string') {
-                    typeForClass = ownershipTypeToUse.trim();
-                } else if (ownershipListToUse && ownershipListToUse.length > 0 && typeof getOwnershipTypeFn === 'function') {
-                    const types = ownershipListToUse.map(owner => {
-                        const ownerLabel = owner?.ownerLabel || owner?.name || owner?.possessorName || '';
-                        if (!ownerLabel) return null;
-                        return getOwnershipTypeFn(ownerLabel);
-                    }).filter(Boolean);
-                    const uniqueTypes = Array.from(new Set(types));
-                    if (uniqueTypes.length === 1) {
-                        typeForClass = uniqueTypes[0];
-                    } else if (uniqueTypes.length > 1) {
-                        typeForClass = 'mixed';
-                    }
-                }
-
-                // Normalize and add class
-                if (typeForClass) {
-                    const normalizedType = typeForClass === 'private individual' ? 'individual' : typeForClass;
-                    ownershipTypeLabelEl.classList.add(`ownership-type-${normalizedType}`);
-                }
-            } else {
-                ownershipTypeLabelEl.hidden = true;
-            }
-        });
-
-        const fetchAndDisplayRealOwners = ownershipUi.fetchAndDisplayRealOwners || global.fetchAndDisplayRealOwners;
-        if (shouldFetchRealOwners && typeof fetchAndDisplayRealOwners === 'function') {
-            fetchAndDisplayRealOwners(parcelId, {
-                fallbackHtml: fallbackOwnerHtml,
-                hasSimulatedOwner: !!simulatedOwnerHtml
-            });
-        }
+        void global.ParcelOwnershipTab?.show(feature);
         global.document.getElementById('propose-content').innerHTML = proposeContent;
         global.document.getElementById('proposals-content').innerHTML = proposalsContent;
         // Its rows (and the published ones added under them) outline their design on hover and

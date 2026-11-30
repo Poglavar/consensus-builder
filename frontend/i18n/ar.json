@@ -3754,6 +3754,8 @@
                 "simulated": "مالك محاكى",
                 "error": "تعذر تحميل بيانات المالك الفعلية.",
                 "placeholder": "المالك {{id}}",
+                "appliedDesign": "التصميم المطبّق",
+                "ossSource": "DGU · OSS Uređena zemlja (الحصص موحّدة بواسطة التطبيق)",
                 "agentMissing": "لم يعثر على الوكيل ({{id}})"
             },
             "setProposals": {

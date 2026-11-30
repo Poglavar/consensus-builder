@@ -2087,16 +2087,22 @@
         body.appendChild(tools);
     }
 
-    // The section's Ownership page, as the map's Ownership tab: the plot's holder, its offers and the
-    // ownership actions (PropertyAssetDialog.mount).
+    // The same source owners, lens and offers as the map's Ownership tab.
     function appendParcelOwnership(body, instance) {
         const page = document.createElement('div');
         page.className = 'three-parcel-ownership';
         page.dataset.stackPageKey = 'parcel-ownership-tab';
         page.dataset.stackPageLabel = threeI18n('panel.parcel.tabOwnership', 'Ownership');
+        const content = document.createElement('div');
+        content.className = 'property-offer-panel';
+        const owners = document.createElement('div');
+        const offers = document.createElement('div');
+        content.append(owners, offers);
+        page.append(content);
+        void window.ParcelsOwnershipUi.mountOwnerList(owners, instance.id, instance.feature || getParcelFeatureById(instance.id));
         try {
             const asset = window.PropertyOfferDialog.plotAsset(instance.id);
-            window.PropertyAssetDialog.mount(page, { asset, city: window.CityConfigManager?.getCurrentCityId?.() || window.normalizeCityCodeForApi?.(window.resolveCurrentCityCode?.()) || window.resolveCurrentCityCode?.() });
+            window.PropertyAssetDialog.mount(offers, { asset, city: window.CityConfigManager?.getCurrentCityId?.() || window.normalizeCityCodeForApi?.(window.resolveCurrentCityCode?.()) || window.resolveCurrentCityCode?.() });
             // The section's tab carries the turning coin while the plot has an offer on chain (click-stack-navigation.js).
             window.PropertyOfferSync.list({ asset: window.PropertyOfferRecord.assetHash(asset), status: 'open,committed', limit: 1 })
                 .then(result => { page.dataset.liveOffers = String(!!result.propertyOffers?.length); })
@@ -2105,7 +2111,7 @@
             const note = document.createElement('p');
             note.className = 'click-stack__facts';
             note.textContent = error.message;
-            page.append(note);
+            offers.append(note);
         }
         body.appendChild(page);
     }

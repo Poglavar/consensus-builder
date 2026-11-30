@@ -1749,9 +1749,7 @@
                 <!-- Info Tab -->
                 <div id="info-tab" class="parcel-tab-content" role="tabpanel" aria-labelledby="parcel-info-tab-button" hidden>
                     <div id="info-content"></div>
-                    <!-- The parcel's permanent history, collapsed; js/proposals/parcel-history-card.js
-                         fetches it the first time it is opened. Outside #info-content, which is
-                         re-rendered when the owners arrive. -->
+                    <!-- The parcel's permanent history, fetched the first time it is opened. -->
                     <div id="parcel-history-section"></div>
                 </div>
 
@@ -1781,7 +1779,11 @@
 
                 <!-- Ownership Tab: js/parcels/ui/ownership-tab.js renders the plot's sheet into it. -->
                 <div id="ownership-tab" class="parcel-tab-content" role="tabpanel" aria-labelledby="parcel-ownership-tab-button" hidden>
-                    <div id="ownership-content"></div>
+                    <div id="ownership-content" class="property-offer-panel">
+                        <div id="parcel-owner-list"></div>
+                        <div id="parcel-ownership-offers"></div>
+                        <div id="parcel-ad-content" hidden></div>
+                    </div>
                 </div>
 
                 <!-- The selected-parcel rows are separate from selection facts so the map remains

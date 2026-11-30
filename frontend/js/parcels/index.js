@@ -103,8 +103,6 @@
             shouldUseRealParcelOwners: ownershipUi.shouldUseRealParcelOwners || global.shouldUseRealParcelOwners
         },
         ownershipUi: {
-            fetchAndDisplayRealOwners: ownershipUi.fetchAndDisplayRealOwners || global.fetchAndDisplayRealOwners,
-            refreshParcelOwnerAcceptanceUI: ownershipUi.refreshParcelOwnerAcceptanceUI || global.refreshParcelOwnerAcceptanceUI,
             fetchOwnerDataForParcel: ownershipUi.fetchOwnerDataForParcel || global.fetchOwnerDataForParcel,
             ensureParcelOwnerSlots: ownershipUi.ensureParcelOwnerSlots || global.ensureParcelOwnerSlots,
             getRealParcelOwners: ownershipUi.getRealParcelOwners,

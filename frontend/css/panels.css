@@ -1136,46 +1136,14 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
 }
 
 /* Owner section - label above, container below */
-.parcel-owner-section {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    margin-bottom: 4px;
-}
-
 .parcel-owner-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 4px;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-}
-
-/* Unknown ownership is a single compact fact; known owners keep the list and share layout below. */
-.parcel-owner-section--unknown .parcel-owner-header {
-    justify-content: flex-start;
     gap: var(--cb-space-2);
-    margin-bottom: 0;
-}
-
-/* Three classes: the general .parcel-owner-section .parcel-owners-container (width: 100%) comes
-   later, and won with full width, squeezing "Owner:" into a column one letter wide. */
-.parcel-owner-section--unknown .parcel-owner-header .parcel-owners-container--unknown {
-    flex: 1 1 auto;
-    min-width: 0;
-    width: auto;
-    max-width: none;
-    max-height: none;
-    overflow: visible;
+    flex-wrap: wrap;
 }
 
 .parcel-owner-header-label {
-    flex: 0 0 auto;
-    white-space: nowrap;
     font-weight: var(--cb-weight-semibold);
     color: var(--cb-text);
     font-size: var(--cb-text-sm);
@@ -1186,14 +1154,9 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
     font-weight: var(--cb-weight-normal);
 }
 
-/* The owner kind beside "Owner" (js/parcels/ui/parcel-panel.js, ownership-ui.js): a soft tag per
-   kind, from the theme's soft tones. */
-.parcel-ownership-type-label {
-    margin-left: var(--cb-space-2);
-}
-
-.parcel-ownership-type-label[hidden] {
-    display: none;
+.parcel-owner-source,
+.parcel-owners-container .owner-row > :first-child {
+    overflow-wrap: anywhere;
 }
 
 #roadMeasurements[hidden] {
@@ -1262,13 +1225,7 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
 }
 
 .parcel-owner-header-share {
-    text-align: right;
-}
-
-/* "For sale" beside the owner heading, and the ad's actions it unfolds (Marketplace, Parcel
-   builder): btn btn-sm buttons in a soft box. */
-.parcel-owner-header .parcel-ad-link-btn {
-    margin-left: var(--cb-space-2);
+    margin-inline-start: auto;
 }
 
 .parcel-ad-dialog {
@@ -1319,22 +1276,9 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
     border-bottom: 1px solid var(--cb-line);
 }
 
-/* An owner's name and share on one line (js/parcels/ui/parcel-panel.js); "loading" and "not part of
-   a block" read muted. */
-.parcel-owner-row {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--cb-space-2);
-}
-
-.parcel-owner-share,
-.owner-loading {
+.parcel-owner-share {
     color: var(--cb-text-muted);
-}
-
-#parcel-info-panel .owner-loading {
-    font-size: var(--cb-text-sm);
-    font-weight: var(--cb-weight-normal);
+    flex: none;
 }
 
 #parcel-info-panel .parcel-owner-share {

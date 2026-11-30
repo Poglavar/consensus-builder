@@ -1973,6 +1973,8 @@
                 "simulated": "Simulirani vlasnik",
                 "error": "Nije moguće učitati stvarne podatke o vlasniku.",
                 "placeholder": "Vlasnik {{id}}",
+                "appliedDesign": "Примењени пројекат",
+                "ossSource": "DGU · OSS Uređena zemlja (уделе је нормализовала апликација)",
                 "agentMissing": "Agent nije pronađen ({{id}})"
             },
             "proposalsSection": {

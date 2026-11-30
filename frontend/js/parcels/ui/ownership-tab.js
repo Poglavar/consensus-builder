@@ -1,4 +1,4 @@
-// The parcel panel's Ownership tab: the plot's sheet (who holds it according to the reader's lens, the
+// The parcel panel's Ownership tab: source owners and the plot's sheet (the reader's lens, the
 // offers on it, and Put up for sale, Offer to buy, ask or state the holder), rendered by
 // PropertyAssetDialog.mount when the tab is opened. While the plot has an offer on chain (for sale,
 // wanted, or a sale in progress) the tab carries a spinning coin, so a plot's market state shows
@@ -34,7 +34,7 @@
     }
 
     function render() {
-        const host = doc.getElementById('ownership-content');
+        const host = doc.getElementById('parcel-ownership-offers');
         if (!host) return;
         host.replaceChildren();
         if (!state.asset) {
@@ -55,6 +55,12 @@
         const rawCity = global.CityConfigManager?.getCurrentCityId?.() || global.resolveCurrentCityCode?.() || null;
         state.city = rawCity ? (global.normalizeCityCodeForApi?.(rawCity) || rawCity) : null;
         state.asset = state.parcelId ? assetOf(state.parcelId) : null;
+        const ownerHost = doc.getElementById('parcel-owner-list');
+        if (ownerHost) {
+            const list = doc.createElement('div');
+            ownerHost.replaceChildren(list);
+            if (state.parcelId) void global.ParcelsOwnershipUi.mountOwnerList(list, state.parcelId, feature);
+        }
         setLive(false);
         if (isOpen()) render();
         if (!state.asset) return;

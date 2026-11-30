@@ -1984,6 +1984,8 @@
                 "simulated": "Propietario simulado",
                 "error": "No se pudieron cargar los datos reales de propiedad.",
                 "placeholder": "Propietario {{id}}",
+                "appliedDesign": "Diseño aplicado",
+                "ossSource": "DGU · OSS Uređena zemlja (cuotas normalizadas por la aplicación)",
                 "agentMissing": "Agente no encontrado ({{id}})"
             },
             "proposalsSection": {

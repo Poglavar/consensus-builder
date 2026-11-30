@@ -1984,6 +1984,8 @@
                 "simulated": "Смоделированный владелец",
                 "error": "Не удалось загрузить реальные данные о владельце.",
                 "placeholder": "Владелец {{id}}",
+                "appliedDesign": "Применённый проект",
+                "ossSource": "DGU · OSS Uređena zemlja (доли нормализованы приложением)",
                 "agentMissing": "Агент не найден ({{id}})"
             },
             "proposalsSection": {

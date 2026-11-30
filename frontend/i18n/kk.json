@@ -1961,6 +1961,8 @@
                 "simulated": "Модельдегі иесі",
                 "error": "Нақты иелер деректерін жүктеу мүмкін болмады.",
                 "placeholder": "Иесі {{id}}",
+                "appliedDesign": "Қолданылған жоба",
+                "ossSource": "DGU · OSS Uređena zemlja (үлестерді қолданба қалыпқа келтірген)",
                 "agentMissing": "Агент табылмады ({{id}})"
             },
             "proposalsSection": {

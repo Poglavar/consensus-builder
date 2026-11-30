@@ -1961,6 +1961,8 @@
                 "simulated": "Simulated owner",
                 "error": "Unable to load real owner data.",
                 "placeholder": "Owner {{id}}",
+                "appliedDesign": "Applied design",
+                "ossSource": "DGU · OSS Uređena zemlja (shares normalized by the app)",
                 "agentMissing": "Agent not found ({{id}})"
             },
             "proposalsSection": {

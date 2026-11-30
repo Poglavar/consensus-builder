@@ -80,12 +80,14 @@ this bar, retaining their editors, controls, loading behavior and state:
   change, after one question, and its notice offers Undo. Info shows publication state and revision;
   schedule editing sits beside the timeline. Agreements always has a tab, including
   an empty state when no agreement references the exact Plan revision.
-- Cadastral/formed parcels: Actions, Info, Designs, applicable parcel relationships and Tools.
+- Cadastral/formed parcels: Actions, Info, Designs, Ownership, applicable parcel relationships and Tools.
   The native Designs list retains type, author, status and producing-design information.
   It does not infer consent or allocation outcomes from a design; those belong to agreements.
   Selected sets have a Parcels tab for their rows; Clear and Done remain above every page.
-  Parcel Builder is in Tools for Zagreb and unavailable in other cities. Info orders identity
-  and measurements before ownership, then provenance and history. In the model view, Actions
+  Parcel Builder is in Tools for Zagreb and unavailable in other cities. Info shows identity,
+  measurements, provenance and history. In both views, Ownership starts with owner shares and their
+  source, followed by the holder according to the reader's lens and the parcel's offers. In the
+  model view, Actions
   lists the same design tools as the map; choosing one opens the 2D map on that parcel and
   starts the tool there. Figures, comparison and price controls stay together in Stats.
 - Agreements: Actions, Info, Input parcels, Output parcels when present, Persons for owners'
@@ -228,7 +230,7 @@ replace one with its own (the model view reads buildings from its scene).
     **Select multiple parcels** (Manually / Detect block) sits only in Actions, before
     **Custom site**. Custom site starts an editable working boundary; it does not change the
     parcel layout and remains available for drawing a design over that boundary.
-    **Actions · Info · Designs · Tools** are the parcel panel tabs promoted into the content bar. Actions
+    **Actions · Info · Designs · Ownership · Tools** are the parcel panel tabs promoted into the content bar. Actions
     opens first; each object remembers its selected content tab. Info explains source and formed
     ground provenance. Actions offers selection of current parcels for further design work. Source selection always
     outlines the immutable repository geometry, including while collapsed.

@@ -21,6 +21,12 @@ test.describe('Parcel info panel tabs @core', () => {
       await openDetails(page);
 
       const expectOwnershipGrid = async (host: ReturnType<typeof page.locator>) => {
+        const owners = host.locator('.parcel-owner-section');
+        await expect(owners.getByRole('heading', { name: 'Owners (1)' })).toBeVisible();
+        await expect(owners.locator('.parcel-owner-source')).toContainText('DGU · OSS Uređena zemlja');
+        await expect(owners.locator('.owner-row')).toHaveText(/Private owner.*1\/1/s);
+        const headingOrder = await host.locator('.property-offer-panel h4:visible').allTextContents();
+        expect(headingOrder.slice(0, 3)).toEqual(['Owners (1)', 'According to your lens', 'Offers on it']);
         const actions = host.locator('.cb-actions--grid');
         const buttons = actions.getByRole('button');
         await expect(buttons).toHaveCount(4);
@@ -45,6 +51,7 @@ test.describe('Parcel info panel tabs @core', () => {
 
       const copyName = `Copy to clipboard: ${PARCEL_ID}`;
       const parcel = stackSection(page, 'parcels');
+      await expect(parcel.locator('#info-content .parcel-owner-section')).toHaveCount(0);
       await expectCopiesId(parcel.getByRole('button', { name: copyName }), 'Space');
       await parcelTab(page, 'ownership-tab').press('Enter');
       await expectOwnershipGrid(parcel);
@@ -56,6 +63,7 @@ test.describe('Parcel info panel tabs @core', () => {
       await modelParcel.getByRole('tab', { name: 'Ownership' }).press('Enter');
       await expectOwnershipGrid(modelParcel);
       await modelParcel.getByRole('tab', { name: 'Info' }).press('Enter');
+      await expect(modelParcel.locator('.parcel-owner-section')).toBeHidden();
       const copyInModel = modelParcel.getByRole('button', { name: copyName });
       await expectCopiesId(copyInModel, 'Enter');
       await page.evaluate(() => (window as any).ThreeClickStack.refresh());

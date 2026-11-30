@@ -19,21 +19,7 @@ const sharedUtilsSource = readFileSync(
 
 function loadOwnershipUi({ ownership = false, gameRunning = false } = {}) {
     const target = { innerHTML: '' };
-    const count = { textContent: '', removeAttribute: vi.fn() };
-    const typeClasses = new Set();
-    const typeLabel = {
-        hidden: false,
-        classList: {
-            add: value => typeClasses.add(value),
-            remove: (...values) => values.forEach(value => typeClasses.delete(value))
-        }
-    };
-    const document = {
-        getElementById: id => id === 'parcel-owner-value' ? target : id === 'parcel-owners-count' ? count : null,
-        querySelector: () => typeLabel
-    };
     const scope = {
-        document,
         console,
         fetch: vi.fn(),
         tParcel: (key, _params, fallback) => ({
@@ -51,12 +37,12 @@ function loadOwnershipUi({ ownership = false, gameRunning = false } = {}) {
     runInContext(sharedUtilsSource, context);
     runInContext(ownershipTypeSource, context);
     runInContext(source, context);
-    return { ui: scope.ParcelsOwnershipUi, target, count, typeLabel, typeClasses, scope };
+    return { ui: scope.ParcelsOwnershipUi, target, scope };
 }
 
 describe('geometry-only parcel ownership UI', () => {
     it('shows unknown ownership without placeholder owners, shares, counts, or lookup requests', async () => {
-        const { ui, target, count, typeLabel, scope } = loadOwnershipUi();
+        const { ui, target, scope } = loadOwnershipUi();
 
         expect(ui.shouldUseRealParcelOwners()).toBe(false);
         expect(ui.mapOwnerRecordsToSlots('GEOM-1')).toEqual([]);
@@ -65,12 +51,11 @@ describe('geometry-only parcel ownership UI', () => {
         expect(await ui.fetchOwnerDataForParcel('GEOM-1')).toEqual({ owners: [], slots: [] });
         expect(await ui.ensureParcelOwnerSlots('GEOM-1')).toEqual([]);
 
-        ui.fetchAndDisplayRealOwners('GEOM-1');
+        await ui.mountOwnerList(target, 'GEOM-1');
 
         expect(target.innerHTML).toContain('Unknown');
         expect(target.innerHTML).not.toMatch(/Single owner|100%/);
-        expect(count.textContent).toBe('Unknown');
-        expect(typeLabel.hidden).toBe(true);
+        expect(target.innerHTML).not.toContain('Owners</span> (');
         expect(scope.fetch).not.toHaveBeenCalled();
         expect(ui.buildRealOwnerRowsHtml([])).toContain('Unknown owner');
         expect(ui.buildRealOwnerRowsHtml([])).not.toContain('100%');
@@ -87,7 +72,7 @@ describe('geometry-only parcel ownership UI', () => {
     });
 
     it('keeps an adapter-provided canonical ownerType in the rendered badge', async () => {
-        const { ui, typeLabel, typeClasses, scope } = loadOwnershipUi({ ownership: true });
+        const { ui, target, scope } = loadOwnershipUi({ ownership: true });
         scope.getBackendBase = () => 'http://backend.test';
         scope.__parcelOwnershipRequest = {
             parcelSourceIdFor: () => 'parcel-nyc',
@@ -97,20 +82,25 @@ describe('geometry-only parcel ownership UI', () => {
         scope.fetch.mockResolvedValue({
             ok: true,
             json: async () => ({
-                owners: [{ name: 'Acme Holdings LLC', ownerType: 'company', sharePercent: 100 }]
+                attribution: 'NYC tax roll',
+                owners: [
+                    { name: 'Acme Holdings LLC', ownerType: 'company', percentageShare: 100 },
+                    { name: 'Zero share', ownerType: 'private individual', percentageShare: 0 }
+                ]
             })
         });
 
-        ui.fetchAndDisplayRealOwners('US-NY-1');
+        await ui.mountOwnerList(target, 'US-NY-1');
 
-        await vi.waitFor(() => expect(typeClasses.has('ownership-type-company')).toBe(true));
-        expect(typeLabel.textContent).toBe('Company');
-        expect(typeLabel.hidden).toBe(false);
-        expect(typeClasses.has('ownership-type-individual')).toBe(false);
+        expect(target.innerHTML).toContain('ownership-type-company');
+        expect(target.innerHTML).toContain('Owners</span> (1)');
+        expect(target.innerHTML).toContain('NYC tax roll');
+        expect(target.innerHTML).toContain('100%');
+        expect(target.innerHTML).not.toContain('Zero share');
     });
 
     it('says "No owner data" when a source with ownership answers with no owners, instead of inventing a single owner', async () => {
-        const { ui, target, count, scope } = loadOwnershipUi({ ownership: true });
+        const { ui, target, scope } = loadOwnershipUi({ ownership: true });
         scope.tParcel = (key, _params, fallback) => ({ 'common.unknown': 'Unknown' }[key] || fallback || key);
         scope.getBackendBase = () => 'http://backend.test';
         scope.__parcelOwnershipRequest = {
@@ -121,22 +111,22 @@ describe('geometry-only parcel ownership UI', () => {
         scope.fetch.mockResolvedValue({ ok: true, json: async () => ({ owners: [] }) });
 
         expect(await ui.getRealParcelOwners('SR-703648-1119/1')).toEqual([]);
-        ui.fetchAndDisplayRealOwners('SR-703648-1119/2');
-        await vi.waitFor(() => expect(target.innerHTML).toContain('No owner data'));
+        await ui.mountOwnerList(target, 'SR-703648-1119/2');
+        expect(target.innerHTML).toContain('No owner data');
         expect(target.innerHTML).not.toMatch(/Single owner|100%/);
-        expect(count.textContent).toBe('Unknown');
+        expect(target.innerHTML).not.toContain('Owners</span> (');
         expect(scope.fetch).toHaveBeenCalledWith('http://backend.test/parcel-ownership/parcel-bg/SR-703648-1119/1', expect.anything());
     });
 
     it('translates its strings through the page i18n when no tParcel helper exists (the app defines none)', async () => {
-        const { ui, target, count, scope } = loadOwnershipUi({ ownership: false });
+        const { ui, target, scope } = loadOwnershipUi({ ownership: false });
         delete scope.tParcel;
         scope.i18n = { t: key => ({ 'common.unknownOwner': 'Nepoznat vlasnik', 'common.unknown': 'Nepoznato' }[key] || key) };
 
-        ui.fetchAndDisplayRealOwners('GEOM-1');
+        await ui.mountOwnerList(target, 'GEOM-1');
 
         expect(target.innerHTML).toContain('Nepoznato');
-        expect(count.textContent).toBe('Nepoznato');
+
     });
 
     it('keeps simulated owner slots available in game mode when the city source has no ownership data', async () => {
