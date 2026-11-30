@@ -1802,14 +1802,9 @@
     }
     window.addEventListener('neighbourEffectsChanged', syncNeighbourEffects3D);
 
-    // A parcel in the scene offers the map's own design tools (parcels/ui/proposal-actions.js).
-    // Designs are drawn on the map, so a tool opens the map on this parcel and starts there.
-    let stackToolsParcel = null;
-
     // A scene opened straight from a link knows the parcel only by id: the map has not read its
     // ground yet, so the parcel is fetched before the map section opens on it.
-    async function openParcelOnMap(instance) {
-        await window.requestMapMode('2d');
+    async function openParcelOnMap(instance, tab) {
         let feature = instance.feature || getParcelFeatureById(instance.id);
         if (!feature) {
             await window.CadastralParcelRepository.ensureIds([instance.id]);
@@ -1820,65 +1815,53 @@
         const current = window.ClickStack.current();
         const section = current?.sections.find(section => section.kind === current.expanded);
         if (section?.instances[section.selectedIndex]?.id !== String(instance.id)) window.ClickStack.showParcel(feature);
+        window.ClickStackNavigation.openParcelTab(tab);
     }
 
-    async function startParcelToolOnMap(start) {
-        const instance = stackToolsParcel;
-        if (!instance) return;
-        try {
-            await openParcelOnMap(instance);
-            await start();
-        } catch (error) {
-            window.showStyledAlert(error.message);
-        }
+    function parcelMapAction(control, instance, tab, selector, afterSwitch) {
+        for (const attribute of ['onclick', 'aria-pressed', 'aria-describedby', 'aria-disabled']) control.removeAttribute(attribute);
+        return window.MapShell.gateMapAction(control, {
+            onSwitched: async () => {
+                await openParcelOnMap(instance, tab);
+                await afterSwitch?.();
+            },
+            focusTarget: selector ? () => document.querySelector('#click-stack .is-expanded .click-stack__body')?.querySelector(selector) : undefined
+        });
     }
 
-    // The tiles call these by name (buildProposalPaletteHtml's buildHandler / transportHandler).
-    window.ThreeParcelTools = {
-        build: key => startParcelToolOnMap(() => window.startParcelBuildTool(key)),
-        transport: key => startParcelToolOnMap(() => window.startParcelTransportTool(key))
-    };
-
-    function unavailableParcelControls(controls) {
+    function parcelMapControlRow(controls, instance, tab) {
         const row = document.createElement('div');
         row.className = 'cb-actions';
         for (const control of controls) {
-            if (!control) continue;
+            if (!control || control.hidden) continue;
             const copy = control.cloneNode(true);
-            for (const attribute of ['id', 'onclick', 'aria-pressed', 'aria-describedby']) copy.removeAttribute(attribute);
-            copy.disabled = true;
-            row.append(copy);
+            const selector = control.id ? `#${CSS.escape(control.id)}` : '.multi-select-detect-btn';
+            copy.removeAttribute('id');
+            if (control.id === 'parcelBuilderButton' && control.disabled) row.append(copy);
+            else row.append(parcelMapAction(copy, instance, tab, selector));
         }
         return row;
     }
 
     function appendParcelActions(body, instance) {
-        stackToolsParcel = instance;
-        const note = document.createElement('p');
-        note.className = 'click-stack__facts';
-        note.textContent = threeI18n('threeMode.proposalPanel.toolsOnMap', 'Choose a tool. It opens on the 2D map.');
         const page = document.createElement('div');
         page.className = 'three-parcel-tools';
         page.dataset.stackPageKey = 'actions';
         page.dataset.stackPageLabel = threeI18n('clickStackNavigation.actions', 'Actions');
         if (instance.live !== false) {
-            page.innerHTML = window.buildProposalPaletteHtml({
-                buildHandler: 'ThreeParcelTools.build', transportHandler: 'ThreeParcelTools.transport', selectionCount: 1
-            });
+            page.innerHTML = window.buildProposalPaletteHtml({ selectionCount: 1 });
+            for (const control of page.querySelectorAll('[data-parcel-tool]')) {
+                parcelMapAction(control, instance, 'actions', `[data-parcel-tool="${control.dataset.parcelTool}"]`);
+            }
             const customSite = document.createElement('button');
             customSite.type = 'button';
             customSite.className = 'btn';
             customSite.textContent = threeI18n('parcelMenu.actions.useAsSite', 'Custom site');
-            const chooser = unavailableParcelControls([
-                document.getElementById('parcel-manual-selection'), document.querySelector('#propose-tab .multi-select-detect-btn'), customSite
-            ]);
-            const switchMode = window.MapShell.createModeSwitch('2d', {
-                onSwitched: async () => {
-                    await openParcelOnMap(instance);
-                    window.ClickStackNavigation.openParcelTab('actions');
-                }
-            });
-            page.prepend(chooser, switchMode, note);
+            const chooser = parcelMapControlRow([
+                document.getElementById('parcel-manual-selection'), document.querySelector('#propose-tab .multi-select-detect-btn')
+            ], instance, 'actions');
+            chooser.append(parcelMapAction(customSite, instance, 'actions', null, () => window.SiteTool.startFromParcels([instance.id])));
+            page.prepend(chooser);
         } else {
             page.append(window.MapShell.createModeSwitch('2d'));
         }
@@ -1887,19 +1870,14 @@
 
     function appendParcelTools(body, instance) {
         const page = document.createElement('div');
+        page.className = 'three-parcel-tool-controls';
         page.dataset.stackPageKey = 'parcel-tools-tab';
         page.dataset.stackPageLabel = threeI18n('panel.parcel.tabTools', 'Tools');
         const groups = document.querySelectorAll('#tools-tab .button-row');
         for (const group of groups) {
             const controls = group.querySelectorAll('button');
-            if (controls.length) page.append(unavailableParcelControls(controls));
+            if (controls.length) page.append(parcelMapControlRow(controls, instance, 'tools'));
         }
-        page.append(window.MapShell.createModeSwitch('2d', {
-            onSwitched: async () => {
-                await openParcelOnMap(instance);
-                window.ClickStackNavigation.openParcelTab('tools');
-            }
-        }));
         body.append(page);
     }
 

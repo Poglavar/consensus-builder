@@ -548,7 +548,8 @@
                 const recordId = String(row.cid || row.key || '');
                 const recordLabel = win.RecordLabel.label(row.title, recordId, recordIds);
                 const signature = JSON.stringify([recordLabel, row.title, row.applied, row.published, row.onChain,
-                    timestampOf(row), marked && row.heldBy, state.selecting, state.purpose, win.i18n.getLocale?.(), row.local && win.proposalStorage.revision]);
+                    timestampOf(row), marked && row.heldBy, state.selecting, state.purpose, win.i18n.getLocale?.(), row.local && win.proposalStorage.revision,
+                    kind === 'plans' && (win.__mapModeState?.desired || '2d') === '2d']);
                 const cached = cards.get(row.key);
                 if (cached && cached.signature === signature && cached.record === row.record && cached.local === row.local) {
                     cached.item.classList.toggle('is-selected', state.active === `${kind}:${row.key}`);
@@ -830,6 +831,7 @@
             });
             win.AgreementStore.subscribe(refresh);
             win.addEventListener('planschange', refresh);
+            win.addEventListener('mapmodechange', () => { if (state.tab === 'plans' && opened()) renderRows(); });
             // What is on the map changes outside the sheet too (a notice's Undo, a card's Unapply):
             // the Applied badges, the On the map count and Unapply all follow every map commit.
             win.LiveParcelFabric?.subscribe?.(() => { if (ready && opened()) renderRows(); });

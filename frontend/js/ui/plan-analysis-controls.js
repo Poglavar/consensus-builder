@@ -133,7 +133,12 @@
                 label.append(hint);
             }
             choice.append(portrait, label);
-            choices.append(choice);
+            if (run && (win.__mapModeState?.desired || '2d') !== '2d') {
+                const gate = win.MapShell.gateMapAction(choice, { label: `${name.textContent} ${axis.textContent}`, run });
+                delete choice.dataset.criticControl;
+                gate.lastElementChild.dataset.criticControl = id;
+                choices.append(gate);
+            } else choices.append(choice);
         }
         picker.append(summary, choices);
         return picker;

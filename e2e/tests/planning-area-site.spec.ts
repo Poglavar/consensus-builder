@@ -58,7 +58,14 @@ test('planning area opens exact site, subdivides three plots, and reopens with s
   await shape.press('Enter');
   const inspector = page.locator('#planning-inspector');
   await expect(inspector).toBeVisible();
-  const use = inspector.getByRole('button', { name: 'Use this area as a design site' });
+  const use = inspector.getByRole('button', { name: 'Use this area as a design site', exact: true });
+  await page.locator('#mode-3d-toggle').click();
+  await expect(page.locator('#three-click-stack #planning-inspector')).toBeVisible();
+  await expect(use).toBeDisabled();
+  await inspector.getByRole('button', { name: 'Switch to 2D to use this function (Use this area as a design site)' }).press('Enter');
+  await expect(page.locator('#click-stack #planning-inspector')).toBeVisible();
+  await expect(use).toBeEnabled();
+  expect(exactReads).toBe(0);
   await use.focus();
   await use.press('Enter');
   await expect(inspector.locator('.planning-area-site [role="status"]')).toContainText('Try again');

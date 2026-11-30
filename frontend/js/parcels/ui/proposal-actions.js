@@ -219,7 +219,7 @@
             const selectionHint = !reason && needsMoreParcels && tool.key === 'row' ? rowSelectionHint() : null;
             const reasonId = `parcel-build-${buildHandler}-${tool.key}-reason`;
             return `
-            <button type="button" class="cb-tile parcel-build-btn parcel-build-btn--${tool.key}" onclick="BusyControl.track(this, () => ${buildHandler}('${tool.key}'))"
+            <button type="button" class="cb-tile parcel-build-btn parcel-build-btn--${tool.key}" data-parcel-tool="${tool.key}" onclick="BusyControl.track(this, () => ${buildHandler}('${tool.key}'))"
                 title="${escapeAttr(reason || selectionHint || label)}"${reason ? ` disabled aria-disabled="true" aria-describedby="${reasonId}"` : selectionHint ? ' aria-disabled="true" aria-describedby="parcel-row-selection-hint"' : ''}>
                 <i class="cb-tile__icon fas ${tool.icon}" aria-hidden="true"></i>
                 <span class="cb-tile__label">${label}</span>
@@ -246,6 +246,7 @@
                 const stationAttribute = tool.stationType ? ` data-station-type="${tool.stationType}" aria-pressed="false"` : '';
                 return `
                     <button type="button" class="cb-tile parcel-build-btn parcel-transport-btn parcel-transport-btn--${tool.key}"
+                        data-parcel-tool="${tool.key}"
                         onclick="BusyControl.track(this, () => ${options.transportHandler || 'startParcelTransportTool'}('${tool.key}'))"${stationAttribute}
                         title="${title}" aria-label="${title}">
                         <i class="cb-tile__icon fas ${tool.icon}" aria-hidden="true"></i>

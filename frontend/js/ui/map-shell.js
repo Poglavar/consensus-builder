@@ -338,20 +338,34 @@
     };
     const modeBridges = new WeakMap();
 
-    function createModeSwitch(mode, { reveal, onSwitched, label } = {}) {
+    function createModeSwitch(mode, { reveal, onSwitched, focusTarget, label, pillFor, run } = {}) {
         const button = doc.createElement('button');
         button.type = 'button';
-        button.className = 'cb-link map-mode-switch';
         button.dataset.modeSwitch = mode;
-        const name = t(...modeNames[mode]);
-        button.textContent = label || t('mapShell.modeAvailability.switchToUse', `Switch to ${name} to use this`, { mode: name });
+        if (pillFor) {
+            button.className = 'cb-link map-action-gate__pill';
+            const hint = t('panel.proposal.actions.requires2dHint', 'Switch to 2D to use this function');
+            button.setAttribute('aria-label', `${hint} (${pillFor})`);
+            button.title = hint;
+            const badge = doc.createElement('span');
+            badge.className = 'cb-badge cb-badge--primary';
+            badge.textContent = '2D';
+            button.append(badge);
+        } else {
+            button.className = 'cb-link map-mode-switch';
+            const name = t(...modeNames[mode]);
+            button.textContent = label || t('mapShell.modeAvailability.switchToUse', `Switch to ${name} to use this`, { mode: name });
+        }
         button.addEventListener('click', () => {
             if (win.BusyControl.isBusy(button)) return;
             win.BusyControl.track(button, async () => {
                 const inspector = button.closest('.click-stack__body');
+                if (run) return run();
                 if (!await win.requestMapMode(requestMode(mode))) return;
                 if (reveal) revealControl(reveal);
                 await onSwitched?.();
+                const target = focusTarget?.();
+                if (target && !target.disabled) return target.focus({ preventScroll: true });
                 if (inspector) doc.querySelector(':is(#click-stack, #three-click-stack).visible .is-expanded .click-stack__content-tabs [aria-selected="true"]')?.focus({ preventScroll: true });
             }).catch(error => {
                 console.error('[MapShell] Could not switch view', error);
@@ -359,6 +373,17 @@
             });
         });
         return button;
+    }
+
+    function gateMapAction(control, options = {}) {
+        const gate = doc.createElement('div');
+        gate.className = 'map-action-gate';
+        const pill = createModeSwitch('2d', { ...options, pillFor: options.label || control.textContent.trim() });
+        control.disabled = true;
+        control.dataset.modeGate = '2d';
+        control.before(gate);
+        gate.append(control, pill);
+        return gate;
     }
 
     function mountModeBridge(el, supported) {
@@ -370,12 +395,15 @@
         el.toggleAttribute('data-mode-unavailable', !supported);
         if (!sheet && !details) el.inert = !supported;
         if (supported) {
+            if (bridge?.parentElement?.matches('.map-action-gate')) bridge.parentElement.replaceWith(el);
             bridge?.remove();
             modeBridges.delete(el);
             return;
         }
         if (bridge?.isConnected) return;
-        bridge = createModeSwitch(targetMode(el), { onSwitched: () => {
+        const mode = targetMode(el);
+        const buttonGate = mode === '2d' && el.tagName === 'BUTTON';
+        bridge = createModeSwitch(mode, { pillFor: buttonGate ? el.textContent.trim() : null, onSwitched: () => {
             if (sheet) {
                 openSheet(el);
                 el.querySelector('.map-sheet-close')?.focus();
@@ -391,6 +419,12 @@
         bridge.classList.add('map-mode-bridge');
         modeBridges.set(el, bridge);
         if (sheet || details) slot.append(bridge);
+        else if (buttonGate) {
+            const gate = doc.createElement('div');
+            gate.className = 'map-action-gate';
+            el.before(gate);
+            gate.append(el, bridge);
+        }
         else el.after(bridge);
     }
 
@@ -638,6 +672,7 @@
     return {
         placePopover,
         createModeSwitch,
+        gateMapAction,
         initializeMapShell,
         openSheet,
         closeSheet,

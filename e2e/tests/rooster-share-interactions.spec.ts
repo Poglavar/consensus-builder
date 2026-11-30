@@ -90,6 +90,19 @@ test('the Rooster returns to the selected plan’s analysis tab on every close',
     await expect(rooster).toBeFocused();
     await expect(panel).toBeHidden();
   }
+  await page.locator('#mode-3d-toggle').click();
+  const model = page.locator('#three-click-stack');
+  const modelTab = model.getByRole('tab', { name: 'Stats & analysis' });
+  await expect(modelTab).toHaveAttribute('aria-selected', 'true');
+  await expect(model.getByRole('button', { name: 'Urban rooster Parcel grain', exact: true })).toBeDisabled();
+  const pill = model.getByRole('button', { name: 'Switch to 2D to use this function (Urban rooster Parcel grain)' });
+  await pill.press('Enter');
+  const panel = page.locator('#grain-score-panel');
+  await expect(panel.locator('[data-grain-role="result"]')).toBeVisible();
+  await expect(page.locator('body')).not.toHaveClass(/three-mode-active/);
+  await panel.getByRole('button', { name: 'Close grain score' }).click();
+  await expect(modelTab).toHaveAttribute('aria-selected', 'true');
+  await expect(pill).toBeFocused();
 });
 
 test('composing a plan selects membership independently of map focus', async ({ mockApi: page }) => {

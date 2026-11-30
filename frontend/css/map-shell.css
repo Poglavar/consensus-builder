@@ -714,6 +714,26 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
 
 details > .map-mode-switch { margin: var(--cb-space-2) var(--cb-space-3); }
 
+/* The pill straddles the corner and uses the gap between rows for clearance. */
+.map-action-gate { position: relative; display: grid; min-width: 0; }
+.map-action-gate .map-action-gate__pill {
+    position: absolute;
+    inset-block-start: calc(1px - var(--cb-space-2));
+    inset-inline-end: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 24px;
+    min-width: 30px;
+    padding: 0 2px calc(var(--cb-space-3) + 1px);
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+.map-action-gate__pill > .cb-badge { height: calc(var(--cb-space-3) - 1px); padding: 0 var(--cb-space-1); }
+.map-action-gate__pill.cb-busy::before { margin: 0 var(--cb-space-1); }
+.three-parcel-tools > .cb-actions, .three-parcel-tool-controls > .cb-actions { gap: var(--cb-space-2); }
+.three-parcel-tool-controls { display: grid; gap: var(--cb-space-2); }
+
 details[data-mode-unavailable] > .sheet-section-body,
 .map-sheet[data-mode-unavailable] > .map-sheet-body > :not(.map-mode-bridge),
 #photo-parcel-boundaries[data-mode-unavailable] .photoreal-parcel-note {

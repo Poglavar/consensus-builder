@@ -493,11 +493,11 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
         const action = className.split(' ').at(-1);
         if (isThreeMode) {
             return `
-        <div class="proposal-mode-gated-action">
+        <div class="map-action-gate">
             <button type="button" class="${className}" disabled data-mode-gate="2d" data-design-action="${action}">
                 <i class="fas ${iconClass}" aria-hidden="true"></i> ${label}
             </button>
-            <button type="button" class="cb-link proposal-mode-gate-link" data-action="switch-to-2d-design"
+            <button type="button" class="cb-link map-action-gate__pill" data-mode-switch="2d" data-action="switch-to-2d-design"
                 aria-label="${modeGate2dTitle} (${safeAgentText(label)})" title="${modeGate2dTitle}"
                 onclick="switchDesignActionsTo2D(${inlineJsArg(proposalKey)}, this)"><span class="cb-badge cb-badge--primary">2D</span></button>
         </div>

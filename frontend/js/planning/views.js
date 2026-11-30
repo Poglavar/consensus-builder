@@ -684,13 +684,17 @@
         recordReads.set(key, read);
         return read;
     }
-    function areaSiteAction(item, areaRef) {
+    function areaSiteAction(item, areaRef, label, mapOnly) {
         const action = element('div', 'planning-area-site');
-        const button = element('button', 'btn btn-primary');
+        const button = element('button', 'btn btn-primary', label);
         button.type = 'button';
         const message = element('p', 'planning-inspector__description');
         message.setAttribute('role', 'status');
-        action.append(button, message);
+        const control = mapOnly ? root.MapShell.gateMapAction(button, {
+            onSwitched: () => { if (selected()?.id !== item.id) selectRecord(item); },
+            focusTarget: () => inspector.querySelector('.planning-area-site > button')
+        }) : button;
+        action.append(control, message);
         button.addEventListener('click', async () => {
             if (root.BusyControl.isBusy(button)) return;
             const current = selected(), city = root.CityConfigManager.getCurrentCityId(), scenario = scenarioParam();
@@ -705,9 +709,7 @@
                     if (!action.isConnected || selected()?.id !== item.id || city !== root.CityConfigManager.getCurrentCityId() || scenario !== scenarioParam()) return;
                     const site = root.PlanningSourceProposal.designSite(exact);
                     if (!site) throw new Error('The source has no full zoning-area geometry');
-                    if (root.__mapModeState?.desired && root.__mapModeState.desired !== '2d' && !await root.requestMapMode('2d')) {
-                        throw new Error('The site editor requires the 2D map');
-                    }
+                    if (root.__mapModeState?.desired && root.__mapModeState.desired !== '2d') return;
                     if (root.SiteTool.start(site) && selected()) select(null);
                 });
             } catch (error) {
@@ -1014,11 +1016,13 @@
         const info = page('info', root.i18n.t('clickStackNavigation.info'));
         const areaRef = root.PlanningSourceProposal.designSiteArea(item);
         if (areaRef) {
-            const action = previousSiteAction || areaSiteAction(item, areaRef);
-            const button = action.querySelector('button');
-            button.textContent = t(item.parcelEnvelope ? 'usePlanAreaAsSite' : 'useAreaAsSite');
+            const mapOnly = (root.__mapModeState?.desired || '2d') !== '2d';
+            const label = t(item.parcelEnvelope ? 'usePlanAreaAsSite' : 'useAreaAsSite');
+            const previousButton = previousSiteAction?.querySelector('button');
+            const action = previousButton?.textContent === label && previousButton.disabled === mapOnly
+                ? previousSiteAction : areaSiteAction(item, areaRef, label, mapOnly);
             info.append(action);
-            if (siteActionFocused) button.focus({ preventScroll: true });
+            if (siteActionFocused) action.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
         }
         const options = sourceResult && item.configurations?.length ? page('options', root.i18n.t('planningViews.tabs.options')) : null;
         // A street or park lot has no rules to list: its Info page says why nothing may be built.

@@ -223,8 +223,10 @@ replace one with its own (the model view reads buildings from its scene).
     a layout opened before it has replayed onto the map does not keep a count of 0. **Add to plan** heads
     the Actions tab in the map and model view; the hosted panel's footer does not repeat it. Before / after
     folds the stack to its rows and starts the map divider or, in Model view, compares Built today with
-    the selected design. A row click unfolds the stack. A 2D pill on a map-only action opens the same
-    design's Actions tab in 2D and focuses that action.
+    the selected design. A row click unfolds the stack. The 2D pill on a map-only Design action,
+    Parcel action or Parcel tool opens the matching tab in 2D and focuses the available control.
+    The Custom site pill opens the site editor for that parcel. The zoning inspector opens its
+    source-site action in 2D, and the plan critics open their map tours from their own pills.
 - A proposal opened from a list, shared link, restored selection, or just placed (an editor's Done,
   a one-click structure, the create dialog) opens the
   stack at a point inside it with its Design section expanded, instead of a card of its own. No
