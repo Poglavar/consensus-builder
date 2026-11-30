@@ -122,7 +122,9 @@ test('mobile agreement content tabs retain controls and exact plan references', 
   await tabs.locator('[data-page="actions"]').click();
   await expect(stack.locator('[data-agreement-action="counter"]')).toBeVisible();
   await expect(stack.locator('[data-agreement-action="download"]')).toBeVisible();
-  await expect(stack.locator('[data-agreement-action="compare"]')).toBeVisible();
+  // Before / after belongs to the Plan; the agreement opens it with See plan, first in Actions.
+  await expect(stack.locator('[data-agreement-action="compare"]')).toHaveCount(0);
+  await expect(stack.locator('.agreement-panel-actions button').first()).toHaveAttribute('data-agreement-action', 'plan');
   await stack.locator('[data-agreement-action="plan"]').click();
   await tabs.locator('[data-page="relation-agreements"]').click();
   await expect(stack.locator('[data-stack-agreements] .click-stack__link')).toHaveCount(1);
