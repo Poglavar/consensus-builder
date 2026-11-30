@@ -4,6 +4,7 @@
 import { test, expect } from '../helpers/fixtures';
 import { cidOfObject } from '../../frontend/js/cid.js';
 import { AGREEMENT_PROGRAM_ID } from '../helpers/mocks/shared-server';
+import { selectNativeOption } from '../helpers/controls';
 
 const SPONSOR = 'AoVsGaj8MSJ6xwKxfFxo9iZWH3enC8RRTXKH2fx2F8os';
 const A = 'GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB';
@@ -66,6 +67,11 @@ test.describe('lens agreement walkthrough', () => {
     await expect(page.locator('#lc-retry')).toBeHidden();
     // Every lens member is called one: no bare "member" anywhere in the walkthrough.
     expect(await page.locator('#lc-walkthrough').innerText()).not.toMatch(/(?<!lens )\bmembers?\b/i);
+    // A lens member with a statement service links to its statements.
+    await page.locator(`#lc-lens-${B}`).getByRole('link', { name: /^court-01 · / }).click();
+    await expect(page).toHaveURL(url => url.pathname === '/lens.html' && url.searchParams.get('member') === B);
+    await expect(page.locator('#lc-members')).toBeVisible();
+    await expect(page.locator('#lc-walkthrough')).toBeHidden();
   });
 
   test('reads an agreement minted under a retired program as not on Solana, without an error or retry', async ({ mockApi: page }) => {
@@ -97,9 +103,28 @@ test.describe('lens agreement walkthrough', () => {
     await expect(page.locator('.lc-check', { hasText: 'The agreement executes on Solana' })).toContainText('Not on Solana yet');
     await expect(page.locator(`#lc-lens-${A}`)).toContainText('No statement yet');
 
-    await page.locator('#lc-agreement').selectOption(broken.cid);
-    await expect(page.locator('.lc-check', { hasText: 'The agreement executes on Solana' })).toContainText('The Solana account could not be read');
-    await expect(page.locator('#lc-retry')).toBeVisible();
+    // The search narrows the published agreements by title.
+    const search = page.getByRole('searchbox', { name: 'Find an agreement', exact: true });
+    const choice = page.locator('#lc-agreement');
+    await search.fill('no such title');
+    await expect(page.locator('#lc-list-status')).toHaveText('No agreements match this search.');
+    await expect(choice).toBeDisabled();
+    await search.fill('broken');
+    await expect(choice.locator('option')).toHaveText(['Broken RPC']);
+    await selectNativeOption(choice, broken.cid);
+    await expect(page).toHaveURL(url => url.searchParams.get('agreement') === broken.cid);
+    const execution = page.locator('.lc-check', { hasText: 'The agreement executes on Solana' });
+    await expect(execution).toContainText('The Solana account could not be read');
+    const retry = page.getByRole('button', { name: 'Retry', exact: true });
+    await expect(retry).toBeVisible();
+    // Once the chain answers, Retry reads the account again and goes away.
+    await page.evaluate(cid => { (window as any).__chainStates[cid] = { statement: null, account: {
+      address: 'Acct3333333333333333333333333333333333333333', status: 'Active', lenses: ['GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB'],
+      lensThreshold: 1, lensConfirmed: [], decisionCode: 0, decisionAttestation: null, requiredFunding: 0, fundingMet: false } }; }, broken.cid);
+    await retry.click();
+    await expect(execution).not.toContainText('could not be read');
+    await expect(page.locator('.lc-check', { hasText: 'Lens members confirm the rule was met' })).toContainText('0 of 1 required confirmations recorded on Solana');
+    await expect(retry).toBeHidden();
   });
 
   test('does not let a delayed record A response overwrite selected record B', async ({ mockApi: page }) => {
@@ -113,7 +138,7 @@ test.describe('lens agreement walkthrough', () => {
     await page.route(`**/agreements/${b.cid}`, route => route.fulfill({ json: b }));
     await page.route('**/agreements/*/decisions', route => route.fulfill({ json: { agreementCid: b.cid, decisions: [] } }));
     await open(page, a.cid);
-    await page.locator('#lc-agreement').selectOption(b.cid);
+    await selectNativeOption(page.locator('#lc-agreement'), b.cid);
     await expect(page.locator('#lc-subject')).toHaveText('Fast B');
     const stale = page.waitForResponse(response => response.url().endsWith(a.cid));
     release(); await stale;

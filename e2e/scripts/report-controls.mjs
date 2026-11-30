@@ -30,7 +30,8 @@ summary.counts.excluded = summary.controls.length - required.length;
 summary.counts.allowedSkips = summary.tests.filter(test => isAllowedSkip(test, contract)).length;
 // Preserve the evidence trail when a complete run is followed by focused rechecks.
 summary.inputReports = inputReports.map(filename => path.relative(root, filename));
-const output = path.join(root, 'test-results/control-coverage.json');
+// Focused runs in parallel checkouts or sessions name their own report so they do not overwrite each other's.
+const output = process.env.UI_CONTROL_COVERAGE_OUTPUT ? path.resolve(process.env.UI_CONTROL_COVERAGE_OUTPUT) : path.join(root, 'test-results/control-coverage.json');
 fs.mkdirSync(path.dirname(output), { recursive: true });
 fs.writeFileSync(output, JSON.stringify(summary, null, 2) + '\n');
 console.log(`${summary.counts.passed}/${summary.counts.tests} tests passed, ${summary.counts.allowedSkips} declared opt-in skips; ${summary.counts.requiredClicked}/${summary.counts.requiredButtons} required button sites clicked, ${summary.counts.requiredChanged}/${summary.counts.requiredFields} form-control sites changed, and ${summary.counts.requiredFactoriesInteracted}/${summary.counts.requiredFactories} shared control factories exercised in passing tests (${summary.counts.excluded} source exclusions).`);

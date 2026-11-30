@@ -4,6 +4,7 @@
 import { test, expect } from '../helpers/fixtures';
 import { waitForMapReady } from '../helpers/app';
 import { openCity, openParcel, showProposal, PARCEL_ID, showProposalTab } from '../helpers/runtime';
+import { followLink } from '../helpers/links';
 import { connectWalletByConnectorId, injectMockSolanaWallet, stubSolanaParcelMint, waitForBlockchainRuntime } from '../helpers/blockchain';
 
 const SOLANA_WALLET = '7xKXtg2CWYcy6EH8d9xvPht4JyhV46Lxgq6vN6hS9wZT';
@@ -137,13 +138,15 @@ test.describe('Proposal actions @features', () => {
     await expect(mint).toBeEnabled();
     await mint.click();
     await expect(mintDialog).toBeVisible();
+    // The paying wallet opens on the chain's explorer.
+    await followLink(page, mintDialog.getByRole('link', { name: new RegExp(SOLANA_WALLET) }), `https://explorer.solana.com/address/${SOLANA_WALLET}?cluster=devnet`);
     await mintDialog.getByRole('button', { name: 'Mint anchor', exact: true }).click();
 
     const success = page.locator('#parcel-mint-success-modal');
     await expect(success).toBeVisible({ timeout: 15000 });
     await expect(success).toContainText('The parcel’s anchor is minted');
     expect(uploads).toEqual([]);
-    await expect(success.locator('a[href*="explorer.solana.com/tx/"]')).toBeVisible();
+    await followLink(page, success.getByRole('link', { name: /View on explorer/ }), 'https://explorer.solana.com/tx/5N2o4X1mockSignature?cluster=devnet');
     await success.getByRole('button', { name: 'OK', exact: true }).click();
     await expect(success).toBeHidden();
   });

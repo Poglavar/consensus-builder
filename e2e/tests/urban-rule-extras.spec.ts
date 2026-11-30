@@ -116,11 +116,15 @@ test('A Detached rule starts as housing, its Use is saved on the rule, and it ha
   await expect(use).toHaveValue('residential');
   await expect(use.locator('option[value=""]')).toHaveCount(0);
   await selectNativeOption(use, 'public');
+  // Access to flats starts automatic and is saved on the rule when chosen.
+  const access = page.locator('#parcelbased-access');
+  await expect(access).toHaveValue('auto');
+  await selectNativeOption(access, 'corridor');
   await page.locator('#btn-parcelbased-done').click();
   await expect.poll(() => appliedBuildingId(page)).not.toBeNull();
   const rules = await savedRules(page, String(await appliedBuildingId(page)));
   expect(rules.length).toBeGreaterThan(0);
-  for (const rule of rules) expect(rule).toMatchObject({ typology: 'parcelBased', use: 'public' });
+  for (const rule of rules) expect(rule).toMatchObject({ typology: 'parcelBased', use: 'public', access: 'corridor' });
 });
 
 test('Courtyard as a parcel opens the parcel layout and saves its derived plot', async ({ mockApi: page }) => {

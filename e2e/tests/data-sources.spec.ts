@@ -1,5 +1,6 @@
 import { openLayerSection } from '../helpers/layers';
 import { selectNativeOption } from '../helpers/controls';
+import { followLink } from '../helpers/links';
 // Settings → Data sources: a person's own parcel source and the city's building source list, kept in
 // this browser per city (frontend/js/parcel-source-settings.js, frontend/js/source-list.js). The
 // building list is edited in place: a source checked against a mocked discover endpoint is added
@@ -109,14 +110,20 @@ test.describe('Data sources @features', () => {
       return route.fulfill({ json: { source: { ...descriptor(unit), id: sourceId(unit), name: 'data.example (arcgis)' },
         attempts: [{ adapter: 'arcgis', status: 'verified' }], buildingCount: 4 } });
     });
+    // The parcel source catalog names this city's source and its terms.
+    const licence = 'https://data.example/parcel-licence';
+    await page.route(/\/parcel-sources(\?.*)?$/, route => route.fulfill({ json: { sources: [
+      { id: 'test-cadastre', name: 'Test cadastre', cityIds: ['zagreb'], licenceUrl: licence }] } }));
     await openCity(page);
     await page.locator('#settings-button').click();
 
     // Parcel source information is a direct Data & assumptions row.
-    // Where this city's parcels come from (catalog metadata, mocked by the fixture).
+    // Where this city's parcels come from (catalog metadata, mocked above).
     await page.locator('#parcel-source-notice-button').click();
     const notice = page.getByRole('alertdialog');
     await expect(notice).toBeVisible();
+    await expect(notice).toContainText('Source: Test cadastre');
+    await followLink(page, notice.getByRole('link', { name: 'Read source information and terms' }), licence);
     await notice.getByRole('button').last().click();
     await expect(notice).toHaveCount(0);
 

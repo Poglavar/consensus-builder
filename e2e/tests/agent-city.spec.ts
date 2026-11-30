@@ -47,6 +47,22 @@ test.describe('Agent city @features', () => {
     await page.locator('#agent-city-forward').click();
     await expect(summary).toHaveText('Designs standing: 2 · executed 2 of 2');
 
+    // The day slider moves through the execution days by keyboard.
+    const slider = page.locator('#agent-city-slider');
+    await slider.focus();
+    await slider.press('Home');
+    await expect(slider).toHaveValue('0');
+    await expect(summary).toHaveText('Designs standing: 1 · executed 1 of 2');
+    await expect(page.locator('path.design-display--building')).toHaveCount(1);
+
+    // Play steps through the days to the last one and stops there by itself.
+    const play = page.locator('#agent-city-play');
+    await play.click();
+    await expect(play).toHaveAttribute('aria-pressed', 'true');
+    await expect(summary).toHaveText('Designs standing: 2 · executed 2 of 2', { timeout: 15_000 });
+    await expect(play).toHaveAttribute('aria-pressed', 'false', { timeout: 15_000 });
+    await expect(slider).toHaveValue('1');
+
     // This simulation has executed nothing yet.
     await card.locator('[data-agent-city-source="simulation"]').click();
     await expect(summary).toContainText('No design of this simulation has been executed yet');

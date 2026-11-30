@@ -266,3 +266,23 @@ test('keeps the model on this device by default and uploads nothing', async ({ p
   }, imported.modelUrl);
   expect(Buffer.from(kept)).toEqual(building);
 });
+
+test('choosing upload and then this device again keeps the model on this device', async ({ page }) => {
+  let uploads = 0;
+  await page.route('**/models', route => { uploads++; return route.fulfill({ json: { modelUrl: '/uploads/models/never.glb' } }); });
+  await openImporter(page);
+  const device = page.getByRole('radio', { name: /Only on this device/ });
+  const upload = page.getByRole('radio', { name: /Upload it now/ });
+  await upload.check();
+  await expect(device).not.toBeChecked();
+  await device.check();
+  await expect(device).toBeChecked();
+  await expect(upload).not.toBeChecked();
+  await page.locator('#building-upload-file').setInputFiles('../test-assets/test-building.glb');
+  await expect(page.locator('#building-upload-confirm')).toBeEnabled({ timeout: 20_000 });
+  await page.locator('#building-upload-confirm').click();
+  await expect(page.locator('#building-upload-modal')).toHaveCount(0);
+  expect(uploads).toBe(0);
+  const imported = await page.evaluate(() => (window as any).importedBuilding);
+  expect(imported.modelUrl).toMatch(/^device-model:sha256-[0-9a-f]{64}$/);
+});

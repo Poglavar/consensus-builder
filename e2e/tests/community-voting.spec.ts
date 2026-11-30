@@ -1,9 +1,12 @@
 // UI boundaries: identities remain local; shared ballots expose revision and private history.
 import fs from 'node:fs';
 import { test, expect } from '../helpers/fixtures';
-import { openCity, stubBasemapTiles, PARCEL_ID } from '../helpers/runtime';
+import { openCity, stubBasemapTiles, PARCEL_ID, runParcelCommand } from '../helpers/runtime';
+import { installLayerDatasets, FIXTURE_ROAD_PARCEL_ID } from '../helpers/mocks/layer-datasets';
 import { applyLayout, agreementEditor, editorSave, editorClosed, storedAgreements, proposeOverPark, openAgreementDecision, agreementPanel } from '../helpers/agreements';
 import { fileAgreement, pageIndex } from '../helpers/mocks/shared-server';
+import { followLink } from '../helpers/links';
+import { selectNativeOption } from '../helpers/controls';
 
 test('organiser generates and restores local assignments while the agreement stores only verifiers', async ({ mockApi: page }) => {
   test.setTimeout(180_000);
@@ -36,6 +39,9 @@ test('organiser generates and restores local assignments while the agreement sto
   // The plan claims no street code, so the rule is one held on any plan (Strong Suburbs needs its code).
   await roster.getByLabel('Ballot rule').selectOption({label:'Street vote — 2023 government consultation'});
   await expect(roster.locator('[data-roster-rule-source]')).toContainText('at least 60% of those eligible');
+  // The rule names the document it comes from, and links it.
+  await followLink(page, roster.locator('[data-roster-rule-source]').getByRole('link', { name: 'Street vote development orders consultation' }),
+    'https://www.gov.uk/government/consultations/street-vote-development-orders-consultation/street-vote-development-orders');
   await expect(roster).toContainText('2 eligible codes prepared');
   await expect(editorSave(editor)).toBeDisabled();
   const downloaded=page.waitForEvent('download');
@@ -52,8 +58,11 @@ test('organiser generates and restores local assignments while the agreement sto
   expect(csvFile.suggestedFilename()).toBe('voting-codes.csv');
   expect(csv).toContain('Person,Household,Code\r\n');
   expect(csv).toContain(`"${local.entries[0].label}","12 Acacia Avenue","${local.entries[0].code}"`);
-  await roster.locator('[data-roster-import]').setInputFiles({name:'voter-list.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(local))});
+  // Open a saved voter list replaces the draft's list after a confirmation.
   page.once('dialog',dialog=>dialog.accept());
+  const listChooser=page.waitForEvent('filechooser');
+  await roster.getByRole('button',{name:'Open a saved voter list'}).click();
+  await (await listChooser).setFiles({name:'voter-list.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(local))});
   await expect(roster.locator('[data-roster-progress]')).toHaveText('');
   await expect(editorSave(editor)).toBeEnabled();
   await editorSave(editor).click();
@@ -122,12 +131,16 @@ test('organiser generates codes from a resident CSV, regroups a household and ke
   await roster.getByText('Show local code assignments').click();
   await roster.getByLabel('Household of Resident C').fill('No. 1');
   await roster.getByLabel('Household of Resident C').press('Tab');
-  await roster.getByLabel('Ballot rule').selectOption({label:'Street vote — 2023 government consultation'});
+  // Years at the address stay in the local voter list, for a rule that counts long residents.
+  await roster.getByLabel('Years at the address of Resident A').fill('12');
+  await roster.getByLabel('Years at the address of Resident A').press('Tab');
+  await selectNativeOption(roster.getByLabel('Ballot rule'), {label:'Street vote — 2023 government consultation'});
   await expect(editorSave(editor)).toBeDisabled();
   const downloaded=page.waitForEvent('download');
   await roster.locator('[data-roster-action="save"]').click();
   const local=JSON.parse(fs.readFileSync((await (await downloaded).path())!, 'utf8'));
   expect(local.entries.map((row:any)=>row.household)).toEqual(['No. 1','No. 1','No. 1']);
+  expect(local.entries.map((row:any)=>row.years ?? null)).toEqual([12,null,null]);
   await expect(editorSave(editor)).toBeEnabled();
   await editorSave(editor).click();
   await editorClosed(page);
@@ -195,6 +208,9 @@ test('a voter checks, changes and reviews one ballot without a wallet', async ({
   await expect(panel.locator('[data-voting-rule]')).toHaveAttribute('data-voting-rule','not-passing');
   await expect(panel.locator('[data-voting-rule]')).toContainText('Not passing');
   await expect(panel.locator('[data-voting-test="household-turnout"]')).toContainText('0 of 2 · needs 1 (at least 50%)');
+  // The tally names the rule's source document and links it.
+  await followLink(page, panel.locator('.voting-tally-note').getByRole('link', { name: 'Strong Suburbs' }),
+    'https://policyexchange.org.uk/wp-content/uploads/2022/10/Strong-Suburbs.pdf');
   await expect(panel.locator('.voting-owners')).toContainText('Owners sign off');
   const before=publicReads;
   await panel.getByRole('button',{name:'Refresh results'}).click();
@@ -348,7 +364,7 @@ test('an author saves a covered house\'s missing parapet to OpenStreetMap and th
   const facts = covered.locator('.voting-eligibility__facts');
   await expect(facts.getByRole('heading', { name: 'Add the missing facts' })).toBeVisible();
   await expect(facts.locator('[data-fact-house]')).toHaveCount(1);
-  await facts.getByLabel('Building way/102: Parapet').selectOption('yes');
+  await selectNativeOption(facts.getByLabel('Building way/102: Parapet'), 'yes');
   await expect(facts).toContainText('You sign in with your OpenStreetMap account first.');
   const popup = page.waitForEvent('popup');
   await facts.getByRole('button', { name: 'Save to OpenStreetMap' }).click();
@@ -365,6 +381,82 @@ test('an author saves a covered house\'s missing parapet to OpenStreetMap and th
   const [saved] = await storedAgreements(page);
   // The record keeps the version the author's edit made.
   expect(saved.consultation.voting.eligibility.houses.find((house: any) => house.id === 'osm:way/102')).toMatchObject({ verdict: 'eligible', sourceVersion: { version: 3 } });
+});
+
+// Storeys missing on both covered houses are added once for all of them; the parapet left for later
+// keeps the facts offered, and the author can sign out of OpenStreetMap there.
+test('an author adds the storeys of all covered houses at once and signs out of OpenStreetMap', async ({ mockApi: page }) => {
+  test.setTimeout(180_000);
+  await stubBasemapTiles(page);
+  const fact = (value: unknown) => ({ value, source: 'osm', key: 'k', raw: String(value) });
+  const notListed = { value: { listed: false, grade: null, register: 'National Heritage List for England', reference: null, name: null, url: 'https://www.planning.data.gov.uk/dataset/listed-building', basis: 'none' }, source: 'gb-eng-nhle', key: 'listed-building', raw: 'no entry' };
+  const georgian = { storeys: null, built: fact({ from: 1828, to: 1830 }), roof_shape: fact('flat'), parapet: fact(true), height_m: null, footprint_m2: fact(45.6), row_size: fact(20), heritage: notListed };
+  await page.route('https://zagreb.lol/api/building-facts*', route => {
+    const ids = new URL(route.request().url()).searchParams.get('ids')!.split(',');
+    route.fulfill({ json: { fields: [], sources: [], buildings: ids.map(id => ({ id, found: true,
+      facts: { ...georgian, parapet: id === 'osm:way/102' ? null : fact(true) }, unknown_reasons: {},
+      edit: { url: `https://www.openstreetmap.org/edit?editor=id&way=${id.split('/')[1]}`, source: 'OpenStreetMap', keys: { parapet: 'building:parapet', roof_shape: 'roof:shape', storeys: 'building:levels' } },
+      source_version: { version: 2, changed: '2026-11-27T15:00:00Z' } })) } });
+  });
+  const uploads: string[] = [];
+  const context = page.context();
+  await context.route('https://www.openstreetmap.org/oauth2/authorize*', route => {
+    const state = new URL(route.request().url()).searchParams.get('state');
+    route.fulfill({ status: 302, headers: { location: `${new URL(page.url()).origin}/osm-callback.html?code=the-code&state=${state}` } });
+  });
+  await context.route('https://www.openstreetmap.org/oauth2/token', route => route.fulfill({ json: { access_token: 'tok' } }));
+  await context.route('https://api.openstreetmap.org/api/0.6/**', route => {
+    const request = route.request(), url = new URL(request.url()), path = url.pathname.replace('/api/0.6/', '');
+    if (path === 'user/details.json') return route.fulfill({ json: { user: { id: 7, display_name: 'mapper' } } });
+    if (path === 'ways.json') return route.fulfill({ json: { elements: url.searchParams.get('ways')!.split(',').map(id => ({ type: 'way', id: Number(id), version: 2, nodes: [1, 2, 3, 1], tags: { building: 'terrace' } })) } });
+    if (path === 'changeset/create') return route.fulfill({ body: '902' });
+    if (path === 'changeset/902/upload') {
+      const body = request.postData()!;
+      uploads.push(...[...body.matchAll(/<way id="(\d+)"[\s\S]*?<\/way>/g)].map(([way, id]) => `${id} ${/k="building:levels" v="3"/.test(way) ? 'levels 3' : 'no levels'}`));
+      return route.fulfill({ body: '<diffResult><way old_id="101" new_id="101" new_version="3"/><way old_id="102" new_id="102" new_version="3"/></diffResult>' });
+    }
+    return route.fulfill({ body: '' });
+  });
+  const { layoutId } = await applyLayout(page);
+  await page.evaluate(id => {
+    const w = window as any;
+    const design = w.proposalStorage.getProposal(id);
+    const raised = (source: string) => ({ type: 'Feature', geometry: null, properties: { type: 'proposedBuilding', basedOnExisting: true, sourceBuildingId: source, roof: 'mansard' } });
+    design.geometry = { ...(design.geometry || {}), buildings: [raised('w101'), raised('w102')] };
+    const plan = w.PlanComposition.create('Mansard street', [design], w.MapShare.capture(w));
+    w.PlanWorkspace.save(plan); w.PlanDialog.details(plan);
+  }, layoutId);
+  await page.getByRole('button', { name: 'Create agreement', exact: true }).click();
+  const editor = agreementEditor(page), roster = editor.locator('[data-voting-roster]'), covered = editor.locator('.voting-eligibility');
+  await editor.getByRole('tab', { name: 'Rules', exact: true }).click();
+  await editor.locator('[data-agreement-electorate][value="community"]').check();
+  await roster.locator('[data-roster-count]').fill('2');
+  await roster.locator('[data-roster-action="generate"]').click();
+  // The roster redraws once the codes are made; choose the rule in the finished form.
+  await expect(roster).toContainText('2 eligible codes prepared');
+  await selectNativeOption(roster.getByLabel('Ballot rule'), { label: 'Street vote — Living Tradition mansards' });
+  await expect(covered).toContainText('0 of 2 covered houses eligible');
+  const facts = covered.locator('.voting-eligibility__facts');
+  const own = (house: string) => facts.locator(`[data-fact-house="osm:way/${house}"][data-fact-field="storeys"]`);
+  await expect(own('101')).toHaveValue('');
+  // The all-houses storeys fills each house's own field.
+  const all = facts.locator('[data-fact-all="storeys"]');
+  await all.fill('3');
+  await all.press('Tab');
+  await expect(own('101')).toHaveValue('3');
+  await expect(own('102')).toHaveValue('3');
+  await expect(facts).toContainText('You sign in with your OpenStreetMap account first.');
+  const popup = page.waitForEvent('popup');
+  await facts.getByRole('button', { name: 'Save to OpenStreetMap' }).click();
+  await (await popup).waitForEvent('close');
+  await expect(covered.getByRole('link', { name: 'Changeset 902' })).toBeVisible();
+  expect(uploads.sort()).toEqual(['101 levels 3', '102 levels 3']);
+  // No. 101 is eligible now; No. 102 still lacks its parapet, so its fact stays offered, as the signed-in author.
+  await expect(covered).toContainText('1 of 2 covered houses eligible');
+  await expect(facts).toContainText('Saving as mapper on OpenStreetMap.');
+  await facts.getByRole('button', { name: 'Sign out of OpenStreetMap' }).click();
+  await expect(facts).toContainText('You sign in with your OpenStreetMap account first.');
+  await expect(facts.getByRole('button', { name: 'Sign out of OpenStreetMap' })).toHaveCount(0);
 });
 
 // A street vote names its street: Street here picks a segment of a street and a side, the parcels
@@ -411,6 +503,12 @@ test('a street vote names the street segment picked with Street here', async ({ 
   await roster.getByLabel('Ballot rule').selectOption({ label: 'Street vote — 2023 government consultation' });
   const box = named.getByRole('checkbox', { name: /Acacia Avenue · Between Mill Lane and its end · North side/ });
   await expect(box).toBeChecked();
+  // The organiser can leave the street out of the record, and name it again.
+  const streetStatus = named.locator('[data-voting-street-status]');
+  await box.uncheck();
+  await expect(streetStatus).toHaveText('The vote names no street.');
+  await box.check();
+  await expect(streetStatus).toHaveText(/^The vote names Acacia Avenue · Between Mill Lane and its end · North side\.$/);
   const downloaded = page.waitForEvent('download');
   await roster.locator('[data-roster-action="save"]').click();
   await downloaded;
@@ -421,6 +519,60 @@ test('a street vote names the street segment picked with Street here', async ({ 
   expect(saved.consultation.voting.street).toEqual({ name: 'Acacia Avenue', osmWayIds: ['101'], part: 'segment', side: 'left',
     official: { scheme: 'GB-USRN', id: '21000001' }, from: { kind: 'branch', names: ['Mill Lane'], point: start.map((v: number) => Math.round(v * 1e7) / 1e7) },
     to: { kind: 'end', point: end.map((v: number) => Math.round(v * 1e7) / 1e7) } });
+});
+
+// Street here, on a road parcel's click stack, reads the street at the click: the picker offers each
+// part of it and the whole street, the sides follow the chosen part's direction, and Select parcels
+// selects the plots along it on the chosen side.
+test('Street here on a road parcel picks a part of the street or the whole of it, and a side', async ({ mockApi: page }) => {
+  test.setTimeout(180_000);
+  await stubBasemapTiles(page);
+  await installLayerDatasets(page);
+  await openCity(page);
+  await page.evaluate(async id => { await (window as any).CadastralParcelRepository.ensureIds([id]); }, FIXTURE_ROAD_PARCEL_ID);
+  await expect.poll(() => page.evaluate(id => (window as any).isRoadParcel(id) && !!(window as any).ParcelPresenter.getLayer(id), FIXTURE_ROAD_PARCEL_ID)).toBe(true);
+  // Fixture Street runs west to east through the road parcel (its longer part), then turns north.
+  const lat = 45.800575, corner: [number, number] = [15.98236, lat];
+  const points: string[] = [];
+  await page.route('**/streets/segments?**', route => {
+    points.push(new URL(route.request().url()).searchParams.get('point')!);
+    route.fulfill({ json: {
+      street: { name: 'Fixture Street', wayIds: ['101', '102'], lengthM: 45, official: null, officialIds: [], complete: true },
+      points: [], coverage: { ways: 'overpass', waysComplete: true, buildings: 'osm', numbers: 'osm' },
+      segments: [
+        { id: '0.0', chain: 0, fromM: 0, toM: 25, lengthM: 25, coordinates: [[15.98204, lat], corner], wayIds: ['101'], numbers: [],
+          from: { id: 'p0', kind: 'branch', names: ['Mill Lane'], point: [15.98204, lat] }, to: { id: 'p1', kind: 'bend', point: corner } },
+        { id: '0.1', chain: 0, fromM: 25, toM: 45, lengthM: 20, coordinates: [corner, [15.98236, 45.80076]], wayIds: ['102'], numbers: [],
+          from: { id: 'p1', kind: 'bend', point: corner }, to: { id: 'p2', kind: 'end', point: [15.98236, 45.80076] } }] } });
+  });
+  await runParcelCommand(page, 15.9822, lat, 'parcel.street');
+  const picker = page.getByRole('dialog', { name: 'Fixture Street' });
+  await expect(picker).toBeVisible();
+  // The street is read where the road parcel was clicked.
+  expect(points).toHaveLength(1);
+  const [lng, clickedLat] = points[0].split(',').map(Number);
+  expect(Math.abs(lng - 15.9822)).toBeLessThan(0.00002);
+  expect(Math.abs(clickedLat - lat)).toBeLessThan(0.00002);
+  // The part nearest the click is chosen; it runs east, so its sides are north and south.
+  await expect(picker.getByRole('radio', { name: /Between Mill Lane and the bend/ })).toBeChecked();
+  await expect(picker.getByRole('radio', { name: 'North side' })).toBeVisible();
+  // The northward part's sides are west and east.
+  await picker.getByRole('radio', { name: /Between the bend and its end/ }).check();
+  await expect(picker.getByRole('radio', { name: 'West side' })).toBeVisible();
+  await expect(picker.getByRole('radio', { name: 'North side' })).toHaveCount(0);
+  // The whole street takes its sides from its longest part.
+  await picker.getByRole('radio', { name: /The whole street/ }).check();
+  await expect(picker.getByRole('radio', { name: 'South side' })).toBeVisible();
+  await picker.getByText('South side', { exact: true }).click();
+  await expect(picker.getByRole('radio', { name: 'South side' })).toBeChecked();
+  await picker.getByRole('button', { name: 'Select parcels' }).click();
+  await expect(picker).toHaveCount(0);
+  const pick = await page.evaluate(() => { const p = (window as any).StreetPicker.lastPick(); return { label: p.label, part: p.reference.part, side: p.reference.side, ids: p.parcelIds.map(String) }; });
+  expect(pick).toMatchObject({ label: 'Fixture Street · The whole street · South side', part: 'street', side: 'right' });
+  expect(pick.ids.length).toBeGreaterThan(0);
+  expect(pick.ids).not.toContain(FIXTURE_ROAD_PARCEL_ID);
+  const selected: string[] = await page.evaluate(() => [...(window as any).multiParcelSelection.selectedParcels].map(String));
+  expect(selected.sort()).toEqual([...pick.ids].sort());
 });
 
 // A plan claiming the Strong Suburbs street code, under the Strong Suburbs ballot rule: the editor

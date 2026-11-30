@@ -219,6 +219,9 @@ test.describe('shared dynamic button factories @features', () => {
 
     const banner = page.locator('#building-source-status');
     await expect(banner).toBeVisible();
+    // Showing the layer starts more than one building load; each failed one reports to the banner, so
+    // dismiss it once they have all ended, or a load that ends after the click shows it again.
+    await expect.poll(() => page.evaluate(() => (window as any).PlanningLoading.state().existing), { timeout: 30_000 }).toBe(false);
     await banner.getByRole('button', { name: 'Dismiss source warning', exact: true }).click();
     await expect(banner).toHaveCount(0);
   });

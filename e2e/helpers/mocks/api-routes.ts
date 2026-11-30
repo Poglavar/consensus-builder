@@ -68,6 +68,12 @@ export async function mockAllApiRoutes(page: Page): Promise<void> {
   await mockHealthRoute(page);
   await mockAreaMonitorsRoute(page);
   await mockParcelsRoute(page);
+  // New York, the fixture's default city, reads its own parcel register: answer it with no parcels, so no
+  // test depends on whatever listens on the API port (an unanswered request opened the parcel recovery dialog).
+  await page.route('**/parcel-nyc?**', route => {
+    if (!isApiDataRequest(route.request().url(), route.request().resourceType(), 'parcel-nyc')) return route.continue();
+    return route.fulfill({ json: { type: 'FeatureCollection', features: [] } });
+  });
   await mockProposalsRoute(page);
   // POST /pins and the design and agreement index, in memory per page (shared-server.ts).
   await ensurePageIndex(page);

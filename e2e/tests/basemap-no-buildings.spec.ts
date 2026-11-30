@@ -1,5 +1,6 @@
 import { test, expect } from '../helpers/fixtures';
 import { waitForMapReady } from '../helpers/app';
+import { followLink } from '../helpers/links';
 
 // "OpenStreetMap, no buildings": OpenFreeMap's vector tiles drawn in the browser, chosen in the Layers
 // sheet or through the offer that appears when a city's own buildings (New York's survey here) are
@@ -22,6 +23,12 @@ const basemapKey = (page: import('@playwright/test').Page) => page.evaluate(() =
 const drawnTiles = (page: import('@playwright/test').Page) => page.evaluate(() => document.querySelectorAll('.leaflet-tile-pane canvas').length);
 
 test.describe('OpenStreetMap, no buildings @features', () => {
+  // New York's parcel register is the local API, which the fixture leaves unanswered. A failed load
+  // opens the parcel recovery dialog over the map once its retries run out, so answer it empty.
+  test.beforeEach(async ({ mockApi: page }) => {
+    await page.route('**/parcel-nyc?**', route => route.fulfill({ json: { type: 'FeatureCollection', features: [] } }));
+  });
+
   test('the base-map select draws OpenFreeMap tiles and keeps the choice', async ({ mockApi: page }) => {
     const tileRequests = await serveOpenFreeMap(page);
     await page.goto('/');
@@ -51,6 +58,8 @@ test.describe('OpenStreetMap, no buildings @features', () => {
     await expect(creditsPopover).toContainText('OpenFreeMap');
     await expect(creditsPopover).toContainText('OpenMapTiles');
     await expect(creditsPopover).toContainText('OpenStreetMap');
+    await followLink(page, creditsPopover.getByRole('link', { name: 'OpenFreeMap' }), 'https://openfreemap.org/');
+    await expect(creditsPopover).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(creditsPopover).toBeHidden();
     await expect(creditsToggle).toHaveAttribute('aria-expanded', 'false');

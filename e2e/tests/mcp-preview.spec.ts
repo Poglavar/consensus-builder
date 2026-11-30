@@ -1,7 +1,7 @@
 // A real app route imports and applies an unpublished MCP object reference without pinning or indexing it.
 import { test, expect } from '../helpers/fixtures';
 import { waitForMapReady } from '../helpers/app';
-import { stubBasemapTiles, PARCEL_GEOMETRY, PARCEL_ID } from '../helpers/runtime';
+import { stubBasemapTiles, expectStatusLogged, PARCEL_GEOMETRY, PARCEL_ID } from '../helpers/runtime';
 import { pageIndex } from '../helpers/mocks/shared-server';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -111,4 +111,42 @@ test('MCP agreement reference imports matching ground as an unpublished local ag
   });
   expect(actual).toEqual({ published: false, hashes: agreement.outputs.map((output: any) => output.hash), cid: cid.cidOfObject(agreement) });
   expect(pageIndex(page).requests.some(r => r.method === 'POST' && ['/pins', '/designs', '/plans', '/agreements'].includes(r.path))).toBe(false);
+});
+
+test('applying a private MCP plan shows its parcel check, and Cancel stops it before anything is applied', async ({ mockApi: page, baseURL }) => {
+  test.setTimeout(120_000);
+  await stubBasemapTiles(page);
+  const design = builder.build({ kind: 'space', spaceKind: 'park', site: PARCEL_GEOMETRY, city: 'zagreb', title: 'Cancelled park' }, { turf });
+  const plan = planRecord.create('Cancelled preview', [cid.cidOfObject(design)], { at: '45.80025,15.9817,18', mode: '2d', city: 'zagreb', language: 'en' });
+  const url = await privatePreview(page, baseURL!, { plan, designs: [design] });
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  await waitForMapReady(page);
+  const applied = () => page.evaluate(() => (window as any).proposalStorage.getAllProposals()
+    .filter((record: any) => record.title === 'Cancelled park' && record.applied).length);
+  // The preview opens applied; Unapply takes its design off the map so it can be applied again.
+  const unapply = page.locator('#click-stack .click-stack__unapply-plan');
+  await expect(unapply).toBeVisible({ timeout: 60_000 });
+  await expect.poll(applied).toBe(1);
+  await unapply.click();
+  const confirm = page.locator('.cb-dialog--confirm');
+  await expect(confirm).toBeVisible();
+  await confirm.locator('[data-action-id="ok"]').click();
+  await expect.poll(applied).toBe(0);
+  const apply = page.locator('#click-stack .click-stack__apply-plan');
+  await expect(apply).toBeVisible();
+
+  // The parcel check of the plan's private design is held, so it is still running when Cancel is pressed.
+  let bindingRequests = 0;
+  await page.route('**/designs/binding', () => { bindingRequests++; });
+  await apply.click();
+  const notice = page.locator('.private-apply-status');
+  await expect(notice).toBeVisible();
+  const cancel = notice.getByRole('button', { name: 'Cancel', exact: true });
+  await expect(cancel).toBeFocused();
+  await expect.poll(() => bindingRequests).toBeGreaterThan(0);
+  await cancel.click();
+  await expect(notice).toHaveCount(0);
+  await expectStatusLogged(page, 'Plan application cancelled.');
+  await expect(apply).toBeVisible();
+  expect(await applied()).toBe(0);
 });

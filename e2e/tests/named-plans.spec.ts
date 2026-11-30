@@ -1,7 +1,11 @@
 import { test, expect } from '../helpers/fixtures';
 import { clickSheetButton } from '../helpers/app';
-import { openCity, createSpace, openOnAnotherDevice, chooseProfileName } from '../helpers/runtime';
-import { pageIndex, cidOfObject } from '../helpers/mocks/shared-server';
+import { openCity, createSpace, openOnAnotherDevice, chooseProfileName, stubBasemapTiles, PARCEL_GEOMETRY } from '../helpers/runtime';
+import { pageIndex, cidOfObject, fileDesign, filePlan } from '../helpers/mocks/shared-server';
+import { waitForMapReady } from '../helpers/app';
+
+const designRecords = require('../../frontend/js/design-record.js');
+const planRecords = require('../../frontend/js/plan-record.js');
 
 for (const width of [1280, 390]) {
   test(`a saved plan shares its immutable snapshot at ${width}px`, async ({ mockApi: page, browser, baseURL }) => {
@@ -42,4 +46,28 @@ test('a failed plan publish remains retryable and does not create a plan link',a
   await page.route('**/plans',route=>route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'Storage is unavailable'})}));
   await page.locator('#click-stack .click-stack__section[data-kind="plans"]').getByRole('button',{name:'Share plan',exact:true}).click();const share=page.locator('.plan-share');await share.getByRole('button',{name:'Publish and copy link',exact:true}).click();
   await expect(share.locator('[role=status]')).toContainText('Storage is unavailable');await expect(share.getByRole('button',{name:'Publish and copy link',exact:true})).toBeEnabled();await expect(share.getByLabel('Plan link',{exact:true})).toBeHidden();
+});
+
+test('a plan link whose first read fails offers Try again, which opens the plan', async ({ mockApi: page }) => {
+  await stubBasemapTiles(page);
+  const index = pageIndex(page);
+  const park = fileDesign(index, designRecords.published({ city: 'zg', title: 'Arrival garden', goal: 'park', site: PARCEL_GEOMETRY,
+    structureProposal: { kind: 'park', geometry: PARCEL_GEOMETRY }, createdAt: '2026-10-24T11:00:00Z' }));
+  const planCid = filePlan(index, planRecords.create('Arrival plan', [park], { at: '45.80025,15.9822,18', mode: '2d', city: 'zagreb', language: 'en' }));
+  // The plan index fails the first read of this plan, then answers.
+  let reads = 0;
+  await page.route(url => url.pathname === `/plans/${planCid}`, route => {
+    if (route.request().resourceType() === 'document') return route.fallback();
+    reads += 1;
+    return reads === 1 ? route.fulfill({ status: 503, json: { error: 'Plan index unavailable' } }) : route.fallback();
+  });
+  await page.goto(`/plans/${planCid}?city=zg&lang=en&reduceMotion=1`, { waitUntil: 'domcontentloaded' });
+  const retry = page.getByRole('button', { name: 'Try again', exact: true });
+  await expect(retry).toBeVisible();
+  await expect(retry).toBeFocused();
+  await expect(page.locator('#plan-arrival-status')).toHaveText('Plan index unavailable');
+  await retry.click();
+  await waitForMapReady(page);
+  await expect(page).toHaveTitle('Arrival plan · Consensus Builder');
+  expect(reads).toBe(2);
 });

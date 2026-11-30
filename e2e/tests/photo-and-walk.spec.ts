@@ -306,6 +306,32 @@ test('Buildings and massing opens the model from photo view and returns through 
   await expect(page.locator('#map')).toBeVisible();
 });
 
+test('Highlight by use in photo view offers the model view, which opens with the Housing highlight in focus', async ({ mockApi: page }) => {
+  test.setTimeout(60_000);
+  await mockBuildingScene(page);
+  const tiles = await mockPhotoTiles(page);
+  await openCity(page);
+  await page.locator('#mode-realistic-toggle').click();
+  await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 15_000 });
+  await expect.poll(tiles.requests, { timeout: 20_000 }).toBeGreaterThan(0);
+  await expect(page.locator('body')).toHaveClass(/realistic-mode-active/);
+
+  await openPlanningSection(page, 'use-highlight');
+  const section = page.locator('#planning-use-highlight');
+  // Photo view cannot colour buildings by use: the section holds only the way to the model view.
+  await expect(section.locator('[data-use-highlight]')).toBeHidden();
+  const openModel = section.getByRole('button', { name: '3D model view', exact: true });
+  await expect(openModel).toBeVisible();
+  await openModel.click();
+  await expect.poll(() => page.evaluate(() => (window as any).__mapModeState.desired)).toBe('model');
+  await expect(page.locator('body')).not.toHaveClass(/realistic-mode-active/);
+  await expect(page.locator('body')).toHaveClass(/three-mode-active/);
+  await expect(section).toHaveAttribute('open', '');
+  await expect(section.locator('[data-use-highlight]')).toBeVisible();
+  await expect(page.locator('#highlight-use-residential')).toBeFocused();
+  await expect(openModel).toBeHidden();
+});
+
 // Project a known geographic point onto the fixture's actual streamed surface, then click its pixel.
 async function photoPixel(page: Page, lat: number, lng: number) {
   return page.evaluate(({ lat, lng }) => {

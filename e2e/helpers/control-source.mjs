@@ -27,7 +27,9 @@ export function instrumentControls(source, filename) {
   const repetitions = new Map();
   const add = (offset, snippet, kind, end, insertion = offset + 7, receiver = null, interaction = 'click', controlType = 'button') => {
     const signature = snippet.replace(/\s+/g, ' ').trim();
-    const hash = crypto.createHash('sha256').update(`${filename}\n${kind}\n${signature}`).digest('hex').slice(0, 14);
+    // A plain link's identity is salted so that adding links never renumbers a button with the same markup.
+    const salt = controlType === 'link' ? `${kind}:link` : kind;
+    const hash = crypto.createHash('sha256').update(`${filename}\n${salt}\n${signature}`).digest('hex').slice(0, 14);
     const count = (repetitions.get(hash) || 0) + 1;
     repetitions.set(hash, count);
     const id = `control-${hash}-${count}`;
@@ -57,6 +59,10 @@ export function instrumentControls(source, filename) {
       const inputType = snippet.match(/\btype\s*=\s*\\?["']([\w-]+)\\?["']/)?.[1]?.toLowerCase() || 'text';
       const isSlider = /\brole\s*=\s*\\?["']slider\\?["']/.test(snippet);
       const isField = isSlider || tag === 'select' || tag === 'textarea' || (tag === 'input' && !['button', 'submit', 'reset', 'hidden'].includes(inputType));
+      // Every authored link with an href is a control: following it is behaviour a test must exercise.
+      const isLink = tag === 'a' && !hasButtonClass(classes) && /\bhref\s*=/.test(snippet)
+        && !/\brole\s*=\s*\\?["']button\\?["']/.test(snippet);
+      if (isLink) { add(start, snippet, 'element', undefined, start + match[0].length, null, 'click', 'link'); continue; }
       if (tag !== 'button' && !/\brole\s*=\s*\\?["']button\\?["']/.test(snippet)
           && !(tag === 'a' && hasButtonClass(classes))
           && !(tag === 'input' && /\btype\s*=\s*\\?["'](?:button|submit|reset)\\?["']/.test(snippet)) && !isField) continue;
@@ -67,6 +73,8 @@ export function instrumentControls(source, filename) {
   const javascript = (text, offset = 0) => {
     const ast = parse(text, { sourceType: 'unambiguous', allowReturnOutsideFunction: true });
     const anchorButtons = new Set();
+    // Anchors the code creates only to start a download (it calls their click() itself) are no user control.
+    const programmaticAnchors = new Set();
     walk(ast.program, node => {
       if (!['Program', 'BlockStatement'].includes(node.type)) return;
       // Resolve the common createElement('a') + className idiom in the same lexical block.
@@ -85,6 +93,11 @@ export function instrumentControls(source, filename) {
         if (assignment?.type === 'AssignmentExpression' && assignment.left?.type === 'Identifier') {
           anchorCreation(assignment.left.name, assignment.right);
         }
+        if (assignment?.type === 'CallExpression' && assignment.callee?.type === 'MemberExpression'
+            && assignment.callee.property?.name === 'click' && !assignment.arguments.length) {
+          const anchor = anchors.get(assignment.callee.object?.name);
+          if (anchor) programmaticAnchors.add(anchor);
+        }
         if (assignment?.type === 'AssignmentExpression' && assignment.left?.type === 'MemberExpression'
             && assignment.left.property?.name === 'className' && assignment.right?.type === 'StringLiteral'
             && hasButtonClass(assignment.right.value)) {
@@ -100,12 +113,14 @@ export function instrumentControls(source, filename) {
       if (node.type === 'CallExpression' && node.callee?.type === 'MemberExpression'
           && !node.callee.computed && node.callee.property?.name === 'createElement'
           && node.arguments?.[0] && (node.arguments[0].type !== 'StringLiteral'
-            || ['button', 'input', 'select', 'textarea'].includes(node.arguments[0].value) || anchorButtons.has(node))) {
+            || ['button', 'input', 'select', 'textarea'].includes(node.arguments[0].value)
+            || (node.arguments[0].value === 'a' && !programmaticAnchors.has(node)))) {
         const tag = node.arguments[0].value;
         const dynamic = node.arguments[0].type !== 'StringLiteral';
         const isField = ['input', 'select', 'textarea'].includes(tag);
+        const isLink = tag === 'a' && !anchorButtons.has(node);
         add(offset + node.start, text.slice(node.start, node.end), dynamic ? 'factory-dynamic' : 'factory', offset + node.end,
-          undefined, null, dynamic ? 'auto' : isField ? 'change' : 'click', dynamic ? 'dynamic' : isField ? tag : 'button');
+          undefined, null, dynamic ? 'auto' : isField ? 'change' : 'click', dynamic ? 'dynamic' : isField ? tag : isLink ? 'link' : 'button');
       }
       if (node.type === 'CallExpression' && node.callee?.type === 'MemberExpression'
           && !node.callee.computed && node.callee.property?.name === 'setAttribute'

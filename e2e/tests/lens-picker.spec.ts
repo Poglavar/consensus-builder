@@ -1,6 +1,7 @@
 import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel, PARCEL_ID } from '../helpers/runtime';
 import { connectWalletByConnectorId, injectMockSolanaWallet, injectMockEvmWallet } from '../helpers/blockchain';
+import { followLink } from '../helpers/links';
 
 const WALLET = '7xKXtg2CWYcy6EH8d9xvPht4JyhV46Lxgq6vN6hS9wZT';
 const MEMBER = '3WsVS6LkLo4ySLaLvxKdwuD37fcCjE2Yu9fVh1nMfxbg';
@@ -154,6 +155,8 @@ test.describe('Lens settings @features', () => {
     const memberLink = new URL(await statements.getAttribute('href') as string, page.url());
     expect(memberLink.pathname).toBe('/lens.html');
     expect(memberLink.searchParams.get('member')).toBe(MEMBER);
+    // It opens that lens member's page of issued statements in a new window.
+    await followLink(page, statements, url => url.pathname === '/lens.html' && url.searchParams.get('member') === MEMBER);
     await expect(member).not.toBeChecked();
     await member.check();
     await expect.poll(() => page.evaluate(() => (window as any).LensPicker.getEntries().map((entry: any) => entry.address)))

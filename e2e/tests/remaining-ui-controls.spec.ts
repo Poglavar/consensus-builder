@@ -196,6 +196,18 @@ test.describe('Remaining UI controls @features', () => {
       expect.objectContaining({ kind: 'error', code: 'plan-export-failed', context: { surface: 'plan-file' } })
     ]));
 
+    // The lasting sharing choice beside the download, kept in this browser.
+    const share = modal.getByRole('checkbox', { name: 'Share anonymous step and error counts' });
+    const sharing = () => page.evaluate(() => localStorage.getItem('ugt-diagnostics-sharing'));
+    await expect(share).not.toBeChecked();
+    expect(await sharing()).toBeNull();
+    await share.check();
+    await expect.poll(sharing).toBe('yes');
+    await share.uncheck();
+    await expect.poll(sharing).toBe('no');
+    await share.check();
+    await expect.poll(sharing).toBe('yes');
+
     await modal.locator('[data-diagnostics-clear]').click();
     expect(await page.evaluate(() => (window as any).AppDiagnostics.snapshot().entries)).toEqual([]);
     await modal.locator('[data-status-log-close]').click();

@@ -4,7 +4,8 @@
 import { test, expect } from '../helpers/fixtures';
 import { stubBasemapTiles } from '../helpers/runtime';
 
-test('a flat’s panel lists its offers and makes a v2 offer for exactly that flat', async ({ mockApi: page }) => {
+test('a flat’s panel lists its offers and makes a v2 offer for exactly that flat', async ({ mockApi: page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.setViewportSize({ width: 390, height: 760 });
   await stubBasemapTiles(page);
   const lensKey = 'H37sgaQuqcbs5GAP3WkurghsnPuMkFYcs2BSR6By2B2E';
@@ -27,8 +28,13 @@ test('a flat’s panel lists its offers and makes a v2 offer for exactly that fl
     w.PropertyOfferSolanaBridge = { ...w.PropertyOfferSolanaBridge, connectedWallet: () => connected ? address : null,
       lensView: async () => ({ views: [], holder: null, conflict: null, silent: [lensKey], stating: 0 }) };
     w.walletManager = { openConnectorModal: () => { connected = true; return { dialog: { closed: Promise.resolve() } }; } };
-    // Keep the reviewed working copy on this device; the chain suites exercise minting.
-    w.PropertyOfferSync = { ...w.PropertyOfferSync, mint: async (record: any) => record };
+    // Keep the reviewed working copy on this device; the chain suites exercise minting. Each request
+    // to put an offer on Solana is recorded.
+    w.__mintRequests = [];
+    const mint = async (record: any) => { w.__mintRequests.push(record.id); return record; };
+    w.PropertyOfferSync = { ...w.PropertyOfferSync, mint };
+    w.PropertyOfferSolanaBridge.mint = mint;
+    w.__offerPanel = w.PropertyOfferPanel;
     w.PropertyOfferPanel = { open: () => null };
     const unit = { key: '1::1', level: 1, ordinal: 1, areaM2: 54 };
     const ui = w.ThreeApartmentPanel.create({ translate: (_: string, fallback: string) => fallback, onChoose: () => {}, onClose: () => {},
@@ -37,6 +43,10 @@ test('a flat’s panel lists its offers and makes a v2 offer for exactly that fl
   }, { building, lensKey });
   const panel = page.locator('.three-apartment-panel:visible').last();
   await expect(panel.getByRole('combobox')).toContainText('54 m²');
+  // Copy link puts the address the flat opens at on the clipboard.
+  await panel.getByRole('button', { name: 'Copy link', exact: true }).click();
+  await expect(panel.getByText('Copied', { exact: true })).toBeVisible();
+  expect(new URL(await page.evaluate(() => navigator.clipboard.readText())).searchParams.get('unit')).toBe('1::1');
 
   await panel.getByRole('button', { name: 'Ownership', exact: true }).press('Enter');
   const sheet = page.getByRole('dialog').filter({ hasText: 'Offers on it' });
@@ -58,4 +68,14 @@ test('a flat’s panel lists its offers and makes a v2 offer for exactly that fl
   expect(record.content).toMatchObject({ schema: 'property-offer/v2', direction: 'buy', currency: 'USDC', price: '1250000',
     lens: { members: [lensKey], threshold: 1 }, asset: { kind: 'flat', xrayBuilding: building, unit: '1::1' } });
   expect(record.content.payouts).toBeUndefined();
+
+  // The offer's own panel: with the wallet connected, its maker can put the draft on Solana.
+  expect(record.id).toEqual(expect.any(String));
+  await page.evaluate(id => (window as any).__offerPanel.open(id), record.id);
+  const offer = page.locator('.property-offer-dialog[role=dialog]:visible').filter({ has: page.locator('.property-offer-panel') });
+  await expect(offer).toContainText('Draft on this device');
+  const requests = await page.evaluate(() => (window as any).__mintRequests.length);
+  await offer.getByRole('button', { name: 'Put it on Solana', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__mintRequests)).toHaveLength(requests + 1);
+  expect(await page.evaluate(() => (window as any).__mintRequests.at(-1))).toBe(record.id);
 });

@@ -3,6 +3,7 @@
 // parcel anchors are ownerless, so nothing is claimed.
 import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel } from '../helpers/runtime';
+import { followLink } from '../helpers/links';
 import { connectWalletByConnectorId, injectMockEvmWallet, injectMockSolanaWallet, stubSolanaParcelMint, waitForBlockchainRuntime } from '../helpers/blockchain';
 
 const CONTRACT = '0x1234567890abcdef1234567890abcdef12345678';
@@ -45,7 +46,7 @@ test('with a Solana wallet, the anchor status links the parcel anchor account an
   await stubSolanaParcelMint(page, { alreadyMinted: true, tokenId: ANCHOR });
   await openParcel(page, 'tools');
   const status = page.locator('#parcelMintStatus');
-  await expect(status.getByRole('link', { name: 'Anchor minted on Solana' })).toHaveAttribute('href', `https://explorer.solana.com/address/${ANCHOR}?cluster=devnet`);
+  await followLink(page, status.getByRole('link', { name: 'Anchor minted on Solana' }), `https://explorer.solana.com/address/${ANCHOR}?cluster=devnet`);
   expect(await page.evaluate(() => typeof (window as any).ethers)).toBe('undefined');
   await expect(page.locator('#mintAndClaimButton')).toBeDisabled();
   await expect(page.locator('#tools-tab').getByRole('button', { name: /claim/i })).toHaveCount(0);

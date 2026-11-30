@@ -5,6 +5,7 @@ import { test, expect } from '../helpers/fixtures';
 import { openCity, createBuilding } from '../helpers/runtime';
 import { openPlanningSection } from '../helpers/layers';
 import { mockBuildingScene } from '../helpers/mocks/building-data';
+import { selectNativeOption } from '../helpers/controls';
 
 // Existing buildings for Built X-ray: E has storeys of its own (an estimated layout), M has a published
 // floor model (its 3D block is marked `floorPlansAvailable`), both near the city's opening view.
@@ -397,4 +398,49 @@ test('Built X-ray on the 2D map draws existing buildings from their own floor mo
   await expect(page.locator('#three-xray-toolbar')).toBeVisible();
   await expect(page.locator('#three-xray-built')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#click-stack')).toBeHidden();
+});
+
+test('X-ray Access on the 2D map redraws the estimated flats with the chosen access and keeps it in the address', async ({ mockApi: page }) => {
+  test.setTimeout(150_000);
+  await mockBuildingScene(page);
+  // One deep existing block (about 60 m by 30 m), deep enough for either a corridor or point access.
+  const DEEP = { id: 91004, box: [15.98290, 45.80020, 15.98367, 45.80047] };
+  await page.route('**/buildings/cell', async route => {
+    const body = route.request().postDataJSON();
+    const [w, s, e, n] = DEEP.box;
+    const items = body.kind === 'footprints' ? [{ id: DEEP.id, floors: 5, building: 'yes', geometry: { type: 'Polygon', coordinates: [ring(w, s, e, n)] } }]
+      : body.kind === 'near' ? [block(DEEP.id, DEEP.box)] : null;
+    if (!items) return route.fallback();
+    await route.fulfill({ json: { supported: true, kind: body.kind, bbox: body.bbox, complete: true, items } });
+  });
+  await openCity(page);
+  await openPlanningSection(page, 'floor-plans');
+  const access = page.locator('#three-mode-suggested-access');
+  await expect(access).toBeHidden();
+  await page.evaluate(() => (window as any).map.setView([45.800335, 15.983285], 16, { animate: false }));
+  await page.locator('#three-mode-xray').click();
+  await expect(page.locator('#three-mode-xray')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#three-xray-built').click();
+  await expect(page.locator('#three-xray-built')).toHaveAttribute('aria-pressed', 'true');
+  await page.evaluate(() => (window as any).map.setView([45.800335, 15.983285], 19, { animate: false }));
+  const flats = page.locator('path.cb-xray-flat');
+  await expect.poll(() => flats.count(), { timeout: 60_000 }).toBeGreaterThan(1);
+
+  // With X-ray on, the Floor plans row offers the Access of estimated layouts.
+  await openPlanningSection(page, 'floor-plans');
+  await expect(access).toBeVisible();
+  await expect(access).toHaveValue('auto');
+  const shapes = () => flats.evaluateAll(nodes => nodes.map(node => node.getAttribute('d')).sort().join('|'));
+  await selectNativeOption(access, 'point');
+  await expect.poll(() => new URL(page.url()).searchParams.get('access')).toBe('point');
+  await expect.poll(() => page.evaluate(() => (window as any).__xray2D.snapshot().built.estimates), { timeout: 60_000 }).toBe(1);
+  await expect.poll(() => flats.count(), { timeout: 60_000 }).toBeGreaterThan(1);
+  const pointShapes = await shapes();
+
+  // Corridor access gives the same building another layout, and the address carries it.
+  await selectNativeOption(access, 'corridor');
+  await expect.poll(() => new URL(page.url()).searchParams.get('access')).toBe('corridor');
+  await expect(access).toHaveValue('corridor');
+  await expect.poll(shapes, { timeout: 60_000 }).not.toBe(pointShapes);
+  await expect.poll(() => flats.count()).toBeGreaterThan(1);
 });

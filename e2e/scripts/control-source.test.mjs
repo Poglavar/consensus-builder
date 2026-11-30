@@ -57,27 +57,36 @@ test('runtime button roles and generic factories preserve the real element and r
   assert.equal(instrumented.sites[0].interaction, 'auto');
 });
 
-test('button-styled anchor markup is inventoried while ordinary links remain links', () => {
-  const source = `const markup = '<a href="/one" class="btn btn-action">Share</a><a href="/two" class="lens-link-btn">Explorer</a><a href="/about">About</a>'; globalThis.output = markup;`;
+test('button-styled anchors are buttons, links with an href are links, and an anchor without href is neither', () => {
+  const source = `const markup = '<a href="/one" class="btn btn-action">Share</a><a href="/two" class="lens-link-btn">Explorer</a><a href="/about">About</a><a name="top">Top</a>'; globalThis.output = markup;`;
   const instrumented = instrumentControls(source, 'js/links.js');
-  assert.equal(instrumented.sites.length, 2);
+  assert.deepEqual(instrumented.sites.map(site => [site.interaction, site.controlType]), [['click', 'button'], ['click', 'button'], ['click', 'link']]);
   const original = {}, candidate = {};
   vm.runInNewContext(source, original);
   vm.runInNewContext(instrumented.code, candidate);
   assert.equal(candidate.output.replace(/ data-ui-control=control-[\w-]+/g, ''), original.output);
 });
 
-test('button-styled anchor factories are identified by classes in their own block', () => {
+test('anchor factories are buttons by class in their own block, other anchors are links, and download anchors are skipped', () => {
   const source = `const link = document.createElement('a'); link.href = '/explorer'; link.className = 'btn btn-secondary'; globalThis.output = link;
-    function ordinaryLink() { const link = document.createElement('a'); link.className = 'inline-link'; return link; } globalThis.plain = ordinaryLink();`;
+    function ordinaryLink() { const link = document.createElement('a'); link.className = 'inline-link'; return link; } globalThis.plain = ordinaryLink();
+    function save(url) { const a = document.createElement('a'); a.href = url; a.download = 'x.json'; a.click(); }`;
   const instrumented = instrumentControls(source, 'js/anchor-factory.js');
-  assert.equal(instrumented.sites.length, 1);
+  assert.deepEqual(instrumented.sites.map(site => site.controlType), ['button', 'link']);
   const context = { document: { createElement(tag) { return { tagName: tag, setAttribute(name, value) { this[name] = value; } }; } } };
   vm.runInNewContext(instrumented.code, context);
   assert.equal(context.output.href, '/explorer');
   assert.equal(context.output.className, 'btn btn-secondary');
   assert.equal(context.output['data-ui-control'], instrumented.sites[0].id);
-  assert.equal(context.plain['data-ui-control'], undefined);
+  assert.equal(context.plain['data-ui-control'], instrumented.sites[1].id);
+});
+
+test('adding a link never renumbers a button with the same markup', () => {
+  const button = `function a() { const b = document.createElement('a'); b.className = 'btn'; return b; }`;
+  const withLink = `function c() { const l = document.createElement('a'); l.href = '/x'; return l; }\n${button}`;
+  const alone = instrumentControls(button, 'js/same.js').sites;
+  const mixed = instrumentControls(withLink, 'js/same.js').sites;
+  assert.equal(mixed.find(site => site.controlType === 'button').id, alone[0].id);
 });
 
 test('icon action anchors created by assignment retain their source identity', () => {

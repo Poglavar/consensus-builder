@@ -1,6 +1,7 @@
 import { test, expect } from '../helpers/fixtures';
 import { clickSheetButton, waitForMapReady } from '../helpers/app';
 import { installAreaMonitorSpaFallback } from '../helpers/mocks/area-monitor-server';
+import { followLink } from '../helpers/links';
 
 // Watched areas (draw controls and the monitor list) live in the Activity sheet since fbe3758d.
 async function openWatchedAreas(page: import('@playwright/test').Page) {
@@ -81,6 +82,16 @@ test.describe('Area monitor @features', () => {
     await panel.locator('#am-detail-close').click();
     await expect(page.locator('#area-monitor-detail-panel')).toHaveCount(0);
     await expectRoute(page, '/', 'zg');
+  });
+
+  // The monitor's own sources (helpers/mocks/api-routes.ts sampleAreaMonitorDetail) open in a new window.
+  test('a monitor\'s EOJN and SkyscraperCity links open the monitor\'s own addresses', async ({ mockApi: page }) => {
+    await installAreaMonitorSpaFallback(page);
+    await page.goto('/monitors/1?city=zg');
+    await waitForMapReady(page);
+    const links = page.locator('#map-container #area-monitor-detail-panel .area-monitor-detail-links');
+    await followLink(page, links.getByRole('link', { name: 'EOJN' }), 'https://example.com/eojn/jarun');
+    await followLink(page, links.getByRole('link', { name: 'SkyscraperCity' }), 'https://example.com/forum/jarun');
   });
 
   test('list opens from Tools and an item\'s open arrow follows the actual monitor route', async ({ mockApi: page }) => {

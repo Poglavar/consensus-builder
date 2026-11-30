@@ -12,6 +12,7 @@ import { waitForMapReady } from '../helpers/app';
 import { chooseProfileName, openOnAnotherDevice, PARCEL_GEOMETRY, stubBasemapTiles } from '../helpers/runtime';
 import { connectWalletByConnectorId, injectMockSolanaWallet } from '../helpers/blockchain';
 import { mockAllApiRoutes } from '../helpers/mocks/api-routes';
+import { followLink } from '../helpers/links';
 import { attachSharedIndex, cidOfBytes, E2E_LENS_MEMBER_KEY, fileAgreement, fileDesign, filePlan, pageIndex, SharedIndex } from '../helpers/mocks/shared-server';
 import { agreementAccountAddress, encodeAgreementAccount, serveAgreementAccounts, DECISION, AgreementAccount } from '../helpers/agreement-chain';
 import {
@@ -27,7 +28,8 @@ test.beforeEach(async ({ mockApi: page }) => {
   await page.route('**/parcel-sources/**', route => route.fulfill({
     status: 200, contentType: 'application/json', body: JSON.stringify({ type: 'FeatureCollection', features: [] }),
   }));
-  await page.route('http://localhost:3000/parcel-nyc**', route => route.fulfill({
+  // The local API is addressed by the page's own host, which is 127.0.0.1 under the control config.
+  await page.route(/^http:\/\/(localhost|127\.0\.0\.1):3000\/parcel-nyc/, route => route.fulfill({
     status: 200, contentType: 'application/json', body: JSON.stringify({ type: 'FeatureCollection', features: [] }),
   }));
 });
@@ -261,6 +263,11 @@ test.describe('Agreements on chain @core', () => {
     })).toBe(true);
     await expect.poll(() => page.evaluate(() => (window as any).__contributionCalls())).toBe(2);
     expect(await storedAgreements(page)).toHaveLength(0);
+    // The account, the developer's payout wallet and the lens decision open where an investor checks them.
+    await followLink(page, panel.locator('[data-agreement-chain="minted"] .agreement-chain-account'), `https://explorer.solana.com/address/${account}?cluster=devnet`);
+    await followLink(page, panel.locator('[data-agreement-funding-wallet="payout"]'), `https://explorer.solana.com/address/${SPONSOR}?cluster=devnet`);
+    await followLink(page, panel.getByRole('link', { name: 'Follow the lens decision' }), url => url.pathname === '/lens.html'
+      && url.searchParams.get('agreement') === cid && url.searchParams.get('city') === city);
   });
 
   test('an apartment inventory round lets a buyer review, reserve and download the exact apartment schedule', async ({ mockApi: page }) => {
@@ -458,6 +465,29 @@ test.describe('Agreements on chain @core', () => {
     expect(index.pins.size).toBe(pinsBefore);
     expect(await page.evaluate(() => window.localStorage.getItem('cb_own_pinata_jwt'))).toBeNull();
     expect(index.requests.filter(request => request.method === 'POST' && request.path.endsWith('/onchain'))).toEqual([]);
+    // Remember the key keeps it in this browser, and the next own-key request starts from it.
+    await mint.click();
+    await expect(terms).toBeVisible();
+    await terms.locator('[data-action-id="mint"]').click();
+    await expect(ownKey).toBeVisible({ timeout: 30_000 });
+    const remember = ownKey.getByRole('checkbox', { name: 'Remember the key in this browser' });
+    await expect(ownKey.locator('[data-agreement-own-key]')).toHaveValue('');
+    await expect(remember).not.toBeChecked();
+    await ownKey.locator('[data-agreement-own-key]').fill('own-pinata-jwt');
+    await remember.check();
+    await ownKey.locator('[data-action-id="pin"]').click();
+    await expect(ownKey).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => window.localStorage.getItem('cb_own_pinata_jwt'))).toBe('own-pinata-jwt');
+    await expect(mint).toBeEnabled({ timeout: 30_000 });
+    await mint.click();
+    await expect(terms).toBeVisible();
+    await terms.locator('[data-action-id="mint"]').click();
+    await expect(ownKey).toBeVisible({ timeout: 30_000 });
+    await expect(ownKey.locator('[data-agreement-own-key]')).toHaveValue('own-pinata-jwt');
+    await expect(remember).toBeChecked();
+    await ownKey.locator('[data-action-id="cancel"]').click();
+    await expect(ownKey).toHaveCount(0);
+    await expect(mint).toBeEnabled({ timeout: 30_000 });
 
     // On a device without the sponsor's wallet, Mint waits for that wallet.
     const receiver = await openOnAnotherDevice(browser, `/agreements/${secondCid}?city=zg&reduceMotion=1`, index, baseURL);

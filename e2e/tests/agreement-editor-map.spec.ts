@@ -2,6 +2,7 @@
 // money, abstract owners work without a rights import, and advanced controls stay in dialogs.
 import { test, expect } from '../helpers/fixtures';
 import { selectNativeOption } from '../helpers/controls';
+import { followLink } from '../helpers/links';
 import { stubBasemapTiles, showProposal, PARCEL_ID } from '../helpers/runtime';
 import { applyLayout, agreementEditor, editorSave, storedAgreements } from '../helpers/agreements';
 import type { Page } from '@playwright/test';
@@ -161,6 +162,34 @@ test('shared striped lens edits persist as defaults while saved agreement lenses
   await create(page, layoutId); await editorSave(editor).click();
   const all = await storedAgreements(page); expect(all.find((r: any) => r.id !== saved.id).rule.lens[0]).toBe(other);
   expect(all.find((r: any) => r.id === saved.id).rule.lens[0]).toBe(member);
+});
+
+test('a lens of two members asks how many must confirm, and the agreement keeps that threshold', async ({ mockApi: page }) => {
+  const { layoutId } = await applyLayout(page);
+  const editor = await create(page, layoutId);
+  await editor.getByRole('tab', { name: 'Rules', exact: true }).click();
+  const threshold = editor.getByLabel('Confirmations needed');
+  await editor.locator('[data-agreement-action="lens"]').click();
+  const lens = page.locator('.lens-modal');
+  const addresses = lens.locator('.lens-address-input');
+  const members = ['0x3333333333333333333333333333333333333333', '0x4444444444444444444444444444444444444444'];
+  if (await addresses.count() < 2) await lens.locator('#lens-add-btn').click();
+  await expect(addresses.nth(1)).toBeVisible();
+  await addresses.nth(0).fill(members[0]);
+  await addresses.nth(1).fill(members[1]);
+  await lens.locator('.lens-close-btn').click();
+  await expect(lens).toBeHidden();
+  await expect(threshold).toBeVisible();
+  const count = await threshold.locator('option').count();
+  expect(count).toBeGreaterThanOrEqual(2);
+  await expect(threshold).toHaveValue('1');
+  await expect(threshold.locator('option').first()).toHaveText(`Any 1 of ${count}`);
+  await selectNativeOption(threshold, { value: '2' });
+  await expect(threshold).toHaveValue('2');
+  await editorSave(editor).click(); await expect(editor).toBeHidden();
+  const [saved] = await storedAgreements(page);
+  expect(saved.rule.lens.slice(0, 2)).toEqual(members);
+  expect(saved.rule.lensThreshold).toBe(2);
 });
 
 test('public allocation updates compensation, rate and sponsor tally without editable person cash', async ({ mockApi: page }) => {
@@ -340,6 +369,8 @@ test('agreement rules show one yellow experimental pill without research or lega
   await expect(pill).toHaveCount(1); await expect(pill).toHaveText('Experimental');
   await expect(pill).toHaveClass(/cb-badge--warning/);
   await expect(editor.locator('.approval-setup__regime .cb-link').first()).toBeVisible();
+  // The scheme's sources open the law it follows.
+  await followLink(page, editor.locator('.approval-setup__regime').getByRole('link', { name: 'BauGB §§ 46–47' }), 'https://www.gesetze-im-internet.de/bbaug/__46.html');
   await expect(editor).not.toContainText('Agreement rules');
   await expect(editor.locator('[data-approval-rules-card] h4')).toHaveCount(0);
   await expect(editor).not.toContainText('Research template'); await expect(editor).not.toContainText('not legal advice');
@@ -411,6 +442,8 @@ test('a chosen scheme is checked against the plan, and settlement by value value
   await expect(schemes.locator('[data-scheme-compare-row="nl-kavelruil"]')).toHaveAttribute('aria-current', 'true');
   await selectNativeOption(schemes.locator('[data-scheme-guide-pick]'), 'de-umlegung-developed');
   await expect(guide).toContainText('Set it up here');
+  // The guide's sources open the law the scheme follows.
+  await followLink(page, guide.locator('[data-scheme-guide="de-umlegung-developed"]').getByRole('link', { name: 'BauGB §§ 56–58' }), 'https://www.gesetze-im-internet.de/bbaug/__58.html');
   await guide.screenshot({ path: testInfo.outputPath('scheme-guide.png') });
   await guide.getByRole('button', { name: 'Close', exact: true }).last().click();
   await expect(guide).toBeHidden();
@@ -519,6 +552,8 @@ test('a neighbour added by parcel id is compensated at the Strong Suburbs multip
   await editor.getByRole('tab', { name: 'Rules', exact: true }).click();
   await selectNativeOption(editor.getByLabel('Compensation to neighbours'), { value: 'gb-strong-suburbs@2026-11-27' });
   await expect(editor.locator('[data-agreement-neighbour-source] a')).toContainText('Strong Suburbs');
+  // The multiple's source opens the Policy Exchange report it quotes.
+  await followLink(page, editor.locator('[data-agreement-neighbour-source] a'), 'https://policyexchange.org.uk/wp-content/uploads/2022/10/Strong-Suburbs.pdf');
   await editor.getByRole('tab', { name: 'Neighbours (1)' }).click();
   const payment = row.getByLabel(/^Payment to them/);
   await expect(payment).toHaveValue('1500');
@@ -546,4 +581,52 @@ test('a neighbour added by parcel id is compensated at the Strong Suburbs multip
   await row.getByRole('button', { name: 'Remove n-42 from the agreement' }).click();
   await expect(editor.getByRole('tab', { name: 'Neighbours (0)' })).toBeVisible();
   await expect(editor.getByLabel('Add a neighbouring parcel by its id')).toBeFocused();
+});
+
+test('neighbours added with Add neighbour keep a note, a valuer’s reference, a waiver payment and another multiple', async ({ mockApi: page }) => {
+  const { layoutId } = await applyLayout(page);
+  const editor = await create(page, layoutId);
+  await editor.getByRole('tab', { name: 'Neighbours (0)' }).click();
+  const id = editor.getByLabel('Add a neighbouring parcel by its id');
+  // Add neighbour takes the typed id; the field empties for the next one.
+  await id.fill('n-7');
+  await editor.getByRole('button', { name: 'Add neighbour', exact: true }).click();
+  await expect(editor.getByRole('tab', { name: 'Neighbours (1)' })).toBeVisible();
+  await id.fill('n-8');
+  await editor.getByRole('button', { name: 'Add neighbour', exact: true }).click();
+  await expect(editor.getByRole('tab', { name: 'Neighbours (2)' })).toBeVisible();
+  const first = editor.locator('[data-agreement-affected="n-7"]'), second = editor.locator('[data-agreement-affected="n-8"]');
+  // n-7 is compensated for a valuer's stated loss; its note names the right.
+  await first.getByLabel('Daylight').check();
+  await first.getByLabel('Note (which right, if another)').fill('Rear bedroom window');
+  await selectNativeOption(first.getByLabel('Case'), { value: 'compensation' });
+  await first.getByLabel(/^Stated loss in market value/).fill('400');
+  await first.getByLabel(/^Stated loss in market value/).press('Tab');
+  await selectNativeOption(first.getByLabel('Loss stated by'), { value: 'valuer' });
+  await first.getByLabel('Valuer reference (optional)').fill('RICS-2026-17');
+  await expect(first.getByLabel(/^Payment to them/)).toHaveValue('400');
+  // n-8 waives a garden limit for a payment the sponsor states.
+  await second.getByLabel('Garden limit').check();
+  await second.getByLabel(/^Payment to them/).fill('250');
+  // Rules: another multiple of the stated loss doubles n-7's payment and leaves the waiver's alone.
+  await editor.getByRole('tab', { name: 'Rules', exact: true }).click();
+  await selectNativeOption(editor.getByLabel('Compensation to neighbours'), { value: 'custom' });
+  const multiple = editor.getByLabel('Multiple of the stated loss');
+  await expect(multiple).toBeVisible();
+  await multiple.fill('2');
+  await editor.getByRole('tab', { name: 'Neighbours (2)' }).click();
+  await expect(first.getByLabel(/^Payment to them/)).toHaveValue('800');
+  await expect(first.getByLabel('Note (which right, if another)')).toHaveValue('Rear bedroom window');
+  await expect(first.getByLabel('Valuer reference (optional)')).toHaveValue('RICS-2026-17');
+  await expect(second.getByLabel(/^Payment to them/)).toHaveValue('250');
+  await expect(editorSave(editor)).toBeEnabled();
+  await editorSave(editor).click();
+  await expect(editor).toBeHidden();
+  const [saved] = await storedAgreements(page);
+  expect(saved.affected.map((entry: any) => entry.parcelId)).toEqual(['n-7', 'n-8']);
+  expect(saved.affected[0]).toMatchObject({ effect: 'compensation', rights: ['daylight'], note: 'Rear bedroom window',
+    loss: { amountCents: 40000, statedBy: 'valuer', valuerRef: 'RICS-2026-17' }, considerationCents: 80000 });
+  expect(saved.affected[1]).toMatchObject({ effect: 'waiver', rights: ['garden'], note: null, considerationCents: 25000 });
+  expect(saved.rule.neighbourCompensation).toEqual({ multipleBasisPoints: 20000 });
+  expect(saved.money.lines).toEqual(expect.arrayContaining([{ ownerKey: 'parcel-owner:n-7', amountCents: 80000 }, { ownerKey: 'parcel-owner:n-8', amountCents: 25000 }]));
 });

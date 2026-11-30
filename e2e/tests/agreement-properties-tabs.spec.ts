@@ -2,7 +2,7 @@ import { test, expect } from '../helpers/fixtures';
 import { OWNER, DECISIONS_TAB } from '../helpers/agreements';
 import { openCity, openParcel, PARCEL_ID, answerBlockScope } from '../helpers/runtime';
 
-async function applyFourPlotLayout(page: import('@playwright/test').Page): Promise<string> {
+async function applyFourPlotLayout(page: import('@playwright/test').Page, plots = 4): Promise<string> {
   await openCity(page);
   const before = await page.evaluate(() => (window as any).proposalStorage.getAllProposals()
     .filter((proposal: any) => proposal.goal === 'parcel-layout').map((proposal: any) => String(proposal.proposalId)));
@@ -19,8 +19,8 @@ async function applyFourPlotLayout(page: import('@playwright/test').Page): Promi
   const editor = page.locator('.on-map-reparcellization');
   const plotCount = editor.locator('[data-parcel-layout-count]');
   await expect(plotCount).toBeVisible();
-  await plotCount.fill('4'); await plotCount.press('Tab');
-  await expect(plotCount).toHaveValue('4');
+  await plotCount.fill(String(plots)); await plotCount.press('Tab');
+  await expect(plotCount).toHaveValue(String(plots));
   const done = editor.locator('[data-reparcel-commit]');
   await expect(done).toBeEnabled({ timeout: 15_000 });
   await done.click();
@@ -131,3 +131,52 @@ for (const width of [1280, 390]) {
     await page.screenshot({ path: testInfo.outputPath('agreement-overview.png') });
   });
 }
+
+test('a long output parcel table searches its rows, and the Agreement record shows the agreement', async ({ mockApi: page }) => {
+  const layoutId = await applyFourPlotLayout(page, 6);
+  await page.evaluate(async layoutId => {
+    const w = window as any, design = w.proposalStorage.getProposal(layoutId);
+    const snapshot = w.PlanComposition.create('Search plan', [design], w.MapShare.capture(w)); w.PlanWorkspace.save(snapshot);
+    const ground = w.AgreementGround, fabric = w.LiveParcelFabric;
+    const ids = ground.inputParcelIds([design], fabric);
+    const originals = (await w.CadastralParcelRepository.ensureIds(ids, { retainOnly: true })).features;
+    const land = ground.derive({ designs: [design], fabric, originals: ground.originalsById(originals, fabric.featureId), area: (feature: any) => w.turf.area(feature) });
+    const ownerKey = w.AgreementRecord.partyKey(land.inputs.parcels[0].parcelId);
+    const saved = w.AgreementStore.save(w.AgreementRecord.settle({ schema: 'agreement/v1', id: w.AgreementRecord.newId(), title: 'Six plot agreement', city: 'zagreb',
+      createdAt: new Date().toISOString(), plan: { cid: snapshot.cid, content: snapshot.content },
+      designs: [{ proposalId: layoutId, title: design.title, goal: design.goal, cid: w.DesignRecord.cidOf(design) }],
+      inputs: land.inputs, outputs: land.outputs, allocations: land.outputs.map((output: any) => ({ output: output.hash, to: { kind: 'party', ownerKey } })),
+      money: { currency: 'EUR', lines: [] }, rule: { electorate: 'owners', binding: false, approvalConfig: null, lens: [] }, deadline: null }));
+    await w.AgreementPanel.open(saved.id);
+  }, layoutId);
+  const panel = page.locator('#click-stack #agreement-panel');
+  const tab = page.locator('#click-stack .click-stack__content-tabs').getByRole('tab', { name: /^Output parcels \(\d+\)$/ });
+  await tab.scrollIntoViewIfNeeded(); await tab.click();
+  const outputs = panel.locator('[data-agreement-parcels="output"]');
+  const rows = outputs.locator('tbody tr');
+  await expect(rows).toHaveCount(6);
+  const labels = await outputs.locator('[data-agreement-inspect="output"]').allTextContents();
+  // From six rows the table has a search: a parcel's label keeps its row, anything else none.
+  const search = outputs.getByRole('searchbox', { name: 'Search parcels' });
+  // Every word must appear in the row's parcel or owners: "6" is in no other row's label or owners.
+  expect(labels[5]).toBe('New parcel 6');
+  await search.fill(labels[5]);
+  await expect(outputs.locator('tbody tr:not([hidden])')).toHaveCount(1);
+  await expect(outputs.locator('tbody tr:not([hidden]) [data-agreement-inspect="output"]')).toHaveText(labels[5]);
+  await expect(outputs.locator('[data-agreement-filter-empty]')).toBeHidden();
+  await search.fill('no such parcel');
+  await expect(outputs.locator('tbody tr:not([hidden])')).toHaveCount(0);
+  await expect(outputs.locator('[data-agreement-filter-empty]')).toHaveText('No parcel matches.');
+  await search.fill('');
+  await expect(outputs.locator('tbody tr:not([hidden])')).toHaveCount(6);
+  // Agreement record opens the agreement's record.
+  const actions = page.locator('#click-stack .click-stack__content-tabs').getByRole('tab', { name: 'Actions', exact: true });
+  await actions.scrollIntoViewIfNeeded(); await actions.click();
+  await panel.getByRole('button', { name: 'Agreement record', exact: true }).click();
+  const record = page.locator('.agreement-record-modal');
+  await expect(record).toBeVisible();
+  await expect(record).toContainText('Six plot agreement');
+  await expect(record.getByRole('button', { name: 'Print or save as PDF' })).toBeVisible();
+  await record.locator('[data-action-id="close"]').click();
+  await expect(record).toBeHidden();
+});

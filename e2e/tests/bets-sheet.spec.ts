@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { openCity } from '../helpers/runtime';
 import { connectWalletByConnectorId, injectMockSolanaWallet, waitForBlockchainRuntime } from '../helpers/blockchain';
 import { selectNativeOption } from '../helpers/controls';
+import { followLink } from '../helpers/links';
 import { marketsPayload, pageIndex, MarketFixture } from '../helpers/mocks/shared-server';
 import { fileIndexedAgreement, MINTED_ACCOUNT, OPEN_POOL, selectDevnetUsdc } from '../helpers/agreements';
 
@@ -239,6 +240,16 @@ test.describe('Bets sheet @features', () => {
     await page.locator('#bets-button').click();
     await expect(page.locator('#bets-sheet-content')).toContainText('No markets in this city yet. Mint an agreement with a deadline to open the first one.', { timeout: 30_000 });
     await expect(page.locator('#bets-sheet .bets-contest')).toHaveCount(0);
+  });
+
+  // "How bets work" ends with the two devnet faucets a bettor needs for SOL and USDC.
+  test('the How bets work links open the Solana and Circle faucets', async ({ mockApi: page }) => {
+    await openCity(page);
+    await page.locator('#bets-button').click();
+    const how = page.locator('#bets-sheet .bets-how');
+    await how.locator('> summary').click();
+    await followLink(page, how.getByRole('link', { name: 'Solana faucet' }), 'https://faucet.solana.com/');
+    await followLink(page, how.getByRole('link', { name: 'Circle USDC faucet' }), 'https://faucet.circle.com/');
   });
 
   // bets.open (js/ui/commands.js) is a palette-only command: it is the keyboard way into the sheet.

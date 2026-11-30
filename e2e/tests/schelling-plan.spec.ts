@@ -201,17 +201,29 @@ test('the plan type picker turns the plan into a Burning Man city round a Man pl
   await page.locator('#schelling-plan-bearing').focus();
   await page.locator('#schelling-plan-bearing').press('ArrowRight');
   await expect.poll(() => schellingParam(page)).toBe('bm-760-12-76-12-16-5@45.80025,15.9822');
+  // The Esplanade distance, block depth and street width each redraw the city and follow the address.
+  await page.locator('#schelling-plan-esplanade').focus();
+  await page.locator('#schelling-plan-esplanade').press('ArrowRight');
+  await expect(page.locator('#schelling-plan-esplanade-value')).toHaveText('770 m');
+  await page.locator('#schelling-plan-depth').focus();
+  await page.locator('#schelling-plan-depth').press('ArrowRight');
+  await expect(page.locator('#schelling-plan-depth-value')).toHaveText('77 m');
+  await page.locator('#schelling-plan-man-street').focus();
+  await page.locator('#schelling-plan-man-street').press('ArrowLeft');
+  await expect(page.locator('#schelling-plan-man-street-value')).toHaveText('11 m');
+  await expect.poll(() => schellingParam(page)).toBe('bm-770-12-77-11-16-5@45.80025,15.9822');
+  await expect(page.locator('#schelling-plan-man-layout')).toContainText('ring streets A to L');
 
   // The Man moves to the map centre on request.
   await page.locator('#schelling-plan-man-here').click();
-  await expect.poll(() => schellingParam(page)).toMatch(/^bm-760-12-76-12-16-5@45\.792\d*,15\.9822$/);
+  await expect.poll(() => schellingParam(page)).toMatch(/^bm-770-12-77-11-16-5@45\.792\d*,15\.9822$/);
 
   // Back to the meridian plan: its own settings, the city kept for later.
   await selectNativeOption(type, 'meridians');
   await expect.poll(() => schellingParam(page)).toBe('120-12-16');
   await expect(page.locator('#schelling-plan-meridians')).toBeVisible();
   await selectNativeOption(type, 'burning-man');
-  await expect.poll(() => schellingParam(page)).toMatch(/^bm-760-12-76-12-16-5@45\.792/);
+  await expect.poll(() => schellingParam(page)).toMatch(/^bm-770-12-77-11-16-5@45\.792/);
 });
 
 test('a Burning Man link opens the city, and Propose roads lands its streets as road proposals', async ({ mockApi: page }) => {

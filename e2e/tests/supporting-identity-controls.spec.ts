@@ -2,6 +2,7 @@
 import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel, PARCEL_ID } from '../helpers/runtime';
 import { getWalletStates, injectMockEvmWallet, injectMockSolanaWallet, waitForBlockchainRuntime } from '../helpers/blockchain';
+import { followLink } from '../helpers/links';
 
 async function openProfile(page: import('@playwright/test').Page, username: string) {
   await page.locator('#username-display').click();
@@ -129,9 +130,15 @@ test.describe('Supporting identity controls @core', () => {
     await cityToken.locator('[data-city-token-register]').click();
     await expect(cityToken.locator('[data-city-token-register]')).toHaveText('Registered');
     await expect(cityToken.locator('[data-city-token-claim]')).toBeEnabled();
+    // Each confirmed action's status links its transaction on the chain's explorer (Base Sepolia here).
+    const status = cityToken.locator('[data-city-token-status]');
+    await expect(status).toContainText('Success! You are now a registered citizen.');
+    await followLink(page, status.getByRole('link', { name: 'View transaction' }), 'https://sepolia.basescan.org/tx/0xregister-identity');
     await cityToken.locator('[data-city-token-claim]').click();
     await expect(cityToken.locator('[data-city-token-allotment]')).toHaveText(/0\.0+ CTY/);
     await expect(cityToken.locator('[data-city-token-claim]')).toBeDisabled();
+    await expect(status).toContainText('Tokens claimed!');
+    await followLink(page, status.getByRole('link', { name: 'View transaction' }), 'https://sepolia.basescan.org/tx/0xclaim-identity');
     await cityToken.locator('.city-token-close').click();
     await expect(cityToken).toHaveCount(0);
     await expect(profile).toBeVisible();
@@ -164,5 +171,13 @@ test.describe('Supporting identity controls @core', () => {
     const fullName = await page.evaluate(id => (window as any).parcelEnsName(id), PARCEL_ID);
     await copy.click();
     await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(fullName);
+  });
+
+  test('the parcel ENS badge opens its name in the ENS app', async ({ mockApi: page }) => {
+    await openCity(page);
+    await openParcel(page, 'info', PARCEL_ID);
+    const fullName = await page.evaluate(id => (window as any).parcelEnsName(id), PARCEL_ID);
+    expect(fullName).toBeTruthy();
+    await followLink(page, page.locator('#parcel-info-panel a.ens-name-chip'), `https://app.ens.domains/${encodeURIComponent(fullName)}`);
   });
 });

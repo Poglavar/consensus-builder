@@ -44,6 +44,18 @@ test.describe('developer apartment funding authoring', () => {
     await rows.nth(1).locator('[data-apartment="priceInput"]').fill('1');
     await rows.nth(1).locator('[data-apartment="depositInput"]').fill('1');
     await rows.nth(1).locator('[data-apartment-drawing]').setInputFiles({ name: 'b.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7 drawing B') });
+    // Access is X-ray's way into the apartment: auto, point or corridor. A typed change raises no error.
+    await first.getByLabel('Access layout', { exact: true }).fill('corridor');
+    await first.getByLabel('Access layout', { exact: true }).press('Tab');
+    await expect(page.locator('#ephemeral-message-container')).not.toContainText('Cannot set properties');
+    // A third apartment added by mistake is removed again; the other two keep their entries.
+    await add.click();
+    await expect(rows).toHaveCount(3);
+    await rows.nth(2).locator('[data-apartment="unitId"]').fill('unit-mistake');
+    await rows.nth(2).getByRole('button', { name: 'Remove apartment' }).click();
+    await expect(rows).toHaveCount(2);
+    await expect(rows.nth(0).locator('[data-apartment="unitId"]')).toHaveValue('initial-id');
+    await expect(rows.nth(1).locator('[data-apartment="unitId"]')).toHaveValue('unit-b');
     await editor.locator('[data-apartments-project]').fill('fair-project');
     await editor.locator('[data-agreement-action="lens"]').click();
     // A crowdfunding round opens the Solana lens-set picker (f444a5c19) with no lens chosen.
@@ -61,7 +73,8 @@ test.describe('developer apartment funding authoring', () => {
     const [saved] = await storedAgreements(page);
     expect(saved.funding.apartments.units).toHaveLength(2);
     expect(saved.rule.lens).toEqual([E2E_LENS_MEMBER_KEY]);
-    expect(saved.funding.apartments.units[0]).toMatchObject({ unitId: 'unit-a', unit: '7::1', drawing: { name: 'a.pdf' }, priceUsdcAtomic: '10500000' });
+    expect(saved.funding.apartments.units[0]).toMatchObject({ unitId: 'unit-a', unit: '7::1', drawing: { name: 'a.pdf' }, priceUsdcAtomic: '10500000', access: 'corridor' });
+    expect(saved.funding.apartments.units[1].unitId).toBe('unit-b');
     const panel = await openStackAgreement(page);
     await openAgreementActions(page);
     await panel.locator('[data-agreement-action="edit"]').press('Enter');

@@ -4,6 +4,7 @@
 import { test, expect } from '../helpers/fixtures';
 import { openCity } from '../helpers/runtime';
 import { clickSheetButton } from '../helpers/app';
+import { followLink } from '../helpers/links';
 
 const BUILDING = 'zg::buildings::tower-1';
 const FLAT = { kind: 'flat', xrayBuilding: BUILDING, unit: '4::2', at: '45.80025,15.9822,19' };
@@ -207,4 +208,20 @@ test('an Activity row about an offer opens the offer and links the flat it trade
   await expect(row.locator('a.cb-link--external .cb-chain-mark')).toHaveAttribute('aria-label', 'Solana Devnet');
   await row.getByRole('button', { name: 'Open offer' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__openedOffers)).toEqual([OFFER, `local-${OFFER}`]);
+});
+
+test('an Activity row\'s Transaction link opens the explorer and its flat link opens the flat in X-ray', async ({ mockApi: page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const event = { id: 'live:homebuyer-02:2', source: 'live', ok: true, actor: { id: 'homebuyer-02', name: 'homebuyer-02', controller: 'algorithm', wallet: BUYER },
+    action: { type: 'take-offer', amount: '2.41' }, entity: { type: 'property-offer', id: OFFER }, asset: FLAT, cityId: 'zg',
+    message: 'homebuyer-02 took the listing of Storey 4, flat 2 at 2.41 USDC; the lens member confirms.',
+    occurredAt: '2026-11-27T19:55:52.425Z', recordedAt: '2026-11-27T19:55:52.425Z', transaction: 'tx-take-offer' };
+  await page.route('**/agent/activity**', route => route.fulfill({ json: { events: [event], count: 1, source: 'live' } }));
+  await openCity(page);
+  await page.evaluate(() => (window as any).openActivityPanel({ view: 'events' }));
+  const row = page.locator('#activity-sheet .activity-entry').filter({ hasText: 'took the listing' });
+  await followLink(page, row.locator('a.cb-link--external'), 'https://explorer.solana.com/tx/tx-take-offer?cluster=devnet');
+  // The flat link reloads the app on that flat in X-ray, with the offer's coin shown on it.
+  await followLink(page, row.getByRole('link', { name: 'View the flat in X-ray' }), url =>
+    url.searchParams.get('xrayBuilding') === BUILDING && url.searchParams.get('unit') === '4::2' && url.searchParams.get('offer') === OFFER);
 });

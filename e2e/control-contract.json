@@ -1005,13 +1005,6 @@
       ]
     },
     {
-      "id": "control-933329efc67fcd-1",
-      "source": "index.html",
-      "markup": "<button type=\"button\" id=\"building-source-settings-button\" class=\"btn\" onclick=\"openBuildingSourceSettings()\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
       "id": "control-467b58d67321b3-1",
       "source": "index.html",
       "markup": "<button type=\"button\" class=\"cb-link sheet-mode-action\" data-map-modes=\"photo\" data-open-mode=\"model\" data-reveal-control=\"highlight-use-residential\" data-i18n-key=\"threeMode.toggle.switchTo3d\" hidden>"
@@ -1979,32 +1972,6 @@
       "id": "control-ebbe45e85b4aaa-1",
       "source": "index.html",
       "markup": "<button type=\"button\" class=\"cb-tab parcel-tab-btn parcel-tab-btn--icon\" role=\"tab\" aria-selected=\"true\" id=\"parcel-propose-tab-button\" aria-controls=\"propose-tab\" data-parcel-tab-id=\"propose-tab\" onclick=\"(window.Parcels?.proposals?.switchParcelTab || window.switchParcelTab || function(){})(this, 'propose-tab')\" aria-label=\"Design\" title=\"Design\" data-i18n-key=\"proposalDrafts.tabs.design\" data-i18n-attr=\"aria-label,title\">",
-      "interaction": "click",
-      "controlType": "button",
-      "exempt": "Hosted parcel tabs are proxy entries in ClickStackNavigation; every 2D parcel-panel entry routes through ClickStack, and 3D uses its own parcel panel.",
-      "guards": [
-        {
-          "source": "css/click-stack-navigation.css",
-          "includes": ".has-content-tabs .parcel-tabs,"
-        },
-        {
-          "source": "js/click-stack/click-stack-navigation.js",
-          "includes": "selected.native?.getAttribute('aria-selected') !== 'true' && selected.native?.click();"
-        },
-        {
-          "source": "js/parcels/ui/parcel-panel.js",
-          "includes": "return global.ClickStack.showParcel(feature);"
-        },
-        {
-          "source": "js/click-stack/click-stack-panel.js",
-          "includes": "global.ClickStackNavigation?.content(body, kind, instance.id);"
-        }
-      ]
-    },
-    {
-      "id": "control-64247c70bf166b-1",
-      "source": "index.html",
-      "markup": "<button type=\"button\" class=\"cb-tab parcel-tab-btn parcel-tab-btn--icon\" role=\"tab\" aria-selected=\"false\" id=\"parcel-info-tab-button\" aria-controls=\"info-tab\" data-parcel-tab-id=\"info-tab\" onclick=\"(window.Parcels?.proposals?.switchParcelTab || window.switchParcelTab || function(){})(this, 'info-tab')\" aria-label=\"Info\" title=\"Info\" data-i18n-key=\"panel.parcel.tabInfo\" data-i18n-attr=\"aria-label,title\">",
       "interaction": "click",
       "controlType": "button",
       "exempt": "Hosted parcel tabs are proxy entries in ClickStackNavigation; every 2D parcel-panel entry routes through ClickStack, and 3D uses its own parcel panel.",
@@ -3372,13 +3339,6 @@
       ]
     },
     {
-      "id": "control-2f848331701846-1",
-      "source": "js/community/consultation.js",
-      "markup": "<button type=\"button\" class=\"community-pictures__open\" data-agreement-action=\"enlarge-picture\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
       "id": "control-675f8e3cb17951-1",
       "source": "js/agreement-panel.js",
       "markup": "<button type=\"button\" class=\"btn\" data-agreement-action=\"share\">",
@@ -3425,22 +3385,6 @@
       "markup": "<button type=\"button\" class=\"cb-link\" data-agreement-inspect=\"person\" data-agreement-object-id=\"${esc(owner.ownerKey)}\" aria-pressed=\"false\">"
     },
     {
-      "id": "control-5bf08e81c39db1-1",
-      "source": "js/agreement-panel.js",
-      "markup": "<button type=\"button\" class=\"cb-option agreement-panel-object\" data-agreement-inspect=\"output\" data-agreement-object-id=\"${esc(line.hash)}\" aria-pressed=\"false\"${line.hasGeometry ? '' : ' disabled'}>",
-      "interaction": "click",
-      "controlType": "button",
-      "exhaustiveVariants": true,
-      "variants": [
-        {
-          "name": "Select agreement output piece",
-          "attrs": {
-            "data-agreement-inspect": "output"
-          }
-        }
-      ]
-    },
-    {
       "id": "control-b36b8d2240109f-1",
       "source": "js/agreement-panel.js",
       "markup": "<button type=\"button\" class=\"cb-link\" data-agreement-inspect=\"${row.recipientKind === 'party' ? 'person' : esc(row.recipientKind)}\" data-agreement-object-id=\"${esc(row.ownerKey || row.recipientKind)}\" aria-pressed=\"false\">",
@@ -3472,22 +3416,6 @@
       "id": "control-e033046cb59a32-1",
       "source": "js/agreement-panel.js",
       "markup": "<button type=\"button\" class=\"btn btn-sm\" data-agreement-action=\"scheme-guide\">"
-    },
-    {
-      "id": "control-a95a3fa21ec212-1",
-      "source": "js/agreement-panel.js",
-      "markup": "<button type=\"button\" class=\"cb-option agreement-panel-object\" data-agreement-inspect=\"input\" data-agreement-object-id=\"${esc(parcel.parcelId)}\" aria-pressed=\"false\">",
-      "interaction": "click",
-      "controlType": "button",
-      "exhaustiveVariants": true,
-      "variants": [
-        {
-          "name": "Select agreement input parcel",
-          "attrs": {
-            "data-agreement-inspect": "input"
-          }
-        }
-      ]
     },
     {
       "id": "control-6a0ac8c8f5bd9d-1",
@@ -3724,7 +3652,15 @@
     {
       "id": "control-1a63f661f0b392-1",
       "source": "js/app-funnel.js",
-      "markup": "doc.createElement('button')"
+      "markup": "doc.createElement('button')",
+      "exempt": "The diagnostics question is asked only of recorded visitors: never on a local host or in an automated browser, which is where the coverage harness runs.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/app-funnel.js",
+          "includes": "return !['localhost', '127.0.0.1', '::1', '[::1]'].includes(host) && win.navigator?.webdriver !== true;"
+        }
+      ]
     },
     {
       "id": "control-fc4d6be8adec1e-1",
@@ -5682,7 +5618,16 @@
     {
       "id": "control-85b731d1b6d7a2-1",
       "source": "js/optional-tools-loader.js",
-      "markup": "doc.createElement(css ? 'link' : 'script')"
+      "markup": "doc.createElement(css ? 'link' : 'script')",
+      "exempt": "The optional-tools loader creates only <link> and <script> elements; it never creates a control.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/optional-tools-loader.js",
+          "pattern": "createElement\\(css \\? 'link' : 'script'\\)",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-7c1b90117029a0-1",
@@ -6501,284 +6446,6 @@
       ]
     },
     {
-      "id": "control-94dbf05c6c8fd3-1",
-      "source": "js/parcels/ui/proposal-actions.js",
-      "markup": "<button type=\"button\" class=\"cb-tile parcel-build-btn parcel-build-btn--${tool.key}\" onclick=\"BusyControl.track(this, () =>",
-      "exhaustiveVariants": true,
-      "variants": [
-        {
-          "name": "parcel-build-btn--buildings",
-          "classes": [
-            "parcel-build-btn--buildings"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => startParcelBuildTool('buildings'))"
-          }
-        },
-        {
-          "name": "parcel-build-btn--row",
-          "classes": [
-            "parcel-build-btn--row"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => startParcelBuildTool('row'))"
-          }
-        },
-        {
-          "name": "parcel-build-btn--parcelBased",
-          "classes": [
-            "parcel-build-btn--parcelBased"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => startParcelBuildTool('parcelBased'))"
-          }
-        },
-        {
-          "name": "parcel-build-btn--single",
-          "classes": [
-            "parcel-build-btn--single"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => startParcelBuildTool('single'))"
-          }
-        },
-        {
-          "name": "parcel-build-btn--parcel-layout",
-          "classes": [
-            "parcel-build-btn--parcel-layout"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => startParcelBuildTool('parcel-layout'))"
-          }
-        },
-        {
-          "name": "parcel-build-btn--park",
-          "classes": [
-            "parcel-build-btn--park"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => startParcelBuildTool('park'))"
-          }
-        },
-        {
-          "name": "parcel-build-btn--square",
-          "classes": [
-            "parcel-build-btn--square"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => startParcelBuildTool('square'))"
-          }
-        },
-        {
-          "name": "parcel-build-btn--lake",
-          "classes": [
-            "parcel-build-btn--lake"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => startParcelBuildTool('lake'))"
-          }
-        },
-        {
-          "name": "Open Block design editor",
-          "classes": [
-            "parcel-build-btn",
-            "parcel-build-btn--buildings"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => SiteTool.build('buildings'))"
-          }
-        },
-        {
-          "name": "Open Row houses plot flow",
-          "classes": [
-            "parcel-build-btn",
-            "parcel-build-btn--row"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => SiteTool.build('row'))"
-          }
-        },
-        {
-          "name": "Open Detached plot flow",
-          "classes": [
-            "parcel-build-btn",
-            "parcel-build-btn--parcelBased"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => SiteTool.build('parcelBased'))"
-          }
-        },
-        {
-          "name": "Open Freeform design editor",
-          "classes": [
-            "parcel-build-btn",
-            "parcel-build-btn--single"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => SiteTool.build('single'))"
-          }
-        },
-        {
-          "name": "Open Subdivide on a site with open ground",
-          "classes": [
-            "parcel-build-btn",
-            "parcel-build-btn--parcel-layout"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => SiteTool.build('parcel-layout'))"
-          }
-        },
-        {
-          "name": "Create a Park on the authored site",
-          "classes": [
-            "parcel-build-btn",
-            "parcel-build-btn--park"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => SiteTool.build('park'))"
-          }
-        },
-        {
-          "name": "Create a Square on the authored site",
-          "classes": [
-            "parcel-build-btn",
-            "parcel-build-btn--square"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => SiteTool.build('square'))"
-          }
-        },
-        {
-          "name": "Create a Lake on the authored site",
-          "classes": [
-            "parcel-build-btn",
-            "parcel-build-btn--lake"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => SiteTool.build('lake'))"
-          }
-        }
-      ],
-      "dispatchEvidence": "buildPaletteHtml reuses this source for the parcel palette and SiteTool palette. Each tool key and handler context has a separate assertion-backed click requirement; the SiteTool palette omits Ownership.",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-100ef20080f4a1-1",
-      "source": "js/parcels/ui/proposal-actions.js",
-      "markup": "<button type=\"button\" class=\"cb-tile parcel-build-btn parcel-transport-btn parcel-transport-btn--${tool.key}\" onclick=\"BusyControl.track(this, () =>",
-      "exhaustiveVariants": true,
-      "variants": [
-        {
-          "name": "Fit a road in the parcel",
-          "classes": [
-            "parcel-transport-btn--roadInParcel"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => startParcelTransportTool('roadInParcel'))"
-          },
-          "interaction": "click"
-        },
-        {
-          "name": "Fit a road in the site",
-          "classes": [
-            "parcel-transport-btn--roadInParcel"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => SiteTool.transport('roadInParcel'))"
-          },
-          "interaction": "click"
-        },
-        {
-          "name": "Place a road station",
-          "classes": [
-            "parcel-transport-btn--roadStation"
-          ],
-          "attrs": {
-            "data-station-type": "bus",
-            "onclick": "BusyControl.track(this, () => startParcelTransportTool('roadStation'))"
-          },
-          "interaction": "click"
-        },
-        {
-          "name": "Place a road station in the site",
-          "classes": [
-            "parcel-transport-btn--roadStation"
-          ],
-          "attrs": {
-            "data-station-type": "bus",
-            "onclick": "BusyControl.track(this, () => SiteTool.transport('roadStation'))"
-          },
-          "interaction": "click"
-        },
-        {
-          "name": "Place a track station",
-          "classes": [
-            "parcel-transport-btn--trackStation"
-          ],
-          "attrs": {
-            "data-station-type": "track",
-            "onclick": "BusyControl.track(this, () => startParcelTransportTool('trackStation'))"
-          },
-          "interaction": "click"
-        },
-        {
-          "name": "Place a track station in the site",
-          "classes": [
-            "parcel-transport-btn--trackStation"
-          ],
-          "attrs": {
-            "data-station-type": "track",
-            "onclick": "BusyControl.track(this, () => SiteTool.transport('trackStation'))"
-          },
-          "interaction": "click"
-        },
-        {
-          "name": "Open the manual road drawing tool",
-          "classes": [
-            "parcel-transport-btn--road"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => startParcelTransportTool('road'))"
-          },
-          "interaction": "click"
-        },
-        {
-          "name": "Open the manual road drawing tool from a site",
-          "classes": [
-            "parcel-transport-btn--road"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => SiteTool.transport('road'))"
-          },
-          "interaction": "click"
-        },
-        {
-          "name": "Open the manual track drawing tool with curvature constraints",
-          "classes": [
-            "parcel-transport-btn--track"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => startParcelTransportTool('track'))"
-          },
-          "interaction": "click"
-        },
-        {
-          "name": "Open the manual track drawing tool from a site",
-          "classes": [
-            "parcel-transport-btn--track"
-          ],
-          "attrs": {
-            "onclick": "BusyControl.track(this, () => SiteTool.transport('track'))"
-          },
-          "interaction": "click"
-        }
-      ],
-      "dispatchEvidence": "buildPaletteHtml reuses this source for the parcel palette and SiteTool palette. Each tool key and handler context has a separate assertion-backed click requirement; the SiteTool palette omits Ownership.",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
       "id": "control-d1208daa7a9022-1",
       "source": "js/parcels/ui/proposal-actions.js",
       "markup": "document.createElement('button')"
@@ -6946,7 +6613,16 @@
     {
       "id": "control-40854bf491d33e-1",
       "source": "js/planning/permitted-advisor.js",
-      "markup": "document.createElement(tag)"
+      "markup": "document.createElement(tag)",
+      "exempt": "The Permitted check render() factory builds only headings, paragraphs, lists and spans; it never creates a control.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/planning/permitted-advisor.js",
+          "pattern": "document\\.createElement\\(tag\\)",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-017d0ecb7cbc08-1",
@@ -7944,7 +7620,7 @@
       "guards": [
         {
           "source": "css/map.css",
-          "includes": "#click-stack #proposal-details-panel.is-hosted .proposal-primary-actions > .btn.btn-download-design {"
+          "includes": "#click-stack #proposal-details-panel.is-hosted .proposal-primary-actions > .btn.btn-download-design,"
         },
         {
           "source": "js/proposals/details-panel.js",
@@ -7961,54 +7637,23 @@
       ]
     },
     {
-      "id": "control-08edf049b57aee-1",
-      "source": "js/proposals/details-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-duplicate-design\" onclick=\"startDesignDuplication(${inlineJsArg(proposalKey)})\" title=\"${tProposal('panel.proposal.actions.duplicateDesignHint', 'Move a copy with the pointer and click to place a new design.')}\" aria-label=\"${tProposal('panel.proposal.actions.duplicateDesign', 'Duplicate')}\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-5a4fdc851e01e1-1",
-      "source": "js/proposals/details-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-quiet btn-cross-section\" onclick=\"RoadActions.runAction('crossSection', RoadActions.factsFor(${inlineJsArg(proposalKey)}))\" title=\"${safeAgentText(crossSectionHint)}\" aria-label=\"${safeAgentText(crossSectionHint)}\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
       "id": "control-ba296a380ce6fc-1",
       "source": "js/proposals/details-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-quiet btn-cross-section\" disabled aria-disabled=\"true\" aria-describedby=\"proposal-cross-section-note\">"
-    },
-    {
-      "id": "control-3d37472a6fc466-1",
-      "source": "js/proposals/details-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-edit-geometry\" onclick=\"editProposalGeometry(${inlineJsArg(proposalKey)})\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-63c7ebc4986e89-1",
-      "source": "js/proposals/details-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-courtyard-layout\" onclick=\"BusyControl.track(this, () =>"
-    },
-    {
-      "id": "control-f23a3c9e1fc53a-1",
-      "source": "js/proposals/details-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-compare-proposal\" aria-pressed=\"${beforeAfter.isActive(proposalKey) ? 'true' : 'false'}\" onclick=\"BusyControl.track(this, () =>",
-      "interaction": "click",
-      "controlType": "button"
+      "markup": "<button type=\"button\" class=\"btn btn-quiet btn-cross-section\" disabled aria-disabled=\"true\" aria-describedby=\"proposal-cross-section-note\">",
+      "exempt": "The cross-section placeholder for a design without a road is written disabled with its explanatory note; no code enables it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/proposals/details-panel.js",
+          "pattern": "btn btn-quiet btn-cross-section\" disabled aria-disabled=\"true\"",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-dbe316f09d1072-1",
       "source": "js/proposals/details-panel.js",
       "markup": "<button type=\"button\" class=\"btn btn-drive-proposal\" onclick=\"driveTrackProposalIn3DSim(${inlineJsArg(proposalKey)})\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-fb97f1b1e16464-1",
-      "source": "js/proposals/details-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-convert-freeform\" onclick=\"convertProposalToFreeform(${inlineJsArg(proposalKey)})\" title=\"${safeAgentText(tProposal('panel.proposal.actions.convertToFreeformHint', 'Keep the rule\\'s massing at the greatest height it allows, as one building you edit directly. The rule\\'s parameters no longer apply afterwards.'))}\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -9668,18 +9313,19 @@
       "markup": "doc.createElement('button')"
     },
     {
-      "id": "control-33d052f4cfec20-1",
-      "source": "js/three-mode.js",
-      "markup": "<input id=\"${id}\" type=\"range\" class=\"parcel-panel-price-slider\" data-role=\"${role}\" aria-describedby=\"${id}-source\" min=\"${price.min}\" max=\"${price.max}\" step=\"${price.step}\" value=\"${price.perSqm ?? price.min}\"${price.perSqm === null && !settable ? ' disabled' : ''}>",
-      "interaction": "change",
-      "controlType": "range"
-    },
-    {
       "id": "control-0f72c2ba2aa79f-1",
       "source": "js/three-mode.js",
       "markup": "document.createElement('button')",
       "interaction": "click",
-      "controlType": "button"
+      "controlType": "button",
+      "exempt": "The model view Custom site button is always wrapped by MapShell.gateMapAction, which disables it; its function is reached through the gate pill that switches to 2D.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/ui/map-shell.js",
+          "includes": "control.disabled = true"
+        }
+      ]
     },
     {
       "id": "control-0f72c2ba2aa79f-2",
@@ -11408,6 +11054,3028 @@
       "markup": "<a class=\"btn btn-primary\" href=\"/\">",
       "interaction": "click",
       "controlType": "button"
+    },
+    {
+      "id": "control-b4ef559d2efa06-1",
+      "source": "404.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-1e16a34127b22a-1",
+      "source": "404.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-72e4569e5ad255-1",
+      "source": "404.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-942ac94e5f260f-1",
+      "source": "actor-explorer.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-08d7c63be61c8e-1",
+      "source": "actor-explorer.html",
+      "markup": "<a class=\"cb-link\" href=\"/hackathon-demo.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-8d8699c4f3b68c-1",
+      "source": "actor-explorer.html",
+      "markup": "<a class=\"cb-link\" href=\"/deck.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6d2331876dd932-1",
+      "source": "actor-explorer.html",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"https://x.com/UrbanGameTheory\" target=\"_blank\" rel=\"me noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-5818aaf9645fbc-1",
+      "source": "deck.html",
+      "markup": "<a class=\"deck-skip\" href=\"#slide-1\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-104e9920f50cdc-1",
+      "source": "deck.html",
+      "markup": "<a class=\"variant-brand\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f206a24ee908db-1",
+      "source": "deck.html",
+      "markup": "<a href=\"/deck.html\" aria-current=\"page\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a9622817e3d7b0-1",
+      "source": "deck.html",
+      "markup": "<a href=\"/deck2.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-72ecc2852d6242-1",
+      "source": "deck.html",
+      "markup": "<a href=\"/deck3.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-72655bb7c2b3ca-1",
+      "source": "deck.html",
+      "markup": "<a class=\"text-link\" href=\"#slide-2\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-1933cf36c36816-1",
+      "source": "deck.html",
+      "markup": "<a class=\"text-link\" href=\"/hackathon-demo.html#judge-path\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-91e09bb6a911a6-1",
+      "source": "deck.html",
+      "markup": "<a href=\"/actor-explorer.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-5aecc3fa539392-1",
+      "source": "deck.html",
+      "markup": "<a class=\"solid-link\" href=\"/hackathon-demo.html#judge-path\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-fb3fcc5d9b73e1-1",
+      "source": "deck.html",
+      "markup": "<a class=\"text-link\" href=\"/?world=1\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-7e074fc201f1ff-1",
+      "source": "deck.html",
+      "markup": "<a href=\"https://x.com/UrbanGameTheory\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0e8f87920080e8-1",
+      "source": "deck.html",
+      "markup": "<a href=\"#slide-1\" aria-label=\"Slide 1: Bet on cities\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-32cd399a947292-1",
+      "source": "deck.html",
+      "markup": "<a href=\"#slide-2\" aria-label=\"Slide 2: The opportunity\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4c7f6bfece74a3-1",
+      "source": "deck.html",
+      "markup": "<a href=\"#slide-3\" aria-label=\"Slide 3: The market\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9bef0bf287c939-1",
+      "source": "deck.html",
+      "markup": "<a href=\"#slide-4\" aria-label=\"Slide 4: Belief and action\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9babdd982bb1c0-1",
+      "source": "deck.html",
+      "markup": "<a href=\"#slide-5\" aria-label=\"Slide 5: Evidence\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b820ecdb5b49b5-1",
+      "source": "deck.html",
+      "markup": "<a href=\"#slide-6\" aria-label=\"Slide 6: Working prototype\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-874828f9c559f3-1",
+      "source": "deck.html",
+      "markup": "<a href=\"#slide-7\" aria-label=\"Slide 7: The next step\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0dc127cfcab017-1",
+      "source": "deck2.html",
+      "markup": "<a class=\"deck-skip\" href=\"#slide-1\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d71a647837b7fe-1",
+      "source": "deck2.html",
+      "markup": "<a class=\"deck-brand\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9f0dbfb2dd8688-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"/hackathon-demo.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-91a650dd0a82e2-1",
+      "source": "deck2.html",
+      "markup": "<a class=\"pitch-link\" href=\"/hackathon-demo.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a8148e2f3316c5-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"https://api.urbangametheory.xyz/agent/discovery\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ce2c97f70f6990-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"/actor-explorer.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-adfb77d3b8fc65-1",
+      "source": "deck2.html",
+      "markup": "<a class=\"pitch-cta\" href=\"/hackathon-demo.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6732b81a00b182-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-5d30f55e57b3d2-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"/deck.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-96a636900e2f72-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"/deck3.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d7d4b29e866b11-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"https://x.com/UrbanGameTheory\" target=\"_blank\" rel=\"me noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6a0ef363a57cb1-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"https://github.com/Poglavar/consensus-builder/tree/colosseum-worlds-fair\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f41abf6aab4379-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"#slide-1\" aria-label=\"Slide 1\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4f2b903fb6bb86-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"#slide-2\" aria-label=\"Slide 2\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-300527ce56b817-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"#slide-3\" aria-label=\"Slide 3\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-049de6fdb85f7f-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"#slide-4\" aria-label=\"Slide 4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6504341d2cffc2-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"#slide-5\" aria-label=\"Slide 5\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0418846d12e3ff-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"#slide-6\" aria-label=\"Slide 6\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-e52dac5372c756-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"#slide-7\" aria-label=\"Slide 7\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ab0dc31bba3cf2-1",
+      "source": "deck3.html",
+      "markup": "<a class=\"deck-skip\" href=\"#slide-1\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c42df72f80b5bd-1",
+      "source": "deck3.html",
+      "markup": "<a class=\"variant-brand\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9cc43aee1ad1e9-1",
+      "source": "deck3.html",
+      "markup": "<a href=\"/deck.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0339f8f33cc272-1",
+      "source": "deck3.html",
+      "markup": "<a href=\"/deck2.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0d0b23939185ac-1",
+      "source": "deck3.html",
+      "markup": "<a href=\"/deck3.html\" aria-current=\"page\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0c9a9bb849cb72-1",
+      "source": "deck3.html",
+      "markup": "<a class=\"text-link\" href=\"#slide-2\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-28bb23b426841f-1",
+      "source": "deck3.html",
+      "markup": "<a class=\"text-link\" href=\"/how-to-use-park-square.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-175263a401e8b8-1",
+      "source": "deck3.html",
+      "markup": "<a class=\"solid-link\" href=\"/?world=1\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-8728effe8f658e-1",
+      "source": "deck3.html",
+      "markup": "<a class=\"text-link\" href=\"/hackathon-demo.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9da7e63069aa89-1",
+      "source": "deck3.html",
+      "markup": "<a href=\"https://x.com/UrbanGameTheory\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-e48a4079d68e44-1",
+      "source": "deck3.html",
+      "markup": "<a href=\"#slide-1\" aria-label=\"Slide 1: A better place\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-61d0313de0ac01-1",
+      "source": "deck3.html",
+      "markup": "<a href=\"#slide-2\" aria-label=\"Slide 2: Visual planning\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4c5046c125f580-1",
+      "source": "deck3.html",
+      "markup": "<a href=\"#slide-3\" aria-label=\"Slide 3: Voluntary cooperation\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-230a0ccf40ba71-1",
+      "source": "deck3.html",
+      "markup": "<a href=\"#slide-4\" aria-label=\"Slide 4: Communities in Africa\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ee271cf574577c-1",
+      "source": "deck3.html",
+      "markup": "<a href=\"#slide-5\" aria-label=\"Slide 5: Donations and pledges\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-1219fc6e718258-1",
+      "source": "deck3.html",
+      "markup": "<a href=\"#slide-6\" aria-label=\"Slide 6: A shared workspace\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-cd33b047682f2a-1",
+      "source": "deck3.html",
+      "markup": "<a href=\"#slide-7\" aria-label=\"Slide 7: Community pilots\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-805dba8718da53-1",
+      "source": "feedback.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-8ce01c268c7574-1",
+      "source": "hackathon-demo.html",
+      "markup": "<a class=\"hd-cta hd-cta--primary\" href=\"/?reduceMotion=1\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a6ef25457975a9-1",
+      "source": "hackathon-demo.html",
+      "markup": "<a class=\"hd-cta\" href=\"/deck.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-09ffcee394b305-1",
+      "source": "hackathon-demo.html",
+      "markup": "<a class=\"hd-cta\" href=\"/actor-explorer.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d29d1d4f3bb92f-1",
+      "source": "hackathon-demo.html",
+      "markup": "<a class=\"hd-cta\" href=\"https://x.com/UrbanGameTheory\" target=\"_blank\" rel=\"me noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-88cb968363d96d-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d86df1a8f9944b-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-segmented__option\" href=\"kako-koristiti-zgrade.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-3fe35e911cfc73-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a aria-current=\"page\" class=\"cb-segmented__option\" href=\"how-to-use-buildings.html\" hreflang=\"en\" lang=\"en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-036ed0f3561ae7-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/freeform.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c62eea3d08bf7d-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/freeform.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ef5e8ad230757e-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/freeform.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d034a0a05bb41e-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/block.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-99412a345c3094-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/block.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b23b0e981ad78c-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/block.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-dd0c48fd3b7542-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/row.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-64f95fbddf10b8-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/row.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-48bd3e5c1c2f19-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/row.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-796e6c3bb89f08-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/detached.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d4c733cbc60720-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/detached.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d645366b905edf-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/detached.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d8a2a98ef5972b-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-afe749c7ce378f-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-link\" href=\"index.html?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0f78af4e6e90f3-1",
+      "source": "how-to-use-buildings.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9d09c1fa94fbcd-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c79964c67ab96a-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a class=\"cb-segmented__option\" href=\"kako-koristiti-park-trg.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-bbdc39ca72fc23-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a aria-current=\"page\" class=\"cb-segmented__option\" href=\"how-to-use-park-square.html\" hreflang=\"en\" lang=\"en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b12719e8c0d893-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/park.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-5e2329eb7d4430-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/park.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ca42d789f9a9b8-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/park.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-59b7839e3f4bf9-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/square.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6d85137bd2ffb0-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/square.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a121fe8a32c755-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/square.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a03482c0d49095-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/lake.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-e0c971a14a8ec2-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/lake.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-48f63a5623b942-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/lake.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-13cf223299adc9-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use-views.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-12f851859f57bf-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d5d7eead58c7a2-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a class=\"cb-link\" href=\"index.html?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-bab79beb8eaf0c-1",
+      "source": "how-to-use-park-square.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-505769e07fc47f-1",
+      "source": "how-to-use-reparcellization.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-bdddb1bc28f245-1",
+      "source": "how-to-use-reparcellization.html",
+      "markup": "<a class=\"cb-segmented__option\" href=\"kako-koristiti-reparcelacija.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-bee0c20c61d4c2-1",
+      "source": "how-to-use-reparcellization.html",
+      "markup": "<a aria-current=\"page\" class=\"cb-segmented__option\" href=\"how-to-use-reparcellization.html\" hreflang=\"en\" lang=\"en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-659ed4ad6487d2-1",
+      "source": "how-to-use-reparcellization.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/readjustment.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-7d87bf489d2225-1",
+      "source": "how-to-use-reparcellization.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/readjustment.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-8d65cee0fdbfc8-1",
+      "source": "how-to-use-reparcellization.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/readjustment.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-cd75ad4c1e5344-1",
+      "source": "how-to-use-reparcellization.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-99788e208b94b6-1",
+      "source": "how-to-use-reparcellization.html",
+      "markup": "<a class=\"cb-link\" href=\"index.html?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c60348a7de81d3-1",
+      "source": "how-to-use-reparcellization.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-02d5d4439f3690-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-1a913f8d232d46-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a class=\"cb-segmented__option\" href=\"kako-koristiti-cesta.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-3db49b97201791-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a aria-current=\"page\" class=\"cb-segmented__option\" href=\"how-to-use-road.html\" hreflang=\"en\" lang=\"en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-1aa990a039abce-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/road.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f05b7bc4ab3929-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/road.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-65cb9e32623af9-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/road.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-865b795bca9c4d-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/track.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-33c3d74be89c96-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/track.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9c928a953425c0-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/track.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f36368bf43c4e5-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/station.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-716b5c5d71cf11-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/station.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f0850a29fae2f8-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/station.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ec91f7de8c2918-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-03de3ac6e97922-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a class=\"cb-link\" href=\"index.html?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-801c6b437b7fc9-1",
+      "source": "how-to-use-road.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-5e204fb4171218-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b55ab5094cd01f-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a class=\"cb-segmented__option\" href=\"kako-koristiti-prikazi.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a94ad803440089-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a aria-current=\"page\" class=\"cb-segmented__option\" href=\"how-to-use-views.html\" hreflang=\"en\" lang=\"en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-69d7310394904f-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/block.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ff46395d1338fd-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/block.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f554ef52bcb91b-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/block.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-2084c5b12c52bb-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use-reparcellization.html#watch-automatic\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4f62432e33ab8b-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/counterproposal.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-368021cb2a2f4a-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/counterproposal.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-dad4823815ca42-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/counterproposal.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-418272d659bc8c-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-418272d659bc8c-2",
+      "source": "how-to-use-views.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9d1b26df120234-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a class=\"cb-link\" href=\"index.html?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-80f5130a29aad2-1",
+      "source": "how-to-use-views.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-250858192d6005-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-82ff75604c97a0-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"cb-segmented__option\" href=\"kako-koristiti.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-1554557c4d74f6-1",
+      "source": "how-to-use.html",
+      "markup": "<a aria-current=\"page\" class=\"cb-segmented__option\" href=\"how-to-use.html\" hreflang=\"en\" lang=\"en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-df0fd4f99bca90-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use-buildings.html#freeform\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c8c83cbcc5e39d-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"video-card\" href=\"how-to-use-buildings.html#watch-block\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b44cf5e31e8871-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"video-card\" href=\"how-to-use-buildings.html#watch-row\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-dc0817fb54b27f-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"video-card\" href=\"how-to-use-buildings.html#watch-detached\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a150af664b0692-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"video-card\" href=\"how-to-use-buildings.html#watch-house\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-46d6e32cfe2c0f-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"video-card\" href=\"how-to-use-reparcellization.html#watch-automatic\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-5fd169d005ec9d-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"video-card\" href=\"how-to-use-park-square.html#watch-park\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-70b5f34caa97c9-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"video-card\" href=\"how-to-use-park-square.html#watch-square\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c4445d3c5c904d-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"video-card\" href=\"how-to-use-park-square.html#watch-lake\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0a1a941cc29e41-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"video-card\" href=\"how-to-use-road.html#watch-road\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b3a0190f297d42-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"video-card\" href=\"how-to-use-road.html#watch-track\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-408980c59239c9-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"video-card\" href=\"how-to-use-road.html#watch-station\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-840b67e6b480ca-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"video-card\" href=\"how-to-use-views.html#watch-counterproposal\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-df0fd4f99bca90-2",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use-buildings.html#freeform\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-16d77727e76889-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use-buildings.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-69e3211c4ce867-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use-park-square.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-671fb1c14ede20-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use-reparcellization.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b1f4718fe0a259-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use-road.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0ea6627e971ff0-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use-views.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ba034ae5834389-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"cb-link\" href=\"how-to-use.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4e110c1ea34f94-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"cb-link\" href=\"index.html?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4fddead6a87cb0-1",
+      "source": "how-to-use.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c14d2a94bd3eff-1",
+      "source": "index.html",
+      "markup": "<button type=\"button\" id=\"building-source-settings-button\" class=\"btn planning-sources-button\" onclick=\"openBuildingSourceSettings()\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-6d53c445c4a595-1",
+      "source": "index.html",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"https://faucet.solana.com\" target=\"_blank\" rel=\"noopener noreferrer\" data-i18n-key=\"bets.how.faucetSol\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-93316a57f0fd84-1",
+      "source": "index.html",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"https://faucet.circle.com\" target=\"_blank\" rel=\"noopener noreferrer\" data-i18n-key=\"bets.how.faucetUsdc\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-95d0d0ae4b0ee8-1",
+      "source": "index.html",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"https://t.me/urbangametheory\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-58fbadace65520-1",
+      "source": "index.html",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"https://x.com/UrbanGameTheory\" target=\"_blank\" rel=\"me noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9aa6647b4e9073-1",
+      "source": "index.html",
+      "markup": "<a class=\"cb-link\" href=\"/urban-planning.html\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "The About paragraph is replaced at load by the translated HTML of sidebar.info.aboutParagraph (i18n.js), so these source anchors never reach the page; the rendered links are runtime controls.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "index.html",
+          "includes": "data-i18n-key=\"sidebar.info.aboutParagraph\" data-i18n-attr=\"html\""
+        }
+      ]
+    },
+    {
+      "id": "control-18819bbbc4ae35-1",
+      "source": "index.html",
+      "markup": "<a class=\"cb-link\" href=\"/hackathon-demo.html\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "The About paragraph is replaced at load by the translated HTML of sidebar.info.aboutParagraph (i18n.js), so these source anchors never reach the page; the rendered links are runtime controls.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "index.html",
+          "includes": "data-i18n-key=\"sidebar.info.aboutParagraph\" data-i18n-attr=\"html\""
+        }
+      ]
+    },
+    {
+      "id": "control-d3a8b001765a3f-1",
+      "source": "index.html",
+      "markup": "<a class=\"cb-link\" href=\"/deck.html\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "The About paragraph is replaced at load by the translated HTML of sidebar.info.aboutParagraph (i18n.js), so these source anchors never reach the page; the rendered links are runtime controls.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "index.html",
+          "includes": "data-i18n-key=\"sidebar.info.aboutParagraph\" data-i18n-attr=\"html\""
+        }
+      ]
+    },
+    {
+      "id": "control-a439a04570731c-1",
+      "source": "index.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "The About paragraph is replaced at load by the translated HTML of sidebar.info.aboutParagraph (i18n.js), so these source anchors never reach the page; the rendered links are runtime controls.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "index.html",
+          "includes": "data-i18n-key=\"sidebar.info.aboutParagraph\" data-i18n-attr=\"html\""
+        }
+      ]
+    },
+    {
+      "id": "control-883a9ac4cebfad-1",
+      "source": "index.html",
+      "markup": "<button type=\"button\" class=\"cb-tab parcel-tab-btn parcel-tab-btn--icon\" role=\"tab\" aria-selected=\"false\" id=\"parcel-measurements-tab-button\" aria-controls=\"measurements-tab\" data-parcel-tab-id=\"measurements-tab\" onclick=\"(window.Parcels?.proposals?.switchParcelTab || window.switchParcelTab || function(){})(this, 'measurements-tab')\" aria-label=\"Measurements\" title=\"Measurements\" data-i18n-key=\"panel.parcel.tabMeasurements\" data-i18n-attr=\"aria-label,title\">",
+      "interaction": "click",
+      "controlType": "button",
+      "exempt": "Hosted parcel tabs are proxy entries in ClickStackNavigation; every 2D parcel-panel entry routes through ClickStack, and 3D uses its own parcel panel.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "css/click-stack-navigation.css",
+          "includes": ".has-content-tabs .parcel-tabs,"
+        },
+        {
+          "source": "js/click-stack/click-stack-navigation.js",
+          "includes": "selected.native?.getAttribute('aria-selected') !== 'true' && selected.native?.click();"
+        },
+        {
+          "source": "js/parcels/ui/parcel-panel.js",
+          "includes": "return global.ClickStack.showParcel(feature);"
+        }
+      ]
+    },
+    {
+      "id": "control-cc51563bf5b15f-1",
+      "source": "js/actor-explorer.js",
+      "markup": "<a class=\"cb-link activity-asset-link\" href=\"${escapeHtml(assetUrl)}\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f4d09d5a5dbb9e-1",
+      "source": "js/actor-explorer.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"https://explorer.solana.com/tx/${encodeURIComponent(event.transaction)}?cluster=devnet\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-388d7f69382c2b-1",
+      "source": "js/agreement-dialog.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${esc(chosen.source.url)}\" target=\"_blank\" rel=\"noopener\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-5531b88d58a872-1",
+      "source": "js/agreement-dialog.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${esc(test.link.url)}\" target=\"_blank\" rel=\"noopener\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d3c659555ed94f-1",
+      "source": "js/agreement-dialog.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${esc(set.source.url)}\" target=\"_blank\" rel=\"noopener\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-5531b88d58a872-2",
+      "source": "js/agreement-dialog.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${esc(test.link.url)}\" target=\"_blank\" rel=\"noopener\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a44a89a48a04a6-1",
+      "source": "js/agreement-dialog.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${esc(`${root.OsmAccount.SITE}/changeset/${eligibility.saved.changeset}`)}\" target=\"_blank\" rel=\"noopener\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0737a2688b4aac-1",
+      "source": "js/agreement-dialog.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${esc(edit)}\" target=\"_blank\" rel=\"noopener\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-75cb4f3dc415d0-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<a class=\"cb-link cb-link--external agreement-chain-account\" href=\"${esc(link)}\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"${esc(ref.account)}\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-60524e59848fc0-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<button type=\"button\" class=\"cb-link cb-link--quiet agreement-panel-sort\" data-agreement-sort=\"${key}\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-0ec47d160c40c8-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<button type=\"button\" class=\"cb-link\" data-agreement-inspect=\"${kind}\" data-agreement-object-id=\"${esc(row.id)}\" aria-pressed=\"false\"${row.disabled ? ' disabled' : ''}>",
+      "interaction": "click",
+      "controlType": "button",
+      "variants": [
+        {
+          "name": "Select agreement output piece",
+          "attrs": {
+            "data-agreement-inspect": "output"
+          }
+        },
+        {
+          "name": "Select agreement input parcel",
+          "attrs": {
+            "data-agreement-inspect": "input"
+          }
+        }
+      ]
+    },
+    {
+      "id": "control-2d508793a30713-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<input type=\"search\" class=\"agreement-panel-filter\" data-agreement-filter=\"${kind}\" aria-label=\"${esc(tr('agreement.land.search', 'Search parcels'))}\" placeholder=\"${esc(tr('agreement.land.search', 'Search parcels'))}\">",
+      "interaction": "change",
+      "controlType": "search"
+    },
+    {
+      "id": "control-7dc3a54e8357ea-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<a class=\"cb-link cb-link--external\" data-agreement-funding-wallet=\"${role}\"` + ` href=\"${esc(url)}\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"${esc(label)} · ${esc(address)} · Solana Explorer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9f9ac8729e4de7-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<a class=\"cb-link\" target=\"_blank\" rel=\"noopener\" href=\"${esc(win.LensLinks.pageUrl({ agreement: agreement.published.cid, city: agreement.city }))}\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9a2b297ca00f35-1",
+      "source": "js/area-monitor/ui.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${escapeHtml(monitor.eojnUrl)}\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-48b9d5dc2773ed-1",
+      "source": "js/area-monitor/ui.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${escapeHtml(monitor.skyscraperCityUrl)}\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-df684fb4e6d7af-1",
+      "source": "js/basemap-offer.js",
+      "markup": "doc.createElement('button')",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-6548869eb61b17-1",
+      "source": "js/browser-source-readers.js",
+      "markup": "<a href=\"https://www.openstreetmap.org/copyright\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "Base-map attribution HTML: the main map has no attribution control; map-credits.js parses these strings (creditParts) and renders its own links, which are covered.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/map-core.js",
+          "includes": "attributionControl: false"
+        },
+        {
+          "source": "js/ui/map-credits.js",
+          "includes": "creditParts"
+        }
+      ]
+    },
+    {
+      "id": "control-e5aafe493b0996-1",
+      "source": "js/browser-source-readers.js",
+      "markup": "<a href=\"https://www.maptiler.com/copyright/\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "Base-map attribution HTML: the main map has no attribution control; map-credits.js parses these strings (creditParts) and renders its own links, which are covered.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/map-core.js",
+          "includes": "attributionControl: false"
+        },
+        {
+          "source": "js/ui/map-credits.js",
+          "includes": "creditParts"
+        }
+      ]
+    },
+    {
+      "id": "control-6548869eb61b17-2",
+      "source": "js/browser-source-readers.js",
+      "markup": "<a href=\"https://www.openstreetmap.org/copyright\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "Base-map attribution HTML: the main map has no attribution control; map-credits.js parses these strings (creditParts) and renders its own links, which are covered.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/map-core.js",
+          "includes": "attributionControl: false"
+        },
+        {
+          "source": "js/ui/map-credits.js",
+          "includes": "creditParts"
+        }
+      ]
+    },
+    {
+      "id": "control-eb31299be01812-1",
+      "source": "js/browser-source-readers.js",
+      "markup": "<a href=\"https://openfreemap.org/\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "Base-map attribution HTML: the main map has no attribution control; map-credits.js parses these strings (creditParts) and renders its own links, which are covered.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/map-core.js",
+          "includes": "attributionControl: false"
+        },
+        {
+          "source": "js/ui/map-credits.js",
+          "includes": "creditParts"
+        }
+      ]
+    },
+    {
+      "id": "control-e81a8316061873-1",
+      "source": "js/browser-source-readers.js",
+      "markup": "<a href=\"https://www.openmaptiles.org/\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "Base-map attribution HTML: the main map has no attribution control; map-credits.js parses these strings (creditParts) and renders its own links, which are covered.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/map-core.js",
+          "includes": "attributionControl: false"
+        },
+        {
+          "source": "js/ui/map-credits.js",
+          "includes": "creditParts"
+        }
+      ]
+    },
+    {
+      "id": "control-6548869eb61b17-3",
+      "source": "js/browser-source-readers.js",
+      "markup": "<a href=\"https://www.openstreetmap.org/copyright\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "Base-map attribution HTML: the main map has no attribution control; map-credits.js parses these strings (creditParts) and renders its own links, which are covered.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/map-core.js",
+          "includes": "attributionControl: false"
+        },
+        {
+          "source": "js/ui/map-credits.js",
+          "includes": "creditParts"
+        }
+      ]
+    },
+    {
+      "id": "control-a8e6fa72c32497-1",
+      "source": "js/community/consultation.js",
+      "markup": "<button type=\"button\" class=\"cb-link community-pictures__open\" data-agreement-action=\"enlarge-picture\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-d4cda5bc73dc55-1",
+      "source": "js/community/consultation.js",
+      "markup": "<a href=\"${esc(did().documentUrl(organiser))}\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-39eab82688e3e6-1",
+      "source": "js/community/voting-roster.js",
+      "markup": "<a class=\"cb-link\" href=\"${esc(source.url)}\" target=\"_blank\" rel=\"noopener\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-fc8bf247b75fa3-1",
+      "source": "js/community/voting-ui.js",
+      "markup": "<a class=\"cb-link\" href=\"${esc(source.url)}\" target=\"_blank\" rel=\"noopener\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6f916a13137651-1",
+      "source": "js/economic-source-settings.js",
+      "markup": "document.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-2d068912a19be0-1",
+      "source": "js/ens/ens-name.js",
+      "markup": "<a class=\"cb-badge cb-link--external ens-name-chip\" href=\"${escapeHtml(ensAppUrl(name))}\" target=\"_blank\"` + ` rel=\"noopener noreferrer\" title=\"${viewLabel}: ${fullName}\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b4cb9ae5a8ab28-1",
+      "source": "js/lens-picker.js",
+      "markup": "<a class=\"cb-link\" href=\"${escapeText(root.LensLinks.pageUrl({ member: member.key }))}\" target=\"_blank\" rel=\"noopener\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4ac8a7ba46103b-1",
+      "source": "js/lens.js",
+      "markup": "document.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4ac8a7ba46103b-2",
+      "source": "js/lens.js",
+      "markup": "document.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ba8ee78a3ffb73-1",
+      "source": "js/map-controls.js",
+      "markup": "document.createElement('button')",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-2a2cb2f1615bad-1",
+      "source": "js/parcels/estimate/runtime.mjs",
+      "markup": "<a href=\"https://www.maptiler.com/copyright/\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "Estimated-parcel attribution is passed to map.attributionControl, which the main map does not have (attributionControl: false), so it is never shown.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/map-core.js",
+          "includes": "attributionControl: false"
+        },
+        {
+          "source": "js/parcels/estimated-layer.js",
+          "includes": "attributionControl?.addAttribution"
+        }
+      ]
+    },
+    {
+      "id": "control-94b91542349481-1",
+      "source": "js/parcels/estimate/runtime.mjs",
+      "markup": "<a href=\"https://www.openstreetmap.org/copyright\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "Estimated-parcel attribution is passed to map.attributionControl, which the main map does not have (attributionControl: false), so it is never shown.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/map-core.js",
+          "includes": "attributionControl: false"
+        },
+        {
+          "source": "js/parcels/estimated-layer.js",
+          "includes": "attributionControl?.addAttribution"
+        }
+      ]
+    },
+    {
+      "id": "control-c73c571f82d2dd-1",
+      "source": "js/parcels/ui/claim.js",
+      "markup": "global.document.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-06f60e50a49f37-1",
+      "source": "js/parcels/ui/claim.js",
+      "markup": "doc.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c73c571f82d2dd-2",
+      "source": "js/parcels/ui/claim.js",
+      "markup": "global.document.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-235215180f6f1f-1",
+      "source": "js/parcels/ui/measurement-comparison.js",
+      "markup": "<input id=\"${id}\" type=\"range\" class=\"parcel-panel-price-slider\" data-role=\"${role}\" aria-describedby=\"${id}-source\" min=\"${price.min}\" max=\"${price.max}\" step=\"${price.step}\" value=\"${unavailable ? price.min : price.perSqm}\"${unavailable && !settable ? ' disabled' : ''}>",
+      "interaction": "change",
+      "controlType": "range"
+    },
+    {
+      "id": "control-d26562ea262bf2-1",
+      "source": "js/parcels/ui/parcel-panel.js",
+      "markup": "doc.createElement('button')",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-03fd681a203329-1",
+      "source": "js/parcels/ui/proposal-actions.js",
+      "markup": "<button type=\"button\" class=\"cb-tile parcel-build-btn parcel-build-btn--${tool.key}\" data-parcel-tool=\"${tool.key}\" onclick=\"BusyControl.track(this, () =>",
+      "interaction": "click",
+      "controlType": "button",
+      "variants": [
+        {
+          "name": "parcel-build-btn--buildings",
+          "classes": [
+            "parcel-build-btn--buildings"
+          ],
+          "attrs": {
+            "data-parcel-tool": "buildings"
+          }
+        },
+        {
+          "name": "parcel-build-btn--row",
+          "classes": [
+            "parcel-build-btn--row"
+          ],
+          "attrs": {
+            "data-parcel-tool": "row"
+          }
+        },
+        {
+          "name": "parcel-build-btn--parcelBased",
+          "classes": [
+            "parcel-build-btn--parcelBased"
+          ],
+          "attrs": {
+            "data-parcel-tool": "parcelBased"
+          }
+        },
+        {
+          "name": "parcel-build-btn--single",
+          "classes": [
+            "parcel-build-btn--single"
+          ],
+          "attrs": {
+            "data-parcel-tool": "single"
+          }
+        },
+        {
+          "name": "parcel-build-btn--parcel-layout",
+          "classes": [
+            "parcel-build-btn--parcel-layout"
+          ],
+          "attrs": {
+            "data-parcel-tool": "parcel-layout"
+          }
+        },
+        {
+          "name": "parcel-build-btn--park",
+          "classes": [
+            "parcel-build-btn--park"
+          ],
+          "attrs": {
+            "data-parcel-tool": "park"
+          }
+        },
+        {
+          "name": "parcel-build-btn--square",
+          "classes": [
+            "parcel-build-btn--square"
+          ],
+          "attrs": {
+            "data-parcel-tool": "square"
+          }
+        },
+        {
+          "name": "parcel-build-btn--lake",
+          "classes": [
+            "parcel-build-btn--lake"
+          ],
+          "attrs": {
+            "data-parcel-tool": "lake"
+          }
+        },
+        {
+          "name": "Open Block design editor",
+          "classes": [
+            "parcel-build-btn"
+          ],
+          "attrs": {
+            "data-parcel-tool": "parcel-build-btn"
+          }
+        },
+        {
+          "name": "Open Row houses plot flow",
+          "classes": [
+            "parcel-build-btn"
+          ],
+          "attrs": {
+            "data-parcel-tool": "parcel-build-btn"
+          }
+        },
+        {
+          "name": "Open Detached plot flow",
+          "classes": [
+            "parcel-build-btn"
+          ],
+          "attrs": {
+            "data-parcel-tool": "parcel-build-btn"
+          }
+        },
+        {
+          "name": "Open Freeform design editor",
+          "classes": [
+            "parcel-build-btn"
+          ],
+          "attrs": {
+            "data-parcel-tool": "parcel-build-btn"
+          }
+        },
+        {
+          "name": "Open Subdivide on a site with open ground",
+          "classes": [
+            "parcel-build-btn"
+          ],
+          "attrs": {
+            "data-parcel-tool": "parcel-build-btn"
+          }
+        },
+        {
+          "name": "Create a Park on the authored site",
+          "classes": [
+            "parcel-build-btn"
+          ],
+          "attrs": {
+            "data-parcel-tool": "parcel-build-btn"
+          }
+        },
+        {
+          "name": "Create a Square on the authored site",
+          "classes": [
+            "parcel-build-btn"
+          ],
+          "attrs": {
+            "data-parcel-tool": "parcel-build-btn"
+          }
+        },
+        {
+          "name": "Create a Lake on the authored site",
+          "classes": [
+            "parcel-build-btn"
+          ],
+          "attrs": {
+            "data-parcel-tool": "parcel-build-btn"
+          }
+        }
+      ],
+      "exhaustiveVariants": true
+    },
+    {
+      "id": "control-091306a0b0b0db-1",
+      "source": "js/parcels/ui/proposal-actions.js",
+      "markup": "<button type=\"button\" class=\"cb-tile parcel-build-btn parcel-transport-btn parcel-transport-btn--${tool.key}\" data-parcel-tool=\"${tool.key}\" onclick=\"BusyControl.track(this, () =>",
+      "interaction": "click",
+      "controlType": "button",
+      "variants": [
+        {
+          "name": "Fit a road in the parcel",
+          "classes": [
+            "parcel-transport-btn--roadInParcel"
+          ],
+          "attrs": {
+            "data-parcel-tool": "roadInParcel"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Fit a road in the site",
+          "classes": [
+            "parcel-transport-btn--roadInParcel"
+          ],
+          "attrs": {
+            "data-parcel-tool": "roadInParcel"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Place a road station",
+          "classes": [
+            "parcel-transport-btn--roadStation"
+          ],
+          "attrs": {
+            "data-parcel-tool": "roadStation"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Place a road station in the site",
+          "classes": [
+            "parcel-transport-btn--roadStation"
+          ],
+          "attrs": {
+            "data-parcel-tool": "roadStation"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Place a track station",
+          "classes": [
+            "parcel-transport-btn--trackStation"
+          ],
+          "attrs": {
+            "data-parcel-tool": "trackStation"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Place a track station in the site",
+          "classes": [
+            "parcel-transport-btn--trackStation"
+          ],
+          "attrs": {
+            "data-parcel-tool": "trackStation"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Open the manual road drawing tool",
+          "classes": [
+            "parcel-transport-btn--road"
+          ],
+          "attrs": {
+            "data-parcel-tool": "road"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Open the manual road drawing tool from a site",
+          "classes": [
+            "parcel-transport-btn--road"
+          ],
+          "attrs": {
+            "data-parcel-tool": "road"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Open the manual track drawing tool with curvature constraints",
+          "classes": [
+            "parcel-transport-btn--track"
+          ],
+          "attrs": {
+            "data-parcel-tool": "track"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Open the manual track drawing tool from a site",
+          "classes": [
+            "parcel-transport-btn--track"
+          ],
+          "attrs": {
+            "data-parcel-tool": "track"
+          },
+          "interaction": "click"
+        }
+      ],
+      "exhaustiveVariants": true
+    },
+    {
+      "id": "control-ce9a7f3bfd0a80-1",
+      "source": "js/plan-file-ui.js",
+      "markup": "doc.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ce9a7f3bfd0a80-2",
+      "source": "js/plan-file-ui.js",
+      "markup": "doc.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-7ded8fb2b0b40d-1",
+      "source": "js/planning/permitted-advisor.js",
+      "markup": "document.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a0926ae0ef9538-1",
+      "source": "js/proposals/approval-setup.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${esc(source.url)}\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a0926ae0ef9538-2",
+      "source": "js/proposals/approval-setup.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${esc(source.url)}\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-78ceca9f50d9ed-1",
+      "source": "js/proposals/details-panel.js",
+      "markup": "<button type=\"button\" class=\"${className}\" disabled data-mode-gate=\"2d\" data-design-action=\"${action}\">",
+      "interaction": "click",
+      "controlType": "button",
+      "exempt": "The model view writes this design action disabled behind the 2D mode gate; nothing enables it, and its pill (details-panel.js, data-mode-switch) switches to 2D, where the enabled template is used.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/proposals/details-panel.js",
+          "pattern": "disabled data-mode-gate=\"2d\" data-design-action",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "id": "control-23186a46c88221-1",
+      "source": "js/proposals/details-panel.js",
+      "markup": "<button type=\"button\" class=\"cb-link map-action-gate__pill\" data-mode-switch=\"2d\" data-action=\"switch-to-2d-design\" aria-label=\"${modeGate2dTitle} (${safeAgentText(label)})\" title=\"${modeGate2dTitle}\" onclick=\"switchDesignActionsTo2D(${inlineJsArg(proposalKey)}, this)\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-a35c8df3f411e1-1",
+      "source": "js/proposals/details-panel.js",
+      "markup": "<button type=\"button\" class=\"${className}\" data-design-action=\"${action}\" onclick=\"${onclick}\" ${titleAttr} ${extraAttrs}>",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-b2e64f55c301c6-1",
+      "source": "js/proposals/details-panel.js",
+      "markup": "<button type=\"button\" class=\"btn btn-compare-proposal\" data-model-compare-design=\"${safeAgentText(proposalKey)}\" aria-pressed=\"${window.ThreeCompare.isDesignComparison(proposalKey)}\" onclick=\"window.ThreeCompare.toggleDesignComparison(${inlineJsArg(proposalKey)})\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-0ca2b5d1a46a5b-1",
+      "source": "js/proposals/details-panel.js",
+      "markup": "<a class=\"cb-link\" href=\"${safeAgentText(href)}\" title=\"${safeAgentText(forkedFromCid)}\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-e318bdce98c900-1",
+      "source": "js/proposals/details-panel.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${safeAgentText(agentProvenance.explorerUrl)}\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"${safeAgentText(agentProvenance.transaction)}\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6b4b36e1e222a0-1",
+      "source": "js/proposals/parcel-history-card.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"https://explorer.solana.com/address/${encodeURIComponent(anchor.account)}?cluster=devnet\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d655b668a21655-1",
+      "source": "js/proposals/parcel-history-card.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${escapeText(href)}\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-264d5891b1eab6-1",
+      "source": "js/three-apartment-panel.js",
+      "markup": "doc.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-264d5891b1eab6-2",
+      "source": "js/three-apartment-panel.js",
+      "markup": "doc.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-66e5ca601d34bd-1",
+      "source": "js/three-mode.js",
+      "markup": "document.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-66e5ca601d34bd-2",
+      "source": "js/three-mode.js",
+      "markup": "document.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-e5d720e92fbe89-1",
+      "source": "js/tree-viewer.mjs",
+      "markup": "<a href=\"https://www.openstreetmap.org/copyright\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-8002a4bbe329a4-1",
+      "source": "js/tree-viewer.mjs",
+      "markup": "<a href=\"https://gis.zrinjevac.hr/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-459445e9a8fc72-1",
+      "source": "js/tree-viewer.mjs",
+      "markup": "document.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-60fbf87412ba5d-1",
+      "source": "js/ui/activity-panel.js",
+      "markup": "<button type=\"button\" class=\"btn btn-sm\" data-activity-more>",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-8d0a6f993d4fd1-1",
+      "source": "js/ui/dialogs.js",
+      "markup": "doc().createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-cd12c6f9e0e55e-1",
+      "source": "js/ui/map-credits.js",
+      "markup": "<a href=\"https://www.openstreetmap.org/copyright\">",
+      "interaction": "click",
+      "controlType": "link",
+      "exempt": "Building credit HTML string parsed by creditParts and rendered as a map-credits.js link, which is covered.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "js/ui/map-credits.js",
+          "includes": "creditParts"
+        }
+      ]
+    },
+    {
+      "id": "control-229d0be14838e2-1",
+      "source": "js/ui/map-credits.js",
+      "markup": "doc.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f82bdc29e3c0a2-1",
+      "source": "js/ui/map-credits.js",
+      "markup": "doc.createElement('button')",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-76ade9a147efff-1",
+      "source": "js/user-management.js",
+      "markup": "document.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ff1f93cf805c80-1",
+      "source": "js/world/activity.js",
+      "markup": "document.createElement('a')",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a5feb896d6611d-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6bf7b12eb30ff9-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a aria-current=\"page\" class=\"cb-segmented__option\" href=\"kako-koristiti-cesta.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9699d6a58fe9f7-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a class=\"cb-segmented__option\" href=\"how-to-use-road.html\" hreflang=\"en\" lang=\"en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-266393e3318a25-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/road.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-05bf437054263e-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/road.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-db8e7641de7107-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/road.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-e7fb9940f3437d-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/track.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9783384cac7b38-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/track.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-608283adefa5b5-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/track.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9b37be75cebb6d-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/station.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-2ea59ea3f2f022-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/station.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-20210f87a78f1a-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/station.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-7043aa5dfef019-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-8c5c277f009e0e-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a class=\"cb-link\" href=\"index.html?lang=hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-64d844196b5021-1",
+      "source": "kako-koristiti-cesta.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0b7e0f221b9389-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c29a9a0d774140-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a aria-current=\"page\" class=\"cb-segmented__option\" href=\"kako-koristiti-park-trg.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f5ea7bacf4cde5-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a class=\"cb-segmented__option\" href=\"how-to-use-park-square.html\" hreflang=\"en\" lang=\"en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c1d423dd1782f3-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/park.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-613cb87ee24523-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/park.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a560c802de18cb-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/park.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-8514ad4d593b22-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/square.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-21151063fa041f-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/square.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b9682a665f8745-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/square.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-3f0414f7362b8a-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/lake.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-2cbeafc4292811-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/lake.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4e6509404ba8d9-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/lake.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-28fc435cbb43e7-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti-prikazi.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-de13ac48494f0f-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6c308fdbc9c65b-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a class=\"cb-link\" href=\"index.html?lang=hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d0e0314eff1970-1",
+      "source": "kako-koristiti-park-trg.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-96b66f896ca211-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-35b963f3bfcbc3-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a aria-current=\"page\" class=\"cb-segmented__option\" href=\"kako-koristiti-prikazi.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-56bee9e2974a4c-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a class=\"cb-segmented__option\" href=\"how-to-use-views.html\" hreflang=\"en\" lang=\"en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-22d923915e3e86-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/block.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-29b4153d6096aa-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/block.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-2cc19ed625e27a-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/block.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-5f77cc0c32da54-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti-reparcelacija.html#watch-automatic\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-bb7e918cd3b4fb-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/counterproposal.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-cc1f2fb2fd7373-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/counterproposal.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d31fad73815be5-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/counterproposal.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0beaf22a90ed00-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0beaf22a90ed00-2",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-895f9fe9a14ec1-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a class=\"cb-link\" href=\"index.html?lang=hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-e9d83ddb836e03-1",
+      "source": "kako-koristiti-prikazi.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-93325d7d37237a-1",
+      "source": "kako-koristiti-reparcelacija.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a1b4d1c6fdf8a7-1",
+      "source": "kako-koristiti-reparcelacija.html",
+      "markup": "<a aria-current=\"page\" class=\"cb-segmented__option\" href=\"kako-koristiti-reparcelacija.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f16f610695541b-1",
+      "source": "kako-koristiti-reparcelacija.html",
+      "markup": "<a class=\"cb-segmented__option\" href=\"how-to-use-reparcellization.html\" hreflang=\"en\" lang=\"en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-3a3f1fe2a52824-1",
+      "source": "kako-koristiti-reparcelacija.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/readjustment.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-286f3832a887e1-1",
+      "source": "kako-koristiti-reparcelacija.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/readjustment.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-fdebe1b91c3b23-1",
+      "source": "kako-koristiti-reparcelacija.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/readjustment.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-49599eadcae381-1",
+      "source": "kako-koristiti-reparcelacija.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-cf173aa5aff809-1",
+      "source": "kako-koristiti-reparcelacija.html",
+      "markup": "<a class=\"cb-link\" href=\"index.html?lang=hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b2ac3d530d01ce-1",
+      "source": "kako-koristiti-reparcelacija.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-44a52ba5602fd4-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-96fb60b743ff06-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a aria-current=\"page\" class=\"cb-segmented__option\" href=\"kako-koristiti-zgrade.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-852be88bc56515-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-segmented__option\" href=\"how-to-use-buildings.html\" hreflang=\"en\" lang=\"en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a1f83a924c7a87-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/freeform.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-aaf074a355d463-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/freeform.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-595720c492422f-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/freeform.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-00c545fa6cd186-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/block.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-cdc3cb45dc00f8-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/block.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-bf59e07f48062e-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/block.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-47c19a23d562b6-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/row.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0af4d82b1fd852-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/row.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4528838bc7dd7e-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/row.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4d4f196ec74d10-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a href=\"videos/howto/2026-10-26/detached.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0440af5a1e7dc3-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/detached.mp4\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-33d524401e481a-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-link\" href=\"videos/howto/2026-10-26/detached.srt\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-87b5340d38cafd-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-8c99151685be4f-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-link\" href=\"index.html?lang=hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ea12faaa6d7700-1",
+      "source": "kako-koristiti-zgrade.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0f68c0ac63788a-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-edd337036433f7-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a aria-current=\"page\" class=\"cb-segmented__option\" href=\"kako-koristiti.html\" hreflang=\"hr\" lang=\"hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-241f3dc3028611-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"cb-segmented__option\" href=\"how-to-use.html\" hreflang=\"en\" lang=\"en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b0438ea850b8cd-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti-zgrade.html#freeform\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-3b3e4256e661a3-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"video-card\" href=\"kako-koristiti-zgrade.html#watch-block\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-769d0ceaad8ebb-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"video-card\" href=\"kako-koristiti-zgrade.html#watch-row\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4e130a47782e98-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"video-card\" href=\"kako-koristiti-zgrade.html#watch-detached\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f3bae8525a0912-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"video-card\" href=\"kako-koristiti-zgrade.html#watch-house\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-709cc5dd56a20c-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"video-card\" href=\"kako-koristiti-reparcelacija.html#watch-automatic\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-cebb710ef28202-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"video-card\" href=\"kako-koristiti-park-trg.html#watch-park\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-37288fdf2f9a50-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"video-card\" href=\"kako-koristiti-park-trg.html#watch-square\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-eae0b989dd9359-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"video-card\" href=\"kako-koristiti-park-trg.html#watch-lake\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-1b5013d102ac05-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"video-card\" href=\"kako-koristiti-cesta.html#watch-road\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-78e173c2d118fc-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"video-card\" href=\"kako-koristiti-cesta.html#watch-track\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-000df1fc2b0746-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"video-card\" href=\"kako-koristiti-cesta.html#watch-station\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ee031bf0320dbd-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"video-card\" href=\"kako-koristiti-prikazi.html#watch-counterproposal\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b0438ea850b8cd-2",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti-zgrade.html#freeform\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-705c7996650699-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti-zgrade.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-5f9dec9e1c9421-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti-park-trg.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-3a1f70828b37dd-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti-reparcelacija.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-955278f3ce40b5-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti-cesta.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a570b912bc3f7c-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti-prikazi.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-51f9d714c75e6c-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"cb-link\" href=\"kako-koristiti.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d7f81325109366-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"cb-link\" href=\"index.html?lang=hr\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ec9e901d02d8e1-1",
+      "source": "kako-koristiti.html",
+      "markup": "<a class=\"cb-link\" href=\"roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-3eacf7ff8e9f7e-1",
+      "source": "lens.html",
+      "markup": "<a id=\"lc-back\" class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c465082148f1e2-1",
+      "source": "lens.html",
+      "markup": "<a id=\"lc-flow-link\" class=\"lc-view\" href=\"lens.html\" data-i18n-key=\"lensWalk.walkthrough\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-02c86404020e14-1",
+      "source": "lens.html",
+      "markup": "<a id=\"lc-members-link\" class=\"lc-view\" href=\"lens.html?view=members\" data-i18n-key=\"lensWalk.members\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-82c78e0f16c054-1",
+      "source": "lens.html",
+      "markup": "<a id=\"lc-map-agreement\" class=\"cb-link\" href=\"/\" data-i18n-key=\"common.openAgreement\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c3ede8d8fe2dea-1",
+      "source": "mcp-privacy.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-82c36198f5715a-1",
+      "source": "mcp-privacy.html",
+      "markup": "<a class=\"cb-link\" href=\"/feedback.html\" data-i18n-key=\"mcpPrivacy.contactLink\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c42cb3bccdb6b3-1",
+      "source": "osm-callback.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-82754b550e1a1e-1",
+      "source": "parcel-coverage-report.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ae57bfb0b14020-1",
+      "source": "parcel-coverage-report.html",
+      "markup": "<a class=\"cb-link cb-link--quiet\" href=\"#coverage\" data-t=\"coverage\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6f270fb112dcf6-1",
+      "source": "parcel-coverage-report.html",
+      "markup": "<a class=\"cb-link cb-link--quiet\" href=\"#cities\" data-t=\"cities\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c2df8c9fc3c556-1",
+      "source": "parcel-coverage-report.html",
+      "markup": "<a class=\"cb-link cb-link--quiet\" href=\"#countries\" data-t=\"countries\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-535659d57dbca3-1",
+      "source": "parcel-coverage-report.html",
+      "markup": "<a class=\"cb-link cb-link--quiet\" href=\"#methodology\" data-t=\"methodology\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-017103d472173a-1",
+      "source": "parcel-coverage-report.html",
+      "markup": "<a class=\"cb-link\" id=\"show-supported-cities\" href=\"?support=yes#cities\" data-t=\"showSupported\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a08c95616131f3-1",
+      "source": "parcel-coverage-report.html",
+      "markup": "<a class=\"cb-link\" href=\"data/parcel-coverage-report.json\" download data-t=\"download\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d0ac57de69f138-1",
+      "source": "parcel-source-formats.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c32036ff3f7109-1",
+      "source": "parcel-source-formats.html",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"https://t.me/urbangametheory\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-fe055106597574-1",
+      "source": "plan-entry.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-bc93e793a3d8a2-1",
+      "source": "plan-files.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-28ffc3a357c391-1",
+      "source": "plan-files.html",
+      "markup": "<a href=\"schemas/plan-file-v1.schema.json\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a3ad9e4f5a8147-1",
+      "source": "plan-files.html",
+      "markup": "<a href=\"https://github.com/Poglavar/consensus-builder/blob/colosseum-worlds-fair/frontend/js/plan-file.js\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-3abcd85bd8cf64-1",
+      "source": "roadmap.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/?lang=en\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-475af7e8dbff46-1",
+      "source": "sources.html",
+      "markup": "<a id=\"source-back-link\" class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4a610a3efa7d44-1",
+      "source": "sources.html",
+      "markup": "<a class=\"cb-link\" href=\"parcel-source-formats.html\" data-i18n-key=\"sourceSystem.formats\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9bba2099f0672f-1",
+      "source": "trees.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-438dc16423fd85-1",
+      "source": "trees.html",
+      "markup": "<a class=\"cb-link\" href=\"https://gis.zrinjevac.hr/\" target=\"_blank\" rel=\"noopener\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-e5cb7e5b9ff135-1",
+      "source": "tx-explorer.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6a0de8594830a8-1",
+      "source": "urban-planning.html",
+      "markup": "<a class=\"cb-link cb-back-link\" href=\"/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-513433279137aa-1",
+      "source": "urban-planning.html",
+      "markup": "<a class=\"cb-link\" href=\"/how-to-use.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-513433279137aa-2",
+      "source": "urban-planning.html",
+      "markup": "<a class=\"cb-link\" href=\"/how-to-use.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-fdd882dfc819be-1",
+      "source": "urban-planning.html",
+      "markup": "<a class=\"cb-link\" href=\"/hackathon-demo.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-2dfccf7d8e6599-1",
+      "source": "urban-planning.html",
+      "markup": "<a class=\"cb-link\" href=\"/deck.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-894b86c121835e-1",
+      "source": "urban-planning.html",
+      "markup": "<a class=\"cb-link\" href=\"/roadmap.html\">",
+      "interaction": "click",
+      "controlType": "link"
     }
   ],
   "variantExclusions": [
@@ -11550,6 +14218,34 @@
         "blockify-handle--wing",
         "leaflet-marker-draggable"
       ]
+    },
+    {
+      "name": "About: open city planning workflow",
+      "interaction": "click",
+      "attrs": {
+        "href": "/urban-planning.html"
+      }
+    },
+    {
+      "name": "About: live hackathon demo",
+      "interaction": "click",
+      "attrs": {
+        "href": "/hackathon-demo.html"
+      }
+    },
+    {
+      "name": "About: pitch deck",
+      "interaction": "click",
+      "attrs": {
+        "href": "/deck.html"
+      }
+    },
+    {
+      "name": "About: the roadmap",
+      "interaction": "click",
+      "attrs": {
+        "href": "roadmap.html"
+      }
     }
   ]
 }

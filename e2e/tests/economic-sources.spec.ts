@@ -1,4 +1,5 @@
 import { test, expect } from '../helpers/fixtures';
+import { followLink } from '../helpers/links';
 
 test.use({ seedCity: 'new_york' });
 
@@ -18,6 +19,9 @@ async function quietExternalMapSources(page: import('@playwright/test').Page): P
   for (const host of ['tile.openstreetmap.org', 'api.maptiler.com', 'overpass-api.de', 'overpass.kumi.systems', 'overpass.private.coffee']) {
     await page.route(`https://${host}/**`, route => route.abort());
   }
+  // New York's parcel register is the local API, which the fixture leaves unanswered. A failed load
+  // opens the parcel recovery dialog over Settings once its retries run out, so answer it empty.
+  await page.route('**/parcel-nyc?**', route => route.fulfill({ json: { type: 'FeatureCollection', features: [] } }));
 }
 
 async function reloadAfter(page: import('@playwright/test').Page, action: () => Promise<void>): Promise<void> {
@@ -192,5 +196,24 @@ test.describe('Valuation and costs sources @features', () => {
     expect(retained.saved).toContain('market-sales-sample');
     expect(retained.sale).toBe(7100);
     expect(retained.saleSource).toMatchObject({ basis: 'market', asOf: '2025-01-15' });
+  });
+
+  // A source that names its document links its name to it wherever a rate's source is shown.
+  test('an imported source with an address links its name to that document', async ({ mockApi: page }) => {
+    await quietExternalMapSources(page);
+    await page.goto('/');
+    await waitForApp(page);
+    const currency = await page.evaluate(() => (window as any).CityMoney.currentCurrency());
+    const documented = {
+      version: 1, id: 'documented-sales', name: 'Documented market sales', adapter: 'rate-table', url: 'https://example.com/market-sales-2025',
+      rates: [{ metric: 'sale', unit: 'm2-floor', amount: 7200, currency, basis: 'market', asOf: '2025-02-01' }],
+    };
+    await openEconomicSources(page);
+    await reloadAfter(page, () => page.locator('#economic-source-file').setInputFiles({
+      name: 'documented-rates.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(documented)),
+    }));
+    await openEconomicSources(page);
+    const link = page.locator('#economic-source-settings .economic-source-list').getByRole('link', { name: 'Documented market sales' });
+    await followLink(page, link, 'https://example.com/market-sales-2025');
   });
 });

@@ -8,6 +8,8 @@ const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   ...base,
+  // Instrumented headed runs are slower than plain ones; 30 s per test ran out on page loads under load.
+  timeout: 60_000,
   outputDir: process.env.UI_CONTROL_OUTPUT || './test-results/controls',
   use: { ...base.use, baseURL, headless: process.env.UI_CONTROL_HEADLESS === '1' },
   reporter: [

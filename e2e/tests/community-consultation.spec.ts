@@ -8,6 +8,7 @@ import { openCity, stubBasemapTiles } from '../helpers/runtime';
 import { applyLayout, agreementEditor, editorSave, editorClosed, storedAgreements, proposeOverPark, openAgreementDecision } from '../helpers/agreements';
 import { fileAgreement, pageIndex, cidOfObject } from '../helpers/mocks/shared-server';
 import { injectMockSolanaWallet } from '../helpers/blockchain';
+import { followLink } from '../helpers/links';
 
 const requireBackend = createRequire(path.resolve(__dirname, '../../backend/package.json'));
 const lens = requireBackend('../frontend/js/lens-core.js');
@@ -100,6 +101,8 @@ test('a shared consultation signs results, keeps history and rechecks website au
   await expect(participation.getByRole('heading', { name: 'Organiser consultation page' })).toBeVisible();
   expect(participation.url()).toBe('https://ngo.example/vote');
   await participation.close();
+  // The organiser's name links its DID Web document, where anyone can check the reporting wallet.
+  await followLink(page, panel.getByRole('link', { name: ORGANISER, exact: true }), 'https://ngo.example/ugt/did.json');
 
   await page.evaluate(async () => { await (window as any).solanaWalletManager.disconnect(); });
   await panel.locator('.community-setup summary').click();

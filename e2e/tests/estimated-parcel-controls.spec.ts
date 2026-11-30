@@ -147,7 +147,13 @@ test('estimated parcel controls collapse, tune, generate, cancel, export, remove
     expect(remainingIds).toEqual(generatedIds.filter((id: string) => id !== removedId));
     expect(afterRemoval.demo.removed_plot_ids).toContain(removedId);
 
-    await panel.getByRole('button', { name: 'Close estimates', exact: true }).click();
+    // The panel shares the top-right corner with Ask Hippodamus, which must not cover its heading buttons.
+    const close = panel.getByRole('button', { name: 'Close estimates', exact: true });
+    expect(await close.evaluate(node => {
+      const box = node.getBoundingClientRect();
+      return node.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+    })).toBe(true);
+    await close.click();
     await expect(panel).toHaveCount(0);
     expect(await page.evaluate(() => (window as any).ParcelGroundFallback.activeSource()?.kind)).toBe('estimated-local');
     const liveIdsAfterClose = await page.evaluate(() => (window as any).LiveParcelFabric.snapshot().parcelIds as string[]);

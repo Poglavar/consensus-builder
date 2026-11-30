@@ -3,9 +3,10 @@
 // round's Reserve apartment review, and the round's stats fold under a one-line summary.
 import { test, expect } from '../helpers/fixtures';
 import { stubBasemapTiles } from '../helpers/runtime';
+import { followLink } from '../helpers/links';
 
-// The mocked New York parcel register fails, and its recovery offer would open as a modal over the
-// panel on this phone viewport (js/parcels/ground-fallback.js): dismiss it for the session up front.
+// Should the New York parcel register fail, its recovery offer would open as a modal over the panel on
+// this phone viewport (js/parcels/ground-fallback.js): dismiss it for the session up front.
 test.beforeEach(async ({ mockApi: page }) => {
   // Only the app's own document: sandboxed frames have no sessionStorage.
   await page.addInitScript(() => {
@@ -51,7 +52,8 @@ test('an X-ray building offered in a crowdfunding round shows each apartment’s
   await expect(card).toContainText('Apartment A-101');
   await expect(card.locator('[data-apartment-state="reserved"]')).toHaveText('Reserved');
   await expect(card).toContainText('Price 250 USDC · Reservation deposit 12.5 USDC');
-  await expect(card.getByRole('link', { name: /Reserved by · DqyLaEh7Kso3LtVpmWM8f8dpyWHXG7C1TkKwKoKiaFn5/ })).toHaveAttribute('href', /explorer\.solana\.com\/address\/DqyL.*cluster=devnet/);
+  await followLink(page, card.getByRole('link', { name: /Reserved by · DqyLaEh7Kso3LtVpmWM8f8dpyWHXG7C1TkKwKoKiaFn5/ }),
+    'https://explorer.solana.com/address/DqyLaEh7Kso3LtVpmWM8f8dpyWHXG7C1TkKwKoKiaFn5?cluster=devnet');
   await expect(card.getByRole('link', { name: 'Reserve apartment' })).toHaveCount(0);
   await expect(panel.getByRole('list', { name: 'Apartment states' })).toContainText('Not offered');
 
@@ -113,6 +115,11 @@ test('an X-ray building offered in a crowdfunding round shows each apartment’s
   await page.keyboard.press('End');
   await expect(cell('1::A-103')).toBeFocused();
   expect(await panel.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+  // The chosen apartment's round opens the round's agreement in the app, keeping the page's language.
+  await picker.selectOption('1::A-101');
+  const origin = new URL(page.url()).origin;
+  await followLink(page, card.getByRole('link', { name: 'Courtyard homes', exact: true }),
+    `${origin}/agreements/bafkrei${'a'.repeat(52)}?city=new_york&lang=en`);
 });
 
 test('in X-ray the Building overview marks the open floor, outlines a hovered floor on the model and opens a pressed floor name', async ({ mockApi: page }) => {

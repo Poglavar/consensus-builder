@@ -5,6 +5,7 @@ import { test, expect } from '../helpers/fixtures';
 import { openCity } from '../helpers/runtime';
 import { cidOfObject, pageIndex } from '../helpers/mocks/shared-server';
 import { closeAgreementPanel, fileIndexedAgreement, proposeOverPark } from '../helpers/agreements';
+import { selectNativeOption } from '../helpers/controls';
 import { Page } from '@playwright/test';
 
 const shortCid = (cid: string) => `${cid.slice(0, 12)}…${cid.slice(-6)}`;
@@ -360,8 +361,9 @@ test.describe('Activity and simulation controls @features', () => {
     const play = bar.locator('#simulation-bar-play');
     const turn = bar.locator('#simulation-bar-turn');
     await expect(play).toHaveAttribute('aria-pressed', 'true');
-    await bar.locator('#simulation-bar-speed').selectOption('3');
+    await selectNativeOption(bar.locator('#simulation-bar-speed'), '3');
     await expect.poll(() => page.evaluate(() => (window as any).gameState.turnIntervalSeconds)).toBe(3);
+    await expect(bar.locator('#simulation-bar-speed')).toHaveValue('3');
     await expect.poll(() => turn.innerText(), { timeout: 15_000 }).not.toBe('0');
     await play.click();
     await expect(play).toHaveAttribute('aria-pressed', 'false');
@@ -371,6 +373,16 @@ test.describe('Activity and simulation controls @features', () => {
     await bar.locator('#simulation-bar-step').click();
     await expect(turn).toHaveText(String(pausedTurn + 1));
     await expect(play).toHaveAttribute('aria-pressed', 'false');
+
+    // The city button opens the Agent city on this simulation's executions; closing returns to the bar.
+    await bar.locator('#simulation-bar-city').click();
+    const agentCity = page.locator('#agent-city');
+    await expect(agentCity).toBeVisible();
+    await expect(agentCity.locator('[data-agent-city-source="simulation"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(agentCity.locator('[data-agent-city-source="server"]')).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('#agent-city-close').click();
+    await expect(agentCity).toBeHidden();
+    await expect(bar).toBeVisible();
 
     const beforeReset = await turn.innerText();
     const newGame = bar.getByRole('button', { name: 'New game' });

@@ -1,5 +1,6 @@
 import { selectNativeOption } from '../helpers/controls';
 import { test, expect } from '../helpers/fixtures';
+import { followLink } from '../helpers/links';
 import { clickMapPoint, openCity, openParcel, PARCEL_GEOMETRY, PARCEL_ID, proposalState, showProposal, expandStackSection, runParcelCommand, stackCommand, stackSection } from '../helpers/runtime';
 
 const SOLANA_WALLET = '7xKXtg2CWYcy6EH8d9xvPht4JyhV46Lxgq6vN6hS9wZT';
@@ -140,6 +141,9 @@ test.describe('Proposal browsing @features', () => {
     await expect(executed.getByRole('link', { name: 'View' })).toHaveAttribute('href', 'https://explorer.solana.com/tx/tx-executed?cluster=devnet');
     await expect(history.locator('.parcel-history-anchor')).toContainText('Parcel anchor status unavailable');
     await expect(history.locator('.parcel-history-anchor')).not.toContainText('No parcel anchor found');
+    // An event's View and the parcel anchor's account open the Solana explorer.
+    await followLink(page, executed.getByRole('link', { name: 'View' }), 'https://explorer.solana.com/tx/tx-executed?cluster=devnet');
+    await followLink(page, history.locator('.parcel-history-anchor a'), `https://explorer.solana.com/address/${ANCHOR_ACCOUNT}?cluster=devnet`);
   });
 
   test('stacked proposals open the visible side-by-side parcel comparison', async ({ mockApi: page }) => {

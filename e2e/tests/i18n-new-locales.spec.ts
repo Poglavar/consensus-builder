@@ -74,6 +74,9 @@ test('Arabic feedback is readable on a phone, preserves URL direction and switch
 });
 
 test('all locale buttons fit in a phone dialog and support Arabic, Russian and Kazakh selection', async ({ mockApi: page }) => {
+  // New York's parcel register is the local API, which the fixture leaves unanswered. A failed load
+  // opens the parcel recovery dialog over this one once its retries run out, so answer it empty.
+  await page.route('**/parcel-nyc?**', route => route.fulfill({ json: { type: 'FeatureCollection', features: [] } }));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/?city=new_york&lang=en&reduceMotion=1', { waitUntil: 'domcontentloaded' });
   await page.evaluate(async () => {
@@ -116,7 +119,8 @@ test('all locale buttons fit in a phone dialog and support Arabic, Russian and K
 test('Arabic report keeps its first column at the reading edge on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/parcel-coverage-report.html?lang=ar');
-  await expect(page.locator('#report-content')).toBeVisible();
+  // The page parses its 6 MB report before showing it.
+  await expect(page.locator('#report-content')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const positions = await page.locator('.city-table-wrap').evaluate(element => {

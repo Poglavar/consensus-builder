@@ -27,10 +27,14 @@ export async function recordControlCoverage(observeContexts: ObserveContexts, te
     const controlSelector = `${buttonSelector}, ${fieldSelector}, ${blockifyHandleSelector}`;
     const buttonFor = (element: Element) => {
       const control = element.closest(buttonSelector);
-      if (control?.tagName === 'A' && control.getAttribute('role') !== 'button'
-          && !Array.from(control.classList).some(name => /(?:^|-)(?:btn|button)(?:-|$)/.test(name) || name === 'wallet-attest-link')) return null;
+      // A plain link counts only while it has a destination; an anchor without href is no control.
+      if (control?.tagName === 'A' && control.getAttribute('role') !== 'button' && !isButtonAnchor(control)
+          && !control.hasAttribute('href')) return null;
       return control;
     };
+    function isButtonAnchor(control: Element) {
+      return Array.from(control.classList).some(name => /(?:^|-)(?:btn|button)(?:-|$)/.test(name) || name === 'wallet-attest-link');
+    }
     const describe = (element: Element) => {
       const blockifyHandle = element.closest(blockifyHandleSelector);
       const field = element.closest(fieldSelector);
@@ -44,7 +48,7 @@ export async function recordControlCoverage(observeContexts: ObserveContexts, te
           && !button.classList.contains('leaflet-interactive')) return null;
       const attrs = Object.fromEntries(Array.from(button.attributes).filter(attr =>
         !['data-ui-native-select-boundary', 'data-ui-native-datetime-boundary'].includes(attr.name)
-          && (['id', 'class', 'onclick', 'aria-label', 'title', 'name', 'type', 'value', 'role'].includes(attr.name) || attr.name.startsWith('data-'))
+          && (['id', 'class', 'onclick', 'aria-label', 'title', 'name', 'type', 'value', 'role', 'href'].includes(attr.name) || attr.name.startsWith('data-'))
       ).map(attr => [attr.name, attr.value]));
       return {
         sourceIds: (button.getAttribute('data-ui-control') || '').split(' ').filter(Boolean),
@@ -53,7 +57,8 @@ export async function recordControlCoverage(observeContexts: ObserveContexts, te
           || (field as HTMLInputElement | null)?.labels?.[0]?.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 160),
         attrs,
         interaction: field || blockifyHandle ? 'change' : 'click',
-        controlType: blockifyHandle ? 'drag' : field ? (field.getAttribute('role') === 'slider' ? 'slider' : (field as HTMLInputElement).type || field.tagName.toLowerCase()) : 'button',
+        controlType: blockifyHandle ? 'drag' : field ? (field.getAttribute('role') === 'slider' ? 'slider' : (field as HTMLInputElement).type || field.tagName.toLowerCase())
+          : button.tagName === 'A' && button.getAttribute('role') !== 'button' && !isButtonAnchor(button) ? 'link' : 'button',
       };
     };
     const record = (kind: string, button: Element, details = {}) => {

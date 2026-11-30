@@ -1,6 +1,7 @@
 import { test, expect } from '../helpers/fixtures';
 import { openCity } from '../helpers/runtime';
 import { afterFrames } from '../helpers/app';
+import { followLink } from '../helpers/links';
 
 for (const width of [1280, 390, 320]) {
   test(`settings keeps its brand and build visible while Advanced scrolls at ${width}px`, async ({ mockApi: page }, testInfo) => {
@@ -58,6 +59,64 @@ for (const width of [1280, 390, 320]) {
     await expect(panel).toBeVisible();
   });
 }
+
+// Settings → Read published records from: Our server, Chain or Both (js/chain/read-source.js), kept in this browser.
+test('Read published records from switches between our server, the chain and both, and keeps the choice', async ({ mockApi: page }) => {
+  await openCity(page);
+  await page.locator('#settings-button').click();
+  const section = page.locator('#settings-sheet [data-section="read-source"]');
+  const note = section.locator('#read-source-note');
+  const choices = { server: section.locator('#read-source-server'), chain: section.locator('#read-source-chain'), both: section.locator('#read-source-both') };
+  const pressed = async () => Object.fromEntries(await Promise.all(Object.entries(choices)
+    .map(async ([name, button]) => [name, await button.getAttribute('aria-pressed')])));
+  const kept = () => page.evaluate(() => localStorage.getItem('cb.readFrom'));
+  await expect.poll(pressed).toEqual({ server: 'true', chain: 'false', both: 'false' });
+  await expect(note).toContainText('come from our server’s index');
+
+  await choices.chain.click();
+  await expect.poll(pressed).toEqual({ server: 'false', chain: 'true', both: 'false' });
+  await expect(note).toContainText('listed from the agreement program on Solana');
+  await expect.poll(() => page.evaluate(() => (window as any).ReadSource.get())).toBe('chain');
+  await expect.poll(kept).toBe('chain');
+
+  await choices.both.click();
+  await expect.poll(pressed).toEqual({ server: 'false', chain: 'false', both: 'true' });
+  await expect(note).toContainText('Both are read');
+  await expect.poll(kept).toBe('both');
+
+  // The choice survives a reload, and Our server takes it back.
+  await page.reload();
+  await page.locator('#settings-button').click();
+  await expect.poll(pressed).toEqual({ server: 'false', chain: 'false', both: 'true' });
+  await choices.server.click();
+  await expect.poll(pressed).toEqual({ server: 'true', chain: 'false', both: 'false' });
+  await expect(note).toContainText('come from our server’s index');
+  await expect.poll(kept).toBe('server');
+});
+
+// Settings → Contact and About link to the project's channels, its pages on this site and the roadmap.
+test('the Contact and About links open the channels and the project pages', async ({ mockApi: page }) => {
+  const openReference = async (kind: string) => {
+    if (!await page.locator('#settings-sheet').isVisible()) await page.locator('#settings-button').click();
+    await page.locator(`[data-settings-reference="${kind}"]`).click();
+    const dialog = page.locator('.settings-reference-dialog');
+    await expect(dialog).toBeVisible();
+    return dialog;
+  };
+  await openCity(page);
+  let dialog = await openReference('contact');
+  await followLink(page, dialog.getByRole('link', { name: 'https://t.me/urbangametheory' }), 'https://t.me/urbangametheory');
+  await followLink(page, dialog.getByRole('link', { name: '@UrbanGameTheory' }), 'https://x.com/UrbanGameTheory');
+  await page.keyboard.press('Escape');
+  dialog = await openReference('about');
+  await followLink(page, dialog.getByRole('link', { name: 'the roadmap' }), url => url.pathname === '/roadmap.html');
+  // The other three replace the app with a page of this site.
+  for (const [name, path] of [['open city planning workflow', '/urban-planning.html'], ['live hackathon demo', '/hackathon-demo.html'], ['pitch deck', '/deck.html']]) {
+    if (!page.url().includes('city=')) await openCity(page);
+    dialog = await openReference('about');
+    await followLink(page, dialog.getByRole('link', { name }), url => url.pathname === path);
+  }
+});
 
 // The model view's ground cover is credited under Settings → Sources & software, never on the map
 // (ui/map-credits.js reads three-mode.js's __threeModeGroundCredit while the model view shows a cover).

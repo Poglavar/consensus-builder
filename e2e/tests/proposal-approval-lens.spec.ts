@@ -671,6 +671,17 @@ test('each owner\'s deal is readable by anyone from the Owner decisions card', a
   await expect(review).not.toContainText('are attested by');
   await expect(review.locator('[data-approval-review-status]')).toContainText('first confirm with a lens member');
   expect(relayed(page, agreement)).toEqual([]);
+
+  // What you sign links to the agreement's full record: its identity and the parcels it takes.
+  await review.getByRole('button', { name: 'Agreement record', exact: true }).click();
+  const record = page.locator('.agreement-record-modal');
+  await expect(record).toBeVisible();
+  await expect(record).toContainText('Lens-backed owner agreement');
+  await expect(record).toContainText(agreement.cid);
+  for (const parcelId of Object.values(PARCELS)) await expect(record).toContainText(parcelId);
+  await record.locator('.cb-dialog__footer').getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(record).toBeHidden();
+  expect(relayed(page, agreement)).toEqual([]);
 });
 
 // The relay's real handlers (backend/agreements/decisions.js) over the in-memory store, serving the

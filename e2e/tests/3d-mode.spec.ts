@@ -5,6 +5,8 @@ import { buildings3D, mockBuildingScene, mockFootprintCells } from '../helpers/m
 import { mockPhotoTiles } from '../helpers/mocks/photo-data';
 import { openLayerSection, openPlanningRole, openPlanningSection } from '../helpers/layers';
 import { Page } from '@playwright/test';
+import { waitForMapReady } from '../helpers/app';
+import { followLink } from '../helpers/links';
 
 async function enter3D(page: Page) {
   await page.locator('#mode-3d-toggle').click();
@@ -919,6 +921,43 @@ test('3D trees use real instanced geometry, toggle off and restore their saved p
   await expect.poll(instances).toEqual([2, 2]);
 });
 
+test('the 3D model view links in Facades and in Scenery and sound open the model at the control they name', async ({ mockApi: page }) => {
+  await mockBuildingScene(page);
+  await openCity(page);
+  const mode = () => page.evaluate(() => (window as any).__mapModeState.desired);
+
+  // Buildings → Facades on the 2D map offers the model view, which opens with its facades switch in focus.
+  await openPlanningSection(page, 'building-appearance');
+  const facadesLink = page.locator('#planning-building-appearance').getByRole('button', { name: '3D model view', exact: true });
+  await expect(page.locator('#three-mode-facades')).toHaveCount(0);
+  await facadesLink.click();
+  await expect.poll(mode).toBe('model');
+  await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('body')).toHaveClass(/three-mode-active/);
+  await expect(page.locator('#planning-building-appearance')).toHaveAttribute('open', '');
+  await expect(page.locator('#three-mode-facades')).toBeVisible();
+  await expect(page.locator('#three-mode-facades')).toBeFocused();
+  await expect(facadesLink).toBeHidden();
+
+  // Back on the 2D map, Layers → Scenery and sound offers the same, and opens with its section shown.
+  await closeSheets(page);
+  await page.locator('#mode-2d-toggle').click();
+  await expect.poll(mode).toBe('2d');
+  await expect(page.locator('body')).not.toHaveClass(/three-mode-active/);
+  await openLayerSection(page, 'scenery');
+  const scenery = page.locator('#layers-sheet details[data-section="scenery"]');
+  const sceneryLink = scenery.getByRole('button', { name: '3D model view', exact: true });
+  await expect(scenery.locator('#model-layer-controls')).toBeHidden();
+  await sceneryLink.click();
+  await expect.poll(mode).toBe('model');
+  await expect(page.locator('body')).toHaveClass(/three-mode-active/);
+  await expect(page.locator('#layers-sheet')).toBeVisible();
+  await expect(scenery).toHaveAttribute('open', '');
+  await expect(scenery.locator('#model-layer-controls')).toBeVisible();
+  await expect(scenery.locator('> summary')).toBeFocused();
+  await expect(sceneryLink).toBeHidden();
+});
+
 test('3D selection and deselection retain the surrounding scene', async ({ mockApi: page }) => {
   await mockBuildingScene(page);
   await openCity(page);
@@ -942,4 +981,41 @@ test('3D selection and deselection retain the surrounding scene', async ({ mockA
   await expect(page.locator('#three-click-stack')).toBeHidden();
   await expect.poll(() => page.evaluate(() => (window as any).ProposalSelection?.getKey?.() ?? null)).toBeNull();
   expect(await sceneBuildings(page)).toEqual(before);
+});
+
+// The model view names where its buildings come from under Built: OpenStreetMap here, heights estimated
+// by GlobalBuildingAtlas, and the height survey measuring them (England's LiDAR), each credit linked to
+// its dataset in a new window. The survey's requests are held, so it is still measuring.
+test('the model view credits atlas height estimates and the measuring height survey with their dataset links', async ({ mockApi: page }) => {
+  test.setTimeout(120_000);
+  await mockBuildingScene(page);
+  // Two London blocks whose heights the source estimated from GlobalBuildingAtlas.
+  const block = (object_id: number, x: number, y: number) => {
+    const a = [x, y, 0], b = [x + .00015, y, 0], c = [x + .00015, y + .0001, 0], d = [x, y + .0001, 0];
+    const top = (p: number[]) => [p[0], p[1], 12];
+    return { object_id, z_min: 0, z_max: 12, height_source: 'estimated', height_estimate_source: 'global-building-atlas', faces: [
+      [top(a), top(b), top(c), top(d), top(a)], [a, b, top(b), top(a), a], [b, c, top(c), top(b), b], [c, d, top(d), top(c), c], [d, a, top(a), top(d), d],
+    ].map(coordinates => ({ type: 'Polygon', coordinates: [coordinates] })) };
+  };
+  await page.route('**/buildings/cell', async route => {
+    const body = route.request().postDataJSON();
+    if (body.kind !== 'near') return route.fallback();
+    await route.fulfill({ json: { supported: true, kind: body.kind, bbox: body.bbox, complete: true,
+      items: [block(201, -0.1265, 51.5097), block(202, -0.1260, 51.5097)] } });
+  });
+  let releaseSurvey!: () => void;
+  const surveyHeld = new Promise<void>(resolve => { releaseSurvey = resolve; });
+  await page.route(/^https:\/\/environment\.data\.gov\.uk\/spatialdata\//, async route => { await surveyHeld; await route.abort(); });
+  try {
+    await page.goto('/?city=london&at=51.5098,-0.1263,18&reduceMotion=1&lang=en', { waitUntil: 'domcontentloaded' });
+    await waitForMapReady(page);
+    await enter3D(page);
+    await openPlanningRole(page, 'existing');
+    const note = page.locator('#model-built-controls .three-mode-source-note');
+    await expect(note).toContainText('OpenStreetMap buildings', { timeout: 30_000 });
+    await expect(note).toContainText('measuring heights');
+    await followLink(page, note.getByRole('link', { name: 'GlobalBuildingAtlas (CC BY-NC 4.0)' }), 'https://github.com/zhu-xlab/GlobalBuildingAtlas');
+    await followLink(page, note.getByRole('link', { name: 'Environment Agency LiDAR composite, 1 m' }),
+      'https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178');
+  } finally { releaseSurvey(); }
 });

@@ -89,7 +89,8 @@ test.describe('parcel coverage report controls @core', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/parcel-coverage-report.html');
     const report = page.locator('#report-content');
-    await expect(report).toBeVisible();
+    // The page parses its 6 MB report before showing it.
+    await expect(report).toBeVisible({ timeout: 30_000 });
 
     for (const { metric, categories } of bars) {
       for (const category of categories) {
@@ -112,11 +113,12 @@ test.describe('parcel coverage report controls @core', () => {
   });
 
   for (const tableId of ['city-table', 'country-table', 'breakdown-table']) test(`${tableId} headings sort the displayed records in both directions`, async ({ mockApi: page }) => {
-    // The city table contains hundreds of rows and is re-rendered on each sort. Allow it extra
-    // time when the shared headless browser is under load from the other control suites.
-    if (tableId === 'city-table') test.setTimeout(120_000);
+    // Each table is re-rendered on every sort, twice per column; the city table has hundreds of
+    // rows. On a loaded machine a sort takes seconds, so the budget covers every column at that pace.
+    test.setTimeout(tableId === 'city-table' ? 240_000 : 90_000);
     await page.goto('/parcel-coverage-report.html');
-    await expect(page.locator('#report-content')).toBeVisible();
+    // The page parses its 6 MB report before showing it.
+    await expect(page.locator('#report-content')).toBeVisible({ timeout: 30_000 });
 
       const headings = page.locator(`#${tableId} thead th`);
       const count = await headings.count();
