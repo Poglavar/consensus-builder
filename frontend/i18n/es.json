@@ -10089,6 +10089,7 @@
         "chooseDesign": "En la ubicación donde has hecho clic hay varios diseños. Selecciona cuál consultar:",
         "chooseBuilding": "Edificio a consultar",
         "chooseParcel": "Parcela a consultar",
+        "inspectionParcels": "Parcelas en este punto o vinculadas a él",
         "choosePlan": "Plan a consultar",
         "chooseAgreement": "Elegir acuerdo",
         "choosePermitted": "Volumen permitido a consultar"
@@ -10531,7 +10532,7 @@
             },
             "gb-street-vote-living-tradition": {
                 "name": "Votación de calle — mansardas según Living Tradition",
-                "source": "Propuesta en Living Tradition de Samuel Hughes (Create Streets, 2021): al menos el 50% de los votos emitidos a favor, residentes de al menos la mitad de los hogares votando, y un sí de un residente en al menos la mitad de los hogares votantes. Solo pueden incluirse casas que cumplan sus condiciones (párr. 17)."
+                "source": "Propuesta en Living Tradition (Create Streets, 2021): al menos el 50% de los votos emitidos a favor, residentes de al menos la mitad de los hogares votando, y un sí de un residente en al menos la mitad de los hogares votantes. Solo pueden incluirse casas que cumplan sus condiciones (párr. 17)."
             },
             "gb-block-vote-create-mews": {
                 "name": "Votación de manzana — Create Mews",

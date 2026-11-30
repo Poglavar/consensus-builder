@@ -143,7 +143,7 @@ test('Imported chooser retains the full record identifier in its short-ID badge'
     const button = modal.body.children[0], badge = button.children[1];
     assert.equal(button.textContent, 'From a file');
     assert.equal(badge.className, 'record-id');
-    assert.equal(badge.textContent, '…12345678');
+    assert.equal(badge.textContent, 'bafkreiaaaaa…345678');
     assert.equal(badge.title, 'bafkreiaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa12345678');
 });
 

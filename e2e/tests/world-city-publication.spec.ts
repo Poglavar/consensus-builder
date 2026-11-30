@@ -159,7 +159,7 @@ test.describe('Worldwide publication and city routing @core', () => {
       const panel = device.page.locator('section#agreement-panel');
       await expect(panel).toBeVisible({ timeout: 60_000 });
       await expect(device.page.locator('#agreement-panel-title')).toHaveText(title);
-      await expect(panel.locator('code.agreement-panel-cid')).toHaveAttribute('title', cid);
+      await expect(panel).toHaveAttribute('data-agreement-cid', cid);
       // Kept in Zagreb's store, with its design applied there.
       expect(await device.page.evaluate(cid => {
         const w = window as any;

@@ -3380,9 +3380,9 @@
       ]
     },
     {
-      "id": "control-fd5d7448624e8f-1",
+      "id": "control-675f8e3cb17951-1",
       "source": "js/agreement-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-sm\" data-agreement-action=\"share\">",
+      "markup": "<button type=\"button\" class=\"btn\" data-agreement-action=\"share\">",
       "interaction": "click",
       "controlType": "button"
     },

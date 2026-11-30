@@ -7,7 +7,7 @@ import { waitForMapReady } from '../helpers/app';
 import { fillNativeDateTime } from '../helpers/controls';
 import { chooseProfileName, closeShareBox, openOnAnotherDevice, stubBasemapTiles, PARCEL_ID } from '../helpers/runtime';
 import {
-  applyLayout, agreementPanel, storedAgreements, createFromPlan, openStackAgreement, openAgreementsList, openListedAgreement, closeAgreementPanel, panelStatus, editorSave, editorClosed, openAgreementDecision,
+  applyLayout, agreementPanel, storedAgreements, createFromPlan, openStackAgreement, openAgreementsList, openListedAgreement, closeAgreementPanel, panelStatus, editorSave, editorClosed, openAgreementDecision, openAgreementContentTab,
 } from '../helpers/agreements';
 import { canonicalJson, cidOfBytes, cidOfObject, pageIndex, SharedIndex } from '../helpers/mocks/shared-server';
 
@@ -47,10 +47,11 @@ test('Propose publishes a community agreement with its parcel layout, and its li
   await panel.locator('[data-agreement-action="propose"]').click();
   await openAgreementDecision(page);
 
-  // The panel says Proposed, under the agreement's CID, with the index's status, and is no longer edited.
-  const cidCode = panel.locator('code.agreement-panel-cid');
-  await expect(cidCode).toBeVisible({ timeout: 30_000 });
-  await expect(panel.locator('[data-agreement-remote-status="active"]')).toHaveText('Active', { timeout: 30_000 });
+  // The panel shows the proposed agreement, active on the index, and is no longer edited. An
+  // active agreement shows no status badge or CID of its own: the header's Copy link shares it.
+  await expect(panel).toHaveAttribute('data-agreement-cid', /\S/, { timeout: 30_000 });
+  await expect(panel).toHaveAttribute('data-agreement-remote', 'active', { timeout: 30_000 });
+  await expect(panel.locator('[data-agreement-remote-status]')).toHaveCount(0);
   await expect(panel.locator('[data-agreement-community-note]')).toBeVisible();
   await expect(panel.locator('[data-agreement-action="edit"]')).toHaveCount(0);
   await expect(panel.locator('[data-agreement-action="propose"]')).toHaveCount(0);
@@ -73,7 +74,7 @@ test('Propose publishes a community agreement with its parcel layout, and its li
   expect(cidOfBytes(Buffer.from(canonicalJson(indexed.body.content), 'utf8'))).toBe(cid);
   expect(cidOfObject(indexed.body.content)).toBe(cid);
   expect(indexed.body).not.toHaveProperty('designs');
-  await expect(cidCode).toHaveAttribute('title', cid);
+  await expect(panel).toHaveAttribute('data-agreement-cid', cid);
   expect(await page.evaluate(id => {
     const w = window as any;
     return w.DesignRecord.cidOf(w.proposalStorage.getProposal(id));
@@ -105,6 +106,8 @@ test('Propose publishes a community agreement with its parcel layout, and its li
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(link);
   expect(new URL(page.url()).searchParams.get('agreement')).toBe(cid);
   await page.evaluate(() => navigator.clipboard.writeText(''));
+  // Share sits with the agreement's actions.
+  await openAgreementContentTab(page, 'Actions');
   await panel.locator('[data-agreement-action="share"]').click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(link);
   const post = new URL(String(await page.locator('.share-dialog-box').getByRole('link', { name: 'Post on X', exact: true }).getAttribute('href')));
@@ -121,8 +124,8 @@ test('Propose publishes a community agreement with its parcel layout, and its li
     await openAgreementDecision(receiver.page);
     await panelStatus(receiver.page, 'current');
     await expect(receiver.page.locator('#agreement-panel-title')).toHaveText(TITLE);
-    await expect(remotePanel.locator('code.agreement-panel-cid')).toHaveAttribute('title', cid);
-    await expect(remotePanel.locator('[data-agreement-remote-status="active"]')).toBeVisible({ timeout: 30_000 });
+    await expect(remotePanel).toHaveAttribute('data-agreement-cid', cid);
+    await expect(remotePanel).toHaveAttribute('data-agreement-remote', 'active', { timeout: 30_000 });
     await expect(remotePanel.locator('[data-agreement-action="edit"]')).toHaveCount(0);
     const imported = await storedAgreements(receiver.page);
     expect(imported).toHaveLength(1);
@@ -156,7 +159,7 @@ test('a proposed owners’ agreement shows the owners’ decisions card, reads i
   await chooseProfileName(page, AUTHOR);
   await panel.locator('[data-agreement-action="propose"]').click();
   await openAgreementDecision(page);
-  await expect(panel.locator('code.agreement-panel-cid')).toBeVisible({ timeout: 30_000 });
+  await expect(panel).toHaveAttribute('data-agreement-cid', /\S/, { timeout: 30_000 });
 
   const [cid] = [...index.agreements.keys()];
   expect(index.agreements.get(cid)!.content.rule).toMatchObject({ electorate: 'owners', binding: true });

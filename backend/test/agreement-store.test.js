@@ -419,10 +419,10 @@ describe('the sections as HTML (the hooks the browser spec targets)', () => {
         const first = `bafkfirst-${suffix}`;
         const second = `bafksecond-${suffix}`;
         const plans = Dialog.planSelectorHtml([{ cid: first, content: { title: 'Neighbourhood' } }, { cid: second, content: { title: 'Neighbourhood' } }]);
-        expect(plans).toContain(`title="${first}">Neighbourhood · …${first.slice(-12)}`);
-        expect(plans).toContain(`title="${second}">Neighbourhood · …${second.slice(-12)}`);
+        expect(plans).toContain(`title="${first}">Neighbourhood · ${first}`);
+        expect(plans).toContain(`title="${second}">Neighbourhood · ${second}`);
         const designs = Dialog.inputDesignsHtml([{ proposalId: 'design-1', cid: first, title: 'Courtyard', goal: 'parcel-layout' }]);
-        expect(designs).toContain(`class="agreement-object-row__title" title="${first}">Courtyard · …${suffix}</span>`);
+        expect(designs).toContain(`class="agreement-object-row__title" title="${first}">Courtyard · ${first}</span>`);
     });
 
     it('offers the two electorates; a community vote has no binding and no owner form', () => {

@@ -23,7 +23,10 @@ test('agreement summary follows terminal index and account states without offeri
     await openAgreementDecision(page);
     const panel = page.locator('#agreement-panel');
     await expect(panel.locator('[data-agreement-chain-status]')).toHaveText(status[0].toUpperCase() + status.slice(1));
-    await expect(panel.locator('[data-agreement-remote-status]')).toHaveText(status[0].toUpperCase() + status.slice(1));
+    // An active agreement shows no status badge; the others say what happened to it.
+    await expect(panel).toHaveAttribute('data-agreement-remote', status);
+    if (status === 'active') await expect(panel.locator('[data-agreement-remote-status]')).toHaveCount(0);
+    else await expect(panel.locator('[data-agreement-remote-status]')).toHaveText(status[0].toUpperCase() + status.slice(1));
     if (status !== 'active') await expect(panel.locator('[data-agreement-action="bet"], [data-approval-action="verify"]')).toHaveCount(0);
     await closeAgreementPanel(page);
   }

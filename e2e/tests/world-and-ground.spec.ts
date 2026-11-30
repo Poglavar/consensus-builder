@@ -319,7 +319,7 @@ test.describe('World navigation and open ground @features', () => {
       const panel = page.locator('section#agreement-panel');
       await expect(panel).toBeVisible({ timeout: 30_000 });
       await expect(page.locator('#agreement-panel-title')).toHaveText(title);
-      await expect(panel.locator('code.agreement-panel-cid')).toHaveAttribute('title', cid);
+      await expect(panel).toHaveAttribute('data-agreement-cid', cid);
       // The record link has done its work once the agreement is selected: the address names the
       // selection instead (SelectionAddress), so a reload does not import and apply it again.
       await expect.poll(() => page.evaluate(() => ({ path: location.pathname, named: !!new URLSearchParams(location.search).get('agreement') })))
@@ -360,7 +360,7 @@ test.describe('World navigation and open ground @features', () => {
     const panel = page.locator('section#agreement-panel');
     await expect(panel).toBeVisible({ timeout: 60_000 });
     await expect(page.locator('#agreement-panel-title')).toHaveText(title);
-    await expect(panel.locator('code.agreement-panel-cid')).toHaveAttribute('title', cid);
+    await expect(panel).toHaveAttribute('data-agreement-cid', cid);
     // The globe's last frame covered the reload and is gone once the map has drawn.
     await expect(page.locator('.world-handoff')).toHaveCount(0, { timeout: 15000 });
   });

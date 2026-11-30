@@ -190,7 +190,7 @@ test('known duplicate plan names are advisory while saving stays available', asy
   await name.fill('  garden   plan  ');
   const advisory = composer.locator('.plan-dialog__duplicate');
   await expect(advisory).toHaveText(/already available here.*still use this name/i);
-  await expect(advisory.locator('code.record-id')).toHaveText(`…${existing.cid.slice(-8)}`);
+  await expect(advisory.locator('code.record-id')).toHaveText(`${existing.cid.slice(0, 12)}…${existing.cid.slice(-6)}`);
   await expect(composer.getByRole('button', { name: 'Create plan', exact: true })).toBeEnabled();
   await composer.getByRole('button', { name: 'Create plan', exact: true }).click();
   await expect(composer).toBeHidden();

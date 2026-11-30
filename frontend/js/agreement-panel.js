@@ -301,6 +301,8 @@
             + `<button type="button" class="btn${canPropose || readOnly ? '' : ' btn-primary'}" data-agreement-action="compare" aria-pressed="${comparing ? 'true' : 'false'}"${canCompare && !readOnly ? '' : ' disabled'}${applyHint ? ' aria-describedby="agreement-compare-hint"' : ''}>`
             + `<i class="fas fa-left-right" aria-hidden="true"></i> ${esc(tr('mapCompare.toggle', 'Before / after'))}</button>`
             + (applyHint ? `<small id="agreement-compare-hint" class="agreement-panel-hint">${esc(tr('agreement.panel.actions.applyFirst', 'Apply to map first'))}</small></div>` : '')
+            // A proposed agreement's link, with the share dialog's posting options.
+            + (published ? `<button type="button" class="btn" data-agreement-action="share"><i class="fas fa-share-alt" aria-hidden="true"></i> ${esc(tr('panel.proposal.actions.share', 'Share'))}</button>` : '')
             + (canBet && !readOnly ? `<button type="button" class="btn" data-agreement-action="bet"><i class="fas fa-chart-line" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.bet', 'Bet'))}</button>` : '')
             + (published || readOnly ? '' : `<button type="button" class="btn" data-agreement-action="edit"><i class="fas fa-pen" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.edit', 'Edit'))}</button>`)
             + (canCounter ? `<button type="button" class="btn" data-agreement-action="counter"><i class="fas fa-reply" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.counter', 'Counter-agreement'))}</button>` : '')
@@ -511,26 +513,24 @@
         return { tone: 'success', label: tr('agreement.publish.statusActive', 'Active') };
     }
 
-    // A proposed agreement: its CID (shortened; the whole one in the title), Share, the index's
-    // status, and where its parties decide: the owners' card, or the community note.
+    // A proposed agreement: the index's status when it is news (expired, executed, cancelled, or
+    // the server could not be read; an active one says nothing, and the panel header's Copy link
+    // shares it), where it was read from, and where its parties decide: the owners' card, or the
+    // community note.
     function publishedHtml({ published, remote = null, electorate = 'owners', readOnly = false, consultation = null } = {}, tr = t) {
         if (!published) return '';
-        const cid = idOf(published.cid);
-        const short = cid.length > 20 ? `${cid.slice(0, 12)}…${cid.slice(-6)}` : cid;
         const status = remoteStatusOf(remote, tr);
+        const news = remote && !remote.loading && (remote.error || ['expired', 'executed', 'cancelled'].includes(remote.status));
         const decide = readOnly
             ? `<p class="agreement-panel-note" data-agreement-read-only>${esc(tr('agreement.publish.readOnly', 'Read-only published agreement'))}</p>`
             : electorate === 'owners'
             ? '<div class="approval-card-slot" data-approval-card-slot></div>'
             : electorate !== 'community' || consultation ? '' : `<p class="agreement-panel-note" data-agreement-community-note>${esc(tr('agreement.publish.communityNote', 'Community votes are counted without a blockchain transaction.'))}</p>`;
-        return sectionHtml(tr('threeMode.parcelPanel.proposed', 'Proposed'),
-            '<div class="agreement-panel-published">'
-            + `<code class="agreement-panel-cid" title="${esc(cid)}">${esc(short)}</code>`
-            + `<button type="button" class="btn btn-sm" data-agreement-action="share"><i class="fas fa-share-alt" aria-hidden="true"></i> ${esc(tr('panel.proposal.actions.share', 'Share'))}</button>`
-            + `<span class="cb-badge cb-badge--${status.tone}" data-agreement-remote-status="${esc((remote && remote.status) || '')}">${esc(status.label)}</span>`
-            + '</div>'
+        return (news ? '<div class="agreement-panel-published">'
+            + `<span class="cb-badge cb-badge--${status.tone}" data-agreement-remote-status="${esc(remote.status || '')}">${esc(status.label)}</span>`
+            + '</div>' : '')
             + readFromHtml(remote, tr)
-            + decide);
+            + decide;
     }
 
     // Read from the chain, or both: which source served the agreement (its IPFS gateway, when the
@@ -1057,12 +1057,12 @@
                 + `<p class="agreement-panel-meta" data-agreement-plan-design-count>${esc(`${t('agreement.panel.designs', 'Designs in the plan')} (${(agreement.designs || []).length})`)}</p>`) : '') + fundingTermsHtml(agreement);
             // Decision keeps the agreement's mutable status, voting and settlement controls together.
             const decision = (!published ? `<p class="agreement-panel-meta"><span class="cb-badge">${esc(t('designMemberships.draft', 'Draft'))}</span></p>` : '') + status
-                + (agreement.published?.cid && win.LensLinks ? `<p><a class="cb-link" target="_blank" rel="noopener" href="${esc(win.LensLinks.pageUrl({ agreement: agreement.published.cid, city: agreement.city }))}">${esc(t('lensWalk.follow', 'Follow the lens decision'))}</a></p>` : '')
                 + publishedHtml({ published: agreement.published, remote: observedRemote(state.remote, chainView(agreement)?.chain), electorate: agreement.rule && agreement.rule.electorate, readOnly, consultation: community && agreement.consultation })
                 + (community && agreement.rule?.electorate === 'community' ? '<section class="agreement-panel-section" data-community-consultation></section>' : '')
                 + (voting && agreement.rule?.electorate === 'community' && agreement.consultation?.voting && agreement.published ? '<section class="agreement-panel-section" data-community-voting></section>' : '')
-                + (community && agreement.rule?.electorate === 'community' ? win.CommunityConsultation.picturesHtml(state.remote) : '')
-                + (binding ? chainHtml({ ...chainView(agreement), readOnly }) : nonBindingChainHtml(agreement.published));
+                + (binding ? chainHtml({ ...chainView(agreement), readOnly }) : nonBindingChainHtml(agreement.published))
+                // Lens members decide a binding agreement; a vote is counted without them.
+                + (binding && agreement.published?.cid && win.LensLinks ? `<p><a class="cb-link" target="_blank" rel="noopener" href="${esc(win.LensLinks.pageUrl({ agreement: agreement.published.cid, city: agreement.city }))}">${esc(t('lensWalk.follow', 'Follow the lens decision'))}</a></p>` : '');
             const hasOutputs = (agreement.outputs || []).length > 0;
             const hasPeople = agreement.rule?.electorate === 'owners';
             const land = landSummary(agreement);
@@ -1074,7 +1074,8 @@
                     + personsHtml(persons, t, { title: t('agreement.panel.ledger.byPerson', 'By person'), collapsible: true }) } : {}),
                 rules: ruleHtml(rule, deadline, t, { owners: agreement.rule?.electorate === 'owners', scheme: !!win.AgreementRecord.schemeOf(agreement.rule) }) };
             if (!(state.tab in panels)) state.tab = 'overview';
-            return actionsHtml({ canCompare: current, needsApply: !state.checking && !state.error && mapStatus?.applicable,
+            return (win.CommunityConsultation ? win.CommunityConsultation.picturesHtml(state.remote) : '')
+                + actionsHtml({ canCompare: current, needsApply: !state.checking && !state.error && mapStatus?.applicable,
                 comparing: comparing(state.id), canPropose: current && !published, published, canBet: binding && agreement.rule.electorate !== 'investors' && betAvailable(agreement), canCounter: true, readOnly })
                 + tabbedHtml(panels, state.tab, t, counts);
         }
@@ -1104,6 +1105,11 @@
             // The check's outcome for tests and styling; a matching agreement shows no status of its own.
             panel.setAttribute('data-agreement-check', state.readOnlyAgreement ? 'read-only' : state.error ? 'error'
                 : state.checking || !state.check ? 'checking' : state.check.current ? 'current' : 'stale');
+            // Which proposed agreement it shows, and the index's status of it, for tests and styling.
+            const proposedCid = state.agreement?.published?.cid ? idOf(state.agreement.published.cid) : '';
+            panel.setAttribute('data-agreement-cid', proposedCid);
+            const observed = state.agreement?.published ? observedRemote(state.remote, chainView(state.agreement)?.chain) : null;
+            panel.setAttribute('data-agreement-remote', observed && !observed.loading && !observed.error ? observed.status || '' : '');
             if (state.inspectedKey) panel.querySelectorAll('[data-agreement-inspect]').forEach(button => {
                 button.setAttribute('aria-pressed', String(`${button.dataset.agreementInspect}:${button.dataset.agreementObjectId}` === state.inspectedKey));
             });

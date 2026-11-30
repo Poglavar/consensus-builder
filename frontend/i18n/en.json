@@ -10061,6 +10061,7 @@
         "chooseDesign": "Location you clicked has multiple designs. Select which to inspect:",
         "chooseBuilding": "Building to inspect",
         "chooseParcel": "Parcel to inspect",
+        "inspectionParcels": "Parcels at or linked to this spot",
         "choosePlan": "Plan to inspect",
         "chooseAgreement": "Choose agreement",
         "choosePermitted": "Permitted form to inspect"
@@ -10503,7 +10504,7 @@
             },
             "gb-street-vote-living-tradition": {
                 "name": "Street vote — Living Tradition mansards",
-                "source": "Proposed in Samuel Hughes’s Living Tradition (Create Streets, 2021): at least 50% of votes cast in favour, residents of at least half the households voting, and a yes from a resident in at least half of the voting households. Only houses that meet its eligibility conditions (para. 17) may be covered."
+                "source": "Proposed in Living Tradition (Create Streets, 2021): at least 50% of votes cast in favour, residents of at least half the households voting, and a yes from a resident in at least half of the voting households. Only houses that meet its eligibility conditions (para. 17) may be covered."
             },
             "gb-block-vote-create-mews": {
                 "name": "Block vote — Create Mews",

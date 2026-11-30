@@ -116,7 +116,7 @@ test.describe('Bets shared button variants @features', () => {
       await expect(page.locator('#bets-sheet')).toBeHidden();
       await expect(panel).toBeVisible({ timeout: 30_000 });
       await expect(page.locator('#agreement-panel-title')).toHaveText(title);
-      await expect(panel.locator('code.agreement-panel-cid')).toHaveAttribute('title', cid);
+      await expect(panel).toHaveAttribute('data-agreement-cid', cid);
     };
 
     // This device proposed it: its own record opens.

@@ -339,7 +339,7 @@ test.describe('Activity and simulation controls @features', () => {
     const panel = page.locator('section#agreement-panel');
     await expect(panel).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('#agreement-panel-title')).toHaveText(title);
-    await expect(panel.locator('code.agreement-panel-cid')).toHaveAttribute('title', cid);
+    await expect(panel).toHaveAttribute('data-agreement-cid', cid);
     // The panel is hosted in the click stack, which has no × of its own: Escape closes it (bfc91e9bf).
     await closeAgreementPanel(page);
 

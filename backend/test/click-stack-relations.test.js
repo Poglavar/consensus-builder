@@ -15,12 +15,12 @@ describe('click stack relationship rendering', () => {
             { id: 'local-b', cid: 'bafkreisecondrevision22222222', label: 'Same name' }];
         const wrapper = relations.renderSelector({ kind, multi: true, selectedIndex: 0, instances }, doc, win);
         const select = wrapper.querySelector('select');
-        expect(select.children.map(option => option.textContent)).toEqual(['Same name · …11111111', 'Same name · …22222222']);
+        expect(select.children.map(option => option.textContent)).toEqual(['Same name · bafkreifirst…111111', 'Same name · bafkreisecon…222222']);
         expect(select.children.map(option => option.value)).toEqual(['local-a', 'local-b']);
         expect(wrapper.querySelector('.record-id').title).toBe(instances[0].cid);
         select.value = 'local-b';
         select.dispatchEvent({ type: 'change', target: select });
-        expect(wrapper.querySelector('.record-id').textContent).toBe('…22222222');
+        expect(wrapper.querySelector('.record-id').textContent).toBe('bafkreisecon…222222');
         expect(wrapper.querySelector('.click-stack__selector-name').textContent).toBe('Same name');
     });
     it.each(['designs', 'plans', 'agreements'])('shows each %s timestamp in the native menu and closed face', kind => {

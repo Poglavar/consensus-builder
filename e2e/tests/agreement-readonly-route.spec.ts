@@ -34,7 +34,7 @@ test('a Plan agreement link opens terms without applying or storing designs', as
 
   const panel = agreementPanel(primary);
   await expect(panel).toBeVisible({ timeout: 90_000 });
-  await expect(panel.locator('code.agreement-panel-cid')).toHaveAttribute('title', cid);
+  await expect(panel).toHaveAttribute('data-agreement-cid', cid);
   await expect(panel.locator('[data-agreement-plan-design-count]')).toHaveText('Designs in the plan (1)');
   await expect(panel.locator('.agreement-panel-designs, [data-agreement-design]')).toHaveCount(0);
   await expect(panel.locator('[data-agreement-read-only-status]')).toContainText('Local map status is not evaluated');

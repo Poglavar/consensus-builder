@@ -73,7 +73,7 @@
             sources: [{ label: 'Samuel Hughes, Living Tradition (Create Streets, 2021), paras 8–17', url: 'https://www.createstreets.com/wp-content/uploads/2025/07/Living-Tradition.pdf' }],
             text: {
                 name: 'Street vote — Living Tradition mansards',
-                source: 'Proposed in Samuel Hughes’s Living Tradition (Create Streets, 2021): at least 50% of votes cast in favour, residents of at least half the households voting, and a yes from a resident in at least half of the voting households. Only houses that meet its eligibility conditions (para. 17) may be covered.'
+                source: 'Proposed in Living Tradition (Create Streets, 2021): at least 50% of votes cast in favour, residents of at least half the households voting, and a yes from a resident in at least half of the voting households. Only houses that meet its eligibility conditions (para. 17) may be covered.'
             }
         },
         {

@@ -575,16 +575,19 @@ describe('panel HTML', () => {
         expect(both).toContain('Read from: Chain (IPFS gateway ipfs.filebase.io) · Our server could not be read: This agreement is not on the server.');
     });
 
-    it('shows a proposed agreement by its CID with its link and status, and where its parties decide', () => {
+    it('shows a proposed agreement\'s status only when it is news, and where its parties decide', () => {
         const cid = 'bafkreibm6jg3ux5qumhcn2b3flc3tyu6dmlb4xa7u5bf44yegnrjhc4yeq';
         const published = { cid, publishedAt: '2026-10-21T12:00:00.000Z', apiBase: 'https://api.example.test' };
         expect(panel.publishedHtml({ published: null })).toBe('');
         const owners = panel.publishedHtml({ published, remote: { cid, status: 'active' }, electorate: 'owners' });
-        expect(owners).toContain(`<code class="agreement-panel-cid" title="${cid}">${cid.slice(0, 12)}…${cid.slice(-6)}</code>`);
-        expect(owners).toContain('data-agreement-action="share"');
-        expect(owners).toContain('data-agreement-remote-status="active"');
-        expect(owners).toContain('cb-badge--success');
+        // The panel header's Copy link shares it: no CID, Share or Active badge of its own.
+        expect(owners).not.toContain(cid.slice(0, 12));
+        expect(owners).not.toContain('data-agreement-action="share"');
+        expect(owners).not.toContain('data-agreement-remote-status');
         expect(owners).toContain('data-approval-card-slot');
+        expect(panel.publishedHtml({ published, remote: { cid, loading: true }, electorate: 'owners' })).not.toContain('data-agreement-remote-status');
+        expect(panel.publishedHtml({ published, remote: { cid, error: 'offline' }, electorate: 'owners' })).toContain('cb-badge--warning');
+        expect(panel.publishedHtml({ published, remote: { cid, status: 'executed' }, electorate: 'owners' })).toContain('data-agreement-remote-status="executed"');
         expect(owners).not.toContain('data-agreement-community-note');
         const community = panel.publishedHtml({ published, remote: { cid, status: 'expired' }, electorate: 'community' });
         expect(community).toContain('data-agreement-community-note');
@@ -875,11 +878,11 @@ describe('Minted agreements rows', () => {
     });
 
     it('words a minted agreement: its title, its designs, its status on chain and its account', () => {
-        expect(list.mintedRowLabel(minted())).toEqual({ title: `Block 7 · …${CID.slice(-8)}`, id: CID, meta: `2 designs · Active · ${panel.shortKey(ACCOUNT)}` });
+        expect(list.mintedRowLabel(minted())).toEqual({ title: `Block 7 · ${CID.slice(0, 12)}…${CID.slice(-6)}`, id: CID, meta: `2 designs · Active · ${panel.shortKey(ACCOUNT)}` });
         const untitled = minted({ title: null, content: { title: null, createdAt: '2026-10-21T10:00:00.000Z', planCid: CID }, designCids: [CID],
             onchain: { ...minted().onchain, status: 'executed' } });
         expect(list.mintedRowLabel(untitled)).toEqual({
-            title: `Agreement of ${format.formatDate('2026-10-21T10:00:00.000Z')} · …${CID.slice(-8)}`, id: CID, meta: `1 design · Executed · ${panel.shortKey(ACCOUNT)}`
+            title: `Agreement of ${format.formatDate('2026-10-21T10:00:00.000Z')} · ${CID.slice(0, 12)}…${CID.slice(-6)}`, id: CID, meta: `1 design · Executed · ${panel.shortKey(ACCOUNT)}`
         });
         expect(list.mintedRowLabel(minted(), keys).meta).toBe(`agreement.list.designs#2 · agreement.chain.status.active · ${panel.shortKey(ACCOUNT)}`);
     });

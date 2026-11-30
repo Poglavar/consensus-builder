@@ -120,9 +120,10 @@
             const s=state, summary=s.summary, entry=s.ballot?.entry;
             const closed=summary?.closed;
             const history=entry?.history || [];
-            slot.innerHTML=`<h3>${esc(t('title','Vote with a code'))}</h3>`
-                + (summary?tallyHtml(summary):'')
-                + ownersHtml(s.owners)
+            // The vote comes first, its progress and the owners' sign-off after it; the section is
+            // named for assistive technology without a visible heading.
+            slot.setAttribute('aria-label',t('title','Vote with a code'));
+            slot.innerHTML=''
                 + (closed?`<p class="cb-notice">${esc(t('closed','Voting has closed. You can still check your vote and its history.'))}</p>`:'')
                 + (s.error?`<p role="alert" class="agreement-panel-note agreement-panel-note--danger">${esc(s.error)}</p>`:'')
                 + (s.success?`<p role="status" class="agreement-panel-meta">${esc(s.success)}</p>`:'')
@@ -132,7 +133,8 @@
                     + `<div class="cb-actions">${button('refresh',t('refresh','Refresh history'))}${button('leave',t('leave','Use another code'))}</div>`
                     + `<h4>${esc(t('history','Your vote history'))}</h4><p class="agreement-panel-hint">${esc(t('historyHint','Every change made with your code appears here. Contact the organiser if you do not recognise a change.'))}</p>`
                     + `<div class="voting-table-wrap"><table class="voting-table"><thead><tr><th>${esc(t('when','When'))}</th><th>${esc(t('action','Action'))}</th><th>${esc(t('choice','Vote'))}</th></tr></thead><tbody>${history.map(event=>`<tr><td><time datetime="${esc(event.occurredAt)}">${esc(win.CbFormat?.formatDateTime?.(event.occurredAt) || new Date(event.occurredAt).toLocaleString())}</time></td><td>${esc(t('voteRecorded','Vote recorded'))}</td><td>${esc(choiceText(event.choice))}</td></tr>`).join('')}</tbody></table></div>`)
-                ;
+                + (summary?tallyHtml(summary):'')
+                + ownersHtml(s.owners);
         }
         async function run(control, work) {
             if(state.busy || win.BusyControl.isBusy(control)) return;

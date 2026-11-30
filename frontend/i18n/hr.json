@@ -10118,6 +10118,7 @@
         "chooseDesign": "Na mjestu koje ste kliknuli nalazi se više dizajna. Odaberite koji želite pregledati:",
         "chooseBuilding": "Zgrada za pregled",
         "chooseParcel": "Čestica za pregled",
+        "inspectionParcels": "Čestice na ovom mjestu ili povezane s njim",
         "choosePlan": "Plan za pregled",
         "chooseAgreement": "Odaberite sporazum",
         "choosePermitted": "Dopušteni oblik za pregled"
@@ -10560,7 +10561,7 @@
             },
             "gb-street-vote-living-tradition": {
                 "name": "Glasanje ulice — mansarde po Living Tradition",
-                "source": "Predloženo u Living Tradition Samuela Hughesa (Create Streets, 2021.): najmanje 50% danih glasova za, stanari barem polovine kućanstava glasaju, i barem jedan stanar za u najmanje polovini kućanstava koja su glasala. Obuhvatiti se smiju samo kuće koje ispunjavaju uvjete (t. 17)."
+                "source": "Predloženo u Living Tradition (Create Streets, 2021.): najmanje 50% danih glasova za, stanari barem polovine kućanstava glasaju, i barem jedan stanar za u najmanje polovini kućanstava koja su glasala. Obuhvatiti se smiju samo kuće koje ispunjavaju uvjete (t. 17)."
             },
             "gb-block-vote-create-mews": {
                 "name": "Glasanje bloka — Create Mews",

@@ -80,7 +80,7 @@ async function propose(page: Page, panel: Locator): Promise<void> {
   await chooseProfileName(page, AUTHOR);
   await panel.locator('[data-agreement-action="propose"]').click();
   await openAgreementDecision(page);
-  await expect(panel.locator('code.agreement-panel-cid')).toBeVisible({ timeout: 30_000 });
+  await expect(panel).toHaveAttribute('data-agreement-cid', /\S/, { timeout: 30_000 });
 }
 
 // Close the panel and open the agreement again from the Agreements list: it reads the index and the
@@ -380,7 +380,7 @@ test.describe('Agreements on chain @core', () => {
     await openAgreementDecision(page);
     const secondCid = [...index.agreements.keys()].find(cid => cid !== firstCid)!;
     expect(index.agreements.get(secondCid)!.content).toMatchObject({ sponsor: SPONSOR, title: TITLE, author: AUTHOR, rule: { binding: true, lens: [E2E_LENS_MEMBER_KEY] } });
-    await expect(panel.locator('code.agreement-panel-cid')).toHaveAttribute('title', secondCid, { timeout: 30_000 });
+    await expect(panel).toHaveAttribute('data-agreement-cid', secondCid, { timeout: 30_000 });
     const stored = await storedAgreements(page);
     expect(stored).toHaveLength(2);
     expect(stored.find((agreement: any) => agreement.published?.cid === secondCid).published.sponsor).toBe(SPONSOR);
@@ -464,7 +464,7 @@ test.describe('Agreements on chain @core', () => {
       const remote = agreementPanel(receiver.page);
       await expect(remote).toBeVisible({ timeout: 90_000 });
       await openAgreementDecision(receiver.page);
-      await expect(remote.locator('code.agreement-panel-cid')).toHaveAttribute('title', secondCid);
+      await expect(remote).toHaveAttribute('data-agreement-cid', secondCid);
       await expect(remote.locator('[data-agreement-chain="unminted"] [data-agreement-action="mint"]')).toBeDisabled();
       await expect(remote.locator('[data-agreement-chain="unminted"]')).toContainText(`Connect the sponsor’s Solana wallet (${short(SPONSOR)}) to mint it.`);
       await expect(remote.locator('[data-agreement-action="bet"]')).toHaveCount(0);

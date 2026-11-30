@@ -2,6 +2,10 @@ import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel, createSpace, publishOn, parcelTab, stackSection, PARCEL_ID } from '../helpers/runtime';
 import { mockBuildingScene } from '../helpers/mocks/building-data';
 
+// How record labels shorten an identifier (frontend/js/ui/record-label.js): whole up to 20
+// characters, otherwise its first 12 and last 6.
+const shortId = (id: string) => (id.length <= 20 ? id : `${id.slice(0, 12)}…${id.slice(-6)}`);
+
 async function openDetails(page: any) {
   await page.route('**/parcel-ownership/oss-wfs/**', (route: any) => route.fulfill({ json: {
     contract: 'parcel-ownership/1',
@@ -238,9 +242,9 @@ test.describe('Parcel info panel tabs @core', () => {
     await expect(row.locator('.proposal-item-badges')).toBeVisible();
     await expect(row.locator('.proposal-item-channel, .proposal-item-takes')).toHaveCount(0);
     await expect(designs.locator('.parcel-dossier-remainder')).toHaveCount(0);
-    await expect(row.locator('.record-id')).toHaveText(`…${parkId.slice(-8)}`);
+    await expect(row.locator('.record-id')).toHaveText(shortId(parkId));
     await expect(row.locator('.record-id')).toHaveAttribute('title', parkId);
-    await expect(row.locator('.proposal-item-open')).toHaveAccessibleName(new RegExp(`Open .*…${parkId.slice(-8)}$`));
+    await expect(row.locator('.proposal-item-open')).toHaveAccessibleName(new RegExp(`Open .*${shortId(parkId)}$`));
     await row.getByRole('button', { name: /Open Park/i }).click();
     await expect(page.locator('#proposal-details-panel')).toBeVisible();
   });
@@ -252,9 +256,9 @@ test.describe('Parcel info panel tabs @core', () => {
     const designs = page.locator('#proposals-content');
     const row = designs.locator(`[data-server-id="${publishedCid}"]`);
     await expect(row).toContainText('Published park');
-    await expect(row.locator('.record-id')).toHaveText(`…${publishedCid.slice(-8)}`);
+    await expect(row.locator('.record-id')).toHaveText(shortId(publishedCid));
     await expect(row.locator('.record-id')).toHaveAttribute('title', publishedCid);
-    await expect(row.locator('.proposal-item-open')).toHaveAccessibleName(new RegExp(`Open Published park · …${publishedCid.slice(-8)}$`));
+    await expect(row.locator('.proposal-item-open')).toHaveAccessibleName(new RegExp(`Open Published park · ${shortId(publishedCid)}$`));
     expect(await page.evaluate(() => (window as any).proposalStorage.getAllProposals().length)).toBe(0);
     await row.getByRole('button', { name: 'Open Published park' }).click();
     await expect(page.locator('#proposal-details-panel')).toContainText('Published park');

@@ -57,7 +57,7 @@ describe('PlanFileUI downloads from any surface', () => {
             { cid: first, content: { title: 'Courtyard' } }, { cid: second, content: { title: 'Courtyard' } }
         ] });
         const list = modals[0].body.children[2];
-        expect(list.children[0].textContent).toBe(`Courtyard · …${first.slice(-12)}`);
+        expect(list.children[0].textContent).toBe(`Courtyard · ${first}`);
         expect(list.children[0].title).toBe(first);
         modals[0].actions.find(action => action.id === 'cancel').onClick({ close() {} });
         await expect(review).resolves.toBe(false);

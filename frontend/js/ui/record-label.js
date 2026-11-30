@@ -6,13 +6,18 @@
 })(typeof window !== 'undefined' ? window : null, function () {
     'use strict';
     const text = value => value == null ? '' : String(value);
+    // Start and end of a long identifier (bafkreigzhvz…6y32o4): the start reads as the CID it is,
+    // the end tells records apart. The end grows while another identifier in the same collection
+    // would show the same.
+    const HEAD = 12, TAIL = 6;
     function shortId(id, peers = []) {
         const value = text(id);
-        if (value.length <= 10) return value;
-        const others = peers.map(text).filter(other => other !== value);
-        let length = 8;
-        while (length < value.length && others.some(other => other.endsWith(value.slice(-length)))) length += 4;
-        return length >= value.length ? value : `…${value.slice(-length)}`;
+        if (value.length <= HEAD + TAIL + 2) return value;
+        const head = value.slice(0, HEAD);
+        const others = peers.map(text).filter(other => other !== value && other.startsWith(head));
+        let length = TAIL;
+        while (HEAD + length < value.length && others.some(other => other.endsWith(value.slice(-length)))) length += 4;
+        return HEAD + length >= value.length ? value : `${head}…${value.slice(-length)}`;
     }
     function label(title, id, peers = []) {
         const name = text(title), key = text(id);

@@ -1585,45 +1585,43 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     font: inherit;
 }
 
-/* Native menus retain full labels; the closed face keeps the short ID visible beside the title. */
+/* Native menus retain full labels. The closed face lies over the select in the same grid cell and
+   wraps onto as many lines as it needs, so the title, time and short ID all stay readable; the
+   select grows with it and still takes every click. */
 .click-stack__selector-field {
     position: relative;
-    display: block;
+    display: grid;
     min-width: 0;
 }
 
-.click-stack__selector-field > select { display: block; appearance: none; }
-.click-stack__selector-field:has(.click-stack__selector-time) > select { min-height: calc(var(--cb-control-height) + 1em); }
+.click-stack__selector-field > select { grid-area: 1 / 1; display: block; appearance: none; height: auto; }
 
 .click-stack__selector-value {
+    grid-area: 1 / 1;
+    z-index: 1;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--cb-space-2);
-    position: absolute;
-    inset: 1px;
+    gap: var(--cb-space-1) var(--cb-space-2);
+    margin: 1px;
     padding: var(--cb-space-1) var(--cb-space-2);
-    align-content: center;
     padding-right: 2em;
     border-radius: var(--cb-radius-md);
     background: var(--cb-surface);
     color: var(--cb-text);
     font-weight: var(--cb-weight-semibold);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    min-width: 0;
     pointer-events: none;
 }
 
 .click-stack__selector-name {
-    flex: 1 1 auto;
+    flex: 1 1 12em;
     min-width: 0;
 }
 
 .click-stack__selector-title, .click-stack__selector-time {
     display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
 }
 
 .click-stack__selector-time { color: var(--cb-text-muted); font-size: var(--cb-text-sm); font-weight: 400; }
@@ -1633,6 +1631,7 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     top: 50%;
     right: var(--cb-space-2);
     transform: translateY(-50%);
+    z-index: 2;
     color: var(--cb-text-muted);
     pointer-events: none;
 }
