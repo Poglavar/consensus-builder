@@ -456,12 +456,12 @@
         const mapContainer = document.getElementById('map-container') || document.body;
         mapContainer.appendChild(panel);
 
+        const labels = { minimizeLabel: lblMinimize, expandLabel: lblExpand };
+        const setMinimized = minimized => setDetailPanelMinimized(panel, minimized, labels);
+        global.MobileDockSheet?.wirePanel(global, panel, { minimize: () => setMinimized(true) });
+
         document.getElementById('am-detail-minimize').addEventListener('click', () => {
-            const isMinimized = panel.classList.contains('is-minimized');
-            setDetailPanelMinimized(panel, !isMinimized, {
-                minimizeLabel: lblMinimize,
-                expandLabel: lblExpand
-            });
+            setMinimized(!panel.classList.contains('is-minimized'));
         });
 
         document.getElementById('am-detail-close').addEventListener('click', () => {
@@ -481,10 +481,7 @@
             window.history.pushState(null, '', baseUrl);
         });
 
-        setDetailPanelMinimized(panel, false, {
-            minimizeLabel: lblMinimize,
-            expandLabel: lblExpand
-        });
+        setMinimized(false);
 
         document.getElementById('am-list-others').addEventListener('click', () => {
             showMonitorListModal();

@@ -9921,7 +9921,8 @@
         "retry": "Reintentar revisión"
     },
     "mobileSheet": {
-        "resize": "Cambia el tamaño del panel. Arrastra arriba o abajo; arrastra hasta abajo para cerrarlo."
+        "resize": "Cambia el tamaño del panel. Arrastra arriba o abajo; arrastra hasta abajo para cerrarlo.",
+        "resizeAndMinimize": "Cambia el tamaño del panel. Arrastra hasta abajo para minimizarlo."
     },
     "economicSources": {
         "devCharge": "Cargo por edificación",

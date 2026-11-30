@@ -141,13 +141,16 @@
         element.__mobileDockSheetSizeObserver.observe(element);
     }
 
-    function makeHandle(win, panel) {
+    function makeHandle(win, panel, canMinimize) {
         const handle = win.document.createElement('button');
         handle.type = 'button';
         handle.className = HANDLE_CLASS;
-        handle.setAttribute('data-i18n-key', 'mobileSheet.resize');
-        handle.setAttribute('aria-label', 'Resize panel. Drag up or down; drag to the bottom to close.');
-        handle.setAttribute('title', 'Resize panel. Drag up or down; drag to the bottom to close.');
+        const label = canMinimize
+            ? 'Resize panel. Drag to the bottom to minimize.'
+            : 'Resize panel. Drag up or down; drag to the bottom to close.';
+        handle.setAttribute('data-i18n-key', canMinimize ? 'mobileSheet.resizeAndMinimize' : 'mobileSheet.resize');
+        handle.setAttribute('aria-label', label);
+        handle.setAttribute('title', label);
         handle.setAttribute('data-i18n-attr', 'aria-label,title');
         handle.setAttribute('aria-controls', panel.id);
         if (typeof win.i18n?.applyTranslations === 'function') win.i18n.applyTranslations(handle);
@@ -158,7 +161,7 @@
     function wirePanel(win, panel, options = {}) {
         if (!panel || ['click-stack', 'three-click-stack'].includes(panel.id) || panel.classList?.contains('is-hosted') || panel.querySelector(`:scope > .${HANDLE_CLASS}`)) return;
         if (!panel.id) panel.id = `mobile-sheet-${++sequence}`;
-        const handle = makeHandle(win, panel);
+        const handle = makeHandle(win, panel, Boolean(options.minimize));
         panel.classList.add('mobile-sheet-ready');
         if (options.expanded || panel.matches?.('.map-sheet--dock, #settings-sheet, .cb-dialog--lg, .cb-dialog--xl, .cb-dialog--fixed, .proposal-modal-content, .lens-modal, .agreement-list-dialog, .area-monitor-list-modal') || panel.querySelector('form')) panel.classList.add('mobile-sheet-expanded');
         const close = () => {
@@ -221,8 +224,12 @@
                 const first = drag.samples[0], last = drag.samples[drag.samples.length - 1];
                 const velocity = last.t > first.t ? (last.y - first.y) / (last.t - first.t) : 0;
                 const rest = restingHeight({ height: drag.height - drag.deltaY, velocity, ...stopsOf() });
-                if (rest === null) close();
-                else {
+                if (rest === null) {
+                    if (options.minimize) {
+                        setHeight(win, panel, drag.height);
+                        options.minimize();
+                    } else close();
+                } else {
                     // Only this settle animates (css/mobile-sheets.css); keyboard steps stay immediate.
                     panel.classList.add('is-sheet-settling');
                     panel.addEventListener?.('transitionend', () => panel.classList.remove('is-sheet-settling'), { once: true });
@@ -256,7 +263,7 @@
         // remember a sheet-only detail. Inserting the handle triggers this observer once; the
         // query at the top makes that pass a no-op.
         if (!panel.__mobileDockSheetObserver && typeof win.MutationObserver === 'function') {
-            panel.__mobileDockSheetObserver = new win.MutationObserver(() => wirePanel(win, panel));
+            panel.__mobileDockSheetObserver = new win.MutationObserver(() => wirePanel(win, panel, options));
             panel.__mobileDockSheetObserver.observe(panel, { childList: true });
         }
         observeOccupancy(win, panel);

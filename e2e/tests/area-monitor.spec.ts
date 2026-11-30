@@ -106,6 +106,48 @@ test.describe('Area monitor @features', () => {
     await expect(page.locator('#activity-sheet')).toBeHidden();
   });
 
+  test('a phone drag minimizes the monitor and leaves it open until explicitly closed', async ({ mockApi: page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await installAreaMonitorSpaFallback(page);
+    await page.goto('/monitors/1?city=zg&reduceMotion=1');
+    await waitForMapReady(page);
+
+    const panel = page.locator('#area-monitor-detail-panel');
+    const handle = panel.locator('.mobile-dock-sheet-handle');
+    await expect(handle).toHaveAccessibleName('Resize panel. Drag to the bottom to minimize.');
+    const start = (await handle.boundingBox())!;
+    const expandedHeight = (await panel.boundingBox())!.height;
+    const point = { x: start.x + start.width / 2, y: start.y + start.height / 2 };
+    const touch = await page.context().newCDPSession(page);
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...point, y: 800 }] });
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+
+    await expect(panel).toHaveClass(/is-minimized/);
+    await expect(panel.getByRole('heading', { name: 'Zapadni Jarunski Most' })).toBeInViewport();
+    await expect(panel.locator('.panel-body')).toBeHidden();
+    await expect(handle).toBeHidden();
+    await expectRoute(page, '/monitors/1', 'zg');
+
+    const expand = panel.getByRole('button', { name: 'Expand', exact: true });
+    const close = panel.getByRole('button', { name: 'Close', exact: true });
+    await expect(expand).toBeInViewport();
+    expect((await close.boundingBox())!.height).toBeGreaterThanOrEqual(32);
+    await expect.poll(() => panel.evaluate(element => {
+      const dock = document.getElementById('map-shell-bottom-right')!;
+      return dock.getBoundingClientRect().top - element.getBoundingClientRect().bottom;
+    })).toBeGreaterThanOrEqual(0);
+
+    await expand.focus();
+    await page.keyboard.press('Enter');
+    await expect(panel.locator('.panel-body')).toBeVisible();
+    await expect(panel.locator('#am-detail-minimize')).toHaveAttribute('aria-expanded', 'true');
+    expect((await panel.boundingBox())!.height).toBeCloseTo(expandedHeight, 0);
+    await close.click();
+    await expect(panel).toHaveCount(0);
+    await expectRoute(page, '/', 'zg');
+  });
+
   test('wrong-city route can be cancelled without rendering or changing city', async ({ mockApi: page }) => {
     await installAreaMonitorSpaFallback(page);
     await page.goto('/monitors/1?city=bg');

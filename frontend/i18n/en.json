@@ -9893,7 +9893,8 @@
         "retry": "Retry review"
     },
     "mobileSheet": {
-        "resize": "Resize panel. Drag up or down; drag to the bottom to close."
+        "resize": "Resize panel. Drag up or down; drag to the bottom to close.",
+        "resizeAndMinimize": "Resize panel. Drag to the bottom to minimize."
     },
     "economicSources": {
         "devCharge": "Development charge",

@@ -251,6 +251,8 @@ palette is the legend beside each tick.
   handler (`mobile-dock-sheet.js` `restingHeight`). A tap alternates half and expanded height;
   keyboard arrows resize, Home/End choose compact/expanded, and Escape closes. Hosted cards share their
   outer sheet's handle. A second visible X is omitted; its accessible close action remains available.
+  A long downward drag or a flick down from half height folds the watched-area panel to its header.
+  The compact header sits above the navigation dock and keeps Expand and Close visible.
 - Map-context panels start at half-height. Navigation lists, Settings and long forms start expanded.
   A sheet about something on the map (the click stack, a parcel or design panel, an editor)
   covers the navigation dock, as a place sheet does in a maps app, and the dock returns when it

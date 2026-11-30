@@ -9950,7 +9950,8 @@
         "retry": "Ponovi proveru"
     },
     "mobileSheet": {
-        "resize": "Promeni veličinu panela. Povuci gore ili dole; povuci do dna za zatvaranje."
+        "resize": "Promeni veličinu panela. Povuci gore ili dole; povuci do dna za zatvaranje.",
+        "resizeAndMinimize": "Promeni veličinu panela. Povuci do dna za sažimanje."
     },
     "economicSources": {
         "devCharge": "Doprinos za gradnju",

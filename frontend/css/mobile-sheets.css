@@ -80,6 +80,12 @@
         background: var(--cb-text-muted);
     }
 
+    #area-monitor-detail-panel.mobile-sheet-ready.is-minimized {
+        bottom: calc(var(--mobile-visual-bottom, 0px) + var(--map-shell-dock-height, 0px) + var(--map-shell-gap));
+    }
+
+    #area-monitor-detail-panel.is-minimized > .mobile-dock-sheet-handle { display: none; }
+
     /* A released sheet glides to its resting height (mobile-dock-sheet.js restingHeight) instead
        of jumping; it follows the finger while dragged, and keyboard steps are immediate. */
     @media (prefers-reduced-motion: no-preference) {
@@ -99,7 +105,7 @@
 
     /* Keep dismissal available to keyboard/assistive navigation on editors/panels that already carry
        footer actions; map sheets and dialogs keep a visible close button beside the drag handle. */
-    .mobile-sheet-ready > :is(.panel-header, .on-map-editor__header, .grain-score-panel__header, .road-panel-header, .site-panel__head, .urban-block-panel-header) .close-circle-btn {
+    .mobile-sheet-ready:where(:not(#area-monitor-detail-panel)) > :is(.panel-header, .on-map-editor__header, .grain-score-panel__header, .road-panel-header, .site-panel__head, .urban-block-panel-header) .close-circle-btn {
         position: absolute;
         width: 1px;
         height: 1px;

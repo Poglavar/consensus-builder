@@ -10380,7 +10380,8 @@
         "copyName": "Copiar nome ENS"
     },
     "mobileSheet": {
-        "resize": "Redimensionar painel. Arraste para cima ou para baixo; arraste até ao fundo para fechar."
+        "resize": "Redimensionar painel. Arraste para cima ou para baixo; arraste até ao fundo para fechar.",
+        "resizeAndMinimize": "Redimensionar painel. Arraste até ao fundo para minimizar."
     },
     "plan": {
         "name": "Nome do plano",
