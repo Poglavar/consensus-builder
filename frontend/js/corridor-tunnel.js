@@ -253,15 +253,16 @@
         return features;
     }
 
-    // The building sources drawn on the map, for the profiler to measure against: the sources in use
-    // while the Buildings layer is on, and every outlined source. Nothing drawn: the sources in use,
-    // marked `fallback`, so a measure is never taken against nothing.
+    // The building sources drawn on the map, for the profiler to measure against: while the Buildings
+    // layer is on, the sources in use and every outlined source (outlines are hidden with the layer,
+    // map-core.js drawOutlineBuildings). Nothing drawn: the sources in use, marked `fallback`, so a
+    // measure is never taken against nothing.
     function drawnBuildingSurveys() {
         const list = global.CityConfigManager?.getBuildingSources?.() || [];
         const sourceList = global.SourceList;
         if (!sourceList) return { sources: [], fallback: true };
         const shown = global.PlanningViews?.isBuiltVisible();
-        const sources = [...(shown ? sourceList.inUse(list) : []), ...sourceList.outlined(list).map(entry => entry.id)];
+        const sources = shown ? [...sourceList.inUse(list), ...sourceList.outlined(list).map(entry => entry.id)] : [];
         return sources.length ? { sources } : { sources: sourceList.inUse(list), fallback: true };
     }
 

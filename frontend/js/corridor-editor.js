@@ -2947,19 +2947,29 @@ function corridorEditorRenderLimitRow() {
     });
     // Toggling a survey switches the LAYER, not a private editor setting: what the profiler measures
     // against and what the map shows are the same thing. The sources in use are the Buildings layer;
-    // another source is its outline in the person's source list.
+    // another source is its outline in the person's source list. Outlines are drawn only while the
+    // Buildings layer is on, so pressing an outline that is not drawn turns the layer back on.
     host.querySelectorAll('[data-survey]').forEach(option => {
         option.addEventListener('click', () => {
             const key = option.dataset.survey;
+            const views = window.PlanningViews;
             if (key === 'used') {
-                window.PlanningViews?.setBuiltVisible(!window.PlanningViews.isBuiltVisible());
+                views?.setBuiltVisible(!views.isBuiltVisible());
                 return;
             }
             const manager = window.CityConfigManager;
             const list = manager?.getBuildingSources?.() || [];
             const cityId = manager?.getCurrentCityId?.();
             if (!cityId || !window.SourceList) return;
-            window.SourceList.save(cityId, list.map(entry => entry.id === key ? { ...entry, outline: !entry.outline } : entry), window);
+            const entry = list.find(item => item.id === key);
+            const builtShown = !!views?.isBuiltVisible();
+            // Pressed means drawn: with the layer off, an outlined source reads as unpressed and a
+            // press shows it (keeping the outline) instead of removing it.
+            const outline = builtShown ? !entry?.outline : true;
+            if (!!entry?.outline !== outline) {
+                window.SourceList.save(cityId, list.map(item => item.id === key ? { ...item, outline } : item), window);
+            }
+            if (!builtShown) views?.setBuiltVisible(true);
         });
     });
 }

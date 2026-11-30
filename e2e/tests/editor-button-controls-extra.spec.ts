@@ -66,6 +66,15 @@ test.describe('Dynamic editor control effects @features', () => {
       const wasPressed = await button.getAttribute('aria-pressed');
       await button.click();
       await expect(button).toHaveAttribute('aria-pressed', wasPressed === 'true' ? 'false' : 'true');
+      // 'used' turns the Buildings layer off. Outlines are drawn only with that layer on, so pressing
+      // DGU turns it back on: what the editor measures against is always drawn.
+      const builtShown = () => page.evaluate(() => (window as any).PlanningViews.isBuiltVisible());
+      if (survey === 'used') expect(await builtShown()).toBe(false);
+      if (survey === 'dgu') {
+        await expect.poll(builtShown).toBe(true);
+        await expect(editor.locator('.corridor-limit-option[data-survey="used"]')).toHaveAttribute('aria-pressed', 'true');
+        expect(await page.evaluate(() => (window as any).drawnBuildingSurveys().sources)).toContain('dgu');
+      }
     }
     const parcels = editor.locator('.corridor-limit-option[data-limit="parcels"]');
     await parcels.click();

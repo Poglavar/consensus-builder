@@ -483,3 +483,26 @@ describe('splitDemolitionFootprint', () => {
         expect(splitDemolitionFootprint(building, region, planarAreaTurf())).toBeNull();
     });
 });
+
+// The profiler measures against what is drawn. Outlined sources are hidden with the Buildings layer
+// (map-core.js drawOutlineBuildings), so they count only while that layer is on.
+describe('drawnBuildingSurveys', () => {
+    const list = [{ id: 'gdi', use: true }, { id: 'dgu', outline: true }, { id: 'osm' }];
+    function surveysWith(builtShown) {
+        const keys = ['CityConfigManager', 'SourceList', 'PlanningViews'];
+        const saved = keys.map(key => globalThis[key]);
+        globalThis.CityConfigManager = { getBuildingSources: () => list };
+        globalThis.SourceList = require('../../frontend/js/source-list.js');
+        globalThis.PlanningViews = { isBuiltVisible: () => builtShown };
+        try { return globalThis.drawnBuildingSurveys(); }
+        finally { keys.forEach((key, i) => { globalThis[key] = saved[i]; }); }
+    }
+
+    it('measures the sources in use and the outlined ones while buildings are shown', () => {
+        expect(surveysWith(true)).toEqual({ sources: ['gdi', 'dgu'] });
+    });
+
+    it('falls back to the sources in use, not an undrawn outline, while buildings are hidden', () => {
+        expect(surveysWith(false)).toEqual({ sources: ['gdi'], fallback: true });
+    });
+});
