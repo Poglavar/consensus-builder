@@ -26,9 +26,13 @@ describe('agreement model images', () => {
         expect(high.after.equals(high.before)).toBe(false);
         const [before, after, pair] = await Promise.all([high.before, high.after, high.pair].map(pixels));
         expect([pair.canvas.width, pair.canvas.height]).toEqual([1280, 384]);
-        for (const [left, half] of [[0, before], [640, after]]) {
-            expect(Buffer.from(pair.getImageData(left, 0, 640, 384).data)
-                .equals(Buffer.from(half.getImageData(0, 0, 640, 384).data))).toBe(true);
+        // Each half is its view, apart from the two-pixel divider at the seam.
+        for (const [left, half, from] of [[0, before, 0], [641, after, 1]]) {
+            expect(Buffer.from(pair.getImageData(left, 0, 639, 384).data)
+                .equals(Buffer.from(half.getImageData(from, 0, 639, 384).data))).toBe(true);
+        }
+        for (const x of [639, 640]) for (const y of [0, 200, 383]) {
+            expect([...pair.getImageData(x, y, 1, 1).data]).toEqual([0x2f, 0x3a, 0x33, 255]);
         }
     });
 

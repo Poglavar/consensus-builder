@@ -4,6 +4,7 @@ import { createCanvas } from 'canvas';
 import { buildAgreementScene } from './agreement-scene.js';
 
 const WIDTH = 640, HEIGHT = 384;
+const DIVIDER = '#2f3a33', DIVIDER_WIDTH = 2;
 const AZIMUTH = Math.PI / 4, ELEVATION = 32 * Math.PI / 180;
 const SIN_A = Math.sin(AZIMUTH), COS_A = Math.cos(AZIMUTH);
 const SIN_E = Math.sin(ELEVATION), COS_E = Math.cos(ELEVATION);
@@ -210,6 +211,8 @@ export function renderAgreementViews(scene) {
     const before = drawView(scene, camera, false), pair = createCanvas(WIDTH * 2, HEIGHT);
     const ctx = pair.getContext('2d');
     ctx.drawImage(before, 0, 0); ctx.drawImage(after, WIDTH, 0);
+    // A vertical line divides the two halves.
+    ctx.fillStyle = DIVIDER; ctx.fillRect(WIDTH - DIVIDER_WIDTH / 2, 0, DIVIDER_WIDTH, HEIGHT);
     return { after: afterPng, before: before.toBuffer('image/png'), pair: pair.toBuffer('image/png'), baselineComplete: true };
 }
 
