@@ -662,6 +662,10 @@ button.apartment-round-overview__level:focus-visible { outline: 2px solid var(--
 .community-setup > * { margin-block: var(--cb-space-2); }
 .community-pictures { margin: 0; }
 .community-pictures img { display: block; width: 100%; height: auto; border-radius: var(--cb-radius-sm); }
+/* The picture opens enlarged: a bare button around it. */
+.community-pictures__open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--cb-radius-sm); }
+.community-pictures__open:focus-visible { outline: 2px solid var(--cb-focus); outline-offset: 2px; }
+.community-pictures-dialog img { display: block; width: 100%; height: auto; }
 
 .community-report {
     padding-block: var(--cb-space-2);

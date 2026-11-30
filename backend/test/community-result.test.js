@@ -105,6 +105,8 @@ describe('community result history', () => {
         expect(consultation.picturesHtml({ screenshotUrl: 'https://ngo.example/after.png' })).toBe('');
         expect(consultation.picturesHtml({ screenshotPairUrl: 'javascript:alert(1)' })).toBe('');
         expect(consultation.picturesHtml({ screenshotPairUrl: 'https://ngo.example/pair.png' })).toContain('Before / after');
+        // The picture is a button the agreement panel opens enlarged.
+        expect(consultation.picturesHtml({ screenshotPairUrl: 'https://ngo.example/pair.png' })).toMatch(/<button type="button"[^>]+data-agreement-action="enlarge-picture"><img /);
     });
     it('marks current website authorization, retains unavailable and unlisted status, and sorts newest first deterministically', async () => {
         const fx = fixture();

@@ -389,7 +389,7 @@ describe('the sections as HTML (the hooks the browser spec targets)', () => {
         expect(html).toContain('data-agreement-inputs');
         expect(html).toContain('data-agreement-outputs');
         expect(html).toContain('<li data-agreement-input="335/10">');
-        expect(html).toContain('<tr data-agreement-output="piece1-sha256:aa"><th scope="row">Piece 1</th><td class="agreement-table__from" data-label="From">');
+        expect(html).toContain('<tr data-agreement-output="piece1-sha256:aa"><th scope="row">New parcel 1</th><td class="agreement-table__from" data-label="From">');
         // Without ownership rights each parcel shows its abstract party.
         expect(html).toContain('Owner(s) of parcel 335/2');
         expect(html).not.toContain('Holders');

@@ -148,6 +148,9 @@ test('a voter checks, changes and reviews one ballot without a wallet', async ({
   // Owner sign-off is a separate owners' agreement on the same plan, listed beside the resident result.
   fileAgreement(index,{...base,title:'Owners sign off',rule:{...base.rule,electorate:'owners'}});
   const cid=fileAgreement(index,content);let version=0,publicReads=0,choice:string|null=null;const history:any[]=[];
+  // The index's before / after picture of it (a 1×1 PNG).
+  index.agreements.get(cid)!.screenshotPairUrl='https://images.example.test/pair.png';
+  await page.route('https://images.example.test/**',route=>route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64')}));
   await page.route(`**/agreements/${cid}/voting**`,async route=>{
     const request=route.request(),body=request.method()==='POST'?request.postDataJSON():null;
     if(!body)publicReads++;
@@ -171,6 +174,16 @@ test('a voter checks, changes and reviews one ballot without a wallet', async ({
   await expect(agreementPanel(page)).toBeVisible({ timeout: 45_000 });
   await openAgreementDecision(page);
   const panel=page.locator('[data-community-voting]');await expect(panel).toBeVisible({timeout:45_000});
+  // The vote is named for assistive technology without a visible heading, and comes before its progress.
+  await expect(panel).toHaveAttribute('aria-label','Vote with a code');
+  await expect(panel.getByRole('heading',{name:'Vote with a code'})).toHaveCount(0);
+  await expect(panel.locator('.voting-tally')).toBeVisible();
+  expect(await panel.evaluate(el=>!!(el.querySelector('[data-voting-code]')!.compareDocumentPosition(el.querySelector('.voting-tally')!)&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  // The panel opens on the picture; clicking it shows it enlarged, Escape closes it.
+  await agreementPanel(page).locator('[data-agreement-action="enlarge-picture"]').click();
+  const enlarged=page.locator('.community-pictures-dialog');
+  await expect(enlarged.locator('img')).toHaveAttribute('src','https://images.example.test/pair.png');
+  await page.keyboard.press('Escape');await expect(enlarged).toHaveCount(0);
   const turnout=panel.locator('[data-voting-meter="turnout"]');
   await expect(turnout).toHaveAttribute('value','0');
   await expect(turnout).toHaveAttribute('max','2');

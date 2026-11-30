@@ -699,6 +699,24 @@
         });
     }
 
+    // What each output is to the input parcels, in the record's order. An output no design produced
+    // that stands on one input parcel and has that parcel's whole area is the parcel unchanged, named
+    // by its id; every other output is a new parcel, numbered among the new ones.
+    // → [{ hash, parcelId (unchanged) | null, unchanged, number (new) | null }]
+    function outputParcels(inputs, outputs) {
+        const parcels = new Map((inputs?.parcels || []).map(parcel => [String(parcel.parcelId), parcel]));
+        let number = 0;
+        return (outputs || []).map(output => {
+            const from = output?.fromParcelIds?.length === 1 ? String(output.fromParcelIds[0]) : null;
+            const parcel = from !== null ? parcels.get(from) : null;
+            const whole = parcel ? (finite(parcel.parcelAreaM2) ? parcel.parcelAreaM2 : parcel.areaM2) : null;
+            const unchanged = !!parcel && output.producedBy == null && finite(whole) && finite(output.areaM2)
+                && Math.abs(output.areaM2 - whole) <= Math.max(0.01, whole * 1e-6);
+            return unchanged ? { hash: output.hash, parcelId: from, unchanged: true, number: null }
+                : { hash: output?.hash, parcelId: null, unchanged: false, number: ++number };
+        });
+    }
+
     function contributionLimit(rule) {
         const regime = rule?.approvalConfig?.regime;
         const template = regime ? regimes().get(regime.id, regime.version) : null;
@@ -1260,7 +1278,7 @@
     return {
         SCHEMA, PUBLISHED_SCHEMA, OUTPUT_HASH_PREFIX, ROLES, newId, outputHash, normalize, validate, ledger,
         rightsFromInputs, approvalSubject, stableStringify, published, publishedCid, consultationOf, participationUrl,
-        planReference, matchesPlan, PARTY_PREFIX, partyKey, parcelOfParty, partyName, landParties, defaultAllocations, settle, landBalance, contributionLimit, settlementValid, DEFAULT_SETTLEMENT,
+        planReference, matchesPlan, PARTY_PREFIX, partyKey, parcelOfParty, partyName, landParties, defaultAllocations, outputParcels, settle, landBalance, contributionLimit, settlementValid, DEFAULT_SETTLEMENT,
         METHODS, schemeOf, schemeCheck, settlementIssues, valueGainOf,
         AFFECTED_EFFECTS, AFFECTED_RIGHTS, LOSS_STATERS, READING_KINDS, READING_GRADES, NEIGHBOUR_PRESETS, neighbourPreset,
         affectedIssues, lossMultipleOf, considerationOf, waiverParcelIds,

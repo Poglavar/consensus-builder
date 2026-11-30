@@ -250,15 +250,15 @@ describe('ownerOutcomes, resulting land and people', () => {
         globalThis.CbFormat = format;
         const value = agreement();
         value.allocations[1] = { output: value.outputs[1].hash, to: { kind: 'public' } };
-        const pieces = panel.piecesHtml({ ...panel.landSummary(value), openGroundM2: 59.6 });
-        expect(pieces).toContain('Resulting pieces');
+        const pieces = panel.outputsHtml(panel.allocationLines(value), { ...panel.landSummary(value), openGroundM2: 59.6 });
+        expect(pieces.match(/data-agreement-piece=/g)).toHaveLength(4);
         expect(pieces).toContain('Open ground');
         expect(pieces).not.toContain('data-agreement-owners');
         const outcomes = panel.outcomesHtml(panel.ownerOutcomes(value));
         expect(outcomes).toMatch(/data-agreement-owners="none">No piece: <button[^>]+data-agreement-object-id="parcel-owner:k10"[^>]*>Owner\(s\) of parcel k10<\/button>/);
         expect(outcomes).toMatch(/data-agreement-owners="several">Several pieces: <button[^>]+>Owner\(s\) of parcel k9 \(2\)<\/button>/);
         const land = panel.landHtml(panel.landSummary(value));
-        expect(land).not.toContain('Resulting pieces');
+        expect(land).not.toContain('data-agreement-piece');
         expect(land).not.toContain('data-agreement-owners');
     });
 });
@@ -266,7 +266,8 @@ describe('ownerOutcomes, resulting land and people', () => {
 describe('allocationLines', () => {
     it('words the explicit recipient of each piece', () => {
         const lines = panel.allocationLines(agreement());
-        expect(lines.map(line => line.label)).toEqual(['Piece 1', 'Piece 2', 'Piece 3', 'Piece 4']);
+        expect(lines.map(line => line.label)).toEqual(['New parcel 1', 'New parcel 2', 'New parcel 3', 'New parcel 4']);
+        expect(lines.every(line => !line.unchanged)).toBe(true);
         expect(lines.map(line => line.kind)).toEqual(['public', 'party', 'party', 'party']);
         expect(lines.map(line => line.to)).toEqual(['Public', K10_NAME, K9_NAME, K9_NAME]);
         expect(lines[0].area).toBe(format.formatArea(400));
@@ -277,7 +278,24 @@ describe('allocationLines', () => {
         const lines = panel.allocationLines(agreement({ allocations: [] }), keys);
         expect(lines[0].kind).toBeNull();
         expect(lines[0].to).toBe('—');
-        expect(lines[0].label).toBe('agreement.land.piece 1');
+        expect(lines[0].label).toBe('agreement.land.newParcel 1');
+    });
+
+    it('names an output that is an input parcel as it is by its id, marked No change on both sides', () => {
+        globalThis.CbFormat = format;
+        // k10 passes through whole: no design produced it, it stands on k10 alone with k10's area.
+        const kept = { hash: record.outputHash(rect(3, 0, 5, 2)), pieceId: 'k10', areaM2: 300, fromParcelIds: ['k10'], producedBy: null, role: 'parcel', geometry: rect(3, 0, 5, 2) };
+        const value = agreement({ outputs: [output('k9-p1', rect(0, 0, 1, 2), 400), output('k9-p2', rect(1, 0, 3, 2), 300), kept], allocations: [] });
+        const lines = panel.allocationLines(value);
+        expect(lines.map(line => [line.label, line.unchanged])).toEqual([['New parcel 1', false], ['New parcel 2', false], ['k10', true]]);
+        const outputs = panel.outputsHtml(lines);
+        expect(outputs.match(/data-agreement-no-change/g)).toHaveLength(1);
+        expect(outputs).not.toContain('fa-arrow-right');
+        const inputs = panel.inputsHtml(value);
+        expect(inputs.match(/data-agreement-no-change/g)).toHaveLength(1);
+        expect(inputs).toMatch(/data-agreement-object-id="k10"[^]*No change/);
+        // A smaller remainder of the same parcel is a new parcel.
+        expect(panel.allocationLines(agreement({ outputs: [{ ...kept, areaM2: 250 }], allocations: [] }))[0].label).toBe('New parcel 1');
     });
 });
 
@@ -604,9 +622,9 @@ describe('panel HTML', () => {
         expect(designs).toContain('class="agreement-panel-design__title" title="bafkreiaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa12345678">Layout · …12345678</span>');
         expect(designs).toMatch(/data-agreement-design="gone"[^>]+ disabled/);
         expect(designs.match(/cb-badge--applied/g)).toHaveLength(1);
-        const pieces = panel.allocationHtml(panel.allocationLines(agreement()));
+        const pieces = panel.outputsHtml(panel.allocationLines(agreement()));
         expect(pieces.match(/data-agreement-piece=/g)).toHaveLength(4);
-        expect(panel.allocationHtml([])).toBe('');
+        expect(panel.outputsHtml([])).toBe('');
     });
 });
 

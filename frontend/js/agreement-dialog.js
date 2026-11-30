@@ -566,14 +566,21 @@
                 facts: typeLabelOf(design) })), 'design', 'data-agreement-input-designs');
     }
 
-    function outputsTableHtml(outputs) {
+    // An output parcel's name: an unchanged input parcel by its id, any other as "New parcel n"
+    // (AgreementRecord.outputParcels), as the agreement panel names it.
+    function outputNames(inputs, outputs) {
+        return recordApi().outputParcels(inputs, outputs).map(row => (row.unchanged ? row.parcelId : `${t('agreement.land.newParcel', 'New parcel')} ${row.number}`));
+    }
+
+    function outputsTableHtml(outputs, inputs) {
         const from = t('agreement.land.from', 'From');
-        const rows = outputs.map((output, index) => `<tr data-agreement-output="${esc(output.hash)}"><th scope="row">${esc(`${t('agreement.land.piece', 'Piece')} ${index + 1}`)}</th>`
+        const names = outputNames(inputs, outputs);
+        const rows = outputs.map((output, index) => `<tr data-agreement-output="${esc(output.hash)}"><th scope="row">${esc(names[index])}</th>`
             + `<td class="agreement-table__from" data-label="${esc(from)}">${esc((Array.isArray(output.fromParcelIds) ? output.fromParcelIds : []).join(', '))}</td>`
             + `<td class="agreement-table__number">${esc(areaText(output.areaM2))}</td></tr>`).join('');
         return `<div class="agreement-table-scroll"><table class="agreement-table" data-agreement-outputs>`
-            + `<caption>${esc(t('agreement.land.outputsHeading', 'Resulting pieces'))}</caption>`
-            + `<thead><tr><th scope="col">${esc(t('agreement.land.piece', 'Piece'))}</th><th scope="col">${esc(t('agreement.land.from', 'From'))}</th>`
+            + `<caption>${esc(t('agreement.workflow.outputs', 'Output parcels'))}</caption>`
+            + `<thead><tr><th scope="col">${esc(t('agreement.land.parcel', 'Parcel'))}</th><th scope="col">${esc(t('agreement.land.from', 'From'))}</th>`
             + `<th scope="col" class="agreement-table__number">${esc(t('agreement.land.area', 'Area'))}</th></tr></thead>`
             + `<tbody>${rows}</tbody></table></div>`;
     }
@@ -590,7 +597,7 @@
         return (parcels.length ? inputsTableHtml(parcels) : `<p class="agreement-hint" data-agreement-land-empty>${esc(t('agreement.land.empty', 'The selected designs take no cadastral land.'))}</p>`)
             + (isNumber(openGround) && openGround > 0
                 ? `<p class="agreement-hint" data-agreement-open-ground>${esc(t('agreement.land.openGround', 'Open ground: {{area}}', { area: areaText(openGround) }))}</p>` : '')
-            + (outputs.length ? outputsTableHtml(outputs) : '');
+            + (outputs.length ? outputsTableHtml(outputs, view.inputs) : '');
     }
 
     // One select per resulting piece, each under the piece it names (a list, so it stays usable at
@@ -604,9 +611,10 @@
         if (!outputs.length) return '';
         const options = allocationOptions(land.inputs);
         const known = new Set(options.map(option => option.value));
+        const names = outputNames(land.inputs, outputs);
         const rows = outputs.map((output, index) => {
             const value = known.has(allocations[output.hash]) ? allocations[output.hash] : '';
-            return `<li><label class="agreement-allocation-row"><span class="agreement-allocation-row__piece">${esc(`${t('agreement.land.piece', 'Piece')} ${index + 1} · ${areaText(output.areaM2)}`)}</span>`
+            return `<li><label class="agreement-allocation-row"><span class="agreement-allocation-row__piece">${esc(`${names[index]} · ${areaText(output.areaM2)}`)}</span>`
                 + `<select data-agreement-allocation="${esc(output.hash)}"${mode !== 'individual' ? ' disabled' : ''}>${options.map(option => `<option value="${esc(option.value)}"${option.value === value ? ' selected' : ''}>${esc(option.label)}</option>`).join('')}</select></label></li>`;
         }).join('');
         // Randomize is an action, not a lasting mode: it fills the pieces' selects, which stay
@@ -1608,7 +1616,7 @@
             if (!byValue()) return '';
             const rows = kind === 'inputs'
                 ? state.land.inputs.parcels.map(parcel => ({ id: parcel.parcelId, title: parcel.parcelId, facts: areaText(parcel.areaM2) }))
-                : state.land.outputs.map((output, index) => ({ id: output.hash, title: `${t('agreement.land.piece', 'Piece')} ${index + 1}`, facts: areaText(output.areaM2) }));
+                : (names => state.land.outputs.map((output, index) => ({ id: output.hash, title: names[index], facts: areaText(output.areaM2) })))(outputNames(state.land.inputs, state.land.outputs));
             return valuationHtml(kind, rows, state.values.valuation[kind], state.currency);
         }
         function renderLand() {

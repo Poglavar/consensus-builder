@@ -2142,7 +2142,6 @@
             "allTerms": "Ce que chaque partie apporte, reçoit et perçoit",
             "cashNote": "Les montants de ce tableau sont l’échéancier de règlement de l’accord ; exécuter l’accord sur la chaîne ne libère que son séquestre. L’enregistrement légal et la construction sont distincts.",
             "parcel": "Parcelle",
-            "piece": "Lot",
             "to": "À",
             "confirmations": "Confirmations de l’instance de vérification",
             "account": "Compte Solana",
@@ -2311,12 +2310,12 @@
             "loading": "Lecture des terrains sous les projets…",
             "failed": "Les terrains sous les projets n’ont pas pu être lus : {{reason}}",
             "inputsHeading": "Parcelles d’origine",
-            "outputsHeading": "Portions résultantes",
             "holders": "Détenteurs",
             "unowned": "Aucun propriétaire enregistré",
             "openGround": "Terrain libre : {{area}}",
             "from": "Provenance",
-            "piece": "Portion",
+            "newParcel": "Nouvelle parcelle",
+            "noChange": "Aucun changement",
             "empty": "Les projets sélectionnés n’occupent aucun terrain cadastré."
         },
         "sections": {

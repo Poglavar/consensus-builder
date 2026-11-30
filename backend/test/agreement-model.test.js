@@ -61,6 +61,21 @@ describe('agreement model images', () => {
         expect(await roofPixels(mansard)).toBeGreaterThan(2000);
     });
 
+    it('draws floor lines in black on existing and proposed buildings', async () => {
+        async function black(views, key) {
+            const { data } = (await pixels(views[key])).getImageData(0, 0, 640, 384);
+            let count = 0;
+            for (let i = 0; i < data.length; i += 4) if (data[i] < 60 && data[i + 1] < 60 && data[i + 2] < 60) count++;
+            return count;
+        }
+        const storeyed = renderAgreementViews({ ...scene, before: [block(9, 3)], proposed: [block(12, 4)] });
+        const single = renderAgreementViews({ ...scene, before: [block(9, 1)], proposed: [block(12, 1)] });
+        expect(await black(single, 'before')).toBe(0);
+        expect(await black(single, 'after')).toBe(0);
+        expect(await black(storeyed, 'before')).toBeGreaterThan(50);
+        expect(await black(storeyed, 'after')).toBeGreaterThan(50);
+    });
+
     it('draws retained stock on both sides and only returns After for an unreadable baseline', () => {
         const existing = block(9, 3);
         const kept = renderAgreementViews({ ...scene, before: [existing], retained: [existing] });

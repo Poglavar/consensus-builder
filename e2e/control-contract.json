@@ -3380,6 +3380,13 @@
       ]
     },
     {
+      "id": "control-2f848331701846-1",
+      "source": "js/community/consultation.js",
+      "markup": "<button type=\"button\" class=\"community-pictures__open\" data-agreement-action=\"enlarge-picture\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
       "id": "control-675f8e3cb17951-1",
       "source": "js/agreement-panel.js",
       "markup": "<button type=\"button\" class=\"btn\" data-agreement-action=\"share\">",

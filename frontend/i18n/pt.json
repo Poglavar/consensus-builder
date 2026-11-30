@@ -2142,7 +2142,6 @@
             "allTerms": "O que cada parte contribui, recebe e lhe é pago",
             "cashNote": "Os valores desta tabela são o calendário de liquidação do acordo; executar o acordo na cadeia apenas liberta o seu depósito. O registo legal e a construção são separados.",
             "parcel": "Parcela",
-            "piece": "Peça",
             "to": "Para",
             "confirmations": "Confirmações da lente",
             "account": "Conta Solana",
@@ -2311,12 +2310,12 @@
             "loading": "A ler os terrenos sob os projetos…",
             "failed": "Não foi possível ler os terrenos sob os projetos: {{reason}}",
             "inputsHeading": "Parcelas de origem",
-            "outputsHeading": "Porções resultantes",
             "holders": "Titulares",
             "unowned": "Sem proprietário registado",
             "openGround": "Terreno livre: {{area}}",
             "from": "Origem",
-            "piece": "Porção",
+            "newParcel": "Nova parcela",
+            "noChange": "Sem alterações",
             "empty": "Os projetos selecionados não ocupam terrenos cadastrais."
         },
         "sections": {

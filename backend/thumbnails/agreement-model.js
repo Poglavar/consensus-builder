@@ -8,8 +8,9 @@ const AZIMUTH = Math.PI / 4, ELEVATION = 32 * Math.PI / 180;
 const SIN_A = Math.sin(AZIMUTH), COS_A = Math.cos(AZIMUTH);
 const SIN_E = Math.sin(ELEVATION), COS_E = Math.cos(ELEVATION);
 // `roof` fills a flat top (and a mansard's gutter strip); `slope` is the tone of a pitched roof face.
-const EXISTING = { roof: '#d5dcd7', wall: [177, 190, 183], slope: [150, 160, 154], edge: '#768a80', joint: '#a0afa6' };
-const PROPOSED = { roof: '#e9a675', wall: [204, 137, 99], slope: [168, 86, 62], edge: '#845840', joint: '#925e43' };
+// `joint` draws the floor lines, black on both sides so storeys read at thumbnail size.
+const EXISTING = { roof: '#d5dcd7', wall: [177, 190, 183], slope: [150, 160, 154], edge: '#768a80', joint: '#000000' };
+const PROPOSED = { roof: '#e9a675', wall: [204, 137, 99], slope: [168, 86, 62], edge: '#845840', joint: '#000000' };
 // Light on roof faces, in the camera's (across, depth, up) axes: from the upper left.
 const LIGHT = (() => { const v = [-.45, -.35, .82], n = Math.hypot(...v); return v.map(c => c / n); })();
 const GROUND = { park: '#b6cc9c', green: '#b6cc9c', square: '#d4ccc0', paved: '#ddd7cb', lake: '#9ac4cf', station: '#cec6b8',

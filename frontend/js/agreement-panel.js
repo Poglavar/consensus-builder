@@ -118,17 +118,21 @@
         return NO_VALUE;
     }
 
-    // One line per resulting piece, in the record's order: "Piece n", its area and who receives it.
+    // One line per output parcel, in the record's order: an unchanged input parcel by its id, any
+    // other as "New parcel n" (AgreementRecord.outputParcels), its area and who receives it.
     function allocationLines(agreement, tr = t) {
         const outputs = agreement && Array.isArray(agreement.outputs) ? agreement.outputs : [];
         const lines = new Map((agreement && Array.isArray(agreement.allocations) ? agreement.allocations : [])
             .filter(line => line && idOf(line.output)).map(line => [idOf(line.output), line.to || null]));
         const names = partyNames(agreement, tr);
+        const parcels = recordApi().outputParcels(agreement && agreement.inputs, outputs);
         return outputs.map((output, index) => {
             const to = lines.get(idOf(output && output.hash)) || null;
+            const parcel = parcels[index];
             return {
                 hash: idOf(output && output.hash),
-                label: `${tr('agreement.land.piece', 'Piece')} ${index + 1}`,
+                label: parcel.unchanged ? parcel.parcelId : `${tr('agreement.land.newParcel', 'New parcel')} ${parcel.number}`,
+                unchanged: parcel.unchanged,
                 areaM2: finite(output && output.areaM2) ? output.areaM2 : null,
                 hasGeometry: !!output?.geometry,
                 area: format().formatArea(output && output.areaM2, { missing: NO_VALUE }),
@@ -562,16 +566,7 @@
             `<dl class="agreement-panel-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`);
     }
 
-    // The Output parcels tab's summary: how many pieces result and the open ground among them.
-    // Ownership outcomes belong with the people and parties that receive the pieces.
-    function piecesHtml(summary, tr = t) {
-        const facts = [[tr('agreement.land.outputsHeading', 'Resulting pieces'), format().formatInteger(summary.pieces)]];
-        const openGround = finite(summary.openGroundM2) && summary.openGroundM2 > 0
-            ? `<p class="agreement-panel-meta">${esc(tr('agreement.land.openGround', 'Open ground: {{area}}', { area: format().formatArea(summary.openGroundM2) }))}</p>`
-            : '';
-        return sectionHtml(tr('agreement.sections.pieces', 'Resulting land'),
-            `<dl class="agreement-panel-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>${openGround}`);
-    }
+    const noChangeBadge = tr => `<span class="cb-badge cb-badge--neutral" data-agreement-no-change>${esc(tr('agreement.land.noChange', 'No change'))}</span>`;
 
     // Each named party is a map row for its original parcel and allocated pieces. Kept with the
     // people tables rather than repeated beside output geometry.
@@ -591,14 +586,21 @@
             + who(tr('agreement.outcomes.severalList', 'Several pieces:'), outcomes.several, 'several'));
     }
 
-    function allocationHtml(lines, tr = t) {
+    // The Output parcels tab: one row per output parcel, as Input parcels lists its parcels: an
+    // unchanged parcel by its id with No change, a new one as New parcel n, its area, and who
+    // receives it when the agreement allocates it; then the open ground among them.
+    function outputsHtml(lines, summary = null, tr = t) {
         if (!lines.length) return '';
-        const items = lines.map(line => `<li class="agreement-panel-allocation" data-agreement-piece="${esc(line.hash)}">`
+        const items = lines.map(line => `<li data-agreement-piece="${esc(line.hash)}">`
             + `<button type="button" class="cb-option agreement-panel-object" data-agreement-inspect="output" data-agreement-object-id="${esc(line.hash)}" aria-pressed="false"${line.hasGeometry ? '' : ' disabled'}>`
-            + `<span class="agreement-panel-allocation__piece">${esc(line.label)}</span>`
-            + `<span class="agreement-panel-allocation__area">${esc(line.area)}</span>`
-            + `<span class="agreement-panel-allocation__to"><i class="fas fa-arrow-right" aria-hidden="true"></i> ${esc(line.to)}</span></button></li>`).join('');
-        return sectionHtml(tr('agreement.sections.allocation', 'Allocation'), `<ul class="agreement-panel-allocations">${items}</ul>`);
+            + `<span class="agreement-panel-design__text"><span>${esc(line.label)}</span>`
+            + (line.kind ? `<span class="agreement-panel-design__type"><i class="fas fa-arrow-right" aria-hidden="true"></i> ${esc(line.to)}</span>` : '') + '</span>'
+            + (line.unchanged ? noChangeBadge(tr) : '')
+            + `<span>${esc(line.area)}</span></button></li>`).join('');
+        const openGround = summary && finite(summary.openGroundM2) && summary.openGroundM2 > 0
+            ? `<p class="agreement-panel-meta">${esc(tr('agreement.land.openGround', 'Open ground: {{area}}', { area: format().formatArea(summary.openGroundM2) }))}</p>`
+            : '';
+        return `<ul class="agreement-panel-inputs" data-agreement-outputs>${items}</ul>${openGround}`;
     }
 
     function ledgerHtml({ rows = [], sponsor = '', error = null } = {}, tr = t, { title = null, collapsible = false, open = false } = {}) {
@@ -631,9 +633,12 @@
             + (actions ? `<div class="agreement-panel-actions">${actions}</div>` : ''));
     }
 
+    // Input parcels, each marked No change when it is also an output parcel as it is.
     function inputsHtml(agreement, tr = t) {
+        const kept = new Set(recordApi().outputParcels(agreement.inputs, agreement.outputs || []).filter(row => row.unchanged).map(row => row.parcelId));
         const rows = (agreement.inputs?.parcels || []).map(parcel => `<li><button type="button" class="cb-option agreement-panel-object" data-agreement-inspect="input" data-agreement-object-id="${esc(parcel.parcelId)}" aria-pressed="false">`
             + `<span class="agreement-panel-design__text"><span>${esc(parcel.parcelId)}</span><span class="agreement-panel-design__type">${esc(ownersText(parcel.parcelId, agreement.rule?.approvalConfig?.rights))}</span></span>`
+            + (kept.has(String(parcel.parcelId)) ? noChangeBadge(tr) : '')
             + `<span>${esc(format().formatArea(parcel.areaM2, { missing: NO_VALUE }))}</span></button></li>`).join('');
         return `<ul class="agreement-panel-inputs">${rows}</ul>`;
     }
@@ -709,7 +714,7 @@
         const inputs = plainTable([tr('agreement.record.parcel', 'Parcel'), tr('agreement.land.area', 'Area'), tr('proposalApproval.meterOwners', 'Owners')],
             (agreement.inputs?.parcels || []).map(parcel => [parcel.parcelId, format().formatArea(parcel.areaM2, { missing: NO_VALUE }),
                 ownersText(parcel.parcelId, agreement.rule?.approvalConfig?.rights)]));
-        const allocations = plainTable([tr('agreement.record.piece', 'Piece'), tr('agreement.land.area', 'Area'), tr('agreement.record.to', 'To')],
+        const allocations = plainTable([tr('agreement.record.parcel', 'Parcel'), tr('agreement.land.area', 'Area'), tr('agreement.record.to', 'To')],
             allocationLines(agreement, tr).map(line => [line.label, line.area, line.to]));
         const chainRows = chain ? [
             [tr('agreement.chain.facts.status', 'Status'), chainStatusText(chain.status, tr)],
@@ -731,7 +736,7 @@
             + section(tr('agreement.sections.land', 'Land'), factsDl([
                 [tr('agreement.land.inputsHeading', 'Input parcels'), format().formatInteger(land.parcels)],
                 [tr('agreement.land.area', 'Area'), format().formatArea(land.areaM2, { missing: NO_VALUE })],
-                [tr('agreement.land.outputsHeading', 'Resulting pieces'), format().formatInteger(land.pieces)]
+                [tr('agreement.workflow.outputs', 'Output parcels'), format().formatInteger(land.pieces)]
             ]) + inputs)
             + section(tr('agreement.sections.allocation', 'Allocation'), allocations)
             + section(tr('agreement.neighbours.heading', 'Affected neighbours'), affectedTable(agreement, tr))
@@ -910,7 +915,7 @@
             contribution: tr('agreement.workflow.contribution', 'Land contribution (%)'),
             deadline: tr('agreement.chain.facts.deadline', 'Deadline'),
             inputs: tr('agreement.land.inputsHeading', 'Input parcels'),
-            pieces: tr('agreement.land.outputsHeading', 'Resulting pieces'),
+            pieces: tr('agreement.workflow.outputs', 'Output parcels'),
             toOwners: tr('agreement.compare.toOwners', 'Land to the owners'),
             toPublic: tr('agreement.compare.toPublic', 'Land to the public'),
             toProposer: tr('agreement.compare.toProposer', 'Land to the proposer'),
@@ -1067,7 +1072,7 @@
             const hasPeople = agreement.rule?.electorate === 'owners';
             const land = landSummary(agreement);
             const panels = { overview, decision, ...(agreement.rule?.electorate === 'investors' ? {} : { inputs: landHtml(land, t) + inputsHtml(agreement) }),
-                ...(hasOutputs ? { outputs: byHashOnly + piecesHtml(land, t) + allocationHtml(allocationLines(agreement)) } : {}),
+                ...(hasOutputs ? { outputs: byHashOnly + outputsHtml(allocationLines(agreement), land, t) } : {}),
                 ...(hasPeople ? { persons: outcomesHtml(ownerOutcomes(agreement), t)
                     + ((agreement.affected || []).length ? sectionHtml(t('agreement.neighbours.heading', 'Affected neighbours'), affectedTable(agreement, t)) : '')
                     + ledgerHtml(ledger, t, { title: t('agreement.panel.ledger.byParty', 'By parcel party'), collapsible: true, open: true })
@@ -1509,6 +1514,17 @@
         }
 
         // Share: the agreement's link, copied, in the Share box (Post on X, the device's Share…).
+        // The before / after picture at the dialog's full width.
+        function enlargePicture(button) {
+            const source = button.querySelector('img');
+            if (!source || !win.CbDialog) return;
+            const image = doc.createElement('img');
+            image.src = source.currentSrc || source.src;
+            image.alt = source.alt;
+            win.CbDialog.open({ title: source.alt, size: 'xl', className: 'community-pictures-dialog', body: image,
+                actions: [], closeLabel: t('modal.common.close', 'Close'), closeOnBackdrop: true, closeOnEscape: true });
+        }
+
         async function share() {
             const agreement = state.agreement;
             if (!agreement || !agreement.published) return;
@@ -2038,6 +2054,7 @@
                 case 'apply-agreement': win.BusyControl.track(action, () => win.AgreementSync.handleAgreementRoute(state.readOnlyAgreement.published.cid, { apply: true })).catch(error => win.showStyledAlert(error.message)); break;
                 case 'propose': win.BusyControl.track(action, () => propose()); break;
                 case 'share': share(); break;
+                case 'enlarge-picture': enlargePicture(action); break;
                 // The agreement with the plan file of its plan (agreement-file.js); Import agreement file reads it back.
                 case 'download': win.BusyControl.track(action, () => win.PlanFileUI.downloadAgreement(state.agreement,
                     state.readOnlyDesigns ? [...state.readOnlyDesigns.values()] : [])).catch(error => win.showStyledAlert(error.message)); break;
@@ -2205,7 +2222,7 @@
 
     return {
         titleOf, statusOf, landSummary, ownerOutcomes, allocationLines, ledgerRows, personRows, personsHtml, ruleSummary, ruleShort, designRows, groundIds, partyLabel,
-        statusHtml, actionsHtml, remoteStatusOf, observedRemote, publishedHtml, readFromHtml, designsHtml, landHtml, piecesHtml, outcomesHtml, allocationHtml, ledgerHtml, ruleHtml,
+        statusHtml, actionsHtml, remoteStatusOf, observedRemote, publishedHtml, readFromHtml, designsHtml, landHtml, outputsHtml, outcomesHtml, ledgerHtml, ruleHtml,
         inputsHtml, fundingTermsHtml, fundingAmountView, fundingCountdown, inspectionFeatures, tabbedHtml, compareTerms,
         shortKey, chainStatusText, mintReadiness, isBinding, chainHtml, nonBindingChainHtml, identityRows, signingSummaryHtml, recordHtml, browserPanel
     };
