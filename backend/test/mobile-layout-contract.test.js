@@ -245,16 +245,17 @@ describe('3D and photo view', () => {
         expect(proposal).toContain('frameIsolatedFeatures(ground)');
     });
 
-    it('sets the credits and the scale bar straight on the map, in the one row above the dock', () => {
+    it('keeps the credits and the scale bar on the map beside a floating navigation control', () => {
         // Neither corner control is lifted or boxed: both Leaflet corners already sit at --map-visible-bottom.
         expect(ruleBody(mapCss, '\\.leaflet-bottom\\.leaflet-right \\.leaflet-control-scale')).toBeNull();
         expect(ruleBody(mapCss, '\\.leaflet-control-scale-line')).toMatch(/background:\s*transparent/);
         expect(ruleBody(mapCreditsCss, '\\.map-credits-control')).toMatch(/background:\s*transparent/);
-        // On a phone the dock is a veil whose buttons at rest do not hide it; on a wide map it is
-        // three pills on the bottom edge, with no band across the map.
+        // The phone dock only paints its chevron when folded. The tray has two columns when open.
         const phone = mediaBlock(mapShellCss, '(max-width: 767.98px)', mapShellCss.indexOf('Phones: bottom sheets'));
-        expect(ruleBody(phone, '\\.map-shell-cluster--bottom-right')).toMatch(/background:\s*var\(--cb-glass-veil\)/);
-        expect(ruleBody(phone, '\\.map-shell-cluster--bottom-right \\.map-shell-button--labelled')).toMatch(/background:\s*transparent/);
+        expect(ruleBody(phone, '\\.map-shell-cluster--bottom-right')).not.toMatch(/background|border/);
+        expect(ruleBody(phone, '\\.map-navigation-toggle\\.map-shell-button')).toMatch(/border-radius:\s*50%/);
+        expect(ruleBody(phone, '\\.map-navigation-tray')).toMatch(/grid-template-columns:\s*repeat\(2,/);
+        expect(ruleBody(phone, '\\.map-navigation-tray')).toMatch(/visibility:\s*hidden/);
         expect(ruleBody(mapShellCss, '\\.map-shell-cluster--bottom-right')).not.toMatch(/background/);
         // Navigation and the status line stay centred on the viewport; a docked panel never moves
         // them (js/ui/dock-clearance.js shortens the panel instead).

@@ -1,5 +1,5 @@
 import { test, expect } from '../helpers/fixtures';
-import { waitForMapReady, clickMapAt, afterFrames } from '../helpers/app';
+import { waitForMapReady, clickMapAt, afterFrames, clickSheetButton } from '../helpers/app';
 import { selectors } from '../helpers/selectors';
 
 // The toolbar and dock buttons share the sheet controller in frontend/js/ui/map-shell.js.
@@ -278,7 +278,7 @@ test.describe('Map shell sheets @features', () => {
     // Exercise the shell's actual mode reaction without starting a WebGL renderer.
     await page.evaluate(() => document.body.classList.add('three-mode-active'));
     await expect(bar).toBeVisible();
-    await page.locator(selectors.proposalsButton).click();
+    await clickSheetButton(page, 'proposals-button');
     const sheet = page.locator(selectors.proposalsSheet);
     await expect(sheet).toBeVisible();
     const [dockBox, sheetBox] = await Promise.all([bar.boundingBox(), sheet.boundingBox()]);

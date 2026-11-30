@@ -5,6 +5,7 @@
 // agreements other specs start from: one filed in the index as another device proposed it (minted,
 // with its pool, when asked), and one proposed from this device over a park applied here.
 import { expect, Locator, Page } from '@playwright/test';
+import { clickSheetButton } from './app';
 import { answerBlockScope, createSpace, expandStackSection, openCity, openParcel, PARCEL_ID } from './runtime';
 import { fileAgreement, fileDesign, filePlan, pageIndex, FUNDED_MARKET_ADDRESS, MarketFixture, SharedIndex } from './mocks/shared-server';
 
@@ -241,7 +242,7 @@ export async function createFromPlan(page: Page, layoutId: string, planTitle = '
 // with their chain status, one row per agreement (a published one stored here under its local id).
 export async function openAgreementsList(page: Page): Promise<Locator> {
   const sheet = page.locator('#proposals-sheet');
-  if (!(await sheet.isVisible())) await page.locator('#proposals-button').click();
+  if (!(await sheet.isVisible())) await clickSheetButton(page, 'proposals-button');
   await expect(sheet).toBeVisible();
   await sheet.getByRole('tab', { name: 'Agreements', exact: true }).click();
   const list = sheet.locator('#designs-agreements');

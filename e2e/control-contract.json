@@ -1093,6 +1093,13 @@
       "controlType": "button"
     },
     {
+      "id": "control-64d7d994b4f66e-1",
+      "source": "index.html",
+      "markup": "<button type=\"button\" id=\"map-navigation-toggle\" class=\"map-shell-button map-navigation-toggle\" aria-controls=\"map-navigation-tray\" aria-expanded=\"false\" aria-label=\"Navigation\" title=\"Navigation\" data-i18n-key=\"mapShell.settingsSections.navigation\" data-i18n-attr=\"aria-label,title\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
       "id": "control-93a59c64772c39-1",
       "source": "index.html",
       "markup": "<button type=\"button\" id=\"proposals-button\" class=\"map-shell-button map-shell-button--labelled\" data-sheet-target=\"proposals-sheet\" aria-controls=\"proposals-sheet\" aria-expanded=\"false\" title=\"Lists\" data-i18n-key=\"lists.title\" data-i18n-attr=\"title\">",

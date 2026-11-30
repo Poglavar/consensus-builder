@@ -767,37 +767,46 @@
             </div>
         </div>
 
-        <!-- Lists opens the right panel. Activity and Bets open above the navigation row. -->
+        <!-- The same destinations form a row on desktop and a disclosure on phones. -->
         <div id="map-shell-bottom-right" class="map-shell-cluster map-shell-cluster--bottom-right" data-sheet-anchor>
-            <button type="button" id="proposals-button" class="map-shell-button map-shell-button--labelled"
-                data-sheet-target="proposals-sheet" aria-controls="proposals-sheet" aria-expanded="false"
-                title="Lists" data-i18n-key="lists.title" data-i18n-attr="title">
-                <i class="fas fa-list" aria-hidden="true"></i>
-                <span class="map-shell-button-label" data-i18n-key="lists.title">Lists</span>
-                <span id="proposals-button-count" class="map-shell-badge" aria-hidden="true">0</span>
+            <button type="button" id="map-navigation-toggle" class="map-shell-button map-navigation-toggle"
+                aria-controls="map-navigation-tray" aria-expanded="false" aria-label="Navigation" title="Navigation"
+                data-i18n-key="mapShell.settingsSections.navigation" data-i18n-attr="aria-label,title">
+                <i class="fas fa-chevron-up" aria-hidden="true"></i>
+                <span id="navigation-running-dot" class="map-shell-running-dot" role="img"
+                    aria-label="Simulation running" data-i18n-key="mapShell.simulation.running" data-i18n-attr="aria-label" hidden></span>
             </button>
-            <button type="button" id="activity-button" class="map-shell-button map-shell-button--labelled"
-                data-sheet-target="activity-sheet" aria-controls="activity-sheet" aria-expanded="false"
-                title="Activity" data-i18n-key="mapShell.activity" data-i18n-attr="title">
-                <i class="fas fa-wave-square" aria-hidden="true"></i>
-                <span class="map-shell-button-label" data-i18n-key="mapShell.activity">Activity</span>
-                <!-- Shown only while the in-UI simulation runs (js/ui/simulation-indicator.js) -->
-                <span id="activity-running-dot" class="map-shell-running-dot" role="img"
-                    aria-label="Simulation running" title="Simulation running"
-                    data-i18n-key="mapShell.simulation.running" data-i18n-attr="aria-label,title" hidden></span>
-            </button>
-            <button type="button" id="bets-button" class="map-shell-button map-shell-button--labelled"
-                data-sheet-target="bets-sheet" aria-controls="bets-sheet" aria-expanded="false"
-                title="Bets" data-i18n-key="mapShell.bets" data-i18n-attr="title">
-                <i class="fas fa-coins" aria-hidden="true"></i>
-                <span class="map-shell-button-label" data-i18n-key="mapShell.bets">Bets</span>
-            </button>
-            <button type="button" id="market-button" class="map-shell-button map-shell-button--labelled"
-                data-sheet-target="market-sheet" aria-controls="market-sheet" aria-expanded="false"
-                title="Market" data-i18n-key="mapShell.market" data-i18n-attr="title">
-                <i class="fas fa-tag" aria-hidden="true"></i>
-                <span class="map-shell-button-label" data-i18n-key="mapShell.market">Market</span>
-            </button>
+            <div id="map-navigation-tray" class="map-navigation-tray">
+                <button type="button" id="proposals-button" class="map-shell-button map-shell-button--labelled"
+                    data-sheet-target="proposals-sheet" aria-controls="proposals-sheet" aria-expanded="false"
+                    title="Lists" data-i18n-key="lists.title" data-i18n-attr="title">
+                    <i class="fas fa-list" aria-hidden="true"></i>
+                    <span class="map-shell-button-label" data-i18n-key="lists.title">Lists</span>
+                    <span id="proposals-button-count" class="map-shell-badge" aria-hidden="true">0</span>
+                </button>
+                <button type="button" id="activity-button" class="map-shell-button map-shell-button--labelled"
+                    data-sheet-target="activity-sheet" aria-controls="activity-sheet" aria-expanded="false"
+                    title="Activity" data-i18n-key="mapShell.activity" data-i18n-attr="title">
+                    <i class="fas fa-wave-square" aria-hidden="true"></i>
+                    <span class="map-shell-button-label" data-i18n-key="mapShell.activity">Activity</span>
+                    <!-- Shown only while the in-UI simulation runs (js/ui/simulation-indicator.js) -->
+                    <span id="activity-running-dot" class="map-shell-running-dot" role="img"
+                        aria-label="Simulation running" title="Simulation running"
+                        data-i18n-key="mapShell.simulation.running" data-i18n-attr="aria-label,title" hidden></span>
+                </button>
+                <button type="button" id="bets-button" class="map-shell-button map-shell-button--labelled"
+                    data-sheet-target="bets-sheet" aria-controls="bets-sheet" aria-expanded="false"
+                    title="Bets" data-i18n-key="mapShell.bets" data-i18n-attr="title">
+                    <i class="fas fa-coins" aria-hidden="true"></i>
+                    <span class="map-shell-button-label" data-i18n-key="mapShell.bets">Bets</span>
+                </button>
+                <button type="button" id="market-button" class="map-shell-button map-shell-button--labelled"
+                    data-sheet-target="market-sheet" aria-controls="market-sheet" aria-expanded="false"
+                    title="Market" data-i18n-key="mapShell.market" data-i18n-attr="title">
+                    <i class="fas fa-tag" aria-hidden="true"></i>
+                    <span class="map-shell-button-label" data-i18n-key="mapShell.market">Market</span>
+                </button>
+            </div>
         </div>
 
         <!-- Chat sheet -->

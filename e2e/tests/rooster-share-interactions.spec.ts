@@ -1,5 +1,6 @@
 import { openPlanCritics, openPlanActions } from '../helpers/plan-actions';
 import { test, expect } from '../helpers/fixtures';
+import { clickSheetButton } from '../helpers/app';
 import { applyLayout } from '../helpers/agreements';
 import { openCity, createSpace, showProposal, stubBasemapTiles } from '../helpers/runtime';
 
@@ -49,7 +50,7 @@ test('the rooster touches each inspected parcel with its beak and highlights onl
     const w:any=window, original=Element.prototype.animate; w.__pecks=0;
     Element.prototype.animate=function(frames:any,options:any){const animation=original.call(this,frames,options);if(this.matches('.grain-rooster__body')&&frames[1]?.transform?.includes('rotate(-35deg)')){animation.pause();animation.currentTime=options.duration*frames[1].offset;w.__pecks++;let release:any;const finished=new Promise(resolve=>release=resolve);w.__releasePeck=()=>{animation.cancel();release();};return{finished,cancel:()=>animation.cancel()}as any;}return animation;};
   });
-  await page.locator('#proposals-button').click();
+  await clickSheetButton(page, 'proposals-button');
   const picker = await openPlanCritics(page);
   const rooster = picker.getByRole('button', { name: 'Urban rooster Parcel grain', exact: true });
   await rooster.click();
@@ -110,7 +111,7 @@ test('composing a plan selects membership independently of map focus', async ({ 
   await page.evaluate(id=>(window as any).ProposalManager.unapplyProposal(id),first);
   await createSpace(page,'square');
   const focused=await page.evaluate(()=>(window as any).currentlyHighlightedProposalId);
-  await page.locator('#proposals-button').click(); await page.locator('#shareAppliedProposalsButton').click();
+  await clickSheetButton(page, 'proposals-button'); await page.locator('#shareAppliedProposalsButton').click();
   // Create plan ticks the designs in Lists → Designs. Ticked designs are previewed on the map, so the
   // map may frame them (the old map-centre check is obsolete); the map's selected design stays put.
   await page.locator('#lists-actions').getByRole('button',{name:'Create plan',exact:true}).click();

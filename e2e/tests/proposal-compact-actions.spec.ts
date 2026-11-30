@@ -2,6 +2,7 @@
 // They cover compact-card actions and the narrow mobile footer, where a visible button must remain
 // reachable and complete its real UI transition rather than merely exist in the rendered markup.
 import { test, expect } from '../helpers/fixtures';
+import { clickSheetButton } from '../helpers/app';
 import { closeShareBox, openCity, proposalState, showProposal, PARCEL_GEOMETRY, PARCEL_ID, showProposalTab, confirmPublish } from '../helpers/runtime';
 import { pageIndex } from '../helpers/mocks/shared-server';
 
@@ -45,7 +46,7 @@ async function expectSharedAsDesign(page: import('@playwright/test').Page, propo
 }
 
 async function openCompactFromProposalList(page: import('@playwright/test').Page, proposalId: string): Promise<void> {
-  await page.locator('#proposals-button').click();
+  await clickSheetButton(page, 'proposals-button');
   const list = page.locator('#proposals-sheet #proposal-list-host');
   const row = list.locator(`.lists-item[data-list-id="${proposalId}"]`);
   await expect(row).toBeVisible();

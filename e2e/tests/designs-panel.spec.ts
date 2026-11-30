@@ -1,4 +1,5 @@
 import { test, expect } from '../helpers/fixtures';
+import { clickSheetButton } from '../helpers/app';
 import { openCity, createBuilding, createSpace, chooseProfileName, stubBasemapTiles } from '../helpers/runtime';
 import { pageIndex, cidOfObject } from '../helpers/mocks/shared-server';
 
@@ -6,7 +7,7 @@ test.beforeEach(async ({ mockApi: page }) => { await stubBasemapTiles(page); });
 
 const writes = (page:any) => pageIndex(page).requests.filter(request => request.method==='POST' && ['/pins','/designs','/plans','/agreements'].includes(request.path));
 async function openLibrary(page:any) {
-  if(!await page.locator('#proposals-sheet').isVisible()) await page.locator('#proposals-button').click();
+  if(!await page.locator('#proposals-sheet').isVisible()) await clickSheetButton(page, 'proposals-button');
   await expect(page.locator('#designs-browse')).toBeVisible();
 }
 async function openPlans(page:any) {

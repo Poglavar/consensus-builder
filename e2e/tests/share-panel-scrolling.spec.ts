@@ -1,4 +1,5 @@
 import { test, expect } from '../helpers/fixtures';
+import { clickSheetButton } from '../helpers/app';
 import { chooseProfileName, createSpace, openCity } from '../helpers/runtime';
 
 for (const width of [1280, 390]) {
@@ -13,7 +14,7 @@ for (const width of [1280, 390]) {
     // On phones the design inspector deliberately owns the map controls; dismiss it before opening
     // the independent Lists sheet used to compose a plan.
     if (width < 768) await page.locator('#click-stack .click-stack__dismiss').click();
-    await page.locator('#proposals-button').click();
+    await clickSheetButton(page, 'proposals-button');
     await page.locator('#shareAppliedProposalsButton').click();
     // Lists (01268caee): the Plans tab's Create plan sits in the shared #lists-actions row and ticks
     // the designs in Lists → Designs, which scrolls; Continue opens the composer listing all of them.

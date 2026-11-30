@@ -2,6 +2,7 @@ import { test, expect } from '../helpers/fixtures';
 import { openCity, stubBasemapTiles } from '../helpers/runtime';
 import { proposeOverPark } from '../helpers/agreements';
 import { selectNativeOption } from '../helpers/controls';
+import { clickSheetButton } from '../helpers/app';
 
 for (const width of [1280, 390]) {
   test(`Lists shares filters, composes and inspects plans, and deletes only drafts at ${width}px`, async ({ mockApi: page }) => {
@@ -15,11 +16,11 @@ for (const width of [1280, 390]) {
         await page.keyboard.press('Escape');
         await expect(page.locator('#click-stack')).toBeHidden();
       }
-      await page.locator('#proposals-button').click();
+      await clickSheetButton(page, 'proposals-button');
     };
     await openLists();
     const sheet = page.locator('#proposals-sheet');
-    await expect(page.locator('#proposals-button')).toHaveAccessibleName('Lists');
+    await expect(page.locator('#proposals-button')).toHaveAttribute('aria-label', 'Lists');
     await expect(sheet.getByRole('tab')).toHaveCount(3);
     await expect(sheet.locator('#lists-controls')).toHaveCount(1);
     await expect(sheet.getByRole('button', { name: 'Import plan file', exact: true })).toBeHidden();
@@ -175,7 +176,7 @@ for (const width of [1280, 390]) {
     await expect.poll(parkInView).toBe(true);
     await expect(agreementRow).toHaveClass(/is-selected/);
     await expect(sheet).toBeVisible();
-    await page.locator('#proposals-button').click();
+    await clickSheetButton(page, 'proposals-button');
     await expect(sheet).toBeHidden();
     await expect(page.locator('#click-stack')).toContainText('Residents agreement');
     await expect(page.locator('[data-agreement-action="delete"]')).toHaveCount(0);
@@ -288,7 +289,7 @@ test('Load more appends the next page of saved plans', async ({ mockApi: page })
     return route.fulfill({ json: { plans: [plan], hasMore: offset === 0, nextOffset: 1 } });
   });
   await openCity(page);
-  await page.locator('#proposals-button').click();
+  await clickSheetButton(page, 'proposals-button');
   const sheet = page.locator('#proposals-sheet');
   await sheet.getByRole('tab', { name: 'Plans', exact: true }).click();
   const rows = sheet.locator('#plan-list-host .lists-item');

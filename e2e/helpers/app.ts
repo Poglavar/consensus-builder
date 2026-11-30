@@ -26,6 +26,16 @@ export async function afterFrames(page: Page): Promise<void> {
   await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
 }
 
+export async function clickSheetButton(page: Page, buttonId: string): Promise<void> {
+  const launcher = page.locator('#map-navigation-toggle');
+  if (await page.locator(`#map-navigation-tray #${buttonId}`).count()
+      && await page.evaluate(() => matchMedia('(max-width: 767.98px)').matches)
+      && await launcher.getAttribute('aria-expanded') === 'false') {
+    await launcher.click();
+  }
+  await page.locator(`#${buttonId}`).click();
+}
+
 /**
  * Wait for parcel data to be loaded (parcelDataLoaded event has fired
  * or the overlay pane contains vector content).

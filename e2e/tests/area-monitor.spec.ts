@@ -1,10 +1,10 @@
 import { test, expect } from '../helpers/fixtures';
-import { waitForMapReady } from '../helpers/app';
+import { clickSheetButton, waitForMapReady } from '../helpers/app';
 import { installAreaMonitorSpaFallback } from '../helpers/mocks/area-monitor-server';
 
 // Watched areas (draw controls and the monitor list) live in the Activity sheet since fbe3758d.
 async function openWatchedAreas(page: import('@playwright/test').Page) {
-  await page.locator('#activity-button').click();
+  await clickSheetButton(page, 'activity-button');
   await page.locator('#activity-watched-tab').click();
   await expect(page.locator('#activity-sheet [data-section="areaMonitor"]')).toBeVisible();
 }

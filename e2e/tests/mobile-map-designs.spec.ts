@@ -1,5 +1,6 @@
 // Phone regressions for the saved-plan workflow, layouts, ownership evidence and absent sources.
 import { test, expect } from '../helpers/fixtures';
+import { clickSheetButton } from '../helpers/app';
 import { openCity, stubBasemapTiles, PARCEL_ID, openOnAnotherDevice, chooseProfileName } from '../helpers/runtime';
 import { applyLayout, agreementEditor, editorSave } from '../helpers/agreements';
 import { pageIndex, fileDesign } from '../helpers/mocks/shared-server';
@@ -7,7 +8,7 @@ import { pageIndex, fileDesign } from '../helpers/mocks/shared-server';
 test.use({ viewport: { width: 390, height: 844 } });
 test.beforeEach(async ({ mockApi: page }) => { await stubBasemapTiles(page); });
 const writes=(page:any)=>pageIndex(page).requests.filter(r=>r.method==='POST'&&['/pins','/designs','/plans','/agreements'].includes(r.path));
-async function openPlans(page:any){if(!await page.locator('#proposals-sheet').isVisible()){const trigger=page.locator('#proposals-button');if(!await trigger.isVisible())await page.keyboard.press('Escape');await expect(trigger).toBeVisible();await trigger.click();}await page.locator('#shareAppliedProposalsButton').click();await expect(page.locator('#designs-plans')).toBeVisible();}
+async function openPlans(page:any){if(!await page.locator('#proposals-sheet').isVisible()){const launcher=page.locator('#map-navigation-toggle');if(!await launcher.isVisible())await page.keyboard.press('Escape');await clickSheetButton(page, 'proposals-button');}await page.locator('#shareAppliedProposalsButton').click();await expect(page.locator('#designs-plans')).toBeVisible();}
 // Lists (01268caee): Create plan sits in #lists-actions and ticks the designs in Lists → Designs;
 // Continue opens the composer listing them. A saved plan opens in the click stack's Plan section.
 const planSection=(page:any)=>page.locator('#click-stack .click-stack__section[data-kind="plans"]');
@@ -15,7 +16,7 @@ async function savePlan(page:any,title:string){await page.locator('#lists-action
 
 test('Designs cards fit a phone; Plans is a tab of the same Lists panel',async({mockApi:page})=>{
   await openCity(page);await page.evaluate(parcelId=>{const w=window as any;for(let i=0;i<15;i++)w.proposalStorage.addProposal({title:`Neighbourhood design ${i}`,goal:'park',author:'Test author',cadastreParcelIds:[parcelId]});},PARCEL_ID);
-  await page.locator('#proposals-button').click();const sheet=page.locator('#proposals-sheet');
+  await clickSheetButton(page, 'proposals-button');const sheet=page.locator('#proposals-sheet');
   const rows=sheet.locator('#proposal-list-host .lists-item');
   await expect(rows).toHaveCount(15);const body=await sheet.locator('.lists-body').boundingBox();expect(body!.height).toBeGreaterThan(844*.55);
   await expect(rows.first()).toBeInViewport({ratio:1});await expect(sheet.locator('#agreementsButton, #mintedAgreementsButton')).toHaveCount(0);

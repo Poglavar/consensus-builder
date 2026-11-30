@@ -1,11 +1,12 @@
 import { test, expect } from '../helpers/fixtures';
+import { clickSheetButton } from '../helpers/app';
 import { openCity, createSpace, openOnAnotherDevice, chooseProfileName } from '../helpers/runtime';
 import { pageIndex, cidOfObject } from '../helpers/mocks/shared-server';
 
 for (const width of [1280, 390]) {
   test(`a saved plan shares its immutable snapshot at ${width}px`, async ({ mockApi: page, browser, baseURL }) => {
     test.setTimeout(180_000); await page.setViewportSize({ width, height: 844 }); await openCity(page); await page.evaluate(()=>(window as any).guestPolicyBlocks('publish')); await chooseProfileName(page,'Plan author');
-    const id=await createSpace(page,'park'); const lists=page.locator('#proposals-button'); if(!await lists.isVisible())await page.keyboard.press('Escape'); await lists.click(); await page.locator('#shareAppliedProposalsButton').click();
+    const id=await createSpace(page,'park'); const launcher=page.locator(width < 768 ? '#map-navigation-toggle' : '#proposals-button'); if(!await launcher.isVisible())await page.keyboard.press('Escape'); await clickSheetButton(page, 'proposals-button'); await page.locator('#shareAppliedProposalsButton').click();
     // Create plan ticks the designs in Lists → Designs; Continue opens the composer listing them.
     await page.locator('#lists-actions').getByRole('button',{name:'Create plan',exact:true}).click();
     await page.locator('#proposal-list-host input[type=checkbox]').check(); await page.locator('#lists-actions [data-lists-continue]').click();

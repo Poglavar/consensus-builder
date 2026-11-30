@@ -42,6 +42,7 @@ const openingTags = (html, tagName) => [...html.matchAll(new RegExp(`<${tagName}
 // Interactive controls in the sheets that are deliberately NOT commands, and why.
 const NOT_COMMANDS = {
     'showProposedBuildings': 'internal applied-design hydration control; the Proposed appearance command drives the visible selector',
+    'map-navigation-toggle': 'disclosure for the phone navigation tray. Its destinations already have commands.',
     'designs-browse-tab': 'switches the Designs panel back to its browse tab',
     'username-display': 'opens the profile and wallet controls, handled by UserManagement',
     // View controls now follow the search/user row in DOM order, inside the floating shell's
@@ -671,7 +672,7 @@ describe('editing a design locks the controls that start another task', () => {
 
     it('locks the shell controls agreed for editing and leaves Layers, Buildings and massing and Measure', () => {
         expect([...MapShell.EDIT_LOCKED_CONTROLS].sort()).toEqual(
-            ['activity-button', 'bets-button', 'market-button', 'proposals-button', 'settings-button', 'shareAppliedProposalsButton', 'username-display']);
+            ['activity-button', 'bets-button', 'map-navigation-toggle', 'market-button', 'proposals-button', 'settings-button', 'shareAppliedProposalsButton', 'username-display']);
         for (const id of ['layers-button', 'planning-views-button', 'compare-button', 'measurement-button']) {
             expect(MapShell.EDIT_LOCKED_CONTROLS).not.toContain(id);
         }

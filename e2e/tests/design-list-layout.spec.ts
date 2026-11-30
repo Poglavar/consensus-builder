@@ -1,5 +1,6 @@
 import { test, expect } from '../helpers/fixtures';
 import type { Page } from '@playwright/test';
+import { clickSheetButton } from '../helpers/app';
 import { openCity, stubBasemapTiles, PARCEL_ID } from '../helpers/runtime';
 
 async function openDesignList(page: Page): Promise<void> {
@@ -19,7 +20,7 @@ async function openDesignList(page: Page): Promise<void> {
       });
     }
   }, PARCEL_ID);
-  await page.locator('#proposals-button').click();
+  await clickSheetButton(page, 'proposals-button');
   const sheet = page.locator('#proposals-sheet');
   await expect(sheet).toBeVisible();
   await expect(sheet.getByRole('button', { name: 'Urban rooster', exact: true })).toHaveCount(0);
@@ -94,7 +95,7 @@ test('agreement list dates share the color and badge of the event they date', as
   ] } }));
   await stubBasemapTiles(page);
   await openCity(page);
-  await page.locator('#proposals-button').click();
+  await clickSheetButton(page, 'proposals-button');
   const sheet = page.locator('#proposals-sheet');
   await sheet.getByRole('tab', { name: 'Agreements', exact: true }).press('Enter');
   const activeRow = sheet.locator('[data-list-id="active-agreement"]');

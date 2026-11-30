@@ -1,4 +1,5 @@
 import { expect, Page } from '@playwright/test';
+import { clickSheetButton } from './app';
 
 // Save exact members without applying or publishing them, then use the plan's real list actions.
 export async function openPlanActions(page: Page, title = 'Inspection plan', ids?: string[]) {
@@ -9,7 +10,7 @@ export async function openPlanActions(page: Page, title = 'Inspection plan', ids
     w.PlanWorkspace.save(plan);
     w.MapShell.closeSheets();
   }, { title, ids });
-  await page.locator('#proposals-button').click();
+  await clickSheetButton(page, 'proposals-button');
   await page.locator('[data-list-tab="plans"]').click();
   const row = page.locator('#plan-list-host .lists-item').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
   await expect(row).toBeVisible();

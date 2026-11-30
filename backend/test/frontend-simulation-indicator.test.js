@@ -11,13 +11,14 @@ const require = createRequire(import.meta.url);
 const SimulationIndicator = require('../../frontend/js/ui/simulation-indicator.js');
 const FRONTEND = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend');
 
-// The two elements sync() touches, with just the DOM surface it uses.
+// The elements sync() touches, with just the DOM surface it uses.
 function fakeDoc() {
     const classes = new Set();
     const dot = { hidden: true };
     const button = { classList: { toggle: (name, on) => (on ? classes.add(name) : classes.delete(name)), has: name => classes.has(name) } };
-    const byId = { [SimulationIndicator.DOT_ID]: dot, [SimulationIndicator.BUTTON_ID]: button };
-    return { doc: { getElementById: id => byId[id] || null }, dot, button };
+    const navigationDot = { hidden: true };
+    const byId = { [SimulationIndicator.DOT_ID]: dot, [SimulationIndicator.BUTTON_ID]: button, 'navigation-running-dot': navigationDot };
+    return { doc: { getElementById: id => byId[id] || null }, dot, button, navigationDot };
 }
 
 describe('simulation running indicator', () => {
@@ -29,14 +30,16 @@ describe('simulation running indicator', () => {
     });
 
     it('shows the dot on play and hides it again on pause', () => {
-        const { doc, dot, button } = fakeDoc();
+        const { doc, dot, button, navigationDot } = fakeDoc();
         const gameState = { isRunning: true };
         SimulationIndicator.sync(doc, gameState);
         expect(dot.hidden).toBe(false);
+        expect(navigationDot.hidden).toBe(false);
         expect(button.classList.has('is-simulating')).toBe(true);
         gameState.isRunning = false;
         SimulationIndicator.sync(doc, gameState);
         expect(dot.hidden).toBe(true);
+        expect(navigationDot.hidden).toBe(true);
         expect(button.classList.has('is-simulating')).toBe(false);
     });
 

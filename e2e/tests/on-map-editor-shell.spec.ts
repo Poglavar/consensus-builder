@@ -2,6 +2,7 @@ import { openPlanActions } from '../helpers/plan-actions';
 // Purpose: exercise the shared editor shell where map context, mode changes, and narrow screens
 // used to make controls drift, disappear, or unlock too early.
 import { test, expect } from '../helpers/fixtures';
+import { clickSheetButton } from '../helpers/app';
 import { placeFreeformBuilding, openCity, openParcel, openBlockEditor, clickMapPoint, createBuilding, PARCEL_GEOMETRY, closeParcel, showSelectionDesignTab, answerBlockScope, setExistingBuildings } from '../helpers/runtime';
 import { buildings3D, mockBuildingScene } from '../helpers/mocks/building-data';
 import { installLayerDatasets } from '../helpers/mocks/layer-datasets';
@@ -167,10 +168,10 @@ test.describe('Shared on-map editor shell @features', () => {
 
   test('Plan stats belongs to saved plans, including unapplied designs', async ({ mockApi: page }) => {
     await openCity(page);
-    await page.locator('#proposals-button').click();
+    await clickSheetButton(page, 'proposals-button');
     await page.locator('[data-list-tab="plans"]').click();
     await expect(page.getByRole('button', { name: 'Plan stats', exact: true })).toHaveCount(0);
-    await page.locator('#proposals-button').click();
+    await clickSheetButton(page, 'proposals-button');
     const id = await createBuilding(page);
     await page.evaluate(id => (window as any).ProposalManager.unapplyProposal(id), id);
     const row = await openPlanActions(page);

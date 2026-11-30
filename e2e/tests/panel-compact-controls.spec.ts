@@ -1,5 +1,6 @@
 // Verify compact panel actions remain reachable and open their intended UI.
 import { test, expect } from '../helpers/fixtures';
+import { clickSheetButton } from '../helpers/app';
 import { openCity, openParcel, PARCEL_GEOMETRY, PARCEL_ID } from '../helpers/runtime';
 
 const VIEWPORTS = [
@@ -26,7 +27,7 @@ async function addLocalProposal(page: import('@playwright/test').Page, key: stri
 }
 
 async function openProposalFromList(page: import('@playwright/test').Page, proposalId: string): Promise<void> {
-  await page.locator('#proposals-button').click();
+  await clickSheetButton(page, 'proposals-button');
   // Lists (01268caee): a design row's title opens its details.
   const list = page.locator('#proposals-sheet #proposal-list-host');
   const row = list.locator(`.lists-item[data-list-id="${proposalId}"]`);

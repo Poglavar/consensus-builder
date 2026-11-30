@@ -1,4 +1,5 @@
 import { test, expect } from '../helpers/fixtures';
+import { clickSheetButton } from '../helpers/app';
 import { openCity, createSpace, showProposal, chooseProfileName, stackSection } from '../helpers/runtime';
 import { pageIndex, cidOfObject } from '../helpers/mocks/shared-server';
 import { sampleParcels } from '../helpers/mocks/parcel-data';
@@ -8,7 +9,7 @@ import { fillNativeDateTime } from '../helpers/controls';
 // section, which holds Share plan and Create agreement. Add to plan heads the design card (7cc412330).
 const writes = (page:any) => pageIndex(page).requests.filter(request => request.method==='POST' && ['/pins','/designs','/plans','/agreements'].includes(request.path));
 async function openPlans(page:any) {
-  if(!await page.locator('#proposals-sheet').isVisible())await page.locator('#proposals-button').click();
+  if(!await page.locator('#proposals-sheet').isVisible())await clickSheetButton(page, 'proposals-button');
   await page.locator('#shareAppliedProposalsButton').click();
   await expect(page.locator('#designs-plans')).toBeVisible();
 }
@@ -35,7 +36,7 @@ async function openImportedPlanDetails(page:any, title:string) {
     await page.keyboard.press('Escape');
     await expect(page.locator('#click-stack')).toBeHidden();
   }
-  if (!await page.locator('#proposals-sheet').isVisible()) await page.locator('#proposals-button').click();
+  if (!await page.locator('#proposals-sheet').isVisible()) await clickSheetButton(page, 'proposals-button');
   const sheet = page.locator('#proposals-sheet');
   await sheet.getByRole('tab', { name: 'Plans', exact: true }).click();
   await sheet.locator('#lists-actions').getByRole('button', { name: 'Imported plans', exact: true }).click();
@@ -54,7 +55,7 @@ async function importPlanAndOpenDetails(page:any, title:string) {
     await page.keyboard.press('Escape');
     await expect(page.locator('#click-stack')).toBeHidden();
   }
-  if (!await page.locator('#proposals-sheet').isVisible()) await page.locator('#proposals-button').click();
+  if (!await page.locator('#proposals-sheet').isVisible()) await clickSheetButton(page, 'proposals-button');
   const sheet = page.locator('#proposals-sheet');
   await sheet.getByRole('tab', { name: 'Plans', exact: true }).click();
   const picker = page.waitForEvent('filechooser');

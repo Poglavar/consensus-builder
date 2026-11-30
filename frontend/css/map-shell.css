@@ -10,13 +10,11 @@
     --map-shell-button-size: 40px;
     /* Navigation owns the bottom edge. Credits occupy the map above it. */
     --map-shell-bottom: 0px;
-    /* The bottom row is Proposals · Bets · Activity: three pills centred on the bottom edge on a
-       wide map, a labelled bar across the width on a phone (the phone block below). Its height
-       drives the clearance ladder (toast, tray, sheets, docked panels), whichever shape it takes. */
+    /* Navigation sits at the bottom centre as four pills on desktop and a launcher on phones.
+       Its height drives the clearance for sheets, notices and docked panels. */
     --map-shell-bar-height: var(--map-shell-button-size);
     --map-shell-dock-height: calc(var(--map-shell-bar-height) + var(--cb-space-2) + env(safe-area-inset-bottom, 0px));
-    /* The Leaflet corners (credits, scale bar) share the pills' row on a wide map and sit above
-       the bar on a phone. */
+    /* The Leaflet corners (credits, scale bar) share the navigation row. */
     --map-visible-bottom: 0px;
     /* The rows the floating chrome occupies. A docked panel (parcel, proposal, road, block) starts
        below the top row and ends above the bottom row, so no control moves when a panel opens. */
@@ -188,7 +186,7 @@ body.three-mode-active .map-view-pill--2d {
     }
 }
 
-/* Wide map: three pills on the bottom edge, the same chrome as the top-right cluster, so the map
+/* Wide map: four pills on the bottom edge, the same chrome as the top-right cluster, so the map
    keeps its bottom edge and the credits and scale bar share the row from the corners. */
 .map-shell-cluster--bottom-right {
     bottom: var(--map-shell-edge);
@@ -206,6 +204,9 @@ body.three-mode-active .map-view-pill--2d {
     height: var(--map-shell-bar-height);
     border-radius: var(--cb-radius-pill);
 }
+
+.map-navigation-toggle.map-shell-button { display: none; }
+.map-navigation-tray { display: flex; gap: inherit; }
 
 .map-shell-button.map-utility-button {
     position: absolute;
@@ -389,7 +390,7 @@ body.three-mode-active:not(.three-scene-drawn) #three-container canvas {
     /* The Leaflet corners (the basemap credit bottom-left, the scale bar bottom-right) stay in the
        map while a bottom sheet is open: they sit on the sheet's top edge, which the sheet reports
        as --map-sheet-occupied on #map-container (js/mobile-dock-sheet.js), and fall back to the
-       bottom bar's row when no sheet is open. The credit's text is the licence's, "OpenStreetMap"
+       bottom corners when no sheet is open. The credit's text is the licence's, "OpenStreetMap"
        (the OSMF attribution guideline asks for the name, not an abbreviation), one size smaller. */
     #map-container .leaflet-bottom {
         bottom: var(--map-sheet-occupied, var(--map-visible-bottom));
@@ -402,7 +403,7 @@ body.three-mode-active:not(.three-scene-drawn) #three-container canvas {
 
     /* The status line too: one row above the credits, over the open sheet, in the map. */
     #map-container .map-feedback-stack {
-        bottom: calc(var(--map-sheet-occupied, var(--map-visible-bottom)) + var(--cb-control-height) + var(--map-shell-gap));
+        bottom: calc(var(--map-sheet-occupied, max(var(--map-visible-bottom), var(--map-shell-dock-height))) + var(--cb-control-height) + var(--map-shell-gap));
     }
 
 }
@@ -1180,8 +1181,7 @@ body.app-loading .map-shell-cluster {
         padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* The bar's own sheets are full screens above it, not bottom sheets: the bar stays as the way
-       between them. They keep the shared panel glass, so the map still shows through, blurred. */
+    /* The navigation sheets fill the space above the launcher, so it can switch between them. */
     .map-sheet--dock {
         top: 0;
         bottom: var(--map-shell-dock-height);
@@ -1194,49 +1194,77 @@ body.app-loading .map-shell-cluster {
         box-shadow: none;
     }
 
-    /* A labelled bar along the bottom (docs/design-language.md): three equal buttons, icon over
-       label, instead of an icon-only column with a floating count. The bottom clearance grows with
-       it so the toast and the tray sit above the bar, and the credits and scale bar take the row
-       between. */
     :root {
-        --map-shell-bar-height: 52px;
-        --map-visible-bottom: var(--map-shell-dock-height);
+        --map-shell-bar-height: 44px;
+        --map-navigation-bottom: calc(var(--cb-space-1) + env(safe-area-inset-bottom, 0px));
+        --map-shell-dock-height: calc(var(--map-shell-bar-height) + var(--map-navigation-bottom) + var(--map-shell-gap));
+        --map-visible-bottom: env(safe-area-inset-bottom, 0px);
         --map-shell-bottom-clearance: calc(var(--map-shell-dock-height) + var(--cb-control-height) + var(--map-shell-gap));
     }
 
     .map-shell-cluster--bottom-right {
-        bottom: 0;
-        left: 0;
-        right: 0;
-        transform: none;
-        flex-direction: row;
-        min-height: var(--map-shell-dock-height);
+        bottom: calc(var(--mobile-visual-bottom, 0px) + var(--map-navigation-bottom));
+    }
+
+    .map-shell-cluster--bottom-right:has(.map-navigation-toggle[aria-expanded="true"]) {
+        z-index: var(--cb-z-open-menu);
+    }
+
+    .map-navigation-toggle.map-shell-button {
+        display: inline-flex;
+        width: var(--map-shell-bar-height);
+        height: var(--map-shell-bar-height);
+        padding: 0;
+        border-radius: 50%;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .map-navigation-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
+    .map-navigation-toggle[aria-expanded="true"] .map-shell-running-dot { display: none; }
+
+    .map-navigation-tray {
+        position: absolute;
+        bottom: calc(100% + var(--map-shell-gap));
+        left: 50%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: min(17rem, calc(100vw - 2 * var(--map-shell-edge)));
         box-sizing: border-box;
-        padding: var(--cb-space-1) var(--map-shell-edge) calc(var(--cb-space-1) + env(safe-area-inset-bottom, 0px));
-        /* A veil, not a wall: the map shows through, blurred so the labels stay legible over busy tiles. */
-        background: var(--cb-glass-veil);
-        backdrop-filter: blur(8px);
-        border-top: 1px solid var(--cb-line);
+        padding: var(--cb-space-2);
+        border: 1px solid var(--cb-line-glass);
+        border-radius: var(--cb-radius-lg);
+        background: var(--cb-glass-sheet);
+        backdrop-filter: blur(var(--cb-panel-blur));
+        box-shadow: var(--cb-shadow-md);
+        visibility: hidden;
+        opacity: 0;
+        transform: translate(-50%, 8px);
+        pointer-events: none;
+    }
+
+    .map-navigation-toggle[aria-expanded="true"] + .map-navigation-tray {
+        visibility: inherit;
+        opacity: 1;
+        transform: translate(-50%, 0);
+        pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .map-navigation-tray { transition: opacity 160ms ease-out, transform 160ms ease-out; }
     }
 
     .map-shell-cluster--bottom-right .map-shell-button--labelled {
-        flex: 1 1 0;
+        justify-content: flex-start;
         min-width: 0;
-        width: auto;
-        height: var(--map-shell-bar-height);
-        flex-direction: column;
-        justify-content: center;
-        gap: 2px;
-        padding: 4px 6px;
+        height: auto;
+        min-height: var(--map-shell-bar-height);
+        padding: var(--cb-space-2);
         border-radius: var(--cb-radius-md);
-        border-color: transparent;
-        /* Transparent at rest so the veil is what one sees; hover and the active state keep their fills. */
-        background: transparent;
         box-shadow: none;
+        text-align: start;
     }
 
-    /* The open sheet's button, in the tab-bar way. The dark pill fill does not reach this far (the
-       rule above wins), which left its white label on the light veil, unreadable. */
+    /* Mark the destination that owns the open sheet while the tray is open. */
     .map-shell-cluster--bottom-right .map-shell-button--labelled[aria-expanded="true"] {
         background: var(--cb-primary-soft);
         border-color: var(--cb-primary);
@@ -1249,19 +1277,9 @@ body.app-loading .map-shell-cluster {
 
     .map-shell-cluster--bottom-right .map-shell-button-label {
         display: block;
-        max-width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        font-size: 11px;
-        line-height: 1;
-    }
-
-    /* The count rides on the icon's corner. */
-    .map-shell-cluster--bottom-right .map-shell-button--labelled .map-shell-badge {
-        position: absolute;
-        top: 4px;
-        right: calc(50% - 22px);
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 
     /* Clear of the compact search box top-left (css/map-search.css). */

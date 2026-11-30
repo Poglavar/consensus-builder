@@ -236,13 +236,11 @@ palette is the legend beside each tick.
 
 ## Phone layout
 
-- The bottom dock contains **Lists**, **Activity**, **Bets** and **Market**. On a phone the buttons share a
-  full-width translucent bar (`--cb-glass-veil`). On a wide map the buttons sit together
-  at the centre of the bottom edge. Its height is `--map-shell-bar-height` in both layouts, and
-  `--map-shell-bottom-clearance` keeps the tray and toast above it. The credits and scale sit
-  directly on the map in opposite corners, above the bar on a phone and in the pills' row on a
-  wide map. The credits use `--cb-text-halo`. The scale has black lettering and a black ruler
-  with thin white edges in both themes.
+- On phones, a circular chevron at the bottom centre opens a two-column tray with **Lists**,
+  **Activity**, **Bets** and **Market**. Choosing a destination folds the tray away. The launcher
+  stays below these four panels so a visitor can switch directly. On wide maps the four buttons
+  sit in a row. Map credits and the scale sit in opposite corners. The credits use `--cb-text-halo`.
+  The scale has black lettering and a black ruler with thin white edges in both themes.
 - Mobile map panels, navigation sheets, lists and task forms use one top-handle interaction, as
   Material 3 and iOS sheets do: a 32 × 4 px grabber in a 44 px touch strip. The sheet follows the
   finger; released, it rests at half or full height, whichever is nearer, or the next one in a

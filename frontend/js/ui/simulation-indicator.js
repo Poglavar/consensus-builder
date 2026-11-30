@@ -1,6 +1,5 @@
-// ui/simulation-indicator.js — the small pulsing dot on the Activity button while the in-UI
-// simulation runs, so a running game is never invisible with the Activity sheet closed. game.js
-// calls sync() whenever the game UI updates; the dot itself (#activity-running-dot) is in index.html.
+// ui/simulation-indicator.js — a pulsing dot on Activity and the folded phone navigation launcher
+// while the in-UI simulation runs. game.js calls sync() whenever the game UI updates.
 // UMD with no DOM access at load, so backend/test/frontend-simulation-indicator.test.js loads it.
 (function (root, factory) {
     const api = factory();
@@ -24,6 +23,8 @@
         const state = indicatorFor(gameState);
         const dot = doc.getElementById(DOT_ID);
         if (dot) dot.hidden = !state.visible;
+        const navigationDot = doc.getElementById('navigation-running-dot');
+        if (navigationDot) navigationDot.hidden = !state.visible;
         const button = doc.getElementById(BUTTON_ID);
         if (button && button.classList) button.classList.toggle('is-simulating', state.visible);
         return state;

@@ -3,6 +3,7 @@
 // and links the flat it trades.
 import { test, expect } from '../helpers/fixtures';
 import { openCity } from '../helpers/runtime';
+import { clickSheetButton } from '../helpers/app';
 
 const BUILDING = 'zg::buildings::tower-1';
 const FLAT = { kind: 'flat', xrayBuilding: BUILDING, unit: '4::2', at: '45.80025,15.9822,19' };
@@ -22,7 +23,7 @@ test('Market lists sold flats with buyer, seller and a link to the flat', async 
       ? [{ cid: OFFER, status: 'settled', content, onchain: { status: 'settled', buyer: BUYER, seller: SELLER } }] : [] } });
   });
   await openCity(page);
-  await page.locator('#market-button').click();
+  await clickSheetButton(page, 'market-button');
   const sheet = page.locator('#market-sheet');
   await expect(sheet).toBeVisible();
   const offers = sheet.getByRole('tabpanel', { name: 'Offers' });
@@ -65,7 +66,7 @@ for (const width of [1280, 390]) {
       return route.fulfill({ json: { hasMore: false, propertyOffers: settled ? [] : offers } });
     });
     await openCity(page);
-    await page.locator('#market-button').click();
+    await clickSheetButton(page, 'market-button');
     const sheet = page.locator('#market-sheet');
     const offerPanel = sheet.getByRole('tabpanel', { name: 'Offers' });
     await expect(offerPanel.locator('.property-market__row')).toHaveCount(offers.length);
@@ -94,7 +95,7 @@ for (const width of [1280, 390]) {
 test('Market Lens distinguishes editing the saved lens from reviewing requests', async ({ mockApi: page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await openCity(page);
-  await page.locator('#market-button').click();
+  await clickSheetButton(page, 'market-button');
   const sheet = page.locator('#market-sheet');
   await sheet.getByRole('tab', { name: 'Offers' }).press('End');
   const lens = sheet.getByRole('tabpanel', { name: 'Lens' });
@@ -153,7 +154,7 @@ test('Market switches between Map area, canonical This city and World with Show 
     return route.fulfill({ json: { propertyOffers: [], hasMore: false, nextOffset: null } });
   });
   await page.goto('/?city=zg&reduceMotion=1');
-  await page.locator('#market-button').click();
+  await clickSheetButton(page, 'market-button');
   const sheet = page.locator('#market-sheet');
   await expect(sheet).toBeVisible();
   // Default scope: Map area (bbox only).

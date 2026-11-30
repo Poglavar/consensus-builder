@@ -2,7 +2,7 @@ import { test, expect } from '../helpers/fixtures';
 import { openCity, stubBasemapTiles, openParcel, createSpace, runParcelCommand } from '../helpers/runtime';
 import { applyLayout, createFromPlan, editorSave, openStackAgreement } from '../helpers/agreements';
 import { installAreaMonitorSpaFallback } from '../helpers/mocks/area-monitor-server';
-import { waitForMapReady } from '../helpers/app';
+import { clickSheetButton, waitForMapReady } from '../helpers/app';
 import { openWalletModal } from '../helpers/blockchain';
 import { openLayerSection } from '../helpers/layers';
 
@@ -22,7 +22,7 @@ for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }
     await page.setViewportSize(viewport);
     await openCity(page);
     for (const [button, id] of [['layers-button', 'layers-sheet'], ['planning-views-button', 'planning-views'], ['compare-button', 'compare-sheet'], ['measurement-button', 'measurement-sheet'], ['proposals-button', 'proposals-sheet'], ['bets-button', 'bets-sheet'], ['activity-button', 'activity-sheet'], ['settings-button', 'settings-sheet']]) {
-      await page.locator(`#${button}`).click();
+      await clickSheetButton(page, button);
       const sheet = page.locator(`#${id}`);
       await expect(sheet).toBeVisible();
       await expect(sheet.locator(':scope > .mobile-dock-sheet-handle')).toHaveCount(1);

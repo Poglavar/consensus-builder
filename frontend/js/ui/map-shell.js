@@ -74,7 +74,7 @@
     // hidden: the dock keeps its shape and the tooltip says how to get them back. The views the
     // editor cannot run in are locked the same way by map-mode-loader.js (paintModeLocks). Layers,
     // Buildings and massing and Measure stay: they help with the drawing.
-    const EDIT_LOCKED_CONTROLS = Object.freeze(['proposals-button', 'bets-button', 'market-button', 'activity-button', 'shareAppliedProposalsButton', 'settings-button', 'username-display']);
+    const EDIT_LOCKED_CONTROLS = Object.freeze(['map-navigation-toggle', 'proposals-button', 'bets-button', 'market-button', 'activity-button', 'shareAppliedProposalsButton', 'settings-button', 'username-display']);
     const EDIT_LOCKED_SELECTORS = '.map-search__chip, .map-search__icon-button, .map-search__input';
     const EDIT_LOCKED_SHEETS = Object.freeze(['proposals-sheet', 'bets-sheet', 'market-sheet', 'activity-sheet', 'settings-sheet']);
 
@@ -139,6 +139,17 @@
 
     const isMobile = () => !!(win.matchMedia && win.matchMedia(MOBILE_QUERY).matches);
     const triggersFor = sheet => Array.from(doc.querySelectorAll(`[data-sheet-target="${sheet.id}"]`));
+    const navigationToggle = doc.getElementById('map-navigation-toggle');
+    const navigationTray = doc.getElementById('map-navigation-tray');
+    const isNavigationTrayOpen = () => navigationToggle?.getAttribute('aria-expanded') === 'true';
+    const isMobileNavigationTrigger = trigger => isMobile() && navigationTray?.contains(trigger);
+
+    function setNavigationTrayOpen(open) {
+        if (!navigationToggle || !navigationTray) return;
+        const mobile = isMobile();
+        navigationToggle.setAttribute('aria-expanded', String(mobile && open));
+        navigationTray.inert = mobile && !open;
+    }
 
     function positionSheet(sheet, trigger) {
         const props = ['--sheet-top', '--sheet-bottom', '--sheet-left', '--sheet-right', '--sheet-max-height'];
@@ -173,6 +184,7 @@
         const sheet = typeof sheetOrId === 'string' ? doc.getElementById(sheetOrId) : sheetOrId;
         if (!sheet) throw new Error(`MapShell: no sheet ${sheetOrId}`);
         if (!supportsCurrentMode(sheet) && !sheet.hasAttribute('data-mode-bridge')) return null;
+        setNavigationTrayOpen(false);
         if (state.openSheet && state.openSheet !== sheet) closeSheet({ restoreFocus: false });
         const trigger = options.trigger || triggersFor(sheet)[0] || null;
         state.openSheet = sheet;
@@ -199,7 +211,7 @@
     function closeSheet(options = {}) {
         const sheet = state.openSheet;
         if (!sheet) return;
-        const trigger = state.trigger;
+        const trigger = isMobileNavigationTrigger(state.trigger) ? navigationToggle : state.trigger;
         sheet.hidden = true;
         setExpanded(sheet, false);
         state.openSheet = null;
@@ -217,13 +229,16 @@
     function toggleSheet(sheetId, trigger) {
         const sheet = doc.getElementById(sheetId);
         if (!sheet) throw new Error(`MapShell: no sheet ${sheetId}`);
-        if (state.openSheet === sheet) closeSheet({ restoreFocus: false, byHand: true });
-        else openSheet(sheet, { trigger });
+        if (state.openSheet === sheet) {
+            setNavigationTrayOpen(false);
+            closeSheet({ restoreFocus: isMobileNavigationTrigger(trigger), byHand: true });
+        } else openSheet(sheet, { trigger });
     }
 
     // The map needs the whole view (a proposal opens, 3D starts, a drawing tool takes over): fold
     // away whatever sheet is open. This is what callers used to do by collapsing the sidebar.
     function closeSheets() {
+        setNavigationTrayOpen(false);
         closeSheet({ restoreFocus: false });
     }
 
@@ -465,6 +480,7 @@
         const title = t('mapShell.modeLocked', 'Not available while you are editing — finish or cancel first');
         if (locked && controls.some(el => !el.hasAttribute('data-edit-locked'))) {
             // Starting to edit folds away what those controls had open.
+            setNavigationTrayOpen(false);
             if (state.openSheet && EDIT_LOCKED_SHEETS.includes(state.openSheet.id)) closeSheet({ restoreFocus: false });
             win.MapSearch?.close?.();
         }
@@ -561,6 +577,8 @@
     }
 
     function onDocumentPointerDown(event) {
+        if (isMobile() && navigationToggle?.parentElement.contains(event.target)) return;
+        if (isNavigationTrayOpen()) setNavigationTrayOpen(false);
         const sheet = state.openSheet;
         if (!sheet) return;
         // The Designs side panel stays available while the map is explored or picks a share row.
@@ -596,15 +614,23 @@
     }
 
     function onDocumentKeyDown(event) {
-        if (event.key !== 'Escape' || !state.openSheet || event.defaultPrevented) return;
+        if (event.key !== 'Escape' || event.defaultPrevented) return;
         // A dialog opened on top of the sheet (status log, version history, a confirm) owns Escape,
         // even when it left focus in the sheet.
         if (escapeStartedInDialog || isBlockingDialogOpen()) return;
+        if (isNavigationTrayOpen()) {
+            event.preventDefault();
+            setNavigationTrayOpen(false);
+            navigationToggle.focus({ preventScroll: true });
+            return;
+        }
+        if (!state.openSheet) return;
         const active = doc.activeElement;
         // Only when focus is with the sheet (or nowhere in particular): Escape inside a dialog
         // opened on top of it belongs to that dialog.
         const ours = !active || active === doc.body || state.openSheet.contains(active)
-            || (state.trigger && state.trigger.contains(active));
+            || (state.trigger && state.trigger.contains(active))
+            || (active === navigationToggle && isMobileNavigationTrigger(state.trigger));
         if (!ours) return;
         event.preventDefault();
         closeSheet({ restoreFocus: true, byHand: true });
@@ -638,6 +664,9 @@
         doc.querySelectorAll('[data-sheet-close]').forEach(button => {
             button.addEventListener('click', () => closeSheet({ restoreFocus: true, byHand: true }));
         });
+        navigationToggle?.addEventListener('click', () => setNavigationTrayOpen(!isNavigationTrayOpen()));
+        win.matchMedia(MOBILE_QUERY).addEventListener('change', () => setNavigationTrayOpen(false));
+        setNavigationTrayOpen(false);
         doc.addEventListener('pointerdown', onDocumentPointerDown, true);
         doc.addEventListener('click', onLockedClickCapture, true);
         // On window, not document: window listeners run after every document listener, so a tool

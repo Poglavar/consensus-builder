@@ -1,7 +1,7 @@
 // Exercise menu and dialog regressions through the rendered map at desktop and phone widths.
 import { test, expect } from '../helpers/fixtures';
 import { openCity, stubBasemapTiles, PARCEL_ID, PARCEL_GEOMETRY } from '../helpers/runtime';
-import { waitForMapReady } from '../helpers/app';
+import { clickSheetButton, waitForMapReady } from '../helpers/app';
 import { fileDesign, pageIndex } from '../helpers/mocks/shared-server';
 
 test('profile history and its accessible close label follow every supported locale in place', async ({ mockApi: page }) => {
@@ -151,7 +151,7 @@ for (const width of [1180, 390]) test(`Designs Browse keeps filtered draft and p
     const proposal = w.proposalStorage.getAllProposals().find((item: any) => item.title === title);
     w.DesignSync.markPublished(proposal, { cid, apiBase: w.resolveBackendBaseUrl(), publishedAt: new Date().toISOString() });
   }, { title: 'List option B', cid: publishedCid });
-  await page.locator('#proposals-button').click();
+  await clickSheetButton(page, 'proposals-button');
   const sheet = page.locator('#proposals-sheet');
   await expect(sheet.locator('#designs-browse-tab')).toHaveAttribute('aria-selected', 'true');
   await expect(sheet.locator('#shareAppliedProposalsButton')).toBeVisible();

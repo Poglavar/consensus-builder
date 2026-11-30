@@ -5,7 +5,7 @@ import { openPlanCritics } from '../helpers/plan-actions';
 import { Page } from '@playwright/test';
 import { test, expect } from '../helpers/fixtures';
 import { openCity, clickMapPoint, createSpace, PARCEL_GEOMETRY, stubBasemapTiles } from '../helpers/runtime';
-import { waitForMapReady } from '../helpers/app';
+import { clickSheetButton, waitForMapReady } from '../helpers/app';
 import { cidOfObject, fileDesign, pageIndex } from '../helpers/mocks/shared-server';
 import { fileIndexedAgreement, proposeOverPark } from '../helpers/agreements';
 
@@ -331,7 +331,7 @@ test.describe('World navigation and open ground @features', () => {
       // The global Activity control stays reachable over the agreement.
       const activitySheet = page.locator('#activity-sheet');
       await expect(activitySheet).toBeHidden();
-      await page.locator('#activity-button').click();
+      await clickSheetButton(page, 'activity-button');
       await expect(activitySheet).toBeVisible();
       await expect(activitySheet.locator('#activity-events-pane')).toBeVisible();
       await activitySheet.locator('[data-sheet-close]').click();
