@@ -1465,6 +1465,7 @@ async function handleCityTokenRegister() {
     }
     const busyMessage = translateUM('cityToken.statusRegistering', 'Registering…');
     setCityTokenStatus(busyMessage, false);
+    let outcome;
     if (cityTokenModalState.registerButton) {
         cityTokenModalState.registerButton.disabled = true;
     }
@@ -1478,13 +1479,14 @@ async function handleCityTokenRegister() {
         const receipt = await tx.wait();
         const successMessage = translateUM('cityToken.statusRegistered', 'Success! You are now a registered citizen.');
         const txUrl = buildCityTokenTxUrl(chainId, receipt && receipt.hash ? receipt.hash : tx && tx.hash);
-        setCityTokenStatus(successMessage, false, txUrl, translateUM('cityToken.statusTxLink', 'View transaction'));
+        outcome = [successMessage, false, txUrl, translateUM('cityToken.statusTxLink', 'View transaction')];
     } catch (err) {
         console.warn('City token registration failed', err);
-        setCityTokenStatus(err && err.message ? err.message : translateUM('cityToken.statusError', 'Something went wrong. Please try again.'), true);
-    } finally {
-        await refreshCityTokenModalData();
+        outcome = [err && err.message ? err.message : translateUM('cityToken.statusError', 'Something went wrong. Please try again.'), true];
     }
+    // The refresh writes the loaded state's status, so the outcome and its transaction link come after it.
+    await refreshCityTokenModalData();
+    setCityTokenStatus(...outcome);
 }
 
 async function handleCityTokenClaim() {
@@ -1505,6 +1507,7 @@ async function handleCityTokenClaim() {
         cityTokenModalState.claimButton.disabled = true;
     }
     setCityTokenStatus(translateUM('cityToken.statusClaiming', 'Claiming tokens from the contract...'), false);
+    let outcome;
 
     try {
         const { contract, chainId } = await resolveCityTokenContract({ requireSigner: true });
@@ -1513,13 +1516,14 @@ async function handleCityTokenClaim() {
         const receipt = await tx.wait();
         const successMessage = translateUM('cityToken.statusClaimedDone', 'Tokens claimed!');
         const txUrl = buildCityTokenTxUrl(chainId, receipt && receipt.hash ? receipt.hash : tx && tx.hash);
-        setCityTokenStatus(successMessage, false, txUrl, translateUM('cityToken.statusTxLink', 'View transaction'));
+        outcome = [successMessage, false, txUrl, translateUM('cityToken.statusTxLink', 'View transaction')];
     } catch (err) {
         console.warn('City token claim failed', err);
-        setCityTokenStatus(err && err.message ? err.message : translateUM('cityToken.statusError', 'Something went wrong. Please try again.'), true);
-    } finally {
-        await refreshCityTokenModalData();
+        outcome = [err && err.message ? err.message : translateUM('cityToken.statusError', 'Something went wrong. Please try again.'), true];
     }
+    // The refresh writes the loaded state's status, so the outcome and its transaction link come after it.
+    await refreshCityTokenModalData();
+    setCityTokenStatus(...outcome);
 }
 
 function renderCityTokenModal() {

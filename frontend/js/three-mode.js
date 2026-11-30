@@ -6668,6 +6668,7 @@
         if (info.atlasHeights) {
             const credit = document.createElement('a');
             credit.href = 'https://github.com/zhu-xlab/GlobalBuildingAtlas';
+            credit.target = '_blank'; credit.rel = 'noopener noreferrer';
             credit.textContent = 'GlobalBuildingAtlas (CC BY-NC 4.0)';
             buildingsSourceNoteEl.append(' · ', credit);
         }

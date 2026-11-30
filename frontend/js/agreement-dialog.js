@@ -1449,8 +1449,11 @@
             return new Map(state.land.inputs.parcels.flatMap(parcel => ownerOf(parcel.parcelId)).map(holder => [String(holder.ownerKey), String(holder.displayName || holder.ownerKey)]));
         }
         function renderPersons() {
-            try { part('[data-agreement-persons]').innerHTML = personsHtml(draft(), ownerNames()); }
-            catch (error) { part('[data-agreement-persons]').textContent = error.message; }
+            // The crowdfunding form has no Persons tab.
+            const node = part('[data-agreement-persons]');
+            if (!node) return;
+            try { node.innerHTML = personsHtml(draft(), ownerNames()); }
+            catch (error) { node.textContent = error.message; }
         }
         function renderTabLabels() {
             const counts = state.loading || state.landError ? { neighbours: state.values.affected.length } : tabCounts(state.land, state.values.affected);
