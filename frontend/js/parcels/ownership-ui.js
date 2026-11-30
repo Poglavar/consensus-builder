@@ -753,6 +753,8 @@
         const type = types.size > 1 ? 'mixed' : [...types][0];
         const typeKey = type === 'private individual' ? 'individual' : type;
         const typeLabel = typeKey ? tParcel(`panel.parcel.ownershipType.${typeKey}`, {}, typeKey[0].toUpperCase() + typeKey.slice(1)) : '';
+        const publisher = sourceId === 'oss-wfs' ? 'Državna geodetska uprava' : publicOwnerLabels.get(sourceId);
+        const attribution = record && (publisher || record.attribution);
         const date = record?.observedAt || record?.retrievedAt;
         // Keep a year or month supplied by the source at the same precision.
         const formattedDate = date && (/^\d{4}(?:-\d{2})?$/.test(date) ? date : global.CbFormat.formatDate(date, { timeZone: 'UTC' }));
@@ -769,7 +771,7 @@
                 ${typeLabel ? `<span class="cb-badge parcel-ownership-type-label ownership-type-${escapeHtml(typeKey)}">${escapeHtml(typeLabel)}</span>` : ''}
                 ${owners.length ? `<span class="parcel-owner-header-label parcel-owner-header-share">${escapeHtml(shareLabel)}</span>` : ''}
             </div>
-            ${record?.attribution ? `<p class="property-offer-panel__hint parcel-owner-source">${escapeHtml(record.attribution)}</p>` : ''}
+            ${attribution ? `<p class="property-offer-panel__hint parcel-owner-source">${escapeHtml(attribution)}</p>` : ''}
             ${formattedDate ? `<p class="property-offer-panel__hint">${escapeHtml(dateLabel)} · ${escapeHtml(formattedDate)}</p>` : ''}
             ${owners.length ? `<div class="parcel-owners-container">${ownerRows.join('')}</div>` : `<p class="sheet-note" role="status">${escapeHtml(message)}</p>`}
         `;

@@ -84,7 +84,8 @@ describe('geometry-only parcel ownership UI', () => {
 
         expect(target.innerHTML).toContain('ownership-type-company');
         expect(target.innerHTML).toContain('Owners</span> (2)');
-        expect(target.innerHTML).toContain('NYC tax roll');
+        expect(target.innerHTML).toContain(source.label);
+        expect(target.innerHTML).not.toContain('NYC tax roll');
         expect(target.innerHTML).toContain('Source observed · 2024');
         expect(target.innerHTML).toContain('1/3');
         expect(target.innerHTML).toContain('Share unavailable');

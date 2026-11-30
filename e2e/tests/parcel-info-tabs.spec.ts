@@ -7,7 +7,7 @@ async function openDetails(page: any) {
     contract: 'parcel-ownership/1',
     sourceId: 'oss-wfs',
     parcelId: PARCEL_ID,
-    attribution: 'Državna geodetska uprava · OSS Uređena zemlja',
+    attribution: 'Državna geodetska uprava, OSS Uređena zemlja public parcel information (parcel-info).',
     observedAt: '2024',
     retrievedAt: '2026-02-28T12:21:16.412Z',
     owners: [
@@ -38,7 +38,7 @@ test.describe('Parcel info panel tabs @core', () => {
         await expect(source).toHaveValue('public');
         await expect(source.locator('option:checked')).toHaveText('DGU · OSS Uređena zemlja');
         await expect(owners.getByRole('heading', { name: 'Owners (2)' })).toBeVisible();
-        await expect(owners.locator('.parcel-owner-source')).toContainText('OSS Uređena zemlja');
+        await expect(owners.locator('.parcel-owner-source')).toHaveText('Državna geodetska uprava');
         await expect(owners.getByText('Source observed · 2024')).toBeVisible();
         await expect(owners.locator('.owner-row')).toHaveText([/Example holder.*1\/3/s, /Other holder.*Share unavailable/s]);
         const headingOrder = await host.locator('.property-offer-panel h4:visible').allTextContents();
