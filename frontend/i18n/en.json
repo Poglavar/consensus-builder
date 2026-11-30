@@ -2764,6 +2764,35 @@
             "picker": {
                 "title": "Lens for this design",
                 "subtitle": "Choose the lens members you trust. Changes become your default; saved agreements keep their own lens.",
+                "memberKinds": {
+                    "ownerConsent": {
+                        "label": "Ownership and consent",
+                        "description": "Attests which wallets belong to parcel owners, so those owners can approve an agreement."
+                    },
+                    "court": {
+                        "label": "Court decisions",
+                        "description": "Attests court rulings relevant to an agreement."
+                    },
+                    "permit": {
+                        "label": "Permits",
+                        "description": "Attests permit decisions relevant to an agreement."
+                    },
+                    "imagery": {
+                        "label": "Imagery",
+                        "description": "Attests facts checked against aerial or street imagery."
+                    },
+                    "osm": {
+                        "label": "OpenStreetMap",
+                        "description": "Attests facts checked against OpenStreetMap data."
+                    },
+                    "lifecycle": {
+                        "label": "Agreement milestones",
+                        "description": "Attests agreement decisions or milestones, such as whether a funding round reached its target."
+                    },
+                    "unknown": {
+                        "description": "This is the category the member registered in the directory."
+                    }
+                },
                 "loading": "Loading lens members…",
                 "loadFailed": "Could not load the lens member directory: {{error}}",
                 "emptyDirectory": "No lens members are known yet. Paste a lens member key below.",

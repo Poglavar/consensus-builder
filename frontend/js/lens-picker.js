@@ -128,6 +128,27 @@
         return `${counts} · ${t('modal.lens.picker.coverageSelected', 'Attests {{covered}} of {{total}} selected parcels', { covered: stats.covered, total: parcelCount })}`;
     }
 
+    const memberKinds = new Map([
+        ['owner-consent', ['ownerConsent', 'Ownership and consent', 'Attests which wallets belong to parcel owners, so those owners can approve an agreement.']],
+        ['court', ['court', 'Court decisions', 'Attests court rulings relevant to an agreement.']],
+        ['permit', ['permit', 'Permits', 'Attests permit decisions relevant to an agreement.']],
+        ['imagery', ['imagery', 'Imagery', 'Attests facts checked against aerial or street imagery.']],
+        ['osm', ['osm', 'OpenStreetMap', 'Attests facts checked against OpenStreetMap data.']],
+        ['lifecycle', ['lifecycle', 'Agreement milestones', 'Attests agreement decisions or milestones, such as whether a funding round reached its target.']]
+    ]);
+
+    function memberKindHtml(kind) {
+        if (!kind) return '';
+        const [key, label, description] = memberKinds.get(kind) ||
+            ['unknown', kind, 'This is the category the member registered in the directory.'];
+        const caption = key === 'unknown' ? label : t(`modal.lens.picker.memberKinds.${key}.label`, label);
+        const explanation = escapeText(t(`modal.lens.picker.memberKinds.${key}.description`, description));
+        return `<details class="lens-picker-kind-help">
+            <summary class="cb-badge lens-picker-kind" title="${explanation}">${escapeText(caption)}</summary>
+            <p class="lens-picker-kind-description">${explanation}</p>
+        </details>`;
+    }
+
     function renderBody(container, entries, single) {
         const core = root.LensCore;
         const parcelIds = single ? [] : selectedParcelIds();
@@ -146,18 +167,16 @@
             directoryHtml = `<p class="lens-picker-note">${escapeText(t('modal.lens.picker.emptyDirectory', 'No lens members are known yet. Paste a lens member key below.'))}</p>`;
         } else {
             directoryHtml = `<ul class="lens-picker-members">${members.map(member => `
-                <li class="lens-picker-member">
-                    <label>
-                        <input ${single ? 'type="radio" name="offer-lens-member"' : 'type="checkbox"'} data-lens-member="${escapeText(member.key)}" ${chosen.has(member.key) ? 'checked' : ''} />
-                        <span class="lens-picker-member-text">
-                            <span class="lens-picker-member-name">${escapeText(member.name || core.shortKey(member.key))}</span>
-                            ${member.kind ? `<span class="cb-badge lens-picker-kind">${escapeText(member.kind)}</span>` : ''}
-                            ${member.description ? `<span class="lens-picker-desc">${escapeText(member.description)}</span>` : ''}
-                            <span class="lens-picker-key">${escapeText(member.key)}</span>
-                            <span class="lens-picker-coverage">${escapeText(memberCoverageLine(member, coverage, parcelIds.length))}</span>
-                        </span>
-                    </label>
-                    <a class="cb-link" href="${escapeText(root.LensLinks.pageUrl({ member: member.key }))}" target="_blank" rel="noopener">${escapeText(t('lensWalk.browse', 'See issued statements'))}</a>
+                <li class="lens-picker-member" data-lens-member-card="${escapeText(member.key)}">
+                    <input id="lens-picker-choice-${escapeText(member.key)}" ${single ? 'type="radio" name="offer-lens-member"' : 'type="checkbox"'} data-lens-member="${escapeText(member.key)}" ${chosen.has(member.key) ? 'checked' : ''} />
+                    <div class="lens-picker-member-text">
+                        <label class="lens-picker-member-name" for="lens-picker-choice-${escapeText(member.key)}">${escapeText(member.name || core.shortKey(member.key))}</label>
+                        ${memberKindHtml(member.kind)}
+                        ${member.description ? `<span class="lens-picker-desc">${escapeText(member.description)}</span>` : ''}
+                        <span class="lens-picker-key">${escapeText(member.key)}</span>
+                        <span class="lens-picker-coverage">${escapeText(memberCoverageLine(member, coverage, parcelIds.length))}</span>
+                        <a class="cb-link" href="${escapeText(root.LensLinks.pageUrl({ member: member.key }))}" target="_blank" rel="noopener">${escapeText(t('lensWalk.browse', 'See issued statements'))}</a>
+                    </div>
                 </li>`).join('')}</ul>`;
         }
 
@@ -301,8 +320,19 @@
             const pasteInput = body.querySelector('#lens-picker-paste-input');
             const typed = pasteInput ? pasteInput.value : '';
             const typing = Boolean(pasteInput) && document.activeElement === pasteInput;
+            const openHelp = new Set(Array.from(body.querySelectorAll('.lens-picker-kind-help[open]'),
+                section => section.closest('[data-lens-member-card]').dataset.lensMemberCard));
+            const active = document.activeElement;
+            const member = active?.closest('[data-lens-member-card]')?.dataset.lensMemberCard;
+            const memberControl = member ? ['input', 'summary', 'a'].find(selector => active.matches(selector)) : null;
             renderBody(body, selection.getEntries(), single);
             wire(body, rerender, selection);
+            for (const card of body.querySelectorAll('[data-lens-member-card]')) {
+                const key = card.dataset.lensMemberCard;
+                const help = card.querySelector('.lens-picker-kind-help');
+                if (help && openHelp.has(key)) help.open = true;
+                if (key === member && memberControl) card.querySelector(memberControl)?.focus({ preventScroll: true });
+            }
             const nextInput = body.querySelector('#lens-picker-paste-input');
             if (nextInput && typed) nextInput.value = typed;
             if (nextInput && typing) nextInput.focus();

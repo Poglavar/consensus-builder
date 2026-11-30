@@ -2788,6 +2788,35 @@
             "picker": {
                 "title": "Sočivo ovog dizajna",
                 "subtitle": "Izaberite članove sočiva kojima verujete. Promene postaju podrazumevane; sačuvani sporazumi zadržavaju svoje sočivo.",
+                "memberKinds": {
+                    "ownerConsent": {
+                        "label": "Vlasništvo i saglasnost",
+                        "description": "Potvrđuje koji novčanici pripadaju vlasnicima parcela, kako bi ti vlasnici mogli da odobre sporazum."
+                    },
+                    "court": {
+                        "label": "Sudske odluke",
+                        "description": "Potvrđuje sudske odluke relevantne za sporazum."
+                    },
+                    "permit": {
+                        "label": "Dozvole",
+                        "description": "Potvrđuje odluke o dozvolama relevantne za sporazum."
+                    },
+                    "imagery": {
+                        "label": "Snimci",
+                        "description": "Potvrđuje činjenice proverene vazdušnim ili uličnim snimcima."
+                    },
+                    "osm": {
+                        "label": "OpenStreetMap",
+                        "description": "Potvrđuje činjenice proverene podacima OpenStreetMap-a."
+                    },
+                    "lifecycle": {
+                        "label": "Prekretnice sporazuma",
+                        "description": "Potvrđuje odluke ili prekretnice sporazuma, kao što je dostizanje cilja runde finansiranja."
+                    },
+                    "unknown": {
+                        "description": "Ovo je kategorija u kojoj se član registrovao u imeniku."
+                    }
+                },
                 "loading": "Učitavanje članova sočiva…",
                 "loadFailed": "Imenik članova sočiva nije mogao da se učita: {{error}}",
                 "emptyDirectory": "Još nema poznatih članova sočiva. Nalepite ključ člana sočiva ispod.",

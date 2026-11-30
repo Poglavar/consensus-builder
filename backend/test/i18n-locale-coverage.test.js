@@ -16,6 +16,7 @@ const PLURAL_FORMS = ['zero', 'one', 'two', 'few', 'many', 'other'];
 // Keys assembled at runtime (`prefix.${value}`) cannot be checked statically. Each such prefix must be
 // listed here on purpose; a new dynamic call site with an unlisted prefix fails the test.
 const DYNAMIC_KEY_PREFIXES = [
+    'modal.lens.picker.memberKinds.', // lens-picker.js maps the directory's kinds to labels and explanations
     'sidebar.parcels.stateLand.stage.', // state-land.js STAGES; each stage has a key in every locale
     'planDialog.',
     'statDefinitions.',            // plan-stats.js: each figure's definition by its row key (DEFINITIONS)

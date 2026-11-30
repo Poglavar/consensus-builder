@@ -5338,9 +5338,9 @@
       "controlType": "dynamic"
     },
     {
-      "id": "control-caf8916acf52f0-1",
+      "id": "control-3e8048d7b90695-1",
       "source": "js/lens-picker.js",
-      "markup": "<input ${single ? 'type=\"radio\" name=\"offer-lens-member\"' : 'type=\"checkbox\"'} data-lens-member=\"${escapeText(member.key)}\" ${chosen.has(member.key) ? 'checked' : ''} />",
+      "markup": "<input id=\"lens-picker-choice-${escapeText(member.key)}\" ${single ? 'type=\"radio\" name=\"offer-lens-member\"' : 'type=\"checkbox\"'} data-lens-member=\"${escapeText(member.key)}\" ${chosen.has(member.key) ? 'checked' : ''} />",
       "interaction": "change",
       "controlType": "radio"
     },

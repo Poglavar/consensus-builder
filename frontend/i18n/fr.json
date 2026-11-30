@@ -1376,6 +1376,35 @@
                 "done": "Terminé",
                 "title": "Prisme de ce projet",
                 "subtitle": "Choisissez les membres du prisme auxquels vous faites confiance. Les modifications deviennent votre choix par défaut ; les accords enregistrés conservent leur propre prisme.",
+                "memberKinds": {
+                    "ownerConsent": {
+                        "label": "Propriété et consentement",
+                        "description": "Atteste quelles adresses appartiennent aux propriétaires des parcelles, afin qu’ils puissent approuver un accord."
+                    },
+                    "court": {
+                        "label": "Décisions judiciaires",
+                        "description": "Atteste les décisions de justice pertinentes pour un accord."
+                    },
+                    "permit": {
+                        "label": "Autorisations",
+                        "description": "Atteste les décisions d’autorisation pertinentes pour un accord."
+                    },
+                    "imagery": {
+                        "label": "Imagerie",
+                        "description": "Atteste les faits vérifiés à partir d’images aériennes ou de rue."
+                    },
+                    "osm": {
+                        "label": "OpenStreetMap",
+                        "description": "Atteste les faits vérifiés à partir des données OpenStreetMap."
+                    },
+                    "lifecycle": {
+                        "label": "Jalons de l’accord",
+                        "description": "Atteste les décisions ou jalons d’un accord, par exemple si une levée de fonds a atteint son objectif."
+                    },
+                    "unknown": {
+                        "description": "Il s’agit de la catégorie dans laquelle le membre s’est inscrit dans l’annuaire."
+                    }
+                },
                 "loading": "Chargement des membres du prisme…",
                 "loadFailed": "Impossible de charger l’annuaire des membres du prisme : {{error}}",
                 "emptyDirectory": "Aucun membre du prisme n’est encore connu. Collez ci-dessous la clé d’un membre du prisme.",

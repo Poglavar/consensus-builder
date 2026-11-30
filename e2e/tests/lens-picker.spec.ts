@@ -102,7 +102,7 @@ test.describe('Lens settings @features', () => {
     await page.route('**/lenses/members', route => route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ members: [{ key: MEMBER, name: 'Parcel Lens', serviceUrl: 'https://lens-picker-e2e.invalid' }] }),
+      body: JSON.stringify({ members: [{ key: MEMBER, name: 'Parcel Lens', kind: 'owner-consent', serviceUrl: 'https://lens-picker-e2e.invalid' }] }),
     }));
     // The register (parcel-ownership/1) names owners only; the owner's wallet comes from the
     // single-owner chain-address hook the parcel panel consults.
@@ -133,9 +133,24 @@ test.describe('Lens settings @features', () => {
     await agent.locator('[data-lens-pattern]').click();
     const lens = page.locator('.lens-modal-overlay');
     await expect(lens).toBeVisible();
-    const member = lens.locator(`[data-lens-member="${MEMBER}"]`);
+    const card = lens.locator(`[data-lens-member-card="${MEMBER}"]`);
+    const member = card.getByRole('checkbox', { name: 'Parcel Lens' });
     await expect(member).toBeVisible();
-    const statements = lens.getByRole('link', { name: 'See issued statements' });
+    const statements = card.getByRole('link', { name: 'See issued statements' });
+    const viewport = page.viewportSize()!;
+    await page.setViewportSize({ width: 375, height: 812 });
+    await expect(card).toHaveCSS('border-bottom-width', '1px');
+    const cardBox = (await card.boundingBox())!;
+    const linkBox = (await statements.boundingBox())!;
+    expect(linkBox.y + linkBox.height).toBeLessThan(cardBox.y + cardBox.height);
+    const kind = card.locator('summary', { hasText: 'Ownership and consent' });
+    await expect(kind).toHaveAttribute('title', /wallets belong to parcel owners/);
+    await kind.press('Enter');
+    await expect(card.locator('.lens-picker-kind-description')).toBeVisible();
+    await expect(member).not.toBeChecked();
+    await kind.press('Enter');
+    await expect(card.locator('.lens-picker-kind-description')).toBeHidden();
+    await page.setViewportSize(viewport);
     const memberLink = new URL(await statements.getAttribute('href') as string, page.url());
     expect(memberLink.pathname).toBe('/lens.html');
     expect(memberLink.searchParams.get('member')).toBe(MEMBER);

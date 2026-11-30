@@ -1176,19 +1176,18 @@ body.world-view-open .cb-dialog-overlay.site-intro-overlay { z-index: var(--cb-z
     gap: 8px;
 }
 
-.lens-picker-member label {
-    display: flex;
+.lens-picker-member {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 10px;
     align-items: flex-start;
     padding: 10px;
     border: 1px solid var(--cb-line);
     border-radius: 8px;
-    cursor: pointer;
 }
 
-.lens-picker-member input[type="checkbox"] {
-    margin-top: 3px;
-    flex: 0 0 auto;
+.lens-picker-member > input {
+    margin: 3px 0 0;
 }
 
 .lens-picker-member-text {
@@ -1200,16 +1199,33 @@ body.world-view-open .cb-dialog-overlay.site-intro-overlay { z-index: var(--cb-z
 
 .lens-picker-member-name {
     font-weight: 600;
+    cursor: pointer;
 }
 
-/* The member's kind is a cb-badge (css/primitives.css); this only keeps it to its own width. */
+.lens-picker-member-text > .cb-link {
+    align-self: flex-start;
+    margin-block-start: 4px;
+}
+
 .lens-picker-kind {
+    display: list-item;
+    list-style-position: inside;
     width: max-content;
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.lens-picker-kind-description {
+    margin: 4px 0;
 }
 
 .lens-picker-desc,
 .lens-picker-coverage,
-.lens-picker-note {
+.lens-picker-note,
+.lens-picker-kind-description {
     color: var(--cb-text-muted);
     font-size: 13px;
 }

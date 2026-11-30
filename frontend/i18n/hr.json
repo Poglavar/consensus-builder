@@ -2788,6 +2788,35 @@
             "picker": {
                 "title": "Leća ovog dizajna",
                 "subtitle": "Odaberite članove leće kojima vjerujete. Promjene postaju zadane; spremljeni sporazumi zadržavaju vlastitu leću.",
+                "memberKinds": {
+                    "ownerConsent": {
+                        "label": "Vlasništvo i pristanak",
+                        "description": "Potvrđuje koji novčanici pripadaju vlasnicima čestica kako bi ti vlasnici mogli odobriti sporazum."
+                    },
+                    "court": {
+                        "label": "Sudske odluke",
+                        "description": "Potvrđuje sudske odluke relevantne za sporazum."
+                    },
+                    "permit": {
+                        "label": "Dozvole",
+                        "description": "Potvrđuje odluke o dozvolama relevantne za sporazum."
+                    },
+                    "imagery": {
+                        "label": "Snimke",
+                        "description": "Potvrđuje činjenice provjerene zračnim ili uličnim snimkama."
+                    },
+                    "osm": {
+                        "label": "OpenStreetMap",
+                        "description": "Potvrđuje činjenice provjerene podacima OpenStreetMapa."
+                    },
+                    "lifecycle": {
+                        "label": "Prekretnice sporazuma",
+                        "description": "Potvrđuje odluke ili prekretnice sporazuma, primjerice je li krug financiranja dosegnuo cilj."
+                    },
+                    "unknown": {
+                        "description": "Ovo je kategorija u koju se član registrirao u imeniku."
+                    }
+                },
                 "loading": "Učitavanje članova leće…",
                 "loadFailed": "Imenik članova leće nije se mogao učitati: {{error}}",
                 "emptyDirectory": "Još nema poznatih članova leće. Zalijepite ključ člana leće ispod.",

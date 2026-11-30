@@ -2791,6 +2791,35 @@
             "picker": {
                 "title": "Lente de este diseño",
                 "subtitle": "Elige los miembros de la lente en los que confías. Los cambios serán tu opción predeterminada; los acuerdos guardados conservan su propia lente.",
+                "memberKinds": {
+                    "ownerConsent": {
+                        "label": "Propiedad y consentimiento",
+                        "description": "Acredita qué carteras pertenecen a los propietarios de las parcelas, para que puedan aprobar un acuerdo."
+                    },
+                    "court": {
+                        "label": "Decisiones judiciales",
+                        "description": "Acredita resoluciones judiciales relevantes para un acuerdo."
+                    },
+                    "permit": {
+                        "label": "Permisos",
+                        "description": "Acredita decisiones sobre permisos relevantes para un acuerdo."
+                    },
+                    "imagery": {
+                        "label": "Imágenes",
+                        "description": "Acredita hechos comprobados mediante imágenes aéreas o de calle."
+                    },
+                    "osm": {
+                        "label": "OpenStreetMap",
+                        "description": "Acredita hechos comprobados con datos de OpenStreetMap."
+                    },
+                    "lifecycle": {
+                        "label": "Hitos del acuerdo",
+                        "description": "Acredita decisiones o hitos del acuerdo, como si una ronda de financiación alcanzó su objetivo."
+                    },
+                    "unknown": {
+                        "description": "Esta es la categoría en la que el miembro se registró en el directorio."
+                    }
+                },
                 "loading": "Cargando miembros de la lente…",
                 "loadFailed": "No se pudo cargar el directorio de miembros de la lente: {{error}}",
                 "emptyDirectory": "Aún no se conoce ningún miembro de la lente. Pega abajo la clave de un miembro de la lente.",

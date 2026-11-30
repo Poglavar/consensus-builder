@@ -1376,6 +1376,35 @@
                 "done": "Concluído",
                 "title": "Lente para este projeto",
                 "subtitle": "Escolha os membros da lente em que confia. As alterações tornam-se a predefinição; os acordos guardados mantêm a sua própria lente.",
+                "memberKinds": {
+                    "ownerConsent": {
+                        "label": "Propriedade e consentimento",
+                        "description": "Atesta que carteiras pertencem aos proprietários das parcelas, para que estes possam aprovar um acordo."
+                    },
+                    "court": {
+                        "label": "Decisões judiciais",
+                        "description": "Atesta decisões judiciais relevantes para um acordo."
+                    },
+                    "permit": {
+                        "label": "Licenças",
+                        "description": "Atesta decisões de licenciamento relevantes para um acordo."
+                    },
+                    "imagery": {
+                        "label": "Imagens",
+                        "description": "Atesta factos verificados através de imagens aéreas ou de rua."
+                    },
+                    "osm": {
+                        "label": "OpenStreetMap",
+                        "description": "Atesta factos verificados com dados do OpenStreetMap."
+                    },
+                    "lifecycle": {
+                        "label": "Marcos do acordo",
+                        "description": "Atesta decisões ou marcos do acordo, como saber se uma ronda de financiamento atingiu o seu objetivo."
+                    },
+                    "unknown": {
+                        "description": "Esta é a categoria em que o membro se registou no diretório."
+                    }
+                },
                 "loading": "A carregar os membros da lente…",
                 "loadFailed": "Não foi possível carregar o diretório de membros da lente: {{error}}",
                 "emptyDirectory": "Ainda não são conhecidos membros da lente. Cole abaixo a chave de um membro da lente.",
