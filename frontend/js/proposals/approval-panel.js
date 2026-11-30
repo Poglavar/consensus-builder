@@ -30,8 +30,13 @@
 
     // The agreement-like object of a proposed owner agreement: the engine's subject, its CID, its
     // deadline (the review's "open until"), the server's status and the receipts known so far.
+    // An agreement viewed without a copy on this device (AgreementPanel's read-only view), by id.
+    // Owner decisions sign the agreement's CID and terms, so they need the record, not the map.
+    const viewed = new Map();
+    const recordOf = agreementId => root.AgreementStore.get(agreementId) || viewed.get(String(agreementId)) || null;
+
     function subjectFor(agreementId) {
-        const agreement = root.AgreementStore.get(agreementId);
+        const agreement = recordOf(agreementId);
         if (!agreement || !agreement.published || !agreement.rule || agreement.rule.electorate !== 'owners') return null;
         const cid = agreement.published.cid;
         let subject = subjects.get(cid);
@@ -44,7 +49,8 @@
     }
 
     // Terminal agreements show their recorded decisions without offering new owner actions.
-    function setStatus(agreementId, status) {
+    function setStatus(agreementId, status, agreement = null) {
+        if (agreement) viewed.set(String(agreementId), agreement);
         const subject = subjectFor(agreementId);
         if (!subject) return;
         const terminal = { executed: 'Executed', cancelled: 'Cancelled', expired: 'Expired' };
@@ -302,7 +308,9 @@
         </section>`;
     }
 
-    function render(slot, agreementId) {
+    // `agreement`: the record itself when it is not stored on this device.
+    function render(slot, agreementId, agreement = null) {
+        if (agreement) viewed.set(String(agreementId), agreement);
         const subject = subjectFor(agreementId);
         if (!slot || !subject) return;
         slot.dataset.agreementId = String(agreementId);
@@ -626,7 +634,7 @@
             ? `<p class="approval-card__note" data-approval-lease-note>${esc(t('proposalApproval.review.leaseNote', 'The plan reallocates ownership. A lease counts toward the approval rules but gets no plot from this plan’s ledger.'))}</p>` : '';
         // What the signature commits to: the agreement's identity and terms, and what this party (an
         // owner's parcels) or, for an authority, every party contributes, receives and is paid.
-        const agreement = root.AgreementStore.get(agreementId);
+        const agreement = recordOf(agreementId);
         let signing = '';
         if (agreement && root.AgreementPanel?.recordTerms) {
             const terms = await root.AgreementPanel.recordTerms(agreement);

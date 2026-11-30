@@ -473,7 +473,9 @@ describe('panel HTML', () => {
         expect(actions).not.toContain('data-agreement-action="delete"');
         expect(actions).not.toContain('data-agreement-action="bet"');
         expect(panel.statusHtml({ readOnly: true })).toBe('');
-        expect(panel.publishedHtml({ published: PUBLISHED, readOnly: true })).not.toContain('data-approval-card-slot');
+        // Owners decide on the published agreement, so a read-only view keeps their card.
+        expect(panel.publishedHtml({ published: PUBLISHED, readOnly: true })).toContain('data-approval-card-slot');
+        expect(panel.publishedHtml({ published: PUBLISHED, readOnly: true, electorate: 'community' })).not.toContain('data-approval-card-slot');
         expect(panel.designsHtml([{ proposalId: 'd1', title: 'Layout', type: 'Layout', missing: false }]))
             .toContain('data-agreement-inspect="design"');
         expect(panel.chainHtml({ published: true, readOnly: true, ref: null, actions: { canMint: true } }))
@@ -551,9 +553,10 @@ describe('panel HTML', () => {
         expect(panelBody.innerHTML).not.toContain('Reading the land under the designs');
         expect(panelBody.innerHTML).not.toContain('data-agreement-action="edit"');
         expect(panelBody.innerHTML).not.toContain('data-agreement-action="delete"');
-        expect(panelBody.innerHTML).not.toContain('data-approval-card-slot');
-        expect(approval.sync).not.toHaveBeenCalled();
-        expect(approval.render).not.toHaveBeenCalled();
+        // Owners decide on the published agreement: the read-only view hands its card the record itself.
+        expect(panelBody.innerHTML).toContain('data-approval-card-slot');
+        expect(approval.setStatus).toHaveBeenCalledWith(expect.anything(), expect.anything(), viewRecord);
+        expect(approval.sync).toHaveBeenCalled();
     });
 
     it('words what the index says of a proposed agreement', () => {

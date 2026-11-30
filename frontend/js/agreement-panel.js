@@ -518,9 +518,10 @@
         if (!published) return '';
         const status = remoteStatusOf(remote, tr);
         const news = remote && !remote.loading && (remote.error || ['expired', 'executed', 'cancelled'].includes(remote.status));
-        const decide = readOnly ? ''
-            : electorate === 'owners'
+        // Owners decide on the published agreement itself, so a read-only view offers it too.
+        const decide = electorate === 'owners'
             ? '<div class="approval-card-slot" data-approval-card-slot></div>'
+            : readOnly ? ''
             : electorate !== 'community' || consultation ? '' : `<p class="agreement-panel-note" data-agreement-community-note>${esc(tr('agreement.publish.communityNote', 'Community votes are counted without a blockchain transaction.'))}</p>`;
         return (news ? '<div class="agreement-panel-published">'
             + `<span class="cb-badge cb-badge--${status.tone}" data-agreement-remote-status="${esc(remote.status || '')}">${esc(status.label)}</span>`
@@ -1123,9 +1124,9 @@
             voting?.render(panel.querySelector('[data-community-voting]'), state.agreement);
             // The owners' decisions on a proposed agreement (proposals/approval-panel.js).
             const slot = panel.querySelector('[data-approval-card-slot]');
-            if (slot && win.ProposalApprovalPanel && !state.readOnlyAgreement) {
-                win.ProposalApprovalPanel.setStatus(state.id, observedRemote(state.remote, chainView(state.agreement)?.chain)?.status);
-                win.ProposalApprovalPanel.render(slot, state.id);
+            if (slot && win.ProposalApprovalPanel) {
+                win.ProposalApprovalPanel.setStatus(state.id, observedRemote(state.remote, chainView(state.agreement)?.chain)?.status, state.readOnlyAgreement);
+                win.ProposalApprovalPanel.render(slot, state.id, state.readOnlyAgreement);
             }
             syncDecisionCount(panel);
             const mounted = mountBoost(panel);
@@ -1360,8 +1361,9 @@
                 console.warn(`[${new Date().toISOString()}] [AgreementPanel] the published copy of ${cid} could not be read from ${reading.get()}`, error);
                 state.remote = { cid, loading: false, status: null, error: (error && error.message) || String(error), onchain: null, sourceLabel };
             }
-            if (win.ProposalApprovalPanel && !readOnly && agreement.rule?.electorate === 'owners') {
-                win.ProposalApprovalPanel.setStatus(id, observedRemote(state.remote, state.chain)?.status);
+            // Other owners' decisions come from the relay for a read-only view too.
+            if (win.ProposalApprovalPanel && agreement.rule?.electorate === 'owners') {
+                win.ProposalApprovalPanel.setStatus(id, observedRemote(state.remote, state.chain)?.status, readOnly ? agreement : null);
                 win.ProposalApprovalPanel.sync(id);
             }
             if (isOpen() && state.id === id) renderPanel();
@@ -2191,9 +2193,9 @@
             doc.body.classList.remove('agreement-panel-open');
         }
 
-        // openRecordOf: the record of a stored agreement (the approval review links to it).
+        // openRecordOf: the record of a stored or currently viewed agreement (the approval review links to it).
         function openRecordOf(agreementId) {
-            const agreement = win.AgreementStore.get(agreementId);
+            const agreement = win.AgreementStore.get(agreementId) || (state.id === agreementId ? state.readOnlyAgreement : null);
             return agreement ? openAgreementRecord(agreement, state.id === agreementId ? state.chain?.value || null : null) : Promise.resolve();
         }
         return { open, openReadOnly, mount, release, close, isOpen, current: () => state.id, recordTerms, openRecordOf, loadFundingScripts: ensureBoostScripts };

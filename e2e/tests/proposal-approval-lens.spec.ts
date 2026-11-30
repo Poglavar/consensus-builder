@@ -474,6 +474,39 @@ test('four owners across three parcels accept only for themselves through a lens
   await screenshot(page, testInfo, 'card-after-reload-390');
 });
 
+// An owners' agreement found on the map or in Lists, not stored on this device, opens read-only.
+// Owners still decide there: a decision signs the agreement's CID and terms, not the map.
+test('an owner accepts from the read-only view of an agreement this device has not stored', async ({ mockApi: page }, testInfo) => {
+  test.setTimeout(120_000);
+  const wallets = { a: wallet(), b: wallet(), c: wallet(), d: wallet() };
+  const { memberKey, serviceUrl } = await startMember(testInfo, (['a', 'b', 'c', 'd'] as const).map(id => ({ ownerId: `owner-${id}`, wallet: wallets[id].address })));
+  await page.route('**/lenses/members', route => route.fulfill({ json: { members: [
+    { key: memberKey, kind: 'owner-consent', name: 'Test notary', serviceUrl }
+  ] } }));
+  await tiles(page);
+  await installSwitchableWallet(page, wallets);
+  await openCity(page);
+  await page.evaluate(() => (window as any).i18n.setLanguage('en'));
+  await establishLocalProfile(page);
+  const agreement = await proposeOwnerAgreement(page, [memberKey]);
+  await page.evaluate(id => {
+    const w = window as any;
+    const record = w.AgreementStore.get(id);
+    w.AgreementStore.remove(id);
+    return w.AgreementPanel.openReadOnly(record);
+  }, agreement.id);
+  const panel = page.locator('section#agreement-panel');
+  await expect(panel).toHaveAttribute('data-agreement-check', 'read-only');
+  await openAgreementDecision(page);
+  await expect(card(page).locator('[data-approval-meter="owners"]')).toContainText('0 of 4 accepted', { timeout: 30_000 });
+  await useWallet(page, wallets.a.address);
+  await verifyAndAccept(page, 'a');
+  await expect(card(page).locator('[data-approval-meter="owners"]')).toContainText('1 of 4 accepted');
+  await expect(page.locator('#click-stack .click-stack__content-tabs').getByRole('tab', { name: 'Decisions (1/4)', exact: true })).toBeVisible();
+  expect(relayed(page, agreement)).toHaveLength(1);
+  expect(await page.evaluate(() => (window as any).AgreementStore.list())).toEqual([]);
+});
+
 test('the review shows what an owner contributes and signs, on a phone', async ({ mockApi: page }, testInfo) => {
   test.setTimeout(90_000);
   const wallets = { a: wallet(), b: wallet(), c: wallet(), d: wallet() };
