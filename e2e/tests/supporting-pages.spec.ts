@@ -26,6 +26,7 @@ test.describe('Supporting pages @core', () => {
     await openAndClosePopup(page, () => guide.click(), async popup => {
       await expect(popup).toHaveURL(/\/how-to-use\.html$/);
       await expect(popup.getByRole('heading', { name: 'How to use', exact: true })).toBeVisible();
+      await expect(popup.locator('.sidebar-links a[aria-current="page"][href="how-to-use.html"]')).toHaveText('User guide');
     });
   });
 
@@ -270,6 +271,7 @@ test.describe('Supporting pages @core', () => {
     await page.keyboard.press('End');
     await expect(page.locator('#deck-current')).toHaveText('7');
     await page.goto('/roadmap.html');
+    await expect(page.getByRole('link', { name: 'Read the user guide', exact: true })).toHaveAttribute('href', 'how-to-use.html');
     for (const horizon of ['now', 'next', 'later']) {
       await page.locator(`.sidebar-links a[href="#${horizon}"]`).click();
       await expect(page).toHaveURL(new RegExp(`#${horizon}$`));
@@ -294,6 +296,9 @@ test.describe('Supporting pages @core', () => {
   });
 
   test('hackathon demo renders live evidence results and retries the data reads', async ({ mockApi: page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    let showEvidence!: () => void;
+    const evidenceReady = new Promise<void>(resolve => { showEvidence = resolve; });
     const calls = new Map<string, number>();
     const bodies: Record<string, unknown> = {
       '/agent/runs': { runs: [] },
@@ -321,13 +326,19 @@ test.describe('Supporting pages @core', () => {
       calls.set(path, (calls.get(path) || 0) + 1);
       return json(route, bodies[path] || { events: [] });
     });
-    await page.route('**/hackathon/**', route => {
+    await page.route('**/hackathon/**', async route => {
       const path = new URL(route.request().url()).pathname;
       calls.set(path, (calls.get(path) || 0) + 1);
+      if (path === '/hackathon/cases/test-case') await evidenceReady;
       return json(route, bodies[path] || {});
     });
 
-    await page.goto('/hackathon-demo.html');
+    await page.goto('/deck.html#slide-7');
+    await page.locator('#slide-7').getByRole('link', { name: 'View devnet receipts', exact: true }).click();
+    await expect(page).toHaveURL(/\/hackathon-demo\.html#judge-path$/);
+    await expect(page.locator('#hackathon-demo')).toHaveText('Loading live evidence…');
+    showEvidence();
+    await expect(page.getByRole('heading', { name: 'Two agreements, followed end to end' })).toBeInViewport();
     await expect(page.locator('#hackathon-demo')).toContainText('Running now');
     await expect(page.locator('#hackathon-demo')).toContainText('Two agreements, followed end to end');
     const evidenceCase = page.locator('.hd-case').filter({ hasText: 'Evidence case' });

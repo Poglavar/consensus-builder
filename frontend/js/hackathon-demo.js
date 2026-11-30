@@ -496,7 +496,7 @@
             statusRow(doc, 'Daily proposer agent', model.algorithm, model.algorithm.run ? { label: 'Run', href: `${apiBase}/agent/runs/${encodeURIComponent(model.algorithm.run.id)}` } : null),
             statusRow(doc, 'Supporter agent', model.supporter, model.supporter.transaction ? { label: 'Transaction', href: explorerTx(model.supporter.transaction) } : null),
             statusRow(doc, 'Lifecycle oracle', model.oracle, { label: 'Events', href: `${apiBase}/oracle/events` }),
-            statusRow(doc, 'On-chain activity', model.evidence, { label: 'Explorer', href: '/actor-explorer.html' })
+            statusRow(doc, 'On-chain activity', model.evidence, { label: 'Actor explorer', href: '/actor-explorer.html' })
         );
         running.append(rows);
         element.append(running);
@@ -656,6 +656,8 @@
             executedCase: values.executedCase || null,
             errors
         }), { apiBase: base });
+        // A receipt link can arrive before the evidence request creates its target.
+        if (root.location.hash === '#judge-path') root.document.getElementById('judge-path')?.scrollIntoView();
     }
 
     if (root?.document) {
