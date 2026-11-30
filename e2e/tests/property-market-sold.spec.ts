@@ -55,6 +55,42 @@ test('Market lists sold flats with buyer, seller and a link to the flat', async 
   await expect.poll(() => queries.at(-1)?.get('direction')).toBe('buy');
 });
 
+for (const width of [1280, 390]) {
+  test(`Market keeps its frame and tabs steady at ${width}px`, async ({ mockApi: page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const offers = Array.from('abcdefghijklmnop', char => ({ cid: `bafkrei${char.repeat(52)}`, status: 'open', content }));
+    await page.route('**/property-offers?**', route => {
+      const settled = new URL(route.request().url()).searchParams.get('status') === 'settled';
+      return route.fulfill({ json: { hasMore: false, propertyOffers: settled ? [] : offers } });
+    });
+    await openCity(page);
+    await page.locator('#market-button').click();
+    const sheet = page.locator('#market-sheet');
+    const offerPanel = sheet.getByRole('tabpanel', { name: 'Offers' });
+    await expect(offerPanel.locator('.property-market__row')).toHaveCount(offers.length);
+    if (width === 390) {
+      const height = (await sheet.boundingBox())!.height;
+      await sheet.locator(':scope > .mobile-dock-sheet-handle').press('Enter');
+      await expect.poll(async () => (await sheet.boundingBox())!.height).toBeLessThan(height);
+    }
+    const frame = await sheet.boundingBox();
+    const tabs = sheet.getByRole('tablist');
+    const tabsPosition = await tabs.boundingBox();
+    await tabs.getByRole('tab', { name: 'Completed sales' }).click();
+    await expect(sheet.getByRole('tabpanel', { name: 'Completed sales' })).toContainText('No completed sales');
+    expect(await sheet.boundingBox()).toEqual(frame);
+    await tabs.getByRole('tab', { name: 'Lens', exact: true }).click();
+    await expect(sheet.getByRole('button', { name: 'Edit lens' })).toBeVisible();
+    expect(await sheet.boundingBox()).toEqual(frame);
+    await tabs.getByRole('tab', { name: 'Offers' }).click();
+    await offerPanel.locator('.property-market__row').last().scrollIntoViewIfNeeded();
+    expect(await offerPanel.evaluate(panel => panel.scrollTop)).toBeGreaterThan(0);
+    expect(await tabs.boundingBox()).toEqual(tabsPosition);
+    expect(await sheet.boundingBox()).toEqual(frame);
+  });
+}
+
 test('Market Lens distinguishes editing the saved lens from reviewing requests', async ({ mockApi: page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await openCity(page);

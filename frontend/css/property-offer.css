@@ -85,9 +85,15 @@
 .property-offer-form__threshold { display: inline-flex; align-items: center; gap: var(--cb-space-2); }
 .property-offer-form__threshold[hidden] { display: none; }
 /* The Market sheet (js/property-market.js). */
-.property-market { display: grid; gap: var(--cb-space-3); }
+@media (min-width: 768px) {
+    /* Fill the space reserved by MapShell so the tab contents cannot resize the sheet. */
+    #market-sheet.map-sheet--dock { height: min(var(--sheet-max-height, 70vh), 80vh, 880px); }
+}
+#market-sheet > .map-sheet-body { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; overflow: hidden; }
+.property-market { display: grid; flex: 1 1 0; grid-template-rows: auto minmax(0, 1fr); gap: var(--cb-space-3); min-height: 0; }
 .property-market__tabs .cb-tab { flex-basis: auto; white-space: normal; padding-inline: var(--cb-space-2); }
 .property-market__panel, .property-market__content { display: grid; gap: var(--cb-space-3); min-width: 0; }
+.property-market__panel { align-content: start; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
 .property-market__panel[hidden], .property-market__content:empty { display: none; }
 .property-market__hint { margin: 0; }
 .property-market__filters { display: grid; gap: var(--cb-space-2); padding: var(--cb-space-2); border: 1px solid var(--cb-line); border-radius: var(--cb-radius-sm); }
