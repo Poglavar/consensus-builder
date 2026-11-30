@@ -66,6 +66,16 @@ describe('published source contracts', () => {
             }
         }
     });
+    it('publishes the vector and raster basemap response shapes', () => {
+        const vector = Contracts.adapter('imagery', 'vector-basemap').operations.basemap.output;
+        const raster = Contracts.adapter('imagery', 'xyz-basemap').operations.basemap.output;
+        expect(Contracts.abstraction('imagery').operations.basemap.output.oneOf).toEqual([raster, vector]);
+        expect(Contracts.adapter('imagery', 'maptiler-basemap').operations.basemap.output).toEqual(raster);
+        expect(vector.properties.vector).toEqual({ const: true });
+        expect(Object.keys(Browser.basemap('openfreemap')).sort()).toEqual([...vector.required].sort());
+        expect(Object.keys(Browser.basemap('openstreetmap')).sort()).toEqual([...raster.required].sort());
+        expect(Contracts.schemas().operations.$defs.imagery_vector_basemap_basemap_output).toEqual(vector);
+    });
     it('returns detached metadata and standalone operation value schemas', () => {
         const first = Contracts.adapter('parcels', 'arcgis');
         first.example.outFields.push('modified');

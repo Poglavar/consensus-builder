@@ -32,6 +32,9 @@
         description: 'minX,minY,maxX,maxY in EPSG:3765 metres.' };
     const fc = obj({ type: { const: 'FeatureCollection' }, features: array(feature), source: string('Source identifier.'),
         truncated: { type: 'boolean' }, partial: { type: 'boolean' } }, ['type', 'features'], true);
+    const rasterBasemap = obj({ url: string('Basemap template URL.', 'uri'), options: obj({}, [], true) });
+    const vectorBasemap = obj({ vector: { const: true }, tilejson: string('TileJSON URL for the current tile build.', 'uri'),
+        maxDataZoom: { type: 'integer', minimum: 0, description: 'Highest zoom with native vector tiles.' }, options: obj({}, [], true) });
     const operations = {
         parcels: {
             queryBounds: operation(obj({ bbox }), featureResult,
@@ -74,8 +77,8 @@
         imagery: {
             tileUrl: operation(obj({ base: string('Gateway base URL.', 'uri'), coords: obj({ z: number('Web Mercator zoom.', 0), x: number('Tile column.', 0), y: number('Tile row.', 0) }) }), string('Protected imagery gateway URL.', 'uri'),
                 'tileUrl(base,coords) returns a URL, not image bytes; selected source config is bound by the adapter.' , ['base', 'coords']),
-            basemap: operation(obj({}), obj({ url: string('Basemap template URL.', 'uri'), options: obj({}, [], true) }, ['url', 'options']),
-                'Returns the basemap URL and Leaflet options; imagery tile fetching is a separate gateway reader.', [])
+            basemap: operation(obj({}), { oneOf: [rasterBasemap, vectorBasemap] },
+                'Returns a raster URL template or a vector TileJSON URL, plus Leaflet options.', [])
         },
         geocoding: {
             search: operation(obj({ params: obj({ q: string('Place query.'), limit: number('Requested result cap.', 1), bbox }, ['q']),
@@ -167,7 +170,7 @@
         parcels: ['sanjuan-dgc', 'mapguide-selectfeatures', 'opendatasoft', 'tijuana-implan-wms', 'hu-oeny', 'roma-qgis-wms', 'bd-bhumi-naksha', 'bhuvan-tg-cad', 'arcgis', 'wfs', 'ogc-api', 'socrata', 'geojson-snapshot', 'gml-snapshot', 'shapefile-snapshot', 'shapefile-zip', 'hmlr-browser', 'catastro-wfs', 'dlrs-sheet', 'kerala-entebhoomi', 'nairobi-outlines', 'kazakhstan-pkk', 'msda-point', 'tkgm-point', 'pl-uldk-point', 'bev-tiles', 'vector-tiles', 'hamburg-alkis-wfs', 'frankfurt-wfs', 'gml-wfs', 'pulse-public', 'bf-dgi-geojson', 'divo-ecommunes-xml', 'dda-public-plots', 'shenzhen-land-certain', 'arcgis-hub', 'arcgis-webmap', 'asig-wms-kml', 'be-cadgis', 'changhua-urbangis', 'cheongju-mapmoa', 'corrientes-wms', 'diyarbakir-eimar', 'ecommunes-xml', 'flatgeobuf-range', 'geogeo-emap', 'geojson-range', 'geopixel', 'gwangju-jijuk', 'huaibei-cadastre', 'huainan-mapshine', 'interpi-sigef', 'kartverket-eiendom', 'kg-gisar-wms', 'kml-kmz', 'mersin-eimar', 'moj-mapxml', 'netgis-runxml', 'pk-glis', 'reestr54-bounded', 'ru-cadastral-report', 'sakarya-sbb-bounded', 'saltillo-visor', 'santos-lotes', 'shapefile-range', 'sisgran-wms', 'sofia-isofmap', 'supermap-map', 'taichung-gismap', 'tatarstan-cadastre-bounded', 'toscana-catasto', 'ua-kadastr-landuse', 'ugnlis-parcel-search', 'uy-dnc-snig', 'dgu-wfs', 'oss-wfs', 'parcel-ba', 'parcel-bg', 'parcel-lj', 'parcel-nyc', 'dgu-live'],
         buildings: ['wien-lod2', 'nl-3dbag', 'nrw-lod2', 'nyc-3d', 'berlin-lod2', 'hamburg-lod2', 'bw-lod2', 'sachsen-lod2', 'gdi-3d', 'dgu', 'nyc-arcgis', 'nyc-socrata', 'osm', 'kz-nsdi-buildings', 'global-building-atlas', 'arcgis', 'wfs', 'ogc-api', 'socrata', 'geojson-snapshot', 'overpass', 'city-model', 'gdi-map', 'dgu-map', 'osm-reference', 'overture-pmtiles'],
         planning: ['gup', 'nyc-pilot', 'atlas-url', 'bogota-pot', 'alatau-genplan', 'kz-municipal-zoning'], economics: ['rate-table', 'area-rates', 'scenario-assumptions'],
-        imagery: ['xyz', 'wms', 'xyz-basemap', 'maptiler-basemap'], geocoding: ['photon'], 'transit-alignments': ['static-geojson'],
+        imagery: ['xyz', 'wms', 'xyz-basemap', 'maptiler-basemap', 'vector-basemap'], geocoding: ['photon'], 'transit-alignments': ['static-geojson'],
         'terrain-profile': ['dgu-dtm-20m'], 'road-network': ['osm-road-network'], 'frontage-streets': ['osm-street-frontage'],
         'block-barriers': ['overpass-block-roads'], 'street-register': ['postgis-street-register'], 'street-identity': ['osm-tag-ref', 'postgis-street-register-match'],
         'planned-roads': ['postgis-road-reservations'], 'road-classification': ['postgis-road-classification'],
@@ -228,9 +231,12 @@
     nativeOperations['imagery/wms'] = { tileUrl: standardOperations.imagery.tileUrl, image: imageOperation, tileRequest: tileRequestOperation,
         mapRequest: operation(obj({ bbox, width: number('Width pixels.', 1), height: number('Height pixels.', 1) }), imageSpec,
             'mapRequest(bbox,width,height) returns {url,width,height}; bbox is WGS84. No warp is added for this map request.', ['bbox', 'width', 'height']) };
-    nativeOperations['imagery/xyz-basemap'] = { basemap: standardOperations.imagery.basemap };
-    nativeOperations['imagery/maptiler-basemap'] = { basemap: operation(obj({ options: obj({}, [], true) }, []), standardOperations.imagery.basemap.output,
+    nativeOperations['imagery/xyz-basemap'] = { basemap: operation(obj({}), rasterBasemap,
+        'Returns the raster URL template and Leaflet options.', []) };
+    nativeOperations['imagery/maptiler-basemap'] = { basemap: operation(obj({ options: obj({}, [], true) }, []), rasterBasemap,
         'basemap({apiKey}) receives the key in private runtime input; it is never source config or catalogue metadata.', ['options?']) };
+    nativeOperations['imagery/vector-basemap'] = { basemap: operation(obj({}), vectorBasemap,
+        'Returns the vector TileJSON URL, native zoom limit and Leaflet options for the browser renderer.', []) };
     // Publish native method schemas too; adapters expose only their actual subset below.
     for (const [key, methods] of Object.entries(nativeOperations)) for (const [name, contract] of Object.entries(methods)) if (!operations[key.split('/')[0]][name]) operations[key.split('/')[0]][name] = contract;
 
