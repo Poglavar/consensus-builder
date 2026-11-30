@@ -7459,7 +7459,15 @@
             "scenery": "Scenery and sound",
             "mapOnlyLayers": "Base map, blocks, parks, roads and Schelling plan"
         },
-        "designActions": "Design actions"
+        "designActions": "Design actions",
+        "mapModeNames": {
+            "map": "Map",
+            "model": "3D Model",
+            "photo": "3D Photo"
+        },
+        "modeAvailability": {
+            "switchToUse": "Switch to {{mode}} to use this"
+        }
     },
     "parcelMenu": {
         "label": "Parcel actions",

@@ -7486,7 +7486,15 @@
             "scenery": "Entorno y sonido",
             "mapOnlyLayers": "Mapa base, manzanas, parques, calles y plan Schelling"
         },
-        "designActions": "Acciones de diseño"
+        "designActions": "Acciones de diseño",
+        "mapModeNames": {
+            "map": "Mapa",
+            "model": "Modelo 3D",
+            "photo": "Foto 3D"
+        },
+        "modeAvailability": {
+            "switchToUse": "Cambia a {{mode}} para usar esto"
+        }
     },
     "parcelMenu": {
         "label": "Acciones de la parcela",

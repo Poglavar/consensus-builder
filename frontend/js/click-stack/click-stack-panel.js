@@ -493,6 +493,13 @@
                 body.insertBefore(actions, selector ? selector.nextSibling : body.firstChild);
                 // A published design's buildings: their plots, flats, holders and offers (building-ownership.js).
                 global.BuildingOwnership?.mountDesign(body, instance);
+                if (global.MapShell?.createModeSwitch && !body.querySelector('[data-stack-page-key="stats"]')) {
+                    const stats = doc.createElement('div');
+                    stats.dataset.stackPageKey = 'stats';
+                    stats.dataset.stackPageLabel = global.i18n.t('threeMode.parcelPanel.stats');
+                    stats.append(global.MapShell.createModeSwitch('3d'));
+                    body.append(stats);
+                }
             }
             if (kind === 'designs' && instance.serverId) {
                 openPublishedDesign(instance);
@@ -502,7 +509,8 @@
                 host(body, 'planning-inspector');
                 global.PlanningViews.inspectBuilding(instance.feature, instance.id, { hosted: true });
             } else if (kind === 'permittedArea' || kind === 'permitted') {
-                global.PlanningViews.selectAt(instance.id, state.latlng);
+                if (instance.fromModeSwitch && instance.item) global.PlanningViews.selectRecord(instance.item);
+                else global.PlanningViews.selectAt(instance.id, state.latlng);
             } else if (kind === 'selection') {
                 renderCommands(body, 'parcel-selection', global.UiCommands.createBrowserContext(global)).setAttribute('data-stack-persistent', '');
                 if (section.count) global.multiParcelSelection.showSelectionInPanel();
@@ -1027,6 +1035,29 @@
         return true;
     }
 
+    function restoreHandoff({ kind, instance, plan, page, expanded, point }) {
+        if (kind === 'selection') {
+            syncSelection();
+        } else {
+            const feature = global.ClickStackHits.featuresFor(kind, instance).find(item => item?.geometry);
+            const coordinates = feature && global.turf.pointOnFeature(feature).geometry.coordinates;
+            const latlng = point || (coordinates ? global.L.latLng(coordinates[1], coordinates[0]) : global.map.getCenter());
+            const hits = kind === 'plans' || kind === 'agreements'
+                ? { plans: [plan || instance], planContext: plan || instance, designs: (plan || instance).members || [] }
+                : global.ClickStackHits.hitsAt(latlng, { onPublished: () => refreshSpot(latlng) });
+            const restored = { ...instance, fromModeSwitch: true };
+            hits[kind] = [restored, ...(hits[kind] || []).filter(item => item.id !== instance.id)];
+            if (kind === 'agreements') hits.agreementContext = restored;
+            const stack = buildStack(hits, { selected: { [kind]: instance.id } });
+            if (!model.selectedInstance(stack, kind)) return false;
+            state.lastClick = null;
+            show({ ...stack, selectedKind: kind, expanded: expanded ? kind : null, topRef: null }, latlng, hits);
+        }
+        if (expanded && page) global.ClickStackNavigation?.selectPage(bodyOf(kind), page === 'measurements' ? 'parcel-measurements-tab' : page);
+        if (!expanded && state.stack?.expanded === kind) collapse();
+        return isOpen();
+    }
+
     // A reload for a new release reopens the spot the person had open with the same instances
     // selected, leaving the map where the address put it. False until all of them are back there.
     // Also opens the stack on one chosen object, as a map shape's keyboard action does: the stack
@@ -1108,6 +1139,6 @@
 
     // Selection owns the map focus, including while its details are collapsed.
     const holdsHighlight = () => isOpen() && !!state.stack?.selectedKind;
-    global.ClickStack = Object.freeze({ handleClick, resume, showDesign, showPlan, showAgreement, showParcel, showBuilding, restoreFocus, keepNextView, isDriving: () => state.expanding, syncSelection, fold, close, isOpen, expand, collapse, holdsHighlight,
+    global.ClickStack = Object.freeze({ handleClick, resume, showDesign, showPlan, showAgreement, showParcel, showBuilding, restoreHandoff, restoreFocus, keepNextView, isDriving: () => state.expanding, syncSelection, fold, close, isOpen, expand, collapse, holdsHighlight,
         current: () => state.stack, point: () => state.latlng });
 })(window);

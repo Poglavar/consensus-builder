@@ -6554,7 +6554,15 @@
             "commandDark": "Tema escuro"
         },
         "shareMap": "Partilhar este mapa",
-        "designActions": "Ações do projeto"
+        "designActions": "Ações do projeto",
+        "mapModeNames": {
+            "map": "Mapa",
+            "model": "Modelo 3D",
+            "photo": "Foto 3D"
+        },
+        "modeAvailability": {
+            "switchToUse": "Mude para {{mode}} para usar isto"
+        }
     },
     "clickStackNavigation": {
         "statsAnalysis": "Estatísticas e análise",

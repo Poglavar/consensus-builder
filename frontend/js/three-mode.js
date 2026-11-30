@@ -376,18 +376,6 @@
                 button.classList.toggle('mode-btn-loading', loading);
                 button.setAttribute('aria-pressed', String(active));
             }
-            // The AI render is a PHOTO of the scene: it only means anything over the photorealistic
-            // mesh, so it appears only in the view that can supply that image.
-            const btnAi = document.getElementById('mode-ai-toggle');
-            if (btnAi) {
-                btnAi.hidden = !isActive || !rw;
-                btnAi.disabled = !rw;
-                const label = rw
-                    ? threeI18n('threeMode.toggle.ai', 'AI photorealistic render')
-                    : threeI18n('threeMode.toggle.aiNeedsPhoto', 'Switch to photo view first — the AI render works from the photorealistic scene');
-                btnAi.title = label;
-                btnAi.setAttribute('aria-label', label);
-            }
         } catch (_) { }
     }
     window.updateModeButtonStates = updateModeButtonStates;
@@ -399,17 +387,6 @@
     // Called wherever one of those starts or ends, so the model tile's spinner follows it.
     function noteSceneWork() { updateModeButtonStates(); }
 
-    // Walk-mode launcher state. Target is a per-city 3D walk overlay configured via
-    // city-config `walk.url` (Zagreb points at the transit planner at zagreb.lol/prijevoz/
-    // with `?st3d=walk`, per zagreb-isochrone-main station-3d/modes/cab.js buildWalkShareUrl).
-    // Cities without a `walk.url` hide the button entirely — it is NOT generally available yet.
-    function getWalkUrlBase() {
-        try {
-            const cfg = window.CityConfigManager;
-            const walk = cfg && typeof cfg.getWalkConfig === 'function' ? cfg.getWalkConfig() : null;
-            return walk && walk.url ? walk.url : null;
-        } catch (_) { return null; }
-    }
     let walkPickActive = false;
     let walkPickClickHandler = null;
 
@@ -1840,7 +1817,9 @@
         }
         if (!feature) throw new Error(threeI18n('threeMode.proposalPanel.parcelUnavailable',
             'This parcel could not be loaded on the map. Click it on the 2D map instead.'));
-        window.ClickStack.showParcel(feature);
+        const current = window.ClickStack.current();
+        const section = current?.sections.find(section => section.kind === current.expanded);
+        if (section?.instances[section.selectedIndex]?.id !== String(instance.id)) window.ClickStack.showParcel(feature);
     }
 
     async function startParcelToolOnMap(start) {
@@ -1860,21 +1839,79 @@
         transport: key => startParcelToolOnMap(() => window.startParcelTransportTool(key))
     };
 
-    function appendParcelTools(body, instance) {
+    function unavailableParcelControls(controls) {
+        const row = document.createElement('div');
+        row.className = 'cb-actions';
+        for (const control of controls) {
+            if (!control) continue;
+            const copy = control.cloneNode(true);
+            for (const attribute of ['id', 'onclick', 'aria-pressed', 'aria-describedby']) copy.removeAttribute(attribute);
+            copy.disabled = true;
+            row.append(copy);
+        }
+        return row;
+    }
+
+    function appendParcelActions(body, instance) {
         stackToolsParcel = instance;
         const note = document.createElement('p');
         note.className = 'click-stack__facts';
         note.textContent = threeI18n('threeMode.proposalPanel.toolsOnMap', 'Choose a tool. It opens on the 2D map.');
-        const tools = document.createElement('div');
-        tools.className = 'three-parcel-tools';
-        // The section's Actions page, first as on the map (click-stack-navigation.js).
-        tools.dataset.stackPageKey = 'actions';
-        tools.dataset.stackPageLabel = threeI18n('clickStackNavigation.actions', 'Actions');
-        tools.innerHTML = window.buildProposalPaletteHtml({
-            buildHandler: 'ThreeParcelTools.build', transportHandler: 'ThreeParcelTools.transport'
+        const page = document.createElement('div');
+        page.className = 'three-parcel-tools';
+        page.dataset.stackPageKey = 'actions';
+        page.dataset.stackPageLabel = threeI18n('clickStackNavigation.actions', 'Actions');
+        if (instance.live !== false) {
+            page.innerHTML = window.buildProposalPaletteHtml({
+                buildHandler: 'ThreeParcelTools.build', transportHandler: 'ThreeParcelTools.transport', selectionCount: 1
+            });
+            const customSite = document.createElement('button');
+            customSite.type = 'button';
+            customSite.className = 'btn';
+            customSite.textContent = threeI18n('parcelMenu.actions.useAsSite', 'Custom site');
+            const chooser = unavailableParcelControls([
+                document.getElementById('parcel-manual-selection'), document.querySelector('#propose-tab .multi-select-detect-btn'), customSite
+            ]);
+            const switchMode = window.MapShell.createModeSwitch('2d', {
+                onSwitched: async () => {
+                    await openParcelOnMap(instance);
+                    window.ClickStackNavigation.openParcelTab('actions');
+                }
+            });
+            page.prepend(chooser, switchMode, note);
+        } else {
+            page.append(window.MapShell.createModeSwitch('2d'));
+        }
+        body.append(page);
+    }
+
+    function appendParcelTools(body, instance) {
+        const page = document.createElement('div');
+        page.dataset.stackPageKey = 'parcel-tools-tab';
+        page.dataset.stackPageLabel = threeI18n('panel.parcel.tabTools', 'Tools');
+        const groups = document.querySelectorAll('#tools-tab .button-row');
+        for (const group of groups) {
+            const controls = group.querySelectorAll('button');
+            if (controls.length) page.append(unavailableParcelControls(controls));
+        }
+        page.append(window.MapShell.createModeSwitch('2d', {
+            onSwitched: async () => {
+                await openParcelOnMap(instance);
+                window.ClickStackNavigation.openParcelTab('tools');
+            }
+        }));
+        body.append(page);
+    }
+
+    function appendParcelDesigns(body, instance) {
+        const page = document.createElement('div');
+        page.className = 'three-parcel-designs';
+        page.dataset.stackPageKey = 'parcel-proposals-tab';
+        body.append(page);
+        window.ParcelsUIParcelPanel.renderParcelDesigns(page, instance.feature, instance.id, {
+            onCount: count => { page.dataset.stackPageLabel = `${threeI18n('clickStackNavigation.designs', 'Designs')} (${count})`; },
+            onPropose: () => window.ClickStackNavigation.selectPage(body, 'actions')
         });
-        tools.prepend(note);
-        body.appendChild(tools);
     }
 
     // The same source owners, lens and offers as the map's Ownership tab.
@@ -1899,6 +1936,9 @@
             note.textContent = error.message;
             content.append(note);
         }
+        const marketplace = document.createElement('div');
+        page.append(marketplace);
+        window.ParcelsUIParcelPanel.renderParcelMarketplace(marketplace, instance.id);
         body.appendChild(page);
     }
 
@@ -1926,6 +1966,8 @@
             } else if (kind === 'parcels' || kind === 'formed') {
                 isolateParcel(instance.id);
                 appendParcelMeasurements(body, instance);
+                appendParcelActions(body, instance);
+                appendParcelDesigns(body, instance);
                 appendParcelTools(body, instance);
                 appendParcelOwnership(body, instance);
             } else if (kind === 'built') {
@@ -1933,8 +1975,24 @@
                 withStackDriving(() => window.PlanningViews.inspectBuilding(instance.feature, instance.id, { hosted: true }));
                 stackInspector.selectedId = window.PlanningViews.getSelected()?.id || null;
             } else if (kind === 'permitted' || kind === 'permittedArea') {
-                withStackDriving(() => window.PlanningViews.select(instance.id));
+                withStackDriving(() => instance.fromModeSwitch && instance.item
+                    ? window.PlanningViews.selectRecord(instance.item) : window.PlanningViews.select(instance.id));
                 hostInspector(body);
+            } else if (kind === 'ground' || kind === 'selection') {
+                const pages = [['actions', threeI18n('clickStackNavigation.actions', 'Actions')]];
+                if (kind === 'selection' && instance.count) {
+                    pages.push(['parcel-measurements-tab', threeI18n('panel.parcel.tabMeasurements', 'Measurements')],
+                        ['parcel-selected-parcels-tab', threeI18n('clickStackNavigation.parcels', 'Parcels')],
+                        ['parcel-proposals-tab', threeI18n('clickStackNavigation.designs', 'Designs')],
+                        ['parcel-tools-tab', threeI18n('panel.parcel.tabTools', 'Tools')]);
+                }
+                for (const [key, label] of pages) {
+                    const page = document.createElement('div');
+                    page.dataset.stackPageKey = key;
+                    page.dataset.stackPageLabel = label;
+                    page.append(window.MapShell.createModeSwitch('2d'));
+                    body.append(page);
+                }
             }
             highlightStackObject(kind, instance);
         },
@@ -2129,7 +2187,7 @@
 
     // A reload for a new release reopens the stack the person had open, with the same instances,
     // keeping the camera the address restored. False until the scene holds all of them again.
-    function resumeThreeModeStack({ selected, expanded, selectedKind }) {
+    function resumeThreeModeStack({ selected, expanded, selectedKind, page = null }) {
         if (!isActive || !sceneReady) return false;
         const designId = selected.designs || null;
         if (designId && !window.proposalStorage?.getProposal?.(designId)) return false;
@@ -2151,9 +2209,29 @@
             proposal: designId ? { id: designId } : null, parcel: parcelId ? { id: parcelId } : null,
             preserveView: true, focus: focus || undefined, selected: chosen
         }));
+        if (page) window.ThreeClickStack?.selectPage?.(focus || selectedKind, page);
         return true;
     }
     window.resumeThreeModeStack = resumeThreeModeStack;
+
+    // Restore a selection originating in the 2D click stack after entering 3D.
+    window.restoreThreeModeSelection = function ({ kind, instance, plan, expanded, page, point }) {
+        if (!isActive || !instance) return false;
+        const restored = { ...instance, fromModeSwitch: true, ...(point ? { point } : {}) };
+        const input = { [kind]: [restored] };
+        if (kind === 'plans' || kind === 'agreements') {
+            const context = plan || instance;
+            input.plans = [context];
+            input.planContext = context;
+            input.designs = context.members || [];
+            if (kind === 'agreements') input.agreementContext = restored;
+        }
+        if (!window.ThreeClickStack.show(input, { focus: kind, selected: { [kind]: instance.id },
+            container: document.getElementById('map-container') || document.body }, clickStackAdapter)) return false;
+        if (expanded && page) window.ThreeClickStack.selectPage(kind, page === 'parcel-measurements-tab' ? 'measurements' : page);
+        if (!expanded) window.ThreeClickStack.collapse();
+        return true;
+    };
 
     function showThreeModeParcel(parcelId) {
         if (!isActive || !parcelId) return false;
@@ -13117,7 +13195,6 @@
         }
         updateModeButtonStates();
         // Only show the walk launcher for cities that configure a walk overlay (e.g. Zagreb).
-        if (walkBtn) walkBtn.hidden = !getWalkUrlBase();
         // The AI button's visibility and enabled state are owned by updateModeButtonStates().
 
         showRenderingOverlay();
@@ -13214,7 +13291,6 @@
         focusProposalIds = null; // reset shared-link focus; a manual re-entry frames all proposals
         stopIntroAutoRotate();
         cancelWalkPick();
-        if (walkBtn) walkBtn.hidden = true;
         // (AI button state: updateModeButtonStates.)
         if (threeContainer) {
             threeContainer.classList.remove('active');
@@ -13569,7 +13645,7 @@
         let records = recordsAt(sourcePoint);
         const hit = window.__threeClickPlan.photoHit({ authored, surface, designs: records.hits.designs, built: records.hits.built });
         if (hit?.point && hit.point !== sourcePoint) records = recordsAt(hit.point);
-        return { picked: hit?.picked || null, groundParcelId: records.groundParcelId, hits: records.hits };
+        return { picked: hit?.picked || null, groundParcelId: records.groundParcelId, hits: records.hits, surfacePoint: sourcePoint };
     }
 
     function handleParcelClick(evt) {
@@ -13649,8 +13725,17 @@
         if (plan.parcel?.action === 'clear') { deselectScene(); return; }
         // A parcel's massing is opened from its section, not on every click.
         if (plan.parcel) viewParcel(plan.parcel.id);
-        // A click on nothing closes the stack, as in 2D (it has no close button of its own).
+        // Open ground has actions in Map. Keep an entry point on a real ground hit in either scene.
         if (!plan.parcel && !plan.proposal && !plan.selectMassing && !plan.inspectBuilding) {
+            const point = resolved.surfacePoint ? xyToLatLng(resolved.surfacePoint.x, resolved.surfacePoint.y)
+                : realisticLayerActive ? null : pickGroundLatLngFromEvent(evt);
+            if (point) {
+                const ground = window.ClickStackHits.hitsAt(point).ground[0];
+                if (ground) {
+                    window.restoreThreeModeSelection({ kind: 'ground', instance: ground, expanded: true, point });
+                    return;
+                }
+            }
             if (window.ThreeClickStack?.isOpen?.()) deselectScene();
             return;
         }

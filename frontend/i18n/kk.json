@@ -7459,7 +7459,15 @@
             "scenery": "Көрініс және дыбыс",
             "mapOnlyLayers": "Негізгі карта, кварталдар, саябақтар, жолдар және Шеллинг жоспары"
         },
-        "designActions": "Жоба әрекеттері"
+        "designActions": "Жоба әрекеттері",
+        "mapModeNames": {
+            "map": "Карта",
+            "model": "3D модель",
+            "photo": "3D фото"
+        },
+        "modeAvailability": {
+            "switchToUse": "Мұны пайдалану үшін {{mode}} режиміне ауысыңыз"
+        }
     },
     "parcelMenu": {
         "label": "Учаскемен әрекеттер",

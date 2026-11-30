@@ -7551,7 +7551,15 @@
             "scenery": "Окружение и звук",
             "mapOnlyLayers": "Подложка, кварталы, парки, улицы и план Шеллинга"
         },
-        "designActions": "Действия с проектом"
+        "designActions": "Действия с проектом",
+        "mapModeNames": {
+            "map": "Карта",
+            "model": "3D-модель",
+            "photo": "3D-фото"
+        },
+        "modeAvailability": {
+            "switchToUse": "Переключитесь на {{mode}}, чтобы использовать это"
+        }
     },
     "parcelMenu": {
         "label": "Действия с участком",

@@ -908,21 +908,25 @@
       "markup": "<input type=\"range\" id=\"agent-city-slider\" class=\"buildout-clock__slider\" min=\"0\" max=\"0\" step=\"1\" value=\"0\" aria-label=\"Execution day\" data-i18n-key=\"agentCity.day\" data-i18n-attr=\"aria-label\">"
     },
     {
-      "id": "control-da506e99b14eb0-1",
+      "id": "control-e050de66df14df-1",
       "source": "index.html",
-      "markup": "<button id=\"mode-walk-toggle\" class=\"map-shell-button map-mode-walk-btn\" title=\"Take a walk through your changes\" aria-label=\"Take a walk through your changes\" data-i18n-key=\"threeMode.toggle.walk\" data-i18n-attr=\"title,aria-label\" hidden>",
+      "markup": "<button id=\"mode-walk-toggle\" class=\"map-shell-button map-mode-walk-btn\" data-mode-launch=\"3d\" title=\"Take a walk through your changes\" aria-label=\"Take a walk through your changes\" data-i18n-key=\"threeMode.toggle.walk\" data-i18n-attr=\"title,aria-label\" hidden>",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-fb4d6a1046dc4c-1",
+      "id": "control-0d5c0b5dd8fcd1-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"compare-button\" class=\"map-shell-button map-utility-button\" data-map-modes=\"2d 3d\" data-sheet-target=\"compare-sheet\" aria-controls=\"compare-sheet\" aria-expanded=\"false\" title=\"Compare\" aria-label=\"Compare\" data-i18n-key=\"planningViews.tabs.compare\" data-i18n-attr=\"title,aria-label\">"
+      "markup": "<button type=\"button\" id=\"compare-button\" class=\"map-shell-button map-utility-button\" data-sheet-target=\"compare-sheet\" aria-controls=\"compare-sheet\" aria-expanded=\"false\" title=\"Compare\" aria-label=\"Compare\" data-i18n-key=\"planningViews.tabs.compare\" data-i18n-attr=\"title,aria-label\">",
+      "interaction": "click",
+      "controlType": "button"
     },
     {
-      "id": "control-e3e58e81182c5d-1",
+      "id": "control-9aee5573865a5c-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"sun-button\" class=\"map-shell-button map-utility-button\" data-map-modes=\"3d\" data-sheet-target=\"sun-sheet\" aria-controls=\"sun-sheet\" aria-expanded=\"false\" data-sun=\"day\" title=\"Sun and shadows\" aria-label=\"Sun and shadows\" data-i18n-key=\"threeMode.sun.title\" data-i18n-attr=\"title,aria-label\" hidden>"
+      "markup": "<button type=\"button\" id=\"sun-button\" class=\"map-shell-button map-utility-button\" data-sheet-target=\"sun-sheet\" aria-controls=\"sun-sheet\" aria-expanded=\"false\" data-sun=\"day\" title=\"Sun and shadows\" aria-label=\"Sun and shadows\" data-i18n-key=\"threeMode.sun.title\" data-i18n-attr=\"title,aria-label\">",
+      "interaction": "click",
+      "controlType": "button"
     },
     {
       "id": "control-3bd1d514227f92-1",
@@ -946,9 +950,9 @@
       "controlType": "button"
     },
     {
-      "id": "control-fc2b5098292d23-1",
+      "id": "control-84a4595c26e783-1",
       "source": "index.html",
-      "markup": "<button id=\"mode-ai-toggle\" class=\"map-shell-button map-mode-ai-btn\" data-map-modes=\"photo\" title=\"AI photorealistic render\" aria-label=\"AI photorealistic render\" data-i18n-key=\"threeMode.toggle.ai\" data-i18n-attr=\"title,aria-label\" hidden>",
+      "markup": "<button id=\"mode-ai-toggle\" class=\"map-shell-button map-mode-ai-btn\" data-mode-launch=\"photo\" title=\"AI photorealistic render\" aria-label=\"AI photorealistic render\" data-i18n-key=\"threeMode.toggle.ai\" data-i18n-attr=\"title,aria-label\" hidden>",
       "interaction": "click",
       "controlType": "button"
     },
@@ -1256,9 +1260,9 @@
       "controlType": "checkbox"
     },
     {
-      "id": "control-fe66c04c614520-1",
+      "id": "control-f4ae25cabdaee9-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"cadastre-view-toggle\" class=\"btn\" data-map-modes=\"2d\" title=\"Cadastre view: original parcels only\" data-i18n-key=\"claims.cadastreViewToggle\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" id=\"cadastre-view-toggle\" class=\"btn\" data-map-modes=\"2d\" data-mode-bridge=\"control\" title=\"Cadastre view: original parcels only\" data-i18n-key=\"claims.cadastreViewToggle\" data-i18n-attr=\"title\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -1576,11 +1580,6 @@
       "markup": "<button type=\"button\" class=\"cb-link\" data-map-modes=\"2d\" data-open-mode=\"model\" data-i18n-key=\"planningViews.openModel\">"
     },
     {
-      "id": "control-d183f1f1a5cd5b-1",
-      "source": "index.html",
-      "markup": "<button type=\"button\" id=\"layers-open-2d\" class=\"cb-link\" data-open-mode=\"2d\" data-reveal-sheet=\"layers-sheet\" data-i18n-key=\"mapShell.layerActions.open2d\">"
-    },
-    {
       "id": "control-02014c717897d8-1",
       "source": "index.html",
       "markup": "<button type=\"button\" id=\"layers-open-buildings\" class=\"cb-link layers-buildings-link\" data-sheet-target=\"planning-views\" data-reveal-control=\"planning-existing-scope\" aria-controls=\"planning-views\" aria-expanded=\"false\" hidden>"
@@ -1589,6 +1588,13 @@
       "id": "control-6571176dec1847-1",
       "source": "index.html",
       "markup": "<button type=\"button\" id=\"measurement-button\" class=\"map-shell-button\" data-map-modes=\"2d\" data-sheet-target=\"measurement-sheet\" aria-controls=\"measurement-sheet\" aria-expanded=\"false\" title=\"Measure\" aria-label=\"Measure\" data-i18n-key=\"sidebar.measurement.measureButton\" data-i18n-attr=\"title,aria-label\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-bcb275a2d9203b-1",
+      "source": "index.html",
+      "markup": "<button type=\"button\" id=\"measurement-view-button\" class=\"map-shell-button map-utility-button\" data-map-modes=\"3d photo\" data-sheet-target=\"measurement-sheet\" aria-controls=\"measurement-sheet\" aria-expanded=\"false\" title=\"Measure\" aria-label=\"Measure\" data-i18n-key=\"sidebar.measurement.measureButton\" data-i18n-attr=\"title,aria-label\" hidden>",
       "interaction": "click",
       "controlType": "button"
     },
@@ -1742,16 +1748,16 @@
       "markup": "<button type=\"button\" id=\"activity-watched-tab\" class=\"cb-segmented__option\" data-activity-view=\"watched\" role=\"tab\" aria-controls=\"activity-watched-pane\" aria-selected=\"false\" data-i18n-key=\"activityPanel.watchedAreas\">"
     },
     {
-      "id": "control-4a3f5942af218e-1",
+      "id": "control-931edc95887e03-1",
       "source": "index.html",
-      "markup": "<button id=\"areaMonitorDrawButton\" data-map-modes=\"2d\" class=\"btn btn-primary btn-block\">",
+      "markup": "<button id=\"areaMonitorDrawButton\" class=\"btn btn-primary btn-block\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-e2e1d6d97084f4-1",
+      "id": "control-3493c70843f577-1",
       "source": "index.html",
-      "markup": "<button id=\"areaMonitorFromPlanButton\" data-map-modes=\"2d\" class=\"btn btn-primary btn-block\" disabled>",
+      "markup": "<button id=\"areaMonitorFromPlanButton\" class=\"btn btn-primary btn-block\" disabled>",
       "interaction": "click",
       "controlType": "button"
     },
@@ -1859,9 +1865,9 @@
       "controlType": "button"
     },
     {
-      "id": "control-ccd18ba64c54d8-1",
+      "id": "control-911823645e261e-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"showParcelCoverageButton\" data-map-modes=\"2d\" class=\"btn\" title=\"Visualize which grid cells are cached locally and how they compare to the current view.\" data-i18n-key=\"sidebar.parcels.coverageTooltip\" data-i18n-attr=\"title\">",
+      "markup": "<button type=\"button\" id=\"showParcelCoverageButton\" data-map-modes=\"2d\" data-mode-bridge=\"control\" class=\"btn\" title=\"Visualize which grid cells are cached locally and how they compare to the current view.\" data-i18n-key=\"sidebar.parcels.coverageTooltip\" data-i18n-attr=\"title\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -6438,9 +6444,9 @@
       "controlType": "button"
     },
     {
-      "id": "control-8ac4337e59b12a-1",
+      "id": "control-98c119d8880d0c-1",
       "source": "js/parcels/ui/parcel-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-success btn-sm parcel-ad-link-btn\" onclick=\"(window.toggleAdActionsDialog || function(){} )('${adLink}'); return false;\" data-i18n-key=\"panel.parcel.forSale\">",
+      "markup": "<button type=\"button\" class=\"btn btn-success btn-sm parcel-ad-link-btn\" aria-expanded=\"false\" data-i18n-key=\"panel.parcel.forSale\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -6452,9 +6458,9 @@
       "controlType": "button"
     },
     {
-      "id": "control-05c155d10f9b49-1",
+      "id": "control-ff15d31d80a239-1",
       "source": "js/parcels/ui/parcel-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-primary btn-sm parcel-proposals-empty-btn\" data-i18n-key=\"parcelMenu.actions.propose\" onclick=\"(window.switchParcelTab || function(){})(null, 'propose-tab')\">",
+      "markup": "<button type=\"button\" class=\"btn btn-primary btn-sm parcel-proposals-empty-btn\" data-i18n-key=\"parcelMenu.actions.propose\" data-parcel-list-propose>",
       "interaction": "click",
       "controlType": "button",
       "exempt": "The standalone parcel empty-list CTA is inside the hidden Proposals tab; selection uses ParcelSetProposals with its own text-only empty state.",
@@ -10109,6 +10115,13 @@
       "dispatchEvidence": "The shared map-search element factory creates the current-city chip, Search opener, Clear button, and labelled Close search button; they open the globe, expand search, clear query/results, and close search respectively.",
       "interaction": "auto",
       "controlType": "dynamic"
+    },
+    {
+      "id": "control-cf24edaac195c1-1",
+      "source": "js/ui/map-shell.js",
+      "markup": "doc.createElement('button')",
+      "interaction": "click",
+      "controlType": "button"
     },
     {
       "id": "control-66575a114a315a-1",

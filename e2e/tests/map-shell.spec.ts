@@ -77,7 +77,7 @@ test.describe('Map shell sheets @features', () => {
     });
   }
 
-  test('the bottom-right scale bar hosts the Measure button, updates on zoom, and 3D Layers folds 2D sections into Open in 2D', async ({ mockApi: page }) => {
+  test('the bottom-right scale bar hosts Measure and Model Layers keeps Map sections discoverable', async ({ mockApi: page }) => {
     const scaleButton = page.locator('.leaflet-bottom.leaflet-right .leaflet-control-scale #measurement-button');
     const scaleLine = scaleButton.locator('.leaflet-control-scale-line');
     await expect(scaleButton).toBeVisible();
@@ -100,8 +100,7 @@ test.describe('Map shell sheets @features', () => {
     const [btnBox, sheetBox] = await Promise.all([scaleButton.boundingBox(), sheet.boundingBox()]);
     expect(sheetBox!.y + sheetBox!.height).toBeLessThanOrEqual(btnBox!.y + 2);
 
-    // Entering 3D model view hides the 2D scale pill, places Compare and Sun on the left strip with no gap,
-    // and folds 2D-only map layers into a single Open in 2D row that returns to 2D Layers when clicked.
+    // Model shows the separate Measure launcher and retains the Map-only layer headings.
     await page.locator('#mode-3d-toggle').click();
     await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 20_000 });
     await expect(scaleButton).toBeHidden();
@@ -119,13 +118,16 @@ test.describe('Map shell sheets @features', () => {
     const layers = page.locator(selectors.layersSheet);
     await expect(layers).toBeVisible();
     for (const section of ['base-map', 'blocks', 'parks-squares', 'roads', 'schelling-plan']) {
-      await expect(layers.locator(`[data-section="${section}"]`)).toBeHidden();
+      await expect(layers.locator(`details[data-section="${section}"] > summary`)).toBeVisible();
     }
-    const open2d = layers.locator('#layers-open-2d');
+    const baseMap = layers.locator('details[data-section="base-map"]');
+    await baseMap.locator('summary').click();
+    await expect(baseMap.locator('.sheet-section-body')).toBeHidden();
+    const open2d = baseMap.getByRole('button', { name: 'Switch to Map to use this' });
     await expect(open2d).toBeVisible();
     await open2d.click();
     await expect(layers).toBeVisible();
-    await expect(layers.locator('[data-section="base-map"]')).toBeVisible();
+    await expect(baseMap.locator('.sheet-section-body')).toBeVisible();
     await expect(open2d).toBeHidden();
     await expect(scaleButton).toBeVisible();
     await scaleButton.click();

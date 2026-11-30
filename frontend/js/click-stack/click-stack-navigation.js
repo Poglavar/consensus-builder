@@ -19,6 +19,7 @@
         return el;
     }
     function keyboardTabs(nav) {
+        nav.setAttribute('data-arrow-keys', '');
         nav.addEventListener('keydown', event => {
             if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
             const tabs = [...nav.querySelectorAll('[role="tab"]')], index = tabs.indexOf(event.target);
@@ -155,7 +156,7 @@
                     add('actions', t('actions'), node);
                 } else if (node.classList.contains('click-stack__choices')) {
                     // The native parcel list retains type, author and status alongside each design.
-                    if (node.dataset.kind === 'designs' && body.querySelector('#parcel-info-panel [data-parcel-tab-id="proposals-tab"]')) {
+                    if (node.dataset.kind === 'designs' && body.querySelector('#parcel-info-panel [data-parcel-tab-id="proposals-tab"], [data-stack-page-key="parcel-proposals-tab"]')) {
                         node.setAttribute('data-stack-hidden', '');
                         continue;
                     }
@@ -202,7 +203,7 @@
         const observer = new win.MutationObserver(mutations => {
             if (mutations.some(mutation => mutation.target !== nav && !nav.contains(mutation.target))) sync();
         });
-        sessions.set(body, { sync, observer, select }); sync(); observer.observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-live-offers'] });
+        sessions.set(body, { sync, observer, select }); sync(); observer.observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-live-offers', 'data-stack-page-label'] });
     }
     function release(el, keepBody) {
         el?.querySelectorAll('.click-stack__body').forEach(body => {

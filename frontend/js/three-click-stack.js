@@ -16,9 +16,8 @@
     'use strict';
 
     const model = typeof module === 'object' && module.exports ? require('./click-stack/click-stack-model.js') : global.__clickStackModel;
-    // The 2D stack's section order (click-stack-model.js); the scene has no bare-ground section.
-    const ORDER = Object.freeze(model.ORDER.filter(kind => kind !== 'ground'));
-    const ICONS = Object.freeze({ agreements: 'fas cb-icon-agreement', plans: 'fas cb-icon-plan', built: 'fas fa-building', designs: 'fas cb-icon-design', permittedArea: 'fas fa-draw-polygon', permitted: 'fas fa-cube', formed: 'fas fa-vector-square', parcels: 'fas fa-border-all' });
+    const ORDER = Object.freeze([...model.ORDER, 'selection']);
+    const ICONS = Object.freeze({ agreements: 'fas cb-icon-agreement', plans: 'fas cb-icon-plan', built: 'fas fa-building', designs: 'fas cb-icon-design', permittedArea: 'fas fa-draw-polygon', permitted: 'fas fa-cube', formed: 'fas fa-vector-square', parcels: 'fas fa-border-all', ground: 'fas fa-seedling', selection: 'fas fa-object-group' });
 
     // ── pure rules ────────────────────────────────────────────────────────────────────────────
 
@@ -124,6 +123,8 @@
             case 'permittedArea':
             case 'permitted': return model.permittedTitle(section, t);
             case 'formed': return section.multi ? t('clickStack.formedMany', 'Formed parcels ({{count}})', { count: section.count }) : t('clickStack.formed', 'Formed parcel');
+            case 'ground': return t('parcelMenu.groundTitle', 'Open ground');
+            case 'selection': return t('selectedParcels.count', 'Selected parcels ({{count}})', { count: section.instances[0].count });
             default: return section.multi ? t('clickStack.parcels', 'Parcels ({{count}})', { count: section.count }) : t('clickStack.parcel', 'Cadastral parcel');
         }
     }
@@ -225,7 +226,7 @@
                 heading.appendChild(copy);
             }
             // The model view frames through its adapter; the 2D stack has the same button.
-            if (expanded && state.adapter?.frame) {
+            if (expanded && state.adapter?.frame && !['ground', 'selection'].includes(section.kind)) {
                 const focus = button('btn btn-quiet btn-icon click-stack__focus', undefined, { action: 'focus', kind: section.kind });
                 const label = t('modal.roadWidth.polygonError.showOnMap', 'Show on map');
                 focus.title = label;
@@ -571,7 +572,12 @@
         }).catch(error => console.error(`[${new Date().toISOString()}] [ThreeClickStack] memberships could not load`, error));
     }
 
-    return Object.freeze({ ...pure, show, refresh, close, collapse, isOpen, retainClick, ready: () => state.agreementReady,
+    function selectPage(kind, page) {
+        if (!isOpen() || !page) return false;
+        const body = state.el.querySelector(`.click-stack__section[data-kind="${kind}"] .click-stack__body`);
+        return !!(body && global.ClickStackNavigation?.selectPage?.(body, page));
+    }
+    return Object.freeze({ ...pure, show, refresh, close, collapse, isOpen, retainClick, selectPage, ready: () => state.agreementReady,
         restoreFocus: () => { if (isOpen()) state.adapter.focus?.(state.stack.selectedKind, selectedInstance(state.stack, state.stack.selectedKind)); },
         expanded: () => state.stack?.expanded || null, current: () => state.stack });
 });

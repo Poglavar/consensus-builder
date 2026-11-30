@@ -344,7 +344,7 @@ describe('3D click stack rules', () => {
         expect(stack.sameClick(null, click)).toBe(false);
     });
     it('orders sections as the 2D stack does (Plans, Design, Built, Permitted, Formed parcel, Parcel) and ignores agreement memberships', () => {
-        expect(stack.ORDER).toEqual(model.ORDER.filter(kind => kind !== 'ground'));
+        expect(stack.ORDER).toEqual([...model.ORDER, 'selection']);
         const built = stack.buildThreeStack({
             parcels: [{ id: 'HR-1-2', label: '2' }],
             designs: [{ id: 'd1', label: 'Park' }],

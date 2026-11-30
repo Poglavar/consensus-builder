@@ -704,6 +704,33 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
     box-sizing: border-box;
 }
 
+/* Mode-gated layer sections stay discoverable; their native controls remain inert until the
+   person switches to the view that owns them. */
+.map-mode-switch {
+    display: block;
+    margin: 6px 0 0;
+    font-size: var(--cb-text-sm, 0.875rem);
+}
+
+details > .map-mode-switch { margin: var(--cb-space-2) var(--cb-space-3); }
+
+details[data-mode-unavailable] > .sheet-section-body,
+.map-sheet[data-mode-unavailable] > .map-sheet-body > :not(.map-mode-bridge),
+#photo-parcel-boundaries[data-mode-unavailable] .photoreal-parcel-note {
+    display: none;
+}
+
+[data-mode-unavailable][inert],
+[data-mode-launch][data-mode-unavailable] { opacity: .65; }
+
+#measurement-view-button {
+    position: absolute;
+    left: auto;
+    right: var(--map-shell-edge);
+    bottom: var(--map-shell-bottom-clearance);
+    z-index: var(--cb-z-map-chrome);
+}
+
 /* ---- Navigation sheets ----
    Bets and Activity share a wider frame centred on the navigation row. Lists opts into the
    right-screen-panel column; that contract owns its desktop width and placement. Phone sheets

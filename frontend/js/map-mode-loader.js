@@ -192,9 +192,45 @@
             root.showEphemeralMessage?.(message, 8000, 'warning');
         }
     });
+    let requestVersion = 0;
+    let pendingSelection = null;
+    function captureSelection(inScene) {
+        const stack = (inScene ? root.ThreeClickStack : root.ClickStack)?.current?.();
+        const kind = stack?.selectedKind;
+        const instanceOf = key => {
+            const section = stack?.sections.find(section => section.kind === key);
+            return section?.instances[section.selectedIndex];
+        };
+        const instance = instanceOf(kind);
+        if (!instance) return null;
+        const host = inScene ? '#three-click-stack' : '#click-stack';
+        const page = document.querySelector(`${host} .is-expanded .click-stack__content-tabs [aria-selected="true"]`)?.dataset.page;
+        const point = kind === 'ground' ? instance.point || (!inScene && root.ClickStack.point()) : null;
+        return { kind, instance, plan: kind === 'agreements' ? instanceOf('plans') || instance.plan : null,
+            expanded: !!stack.expanded, page, point };
+    }
     root.requestMapMode = (mode, options) => {
         if (!canRequestMapMode(mode)) return Promise.resolve(false);
-        return controller.request(mode, options);
+        const version = ++requestVersion;
+        const inScene = !!root.isThreeModeActive?.();
+        const handoff = options?.preserveSelection !== false && !options?.focusProposalIds && !options?.restoreView;
+        const crossing = inScene !== (mode !== '2d');
+        const snapshot = handoff
+            ? (crossing ? captureSelection(inScene) : null) || (controller.getState().pending ? pendingSelection : null)
+            : null;
+        pendingSelection = snapshot;
+        return controller.request(mode, options).then(result => {
+            if (version !== requestVersion) return false;
+            pendingSelection = null;
+            if (snapshot) {
+                const destination = controller.getState().desired;
+                try {
+                    if (destination === '2d') root.ClickStack?.restoreHandoff?.(snapshot);
+                    else if (result) root.restoreThreeModeSelection?.(snapshot);
+                } catch (error) { console.warn('[map-mode] could not restore selection', error); }
+            }
+            return result;
+        });
     };
     root.enterThreeMode = options => root.requestMapMode('model', options);
     root.exitThreeMode = () => root.requestMapMode('2d');
@@ -202,6 +238,18 @@
         document.getElementById(id)?.addEventListener('click', () => root.requestMapMode(mode));
     }
     const aiButton = document.getElementById('mode-ai-toggle');
+    function launchInMode(button, mode, isReady) {
+        button?.addEventListener('click', event => {
+            if (isReady()) return;
+            event.stopImmediatePropagation();
+            if (root.BusyControl.isBusy(button)) return;
+            root.BusyControl.track(button, async () => {
+                if (await root.requestMapMode(mode) && isReady()) button.click();
+            });
+        }, true);
+    }
+    launchInMode(aiButton, 'photo', () => !!root.PhotorealMode?.isActive());
+    launchInMode(document.getElementById('mode-walk-toggle'), 'model', () => !!root.isThreeModeActive?.());
     aiButton?.addEventListener('click', function firstAiClick(event) {
         event.stopImmediatePropagation();
         loadGroup('ai').then(() => {

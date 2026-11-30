@@ -6763,7 +6763,15 @@
             "commandDark": "سمة داكنة"
         },
         "shareMap": "مشاركة هذه الخريطة",
-        "designActions": "إجراءات التصميم"
+        "designActions": "إجراءات التصميم",
+        "mapModeNames": {
+            "map": "الخريطة",
+            "model": "نموذج ثلاثي الأبعاد",
+            "photo": "صورة ثلاثية الأبعاد"
+        },
+        "modeAvailability": {
+            "switchToUse": "التبديل إلى {{mode}} لاستخدام هذا"
+        }
     },
     "clickStackNavigation": {
         "statsAnalysis": "الإحصاءات والتحليل",

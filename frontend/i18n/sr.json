@@ -7499,7 +7499,15 @@
             "scenery": "Ambijent i zvuk",
             "mapOnlyLayers": "Podloga, blokovi, parkovi, ulice i Šelingov plan"
         },
-        "designActions": "Radnje za dizajni"
+        "designActions": "Radnje za dizajni",
+        "mapModeNames": {
+            "map": "Мапа",
+            "model": "3D модел",
+            "photo": "3D фотографија"
+        },
+        "modeAvailability": {
+            "switchToUse": "Пребаци на {{mode}} да би ово користио"
+        }
     },
     "parcelMenu": {
         "label": "Radnje za parcelu",

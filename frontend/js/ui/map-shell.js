@@ -172,7 +172,7 @@
     function openSheet(sheetOrId, options = {}) {
         const sheet = typeof sheetOrId === 'string' ? doc.getElementById(sheetOrId) : sheetOrId;
         if (!sheet) throw new Error(`MapShell: no sheet ${sheetOrId}`);
-        if (!supportsCurrentMode(sheet)) return null;
+        if (!supportsCurrentMode(sheet) && !sheet.hasAttribute('data-mode-bridge')) return null;
         if (state.openSheet && state.openSheet !== sheet) closeSheet({ restoreFocus: false });
         const trigger = options.trigger || triggersFor(sheet)[0] || null;
         state.openSheet = sheet;
@@ -326,13 +326,95 @@
         return !modes || modes.split(/\s+/).includes(currentMode());
     }
 
+    const modeNames = {
+        '2d': ['mapShell.mapModeNames.map', 'Map'],
+        '3d': ['mapShell.mapModeNames.model', '3D Model'],
+        photo: ['mapShell.mapModeNames.photo', '3D Photo']
+    };
+    const requestMode = mode => mode === '3d' ? 'model' : mode;
+    const targetMode = el => {
+        const modes = el.dataset.mapModes.split(/\s+/);
+        return modes.includes('3d') ? '3d' : modes[0];
+    };
+    const modeBridges = new WeakMap();
+
+    function createModeSwitch(mode, { reveal, onSwitched, label } = {}) {
+        const button = doc.createElement('button');
+        button.type = 'button';
+        button.className = 'cb-link map-mode-switch';
+        button.dataset.modeSwitch = mode;
+        const name = t(...modeNames[mode]);
+        button.textContent = label || t('mapShell.modeAvailability.switchToUse', `Switch to ${name} to use this`, { mode: name });
+        button.addEventListener('click', () => {
+            if (win.BusyControl.isBusy(button)) return;
+            win.BusyControl.track(button, async () => {
+                const inspector = button.closest('.click-stack__body');
+                if (!await win.requestMapMode(requestMode(mode))) return;
+                if (reveal) revealControl(reveal);
+                await onSwitched?.();
+                if (inspector) doc.querySelector(':is(#click-stack, #three-click-stack).visible .is-expanded .click-stack__content-tabs [aria-selected="true"]')?.focus({ preventScroll: true });
+            }).catch(error => {
+                console.error('[MapShell] Could not switch view', error);
+                win.showStyledAlert?.(error.message);
+            });
+        });
+        return button;
+    }
+
+    function mountModeBridge(el, supported) {
+        const sheet = el.classList.contains('map-sheet');
+        const details = el.tagName === 'DETAILS';
+        const slot = sheet ? el.querySelector(':scope > .map-sheet-body') : details ? el : el.parentElement;
+        if (!slot) return;
+        let bridge = modeBridges.get(el);
+        el.toggleAttribute('data-mode-unavailable', !supported);
+        if (!sheet && !details) el.inert = !supported;
+        if (supported) {
+            bridge?.remove();
+            modeBridges.delete(el);
+            return;
+        }
+        if (bridge?.isConnected) return;
+        bridge = createModeSwitch(targetMode(el), { onSwitched: () => {
+            if (sheet) {
+                openSheet(el);
+                el.querySelector('.map-sheet-close')?.focus();
+            } else if (details) {
+                openSheet(el.closest('.map-sheet'), { focus: false });
+                el.open = true;
+                el.querySelector('summary')?.focus();
+            } else if (el.id) {
+                revealControl(el.id);
+                if (el.tabIndex < 0) el.querySelector('button:not(:disabled), input:not(:disabled)')?.focus();
+            }
+        } });
+        bridge.classList.add('map-mode-bridge');
+        modeBridges.set(el, bridge);
+        if (sheet || details) slot.append(bridge);
+        else el.after(bridge);
+    }
+
     function syncModeAvailability() {
         const mode = currentMode();
         doc.querySelectorAll('[data-map-modes]').forEach(el => {
             const supported = supportsCurrentMode(el);
-            // A supported sheet is available to open, not automatically open.
-            if (!el.classList.contains('map-sheet') || !supported) el.hidden = !supported;
+            if (el.matches('.map-sheet[data-mode-bridge], details[data-mode-bridge], [data-mode-bridge="control"]')) {
+                if (!el.classList.contains('map-sheet')) el.hidden = false;
+                mountModeBridge(el, supported);
+            } else if (!el.classList.contains('map-sheet') || !supported) el.hidden = !supported;
         });
+        const walk = doc.getElementById('mode-walk-toggle');
+        if (walk) walk.hidden = !win.CityConfigManager?.getWalkConfig?.()?.url;
+        for (const launch of doc.querySelectorAll('[data-mode-launch]')) {
+            if (launch.dataset.modeLaunch === 'photo') launch.hidden = false;
+            const unavailable = launch.dataset.modeLaunch === '3d' ? mode === '2d' : launch.dataset.modeLaunch !== mode;
+            launch.toggleAttribute('data-mode-unavailable', unavailable);
+            if (!unavailable) launch.removeAttribute('aria-description');
+            else {
+                const name = t(...modeNames[launch.dataset.modeLaunch]);
+                launch.setAttribute('aria-description', t('mapShell.modeAvailability.switchToUse', `Switch to ${name} to use this`, { mode: name }));
+            }
+        }
         if (state.openSheet?.hidden) closeSheet({ restoreFocus: false });
         if (mode === '2d' && win.roadDrawingMode) doc.getElementById('road-info-panel')?.classList.add('visible');
         paintEditLocks();
@@ -548,12 +630,14 @@
         win.addEventListener('areaMonitorDrawComplete', () => setAreaDrawing(false));
         doc.getElementById('area-monitor-drawing-cancel')?.addEventListener('click', () => activeAreaDrawingTool()?.deactivate());
         doc.getElementById('area-monitor-drawing-undo')?.addEventListener('click', () => activeAreaDrawingTool()?.undoLastVertex());
+        win.addEventListener('cityChanged', syncModeAvailability);
         syncModeAvailability();
         watchProposalsBadge();
     }
 
     return {
         placePopover,
+        createModeSwitch,
         initializeMapShell,
         openSheet,
         closeSheet,

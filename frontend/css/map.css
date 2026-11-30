@@ -20,18 +20,16 @@ body {
        unreachable. That is what the cadastre grid did to the walk button when both sat at 240,
        and what walk did to the AI wand before that when both sat at 192.
 
-       A button whose mode is off is HIDDEN, never moved, so the stack never shuffles under the
-       cursor. Slots are ordered by how often the button is present, which keeps the visible run
-       contiguous — the empty slots land at the far END, not as holes in the middle. Cadastre view
-       takes the first slot: it is the first rung of the frame ladder (rethink-proposals.md §11,
-       official / effective / plan), so the ground truth heads the views built on it.
+       A utility keeps its slot across views. Its sheet or launcher offers a switch if the current
+       mode lacks its controls. Walk is city-dependent and occupies the last slot.
 
          slot 1  #compare-button          Compare         2D and model view [map-shell.css]
          slot 2  #mode-2d-toggle          2D              always
          slot 3  #mode-3d-toggle          model (3D)      always
          slot 4  #mode-realistic-toggle   aerial 3D       always            [photoreal-mode.css]
-         slot 5  #sun-button / #mode-ai-toggle  Sun (model) or AI wand (photo) [map-shell.css / ai-scene.css]
-         slot 6  #mode-walk-toggle        walk-through    model view, walk-configured cities
+         slot 5  #sun-button             Sun
+         slot 6  #mode-ai-toggle         AI render
+         slot 7  #mode-walk-toggle        Walk (configured cities)
 
        Each slot is a TOP offset counted up from the bottom row the shell keeps clear
        (--map-shell-bottom-clearance, css/map-shell.css: the desktop button row, the phone bar), so
@@ -43,12 +41,13 @@ body {
        map mode controls can lift the whole ladder by overriding
        --map-mode-stack-bottom on body only if the slots are computed there too. */
     --map-mode-stack-bottom: calc(100dvh - var(--app-safe-area-bottom, 0px) - var(--map-shell-bottom-clearance));
-    --map-mode-slot-1: calc(var(--map-mode-stack-bottom) - 276px);
-    --map-mode-slot-2: calc(var(--map-mode-stack-bottom) - 228px);
-    --map-mode-slot-3: calc(var(--map-mode-stack-bottom) - 180px);
-    --map-mode-slot-4: calc(var(--map-mode-stack-bottom) - 132px);
-    --map-mode-slot-5: calc(var(--map-mode-stack-bottom) - 84px);
-    --map-mode-slot-6: calc(var(--map-mode-stack-bottom) - 36px);
+    --map-mode-slot-1: calc(var(--map-mode-stack-bottom) - 324px);
+    --map-mode-slot-2: calc(var(--map-mode-stack-bottom) - 276px);
+    --map-mode-slot-3: calc(var(--map-mode-stack-bottom) - 228px);
+    --map-mode-slot-4: calc(var(--map-mode-stack-bottom) - 180px);
+    --map-mode-slot-5: calc(var(--map-mode-stack-bottom) - 132px);
+    --map-mode-slot-6: calc(var(--map-mode-stack-bottom) - 84px);
+    --map-mode-slot-7: calc(var(--map-mode-stack-bottom) - 36px);
 
     /* The left edge the stack owns: its offset, a 40px button and a 10px gap. The map's own
        top-left corner starts right of it. */
@@ -58,10 +57,10 @@ body {
 /* Phones: the strip hangs from the top-left under the search box instead of standing on the
    bottom bar, so it always sits in the upper third of the screen and every bottom sheet can take
    the bottom half at full width. Same ladder, its bottom moved to where slot 1 meets the top
-   clearance (slot 1 is 276px above the ladder's bottom). */
+   clearance (slot 1 is 324px above the ladder's bottom). */
 @media (max-width: 767.98px) {
     body {
-        --map-mode-stack-bottom: calc(var(--map-shell-top-clearance) + 276px);
+        --map-mode-stack-bottom: calc(var(--map-shell-top-clearance) + 324px);
     }
 }
 
@@ -244,16 +243,15 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 }
 @keyframes map-mode-spin { to { transform: rotate(360deg); } }
 
-/* Walk-through button — slot 6, the end of the mode strip, only visible while in 3D (model) mode
-   and only in cities that configure a walk overlay (three-mode.js, city-config `walk.url`).
-   Hidden by default via the [hidden] attribute; three-mode.js toggles visibility on enter/exit.
+/* Walk is at the end of the mode strip in cities that configure it.
+   In Map the launcher opens in Model before taking a ground pick.
    It is map chrome (.map-shell-button, css/map-shell.css) like the shell's other floating buttons;
    only its slot is set here. It is the rarest button in the stack, hence the last slot: when it
    is absent the gap is after everything else rather than inside. */
 #mode-walk-toggle.map-shell-button {
     position: absolute;
     left: var(--map-mode-stack-left);
-    top: var(--map-mode-slot-6);
+    top: var(--map-mode-slot-7);
     z-index: var(--cb-z-map-chrome);
 }
 

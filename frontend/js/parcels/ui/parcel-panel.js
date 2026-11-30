@@ -321,21 +321,9 @@
         if (historyHost) renderParcelHistory(feature, historyHost);
     }
 
-    function showParcelInfoPanel(feature) {
-        const panel = global.document.getElementById('parcel-info-panel');
-        const refreshingHostedParcel = panel?.classList.contains('visible')
-            && !!panel.closest?.('#click-stack')
-            && resolveParcelId(feature) !== null
-            && String(global.selectedParcelId ?? '') === resolveParcelId(feature);
-        if (!global.ClickStack.isDriving() && !refreshingHostedParcel) {
-            return global.ClickStack.showParcel(feature);
-        }
-        global.PlanningViews?.select(null);
-        bindParcelPanelControls();
-        renderParcelHistory(feature);
-        const parcelId = parcelIdOf(feature);
-        const { parcelKey, identityFeature, identityKind, identityTitle, displayId } = parcelIdentity(feature, parcelId);
-
+    function renderParcelDesigns(host, feature, parcelId, { onCount, onPropose } = {}) {
+        if (!host) return;
+        const parcelKey = String(parcelId ?? '');
         const storage = (typeof global.Proposals !== 'undefined' && global.Proposals.storage) ? global.Proposals.storage : global.proposalStorage;
         const allParcelProposals = storage && typeof storage.getProposalsForParcel === 'function'
             ? storage.getProposalsForParcel(parcelKey)
@@ -429,40 +417,12 @@
         `;
         }
 
-        const resolveAdLink = () => {
-            const api = global?.Parcels?.adParcels || global?.ParcelsAdParcels || {};
-            if (typeof api.getAdLink === 'function') {
-                const link = api.getAdLink(parcelId);
-                if (!link) return null;
-                try {
-                    const url = new URL(link, window.location.href);
-                    return url.toString();
-                } catch (_) {
-                    return null;
-                }
-            }
-            return null;
-        };
-        const adLink = resolveAdLink();
-        const adButtonHtml = adLink ? `
-            <button type="button" class="btn btn-success btn-sm parcel-ad-link-btn"
-                onclick="(window.toggleAdActionsDialog || function(){}) (${inlineJsArg(adLink)}); return false;"
-                data-i18n-key="panel.parcel.forSale">
-                ${tParcel('panel.parcel.forSale', {}, 'For sale')}
-            </button>
-        ` : '';
-
-        const proposeContent = `
-        <div id="parcel-proposal-actions" class="parcel-proposal-actions">
-            <div id="parcel-proposal-primary-actions"></div>
-        </div>
-    `;
         // With nothing here yet, the empty list points to the Propose tab instead of a blank page.
         const proposalsEmptyHtml = `
         <div class="parcel-proposals-empty">
             <p data-i18n-key="panel.parcel.proposalsSection.empty">${tParcel('panel.parcel.proposalsSection.empty', {}, 'No designs on this parcel yet.')}</p>
             <button type="button" class="btn btn-primary btn-sm parcel-proposals-empty-btn" data-i18n-key="parcelMenu.actions.propose"
-                onclick="(window.switchParcelTab || function(){})(null, 'propose-tab')">${tParcel('parcelMenu.actions.propose', {}, 'Propose here')}</button>
+                data-parcel-list-propose>${tParcel('parcelMenu.actions.propose', {}, 'Propose here')}</button>
         </div>
     `;
         // The published proposals this browser holds no copy of are asked from the server and added
@@ -474,6 +434,69 @@
         <div class="parcel-published-proposals"></div>
     `;
 
+        host.innerHTML = proposalsContent;
+        const propose = host.querySelector('[data-parcel-list-propose]');
+        if (propose) propose.onclick = onPropose || (() => global.switchParcelTab?.(null, 'propose-tab'));
+        // The same rows, published lookup and comparison are available in all three views.
+        global.ParcelSetProposals.bindRows(host);
+        global.ParcelCompare?.decoratePanelList(host, parcelId);
+        onCount?.(parcelProposals.length);
+        global.ParcelSetProposals.renderPublishedOnly(host.querySelector('.parcel-published-proposals'), parcelKey, {
+            emptyNote: host.querySelector('.parcel-proposals-empty'),
+            toolbar: host.querySelector('.parcel-set-proposals-toolbar'),
+            heldList: host,
+            onCount
+        });
+    }
+
+    function renderParcelMarketplace(adContent, parcelId) {
+        if (!adContent) return;
+        const parcelAds = global.Parcels?.adParcels || global.ParcelsAdParcels;
+        const listing = parcelAds?.getAdLink?.(parcelId);
+        let adLink = null;
+        if (listing) {
+            try { adLink = new URL(listing, global.location.href).toString(); } catch (_) { /* invalid listing */ }
+        }
+        adContent.hidden = !adLink;
+        adContent.innerHTML = adLink ? `
+        <button type="button" class="btn btn-success btn-sm parcel-ad-link-btn" aria-expanded="false"
+            data-i18n-key="panel.parcel.forSale">${tParcel('panel.parcel.forSale', {}, 'For sale')}</button>
+        <div class="parcel-ad-dialog" id="${adContent.id === 'parcel-ad-content' ? 'parcel-ad-dialog' : 'three-parcel-ad-dialog'}" data-ad-link="${escapeHtml(adLink)}" hidden>
+            <button type="button" class="btn btn-sm"
+                onclick="window.open(${inlineJsArg(adLink)}, '_blank', 'noopener,noreferrer'); return false;">
+                <i class="fas fa-cart-shopping" aria-hidden="true"></i>
+                <span data-i18n-key="panel.parcel.marketplace">${tParcel('panel.parcel.marketplace', {}, 'Marketplace')}</span>
+            </button>
+        </div>
+        ` : '';
+        const toggle = adContent.querySelector('.parcel-ad-link-btn');
+        if (toggle) toggle.onclick = () => {
+            const actions = adContent.querySelector('.parcel-ad-dialog');
+            toggleAdActionsDialog(adLink, actions);
+            toggle.setAttribute('aria-expanded', String(!actions.hidden));
+        };
+    }
+
+    function showParcelInfoPanel(feature) {
+        const panel = global.document.getElementById('parcel-info-panel');
+        const refreshingHostedParcel = panel?.classList.contains('visible')
+            && !!panel.closest?.('#click-stack')
+            && resolveParcelId(feature) !== null
+            && String(global.selectedParcelId ?? '') === resolveParcelId(feature);
+        if (!global.ClickStack.isDriving() && !refreshingHostedParcel) {
+            return global.ClickStack.showParcel(feature);
+        }
+        global.PlanningViews?.select(null);
+        bindParcelPanelControls();
+        renderParcelHistory(feature);
+        const parcelId = parcelIdOf(feature);
+        const { identityFeature, identityKind, identityTitle, displayId } = parcelIdentity(feature, parcelId);
+
+        const proposeContent = `
+        <div id="parcel-proposal-actions" class="parcel-proposal-actions">
+            <div id="parcel-proposal-primary-actions"></div>
+        </div>
+    `;
         const titleElement = global.document.getElementById('parcel-info-title');
         if (titleElement) {
             const broj = feature.properties?.BROJ_CESTICE ?? feature.properties?.broj_cestice;
@@ -542,46 +565,12 @@
         global.document.getElementById('selected-parcels-content').innerHTML = '';
         setSelectedParcelsTabCount(0);
 
-        const adContent = global.document.getElementById('parcel-ad-content');
-        if (adContent) {
-            const parcelAds = global.Parcels?.adParcels || global.ParcelsAdParcels;
-            const listing = parcelAds?.getAdLink?.(parcelId);
-            let adLink = null;
-            if (listing) {
-                try { adLink = new URL(listing, global.location.href).toString(); } catch (_) { /* invalid listing */ }
-            }
-            adContent.hidden = !adLink;
-            adContent.innerHTML = adLink ? `
-            <button type="button" class="btn btn-success btn-sm parcel-ad-link-btn"
-                onclick="(window.toggleAdActionsDialog || function(){}) (${inlineJsArg(adLink)}); return false;"
-                data-i18n-key="panel.parcel.forSale">${tParcel('panel.parcel.forSale', {}, 'For sale')}</button>
-            <div class="parcel-ad-dialog" id="parcel-ad-dialog" data-ad-link="${escapeHtml(adLink)}" hidden>
-                <button type="button" class="btn btn-sm"
-                    onclick="window.open(${inlineJsArg(adLink)}, '_blank', 'noopener,noreferrer'); return false;">
-                    <i class="fas fa-cart-shopping" aria-hidden="true"></i>
-                    <span data-i18n-key="panel.parcel.marketplace">${tParcel('panel.parcel.marketplace', {}, 'Marketplace')}</span>
-                </button>
-            </div>
-            ` : '';
-        }
+        renderParcelMarketplace(global.document.getElementById('parcel-ad-content'), parcelId);
         void global.ParcelOwnershipTab?.show(feature);
         global.document.getElementById('propose-content').innerHTML = proposeContent;
-        global.document.getElementById('proposals-content').innerHTML = proposalsContent;
-        // Its rows (and the published ones added under them) outline their design on hover and
-        // click; each row's arrow opens it (docs/design-language.md, "Object lists").
-        global.ParcelSetProposals.bindRows(global.document.getElementById('proposals-content'));
-        // Tick boxes + Compare on the listed proposals (proposals/parcel-compare-ui.js).
-        if (global.ParcelCompare) global.ParcelCompare.decoratePanelList(global.document.getElementById('proposals-content'), parcelId);
-        // The tab count updates ONLY after the list content is in the DOM — updating it earlier
-        // let a mid-render exception show "Proposals (1)" over a stale/empty list.
-        setProposalsTabCount(parcelProposals.length);
-        global.ParcelSetProposals.renderPublishedOnly(
-            global.document.querySelector('#proposals-content .parcel-published-proposals'), parcelKey, {
-                emptyNote: global.document.querySelector('#proposals-content .parcel-proposals-empty'),
-                toolbar: global.document.querySelector('#proposals-content .parcel-set-proposals-toolbar'),
-                heldList: global.document.getElementById('proposals-content'),
-                onCount: total => setProposalsTabCount(total)
-            });
+        renderParcelDesigns(global.document.getElementById('proposals-content'), feature, parcelId, {
+            onCount: setProposalsTabCount
+        });
         const renderParcelProposalActions = uiProposals.renderParcelProposalActions || global.renderParcelProposalActions;
         if (typeof renderParcelProposalActions === 'function') {
             renderParcelProposalActions(parcelId);
@@ -685,8 +674,7 @@
         }
     }
 
-    function toggleAdActionsDialog(link) {
-        const dialog = document.getElementById('parcel-ad-dialog');
+    function toggleAdActionsDialog(link, dialog = document.getElementById('parcel-ad-dialog')) {
         if (!dialog) return;
         const isVisible = !dialog.hidden;
         if (!isVisible) {
@@ -711,6 +699,8 @@
         createParcelIdCopyButton,
         renderParcelHistory,
         renderParcelMeasurements,
+        renderParcelDesigns,
+        renderParcelMarketplace,
         setProposalsTabCount,
         setSelectedParcelsTabCount,
         resetMeasureAsRoadButton,

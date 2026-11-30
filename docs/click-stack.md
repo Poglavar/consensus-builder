@@ -71,17 +71,16 @@ relationship lists, specialized pages and Tools. Existing panel tabs are promote
 this bar, retaining their editors, controls, loading behavior and state:
 
 - Designs: Actions, Info, Input parcels / Output parcels for a parcel layout,
-  and tabs for related Plans and parcels where present. The model view keeps its figures
-  and sliders together in Stats, with metadata and the record in Info; Actions opens the
-  same design's Actions tab in 2D.
+  and tabs for related Plans and parcels where present. Stats shows figures and sliders in
+  both 3D views. On the Map it opens the same design's Stats tab in 3D Model.
 - Plans: Actions, Info, Stats & analysis, Designs and Agreements. **Stats & analysis** opens
   Plan stats and the same critic choices as Lists for the selected revision. Actions offers **Apply to map** while a member is
   off the map and **Unapply** while one is on it; Unapply takes the plan's designs off in one
   change, after one question, and its notice offers Undo. Info shows publication state and revision;
   schedule editing sits beside the timeline. Agreements always has a tab, including
   an empty state when no agreement references the exact Plan revision.
-- Cadastral/formed parcels: Actions, Measurements, Ownership and applicable parcel relationships.
-  The map also has Tools and a native Designs list, with type, author, status and producing-design information.
+- Cadastral/formed parcels: Actions, Measurements, Designs, Ownership, Tools and applicable
+  parcel relationships. The shared Designs list shows type, author, status and producing-design information.
   It does not infer consent or allocation outcomes from a design; those belong to agreements.
   Selected sets have a Parcels tab for their rows; Clear and Done remain above every page.
   Parcel Builder is in Tools for Zagreb and unavailable in other cities. Measurements shows the
@@ -90,8 +89,9 @@ this bar, retaining their editors, controls, loading behavior and state:
   layer visibility, and distinguishes unavailable figures from zero. Value and costs opens in a
   disclosure below the comparison. In all views, Ownership shows the selected source above
   the parcel's offers. The public adapter supplies the default when configured. My lens shows the
-  reader's Solana lens and opens the lens editor when it is empty. In both 3D views, Actions
-  lists the design palette. Choosing a tool opens the map on that parcel and starts the tool there.
+  reader's Solana lens and opens the lens editor when it is empty. Both views also show an external
+  sale listing when one is available. In 3D, parcel selection controls and Tools show a link to the
+  Map with the same parcel and tab. Choosing a design tool starts it on the Map.
 - Agreements: Actions, Info, Input parcels, Output parcels when present, Persons for owners'
   agreements, Decision and Rules. Info links to the plan's Designs list. Decision groups
   status, publication, approvals, voting and chain controls. Outputs contains allocations;
@@ -102,6 +102,8 @@ this bar, retaining their editors, controls, loading behavior and state:
 
 Changing content tabs remembers the active page per object and the scroll position
 within that mounted section. Full-screen/map-visible switching preserves its contents.
+Switching between Map and 3D reopens the selected object on its active page when available, and
+keeps a collapsed selection collapsed. Model and Photo share the mounted card.
 Relationship lists remain one item per row with single-line, ellipsized labels.
 Designs, Plans and Agreements content tabs show their list counts in parentheses;
 an agreement list with another page available adds `+` to its loaded count.

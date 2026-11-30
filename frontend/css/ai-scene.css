@@ -1,5 +1,5 @@
-/* AI photorealistic render (v1): the 3D-only "AI" mode button and the render dialog.
-   The button is map chrome (map-shell-button) in slot 5 of the left-edge mode strip — the ladder
+/* AI photorealistic render: the mode-switching launcher and the render dialog.
+   The button is map chrome (map-shell-button) in slot 6 of the left-edge mode strip — the ladder
    and the rule that a button never changes slot live at the top of map.css. The dialog wears the
    cb-dialog primitive (css/primitives.css: overlay, card, header, close, footer, phone sheet); the
    rules here only lay out its inside. */
@@ -7,14 +7,11 @@
 #mode-ai-toggle.map-shell-button {
     position: absolute;
     left: var(--map-mode-stack-left);
-    top: var(--map-mode-slot-5);
+    top: var(--map-mode-slot-6);
     z-index: var(--cb-z-map-chrome);
 }
 
-/* Model view: the button is there but inert — the AI render is a photograph of the photorealistic
-   scene, so there is nothing for it to work from until photo view is up. Deliberately NOT
-   `pointer-events: none`: that would suppress the native tooltip, which is the whole point of
-   showing a disabled button rather than hiding it. */
+/* The edit lock disables the launcher while another tool owns the view. */
 #mode-ai-toggle.map-shell-button:disabled {
     opacity: 0.55;
     cursor: not-allowed;

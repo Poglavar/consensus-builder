@@ -7499,7 +7499,15 @@
             "scenery": "Okolina i zvuk",
             "mapOnlyLayers": "Podloga, blokovi, parkovi, ceste i Schellingov plan"
         },
-        "designActions": "Radnje za dizajni"
+        "designActions": "Radnje za dizajni",
+        "mapModeNames": {
+            "map": "Karta",
+            "model": "3D model",
+            "photo": "3D fotografija"
+        },
+        "modeAvailability": {
+            "switchToUse": "Prebaci na {{mode}} da ovo koristiš"
+        }
     },
     "parcelMenu": {
         "label": "Radnje za česticu",
