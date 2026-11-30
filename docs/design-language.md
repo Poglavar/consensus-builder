@@ -237,8 +237,8 @@ palette is the legend beside each tick.
 ## Phone layout
 
 - On phones, a circular chevron at the bottom centre opens a two-column tray with **Lists**,
-  **Activity**, **Bets** and **Market**. Choosing a destination folds the tray away. The launcher
-  stays below these four panels so a visitor can switch directly. On wide maps the four buttons
+  **Activity**, **Bets** and **Market**. Choosing a destination hides the tray and the launcher.
+  Closing the panel brings the launcher back. On wide maps the four buttons
   sit in a row. Map credits and the scale sit in opposite corners. The credits use `--cb-text-halo`.
   The scale has black lettering and a black ruler with thin white edges in both themes.
 - Mobile map panels, navigation sheets, lists and task forms use one top-handle interaction, as
@@ -252,9 +252,8 @@ palette is the legend beside each tick.
   A long downward drag or a flick down from half height folds the watched-area panel to its header.
   The compact header sits above the navigation dock and keeps Expand and Close visible.
 - Map-context panels start at half-height. Navigation lists, Settings and long forms start expanded.
-  A sheet about something on the map (the click stack, a parcel or design panel, an editor)
-  covers the navigation dock, as a place sheet does in a maps app, and the dock returns when it
-  closes; the dock's own sheets (Lists, Activity, Bets, Market) stop above it, since it moves between them.
+  Map-context sheets (the click stack, parcel and design panels, editors) also cover the navigation
+  launcher when open.
   Blocking forms may fill the phone. Headers
   and actions stay reachable while content scrolls. Visual-viewport changes re-clamp the sheet.
 - Short confirmations keep direct action buttons and have no resize handle. Primary and compact

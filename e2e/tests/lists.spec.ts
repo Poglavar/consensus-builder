@@ -176,7 +176,7 @@ for (const width of [1280, 390]) {
     await expect.poll(parkInView).toBe(true);
     await expect(agreementRow).toHaveClass(/is-selected/);
     await expect(sheet).toBeVisible();
-    await clickSheetButton(page, 'proposals-button');
+    await sheet.locator('[data-sheet-close]').click();
     await expect(sheet).toBeHidden();
     await expect(page.locator('#click-stack')).toContainText('Residents agreement');
     await expect(page.locator('[data-agreement-action="delete"]')).toHaveCount(0);

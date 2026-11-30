@@ -126,9 +126,8 @@
         }
         if (occupied > 0) container.style.setProperty('--map-sheet-occupied', `${occupied}px`);
         else container.style.removeProperty('--map-sheet-occupied');
-        // A sheet about something on the map covers the bottom navigation bar, as a place sheet does
-        // in a maps app; the bar's own sheets (Lists, Activity, Bets) keep it, since it moves
-        // between them (css/mobile-sheets.css).
+        // Map-context sheets hide the phone launcher. Navigation sheets do the same through
+        // their open state in mobile-sheets.css.
         const phone = !!win.matchMedia?.('(max-width: 767.98px)').matches;
         const context = phone && [...container.querySelectorAll('.mobile-sheet-ready:not(.map-sheet--dock):not(.is-hosted):not(.is-minimized), #click-stack.visible, #three-click-stack.visible')]
             .some(panel => panel.getBoundingClientRect().height > 0);

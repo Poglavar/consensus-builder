@@ -494,8 +494,8 @@
         event.stopPropagation();
     }
 
-    // Whether the open sheet hides the whole map: a dock sheet on a phone fills the screen above the
-    // bar. A list there cannot preview on the map behind it (js/proposals/list-ui.js).
+    // Whether the open sheet hides the whole map. A full-height phone list cannot preview on the
+    // map behind it (js/proposals/list-ui.js).
     function coversMap() {
         const sheet = state.openSheet;
         return !!(sheet && !sheet.hidden && isMobile() && sheet.getBoundingClientRect().top < 24);
@@ -629,8 +629,7 @@
         // Only when focus is with the sheet (or nowhere in particular): Escape inside a dialog
         // opened on top of it belongs to that dialog.
         const ours = !active || active === doc.body || state.openSheet.contains(active)
-            || (state.trigger && state.trigger.contains(active))
-            || (active === navigationToggle && isMobileNavigationTrigger(state.trigger));
+            || (state.trigger && state.trigger.contains(active));
         if (!ours) return;
         event.preventDefault();
         closeSheet({ restoreFocus: true, byHand: true });

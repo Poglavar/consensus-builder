@@ -94,14 +94,16 @@
         }
     }
 
-    /* A sheet about something on the map covers the bottom navigation bar (mobile-dock-sheet.js
-       sets the class); the bar's own sheets keep it. */
-    body.mobile-context-sheet-open:not(.three-mode-active) {
+    /* An open destination takes over the phone's bottom edge. Context sheets on the 2D map
+       already use that space through the class set by mobile-dock-sheet.js. */
+    body.mobile-context-sheet-open:not(.three-mode-active),
+    body:has(.map-sheet--dock:not([hidden])) {
         --map-shell-dock-height: env(safe-area-inset-bottom, 0px);
         --map-visible-bottom: env(safe-area-inset-bottom, 0px);
         --map-shell-bottom-clearance: calc(env(safe-area-inset-bottom, 0px) + var(--cb-control-height) + var(--map-shell-gap));
     }
-    body.mobile-context-sheet-open #map-shell-bottom-right { visibility: hidden; }
+    body.mobile-context-sheet-open #map-shell-bottom-right,
+    body:has(.map-sheet--dock:not([hidden])) #map-shell-bottom-right { visibility: hidden; }
 
     /* Keep dismissal available to keyboard/assistive navigation on editors/panels that already carry
        footer actions; map sheets and dialogs keep a visible close button beside the drag handle. */

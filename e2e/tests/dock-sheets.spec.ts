@@ -1,4 +1,4 @@
-// Designs docks right on desktop. On phones, navigation sheets fill the screen above the launcher;
+// Designs docks right on desktop. On phones, navigation sheets fill the screen;
 // a design row opens its context on the map and closes that sheet.
 import { test, expect } from '../helpers/fixtures';
 import { createSpace, openCity } from '../helpers/runtime';
@@ -12,9 +12,9 @@ async function sheetBox(page: import('@playwright/test').Page, id: string) {
   await expect(sheet).toBeVisible();
   const box = await sheet.evaluate(el => {
     const r = el.getBoundingClientRect();
-    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), bg: getComputedStyle(el).backgroundColor };
+    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };
   });
-  await clickSheetButton(page, `${id}-button`);
+  await sheet.locator('[data-sheet-close]').click();
   await expect(sheet).toBeHidden();
   return box;
 }
@@ -32,19 +32,23 @@ test.describe('Dock sheets', () => {
     expect(bets.y).toBeGreaterThan(designs.y);
   });
 
-  test('fill a phone screen above the launcher, with the map showing through', async ({ mockApi: page }) => {
+  test('fill a phone screen while the launcher is hidden', async ({ mockApi: page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openCity(page);
-    const launcher = (await page.locator('#map-navigation-toggle').boundingBox())!;
+    const launcher = page.locator('#map-navigation-toggle');
     for (const id of ['proposals', ...SHEETS]) {
-      const box = await sheetBox(page, id);
-      expect(box, id).toMatchObject({ x: 0, y: 0, w: 390 });
-      expect(launcher.y - (box.y + box.h), id).toBeCloseTo(8, 0);
-      expect(box.bg, id).toMatch(/^rgba\(255, 255, 255, 0\.\d+\)$/);
+      await clickSheetButton(page, `${id}-button`);
+      const sheet = page.locator(`#${id}-sheet`);
+      await expect(sheet).toBeVisible();
+      await expect(launcher).toBeHidden();
+      expect(await sheet.boundingBox(), id).toMatchObject({ x: 0, y: 0, width: 390, height: 844 });
+      await expect(sheet).toHaveCSS('background-color', /^rgba\(255, 255, 255, 0\.\d+\)$/);
+      await sheet.locator('[data-sheet-close]').click();
+      await expect(launcher).toBeVisible();
     }
   });
 
-  test('a 320px phone shows one launcher and can switch panels from its tray', async ({ mockApi: page }) => {
+  test('a 320px phone restores the launcher only after a destination closes', async ({ mockApi: page }) => {
     await page.setViewportSize({ width: 320, height: 780 });
     await openCity(page);
     const launcher = page.getByRole('button', { name: 'Navigation', exact: true });
@@ -57,7 +61,8 @@ test.describe('Dock sheets', () => {
     expect(collapsed.width).toBe(44);
     expect(collapsed.x + collapsed.width / 2).toBe(160);
 
-    await launcher.click();
+    await launcher.focus();
+    await page.keyboard.press('Enter');
     await expect(launcher).toHaveAttribute('aria-expanded', 'true');
     await expect(tray).toBeVisible();
     await expect(tray.locator('.map-shell-button-label')).toHaveText(['Lists', 'Activity', 'Bets', 'Market']);
@@ -65,26 +70,25 @@ test.describe('Dock sheets', () => {
     expect(items[0].top).toBe(items[1].top);
     expect(items[2].top).toBe(items[3].top);
     expect(items[2].top).toBeGreaterThan(items[0].bottom);
-    await tray.getByRole('button', { name: 'Activity', exact: true }).click();
-    await expect(activity).toBeVisible();
-    await expect(tray).toBeHidden();
-
-    await launcher.focus();
-    await page.keyboard.press('Enter');
-    await expect(tray).toBeVisible();
-    await expect(activity).toBeVisible();
     await page.keyboard.press('Tab');
     await expect(tray.getByRole('button', { name: 'Lists', exact: true })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(launcher).toBeFocused();
     await expect(tray).toBeHidden();
+
+    await launcher.click();
+    await tray.getByRole('button', { name: 'Activity', exact: true }).click();
     await expect(activity).toBeVisible();
+    await expect(tray).toBeHidden();
+    await expect(launcher).toBeHidden();
+    await page.keyboard.press('Escape');
+    await expect(activity).toBeHidden();
+    await expect(launcher).toBeFocused();
 
     await launcher.click();
     await tray.getByRole('button', { name: 'Market', exact: true }).click();
-    await expect(activity).toBeHidden();
     await expect(market).toBeVisible();
-    await expect(tray).toBeHidden();
+    await expect(launcher).toBeHidden();
     await market.getByRole('button', { name: 'Close', exact: true }).click();
     await expect(launcher).toBeFocused();
     await expect(market).toBeHidden();

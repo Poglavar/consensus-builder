@@ -1181,7 +1181,7 @@ body.app-loading .map-shell-cluster {
         padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* The navigation sheets fill the space above the launcher, so it can switch between them. */
+    /* Navigation sheets start expanded on phones. mobile-sheets.css releases the dock space. */
     .map-sheet--dock {
         top: 0;
         bottom: var(--map-shell-dock-height);

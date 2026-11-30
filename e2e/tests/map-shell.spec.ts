@@ -271,7 +271,7 @@ test.describe('Map shell sheets @features', () => {
     await expect.poll(async () => (await sheet.boundingBox())!.height).toBeLessThanOrEqual(collapsed + 1);
   });
 
-  test('model view keeps the phone dock and opens Lists above it', async ({ mockApi: page }) => {
+  test('model view hides the phone launcher while Lists is open', async ({ mockApi: page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     const bar = page.locator('#map-shell-bottom-right');
     await expect(bar).toBeVisible();
@@ -281,8 +281,10 @@ test.describe('Map shell sheets @features', () => {
     await clickSheetButton(page, 'proposals-button');
     const sheet = page.locator(selectors.proposalsSheet);
     await expect(sheet).toBeVisible();
-    const [dockBox, sheetBox] = await Promise.all([bar.boundingBox(), sheet.boundingBox()]);
-    expect(sheetBox!.y + sheetBox!.height).toBeLessThanOrEqual(dockBox!.y + 1);
+    await expect(bar).toBeHidden();
+    expect(await sheet.boundingBox()).toMatchObject({ y: 0, height: 844 });
+    await sheet.locator('[data-sheet-close]').click();
+    await expect(bar).toBeVisible();
   });
 
   test('Escape closes the open sheet and returns focus to its button', async ({ mockApi: page }) => {
