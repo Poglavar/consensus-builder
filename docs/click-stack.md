@@ -89,7 +89,8 @@ this bar, retaining their editors, controls, loading behavior and state:
   layer visibility, and distinguishes unavailable figures from zero. Value and costs opens in a
   disclosure below the comparison. In all views, Ownership shows the selected source above
   the parcel's offers. The public adapter supplies the default when configured. My lens shows the
-  reader's Solana lens and opens the lens editor when it is empty. Both views also show an external
+  reader's Solana lens. **Edit lens** opens its editor and shows stripes derived from the current
+  lens addresses behind the glasses icon. Both views also show an external
   sale listing when one is available. In 3D, parcel selection controls and Tools show a link to the
   Map with the same parcel and tab. Choosing a design tool starts it on the Map.
 - Agreements: Actions, Info, Input parcels, Output parcels when present, Persons for owners'

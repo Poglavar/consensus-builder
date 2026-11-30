@@ -69,6 +69,22 @@
         return { kind: 'parcel', sourceId: String(sourceId), id: String(id), at: `${lat.toFixed(6)},${lng.toFixed(6)},18` };
     }
 
+    function editLensControl() {
+        const row = node('div', 'cb-actions cb-actions--grid lens-edit-actions');
+        const button = node('button', 'btn btn-quiet'); button.type = 'button';
+        const mark = node('span', 'lens-edit-icon');
+        mark.setAttribute('aria-hidden', 'true');
+        const pattern = node('img'); pattern.alt = ''; pattern.hidden = true;
+        mark.append(pattern, node('i', 'fa-solid fa-glasses'));
+        button.append(mark, node('span', '', t('editLens', 'Edit lens')));
+        row.append(button);
+        return { row, button, setMembers(members) {
+            pattern.hidden = !members.length;
+            if (members.length) pattern.src = root.getLensPatternDataUrl(members);
+            else pattern.removeAttribute('src');
+        } };
+    }
+
     /**
      * Lens members and how many must confirm: chosen from the lens directory (or pasted keys), shown
      * as key labels. Starts empty or from `initial`; the person's lens preference fills it by default.
@@ -81,19 +97,20 @@
         const threshold = node('select'); threshold.setAttribute('aria-label', t('fields.threshold', 'Confirmations needed'));
         const thresholdLabel = node('label', 'property-offer-form__threshold', t('fields.threshold', 'Confirmations needed'));
         thresholdLabel.append(threshold);
-        const choose = node('button', 'btn btn-quiet', t('chooseLens', 'Choose lens members')); choose.type = 'button';
+        const edit = editLensControl();
         let members = [...new Set((initial?.members || []).filter(Boolean))];
         let wanted = initial?.threshold || 1;
         const render = () => {
+            edit.setMembers(members);
             chips.replaceChildren(...(members.length ? members.map(key => root.KeyLabel.element(key, { t: tt })) : [node('span', 'property-offer-form__empty', required ? t('lensEmptyRequired', 'No lens members yet: choose at least one.') : t('lensEmpty', 'None: anyone may take this offer.'))]));
             threshold.replaceChildren(...members.map((_, i) => { const o = node('option', '', String(i + 1)); o.value = String(i + 1); return o; }));
             thresholdLabel.hidden = members.length < 2;
             threshold.value = String(Math.min(Math.max(wanted, 1), members.length || 1));
         };
         threshold.addEventListener('change', () => { wanted = Number(threshold.value); });
-        choose.addEventListener('click', () => root.LensPicker.show({ parent: typeof parent === 'function' ? parent() : parent, entries: members.map(address => ({ address })),
-            onClose: entries => { members = [...new Set(entries.map(entry => entry.address).filter(Boolean))].slice(0, Record().MAX_LENS); render(); choose.focus(); } }));
-        field.append(chips, thresholdLabel, choose);
+        edit.button.addEventListener('click', () => root.LensPicker.show({ parent: typeof parent === 'function' ? parent() : parent, entries: members.map(address => ({ address })),
+            onClose: entries => { members = [...new Set(entries.map(entry => entry.address).filter(Boolean))].slice(0, Record().MAX_LENS); render(); edit.button.focus(); } }));
+        field.append(chips, thresholdLabel, edit.row);
         root.KeyLabel.loadNames().then(render);
         render();
         return { element: field, value: () => ({ members: [...members], threshold: members.length ? Number(threshold.value) : 0 }) };
@@ -217,5 +234,5 @@
         return dialog;
     }
 
-    root.PropertyOfferDialog = Object.freeze({ open, take, money, assetLabel, assetHref, plotAsset, lensField, progressText });
+    root.PropertyOfferDialog = Object.freeze({ open, take, money, assetLabel, assetHref, plotAsset, lensField, editLensControl, progressText });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -11271,6 +11271,7 @@
         "ownershipSource": "Извор података о власништву",
         "myLens": "Моје сочиво",
         "chooseLens": "Izaberi članove sočiva",
+        "editLens": "Uredi sočivo",
         "states": {
             "draft": "Nacrt na ovom uređaju",
             "cancelled": "Povukao ju je predlagač",

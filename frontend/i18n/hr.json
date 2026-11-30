@@ -11271,6 +11271,7 @@
         "ownershipSource": "Izvor podataka o vlasništvu",
         "myLens": "Moja leća",
         "chooseLens": "Odaberi članove leće",
+        "editLens": "Uredi leću",
         "states": {
             "draft": "Skica na ovom uređaju",
             "cancelled": "Povukao ju je predlagatelj",

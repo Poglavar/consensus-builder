@@ -126,6 +126,17 @@
         body.replaceChildren();
 
         const holder = el('section', 'property-offer-panel__section');
+        const lensContent = el('div', 'property-offer-panel__section');
+        const edit = D().editLensControl();
+        holder.append(lensContent, edit.row);
+        let lensMembers = [];
+        edit.button.addEventListener('click', () => root.LensPicker.show({
+            parent: parent?.(),
+            onClose: entries => {
+                if (!holder.isConnected) return;
+                if (entries.length !== lensMembers.length || entries.some((entry, index) => entry.address !== lensMembers[index])) void renderLens();
+            }
+        }));
         const publicOwners = el('section', 'property-offer-panel__section parcel-owner-section');
         const select = publicSource ? el('select', 'property-ownership-source__select') : null;
         if (select) {
@@ -158,28 +169,18 @@
         action(t('askConfirm', 'Ask for attestation'), () => requestHolding({ asset, city: normalizedCity, parent: parent?.() }));
         action(t('stateHolder', 'Make an attestation'), () => stateHolder({ asset, onDone: renderLens }));
 
-        async function renderLens(focusLens = false) {
+        async function renderLens() {
             if (holder.hidden) return;
             const mine = wallet();
             const members = (root.LensPicker?.getEntries?.() || []).map(entry => entry.address).filter(Boolean);
+            lensMembers = members;
+            edit.setMembers(members);
             const lensHeading = el('h4', '', t('yourLens', 'According to your lens'));
             const holderText = el('div', 'property-offer-panel__holder');
-            holder.replaceChildren(lensHeading, holderText);
+            lensContent.replaceChildren(lensHeading, holderText);
             own.replaceChildren();
-            if (focusLens) {
-                lensHeading.tabIndex = -1;
-                lensHeading.focus({ preventScroll: true });
-            }
             if (!members.length) {
-                const choose = el('button', 'btn btn-quiet', t('chooseLens', 'Choose lens members'));
-                choose.type = 'button';
-                choose.addEventListener('click', () => root.LensPicker.show({
-                    parent: parent?.(),
-                    onClose: entries => {
-                        if (entries.length && holder.isConnected) void renderLens(document.activeElement === choose);
-                    }
-                }));
-                holderText.append(el('p', 'sheet-note', t('noLens', 'You have not chosen whom you trust yet. Choose lens members to see who holds this.')), choose);
+                holderText.append(el('p', 'sheet-note', t('noLens', 'You have not chosen whom you trust yet. Choose lens members to see who holds this.')));
                 return;
             }
             holderText.textContent = t('reading', 'Reading Solana…');
@@ -188,7 +189,7 @@
                     bridge().lensView([...new Set([...members, ...(mine ? [mine] : [])])], asset),
                     root.KeyLabel.loadNames()
                 ]);
-                if (holderText.parentNode !== holder || holder.hidden) return;
+                if (holderText.parentNode !== lensContent || holder.hidden) return;
                 holderText.replaceChildren();
                 const lensViews = view.views.filter(v => members.includes(v.member));
                 const named = [...new Set(lensViews.filter(v => v.holder).map(v => v.holder))];
@@ -197,7 +198,7 @@
                 else holderText.textContent = t('holderUnknown', 'None of your lens members states who holds this.');
                 const ul = el('ul', 'property-offer-panel__members');
                 for (const v of lensViews) { const li = el('li'); li.append(keyEl(v.member, mine), el('span', 'property-offer-panel__mark', v.holder ? t('says', 'says {{holder}}', { holder: root.KeyLabel.short(v.holder) }) : t('saysNothing', 'states nothing'))); ul.append(li); }
-                holder.append(ul);
+                lensContent.append(ul);
                 const self = mine && view.views.find(v => v.member === mine);
                 if (self?.first) {
                     own.append(el('h4', '', t('yourStatement', 'Your statement as a lens member')));

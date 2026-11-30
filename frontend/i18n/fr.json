@@ -11218,6 +11218,7 @@
         "ownershipSource": "Source de propriété",
         "myLens": "Mon filtre de confiance",
         "chooseLens": "Choisir des membres du prisme",
+        "editLens": "Modifier le prisme",
         "states": {
             "draft": "Brouillon sur cet appareil",
             "cancelled": "Retirée par son auteur",

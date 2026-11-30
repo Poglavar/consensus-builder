@@ -42,8 +42,22 @@
     .property-offer-panel__facts dd { text-align: start; }
     .property-offer-panel__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
 }
-.property-offer-panel > .cb-actions--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.property-offer-panel > .cb-actions--grid > .btn { overflow-wrap: anywhere; }
+.property-offer-panel > .cb-actions--grid, .cb-actions--grid.lens-edit-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.property-offer-panel > .cb-actions--grid > .btn, .lens-edit-actions > .btn { overflow-wrap: anywhere; }
+.lens-edit-icon {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--cb-space-5);
+    height: var(--cb-space-5);
+    border-radius: var(--cb-radius-sm);
+    background: var(--cb-surface-2);
+    overflow: hidden;
+}
+.lens-edit-icon > * { grid-area: 1 / 1; }
+.lens-edit-icon > img { width: 100%; height: 100%; }
+.lens-edit-icon > i { font-size: var(--cb-text-sm); }
+.lens-edit-icon:has(> img:not([hidden])) > i { color: #111827; text-shadow: 0 0 2px #fff, 0 0 2px #fff; }
 @media (max-width: 34rem) { .property-offer-form__lens, .property-offer-form__payout { flex-wrap: wrap; } .property-offer-form__lens input, .property-offer-form__payout input { flex-basis: 100%; } }
 
 /* A key as people see it: portrait with a ring in the key's colour, name, short key (js/key-label.js). */

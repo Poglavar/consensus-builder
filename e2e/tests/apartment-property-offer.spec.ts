@@ -47,6 +47,10 @@ test('a flat’s panel lists its offers and makes a v2 offer for exactly that fl
   await panel.getByRole('button', { name: 'Offer to buy' }).press('Enter');
   const form = page.locator('.property-offer-dialog[role=dialog]:visible');
   await expect(form).toContainText('flat 1');
+  const editLens = form.getByRole('button', { name: 'Edit lens', exact: true });
+  await expect(editLens.locator('.fa-glasses')).toBeVisible();
+  const image = await page.evaluate(key => (window as any).getLensPatternDataUrl([key]), lensKey);
+  await expect(editLens.locator('.lens-edit-icon img')).toHaveAttribute('src', image);
   await form.getByRole('button', { name: /Connect wallet/i }).press('Enter');
   await form.getByRole('textbox', { name: 'Your price' }).fill('1,25');
   await form.getByRole('button', { name: /escrow/i }).press('Enter');

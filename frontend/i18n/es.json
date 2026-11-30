@@ -11239,6 +11239,7 @@
         "ownershipSource": "Fuente de titularidad",
         "myLens": "Mi lente",
         "chooseLens": "Elegir miembros de la lente",
+        "editLens": "Editar lente",
         "states": {
             "draft": "Borrador en este dispositivo",
             "cancelled": "Retirada por quien la hizo",

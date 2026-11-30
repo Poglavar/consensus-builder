@@ -11211,6 +11211,7 @@
         "ownershipSource": "Ownership source",
         "myLens": "My lens",
         "chooseLens": "Choose lens members",
+        "editLens": "Edit lens",
         "states": {
             "draft": "Draft on this device",
             "cancelled": "Withdrawn by its maker",

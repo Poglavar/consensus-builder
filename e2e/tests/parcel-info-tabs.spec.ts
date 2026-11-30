@@ -51,15 +51,18 @@ test.describe('Parcel info panel tabs @core', () => {
         await expect(owners.locator('.owner-row')).toHaveText([/Example holder.*1\/3/s, /Other holder.*Share unavailable/s]);
         const headingOrder = await host.locator('.property-offer-panel h4:visible').allTextContents();
         expect(headingOrder.slice(0, 2)).toEqual(['Owners (2)', 'Offers on it']);
-        const chooseLens = host.getByRole('button', { name: 'Choose lens members' });
+        const chooseLens = host.getByRole('button', { name: 'Edit lens', exact: true });
         await expect(chooseLens).toBeHidden();
         await source.selectOption('lens');
         await expect(owners).toBeHidden();
         await expect(chooseLens).toBeVisible();
+        await expect(chooseLens.locator('.fa-glasses')).toBeVisible();
+        const firstAction = host.getByRole('button', { name: 'Put up for sale', exact: true });
+        expect((await chooseLens.boundingBox())!.width).toBeCloseTo((await firstAction.boundingBox())!.width, 0);
         await expect(host.getByRole('heading', { name: 'Offers on it' })).toBeVisible();
         await source.selectOption('public');
         await expect(owners).toBeVisible();
-        const actions = host.locator('.cb-actions--grid');
+        const actions = host.locator('.property-offer-panel > .cb-actions--grid');
         const buttons = actions.getByRole('button');
         await expect(buttons).toHaveCount(4);
         const boxes = await buttons.evaluateAll(elements => elements.map(element => {
@@ -112,7 +115,7 @@ test.describe('Parcel info panel tabs @core', () => {
     });
   }
 
-  test('Ownership opens the default lens editor and shows the saved lens when it closes', async ({ mockApi: page }) => {
+  test('Ownership opens the default lens editor and shows the saved lens when it closes', async ({ mockApi: page }, testInfo) => {
     await page.setViewportSize({ width: 350, height: 900 });
     await page.route('**/lenses/members', route => route.fulfill({ json: { members: [] } }));
     await page.route('**/property-offers?**', route => route.fulfill({ json: { propertyOffers: [] } }));
@@ -127,8 +130,10 @@ test.describe('Parcel info panel tabs @core', () => {
     await parcelTab(page, 'ownership-tab').press('Enter');
     const ownership = stackSection(page, 'parcels');
     await ownership.getByRole('combobox', { name: 'Ownership source' }).selectOption('lens');
-    const choose = ownership.getByRole('button', { name: 'Choose lens members' });
+    const choose = ownership.getByRole('button', { name: 'Edit lens', exact: true });
     const editor = page.getByRole('dialog', { name: 'The lens through which I see the world' });
+    const pattern = choose.locator('.lens-edit-icon img');
+    await expect(pattern).toBeHidden();
 
     await choose.press('Enter');
     await expect(editor).toBeVisible();
@@ -141,9 +146,12 @@ test.describe('Parcel info panel tabs @core', () => {
     await editor.getByRole('button', { name: 'Add', exact: true }).press('Enter');
     await editor.getByRole('button', { name: 'Done' }).press('Enter');
     await expect(editor).toBeHidden();
-    await expect(ownership.getByRole('heading', { name: 'According to your lens' })).toBeFocused();
+    await expect(choose).toBeFocused();
     await expect(ownership.getByText('None of your lens members states who holds this.')).toBeVisible();
-    await expect(choose).toBeHidden();
+    await expect(pattern).toBeVisible();
+    const image = await page.evaluate(key => (window as any).getLensPatternDataUrl([key]), member);
+    await expect(pattern).toHaveAttribute('src', image);
+    await choose.screenshot({ path: testInfo.outputPath('edit-lens-ownership.png') });
 
     await page.reload();
     await expect.poll(() => page.evaluate(() => (window as any).LensPicker?.getEntries().map((entry: any) => entry.address)))
