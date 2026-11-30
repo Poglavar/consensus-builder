@@ -76,6 +76,17 @@ describe('agreement model images', () => {
         expect(await black(storeyed, 'after')).toBeGreaterThan(50);
     });
 
+    it('lays context stock flat on both sides, whatever height it has', () => {
+        const near = box(77.0201, 43.6101, 77.0204, 43.6104);
+        const flat = (height, context) => ({ ...block(height, 3, near), ...(context ? { context: true } : {}) });
+        const views = height => renderAgreementViews({ ...scene, before: [flat(height, true)], retained: [flat(height, true)], proposed: [block(6, 2)] });
+        // A tall and an unmeasured neighbour look the same: both are their footprint.
+        expect(views(30).before.equals(views(0).before)).toBe(true);
+        expect(views(30).after.equals(views(0).after)).toBe(true);
+        const standing = renderAgreementViews({ ...scene, before: [flat(30, false)], retained: [flat(30, false)], proposed: [block(6, 2)] });
+        expect(standing.before.equals(views(0).before)).toBe(false);
+    });
+
     it('draws retained stock on both sides and only returns After for an unreadable baseline', () => {
         const existing = block(9, 3);
         const kept = renderAgreementViews({ ...scene, before: [existing], retained: [existing] });

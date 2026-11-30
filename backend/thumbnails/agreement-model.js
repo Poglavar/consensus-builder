@@ -167,7 +167,9 @@ function drawView(scene, camera, after) {
     if (after) for (const piece of scene.surfaces) surface(ctx, camera, piece.geometry, GROUND[piece.kind] || '#ddd6be', '#989d8e');
     const blocks = [];
     function add(list, material) {
-        for (const { geometry, height, floors, roof } of list) {
+        for (const { geometry, height: measured, floors, roof, context } of list) {
+            // Context stock lies flat: only what the designs remove, cut or add stands up.
+            const height = context ? 0 : measured;
             // A roof belongs to the whole building, so a multi-part footprint carries it once.
             ringsOf(geometry).forEach((rings, part) => {
                 const ring = rings[0];

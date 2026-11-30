@@ -176,12 +176,16 @@ export async function buildAgreementScene(pool, subject, options = {}) {
     });
     const { records, failures } = demolitionDerive.derive({ buildings: before, takers }, turf);
     if (failures.length) return scene;
-    const retained = before.flatMap(block => {
+    // A building the designs neither remove nor cut is `context`: drawn as its footprint on both
+    // sides, since many mapped buildings have no height and a mix of volumes and footprints
+    // would suggest a difference between them that the designs do not make.
+    const marked = before.map(block => (records.has(block.key) ? block : { ...block, context: true }));
+    const retained = marked.flatMap(block => {
         const cut = records.get(block.key);
         if (!cut) return [block];
         return cut.remainder ? [{ ...block, geometry: cut.remainder }] : [];
     });
-    return { ...scene, before, retained, baselineComplete: true };
+    return { ...scene, before: marked, retained, baselineComplete: true };
 }
 
 export default buildAgreementScene;

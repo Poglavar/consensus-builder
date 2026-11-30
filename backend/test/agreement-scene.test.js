@@ -27,6 +27,9 @@ describe('agreement scene source contract', () => {
         expect(scene.retained).toEqual(expect.arrayContaining([expect.objectContaining({ geometry: untouched, height: 5, floors: 2 }), expect.objectContaining({ height: 7, floors: 2 })]));
         expect(scene.retained).not.toEqual(expect.arrayContaining([expect.objectContaining({ geometry: removed })]));
         expect(scene.retained.find(b => b.height === 7).geometry).not.toEqual(partial);
+        // Only the building the designs leave alone is context; removed and cut ones are the change.
+        expect(scene.before.filter(b => b.context).map(b => b.geometry)).toEqual([untouched]);
+        expect(scene.retained.filter(b => b.context).map(b => b.geometry)).toEqual([untouched]);
     });
 
     it('distinguishes a true empty complete source from failed or truncated source', async () => {
