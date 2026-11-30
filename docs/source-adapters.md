@@ -152,6 +152,20 @@ extrudes at three metres per storey using the shared rules. The footprint endpoi
 recorded storeys and a null measured height. Coverage is partial (central Astana) and the source is
 read-only. The source ID also works with the existing building reads used by MCP. [Dataset catalogue](https://map.gov.kz/api/v2/resources/1316)
 
+The November 2026 access assessment found a connection timeout for both the NSDI portal and its
+building WFS from a laptop in Kazakhstan, the production server and Valhalla. The cause remains
+unconfirmed. The separate EGKN cadastral service returns an explicit HTTP 403 on its restricted
+routes and still answers the layer-scoped reads used by the app. When NSDI is unreachable, the
+building merge still uses OpenStreetMap and GlobalBuildingAtlas.
+
+A local backup of the NSDI building layer is deferred. For the roughly 2.82 million published
+footprints, a planning estimate is 150–400 MB of compressed GeoJSON, 0.9–2 GB of raw GeoJSON and
+0.7–1.5 GB of indexed PostGIS storage for footprints, IDs and recorded storeys. This uses
+footprint sizes from Almaty, Astana and Shymkent as a proxy. Budget 3–5 GB of free space for
+staging and import. At 250 features per WFS page, a full copy would take about 11,300 requests.
+The catalogue entry has no stated reuse licence in the published
+[QazGeo dataset profile](https://qazaqstan.space/data/qazgeo/buildings).
+
 The Almaty Region geoportal (`map.almobl.kz`), which records storeys in Konaev, answers only requests
 from inside Kazakhstan, so our servers cannot read it.
 
@@ -192,19 +206,19 @@ feature numbers of `egkn:districts` with their WGS84 extents) and names their Ga
 every district. Alatau (364) and Astana Esil (254) have one district each; Shymkent has five (241, 259,
 260, 261, 270) and Aktobe one (42), replacing their city layers, whose WFS was disabled on 2026-11-27.
 
-Parcels are always read live. Complete copies of the Kazakh sources the app reads are kept as backups
-and are not served, written by
-[`archive-kazakhstan-sources.mjs`](../backend/scripts/archive-kazakhstan-sources.mjs) (paced,
-resumable, one item's failure never stops the others; items already saved are skipped): the
-cadastre's district views as `<layer>-district-<id>.geojson.gz` (`u_view`, `freelands_view`,
-`reqland_view`) and catalogued ArcGIS parcel layers as `<source id>.geojson.gz` (Esri JSON). Fields
+Parcels are always read live. The
+[`archive-kazakhstan-sources.mjs`](../backend/scripts/archive-kazakhstan-sources.mjs) tool saves
+the district views `u_view`, `freelands_view` and `reqland_view` as
+`<layer>-district-<id>.geojson.gz` and catalogued ArcGIS parcel layers as `<source id>.geojson.gz`
+(Esri JSON). The tool paces requests, resumes unfinished copies and continues after a failed item. Fields
 naming or identifying people (owners, sellers, customers, buyers, IIN/BIN) and free-text notes are
 never archived. The general plans of Alatau, Astana and Almaty are committed snapshots in
-`backend/planning/data/`. Valhalla's
-`kz-pkk-archive.service` writes them to `/root/data/kz-pkk-copies` for the districts of Alatau,
-Astana, Almaty, Shymkent and nineteen other cities, and they are archived on the Storage Box under
-`source-archive/kz-pkk-copies/<date>/`. The district ids are features of `egkn:districts`; several
-cities also have older ids that hold no parcels. If the cadastre closes outside access, serving a
+`backend/planning/data/`. Valhalla's `kz-pkk-archive.service` keeps district copies for Alatau,
+Astana, Almaty, Shymkent and nineteen other cities. The November 2026 inventory found 36 parcel,
+39 free state plot and 38 land application files on Valhalla (422 MB compressed). The Storage Box
+folder `source-archive/kz-pkk-copies/2026-11-27/` contains the Alatau parcel file and its checksum.
+The district ids are features of `egkn:districts`. Several cities also have older ids whose
+views contain zero parcels. If the cadastre closes outside access, serving a
 copy (loaded into the database, not into the API's memory) is a deliberate manual step.
 
 `GET /health/kz-cadastre` asks the live view (about 300 m of Alatau, at most every 10 minutes) and
