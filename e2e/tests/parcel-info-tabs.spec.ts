@@ -27,6 +27,7 @@ test.describe('Parcel info panel tabs @core', () => {
         await expect(owners.locator('.owner-row')).toHaveText(/Private owner.*1\/1/s);
         const headingOrder = await host.locator('.property-offer-panel h4:visible').allTextContents();
         expect(headingOrder.slice(0, 3)).toEqual(['Owners (1)', 'According to your lens', 'Offers on it']);
+        await expect(host.getByRole('button', { name: 'Choose lens members' })).toBeVisible();
         const actions = host.locator('.cb-actions--grid');
         const buttons = actions.getByRole('button');
         await expect(buttons).toHaveCount(4);
@@ -70,6 +71,43 @@ test.describe('Parcel info panel tabs @core', () => {
       await expect(copyInModel).toBeFocused();
     });
   }
+
+  test('Ownership opens the default lens editor and shows the saved lens when it closes', async ({ mockApi: page }) => {
+    await page.setViewportSize({ width: 350, height: 900 });
+    await page.route('**/lenses/members', route => route.fulfill({ json: { members: [] } }));
+    await page.route('**/property-offers?**', route => route.fulfill({ json: { propertyOffers: [] } }));
+    await openDetails(page);
+    await page.evaluate(() => {
+      const runtime = window as any;
+      runtime.PropertyOfferSolanaBridge = {
+        ...runtime.PropertyOfferSolanaBridge,
+        lensView: async (members: string[]) => ({ views: members.map(member => ({ member, holder: null })) }),
+      };
+    });
+    await parcelTab(page, 'ownership-tab').press('Enter');
+    const ownership = stackSection(page, 'parcels');
+    const choose = ownership.getByRole('button', { name: 'Choose lens members' });
+    const editor = page.getByRole('dialog', { name: 'The lens through which I see the world' });
+
+    await choose.press('Enter');
+    await expect(editor).toBeVisible();
+    await editor.getByRole('button', { name: 'Done' }).press('Enter');
+    await expect(choose).toBeFocused();
+
+    await choose.press('Enter');
+    const member = '3WsVS6LkLo4ySLaLvxKdwuD37fcCjE2Yu9fVh1nMfxbg';
+    await editor.getByRole('textbox', { name: 'Paste a key' }).fill(member);
+    await editor.getByRole('button', { name: 'Add', exact: true }).press('Enter');
+    await editor.getByRole('button', { name: 'Done' }).press('Enter');
+    await expect(editor).toBeHidden();
+    await expect(ownership.getByRole('heading', { name: 'According to your lens' })).toBeFocused();
+    await expect(ownership.getByText('None of your lens members states who holds this.')).toBeVisible();
+    await expect(choose).toBeHidden();
+
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => (window as any).LensPicker?.getEntries().map((entry: any) => entry.address)))
+      .toEqual([member]);
+  });
 
   test('Info tab ends with the collapsed History section', async ({ mockApi: page }) => {
     await openDetails(page);

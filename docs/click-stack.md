@@ -86,8 +86,8 @@ this bar, retaining their editors, controls, loading behavior and state:
   Selected sets have a Parcels tab for their rows; Clear and Done remain above every page.
   Parcel Builder is in Tools for Zagreb and unavailable in other cities. Info shows identity,
   measurements, provenance and history. In both views, Ownership starts with owner shares and their
-  source, followed by the holder according to the reader's lens and the parcel's offers. In the
-  model view, Actions
+  source, followed by the holder according to the reader's lens and the parcel's offers. Readers
+  with an empty lens can open the lens editor from that section. In the model view, Actions
   lists the same design tools as the map; choosing one opens the 2D map on that parcel and
   starts the tool there. Figures, comparison and price controls stay together in Stats.
 - Agreements: Actions, Info, Input parcels, Output parcels when present, Persons for owners'

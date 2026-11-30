@@ -115,12 +115,12 @@
     /**
      * The asset's sheet: ownership according to your lens, its offers, and the actions, rendered into
      * `body` (the dialog's, or a plot's Ownership tab). `leave` closes the surface before another
-     * dialog takes over; `parent` hosts the request dialog.
+     * dialog takes over; `parent` hosts the lens editor and the request dialog.
      */
     function mount(body, { asset, city, leave = () => {}, parent = undefined }) {
         const normalizedCity = resolvedCity(city);
         body.classList.add('property-offer-panel');
-        const render = async () => {
+        const render = async (focusLens = false) => {
             const mine = wallet();
             body.replaceChildren();
             const holder = el('section', 'property-offer-panel__section'); body.append(holder);
@@ -135,14 +135,32 @@
             action(t('stateHolder', 'State who holds it (as a lens member)'), () => stateHolder({ asset, onDone: render }));
             const hash = root.PropertyOfferRecord.assetHash(asset);
             const members = (root.LensPicker?.getEntries?.() || []).map(entry => entry.address).filter(Boolean);
-            holder.append(el('h4', '', t('yourLens', 'According to your lens')));
-            const holderText = el('div', 'property-offer-panel__holder', t('reading', 'Reading Solana…')); holder.append(holderText);
+            const lensHeading = el('h4', '', t('yourLens', 'According to your lens'));
+            holder.append(lensHeading);
+            const holderText = el('div', 'property-offer-panel__holder');
+            holder.append(holderText);
+            if (focusLens) {
+                lensHeading.tabIndex = -1;
+                lensHeading.focus({ preventScroll: true });
+            }
+            if (members.length) {
+                holderText.textContent = t('reading', 'Reading Solana…');
+            } else {
+                const choose = el('button', 'btn btn-quiet', t('chooseLens', 'Choose lens members'));
+                choose.type = 'button';
+                choose.addEventListener('click', () => root.LensPicker.show({
+                    parent: parent?.(),
+                    onClose: entries => {
+                        if (entries.length && holder.isConnected) void render(document.activeElement === choose);
+                    }
+                }));
+                holderText.append(el('p', 'sheet-note', t('noLens', 'You have not chosen whom you trust yet. Choose lens members to see who holds this.')), choose);
+            }
             const [view, rows] = await Promise.allSettled([members.length ? bridge().lensView([...new Set([...members, ...(mine ? [mine] : [])])], asset) : Promise.resolve(null),
                 root.PropertyOfferSync.list({ asset: hash, status: 'open,committed,settled', limit: 20 })]);
-            holderText.replaceChildren();
-            if (!members.length) holderText.textContent = t('noLens', 'You have not chosen whom you trust yet. Choose lens members to see who holds this.');
-            else if (view.status === 'rejected') holderText.textContent = view.reason.message;
-            else {
+            if (view.status === 'rejected') holderText.textContent = view.reason.message;
+            else if (members.length) {
+                holderText.replaceChildren();
                 const lensViews = view.value.views.filter(v => members.includes(v.member));
                 const named = [...new Set(lensViews.filter(v => v.holder).map(v => v.holder))];
                 if (named.length === 1) holderText.append(el('span', '', t('holderIs', 'Held by ')), keyEl(named[0], mine));
@@ -164,8 +182,9 @@
             else if (!rows.value.propertyOffers?.length) list.append(el('li', 'sheet-note', t('noOffers', 'No offers on it yet.')));
             else rows.value.propertyOffers.forEach(row => list.append(offerRow(row, r => { leave(); void openRow(r); })));
         };
+        const hasLens = root.LensPicker?.getEntries?.().length > 0;
         void render();
-        root.KeyLabel.loadNames().then(() => { if (body.isConnected) void render(); });
+        root.KeyLabel.loadNames().then(() => { if (hasLens && body.isConnected) void render(); });
         return { refresh: render };
     }
 
