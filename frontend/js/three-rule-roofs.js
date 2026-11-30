@@ -8,7 +8,7 @@
     const details = root.__ruleBuildingDetails;
     const SHINGLE_TILE_M = 2; // one texture repeat covers 2 × 2 m of roof
 
-    function create({ THREE, coordsToXY, finishMesh }) {
+    function create({ THREE, turf, coordsToXY, finishMesh, reportClipFailure }) {
         let shingleTexture = null;
         const roofMaterials = new Map(); // shade + opacity → material, shared for the page's lifetime
         const materials = {
@@ -133,52 +133,84 @@
             return positions.length ? [meshFrom(positions, material)] : [];
         }
 
-        // Roof surfaces, gable windows and balconies of one building.
-        function detailMeshes(plan, buildingMaterial) {
-            const out = [];
-            const roof = [], uv = [], slabs = [], railings = [], frames = [], glass = [], dormers = [];
+        const polygons = geometry => geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+
+        // Split the already designed roof planes at the same boundaries as the walls. The full
+        // frame still supplies every point's height and UV, so the ridge and shingles meet at a cut.
+        function detailMeshes(plan, buildingMaterial, slices = []) {
+            const batches = (slices.length ? slices : [{ parcelId: plan.feature.properties?.parcelId }])
+                .map(({ parcelId, feature }) => ({ parcelId, footprint: slices.length > 1
+                    ? turf.multiPolygon(polygons(feature.geometry).map(rings => rings.map(toXY))) : null,
+                    roof: [], uv: [], slabs: [], railings: [], frames: [], glass: [], dormers: [] }));
             const mpu = plan.metresPerUnit, eave = plan.eaveM;
+            // Windows and balconies keep their full shape, including anything projecting beyond a
+            // wall. Assign them by a point just inside the wall they attach to.
+            const atWall = (point, normal) => {
+                if (batches.length === 1) return batches[0];
+                const inside = turf.point([point[0] - normal[0] * 0.02 / mpu, point[1] - normal[1] * 0.02 / mpu]);
+                return batches.find(batch => turf.booleanPointInPolygon(inside, batch.footprint)) || batches[0];
+            };
+            const frame = plan.frame;
             for (const part of plan.plans) {
                 if (part.roof) {
-                    const frame = plan.frame;
                     for (const face of details.roofFaces(part.footprint, frame)) {
-                        const contour = face.ring.map(p => new THREE.Vector2(p[0], p[1]));
-                        for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(contour, [])) {
-                            for (const index of [i, j, k]) {
-                                const [x, y] = face.ring[index];
-                                roof.push(x, y, eave + details.roofHeightAt(frame, x, y));
-                                const alongM = (x * face.along[0] + y * face.along[1]) * mpu;
-                                uv.push(alongM / SHINGLE_TILE_M, details.roofSlopeLengthAt(frame, x, y) / SHINGLE_TILE_M);
+                        const surface = turf.polygon([[...face.ring, face.ring[0]]]);
+                        for (const batch of batches) {
+                            let clipped = surface;
+                            if (batch.footprint) {
+                                // The operands are scene coordinates from the same projected frame.
+                                try { clipped = turf.intersect(surface, batch.footprint); }
+                                catch (error) {
+                                    reportClipFailure(error, [surface, batch.footprint]);
+                                    continue;
+                                }
+                            }
+                            if (!clipped) continue;
+                            for (const rings of polygons(clipped.geometry)) {
+                                const [contour, ...holes] = rings.map(ring => ring.slice(0, -1).map(([x, y]) => new THREE.Vector2(x, y)));
+                                const triangles = THREE.ShapeUtils.triangulateShape(contour, holes);
+                                const vertices = contour.concat(...holes);
+                                for (const triangle of triangles) for (const index of triangle) {
+                                    const { x, y } = vertices[index];
+                                    batch.roof.push(x, y, eave + details.roofHeightAt(frame, x, y));
+                                    const alongM = (x * face.along[0] + y * face.along[1]) * mpu;
+                                    batch.uv.push(alongM / SHINGLE_TILE_M, details.roofSlopeLengthAt(frame, x, y) / SHINGLE_TILE_M);
+                                }
                             }
                         }
                     }
                     for (const window of part.windows) {
+                        const { frames, glass } = atWall(window.center, window.normal);
                         const prisms = details.windowPrisms(window, eave, mpu);
                         frames.push(...prisms.frame); glass.push(...prisms.glass);
                     }
                     for (const dormer of part.dormers) {
+                        const { dormers, frames, glass } = atWall(dormer.center, dormer.normal);
                         const prisms = details.dormerPrisms(dormer, eave, mpu);
                         dormers.push(...prisms.body); frames.push(...prisms.frame); glass.push(...prisms.glass);
                     }
                 }
                 for (const balcony of part.balconies) {
+                    const { slabs, railings } = atWall([(balcony.a[0] + balcony.b[0]) / 2,
+                        (balcony.a[1] + balcony.b[1]) / 2], balcony.normal);
                     const prisms = details.balconyPrisms(balcony, mpu);
                     slabs.push(...prisms.slab); railings.push(...prisms.railing);
                 }
             }
-            if (roof.length) out.push(meshFrom(roof, roofMaterial(buildingMaterial, plan.feature), uv));
-            if (dormers.length) out.push(meshFrom(dormers, materials.slab));
-            if (slabs.length) out.push(meshFrom(slabs, materials.slab));
-            if (railings.length) out.push(meshFrom(railings, materials.railing));
-            if (frames.length) out.push(meshFrom(frames, materials.frame));
-            if (glass.length) out.push(meshFrom(glass, materials.glass));
-            const props = plan.feature.properties || {};
-            out.forEach(mesh => {
-                mesh.castShadow = true; mesh.receiveShadow = true;
-                if (props.proposalId != null) mesh.userData.proposalId = String(props.proposalId);
-                if (props.parcelId != null) mesh.userData.parcelId = String(props.parcelId);
+            return batches.flatMap(({ parcelId, roof, uv, dormers, slabs, railings, frames, glass }) => {
+                const meshes = [];
+                if (roof.length) meshes.push(meshFrom(roof, roofMaterial(buildingMaterial, plan.feature), uv));
+                if (dormers.length) meshes.push(meshFrom(dormers, materials.slab));
+                if (slabs.length) meshes.push(meshFrom(slabs, materials.slab));
+                if (railings.length) meshes.push(meshFrom(railings, materials.railing));
+                if (frames.length) meshes.push(meshFrom(frames, materials.frame));
+                if (glass.length) meshes.push(meshFrom(glass, materials.glass));
+                for (const mesh of meshes) {
+                    mesh.castShadow = true; mesh.receiveShadow = true;
+                    if (parcelId != null) mesh.userData.parcelId = String(parcelId);
+                }
+                return meshes;
             });
-            return out;
         }
 
         return { planFor, atticMeshes, detailMeshes };

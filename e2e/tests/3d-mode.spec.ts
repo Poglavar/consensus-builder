@@ -146,6 +146,60 @@ async function rayVerifiedPickPoint(page: Page, target: 'parcel' | 'proposal', i
 }
 
 test.describe('3D rendering and controls @features', () => {
+  test('parcel isolation keeps a mansard roof aligned with its wall slices', async ({ mockApi: page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await mockBuildingScene(page);
+    await openCity(page);
+    const west = 'HR-335754-1234';
+    const east = 'HR-335754-987654';
+    await page.evaluate(async id => {
+      const w = window as any;
+      const parcel = w.turf.bboxPolygon([15.9825, 45.8, 15.9826, 45.8005], { properties: { parcelId: id } });
+      const integrated = await w.ProposalManager.integrateCadastralGround([parcel]);
+      if (!integrated.ok) throw new Error(integrated.reason);
+    }, east);
+    await enter3D(page);
+    await openPlanningRole(page, 'proposed');
+    await selectNativeOption(page.locator('[data-planning-setting="proposed"]'), 'solid');
+    await closeSheets(page);
+    await page.evaluate(() => {
+      const w = window as any;
+      // Two attached houses, one entirely on the west parcel and one crossing the boundary.
+      // A raised building has a proposal ID but no authored parcel ID.
+      w.proposedBuildings = [[15.98235, 15.98248], [15.98248, 15.98257]].map(([left, right], buildingIndex) =>
+        w.turf.bboxPolygon([left, 45.80014, right, 45.80029], { properties: {
+          type: 'proposedBuilding', proposalId: 'mansard-row', buildingIndex, basedOnExisting: true,
+          sourceBuildingId: `house-${buildingIndex}`, height: 9, existingHeight: 9, roof: 'mansard'
+        } }));
+      window.dispatchEvent(new Event('proposedBuildingsUpdated'));
+    });
+
+    const roofs = () => page.evaluate(() => {
+      const { scene, xyToLatLng } = (window as any).getThreeModeInternals();
+      const visible: { parcel: string, west: number, east: number, height: number }[] = [];
+      scene.traverseVisible((mesh: any) => {
+        if (!mesh.material?.map || mesh.userData?.proposalId !== 'mansard-row') return;
+        mesh.geometry.computeBoundingBox();
+        const { min, max } = mesh.geometry.boundingBox;
+        visible.push({ parcel: mesh.userData.parcelId,
+          west: xyToLatLng(min.x, min.y).lng, east: xyToLatLng(max.x, max.y).lng, height: max.z });
+      });
+      return visible.sort((a, b) => a.west - b.west);
+    });
+    await expect.poll(async () => (await roofs()).map(roof => roof.parcel)).toEqual([west, west, east]);
+    const fullRow = await roofs();
+    expect(fullRow[1].height).toBeGreaterThan(9);
+    expect(fullRow[1].east).toBeCloseTo(15.9825, 7);
+    expect(fullRow[2].west).toBeCloseTo(15.9825, 7);
+
+    for (const id of [west, east]) {
+      await page.evaluate(parcelId => (window as any).showThreeModeParcel(parcelId), id);
+      await expect.poll(roofs).toEqual(fullRow.filter(roof => roof.parcel === id));
+    }
+    await page.keyboard.press('Escape');
+    await expect.poll(roofs).toEqual(fullRow);
+  });
+
   for (const width of [1280, 390]) {
     test(`first design pick preserves camera and outlines its volume at ${width}px`, async ({ mockApi: page }) => {
       test.setTimeout(60000);

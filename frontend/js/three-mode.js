@@ -49,10 +49,14 @@
     }
     const facadeState = buildingFacades.createState(THREE);
     // Pitched roofs and balconies an urban rule asks for (three-rule-roofs.js).
-    const ruleRoofs = window.__threeRuleRoofs.create({ THREE, coordsToXY, finishMesh: (mesh, geometry) => {
-        markOwnedGeometry(mesh, geometry);
-        attachBuildingDepthPrepass(mesh);
-    } });
+    const ruleRoofs = window.__threeRuleRoofs.create({
+        THREE, turf, coordsToXY,
+        reportClipFailure: (error, operands) => reportThreeClip('intersect', error, 'three-mode.ruleRoofSlice', operands),
+        finishMesh(mesh, geometry) {
+            markOwnedGeometry(mesh, geometry);
+            attachBuildingDepthPrepass(mesh);
+        }
+    });
     // Lit windows at night on every building material (three-night-windows.js), through shared uniforms.
     const nightWindows = window.__threeNightWindows;
     const nightWindowState = nightWindows.createState();
@@ -9361,12 +9365,15 @@
         // Storeys at the rule's storey height, as the suggested layout counts them.
         const storeyHeightM = buildingFeature.properties?.urbanRule?.floorHeightM || window.STOREY_HEIGHT_M || 3.3;
         const storeyFacts = { floors: buildingFeature.properties?.floors ?? Math.max(1, Math.round(height / storeyHeightM)), heightM: height };
-        if (ruleDetails) ruleRoofs.detailMeshes(ruleDetails, material).forEach(mesh => {
-            tagBuildingStoreys(mesh, buildingFeature.properties, storeyFacts);
-            mesh.userData.proposalId = String(buildingFeature.properties?.proposalId || '');
-            mesh.userData.sharedPlanBuildingIndex = facadeSource?.properties?.buildingIndex ?? buildingFeature.properties?.buildingIndex;
-            targetGroup.add(mesh);
-        });
+        function drawDetails(slices) {
+            if (!ruleDetails) return;
+            for (const mesh of ruleRoofs.detailMeshes(ruleDetails, material, slices)) {
+                tagBuildingStoreys(mesh, buildingFeature.properties, storeyFacts);
+                mesh.userData.proposalId = String(buildingFeature.properties?.proposalId || '');
+                mesh.userData.sharedPlanBuildingIndex = facadeSource?.properties?.buildingIndex ?? buildingFeature.properties?.buildingIndex;
+                targetGroup.add(mesh);
+            }
+        }
         const hasFacade = !!facadeSource;
         const city = window.CityConfigManager?.getCurrentCityId?.() || '';
         const ruleFloorHeight = buildingFeature.properties?.urbanRule?.floorHeightM;
@@ -9389,6 +9396,7 @@
         // A building keeps its own hue; parcel slices vary its shade rather than its planning role.
         const baseColor = buildingHue(buildingFeature);
         const drawUnsliced = () => {
+            drawDetails();
             const tint = (targetGroup === proposedBuildingsGroup || targetGroup.userData?.buildingFamily === 'planned')
                 && material !== buildingMaterials.massing;
             const surface = tint ? cloneBuildingMaterial(material) : material;
@@ -9396,7 +9404,11 @@
             const meshes = prepareFacades(polygonFeatureToMeshes(buildingFeature, surface, 0, height)
                 .concat(ruleDetails ? ruleRoofs.atticMeshes(ruleDetails, buildingFeature, surface) : []), facadeSource, !!tint);
             if (tint && !meshes.length) surface.dispose();
-            meshes.forEach(mesh => { if (tint && !hasFacade) markOwnedMaterial(mesh, surface); targetGroup.add(mesh); });
+            meshes.forEach(mesh => {
+                if (tint && !hasFacade) markOwnedMaterial(mesh, surface);
+                if (buildingFeature.properties?.parcelId != null) mesh.userData.parcelId = String(buildingFeature.properties.parcelId);
+                targetGroup.add(mesh);
+            });
         };
         if (!window.LiveParcelFabric) { drawUnsliced(); return; }
 
@@ -9490,6 +9502,7 @@
         }
 
         const pendingSliceObjects = [];
+        const drawnSlices = [];
         sliceData.forEach((slice, i) => {
             try {
                 const sliceMaterial = cloneBuildingMaterial(material);
@@ -9524,6 +9537,7 @@
                 // building footprint sitting on a clicked parcel.
                 const sliceParcelId = (slice.parcelFeature.properties && slice.parcelFeature.properties.parcelId != null)
                     ? String(slice.parcelFeature.properties.parcelId) : null;
+                if (sliceMeshes.length) drawnSlices.push({ parcelId: sliceParcelId, feature: sliceGeom });
 
                 sliceMeshes.forEach(mesh => {
                     if (!hasFacade) markOwnedMaterial(mesh, sliceMaterial);
@@ -9545,8 +9559,9 @@
         // INSTEAD. Drawing both used to stack the full mesh coplanar with the partial slices,
         // and the z-fight showed as striped/whitened walls and caps.
         const slices = n;
-        if (slices > 0 && !(totalBuildingArea > 0 && (slicedArea / totalBuildingArea) < 0.95)) {
+        if (slices > 0 && drawnSlices.length === slices && !(totalBuildingArea > 0 && (slicedArea / totalBuildingArea) < 0.95)) {
             pendingSliceObjects.forEach(object => targetGroup.add(object));
+            drawDetails(drawnSlices);
         } else {
             if (slices > 0) {
                 console.warn("Slicing did not cover the whole building, drawing it unsliced instead.");
