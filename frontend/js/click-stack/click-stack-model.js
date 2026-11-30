@@ -179,6 +179,15 @@
         return stack.sections.slice(first, selected + 2);
     }
 
+    // A visible Design card already opens every parcel it uses from its source-parcel list.
+    function sectionForSelector(stack, section) {
+        if (section?.kind !== 'parcels' || !section.multi) return section;
+        const designs = visibleSections(stack).find(candidate => candidate.kind === 'designs');
+        const design = designs?.instances[designs.selectedIndex];
+        const sourceIds = new Set((design?.proposal?.cadastreParcelIds || []).map(String));
+        return section.instances.every(parcel => sourceIds.has(String(parcel.id))) ? { ...section, multi: false } : section;
+    }
+
     function selectedInstance(stack, kind) {
         const section = stack.sections.find(item => item.kind === kind);
         return section ? section.instances[section.selectedIndex] : null;
@@ -314,5 +323,5 @@
         return hasDesign ? { key: 'demolishedBy', fallback: 'Replaced by {{design}}' } : { key: 'demolished', fallback: 'Replaced' };
     }
 
-    return Object.freeze({ ORDER, builtOutcomeLabel, permittedKind, permittedTitle, framingNeeded, summarizeSelection, buildSelectionStack, buildClickStack, clickAction, expand, selectInstance, selectedInstance, visibleSections, contextFor });
+    return Object.freeze({ ORDER, builtOutcomeLabel, permittedKind, permittedTitle, framingNeeded, summarizeSelection, buildSelectionStack, buildClickStack, clickAction, expand, selectInstance, selectedInstance, visibleSections, sectionForSelector, contextFor });
 });

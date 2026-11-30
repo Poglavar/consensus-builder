@@ -71,7 +71,9 @@ relationship lists, specialized pages and Tools. Existing panel tabs are promote
 this bar, retaining their editors, controls, loading behavior and state:
 
 - Designs: Actions, Info, Input parcels / Output parcels for a parcel layout,
-  and tabs for related Plans and parcels where present. Stats shows figures and sliders in
+  and tabs for related Plans and parcels where present. Published building designs have a Flats tab
+  for flat offers, developer rounds and holding requests. Cadastral land ownership is in the parcel's
+  Ownership tab. Stats shows figures and sliders in
   both 3D views. On the Map it opens the same design's Stats tab in 3D Model.
 - Plans: Actions, Info, Stats & analysis, Designs and Agreements. **Stats & analysis** opens
   Plan stats and the same critic choices as Lists for the selected revision. Actions offers **Apply to map** while a member is
@@ -179,7 +181,9 @@ replace one with its own (the model view reads buildings from its scene).
   designs. The Plan button in agreement details selects that Plan in the current stack, preserving
   the camera, workspace and address. Multiple agreements share the same native instance selector.
 - When a section has multiple instances, its expanded card contains a compact native selector for
-  switching among those peers. A singleton has no selector. Design, Plan and Agreement choices
+  switching among those peers. A singleton has no selector. The cadastral selector can include parcels
+  hit at the point and parcels linked through a design or formed parcel. It is omitted when the visible
+  Design card's parcel list links to every choice. Design, Plan and Agreement choices
   pair their titles with short IDs and the available creation timestamp. A published record can
   show its publication timestamp when its creation time was never recorded. Relation lists use the
   same short IDs. Published

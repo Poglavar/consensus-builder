@@ -2,12 +2,60 @@
 // offer, developer-round and holding-request indexes name for that building, with a coin on the tab
 // while one of them has a live offer, and a link that opens the building in X-ray.
 import { test, expect } from '../helpers/fixtures';
-import { openCity, clickMapPoint, stackSection, setExistingBuildings } from '../helpers/runtime';
+import { openCity, openParcel, clickMapPoint, createBuilding, expandStackSection, stackSection, setExistingBuildings, PARCEL_ID } from '../helpers/runtime';
 import { mockFootprintCells } from '../helpers/mocks/building-data';
+import { fileDesign, pageIndex } from '../helpers/mocks/shared-server';
+import { selectNativeOption } from '../helpers/controls';
 
 const SELLER = '3KcgcFoHeSD7ev64Wq6G1CgmBaec6MRwzHmmqNL4s9o5';
 const CLAIMANT = '5SyQkBPpcNmZeXBm46nVMR4FRDF7dRYXy8qLF5vKtcEJ';
 const LISTING = 'bafkrei' + 'e'.repeat(52);
+
+test('a published building design lists indexed flats in its own tab', async ({ mockApi: page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route('**/property-offers?**', route => {
+    const cid = new URL(route.request().url()).searchParams.get('design');
+    const propertyOffers = cid ? [{ cid: LISTING, status: 'open', content: { direction: 'sell', price: '2410000', currency: 'USDC',
+      asset: { kind: 'flat', xrayBuilding: `design::${cid}::0`, unit: '4::2', at: '45.80025,15.98281,19' } } }] : [];
+    return route.fulfill({ json: { propertyOffers } });
+  });
+  await openCity(page);
+  const id = await createBuilding(page);
+  await expect(stackSection(page, 'designs').getByRole('tab', { name: 'Flats', exact: true })).toHaveCount(0);
+  const content = await page.evaluate(id => {
+    const w = window as any;
+    const proposal = w.proposalStorage.getProposal(id);
+    return w.DesignRecord.published({ ...proposal, title: 'Published apartments' });
+  }, id);
+  const cid = fileDesign(pageIndex(page), content, {
+    binding: { parcels: [{ parcelId: PARCEL_ID, overlapM2: 100, intrusionM: 10 }], touched: [], toleranceM: 0, coverage: 'complete', unsurveyedM2: 0, siteM2: 100, source: 'server:e2e-fixture-cadastre' },
+  });
+  await openCity(page);
+  await openParcel(page);
+  await expect(page.locator('#click-stack .click-stack__object-tab[data-kind="designs"]')).toHaveAccessibleName('Designs (2)');
+  await expandStackSection(page, 'designs');
+  const design = stackSection(page, 'designs');
+  await expect(design.locator('.click-stack__selector option').filter({ hasText: 'Published apartments' })).toHaveCount(1);
+  await selectNativeOption(design.locator('.click-stack__selector'), cid);
+  const flats = design.getByRole('tab', { name: 'Flats', exact: true });
+  await flats.press('Enter');
+  await expect(design.getByRole('tab', { name: 'Ownership', exact: true })).toHaveCount(0);
+  const panel = design.locator('.building-ownership__page');
+  await expect(panel.locator('.building-ownership__row')).toContainText('For sale');
+  await expect(panel.getByRole('heading', { name: 'The land it stands on' })).toHaveCount(0);
+  const href = await panel.getByRole('link', { name: 'View the flat in X-ray' }).getAttribute('href');
+  expect(new URL(href!).searchParams.get('xrayBuilding')).toBe(`design::${cid}::0`);
+
+  await page.locator('#mode-3d-toggle').click();
+  await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 20_000 });
+  await expect.poll(() => page.evaluate(cid => {
+    const w = window as any;
+    return w.showThreeModeDesign(w.DesignSync.localCopyOf(cid).proposalId);
+  }, cid)).toBe(true);
+  const modelDesign = page.locator('#three-click-stack .click-stack__section[data-kind="designs"]');
+  await modelDesign.getByRole('tab', { name: 'Flats', exact: true }).press('Enter');
+  await expect(modelDesign.locator('.building-ownership__row')).toContainText('For sale');
+});
 
 test('a building’s Ownership tab lists its plot and the flats the indexes name, with a coin while one is for sale', async ({ mockApi: page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });

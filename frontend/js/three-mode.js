@@ -1943,7 +1943,7 @@
                     withStackDriving(() => window.showProposalInfo?.(proposal, null, null, { hosted: true, presentation: 'details' }));
                 }
                 if (proposal && updateProposalInfoPanel(proposal)) body.appendChild(parcelInfoPanelEl);
-                // The same Ownership page as the map's Design section (building-ownership.js).
+                // The same Flats page as the map's Design section (building-ownership.js).
                 window.BuildingOwnership?.mountDesign(body, instance);
             } else if (kind === 'parcels' || kind === 'formed') {
                 isolateParcel(instance.id);

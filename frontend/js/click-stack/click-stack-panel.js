@@ -319,9 +319,10 @@
                 body.id = `click-stack-${section.kind}-content`;
                 body.setAttribute('role', 'region');
                 body.setAttribute('aria-labelledby', name.id);
-                if (keepBody) global.ClickStackRelations?.updateSelector(section, body, global, state.hits?.plans);
+                const selectorSection = model.sectionForSelector(stack, section);
+                if (keepBody) global.ClickStackRelations?.updateSelector(selectorSection, body, global, state.hits?.plans);
                 else {
-                    const selector = global.ClickStackRelations?.renderSelector(section, doc, global, state.hits?.plans);
+                    const selector = global.ClickStackRelations?.renderSelector(selectorSection, doc, global, state.hits?.plans);
                     if (selector) body.appendChild(selector);
                 }
                 card.appendChild(body);
@@ -494,8 +495,8 @@
                 const actions = global.ClickStackRelations.renderDesignActions(instance, doc, global);
                 const selector = body.querySelector('.click-stack__selector-wrap');
                 body.insertBefore(actions, selector ? selector.nextSibling : body.firstChild);
-                // A published design's buildings: their plots, flats, holders and offers (building-ownership.js).
-                global.BuildingOwnership?.mountDesign(body, instance);
+                // Flat holders and offers for a published building design (building-ownership.js).
+                if (!instance.serverId) global.BuildingOwnership?.mountDesign(body, instance);
                 if (global.MapShell?.createModeSwitch && !body.querySelector('[data-stack-page-key="stats"]')) {
                     const stats = doc.createElement('div');
                     stats.dataset.stackPageKey = 'stats';
@@ -573,9 +574,9 @@
     // A published proposal on the clicked parcel that this browser holds no copy of: imported first
     // (as the parcel's proposal list does), then shown in the section if it is still the one chosen.
     async function openPublishedDesign(instance) {
-        let key;
+        let key, proposal;
         try {
-            const proposal = await global.DesignSync.importDesign(await global.DesignSync.fetchDesign(instance.serverId));
+            proposal = await global.DesignSync.importDesign(await global.DesignSync.fetchDesign(instance.serverId));
             key = global.getProposalKey(proposal) || proposal.proposalId;
         } catch (error) {
             console.error(`[${new Date().toISOString()}] [ClickStack] published proposal ${instance.serverId} could not be loaded`, error);
@@ -590,6 +591,7 @@
                 const target = HOSTS.designs.find(id => isShown(doc.getElementById(id)));
                 const body = bodyOf('designs');
                 if (target && body) host(body, target);
+                global.BuildingOwnership?.mountDesign(body, { ...instance, id: key, proposal });
             } else global.selectAndHighlightProposal(key, null, false, false, true);
             highlightSection('designs', { ...instance, id: key });
         } finally {

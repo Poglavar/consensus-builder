@@ -290,7 +290,7 @@
         const caption = doc.createElement('span');
         caption.id = `${id}-label`;
         caption.className = 'click-stack__selector-label';
-        const captions = { designs: 'chooseDesign', built: 'chooseBuilding', parcels: 'chooseParcel', formed: 'chooseParcel',
+        const captions = { designs: 'chooseDesign', built: 'chooseBuilding', parcels: 'inspectionParcels', formed: 'chooseParcel',
             plans: 'choosePlan', agreements: 'chooseAgreement', permittedArea: 'chooseInstance', permitted: 'choosePermitted' };
         caption.textContent = translate(captions[section.kind] || 'chooseInstance', win);
         const select = doc.createElement('select');

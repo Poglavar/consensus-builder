@@ -1,5 +1,5 @@
-// The Ownership page of a standing building (the building section) and of a published design's buildings
-// (the design section), in 2D and 3D: the plots they stand on and the flats the indexes name (a sale offer,
+// Ownership for a standing building and Flats for a published building design in 2D and 3D.
+// Ownership lists the plots it stands on. Both list the flats the indexes name (a sale offer,
 // a developer round or a holding request), each with who holds it according to the reader's lens and
 // links to its sheet and to the plot or the flat. A building is not an asset of its own: a building with
 // one owner is held through its plot. While a plot or a flat has an offer on chain the page's tab
@@ -109,10 +109,10 @@
     const plotOfferReads = plots => plots.map(plot => root.PropertyOfferSync.list({ asset: root.PropertyOfferRecord.assetHash(plot.asset), status: 'open,committed,settled', limit: 5 })
         .then(result => { plot.offers = result.propertyOffers || []; }));
 
-    // A page opened before the parcels under it loaded (a design opened from a link) looks for its plots
+    // A building opened before the parcels under it loaded looks for its plots
     // again when it is redrawn or first shown, and then reads their offers and holders.
     async function refindPlots(state) {
-        if (state.status !== 'ready' || state.plots.length || state.refinding) return;
+        if (state.scope.design || state.status !== 'ready' || state.plots.length || state.refinding) return;
         const plots = findPlots(state);
         if (!plots.length) return;
         state.refinding = true;
@@ -128,7 +128,7 @@
 
     async function load(state) {
         const { city, scope } = state;
-        state.plots = findPlots(state);
+        if (!scope.design) state.plots = findPlots(state);
         const filter = scope.design ? { design: scope.design } : { xrayBuilding: scope.building };
         let offers = [], rounds = [], requests = [];
         const reads = plotOfferReads(state.plots);
@@ -228,18 +228,21 @@
         if (state.holders?.status === 'failed') page.append(el('p', 'sheet-note', state.holders.error));
         if (state.failed) page.append(el('p', 'sheet-note', t('building.partlyFailed', 'Some offers or requests for this building could not be read.')));
 
-        const land = el('section', 'property-offer-panel__section');
-        land.append(el('h4', '', t('building.land', 'The land it stands on')));
-        const plots = el('ul', 'property-market__list');
-        if (!state.plots.length) plots.append(el('li', 'sheet-note', t('building.noPlots', 'No loaded plot lies under this building. Zoom in to load the plots.')));
-        state.plots.forEach(plot => plots.append(row(state, { asset: plot.asset, market: marketState(plot.offers), linkText: t('viewPlot', 'Show the plot on the map') })));
-        land.append(plots);
+        const { scope } = state;
+        if (!scope.design) {
+            const land = el('section', 'property-offer-panel__section');
+            land.append(el('h4', '', t('building.land', 'The land it stands on')));
+            const plots = el('ul', 'property-market__list');
+            if (!state.plots.length) plots.append(el('li', 'sheet-note', t('building.noPlots', 'No loaded plot lies under this building. Zoom in to load the plots.')));
+            state.plots.forEach(plot => plots.append(row(state, { asset: plot.asset, market: marketState(plot.offers), linkText: t('viewPlot', 'Show the plot on the map') })));
+            land.append(plots);
+            page.append(land);
+        }
 
         const flats = el('section', 'property-offer-panel__section');
-        flats.append(el('h4', '', t('building.flats', 'Flats')));
-        const { scope } = state;
+        if (!scope.design) flats.append(el('h4', '', t('building.flats', 'Flats')));
         if (!scope.design && !scope.building) flats.append(el('p', 'sheet-note', t('building.noAddress', 'This building’s source gives it no id, so its flats have no address.')));
-        else if (!state.groups.length) flats.append(el('p', 'sheet-note', t('building.noFlats', 'No flat in this building has had an offer, a developer round or a holding request.')));
+        else if (!state.groups.length && !scope.design) flats.append(el('p', 'sheet-note', t('building.noFlats', 'No flat in this building has had an offer, a developer round or a holding request.')));
         state.groups.forEach((group, index) => {
             if (scope.design) flats.append(el('h5', '', t('building.numbered', 'Building {{number}}', { number: index + 1 })));
             const list = el('ul', 'property-market__list');
@@ -251,7 +254,7 @@
             flats.append(el('p', 'sheet-note', t('building.flatsNote', 'Listed: flats with an offer, a developer round or a holding request. X-ray shows every flat, with who holds it and its offers.')));
             if (scope.building && !state.groups.length) flats.append(xrayLink(state, scope.building, null));
         }
-        page.append(land, flats);
+        page.append(flats);
     }
 
     function mountScope(page, { id, city, scope, geometries }) {
@@ -300,12 +303,13 @@
      */
     function mountDesign(body, instance) {
         const proposal = root.proposalStorage?.getProposal?.(instance?.id) || instance?.proposal;
+        if (!proposal?.geometry?.buildings?.length && !proposal?.buildingProposal?.buildings?.length) return null;
         const cid = [instance?.serverId, root.DesignSync?.publishedCid?.(proposal, root.getBackendBase?.())].find(value => /^baf[a-z2-7]{56}$/.test(String(value || '')));
         if (!body || !cid) return null;
         body.querySelector(`:scope > [data-stack-page-key="${PAGE_KEY}"]`)?.remove();
         const page = el('div', 'building-ownership__page');
         page.dataset.stackPageKey = PAGE_KEY;
-        page.dataset.stackPageLabel = tt('panel.parcel.tabOwnership', 'Ownership');
+        page.dataset.stackPageLabel = t('building.flats', 'Flats');
         body.append(page);
         const features = root.ClickStackHits?.featuresFor?.('designs', instance) || [];
         return mountScope(page, { id: `design:${cid}`, city: canonicalCity(root.CityConfigManager?.getCurrentCityId?.() || root.resolveCurrentCityCode?.()), geometries: features.map(feature => feature.geometry), scope: { design: cid } });

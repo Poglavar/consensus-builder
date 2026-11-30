@@ -41,6 +41,21 @@ it('shows one neighbouring level on either side without dropping the rest of the
     expect(sections).toHaveLength(5);
 });
 
+it('skips the cadastral selector when the visible design already links to every parcel', () => {
+    const design = { id: 'layout', proposal: { cadastreParcelIds: ['p1', 'p2'] } };
+    const parcels = [{ id: 'p1' }, { id: 'p2' }];
+    const stack = model.expand(model.buildClickStack({ designs: [design], parcels }), 'parcels');
+    const section = stack.sections.find(row => row.kind === 'parcels');
+    expect(model.sectionForSelector(stack, section)).toMatchObject({ multi: false, instances: parcels });
+    expect(section.multi).toBe(true);
+    expect(model.contextFor('designs', design, { parcels })[0].instances).toEqual(parcels);
+
+    const withOtherParcel = { ...section, instances: [...parcels, { id: 'p3' }] };
+    expect(model.sectionForSelector(stack, withOtherParcel)).toBe(withOtherParcel);
+    const withFormed = model.expand(model.buildClickStack({ designs: [design], parcels, formed: [{ id: 'plot' }] }), 'parcels');
+    expect(model.sectionForSelector(withFormed, section)).toBe(section);
+});
+
 it('keeps a planning designation at the spot beside an observed building, in 2D and 3D alike', () => {
     // A listed building's designation (planning/restrictions.js unknownBaseItems) is a fact about the building.
     const listed = { id: 'restriction:gb:1', item: { role: 'permitted', assessment: { status: 'prohibited', meaning: 'restriction' } } };

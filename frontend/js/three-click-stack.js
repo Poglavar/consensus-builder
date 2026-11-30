@@ -246,7 +246,7 @@
                 body.id = `three-click-stack-${section.kind}-content`;
                 body.setAttribute('role', 'region');
                 body.setAttribute('aria-labelledby', name.id);
-                if (keepBody) global.ClickStackRelations?.updateSelector(section, body, global, state.input?.plans);
+                if (keepBody) global.ClickStackRelations?.updateSelector(model.sectionForSelector(stack, section), body, global, state.input?.plans);
                 card.appendChild(body);
             } else {
                 const body = doc.createElement('div');
@@ -327,7 +327,7 @@
             }
             if (kind === 'designs') body.insertBefore(global.ClickStackRelations.renderDesignActions(instance, doc, global, { share: !body.querySelector('#proposal-details-panel') }), body.firstChild);
             const section = state.stack.sections.find(item => item.kind === kind);
-            const selector = global.ClickStackRelations?.renderSelector(section, doc, global, state.input?.plans);
+            const selector = global.ClickStackRelations?.renderSelector(model.sectionForSelector(state.stack, section), doc, global, state.input?.plans);
             if (selector) body.insertBefore(selector, body.firstChild);
             if (kind === 'plans') global.ClickStackNavigation?.agreements(body, state.input.agreements || [], state.agreementGroup);
             global.ClickStackNavigation?.content(body, kind, instance.id);
