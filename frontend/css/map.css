@@ -929,6 +929,16 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     height: 100%;
 }
 
+/* Fractional zoom can leave a hairline between raster tiles on phones. A one-pixel overlap
+   covers the gap, and normal compositing keeps the overlap from drawing a bright edge. */
+@media (max-width: 767.98px) {
+    #map .raster-basemap img.leaflet-tile {
+        min-width: calc(var(--raster-tile-width) + 1px);
+        min-height: calc(var(--raster-tile-height) + 1px);
+        mix-blend-mode: normal;
+    }
+}
+
 /* Spinner cursor when fetching/merging parcels */
 #map.fetching-parcels {
     cursor: wait;

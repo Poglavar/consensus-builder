@@ -102,6 +102,24 @@ test.describe('Basemap and layer controls @features', () => {
     expect(switched.to).not.toBe(switched.from);
   });
 
+  test('phone raster tiles overlap at fractional zoom without bright seams', async ({ mockApi: page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/?city=zg&at=45.765823375,15.977967678,15.97');
+    await waitForMapReady(page);
+    const tile = page.locator('#map .leaflet-tile-pane img.leaflet-tile').first();
+
+    for (const [source, gridSize] of [['openstreetmap', 256], ['maptiler', 512]] as const) {
+      await page.evaluate(key => {
+        const w = window as any;
+        w.BasemapManager.applyBasemap(w.map, key);
+      }, source);
+      await expect.poll(() => tile.evaluate((image: HTMLImageElement) => {
+        const style = getComputedStyle(image);
+        return [image.style.width, style.width, style.height, style.mixBlendMode];
+      })).toEqual([`${gridSize}px`, `${gridSize + 1}px`, `${gridSize + 1}px`, 'normal']);
+    }
+  });
+
   test('applyBasemap syncs the tile source selector back to the applied key', async ({ mockApi: page }) => {
     await page.goto('/');
     await waitForMapReady(page);

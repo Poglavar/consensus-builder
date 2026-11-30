@@ -123,6 +123,14 @@
                 maxNativeZoom: config.options.maxNativeZoom ?? config.options.maxZoom });
         }
 
+        layer.on('add', function () {
+            var container = layer.getContainer();
+            var size = layer.getTileSize();
+            container.classList.add('raster-basemap');
+            container.style.setProperty('--raster-tile-width', size.x + 'px');
+            container.style.setProperty('--raster-tile-height', size.y + 'px');
+        });
+
         layer.on('tileerror', function (error) {
             var tile = error.tile;
             if (!tile) return;
