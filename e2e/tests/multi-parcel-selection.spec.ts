@@ -13,7 +13,7 @@ test.describe('Multi-parcel selection @core', () => {
     await showSelectionDesignTab(page);
     const panel = page.locator('#parcel-info-panel');
     await parcelTab(page, 'selected-parcels-tab').click();
-    await expect(panel.locator('#info-tab .selected-parcel-item')).toHaveCount(0);
+    await expect(panel.locator('#measurements-tab .selected-parcel-item')).toHaveCount(0);
     const rows = panel.locator('#selected-parcels-content .selected-parcel-item');
     await expect(rows).toHaveCount(2);
     const ids = [PARCEL_ID, 'HR-335754-1235'];

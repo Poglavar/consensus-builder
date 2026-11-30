@@ -138,8 +138,7 @@
     // The Info tab's collapsed History section (proposals/parcel-history-card.js renderSection) for
     // the cadastral parcels this live parcel stands on, by the parcel menu's rule; none for open
     // ground or when the panel shows no single parcel (feature null).
-    function renderParcelHistory(feature) {
-        const host = global.document.getElementById('parcel-history-section');
+    function renderParcelHistory(feature, host = global.document.getElementById('parcel-history-section')) {
         if (!host) return;
         let historyIds = [];
         if (feature) {
@@ -179,40 +178,7 @@
         }
     }
 
-    function showParcelInfoPanel(feature) {
-        const panel = global.document.getElementById('parcel-info-panel');
-        const refreshingHostedParcel = panel?.classList.contains('visible')
-            && !!panel.closest?.('#click-stack')
-            && resolveParcelId(feature) !== null
-            && String(global.selectedParcelId ?? '') === resolveParcelId(feature);
-        if (!global.ClickStack.isDriving() && !refreshingHostedParcel) {
-            return global.ClickStack.showParcel(feature);
-        }
-        global.PlanningViews?.select(null);
-        bindParcelPanelControls();
-        renderParcelHistory(feature);
-        const props = feature?.properties || {};
-        // The record's area, else its geometry's (a provider with no area field, such as HMLR).
-        const area = global.ParcelMenuModel.featureArea(feature, global.turf) ?? 0;
-        const formattedArea = area ? CbFormat.formatArea(area) : 'N/A';
-
-        const estimate = global.ParcelPriceModel
-            ? global.ParcelPriceModel.buildEstimate(props, area,
-                global.CityMoney.currentLandPriceOptions('land', global.EconomicSources.locationOf(feature)))
-            : { amount: null, currency: null, basis: 'unavailable' };
-        const formattedPrice = estimate.amount === null
-            ? 'N/A'
-            : CbFormat.formatMoney(estimate.amount, estimate.currency, { maxFractionDigits: 0 });
-
-        const blockLabel = tParcel('panel.parcel.metrics.block', {}, 'Block');
-        const notPartOfBlockLabel = tParcel('panel.parcel.block.notPart', {}, 'Not part of a block');
-        const areaLabel = tParcel('panel.parcel.metrics.area', {}, 'Area');
-        const marketPriceLabel = estimate.basis === 'area-model'
-            ? tParcel('economicSources.modeled', { rate: CbFormat.formatMoney(estimate.rate, estimate.currency, { maxFractionDigits: 2 }) },
-                `Modeled area estimate (${CbFormat.formatMoney(estimate.rate, estimate.currency, { maxFractionDigits: 2 })}/m²)`)
-            : tParcel('panel.parcel.metrics.marketPrice', {}, 'Est. price');
-        const economicEvidence = global.EconomicSourceSettings?.describe(estimate.economicSource, global) || '';
-
+    function parcelIdOf(feature) {
         const normalizedParcelId = resolveParcelId(feature);
         const brojCestice = feature.properties.BROJ_CESTICE ?? feature.properties.broj_cestice;
         const maticniBrojKo = feature.properties.MATICNI_BROJ_KO ?? feature.properties.maticni_broj_ko ?? (feature.properties.cadastralMunicipality && feature.properties.cadastralMunicipality.id);
@@ -227,6 +193,10 @@
                 parcelId = `HR-${municipalityStr}-${numberStr}`;
             }
         }
+        return parcelId;
+    }
+
+    function parcelIdentity(feature, parcelId) {
         const parcelKey = parcelId ? parcelId.toString() : '';
         const identityFeature = global.LiveParcelFabric?.peek?.(parcelKey) || feature;
         const identityProps = identityFeature.properties || {};
@@ -262,6 +232,35 @@
             ? `<div class="parcel-identity-note" role="note" data-original-parcel-boundary data-i18n-key="${sourceNoteKey}">${tParcel(sourceNoteKey, {}, 'This is the original cadastral parcel. Applied designs have replaced it in the working map. Its original boundary is highlighted.')}</div>`
             : '';
 
+        return { parcelKey, identityFeature, identityKind, identityTitle, displayId, identityNoteHtml, sourceNoteHtml };
+    }
+
+    function renderParcelMeasurements(container, feature, parcelId = parcelIdOf(feature), { model = false, historyHost } = {}) {
+        if (!container || !feature) return;
+        const { parcelKey, displayId, identityNoteHtml, sourceNoteHtml } = parcelIdentity(feature, parcelId);
+        const priceSourceId = model ? 'model-parcel-price-source' : 'parcel-price-source';
+        const props = feature?.properties || {};
+        // The record's area, else its geometry's (a provider with no area field, such as HMLR).
+        const area = global.ParcelMenuModel.featureArea(feature, global.turf);
+        const formattedArea = CbFormat.formatArea(area, { missing: tParcel('panel.parcel.measurements.unavailable', {}, 'Unavailable') });
+
+        const estimate = global.ParcelPriceModel
+            ? global.ParcelPriceModel.buildEstimate(props, area,
+                global.CityMoney.currentLandPriceOptions('land', global.EconomicSources.locationOf(feature)))
+            : { amount: null, currency: null, basis: 'unavailable' };
+        const formattedPrice = estimate.amount === null
+            ? 'N/A'
+            : CbFormat.formatMoney(estimate.amount, estimate.currency, { maxFractionDigits: 0 });
+
+        const blockLabel = tParcel('panel.parcel.metrics.block', {}, 'Block');
+        const notPartOfBlockLabel = tParcel('panel.parcel.block.notPart', {}, 'Not part of a block');
+        const areaLabel = tParcel('panel.parcel.metrics.area', {}, 'Area');
+        const marketPriceLabel = estimate.basis === 'area-model'
+            ? tParcel('economicSources.modeled', { rate: CbFormat.formatMoney(estimate.rate, estimate.currency, { maxFractionDigits: 2 }) },
+                `Modeled area estimate (${CbFormat.formatMoney(estimate.rate, estimate.currency, { maxFractionDigits: 2 })}/m²)`)
+            : tParcel('panel.parcel.metrics.marketPrice', {}, 'Est. price');
+        const economicEvidence = global.EconomicSourceSettings?.describe(estimate.economicSource, global) || '';
+
         const blockName = typeof global.parcelBlockNameForId === 'function'
             ? global.parcelBlockNameForId(parcelId)
             : null;
@@ -280,6 +279,62 @@
             // tab (Detect block button); this row only reports block membership.
             blockHtml = `<span class="parcel-block-none" data-i18n-key="panel.parcel.block.notPart">${notPartOfBlockLabel}</span>`;
         }
+
+        const content = `
+        ${identityNoteHtml}
+        <div class="parcel-metric-row">
+            <dl class="metric-group">
+                <dt class="metric-label" data-i18n-key="panel.parcel.metrics.area">${areaLabel}</dt>
+                <dd class="metric-value">${formattedArea}</dd>
+            </dl>
+            <dl class="metric-group">
+                <dt class="metric-label">${marketPriceLabel}</dt>
+                <dd class="metric-value" title="${escapeHtml(economicEvidence)}" ${estimate.economicSource ? `aria-describedby="${priceSourceId}"` : ''}>${formattedPrice}</dd>
+            </dl>
+        </div>
+        ${estimate.economicSource ? `<p id="${priceSourceId}" class="economic-source-note parcel-price-source"></p>` : ''}
+        <div class="parcel-measurement-comparison" data-parcel-measurement-comparison></div>
+        <div class="parcel-metric-row">
+            <dl class="metric-group">
+                <dt class="metric-label" data-i18n-key="panel.parcel.metrics.block">${blockLabel}</dt>
+                <dd class="metric-value">${blockHtml}</dd>
+            </dl>
+        </div>
+        ${sourceNoteHtml}
+        ${(typeof ensNameLineHtml === 'function' && parcelId) ? ensNameLineHtml(parcelEnsName(parcelId)) : ''}
+        ${model ? '' : '<div id="roadMeasurements" hidden></div>'}
+    `;
+
+        const previousCopy = container.querySelector('.parcel-info-id');
+        const focusedId = global.document.activeElement === previousCopy ? previousCopy?.value : null;
+        container.innerHTML = content;
+        if (parcelKey) {
+            const copyButton = createParcelIdCopyButton(parcelKey, displayId || parcelKey);
+            container.prepend(copyButton);
+            if (focusedId === parcelKey) copyButton.focus({ preventScroll: true });
+        }
+        const priceSource = container.querySelector('.parcel-price-source') || global.document.getElementById(priceSourceId);
+        if (priceSource) global.EconomicSourceSettings?.renderSource(priceSource, estimate.economicSource, global);
+        global.ParcelMeasurements?.prepare(container.querySelector('[data-parcel-measurement-comparison]'), feature, parcelKey,
+            model ? 'parcel-panel-' : 'map-parcel-panel-');
+        global.PlanningViews?.showParcelEvidence(container, parcelId);
+        if (historyHost) renderParcelHistory(feature, historyHost);
+    }
+
+    function showParcelInfoPanel(feature) {
+        const panel = global.document.getElementById('parcel-info-panel');
+        const refreshingHostedParcel = panel?.classList.contains('visible')
+            && !!panel.closest?.('#click-stack')
+            && resolveParcelId(feature) !== null
+            && String(global.selectedParcelId ?? '') === resolveParcelId(feature);
+        if (!global.ClickStack.isDriving() && !refreshingHostedParcel) {
+            return global.ClickStack.showParcel(feature);
+        }
+        global.PlanningViews?.select(null);
+        bindParcelPanelControls();
+        renderParcelHistory(feature);
+        const parcelId = parcelIdOf(feature);
+        const { parcelKey, identityFeature, identityKind, identityTitle, displayId } = parcelIdentity(feature, parcelId);
 
         const storage = (typeof global.Proposals !== 'undefined' && global.Proposals.storage) ? global.Proposals.storage : global.proposalStorage;
         const allParcelProposals = storage && typeof storage.getProposalsForParcel === 'function'
@@ -397,31 +452,6 @@
             </button>
         ` : '';
 
-        const infoContent = `
-        ${identityNoteHtml}
-        <div class="parcel-metric-row">
-            <dl class="metric-group">
-                <dt class="metric-label" data-i18n-key="panel.parcel.metrics.area">${areaLabel}</dt>
-                <dd class="metric-value">${formattedArea}</dd>
-            </dl>
-            <dl class="metric-group">
-                <dt class="metric-label">${marketPriceLabel}</dt>
-                <dd class="metric-value" title="${escapeHtml(economicEvidence)}" aria-describedby="parcel-price-source">${formattedPrice}</dd>
-            </dl>
-        </div>
-        ${estimate.economicSource ? '<p id="parcel-price-source" class="economic-source-note parcel-price-source"></p>' : ''}
-        <div class="parcel-metric-row">
-            <dl class="metric-group">
-                <dt class="metric-label" data-i18n-key="panel.parcel.metrics.block">${blockLabel}</dt>
-                <dd class="metric-value">${blockHtml}</dd>
-            </dl>
-        </div>
-        ${sourceNoteHtml}
-        ${(typeof ensNameLineHtml === 'function' && parcelId) ? ensNameLineHtml(parcelEnsName(parcelId)) : ''}
-        <div id="roadMeasurements" hidden>
-        </div>
-    `;
-
         const proposeContent = `
         <div id="parcel-proposal-actions" class="parcel-proposal-actions">
             <div id="parcel-proposal-primary-actions"></div>
@@ -446,7 +476,7 @@
 
         const titleElement = global.document.getElementById('parcel-info-title');
         if (titleElement) {
-            const broj = brojCestice;
+            const broj = feature.properties?.BROJ_CESTICE ?? feature.properties?.broj_cestice;
             const displayParcelId = parcelId;
             const brojValue = broj ? broj.toString() : '';
             const fallbackTitle = tParcel('panel.parcel.title', {}, 'Parcel Info');
@@ -508,26 +538,23 @@
             }
         }
 
-        const infoPanel = global.document.getElementById('info-content');
-        const previousCopy = infoPanel.querySelector('.parcel-info-id');
-        const focusedId = global.document.activeElement === previousCopy ? previousCopy?.value : null;
-        infoPanel.innerHTML = infoContent;
-        if (parcelKey) {
-            const copyButton = createParcelIdCopyButton(parcelKey, displayId || parcelKey);
-            infoPanel.prepend(copyButton);
-            if (focusedId === parcelKey) copyButton.focus({ preventScroll: true });
-        }
-        // The estimate's land rate source as visible text (the 3D panel and Plan stats show theirs alike).
-        const priceSource = global.document.getElementById('parcel-price-source');
-        if (priceSource) global.EconomicSourceSettings?.renderSource(priceSource, estimate.economicSource, global);
+        renderParcelMeasurements(global.document.getElementById('info-content'), feature, parcelId);
         global.document.getElementById('selected-parcels-content').innerHTML = '';
         setSelectedParcelsTabCount(0);
-        global.PlanningViews?.showParcelEvidence(global.document.getElementById('info-content'), parcelId);
 
         const adContent = global.document.getElementById('parcel-ad-content');
         if (adContent) {
+            const parcelAds = global.Parcels?.adParcels || global.ParcelsAdParcels;
+            const listing = parcelAds?.getAdLink?.(parcelId);
+            let adLink = null;
+            if (listing) {
+                try { adLink = new URL(listing, global.location.href).toString(); } catch (_) { /* invalid listing */ }
+            }
             adContent.hidden = !adLink;
-            adContent.innerHTML = adLink ? `${adButtonHtml}
+            adContent.innerHTML = adLink ? `
+            <button type="button" class="btn btn-success btn-sm parcel-ad-link-btn"
+                onclick="(window.toggleAdActionsDialog || function(){}) (${inlineJsArg(adLink)}); return false;"
+                data-i18n-key="panel.parcel.forSale">${tParcel('panel.parcel.forSale', {}, 'For sale')}</button>
             <div class="parcel-ad-dialog" id="parcel-ad-dialog" data-ad-link="${escapeHtml(adLink)}" hidden>
                 <button type="button" class="btn btn-sm"
                     onclick="window.open(${inlineJsArg(adLink)}, '_blank', 'noopener,noreferrer'); return false;">
@@ -683,6 +710,7 @@
         showParcelInfoPanel,
         createParcelIdCopyButton,
         renderParcelHistory,
+        renderParcelMeasurements,
         setProposalsTabCount,
         setSelectedParcelsTabCount,
         resetMeasureAsRoadButton,

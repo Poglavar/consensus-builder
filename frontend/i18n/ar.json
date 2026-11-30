@@ -3825,7 +3825,14 @@
             },
             "closeAria": "إغلاق لوحة معلومات قطعة الأرض المساحية",
             "tabOwnership": "الملكية",
-            "ownershipLive": "عروض على السلسلة"
+            "ownershipLive": "عروض على السلسلة",
+            "measurements": {
+                "permitted": "مسموح به",
+                "costs": "القيمة والتكاليف",
+                "unavailable": "غير متاح",
+                "permittedConditional": "المسموح به هو ما تمنحه القواعد؛ يلزم ما يلي للحصول على {{floorArea}} إضافية: {{condition}}"
+            },
+            "tabMeasurements": "القياسات"
         },
         "proposal": {
             "market": {

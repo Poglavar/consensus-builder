@@ -345,9 +345,10 @@ test.describe('3D rendering and controls @features', () => {
     await expect(page.locator('#three-click-stack .click-stack__section[data-kind="parcels"].is-expanded')).toBeVisible();
     const parcelPanel = page.locator('#three-click-stack .three-mode-parcel-panel');
     await expect(page.locator('#three-click-stack [data-page="actions"]')).toHaveAttribute('aria-selected', 'true');
-    await page.locator('#three-click-stack [data-page="stats"]').click();
+    await page.locator('#three-click-stack [data-page="measurements"]').click();
     await expect(parcelPanel).toBeVisible();
-    // The sale price slider reprices the Built / Planned / Proposed comparison; the built value follows it.
+    await parcelPanel.locator('.parcel-measurement-costs > summary').press('Enter');
+    // The sale price slider reprices the Built / Permitted / Proposed comparison.
     const priceSlider = parcelPanel.locator('[data-role="sale-slider"]');
     const valueReadout = parcelPanel.locator('[data-cell="value:built"]');
     const initialPrice = Number(await priceSlider.inputValue());

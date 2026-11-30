@@ -116,6 +116,7 @@
                 const on = tab.dataset.page === active;
                 tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1;
             });
+            if (active === 'parcel-measurements-tab' || active === 'measurements') win.ParcelMeasurements?.opened(body);
         }
         function sync() {
             if (!body.isConnected) return;
@@ -170,7 +171,7 @@
             }
             if (!pages.length) return;
             const fundingOverview = kind === 'agreements' && body.querySelector('[data-agreement-funding-goal]');
-            const priority = key => fundingOverview && key === 'agreement-overview' ? -1 : key === 'actions' ? 0 : /(^info$|overview$|info-tab$)/.test(key) ? 1
+            const priority = key => fundingOverview && key === 'agreement-overview' ? -1 : key === 'actions' ? 0 : /(^info$|overview$|(?:^|-)measurements(?:-tab)?$)/.test(key) ? 1
                 : key === 'stats-analysis' || key === 'stats' ? 1.5
                 : /^(relation-|parcel-(proposals|selected-parcels)-tab)|^design-(inputs|outputs)$|^agreement-(inputs|outputs|persons)$/.test(key) ? 2
                 : key === 'parcel-tools-tab' ? 4 : 3;

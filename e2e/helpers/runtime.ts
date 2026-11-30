@@ -193,8 +193,11 @@ export async function expandStackSection(page: Page, kind: string): Promise<void
 // the rich Designs list and its original controls. The parcel section
 // shows only the actions the panel does not offer (Compare, Use as site) as [data-command] buttons.
 export const parcelTab = (page: Page, tabId: string) => {
-  const key = tabId === 'propose-tab' ? 'actions' : `parcel-${tabId}`;
-  return page.locator(`#parcel-info-panel [data-parcel-tab-id="${tabId}"]:visible, #click-stack .click-stack__content-tabs [data-page="${key}"]`);
+  // `info-tab` remains a test-facing alias so older scenarios can describe the
+  // parcel's information view without coupling every call site to the UI id.
+  const normalized = tabId === 'info-tab' ? 'measurements-tab' : tabId;
+  const key = normalized === 'propose-tab' ? 'actions' : `parcel-${normalized}`;
+  return page.locator(`#parcel-info-panel [data-parcel-tab-id="${normalized}"]:visible, #click-stack .click-stack__content-tabs [data-page="${key}"]`);
 };
 
 // Before / after folds the click stack to its rows; the Design row shows its card again. A
@@ -301,7 +304,7 @@ export async function openParcel(page: Page, tab = 'info', id = PARCEL_ID): Prom
   await expect(clickStack(page)).toBeVisible();
   await expandStackSection(page, 'parcels');
   await expect(stackSection(page, 'parcels').locator('#parcel-info-panel')).toBeVisible();
-  if (tab === 'info') await parcelTab(page, 'info-tab').click();
+  if (tab === 'info') await parcelTab(page, 'measurements-tab').click();
   else if (tab === 'proposals' || tab === 'design') await parcelTab(page, 'propose-tab').click();
   else if (tab === 'tools') await parcelTab(page, 'tools-tab').click();
   await expect(page.locator('#parcel-info-panel')).toBeVisible();

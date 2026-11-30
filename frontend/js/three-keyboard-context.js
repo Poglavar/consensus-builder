@@ -19,7 +19,7 @@
     function isNativeControlActivation(target, key) {
         const tagName = tagNameOf(target);
         if (key !== 'Enter' && key !== ' ') return false;
-        return tagName === 'BUTTON' || tagName === 'A';
+        return tagName === 'BUTTON' || tagName === 'A' || tagName === 'SUMMARY';
     }
 
     // A widget that moves focus between its own controls with the arrow keys, Home and End (a roving

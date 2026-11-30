@@ -34,7 +34,11 @@ for (const width of [1280, 390]) {
     const parcels2d = stack2d.locator('.click-stack__section[data-kind="parcels"]');
     await expect(parcels2d).toBeVisible();
     await expect(parcels2d.locator('#parcel-info-panel')).toBeVisible();
-    await expect(stack2d.locator('[data-page="parcel-info-tab"]')).toBeVisible();
+    await expect(stack2d.locator('[data-page="parcel-measurements-tab"]')).toBeVisible();
+    const mapMeasurements = parcels2d.locator('.parcel-measurement-comparison > table');
+    await expect(mapMeasurements.locator('thead')).toContainText('Permitted');
+    await expect(mapMeasurements.locator('tbody tr:first-child td:first-of-type')).toContainText('m²');
+    const measuredOnMap = await mapMeasurements.innerText();
     const row2d = parcels2d.locator('.click-stack__row');
     await expect(row2d).toHaveAttribute('aria-expanded', 'true');
     await expect(parcels2d.locator('.click-stack__heading')).toHaveJSProperty('tagName', 'H2');
@@ -137,9 +141,10 @@ for (const width of [1280, 390]) {
     expect(row3dStyle.size).toBe('15px');
     expect(parseFloat(row3dStyle.minHeight)).toBeGreaterThanOrEqual(36);
 
-    await parcels3d.locator('[data-page="stats"]').click();
+    await parcels3d.locator('[data-page="measurements"]').click();
     const parcelPanel = parcels3d.locator('.three-mode-parcel-panel');
     await expect(parcelPanel).toBeVisible();
+    await expect(parcelPanel.locator('.parcel-measurement-comparison > table')).toHaveText(measuredOnMap, { useInnerText: true });
     const tableSemantics = await parcelPanel.evaluate(panel => {
       const table = panel.querySelector('table')!;
       const sliders = [...panel.querySelectorAll<HTMLInputElement>('input[type="range"]')];

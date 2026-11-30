@@ -1740,10 +1740,10 @@
                     aria-label="Design" title="Design" data-i18n-key="proposalDrafts.tabs.design" data-i18n-attr="aria-label,title"><i
                         class="fas fa-pen" aria-hidden="true"></i></button>
                 <button type="button" class="cb-tab parcel-tab-btn parcel-tab-btn--icon" role="tab" aria-selected="false"
-                    id="parcel-info-tab-button" aria-controls="info-tab" data-parcel-tab-id="info-tab"
-                    onclick="(window.Parcels?.proposals?.switchParcelTab || window.switchParcelTab || function(){})(this, 'info-tab')"
-                    aria-label="Info" title="Info" data-i18n-key="panel.parcel.tabInfo" data-i18n-attr="aria-label,title"><i
-                        class="fas fa-circle-info" aria-hidden="true"></i></button>
+                    id="parcel-measurements-tab-button" aria-controls="measurements-tab" data-parcel-tab-id="measurements-tab"
+                    onclick="(window.Parcels?.proposals?.switchParcelTab || window.switchParcelTab || function(){})(this, 'measurements-tab')"
+                    aria-label="Measurements" title="Measurements" data-i18n-key="panel.parcel.tabMeasurements" data-i18n-attr="aria-label,title"><i
+                        class="fas fa-ruler-combined" aria-hidden="true"></i></button>
                 <button type="button" class="cb-tab parcel-tab-btn" role="tab" aria-selected="false"
                     id="parcel-selected-parcels-tab-button" aria-controls="selected-parcels-tab" data-parcel-tab-id="selected-parcels-tab" hidden
                     onclick="(window.Parcels?.proposals?.switchParcelTab || window.switchParcelTab || function(){})(this, 'selected-parcels-tab')"><span
@@ -1768,8 +1768,7 @@
             </div>
 
             <div class="panel-body">
-                <!-- Info Tab -->
-                <div id="info-tab" class="parcel-tab-content" role="tabpanel" aria-labelledby="parcel-info-tab-button" hidden>
+                <div id="measurements-tab" class="parcel-tab-content" role="tabpanel" aria-labelledby="parcel-measurements-tab-button" hidden>
                     <div id="info-content"></div>
                     <!-- The parcel's permanent history, fetched the first time it is opened. -->
                     <div id="parcel-history-section"></div>
@@ -2249,6 +2248,7 @@
             // Existing buildings: shared height/extrusion rules, the provider core,
             // and the client routing every building read through the backend.
             'js/building-extrusion.js',
+            'js/building-height.js',
             'js/footprint-provider.js',
             'js/building-cells.js?v=20261030-source-lists',
             'js/building-source-client.js?v=20261030-source-lists',
@@ -2362,6 +2362,9 @@
             'js/parcels/ui/box-select.js',
             'js/parcels/share-format.js',
             'js/parcels/parcel-set-proposals.js',
+            'js/proposals/gain.js',
+            'js/parcels/ui/measurement-comparison.js',
+            'js/parcels/ui/measurements.js',
             'js/parcels/ui/parcel-panel.js?v=20261031-inspector-organization',
             'js/parcels/ui/locate.js',
             'js/parcels/ui/road.js?v=20261027-stack-semantics',

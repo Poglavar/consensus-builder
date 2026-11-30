@@ -2103,7 +2103,14 @@
             },
             "closeAria": "Zatvori panel s podacima o čestici",
             "tabOwnership": "Vlasništvo",
-            "ownershipLive": "ponude na lancu"
+            "ownershipLive": "ponude na lancu",
+            "measurements": {
+                "permitted": "Dopušteno",
+                "costs": "Vrijednost i troškovi",
+                "unavailable": "Nedostupno",
+                "permittedConditional": "Dopušteno je ono što pravila odobravaju; za još {{floorArea}} potrebno je: {{condition}}"
+            },
+            "tabMeasurements": "Mjerenja"
         },
         "proposal": {
             "copyId": "Kopiraj lokalni ID",

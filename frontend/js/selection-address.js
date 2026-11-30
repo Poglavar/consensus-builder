@@ -14,7 +14,7 @@
     const PARCEL_TAB = 'parcelTab';
     const parcelPages = {
         actions: ['actions'],
-        info: ['parcel-info-tab', 'info'],
+        measurements: ['parcel-measurements-tab', 'measurements'],
         designs: ['parcel-proposals-tab', 'relation-designs'],
         ownership: ['parcel-ownership-tab'],
         tools: ['parcel-tools-tab']
@@ -23,6 +23,7 @@
     const parcelTabForPage = key => Object.keys(parcelPages).find(tab => parcelPages[tab].includes(key)) || null;
     const parcelTabFromSearch = search => {
         const tab = new URLSearchParams(search).get(PARCEL_TAB);
+        if (tab === 'info') return 'measurements';
         return pagesForParcelTab(tab).length ? tab : null;
     };
 

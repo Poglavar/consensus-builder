@@ -3706,7 +3706,14 @@
             },
             "closeAria": "Fermer le panneau d’informations de la parcelle",
             "tabOwnership": "Propriété",
-            "ownershipLive": "offres sur la chaîne"
+            "ownershipLive": "offres sur la chaîne",
+            "measurements": {
+                "permitted": "Autorisé",
+                "costs": "Valeur et coûts",
+                "unavailable": "Indisponible",
+                "permittedConditional": "La surface autorisée est celle accordée par les règles ; {{floorArea}} supplémentaires nécessitent : {{condition}}"
+            },
+            "tabMeasurements": "Mesures"
         },
         "proposal": {
             "market": {

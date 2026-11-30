@@ -67,23 +67,24 @@
     }
     // Every building of `kind` in the cells covering a WGS84 box [w, s, e, n], each cell from the sources
     // in use there (map-core.js buildingCellsFor), through the page's one cell loader.
-    // → { items: [{ ...item, source }], failed, retryAfter }
+    // → { items: [{ ...item, source }], complete, failed, retryAfter }
     async function loadBox({ kind, box, signal }, { global = window } = {}) {
         const { cells, sources, combine } = global.buildingCellsFor(box);
         const items = [];
-        if (!cells.length || !sources.length) return { items, failed: 0, retryAfter: null };
+        if (!cells.length || !sources.length) return { items, complete: false, failed: 0, retryAfter: null };
         const summary = await global.BuildingCellLoader.load({ kind, sources, combine, cells, signal, onCell: (_cell, result) => {
             if (!result.failed) items.push(...result.items);
         } });
+        const complete = summary.loaded === cells.length && !summary.incomplete && !summary.unsupported;
         // Sources meeting over a cell line, or merged ones, are layered in list order (building-cells.js).
         const turf = global.turf;
         if (turf && global.BuildingCells && new Set(items.map(item => item.source)).size > 1) {
             const footprintOf = item => item.geometry || global.buildingFootprintFromFaces?.(item.faces, turf)?.geometry || null;
             const keyed = items.map((item, index) => ({ key: index, source: item.source, geometry: footprintOf(item) }));
             const out = global.BuildingCells.layeredOut(keyed, sources, turf);
-            return { items: items.filter((_item, index) => !out.has(index)), failed: summary.failed, retryAfter: summary.retryAfter };
+            return { items: items.filter((_item, index) => !out.has(index)), complete, failed: summary.failed, retryAfter: summary.retryAfter };
         }
-        return { items, failed: summary.failed, retryAfter: summary.retryAfter };
+        return { items, complete, failed: summary.failed, retryAfter: summary.retryAfter };
     }
     const api = { requestCell, requestPoint, loadBox };
     if (typeof window !== 'undefined') {

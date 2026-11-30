@@ -215,7 +215,7 @@ test.describe('Map context actions @features', () => {
     await expect(parcels).toBeVisible();
     const panel = page.locator('#parcel-info-panel');
     await parcelTab(page, 'info-tab').click();
-    await expect(panel.locator('[data-parcel-tab-id="info-tab"]')).toHaveAttribute('aria-selected', 'true');
+    await expect(panel.locator('[data-parcel-tab-id="measurements-tab"]')).toHaveAttribute('aria-selected', 'true');
     await expect(panel.locator('[data-original-parcel-boundary]')).toContainText('Its original boundary is highlighted.');
     expect(await panel.locator('#info-content').evaluate(el => !!el.querySelector('[data-original-parcel-boundary]'))).toBe(true);
     await page.evaluate(() => (window as any).ClickStack.collapse());

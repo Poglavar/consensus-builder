@@ -643,36 +643,36 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     color: var(--cb-danger);
 }
 
-.three-mode-parcel-panel .parcel-panel-table {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-table {
     width: 100%;
     border-collapse: collapse;
 }
 
-.three-mode-parcel-panel .parcel-panel-table th,
-.three-mode-parcel-panel .parcel-panel-table td {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-table th,
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-table td {
     text-align: right;
     padding: 2px 0 2px 6px;
     white-space: nowrap;
 }
 
-.three-mode-parcel-panel .parcel-panel-table th:first-child,
-.three-mode-parcel-panel .parcel-panel-table td:first-child {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-table th:first-child,
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-table td:first-child {
     text-align: left;
     color: var(--cb-text-muted);
     padding-right: 8px;
 }
 
-.three-mode-parcel-panel .parcel-panel-table th {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-table th {
     font-size: var(--cb-text-sm);
     font-weight: var(--cb-weight-semibold);
     color: var(--cb-text-muted);
 }
 
-.three-mode-parcel-panel .parcel-panel-table thead th {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-table thead th {
     border-bottom: 1px solid var(--cb-line);
 }
 
-.three-mode-parcel-panel .parcel-panel-note {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-note {
     font-size: var(--cb-text-sm);
     color: var(--cb-text-muted);
     margin: var(--cb-space-1) 0 var(--cb-space-2);
@@ -680,22 +680,22 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 }
 
 /* A column the parcel has no figures for (no permitted massing loaded, no proposed massing). */
-.three-mode-parcel-panel .parcel-panel-table .is-unavailable {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-table .is-unavailable {
     color: var(--cb-text-faint);
     opacity: 0.55;
 }
 
-.three-mode-parcel-panel .parcel-panel-table td.gain-positive {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-table td.gain-positive {
     color: var(--cb-success);
     font-weight: 700;
 }
 
-.three-mode-parcel-panel .parcel-panel-table td.gain-negative {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-table td.gain-negative {
     color: var(--cb-danger);
     font-weight: 700;
 }
 
-.three-mode-parcel-panel .parcel-panel-slider-label {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-slider-label {
     display: block;
     font-size: var(--cb-text-sm);
     font-weight: var(--cb-weight-semibold);
@@ -703,31 +703,42 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     padding-top: 4px;
 }
 
-.three-mode-parcel-panel .parcel-panel-slider-label:first-of-type {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-slider-label:first-of-type {
     border-top: 1px solid var(--cb-line);
 }
 
 /* The all-in cost's parts, under a disclosure below the comparison table. */
-.three-mode-parcel-panel .parcel-panel-cost-details {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) :is(.parcel-panel-cost-details, .parcel-measurement-costs) {
     margin: 0 0 var(--cb-space-2);
     font-size: var(--cb-text-sm);
 }
 
-.three-mode-parcel-panel .parcel-panel-cost-details summary {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) :is(.parcel-panel-cost-details, .parcel-measurement-costs) summary {
     cursor: pointer;
     color: var(--cb-text-muted);
 }
 
 /* The Profit row label explains its formula on hover. */
-.three-mode-parcel-panel .parcel-panel-table th[title] {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-table th[title] {
     cursor: help;
 }
 
 /* The slider takes the primary accent every native control has (css/tokens.css). */
-.three-mode-parcel-panel .parcel-panel-price-slider {
+:is(.three-mode-parcel-panel, .parcel-measurement-comparison) .parcel-panel-price-slider {
     width: 100%;
     margin: 2px 0;
     cursor: pointer;
+}
+
+.parcel-measurement-comparison {
+    margin-block: var(--cb-space-2);
+    font-size: var(--cb-text-base);
+    color: var(--cb-text);
+}
+
+.parcel-measurement-comparison .parcel-panel-table :is(th, td) {
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 /* Top-centre banner shown while the 3D view is filtered to one parcel or one proposal.

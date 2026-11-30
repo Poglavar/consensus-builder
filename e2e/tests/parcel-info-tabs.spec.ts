@@ -18,14 +18,14 @@ async function openDetails(page: any) {
   await openCity(page);
   await openParcel(page);
   await parcelTab(page, 'info-tab').click();
-  await expect(page.locator('#info-tab')).toBeVisible();
+  await expect(page.locator('#measurements-tab')).toBeVisible();
 }
 
 // In the click stack the parcel panel promotes its native tabs. A single parcel has no selected-
 // parcels page, and the stack controls folding and closing instead of the panel's − and ×.
 test.describe('Parcel info panel tabs @core', () => {
   for (const width of [1280, 350]) {
-    test(`parcel Ownership pairs its actions and Info copies the full ID in both views at ${width}px`, async ({ mockApi: page }) => {
+    test(`parcel Ownership pairs its actions and Measurements copies the full ID in both views at ${width}px`, async ({ mockApi: page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
       await mockBuildingScene(page);
@@ -103,7 +103,7 @@ test.describe('Parcel info panel tabs @core', () => {
       const modelParcel = page.locator('#three-click-stack .click-stack__section[data-kind="parcels"]');
       await modelParcel.getByRole('tab', { name: 'Ownership' }).press('Enter');
       await expectOwnershipGrid(modelParcel);
-      await modelParcel.getByRole('tab', { name: 'Info' }).press('Enter');
+      await modelParcel.getByRole('tab', { name: 'Measurements' }).press('Enter');
       await expect(modelParcel.locator('.parcel-owner-section')).toBeHidden();
       const copyInModel = modelParcel.getByRole('button', { name: copyName });
       await expectCopiesId(copyInModel, 'Enter');
@@ -165,14 +165,14 @@ test.describe('Parcel info panel tabs @core', () => {
     await expect(parcelTab(page, 'ownership-tab')).toHaveAttribute('aria-selected', 'true', { timeout: 20_000 });
     await expect(page.getByRole('heading', { name: 'Owners (2)' })).toBeVisible();
     await parcelTab(page, 'info-tab').press('Enter');
-    expect(new URL(page.url()).searchParams.get('parcelTab')).toBe('info');
+    expect(new URL(page.url()).searchParams.get('parcelTab')).toBe('measurements');
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expect(parcelTab(page, 'info-tab')).toHaveAttribute('aria-selected', 'true', { timeout: 20_000 });
   });
 
   test('Info tab ends with the collapsed History section', async ({ mockApi: page }) => {
     await openDetails(page);
-    await expect(page.locator('#info-tab')).toBeVisible();
+    await expect(page.locator('#measurements-tab')).toBeVisible();
     for (const id of ['propose-tab', 'proposals-tab', 'tools-tab']) await expect(page.locator(`#${id}`)).toBeHidden();
     const history = page.locator(`#parcel-history-section details[data-parcel-history="${PARCEL_ID}"]`);
     await expect(history).toBeVisible();
@@ -275,7 +275,7 @@ test.describe('Parcel info panel tabs @core', () => {
     await parcelTab(page, 'propose-tab').click();
     await expect(page.locator('#propose-tab')).toBeVisible();
     await parcelTab(page, 'info-tab').click();
-    await expect(page.locator('#info-tab')).toBeVisible();
+    await expect(page.locator('#measurements-tab')).toBeVisible();
     await expect(page.locator('#info-content')).toBeVisible();
   });
 

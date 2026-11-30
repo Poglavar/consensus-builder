@@ -2088,7 +2088,14 @@
             },
             "closeAria": "Учаске туралы мәліметтер тақтасын жабу",
             "tabOwnership": "Меншік",
-            "ownershipLive": "блокчейндегі ұсыныстар"
+            "ownershipLive": "блокчейндегі ұсыныстар",
+            "measurements": {
+                "permitted": "Рұқсат етілген",
+                "costs": "Құны және шығындар",
+                "unavailable": "Қолжетімсіз",
+                "permittedConditional": "Рұқсат етілген көлем — ережелер беретін көлем; қосымша {{floorArea}} үшін қажет: {{condition}}"
+            },
+            "tabMeasurements": "Өлшемдер"
         },
         "proposal": {
             "copyId": "Жергілікті идентификаторды көшіру",

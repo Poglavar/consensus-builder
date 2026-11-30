@@ -630,6 +630,42 @@
         if (answer.parcel !== parcel || !Array.isArray(answer.items)) throw new Error('Invalid planning parcel response');
         return answer.items;
     }
+
+    function readViewportCell({ city, source, scenario, box, kind, wholeView, signal }) {
+        const url = new URL(`${root.getBackendBase()}/planning/${kind === 'envelopes' ? 'envelopes' : 'representations'}`);
+        url.searchParams.set('city', city);
+        if (source) url.searchParams.set('source', source);
+        url.searchParams.set('bbox', box.join(','));
+        if (scenario && kind !== 'envelopes') url.searchParams.set('scenario', scenario);
+        if (wholeView) url.searchParams.set('limit', '1000');
+        const pieces = kind === 'envelopes' && root.PlanPlots && root.LiveParcelFabric ? root.PlanPlots.forBox(root.LiveParcelFabric, box) : [];
+        const options = { cessions: new Map() };
+        const plots = pieces.map(piece => {
+            if (root.PlanPlots.isPlanPiece(piece)) rememberPlanPiece(piece);
+            return root.PlanPlots.toPlot(root.LiveParcelFabric, piece, options);
+        });
+        return root.PlanningFeed.loadViewport(url, {
+            city, signal, readJson: readPermittedJson,
+            body: plots.length ? { city, source, scenario: scenario || undefined, bbox: box, plots } : undefined
+        }).then(answer => kind === 'envelopes' ? { ...answer, envelopes: true } : answer);
+    }
+
+    // Measurements reads the parcel's planning evidence even while the map layer is hidden.
+    async function readParcelMassing(feature, parcel) {
+        const descriptor = sourceOptions.find(source => source.id === sourceId);
+        if (!descriptor || !feature?.geometry) return null;
+        const source = descriptor.id;
+        const city = root.CityConfigManager.getCurrentCityId();
+        const fromScene = core.parcelItemOf(sceneItems().filter(item => item.source?.id === source), parcel);
+        if (fromScene?.volumes?.length) return fromScene;
+        if (descriptor.parcelStudy || descriptor.planPlotCalculation === true) {
+            const box = root.turf.bbox(feature);
+            const answer = await readViewportCell({ city, source, scenario: scenarioParam(), box, kind: 'envelopes' });
+            return core.parcelItemOf(answer.items, parcel);
+        }
+        if (root.PersistentStorage.isDerivedParcelId(parcel)) return null;
+        return core.parcelItemOf(await parcelRecords(parcel, undefined, { city, source }), parcel);
+    }
     const recordReads = new Map();
     const fullRecords = new WeakSet();
     function sourceRecord(reference) {
@@ -1745,25 +1781,10 @@
             else markFailed();
             return;
         }
-        const url = new URL(`${root.getBackendBase()}/planning/representations`);
-        url.searchParams.set('city', city);
-        if (sourceId) url.searchParams.set('source', sourceId);
         const scenario = scenarioParam();
-        const fetchCell = ({ kind, cell, wholeView }) => signal => {
-            const box = cell.bbox;
-            const target = new URL(url); target.searchParams.set('bbox', box.join(','));
-            if (kind === 'envelopes') target.pathname = '/planning/envelopes';
-            else if (scenario) target.searchParams.set('scenario', scenario);
-            if (wholeView) target.searchParams.set('limit', '1000');
-            const pieces = kind === 'envelopes' && root.PlanPlots && root.LiveParcelFabric ? root.PlanPlots.forBox(root.LiveParcelFabric, box) : [];
-            const options = { cessions: new Map() };
-            const plots = pieces.map(piece => {
-                if (root.PlanPlots.isPlanPiece(piece)) rememberPlanPiece(piece);
-                return root.PlanPlots.toPlot(root.LiveParcelFabric, piece, options);
-            });
-            return root.PlanningFeed.loadViewport(target, { city, signal, readJson: readPermittedJson, body: plots.length ? { city, source: sourceId, scenario: scenario || undefined, bbox: box, plots } : undefined })
-                .then(answer => (kind === 'envelopes' ? { ...answer, envelopes: true } : answer));
-        };
+        const source = sourceId;
+        const fetchCell = ({ kind, cell, wholeView }) => signal =>
+            readViewportCell({ city, source, scenario, box: cell.bbox, kind, wholeView, signal });
         status = 'loading'; progress = { count: jobs.length - pending.length, total: jobs.length };
         if (answers.size) assemble(); else render({ updateInspector: false });
         // Redraw as cells land from the centre outward: immediately on the first cell, then
@@ -2283,7 +2304,7 @@
         isBuiltVisible, setBuiltVisible,
         getAppearance: appearance,
         getSelected: selected, isReady: () => ready, isInspecting: () => ready && !inspector.hidden,
-        select, selectRecord, inspectBuilding, inspectProposal, showParcelEvidence, color, itemColor, itemTitle, warningColor, refresh,
+        select, selectRecord, inspectBuilding, inspectProposal, showParcelEvidence, readParcelMassing, color, itemColor, itemTitle, warningColor, refresh,
         permittedFeatures, pinConfiguration, getScenario: () => scenarioId, getSource: () => sourceId,
         getSourceDescriptor: () => sourceOptions.find(source => source.id === sourceId) || null,
         // The hatch over cells that failed to load, as { bounds: [west, south, east, north], canvas }, or null.

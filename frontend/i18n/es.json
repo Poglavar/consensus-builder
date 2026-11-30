@@ -2111,7 +2111,14 @@
             },
             "closeAria": "Cerrar el panel de información de la parcela",
             "tabOwnership": "Propiedad",
-            "ownershipLive": "ofertas en cadena"
+            "ownershipLive": "ofertas en cadena",
+            "measurements": {
+                "permitted": "Permitido",
+                "costs": "Valor y costes",
+                "unavailable": "No disponible",
+                "permittedConditional": "Lo permitido es lo que conceden las normas; para {{floorArea}} adicionales se necesita: {{condition}}"
+            },
+            "tabMeasurements": "Mediciones"
         },
         "proposal": {
             "copyId": "Copiar ID local",

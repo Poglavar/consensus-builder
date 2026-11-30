@@ -116,7 +116,7 @@
     // The parcel panel always carries its History section (collapsed) at the end of the Info tab;
     // this opens it, which fetches the history, and brings it into view.
     function showHistory(facts) {
-        showPanelTab(facts, 'info-tab');
+        showPanelTab(facts, 'measurements-tab');
         const first = doc.querySelector('#parcel-history-section details[data-parcel-history]');
         if (!first) throw new Error(`ParcelMenu: the parcel panel shows no history for ${facts.parcelId}`);
         first.open = true;
@@ -125,7 +125,7 @@
 
     const ACTION_RUNNERS = {
         propose: facts => showPanelTab(facts, 'propose-tab'),
-        details: facts => showPanelTab(facts, 'info-tab'),
+        details: facts => showPanelTab(facts, 'measurements-tab'),
         proposals: facts => showPanelTab(facts, 'proposals-tab'),
         tools: facts => showPanelTab(facts, 'tools-tab'),
         history: showHistory,

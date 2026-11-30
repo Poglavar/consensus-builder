@@ -82,8 +82,8 @@ for (const width of [390, 1280]) {
     await expect(tabs.locator('[data-page="relation-plans"]')).toHaveText('Plans (1)');
     // Parcel editors and tools remain reachable through the promoted native tabs.
     await page.evaluate(id => (window as any).ClickStack.showParcel((window as any).CadastralParcelRepository.get(id)), PARCEL_ID);
-    await tabs.locator('[data-page="parcel-info-tab"]').click();
-    await expect(stack.locator('#info-tab')).toBeVisible();
+    await tabs.locator('[data-page="parcel-measurements-tab"]').click();
+    await expect(stack.locator('#measurements-tab')).toBeVisible();
     await expect(stack.locator('#parcel-manual-selection')).toBeHidden();
     await expect(stack.locator('.multi-select-detect-btn')).toBeHidden();
     await tabs.locator('[data-page="parcel-tools-tab"]').click();
@@ -97,7 +97,7 @@ for (const width of [390, 1280]) {
     await stack.locator('#parcel-manual-selection').click();
     await expect(tabs.getByRole('tab', { name: 'Actions', exact: true })).toHaveCount(1);
     await expect(stack.locator('[data-command="selection.clear"]')).toBeVisible();
-    await tabs.locator('[data-page="parcel-info-tab"]').click();
+    await tabs.locator('[data-page="parcel-measurements-tab"]').click();
     await expect(stack.locator('[data-command="selection.clear"]')).toBeVisible();
   });
 }

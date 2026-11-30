@@ -24,6 +24,8 @@ describe('3D keyboard context', () => {
         expect(classifyThreeModeKeydown({ active: true, key: 'c', metaKey: true, target: { tagName: 'INPUT' } })).toBe('pass');
         expect(classifyThreeModeKeydown({ active: true, key: 'r', target: { tagName: 'SELECT' } })).toBe('pass');
         expect(classifyThreeModeKeydown({ active: true, key: 'Enter', target: { tagName: 'BUTTON' } })).toBe('pass');
+        expect(classifyThreeModeKeydown({ active: true, key: 'Enter', target: { tagName: 'SUMMARY' } })).toBe('pass');
+        expect(classifyThreeModeKeydown({ active: true, key: ' ', target: { tagName: 'SUMMARY' } })).toBe('pass');
         expect(classifyThreeModeKeydown({ active: true, key: 'r', target: { tagName: 'BUTTON' } })).toBe('block-2d');
         expect(classifyThreeModeKeydown({ active: true, key: 'Tab' })).toBe('pass');
         expect(classifyThreeModeKeydown({ active: true, key: 'F5' })).toBe('pass');

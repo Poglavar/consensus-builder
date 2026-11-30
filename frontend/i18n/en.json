@@ -2088,7 +2088,14 @@
             },
             "closeAria": "Close parcel info panel",
             "tabOwnership": "Ownership",
-            "ownershipLive": "offers on chain"
+            "ownershipLive": "offers on chain",
+            "measurements": {
+                "permitted": "Permitted",
+                "costs": "Value and costs",
+                "unavailable": "Unavailable",
+                "permittedConditional": "Permitted is what the rules grant; {{floorArea}} more needs: {{condition}}"
+            },
+            "tabMeasurements": "Measurements"
         },
         "proposal": {
             "copyId": "Copy local ID",

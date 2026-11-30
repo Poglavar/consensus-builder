@@ -161,14 +161,14 @@ describe('click stack selected objects and contextual navigation', () => {
         expect(pill().dataset.designGoal).toBe('park');
         expect(h.section('designs').querySelector('.click-stack__selector')).not.toBeNull();
     });
-    it('opens a replaced cadastral source on Info rather than its unavailable design palette', () => {
+    it('opens a replaced cadastral source on Measurements when its design palette is unavailable', () => {
         const h = loadPanel();
         h.context.ClickStackHits.hitsAt.mockReturnValue({ parcels: [{ id: 'source', feature: parcelFeature, live: false }] });
         h.context.__claimsUi = { openBaseParcel: vi.fn(() => h.parcelPanel.classList.add('visible')) };
         h.context.switchParcelTab = vi.fn();
         h.click(SPOT_A);
         expect(h.context.__claimsUi.openBaseParcel).toHaveBeenCalledWith('source');
-        expect(h.context.switchParcelTab).toHaveBeenCalledWith(null, 'info-tab');
+        expect(h.context.switchParcelTab).toHaveBeenCalledWith(null, 'measurements-tab');
         expect(h.parcelPanel.parentNode).toBe(h.section('parcels').querySelector('.click-stack__body'));
     });
 

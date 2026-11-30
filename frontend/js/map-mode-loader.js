@@ -6,7 +6,7 @@
     // inputs read (estimated-layout-inputs.js: height, facade bay width): X-ray in the model view and on
     // the 2D map (xray-2d.js) read them; they are not in the boot list.
     const floorPlans = ['js/building-floor-plans.js', 'vendor/interior-viewer/interior-planner.js',
-        'js/building-height.js', 'js/three-building-facades.js', 'js/estimated-layout-inputs.js', 'js/estimated-layouts.js'];
+        'js/three-building-facades.js', 'js/estimated-layout-inputs.js', 'js/estimated-layouts.js'];
     // X-ray's storey rules and apartments panel, which its controls (xray-controls.js) show in either view.
     const xrayParts = ['js/floor-plan-proximity.js', 'js/three-apartment-panel.js?v=20261129-xray-2d'];
     const groups = {
@@ -16,7 +16,7 @@
         // road formation that photoreal-mode.js also reads loads here only.
         model: [
             ...floorPlans, ...xrayParts, 'js/corridor-terrain-formation.js',
-            'js/proposals/gain.js', 'js/three-mesh-sanitize.js',
+            'js/three-mesh-sanitize.js',
             'js/three-screen-door.js', 'js/three-smooth-transparency.js', 'js/three-building-display.js?v=20261127-extended', 'js/three-use-bands.js',
             'js/three-floor-plans.js?v=20261124-solid-xray', 'js/three-apartment-hover.js?v=20261126-apartment-rounds', 'js/three-storey-drag.js', 'js/model-section.js', 'js/three-rule-roofs.js?v=20261127-mansard', 'js/three-resources.js',
             'js/three-scene-work.js', 'js/three-scene-readiness.js', 'js/three-structure-refresh.js', 'js/three-square-paving.js', 'js/three-lake-basin.js',

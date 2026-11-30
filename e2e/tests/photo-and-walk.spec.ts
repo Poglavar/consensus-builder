@@ -245,6 +245,10 @@ test('Photo clicks use the shared parcel section independently of boundary visib
   const parcelSection = page.locator('#three-click-stack .click-stack__section[data-kind="parcels"]');
   await expect(parcelSection).toHaveClass(/is-selected/);
   await expect(parcelSection).toContainText('HR-335754-1234');
+  await parcelSection.locator('[data-page="measurements"]').click();
+  await expect(parcelSection.locator('[data-page="measurements"]')).toHaveAttribute('aria-selected', 'true');
+  await expect(parcelSection.locator('.parcel-measurement-comparison > table thead')).toContainText('Permitted');
+  await expect(parcelSection.locator('.parcel-measurement-comparison > table tbody th')).toHaveText(['Floor area', 'Volume']);
   await expect(page.locator('#photo-parcel-selection')).toHaveCount(0);
   const selectedOutline = () => page.evaluate(() => {
     const w = window as any;

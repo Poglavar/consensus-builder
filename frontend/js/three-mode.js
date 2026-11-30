@@ -617,37 +617,10 @@
     // Top-centre "Single parcel view [×]" banner: says the scene is filtered and how to leave.
     let isolationBannerEl = null;
     let parcelInfoPanelEl = null;
-    // Floor areas of the currently-shown parcel or proposal ({ built, planned, proposed }, null where
-    // not available), kept so the price sliders can recompute the comparison without re-running the
-    // (price-independent) volume maths on every tick.
-    let lastFloorAreas = null;
-    // Parcel count behind the currently-shown panel (proposal panel only; null for single parcel),
-    // so the price slider can recompute the average gain/loss per parcel live.
+    let modelParcelMeasurements = null;
     let lastParcelCount = null;
-    // Floor areas over the bound parcels only, when the panel's totals also cover open ground
-    // (a partly bound site), so the per-parcel average does not credit open ground to owners.
-    let lastParcelFloorAreas = null;
-    // The plots under the panel's figures (gain.js plotOf: the parcel, or the design's parcels or
-    // site): a new building's all-in cost buys each at the higher of its land value and the value of
-    // what stands on it; extensions keep their floor area and pay for no land.
-    let lastPlots = null;
-    // Where that land is ([lng, lat], EconomicSources.locationOf): rates published per area (an English
-    // authority's land value, a London value band) are that place's.
-    let lastLocation = null;
+    const FLOOR_HEIGHT_M = window.MeasurementComparison.floorHeightM;
 
-    // Assumptions for the value panel. GFA (floor area) is derived from the built, planned and
-    // proposed volumes by dividing out a typical storey height; value and profit use two prices per
-    // m² the user slides, a sale price and a construction cost, in the city's currency, starting from
-    // city-money.js `currentFloorAreaPrices` (selected evidence, else explicit scenario assumptions).
-    const FLOOR_HEIGHT_M = 3.5;        // "reasonably high" storey height for GFA estimation
-    let panelPrices = null;            // { currency, sale, construction }; each perSqm moves with its slider
-
-    // Keep slider positions only while the currency and economic source observations stay the same.
-    function currentPanelPrices() {
-        const fresh = window.CityMoney.currentFloorAreaPrices(lastLocation);
-        if (!panelPrices || panelPrices.currency !== fresh.currency || panelPrices.sourceKey !== fresh.sourceKey) panelPrices = fresh;
-        return panelPrices;
-    }
     let parcelClickHandler = null;
     // The parcel under the last click (three-click-plan.js): its panel, its massing and its outline,
     // without dimming the city. The parcel view (isolatedParcelId) follows when its section opens.
@@ -957,14 +930,6 @@
     // dedupeCoincidentBuildings lives in frontend/js/proposals/gain.js (loaded first). Kept as a
     // global there; the fetch-intake call below uses it unchanged.
 
-    // Built/proposed volume (m³) and derived floor area (m²) for one parcel — the money math is in
-    // frontend/js/proposals/gain.js (unit-tested). This wrapper resolves the parcel feature and the
-    // built (nearbyProposalBuildings, deduped at intake) + proposed (window.proposedBuildings)
-    // building lists, and injects turf + the footprint/height lookups.
-    function computeParcelMetrics(parcelId) {
-        return computeGroundMetrics(getParcelFeatureById(parcelId));
-    }
-
     // The same volume maths over any ground polygon: a parcel, or a proposal's site. With
     // `proposalId`, only that design's proposed buildings count (another design on the same parcel
     // is not this one's gain).
@@ -994,11 +959,6 @@
 
     function formatInt(n) {
         return CbFormat.formatNumber(Math.round(Number(n) || 0), { maxFractionDigits: 0 });
-    }
-
-    // Values here are in the panel prices' currency: amount then code, "+1,234 GBP".
-    function formatPanelMoney(n) {
-        return CbFormat.formatMoney(Math.round(Number(n) || 0), currentPanelPrices().currency);
     }
 
     // The planned floor area over `parcelIds`: the permitted massing of each parcel (the Permitted
@@ -1081,204 +1041,35 @@
         return parcelInfoPanelEl;
     }
 
-    // The money rows' cells, the cost details and the price labels from the current slider prices
-    // and the stored floor and land areas (gain.js computeValueComparison). Cheap — runs on every
-    // slider tick.
-    function renderValueComparison(panel) {
-        const prices = currentPanelPrices();
-        const comparison = window.ProposalGain.computeValueComparison({
-            floorAreas: lastFloorAreas || {},
-            plots: lastPlots,
-            salePerM2: prices.sale.perSqm,
-            constructionPerM2: prices.construction.perSqm,
-            landPerM2: prices.land.perSqm,
-            saleTaxShare: prices.saleTax.perSqm,
-            constructionTaxIncluded: prices.construction.taxIncluded === true,
-            devChargePerM2: prices.devCharge.perSqm,
-            currency: prices.currency,
-            parcelCount: lastParcelCount,
-            parcelFloorAreas: lastParcelFloorAreas
-        });
-        const money = value => typeof value === 'number' && Number.isFinite(value)
-            ? CbFormat.formatMoney(Math.round(value), prices.currency, { maxFractionDigits: 0 }) : '—';
-        const signedClass = value => (value > 0 ? 'gain-positive' : (value < 0 ? 'gain-negative' : ''));
-        ['built', 'planned', 'proposed'].forEach(column => {
-            const figures = comparison.columns[column];
-            ['value', 'totalCost', 'profit', 'constructionCost', 'devCharge', 'acquisitionCost', 'saleTax', 'taxReclaimed'].forEach(row => {
-                const cell = panel.querySelector(`[data-cell="${row}:${column}"]`);
-                if (!cell) return;
-                const amount = figures[row];
-                const shown = typeof amount === 'number';
-                // The tax reclaimed is taken off the all-in cost, so it shows as a deduction.
-                const sign = row === 'profit' && amount > 0 ? '+' : (row === 'taxReclaimed' && amount > 0 ? '−' : '');
-                cell.textContent = shown ? `${sign}${CbFormat.formatCompact(Math.round(amount))}` : '—';
-                cell.title = shown ? sign.replace('+', '') + money(amount) : '';
-                cell.className = row === 'profit' && shown ? signedClass(amount) : '';
-                if (!figures.available) cell.classList.add('is-unavailable');
-            });
-        });
-        const saleLabel = panel.querySelector('[data-role="sale-label"]');
-        if (saleLabel) saleLabel.textContent = threeI18n('threeMode.parcelPanel.salePrice', 'Sale price {{price}}/m²', { price: money(prices.sale.perSqm) });
-        const costLabel = panel.querySelector('[data-role="construction-label"]');
-        if (costLabel) costLabel.textContent = threeI18n('threeMode.parcelPanel.constructionPrice', 'Construction cost {{price}}/m²', { price: money(prices.construction.perSqm) });
-        // A land price the sources do not give stays unset (the profit unknown) until the slider moves.
-        const landLabel = panel.querySelector('[data-role="land-label"]');
-        if (landLabel) landLabel.textContent = prices.land.perSqm === null
-            ? threeI18n('threeMode.parcelPanel.landPriceUnset', 'Land price not set: move to set it')
-            : threeI18n('threeMode.parcelPanel.landPrice', 'Land {{price}}/m² of land', { price: money(prices.land.perSqm) });
-        const chargeLabel = panel.querySelector('[data-role="charge-label"]');
-        if (chargeLabel) chargeLabel.textContent = prices.devCharge.perSqm === null
-            ? threeI18n('threeMode.parcelPanel.devChargeUnset', 'Development charge not set: move to set it')
-            : threeI18n('threeMode.parcelPanel.devCharge', 'Development charge {{price}}/m²',
-                { price: CbFormat.formatMoney(prices.devCharge.perSqm, prices.currency, { maxFractionDigits: 2 }) });
-        const taxLabel = panel.querySelector('[data-role="tax-label"]');
-        if (taxLabel) taxLabel.textContent = prices.saleTax.perSqm === null
-            ? threeI18n('threeMode.parcelPanel.saleTaxUnset', 'Sale tax not set: move to set it')
-            : threeI18n('threeMode.parcelPanel.saleTax', 'Sale tax {{share}} of the price',
-                { share: CbFormat.formatPercent(prices.saleTax.perSqm, { maxFractionDigits: 1 }) });
-        // Each price's source, as text under its slider; a slid price is the visitor's assumption.
-        panel.querySelectorAll('[data-price-source]').forEach(note => {
-            const key = note.dataset.priceSource;
-            window.EconomicSourceSettings?.renderSource(note, prices.sources[key], window, { set: prices[key]?.set === true });
-        });
-
-        // Proposal panel only: the proposed profit per bound parcel.
-        const avgEl = panel.querySelector('[data-role="avg-gain"]');
-        if (avgEl) {
-            const avg = comparison.avgProfitPerParcel;
-            avgEl.className = 'parcel-panel-avg' + (avg !== null ? ' ' + signedClass(avg) : '');
-            avgEl.textContent = avg !== null
-                ? `${threeI18n('threeMode.proposalPanel.avgPerParcel', 'Avg / parcel')}: ${avg > 0 ? '+' : ''}${money(avg)}`
-                : '';
-        }
-    }
-
-    // Shared by the parcel and proposal panels: wire the price sliders and render the comparison
-    // from the current prices and lastFloorAreas.
-    function wireSliderAndGain(panel) {
-        [['sale-slider', 'sale'], ['construction-slider', 'construction'], ['charge-slider', 'devCharge'], ['land-slider', 'land'], ['tax-slider', 'saleTax']].forEach(([role, key]) => {
-            const slider = panel.querySelector(`[data-role="${role}"]`);
-            if (!slider) return;
-            slider.addEventListener('input', () => {
-                const v = Number(slider.value);
-                if (Number.isFinite(v)) Object.assign(currentPanelPrices()[key], { perSqm: v, set: true });
-                renderValueComparison(panel);
-            });
-        });
-        renderValueComparison(panel);
-    }
-
-    // The Built / Planned / Proposed comparison shared by both panels: volume and floor area, then
-    // value, all-in cost and profit (filled by renderValueComparison), the cost's details, and the
-    // sale, construction, land and sale-tax sliders.
-    // `m` holds { built, planned, proposed } each { volume, floorArea } or null; a null column is
-    // not available and is greyed out.
-    function metricsTableHtml(L, m) {
-        const prices = currentPanelPrices();
-        const columns = ['built', 'planned', 'proposed'];
-        const off = column => (m[column] ? '' : ' class="is-unavailable"');
-        const cells = (render, column) => (m[column] ? render(m[column]) : '—');
-        const row = (label, render) => `<tr><th scope="row">${label}</th>${columns.map(c => `<td${off(c)}>${cells(render, c)}</td>`).join('')}</tr>`;
-        const moneyRow = (label, key, hint = '') => `<tr><th scope="row"${hint ? ` title="${escapeHtml(hint)}"` : ''}>${label}</th>${columns.map(c => `<td data-cell="${key}:${c}"${off(c)}>—</td>`).join('')}</tr>`;
-        // settable: a price with no source (land, sale tax) can still be set by moving its slider.
-        // Each slider is followed by its price's source as text (renderValueComparison fills it).
-        const slider = (role, labelRole, price, settable = false, metric = null) => {
-            const id = `parcel-panel-${role}`;
-            return `
-            <label for="${id}" class="parcel-panel-slider-label" data-role="${labelRole}"></label>
-            <input id="${id}" type="range" class="parcel-panel-price-slider" data-role="${role}" aria-describedby="${id}-source"
-                min="${price.min}" max="${price.max}" step="${price.step}" value="${price.perSqm ?? price.min}"${price.perSqm === null && !settable ? ' disabled' : ''}>
-            <p id="${id}-source" class="economic-source-note" data-price-source="${metric}"></p>`;
-        };
-        return `
-            <table class="parcel-panel-table">
-                <thead><tr><th scope="col"></th>${columns.map(c => `<th scope="col"${off(c)}>${L[c]}</th>`).join('')}</tr></thead>
-                <tbody>
-                    ${row(L.volume, v => `${formatInt(v.volume)} m³`)}
-                    ${row(L.floorArea, v => CbFormat.formatArea(Number(v.floorArea) || 0))}
-                    ${moneyRow(L.value, 'value')}
-                    ${moneyRow(L.allInCost, 'totalCost')}
-                    ${moneyRow(L.profit, 'profit', L.profitNote)}
-                </tbody>
-            </table>
-            <details class="parcel-panel-cost-details">
-                <summary>${L.costDetails}</summary>
-                <table class="parcel-panel-table">
-                    <tbody>
-                        ${moneyRow(L.constructionCost, 'constructionCost')}
-                        ${moneyRow(L.devCharge, 'devCharge')}
-                        ${moneyRow(L.acquisitionCost, 'acquisitionCost')}
-                        ${moneyRow(L.saleTax, 'saleTax')}
-                        ${prices.construction.taxIncluded ? moneyRow(L.taxReclaimed, 'taxReclaimed') : ''}
-                    </tbody>
-                </table>
-            </details>
-            ${m.planned?.conditional ? `<p class="parcel-panel-note">${escapeHtml(threeI18n('threeMode.parcelPanel.plannedConditional',
-                'Planned is what the rules grant; {{floorArea}} more needs: {{condition}}',
-                { floorArea: CbFormat.formatArea(m.planned.conditional.floorArea), condition: m.planned.conditional.condition }))}</p>` : ''}
-            <p class="parcel-panel-note">${L.floorNote} · ${escapeHtml(threeI18n('threeMode.parcelPanel.amountsIn', 'amounts in {{currency}}', { currency: prices.currency }))}</p>
-            ${slider('sale-slider', 'sale-label', prices.sale, false, 'sale')}
-            ${slider('construction-slider', 'construction-label', prices.construction, false, 'construction')}
-            ${slider('charge-slider', 'charge-label', prices.devCharge, true, 'devCharge')}
-            ${slider('land-slider', 'land-label', prices.land, true, 'land')}
-            ${slider('tax-slider', 'tax-label', prices.saleTax, true, 'saleTax')}`;
-    }
-
     function panelPage(key, label, content) {
         return `<section class="three-mode-parcel-page" data-stack-page-key="${key}" data-stack-page-label="${escapeHtml(label)}">${content}</section>`;
     }
 
-    function panelLabels() {
-        return {
-            built: threeI18n('threeMode.parcelPanel.built', 'Built'),
-            planned: threeI18n('threeMode.parcelPanel.planned', 'Planned'),
-            proposed: threeI18n('threeMode.parcelPanel.proposed', 'Proposed'),
-            volume: threeI18n('threeMode.parcelPanel.volume', 'Volume'),
-            value: threeI18n('threeMode.parcelPanel.value', 'Value'),
-            constructionCost: threeI18n('threeMode.parcelPanel.constructionCost', 'Construction cost'),
-            devCharge: threeI18n('economicSources.devCharge', 'Development charge'),
-            allInCost: threeI18n('threeMode.parcelPanel.allInCost', 'All-in cost'),
-            costDetails: threeI18n('threeMode.parcelPanel.costDetails', 'Cost details'),
-            acquisitionCost: threeI18n('threeMode.parcelPanel.acquisitionCost', 'Acquisition (land or buildings, the higher)'),
-            saleTax: threeI18n('threeMode.parcelPanel.saleTaxCost', 'Sale tax'),
-            taxReclaimed: threeI18n('threeMode.parcelPanel.taxReclaimed', 'Tax reclaimed on construction'),
-            profit: threeI18n('threeMode.parcelPanel.profit', 'Profit'),
-            profitNote: threeI18n('threeMode.parcelPanel.profitNote', 'Profit = value − all-in cost: construction, development charge, acquisition (each plot at its land value or the value of what stands on it, whichever is higher), and sale tax less any reclaimed on construction'),
-            floorArea: threeI18n('threeMode.parcelPanel.floorArea', 'Floor area'),
-            floorNote: threeI18n('threeMode.parcelPanel.floorNote', '@ {{h}} m/storey', { h: FLOOR_HEIGHT_M }),
-            parcelsLabel: threeI18n('threeMode.proposalPanel.parcelsLabel', 'Parcels')
-        };
-    }
-
-    // The Parcel section's figures for one parcel; false when the parcel cannot be measured.
-    function updateParcelInfoPanel(parcelId) {
-        const panel = ensureParcelInfoPanel();
-        const m = computeParcelMetrics(parcelId);
-        if (!m) return false;
-        const planned = plannedMetrics([parcelId]);
-        const hasProposed = m.proposedFloorArea > 0;
-        lastFloorAreas = { built: m.builtFloorArea, planned: planned ? planned.floorArea : null, proposed: hasProposed ? m.proposedFloorArea : null };
-        lastParcelCount = null; // single parcel — no per-parcel average
-        lastParcelFloorAreas = null;
-        lastPlots = [window.ProposalGain.plotOf(m)];
-        lastLocation = window.EconomicSources.locationOf(getParcelFeatureById(parcelId));
-
-        const L = panelLabels();
-        const suggestedText = suggestedParcelPanelText(parcelId);
-        const suggestedRow = suggestedText ? `
-            <p class="parcel-panel-subnote parcel-panel-suggested">${escapeHtml(threeI18n('threeMode.parcelPanel.suggestedLayout', 'Estimated layout'))}: ${escapeHtml(suggestedText)}</p>` : '';
-        panel.innerHTML = `
-            ${panelPage('info', threeI18n('clickStackNavigation.info', 'Info'), suggestedRow)}
-            ${panelPage('stats', threeI18n('threeMode.parcelPanel.stats', 'Stats'), metricsTableHtml(L, {
-                built: { volume: m.builtVolume, floorArea: m.builtFloorArea },
-                planned,
-                proposed: hasProposed ? { volume: m.proposedVolume, floorArea: m.proposedFloorArea } : null
-            }))}
-        `;
-        panel.querySelector('[data-stack-page-key="info"]').prepend(window.ParcelsUIParcelPanel.createParcelIdCopyButton(parcelId));
-
-        wireSliderAndGain(panel);
-        return true;
+    function appendParcelMeasurements(body, instance) {
+        const feature = instance.feature || getParcelFeatureById(instance.id);
+        if (!feature) return;
+        if (modelParcelMeasurements?.feature !== feature || modelParcelMeasurements?.id !== instance.id) {
+            const panel = document.createElement('div');
+            panel.className = 'three-mode-parcel-panel';
+            const page = document.createElement('section');
+            page.className = 'three-mode-parcel-page model-parcel-measurements';
+            page.dataset.stackPageKey = 'measurements';
+            const facts = document.createElement('div');
+            const history = document.createElement('div');
+            const note = document.createElement('p');
+            note.className = 'parcel-panel-subnote parcel-panel-suggested';
+            page.append(facts, note, history);
+            panel.append(page);
+            window.ParcelsUIParcelPanel.renderParcelMeasurements(facts, feature, instance.id, { model: true, historyHost: history });
+            modelParcelMeasurements = { id: instance.id, feature, panel, page, note };
+        }
+        const { panel, page, note } = modelParcelMeasurements;
+        page.dataset.stackPageLabel = threeI18n('panel.parcel.tabMeasurements', 'Measurements');
+        const suggested = suggestedParcelPanelText(instance.id);
+        note.hidden = !suggested;
+        if (suggested) note.textContent = `${threeI18n('threeMode.parcelPanel.suggestedLayout', 'Estimated layout')} · ${suggested}`;
+        lastParcelCount = null;
+        body.append(panel);
     }
 
     // A proposal's site as a feature (site-binding.js: authored site, else its own footprint).
@@ -1322,14 +1113,16 @@
         // Planned over the proposal's parcels; on open ground (no parcels) there is no plan to compare.
         const planned = summary.parcelCount ? plannedMetrics([...idSet]) : null;
         const hasProposed = summary.proposedFloorArea > 0;
-        lastFloorAreas = { built: summary.builtFloorArea, planned: planned ? planned.floorArea : null, proposed: hasProposed ? summary.proposedFloorArea : null };
         lastParcelCount = summary.parcelCount;
-        lastParcelFloorAreas = summary.parcelFloorAreas;
-        lastPlots = summary.plots;
         // The design's site, as ugt_compare locates it; else the parcels it stands on.
-        lastLocation = window.EconomicSources.locationOf(proposalSiteFeature(proposal) || [...idSet].map(getParcelFeatureById).filter(Boolean));
+        const location = window.EconomicSources.locationOf(proposalSiteFeature(proposal) || [...idSet].map(getParcelFeatureById).filter(Boolean));
+        const metrics = {
+            built: { volume: summary.builtVolume, floorArea: summary.builtFloorArea },
+            planned,
+            proposed: hasProposed ? { volume: summary.proposedVolume, floorArea: summary.proposedFloorArea } : null
+        };
 
-        const L = panelLabels();
+        const parcelsLabel = threeI18n('threeMode.proposalPanel.parcelsLabel', 'Parcels');
         const lines = [];
         if (summary.siteM2 !== null) {
             lines.push(threeI18n('groundStats.siteAreaValue', 'Site: {{area}} m²', { area: formatInt(summary.siteM2) })
@@ -1337,7 +1130,7 @@
         }
         lines.push(summary.parcelCount === null
             ? threeI18n('groundStats.noParcels', 'No parcels here')
-            : `${L.parcelsLabel}: ${summary.parcelCount}`);
+            : `${parcelsLabel}: ${summary.parcelCount}`);
         if (summary.parcelCount !== null && summary.openGroundM2 !== null && summary.openGroundM2 > 0) {
             lines.push(threeI18n('groundStats.openGroundValue', 'Open ground: {{area}} m²', { area: formatInt(summary.openGroundM2) })
                 .replace('{{area}}', formatInt(summary.openGroundM2)));
@@ -1346,13 +1139,10 @@
         if (suggestedLine) lines.push(suggestedLine);
         const summaryLinesHtml = lines.map(line => `<p class="parcel-panel-subnote">${escapeHtml(line)}</p>`).join('');
         panel.innerHTML = `
-            ${panelPage('stats', threeI18n('threeMode.parcelPanel.stats', 'Stats'), `${summaryLinesHtml}${metricsTableHtml(L, {
-                built: { volume: summary.builtVolume, floorArea: summary.builtFloorArea },
-                planned,
-                proposed: hasProposed ? { volume: summary.proposedVolume, floorArea: summary.proposedFloorArea } : null
-            })}<div class="parcel-panel-avg" data-role="avg-gain"></div>`)}
+            ${panelPage('stats', threeI18n('threeMode.parcelPanel.stats', 'Stats'), `${summaryLinesHtml}${window.MeasurementComparison.html(metrics, { location })}<div class="parcel-panel-avg" data-role="avg-gain"></div>`)}
         `;
-        wireSliderAndGain(panel);
+        window.MeasurementComparison.wire(panel, { metrics, location, plots: summary.plots,
+            parcelCount: summary.parcelCount, parcelFloorAreas: summary.parcelFloorAreas });
         return true;
     }
 
@@ -2135,7 +1925,7 @@
                 window.BuildingOwnership?.mountDesign(body, instance);
             } else if (kind === 'parcels' || kind === 'formed') {
                 isolateParcel(instance.id);
-                if (updateParcelInfoPanel(instance.id)) body.appendChild(parcelInfoPanelEl);
+                appendParcelMeasurements(body, instance);
                 appendParcelTools(body, instance);
                 appendParcelOwnership(body, instance);
             } else if (kind === 'built') {

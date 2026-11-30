@@ -2103,7 +2103,14 @@
             },
             "closeAria": "Zatvori panel sa podacima o parceli",
             "tabOwnership": "Vlasništvo",
-            "ownershipLive": "ponude na lancu"
+            "ownershipLive": "ponude na lancu",
+            "measurements": {
+                "permitted": "Дозвољено",
+                "costs": "Вредност и трошкови",
+                "unavailable": "Недоступно",
+                "permittedConditional": "Дозвољено је оно што правила одобравају; за још {{floorArea}} потребно је: {{condition}}"
+            },
+            "tabMeasurements": "Мерења"
         },
         "proposal": {
             "copyId": "Kopiraj lokalni ID",

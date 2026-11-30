@@ -2116,7 +2116,14 @@
             },
             "closeAria": "Закрыть панель сведений об участке",
             "tabOwnership": "Собственность",
-            "ownershipLive": "предложения в блокчейне"
+            "ownershipLive": "предложения в блокчейне",
+            "measurements": {
+                "permitted": "Разрешённое",
+                "costs": "Стоимость и расходы",
+                "unavailable": "Недоступно",
+                "permittedConditional": "Разрешённое — это то, что допускают правила; для дополнительных {{floorArea}} требуется: {{condition}}"
+            },
+            "tabMeasurements": "Измерения"
         },
         "proposal": {
             "copyId": "Скопировать локальный идентификатор",

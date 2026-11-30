@@ -43,7 +43,7 @@ test('consumed ground remains reachable through design parcel tabs and the cadas
   const paths = () => page.evaluate(() => (window as any).map.getPane('cadastreViewPane').querySelectorAll('path').length);
   await expect.poll(paths).toBeGreaterThan(0);
   await clickMapPoint(page, 15.9822, 45.80025);
-  await page.locator('#click-stack [data-page="parcel-info-tab"]').click();
+  await page.locator('#click-stack [data-page="parcel-measurements-tab"]').click();
   await expect(page.locator('#parcel-info-panel')).toBeVisible();
   await expect(page.locator('#parcel-info-title')).toContainText('1234');
   await closeParcel(page);

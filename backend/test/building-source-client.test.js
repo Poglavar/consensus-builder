@@ -66,7 +66,7 @@ describe('building source client', () => {
         });
         const global = { buildingCellsFor: vi.fn(() => ({ cells: [cell], sources: ['gdi-3d', 'osm'] })), BuildingCellLoader: { load } };
         expect(await client.loadBox({ kind: 'near', box: [0, 0, 1, 1] }, { global }))
-            .toEqual({ items: [{ id: 1, source: 'osm' }], failed: 1, retryAfter: 30 });
+            .toEqual({ items: [{ id: 1, source: 'osm' }], complete: false, failed: 1, retryAfter: 30 });
         expect(load.mock.calls[0][0]).toMatchObject({ kind: 'near', sources: ['gdi-3d', 'osm'], cells: [cell] });
     });
 

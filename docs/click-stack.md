@@ -80,16 +80,18 @@ this bar, retaining their editors, controls, loading behavior and state:
   change, after one question, and its notice offers Undo. Info shows publication state and revision;
   schedule editing sits beside the timeline. Agreements always has a tab, including
   an empty state when no agreement references the exact Plan revision.
-- Cadastral/formed parcels: Actions, Info, Designs, Ownership, applicable parcel relationships and Tools.
-  The native Designs list retains type, author, status and producing-design information.
+- Cadastral/formed parcels: Actions, Measurements, Ownership and applicable parcel relationships.
+  The map also has Tools and a native Designs list, with type, author, status and producing-design information.
   It does not infer consent or allocation outcomes from a design; those belong to agreements.
   Selected sets have a Parcels tab for their rows; Clear and Done remain above every page.
-  Parcel Builder is in Tools for Zagreb and unavailable in other cities. Info shows identity,
-  measurements, provenance and history. In both views, Ownership shows the selected source above
+  Parcel Builder is in Tools for Zagreb and unavailable in other cities. Measurements shows the
+  parcel area, a Built / Permitted / Proposed comparison, provenance and history. The comparison
+  is available in all views, reads the parcel's building and planning sources independently of
+  layer visibility, and distinguishes unavailable figures from zero. Value and costs opens in a
+  disclosure below the comparison. In all views, Ownership shows the selected source above
   the parcel's offers. The public adapter supplies the default when configured. My lens shows the
-  reader's Solana lens and opens the lens editor when it is empty. In the model view, Actions
-  lists the same design tools as the map; choosing one opens the 2D map on that parcel and
-  starts the tool there. Figures, comparison and price controls stay together in Stats.
+  reader's Solana lens and opens the lens editor when it is empty. In both 3D views, Actions
+  lists the design palette. Choosing a tool opens the map on that parcel and starts the tool there.
 - Agreements: Actions, Info, Input parcels, Output parcels when present, Persons for owners'
   agreements, Decision and Rules. Info links to the plan's Designs list. Decision groups
   status, publication, approvals, voting and chain controls. Outputs contains allocations;
@@ -226,13 +228,13 @@ replace one with its own (the model view reads buildings from its scene).
   - Built: the building record. Permitted: the massing inspector.
   - Cadastral or formed parcel: the parcel info panel. The cadastral section heading is
     **Cadastral parcel · <reference>**; it replaces the panel's duplicate identity heading and
-    the former area/ownership summary. Source and formed-ground provenance remains in Info.
+    the former area/ownership summary. Source and formed-ground provenance is in Measurements.
     **Select multiple parcels** (Manually / Detect block) sits only in Actions, before
     **Custom site**. Custom site starts an editable working boundary; it does not change the
     parcel layout and remains available for drawing a design over that boundary.
-    **Actions · Info · Designs · Ownership · Tools** are the parcel panel tabs promoted into the content bar. Actions
-    opens first; each object remembers its selected content tab. Info explains source and formed
-    ground provenance. Actions offers selection of current parcels for further design work. Source selection always
+    **Actions · Measurements · Designs · Ownership · Tools** are the parcel panel tabs promoted into the content bar.
+    Actions opens first; each object remembers its selected content tab. Actions offers selection of
+    current parcels for further design work. Source selection always
     outlines the immutable repository geometry, including while collapsed.
     The panel's native Designs tab is the canonical rich list for both single parcels and selected
     sets; the simple relationship list is suppressed when it is present. Parcel information and proposal actions open only inside the click panel; there is no
@@ -255,7 +257,7 @@ replace one with its own (the model view reads buildings from its scene).
 - `frontend/js/click-stack/click-stack-panel.js`: the panel; hosts the existing panels
   (planning inspector, proposal card, parcel info panel) inside the expanded section.
 - In Manual or Shift multi-selection, **Selected parcels (N)** replaces the point-specific
-  sections. It shows measured total area and hosts Actions / Info / Parcels / Designs / Tools for the
+  sections. It shows measured total area and hosts Actions / Measurements / Parcels / Designs / Tools for the
   whole selection through the shared content bar. Parcels appears for multi-parcel sets. Clear keeps selection mode active, including
   an empty selection; Done exits selection mode and retains the selected parcels. The header can
   fold while map clicks keep changing the selection. There is no bottom selection tray. Detect
@@ -331,7 +333,7 @@ closes on Escape, a click on nothing, another selection, or the mobile close but
   disabled with a `2D` tag and a **Switch to 2D** link that opens the same design's Actions tab
   in 2D. Restoring a design or entering through a shared model link opens this section; authored
   selections never open the Buildings and massing inspector.
-  Parcel open: the same figures for the one parcel.
+  Parcel open: the shared Measurements page for the one parcel.
 - Built and Permitted host the Buildings and massing inspector.
 - Selecting an observed building shows only Built and its cadastral parcel, with the same explicit
   **Affected by design** links as 2D. The complete hit inventory remains available for navigation.

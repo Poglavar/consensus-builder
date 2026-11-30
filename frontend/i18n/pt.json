@@ -3706,7 +3706,14 @@
             },
             "closeAria": "Fechar o painel de informações da parcela",
             "tabOwnership": "Propriedade",
-            "ownershipLive": "ofertas na cadeia"
+            "ownershipLive": "ofertas na cadeia",
+            "measurements": {
+                "permitted": "Permitido",
+                "costs": "Valor e custos",
+                "unavailable": "Indisponível",
+                "permittedConditional": "O permitido é o que as regras concedem; mais {{floorArea}} requer: {{condition}}"
+            },
+            "tabMeasurements": "Medições"
         },
         "proposal": {
             "market": {

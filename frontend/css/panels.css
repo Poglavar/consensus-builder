@@ -450,7 +450,7 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
 
 /* Parcel info panel now uses .panel-header structure */
 
-#parcel-info-panel .metric-group {
+:is(#parcel-info-panel, .model-parcel-measurements) .metric-group {
     margin-bottom: 6px;
     display: flex;
     flex-direction: row;
@@ -458,17 +458,17 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
     gap: 8px;
 }
 
-#parcel-info-panel dl.metric-group {
+:is(#parcel-info-panel, .model-parcel-measurements) dl.metric-group {
     margin-top: 0;
 }
 
 /* The Info tab's facts, two to a row, each in a light box. */
-#parcel-info-panel .parcel-metric-row {
+:is(#parcel-info-panel, .model-parcel-measurements) .parcel-metric-row {
     display: flex;
     gap: var(--cb-space-2);
 }
 
-#parcel-info-panel .parcel-metric-row .metric-group {
+:is(#parcel-info-panel, .model-parcel-measurements) .parcel-metric-row .metric-group {
     flex: 1 1 0;
     min-width: 0;
     border: 1px solid var(--cb-line);
@@ -485,7 +485,7 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
         font-size: var(--cb-text-base);
     }
 
-    #parcel-info-panel .parcel-metric-row .metric-group {
+    :is(#parcel-info-panel, .model-parcel-measurements) .parcel-metric-row .metric-group {
         padding: 6px var(--cb-space-2);
     }
 
@@ -517,12 +517,12 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
 }
 
 /* A long label (a modeled estimate's rate) puts its value on the next line rather than splitting it. */
-#parcel-info-panel .parcel-metric-row .metric-group {
+:is(#parcel-info-panel, .model-parcel-measurements) .parcel-metric-row .metric-group {
     flex-wrap: wrap;
 }
 
 /* The land rate's source under the estimate (EconomicSourceSettings.renderSource). */
-#parcel-info-panel .parcel-price-source {
+:is(#parcel-info-panel, .model-parcel-measurements) .parcel-price-source {
     margin: 0 0 var(--cb-space-2);
 }
 

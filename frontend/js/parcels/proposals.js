@@ -90,6 +90,7 @@
         }
 
         if (tabId === 'ownership-tab') global.ParcelOwnershipTab?.opened();
+        if (tabId === 'measurements-tab') global.ParcelMeasurements?.opened(selectedTab);
 
         if (tabId === 'tools-tab') {
             if (typeof global.triggerParcelToolsTabActivated === 'function') {
