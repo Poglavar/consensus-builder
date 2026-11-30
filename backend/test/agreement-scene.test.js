@@ -48,6 +48,28 @@ describe('agreement scene source contract', () => {
         expect(ownership).toBeNull();
     });
 
+    it('puts a mansard above the walls of raised terraced houses, gabled only on the shared wall', async () => {
+        // Two houses, 6 × 10 m each, sharing the wall at lon 0.0001; walls 10.5 m (three storeys).
+        const house = (w, e) => feature({ type: 'Polygon', coordinates: [[[w, 51.5], [e, 51.5], [e, 51.50009], [w, 51.50009], [w, 51.5]]] },
+            { roof: 'mansard', height: 10.5, floorHeightM: 3.5, basedOnExisting: true, existingHeight: 10.5 });
+        const pair = [house(0.00001, 0.0001), house(0.0001, 0.00019)];
+        const flat = feature(square(0.0003, 51.5, 0.00005), { height: 6 });
+        const content = { goal: 'single', geometry: { buildings: [...pair, flat] }, buildingProposal: { parameters: { roof: 'mansard' } } };
+        const scene = await buildAgreementScene(null, { designs: [{ content }] }, { buildingProvider: providerFor([]) });
+        const [left, right, plain] = scene.proposed;
+        expect(plain.roof).toBeUndefined();
+        for (const block of [left, right]) {
+            expect(block).toMatchObject({ height: 10.5, floors: 3 });
+            const points = block.roof.faces.flat();
+            expect(Math.min(...points.map(p => p[2]))).toBeCloseTo(10.5, 6);
+            expect(Math.max(...points.map(p => p[2]))).toBeCloseTo(10.5 + block.roof.riseM, 6);
+            expect(block.roof.riseM).toBeGreaterThan(2.25);
+            // The free ends are hipped; the only attic wall stands on the party wall.
+            expect(block.roof.walls).toHaveLength(1);
+            for (const [lon] of block.roof.walls[0]) expect(lon).toBeCloseTo(0.0001, 9);
+        }
+    });
+
     it('keeps two multi-design buildings separate without inventing height or floors', async () => {
         const first = feature(square(10, 10), { floors: 1 }), second = feature(square(10, 10), {});
         const scene = await buildAgreementScene(null, { designs: [{ content: { goal: 'single', geometry: { buildings: [first] }, buildingProposal: { buildings: [first] } } }, { content: { goal: 'single', geometry: { buildings: [second] }, buildingProposal: { buildings: [second] } } }] }, { buildingProvider: providerFor([]) });

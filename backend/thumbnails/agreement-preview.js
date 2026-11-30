@@ -9,7 +9,8 @@ import { saveImageBuffer, imageFileExists, METADATA_DIR } from '../utils/image-s
 import { createLimiter } from './tile-source.js';
 import { renderAgreementModel } from './agreement-model.js';
 
-export const AGREEMENT_PREVIEW_REVISION = 'agreement-model-v1';
+// v2: pitched and mansard roofs above the walls.
+export const AGREEMENT_PREVIEW_REVISION = 'agreement-model-v2';
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const imageKeys = ['after', 'before', 'pair'];
 const publicViews = record => ({

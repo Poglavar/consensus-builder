@@ -7,10 +7,15 @@ const WIDTH = 640, HEIGHT = 384;
 const AZIMUTH = Math.PI / 4, ELEVATION = 32 * Math.PI / 180;
 const SIN_A = Math.sin(AZIMUTH), COS_A = Math.cos(AZIMUTH);
 const SIN_E = Math.sin(ELEVATION), COS_E = Math.cos(ELEVATION);
-const EXISTING = { roof: '#d5dcd7', wall: [177, 190, 183], edge: '#768a80', joint: '#a0afa6' };
-const PROPOSED = { roof: '#e9a675', wall: [204, 137, 99], edge: '#845840', joint: '#925e43' };
+// `roof` fills a flat top (and a mansard's gutter strip); `slope` is the tone of a pitched roof face.
+const EXISTING = { roof: '#d5dcd7', wall: [177, 190, 183], slope: [150, 160, 154], edge: '#768a80', joint: '#a0afa6' };
+const PROPOSED = { roof: '#e9a675', wall: [204, 137, 99], slope: [168, 86, 62], edge: '#845840', joint: '#925e43' };
+// Light on roof faces, in the camera's (across, depth, up) axes: from the upper left.
+const LIGHT = (() => { const v = [-.45, -.35, .82], n = Math.hypot(...v); return v.map(c => c / n); })();
 const GROUND = { park: '#b6cc9c', green: '#b6cc9c', square: '#d4ccc0', paved: '#ddd7cb', lake: '#9ac4cf', station: '#cec6b8',
     road: '#b6b7b1', 'road-track': '#b6b7b1', 'parcel-layout': '#e5dfc8' };
+
+const topOf = block => (block.height || 0) + (block.roof ? block.roof.riseM : 0);
 
 function ringsOf(geometry) {
     if (geometry.type === 'Polygon') return [geometry.coordinates];
@@ -40,7 +45,7 @@ function makeCamera(scene) {
     }
     for (const site of scene.sites) fit(site, 0);
     for (const piece of scene.surfaces) fit(piece.geometry, 0);
-    for (const block of scene.proposed) fit(block.geometry, block.height);
+    for (const block of scene.proposed) fit(block.geometry, topOf(block));
     // A tall building to be cleared must fit the Before frame too. Neighbours outside the
     // subject give context at the edges; they must not zoom a small proposal out of view.
     for (const block of scene.before) {
@@ -79,7 +84,7 @@ function surface(ctx, camera, geometry, fill, stroke) {
 
 // Ground depth orders the prisms. Ring normals select visible walls, including the inside of
 // courtyards. Each floor line is placed at its authored fraction of the real building height.
-function drawPrism(ctx, camera, { rings, height, floors, material }) {
+function drawPrism(ctx, camera, { rings, height, floors, material, roof }) {
     const { screen, project } = camera;
     const walls = [];
     for (const [ringIndex, points] of rings.entries()) {
@@ -113,9 +118,44 @@ function drawPrism(ctx, camera, { rings, height, floors, material }) {
             ctx.strokeStyle = material.joint; ctx.lineWidth = .75; ctx.stroke();
         }
     }
+    if (roof) return drawRoof(ctx, camera, roof, material);
     path(ctx, rings, p => screen(p, height));
     ctx.fillStyle = material.roof; ctx.fill('evenodd');
     ctx.strokeStyle = material.edge; ctx.lineWidth = 1.1; ctx.stroke();
+}
+
+// A pitched or mansard roof over the walls (agreement-scene.js roofOf): its faces and the attic
+// walls under them, each a [lon, lat, metres] polygon wound counter-clockwise seen from outside.
+// Faces turned away from the camera are skipped; the rest are painted far to near.
+function drawRoof(ctx, camera, roof, material) {
+    const pieces = [];
+    function add(points, wall) {
+        const q = points.map(p => { const { u, depth } = camera.project(p); return [u, depth, p[2]]; });
+        const n = [0, 0, 0];
+        for (let i = 0; i < q.length; i++) {
+            const a = q[i], b = q[(i + 1) % q.length];
+            n[0] += (a[1] - b[1]) * (a[2] + b[2]); n[1] += (a[2] - b[2]) * (a[0] + b[0]); n[2] += (a[0] - b[0]) * (a[1] + b[1]);
+        }
+        const length = Math.hypot(...n);
+        if (!(length > 1e-9)) return;
+        n.forEach((c, i) => { n[i] = c / length; });
+        // The camera looks along +depth and down; a face shows when its normal points back at it.
+        if (n[2] * SIN_E - n[1] * COS_E <= 1e-6) return;
+        const depth = q.reduce((sum, p) => sum + p[1], 0) / q.length;
+        const flat = !wall && n[2] > .999;
+        // Attic walls are lit as the walls they carry up; roof faces by their slope.
+        const light = wall ? .90 - .18 * n[0] : .62 + .38 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+        const tone = wall ? material.wall : material.slope;
+        pieces.push({ points, depth, fill: flat ? material.roof : 'rgb(' + tone.map(v => Math.round(v * light)).join(',') + ')' });
+    }
+    for (const face of roof.faces) add(face, false);
+    for (const wall of roof.walls) add(wall, true);
+    pieces.sort((a, b) => b.depth - a.depth);
+    for (const piece of pieces) {
+        path(ctx, [piece.points.map(p => camera.screen(p, p[2]))], p => p);
+        ctx.fillStyle = piece.fill; ctx.fill();
+        ctx.strokeStyle = material.edge; ctx.lineWidth = .7; ctx.stroke();
+    }
 }
 
 function drawView(scene, camera, after) {
@@ -126,22 +166,25 @@ function drawView(scene, camera, after) {
     if (after) for (const piece of scene.surfaces) surface(ctx, camera, piece.geometry, GROUND[piece.kind] || '#ddd6be', '#989d8e');
     const blocks = [];
     function add(list, material) {
-        for (const { geometry, height, floors } of list) {
-            for (const rings of ringsOf(geometry)) {
+        for (const { geometry, height, floors, roof } of list) {
+            // A roof belongs to the whole building, so a multi-part footprint carries it once.
+            ringsOf(geometry).forEach((rings, part) => {
                 const ring = rings[0];
-                if (!ring || ring.length < 4) continue;
+                if (!ring || ring.length < 4) return;
                 const depth = ring.reduce((sum, p) => sum + camera.project(p).depth, 0) / ring.length;
-                blocks.push({ rings, depth, material, height: height || 0, floors });
-            }
+                const roofed = roof && height > 0 ? (part ? { faces: [], walls: [], riseM: roof.riseM } : roof) : null;
+                blocks.push({ rings, depth, material, height: height || 0, floors, roof: roofed });
+            });
         }
     }
     add(after ? scene.retained : scene.before, EXISTING);
     if (after) add(scene.proposed, PROPOSED);
     // A restrained cast shadow grounds the volumes without adding invented facade details.
     ctx.fillStyle = 'rgba(69,78,63,.13)';
-    for (const { rings, height } of blocks) {
+    for (const block of blocks) {
+        const height = topOf(block);
         if (!(height > 0)) continue;
-        path(ctx, rings, p => { const [x,y] = camera.screen(p); return [x + height * camera.scale * .27, y - height * camera.scale * .12]; });
+        path(ctx, block.rings, p => { const [x,y] = camera.screen(p); return [x + height * camera.scale * .27, y - height * camera.scale * .12]; });
         ctx.fill('evenodd');
     }
     blocks.sort((a, b) => b.depth - a.depth);

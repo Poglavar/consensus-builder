@@ -1,6 +1,7 @@
 import { createCanvas, loadImage } from 'canvas';
 import { describe, expect, it } from 'vitest';
 import { renderAgreementViews } from '../thumbnails/agreement-model.js';
+import { buildAgreementScene } from '../thumbnails/agreement-scene.js';
 import { box } from './helpers/content-fixtures.js';
 
 const bounds = [77.02, 43.61, 77.0216, 43.6116];
@@ -38,6 +39,26 @@ describe('agreement model images', () => {
         const withCourt = renderAgreementViews({ ...scene, proposed: [block(6, 2, hollow)] });
         expect(solid.before.equals(withCourt.before)).toBe(true);
         expect(solid.after.equals(withCourt.after)).toBe(false);
+    });
+
+    it('draws a mansard roof over the walls of a building raised with one', async () => {
+        const house = roof => ({ type: 'Feature', geometry: footprint,
+            properties: { height: 10.5, floorHeightM: 3.5, basedOnExisting: true, ...(roof ? { roof } : {}) } });
+        const provider = { footprintsUnder: async regions => ({ regions: new Map(regions.map(r => [r.key, []])) }) };
+        const sceneOf = roof => buildAgreementScene(null, { designs: [{ content: { goal: 'single', site,
+            geometry: { buildings: [house(roof)] }, buildingProposal: { parameters: {} } } }] }, { buildingProvider: provider });
+        // Roof faces are a dark red-brown, unlike the orange walls, their edges and the flat top.
+        async function roofPixels(scene) {
+            const ctx = await pixels(renderAgreementViews(scene).after);
+            const { data } = ctx.getImageData(0, 0, 640, 384);
+            let count = 0;
+            for (let i = 0; i < data.length; i += 4) if (data[i] > 90 && data[i + 1] < 87 && data[i + 2] < 70 && data[i] - data[i + 1] > 45) count++;
+            return count;
+        }
+        const [mansard, flat] = await Promise.all([sceneOf('mansard'), sceneOf(null)]);
+        expect(mansard.proposed[0].roof.faces.length).toBeGreaterThan(0);
+        expect(await roofPixels(flat)).toBe(0);
+        expect(await roofPixels(mansard)).toBeGreaterThan(2000);
     });
 
     it('draws retained stock on both sides and only returns After for an unreadable baseline', () => {

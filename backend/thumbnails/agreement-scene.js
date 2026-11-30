@@ -6,6 +6,7 @@ import demolition from '../../frontend/js/proposals/demolition-prefetch.js';
 import demolitionDerive from '../../frontend/js/demolition-derive.js';
 import buildingGround from '../../frontend/js/building-ground.js';
 import buildingCells from '../../frontend/js/building-cells.js';
+import roofDetails from '../../frontend/js/rule-building-details.js';
 import { createBuildingProviders } from '../buildings/index.js';
 import { parcelSourceCatalog, parcelSourceById } from '../parcels/sources.js';
 import { cityBuildingSources } from '../scripts/lib/frontend-city-money.mjs';
@@ -48,6 +49,41 @@ async function inputGround(pool, subject) {
 }
 
 const positive = value => Number.isFinite(Number(value)) && Number(value) > 0 ? Number(value) : null;
+
+function outerParts(geometry) {
+    if (geometry?.type === 'Polygon') return [{ ring: geometry.coordinates[0], holes: geometry.coordinates.length > 1 }];
+    if (geometry?.type === 'MultiPolygon') return geometry.coordinates.map(p => ({ ring: p[0], holes: p.length > 1 }));
+    return [];
+}
+
+// The pitched or mansard roof the 3D view puts on a building (three-rule-roofs.js planFor), as
+// [lon, lat, metres above ground] polygons: roof faces and the attic walls under them, from the
+// eave (the top of the walls) up. Walls shared with the design's other buildings are party walls,
+// so a terrace keeps one roof line. Null for a building without a pitched roof.
+function roofOf(feature, eaveM, siblings) {
+    const rule = roofDetails.detailRuleOf(feature);
+    if (!rule || !roofDetails.ROOF_KINDS.includes(rule.roof) || !(eaveM > 0)) return null;
+    const parts = outerParts(feature.geometry).filter(part => part.ring?.length >= 4);
+    if (!parts.length) return null;
+    const [lon0, lat0] = parts[0].ring[0];
+    const kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110574;
+    const toXY = ring => ring.map(([lon, lat]) => [(lon - lon0) * kx, (lat - lat0) * ky]);
+    const toLonLat = ([x, y, z]) => [lon0 + x / kx, lat0 + y / ky, eaveM + z];
+    const neighbours = siblings.filter(other => other !== feature)
+        .flatMap(other => outerParts(other.geometry).map(part => toXY(part.ring)));
+    const rings = parts.map(part => ({ xy: toXY(part.ring), holes: part.holes }))
+        .sort((a, b) => Math.abs(roofDetails.signedArea(b.xy)) - Math.abs(roofDetails.signedArea(a.xy)));
+    const plans = rings.map(part => roofDetails.plan(rule, part.xy, { metresPerUnit: 1, neighbours, eaveM, hasHoles: part.holes }))
+        .filter(Boolean);
+    // The largest part decides the ridge; other parts share it. A courtyard footprint has no roof.
+    if (!plans.some(part => part.roof)) return null;
+    const frame = plans[0].frame;
+    const faces = plans.filter(part => part.roof).flatMap(part => roofDetails.roofFaces(part.footprint, frame))
+        .map(face => face.ring.map(([x, y]) => toLonLat([x, y, roofDetails.roofHeightAt(frame, x, y)])));
+    const walls = rings.flatMap(part => roofDetails.atticWalls(part.xy, frame))
+        .map(wall => wall.points.map(toLonLat));
+    return { faces, walls, riseM: frame.riseM };
+}
 
 // Before depicts what the configured dataset maps here. A missing or capped response
 // cannot supply that view. An empty response describes only the mapped stock.
@@ -108,10 +144,17 @@ async function readStock(pool, city, bounds, options) {
 
 export async function buildAgreementScene(pool, subject, options = {}) {
     const designs = subject.designs.map(row => row.content);
-    const proposed = designs.flatMap(design => planYield.buildingFeaturesOf(design).map(feature => {
-        const { heightM: height, floors } = planYield.measureBuilding(feature, design.buildingProposal);
-        return { geometry: polygonOf(feature), height, floors };
-    }).filter(b => b.geometry));
+    // `height` is the walls' (the eave); a roof rises above it. `floors` counts the storeys in the
+    // walls, so the mansard's storey (measureBuilding counts it) draws no floor line.
+    const proposed = designs.flatMap(design => {
+        const features = planYield.buildingFeaturesOf(design);
+        return features.map(feature => {
+            const measured = planYield.measureBuilding(feature, design.buildingProposal, undefined, features);
+            const floors = measured.roofRiseM ? measured.floors - 1 : measured.floors;
+            const roof = roofOf(feature, measured.heightM, features);
+            return { geometry: polygonOf(feature), height: measured.heightM, floors, ...(roof ? { roof } : {}) };
+        }).filter(b => b.geometry);
+    });
     const surfaces = designs.flatMap(authoredSurfaces);
     if (!proposed.length && !surfaces.length) return null;
 
