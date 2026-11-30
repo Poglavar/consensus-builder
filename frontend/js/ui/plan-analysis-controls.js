@@ -86,7 +86,9 @@
         }
     }
 
+    let pickerCount = 0;
     function critics(win, doc, getPlan, { open = false, row = null, returnTo = null } = {}) {
+        const pickerId = ++pickerCount;
         const picker = doc.createElement('details');
         picker.className = 'lists-critics';
         picker.open = open;
@@ -121,6 +123,15 @@
             const axis = doc.createElement('small');
             axis.textContent = win.i18n.t(`lists.critics.${id}.axis`);
             label.append(name, axis);
+            if (!run) {
+                const hint = doc.createElement('small');
+                hint.id = `critic-${pickerId}-${id}-hint`;
+                hint.className = 'lists-critics__hint';
+                hint.textContent = win.i18n.t('lists.critics.comingSoon');
+                choice.setAttribute('aria-label', `${name.textContent} ${axis.textContent}`);
+                choice.setAttribute('aria-describedby', hint.id);
+                label.append(hint);
+            }
             choice.append(portrait, label);
             choices.append(choice);
         }

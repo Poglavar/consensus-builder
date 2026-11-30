@@ -2375,6 +2375,7 @@
             "actions": {
                 "edit": "Modifier",
                 "bet": "Pari",
+                "applyFirst": "Appliquer d’abord à la carte",
                 "schemes": "Comparer avec un schéma…",
                 "counter": "Contre-proposition"
             },
@@ -5110,6 +5111,14 @@
                 "source": "Source : {{value}}",
                 "controller": "Contrôleur : {{value}}",
                 "action": "Action : {{value}}",
+                "claim": "Réclamer les gains",
+                "donate": "Faire un don",
+                "pledge": "Faire une promesse de don",
+                "fulfillPledge": "Honorer une promesse de don",
+                "revokePledge": "Retirer une promesse de don",
+                "voidPledge": "Annuler une promesse de don",
+                "releaseDonations": "Débloquer les dons",
+                "refundDonations": "Rembourser un don",
                 "resultSuccess": "Résultat : succès",
                 "resultFailed": "Résultat : échec",
                 "actorFallback": "Acteur",
@@ -10699,6 +10708,7 @@
     },
     "lists": {
         "critics": {
+            "comingSoon": "Bientôt disponible",
             "choose": "Choisir un critique",
             "rooster": {
                 "axis": "Grain parcellaire"
@@ -11284,6 +11294,8 @@
             "showOnMap": "Afficher sur la carte",
             "transactions": "Transactions (achat/vente)",
             "scope": "Où",
+            "showCity": "Afficher toute la ville",
+            "showWorld": "Afficher le monde",
             "scopeArea": "Zone de la carte",
             "scopeCity": "Cette ville",
             "scopeWorld": "Monde"

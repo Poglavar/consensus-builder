@@ -132,7 +132,7 @@ describe('actor explorer view model', () => {
         const agreementRow = activityRowHtml({ source: 'live', action: { type: 'execute', agreementCid: AGREEMENT }, entity: { type: 'agreement', id: AGREEMENT } });
         expect(agreementRow).toContain(`<button type="button" class="cb-link activity-entity-link" data-entity-type="agreement" data-entity-id="${AGREEMENT}">Open agreement</button>`);
         expect(agreementRow).toContain(`data-activity-scope="agreementCid" data-activity-value="${AGREEMENT}">All activity on this agreement</button>`);
-        expect(agreementRow).toContain(`<span>agreement: ${AGREEMENT}</span>`);
+        expect(agreementRow).toContain(`<span>agreement: ${AGREEMENT.slice(0, 12)}…${AGREEMENT.slice(-6)}</span>`);
 
         const designRow = activityRowHtml({ source: 'live', action: { type: 'design', designCid: DESIGN }, entity: { type: 'design', id: DESIGN } });
         expect(designRow).toContain(`<button type="button" class="cb-link activity-entity-link" data-entity-type="design" data-entity-id="${DESIGN}">Open design</button>`);
@@ -151,6 +151,28 @@ describe('actor explorer view model', () => {
         const hostile = activityRowHtml({ source: 'live', action: { type: 'propose' }, entity: { type: 'agreement', id: 'x" onclick="alert(1)' } });
         expect(hostile).toContain('data-entity-id="x&quot; onclick=&quot;alert(1)"');
         expect(hostile).not.toContain('onclick="alert');
+    });
+
+    it.each([['createMarket', 'Open a market'], ['fund', 'Fund'], ['fulfillPledge', 'Fulfill a pledge']])
+        ('shows a plain label for a lone %s submission in Events and Actors', (type, label) => {
+            const event = { ...events[0], source: 'live', action: { type }, agreementName: 'Park & square',
+                message: `Dana submitted ${type} for agreement ${AGREEMENT}.`, provenance: { source: 'solana_transaction' } };
+            const row = activityRowHtml(event);
+            expect(row).toContain(`>Dana · ${label} · Park &amp; square</div>`);
+            expect(row).toContain(`data-entity-id="${AGREEMENT}"`);
+            expect(row.replace(/<[^>]+>/g, '')).not.toContain(AGREEMENT);
+            const explorer = mountExplorer({ events: [event], showActivityWithoutActor: true });
+            expect(explorer.all().find(node => node.className === 'ae-event-message').textContent)
+                .toBe(`Dana · ${label} · Park & square`);
+        });
+
+    it('shortens agreement and design CIDs in recorded messages while keeping the full identifiers', () => {
+        const design = DESIGN.replace('bafkrei', 'bafybei');
+        const message = `Published design ${design} for agreement ${AGREEMENT}.`;
+        const row = activityRowHtml({ message, entity: { type: 'design', id: design } });
+        expect(row).toContain(`title="${design} · ${AGREEMENT}"`);
+        expect(row).toContain(`>Published design ${design.slice(0, 12)}…${design.slice(-6)} for agreement ${AGREEMENT.slice(0, 12)}…${AGREEMENT.slice(-6)}.</div>`);
+        expect(row).toContain(`data-entity-id="${design}"`);
     });
 
     it('opens a property offer and links the flat or plot it trades through the host', () => {
@@ -199,12 +221,12 @@ describe('actor explorer view model', () => {
     });
 
     // i18n-locale-coverage.test.js cannot see these keys (the row assembles them from a prefix), so
-    // every key the row asks its translator for is checked here, in all four locales.
+    // check both the shorthand calls and the explicit submission labels in every locale.
     it('has every row label in every locale, and no label the row no longer asks for', () => {
         const source = readFileSync(new URL('../../frontend/js/actor-explorer.js', import.meta.url), 'utf8');
-        const keys = [...new Set([...source.matchAll(/\btr\('([A-Za-z]+)'/g)].map(match => match[1]))];
+        const keys = [...new Set([...source.matchAll(/(?:\btr\('|\bgameDialogs\.log\.row\.)([A-Za-z]+)'/g)].map(match => match[1]))];
         expect(keys).toEqual(expect.arrayContaining(['openAgreement', 'openDesign', 'openOffer', 'scopeAgreement', 'details', 'turn']));
-        for (const lang of ['en', 'hr', 'es', 'sr']) {
+        for (const lang of ['ar', 'en', 'es', 'fr', 'hr', 'kk', 'pt', 'ru', 'sr']) {
             const row = JSON.parse(readFileSync(new URL(`../../frontend/i18n/${lang}.json`, import.meta.url), 'utf8')).gameDialogs.log.row || {};
             expect(keys.filter(key => !row[key]), `${lang} lacks`).toEqual([]);
             expect(Object.keys(row).filter(key => !keys.includes(key)), `${lang} keeps`).toEqual([]);

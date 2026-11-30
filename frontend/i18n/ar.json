@@ -2477,6 +2477,7 @@
             "actions": {
                 "edit": "تحرير",
                 "bet": "رهان",
+                "applyFirst": "طبّق على الخريطة أولًا",
                 "schemes": "قارن مع نظام…",
                 "counter": "اتفاق مضاد"
             },
@@ -5299,6 +5300,14 @@
                 "source": "المصدر: {{value}}",
                 "controller": "المتحكم: {{value}}",
                 "action": "الإجراء: {{value}}",
+                "claim": "تحصيل الأرباح",
+                "donate": "التبرع",
+                "pledge": "تقديم تعهّد",
+                "fulfillPledge": "الوفاء بتعهّد",
+                "revokePledge": "سحب تعهّد",
+                "voidPledge": "إبطال تعهّد",
+                "releaseDonations": "صرف التبرعات",
+                "refundDonations": "استرداد تبرّع",
                 "resultSuccess": "النتيجة: نجاح",
                 "resultFailed": "النتيجة: فشل",
                 "actorFallback": "جهة فاعلة",
@@ -10990,6 +10999,7 @@
     },
     "lists": {
         "critics": {
+            "comingSoon": "قريبًا",
             "choose": "اختر ناقدًا",
             "rooster": {
                 "axis": "دقة تقسيم القطع"
@@ -11587,6 +11597,8 @@
             "showOnMap": "إظهار على الخريطة",
             "transactions": "المعاملات (شراء/بيع)",
             "scope": "أين",
+            "showCity": "عرض المدينة بأكملها",
+            "showWorld": "عرض العالم",
             "scopeArea": "منطقة الخريطة",
             "scopeCity": "هذه المدينة",
             "scopeWorld": "العالم"

@@ -6567,6 +6567,14 @@
                 "source": "Fuente: {{value}}",
                 "controller": "Controlador: {{value}}",
                 "action": "Acción: {{value}}",
+                "claim": "Cobrar ganancias",
+                "donate": "Donar",
+                "pledge": "Hacer una promesa de aportación",
+                "fulfillPledge": "Cumplir una promesa de aportación",
+                "revokePledge": "Retirar una promesa de aportación",
+                "voidPledge": "Anular una promesa de aportación",
+                "releaseDonations": "Liberar donaciones",
+                "refundDonations": "Reembolsar una donación",
                 "resultSuccess": "Resultado: éxito",
                 "resultFailed": "Resultado: fallido",
                 "actorFallback": "Actor",
@@ -8755,6 +8763,7 @@
             "actions": {
                 "bet": "Apostar",
                 "edit": "Editar",
+                "applyFirst": "Aplica primero al mapa",
                 "schemes": "Comparar con un esquema…",
                 "counter": "Contrapropuesta"
             },
@@ -10720,6 +10729,7 @@
     },
     "lists": {
         "critics": {
+            "comingSoon": "Próximamente",
             "choose": "Elegir un crítico",
             "rooster": {
                 "axis": "Granularidad parcelaria"
@@ -11305,6 +11315,8 @@
             "showOnMap": "Mostrar en el mapa",
             "transactions": "Transacciones (compra/venta)",
             "scope": "Dónde",
+            "showCity": "Mostrar toda la ciudad",
+            "showWorld": "Mostrar el mundo",
             "scopeArea": "Zona del mapa",
             "scopeCity": "Esta ciudad",
             "scopeWorld": "Mundo"

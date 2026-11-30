@@ -15,6 +15,7 @@ for (const phone of [false, true]) {
         'Choose a design tool below. To include more land, use Manual or Detect block.');
       await expect(row).toHaveAttribute('aria-disabled', 'true');
       await expect(row).toHaveAttribute('title', hint);
+      await expect(page.locator('#parcel-row-selection-hint')).toBeVisible();
       await expect(row).toHaveCSS('opacity', '0.5');
       await expect(page.locator('.parcel-build-btn--buildings')).toBeEnabled();
       await expect(page.locator('.parcel-build-btn--single')).toBeEnabled();
@@ -37,6 +38,7 @@ for (const phone of [false, true]) {
       await clickMapPoint(page, 15.9829, 45.80025);
       await showSelectionDesignTab(page);
       await expect(row).not.toHaveAttribute('aria-disabled', 'true');
+      await expect(page.locator('#parcel-row-selection-hint')).toBeHidden();
       await row.click();
       await expect(page.getByRole('complementary', { name: 'Row houses' })).toBeVisible({ timeout: 15_000 });
     });

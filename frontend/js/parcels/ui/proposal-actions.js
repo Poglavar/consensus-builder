@@ -211,19 +211,20 @@
         const buildHandler = options.buildHandler || 'startParcelBuildTool';
         const disabled = options.disabled || {};
         const labels = options.labels || {};
-        const needsMoreParcels = options.selectionCount === 1;
+        const needsMoreParcels = Number.isInteger(options.selectionCount) && options.selectionCount < 2;
         const escapeAttr = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
         const buttonHtml = tool => {
             const label = labels[tool.key] || tParcel(tool.labelKey, {}, tool.fallback);
             const reason = disabled[tool.key];
             const selectionHint = !reason && needsMoreParcels && tool.key === 'row' ? rowSelectionHint() : null;
+            const reasonId = `parcel-build-${buildHandler}-${tool.key}-reason`;
             return `
             <button type="button" class="cb-tile parcel-build-btn parcel-build-btn--${tool.key}" onclick="BusyControl.track(this, () => ${buildHandler}('${tool.key}'))"
-                title="${escapeAttr(reason || selectionHint || label)}"${reason ? ' disabled aria-disabled="true"' : selectionHint ? ' aria-disabled="true" aria-describedby="parcel-row-selection-hint"' : ''}>
+                title="${escapeAttr(reason || selectionHint || label)}"${reason ? ` disabled aria-disabled="true" aria-describedby="${reasonId}"` : selectionHint ? ' aria-disabled="true" aria-describedby="parcel-row-selection-hint"' : ''}>
                 <i class="cb-tile__icon fas ${tool.icon}" aria-hidden="true"></i>
                 <span class="cb-tile__label">${label}</span>
             </button>
-            ${reason ? `<p class="parcel-build-disabled-reason">${escapeAttr(reason)}</p>` : ''}
+            ${reason ? `<p id="${reasonId}" class="parcel-build-disabled-reason">${escapeAttr(reason)}</p>` : ''}
         `;
         };
         // Structures first, then urban rules, parcel layout and transport. Block/Row/Detached
@@ -262,7 +263,7 @@
                 <section class="parcel-rules-group">
                     <h4 class="cb-kicker">${rulesTitle}</h4>
                     <div class="cb-tiles parcel-rules-grid">${ruleButtons}</div>
-                    ${needsMoreParcels && !disabled.row ? `<p id="parcel-row-selection-hint" class="${options.selecting ? 'parcel-build-disabled-reason' : 'map-shell-sr-only'}">${escapeAttr(rowSelectionHint())}</p>` : ''}
+                    ${needsMoreParcels && !disabled.row ? `<p id="parcel-row-selection-hint" class="parcel-build-disabled-reason">${escapeAttr(options.selecting ? rowSelectionHint() : tParcel('panel.parcel.build.rowNeedsTwo', {}, 'Row houses need at least two parcels.'))}</p>` : ''}
                 </section>
                 <section class="parcel-layout-group">
                     <h4 class="cb-kicker">${layoutTitle}</h4>

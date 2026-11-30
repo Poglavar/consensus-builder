@@ -56,11 +56,16 @@ describe('whole-block fresh-proposal suggestion', () => {
         expect(unavailable[0]).not.toMatch(/\sdisabled(?:\s|>)/);
         expect(unavailable[0]).toContain('Select another parcel or use Detect block.');
         expect(unavailable[0]).toContain('aria-describedby="parcel-row-selection-hint"');
+        expect(one).toContain('<p id="parcel-row-selection-hint" class="parcel-build-disabled-reason">Row houses need at least two parcels.</p>');
+        expect(window.buildProposalPaletteHtml({ selectionCount: 1, selecting: true }))
+            .toContain('class="parcel-build-disabled-reason">Row houses need at least two parcels. Select another parcel or use Detect block.</p>');
+        expect(window.buildProposalPaletteHtml({ selectionCount: 2 })).not.toContain('parcel-row-selection-hint');
         expect(window.buildProposalPaletteHtml({ selectionCount: 2 })).not.toContain('aria-disabled="true"');
         // Site palettes keep their own explicit restrictions and do not inherit parcel counts.
         expect(window.buildProposalPaletteHtml()).not.toContain('aria-disabled="true"');
-        expect(window.buildProposalPaletteHtml({ disabled: { row: 'Choose a frontage first.' } }))
-            .toContain(' disabled aria-disabled="true"');
+        const restricted = window.buildProposalPaletteHtml({ disabled: { row: 'Choose a frontage first.' } });
+        const [, reasonId] = restricted.match(/ disabled aria-disabled="true" aria-describedby="([^"]+)"/);
+        expect(restricted).toContain(`<p id="${reasonId}" class="parcel-build-disabled-reason">Choose a frontage first.</p>`);
     });
 
     it.each([false, true])('a one-parcel Row request guides selection without launching or leaving active mode (%s)', async active => {

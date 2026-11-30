@@ -290,14 +290,17 @@
     // Propose is the main action of a current agreement not yet proposed; a proposed agreement is
     // immutable, so it has no Edit (a change is a new agreement). Bet appears when the markets offer
     // one on the agreement (window.AgreementBets.available).
-    function actionsHtml({ canCompare = false, comparing = false, canPropose = false, published = false, canBet = false, canCounter = false, readOnly = false } = {}, tr = t) {
+    function actionsHtml({ canCompare = false, needsApply = false, comparing = false, canPropose = false, published = false, canBet = false, canCounter = false, readOnly = false } = {}, tr = t) {
         canPropose = canPropose && !readOnly;
+        const applyHint = readOnly || (!canCompare && needsApply);
         // A read-only view (a copied address) applies its designs here to take part: vote, compare, bet.
         return '<div class="agreement-panel-actions">'
             + (readOnly ? `<button type="button" class="btn btn-primary" data-agreement-action="apply-agreement">${esc(tr('panel.proposal.actions.apply', 'Apply to map'))}</button>` : '')
             + (canPropose ? `<button type="button" class="btn btn-primary" data-agreement-action="propose"><i class="fas fa-paper-plane" aria-hidden="true"></i> ${esc(tr('agreement.publish.propose', 'Propose'))}</button>` : '')
-            + `<button type="button" class="btn${canPropose || readOnly ? '' : ' btn-primary'}" data-agreement-action="compare" aria-pressed="${comparing ? 'true' : 'false'}"${canCompare && !readOnly ? '' : ' disabled'}>`
+            + (applyHint ? '<div class="agreement-compare-control">' : '')
+            + `<button type="button" class="btn${canPropose || readOnly ? '' : ' btn-primary'}" data-agreement-action="compare" aria-pressed="${comparing ? 'true' : 'false'}"${canCompare && !readOnly ? '' : ' disabled'}${applyHint ? ' aria-describedby="agreement-compare-hint"' : ''}>`
             + `<i class="fas fa-left-right" aria-hidden="true"></i> ${esc(tr('mapCompare.toggle', 'Before / after'))}</button>`
+            + (applyHint ? `<small id="agreement-compare-hint" class="agreement-panel-hint">${esc(tr('agreement.panel.actions.applyFirst', 'Apply to map first'))}</small></div>` : '')
             + (canBet && !readOnly ? `<button type="button" class="btn" data-agreement-action="bet"><i class="fas fa-chart-line" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.bet', 'Bet'))}</button>` : '')
             + (published || readOnly ? '' : `<button type="button" class="btn" data-agreement-action="edit"><i class="fas fa-pen" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.edit', 'Edit'))}</button>`)
             + (canCounter ? `<button type="button" class="btn" data-agreement-action="counter"><i class="fas fa-reply" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.counter', 'Counter-agreement'))}</button>` : '')
@@ -1015,9 +1018,10 @@
         function bodyHtml() {
             const agreement = state.agreement;
             const readOnly = !!state.readOnlyAgreement;
+            const mapStatus = state.check ? statusOf(state.check) : null;
             const status = statusHtml({
                 checking: state.checking, error: state.error, readOnly, published: !!(agreement && agreement.published),
-                status: state.check ? statusOf(state.check) : null,
+                status: mapStatus,
                 designTitles: new Map(((agreement && agreement.designs) || []).map(design => [idOf(design.proposalId), design.title || '']))
             });
             if (!agreement) return status;
@@ -1070,7 +1074,8 @@
                     + personsHtml(persons, t, { title: t('agreement.panel.ledger.byPerson', 'By person'), collapsible: true }) } : {}),
                 rules: ruleHtml(rule, deadline, t, { owners: agreement.rule?.electorate === 'owners', scheme: !!win.AgreementRecord.schemeOf(agreement.rule) }) };
             if (!(state.tab in panels)) state.tab = 'overview';
-            return actionsHtml({ canCompare: current, comparing: comparing(state.id), canPropose: current && !published, published, canBet: binding && agreement.rule.electorate !== 'investors' && betAvailable(agreement), canCounter: true, readOnly })
+            return actionsHtml({ canCompare: current, needsApply: !state.checking && !state.error && mapStatus?.applicable,
+                comparing: comparing(state.id), canPropose: current && !published, published, canBet: binding && agreement.rule.electorate !== 'investors' && betAvailable(agreement), canCounter: true, readOnly })
                 + tabbedHtml(panels, state.tab, t, counts);
         }
 

@@ -463,23 +463,53 @@ export function matchesActivityFilters(event, filters) {
     return true;
 }
 
-// One event per action, entity and transaction (else per id), oldest first. A later list replaces an
-// earlier one's event: a run's own record of a chain action replaces the decoded one, and a run's
-// design or propose replaces the index's.
-function mergeEvents(...lists) {
-    const byAction = new Map();
-    lists.flat().forEach(event => {
-        const hasEntityOrTransaction = Boolean(event.entity?.id || event.transaction);
-        const key = hasEntityOrTransaction
-            ? `${event.action?.type || ''}:${event.entity?.id || ''}:${event.transaction || ''}`
-            : (event.id || `${event.recordedAt}:${event.message || ''}`);
-        byAction.set(key, event);
+// A run's market opening is the same operation the decoder calls createMarket.
+// Keep the run's description and the decoder's signature together before filtering and paging.
+function reconcileSubmissions(chainEvents, runEvents) {
+    const remaining = new Set(chainEvents);
+    const bySubject = new Map();
+    const matchKey = event => JSON.stringify([event.action?.type === 'release-donations' ? 'releaseDonations' : event.action?.type,
+        event.action?.agreementCid || event.entity?.id, event.ok !== false]);
+    for (const event of remaining) {
+        const key = matchKey(event);
+        if (!bySubject.has(key)) bySubject.set(key, []);
+        bySubject.get(key).push(event);
+    }
+    // Match signed records first. For a run missing its signature, require one nearby
+    // submission by the same wallet on the same agreement, with the same action and result.
+    const recorded = [...runEvents]
+        .sort((a, b) => Number(!!b.transaction) - Number(!!a.transaction));
+    const semantic = recorded.map(original => {
+        const event = original.action?.type === 'openMarket' ? { ...original, action: { ...original.action, type: 'createMarket' } } : original;
+        const matches = (bySubject.get(matchKey(event)) || []).filter(chain => {
+            if (!remaining.has(chain)) return false;
+            if (event.transaction) return event.transaction === chain.transaction;
+            const actor = event.actor?.wallet || event.actor?.id;
+            const elapsed = Date.parse(event.occurredAt || event.recordedAt) - Date.parse(chain.occurredAt || chain.recordedAt);
+            return actor && actor === (chain.actor?.wallet || chain.actor?.id) && Math.abs(elapsed) <= 5000;
+        });
+        if (matches.length !== 1) return event;
+        const [chain] = matches;
+        remaining.delete(chain);
+        return { ...event, transaction: chain.transaction, action: { ...chain.action, ...event.action } };
     });
-    return Array.from(byAction.values()).sort((left, right) => {
+    return [...remaining, ...semantic];
+}
+
+function orderedEvents(events, keyOf) {
+    const distinct = new Map(events.map(event => [keyOf(event), event]));
+    return Array.from(distinct.values()).sort((left, right) => {
         const a = Date.parse(left.recordedAt || left.occurredAt || 0) || 0;
         const b = Date.parse(right.recordedAt || right.occurredAt || 0) || 0;
         return a - b;
     });
+}
+
+// The landing and case feeds select their preferred source by ordering the input lists.
+function mergeEvents(...lists) {
+    return orderedEvents(lists.flat(), event => event.entity?.id || event.transaction
+        ? `${event.action?.type || ''}:${event.entity?.id || ''}:${event.transaction || ''}`
+        : (event.id || `${event.recordedAt}:${event.message || ''}`));
 }
 
 function runDetail(row, costs = [], book = null) {
@@ -674,12 +704,17 @@ export function setupAgentActivityRoute(app, pool, {
         ]);
         const chain = await indexedEvents(transactions.rows, withAccount.rows);
         const subjects = { agreements: byCid([...withAccount.rows, ...proposed.rows]), designs: byCid(designs.rows) };
-        const matched = mergeEvents(
-            agreementEvents(proposed.rows),
-            designEvents(designs.rows),
-            chain,
-            runs.rows.flatMap(row => runEvents(row, book))
-        ).map(event => withSubject(event, subjects))
+        const eventsBySource = [
+            ...agreementEvents(proposed.rows),
+            ...designEvents(designs.rows),
+            ...reconcileSubmissions(chain, runs.rows.flatMap(row => runEvents(row, book)))
+        ];
+        // A run can also describe an indexed publication. Every other remaining record
+        // is a distinct event, even two different instructions in one transaction.
+        const matched = orderedEvents(eventsBySource, event =>
+            ['propose', 'design'].includes(event.action?.type) && event.entity?.id && !event.transaction
+                ? `${event.action.type}:${event.entity.id}` : event.id)
+            .map(event => withSubject(event, subjects))
             .filter(event => matchesActivityFilters(event, filters));
         const end = Math.max(0, matched.length - offset);
         const start = Math.max(0, end - limit);

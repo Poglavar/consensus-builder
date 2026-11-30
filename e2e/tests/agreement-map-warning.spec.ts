@@ -21,10 +21,18 @@ test('an agreement warns only when it does not match the map, and Apply plan des
   const visibleWarning = panel.locator('[data-agreement-status]');
   await expect(visibleWarning.locator('.agreement-panel-status-text'))
     .toHaveText(`Does not match the map: a design is not applied (${parkTitle}). Before / after needs it to match.`);
-  await expect(panel.locator('[data-agreement-action="compare"]')).toBeDisabled();
+  const actions = page.locator('#click-stack').getByRole('tab', { name: 'Actions', exact: true });
+  await actions.press('Enter');
+  const compare = panel.getByRole('button', { name: 'Before / after', exact: true });
+  await expect(compare).toBeDisabled();
+  await expect(compare).toHaveAccessibleDescription('Apply to map first');
+  await expect(panel.getByText('Apply to map first', { exact: true })).toBeVisible();
 
+  await openAgreementDecision(page);
   await visibleWarning.locator('[data-agreement-action="apply-designs"]').click();
   await expect.poll(isApplied, { timeout: 30_000 }).toBe(true);
   await panelStatus(page, 'current');
-  await expect(panel.locator('[data-agreement-action="compare"]')).toBeEnabled();
+  await actions.press('Enter');
+  await expect(compare).toBeEnabled();
+  await expect(panel.getByText('Apply to map first', { exact: true })).toBeHidden();
 });

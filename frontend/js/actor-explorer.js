@@ -32,6 +32,41 @@
         const text = string(value);
         return text.length > 20 ? `${text.slice(0, 12)}…${text.slice(-6)}` : text;
     };
+    const contentIdPattern = /\b(?:bafkrei|bafybei)[a-z2-7]{52}\b/gi;
+    const compactCids = (message, event) => string(message).replace(contentIdPattern, cid => {
+        const name = event.entity?.type === 'agreement' ? event.agreementName : event.designName;
+        return cid === event.entity?.id && name && name !== cid ? name : shortCid(cid);
+    });
+    const plainMethod = type => string(type).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[-_]+/g, ' ').toLowerCase();
+    const actionLabel = (type, translate) => ACTION_LABELS[type]
+        ? translate(`gameDialogs.log.actions.${type}`, ACTION_LABELS[type]) : plainMethod(type);
+    const submissionLabels = {
+        mint: ['agreement.chain.actions.mint', 'Mint'], fund: ['agreement.chain.actions.fund', 'Fund'],
+        attest: ['agreement.chain.actions.attest', 'Record decision'], execute: ['agreement.chain.actions.execute', 'Execute'],
+        cancel: ['agreement.chain.actions.cancel', 'Cancel'], expire: ['agreement.chain.actions.expire', 'Expire'],
+        createMarket: ['bets.create.title', 'Open a market'], stake: ['bets.trade.buy', 'Buy shares'],
+        sell: ['bets.trade.sell', 'Sell shares'], resolve: ['bets.row.settle', 'Settle market'],
+        claim: ['gameDialogs.log.row.claim', 'Claim winnings'], donate: ['gameDialogs.log.row.donate', 'Donate'],
+        pledge: ['gameDialogs.log.row.pledge', 'Make a pledge'], fulfillPledge: ['gameDialogs.log.row.fulfillPledge', 'Fulfill a pledge'],
+        revokePledge: ['gameDialogs.log.row.revokePledge', 'Revoke a pledge'], voidPledge: ['gameDialogs.log.row.voidPledge', 'Void a pledge'],
+        releaseDonations: ['gameDialogs.log.row.releaseDonations', 'Release donations'],
+        refundMyDonations: ['gameDialogs.log.row.refundDonations', 'Refund a donation']
+    };
+
+    function activityMessage(event, translate) {
+        const type = event.action?.type;
+        const actor = event.actor?.name || translate('gameDialogs.log.row.actorFallback', 'Actor');
+        if (event.provenance?.source === 'solana_transaction') {
+            const label = submissionLabels[type];
+            const action = label ? translate(...label) : plainMethod(type);
+            const subject = compactCids(event.agreementName || event.entity?.id || event.action?.agreementCid, event);
+            const status = event.ok === false ? translate('gameDialogs.log.statusFailed', 'Failed') : '';
+            return [actor, action, subject, status].filter(Boolean).join(' · ');
+        }
+        const message = event.message || '';
+        if (message && message !== `${actor} ${type}.`) return compactCids(message, event);
+        return [actor, actionLabel(type, translate), compactCids(event.entity?.id, event)].filter(Boolean).join(' · ');
+    }
 
     // Filter options for the action vocabulary, labelled through the host translator when it has one.
     function actionOptions(translate = (_key, fallback) => fallback) {
@@ -76,6 +111,8 @@
             location: input.location ?? null,
             action: { ...action, type: string(action.type || 'activity') },
             entity: input.entity || null,
+            agreementName: input.agreementName || null,
+            designName: input.designName || null,
             asset: input.asset && typeof input.asset === 'object' ? input.asset : null,
             source: string(input.source || 'local'),
             ok: input.ok !== false,
@@ -173,7 +210,8 @@
         const tr = (key, fallback, params) => translate(`gameDialogs.log.row.${key}`, fallback, params);
         const body = event.source === 'simulation' && event.messageHtml
             ? event.messageHtml
-            : escapeHtml(event.message || `${event.actor?.name || 'Someone'} ${event.action?.type || 'acted'}.`);
+            : escapeHtml(activityMessage(event, translate));
+        const messageIds = string(event.message).match(contentIdPattern)?.join(' · ');
         const when = isoTime(event.occurredAt);
         const turn = event.source === 'simulation' && event.turn !== null && event.turn !== undefined ? `${escapeHtml(tr('turn', 'Turn {{turn}}', { turn: event.turn }))} · ` : '';
         const timestamp = when ? `<time datetime="${when}">${turn}${escapeHtml(formatWhen(when))}</time>` : '';
@@ -195,7 +233,7 @@
         const details = [
             tr('source', 'Source: {{value}}', { value: event.source || 'unknown' }),
             tr('controller', 'Controller: {{value}}', { value: event.actor?.controller || 'unknown' }),
-            tr('action', 'Action: {{value}}', { value: event.action?.type || 'unknown' }),
+            tr('action', 'Action: {{value}}', { value: actionLabel(event.action?.type, translate) }),
             event.ok === false ? tr('resultFailed', 'Result: failed') : tr('resultSuccess', 'Result: success')
         ].map(escapeHtml).join(' · ');
         // Scope buttons drill into actor → agreement → run; the host explorer handles them.
@@ -205,7 +243,7 @@
         const agreementCid = entityType === 'agreement' && event.entity.id ? event.entity.id : event.action?.agreementCid;
         const actorDetails = [event.actor?.wallet, event.actor?.id].filter(Boolean).map(escapeHtml).join(' · ');
         const actorScope = scope('actorId', event.actor?.id, event.actor?.name || event.actor?.id || tr('actorFallback', 'Actor'));
-        const entityDetails = event.entity?.id ? `<span>${escapeHtml(entityType || 'entity')}: ${escapeHtml(event.entity.id)}</span>` : '';
+        const entityDetails = event.entity?.id ? `<span>${escapeHtml(entityType || 'entity')}: ${escapeHtml(compactCids(event.entity.id, event))}</span>` : '';
         const agreementScope = agreementCid
             ? `<span class="activity-scope-links">${scope('agreementCid', agreementCid, tr('scopeAgreement', 'All activity on this agreement'))}</span>`
             : '';
@@ -213,7 +251,7 @@
             ? `<span>${escapeHtml(tr('model', 'Model:'))} ${escapeHtml(event.model)}${Number.isFinite(event.modelCostUsd) ? ` · ${escapeHtml(formatUsd(event.modelCostUsd, 4))}` : ''}</span>`
             : '';
         return `<article class="log-entry activity-entry${event.ok === false ? ' is-failed' : ''}" data-source="${escapeHtml(event.source)}">
-        <div class="activity-entry-main">${body}</div>
+        <div class="activity-entry-main"${messageIds ? ` title="${escapeHtml(messageIds)}"` : ''}>${body}</div>
         <div class="activity-entry-links">${timestamp}${sourceBadge}${entityLink}${assetLink}${transactionLink}</div>
         <details class="activity-entry-meta"><summary>${escapeHtml(tr('details', 'Details'))}</summary><span>${details}</span><span>${escapeHtml(tr('actor', 'Actor:'))} ${actorScope}${actorDetails ? ` · ${actorDetails}` : ''}</span>${entityDetails}${agreementScope}${modelDetails}${event.runId ? `<span>${escapeHtml(tr('run', 'Run'))} ${scope('runId', event.runId, event.runId)}</span>` : ''}${event.batchId ? `<span>${escapeHtml(tr('batch', 'Batch'))} ${escapeHtml(event.batchId)}</span>` : ''}</details>
     </article>`;
@@ -423,11 +461,13 @@
             const list = doc.createElement('ol'); list.className = 'ae-list';
             visible.forEach(event => {
                 const item = doc.createElement('li'); item.className = event.ok ? 'ae-event' : 'ae-event is-failed';
-                const actionLabel = t(`gameDialogs.log.actions.${event.action.type}`, ACTION_LABELS[event.action.type] || event.action.type);
-                const heading = t('gameDialogs.log.actors.eventHeading', '{{actor}} · {{action}}', { actor: event.actor.name, action: actionLabel });
+                const heading = t('gameDialogs.log.actors.eventHeading', '{{actor}} · {{action}}', { actor: event.actor.name, action: actionLabel(event.action.type, t) });
                 item.append(text(doc, 'strong', heading));
                 if (event.source === 'simulation') item.append(text(doc, 'span', t('gameDialogs.log.actors.sourceSimulation', 'Simulation'), 'cb-badge'));
-                item.append(text(doc, 'span', event.message || `${event.action.type} ${event.entity?.id || ''}`, 'ae-event-message'));
+                const message = text(doc, 'span', activityMessage(event, t), 'ae-event-message');
+                const messageIds = event.message.match(contentIdPattern);
+                if (messageIds) message.title = messageIds.join(' · ');
+                item.append(message);
                 item.append(text(doc, 'time', formatWhen(event.recordedAt), 'ae-muted'));
                 const meta = doc.createElement('div'); meta.className = 'ae-meta';
                 if (ENTITY_LABELS[event.entity?.type] && event.entity.id) {

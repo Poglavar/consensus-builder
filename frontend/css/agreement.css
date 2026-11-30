@@ -334,6 +334,8 @@ button.apartment-round-overview__level:focus-visible { outline: 2px solid var(--
 }
 
 .agreement-panel-actions > .btn { flex: 1 1 0; min-width: 0; white-space: normal; }
+.agreement-compare-control { display: grid; flex: 1 1 0; min-width: 0; gap: var(--cb-space-1); text-align: center; }
+.agreement-compare-control > .btn { white-space: normal; }
 /* Action grids use equal columns instead of squeezing their labels into one row. */
 .agreement-panel-actions:has(> .btn:nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .agreement-properties-tabs { flex-shrink: 0; }

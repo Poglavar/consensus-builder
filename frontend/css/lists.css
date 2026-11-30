@@ -87,6 +87,7 @@
 }
 .lists-critics__label { display: grid; overflow-wrap: anywhere; }
 .lists-critics__label small { color: var(--cb-text-muted); }
+.lists-critics__hint { margin-block-start: var(--cb-space-1); }
 .btn.lists-critics__choice:disabled {
     opacity: 1;
     color: var(--cb-text-muted);

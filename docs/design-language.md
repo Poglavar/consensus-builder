@@ -22,14 +22,16 @@ Every non-map page carries the same header: logo, "Back to the map", language. N
 
 | Concept | Use | Do not use |
 |---|---|---|
-| The thing a user makes | **proposal**; **draft** until it is applied; **plan** only for the user's set of applied proposals | design, object, record, replacement, project, scenario |
+| A change to land, buildings, infrastructure or rules | **Design** in the UI. “Proposal” is informal language and an internal code name. | proposal, object, record, replacement, project, scenario as UI labels for a design |
+| A named collection of designs | **Plan** | proposal or design for the collection |
+| An editable design or agreement unpublished in its current form | **Draft** | use the map's applied state to determine draft status |
 | Land | **parcel** (a cadastral unit); **plot** only for the new parcels a design cuts; **site** only for a drawn outline | lot, land, ground, slice, piece, geography |
 | Reshaping parcels | **Land readjustment** | reparcellization, subdivide, readjust, repartition |
 | The official plan | **official road plan** (with a GUP source tag) | government plan, city plan, GUP alone |
 | Datasets | plain name + source tag: "Official cadastre (DGU)", "3D buildings (GDI)", "Map buildings (OSM)" | the acronym alone |
 | Consent | **Accept** records an owner decision; summaries distinguish unsigned local records from verified signed receipts. **Vote** = non-binding support; **Support** = money, as **Pledge** or **Donate** | imply verified signing authority or legal ownership from a local acceptance; attest (reserve for lens attestations) |
 | Publication and lifecycle display | **Draft / Published / Minted** describe record publication; **Execution recorded** requires matching observed execution evidence, otherwise **Execution reported; verification unavailable** qualifies the `Executed` lifecycle claim. **Expired / Withdrawn / Status unknown** qualify lifecycle; Lists rows leave Status unknown out. | imply payment, title registration or physical construction from either execution badge |
-| Map state | **Applied** means this browser has applied the proposal to its map model; **Apply / Unapply** changes that state independently of publication and execution. | treat Applied as a step toward verified execution or construction |
+| Map state | **Applied** means this browser has applied the design to its map model. **Apply / Unapply** changes that state independently of publication and execution. | treat Applied as a step toward verified execution or construction |
 | Lifecycle verbs | **Apply / Unapply** (the map), **Publish** (the server), **Mint** (the chain), **Execute** | un-apply, remove from map, upload, save to server |
 | Views | **2D (map) · 3D (models) · 3D (aerial imagery)**; **Walk** and **AI render** are tools | a globe icon for aerial imagery, realistic, photoreal, abstract 3D |
 | Uploaded geometry | **building model** | model (alone) |
@@ -37,7 +39,7 @@ Every non-map page carries the same header: logo, "Back to the map", language. N
 | People | **owner, author, agent, member**; identity = **profile name** | actor (only as the umbrella in the activity log), user, citizen, username, nickname |
 | Dismissing | **Cancel** abandons, **Close** keeps, **Done** commits | OK, Dismiss, Back (as dismiss), Keep editing, Leave as is |
 | Destroying | **Unapply** (map), **Delete** (a record), **Discard** (a draft), **Reset** (local data) | clear, wipe, erase, remove, rescind |
-| Betting | **bet** (yes or no on a proposal), **pool** (the money on it), **chance** (the pool share), **pays** (the payout multiple), **settle** | stake, wager, odds, forecast, market (in copy), hyperstition |
+| Betting | **bet** (yes or no on an agreement), **pool** (the money on it), **chance** (the pool share), **pays** (the payout multiple), **settle** | stake, wager, odds, forecast, market (in copy), hyperstition |
 
 ## Copy rules
 
@@ -290,7 +292,7 @@ palette is the legend beside each tick.
   conflicting filters; clearing their scope restores the ordinary view. Desktop expansion is
   optional; phones use the available screen. Simulation and Technical status belong together under
   Settings → Advanced. Simulation history remains inspectable while the engine is paused or off.
-  Plan actions stay secondary inside Proposals rather than becoming another primary destination.
+  Plan actions live in **Lists → Plans**.
 - During 2D editing, the active editor temporarily replaces the bottom dock with its existing
   finish/apply and cancel controls. Reuse the editor's actions; do not add a second generic Done or
   duplicate finish/cancel commands. A 3D preview keeps the current draft so returning to 2D resumes

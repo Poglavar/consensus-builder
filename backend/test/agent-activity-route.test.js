@@ -318,6 +318,44 @@ describe('agent run events', () => {
 });
 
 describe('GET /agent/activity', () => {
+    it('keeps separate instructions and ambiguous unsigned activities on the same agreement', async () => {
+        const instruction = marketIx('buy', [{ role: 'proposal', address: ACCOUNT }, { role: 'buyer', signer: true, address: HUMAN }]);
+        const app = appFor(poolFor({
+            proposed: [], transactions: [{ raw: tx('two-bets', [instruction, { ...instruction, index: 1 }]) }],
+            runs: [{ ...run, summary: { wallet: HUMAN, activities: [{ id: 'unsigned', action: { type: 'stake', agreementCid: AGREEMENT },
+                entity: { type: 'agreement', id: AGREEMENT }, recordedAt: '2026-10-21T12:00:01Z' }] } }]
+        }));
+        const response = await request(app).get('/agent/activity?action=stake');
+        expect(response.body.events.map(event => event.id)).toEqual(['chain:two-bets:0:stake', 'chain:two-bets:1:stake', 'unsigned']);
+        expect(response.body.events[2].transaction).toBeUndefined();
+    });
+
+    it.each(['open-tx', null])('reconciles a market opening before filtering and paging (run signature %s)', async signature => {
+        const opened = { id: 'opened', action: { type: 'openMarket', agreementCid: AGREEMENT },
+            entity: { type: 'agreement', id: AGREEMENT }, transaction: signature,
+            recordedAt: signature ? '2026-10-21T12:30:00Z' : '2026-10-21T12:00:04Z',
+            message: 'Opened the market for Pocket park deal.' };
+        const market = (id, wallet, account, time, status = 'success') => ({ raw: tx(id, [marketIx('create_lmsr_market', [
+            { role: 'proposal', address: account }, { role: 'creator', signer: true, address: wallet }
+        ])], { time, status }) });
+        const now = '2026-10-21T12:00:00Z';
+        const app = appFor(poolFor({
+            runs: [{ ...run, summary: { wallet: HUMAN, activities: [opened] } }],
+            proposed: [], transactions: [
+                market('other-actor', SPONSOR, ACCOUNT, now), market('other-agreement', HUMAN, RECORDED_ACCOUNT, now),
+                market('older', HUMAN, ACCOUNT, '2026-10-21T11:59:00Z'), market('failed', HUMAN, ACCOUNT, now, 'failed'),
+                market('open-tx', HUMAN, ACCOUNT, now)
+            ]
+        }));
+        const all = await request(app).get('/agent/activity?action=createMarket');
+        expect(all.body.events.map(event => event.transaction).sort()).toEqual(['failed', 'older', 'open-tx', 'other-actor', 'other-agreement']);
+        expect(all.body.events.find(event => event.transaction === 'open-tx')).toMatchObject({
+            id: 'opened', runId: run.run_id, message: opened.message, action: { type: 'createMarket' }
+        });
+        const page = await request(app).get('/agent/activity?action=createMarket&limit=1');
+        expect(page.body.events.map(event => event.id)).toEqual(['opened']);
+    });
+
     const stakeRow = { raw: tx('human-stake-tx', [marketIx('buy', [{ role: 'proposal', address: ACCOUNT }, { role: 'buyer', address: HUMAN, signer: true }], { side: 1, shares: '10000', max_cost: '9000' })], { time: '2026-10-21T09:00:00Z' }) };
     const mintRow = { raw: tx('create-tx', [agreementIx('create', ACCOUNT)], { time: '2026-10-21T08:03:30Z' }) };
     const pool = () => poolFor({

@@ -3307,9 +3307,9 @@
       "controlType": "button"
     },
     {
-      "id": "control-ff2b24f7c3289a-1",
+      "id": "control-198ba76e744b11-1",
       "source": "js/agreement-panel.js",
-      "markup": "<button type=\"button\" class=\"btn${canPropose || readOnly ? '' : ' btn-primary'}\" data-agreement-action=\"compare\" aria-pressed=\"${comparing ? 'true' : 'false'}\"${canCompare && !readOnly ? '' : ' disabled'}>"
+      "markup": "<button type=\"button\" class=\"btn${canPropose || readOnly ? '' : ' btn-primary'}\" data-agreement-action=\"compare\" aria-pressed=\"${comparing ? 'true' : 'false'}\"${canCompare && !readOnly ? '' : ' disabled'}${applyHint ? ' aria-describedby=\"agreement-compare-hint\"' : ''}>"
     },
     {
       "id": "control-f91e5db54a0384-1",

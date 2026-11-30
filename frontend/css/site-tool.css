@@ -389,10 +389,10 @@ body.three-mode-active .site-panel {
 /* A disabled palette tool (a .cb-tile, greyed by css/primitives.css) says why. */
 .parcel-build-disabled-reason {
     grid-column: 1 / -1;
-    margin: 2px 0 6px;
+    margin: var(--cb-space-1) 0;
     color: var(--cb-text-muted);
-    font-size: 11px;
-    line-height: 1.3;
+    font-size: var(--cb-text-sm);
+    line-height: var(--cb-leading);
 }
 
 /* The create dialog's tolerance row (js/proposals/dialog-create.js). */

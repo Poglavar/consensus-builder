@@ -181,6 +181,20 @@
             : state.needsWallet ? t('errors.wallet', 'Connect a Solana wallet first.')
             : state.error || (state.rows.length ? t('market.count', '{{count}} shown', { count: state.rows.length }) : t('market.empty', 'Nothing here yet. Move the map, change the filters, or put something up for sale from a plot or a flat.'));
         body.append(status);
+        if (scope === 'area' && !state.loading && !state.needsWallet && !state.error && !state.rows.length) {
+            const named = hasNamedCity();
+            const expand = el('button', 'btn', named ? t('market.showCity', 'Show whole city') : t('market.showWorld', 'Show world'));
+            expand.type = 'button';
+            expand.dataset.marketControl = 'expand-scope';
+            expand.addEventListener('click', () => {
+                state.scope = hasNamedCity() ? 'city' : 'world';
+                const loading = load();
+                // The shortcut disappears as loading starts. Show progress on the selected scope.
+                const selected = body.querySelector(`[data-market-control="scope:${state.scope}"]`);
+                void root.BusyControl.track(selected, loading);
+            });
+            body.append(expand);
+        }
         if (state.needsWallet) {
             const connect = el('button', 'btn btn-primary', tt('bets.trade.connect', 'Connect wallet'));
             connect.type = 'button';
@@ -204,7 +218,11 @@
                 body.append(more);
             }
         }
-        if (focusKey) body.querySelector(`[data-market-control="${focusKey}"]`)?.focus?.({ preventScroll: true });
+        if (focusKey) {
+            const control = body.querySelector(`[data-market-control="${focusKey}"]`)
+                || (focusKey === 'expand-scope' && body.querySelector(`[data-market-control="scope:${scope}"]`));
+            control?.focus?.({ preventScroll: true });
+        }
     }
 
     function init() {

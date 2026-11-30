@@ -79,11 +79,14 @@ test('Market switches between Map area, canonical This city and World with Show 
   expect(queries[queries.length - 1].get('bbox')).toBeTruthy();
   expect(queries[queries.length - 1].get('city')).toBeNull();
 
-  // Switch to This city via keyboard: sends canonical city id 'zagreb', not short code 'zg'.
+  // The empty area can expand directly to the city, preserving keyboard focus.
   const cityBtn = sheet.getByRole('button', { name: 'This city' });
-  await cityBtn.focus();
-  await page.keyboard.press('Enter');
+  const shortcut = sheet.getByRole('button', { name: 'Show whole city' });
+  await expect(shortcut).toBeVisible();
+  await shortcut.press('Enter');
   await expect(cityBtn).toHaveAttribute('aria-pressed', 'true');
+  await expect(cityBtn).toBeFocused();
+  await expect(shortcut).toBeHidden();
   await expect.poll(() => queries[queries.length - 1].get('city')).toBe('zagreb');
   expect(queries[queries.length - 1].get('bbox')).toBeNull();
 

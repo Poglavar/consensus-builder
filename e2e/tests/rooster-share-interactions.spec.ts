@@ -32,6 +32,8 @@ test('the plan critic picker works by keyboard and shows two disabled portraits 
   for (const label of ['Owl Approval path', 'Crow Street frontage']) {
     const choice = picker.getByRole('button', { name: label, exact: true });
     await expect(choice).toBeDisabled();
+    await expect(choice).toHaveAccessibleDescription('Coming soon');
+    await expect(choice.getByText('Coming soon')).toBeVisible();
     await expect(choice.locator('img')).toHaveCSS('filter', 'grayscale(1)');
   }
   await expect.poll(() => choices.locator('img').evaluateAll(images => images.every(img => (img as HTMLImageElement).naturalWidth > 0))).toBe(true);

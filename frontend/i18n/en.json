@@ -6540,6 +6540,14 @@
                 "source": "Source: {{value}}",
                 "controller": "Controller: {{value}}",
                 "action": "Action: {{value}}",
+                "claim": "Claim winnings",
+                "donate": "Donate",
+                "pledge": "Make a pledge",
+                "fulfillPledge": "Fulfill a pledge",
+                "revokePledge": "Revoke a pledge",
+                "voidPledge": "Void a pledge",
+                "releaseDonations": "Release donations",
+                "refundDonations": "Refund a donation",
                 "resultSuccess": "Result: success",
                 "resultFailed": "Result: failed",
                 "actorFallback": "Actor",
@@ -8728,6 +8736,7 @@
             "actions": {
                 "bet": "Bet",
                 "edit": "Edit",
+                "applyFirst": "Apply to map first",
                 "schemes": "Compare with a scheme…",
                 "counter": "Counter-agreement"
             },
@@ -10692,6 +10701,7 @@
     },
     "lists": {
         "critics": {
+            "comingSoon": "Coming soon",
             "choose": "Choose a critic",
             "rooster": {
                 "axis": "Parcel grain"
@@ -11277,6 +11287,8 @@
             "showOnMap": "Show on the map",
             "transactions": "Transactions (buy/sell)",
             "scope": "Where",
+            "showCity": "Show whole city",
+            "showWorld": "Show world",
             "scopeArea": "Map area",
             "scopeCity": "This city",
             "scopeWorld": "World"

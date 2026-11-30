@@ -1,11 +1,18 @@
 // Regression checks for Market's "Only mine" wallet gate and Bets' locale-formatted UTC deadlines.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { makeDocument } from './helpers/fake-dom.js';
 
 function bootPropertyMarket({ wallet = null, cityCode = 'zg', cityId = null, normalizeCity = null, bounds = null, listImpl = null, cityLabels = {} } = {}) {
     const document = makeDocument();
+    const createElement = document.createElement;
+    document.createElement = tag => {
+        const element = createElement(tag);
+        element.focus = () => { document.activeElement = element; };
+        return element;
+    };
     const content = document.createElement('div');
     content.id = 'market-sheet-content';
     document.body.appendChild(content);
@@ -16,6 +23,7 @@ function bootPropertyMarket({ wallet = null, cityCode = 'zg', cityId = null, nor
     const walletListeners = [];
     const window = {
         document,
+        BusyControl: createRequire(import.meta.url)('../../frontend/js/ui/busy-control.js'),
         location: { href: 'http://localhost:5201/?city=zg' },
         i18n: { t: key => key },
         resolveCurrentCityCode: () => cityCode,
@@ -83,6 +91,7 @@ describe('PropertyMarket Only mine filter', () => {
         expect(m.listCalls).toHaveLength(1);
         const status = m.content.querySelector('.property-market__status');
         expect(status.textContent).toBe('Connect a Solana wallet first.');
+        expect(m.content.querySelector('[data-market-control="expand-scope"]')).toBeNull();
         const connectBtn = m.content.querySelector('button.btn-primary');
         expect(connectBtn).not.toBeNull();
         expect(connectBtn.textContent).toBe('Connect wallet');
@@ -139,6 +148,50 @@ describe('PropertyMarket Only mine filter', () => {
         expect(m.listCalls[3]).toMatchObject({ offset: 1, limit: 30 });
         expect(m.content.querySelectorAll('.property-market__row')).toHaveLength(2);
         expect(m.content.querySelector('[data-market-control="more"]')).toBeNull();
+    });
+
+    it.each([['zg', 'Show whole city', 'city'], ['explore', 'Show world', 'world'], ['', 'Show world', 'world']])
+        ('expands an empty map area in "%s" with one click', async (cityCode, label, scope) => {
+            let finish;
+            const bounds = { getWest: () => 15, getSouth: () => 45, getEast: () => 16, getNorth: () => 46 };
+            const m = bootPropertyMarket({ cityCode, bounds, listImpl: () => new Promise(resolve => { finish = resolve; }) });
+            const shortcut = () => m.content.querySelector('[data-market-control="expand-scope"]');
+            const pending = m.window.PropertyMarket.load();
+            expect(shortcut()).toBeNull();
+            finish({ propertyOffers: [] });
+            await pending;
+            expect(m.listCalls[0].bbox).toBe('15.00000,45.00000,16.00000,46.00000');
+            expect(shortcut().textContent).toBe(label);
+            shortcut().focus();
+            shortcut().click();
+            expect(shortcut()).toBeNull();
+            const selected = () => m.content.querySelector(`[data-market-control="scope:${scope}"]`);
+            expect(selected().getAttribute('aria-busy')).toBe('true');
+            expect(selected().getAttribute('aria-pressed')).toBe('true');
+            expect(m.window.document.activeElement).toBe(selected());
+            expect(m.listCalls).toHaveLength(2);
+            expect(m.listCalls[1].city).toBe(scope === 'city' ? cityCode : undefined);
+            expect(m.listCalls[1].bbox).toBeUndefined();
+            finish({ propertyOffers: [] });
+            await new Promise(resolve => setTimeout(resolve, 0));
+            expect(selected().hasAttribute('aria-busy')).toBe(false);
+            expect(m.window.document.activeElement).toBe(selected());
+            expect(shortcut()).toBeNull();
+        });
+
+    it('does not offer expansion for a failed area query', async () => {
+        const m = bootPropertyMarket({ listImpl: () => { throw new Error('Offline'); } });
+        await m.window.PropertyMarket.load();
+        expect(m.content.querySelector('.property-market__status').textContent).toBe('Offline');
+        expect(m.content.querySelector('[data-market-control="expand-scope"]')).toBeNull();
+    });
+
+    it('keeps the shortcut out of a populated map area', async () => {
+        const m = bootPropertyMarket({ listImpl: () => ({ propertyOffers: [{ cid: 'one', status: 'open',
+            content: { city: 'zg', direction: 'sell', asset: { kind: 'parcel', id: '1' }, price: '5', currency: 'USDC' } }] }) });
+        await m.window.PropertyMarket.load();
+        expect(m.content.querySelectorAll('.property-market__row')).toHaveLength(1);
+        expect(m.content.querySelector('[data-market-control="expand-scope"]')).toBeNull();
     });
 
     it('disables This city scope when in explore mode', async () => {

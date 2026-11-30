@@ -6579,6 +6579,14 @@
                 "source": "Izvor: {{value}}",
                 "controller": "Upravljač: {{value}}",
                 "action": "Radnja: {{value}}",
+                "claim": "Preuzmi dobitak",
+                "donate": "Doniraj",
+                "pledge": "Obećaj uplatu",
+                "fulfillPledge": "Ispuni obećanje uplate",
+                "revokePledge": "Povuci obećanje uplate",
+                "voidPledge": "Poništi obećanje uplate",
+                "releaseDonations": "Isplati donacije",
+                "refundDonations": "Vrati donaciju",
                 "resultSuccess": "Ishod: uspeh",
                 "resultFailed": "Ishod: neuspeh",
                 "actorFallback": "Akter",
@@ -8774,6 +8782,7 @@
             "actions": {
                 "bet": "Kladi se",
                 "edit": "Uredi",
+                "applyFirst": "Prvo primeni na kartu",
                 "schemes": "Uporedi sa modelom…",
                 "counter": "Protivpredlog"
             },
@@ -10749,6 +10758,7 @@
     },
     "lists": {
         "critics": {
+            "comingSoon": "Ускоро",
             "choose": "Изабери критичара",
             "rooster": {
                 "axis": "Зрнастост парцела"
@@ -11337,6 +11347,8 @@
             "showOnMap": "Prikaži na mapi",
             "transactions": "Transakcije (kupovina/prodaja)",
             "scope": "Gde",
+            "showCity": "Prikaži ceo grad",
+            "showWorld": "Prikaži svet",
             "scopeArea": "Oblast mape",
             "scopeCity": "Ovaj grad",
             "scopeWorld": "Svet"

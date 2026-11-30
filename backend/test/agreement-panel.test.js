@@ -437,6 +437,16 @@ describe('panel HTML', () => {
         expect(panel.actionsHtml()).not.toContain('data-agreement-action="delete"');
     });
 
+    it('describes Before / after separately when applying the agreement would enable it', () => {
+        for (const options of [{ needsApply: true }, { readOnly: true }]) {
+            const html = panel.actionsHtml(options);
+            expect(html).toMatch(/data-agreement-action="compare"[^>]+disabled aria-describedby="agreement-compare-hint">[^<]*<i[^>]*><\/i> Before \/ after<\/button>/);
+            expect(html).toContain('id="agreement-compare-hint" class="agreement-panel-hint">Apply to map first</small>');
+        }
+        expect(panel.actionsHtml({ canCompare: true })).not.toContain('agreement-compare-hint');
+        expect(panel.actionsHtml({ canCompare: false, needsApply: false })).not.toContain('agreement-compare-hint');
+    });
+
     it('offers Propose only for a current agreement not yet proposed, and no Edit once proposed', () => {
         const draft = panel.actionsHtml({ canCompare: true, canPropose: true });
         expect(draft).toMatch(/class="btn btn-primary" data-agreement-action="propose"/);
