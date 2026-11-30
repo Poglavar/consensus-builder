@@ -67,8 +67,7 @@
     };
 
     // Why the agreement does not match the map (AgreementGround.check); a matching one has nothing to
-    // say. Each reason is said once; a reason about one design names it by proposalId. When every
-    // reason is an unapplied design, applying them is the fix (`applicable`).
+    // say. Each reason is said once; a reason about one design names it by proposalId.
     function statusOf(check, tr = t) {
         const current = !!check && check.current === true;
         const seen = new Set();
@@ -84,8 +83,7 @@
             });
         }
         if (!current && !reasons.length) reasons.push({ code: 'unknown', proposalId: null, text: REASON_TEXT.unknown(tr) });
-        const applicable = !current && reasons.every(reason => reason.code === 'design-not-applied');
-        return { current, reasons, applicable };
+        return { current, reasons };
     }
 
     // The land in numbers: input parcels, their recorded area (null when any of it is unknown: a
@@ -284,11 +282,10 @@
             ? `${reason.text} (${titles.get(reason.proposalId)})` : reason.text)).join('; ');
         if (status.current) return '';
         const text = published
-            ? tr('agreement.panel.status.stale', 'Does not match the map: {{reasons}}. Before / after needs it to match.', { reasons })
-            : tr('agreement.panel.status.staleDraft', 'Does not match the map: {{reasons}}. Propose and Before / after need it to match.', { reasons });
+            ? tr('agreement.panel.status.stale', 'Does not match the map: {{reasons}}.', { reasons })
+            : tr('agreement.panel.status.staleDraft', 'Does not match the map: {{reasons}}. Propose requires a matching map.', { reasons });
         return '<div class="agreement-panel-note agreement-panel-note--warning agreement-panel-status" role="status" data-agreement-status="stale">'
             + `<p class="agreement-panel-status-text">${esc(text)}</p>`
-            + (status.applicable ? `<button type="button" class="btn btn-sm" data-agreement-action="apply-designs">${esc(tr('agreement.workflow.applyPlan', 'Apply plan designs'))}</button>` : '')
             + '</div>';
     }
 
@@ -296,22 +293,15 @@
     // immutable, so it has no Edit (a change is a new agreement). Bet appears when the markets offer
     // one on the agreement (window.AgreementBets.available).
     // plan: { cid, title } of the agreement's plan; its button opens the plan's Designs tab.
-    function actionsHtml({ canCompare = false, needsApply = false, comparing = false, canPropose = false, published = false, canBet = false, canCounter = false, readOnly = false, plan = null } = {}, tr = t) {
+    function actionsHtml({ canPropose = false, published = false, canBet = false, canCounter = false, readOnly = false, plan = null } = {}, tr = t) {
         canPropose = canPropose && !readOnly;
-        const applyHint = readOnly || (!canCompare && needsApply);
-        // A read-only view (a copied address) applies its designs here to take part: vote, compare, bet.
         return '<div class="agreement-panel-actions">'
-            + (readOnly ? `<button type="button" class="btn btn-primary" data-agreement-action="apply-agreement">${esc(tr('panel.proposal.actions.apply', 'Apply to map'))}</button>` : '')
+            + (plan ? `<button type="button" class="btn" data-agreement-action="plan" title="${esc(recordLabel().label(plan.title, plan.cid))}"><i class="fas cb-icon-plan" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.seePlan', 'See plan'))}</button>` : '')
             + (canPropose ? `<button type="button" class="btn btn-primary" data-agreement-action="propose"><i class="fas fa-paper-plane" aria-hidden="true"></i> ${esc(tr('agreement.publish.propose', 'Propose'))}</button>` : '')
-            + (applyHint ? '<div class="agreement-compare-control">' : '')
-            + `<button type="button" class="btn${canPropose || readOnly ? '' : ' btn-primary'}" data-agreement-action="compare" aria-pressed="${comparing ? 'true' : 'false'}"${canCompare && !readOnly ? '' : ' disabled'}${applyHint ? ' aria-describedby="agreement-compare-hint"' : ''}>`
-            + `<i class="fas fa-left-right" aria-hidden="true"></i> ${esc(tr('mapCompare.toggle', 'Before / after'))}</button>`
-            + (applyHint ? `<small id="agreement-compare-hint" class="agreement-panel-hint">${esc(tr('agreement.panel.actions.applyFirst', 'Apply to map first'))}</small></div>` : '')
             // A proposed agreement's link, with the share dialog's posting options.
             + (published ? `<button type="button" class="btn" data-agreement-action="share"><i class="fas fa-share-alt" aria-hidden="true"></i> ${esc(tr('panel.proposal.actions.share', 'Share'))}</button>` : '')
             + (canBet && !readOnly ? `<button type="button" class="btn" data-agreement-action="bet"><i class="fas fa-chart-line" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.bet', 'Bet'))}</button>` : '')
             + (published || readOnly ? '' : `<button type="button" class="btn" data-agreement-action="edit"><i class="fas fa-pen" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.edit', 'Edit'))}</button>`)
-            + (plan ? `<button type="button" class="btn" data-agreement-action="plan" title="${esc(recordLabel().label(plan.title, plan.cid))}"><i class="fas fa-layer-group" aria-hidden="true"></i> ${esc(tr('agreement.panel.plan', 'Agreement plan'))}</button>` : '')
             + (canCounter ? `<button type="button" class="btn" data-agreement-action="counter"><i class="fas fa-reply" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.counter', 'Counter-agreement'))}</button>` : '')
             + `<button type="button" class="btn" data-agreement-action="download"><i class="fas fa-download" aria-hidden="true"></i> ${esc(tr('common.download', 'Download'))}</button>`
             + `<button type="button" class="btn" data-agreement-action="record"><i class="fas fa-file-lines" aria-hidden="true"></i> ${esc(tr('agreement.record.open', 'Agreement record'))}</button>`
@@ -959,8 +949,6 @@
             const key = win.ProposalDesignGoals && typeof win.ProposalDesignGoals.keyOf === 'function' ? win.ProposalDesignGoals.keyOf(record) : null;
             return key && typeof win.formatProposalTypeLabel === 'function' ? win.formatProposalTypeLabel(key) : '';
         };
-        const compareKey = id => win.ProposalBeforeAfter.agreementKey(id);
-        const comparing = id => !!id && !!win.ProposalBeforeAfter && win.ProposalBeforeAfter.isActive(compareKey(id));
 
         function store() {
             if (!win.AgreementStore) throw new Error('AgreementStore is not loaded.');
@@ -1058,7 +1046,7 @@
             const byHashOnly = (agreement.outputs || []).some(output => !output.geometry)
                 ? `<p class="agreement-panel-note" data-agreement-rederive>${esc(readOnly
                     ? t('agreement.publish.readOnlyPieces', 'Its pieces are available by hash only in this read-only view.')
-                    : t('agreement.publish.rederive', 'Its pieces are known here by their hashes only: apply its designs on the same ground to re-derive them and compare.'))}</p>`
+                    : t('agreement.publish.rederive', 'Its pieces are available by hash here. Their geometry depends on the plan and the source parcels.'))}</p>`
                 : '';
             // Decisions holds everything about how the agreement is decided: its status, the funding
             // round, the owners' card or the vote, the chain, and the decision rule it is held to.
@@ -1082,8 +1070,7 @@
                     + personsHtml(persons, t, { title: t('agreement.panel.ledger.byPerson', 'By person'), collapsible: true }) } : {}) };
             if (!(state.tab in panels)) state.tab = 'decision';
             return (win.CommunityConsultation ? win.CommunityConsultation.picturesHtml(state.remote) : '')
-                + actionsHtml({ canCompare: current, needsApply: !state.checking && !state.error && mapStatus?.applicable,
-                comparing: comparing(state.id), canPropose: current && !published, published, canBet: binding && agreement.rule.electorate !== 'investors' && betAvailable(agreement), canCounter: true, readOnly,
+                + actionsHtml({ canPropose: current && !published, published, canBet: binding && agreement.rule.electorate !== 'investors' && betAvailable(agreement), canCounter: true, readOnly,
                 plan: agreement.plan ? { cid: agreement.plan.cid, title: agreement.plan.content?.title } : null })
                 + tabbedHtml(panels, state.tab, t, counts);
         }
@@ -1410,8 +1397,6 @@
                 if (token !== state.token) return;
                 state.check = check;
                 state.checking = false;
-                // A comparison of land the designs no longer shape would show the wrong "after".
-                if (!check.current && comparing(id)) win.ProposalBeforeAfter.dispose();
                 renderPanel();
                 log(`${id}: ${check.current ? 'matches the map' : `no longer matches the map (${check.reasons.map(reason => reason.code).join(', ')})`}`);
             } catch (error) {
@@ -1486,19 +1471,6 @@
                 return;
             }
             if (saved?.id) await win.ClickStack.showAgreement(store().get(saved.id) || saved);
-        }
-
-        // Applies the agreement's designs as one plan; the fabric commit re-checks the panel (onFabricChange).
-        async function applyDesigns() {
-            const ids = (state.agreement?.designs || []).map(design => idOf(design.proposalId)).filter(Boolean);
-            log(`applying the ${ids.length} design(s) of ${state.id}`);
-            const result = await win.ProposalManager.applyProposalPlan(ids);
-            win.updateProposalLayer?.();
-            win.updateShowProposalsButton?.();
-            if (result && result.ok === true) return;
-            const failures = win.ProposalManager._lastFailedPlanApplySummary?.failed || [];
-            throw new Error(failures.map(failure => failure.reason || failure.message).filter(Boolean).join('; ')
-                || t('proposals.share.errors.applyFailed', 'The design could not be applied to the ground here.'));
         }
 
         // Propose (agreement-sync.js): publishes the designs and the agreement, then copies the link.
@@ -2040,7 +2012,7 @@
             const actionName = action.getAttribute('data-agreement-action');
             const fundingAction = state.agreement?.rule?.electorate === 'investors' && ['contract', 'refresh-funding', 'mint', 'confirm-funding', 'attest', 'execute', 'cancel', 'expire'].includes(actionName);
             // A lens member confirms from a shared link too (confirm-member needs no local designs).
-            if (state.readOnlyAgreement && !fundingAction && !['close', 'link', 'plan', 'scheme-guide', 'counter', 'download', 'record', 'apply-agreement', 'confirm-member'].includes(actionName)) return;
+            if (state.readOnlyAgreement && !fundingAction && !['close', 'link', 'plan', 'scheme-guide', 'counter', 'download', 'record', 'confirm-member'].includes(actionName)) return;
             switch (actionName) {
                 case 'close': close(); break;
                 case 'contract': {
@@ -2057,16 +2029,11 @@
                 }
                 case 'plan': win.BusyControl.track(action, async () => {
                     await win.ClickStack.showPlan(state.agreement.plan, { designs: state.agreement.designs, draft: !state.agreement.published });
-                    // The Agreement's Info count opens the Plan's canonical Designs list, rather
-                    // than leaving the user on its default action page.
+                    // See plan opens the Plan's canonical Designs list.
                     await Promise.resolve();
                     const body = doc.querySelector('#click-stack.visible .is-selected .click-stack__body, #three-click-stack.visible .is-selected .click-stack__body');
                     win.ClickStackNavigation?.selectPage(body, 'relation-designs');
                 }).catch(error => win.showStyledAlert(error.message)); break;
-                case 'compare': win.BusyControl.track(action, () => win.toggleAgreementBeforeAfter(state.id)); break;
-                case 'apply-designs': win.BusyControl.track(action, () => applyDesigns()).catch(error => win.showStyledAlert(error.message)); break;
-                // The agreement's own link route: applies its designs, keeps it here and opens it in full.
-                case 'apply-agreement': win.BusyControl.track(action, () => win.AgreementSync.handleAgreementRoute(state.readOnlyAgreement.published.cid, { apply: true })).catch(error => win.showStyledAlert(error.message)); break;
                 case 'propose': win.BusyControl.track(action, () => propose()); break;
                 case 'share': share(); break;
                 case 'enlarge-picture': enlargePicture(action); break;
@@ -2135,8 +2102,6 @@
             const token = ++state.token;
             community?.reset();
             voting?.reset();
-            // Another agreement's before / after does not belong to this one.
-            if (state.id && state.id !== agreementId && comparing(state.id)) win.ProposalBeforeAfter.dispose();
             if (state.id !== agreementId) {
                 state.tab = 'decision'; state.inspected = []; state.inspectedKey = null;
                 state.remote = null;
@@ -2211,7 +2176,6 @@
             if (state.inspectedKey) win.highlightFeaturesForInspection?.([]);
             win.clearProposalHoverLayers?.(); state.inspected = []; state.inspectedKey = null;
             state.token += 1;
-            if (comparing(state.id)) win.ProposalBeforeAfter.dispose();
             state.id = null;
             state.agreement = null;
             state.readOnlyAgreement = null;

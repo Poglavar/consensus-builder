@@ -506,12 +506,12 @@
          * reads it, applies its designs (handleSharedDesignRoute), stores it as a local agreement with the
          * pieces re-derived on this ground when they match the published ones, and opens its panel.
          */
-        async function handleAgreementRoute(rawCid, { apply = false } = {}) {
+        async function handleAgreementRoute(rawCid) {
             const cid = idOf(rawCid);
             try {
                 const row = await fetchAgreement(cid);
                 const intent = win.ApprovalLink?.parse(win.location);
-                if (row.content.rule?.electorate === 'investors' && !apply) {
+                if (row.content.rule?.electorate === 'investors') {
                     await openDetails(cid, row);
                     if (intent?.target === cid) win.ApprovalLink.preselect(win.document, intent);
                     return;

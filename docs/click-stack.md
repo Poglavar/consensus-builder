@@ -95,9 +95,9 @@ this bar, retaining their editors, controls, loading behavior and state:
   lens addresses behind the glasses icon. Both views also show an external
   sale listing when one is available. In 3D, parcel selection controls and Tools show a link to the
   Map with the same parcel and tab. Choosing a design tool starts it on the Map.
-- Agreements: Actions, Info, Input parcels, Output parcels when present, Persons for owners'
-  agreements, Decision and Rules. Info links to the plan's Designs list. Decision groups
-  status, publication, approvals, voting and chain controls. Outputs contains allocations;
+- Agreements: Actions, Decisions, Input parcels, Output parcels when present, and Persons for owners'
+  agreements. **See plan** is first in Actions and opens the exact plan's Designs list. Decisions groups
+  status, publication, approvals, voting, chain controls and the rule. Outputs contains allocations;
   Persons contains ownership outcomes and separate By parcel party / By person disclosures.
 - Built: Info with facts and collapsed source evidence. Permitted adds Options for
   configurations and Rules for limits, conditions and frontage assumptions.
@@ -178,8 +178,8 @@ replace one with its own (the model view reads buildings from its scene).
   the agreement choices, and stale responses from the previous plan are discarded. Agreement
   sections host the full scrollable agreement properties and actions. Inspecting
   either a plan or its agreement highlights the plan’s extent without importing or applying its
-  designs. The Plan button in agreement details selects that Plan in the current stack, preserving
-  the camera, workspace and address. Multiple agreements share the same native instance selector.
+  designs. **See plan** selects that Plan in the current stack. Multiple agreements share the same
+  native instance selector.
 - When a section has multiple instances, its expanded card contains a compact native selector for
   switching among those peers. A singleton has no selector. The cadastral selector can include parcels
   hit at the point and parcels linked through a design or formed parcel. It is omitted when the visible

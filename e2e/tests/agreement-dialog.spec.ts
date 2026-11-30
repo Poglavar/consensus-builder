@@ -1,7 +1,7 @@
 // Purpose: agreements over applied designs (plan-design-agreement.md; docs/agreement-editor.md, the
 // plan-first editor) from the screen: a saved plan of an applied parcel layout opens the agreement
 // editor, with the land it derives, one recipient per piece and the decision rule; the agreement
-// panel in the click stack (status, Before / after, Edit in the editor), the Lists panel's
+// panel in the click stack (status, See plan, Edit in the editor), the Lists panel's
 // Agreements tab (open, remove from this browser), an agreement whose design left the map, and an
 // editor with no saved plan.
 import { test, expect } from '../helpers/fixtures';
@@ -71,7 +71,7 @@ test('map, agreement details and editor fetch only their own assets on first use
   }
 });
 
-test('an agreement over an applied parcel layout is created from its plan, compared, edited, listed and removed @core', async ({ mockApi: page }) => {
+test('an agreement over an applied parcel layout is created from its plan, edited, listed and removed @core', async ({ mockApi: page }) => {
   test.setTimeout(180_000);
   const { layoutId, partyKey } = await applyLayout(page);
 
@@ -172,17 +172,8 @@ test('an agreement over an applied parcel layout is created from its plan, compa
   expect(saved.inputs.parcels.map((parcel: any) => parcel.parcelId)).toEqual([PARCEL_ID]);
   expect(saved.outputs.map((output: any) => output.hash)).toEqual(hashes);
 
-  // Before / after over the agreement's input parcels, on and off.
   await openAgreementContentTab(page, 'Actions');
-  const compare = body.locator('[data-agreement-action="compare"]');
-  const beforeMap = page.locator('#map .map-compare__before');
-  await expect(compare).toHaveAttribute('aria-pressed', 'false');
-  await compare.click();
-  await expect(compare).toHaveAttribute('aria-pressed', 'true', { timeout: 15_000 });
-  await expect(beforeMap).toBeVisible();
-  await compare.click();
-  await expect(compare).toHaveAttribute('aria-pressed', 'false', { timeout: 15_000 });
-  await expect(beforeMap).toHaveCount(0);
+  await expect(body.locator('.agreement-panel-actions button').first()).toHaveText('See plan');
 
   // Edit opens the editor on the stored terms over the panel; Cancel keeps them.
   await body.locator('[data-agreement-action="edit"]').click();
@@ -230,7 +221,7 @@ test('an agreement over an applied parcel layout is created from its plan, compa
   await expect(list.locator('.lists-item')).toHaveCount(0);
 });
 
-test('an agreement whose design is taken off the map warns that it does not match, and Apply plan designs restores it', async ({ mockApi: page }) => {
+test('an agreement whose design is taken off the map warns that it does not match, and routes applying through its plan', async ({ mockApi: page }) => {
   test.setTimeout(150_000);
   const { layoutId } = await applyLayout(page);
   const editor = await createFromPlan(page, layoutId);
@@ -268,9 +259,9 @@ test('an agreement whose design is taken off the map warns that it does not matc
   await openAgreementDecision(page);
   const stale = await panelStatus(page, 'stale');
   await expect(stale.locator('.agreement-panel-status-text'))
-    .toHaveText(`Does not match the map: a design is not applied (${layoutTitle}). Propose and Before / after need it to match.`);
+    .toHaveText(`Does not match the map: a design is not applied (${layoutTitle}). Propose requires a matching map.`);
   await openAgreementContentTab(page, 'Actions');
-  await expect(agreementPanel(page).locator('[data-agreement-action="compare"]')).toBeDisabled();
+  await expect(agreementPanel(page).locator('[data-agreement-action="compare"], [data-agreement-action^="apply-"]')).toHaveCount(0);
   expect(await storedAgreements(page)).toHaveLength(1);
 
   // Edit cannot read the plan's land while its design is off the map: it asks to apply the plan
@@ -285,11 +276,11 @@ test('an agreement whose design is taken off the map warns that it does not matc
   await openAgreementDecision(page);
   await panelStatus(page, 'stale');
 
-  // The warning's Apply plan designs puts the design back; the warning goes and Before / after returns.
-  await agreementPanel(page).locator('[data-agreement-action="apply-designs"]').click();
-  await expect.poll(() => isLayoutApplied(page, layoutId), { timeout: 30_000 }).toBe(true);
-  await panelStatus(page, 'current');
-  await expect(agreementPanel(page).locator('[data-agreement-action="compare"]')).toBeEnabled();
+  await openAgreementContentTab(page, 'Actions');
+  await agreementPanel(page).getByRole('button', { name: 'See plan', exact: true }).press('Enter');
+  const plan = page.locator('#click-stack .click-stack__section[data-kind="plans"]');
+  await expect(plan.getByRole('tab', { name: 'Designs (1)', exact: true })).toHaveAttribute('aria-selected', 'true');
+  expect(await isLayoutApplied(page, layoutId)).toBe(false);
 });
 
 test('Create agreement with no saved plan names what is missing and saves nothing', async ({ mockApi: page }) => {

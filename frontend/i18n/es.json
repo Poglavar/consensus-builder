@@ -8795,8 +8795,8 @@
             "title": "Acuerdo",
             "untitled": "Acuerdo del {{date}}",
             "status": {
-                "stale": "No coincide con el mapa: {{reasons}}. Antes / Después necesita que coincida.",
-                "staleDraft": "No coincide con el mapa: {{reasons}}. Proponer y Antes / Después necesitan que coincida.",
+                "stale": "No coincide con el mapa: {{reasons}}.",
+                "staleDraft": "No coincide con el mapa: {{reasons}}. Proponer requiere que coincida con el mapa.",
                 "error": "No se pudo comprobar el acuerdo con el mapa: {{reason}}",
                 "reasons": {
                     "designMissing": "se eliminó un diseño",
@@ -8819,7 +8819,7 @@
             "actions": {
                 "bet": "Apostar",
                 "edit": "Editar",
-                "applyFirst": "Aplica primero al mapa",
+                "seePlan": "Ver plan",
                 "schemes": "Comparar con un esquema…",
                 "counter": "Contrapropuesta"
             },
@@ -8845,7 +8845,7 @@
             "statusExpired": "Expirado",
             "statusActive": "Activo",
             "communityNote": "Los votos de la comunidad se cuentan sin una transacción en la cadena de bloques.",
-            "rederive": "Aquí sus porciones solo se conocen por sus hashes: aplica sus diseños sobre el mismo terreno para volver a derivarlas y comparar.",
+            "rederive": "Aquí las porciones se identifican por sus hashes. Su geometría depende del plan y de las parcelas de origen.",
             "readOnlyPieces": "En esta vista de solo lectura, las piezas solo están disponibles por su hash.",
             "linkCopied": "Acuerdo propuesto. Se ha copiado su enlace.",
             "proposedAt": "Acuerdo propuesto: {{link}}",

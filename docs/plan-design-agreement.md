@@ -395,9 +395,9 @@ the `proposal:<id>` rows. It never takes part in `ParcelMutation`: an agreement 
   `ReparcellizationDeal.schedule`. Per-person positions come from `AgreementPersons.personPositions`.
 - **Current or stale**: the panel re-derives inputs and outputs from the fabric and compares them
   with the record (`AgreementGround.check`): a missing, unapplied or changed design, or different
-  input ids or output hashes, mark the agreement stale and disable Compare and Propose. A current
-  agreement shows no status; a stale one shows one warning naming why, with Apply plan designs when
-  unapplied designs are the only reason. Nothing is auto-updated; Edit recomputes.
+  input ids or output hashes, mark the agreement stale and disable Propose. A stale agreement shows
+  one warning with the reasons. **See plan** opens the exact Plan revision, where Apply to map is
+  available for its designs. Edit recomputes the agreement's land.
 - Flattened (not carried over): deposit, decay, conditional and disbursement terms (chain funding
   mechanics, revisited in M3); per-input child agreements; the LR deal payload and its fingerprint
   (the agreement's CID replaces it in M2); `reparcellizationAgreement` on records.
@@ -436,8 +436,7 @@ the `proposal:<id>` rows. It never takes part in `ParcelMutation`: an agreement 
   `section#agreement-panel.info-panel.right-dock-panel.agreement-panel` (the plan view's pattern):
   status badge (current or stale with reasons), designs (`[data-agreement-design=<id>]` selects the
   design on the map), land, allocations, ledger, rule summary, actions
-  `[data-agreement-action=compare|edit|delete|close]`. Compare runs the before/after over the
-  agreement's input parcels (`toggleAgreementBeforeAfter(id)` in `before-after.js`).
+  `[data-agreement-action=plan|edit|download|close]`. **See plan** opens the Plan's Designs tab.
 - `frontend/js/agreement-list.js` — `window.AgreementList.open()`: a dialog listing the local
   agreements (`.agreement-item[data-agreement-id]`) with "Create agreement" (`[data-agreement-action=create]`).
 - Entry points: the sidebar button `#agreementsButton` ("Agreements", command `proposals.agreements`)
@@ -449,7 +448,7 @@ the `proposal:<id>` rows. It never takes part in `ParcelMutation`: an agreement 
 - Tests: headless unit tests `backend/test/agreement-record.test.js`, `agreement-ground.test.js`,
   `agreement-store.test.js`; Playwright `e2e/tests/agreement-dialog.spec.ts` (apply a layout, create
   an agreement from its details, see inputs and outputs, pick a rule, save, reopen from the list,
-  compare, edit, delete). `e2e/control-contract.json` and `feature-inventory.json` gain the new controls.
+  open its Plan, edit, delete). `e2e/control-contract.json` and `feature-inventory.json` describe controls.
 
 ## M2 build contract: publish (2026-10-21, drafted after M1; the three flagged calls await the user)
 

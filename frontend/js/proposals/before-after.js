@@ -12,21 +12,13 @@
 // (ownerFocusParts). A parcel layout names no owners, so it has no owner focus: who holds its plots
 // is carried over from the ground and shown on the parcels themselves.
 //
-// An agreement (plan-design-agreement.md, M1 b) is compared the same way over its input parcels:
-// "before" is that land as the cadastre has it, "after" the live map with every one of its designs
-// applied. Its session key is agreementKey(id), so it never collides with a proposal's.
-//
-// beforeLayers(), canCompare() and canCompareAgreement() are pure and tested headlessly; create()
-// takes its collaborators as a function so the browser instance can resolve the app's globals at
-// call time (they load after this file). window.ProposalBeforeAfter is that instance;
-// toggleProposalBeforeAfter(key) is the details panel button's handler and
-// toggleAgreementBeforeAfter(id) the agreement panel's (agreement-panel.js).
+// The browser instance resolves collaborators when a design's details panel opens the divider.
 (function (root, factory) {
     const api = factory();
     if (typeof module === 'object' && module.exports) module.exports = api;
     if (root && typeof root.document !== 'undefined') {
         const instance = api.create(() => api.browserDependencies(root));
-        root.ProposalBeforeAfter = Object.assign(instance, { beforeLayers: api.beforeLayers, create: api.create, agreementKey: api.agreementKey });
+        root.ProposalBeforeAfter = Object.assign(instance, { beforeLayers: api.beforeLayers, create: api.create });
         // A comparison started from the click stack folds the stack to its rows: the map is what
         // the reader now looks at (the card stays hosted, hidden, so the comparison keeps running).
         root.toggleProposalBeforeAfter = async (key, options) => {
@@ -34,32 +26,11 @@
             if (shown === true && root.ClickStack?.isOpen()) root.ClickStack.fold();
             return shown;
         };
-        root.toggleAgreementBeforeAfter = id => instance.toggleAgreement(id);
     }
 })(typeof window !== 'undefined' ? window : globalThis, function () {
     'use strict';
 
     const idOf = value => (value === undefined || value === null ? '' : String(value));
-    const AGREEMENT_KEY_PREFIX = 'agreement:';
-    const agreementKey = id => (idOf(id) ? AGREEMENT_KEY_PREFIX + idOf(id) : '');
-
-    // The land an agreement settles: its input cadastral parcels, each once.
-    function agreementInputIds(agreement) {
-        const parcels = agreement && agreement.inputs && Array.isArray(agreement.inputs.parcels) ? agreement.inputs.parcels : [];
-        return Array.from(new Set(parcels.map(parcel => idOf(parcel && parcel.parcelId)).filter(Boolean)));
-    }
-
-    // An agreement has an "after" only while every one of its designs is held here and applied,
-    // and a "before" only when it takes cadastral land.
-    function canCompareAgreement(agreement, { isApplied, recordOf } = {}) {
-        if (!agreement || typeof isApplied !== 'function' || typeof recordOf !== 'function') return false;
-        const designs = Array.isArray(agreement.designs) ? agreement.designs : [];
-        if (!designs.length || !agreementInputIds(agreement).length) return false;
-        return designs.every(design => {
-            const record = recordOf(idOf(design && design.proposalId));
-            return !!record && !!isApplied(record);
-        });
-    }
 
     // A comparison needs something on the map to compare: an applied record with a footprint
     // (buildings, a corridor, a structure, a parcel layout). Content-only records have no "after".
@@ -222,14 +193,6 @@
             });
         }
 
-        // An agreement's comparison: its input parcels in their original shape before, the live
-        // map after. Refused unless every one of its designs is applied here.
-        async function startAgreement(agreement, key) {
-            if (!canCompareAgreement(agreement, resolveDependencies())) return false;
-            const ids = agreementInputIds(agreement);
-            return startWith({ key, affectedIds: ids, focusParcelIds: ids });
-        }
-
         // The comparison itself, over the cadastral parcels `affectedIds` names. `previous` is the
         // version a proposal replaces; `focusParcelIds` (one owner's parcels) or `focusParcelId`
         // (one parcel) outline the focused land on both sides.
@@ -339,7 +302,6 @@
             activeKey: () => activeKey,
             activeFocus: () => activeFocus,
             canCompare: proposal => canCompare(proposal, resolveDependencies()),
-            canCompareAgreement: agreement => canCompareAgreement(agreement, resolveDependencies()),
             dispose,
             // Called by the details panel on every render: a different proposal, or one no longer
             // applied, ends the comparison; a re-render of the same applied proposal keeps it.
@@ -365,19 +327,6 @@
                 starting = start(proposal, key, owner ? { focusOwnerId: owner } : { focusParcelId: focus })
                     .finally(() => { starting = null; });
                 return starting;
-            },
-            // toggleAgreement(id) starts the comparison of the stored agreement `id`, replacing any
-            // other comparison, or ends it when it is the one showing.
-            async toggleAgreement(id) {
-                const key = agreementKey(id);
-                if (!key) return false;
-                if (session && key === activeKey) { dispose(); return false; }
-                if (starting) return starting;
-                const deps = resolveDependencies();
-                starting = Promise.resolve(typeof deps.findAgreement === 'function' ? deps.findAgreement(idOf(id)) : null)
-                    .then(agreement => (agreement ? startAgreement(agreement, key) : false))
-                    .finally(() => { starting = null; });
-                return starting;
             }
         };
     }
@@ -390,9 +339,6 @@
             presenter: w.ParcelPresenter, fabric: w.LiveParcelFabric, repository: w.CadastralParcelRepository,
             claims: w.__claims,
             isApplied: w.isApplied,
-            // An agreement's designs as this browser holds them, and the stored agreement itself.
-            recordOf: id => (w.proposalStorage && typeof w.proposalStorage.getProposal === 'function' ? w.proposalStorage.getProposal(id) : null),
-            findAgreement: id => (w.AgreementStore && typeof w.AgreementStore.get === 'function' ? w.AgreementStore.get(id) : null),
             footprintParts: w.__footprintParts && w.__footprintParts.footprintParts,
             attach: w.__MapBeforeAfter && w.__MapBeforeAfter.attach,
             findProposal: key => (typeof w.getProposalByIdOrHash === 'function' ? w.getProposalByIdOrHash(key) : null),
@@ -417,21 +363,19 @@
                 } catch (_) { return fallback; }
             },
             warn: (...args) => console.warn(...args),
-            onChange: (active, { key, focusParcelId } = {}) => {
+            onChange: (active, { focusParcelId } = {}) => {
                 if (active && w.ThreeCompare?.isActive()) w.ThreeCompare.stop();
-                const agreement = typeof key === 'string' && key.startsWith(AGREEMENT_KEY_PREFIX);
                 w.document.querySelectorAll('.btn-compare-proposal[aria-pressed]:not([data-model-compare-design])')
-                    .forEach(button => button.setAttribute('aria-pressed', String(active && !agreement)));
+                    .forEach(button => button.setAttribute('aria-pressed', String(active)));
                 w.document.querySelectorAll('.btn-compare-parcel').forEach(button => {
                     button.setAttribute('aria-pressed', String(active && !!focusParcelId && button.dataset.focusParcel === String(focusParcelId)));
                 });
-                w.document.querySelectorAll('[data-agreement-action="compare"]').forEach(button => button.setAttribute('aria-pressed', String(active && agreement)));
             }
         };
     }
 
     return {
-        canCompare, canCompareAgreement, agreementKey, agreementInputIds, beforeLayers, footprintFeatures, ownerFocusParts, focusBounds,
+        canCompare, beforeLayers, footprintFeatures, ownerFocusParts, focusBounds,
         create, browserDependencies, PREVIOUS_STYLE, FOCUS_BEFORE_STYLE, FOCUS_AFTER_STYLE
     };
 });

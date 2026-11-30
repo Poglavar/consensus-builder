@@ -8768,8 +8768,8 @@
             "title": "Agreement",
             "untitled": "Agreement of {{date}}",
             "status": {
-                "stale": "Does not match the map: {{reasons}}. Before / after needs it to match.",
-                "staleDraft": "Does not match the map: {{reasons}}. Propose and Before / after need it to match.",
+                "stale": "Does not match the map: {{reasons}}.",
+                "staleDraft": "Does not match the map: {{reasons}}. Propose requires a matching map.",
                 "error": "The agreement could not be checked against the map: {{reason}}",
                 "reasons": {
                     "designMissing": "a design was deleted",
@@ -8792,7 +8792,7 @@
             "actions": {
                 "bet": "Bet",
                 "edit": "Edit",
-                "applyFirst": "Apply to map first",
+                "seePlan": "See plan",
                 "schemes": "Compare with a scheme…",
                 "counter": "Counter-agreement"
             },
@@ -8818,7 +8818,7 @@
             "statusExpired": "Expired",
             "statusActive": "Active",
             "communityNote": "Community votes are counted without a blockchain transaction.",
-            "rederive": "Its pieces are known here by their hashes only: apply its designs on the same ground to re-derive them and compare.",
+            "rederive": "Its pieces are available by hash here. Their geometry depends on the plan and the source parcels.",
             "readOnlyPieces": "Its pieces are available by hash only in this read-only view.",
             "linkCopied": "Agreement proposed. Its link is copied.",
             "proposedAt": "Agreement proposed: {{link}}",

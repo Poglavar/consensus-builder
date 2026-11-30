@@ -43,7 +43,10 @@ test('a Plan agreement link opens terms without applying or storing designs', as
   expect(await primary.evaluate(() => (window as any).AgreementStore.list())).toEqual([]);
   expect(await primary.evaluate(() => (window as any).proposalStorage.getAllProposals())).toEqual([]);
   await primary.locator('#click-stack .click-stack__content-tabs').getByRole('tab', { name: 'Actions', exact: true }).click();
-  await expect(panel.locator('[data-agreement-action="plan"]')).toBeVisible();
+  const seePlan = panel.getByRole('button', { name: 'See plan', exact: true });
+  await expect(seePlan).toBeVisible();
+  await expect(panel.locator('.agreement-panel-actions button').first()).toHaveText('See plan');
+  await expect(panel.locator('[data-agreement-action^="apply-"], [data-agreement-action="compare"]')).toHaveCount(0);
   await expect(panel).toHaveClass(/is-hosted/);
   await expect(primary.getByRole('button', { name: 'Agreement details', exact: true })).toHaveCount(0);
 
@@ -53,23 +56,11 @@ test('a Plan agreement link opens terms without applying or storing designs', as
     && request.body.cids.includes(designCid))).toBe(true);
   expect(requests.filter(request => request.method === 'POST' && request.path !== '/designs/batch')).toEqual([]);
 
-  await primary.locator('#click-stack .click-stack__content-tabs').getByRole('tab', { name: 'Actions', exact: true }).click();
-  const apply = panel.getByRole('button', { name: 'Apply to map', exact: true });
-  await expect(apply).toBeVisible();
-  const readsBeforeApply = index.requests.filter(request => request.method === 'GET' && request.path === `/agreements/${cid}`).length;
-  await apply.click();
-  await expect.poll(() => primary.evaluate(() => (window as any).AgreementStore.list().length)).toBe(1);
-  const localCopy = await primary.evaluate(cid => {
-    const w = window as any;
-    const agreement = w.AgreementStore.list().find((row: any) => row.published?.cid === cid);
-    const designs = w.proposalStorage.getAllProposals();
-    return { agreement: agreement && { id: agreement.id, cid: agreement.published.cid },
-      designs: designs.map((row: any) => ({ title: row.title, applied: !!row.applied })) };
-  }, cid);
-  expect(localCopy.agreement).toMatchObject({ cid });
-  expect(localCopy.designs).toContainEqual({ title: 'Shared read-only agreement park', applied: true });
-  await expect(panel).not.toHaveAttribute('data-agreement-check', 'read-only');
-  await expect(panel.getByRole('button', { name: 'Apply to map', exact: true })).toHaveCount(0);
-  expect(index.requests.filter(request => request.method === 'GET' && request.path === `/agreements/${cid}`).length).toBeGreaterThan(readsBeforeApply);
+  await seePlan.press('Enter');
+  const plan = primary.locator('#click-stack .click-stack__section[data-kind="plans"]');
+  await expect(plan.getByRole('tab', { name: 'Designs (1)', exact: true })).toHaveAttribute('aria-selected', 'true');
+  expect(new URL(primary.url()).searchParams.get('plan')).toBe(planCid);
+  expect(await primary.evaluate(() => (window as any).AgreementStore.list())).toEqual([]);
+  expect(await primary.evaluate(() => (window as any).proposalStorage.getAllProposals())).toEqual([]);
   expect(index.requests.filter(request => request.method === 'POST' && request.path !== '/designs/batch')).toEqual([]);
 });

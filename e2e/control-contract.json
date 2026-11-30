@@ -3296,26 +3296,11 @@
       ]
     },
     {
-      "id": "control-6b4c93deb26093-1",
-      "source": "js/agreement-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-sm\" data-agreement-action=\"apply-designs\">"
-    },
-    {
-      "id": "control-34f7151d328903-1",
-      "source": "js/agreement-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-primary\" data-agreement-action=\"apply-agreement\">"
-    },
-    {
       "id": "control-c071f79cfa3db8-1",
       "source": "js/agreement-panel.js",
       "markup": "<button type=\"button\" class=\"btn btn-primary\" data-agreement-action=\"propose\">",
       "interaction": "click",
       "controlType": "button"
-    },
-    {
-      "id": "control-198ba76e744b11-1",
-      "source": "js/agreement-panel.js",
-      "markup": "<button type=\"button\" class=\"btn${canPropose || readOnly ? '' : ' btn-primary'}\" data-agreement-action=\"compare\" aria-pressed=\"${comparing ? 'true' : 'false'}\"${canCompare && !readOnly ? '' : ' disabled'}${applyHint ? ' aria-describedby=\"agreement-compare-hint\"' : ''}>"
     },
     {
       "id": "control-f91e5db54a0384-1",

@@ -2377,7 +2377,7 @@
             "statusChecking": "A verificar o servidor…",
             "statusUnavailable": "Estado do servidor indisponível: {{reason}}",
             "communityNote": "Os votos da comunidade são contados sem uma transação na blockchain.",
-            "rederive": "As suas porções são aqui conhecidas apenas pelos respetivos hashes: aplique os projetos no mesmo terreno para as voltar a derivar e comparar.",
+            "rederive": "As porções são identificadas aqui pelos seus hashes. A sua geometria depende do plano e das parcelas de origem.",
             "readOnlyPieces": "As suas porções estão disponíveis apenas por hash nesta vista só de leitura.",
             "linkCopied": "Acordo proposto. A ligação foi copiada.",
             "proposedAt": "Acordo proposto: {{link}}",
@@ -2409,15 +2409,15 @@
             "actions": {
                 "edit": "Editar",
                 "bet": "Apostou",
-                "applyFirst": "Aplicar primeiro ao mapa",
+                "seePlan": "Ver plano",
                 "schemes": "Comparar com um esquema…",
                 "counter": "Contraproposta"
             },
             "title": "Acordo",
             "untitled": "Acordo de {{date}}",
             "status": {
-                "stale": "Não corresponde ao mapa: {{reasons}}. Antes / depois exige que corresponda.",
-                "staleDraft": "Não corresponde ao mapa: {{reasons}}. Propor e Antes / depois exigem que corresponda.",
+                "stale": "Não corresponde ao mapa: {{reasons}}.",
+                "staleDraft": "Não corresponde ao mapa: {{reasons}}. Para propor o acordo, o mapa tem de corresponder.",
                 "error": "Não foi possível verificar o acordo face ao mapa: {{reason}}",
                 "reasons": {
                     "designMissing": "um projeto foi eliminado",

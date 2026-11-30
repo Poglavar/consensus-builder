@@ -8814,8 +8814,8 @@
             "title": "Sporazum",
             "untitled": "Sporazum od {{date}}",
             "status": {
-                "stale": "Ne odgovara karti: {{reasons}}. Za Prije / Poslije mora odgovarati.",
-                "staleDraft": "Ne odgovara karti: {{reasons}}. Za Predloži i Prije / Poslije mora odgovarati.",
+                "stale": "Ne odgovara karti: {{reasons}}.",
+                "staleDraft": "Ne odgovara karti: {{reasons}}. Za predlaganje sporazuma karta mora odgovarati.",
                 "error": "Sporazum nije bilo moguće provjeriti prema karti: {{reason}}",
                 "reasons": {
                     "designMissing": "dizajn je izbrisan",
@@ -8838,7 +8838,7 @@
             "actions": {
                 "bet": "Kladi se",
                 "edit": "Uredi",
-                "applyFirst": "Prvo primijeni na kartu",
+                "seePlan": "Pogledaj plan",
                 "schemes": "Usporedi s modelom…",
                 "counter": "Protuprijedlog"
             },
@@ -8865,7 +8865,7 @@
             "statusExpired": "Istekao",
             "statusActive": "Aktivan",
             "communityNote": "Glasovi zajednice broje se bez transakcije na blockchainu.",
-            "rederive": "Ovdje su njegovi dijelovi poznati samo po hashevima: primijenite njegove dizajne na istom tlu kako biste ih ponovno izveli i usporedili.",
+            "rederive": "Dijelovi su ovdje dostupni po hashevima. Njihova geometrija ovisi o planu i izvornim česticama.",
             "readOnlyPieces": "Dijelovi su u ovom prikazu samo za čitanje dostupni samo po sažecima.",
             "linkCopied": "Sporazum je predložen. Njegov link je kopiran.",
             "proposedAt": "Sporazum je predložen: {{link}}",

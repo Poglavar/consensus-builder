@@ -2377,7 +2377,7 @@
             "statusChecking": "Vérification du serveur…",
             "statusUnavailable": "État du serveur indisponible : {{reason}}",
             "communityNote": "Les votes de la communauté sont comptabilisés sans transaction sur la blockchain.",
-            "rederive": "Ses portions ne sont connues ici que par leurs empreintes : appliquez ses projets sur le même terrain pour les recalculer et les comparer.",
+            "rederive": "Les portions sont identifiées ici par leurs empreintes. Leur géométrie dépend du plan et des parcelles d’origine.",
             "readOnlyPieces": "Dans cette vue en lecture seule, ses portions ne sont accessibles que par leur empreinte.",
             "linkCopied": "Accord proposé. Son lien a été copié.",
             "proposedAt": "Accord proposé : {{link}}",
@@ -2409,15 +2409,15 @@
             "actions": {
                 "edit": "Modifier",
                 "bet": "Pari",
-                "applyFirst": "Appliquer d’abord à la carte",
+                "seePlan": "Voir le plan",
                 "schemes": "Comparer avec un schéma…",
                 "counter": "Contre-proposition"
             },
             "title": "Accord",
             "untitled": "Accord du {{date}}",
             "status": {
-                "stale": "Ne correspond pas à la carte : {{reasons}}. Avant / après exige qu’il corresponde.",
-                "staleDraft": "Ne correspond pas à la carte : {{reasons}}. Proposer et Avant / après exigent qu’il corresponde.",
+                "stale": "Ne correspond pas à la carte : {{reasons}}.",
+                "staleDraft": "Ne correspond pas à la carte : {{reasons}}. Pour proposer l’accord, il faut que la carte corresponde.",
                 "error": "La correspondance de l’accord avec la carte n’a pas pu être vérifiée : {{reason}}",
                 "reasons": {
                     "designMissing": "un projet a été supprimé",

@@ -183,13 +183,11 @@ describe('statusOf', () => {
         expect(JSON.stringify(value)).toBe(before);
     });
     it('has nothing to say while the agreement matches the map', () => {
-        expect(panel.statusOf({ current: true, reasons: [] })).toEqual({ current: true, reasons: [], applicable: false });
+        expect(panel.statusOf({ current: true, reasons: [] })).toEqual({ current: true, reasons: [] });
         expect(panel.statusHtml({ status: panel.statusOf({ current: true, reasons: [] }) })).toBe('');
     });
 
-    it('offers to apply the designs only when unapplied designs are the whole reason', () => {
-        expect(panel.statusOf({ current: false, reasons: [{ code: 'design-not-applied', proposalId: 'p-1' }, { code: 'design-not-applied', proposalId: 'p-2' }] }).applicable).toBe(true);
-        expect(panel.statusOf({ current: false, reasons: [{ code: 'design-not-applied', proposalId: 'p-1' }, { code: 'design-changed', proposalId: 'p-2' }] }).applicable).toBe(false);
+    it('uses a generic reason if the map check supplies none', () => {
         expect(panel.statusOf({ current: false, reasons: [] }).reasons).toEqual([{ code: 'unknown', proposalId: null, text: 'the map changed' }]);
     });
 
@@ -201,7 +199,7 @@ describe('statusOf', () => {
                 { code: 'design-changed', proposalId: 'p-2' }, { code: 'ground-changed' }, { code: 'something-new' }
             ]
         });
-        expect(status).toMatchObject({ current: false, applicable: false });
+        expect(status).toMatchObject({ current: false });
         expect(status.reasons).toEqual([
             { code: 'design-changed', proposalId: 'p-1', text: 'a design changed' },
             { code: 'design-changed', proposalId: 'p-2', text: 'a design changed' },
@@ -438,50 +436,38 @@ describe('panel HTML', () => {
         });
         expect(stale).toContain('data-agreement-status="stale"');
         expect(stale).toContain('agreement-panel-note--warning');
-        expect(stale).toContain('Does not match the map: a design changed (Courtyard &lt;layout&gt;); the ground changed. Propose and Before / after need it to match.');
+        expect(stale).toContain('Does not match the map: a design changed (Courtyard &lt;layout&gt;); the ground changed. Propose requires a matching map.');
         expect(stale).not.toContain('data-agreement-action="apply-designs"');
         const proposed = panel.statusHtml({ published: true, status: panel.statusOf({ current: false, reasons: [{ code: 'design-not-applied', proposalId: 'layout-1' }] }) });
-        expect(proposed).toContain('Does not match the map: a design is not applied. Before / after needs it to match.');
-        expect(proposed).toContain('data-agreement-action="apply-designs"');
+        expect(proposed).toContain('Does not match the map: a design is not applied.');
+        expect(proposed).not.toContain('data-agreement-action="apply-designs"');
         expect(panel.statusHtml({ checking: true })).toContain('Reading the land under the designs…');
         expect(panel.statusHtml({ error: 'offline' })).toContain('The agreement could not be checked against the map: offline');
     });
 
-    it('offers Before / after only for an agreement that matches the map', () => {
-        expect(panel.actionsHtml({ canCompare: false })).toMatch(/data-agreement-action="compare" aria-pressed="false" disabled/);
-        expect(panel.actionsHtml({ canCompare: true, comparing: true })).toMatch(/data-agreement-action="compare" aria-pressed="true">/);
-        expect(panel.actionsHtml()).toContain('data-agreement-action="edit"');
-        expect(panel.actionsHtml()).not.toContain('data-agreement-action="delete"');
-    });
-
-    it('describes Before / after separately when applying the agreement would enable it', () => {
-        for (const options of [{ needsApply: true }, { readOnly: true }]) {
-            const html = panel.actionsHtml(options);
-            expect(html).toMatch(/data-agreement-action="compare"[^>]+disabled aria-describedby="agreement-compare-hint">[^<]*<i[^>]*><\/i> Before \/ after<\/button>/);
-            expect(html).toContain('id="agreement-compare-hint" class="agreement-panel-hint">Apply to map first</small>');
+    it('opens with See plan and the standard Plan icon in every agreement state', () => {
+        for (const options of [{ canPropose: true }, { published: true, readOnly: true }]) {
+            const html = panel.actionsHtml({ ...options, plan: { cid: 'plan-1', title: 'Courtyard plan' } });
+            expect(html).toMatch(/^<div class="agreement-panel-actions"><button[^>]+data-agreement-action="plan"[^>]+title="Courtyard plan[^"]*"[^>]*><i class="fas cb-icon-plan" aria-hidden="true"><\/i> See plan<\/button>/);
+            expect(html).not.toMatch(/data-agreement-action="(?:compare|apply-agreement|apply-designs)"/);
         }
-        expect(panel.actionsHtml({ canCompare: true })).not.toContain('agreement-compare-hint');
-        expect(panel.actionsHtml({ canCompare: false, needsApply: false })).not.toContain('agreement-compare-hint');
     });
 
     it('offers Propose only for a current agreement not yet proposed, and no Edit once proposed', () => {
-        const draft = panel.actionsHtml({ canCompare: true, canPropose: true });
+        const draft = panel.actionsHtml({ canPropose: true });
         expect(draft).toMatch(/class="btn btn-primary" data-agreement-action="propose"/);
-        // Propose takes the main place; Before / after steps back beside it.
-        expect(draft).toMatch(/class="btn" data-agreement-action="compare"/);
         expect(draft).toContain('data-agreement-action="edit"');
-        expect(panel.actionsHtml({ canCompare: true })).not.toContain('data-agreement-action="propose"');
+        expect(panel.actionsHtml()).not.toContain('data-agreement-action="propose"');
         // A proposed agreement is immutable: a change is a new agreement.
-        const proposed = panel.actionsHtml({ canCompare: true, published: true });
+        const proposed = panel.actionsHtml({ published: true });
         expect(proposed).not.toContain('data-agreement-action="propose"');
         expect(proposed).not.toContain('data-agreement-action="edit"');
-        expect(proposed).toMatch(/class="btn btn-primary" data-agreement-action="compare"/);
         expect(proposed).not.toContain('data-agreement-action="delete"');
     });
 
     it('keeps published inspection read-only while allowing spatial previews', () => {
-        const actions = panel.actionsHtml({ published: true, readOnly: true, canCompare: true, canBet: true });
-        expect(actions).toContain('data-agreement-action="compare" aria-pressed="false" disabled');
+        const actions = panel.actionsHtml({ published: true, readOnly: true, canBet: true });
+        expect(actions).not.toContain('data-agreement-action="compare"');
         expect(actions).not.toContain('data-agreement-action="edit"');
         expect(panel.actionsHtml({ readOnly: true })).not.toContain('data-agreement-action="edit"');
         expect(actions).not.toContain('data-agreement-action="delete"');
@@ -539,7 +525,6 @@ describe('panel HTML', () => {
             AgreementSync: { fetchAgreement: async () => ({ status: 'active' }) },
             ReadSource: { get: () => 'server', label: () => 'Our server' },
             ProposalApprovalPanel: approval,
-            ProposalBeforeAfter: { agreementKey: id => id, isActive: () => false },
             CbFormat: format,
             proposalStorage: { getProposal: () => null },
             CadastralParcelRepository: { ensureIds: async () => ({ features: [] }) },
@@ -561,9 +546,8 @@ describe('panel HTML', () => {
         expect(title.textContent).toBe('Read-only view');
         expect(panelBody.innerHTML).not.toContain('Read-only');
         expect(panelBody.innerHTML).toContain('data-agreement-action="plan"');
-        expect(panelBody.innerHTML).toContain('data-agreement-action="plan"');
         expect(panelBody.innerHTML).not.toContain('data-agreement-design=');
-        expect(panelBody.innerHTML).toContain('Agreement plan');
+        expect(panelBody.innerHTML).toContain('See plan');
         expect(panelBody.innerHTML).not.toContain('Reading the land under the designs');
         expect(panelBody.innerHTML).not.toContain('data-agreement-action="edit"');
         expect(panelBody.innerHTML).not.toContain('data-agreement-action="delete"');
@@ -879,8 +863,8 @@ describe('On chain: a minted agreement', () => {
 
 describe('the actions row of a binding agreement', () => {
     it('offers Bet only when the markets offer one, never Edit once proposed', () => {
-        expect(panel.actionsHtml({ canCompare: true, published: true, canBet: true })).toMatch(/class="btn" data-agreement-action="bet"/);
-        expect(panel.actionsHtml({ canCompare: true, published: true })).not.toContain('data-agreement-action="bet"');
+        expect(panel.actionsHtml({ published: true, canBet: true })).toMatch(/class="btn" data-agreement-action="bet"/);
+        expect(panel.actionsHtml({ published: true })).not.toContain('data-agreement-action="bet"');
     });
 });
 

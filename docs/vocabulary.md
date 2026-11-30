@@ -176,7 +176,7 @@ The wallet named in a published agreement that creates its chain account and con
 
 ### Agreement currentness
 
-Whether a local agreement still matches its referenced designs, their application, and the derived input and output land. A stale agreement retains its published identity but no longer describes the current working composition. The agreement panel warns only about a stale agreement, and Propose and Before / after need a current one.
+Whether a local agreement still matches its referenced designs, their application, and the derived input and output land. A stale agreement retains its published identity but no longer describes the current working composition. The agreement panel warns when an agreement is stale. Proposing a draft requires a current agreement.
 
 ### Local key
 
@@ -462,7 +462,7 @@ A private named-plan draft can reference unpublished design revisions carried wi
 
 Importing a plan saves its exact member revisions as a local named snapshot. A separate import receipt supplies the Imported plans catalogue; the named snapshot owns publication state. Importing or opening that receipt preserves an existing snapshot's publication state.
 
-A plan contains one or more designs and can exist without an agreement. Each agreement references one exact plan revision; any number of agreements may reference that revision. Editing a plan never changes an existing agreement’s subject. Plans and agreements have separate share links. The map click stack orders Agreements above Plans, scoped to the selected exact plan revision, followed by Designs and source objects; it displays the selected level and its nearest available neighbours. Whatever opened the stack, the selected object's own references supply the sections above and below it. Agreements inherit their plan’s extent for inspection; they are not independent spatial picks. Multiple agreements share a selector. The expanded Agreement section contains the full scrollable properties and actions. Its Plan button selects that exact plan in the current view without navigation, importing or applying its designs.
+A plan contains one or more designs and can exist without an agreement. Each agreement references one exact plan revision; any number of agreements may reference that revision. Editing a plan never changes an existing agreement’s subject. Plans and agreements have separate share links. The map click stack orders Agreements above Plans, scoped to the selected exact plan revision, followed by Designs and source objects; it displays the selected level and its nearest available neighbours. Whatever opened the stack, the selected object's own references supply the sections above and below it. Agreements inherit their plan’s extent for inspection; they are not independent spatial picks. Multiple agreements share a selector. The expanded Agreement section contains the full scrollable properties and actions. Its **See plan** action selects that exact plan in the current view without navigation, importing or applying its designs.
 
 ### Working plan
 
