@@ -8771,8 +8771,7 @@
             "removeLocalConfirm": "Remove this agreement from this device? Its designs stay on the map. Any published agreement remains available through its link.",
             "designs": "Designs in the plan",
             "tabs": {
-                "info": "Info",
-                "decision": "Decision"
+                "decisions": "Decisions"
             }
         },
         "list": {

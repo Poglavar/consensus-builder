@@ -2,9 +2,9 @@
 // from the agreement's plan and terms (optionally under the scheme the guide landed on).
 import { test, expect } from '../helpers/fixtures';
 import { selectNativeOption } from '../helpers/controls';
-import { applyLayout, openAgreementActions, openAgreementContentTab } from '../helpers/agreements';
+import { applyLayout, openAgreementActions, openAgreementDecision } from '../helpers/agreements';
 
-test('the Rules tab opens the scheme guide and drafts a counter-agreement from the agreement', async ({ mockApi: page }, testInfo) => {
+test('the Decisions tab opens the scheme guide and drafts a counter-agreement from the agreement', async ({ mockApi: page }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   const { layoutId } = await applyLayout(page);
   const planCid = await page.evaluate(async layoutId => {
@@ -26,8 +26,8 @@ test('the Rules tab opens the scheme guide and drafts a counter-agreement from t
     return snapshot.cid as string;
   }, layoutId);
   const panel = page.locator('#click-stack #agreement-panel');
-  await openAgreementContentTab(page, 'Rules');
-  const rules = panel.getByRole('tabpanel', { name: 'Rules', exact: true });
+  await openAgreementDecision(page);
+  const rules = panel.locator('[data-agreement-properties-panel="decision"]');
   // No scheme is pinned: the guide opens on the catalogue to compare with.
   await rules.getByRole('button', { name: 'Compare with a scheme…', exact: true }).click();
   const guide = page.locator('.cb-dialog').filter({ has: page.locator('[data-scheme-guide-pick]') });
@@ -61,6 +61,6 @@ test('the Rules tab opens the scheme guide and drafts a counter-agreement from t
   await expect(editor).toBeHidden();
   await expect.poll(() => page.evaluate(() => (window as any).AgreementStore.list().map((row: any) => row.title).sort())).toEqual(['Counter to Land agreement', 'Land agreement']);
   await expect(panel).toContainText('Counter to Land agreement');
-  await openAgreementContentTab(page, 'Rules');
-  await page.screenshot({ path: testInfo.outputPath('rules-tab.png') });
+  await openAgreementDecision(page);
+  await page.screenshot({ path: testInfo.outputPath('decisions-tab.png') });
 });

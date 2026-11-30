@@ -3594,9 +3594,9 @@
       ]
     },
     {
-      "id": "control-6d7e0b1ff18657-1",
+      "id": "control-aad4d187597aaf-1",
       "source": "js/agreement-panel.js",
-      "markup": "<button type=\"button\" class=\"btn btn-sm\" data-agreement-action=\"plan\" title=\"${esc(agreement.plan.cid)}\">"
+      "markup": "<button type=\"button\" class=\"btn\" data-agreement-action=\"plan\" title=\"${esc(recordLabel().label(plan.title, plan.cid))}\">"
     },
     {
       "id": "control-35e78e7eb2adc9-1",

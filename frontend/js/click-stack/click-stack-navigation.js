@@ -172,7 +172,8 @@
             }
             if (!pages.length) return;
             const fundingOverview = kind === 'agreements' && body.querySelector('[data-agreement-funding-goal]');
-            const priority = key => fundingOverview && key === 'agreement-overview' ? -1 : key === 'actions' ? 0 : /(^info$|overview$|(?:^|-)measurements(?:-tab)?$)/.test(key) ? 1
+            // An agreement reads Actions, Decisions, Input parcels, Output parcels; a funding round opens on its Decisions.
+            const priority = key => fundingOverview && key === 'agreement-decision' ? -1 : key === 'actions' ? 0 : /(^info$|overview$|^agreement-decision$|(?:^|-)measurements(?:-tab)?$)/.test(key) ? 1
                 : key === 'stats-analysis' || key === 'stats' ? 1.5
                 : /^(relation-|parcel-(proposals|selected-parcels)-tab)|^design-(inputs|outputs)$|^agreement-(inputs|outputs|persons)$/.test(key) ? 2
                 : key === 'parcel-tools-tab' ? 4 : 3;

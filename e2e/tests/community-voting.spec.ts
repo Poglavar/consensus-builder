@@ -190,6 +190,8 @@ test('a voter checks, changes and reviews one ballot without a wallet', async ({
   await expect(panel.locator('[data-voting-meter="support"]')).toHaveAttribute('value','0');
   await expect(panel.locator('[data-voting-meter="support"]')).toHaveAttribute('max','1');
   await expect(panel).toContainText('Not yet voted: 2');
+  // The Decisions tab counts votes cast of eligible voters.
+  await expect(page.locator('#click-stack .click-stack__content-tabs').getByRole('tab',{name:'Decisions (0/2)',exact:true})).toBeVisible();
   await expect(panel.locator('[data-voting-rule]')).toHaveAttribute('data-voting-rule','not-passing');
   await expect(panel.locator('[data-voting-rule]')).toContainText('Not passing');
   await expect(panel.locator('[data-voting-test="household-turnout"]')).toContainText('0 of 2 · needs 1 (at least 50%)');

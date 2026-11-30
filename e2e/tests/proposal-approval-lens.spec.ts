@@ -354,6 +354,7 @@ test('four owners across three parcels accept only for themselves through a lens
   await expect(card(page)).toContainText('Configured approval rules not met');
   await expect(card(page)).toContainText('Configured approval rules require every owner to accept.');
   await expect(card(page).locator('[data-approval-meter="owners"]')).toContainText('0 of 4 accepted');
+  await expect(page.locator('#click-stack .click-stack__content-tabs').getByRole('tab', { name: 'Decisions (0/4)', exact: true })).toBeVisible();
   await expect(card(page).locator('[data-approval-outstanding]')).toHaveText('Still to accept: Owner A, Owner B, Owner C, Owner D');
   await expect(card(page).locator(`[data-approval-co-owned="${PARCELS.c}"]`)).toContainText('Owner C, Owner D have all accepted (0 of 2 so far)');
   await card(page).scrollIntoViewIfNeeded();
@@ -381,6 +382,8 @@ test('four owners across three parcels accept only for themselves through a lens
   await screenshot(page, testInfo, 'receipt-owner-a');
   await dialog(page).locator('.cb-dialog__footer').getByRole('button', { name: 'Done', exact: true }).click();
   await expect(card(page).locator('[data-approval-meter="owners"]')).toContainText('1 of 4 accepted');
+  // The Decisions tab follows the owners' card as decisions arrive.
+  await expect(page.locator('#click-stack .click-stack__content-tabs').getByRole('tab', { name: 'Decisions (1/4)', exact: true })).toBeVisible();
   await expect(card(page).locator('[data-approval-accepted="owner-a"]')).toBeVisible();
   await expect(card(page).locator('[data-approval-action="withdraw"][data-owner-id="owner-a"]')).toBeVisible();
 

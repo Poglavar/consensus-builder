@@ -2414,8 +2414,7 @@
             "removeLocalConfirm": "Remover este acordo deste dispositivo? Os respetivos projetos permanecem no mapa. Qualquer acordo publicado continua disponível através da sua ligação.",
             "designs": "Projetos do plano",
             "tabs": {
-                "info": "Informações",
-                "decision": "Decisão"
+                "decisions": "Decisões"
             }
         },
         "addTo": {

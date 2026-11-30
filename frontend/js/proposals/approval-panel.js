@@ -307,6 +307,9 @@
         if (!slot || !subject) return;
         slot.dataset.agreementId = String(agreementId);
         slot.innerHTML = cardHtml(subject);
+        // Owners who decided, of all input owners, for the agreement's Decisions tab.
+        const progress = root.ProposalApprovalReview.progress(subject, acceptedIds(subject));
+        slot.setAttribute('data-decision-count', progress.ready ? `${progress.acceptedOwners}/${progress.totalOwners}` : '');
         if (slot.dataset.approvalBound) return;
         slot.dataset.approvalBound = 'true';
         slot.addEventListener('click', event => {

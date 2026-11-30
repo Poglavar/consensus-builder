@@ -110,17 +110,19 @@ test('mobile agreement content tabs retain controls and exact plan references', 
   const stack = page.locator('#click-stack');
   const tabs = stack.locator('.click-stack__content-tabs');
   await expect(tabs.locator('[data-page="actions"]')).toHaveAttribute('aria-selected', 'true');
-  await tabs.locator('[data-page="agreement-overview"]').click();
+  // Actions, Decisions, Input parcels, Output parcels: the plan is an action, the rule a decision term.
+  expect(await tabs.locator('[role="tab"]').evaluateAll(tabs => tabs.map(tab => (tab as HTMLElement).dataset.page).filter(page => page === 'actions' || page!.startsWith('agreement-'))))
+    .toEqual(['actions', 'agreement-decision', 'agreement-inputs', 'agreement-outputs']);
   await expect(stack.locator('[data-agreement-action="plan"]')).toBeVisible();
   await tabs.locator('[data-page="agreement-inputs"]').click();
   await expect(stack.locator('[data-agreement-inspect="input"]')).toBeVisible();
-  await tabs.locator('[data-page="agreement-rules"]').click();
+  await tabs.locator('[data-page="agreement-decision"]').click();
+  await expect(stack.locator('[data-agreement-properties-panel="decision"]')).toContainText('Decision rule');
   await expect(stack.locator('[data-agreement-action="counter"]')).toBeHidden();
   await tabs.locator('[data-page="actions"]').click();
   await expect(stack.locator('[data-agreement-action="counter"]')).toBeVisible();
   await expect(stack.locator('[data-agreement-action="download"]')).toBeVisible();
   await expect(stack.locator('[data-agreement-action="compare"]')).toBeVisible();
-  await tabs.locator('[data-page="agreement-overview"]').click();
   await stack.locator('[data-agreement-action="plan"]').click();
   await tabs.locator('[data-page="relation-agreements"]').click();
   await expect(stack.locator('[data-stack-agreements] .click-stack__link')).toHaveCount(1);

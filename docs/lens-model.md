@@ -297,7 +297,7 @@ receives an equal share of its parcel's share.
 - **Details, Acceptance section.** Per parcel: ownership attested by which member, how many of the
   attested owners have signed, a Say yes button for an attested owner's wallet, evidence links. The old "mint missing certificates and accept" flow is
   removed.
-- **Lens activity** (`/lens.html`). Open a published agreement from its Decision tab for its lens
+- **Lens activity** (`/lens.html`). Open a published agreement from its Decisions tab for its lens
   walkthrough: three role cards (owners or contributors, lens members with the required number, the
   agreement on Solana) and a checklist (owners approve, funding target, lens members confirm, the
   lens counted these approvals, the agreement executes), built by `lens-walkthrough-model.js`.

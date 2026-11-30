@@ -123,6 +123,8 @@
             // The vote comes first, its progress and the owners' sign-off after it; the section is
             // named for assistive technology without a visible heading.
             slot.setAttribute('aria-label',t('title','Vote with a code'));
+            // Votes cast of eligible voters, for the agreement's Decisions tab.
+            slot.setAttribute('data-decision-count',summary?`${summary.votes}/${summary.eligible}`:'');
             slot.innerHTML=''
                 + (closed?`<p class="cb-notice">${esc(t('closed','Voting has closed. You can still check your vote and its history.'))}</p>`:'')
                 + (s.error?`<p role="alert" class="agreement-panel-note agreement-panel-note--danger">${esc(s.error)}</p>`:'')

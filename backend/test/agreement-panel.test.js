@@ -21,12 +21,11 @@ const Cid = require('../../frontend/js/cid.js');
 
 describe('agreement panel tabs', () => {
     it('shows how many input parcels, output parcels and persons the agreement has', () => {
-        const html = panel.tabbedHtml({ overview: '', decision: '', inputs: '', outputs: '', persons: '', rules: '' }, 'overview', (_key, fallback) => fallback, { inputs: 4, outputs: 9, persons: 3 });
+        const html = panel.tabbedHtml({ decision: '', inputs: '', outputs: '', persons: '' }, 'decision', (_key, fallback) => fallback, { inputs: 4, outputs: 9, persons: 3 });
         expect(html).toContain('data-agreement-properties-tab="inputs">Input parcels (4)</button>');
         expect(html).toContain('data-agreement-properties-tab="outputs">Output parcels (9)</button>');
         expect(html).toContain('data-agreement-properties-tab="persons">Persons (3)</button>');
-        expect(html).toContain('data-agreement-properties-tab="overview">Info</button>');
-        expect(html).toContain('data-agreement-properties-tab="decision">Decision</button>');
+        expect(html).toContain('data-agreement-properties-tab="decision">Decisions</button>');
     });
 
     it('shows the crowdfunding lens, payout and unrestricted contributor terms', () => {
@@ -563,7 +562,7 @@ describe('panel HTML', () => {
         expect(panelBody.innerHTML).toContain('data-agreement-read-only');
         expect(panelBody.innerHTML).toContain('data-agreement-read-only-status');
         expect(panelBody.innerHTML).toContain('data-agreement-action="plan"');
-        expect(panelBody.innerHTML).toContain('Designs in the plan (1)');
+        expect(panelBody.innerHTML).toContain('data-agreement-action="plan"');
         expect(panelBody.innerHTML).not.toContain('data-agreement-design=');
         expect(panelBody.innerHTML).toContain('Agreement plan');
         expect(panelBody.innerHTML).not.toContain('Reading the land under the designs');

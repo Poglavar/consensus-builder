@@ -1,5 +1,5 @@
 import { test, expect } from '../helpers/fixtures';
-import { OWNER } from '../helpers/agreements';
+import { OWNER, DECISIONS_TAB } from '../helpers/agreements';
 import { openCity, openParcel, PARCEL_ID, answerBlockScope } from '../helpers/runtime';
 
 async function applyFourPlotLayout(page: import('@playwright/test').Page): Promise<string> {
@@ -62,7 +62,7 @@ for (const width of [1280, 390]) {
     }, layoutId);
     const panel = page.locator('#click-stack #agreement-panel');
     const contentTabs = page.locator('#click-stack .click-stack__content-tabs');
-    await expect(contentTabs.getByRole('tab')).toHaveText(['Actions', 'Info', /^Input parcels \(\d+\)$/, /^Output parcels \(\d+\)$/, /^Persons \(\d+\)$/, 'Decision', 'Rules']);
+    await expect(contentTabs.getByRole('tab')).toHaveText(['Actions', DECISIONS_TAB, /^Input parcels \(\d+\)$/, /^Output parcels \(\d+\)$/, /^Persons \(\d+\)$/]);
     const tabBounds = await contentTabs.evaluate(el => {
       const rect = el.getBoundingClientRect();
       return { left: rect.left, right: rect.right, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
@@ -73,13 +73,13 @@ for (const width of [1280, 390]) {
     const actions = panel.locator(':scope > .panel-body > .agreement-panel-actions');
     // Propose, Before / after, Edit, Counter-agreement, Download and Agreement record (3116ec74a)
     // fill the action grid.
-    await expect(actions.getByRole('button')).toHaveText(['Propose', 'Before / after', 'Edit', 'Counter-agreement', 'Download', 'Agreement record']);
+    await expect(actions.getByRole('button')).toHaveText(['Propose', 'Before / after', 'Edit', 'Agreement plan', 'Counter-agreement', 'Download', 'Agreement record']);
     const boxes = await actions.locator('button').evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().toJSON()));
     expect(Math.max(...boxes.map(b => b.width)) - Math.min(...boxes.map(b => b.width))).toBeLessThan(1);
     const row = await actions.boundingBox();
     expect(Math.max(...boxes.map(b => b.right)) - Math.min(...boxes.map(b => b.x))).toBeLessThanOrEqual(row!.width + 1);
-    await tab('Decision').scrollIntoViewIfNeeded(); await tab('Decision').click();
-    await expect(tab('Decision')).toHaveAttribute('aria-selected', 'true');
+    await tab(DECISIONS_TAB).scrollIntoViewIfNeeded(); await tab(DECISIONS_TAB).click();
+    await expect(tab(DECISIONS_TAB)).toHaveAttribute('aria-selected', 'true');
     await expect(panel.locator('[data-agreement-properties-panel="decision"]')).toBeVisible();
     await tab(/^Input parcels \(\d+\)$/).scrollIntoViewIfNeeded(); await tab(/^Input parcels \(\d+\)$/).click();
     const input = panel.locator('[data-agreement-inspect="input"]').first();
@@ -114,9 +114,9 @@ for (const width of [1280, 390]) {
     const downloaded = JSON.parse(Buffer.concat(chunks).toString('utf8'));
     expect(downloaded).toMatchObject({ schema: 'ugt-agreement-file/v1', agreement: { title: 'Land agreement' },
       planFile: { plan: { title: 'Allocation plan' } } });
-    await tab('Rules').scrollIntoViewIfNeeded(); await tab('Rules').click();
-    await expect(panel.locator('[data-agreement-properties-panel="rules"]')).toContainText('Decision rule');
-    await tab('Rules').press('Home'); await expect(tab('Actions')).toHaveAttribute('aria-selected', 'true');
+    await tab(DECISIONS_TAB).scrollIntoViewIfNeeded(); await tab(DECISIONS_TAB).click();
+    await expect(panel.locator('[data-agreement-properties-panel="decision"]')).toContainText('Decision rule');
+    await tab(DECISIONS_TAB).press('Home'); await expect(tab('Actions')).toHaveAttribute('aria-selected', 'true');
     expect(await page.evaluate(() => (window as any).__agreementFitCalls)).toBe(6);
     expect(await page.evaluate(() => JSON.stringify((window as any).AgreementStore.list()))).toBe(before);
     await page.screenshot({ path: testInfo.outputPath('agreement-overview.png') });

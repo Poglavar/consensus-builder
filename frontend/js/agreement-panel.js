@@ -294,7 +294,8 @@
     // Propose is the main action of a current agreement not yet proposed; a proposed agreement is
     // immutable, so it has no Edit (a change is a new agreement). Bet appears when the markets offer
     // one on the agreement (window.AgreementBets.available).
-    function actionsHtml({ canCompare = false, needsApply = false, comparing = false, canPropose = false, published = false, canBet = false, canCounter = false, readOnly = false } = {}, tr = t) {
+    // plan: { cid, title } of the agreement's plan; its button opens the plan's Designs tab.
+    function actionsHtml({ canCompare = false, needsApply = false, comparing = false, canPropose = false, published = false, canBet = false, canCounter = false, readOnly = false, plan = null } = {}, tr = t) {
         canPropose = canPropose && !readOnly;
         const applyHint = readOnly || (!canCompare && needsApply);
         // A read-only view (a copied address) applies its designs here to take part: vote, compare, bet.
@@ -309,6 +310,7 @@
             + (published ? `<button type="button" class="btn" data-agreement-action="share"><i class="fas fa-share-alt" aria-hidden="true"></i> ${esc(tr('panel.proposal.actions.share', 'Share'))}</button>` : '')
             + (canBet && !readOnly ? `<button type="button" class="btn" data-agreement-action="bet"><i class="fas fa-chart-line" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.bet', 'Bet'))}</button>` : '')
             + (published || readOnly ? '' : `<button type="button" class="btn" data-agreement-action="edit"><i class="fas fa-pen" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.edit', 'Edit'))}</button>`)
+            + (plan ? `<button type="button" class="btn" data-agreement-action="plan" title="${esc(recordLabel().label(plan.title, plan.cid))}"><i class="fas fa-layer-group" aria-hidden="true"></i> ${esc(tr('agreement.panel.plan', 'Agreement plan'))}</button>` : '')
             + (canCounter ? `<button type="button" class="btn" data-agreement-action="counter"><i class="fas fa-reply" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.counter', 'Counter-agreement'))}</button>` : '')
             + `<button type="button" class="btn" data-agreement-action="download"><i class="fas fa-download" aria-hidden="true"></i> ${esc(tr('common.download', 'Download'))}</button>`
             + `<button type="button" class="btn" data-agreement-action="record"><i class="fas fa-file-lines" aria-hidden="true"></i> ${esc(tr('agreement.record.open', 'Agreement record'))}</button>`
@@ -840,9 +842,9 @@
 
     // counts: { inputs, outputs, persons } shown in brackets, since inputs and outputs differ in number.
     function tabbedHtml(panels, selected, tr = t, counts = {}) {
-        const labels = { overview: tr('agreement.panel.tabs.info', 'Info'), decision: tr('agreement.panel.tabs.decision', 'Decision'),
+        const labels = { decision: tr('agreement.panel.tabs.decisions', 'Decisions'),
             inputs: tr('agreement.workflow.inputs', 'Input parcels'), outputs: tr('agreement.workflow.outputs', 'Output parcels'),
-            persons: tr('agreement.workflow.persons', 'Persons'), rules: tr('proposalDrafts.approval.policyType', 'Rules') };
+            persons: tr('agreement.workflow.persons', 'Persons') };
         const label = kind => labels[kind] + (Number.isInteger(counts[kind]) ? ` (${counts[kind]})` : '');
         const kinds = Object.keys(panels);
         return `<div class="cb-tabs cb-tabs--fill agreement-properties-tabs" role="tablist" aria-label="${esc(tr('agreement.panel.title', 'Agreement'))}">`
@@ -942,7 +944,7 @@
         const state = {
             token: 0, id: null, agreement: null, check: null, checking: false, error: null, panel: null, wired: false, remote: null,
             chain: null, chainToken: 0, chainBusy: null, readOnlyAgreement: null, readOnlyDesigns: null,
-            tab: 'overview', inspected: [], inspectedKey: null
+            tab: 'decision', inspected: [], inspectedKey: null
         };
         const community = win.CommunityConsultation?.createController(win, {
             changed: () => { if (isOpen()) renderPanel(); }
@@ -1015,6 +1017,9 @@
             panel.addEventListener('pointerout', event => onInspectionHover(event, false));
             panel.addEventListener('focusin', event => onInspectionHover(event, true));
             panel.addEventListener('focusout', event => onInspectionHover(event, false));
+            // The owners' card and the vote report their count after drawing, the vote once it is read.
+            if (win.MutationObserver) new win.MutationObserver(() => syncDecisionCount(panel))
+                .observe(panel, { subtree: true, attributes: true, attributeFilter: ['data-decision-count'] });
             (doc.getElementById('map-container') || doc.body).appendChild(panel);
             state.panel = panel;
             return panel;
@@ -1055,34 +1060,43 @@
                     ? t('agreement.publish.readOnlyPieces', 'Its pieces are available by hash only in this read-only view.')
                     : t('agreement.publish.rederive', 'Its pieces are known here by their hashes only: apply its designs on the same ground to re-derive them and compare.'))}</p>`
                 : '';
-            // Info only identifies the plan and its design count. The same Plan button opens the
-            // plan's Designs tab, which is the canonical rich list rather than a second copy here.
-            const overview = (agreement.plan ? sectionHtml(t('agreement.panel.plan', 'Agreement plan'),
-                `<button type="button" class="btn btn-sm" data-agreement-action="plan" title="${esc(agreement.plan.cid)}">${esc(recordLabel().label(agreement.plan.content.title, agreement.plan.cid))}</button>`
-                + `<p class="agreement-panel-meta" data-agreement-plan-design-count>${esc(`${t('agreement.panel.designs', 'Designs in the plan')} (${(agreement.designs || []).length})`)}</p>`) : '') + fundingTermsHtml(agreement);
-            // Decision keeps the agreement's mutable status, voting and settlement controls together.
+            // Decisions holds everything about how the agreement is decided: its status, the funding
+            // round, the owners' card or the vote, the chain, and the decision rule it is held to.
             const decision = (!published ? `<p class="agreement-panel-meta"><span class="cb-badge">${esc(t('designMemberships.draft', 'Draft'))}</span></p>` : '') + status
+                + fundingTermsHtml(agreement)
                 + publishedHtml({ published: agreement.published, remote: observedRemote(state.remote, chainView(agreement)?.chain), electorate: agreement.rule && agreement.rule.electorate, readOnly, consultation: community && agreement.consultation })
                 + (community && agreement.rule?.electorate === 'community' ? '<section class="agreement-panel-section" data-community-consultation></section>' : '')
                 + (voting && agreement.rule?.electorate === 'community' && agreement.consultation?.voting && agreement.published ? '<section class="agreement-panel-section" data-community-voting></section>' : '')
                 + (binding ? chainHtml({ ...chainView(agreement), readOnly }) : nonBindingChainHtml(agreement.published))
                 // Lens members decide a binding agreement; a vote is counted without them.
-                + (binding && agreement.published?.cid && win.LensLinks ? `<p><a class="cb-link" target="_blank" rel="noopener" href="${esc(win.LensLinks.pageUrl({ agreement: agreement.published.cid, city: agreement.city }))}">${esc(t('lensWalk.follow', 'Follow the lens decision'))}</a></p>` : '');
+                + (binding && agreement.published?.cid && win.LensLinks ? `<p><a class="cb-link" target="_blank" rel="noopener" href="${esc(win.LensLinks.pageUrl({ agreement: agreement.published.cid, city: agreement.city }))}">${esc(t('lensWalk.follow', 'Follow the lens decision'))}</a></p>` : '')
+                + ruleHtml(rule, deadline, t, { owners: agreement.rule?.electorate === 'owners', scheme: !!win.AgreementRecord.schemeOf(agreement.rule) });
             const hasOutputs = (agreement.outputs || []).length > 0;
             const hasPeople = agreement.rule?.electorate === 'owners';
             const land = landSummary(agreement);
-            const panels = { overview, decision, ...(agreement.rule?.electorate === 'investors' ? {} : { inputs: landHtml(land, t) + inputsHtml(agreement) }),
+            const panels = { decision, ...(agreement.rule?.electorate === 'investors' ? {} : { inputs: landHtml(land, t) + inputsHtml(agreement) }),
                 ...(hasOutputs ? { outputs: byHashOnly + outputsHtml(allocationLines(agreement), land, t) } : {}),
                 ...(hasPeople ? { persons: outcomesHtml(ownerOutcomes(agreement), t)
                     + ((agreement.affected || []).length ? sectionHtml(t('agreement.neighbours.heading', 'Affected neighbours'), affectedTable(agreement, t)) : '')
                     + ledgerHtml(ledger, t, { title: t('agreement.panel.ledger.byParty', 'By parcel party'), collapsible: true, open: true })
-                    + personsHtml(persons, t, { title: t('agreement.panel.ledger.byPerson', 'By person'), collapsible: true }) } : {}),
-                rules: ruleHtml(rule, deadline, t, { owners: agreement.rule?.electorate === 'owners', scheme: !!win.AgreementRecord.schemeOf(agreement.rule) }) };
-            if (!(state.tab in panels)) state.tab = 'overview';
+                    + personsHtml(persons, t, { title: t('agreement.panel.ledger.byPerson', 'By person'), collapsible: true }) } : {}) };
+            if (!(state.tab in panels)) state.tab = 'decision';
             return (win.CommunityConsultation ? win.CommunityConsultation.picturesHtml(state.remote) : '')
                 + actionsHtml({ canCompare: current, needsApply: !state.checking && !state.error && mapStatus?.applicable,
-                comparing: comparing(state.id), canPropose: current && !published, published, canBet: binding && agreement.rule.electorate !== 'investors' && betAvailable(agreement), canCounter: true, readOnly })
+                comparing: comparing(state.id), canPropose: current && !published, published, canBet: binding && agreement.rule.electorate !== 'investors' && betAvailable(agreement), canCounter: true, readOnly,
+                plan: agreement.plan ? { cid: agreement.plan.cid, title: agreement.plan.content?.title } : null })
                 + tabbedHtml(panels, state.tab, t, counts);
+        }
+
+        // The Decisions tab's (x/y): the decisions taken of those possible, as the owners' card
+        // (proposals/approval-panel.js) or the vote (community/voting-ui.js) reports them in
+        // data-decision-count. Without one the tab is plain Decisions.
+        function syncDecisionCount(panel) {
+            const tab = panel.querySelector('[data-agreement-properties-tab="decision"]');
+            if (!tab) return;
+            const count = panel.querySelector('[data-agreement-properties-panel="decision"] [data-decision-count]')?.getAttribute('data-decision-count') || '';
+            const text = t('agreement.panel.tabs.decisions', 'Decisions') + (count ? ` (${count})` : '');
+            if (tab.textContent !== text) tab.textContent = text;
         }
 
         function renderPanel() {
@@ -1126,6 +1140,7 @@
                 win.ProposalApprovalPanel.setStatus(state.id, observedRemote(state.remote, chainView(state.agreement)?.chain)?.status);
                 win.ProposalApprovalPanel.render(slot, state.id);
             }
+            syncDecisionCount(panel);
             const mounted = mountBoost(panel);
             panel.classList.add('visible');
             doc.body.classList.add('agreement-panel-open');
@@ -2123,7 +2138,7 @@
             // Another agreement's before / after does not belong to this one.
             if (state.id && state.id !== agreementId && comparing(state.id)) win.ProposalBeforeAfter.dispose();
             if (state.id !== agreementId) {
-                state.tab = 'overview'; state.inspected = []; state.inspectedKey = null;
+                state.tab = 'decision'; state.inspected = []; state.inspectedKey = null;
                 state.remote = null;
                 state.chain = null;
                 state.chainBusy = null;

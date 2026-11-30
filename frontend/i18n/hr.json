@@ -8817,8 +8817,7 @@
             "removeLocalConfirm": "Ukloniti ovaj sporazum s ovog uređaja? Njegovi dizajni ostaju na karti. Objavljeni sporazum ostaje dostupan putem poveznice.",
             "designs": "Dizajni u planu",
             "tabs": {
-                "info": "Info",
-                "decision": "Odluka"
+                "decisions": "Odluke"
             }
         },
         "list": {

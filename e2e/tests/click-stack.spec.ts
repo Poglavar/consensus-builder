@@ -83,7 +83,7 @@ test.describe('Click stack @core', () => {
     await testInfo.attach('Agreements section', { path: screenshot, contentType: 'image/png' });
     await expect(agreements.getByRole('button', { name: 'Agreement details', exact: true })).toHaveCount(0);
     await expect(agreements.locator('#agreement-panel')).toBeVisible();
-    await agreements.locator('.click-stack__content-tabs [data-page="agreement-overview"]').click();
+    await agreements.locator('.click-stack__content-tabs [data-page="actions"]').click();
     const before = await page.evaluate(() => { const w = window as any; w.__planNavigationToken = 'same-window'; w.__planApplyCalls = 0;
       const apply = w.handleSharedDesignRoute; w.handleSharedDesignRoute = (...args: any[]) => { w.__planApplyCalls++; return apply(...args); }; return {
       designs: JSON.stringify(w.proposalStorage.getAllProposals()), at: [w.map.getCenter().lat, w.map.getCenter().lng, w.map.getZoom()], url: location.href
@@ -138,8 +138,9 @@ test.describe('Click stack @core', () => {
     await expandStackSection(page, 'agreements'); expect(await sectionKinds(page)).toEqual(['agreements', 'plans']);
     const properties = stackSection(page, 'agreements').locator('#agreement-panel');
     await expect(properties).toBeVisible(); await expect(properties).toHaveClass(/is-hosted/);
-    await stackSection(page, 'agreements').locator('.click-stack__content-tabs [data-page="agreement-overview"]').click();
-    await expect(properties.locator('[data-agreement-region="body"]')).toContainText('Decision rule');
+    await stackSection(page, 'agreements').locator('.click-stack__content-tabs [data-page="agreement-decision"]').click();
+    await expect(properties.locator('[data-agreement-properties-panel="decision"]')).toContainText('Decision rule');
+    await stackSection(page, 'agreements').locator('.click-stack__content-tabs [data-page="actions"]').click();
     await expect(properties.locator('[data-agreement-action="plan"]')).toBeVisible();
     await expect(properties.locator('.panel-header')).toBeHidden();
     await expect(page.getByRole('button', { name: 'Agreement details', exact: true })).toHaveCount(0);
@@ -519,8 +520,8 @@ test.describe('Click stack @core', () => {
     await expect(agreements.locator('#agreement-panel')).toBeVisible();
     await expect(agreements.getByRole('button', { name: 'Agreement details', exact: true })).toHaveCount(0);
     await expect(page.locator('#agreement-panel-title')).toHaveText(titles[1]);
-    await agreements.locator('[data-page="agreement-overview"]').click();
-    const lastProperty = agreements.locator('[data-agreement-properties-panel="overview"] > :last-child');
+    await agreements.locator('[data-page="agreement-decision"]').click();
+    const lastProperty = agreements.locator('[data-agreement-properties-panel="decision"] > :last-child');
     await lastProperty.scrollIntoViewIfNeeded();
     await expect(lastProperty).toBeInViewport();
     const bottomScreenshot = testInfo.outputPath('phone-agreement-properties-bottom.png');

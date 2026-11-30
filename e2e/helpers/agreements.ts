@@ -188,14 +188,16 @@ export const agreementEditor = (page: Page) => page.locator('section#agreement-e
 export const agreementPanel = (page: Page) => page.locator('section#agreement-panel');
 // The mobile/stack inspector promotes its content pages into the shared tab bar. Tests choose a
 // page explicitly: opening an agreement deliberately remains on Actions.
-export async function openAgreementContentTab(page: Page, name: string): Promise<void> {
+export async function openAgreementContentTab(page: Page, name: string | RegExp): Promise<void> {
   const tabs = page.locator('#click-stack .click-stack__content-tabs');
-  const tab = tabs.getByRole('tab', { name, exact: true });
+  const tab = tabs.getByRole('tab', { name, exact: typeof name === 'string' });
   await expect(tab).toBeVisible();
   await tab.click();
   await expect(tab).toHaveAttribute('aria-selected', 'true');
 }
-export const openAgreementDecision = (page: Page) => openAgreementContentTab(page, 'Decision');
+// Decisions, with (decided/possible) once the owners' card or the vote reports it.
+export const DECISIONS_TAB = /^Decisions( \(\d+\/\d+\))?$/;
+export const openAgreementDecision = (page: Page) => openAgreementContentTab(page, DECISIONS_TAB);
 export const openAgreementActions = (page: Page) => openAgreementContentTab(page, 'Actions');
 export const storedAgreements = (page: Page) => page.evaluate(() => JSON.parse(JSON.stringify((window as any).AgreementStore.list())));
 export const editorSave = (editor: Locator) => editor.locator('[data-agreement-action="save"]');

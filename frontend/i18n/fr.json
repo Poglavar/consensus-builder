@@ -2414,8 +2414,7 @@
             "removeLocalConfirm": "Retirer cet accord de cet appareil ? Ses projets restent sur la carte. Tout accord publié reste accessible via son lien.",
             "designs": "Projets du plan",
             "tabs": {
-                "info": "Informations",
-                "decision": "Décision"
+                "decisions": "Décisions"
             }
         },
         "addTo": {
