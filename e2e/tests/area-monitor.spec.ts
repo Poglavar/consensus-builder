@@ -60,12 +60,13 @@ test.describe('Area monitor @features', () => {
     await expect(draw).toHaveAttribute('aria-pressed', 'false');
   });
 
-  test('a real monitor route loads detail, supports minimize and closes', async ({ mockApi: page }) => {
+  test('a monitor link opens only its detail panel, which can be minimized and closed', async ({ mockApi: page }) => {
     await installAreaMonitorSpaFallback(page);
     await page.goto('/monitors/1?city=zg');
     await waitForMapReady(page);
     const panel = page.locator('#map-container #area-monitor-detail-panel');
     await expect(panel).toBeVisible();
+    await expect(page.locator('#activity-sheet')).toBeHidden();
     await expect(panel.locator('.panel-header h3')).toHaveText('Zapadni Jarunski Most');
     await expect(panel.locator('.area-monitor-detail-summary__percent')).toHaveText('33%');
     await expect(panel.locator('.area-monitor-detail-summary__meta')).toContainText('1 / 3');

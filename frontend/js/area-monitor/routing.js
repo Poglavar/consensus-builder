@@ -82,13 +82,6 @@
         return false;
     }
 
-    // Show the watched-area controls in Activity. Not on phones, where the
-    // bottom sheet would cover the monitored area this route just brought into view.
-    function expandAreaMonitorSection() {
-        if (global.innerWidth < 768 || !global.MapShell) return;
-        global.MapShell.revealSection('areaMonitor');
-    }
-
     async function loadMonitor(monitorId, options = {}) {
         if (!global.AreaMonitorUI || !global.AreaMonitorMap) {
             console.warn('Area monitor modules not loaded yet');
@@ -121,8 +114,6 @@
             const detailPanelStartedAt = nowMs();
             global.AreaMonitorUI.showDetailPanel(data);
             const detailPanelMs = roundMs(nowMs() - detailPanelStartedAt);
-
-            expandAreaMonitorSection();
 
             console.info('[area-monitor] loadMonitor diagnostics', {
                 monitorId,
