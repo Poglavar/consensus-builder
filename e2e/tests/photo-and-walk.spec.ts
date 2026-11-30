@@ -136,7 +136,9 @@ test('Google 3D shares proposed-building layer controls and retains choices in m
   await page.locator('#mode-3d-toggle').click();
   await expect(page.locator('body')).not.toHaveClass(/realistic-mode-active/);
   await openLayerSection(page, 'parcels');
-  await expect(page.locator('#photo-parcels-visible')).toBeHidden();
+  // Photo-only controls stay listed in Model but inert, beside a switch back to Photo (93c779768).
+  await expect(page.locator('#photo-parcel-boundaries')).toHaveAttribute('inert', '');
+  await expect(page.locator('#photo-parcel-boundaries + .map-mode-bridge')).toBeVisible();
   await openPlanningRole(page, 'existing');
   await expect(page.locator('.three-mode-radius-row')).toBeVisible();
   await openPlanningSection(page, 'building-appearance');

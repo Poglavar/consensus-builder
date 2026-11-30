@@ -228,9 +228,9 @@ replace one with its own (the model view reads buildings from its scene).
     a duplicate land disclosure in the design. A parcel layout's panel has Overview (name,
     badges, author, site area), Input parcels (the cadastral parcels it takes) and Output parcels
     (the plots it forms) instead. Share remains in Actions. Its 2D section adds no
-    parcel links of its own, since those tabs list them. Other designs, and every design in the
-    model view's section (which has no panel), list the parcels as Input parcels and Output
-    parcels tabs, in that order. The panel re-renders when the design's formed parcels change, so
+    parcel links of its own, since those tabs list them. The model view's Design section hosts the
+    same panel. Other designs list the parcels as Input parcels and Output parcels tabs, in that
+    order. The panel re-renders when the design's formed parcels change, so
     a layout opened before it has replayed onto the map does not keep a count of 0. **Add to plan** heads
     the Actions tab in the map and model view; the hosted panel's footer does not repeat it. Before / after
     folds the stack to its rows and starts the map divider or, in Model view, compares Built today with

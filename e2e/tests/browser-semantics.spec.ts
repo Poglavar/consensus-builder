@@ -131,8 +131,8 @@ test.describe('Browser-readable controls', () => {
   test('parcel tabs navigate only visible tabs and expose their associated panels', async ({ mockApi: page }) => {
     await openCity(page); await openParcel(page);
     const panel = stackSection(page, 'parcels').locator('.click-stack__content-tabs');
-    const info = panel.getByRole('tab', { name: 'Info', exact: true });
-    await info.focus(); await page.keyboard.press('ArrowRight');
+    const measurements = panel.getByRole('tab', { name: 'Measurements', exact: true });
+    await measurements.focus(); await page.keyboard.press('ArrowRight');
     const selected = panel.locator('[role="tab"][aria-selected="true"]');
     await expect(selected).toBeFocused();
     const controls = await selected.getAttribute('aria-controls');

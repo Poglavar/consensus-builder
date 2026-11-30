@@ -56,7 +56,8 @@ async function saveAgreement(page: Page, layoutId: string, { community = false, 
     // it takes typed addresses.
     await editor.locator('[data-agreement-action="lens"]').click();
     const lens = page.locator('.lens-modal');
-    if (walletConnected) await lens.getByRole('checkbox', { name: new RegExp(E2E_LENS_MEMBER_KEY) }).check();
+    // Each member is a card (408f04428): its checkbox is named by the member's name, the key is shown beside it.
+    if (walletConnected) await lens.locator(`[data-lens-member-card="${E2E_LENS_MEMBER_KEY}"]`).getByRole('checkbox').check();
     else {
       // The member is the lens's only entry: the default entries go.
       const addresses = lens.locator('.lens-address-input');

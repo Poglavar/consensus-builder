@@ -99,7 +99,10 @@ test.describe('Opening a proposal while 3D is up @features', () => {
     expect(await page.evaluate(() => Math.abs((window as any).map.getCenter().lat - 45.80025))).toBeLessThan(0.0001);
     expect(await page.evaluate(() => (window as any).ProposalSelection.getKey())).toBe(other);
     await expect(page.locator('#parcel-info-panel')).toBeHidden();
-    await expect(page.locator('#proposal-details-panel')).toBeHidden();
+    // The design's details open in the 3D Design section (856f23788), never in the 2D stack.
+    await expect(page.locator('#three-click-stack .click-stack__section[data-kind="designs"] #proposal-details-panel')).toBeVisible();
+    await expect(page.locator('#click-stack #proposal-details-panel')).toHaveCount(0);
+    await expect(page.locator('#click-stack')).toBeHidden();
   });
 
   test('selecting a distant proposal preserves the current scene and camera', async ({ mockApi: page }) => {

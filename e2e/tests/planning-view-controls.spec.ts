@@ -207,7 +207,9 @@ for (const blocksEnabled of [false, true]) test(`planning source, scenario, disp
   })) {
     await selectNativeOption(panel.locator(`[data-planning-setting="${key}"]`), value);
     expect(await page.evaluate(key => (window as any).PlanningViews.getState()[key], key)).toBe(value);
-    expect(new URL(page.url()).searchParams.get(key)).toBe(value);
+    // Share links carry only non-default view settings (26a83da58); a default one is removed.
+    const isDefault = await page.evaluate(([key, value]) => (window as any).PlanningScene.defaults[key] === value, [key, value]);
+    expect(new URL(page.url()).searchParams.get(key)).toBe(isDefault ? null : value);
   }
   await selectNativeOption(panel.locator('.planning-source-select'), sources[1].id);
   await expect.poll(() => requests.at(-1)?.searchParams.get('source')).toBe(sources[1].id);

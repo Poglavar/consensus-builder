@@ -20,6 +20,14 @@ export async function openPlanningRole(page: Page, role: 'permitted' | 'existing
   await expect(disclosure).toHaveAttribute('open', '');
 }
 
+// Roads groups its controls by source in folds; only OpenStreetMap starts open (9c7a39688).
+export async function openRoadSource(page: Page, source: 'osm' | 'dgu' | 'cityPlan'): Promise<void> {
+  await openLayerSection(page, 'roads');
+  const fold = page.locator(`#layers-sheet details.roads-source[data-road-source="${source}"]`);
+  if (!(await fold.evaluate((element: HTMLDetailsElement) => element.open))) await fold.locator('> summary').click();
+  await expect(fold).toHaveAttribute('open', '');
+}
+
 export async function openLayerSection(page: Page, section: string): Promise<void> {
   const sheet = page.locator('#layers-sheet');
   if (!(await sheet.isVisible())) await page.locator('#layers-button').click();

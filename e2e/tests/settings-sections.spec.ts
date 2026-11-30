@@ -9,7 +9,9 @@ for (const width of [1280, 390, 320]) {
     const panel = page.locator('#settings-sheet'), body = panel.locator(':scope > .settings-content');
     await expect(panel).toBeVisible();
     expect(await body.locator(':scope > [data-section]').evaluateAll(nodes => nodes.map(node => (node as HTMLElement).dataset.section)))
-      .toEqual(['appearance', 'read-source', 'assumptions', 'help', 'advanced']);
+      .toEqual(['appearance', 'language', 'read-source', 'assumptions', 'help', 'advanced']);
+    // 26a83da58 moved the language picker from the Profile dialog to Settings, under Appearance.
+    await expect(panel.locator('#settings-language-picker').getByRole('button').first()).toBeVisible();
     await expect(body.locator('details')).toHaveCount(1);
     const advanced = body.locator('details'); await expect(advanced).toHaveJSProperty('open', false);
     await body.evaluate(el => { el.scrollTop = 0; });

@@ -90,8 +90,10 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
         return formatProposalString(fallback, params);
     };
 
-    // The details panel takes the right of the map: fold away an open sheet.
-    if (window.MapShell) window.MapShell.closeSheets();
+    // The details panel takes the right of the map: fold away an open sheet. A refresh of the
+    // design already shown (the 3D click stack re-renders it on every scene rebuild) leaves the
+    // sheet the person is working in open.
+    if (window.MapShell && !refreshingActions) window.MapShell.closeSheets();
 
     const parcelIds = ensureArrayOfStrings(proposal.cadastreParcelIds);
 

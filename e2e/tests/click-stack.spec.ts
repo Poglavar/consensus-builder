@@ -183,7 +183,11 @@ test.describe('Click stack @core', () => {
       const shareBox = await share.boundingBox(), createBox = await trigger.boundingBox();
       expect(Math.abs(shareBox!.height - createBox!.height)).toBeLessThan(1);
       expect(Math.abs(shareBox!.width - createBox!.width)).toBeLessThan(1);
-      expect(Math.abs(shareBox!.y - createBox!.y)).toBeLessThan(1);
+      // Apply to map / Unapply opens the row with Share beside it (7372dc043); Create agreement follows.
+      const mapActionBox = await section.locator('.click-stack__apply-plan, .click-stack__unapply-plan').boundingBox();
+      expect(Math.abs(shareBox!.y - mapActionBox!.y)).toBeLessThan(1);
+      expect(mapActionBox!.x).toBeLessThan(shareBox!.x);
+      expect(createBox!.y).toBeGreaterThan(shareBox!.y);
       await expect(section.locator('.click-stack__content-tabs [data-page="relation-agreements"]')).toBeVisible();
       const before = await page.evaluate(() => {
         const w = window as any, state = w.ClickStack.current(), map = w.map;
@@ -313,7 +317,7 @@ test.describe('Click stack @core', () => {
     const actions = tabs.getByRole('tab', { name: 'Actions', exact: true });
     await expect(actions).toHaveAttribute('aria-selected', 'true');
     await expect(tabs.getByRole('tab').first()).toHaveAccessibleName('Actions');
-    await expect(tabs.getByRole('tab', { name: 'Info', exact: true })).toBeVisible();
+    await expect(tabs.getByRole('tab', { name: 'Measurements', exact: true })).toBeVisible();
     await expect(panel.locator('.parcel-tabs')).toBeHidden();
     await expect(panel.locator('.parcel-transport-btn--track .cb-icon-track')).toHaveCSS('mask-image', /track\.svg/);
     const selection = panel.locator('.multi-select-group');

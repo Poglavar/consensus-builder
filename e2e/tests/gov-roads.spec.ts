@@ -1,4 +1,4 @@
-import { openLayerSection } from '../helpers/layers';
+import { openLayerSection, openRoadSource } from '../helpers/layers';
 import { test, expect } from '../helpers/fixtures';
 import { waitForMapReady } from '../helpers/app';
 
@@ -76,7 +76,7 @@ test.describe('Government road plan worker @features', () => {
       };
     });
 
-    await openLayerSection(page, 'roads');
+    await openRoadSource(page, 'cityPlan');
     await page.locator('#showGovernmentRoadPlan').check();
 
     await page.waitForFunction(() => {

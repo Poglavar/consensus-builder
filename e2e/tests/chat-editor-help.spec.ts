@@ -124,7 +124,15 @@ test('chat ignores stale navigation and plan events while parcel layout is open,
   });
 
   const modal = await openEditedParcelLayout(page);
-  await page.getByRole('button', { name: 'Ask Hippodamus' }).click();
+  // A docked editor covers the spot under Settings, so Ask Hippodamus sits in the top row, left of
+  // Settings and clear of the user button (css/map-shell.css), and a pointer click reaches it.
+  const chatButton = page.getByRole('button', { name: 'Ask Hippodamus' });
+  const [chatBox, settingsBox, userBox] = await Promise.all(['#chat-button', '#settings-button', '#username-display']
+    .map(selector => page.locator(selector).boundingBox()));
+  expect(Math.abs(chatBox!.y - settingsBox!.y)).toBeLessThan(1);
+  expect(chatBox!.x + chatBox!.width).toBeLessThanOrEqual(settingsBox!.x);
+  expect(userBox!.x + userBox!.width).toBeLessThanOrEqual(chatBox!.x);
+  await chatButton.click();
   const sheet = page.locator(selectors.chatSheet);
   const composer = sheet.locator('.chat-input');
   await expect(composer).toBeVisible();

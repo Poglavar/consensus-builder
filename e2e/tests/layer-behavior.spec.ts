@@ -1,4 +1,4 @@
-import { openLayerSection } from '../helpers/layers';
+import { openLayerSection, openRoadSource } from '../helpers/layers';
 import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel, clickMapPoint, createBuilding, proposalState, parcelTab, PARCEL_ID, expectStatusLogged, answerBlockScope, setExistingBuildings } from '../helpers/runtime';
 import { installLayerDatasets } from '../helpers/mocks/layer-datasets';
@@ -136,6 +136,8 @@ test.describe('Layers sheet behavior @features', () => {
 
     await page.locator('#layers-sheet [data-sheet-close]').click();
     await openParcel(page);
+    // The marketplace listing sits under the parcel's Ownership tab since 5c83085d1.
+    await parcelTab(page, 'ownership-tab').click();
     await page.locator('.parcel-ad-link-btn').click();
     const adActions = page.locator('#parcel-ad-dialog');
     await expect(adActions).toBeVisible();
@@ -235,7 +237,7 @@ test.describe('Layers sheet behavior @features', () => {
     await expect.poll(() => page.evaluate(() => (window as any).buildingFeaturePool.some((feature: any) => feature.properties.source === 'gdi-3d' && feature.properties.id === 9001))).toBe(true);
     await expect.poll(() => page.evaluate(() => (window as any).map.hasLayer((window as any).buildingLayer))).toBe(true);
 
-    await openLayerSection(page, 'roads');
+    await openRoadSource(page, 'cityPlan');
     await page.locator('#showGovernmentRoadPlan').check();
     await expect.poll(() => page.evaluate(() => (window as any).governmentRoadPlanLayer?.getLayers?.().length || 0)).toBeGreaterThan(0);
     await expect.poll(() => page.evaluate(() => (window as any).map.hasLayer((window as any).governmentRoadPlanLayer))).toBe(true);
@@ -255,6 +257,7 @@ test.describe('Layers sheet behavior @features', () => {
       return names;
     })).toBeGreaterThan(0);
 
+    await openRoadSource(page, 'dgu');
     await page.locator('#showWFSPolygons').check();
     await expectStatusLogged(page, 'Drew 1 DGU road-usage polygons');
     const withDguUse = await page.evaluate(() => {

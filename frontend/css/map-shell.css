@@ -173,6 +173,21 @@ body.three-mode-active .map-view-pill--2d {
     visibility: hidden;
 }
 
+/* Wide screens: a panel docked on the right covers the spot under Settings, so while one is open
+   Ask Hippodamus goes back into the top row, left of Settings, and the user button moves over one
+   button. A docked panel is open when it is not hidden, not hosted in the click stack, and, for an
+   info panel or the proposal editor, carries its open class. The chat sheet itself hides the button. */
+@media (min-width: 768px) {
+    body:has(.right-screen-panel:not(.is-hosted, #chat-sheet, [hidden], .info-panel:not(.visible), .proposal-editor-shell:not(.is-open))) .map-shell-cluster--top-right #chat-button {
+        position: static;
+        order: -1;
+    }
+
+    body:has(.right-screen-panel:not(.is-hosted, #chat-sheet, [hidden], .info-panel:not(.visible), .proposal-editor-shell:not(.is-open))) #map-container .username-display {
+        right: calc(var(--map-shell-edge) + 2 * (var(--map-shell-button-size) + var(--map-shell-gap)));
+    }
+}
+
 /* Wide map: three pills on the bottom edge, the same chrome as the top-right cluster, so the map
    keeps its bottom edge and the credits and scale bar share the row from the corners. */
 .map-shell-cluster--bottom-right {

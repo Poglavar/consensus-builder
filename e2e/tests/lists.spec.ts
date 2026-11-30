@@ -223,7 +223,7 @@ for (const width of [1280, 390]) {
     await sheet.locator('#lists-actions').getByRole('button', { name: 'Imported agreements', exact: true }).click();
     const importedList = page.locator('.cb-dialog').filter({ hasText: 'Imported agreements' });
     await expect(importedList.locator('.record-id')).toBeVisible();
-    await expect(importedList.getByRole('button', { name: /^Residents agreement …/ })).toBeVisible();
+    await expect(importedList.getByRole('button', { name: /^Residents agreement \S+…\S+$/ })).toBeVisible();
     await page.keyboard.press('Escape'); await expect(importedList).toBeHidden();
     expect(await page.evaluate(id => (window as any).AgreementStore.list().map((row: any) => row.id === id || !row.published), agreement.id)).toEqual([true, true]);
     await sheet.getByRole('tab', { name: 'Plans', exact: true }).click();

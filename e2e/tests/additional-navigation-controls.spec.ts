@@ -3,13 +3,18 @@ import { test, expect } from '../helpers/fixtures';
 import { openCity, showProposal, PARCEL_ID, PARCEL_GEOMETRY } from '../helpers/runtime';
 import { mockBuildingScene } from '../helpers/mocks/building-data';
 
-test('model view hides Designs navigation, and returning to 2D restores the Designs list', async ({ mockApi: page }) => {
+test('model view keeps the Lists navigation, and returning to 2D keeps the Designs list', async ({ mockApi: page }) => {
   await mockBuildingScene(page);
   await openCity(page);
   await page.locator('#mode-3d-toggle').click();
   await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 20_000 });
-  await expect(page.locator('#proposals-button')).toBeHidden();
   await expect(page.locator('body')).toHaveClass(/three-mode-active/);
+  // Map, model and aerial views share the bottom navigation (b90407db9, design-language.md).
+  await page.locator('#proposals-button').click();
+  await expect(page.locator('#proposals-sheet')).toBeVisible();
+  await expect(page.locator('body')).toHaveClass(/three-mode-active/);
+  await page.locator('#proposals-sheet [data-sheet-close]').click();
+  await expect(page.locator('#proposals-sheet')).toBeHidden();
   await page.locator('#mode-2d-toggle').click();
   await expect(page.locator('#proposals-button')).toBeVisible();
   await page.locator('#proposals-button').click();

@@ -37,7 +37,8 @@ test.describe('Parcel loading and rendering @core', () => {
     await expect.poll(() => page.evaluate(() => (window as any).map.hasLayer((window as any).parcelLayer))).toBe(true);
   });
 
-  test('parcels show from zoom 16 while buildings keep their zoom-17 floor', async ({ mockApi: page }) => {
+  // Built buildings share the parcels' zoom-16 floor since 3cef72829 (BUILDING_MIN_ZOOM).
+  test('parcels and buildings both show from zoom 16', async ({ mockApi: page }) => {
     await mockFootprintCells(page, () => [{ id: 'building-in-view', geometry: PARCEL_GEOMETRY }]);
     await openCity(page);
     await openLayerSection(page, 'buildings');
@@ -49,10 +50,10 @@ test.describe('Parcel loading and rendering @core', () => {
     const zoomTo = (zoom: number) => page.evaluate(z => (window as any).map.setZoom(z, { animate: false }), zoom);
     await expect.poll(shown).toEqual({ parcels: true, buildings: true });
     await zoomTo(16);
-    await expect.poll(shown).toEqual({ parcels: true, buildings: false });
+    await expect.poll(shown).toEqual({ parcels: true, buildings: true });
     await zoomTo(15.9);
     await expect.poll(shown).toEqual({ parcels: false, buildings: false });
-    await zoomTo(17);
+    await zoomTo(16);
     await expect.poll(shown).toEqual({ parcels: true, buildings: true });
   });
 

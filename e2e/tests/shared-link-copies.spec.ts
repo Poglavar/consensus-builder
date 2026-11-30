@@ -142,8 +142,10 @@ test('design links ignore a local key equal to the CID and fork ancestry, then r
       await expect(model.getByText('Authored proposal', { exact: true })).toHaveCount(0);
       await model.screenshot({ path: '/tmp/shared-design-model-click-panel.png' });
       await expect(modelDesign.locator('#proposal-details-panel')).toBeVisible();
-      await expect(modelDesign.locator('[data-action="switch-to-2d-design"]')).toBeVisible();
-      await modelDesign.locator('[data-action="switch-to-2d-design"]').click();
+      // Each map-only action carries its own 2D pill (bc4342f6b).
+      const editIn2d = modelDesign.getByRole('button', { name: 'Switch to 2D to use this function (Edit geometry)', exact: true });
+      await expect(editIn2d).toBeVisible();
+      await editIn2d.click();
       await expect(model.locator('body')).not.toHaveClass(/three-mode-active/);
       await expect(model.locator('#click-stack .click-stack__section[data-kind="designs"] #proposal-details-panel')).toBeVisible();
       await expect(model.locator('#planning-inspector')).toBeHidden();

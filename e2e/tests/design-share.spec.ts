@@ -123,7 +123,8 @@ test('the 3D design card offers Share, which publishes the design and opens its 
   await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 60_000 });
   await expect.poll(() => page.evaluate(() => !!(window as any).getThreeModeInternals?.())).toBe(true);
   await page.evaluate(id => (window as any).showThreeModeDesign(id), proposalId);
-  const share = page.locator('#three-click-stack .click-stack__actions--design [data-design-action="share"]');
+  // The 3D Design section hosts the map's own details panel, whose Actions carry Share (856f23788).
+  const share = page.locator('#three-click-stack .click-stack__section[data-kind="designs"] .btn-share-proposal');
   await expect(share).toBeVisible();
   await expect(share).toHaveCount(1);
   // A guest names a profile first; nothing has left the device.

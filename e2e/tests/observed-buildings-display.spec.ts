@@ -29,7 +29,8 @@ for (const reference of ['osm', 'dgu']) {
       expect(await page.evaluate(() => (window as any).PlanningViews.getState())).toMatchObject({
         existing: display.existing === 'off' ? 'ghost' : 'solid', existingScope: 'all',
       });
-      expect(new URL(page.url()).searchParams.get('existingScope')).toBe('all');
+      // 'all' is the default scope, so the share link drops the narrower scope it opened with (26a83da58).
+      expect(new URL(page.url()).searchParams.has('existingScope')).toBe(false);
       await outline(false);
       await expect(shape).toBeHidden();
     });

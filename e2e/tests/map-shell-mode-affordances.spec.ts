@@ -106,14 +106,17 @@ test('Compare, Measure, Sun and Layers show the destination when their controls 
   await expect(parcels.locator('#cadastre-view-toggle')).toBeFocused();
 });
 
-test('Map Design Stats opens that design and tab in Model', async ({ mockApi: page }) => {
+test('Map Design Stats shows its figures and carries that design and tab into Model', async ({ mockApi: page }) => {
   await mockBuildingScene(page);
   await openCity(page);
   const design = await createSpace(page, 'park');
   await showProposal(page, design);
   const source = page.locator('#click-stack [data-kind="designs"].is-expanded');
   await source.getByRole('tab', { name: 'Stats', exact: true }).click();
-  await source.getByRole('button', { name: 'Switch to 3D model to use this' }).click();
+  // Stats reads the same figures on the Map as in Model (ea0046e74), so it needs no view switch.
+  await expect(source.locator('[data-design-stats] .parcel-panel-table').first()).toBeVisible();
+  await expect(source.locator('.map-mode-switch')).toHaveCount(0);
+  await page.locator('#mode-3d-toggle').click();
 
   const destination = page.locator('#three-click-stack [data-kind="designs"].is-expanded');
   await expect(destination.getByRole('tab', { name: 'Stats', exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 25_000 });

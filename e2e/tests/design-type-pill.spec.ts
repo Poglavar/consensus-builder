@@ -43,7 +43,8 @@ for (const width of [1280, 390]) for (const theme of ['light', 'dark']) {
     await expect(badge).toBeInViewport();
     const select = panel.getByLabel('Location you clicked has multiple designs. Select which to inspect:', { exact: true });
     await expect(select).toBeVisible();
-    await expect(select.locator('option')).toHaveText(['Park · River garden · …ark-revision · Included in plans: Riverside plan', 'Urban rule · Courtyard heights · …ule-revision · Included in plans: Riverside plan', 'Road or track · Main street · road']);
+    // Record IDs up to 20 characters show whole; longer ones read start…end (record-label.js).
+    await expect(select.locator('option')).toHaveText(['Park · River garden · park-revision · Included in plans: Riverside plan', 'Urban rule · Courtyard heights · rule-revision · Included in plans: Riverside plan', 'Road or track · Main street · road']);
     const selectedTitle = panel.locator('.click-stack__selector-name');
     await expect(selectedTitle).toHaveText('River garden');
     await expect(selectedTitle).toBeVisible();

@@ -1,8 +1,25 @@
 import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel, clickMapPoint, createSpace, parcelTab, PARCEL_ID, closeParcel } from '../helpers/runtime';
 
+// Ownership shows the public parcel-ownership/1 record of the clicked parcel (b2dfe6f0b), not the
+// owners embedded in the parcel feature, so each parcel answers with its own holder here.
+const PUBLIC_OWNERS: Record<string, { name: string; ownerType: string }> = {
+  [PARCEL_ID]: { name: 'Privatni vlasnik', ownerType: 'private individual' },
+  'HR-335754-1235': { name: 'REPUBLIKA HRVATSKA', ownerType: 'government' },
+};
+async function mockPublicOwners(page: any) {
+  await page.route('**/parcel-ownership/oss-wfs/**', (route: any) => {
+    const parcelId = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop()!);
+    const owner = PUBLIC_OWNERS[parcelId];
+    if (!owner) return route.fulfill({ status: 404, json: { error: 'not found' } });
+    return route.fulfill({ json: { contract: 'parcel-ownership/1', sourceId: 'oss-wfs', parcelId, observedAt: '2024',
+      owners: [{ ...owner, shareText: '1/1', sharePercent: 100 }] } });
+  });
+}
+
 test.describe('Parcel inspector @core', () => {
   test('a map click exposes cadastral identity, area and private ownership', async ({ mockApi: page }) => {
+    await mockPublicOwners(page);
     await openCity(page);
     await page.evaluate(() => (window as any).i18n.setLanguage('en'));
     await expect(page.locator('#parcel-info-panel')).toBeHidden();
@@ -10,15 +27,21 @@ test.describe('Parcel inspector @core', () => {
     await expect(page.locator('#parcel-info-title')).toContainText(PARCEL_ID);
     await expect(page.locator('#parcel-info-title')).toContainText('Source parcel');
     await expect(page.locator('#info-content')).toContainText('m²');
-    await expect(page.locator('#info-content')).toContainText('Private owner');
-    await expect(page.locator('#info-content')).not.toContainText('Privatni vlasnik');
+    // Owner shares are in the Ownership tab since 5c83085d1, not in Measurements.
+    const owners = page.locator('#ownership-content .parcel-owner-section');
+    await parcelTab(page, 'ownership-tab').click();
+    await expect(owners.locator('.owner-row')).toHaveText(/Privatni vlasnik.*1\/1/s);
+    await expect(owners.getByRole('heading', { name: 'Owners (1)' })).toBeVisible();
+    await expect(owners.locator('.parcel-ownership-type-label')).toHaveText('Individual');
     await closeParcel(page);
     await expect(page.locator('#parcel-info-panel')).toBeHidden();
     await page.evaluate(() => (window as any).i18n.setLanguage('hr'));
     await openParcel(page);
     await expect(page.locator('#parcel-info-panel')).toBeVisible();
-    await expect(page.locator('#info-content')).toContainText('Privatni vlasnik');
-    await expect(page.locator('#info-content')).not.toContainText('Private owner');
+    await parcelTab(page, 'ownership-tab').click();
+    await expect(owners.getByRole('heading', { name: 'Vlasnici (1)' })).toBeVisible();
+    await expect(owners.locator('.parcel-ownership-type-label')).toHaveText('Pojedinac');
+    await expect(owners).not.toContainText('Individual');
     expect(await page.evaluate(() => (window as any).currentParcel.id)).toBe(PARCEL_ID);
     // Desktop: no blank phone drag handle above the panel, and the map credit stays on the bottom
     // line under the shell's button row instead of being lifted behind the panel.
@@ -73,9 +96,13 @@ test.describe('Parcel inspector @core', () => {
     await expect(page.locator('#parcel-info-title .parcel-title-id')).toHaveAttribute('aria-label', `Copy to clipboard: ${pieceId}`);
   });
   test('government ownership follows the clicked parcel', async ({ mockApi: page }) => {
+    await mockPublicOwners(page);
     await openCity(page);
     await openParcel(page, 'info', 'HR-335754-1235');
-    await expect(page.locator('#info-content')).toContainText('REPUBLIKA HRVATSKA');
+    await parcelTab(page, 'ownership-tab').click();
+    const owners = page.locator('#ownership-content .parcel-owner-section');
+    await expect(owners.locator('.owner-row')).toContainText('REPUBLIKA HRVATSKA');
+    await expect(owners.locator('.parcel-ownership-type-label')).toHaveText('Government');
     await expect(page.locator('#parcel-info-title')).toContainText('1235');
   });
   test('Actions opens the palette and Parcel Builder is in Tools; close dismisses the inspector', async ({ mockApi: page }) => {

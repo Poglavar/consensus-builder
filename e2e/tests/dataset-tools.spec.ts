@@ -1,4 +1,4 @@
-import { openLayerSection } from '../helpers/layers';
+import { openLayerSection, openRoadSource } from '../helpers/layers';
 import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel, parcelTab } from '../helpers/runtime';
 import { installLayerDatasets, FIXTURE_ROAD_PARCEL_ID } from '../helpers/mocks/layer-datasets';
@@ -87,11 +87,12 @@ test.describe('Dataset road tools @features', () => {
     await osmToggle.check();
     await expect.poll(() => page.evaluate(() => (window as any).map.hasLayer((window as any).osmRoadLayer))).toBe(true);
 
-    await openLayerActions(page, ROAD_DATA);
+    await openRoadSource(page, 'cityPlan');
     await page.locator('button[onclick="drawGUPRoads()"]').click();
     await expect.poll(() => page.evaluate(() => (window as any).gupRoadLayer?.getLayers?.().length || 0)).toBeGreaterThan(0);
     await expect.poll(() => page.evaluate(() => (window as any).map.hasLayer((window as any).gupRoadLayer))).toBe(true);
 
+    await openRoadSource(page, 'dgu');
     await page.locator('button[onclick="drawWFSRoadParcels()"]').click();
     await expectStatusLogged(page, 'Drew 1 DGU road-usage polygons');
     const dguGeometryVisible = await page.evaluate(() => {
@@ -111,10 +112,12 @@ test.describe('Dataset road tools @features', () => {
     const roadStyle = await page.evaluate(id => (window as any).ParcelPresenter.getLayer(id).options.fillColor, detectedId);
     expect(roadStyle).toBeTruthy();
 
+    await openRoadSource(page, 'cityPlan');
     await page.locator('button[onclick="drawGUPRoads()"]').click();
     await expect.poll(() => page.evaluate(() => (window as any).gupRoadGeoJSON?.features?.length || 0)).toBeGreaterThan(0);
     await page.locator('button[onclick="detectRoadsFromGUP()"]').click();
     await expectStatusLogged(page, 'GUP detection complete');
+    await openRoadSource(page, 'dgu');
     await page.locator('button[onclick="detectRoadsFromWFS()"]').click();
     await expectStatusLogged(page, 'DGU detection complete');
 

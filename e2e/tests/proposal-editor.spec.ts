@@ -311,8 +311,8 @@ test.describe('SimCity proposal lifecycle @core', () => {
 
   test('an applied proposal surface is selectable in 3D without opening the 2D action panel', async ({ mockApi: page }) => {
     // SimCity lifecycle: only applied objects (or the selected preview) render in 3D, so the
-    // pickable surface belongs to an applied proposal. 3D is a viewing mode: clicking selects
-    // and isolates the proposal, and the 2D details/button panel stays hidden.
+    // pickable surface belongs to an applied proposal. Clicking selects the proposal; its details
+    // open in the 3D stack's Design section (856f23788), and the 2D stack stays hidden.
     await page.goto('/?city=zg');
     await waitForMapReady(page);
     const source = await addEditableSquare(page, 'three');
@@ -329,8 +329,9 @@ test.describe('SimCity proposal lifecycle @core', () => {
 
     await expect.poll(async () => page.evaluate(() => (window as any).ProposalSelection?.getKey?.()))
       .toBe(source.proposalId);
-    const panel = page.locator('#proposal-details-panel');
-    await expect(panel).toBeHidden();
+    await expect(page.locator('#three-click-stack .click-stack__section[data-kind="designs"] #proposal-details-panel')).toBeVisible();
+    await expect(page.locator('#click-stack #proposal-details-panel')).toHaveCount(0);
+    await expect(page.locator('#click-stack')).toBeHidden();
   });
 });
 
