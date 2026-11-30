@@ -291,14 +291,22 @@
         };
         host.classList.add('click-stack__plan');
         if (!instance.membershipPlaceholder) {
-            const summary = node('div', 'click-stack__summary');
-            summary.appendChild(node('p', 'click-stack__facts', instance.draft ? t('draft') : win.i18n.t('proposals.share.panel.published')));
-            const revision = node('p', 'click-stack__facts', `${t('revision')}: `);
-            const cid = node('code', 'click-stack__revision', instance.cid);
-            cid.title = instance.cid;
-            revision.appendChild(cid);
-            summary.appendChild(revision);
-            host.appendChild(summary);
+            // A plan has no Info tab: its status and revision close its Actions, the revision copied on a click.
+            const onActions = element => {
+                element.dataset.stackPageKey = 'actions';
+                element.dataset.stackPageLabel = win.i18n.t('clickStackNavigation.actions');
+                return element;
+            };
+            const summary = onActions(node('p', 'click-stack__facts click-stack__summary',
+                `${instance.draft ? t('draft') : win.i18n.t('proposals.share.panel.published')} · ${t('revision')}: `));
+            const copyHint = win.i18n.t('common.copyToClipboard');
+            const cid = node('button', 'cb-link click-stack__revision', instance.cid);
+            cid.type = 'button'; cid.title = `${copyHint}: ${instance.cid}`;
+            cid.setAttribute('aria-label', `${copyHint}: ${t('revision')} ${instance.cid}`);
+            cid.addEventListener('click', async () => {
+                if (!(await win.copyTextWithFeedback(instance.cid))) win.showEphemeralMessage(win.i18n.t('chat.copyFailed'), 3000, 'error');
+            });
+            summary.appendChild(cid);
             const actions = node('div', 'cb-actions click-stack__actions');
             const share = action(t('sharePlan'), async () => {
                 try { await win.BusyControl.track(share, () => sharePlan(instance, win, session)); }
@@ -321,7 +329,12 @@
                 ...(!instance.draft ? { published: true } : {}) });
             // A link that asks for this plan's Plan stats or a comparison with it opens once it is here.
             win.StatsLink?.planShown(instance.cid, getPlan, instance);
-            analysisPage.append(analysis.stats(win, doc, getPlan, instance), analysis.effects(win, doc, getPlan), analysis.critics(win, doc, getPlan, {
+            // Plan stats and Effects on neighbours are a row of standard half-width buttons; the effects
+            // read out below them at full width (css/click-stack-navigation.css).
+            const analysisActions = node('div', 'cb-actions click-stack__plan-analysis-actions');
+            analysisActions.append(analysis.stats(win, doc, getPlan, instance), analysis.effects(win, doc, getPlan));
+            analysisActions.querySelectorAll('.btn-sm').forEach(button => button.classList.remove('btn-sm'));
+            analysisPage.append(analysisActions, analysis.critics(win, doc, getPlan, {
                 open: true,
                 returnTo: async (plan, critic) => {
                     await win.ClickStack.showPlan(plan, { designs: instance.localDesigns, draft: !!instance.draft, frame: false });
@@ -335,8 +348,7 @@
             if (kind === 'plans') {
                 // Apply while a member is off the map, Unapply while one is on it: each is there
                 // only when it has something to do, also after the other one (or a notice's Undo) ran.
-                // Apply sits beside Share, where a previewed plan needs it; Unapply closes the row
-                // of actions, so Share and Create agreement stay a pair.
+                // Either one opens the row, in the same place, with Share after it.
                 let applyPlan = null, unapplyPlan = null, shown = null;
                 syncMapActions = () => {
                     // A plan the membership lookup found arrives as a row (cid, title): its designs are
@@ -363,7 +375,7 @@
                             } catch (error) { win.showStyledAlert(error.message); }
                         });
                         applyPlan.className = 'btn click-stack__apply-plan';
-                        share.after(applyPlan);
+                        share.before(applyPlan);
                     }
                     if (standingCount) {
                         // All the plan's designs come off the map in one change, after one question;
@@ -378,7 +390,7 @@
                             syncMapActions();
                         });
                         unapplyPlan.className = 'btn click-stack__unapply-plan';
-                        actions.appendChild(unapplyPlan);
+                        share.before(unapplyPlan);
                     }
                 };
             }
@@ -423,6 +435,7 @@
             });
             collaborate.className = 'btn click-stack__collaborate-plan';
             actions.appendChild(collaborate);
+            actions.appendChild(scheduleButton);
             const download = action(win.i18n.t('common.download'), () => win.BusyControl.track(download,
                 () => win.PlanFileUI.plan({ cid: instance.cid, content: instance.content }, instance.localDesigns || []))
                 .catch(error => win.showStyledAlert(error.message)));
@@ -438,11 +451,13 @@
             }
             host.appendChild(actions);
             host.appendChild(analysisPage);
-            const strip = node('div', 'click-stack__schedule');
+            // The plan's timeline follows its Schedule button in Actions.
+            const strip = onActions(node('div', 'click-stack__schedule'));
             // The plan's schedule shows once its content is known: at once for a saved plan, after the
             // details load for one the membership lookup found.
             const renderSchedule = () => {
-                strip.replaceChildren(scheduleButton);
+                strip.replaceChildren();
+                strip.hidden = !(instance.content?.schedule && win.PlanDialog?.scheduleStrip);
                 if (instance.content?.schedule && win.PlanDialog?.scheduleStrip) {
                     const titles = new Map((instance.localDesigns || []).flatMap(record => {
                         try { return [[win.DesignRecord.cidOf(record), record.title]]; } catch (_) { return []; }
@@ -452,6 +467,7 @@
             };
             renderSchedule();
             host.appendChild(strip);
+            host.appendChild(summary);
             const details = node('div', 'click-stack__membership-details');
             host.appendChild(details);
             const load = async () => {

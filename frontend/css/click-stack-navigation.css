@@ -5,6 +5,11 @@
 .click-stack__content-tabs > .cb-tab { flex: 0 0 auto; white-space: nowrap; padding: var(--cb-space-2); }
 .click-stack__plan-analysis { display: grid; gap: var(--cb-space-2); justify-items: start; }
 .click-stack__plan-analysis > .lists-critics { width: 100%; }
+/* Plan stats and Effects on neighbours: standard half-width buttons; the effects read out spans the row below. */
+.click-stack__plan-analysis-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cb-space-2); width: 100%; }
+.click-stack__plan-analysis-actions .btn { width: 100%; min-width: 0; min-height: var(--cb-control-height); white-space: normal; }
+.click-stack__plan-analysis-actions > .plan-effects:not([hidden]) { display: contents; }
+.click-stack__plan-analysis-actions .neighbour-effects { grid-column: 1 / -1; }
 .click-stack__revision { display: inline-block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; vertical-align: bottom; }
 .parcel-panel-record code { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .has-content-tabs [data-stack-persistent] { flex: 0 0 auto; }

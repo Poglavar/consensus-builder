@@ -42,11 +42,21 @@ for (const width of [390, 1280]) {
       await w.ClickStack.showPlan({ cid: plan.cid, content: plan.content }, { designs: [proposal] });
     }, id);
     await expect(tabs.locator('[data-page="actions"]')).toHaveAttribute('aria-selected', 'true');
-    await tabs.locator('[data-page="info"]').click();
+    // No Info tab: Schedule and the revision, which a click copies, sit in Actions.
+    await expect(tabs.locator('[data-page="info"]')).toHaveCount(0);
     await expect(stack.locator('.click-stack__schedule-plan')).toBeVisible();
-    await expect(stack.locator('.click-stack__revision')).toBeVisible();
+    await page.evaluate(() => { const w = window as any; w.copyTextWithFeedback = async (value: string) => { w.__copied = value; return true; }; });
+    const revision = stack.locator('.click-stack__revision');
+    await revision.click();
+    expect(await page.evaluate(() => (window as any).__copied)).toBe(await revision.textContent());
     await tabs.getByRole('tab', { name: 'Stats & analysis' }).press('Enter');
-    await stack.getByRole('button', { name: 'Plan stats', exact: true }).press('Enter');
+    // Plan stats is a standard half-width button: half the row, the full control height.
+    const statsButton = stack.getByRole('button', { name: 'Plan stats', exact: true });
+    const row = await stack.locator('.click-stack__plan-analysis-actions').boundingBox();
+    const statsBox = await statsButton.boundingBox();
+    expect(statsBox!.width).toBeGreaterThan(row!.width * 0.45); expect(statsBox!.width).toBeLessThan(row!.width * 0.55);
+    await expect(statsButton).not.toHaveClass(/btn-sm/);
+    await statsButton.press('Enter');
     await expect(page.locator('#plan-stats-modal [data-plan-stat="scope"]')).toContainText('Navigation plan');
     await page.keyboard.press('Escape');
     await expect(stack.getByRole('button', { name: 'Plan stats', exact: true })).toBeFocused();

@@ -252,6 +252,11 @@ class FakeElement {
         const next = parent.childNodes[parent.childNodes.indexOf(this) + 1] || null;
         nodes.forEach(node => (next ? parent.insertBefore(node, next) : parent.appendChild(node)));
     }
+    // Inserts the nodes right before this one in its parent, as Element.before does.
+    before(...nodes) {
+        const parent = this.parentNode;
+        if (parent) nodes.forEach(node => parent.insertBefore(node, this));
+    }
     remove() { if (this.parentNode) this.parentNode.removeChild(this); }
     contains(node) {
         for (let current = node; current; current = current.parentNode) if (current === this) return true;

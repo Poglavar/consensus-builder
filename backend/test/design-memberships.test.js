@@ -329,9 +329,12 @@ describe('read-only parent inspection', () => {
         await vi.waitFor(() => expect(host.querySelector('.click-stack__membership-details')).toBeTruthy());
         expect(host.textContent).not.toContain('Plan meaning');
         expect(host.querySelector('.click-stack__title')).toBeNull();
+        // No Info tab: the revision (copied on a click), the timeline and Schedule all sit in Actions.
         expect(host.querySelector('.click-stack__revision').textContent).toBe('plan-cid');
-        expect(host.querySelector('.click-stack__schedule').querySelector('.click-stack__schedule-plan')).toBeTruthy();
-        expect(host.querySelector('.click-stack__actions').querySelector('.click-stack__schedule-plan')).toBeNull();
+        expect(host.querySelector('.click-stack__revision').tagName).toBe('BUTTON');
+        expect(host.querySelector('.click-stack__summary').dataset.stackPageKey).toBe('actions');
+        expect(host.querySelector('.click-stack__schedule').dataset.stackPageKey).toBe('actions');
+        expect(host.querySelector('.click-stack__actions').querySelector('.click-stack__schedule-plan')).toBeTruthy();
         expect(host.querySelector('.click-stack__actions').querySelector('a')).toBeNull();
         expect(host.querySelector('.click-stack__share-plan')).toBeTruthy();
     });
@@ -351,6 +354,9 @@ describe('read-only parent inspection', () => {
         expect(host.querySelector('.click-stack__apply-plan')).toBeNull();
         release({ content: { title: 'Tower plan', designCids: ['d-1'] }, members: [], features: [] });
         await vi.waitFor(() => expect(host.querySelector('.click-stack__apply-plan')).toBeTruthy());
+        // Apply opens the row, Share follows it.
+        expect(host.querySelector('.click-stack__actions').childNodes.slice(0, 2).map(button => button.className))
+            .toEqual(['btn click-stack__apply-plan', 'btn btn-primary click-stack__share-plan']);
         expect(f.win.PlanWorkspace.appliedMembers).toHaveBeenCalledWith(expect.objectContaining({ cid: 'plan-cid', published: true,
             content: expect.objectContaining({ designCids: ['d-1'] }) }));
         expect(host.querySelector('.click-stack__unapply-plan')).toBeNull();

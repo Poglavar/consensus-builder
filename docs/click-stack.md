@@ -75,11 +75,14 @@ this bar, retaining their editors, controls, loading behavior and state:
   Published building designs have a Flats tab that counts the flats listed in offers, developer rounds
   or holding requests. Cadastral land ownership is in the parcel's Ownership tab. Stats uses the same
   measurements and cost assumptions on the Map, in Model and in Photo.
-- Plans: Actions, Info, Stats & analysis, Designs and Agreements. **Stats & analysis** opens
-  Plan stats and the same critic choices as Lists for the selected revision. Actions offers **Apply to map** while a member is
-  off the map and **Unapply** while one is on it; Unapply takes the plan's designs off in one
-  change, after one question, and its notice offers Undo. Info shows publication state and revision;
-  schedule editing sits beside the timeline. Agreements always has a tab, including
+- Plans: Actions, Stats & analysis, Designs and Agreements; a plan has no Info tab. **Stats &
+  analysis** opens with Plan stats and Effects on neighbours as half-width buttons, then the same
+  critic choices as Lists for the selected revision. Actions opens with **Apply to map** while a
+  member is off the map and **Unapply** while one is on it, in the same first place, then Share
+  plan; Unapply takes the plan's designs off in one change, after one question, and its notice
+  offers Undo. Construction schedule is one more action, followed by the timeline when the plan
+  has one; publication state and the revision close the tab, the revision copied on a click.
+  Agreements always has a tab, including
   an empty state when no agreement references the exact Plan revision.
 - Cadastral/formed parcels: Actions, Measurements, Designs, Ownership, Tools and applicable
   parcel relationships. The shared Designs list shows type, author, status and producing-design information.

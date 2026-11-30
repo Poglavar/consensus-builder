@@ -70,8 +70,8 @@ under a Gantt strip of every window on one axis; a bar focuses its row. Dates ar
 member: members without dates are named in a "Without dates" row under the axis and stand as built
 at every month. Invalid windows block
 saving. Saving makes a new plan revision, which the click stack then shows. The dialog opens from
-the click stack's plan section (Construction schedule, beside Share plan and Create agreement; the
-section also shows the read-only strip), from a plan row in Lists → Plans, and from plan details.
+the click stack's plan section (Construction schedule among its Actions, followed by the read-only
+strip), from a plan row in Lists → Plans, and from plan details.
 Its Simulate build-out button starts a simulation (below).
 
 **Time control on the map** (`frontend/js/buildout-clock.js`, `window.BuildoutClock`). An hourglass

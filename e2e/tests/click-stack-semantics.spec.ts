@@ -91,24 +91,22 @@ for (const width of [1280, 390]) {
     const planSection = stack2d.locator('.click-stack__section[data-kind="plans"]');
     await expect(planSection).toBeVisible();
     await expect(planSection).toHaveClass(/is-expanded/);
-    // Actions share button styling; schedule editing stays beside its timeline in Info.
+    // Actions share button styling. The plan's design is on the map, so Unapply opens the row where
+    // Apply would be, then Share; Schedule is one more action, and the plan has no Info tab.
     await planSection.locator('[data-page="actions"]').click();
+    await expect(planSection.locator('[data-page="info"]')).toHaveCount(0);
     const planActions = planSection.locator('.click-stack__actions > button');
     expect(await planActions.evaluateAll(buttons => buttons.map(button => button.className))).toEqual([
-      'btn btn-primary click-stack__share-plan', 'btn click-stack__create-agreement', 'btn click-stack__create-crowdfunding',
-      'btn click-stack__collaborate-plan', 'btn click-stack__download-plan',
-      // The plan's design is on the map: it can be taken off from here.
-      'btn click-stack__unapply-plan']);
+      'btn click-stack__unapply-plan', 'btn btn-primary click-stack__share-plan', 'btn click-stack__create-agreement',
+      'btn click-stack__create-crowdfunding', 'btn click-stack__collaborate-plan', 'btn click-stack__schedule-plan',
+      'btn click-stack__download-plan']);
     const planActionSizes = await planActions.evaluateAll(buttons => buttons.map(button => {
       const style = getComputedStyle(button);
       return { fontSize: style.fontSize, height: button.getBoundingClientRect().height };
     }));
     expect(planActionSizes.every(action => action.fontSize === '15px' && action.height > 0)).toBe(true);
     expect(planActionSizes.every(action => Math.abs(action.height - planActionSizes[0].height) < 1)).toBe(true);
-    await expect(planSection.locator('.click-stack__schedule-plan')).toBeHidden();
-    await planSection.locator('[data-page="info"]').click();
-    await expect(planSection.locator('.click-stack__schedule-plan')).toBeVisible();
-    await expect(planSection.locator('.click-stack__schedule-plan')).toHaveCSS('font-size', '15px');
+    await expect(planSection.locator('.click-stack__revision')).toBeVisible();
     await expect(planSection.locator('[style]')).toHaveCount(0);
 
     // Restore the source parcel before showing its 3D value panel; the park design clears its
