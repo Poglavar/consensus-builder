@@ -36,9 +36,11 @@ from the same sheet.
 
 ## Where offers are listed
 
-The Market sheet lists live offers (all, for sale or wanted) or, under Transactions (buy/sell), the
-settled ones with buyer and seller, flats or plots, in the map area, this city or the world
-(`GET /property-offers`, 30 per page with Show more); each row links the flat in X-ray or the plot on the map. A plot's panel
+The Market sheet has **Offers** for listings, bids and sales in progress, and **Completed sales**
+for settled offers with the buyer and seller. Both tabs filter by property type and location
+(map area, this city or the world). **Only offers I made** matches the connected wallet to the
+offer's maker. The index returns 30 records per page (`GET /property-offers`, **Show more**).
+Each row opens the offer and links the flat in X-ray or the plot on the map. A plot's panel
 has an Ownership tab (`js/parcels/ui/ownership-tab.js`, also a page of the 3D parcel section): who
 holds it according to the reader's lens, the offers on it and the ownership actions; while the plot
 has an offer on chain the tab carries a turning coin (still under reduced motion). A plot a design
@@ -56,10 +58,11 @@ member stated with no request, offer or round is listed only in X-ray. The tab c
 while any of them has a live offer. The Activity sheet shows each offer step and flat reservation as it happens:
 the row opens the offer and links the plot or flat it trades (the activity's `asset`, in the offer's
 asset form). A plot's or a flat's sheet lists the offers on that asset and who holds it according
-to the reader's lens. Lens requests lists the committed offers and the self-declaration
-requests that wait for the connected wallet (`GET /property-offers/awaiting`, `GET /holding-requests`).
+to the reader's lens. The Market sheet's **Lens** tab opens the lens editor and **Lens requests**.
+The editor selects whose statements the reader trusts. Requests list sales and holding statements
+awaiting the connected lens member's confirmation (`GET /property-offers/awaiting`, `GET /holding-requests`).
 
-The Layers sheet's "For sale on chain" (also the Market sheet's "Show on the map") puts a coin on
+The Layers sheet's "For sale on chain" (also **Show live offers on the map** under **Offers**) puts a coin on
 each plot and flat with an offer for sale, wanted or in progress in the map area
 (`frontend/js/property-offer-layer.js`); a coin opens the asset's sheet. Offers are on Solana Devnet,
 so on another [reading network](vocabulary.md#reading-network) the layer is empty and says why. A

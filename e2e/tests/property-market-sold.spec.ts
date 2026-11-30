@@ -1,4 +1,4 @@
-// Where people follow property sales: the Market sheet's Sold choice lists settled offers with who
+// Where people follow property sales: the Market sheet lists settled offers with who
 // bought from whom and a link to the exact flat, and an Activity row about an offer opens that offer
 // and links the flat it trades.
 import { test, expect } from '../helpers/fixtures';
@@ -25,11 +25,19 @@ test('Market lists sold flats with buyer, seller and a link to the flat', async 
   await page.locator('#market-button').click();
   const sheet = page.locator('#market-sheet');
   await expect(sheet).toBeVisible();
-  // Settled sales are their own row, Transactions, under All / For sale / Wanted.
-  await sheet.getByRole('button', { name: 'Transactions (buy/sell)' }).click();
-  await expect(sheet.getByRole('button', { name: 'Transactions (buy/sell)' })).toHaveAttribute('aria-pressed', 'true');
-  const row = sheet.locator('.property-market__row');
+  const offers = sheet.getByRole('tabpanel', { name: 'Offers' });
+  await offers.getByRole('button', { name: 'Wanted' }).click();
+  await expect.poll(() => queries.at(-1)?.get('direction')).toBe('buy');
+  await sheet.getByRole('tab', { name: 'Offers' }).press('ArrowRight');
+  const soldTab = sheet.getByRole('tab', { name: 'Completed sales' });
+  await expect(soldTab).toBeFocused();
+  await expect(soldTab).toHaveAttribute('aria-selected', 'true');
+  const sales = sheet.getByRole('tabpanel', { name: 'Completed sales' });
+  await expect(sales.getByRole('group', { name: 'Offer type' })).toHaveCount(0);
+  await expect(sales.getByRole('checkbox', { name: 'Show live offers on the map' })).toHaveCount(0);
+  const row = sales.locator('.property-market__row');
   await expect(row).toContainText('Sold');
+  await expect(row.getByRole('button', { name: /^Sale details:/ })).toBeVisible();
   await expect(row).toContainText(`Buyer: ${BUYER.slice(0, 4)}…${BUYER.slice(-4)}`);
   await expect(row).toContainText(`Seller: ${SELLER.slice(0, 4)}…${SELLER.slice(-4)}`);
   const link = row.getByRole('link', { name: 'View the flat in X-ray' });
@@ -42,6 +50,44 @@ test('Market lists sold flats with buyer, seller and a link to the flat', async 
   // Sold reads settled offers on either side.
   const last = queries[queries.length - 1];
   expect([last.get('status'), last.get('direction')]).toEqual(['settled', null]);
+  await soldTab.press('ArrowLeft');
+  await expect(offers.getByRole('button', { name: 'Wanted' })).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => queries.at(-1)?.get('direction')).toBe('buy');
+});
+
+test('Market Lens distinguishes editing the saved lens from reviewing requests', async ({ mockApi: page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await openCity(page);
+  await page.locator('#market-button').click();
+  const sheet = page.locator('#market-sheet');
+  await sheet.getByRole('tab', { name: 'Offers' }).press('End');
+  const lens = sheet.getByRole('tabpanel', { name: 'Lens' });
+  await expect(sheet.getByRole('tab', { name: 'Lens', exact: true })).toBeFocused();
+  await expect(lens.getByRole('group', { name: 'Property' })).toHaveCount(0);
+  const edit = lens.getByRole('button', { name: 'Edit lens' });
+  await expect(edit).toHaveAccessibleDescription(/whose statements you trust/);
+  await edit.press('Enter');
+  const picker = page.locator('.lens-picker');
+  const input = picker.locator('#lens-picker-paste-input');
+  const savedMember = picker.locator(`[data-lens-remove="${BUYER}"]`);
+  await input.fill(BUYER);
+  await input.press('Enter');
+  await expect(savedMember).toBeVisible();
+  await picker.getByRole('button', { name: 'Done' }).press('Enter');
+  await expect(edit).toBeFocused();
+  await edit.press('Enter');
+  await expect(savedMember).toBeVisible();
+  await picker.getByRole('button', { name: 'Done' }).press('Enter');
+
+  const requests = lens.getByRole('button', { name: 'Lens requests' });
+  await expect(requests).toHaveAccessibleDescription(/If you are a lens member/);
+  await requests.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Lens requests' });
+  await expect(dialog).toContainText('Connect the wallet of a lens member');
+  await dialog.getByRole('button', { name: 'Close', exact: true }).press('Enter');
+  await expect(requests).toBeFocused();
+  const fits = await sheet.locator('.property-market__panel:not([hidden])').evaluate(el => el.scrollWidth <= el.clientWidth);
+  expect(fits).toBe(true);
 });
 
 test('Market switches between Map area, canonical This city and World with Show more pagination', async ({ mockApi: page }) => {

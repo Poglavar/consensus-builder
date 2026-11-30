@@ -1,7 +1,4 @@
-// The Market sheet: plots and flats for sale, wanted or sold, in the map area, this city or the
-// world, from the offer index. Each row says what, where it stands and the price (a sale also who
-// bought it from whom), links the plot or flat and opens the offer. The header reaches the reader's
-// own lens (whom they trust), their offers and, for lens members, the requests that wait for them.
+// The Market sheet: browse offers and completed sales from the offer index, or manage lens tasks.
 (function (root) {
     'use strict';
     const SHEET_ID = 'market-sheet';
@@ -26,9 +23,10 @@
         const manager = root.CityConfigManager;
         return manager && typeof manager.getCityLabel === 'function' ? (manager.getCityLabel(id) || id) : id;
     };
-    // side: '' (all), 'sell' or 'buy' among live offers; transactions: settled sales instead.
+    // side: '' (all), 'sell' or 'buy' among live offers. Completed sales can be made from either side.
     // scope: 'area' (visible map bounds), 'city' (whole current city), or 'world' (all cities).
-    const state = { side: '', transactions: false, kind: '', scope: 'area', mine: false, needsWallet: false, rows: [], hasMore: false, offset: 0, loading: false, loadingMore: false, error: null, token: 0 };
+    const state = { tab: 'offers', side: '', kind: '', scope: 'area', mine: false, needsWallet: false, rows: [], hasMore: false, offset: 0, loading: false, loadingMore: false, error: null, token: 0 };
+    const panels = new Map();
 
     function effectiveScope() {
         if (state.scope === 'city' && !hasNamedCity()) return 'area';
@@ -38,7 +36,7 @@
     function filters() {
         const scope = effectiveScope();
         // Transactions: offers settled on chain, whichever side made them.
-        const f = state.transactions ? { status: 'settled', limit: PAGE_SIZE, offset: state.offset }
+        const f = state.tab === 'sales' ? { status: 'settled', limit: PAGE_SIZE, offset: state.offset }
             : { status: 'open,committed', limit: PAGE_SIZE, offset: state.offset, ...(state.side ? { direction: state.side } : {}) };
         if (scope === 'city') {
             const c = city();
@@ -56,9 +54,10 @@
         return f;
     }
 
-    async function load({ more = false } = {}) {
+    async function load({ more = false, control = null } = {}) {
+        if (state.tab === 'lens') return;
         const token = ++state.token;
-        if (!more) { state.offset = 0; state.rows = []; }
+        if (!more) { state.offset = 0; state.rows = []; state.hasMore = false; }
         if (state.mine && !root.PropertyOfferSolanaBridge?.connectedWallet?.()) {
             state.needsWallet = true; state.loading = false; state.loadingMore = false; state.error = null; state.hasMore = false;
             render();
@@ -70,7 +69,9 @@
         state.error = null;
         if (!more) render();
         try {
-            const result = await root.PropertyOfferSync.list(filters());
+            const work = () => root.PropertyOfferSync.list(filters());
+            const trigger = control && panels.get(state.tab)?.panel.querySelector(`[data-market-control="${control}"]`);
+            const result = await root.BusyControl.track(trigger, work);
             if (token !== state.token) return;
             const incoming = result.propertyOffers || [];
             if (more) {
@@ -92,35 +93,53 @@
     }
 
     function segmented(groupId, name, options, value, onChange) {
+        const field = el('div', 'property-market__filter');
+        field.append(el('span', 'property-market__filter-label', name));
         const group = el('div', 'cb-segmented'); group.setAttribute('role', 'group'); group.setAttribute('aria-label', name);
         for (const [key, label, disabled = false] of options) {
             const b = el('button', 'cb-segmented__option', label); b.type = 'button';
             b.dataset.marketControl = `${groupId}:${key}`;
             b.setAttribute('aria-pressed', String(key === value));
             b.disabled = Boolean(disabled);
-            b.addEventListener('click', () => { if (!b.disabled && key !== value) onChange(key); });
+            b.addEventListener('click', () => {
+                if (b.disabled || key === value) return;
+                onChange(key);
+                void load({ control: b.dataset.marketControl });
+            });
             group.append(b);
         }
-        return group;
+        field.append(group);
+        return field;
     }
 
     function row(offer) {
         const c = offer.content, D = root.PropertyOfferDialog;
-        const item = el('li', 'property-market__row');
-        const what = el('span', 'property-market__what', D.assetLabel(c.asset));
+        const item = el('li', 'property-market__row property-market__listing');
+        const assetName = D.assetLabel(c.asset);
+        const what = el('span', 'property-market__what', c.title || assetName);
         const price = el('strong', 'property-market__price', D.money(c.price, c.currency));
         const stateBadge = el('span', `cb-badge property-market__state property-market__state--${offer.status}`, offer.status === 'settled' ? t('market.sold', 'Sold')
             : offer.status === 'committed' ? t('status.committed', 'Sale in progress') : c.direction === 'sell' ? t('forSale', 'For sale') : t('wanted', 'Wanted'));
-        const openLabel = tt('common.openOffer', 'Open offer');
+        const openLabel = offer.status === 'settled' ? t('market.saleDetails', 'Sale details') : tt('common.openOffer', 'Open offer');
         const open = el('button', 'btn btn-quiet', openLabel); open.type = 'button';
-        open.setAttribute('aria-label', `${openLabel}: ${D.assetLabel(c.asset)}, ${D.money(c.price, c.currency)}`);
-        open.addEventListener('click', () => root.BusyControl.track(open, async () => root.PropertyOfferPanel.open((await root.PropertyOfferSync.importOffer(offer.cid)).id)));
-        item.append(what, price, stateBadge);
+        open.dataset.marketControl = `offer:${offer.cid}`;
+        open.setAttribute('aria-label', `${openLabel}: ${what.textContent}, ${price.textContent}`);
+        const error = el('p', 'property-market__status'); error.setAttribute('role', 'status');
+        open.addEventListener('click', async () => {
+            if (root.BusyControl.isBusy(open)) return;
+            error.textContent = '';
+            try {
+                await root.BusyControl.track(open, async () => root.PropertyOfferPanel.open((await root.PropertyOfferSync.importOffer(offer.cid)).id));
+            } catch (err) {
+                error.textContent = err.message;
+            }
+        });
+        item.append(what, stateBadge, price);
         const offerCity = canonicalCity(c.city);
         if (offerCity && (effectiveScope() === 'world' || offerCity !== city())) {
             item.append(el('span', 'sheet-note property-market__city', cityName(offerCity)));
         }
-        if (c.title) item.append(el('span', 'sheet-note property-market__title', c.title));
+        if (c.title && c.title !== assetName) item.append(el('span', 'sheet-note property-market__detail', assetName));
         if (offer.status === 'settled' && offer.onchain) {
             const parties = el('span', 'sheet-note property-market__parties');
             const mine = root.PropertyOfferSolanaBridge?.connectedWallet?.() || null;
@@ -130,58 +149,129 @@
         }
         const asset = el('a', 'cb-link property-market__asset', c.asset.kind === 'flat' ? t('viewFlat', 'View the flat in X-ray') : t('viewPlot', 'Show the plot on the map'));
         asset.href = D.assetHref(c.asset, offerCity || c.city, { offer: offer.cid });
-        item.append(asset, open);
+        asset.dataset.marketControl = `asset:${offer.cid}`;
+        const actions = el('div', 'property-market__row-actions');
+        actions.append(asset, open);
+        item.append(actions, error);
         return item;
     }
 
-    function render() {
-        const body = doc.getElementById('market-sheet-content');
-        if (!body) return;
-        const active = doc.activeElement;
-        const focusKey = active && body.contains?.(active) ? active.dataset?.marketControl || null : null;
-        body.replaceChildren();
-        const tools = el('div', 'property-market__tools');
-        const lens = el('button', 'btn btn-quiet', t('editLens', 'Edit lens')); lens.type = 'button';
-        lens.dataset.marketControl = 'tool:lens';
-        lens.addEventListener('click', () => root.LensPicker.show());
-        const requests = el('button', 'btn btn-quiet', t('market.requests', 'Lens requests')); requests.type = 'button';
-        requests.dataset.marketControl = 'tool:requests';
-        requests.addEventListener('click', () => root.PropertyAssetDialog.openRequests());
-        tools.append(lens, requests);
-        body.append(tools);
-        // Live offers by side; choosing one leaves Transactions. No side is pressed while Transactions is.
-        body.append(segmented('side', t('market.side', 'Side'), [['', t('market.all', 'All')], ['sell', t('forSale', 'For sale')], ['buy', t('wanted', 'Wanted')]],
-            state.transactions ? null : state.side, v => { state.side = v; state.transactions = false; void load(); }));
-        body.append(segmented('kind', t('market.kind', 'What'), [['', t('market.all', 'All')], ['flat', t('market.flats', 'Flats')], ['parcel', t('market.plots', 'Plots')]], state.kind, v => { state.kind = v; void load(); }));
-        const scope = effectiveScope();
-        body.append(segmented('scope', t('market.scope', 'Where'), [
+    function mountTabs(body) {
+        const tabs = el('div', 'cb-tabs cb-tabs--fill property-market__tabs');
+        tabs.setAttribute('role', 'tablist');
+        tabs.setAttribute('aria-labelledby', 'market-sheet-title');
+        body.append(tabs);
+        for (const [id, label] of [
+            ['offers', t('market.offers', 'Offers')],
+            ['sales', t('market.completedSales', 'Completed sales')],
+            ['lens', t('market.lens', 'Lens')]
+        ]) {
+            const tab = el('button', 'cb-tab', label); tab.type = 'button';
+            tab.id = `market-tab-${id}`;
+            tab.dataset.i18nKey = `propertyOffer.market.${id === 'sales' ? 'completedSales' : id}`;
+            tab.setAttribute('role', 'tab');
+            tab.setAttribute('aria-selected', String(id === state.tab));
+            const panel = el('div', 'property-market__panel');
+            panel.id = `market-panel-${id}`;
+            panel.setAttribute('role', 'tabpanel');
+            panel.setAttribute('aria-labelledby', tab.id);
+            panel.hidden = id !== state.tab;
+            const controls = el('div', 'property-market__content');
+            const status = el('p', 'property-market__status'); status.setAttribute('role', 'status');
+            const results = el('div', 'property-market__content');
+            panel.append(controls, status, results);
+            tab.setAttribute('aria-controls', panel.id);
+            tab.addEventListener('click', () => {
+                if (id === state.tab) return;
+                state.tab = id;
+                for (const [key, page] of panels) {
+                    page.panel.hidden = key !== id;
+                    doc.getElementById(`market-tab-${key}`).setAttribute('aria-selected', String(key === id));
+                }
+                root.CbTabs?.sync(tabs);
+                if (id === 'lens') {
+                    ++state.token;
+                    state.loading = state.loadingMore = false;
+                    render();
+                } else {
+                    void root.BusyControl.track(tab, () => load());
+                }
+            });
+            tabs.append(tab);
+            body.append(panel);
+            panels.set(id, { panel, controls, status, results });
+        }
+        root.CbTabs?.bind(tabs);
+    }
+
+    function renderLens(body) {
+        for (const [id, label, hint, open] of [
+            ['edit', t('editLens', 'Edit lens'), t('market.editLensHint', 'Choose whose statements you trust about who holds a plot or flat.'), () => root.LensPicker.show()],
+            ['requests', t('market.requests', 'Lens requests'), t('market.requestsHint', 'If you are a lens member, review sales and requests to confirm who holds a property.'), () => root.PropertyAssetDialog.openRequests()]
+        ]) {
+            const item = el('section', 'property-market__lens-action');
+            const button = el('button', 'btn', label); button.type = 'button';
+            button.addEventListener('click', open);
+            const description = el('p', 'sheet-note', hint);
+            description.id = `market-lens-${id}-hint`;
+            button.setAttribute('aria-describedby', description.id);
+            item.append(button, description);
+            body.append(item);
+        }
+    }
+
+    function renderFilters(body, scope, offers) {
+        const filters = el('div', 'property-market__filters');
+        if (offers) {
+            filters.append(segmented('side', t('market.side', 'Offer type'), [['', t('market.all', 'All')], ['sell', t('forSale', 'For sale')], ['buy', t('wanted', 'Wanted')]],
+                state.side, value => { state.side = value; }));
+        }
+        filters.append(segmented('kind', t('market.kind', 'Property'), [['', t('market.all', 'All')], ['flat', t('market.flats', 'Flats')], ['parcel', t('market.plots', 'Plots')]], state.kind, value => { state.kind = value; }));
+        filters.append(segmented('scope', t('market.scope', 'Location'), [
             ['area', t('market.scopeArea', 'Map area')],
             ['city', t('market.scopeCity', 'This city'), !hasNamedCity()],
             ['world', t('market.scopeWorld', 'World')]
-        ], scope, v => { state.scope = v; void load(); }));
-        const transactions = el('button', 'btn btn-quiet property-market__transactions', t('market.transactions', 'Transactions (buy/sell)')); transactions.type = 'button';
-        transactions.dataset.marketControl = 'transactions';
-        transactions.setAttribute('aria-pressed', String(state.transactions));
-        transactions.addEventListener('click', () => { state.transactions = !state.transactions; void load(); });
-        body.append(transactions);
-        const toggles = el('div', 'property-market__toggles');
+        ], scope, value => { state.scope = value; }));
         const mineChoice = el('label', 'property-offer-form__choice'); const mineBox = el('input'); mineBox.type = 'checkbox'; mineBox.checked = state.mine;
         mineBox.dataset.marketControl = 'toggle:mine';
         mineBox.addEventListener('change', () => { state.mine = mineBox.checked; void load(); });
-        mineChoice.append(mineBox, el('span', '', t('market.mine', 'Only mine'))); toggles.append(mineChoice);
-        // The same switch as the Layers sheet's "For sale on chain": a coin on each offered plot and flat.
-        const onMap = el('label', 'property-offer-form__choice'); const mapBox = el('input'); mapBox.type = 'checkbox';
-        mapBox.dataset.marketControl = 'toggle:onMap';
-        mapBox.checked = Boolean(root.PropertyOfferLayer?.isVisible?.());
-        mapBox.addEventListener('change', () => { void root.PropertyOfferLayer?.setVisible?.(mapBox.checked); });
-        onMap.append(mapBox, el('span', '', t('market.showOnMap', 'Show on the map')));
-        toggles.append(onMap);
-        body.append(toggles);
-        const status = el('p', 'property-market__status'); status.setAttribute('role', 'status');
-        status.textContent = state.loading ? (root.i18n?.t?.('common.busy.loading') || 'Loading…')
+        mineChoice.append(mineBox, el('span', '', t('market.mine', 'Only offers I made')));
+        filters.append(mineChoice);
+        body.append(filters);
+        if (offers) {
+            // Shares the Layers switch. The map layer has its own query for the visible area.
+            const onMap = el('label', 'property-offer-form__choice property-market__map');
+            const mapBox = el('input'); mapBox.type = 'checkbox';
+            mapBox.dataset.marketControl = 'toggle:onMap';
+            mapBox.checked = Boolean(root.PropertyOfferLayer?.isVisible?.());
+            mapBox.addEventListener('change', () => { void root.PropertyOfferLayer?.setVisible?.(mapBox.checked); });
+            onMap.append(mapBox, el('span', '', t('market.showOnMap', 'Show live offers on the map')));
+            body.append(onMap);
+        }
+    }
+
+    function render() {
+        const host = doc.getElementById('market-sheet-content');
+        if (!host) return;
+        if (!panels.size) mountTabs(host);
+        const { panel, controls, status, results } = panels.get(state.tab);
+        if (state.tab === 'lens') {
+            controls.replaceChildren();
+            renderLens(controls);
+            return;
+        }
+        const active = doc.activeElement;
+        const focusKey = panel.contains?.(active) ? active?.dataset?.marketControl : null;
+        controls.replaceChildren();
+        results.replaceChildren();
+        const offers = state.tab === 'offers';
+        const scope = effectiveScope();
+        if (offers) controls.append(el('p', 'sheet-note property-market__hint', t('market.offerHint', 'To make an offer, open a plot’s Ownership tab or select a flat in X-ray.')));
+        renderFilters(controls, scope, offers);
+        status.textContent = state.loading ? tt('common.busy.loading', 'Loading…')
             : state.needsWallet ? t('errors.wallet', 'Connect a Solana wallet first.')
-            : state.error || (state.rows.length ? t('market.count', '{{count}} shown', { count: state.rows.length }) : t('market.empty', 'Nothing here yet. Move the map, change the filters, or put something up for sale from a plot or a flat.'));
-        body.append(status);
+            : state.error || (state.rows.length ? t('market.count', '{{count}} shown', { count: state.rows.length })
+                : offers ? t('market.empty', 'No offers match these filters.') : t('market.noSales', 'No completed sales match these filters.'));
         if (scope === 'area' && !state.loading && !state.needsWallet && !state.error && !state.rows.length) {
             const named = hasNamedCity();
             const expand = el('button', 'btn', named ? t('market.showCity', 'Show whole city') : t('market.showWorld', 'Show world'));
@@ -189,50 +279,53 @@
             expand.dataset.marketControl = 'expand-scope';
             expand.addEventListener('click', () => {
                 state.scope = hasNamedCity() ? 'city' : 'world';
-                const loading = load();
                 // The shortcut disappears as loading starts. Show progress on the selected scope.
-                const selected = body.querySelector(`[data-market-control="scope:${state.scope}"]`);
-                void root.BusyControl.track(selected, loading);
+                void load({ control: `scope:${state.scope}` });
             });
-            body.append(expand);
+            results.append(expand);
         }
         if (state.needsWallet) {
             const connect = el('button', 'btn btn-primary', tt('bets.trade.connect', 'Connect wallet'));
             connect.type = 'button';
             connect.dataset.marketControl = 'connect';
             connect.addEventListener('click', () => root.handleWalletButtonClick?.());
-            body.append(connect);
+            results.append(connect);
         } else {
             const list = el('ul', 'property-market__list');
             state.rows.forEach(offer => list.append(row(offer)));
-            body.append(list);
+            if (state.rows.length) results.append(list);
             if (state.hasMore && !state.loading) {
                 const more = el('button', 'btn', t('market.more', 'Show more'));
                 more.type = 'button';
                 more.dataset.marketControl = 'more';
                 more.disabled = state.loadingMore;
                 more.addEventListener('click', () => {
-                    const work = () => load({ more: true });
-                    if (root.BusyControl?.track) void root.BusyControl.track(more, work);
-                    else void work();
+                    if (!state.loadingMore) void load({ more: true, control: 'more' });
                 });
-                body.append(more);
+                results.append(more);
             }
         }
         if (focusKey) {
-            const control = body.querySelector(`[data-market-control="${focusKey}"]`)
-                || (focusKey === 'expand-scope' && body.querySelector(`[data-market-control="scope:${scope}"]`));
+            const control = panel.querySelector(`[data-market-control="${focusKey}"]`)
+                || (focusKey === 'expand-scope' && panel.querySelector(`[data-market-control="scope:${scope}"]`));
             control?.focus?.({ preventScroll: true });
         }
     }
 
     function init() {
-        doc.addEventListener('mapshell:sheetopened', event => { if (event.detail?.id === SHEET_ID) void load(); });
+        doc.addEventListener('mapshell:sheetopened', event => {
+            if (event.detail?.id !== SHEET_ID) return;
+            if (state.tab === 'lens') render();
+            else void load();
+        });
         // Buyers and sellers are shown by name once the key names are known.
-        root.KeyLabel?.loadNames?.().then(() => { if (root.MapShell?.isOpen?.(SHEET_ID)) render(); });
+        root.KeyLabel?.loadNames?.().then(() => { if (state.tab === 'sales' && !state.loading && !state.loadingMore && root.MapShell?.isOpen?.(SHEET_ID)) render(); });
         root.map?.on?.('moveend', () => { if (effectiveScope() === 'area' && !state.loading && root.MapShell?.isOpen?.(SHEET_ID)) void load(); });
         root.addEventListener?.('cityChanged', () => { if (effectiveScope() === 'city' && root.MapShell?.isOpen?.(SHEET_ID)) void load(); });
-        doc.addEventListener('cb:onchainofferslayer', () => { if (root.MapShell?.isOpen?.(SHEET_ID)) render(); });
+        doc.addEventListener('cb:onchainofferslayer', () => {
+            const box = panels.get('offers')?.panel.querySelector('[data-market-control="toggle:onMap"]');
+            if (box) box.checked = Boolean(root.PropertyOfferLayer?.isVisible?.());
+        });
         root.solanaWalletManager?.on?.('stateChanged', () => { if (state.mine && root.MapShell?.isOpen?.(SHEET_ID)) void load(); });
     }
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();

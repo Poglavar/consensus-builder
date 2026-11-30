@@ -76,7 +76,7 @@ Who holds a plot or a flat as a reader's lens members state it: each lens member
 
 ### Market
 
-The sheet listing property offers: for sale or wanted, flats or plots, in the map area or the whole city, from the offer index. Each offer opens its offer sheet; a plot or a flat opens its own sheet with its holder according to the reader's lens and its offers.
+The sheet for offers and completed sales of plots and flats, filtered to the map area, city or world. Each index row opens the offer and links its property. The Lens tab opens the reader's lens editor and the requests awaiting the connected lens member's confirmation.
 
 ### Parcel anchor
 

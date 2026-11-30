@@ -1,7 +1,7 @@
 // The "For sale on chain" layer: a coin on each plot and flat with an offer on chain, tagged with the
 // network it reads; another network chosen without a wallet empties it and says why; a link that
 // names an offer arrives with the layer on and that offer's coin marked; the Market sheet's
-// "Show on the map" is the same switch.
+// "Show live offers on the map" is the same switch.
 import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel, parcelTab } from '../helpers/runtime';
 import { waitForMapReady } from '../helpers/app';
@@ -53,7 +53,7 @@ test('For sale on chain shows a coin per offered plot or flat, on the network it
   await page.evaluate(() => (window as any).ReadingNetwork.choose('solana-devnet'));
   await expect(page.locator('.property-offer-marker')).toHaveCount(2);
   await page.locator('#market-button').click();
-  const onMap = page.locator('#market-sheet').getByRole('checkbox', { name: 'Show on the map' });
+  const onMap = page.locator('#market-sheet').getByRole('checkbox', { name: 'Show live offers on the map' });
   await expect(onMap).toBeChecked();
   await onMap.uncheck();
   await expect(page.locator('.property-offer-marker')).toHaveCount(0);

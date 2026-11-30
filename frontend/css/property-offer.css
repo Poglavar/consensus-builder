@@ -86,19 +86,34 @@
 .property-offer-form__threshold[hidden] { display: none; }
 /* The Market sheet (js/property-market.js). */
 .property-market { display: grid; gap: var(--cb-space-3); }
-.property-market__tools, .property-market__toggles { display: flex; flex-wrap: wrap; gap: var(--cb-space-2); }
+.property-market__tabs .cb-tab { flex-basis: auto; white-space: normal; padding-inline: var(--cb-space-2); }
+.property-market__panel, .property-market__content { display: grid; gap: var(--cb-space-3); min-width: 0; }
+.property-market__panel[hidden], .property-market__content:empty { display: none; }
+.property-market__hint { margin: 0; }
+.property-market__filters { display: grid; gap: var(--cb-space-2); padding: var(--cb-space-2); border: 1px solid var(--cb-line); border-radius: var(--cb-radius-sm); }
+.property-market__filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-1) var(--cb-space-2); }
+.property-market__filter-label { min-width: 6rem; color: var(--cb-text-muted); font-size: var(--cb-text-sm); }
+.property-market__map { justify-self: start; }
+.property-market__lens-action { display: grid; gap: var(--cb-space-1); padding: var(--cb-space-3); border: 1px solid var(--cb-line); border-radius: var(--cb-radius-sm); }
+.property-market__lens-action .btn { justify-self: start; }
+.property-market__lens-action .sheet-note { margin: 0; }
 .property-market__list { display: grid; gap: var(--cb-space-2); list-style: none; margin: 0; padding: 0; }
 .property-market__row { display: grid; grid-template-columns: 1fr auto; gap: var(--cb-space-1) var(--cb-space-2); align-items: center; padding: var(--cb-space-2); border: 1px solid var(--cb-line); border-radius: var(--cb-radius-sm); }
 .property-market__what { font-weight: var(--cb-weight-semibold); overflow-wrap: anywhere; }
 .property-market__price { justify-self: end; }
 .property-market__state { justify-self: start; }
 .property-market__city { justify-self: end; }
-.property-market__title { grid-column: 1 / -1; }
+.property-market__detail { grid-column: 1 / -1; overflow-wrap: anywhere; }
 .property-market__parties { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-1); }
 .property-market__asset { justify-self: start; }
+.property-market__row-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cb-space-2); padding-top: var(--cb-space-1); }
+.property-market__listing { grid-template-columns: minmax(0, 1fr) auto; }
+.property-market__listing .property-market__what { grid-column: 1 / -1; }
+.property-market__listing .property-market__city { grid-column: 1 / -1; justify-self: start; }
 .property-market__status { margin: 0; color: var(--cb-text-muted); }
 .property-market__status:empty { display: none; }
-@media (max-width: 34rem) { .property-market__row { grid-template-columns: 1fr; } .property-market__price, .property-market__city { justify-self: start; } }
+.property-market__listing > .property-market__status { grid-column: 1 / -1; }
+@media (max-width: 34rem) { .property-market__row:not(.property-market__listing) { grid-template-columns: 1fr; } }
 /* A building's Ownership page (js/building-ownership.js): one column, so a long plot id keeps the full width. */
 .building-ownership__row { grid-template-columns: 1fr; }
 .building-ownership__badges, .building-ownership__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-1) var(--cb-space-2); }
