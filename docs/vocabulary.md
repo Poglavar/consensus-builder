@@ -1262,6 +1262,8 @@ A named, server-stored list of up to 400 Croatian cadastral parcels (`HR-<cadast
 
 The agreement's active, executed, cancelled or expired state, derived from its qualified chain account and deadline where applicable. Missing or unrecognized state is unknown; a design has no agreement lifecycle of its own.
 
+In Lists → Agreements, Published dates the server's first publication, Draft dates local creation, and Minted dates chain account creation when the publication date is unavailable from a chain-only row. Executed carries the account's execution time when available. Each date is shown with its own label.
+
 ### Proof case
 
 A selected published agreement whose chain lifecycle, market outcome and winning claim are supported by source transactions. Outcome verification is distinct from completion of optional donations or pledges, legal registration and physical construction.

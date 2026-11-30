@@ -83,3 +83,37 @@ test.describe('design list card layout @features', () => {
     await assertCardsStayAligned(page, 390);
   });
 });
+
+test('agreement list dates share the color and badge of the event they date', async ({ mockApi: page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const publishedAt = '2026-11-16T09:10:11.000Z';
+  const executedAt = '2026-11-17T10:11:12.000Z';
+  await page.route('**/agreements?**', route => route.fulfill({ json: { agreements: [
+    { cid: 'active-agreement', title: 'Active agreement', status: 'active', createdAt: publishedAt },
+    { cid: 'executed-agreement', title: 'Executed agreement', createdAt: publishedAt, onchain: { status: 'executed', executedAt } }
+  ] } }));
+  await stubBasemapTiles(page);
+  await openCity(page);
+  await page.locator('#proposals-button').click();
+  const sheet = page.locator('#proposals-sheet');
+  await sheet.getByRole('tab', { name: 'Agreements', exact: true }).press('Enter');
+  const activeRow = sheet.locator('[data-list-id="active-agreement"]');
+  const executedRow = sheet.locator('[data-list-id="executed-agreement"]');
+  const published = executedRow.locator('.cb-badge--published');
+  const active = activeRow.locator('.cb-badge--minted');
+  const executed = executedRow.locator('.cb-badge--executed');
+  await expect(active).toHaveText('Active');
+  await expect(active.locator('time')).toHaveCount(0);
+  await expect(published.locator('time')).toHaveAttribute('datetime', publishedAt);
+  await expect(executed.locator('time')).toHaveAttribute('datetime', executedAt);
+  for (const [badge, label] of [[published, 'Published'], [executed, 'Executed']] as const) {
+    await expect(badge.locator('span')).toHaveText(label);
+    expect(await badge.evaluate(element => {
+      const [name, time] = Array.from(element.children);
+      return name.nextElementSibling === time && getComputedStyle(name).color === getComputedStyle(time).color;
+    })).toBe(true);
+  }
+  const colors = await Promise.all([published, active, executed].map(badge => badge.evaluate(element => getComputedStyle(element).color)));
+  expect(new Set(colors).size).toBe(3);
+  expect(await executedRow.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+});

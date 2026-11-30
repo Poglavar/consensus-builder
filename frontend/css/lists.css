@@ -37,6 +37,8 @@
 .lists-item__selection { padding-block: var(--cb-space-2); }
 .lists-item__badges { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cb-space-1) var(--cb-space-2); }
 .lists-item__timestamp { color: var(--cb-text-muted); font-size: var(--cb-text-sm); font-variant-numeric: tabular-nums; }
+.lists-item__dated-badge { height: auto; min-height: 20px; padding-block: 2px; line-height: 1.35; white-space: normal; }
+.lists-item__dated-badge > .lists-item__timestamp { color: inherit; font-size: inherit; border-inline-start: 1px solid currentColor; padding-inline-start: var(--cb-space-1); }
 .lists-item p, #lists-status { margin: 0; }
 .lists-item__actions { flex-wrap: wrap; gap: var(--cb-space-1); }
 #proposals-sheet .designs-panel-tabs { flex-shrink: 0; }

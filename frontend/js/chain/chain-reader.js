@@ -30,8 +30,8 @@
     /**
      * A decoded Agreement account (AgreementClient.readAgreement) as the agreement's `onchain`: where
      * it is minted, its sponsor, and its status and decision in the index's lower-case spelling of the
-     * codec's names ('active', 'satisfied'). `observedAt` is the reader's clock when it read the
-     * account: an observation time, never an event time. The agreement panel reads the rest of the
+     * codec's names ('active', 'satisfied'). `executedAt` comes from the account's execution field.
+     * `observedAt` is the reader's clock at the read. The agreement panel reads the rest of the
      * account itself from `cluster` and `account`.
      */
     function onchainOf(account, { cluster = CLUSTER, programId, observedAt }) {
@@ -43,6 +43,7 @@
             sponsor: account.authority,
             status: String(account.status).toLowerCase(),
             decision: String(account.decision).toLowerCase(),
+            executedAt: account.executedAt ? new Date(account.executedAt * 1000).toISOString() : null,
             observedAt
         };
     }

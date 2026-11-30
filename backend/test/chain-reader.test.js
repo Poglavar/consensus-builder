@@ -148,11 +148,13 @@ describe('the read-source choice', () => {
         expect(ReadSource.unionRows([{ readFrom: 'server', rows: [indexed] }, { readFrom: 'chain', rows: [listed] }], memo)[0].record).toBe(union[0].record);
     });
 
-    it('lists an agreement account with its chain creation time and status in the index spelling', () => {
-        const row = ChainReader.chainRowOf({ address: 'Acc1', cid: agreementCid, authority: SPONSOR, status: 'Executed', decision: 'Satisfied', createdAt: 1_790_000_000 },
+    it('lists an agreement account with its creation and execution times and status in the index spelling', () => {
+        const row = ChainReader.chainRowOf({ address: 'Acc1', cid: agreementCid, authority: SPONSOR, status: 'Executed', decision: 'Satisfied',
+            createdAt: 1_790_000_000, executedAt: 1_790_007_200 },
             { programId: 'Prog', observedAt: '2026-11-27T10:00:00.000Z' });
         expect(row).toEqual({ cid: agreementCid, createdAt: '2026-09-21T14:13:20.000Z', readFrom: 'chain', onchain: {
-            chain: 'solana', cluster: 'devnet', programId: 'Prog', account: 'Acc1', sponsor: SPONSOR, status: 'executed', decision: 'satisfied', observedAt: '2026-11-27T10:00:00.000Z' } });
+            chain: 'solana', cluster: 'devnet', programId: 'Prog', account: 'Acc1', sponsor: SPONSOR, status: 'executed', decision: 'satisfied',
+            executedAt: '2026-09-21T16:13:20.000Z', observedAt: '2026-11-27T10:00:00.000Z' } });
     });
 });
 

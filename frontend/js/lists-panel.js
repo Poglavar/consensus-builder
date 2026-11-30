@@ -27,7 +27,7 @@
     }
     function timestampOf(row) {
         const published = Date.parse(row.publishedAt);
-        return Number.isFinite(published) ? published : Date.parse(row.createdAt);
+        return Number.isFinite(published) ? published : Date.parse(row.mintedAt ?? row.createdAt);
     }
     // onMap keeps only the rows applied to this browser's map (row.applied, Designs only).
     function filterRows(rows, { search = '', publication = 'all', sort = 'newest', onMap = false } = {}) {
@@ -182,8 +182,10 @@
                 ? copies.get(record.cid)?.title || t('lists.chainAgreement', { cid: win.AgreementSync.shortCid(record.cid) })
                 : t(kind === 'designs' ? 'planDialog.untitledDesign' : 'agreement.panel.untitled');
             return rows.map(record => ({ key: record.cid, cid: record.cid || null, title: record.title || record.content?.title || untitled(record),
-                // The design and agreement indexes call their first publication time createdAt.
-                author: record.author ?? record.content?.author, publishedAt: record.publishedAt ?? record.createdAt,
+                // The index's createdAt marks publication. A chain-only agreement's marks minting.
+                author: record.author ?? record.content?.author,
+                publishedAt: record.publishedAt ?? (kind === 'agreements' && record.readFrom === 'chain' ? null : record.createdAt),
+                mintedAt: kind === 'agreements' && record.readFrom === 'chain' ? record.createdAt : null,
                 createdAt: record.content?.createdAt ?? record.content?.authoredAt, published: true, onChain: !!record.onchain, record,
                 local: copies.get(record.cid) }));
         }
@@ -494,6 +496,39 @@
             const help = node('a', 'lists-actions__help', t('planFile.help')); help.href = 'plan-files.html'; help.target = '_blank'; help.rel = 'noopener';
             actions.append(grid, help);
         }
+        function timeElement(timestamp) {
+            const date = new Date(timestamp);
+            const locale = win.i18n.getLocale?.();
+            const stamp = node('time', 'lists-item__timestamp', date.toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'medium' }));
+            stamp.dateTime = date.toISOString();
+            stamp.title = date.toLocaleString(locale, { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit', timeZoneName: 'short' });
+            return stamp;
+        }
+        function datedBadge(label, tone, value) {
+            const badge = node('span', `cb-badge cb-badge--${tone}`);
+            badge.append(node('span', '', label));
+            const at = Date.parse(value);
+            if (Number.isFinite(at)) {
+                badge.classList.add('lists-item__dated-badge');
+                badge.append(' ', timeElement(at));
+            }
+            return badge;
+        }
+        function agreementBadges(badges, row) {
+            if (!row.published) {
+                badges.append(datedBadge(t('common.lifecycle.draft'), 'draft', row.createdAt));
+            } else if (row.record.readFrom === 'chain' && !Number.isFinite(Date.parse(row.publishedAt))) {
+                badges.append(datedBadge(t('modal.roadWidth.proposalList.lifecycle.minted'), 'minted', row.mintedAt));
+            } else {
+                badges.append(datedBadge(t('common.lifecycle.published'), 'published', row.publishedAt));
+            }
+            const status = row.record.onchain?.status || row.record.status;
+            if (status) {
+                const tone = win.AgreementList.chainStatusTone(status);
+                const executedAt = tone === 'executed' ? row.record.onchain?.executedAt : null;
+                badges.append(datedBadge(win.AgreementList.chainStatusText(status), tone, executedAt));
+            }
+        }
         function renderRows() {
             if (!ready || !opened()) return;
             const kind = state.tab, page = state.remote.get(cacheKey());
@@ -544,7 +579,8 @@
                 const recordId = String(row.cid || row.key || '');
                 const recordLabel = win.RecordLabel.label(row.title, recordId, recordIds);
                 const signature = JSON.stringify([recordLabel, row.title, row.applied, row.published, row.onChain,
-                    timestampOf(row), marked && row.heldBy, state.selecting, state.purpose, win.i18n.getLocale?.(), row.local && win.proposalStorage.revision,
+                    row.publishedAt, row.createdAt, row.mintedAt, marked && row.heldBy, state.selecting, state.purpose,
+                    win.i18n.getLocale?.(), row.local && win.proposalStorage.revision,
                     kind === 'plans' && (win.__mapModeState?.desired || '2d') === '2d']);
                 const cached = cards.get(row.key);
                 if (cached && cached.signature === signature && cached.record === row.record && cached.local === row.local) {
@@ -607,12 +643,9 @@
                 const badges = node('div', 'lists-item__badges');
                 // No "Status unknown" here: a record without a lifecycle (every design of an imported
                 // plan) would carry it on every row while saying nothing about the design.
-                if (kind === 'designs' && row.local) badges.innerHTML = win.proposalLadderBadgesHtml(row.local, { unknownStatus: false });
+                if (kind === 'agreements') agreementBadges(badges, row);
+                else if (kind === 'designs' && row.local) badges.innerHTML = win.proposalLadderBadgesHtml(row.local, { unknownStatus: false });
                 else badges.append(node('span', `cb-badge cb-badge--${row.published ? 'published' : 'draft'}`, t(row.published ? 'common.lifecycle.published' : 'common.lifecycle.draft')));
-                if (kind === 'agreements' && (row.record.onchain || row.record.status)) {
-                    const status = row.record.onchain?.status || row.record.status;
-                    badges.append(node('span', 'cb-badge', win.AgreementList.chainStatusText(status)));
-                }
                 // Read from the chain, alone or with our server, a row says which sources hold it.
                 if (marked && row.heldBy) {
                     for (const source of row.heldBy) {
@@ -622,14 +655,7 @@
                     }
                 }
                 const timestamp = timestampOf(row);
-                if (Number.isFinite(timestamp)) {
-                    const date = new Date(timestamp);
-                    const locale = win.i18n.getLocale?.();
-                    const stamp = node('time', 'lists-item__timestamp', date.toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'medium' }));
-                    stamp.dateTime = date.toISOString();
-                    stamp.title = date.toLocaleString(locale, { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit', timeZoneName: 'short' });
-                    badges.append(stamp);
-                }
+                if (kind !== 'agreements' && Number.isFinite(timestamp)) badges.append(timeElement(timestamp));
                 item.append(badges);
                 if (kind === 'plans') item.append(node('p', 'sheet-note', t('agreement.list.designs', { count: row.record.content?.designCids.length ?? row.record.designCount })));
                 if (kind === 'agreements' && row.local) item.append(node('p', 'sheet-note', win.AgreementList.ruleShort(row.local.rule)));

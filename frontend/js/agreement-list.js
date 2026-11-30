@@ -83,13 +83,14 @@
         Cancelled: { tone: 'withdrawn', text: tr => tr('agreement.chain.status.cancelled', 'Cancelled') },
         Expired: { tone: 'expired', text: tr => tr('agreement.chain.status.expired', 'Expired') }
     };
-    // A chain status in words, spelled as the index records it ('active') or as the account decoder
-    // names it ('Active').
-    function chainStatusText(status, tr = t) {
+    // The index and the account decoder capitalize status names differently.
+    function chainStatusEntry(status) {
         const key = idOf(status);
-        const entry = CHAIN_STATUS[key.charAt(0).toUpperCase() + key.slice(1).toLowerCase()];
-        return entry ? entry.text(tr) : key;
+        return CHAIN_STATUS[key.charAt(0).toUpperCase() + key.slice(1).toLowerCase()];
     }
+
+    function chainStatusText(status, tr = t) { return chainStatusEntry(status)?.text(tr) ?? idOf(status); }
+    function chainStatusTone(status) { return chainStatusEntry(status)?.tone ?? 'neutral'; }
 
     // A row in words: the agreement's title (or "Agreement of <date>"), then its designs and its rule.
     function rowLabel(agreement, tr = t, peerIds = []) {
@@ -157,5 +158,5 @@
     function open(win) { return win.openDesignsTab('agreements'); }
     function openMinted(win) { return open(win); }
 
-    return { titleOf, ruleSummary, ruleShort, shortKey, chainStatusText, CHAIN_STATUS, rowLabel, appliedDesignIds, rowsHtml, bodyHtml, mintedRowLabel, mintedRowsHtml, open, openMinted };
+    return { titleOf, ruleSummary, ruleShort, shortKey, chainStatusText, chainStatusTone, CHAIN_STATUS, rowLabel, appliedDesignIds, rowsHtml, bodyHtml, mintedRowLabel, mintedRowsHtml, open, openMinted };
 });

@@ -9,6 +9,7 @@ const { stageOf, mergeRows, filterRows, indexQuery, chainRowsHere, browser } = r
 const NamedPlans = require('../../frontend/js/named-plans.js');
 const PlanRecord = require('../../frontend/js/plan-record.js');
 const Cid = require('../../frontend/js/cid.js');
+const AgreementList = require('../../frontend/js/agreement-list.js');
 describe('shared lists', () => {
     it('registers the agreement tab and leaves no deletion command outside Lists', () => {
         const commands = require('../../frontend/js/ui/commands.js').listCommands();
@@ -141,7 +142,7 @@ function listsSheet({ designs = [], serverDesigns = [], plans = [], serverPlans 
         previewRecordsOnMap: vi.fn(() => true), clearProposalPreview() {},
         AgreementStore: { list: () => agreements, subscribe() {} },
         AgreementSync: { localCopyOf: () => null },
-        AgreementList: { ruleShort: () => '' },
+        AgreementList: { ...AgreementList, ruleShort: () => '' },
         PropertyOfferStore: { list: () => offers, subscribe() {} },
         PropertyOfferSync: { localCopyOf: cid => offers.find(offer => offer.published?.cid === cid) || null, openDetails: async cid => calls.offersOpened.push(cid) },
         PropertyOfferPanel: { open: id => calls.offersOpened.push(id) },
@@ -306,11 +307,16 @@ describe('the Lists sheet', () => {
 
     it('shows first publication times and draft creation times on design and agreement rows', async () => {
         const createdAt = '2026-11-16T09:10:11.000Z', publishedAt = '2026-11-17T09:10:11.000Z';
+        const executedAt = '2026-11-20T09:10:11.000Z';
         const f = listsSheet({
             designs: [{ proposalId: 'draft-design', createdAt }, { proposalId: 'design-copy', cid: 'copy-cid', createdAt, published: { publishedAt } }],
             serverDesigns: [{ cid: 'copy-cid', title: 'Cached design' }, { cid: 'remote-design', title: 'Design', createdAt: publishedAt }],
             agreements: [{ id: 'draft-agreement', title: 'Draft agreement', createdAt }],
-            serverAgreements: [{ cid: 'remote-agreement', title: 'Agreement', createdAt: publishedAt }]
+            serverAgreements: [
+                { cid: 'remote-agreement', title: 'Agreement', createdAt: publishedAt, status: 'active' },
+                { cid: 'executed-agreement', title: 'Executed', createdAt: publishedAt, onchain: { status: 'executed', executedAt } },
+                { cid: 'undated-agreement', title: 'Undated', status: 'executed', content: { createdAt } }
+            ]
         });
         const stamp = id => f.item(id)?.querySelector('time.lists-item__timestamp')?.dateTime;
         await f.panel.open();
@@ -319,7 +325,14 @@ describe('the Lists sheet', () => {
         expect(stamp('design-copy')).toBe(publishedAt);
         await f.panel.select('agreements');
         await vi.waitFor(() => expect(stamp('remote-agreement')).toBe(publishedAt));
-        expect(stamp('draft-agreement')).toBe(createdAt);
+        expect(f.item('draft-agreement').querySelector('.cb-badge--draft time').dateTime).toBe(createdAt);
+        expect(f.item('remote-agreement').querySelector('.cb-badge--published time').dateTime).toBe(publishedAt);
+        const active = f.item('remote-agreement').querySelector('.cb-badge--minted');
+        expect(active.textContent).toBe('Active');
+        expect(active.querySelector('time')).toBeNull();
+        expect(f.item('executed-agreement').querySelector('.cb-badge--published time').dateTime).toBe(publishedAt);
+        expect(f.item('executed-agreement').querySelector('.cb-badge--executed time').dateTime).toBe(executedAt);
+        expect(f.item('undated-agreement').querySelector('time')).toBeNull();
     });
 
     it('shows a published plan timestamp only when the server supplied one', async () => {
@@ -358,11 +371,10 @@ describe('the Lists sheet', () => {
     // Where the rows are read from is the app-wide choice (chain/read-source.js), shown above the list.
     const minted = 'bafkreibzljimrgcqmzvmsmn337hetk56oarx5ypanyd6gwtnuakjqxigf4';
     const chainRow = { cid: minted, createdAt: '2026-11-26T18:50:09.000Z', readFrom: 'chain',
-        onchain: { chain: 'solana', cluster: 'devnet', account: 'Acc1', status: 'executed' } };
+        onchain: { chain: 'solana', cluster: 'devnet', account: 'Acc1', status: 'executed', executedAt: '2026-11-26T20:50:09.000Z' } };
     const chainSheet = options => {
         const f = listsSheet({ chainAgreements: [chainRow], ...options });
         f.win.AgreementSync.shortCid = value => `${value.slice(0, 12)}…${value.slice(-6)}`;
-        f.win.AgreementList.chainStatusText = status => `Status: ${status}`;
         f.readFrom = () => f.doc.querySelector('[data-lists-read-from]');
         f.indexAsked = () => f.win.fetch.mock.calls.length + f.win.DesignSync.listPage.mock.calls.length;
         return f;
@@ -391,8 +403,10 @@ describe('the Lists sheet', () => {
         await vi.waitFor(() => expect(f.shown('agreement-list-host')).toEqual([minted]));
         expect(f.win.ChainReader.listAgreements).toHaveBeenCalledTimes(1);
         expect(f.item(minted).querySelector('.lists-item__title').textContent).toBe('Agreement bafkreibzlji…qxigf4');
-        expect(f.item(minted).textContent).toContain('Status: executed');
-        expect(f.item(minted).querySelector('time.lists-item__timestamp').dateTime).toBe('2026-11-26T18:50:09.000Z');
+        expect(f.item(minted).querySelector('.cb-badge--minted').textContent).toContain('Minted');
+        expect(f.item(minted).querySelector('.cb-badge--minted time').dateTime).toBe(chainRow.createdAt);
+        expect(f.item(minted).querySelector('.cb-badge--published')).toBeNull();
+        expect(f.item(minted).querySelector('.cb-badge--executed time').dateTime).toBe(chainRow.onchain.executedAt);
         // Read from the chain alone, its rows say so.
         expect(f.item(minted).querySelectorAll('[data-held-by]').map(badge => badge.textContent)).toEqual(['Chain']);
         // Designs have no chain accounts: the tab lists this browser's own and those behind minted
@@ -471,7 +485,8 @@ describe('the Lists sheet', () => {
         expect(heldBy(minted)).toEqual(['Our server', 'Chain']);
         expect(heldBy('indexed-agreement')).toEqual(['Our server']);
         expect(f.item(minted).querySelector('.lists-item__title').textContent).toBe('Minted lane');
-        expect(f.item(minted).textContent).toContain('Status: executed');
+        expect(f.item(minted).querySelector('.cb-badge--published time').dateTime).toBe('2026-11-17T09:10:11.000Z');
+        expect(f.item(minted).querySelector('.cb-badge--executed time').dateTime).toBe(chainRow.onchain.executedAt);
         // Our server down: the chain's rows are still listed and the failure is our server's.
         const down = chainSheet({ source: 'both' });
         down.win.fetch.mockImplementation(async () => ({ ok: false, status: 503, json: async () => ({ error: 'HTTP 503' }) }));
