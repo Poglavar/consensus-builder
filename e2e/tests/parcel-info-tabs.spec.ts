@@ -109,6 +109,26 @@ test.describe('Parcel info panel tabs @core', () => {
       .toEqual([member]);
   });
 
+  test('the parcel copy link opens its selected tab and reload keeps the updated tab', async ({ mockApi: page }) => {
+    await page.setViewportSize({ width: 350, height: 900 });
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await openDetails(page);
+    await parcelTab(page, 'ownership-tab').press('Enter');
+    await stackSection(page, 'parcels').locator('.click-stack__copy-link').press('Enter');
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain('parcelTab=ownership');
+    const copied = new URL(await page.evaluate(() => navigator.clipboard.readText()));
+    expect(copied.searchParams.get('parcel')).toBe(PARCEL_ID);
+    expect(copied.searchParams.get('parcelTab')).toBe('ownership');
+
+    await page.goto(copied.href, { waitUntil: 'domcontentloaded' });
+    await expect(parcelTab(page, 'ownership-tab')).toHaveAttribute('aria-selected', 'true', { timeout: 20_000 });
+    await expect(page.getByRole('heading', { name: 'Owners (1)' })).toBeVisible();
+    await parcelTab(page, 'info-tab').press('Enter');
+    expect(new URL(page.url()).searchParams.get('parcelTab')).toBe('info');
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(parcelTab(page, 'info-tab')).toHaveAttribute('aria-selected', 'true', { timeout: 20_000 });
+  });
+
   test('Info tab ends with the collapsed History section', async ({ mockApi: page }) => {
     await openDetails(page);
     await expect(page.locator('#info-tab')).toBeVisible();

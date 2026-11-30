@@ -35,6 +35,15 @@ describe('the selection a stack names', () => {
 });
 
 describe('the address with a selection', () => {
+    it('keeps a tab for the same parcel and removes it when the parcel changes', () => {
+        const href = 'http://x/?parcel=HR-1&parcelTab=ownership';
+        expect(SelectionAddress.parcelTabFromSearch(new URL(href).search)).toBe('ownership');
+        expect(withSelection(href, { kind: 'parcels', id: 'HR-1' })).toBeNull();
+        expect(withSelection(href, { kind: 'parcels', id: 'HR-2' })).toBe('http://x/?parcel=HR-2');
+        expect(withSelection(href, null)).toBe('http://x/');
+        expect(withSelection('http://x/?parcel=HR-1&parcelTab=unknown', { kind: 'parcels', id: 'HR-1' }))
+            .toBe('http://x/?parcel=HR-1');
+    });
     it('holds one selection, keeping the view and every other parameter', () => {
         expect(withSelection('http://x/?at=45.8,15.9,17&lang=hr&design=a', { kind: 'plans', id: 'bafyp' }))
             .toBe('http://x/?at=45.8,15.9,17&lang=hr&plan=bafyp');
@@ -78,6 +87,14 @@ describe('objectLink for click-stack shareable links', () => {
         expect(designUrl.searchParams.get('design')).toBe('bafyd');
         expect(designUrl.searchParams.has('at')).toBe(false);
         expect(designUrl.searchParams.has('parcel')).toBe(false);
+    });
+
+    it('carries the open parcel tab on a copy link', () => {
+        const url = new URL(objectLink('http://x/?at=1,2,3', {
+            kind: 'parcels', instance: { id: 'HR-1/2' }, parcelTab: SelectionAddress.parcelTabForPage('parcel-ownership-tab')
+        }));
+        expect(url.searchParams.get('parcel')).toBe('HR-1/2');
+        expect(url.searchParams.get('parcelTab')).toBe('ownership');
     });
 
     it('builds a centred planningSelection link with layer visibility for built, permitted and zoning items', () => {

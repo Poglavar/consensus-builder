@@ -186,7 +186,7 @@
         global.updateStatus?.(`Could not open parcel ${parcelId}: ${message}`);
     }
 
-    async function handleParcelRouteFromUrl(parcelId = parseParcelIdFromUrl()) {
+    async function handleParcelRouteFromUrl(parcelId = parseParcelIdFromUrl(), tab = global.SelectionAddress?.parcelTabFromSearch(global.location?.search)) {
         if (!parcelId) return;
 
         const cityManager = global.CityConfigManager;
@@ -250,6 +250,7 @@
             const previous = global.suppressCameraMoves;
             if (keepView) { global.suppressCameraMoves = true; global.ClickStack?.keepNextView(); }
             try { selectParcel(resolvedId); } finally { global.suppressCameraMoves = previous; }
+            if (tab) global.ClickStackNavigation?.openParcelTab(tab);
         } catch (error) {
             global.ParcelGroundFallback?.onGroundUnavailable?.({ error, city: currentCityId });
             reportParcelRouteFailure(parcelId, (error && error.message) || String(error));
@@ -274,7 +275,9 @@
         // parcel, and the selection address (selection-address.js) has written that ?parcel= into the
         // live address. Read live, it would reopen the reader's own pick as a link arrival.
         const openedParcelId = parseParcelIdFromUrl();
-        global.whenAppBooted().then(() => handleParcelRouteFromUrl(openedParcelId));
+        const openedSearch = global.location.search;
+        global.whenAppBooted().then(() => handleParcelRouteFromUrl(openedParcelId,
+            global.SelectionAddress?.parcelTabFromSearch(openedSearch) || null));
     } else if (typeof global.addEventListener === 'function') {
         console.error(`[${new Date().toISOString()}] [parcels/route] whenAppBooted is missing (map-core.js not loaded); /parcel/ route not handled.`);
     }

@@ -10,6 +10,21 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (global) {
     'use strict';
     const PARAMS = Object.freeze({ parcels: 'parcel', designs: 'design', plans: 'plan', agreements: 'agreement' });
+    // Stable link names for the parcel pages. The promotion keys can differ by view.
+    const PARCEL_TAB = 'parcelTab';
+    const parcelPages = {
+        actions: ['actions'],
+        info: ['parcel-info-tab', 'info'],
+        designs: ['parcel-proposals-tab', 'relation-designs'],
+        ownership: ['parcel-ownership-tab'],
+        tools: ['parcel-tools-tab']
+    };
+    const pagesForParcelTab = tab => Object.hasOwn(parcelPages, tab) ? parcelPages[tab] : [];
+    const parcelTabForPage = key => Object.keys(parcelPages).find(tab => parcelPages[tab].includes(key)) || null;
+    const parcelTabFromSearch = search => {
+        const tab = new URLSearchParams(search).get(PARCEL_TAB);
+        return pagesForParcelTab(tab).length ? tab : null;
+    };
 
     // A published design is named by its CID (publishedCid: DesignSync.publishedCid), so the address
     // also opens on another device; an unpublished one by its local key. A plan by its CID. A
@@ -56,10 +71,14 @@
         const url = new URL(href);
         const wanted = selection ? String(selection.id) : null;
         const current = read(url.search);
+        const keepTab = selection?.kind === 'parcels' && current?.kind === 'parcels' && current.id === wanted
+            && parcelTabFromSearch(url.search);
         if (!RECORD_PATH.test(url.pathname) && (current ? current.kind === selection?.kind && current.id === wanted
-            && Object.values(PARAMS).filter(param => url.searchParams.has(param)).length === 1 : !selection)) return null;
+            && Object.values(PARAMS).filter(param => url.searchParams.has(param)).length === 1 : !selection)
+            && (keepTab || !url.searchParams.has(PARCEL_TAB))) return null;
         if (RECORD_PATH.test(url.pathname)) url.pathname = '/';
         Object.values(PARAMS).forEach(param => url.searchParams.delete(param));
+        if (!keepTab) url.searchParams.delete(PARCEL_TAB);
         if (selection) url.searchParams.set(PARAMS[selection.kind], wanted);
         // commas are valid in a query: keep the view readable (WorldEntryModel.addressWithView)
         return url.toString().replace(/([?&]at=)([^&#]*)/, (match, key, value) => key + value.replace(/%2C/gi, ','));
@@ -78,7 +97,7 @@
     // Builds a direct shareable link for a single click-stack object that opens it centered with its
     // panel expanded. Parcels, designs, plans and agreements omit ?at= so arrival frames them;
     // built and permitted items carry their centroid in ?at= and the layer flag that loads them.
-    function objectLink(href, { kind, instance, city = null, publishedCid = () => null, center = null, zoom = null, planning = null } = {}) {
+    function objectLink(href, { kind, instance, city = null, publishedCid = () => null, center = null, zoom = null, planning = null, parcelTab = null } = {}) {
         if (!LINKABLE.has(kind) || !instance) return null;
         const source = new URL(href);
         const url = new URL('/', source.origin);
@@ -92,6 +111,7 @@
             const id = idOf('parcels', instance);
             if (!id) return null;
             url.searchParams.set('parcel', id);
+            if (pagesForParcelTab(parcelTab).length) url.searchParams.set(PARCEL_TAB, parcelTab);
         } else if (kind === 'designs' || kind === 'plans' || kind === 'agreements') {
             const id = idOf(kind, instance, publishedCid);
             if (!id) return null;
@@ -123,7 +143,8 @@
         return url.toString().replace(/([?&]at=)([^&#]*)/, (match, key, value) => key + value.replace(/%2C/gi, ','));
     }
 
-    const pure = { PARAMS, LINKABLE, idOf, selectionOf, read, withSelection, renamed, objectLink };
+    const pure = { PARAMS, PARCEL_TAB, LINKABLE, idOf, selectionOf, read, withSelection, renamed, objectLink,
+        pagesForParcelTab, parcelTabFromSearch, parcelTabForPage };
     if (!global || !global.document) return Object.freeze(pure);
 
     function write(selection) {
@@ -133,6 +154,18 @@
         } catch (error) {
             console.warn(`[${new Date().toISOString()}] [SelectionAddress] could not keep the selection in the address`, error);
         }
+    }
+
+    function writeParcelTab(id, key) {
+        const url = new URL(global.location.href);
+        const selection = read(url.search);
+        if (selection?.kind !== 'parcels' || selection.id !== String(id)) return;
+        const tab = parcelTabForPage(key);
+        if (url.searchParams.get(PARCEL_TAB) === tab) return;
+        if (tab) url.searchParams.set(PARCEL_TAB, tab);
+        else url.searchParams.delete(PARCEL_TAB);
+        const next = url.toString().replace(/([?&]at=)([^&#]*)/, (match, name, value) => name + value.replace(/%2C/gi, ','));
+        global.history.replaceState(global.history.state, '', next);
     }
 
     function rename(kind, from, to) {
@@ -202,8 +235,11 @@
         const params = new URLSearchParams(global.location.search);
         const source = global.document.querySelector('#planning-views .planning-source-select')?.value || params.get('planningSource') || null;
         const scenario = global.document.querySelector('#planning-views .planning-scenario-select')?.value || params.get('planningScenario') || null;
+        const page = button?.closest('.click-stack__section')
+            ?.querySelector('.click-stack__content-tabs [aria-selected="true"]')?.dataset.page;
         const href = objectLink(global.location.href, {
             kind, instance, city,
+            parcelTab: parcelTabForPage(page),
             publishedCid: record => global.DesignSync?.publishedCid?.(record) || null,
             center: centerOf(kind, instance),
             planning: { ...planningState, source, scenario }
@@ -234,6 +270,6 @@
         return true;
     }
 
-    return Object.freeze({ ...pure, write, rename, restore, keepsView, copyObjectLink,
+    return Object.freeze({ ...pure, write, writeParcelTab, rename, restore, keepsView, copyObjectLink,
         selectionOf: (stack, selectedInstance) => selectionOf(stack, selectedInstance, record => global.DesignSync?.publishedCid?.(record) || null) });
 });

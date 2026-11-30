@@ -36,7 +36,7 @@
             if (current) url.searchParams.set('city', current);
             else url.searchParams.delete('city');
             url.searchParams.delete('bets');
-            Object.values(global.SelectionAddress.PARAMS).forEach(param => url.searchParams.delete(param));
+            [...Object.values(global.SelectionAddress.PARAMS), global.SelectionAddress.PARCEL_TAB].forEach(param => url.searchParams.delete(param));
             const path = ['/proposals/', '/designs/', '/agreements/', '/bets/'].some(prefix => url.pathname.startsWith(prefix)) ? '/' : url.pathname;
             global.history.replaceState(null, '', `${path}${url.search}${url.hash}`);
         } catch (_) { /* a stale URL is better than a thrown error */ }
@@ -101,7 +101,7 @@
     async function openProposalInItsCity(proposalId, cityId, { ask = false } = {}) {
         const target = new URL(global.location.href);
         target.pathname = '/';
-        ['at', 'camera', ...Object.values(global.SelectionAddress.PARAMS)].forEach(param => target.searchParams.delete(param));
+        ['at', 'camera', ...Object.values(global.SelectionAddress.PARAMS), global.SelectionAddress.PARCEL_TAB].forEach(param => target.searchParams.delete(param));
         target.searchParams.set('design', String(proposalId));
         if (ask) return promptCityMismatchForProposal(cityId, { url: target.href });
         if (await global.CityConfigManager.switchCity(cityId, { requireConfirmation: false, url: target.href })) return true;

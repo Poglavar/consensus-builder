@@ -81,6 +81,9 @@ is selected (`selection-address.js`):
 
 Publishing the selected draft (Share on a design, Propose on an agreement) renames it in the address to its CID, so a copied address opens it on another device and unfurls with that record's card (the `og-proposals` Worker reads the CID from the root address).
 
+A parcel address can add `parcelTab=actions`, `info`, `designs`, `ownership` or `tools` to open
+that tab when it is available in the view. The parcel's copy-link button includes its open tab.
+
 A reload reopens the selection without applying anything. What is reopened is the selection in the
 address the page was opened with: the page finishes loading after its map tiles, and a selection
 made before that is written to the address but is not opened a second time. With a view in the address (`?at=`, and

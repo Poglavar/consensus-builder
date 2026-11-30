@@ -96,11 +96,14 @@
         nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', t('content'));
         keyboardTabs(nav);
         function select(key) {
+            if (!pages.some(page => page.key === key)) return false;
             if (active) scrolls.set(active, body.scrollTop);
             active = key; remembered.set(memoryKey, key);
             // Bound the presentation cache without tying it to persisted domain records.
             if (remembered.size > 100) remembered.delete(remembered.keys().next().value);
             apply(); body.scrollTop = scrolls.get(key) || 0;
+            if (kind === 'parcels' || kind === 'formed') win.SelectionAddress?.writeParcelTab(id, key);
+            return true;
         }
         function apply() {
             const selected = pages.find(page => page.key === active);
@@ -227,6 +230,11 @@
         if (group) group.replaceWith(next); else body.appendChild(next);
     }
     const selectPage = (body, key) => sessions.get(body)?.select(key);
+    function openParcelTab(tab) {
+        const host = document.body.classList.contains('three-mode-active') ? '#three-click-stack' : '#click-stack';
+        const body = document.querySelector(`${host} .is-expanded:is([data-kind="parcels"], [data-kind="formed"]) .click-stack__body`);
+        win.SelectionAddress.pagesForParcelTab(tab).some(key => selectPage(body, key));
+    }
     function rememberCriticFocus(host) {
         const control = document.activeElement?.closest('[data-critic-control]');
         const page = control?.closest('[data-stack-page-key="stats-analysis"]');
@@ -240,5 +248,5 @@
                 ?.focus({ preventScroll: true });
         };
     }
-    win.ClickStackNavigation = { frame, content, release, showMap, agreements, selectPage, rememberCriticFocus };
+    win.ClickStackNavigation = { frame, content, release, showMap, agreements, selectPage, openParcelTab, rememberCriticFocus };
 })(window);
