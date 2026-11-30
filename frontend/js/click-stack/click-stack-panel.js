@@ -289,7 +289,8 @@
             wrap.setAttribute('aria-labelledby', name.id);
             // The selector counts the collection; the card always describes one selected item.
             name.textContent = rowTitle(section.multi ? { ...section, multi: false, count: 1 } : section);
-            if (section.multi && (section.kind !== 'designs' || expanded)) name.textContent += ` (${section.count})`;
+            const selectorSection = model.sectionForSelector(stack, section);
+            if (selectorSection.multi && (section.kind !== 'designs' || expanded)) name.textContent += ` (${section.count})`;
             const detail = doc.createElement('span');
             detail.className = 'click-stack__row-detail';
             detail.textContent = rowDetail(section);
@@ -319,7 +320,6 @@
                 body.id = `click-stack-${section.kind}-content`;
                 body.setAttribute('role', 'region');
                 body.setAttribute('aria-labelledby', name.id);
-                const selectorSection = model.sectionForSelector(stack, section);
                 if (keepBody) global.ClickStackRelations?.updateSelector(selectorSection, body, global, state.hits?.plans);
                 else {
                     const selector = global.ClickStackRelations?.renderSelector(selectorSection, doc, global, state.hits?.plans);
@@ -496,13 +496,9 @@
                 const selector = body.querySelector('.click-stack__selector-wrap');
                 body.insertBefore(actions, selector ? selector.nextSibling : body.firstChild);
                 // Flat holders and offers for a published building design (building-ownership.js).
-                if (!instance.serverId) global.BuildingOwnership?.mountDesign(body, instance);
-                if (global.MapShell?.createModeSwitch && !body.querySelector('[data-stack-page-key="stats"]')) {
-                    const stats = doc.createElement('div');
-                    stats.dataset.stackPageKey = 'stats';
-                    stats.dataset.stackPageLabel = global.i18n.t('threeMode.parcelPanel.stats');
-                    stats.append(global.MapShell.createModeSwitch('3d'));
-                    body.append(stats);
+                if (!instance.serverId) {
+                    global.BuildingOwnership?.mountDesign(body, instance);
+                    global.DesignStats?.mount(body, instance.proposal || global.proposalStorage?.getProposal?.(instance.id));
                 }
             }
             if (kind === 'designs' && instance.serverId) {
@@ -592,6 +588,7 @@
                 const body = bodyOf('designs');
                 if (target && body) host(body, target);
                 global.BuildingOwnership?.mountDesign(body, { ...instance, id: key, proposal });
+                global.DesignStats?.mount(body, proposal);
             } else global.selectAndHighlightProposal(key, null, false, false, true);
             highlightSection('designs', { ...instance, id: key });
         } finally {

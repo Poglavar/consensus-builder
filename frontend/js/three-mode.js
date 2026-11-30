@@ -597,10 +597,8 @@
     let isolationResetEl = null;
     // Top-centre "Single parcel view [×]" banner: says the scene is filtered and how to leave.
     let isolationBannerEl = null;
-    let parcelInfoPanelEl = null;
     let modelParcelMeasurements = null;
     let lastParcelCount = null;
-    const FLOOR_HEIGHT_M = window.MeasurementComparison.floorHeightM;
 
     let parcelClickHandler = null;
     // The parcel under the last click (three-click-plan.js): its panel, its massing and its outline,
@@ -911,59 +909,12 @@
     // dedupeCoincidentBuildings lives in frontend/js/proposals/gain.js (loaded first). Kept as a
     // global there; the fetch-intake call below uses it unchanged.
 
-    // The same volume maths over any ground polygon: a parcel, or a proposal's site. With
-    // `proposalId`, only that design's proposed buildings count (another design on the same parcel
-    // is not this one's gain).
-    function computeGroundMetrics(groundFeature, proposalId = null) {
-        if (!groundFeature) return null;
-        const proposed = Array.isArray(window.proposedBuildings) ? window.proposedBuildings : [];
-        return window.ProposalGain.computeParcelMetrics(
-            groundFeature,
-            Array.isArray(nearbyProposalBuildings) ? nearbyProposalBuildings : [],
-            proposalId === null ? proposed : proposed.filter(building => String(building?.properties?.proposalId ?? '') === String(proposalId)),
-            {
-                floorHeightM: FLOOR_HEIGHT_M,
-                turf,
-                footprintOf: buildingFootprintPolygon,
-                heightOf: estimateBuildingHeightMeters
-            }
-        );
-    }
-
     function threeI18n(key, fallback, params) {
         const api = (typeof window !== 'undefined' && window.i18n) ? window.i18n : null;
         if (api && typeof api.t === 'function') {
             try { const translated = api.t(key, params || {}); if (translated !== key) return translated; } catch (_) { /* fall through */ }
         }
         return fallback;
-    }
-
-    function formatInt(n) {
-        return CbFormat.formatNumber(Math.round(Number(n) || 0), { maxFractionDigits: 0 });
-    }
-
-    // The planned floor area over `parcelIds`: the permitted massing of each parcel (the Permitted
-    // layer's items, PlanningScene.parcelItemOf), its volume over the same storey height as Built and
-    // Proposed. Null when any parcel has no permitted massing loaded: a part sum would read as the plan.
-    function plannedMetrics(parcelIds) {
-        const items = window.PlanningViews?.getItems?.() || [];
-        const scene = window.PlanningScene;
-        if (!scene || !items.length) return null;
-        let volume = 0, conditionalVolume = 0, counted = 0;
-        const conditions = [];
-        for (const id of parcelIds) {
-            const item = scene.parcelItemOf(items, id);
-            if (!item || !Array.isArray(item.volumes) || !item.volumes.length) return null;
-            // What the rules grant is the plan; an incentive's conditional storeys are reported beside it.
-            const permitted = window.PlanningEnvelopes.permittedVolume(item, turf);
-            volume += permitted.grantedM3;
-            conditionalVolume += permitted.conditionalM3;
-            for (const condition of permitted.conditions) if (!conditions.includes(condition)) conditions.push(condition);
-            counted += 1;
-        }
-        if (!counted) return null;
-        const conditional = conditionalVolume > 0 ? { volume: conditionalVolume, floorArea: conditionalVolume / FLOOR_HEIGHT_M, condition: conditions.join('; ') } : null;
-        return { volume, floorArea: volume / FLOOR_HEIGHT_M, conditional };
     }
 
     // --- Proposal lookup helpers (for the click stack's Design section) ---
@@ -1012,20 +963,6 @@
         return { ids, produced: produced.length > 0, site: proposalSiteFeature(proposal) };
     }
 
-    // The figures of the Design and Parcel sections of the click stack (three-click-stack.js): one
-    // element, filled for whichever of the two is expanded and moved into its body.
-    function ensureParcelInfoPanel() {
-        if (!parcelInfoPanelEl) {
-            parcelInfoPanelEl = document.createElement('div');
-            parcelInfoPanelEl.className = 'three-mode-parcel-panel';
-        }
-        return parcelInfoPanelEl;
-    }
-
-    function panelPage(key, label, content) {
-        return `<section class="three-mode-parcel-page" data-stack-page-key="${key}" data-stack-page-label="${escapeHtml(label)}">${content}</section>`;
-    }
-
     function appendParcelMeasurements(body, instance) {
         const feature = instance.feature || getParcelFeatureById(instance.id);
         if (!feature) return;
@@ -1049,7 +986,6 @@
         const suggested = suggestedParcelPanelText(instance.id);
         note.hidden = !suggested;
         if (suggested) note.textContent = `${threeI18n('threeMode.parcelPanel.suggestedLayout', 'Estimated layout')} · ${suggested}`;
-        lastParcelCount = null;
         body.append(panel);
     }
 
@@ -1059,72 +995,6 @@
             const site = window.__siteBinding?.siteOf?.(proposal, { turf }) || null;
             return site ? { type: 'Feature', properties: {}, geometry: site } : null;
         } catch (_) { return null; }
-    }
-
-    // The Design section's figures for a whole proposal: totals across all its parcels, total
-    // gain/loss. The ground rule (which figures are site metrics, which need a binding) is in gain.js
-    // summarizeProposalGround: on open ground the totals are the site's and there is no parcel count.
-    // False when there is nothing to measure.
-    function updateProposalInfoPanel(proposal) {
-        const panel = ensureParcelInfoPanel();
-        const siteStats = window.__siteStats || null;
-        const ground = siteStats ? siteStats.groundOf(proposal) : null;
-        // Measured over the design's own ground (designGround): its pieces, or the parcels it stands
-        // on cut to its site, counting only its own proposed buildings.
-        const own = designGround(proposal);
-        const idSet = own.ids;
-        const parcelMetrics = [];
-        idSet.forEach(id => {
-            const piece = getParcelFeatureById(id);
-            // A piece minted on open ground is not a parcel; its ground is measured with the site.
-            if (siteStats && siteStats.isGroundPiece(piece)) return;
-            let measured = piece;
-            if (piece && !own.produced && own.site) {
-                try { measured = window.__parcelArrangement.clipWith(turf, 'intersect', piece, own.site, { site: 'three-mode.designGround' }); }
-                catch (error) { console.warn(`[${new Date().toISOString()}] [3D] the design's ground on ${id} could not be measured`, error); measured = null; }
-            }
-            const m = computeGroundMetrics(measured, proposal.proposalId ?? null);
-            if (m) parcelMetrics.push(m);
-        });
-        const siteMetrics = window.ProposalGain.needsSiteMetrics(ground)
-            ? computeGroundMetrics(proposalSiteFeature(proposal))
-            : null;
-        const summary = window.ProposalGain.summarizeProposalGround({ parcelMetrics, siteMetrics, ground });
-        if (!summary) return false;
-        // Planned over the proposal's parcels; on open ground (no parcels) there is no plan to compare.
-        const planned = summary.parcelCount ? plannedMetrics([...idSet]) : null;
-        const hasProposed = summary.proposedFloorArea > 0;
-        lastParcelCount = summary.parcelCount;
-        // The design's site, as ugt_compare locates it; else the parcels it stands on.
-        const location = window.EconomicSources.locationOf(proposalSiteFeature(proposal) || [...idSet].map(getParcelFeatureById).filter(Boolean));
-        const metrics = {
-            built: { volume: summary.builtVolume, floorArea: summary.builtFloorArea },
-            planned,
-            proposed: hasProposed ? { volume: summary.proposedVolume, floorArea: summary.proposedFloorArea } : null
-        };
-
-        const parcelsLabel = threeI18n('threeMode.proposalPanel.parcelsLabel', 'Parcels');
-        const lines = [];
-        if (summary.siteM2 !== null) {
-            lines.push(threeI18n('groundStats.siteAreaValue', 'Site: {{area}} m²', { area: formatInt(summary.siteM2) })
-                .replace('{{area}}', formatInt(summary.siteM2)));
-        }
-        lines.push(summary.parcelCount === null
-            ? threeI18n('groundStats.noParcels', 'No parcels here')
-            : `${parcelsLabel}: ${summary.parcelCount}`);
-        if (summary.parcelCount !== null && summary.openGroundM2 !== null && summary.openGroundM2 > 0) {
-            lines.push(threeI18n('groundStats.openGroundValue', 'Open ground: {{area}} m²', { area: formatInt(summary.openGroundM2) })
-                .replace('{{area}}', formatInt(summary.openGroundM2)));
-        }
-        const suggestedLine = suggestedProposalPanelText(proposal);
-        if (suggestedLine) lines.push(suggestedLine);
-        const summaryLinesHtml = lines.map(line => `<p class="parcel-panel-subnote">${escapeHtml(line)}</p>`).join('');
-        panel.innerHTML = `
-            ${panelPage('stats', threeI18n('threeMode.parcelPanel.stats', 'Stats'), `${summaryLinesHtml}${window.MeasurementComparison.html(metrics, { location })}<div class="parcel-panel-avg" data-role="avg-gain"></div>`)}
-        `;
-        window.MeasurementComparison.wire(panel, { metrics, location, plots: summary.plots,
-            parcelCount: summary.parcelCount, parcelFloorAreas: summary.parcelFloorAreas });
-        return true;
     }
 
     // Show only the given parcels and what stands on them, after showing again what the view hid
@@ -1928,6 +1798,7 @@
     const clickStackAdapter = {
         activate(kind, instance, body) {
             if (!instance || !body) return;
+            lastParcelCount = null;
             if (kind !== 'designs') withStackDriving(() => {
                 clearIsolation();
                 window.clearProposalHighlights?.();
@@ -1942,7 +1813,10 @@
                 if (proposal && hostProposalDetails(body)) {
                     withStackDriving(() => window.showProposalInfo?.(proposal, null, null, { hosted: true, presentation: 'details' }));
                 }
-                if (proposal && updateProposalInfoPanel(proposal)) body.appendChild(parcelInfoPanelEl);
+                if (proposal) {
+                    lastParcelCount = window.__siteStats.boundParcelIds(proposal).length;
+                    window.DesignStats?.mount(body, proposal, { layoutNote: () => suggestedProposalPanelText(proposal) });
+                }
                 // The same Flats page as the map's Design section (building-ownership.js).
                 window.BuildingOwnership?.mountDesign(body, instance);
             } else if (kind === 'parcels' || kind === 'formed') {
@@ -1991,7 +1865,7 @@
         release({ keepSelection = false } = {}) {
             endParcelView();
             clearStackFocus();
-            parcelInfoPanelEl?.remove();
+            lastParcelCount = null;
             if (stackProposalDetails) {
                 const details = stackProposalDetails;
                 stackProposalDetails = null;
@@ -12940,7 +12814,6 @@
         isolationHidden = [];
         isolationResetEl = null;
         isolationBannerEl = null;
-        parcelInfoPanelEl = null;
         facadeCheckbox = null;
         facadeStyleSelect = null;
         facadeNote = null;

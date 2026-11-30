@@ -198,10 +198,11 @@
             name.className = 'click-stack__row-title';
             wrap.setAttribute('aria-labelledby', name.id);
             name.textContent = rowTitle(section.multi ? { ...section, multi: false, count: 1 } : section);
+            const selectorSection = model.sectionForSelector(stack, section);
             const detail = doc.createElement('span');
             detail.className = 'click-stack__row-detail';
             detail.textContent = instance.label || '';
-            if (section.multi && (section.kind !== 'designs' || expanded)) name.textContent += ` (${section.count})`;
+            if (selectorSection.multi && (section.kind !== 'designs' || expanded)) name.textContent += ` (${section.count})`;
             const chevron = doc.createElement('i');
             chevron.className = 'click-stack__chevron fas fa-chevron-down';
             chevron.setAttribute('aria-hidden', 'true');
@@ -246,7 +247,7 @@
                 body.id = `three-click-stack-${section.kind}-content`;
                 body.setAttribute('role', 'region');
                 body.setAttribute('aria-labelledby', name.id);
-                if (keepBody) global.ClickStackRelations?.updateSelector(model.sectionForSelector(stack, section), body, global, state.input?.plans);
+                if (keepBody) global.ClickStackRelations?.updateSelector(selectorSection, body, global, state.input?.plans);
                 card.appendChild(body);
             } else {
                 const body = doc.createElement('div');

@@ -224,6 +224,11 @@
         page.classList.add('property-offer-panel', 'building-ownership');
         page.replaceChildren();
         if (state.status !== 'ready') { const p = el('p', 'sheet-note', t('building.loading', 'Reading the offers and requests for this building…')); p.setAttribute('role', 'status'); page.append(p); return; }
+        if (state.scope.design) {
+            const count = state.groups.reduce((total, group) => total + group.flats.length, 0);
+            const label = `${t('building.flats', 'Flats')} (${count})`;
+            if (page.dataset.stackPageLabel !== label) page.dataset.stackPageLabel = label;
+        }
         if (state.holders?.status === 'no-lens') page.append(el('p', 'sheet-note', t('noLens', 'You have not chosen whom you trust yet. Choose lens members to see who holds this.')));
         if (state.holders?.status === 'failed') page.append(el('p', 'sheet-note', state.holders.error));
         if (state.failed) page.append(el('p', 'sheet-note', t('building.partlyFailed', 'Some offers or requests for this building could not be read.')));

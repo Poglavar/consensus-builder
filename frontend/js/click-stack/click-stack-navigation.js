@@ -6,9 +6,9 @@
     const sessions = new WeakMap();
     const remembered = new Map();
     const t = key => win.i18n.t(`clickStackNavigation.${key}`);
-    function listLabel(kind, node) {
+    function listLabel(kind, node, sectionKind) {
         const list = node.matches('.click-stack__choices') ? node : node.querySelector('.click-stack__choices');
-        if (!['designs', 'plans', 'agreements'].includes(kind) || !list) return t(kind);
+        if (!list || (!['designs', 'plans', 'agreements'].includes(kind) && !(sectionKind === 'designs' && kind === 'parcels'))) return t(kind);
         return `${t(kind)} (${list.dataset.itemCount}${list.dataset.more === 'true' ? '+' : ''})`;
     }
     const icon = name => { const el = document.createElement('i'); el.className = name; el.setAttribute('aria-hidden', 'true'); return el; };
@@ -118,6 +118,7 @@
                 tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1;
             });
             if (active === 'parcel-measurements-tab' || active === 'measurements') win.ParcelMeasurements?.opened(body);
+            if (kind === 'designs' && active === 'stats') win.DesignStats?.opened(body);
         }
         function sync() {
             if (!body.isConnected) return;
@@ -165,7 +166,7 @@
                             const tab = node.querySelector(`[aria-controls="${panel.id}"]`);
                             add(`relation-${panel.dataset.kind}`, tab?.textContent.trim() || t(panel.dataset.kind), node, tab);
                         }
-                    } else add(`relation-${node.dataset.kind}`, listLabel(node.dataset.kind, node), node);
+                    } else add(`relation-${node.dataset.kind}`, listLabel(node.dataset.kind, node, kind), node);
                 } else if (node.classList.contains('click-stack__membership-details')) add('relation-designs', listLabel('designs', node), node);
                 else if (node.classList.contains('click-stack__actions') || node.matches('.click-stack__agreement-more, button')) add('actions', t('actions'), node);
                 else add('info', t('info'), node);
@@ -187,6 +188,8 @@
             const next = pages.map(page => `${page.key}:${page.label}:${coined(page)}`).join('|');
             if (signature !== next) {
                 signature = next;
+                const currentFocus = body.ownerDocument.activeElement;
+                const focusedPage = nav.contains(currentFocus) ? currentFocus.dataset.page : null;
                 nav.replaceChildren(...pages.map(page => {
                     const tab = button(page.label, 'cb-tab', () => select(page.key));
                     tab.textContent = page.label; tab.dataset.page = page.key;
@@ -194,6 +197,7 @@
                     tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', body.id);
                     return tab;
                 }));
+                if (focusedPage) [...nav.children].find(tab => tab.dataset.page === focusedPage)?.focus({ preventScroll: true });
             }
             if (nav.parentNode !== body) {
                 const persistent = [...body.children].filter(node => node.hasAttribute('data-stack-persistent'));

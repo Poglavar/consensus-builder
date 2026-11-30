@@ -13,7 +13,12 @@
         });
     }
 
-    function readBuildings(box, key) {
+    function buildingReadKey(box) {
+        const { sources, combine } = root.buildingCellsFor(box);
+        return JSON.stringify([box, sources, combine]);
+    }
+
+    function readBuildings(box, key = buildingReadKey(box)) {
         if (buildingReads.has(key)) return buildingReads.get(key);
         const read = root.BuildingSourceClient.loadBox({ kind: 'near', box }).then(result => {
             if (!result.complete) return null;
@@ -114,8 +119,7 @@
 
     function updateBuilt(host, context) {
         const box = context.box ??= root.turf.bbox(context.feature);
-        const { sources, combine } = root.buildingCellsFor(box);
-        const key = JSON.stringify([box, sources, combine]);
+        const key = buildingReadKey(box);
         if (context.buildingKey === key) return;
         context.buildingKey = key;
         context.dirty = true;
@@ -156,5 +160,5 @@
     root.addEventListener('planninggeometrychange', () => refresh('planning'));
     root.addEventListener('proposedBuildingsUpdated', () => refresh('proposed'));
     root.document.addEventListener('building-layers-changed', () => refresh('built'));
-    root.ParcelMeasurements = { prepare, opened, permittedMetrics };
+    root.ParcelMeasurements = { prepare, opened, permittedMetrics, readBuildings, footprint };
 })(window);

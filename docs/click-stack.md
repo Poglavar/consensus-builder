@@ -71,10 +71,10 @@ relationship lists, specialized pages and Tools. Existing panel tabs are promote
 this bar, retaining their editors, controls, loading behavior and state:
 
 - Designs: Actions, Info, Input parcels / Output parcels for a parcel layout,
-  and tabs for related Plans and parcels where present. Published building designs have a Flats tab
-  for flat offers, developer rounds and holding requests. Cadastral land ownership is in the parcel's
-  Ownership tab. Stats shows figures and sliders in
-  both 3D views. On the Map it opens the same design's Stats tab in 3D Model.
+  and tabs for related Plans and parcels where present. The Parcels tab counts its list rows.
+  Published building designs have a Flats tab that counts the flats listed in offers, developer rounds
+  or holding requests. Cadastral land ownership is in the parcel's Ownership tab. Stats uses the same
+  measurements and cost assumptions on the Map, in Model and in Photo.
 - Plans: Actions, Info, Stats & analysis, Designs and Agreements. **Stats & analysis** opens
   Plan stats and the same critic choices as Lists for the selected revision. Actions offers **Apply to map** while a member is
   off the map and **Unapply** while one is on it; Unapply takes the plan's designs off in one

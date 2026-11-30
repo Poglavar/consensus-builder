@@ -21,7 +21,7 @@ test('a published building design lists indexed flats in its own tab', async ({ 
   });
   await openCity(page);
   const id = await createBuilding(page);
-  await expect(stackSection(page, 'designs').getByRole('tab', { name: 'Flats', exact: true })).toHaveCount(0);
+  await expect(stackSection(page, 'designs').getByRole('tab', { name: /^Flats/ })).toHaveCount(0);
   const content = await page.evaluate(id => {
     const w = window as any;
     const proposal = w.proposalStorage.getProposal(id);
@@ -37,7 +37,7 @@ test('a published building design lists indexed flats in its own tab', async ({ 
   const design = stackSection(page, 'designs');
   await expect(design.locator('.click-stack__selector option').filter({ hasText: 'Published apartments' })).toHaveCount(1);
   await selectNativeOption(design.locator('.click-stack__selector'), cid);
-  const flats = design.getByRole('tab', { name: 'Flats', exact: true });
+  const flats = design.getByRole('tab', { name: 'Flats (1)', exact: true });
   await flats.press('Enter');
   await expect(design.getByRole('tab', { name: 'Ownership', exact: true })).toHaveCount(0);
   const panel = design.locator('.building-ownership__page');
@@ -46,6 +46,15 @@ test('a published building design lists indexed flats in its own tab', async ({ 
   const href = await panel.getByRole('link', { name: 'View the flat in X-ray' }).getAttribute('href');
   expect(new URL(href!).searchParams.get('xrayBuilding')).toBe(`design::${cid}::0`);
 
+  await design.getByRole('tab', { name: 'Parcels (1)', exact: true }).press('Enter');
+  await expect(design.locator('.click-stack__choices[data-kind="parcels"] .click-stack__chip')).toHaveCount(1);
+  await design.getByRole('tab', { name: 'Stats', exact: true }).press('Enter');
+  const mapStats = design.locator('[data-design-stats]');
+  const mapFloorArea = mapStats.getByRole('row', { name: /Floor area/ }).getByRole('cell').last();
+  await expect(mapFloorArea).toHaveText(/[1-9].*m²/);
+  const expectedFloorArea = await mapFloorArea.innerText();
+  await expect(mapStats.getByRole('button', { name: 'Switch to 3D Model to use this' })).toHaveCount(0);
+
   await page.locator('#mode-3d-toggle').click();
   await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 20_000 });
   await expect.poll(() => page.evaluate(cid => {
@@ -53,8 +62,10 @@ test('a published building design lists indexed flats in its own tab', async ({ 
     return w.showThreeModeDesign(w.DesignSync.localCopyOf(cid).proposalId);
   }, cid)).toBe(true);
   const modelDesign = page.locator('#three-click-stack .click-stack__section[data-kind="designs"]');
-  await modelDesign.getByRole('tab', { name: 'Flats', exact: true }).press('Enter');
+  await modelDesign.getByRole('tab', { name: 'Flats (1)', exact: true }).press('Enter');
   await expect(modelDesign.locator('.building-ownership__row')).toContainText('For sale');
+  await modelDesign.getByRole('tab', { name: 'Stats', exact: true }).press('Enter');
+  await expect(modelDesign.locator('[data-design-stats]').getByRole('row', { name: /Floor area/ }).getByRole('cell').last()).toHaveText(expectedFloorArea);
 });
 
 test('a building’s Ownership tab lists its plot and the flats the indexes name, with a coin while one is for sale', async ({ mockApi: page }) => {
