@@ -1959,10 +1959,11 @@
                 "noData": "No owner data",
                 "loading": "Loading real ownership data…",
                 "simulated": "Simulated owner",
-                "error": "Unable to load real owner data.",
+                "error": "Unable to load public ownership data.",
                 "placeholder": "Owner {{id}}",
-                "appliedDesign": "Applied design",
-                "ossSource": "DGU · OSS Uređena zemlja (shares normalized by the app)",
+                "publicSource": "Public parcel data",
+                "shareUnavailable": "Share unavailable",
+                "retrievedAt": "Retrieved",
                 "agentMissing": "Agent not found ({{id}})"
             },
             "proposalsSection": {
@@ -11186,6 +11187,8 @@
         "cancelOffer": "Withdraw offer",
         "expire": "Return the escrow",
         "saved": "Done.",
+        "ownershipSource": "Ownership source",
+        "myLens": "My lens",
         "chooseLens": "Choose lens members",
         "states": {
             "draft": "Draft on this device",

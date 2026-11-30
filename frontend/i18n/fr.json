@@ -3642,10 +3642,11 @@
                 "noData": "Aucune donnée sur les propriétaires",
                 "loading": "Chargement des données réelles de propriété…",
                 "simulated": "Propriétaire simulé",
-                "error": "Impossible de charger les données des propriétaires réels.",
+                "error": "Impossible de charger les données publiques de propriété.",
                 "placeholder": "Propriétaire {{id}}",
-                "appliedDesign": "Projet appliqué",
-                "ossSource": "DGU · OSS Uređena zemlja (quotes-parts normalisées par l’application)",
+                "publicSource": "Données parcellaires publiques",
+                "shareUnavailable": "Quote-part indisponible",
+                "retrievedAt": "Consulté",
                 "agentMissing": "Agent introuvable ({{id}})"
             },
             "setProposals": {
@@ -11193,6 +11194,8 @@
         "cancelOffer": "Retirer l’offre",
         "expire": "Restituer le séquestre",
         "saved": "C’est fait.",
+        "ownershipSource": "Source de propriété",
+        "myLens": "Mon filtre de confiance",
         "chooseLens": "Choisir des membres du prisme",
         "states": {
             "draft": "Brouillon sur cet appareil",

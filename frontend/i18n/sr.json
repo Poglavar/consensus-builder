@@ -1971,10 +1971,11 @@
                 "noData": "Nema podataka o vlasnicima",
                 "loading": "Učitavanje stvarnih podataka o vlasniku…",
                 "simulated": "Simulirani vlasnik",
-                "error": "Nije moguće učitati stvarne podatke o vlasniku.",
+                "error": "Није могуће учитати јавне податке о власништву.",
                 "placeholder": "Vlasnik {{id}}",
-                "appliedDesign": "Примењени пројекат",
-                "ossSource": "DGU · OSS Uređena zemlja (уделе је нормализовала апликација)",
+                "publicSource": "Јавни подаци о парцелама",
+                "shareUnavailable": "Удео није доступан",
+                "retrievedAt": "Преузето",
                 "agentMissing": "Agent nije pronađen ({{id}})"
             },
             "proposalsSection": {
@@ -11246,6 +11247,8 @@
         "cancelOffer": "Povuci ponudu",
         "expire": "Vrati depozit",
         "saved": "Gotovo.",
+        "ownershipSource": "Извор података о власништву",
+        "myLens": "Моје сочиво",
         "chooseLens": "Izaberi članove sočiva",
         "states": {
             "draft": "Nacrt na ovom uređaju",

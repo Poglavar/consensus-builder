@@ -3752,10 +3752,11 @@
                 "noData": "لا توجد بيانات مالك",
                 "loading": "جار تحميل بيانات الملكية الفعلية…",
                 "simulated": "مالك محاكى",
-                "error": "تعذر تحميل بيانات المالك الفعلية.",
+                "error": "تعذّر تحميل بيانات الملكية العامة.",
                 "placeholder": "المالك {{id}}",
-                "appliedDesign": "التصميم المطبّق",
-                "ossSource": "DGU · OSS Uređena zemlja (الحصص موحّدة بواسطة التطبيق)",
+                "publicSource": "بيانات قطع الأراضي العامة",
+                "shareUnavailable": "الحصة غير متاحة",
+                "retrievedAt": "تاريخ الاسترجاع",
                 "agentMissing": "لم يعثر على الوكيل ({{id}})"
             },
             "setProposals": {
@@ -11496,6 +11497,8 @@
         "cancelOffer": "سحب العرض",
         "expire": "إعادة مبلغ الضمان",
         "saved": "تم.",
+        "ownershipSource": "مصدر بيانات الملكية",
+        "myLens": "عدستي",
         "chooseLens": "اختر أعضاء العدسة",
         "states": {
             "draft": "مسودة على هذا الجهاز",

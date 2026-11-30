@@ -1982,10 +1982,11 @@
                 "noData": "Sin datos de propietarios",
                 "loading": "Cargando datos reales de propiedad…",
                 "simulated": "Propietario simulado",
-                "error": "No se pudieron cargar los datos reales de propiedad.",
+                "error": "No se pudieron cargar los datos públicos de titularidad.",
                 "placeholder": "Propietario {{id}}",
-                "appliedDesign": "Diseño aplicado",
-                "ossSource": "DGU · OSS Uređena zemlja (cuotas normalizadas por la aplicación)",
+                "publicSource": "Datos parcelarios públicos",
+                "shareUnavailable": "Cuota no disponible",
+                "retrievedAt": "Consultado",
                 "agentMissing": "Agente no encontrado ({{id}})"
             },
             "proposalsSection": {
@@ -11214,6 +11215,8 @@
         "cancelOffer": "Retirar la oferta",
         "expire": "Devolver el depósito en garantía",
         "saved": "Hecho.",
+        "ownershipSource": "Fuente de titularidad",
+        "myLens": "Mi lente",
         "chooseLens": "Elegir miembros de la lente",
         "states": {
             "draft": "Borrador en este dispositivo",

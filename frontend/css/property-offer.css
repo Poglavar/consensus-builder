@@ -18,7 +18,11 @@
 .property-offer-panel__facts dt { color: var(--cb-text-muted); }
 .property-offer-panel__facts dd { margin: 0; text-align: end; overflow-wrap: anywhere; }
 .property-offer-panel__section { display: grid; gap: var(--cb-space-2); min-width: 0; }
+.property-offer-panel__section[hidden] { display: none; }
 .property-offer-panel__section h4 { margin: 0; }
+.property-ownership-source { display: grid; gap: var(--cb-space-1); font-weight: var(--cb-weight-semibold); }
+.property-ownership-source__select { width: 100%; min-width: 0; }
+.parcel-owner-share { overflow-wrap: anywhere; max-width: 50%; text-align: end; }
 .property-offer-panel__parcels, .property-offer-panel__payouts { display: grid; gap: var(--cb-space-2); list-style: none; margin: 0; padding: 0; }
 .property-offer-panel__parcels li, .property-offer-panel__payouts li { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--cb-space-2); min-width: 0; }
 .property-offer-panel__parcels li > span, .property-offer-panel__payouts li > span { color: var(--cb-text-muted); }

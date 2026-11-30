@@ -3,6 +3,10 @@
 How a city's parcel ownership reaches the parcel panel, and how to add one: write an adapter, or
 link your own endpoint. One route serves every city; the parcel's source decides who answers.
 
+The parcel panel's Ownership source selector displays the adapter's owner rows, reported shares,
+attribution and dates. **My lens** displays the signed statements of the reader's selected members.
+When the public source reports no share for a row, the panel shows **Share unavailable**.
+
 **Display data only.** What this layer returns is what a public register says, shown to help people
 read a parcel. It is not a claim the app trusts. Signed, trusted ownership is a separate channel: a
 lens member's `ParcelOwnership` attestation, issued to an owner's wallet after an identity check

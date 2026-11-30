@@ -3,6 +3,18 @@ import { openCity, openParcel, createSpace, publishOn, parcelTab, stackSection, 
 import { mockBuildingScene } from '../helpers/mocks/building-data';
 
 async function openDetails(page: any) {
+  await page.route('**/parcel-ownership/oss-wfs/**', (route: any) => route.fulfill({ json: {
+    contract: 'parcel-ownership/1',
+    sourceId: 'oss-wfs',
+    parcelId: PARCEL_ID,
+    attribution: 'Državna geodetska uprava · OSS Uređena zemlja',
+    observedAt: '2024',
+    retrievedAt: '2026-02-28T12:21:16.412Z',
+    owners: [
+      { name: 'Example holder', shareText: '1/3', sharePercent: 33.3333, ownerType: 'private individual' },
+      { name: 'Other holder', shareText: null, sharePercent: null, ownerType: 'private individual' },
+    ],
+  } }));
   await openCity(page);
   await openParcel(page);
   await parcelTab(page, 'info-tab').click();
@@ -22,12 +34,23 @@ test.describe('Parcel info panel tabs @core', () => {
 
       const expectOwnershipGrid = async (host: ReturnType<typeof page.locator>) => {
         const owners = host.locator('.parcel-owner-section');
-        await expect(owners.getByRole('heading', { name: 'Owners (1)' })).toBeVisible();
-        await expect(owners.locator('.parcel-owner-source')).toContainText('DGU · OSS Uređena zemlja');
-        await expect(owners.locator('.owner-row')).toHaveText(/Private owner.*1\/1/s);
+        const source = host.getByRole('combobox', { name: 'Ownership source' });
+        await expect(source).toHaveValue('public');
+        await expect(source.locator('option:checked')).toHaveText('DGU · OSS Uređena zemlja');
+        await expect(owners.getByRole('heading', { name: 'Owners (2)' })).toBeVisible();
+        await expect(owners.locator('.parcel-owner-source')).toContainText('OSS Uređena zemlja');
+        await expect(owners.getByText('Source observed · 2024')).toBeVisible();
+        await expect(owners.locator('.owner-row')).toHaveText([/Example holder.*1\/3/s, /Other holder.*Share unavailable/s]);
         const headingOrder = await host.locator('.property-offer-panel h4:visible').allTextContents();
-        expect(headingOrder.slice(0, 3)).toEqual(['Owners (1)', 'According to your lens', 'Offers on it']);
-        await expect(host.getByRole('button', { name: 'Choose lens members' })).toBeVisible();
+        expect(headingOrder.slice(0, 2)).toEqual(['Owners (2)', 'Offers on it']);
+        const chooseLens = host.getByRole('button', { name: 'Choose lens members' });
+        await expect(chooseLens).toBeHidden();
+        await source.selectOption('lens');
+        await expect(owners).toBeHidden();
+        await expect(chooseLens).toBeVisible();
+        await expect(host.getByRole('heading', { name: 'Offers on it' })).toBeVisible();
+        await source.selectOption('public');
+        await expect(owners).toBeVisible();
         const actions = host.locator('.cb-actions--grid');
         const buttons = actions.getByRole('button');
         await expect(buttons).toHaveCount(4);
@@ -86,6 +109,7 @@ test.describe('Parcel info panel tabs @core', () => {
     });
     await parcelTab(page, 'ownership-tab').press('Enter');
     const ownership = stackSection(page, 'parcels');
+    await ownership.getByRole('combobox', { name: 'Ownership source' }).selectOption('lens');
     const choose = ownership.getByRole('button', { name: 'Choose lens members' });
     const editor = page.getByRole('dialog', { name: 'The lens through which I see the world' });
 
@@ -122,7 +146,7 @@ test.describe('Parcel info panel tabs @core', () => {
 
     await page.goto(copied.href, { waitUntil: 'domcontentloaded' });
     await expect(parcelTab(page, 'ownership-tab')).toHaveAttribute('aria-selected', 'true', { timeout: 20_000 });
-    await expect(page.getByRole('heading', { name: 'Owners (1)' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Owners (2)' })).toBeVisible();
     await parcelTab(page, 'info-tab').press('Enter');
     expect(new URL(page.url()).searchParams.get('parcelTab')).toBe('info');
     await page.reload({ waitUntil: 'domcontentloaded' });

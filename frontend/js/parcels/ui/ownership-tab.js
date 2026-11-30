@@ -34,7 +34,7 @@
     }
 
     function render() {
-        const host = doc.getElementById('parcel-ownership-offers');
+        const host = doc.getElementById('parcel-ownership-sheet');
         if (!host) return;
         host.replaceChildren();
         if (!state.asset) {
@@ -44,7 +44,7 @@
             host.append(note);
             return;
         }
-        global.PropertyAssetDialog.mount(host, { asset: state.asset, city: state.city });
+        global.PropertyAssetDialog.mount(host, { asset: state.asset, city: state.city, parcelOwnership: true });
     }
 
     // The panel shows a parcel (or none): read whether it has an offer on chain, and redraw the open tab.
@@ -55,12 +55,6 @@
         const rawCity = global.CityConfigManager?.getCurrentCityId?.() || global.resolveCurrentCityCode?.() || null;
         state.city = rawCity ? (global.normalizeCityCodeForApi?.(rawCity) || rawCity) : null;
         state.asset = state.parcelId ? assetOf(state.parcelId) : null;
-        const ownerHost = doc.getElementById('parcel-owner-list');
-        if (ownerHost) {
-            const list = doc.createElement('div');
-            ownerHost.replaceChildren(list);
-            if (state.parcelId) void global.ParcelsOwnershipUi.mountOwnerList(list, state.parcelId, feature);
-        }
         setLive(false);
         if (isOpen()) render();
         if (!state.asset) return;

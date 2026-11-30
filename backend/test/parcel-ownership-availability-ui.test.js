@@ -41,7 +41,7 @@ function loadOwnershipUi({ ownership = false, gameRunning = false } = {}) {
 }
 
 describe('geometry-only parcel ownership UI', () => {
-    it('shows unknown ownership without placeholder owners, shares, counts, or lookup requests', async () => {
+    it('skips public lookup and placeholder owners for geometry-only parcels', async () => {
         const { ui, target, scope } = loadOwnershipUi();
 
         expect(ui.shouldUseRealParcelOwners()).toBe(false);
@@ -51,24 +51,9 @@ describe('geometry-only parcel ownership UI', () => {
         expect(await ui.fetchOwnerDataForParcel('GEOM-1')).toEqual({ owners: [], slots: [] });
         expect(await ui.ensureParcelOwnerSlots('GEOM-1')).toEqual([]);
 
-        await ui.mountOwnerList(target, 'GEOM-1');
-
-        expect(target.innerHTML).toContain('Unknown');
-        expect(target.innerHTML).not.toMatch(/Single owner|100%/);
-        expect(target.innerHTML).not.toContain('Owners</span> (');
+        expect(ui.publicOwnershipSource('GEOM-1')).toBeNull();
+        expect(target.innerHTML).toBe('');
         expect(scope.fetch).not.toHaveBeenCalled();
-        expect(ui.buildRealOwnerRowsHtml([])).toContain('Unknown owner');
-        expect(ui.buildRealOwnerRowsHtml([])).not.toContain('100%');
-    });
-
-    it('preserves real owner and share rendering for sources that support ownership', () => {
-        const { ui } = loadOwnershipUi({ ownership: true });
-
-        const html = ui.buildRealOwnerRowsHtml([{ name: 'A. Example', actualShareText: '50%' }]);
-        expect(html).toContain('A. Example');
-        expect(html).toContain('50%');
-        expect(html).toContain('class="owner-row"');
-        expect(html).not.toContain('style=');
     });
 
     it('keeps an adapter-provided canonical ownerType in the rendered badge', async () => {
@@ -82,20 +67,28 @@ describe('geometry-only parcel ownership UI', () => {
         scope.fetch.mockResolvedValue({
             ok: true,
             json: async () => ({
+                contract: 'parcel-ownership/1',
                 attribution: 'NYC tax roll',
+                observedAt: '2024',
                 owners: [
-                    { name: 'Acme Holdings LLC', ownerType: 'company', percentageShare: 100 },
-                    { name: 'Zero share', ownerType: 'private individual', percentageShare: 0 }
+                    { name: 'Acme Holdings LLC', ownerType: 'company', shareText: '1/3', sharePercent: 33.3333 },
+                    { name: 'Company without share', ownerType: 'company', shareText: null, sharePercent: null },
+                    { name: 'Zero share', ownerType: 'private individual', shareText: '0/1', sharePercent: 0 }
                 ]
             })
         });
 
-        await ui.mountOwnerList(target, 'US-NY-1');
+        const source = ui.publicOwnershipSource('US-NY-1');
+        expect(source.label).toContain('New York State Tax Parcels');
+        await ui.mountPublicOwners(target, 'US-NY-1', source.id);
 
         expect(target.innerHTML).toContain('ownership-type-company');
-        expect(target.innerHTML).toContain('Owners</span> (1)');
+        expect(target.innerHTML).toContain('Owners</span> (2)');
         expect(target.innerHTML).toContain('NYC tax roll');
-        expect(target.innerHTML).toContain('100%');
+        expect(target.innerHTML).toContain('Source observed · 2024');
+        expect(target.innerHTML).toContain('1/3');
+        expect(target.innerHTML).toContain('Share unavailable');
+        expect(target.innerHTML).not.toContain('33.3333%');
         expect(target.innerHTML).not.toContain('Zero share');
     });
 
@@ -108,10 +101,10 @@ describe('geometry-only parcel ownership UI', () => {
             ownershipRequestPath: (sourceId, parcelId) => `/parcel-ownership/${sourceId}/${parcelId}`,
             ownersFromOwnershipRecord: record => record.owners
         };
-        scope.fetch.mockResolvedValue({ ok: true, json: async () => ({ owners: [] }) });
+        scope.fetch.mockResolvedValue({ ok: true, json: async () => ({ contract: 'parcel-ownership/1', owners: [] }) });
 
         expect(await ui.getRealParcelOwners('SR-703648-1119/1')).toEqual([]);
-        await ui.mountOwnerList(target, 'SR-703648-1119/2');
+        await ui.mountPublicOwners(target, 'SR-703648-1119/2', 'parcel-bg');
         expect(target.innerHTML).toContain('No owner data');
         expect(target.innerHTML).not.toMatch(/Single owner|100%/);
         expect(target.innerHTML).not.toContain('Owners</span> (');
@@ -119,14 +112,16 @@ describe('geometry-only parcel ownership UI', () => {
     });
 
     it('translates its strings through the page i18n when no tParcel helper exists (the app defines none)', async () => {
-        const { ui, target, scope } = loadOwnershipUi({ ownership: false });
+        const { ui, target, scope } = loadOwnershipUi({ ownership: true });
         delete scope.tParcel;
-        scope.i18n = { t: key => ({ 'common.unknownOwner': 'Nepoznat vlasnik', 'common.unknown': 'Nepoznato' }[key] || key) };
+        scope.i18n = { t: key => ({ 'panel.parcel.owner.noData': 'Nema podataka o vlasnicima' }[key] || key) };
+        scope.getBackendBase = () => 'http://backend.test';
+        scope.__parcelOwnershipRequest = { ownershipRequestPath: () => '/parcel-ownership/oss-wfs/HR-1' };
+        scope.fetch.mockResolvedValue({ ok: false, status: 404 });
 
-        await ui.mountOwnerList(target, 'GEOM-1');
+        await ui.mountPublicOwners(target, 'HR-1', 'oss-wfs');
 
-        expect(target.innerHTML).toContain('Nepoznato');
-
+        expect(target.innerHTML).toContain('Nema podataka o vlasnicima');
     });
 
     it('keeps simulated owner slots available in game mode when the city source has no ownership data', async () => {
@@ -143,7 +138,6 @@ describe('geometry-only parcel ownership UI', () => {
         expect(data.owners).toEqual([]);
         expect(data.slots).toHaveLength(1);
         expect(await ui.ensureParcelOwnerSlots('GEOM-1')).toHaveLength(1);
-        expect(ui.buildRealOwnerRowsHtml([])).toContain('Single owner');
         expect(scope.fetch).not.toHaveBeenCalled();
     });
 });

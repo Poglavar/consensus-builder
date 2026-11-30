@@ -5,13 +5,15 @@
     // Ownership responses are metadata, not parcel features. Keeping them in a dedicated cache
     // prevents UI enrichment from becoming a second mutable copy of parcel geometry.
     const parcelOwnershipMetadata = new Map();
-    // Publishers of the owner rows embedded by the database parcel adapters.
-    const embeddedOwnerSources = new Map([
+    // Short names for the publishers behind the ownership adapters.
+    const publicOwnerLabels = new Map([
         ['oss-wfs', 'DGU · OSS Uređena zemlja'],
         ['parcel-ba', 'Gobierno de la Ciudad de Buenos Aires · Catastro'],
+        ['parcel-bg', 'Republički geodetski zavod (RGZ)'],
         ['parcel-lj', 'Geodetska uprava Republike Slovenije (GURS)'],
         ['parcel-nyc', 'New York State Tax Parcels · NYC Department of Finance']
     ]);
+    const pendingOwnershipRecords = new Map();
 
     // Strings go through the page's i18n (global.tParcel when a host defines one, else i18n.t);
     // the English text is only the fallback when a key is missing.
@@ -29,27 +31,20 @@
         return fallback || key || '';
     };
 
-    function ownershipMetadata(parcelId, createIfMissing = false, feature = null) {
+    function ownershipMetadata(parcelId, createIfMissing = false) {
         const normalizedId = parcelId && parcelId.toString ? parcelId.toString().trim() : '';
         if (!normalizedId) return null;
         if (parcelOwnershipMetadata.has(normalizedId)) return parcelOwnershipMetadata.get(normalizedId);
-        const source = feature || global.LiveParcelFabric?.get?.(normalizedId)
+        const source = global.LiveParcelFabric?.get?.(normalizedId)
             || global.CadastralParcelRepository?.get?.(normalizedId)
             || null;
         const props = source?.properties || {};
-        const config = global.CityConfigManager?.getCurrentCityConfig?.()?.parcels;
-        const sourceId = props.parcelSource?.sourceId || global.__parcelOwnershipRequest?.parcelSourceIdFor(config, normalizedId);
         const metadata = {
             ownershipDetails: props.ownershipDetails ? { ...props.ownershipDetails } : {},
             ownershipList: Array.isArray(props.ownershipList) ? props.ownershipList.slice() : null,
-            ownershipType: props.ownershipType || null,
-            attribution: props.producedByProposalId
-                ? tParcel('panel.parcel.owner.appliedDesign', {}, 'Applied design')
-                : sourceId === 'oss-wfs' && props.ownershipList?.length
-                    ? tParcel('panel.parcel.owner.ossSource', {}, 'DGU · OSS Uređena zemlja (shares normalized by the app)')
-                    : embeddedOwnerSources.get(sourceId) || sourceId || null
+            ownershipType: props.ownershipType || null
         };
-        if (feature && Array.isArray(props.owners) && !metadata.ownershipList?.length && !metadata.ownershipDetails.owners?.length) {
+        if (Array.isArray(props.owners) && !metadata.ownershipList?.length && !metadata.ownershipDetails.owners?.length) {
             metadata.ownershipDetails.owners = normalizeOwnersForStore(props.owners);
         }
         const hasSource = source && (metadata.ownershipList || metadata.ownershipType
@@ -449,75 +444,16 @@
         throw lastError;
     }
 
-    function buildRealOwnerRowsHtml(owners) {
-        if (!supportsParcelOwnership()) {
-            const unknownOwner = tParcel('common.unknownOwner', {}, 'Unknown owner');
-            return `<span data-i18n-key="common.unknownOwner">${unknownOwner}</span>`;
-        }
-        const fallbackLabel = tParcel('panel.parcel.owner.single', {}, 'Single owner');
-        const normalizedOwners = Array.isArray(owners) && owners.length > 0
-            ? owners
-            : [{ name: fallbackLabel, actualShareText: '100%', shareDetail: '', placeholder: true }];
-
-        return normalizedOwners.map(owner => {
-            // Handle both name and ownerLabel (backend format)
-            const rawName = (owner && owner.name ? owner.name.trim() : '')
-                || (owner && owner.ownerLabel ? owner.ownerLabel.trim() : '');
-            const isPlaceholder = !!(owner && owner.placeholder);
-            const isUnknown = /^unknown owner$/i.test(rawName);
-            const name = (isPlaceholder || isUnknown || !rawName)
-                ? fallbackLabel
-                : localizeGenericOwnerName(rawName, fallbackLabel);
-
-            // Handle both actualShareText and percentageShare (backend format)
-            // Always prefer percentageShare if it exists, as it's the authoritative source from backend
-            let share = '';
-            if (owner && Number.isFinite(owner.percentageShare)) {
-                // Convert percentageShare to formatted string
-                // percentageShare is already in 0-100 range, use formatPercentValue directly
-                const pctValue = owner.percentageShare;
-                // Ensure we're working with the actual numeric value, not a string
-                const numValue = typeof pctValue === 'string' ? parseFloat(pctValue) : pctValue;
-                if (Number.isFinite(numValue)) {
-                    share = formatPercentValue(numValue);
-                }
-            }
-            if (!share && owner && owner.actualShareText) {
-                share = String(owner.actualShareText).trim();
-            }
-
-            const shareDetail = owner && owner.shareDetail ? owner.shareDetail.trim() : '';
-            const safeName = global.escapeHtml(name);
-            const fallbackShare = owner && owner.placeholder ? '100%' : '';
-            const safeShare = (share || fallbackShare)
-                ? global.escapeHtml(share || fallbackShare)
-                : '';
-            const safeDetail = shareDetail ? global.escapeHtml(shareDetail) : '';
-            const shareHtml = safeShare
-                ? `<span class="parcel-owner-share"${safeDetail ? ` title="${safeDetail}"` : ''}>${safeShare}</span>`
-                : '';
-            return `
-            <div class="owner-row">
-                <span>${safeName || (tParcel('common.unknownOwner', {}, 'Unknown owner'))}</span>
-                ${shareHtml}
-            </div>
-        `;
-        }).join('');
+    function publicOwnershipSource(parcelId, city) {
+        const manager = global.CityConfigManager;
+        const parcels = (city ? manager?.getCityConfig?.(city) : manager?.getCurrentCityConfig?.())?.parcels;
+        if (parcels?.ownership === false) return null;
+        const id = global.__parcelOwnershipRequest?.parcelSourceIdFor(parcels, parcelId);
+        if (!id) return null;
+        return { id, label: publicOwnerLabels.get(id) || tParcel('panel.parcel.owner.publicSource', {}, 'Public parcel data') };
     }
 
-    function localizeGenericOwnerName(rawName, fallbackName) {
-        const helper = global.__reparcellizationUiState?.resolveOwnerLabel;
-        if (typeof helper !== 'function') return rawName;
-        const translate = (key, fallback) => {
-            const value = global.i18n?.t?.(key);
-            return value && value !== key ? value : fallback;
-        };
-        return helper(rawName, fallbackName, translate).displayName;
-    }
-
-    async function fetchOwnersFromBackend(parcelId) {
-        const parcelsConfig = global.CityConfigManager?.getCurrentCityConfig?.()?.parcels;
-        if (parcelsConfig?.ownership === false) return [];
+    async function readOwnershipRecord(parcelId, sourceId) {
         if (typeof global.getBackendBase !== 'function') {
             throw new Error('Backend base helper unavailable for ownership lookup');
         }
@@ -527,15 +463,10 @@
         }
 
         // One route for every city: the parcel's source decides which ownership adapter answers.
-        const request = global.__parcelOwnershipRequest;
-        const sourceId = request.parcelSourceIdFor(parcelsConfig, parcelId);
-        if (!sourceId) {
-            const error = new Error(`No parcel source is known for ${parcelId}`);
-            error.statusCode = 404;
-            throw error;
-        }
-        const url = `${backendBase.replace(/\/$/, '')}${request.ownershipRequestPath(sourceId, parcelId)}`;
+        const path = global.__parcelOwnershipRequest.ownershipRequestPath(sourceId, parcelId);
+        const url = `${backendBase.replace(/\/$/, '')}${path}`;
         const response = await fetch(url, {
+            signal: global.AbortSignal?.timeout(25000),
             headers: {
                 'Accept': 'application/json'
             }
@@ -548,9 +479,25 @@
         }
 
         const record = await response.json();
-        const owners = request.ownersFromOwnershipRecord(record);
-        ownershipMetadata(parcelId, true).attribution = record.attribution || null;
-        return owners;
+        if (record?.contract !== 'parcel-ownership/1' || !Array.isArray(record.owners)) {
+            throw new Error('Ownership response is not a parcel-ownership/1 record');
+        }
+        return record;
+    }
+
+    function ownershipRecord(parcelId, sourceId) {
+        const key = JSON.stringify([sourceId, parcelId]);
+        if (!pendingOwnershipRecords.has(key)) {
+            pendingOwnershipRecords.set(key, readOwnershipRecord(parcelId, sourceId).finally(() => pendingOwnershipRecords.delete(key)));
+        }
+        return pendingOwnershipRecords.get(key);
+    }
+
+    async function fetchOwnersFromBackend(parcelId) {
+        const source = publicOwnershipSource(parcelId);
+        if (!source) return [];
+        const record = await ownershipRecord(parcelId, source.id);
+        return global.__parcelOwnershipRequest.ownersFromOwnershipRecord(record);
     }
 
     function buildOssOwnershipRequestUrls(parcelId, endpoint = 'https://oss.uredjenazemlja.hr/oss/public/cad/parcel-info') {
@@ -612,11 +559,8 @@
             && !(cadastreIds.length === 1 && cadastreIds[0] === cacheKey);
         if (isFormedLiveParcel) {
             const inherited = [];
-            const sources = new Set();
             for (const cadastreId of cadastreIds) {
-                const owners = await getRealParcelOwners(cadastreId);
-                inherited.push(...owners);
-                if (owners.length) sources.add(ownerAttribution(cadastreId));
+                inherited.push(...await getRealParcelOwners(cadastreId));
             }
             const seen = new Set();
             const owners = inherited.filter(owner => {
@@ -626,7 +570,6 @@
                 return true;
             });
             setStoredParcelOwners(cacheKey, owners);
-            ownershipMetadata(cacheKey).attribution = [...sources].join(' · ');
             return owners;
         }
 
@@ -667,7 +610,6 @@
                 parcelOwnerErrorCache.set(cacheKey, { statusCode: statusCode || 'unknown', timestamp: Date.now() });
                 try {
                     owners = await fetchOwnersFromOss(cacheKey);
-                    ownershipMetadata(cacheKey, true).attribution = 'OSS Uređena zemlja';
                     // Clear error cache on success
                     parcelOwnerErrorCache.delete(cacheKey);
                 } catch (ossError) {
@@ -790,79 +732,47 @@
         return getParcelOwnerSlots(normalizedId, { forceSimulated: true });
     }
 
-    function ownerAttribution(parcelId) {
-        return ownershipMetadata(parcelId)?.attribution || tParcel('common.unknown', {}, 'Unknown');
-    }
-
-    function hasVisibleShare(owner) {
-        if (Number.isFinite(owner.percentageShare)) return owner.percentageShare !== 0;
-        const shareText = owner.actualShareText || owner.ownership || owner.shareText || '';
-        return !/^\s*0(?:[.,]0+)?\s*(?:%|\/\s*[1-9]\d*)?\s*$/.test(shareText);
-    }
-
-    async function mountOwnerList(host, parcelId, feature) {
-        if (!host || !parcelId) return;
+    async function mountPublicOwners(host, parcelId, sourceId) {
         const escapeHtml = global.escapeHtml;
         const ownersLabel = tParcel('panel.parcel.metrics.owners', {}, 'Owners');
         const shareLabel = tParcel('panel.parcel.metrics.share', {}, 'Share');
-        const sourceLabel = tParcel('parcelSourceNotice.source', {}, 'Source');
-        const noData = tParcel('panel.parcel.owner.noData', {}, 'No owner data');
-        const render = ({ owners = null, attribution = '', message = '', loading = false } = {}) => {
-            const visibleOwners = owners?.filter(hasVisibleShare);
-            const types = new Set(visibleOwners?.filter(owner => !owner.placeholder).map(getOwnershipType));
-            const type = types.size > 1 ? 'mixed' : [...types][0];
-            const typeKey = type === 'private individual' ? 'individual' : type;
-            const typeLabel = typeKey ? tParcel(`panel.parcel.ownershipType.${typeKey}`, {}, typeKey[0].toUpperCase() + typeKey.slice(1)) : '';
-            const count = visibleOwners ? ` (${visibleOwners.length})` : '';
-            host.innerHTML = `
-                <section class="property-offer-panel__section parcel-owner-section">
-                    <div class="parcel-owner-header">
-                        <h4 class="parcel-owner-header-label"><span data-i18n-key="panel.parcel.metrics.owners">${escapeHtml(ownersLabel)}</span>${count}</h4>
-                        ${typeLabel ? `<span class="cb-badge parcel-ownership-type-label ownership-type-${escapeHtml(typeKey)}">${escapeHtml(typeLabel)}</span>` : ''}
-                        ${visibleOwners?.length ? `<span class="parcel-owner-header-label parcel-owner-header-share" data-i18n-key="panel.parcel.metrics.share">${escapeHtml(shareLabel)}</span>` : ''}
-                    </div>
-                    ${attribution ? `<p class="property-offer-panel__hint parcel-owner-source"><span data-i18n-key="parcelSourceNotice.source">${escapeHtml(sourceLabel)}</span> · ${escapeHtml(attribution)}</p>` : ''}
-                    ${visibleOwners?.length ? `<div class="parcel-owners-container">${buildRealOwnerRowsHtml(visibleOwners)}</div>`
-                        : `<div${loading ? ' role="status"' : ''}>${escapeHtml(message || noData)}</div>`}
-                </section>`;
-        };
-
-        if (!supportsParcelOwnership()) {
-            render({ message: tParcel('common.unknown', {}, 'Unknown') });
-            return;
-        }
-
-        ownershipMetadata(parcelId, false, feature);
-        const availableOwners = getStoredParcelOwners(parcelId);
-        if (availableOwners?.length) {
-            render({ owners: availableOwners, attribution: ownerAttribution(parcelId) });
-            return;
-        }
-        if (isGameModeActive()) {
-            const slots = getParcelOwnerSlots(parcelId, { forceSimulated: true });
-            const owners = slots.map(slot => ({ name: slot.displayName, actualShareText: slot.shareText, placeholder: slot.placeholder }));
-            render({ owners, attribution: tParcel('panel.parcel.owner.simulated', {}, 'Simulated owner') });
-            return;
-        }
-        if (!shouldUseRealParcelOwners()) {
-            render();
-            return;
-        }
-
-        render({ message: tParcel('panel.parcel.owner.loading', {}, 'Loading real ownership data…'), loading: true });
+        const shareUnavailable = tParcel('panel.parcel.owner.shareUnavailable', {}, 'Share unavailable');
+        let record;
+        let message = tParcel('panel.parcel.owner.noData', {}, 'No owner data');
+        host.innerHTML = `<p class="sheet-note" role="status">${escapeHtml(tParcel('common.busy.loading', {}, 'Loading…'))}</p>`;
         try {
-            const owners = await getRealParcelOwners(parcelId);
-            render({
-                owners: owners.length ? owners : null,
-                attribution: ownershipMetadata(parcelId)?.attribution || ''
-            });
-            const refreshCounts = global.Parcels?.uiOwnerCounts?.refreshOwnerCountLabelsIfVisible
-                || global.refreshOwnerCountLabelsIfVisible;
-            refreshCounts?.();
+            record = await ownershipRecord(parcelId, sourceId);
         } catch (error) {
-            console.warn('Failed to load real owner data', error);
-            render({ message: tParcel('panel.parcel.owner.error', {}, 'Unable to load real owner data.') });
+            if (error.statusCode !== 404) message = tParcel('panel.parcel.owner.error', {}, 'Unable to load public ownership data.');
         }
+        const owners = record?.owners.filter(owner => {
+            if (Number.isFinite(owner.sharePercent)) return owner.sharePercent !== 0;
+            return !/^\s*0(?:[.,]0+)?\s*(?:%|\/\s*[1-9]\d*)?\s*$/.test(owner.shareText || '');
+        }) || [];
+        const types = new Set(owners.map(getOwnershipType));
+        const type = types.size > 1 ? 'mixed' : [...types][0];
+        const typeKey = type === 'private individual' ? 'individual' : type;
+        const typeLabel = typeKey ? tParcel(`panel.parcel.ownershipType.${typeKey}`, {}, typeKey[0].toUpperCase() + typeKey.slice(1)) : '';
+        const date = record?.observedAt || record?.retrievedAt;
+        // Keep a year or month supplied by the source at the same precision.
+        const formattedDate = date && (/^\d{4}(?:-\d{2})?$/.test(date) ? date : global.CbFormat.formatDate(date, { timeZone: 'UTC' }));
+        const dateLabel = record?.observedAt
+            ? tParcel('lensActivity.sourceObservedAt', {}, 'Source observed')
+            : tParcel('panel.parcel.owner.retrievedAt', {}, 'Retrieved');
+        const ownerRows = owners.map(owner => {
+            const share = owner.shareText || (Number.isFinite(owner.sharePercent) ? `${owner.sharePercent}%` : shareUnavailable);
+            return `<div class="owner-row"><span>${escapeHtml(owner.name)}</span><span class="parcel-owner-share">${escapeHtml(share)}</span></div>`;
+        });
+        host.innerHTML = `
+            <div class="parcel-owner-header">
+                <h4 class="parcel-owner-header-label"><span data-i18n-key="panel.parcel.metrics.owners">${escapeHtml(ownersLabel)}</span>${owners.length ? ` (${owners.length})` : ''}</h4>
+                ${typeLabel ? `<span class="cb-badge parcel-ownership-type-label ownership-type-${escapeHtml(typeKey)}">${escapeHtml(typeLabel)}</span>` : ''}
+                ${owners.length ? `<span class="parcel-owner-header-label parcel-owner-header-share">${escapeHtml(shareLabel)}</span>` : ''}
+            </div>
+            ${record?.attribution ? `<p class="property-offer-panel__hint parcel-owner-source">${escapeHtml(record.attribution)}</p>` : ''}
+            ${formattedDate ? `<p class="property-offer-panel__hint">${escapeHtml(dateLabel)} · ${escapeHtml(formattedDate)}</p>` : ''}
+            ${owners.length ? `<div class="parcel-owners-container">${ownerRows.join('')}</div>` : `<p class="sheet-note" role="status">${escapeHtml(message)}</p>`}
+        `;
     }
 
     global.fetchOwnerDataForParcel = fetchOwnerDataForParcel;
@@ -874,10 +784,9 @@
     global.getOwnershipType = getOwnershipType;
     global.shouldUseRealParcelOwners = shouldUseRealParcelOwners;
 
-    global.buildRealOwnerRowsHtml = buildRealOwnerRowsHtml;
-
     global.ParcelsOwnershipUi = {
-        mountOwnerList,
+        publicOwnershipSource,
+        mountPublicOwners,
         fetchOwnerDataForParcel,
         ensureParcelOwnerSlots,
         getRealParcelOwners,
@@ -891,7 +800,6 @@
         formatPercentValue,
         getOwnershipType,
         shouldUseRealParcelOwners,
-        buildRealOwnerRowsHtml,
         parcelOwnerDataCache
     };
 })(typeof window !== 'undefined' ? window : globalThis);

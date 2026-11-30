@@ -117,51 +117,80 @@
      * `body` (the dialog's, or a plot's Ownership tab). `leave` closes the surface before another
      * dialog takes over; `parent` hosts the lens editor and the request dialog.
      */
-    function mount(body, { asset, city, leave = () => {}, parent = undefined }) {
+    let parcelOwnerView = 'public';
+
+    function mount(body, { asset, city, parcelOwnership = false, leave = () => {}, parent = undefined }) {
         const normalizedCity = resolvedCity(city);
+        const publicSource = parcelOwnership && root.ParcelsOwnershipUi.publicOwnershipSource(asset.id, normalizedCity);
         body.classList.add('property-offer-panel');
-        const render = async (focusLens = false) => {
+        body.replaceChildren();
+
+        const holder = el('section', 'property-offer-panel__section');
+        const publicOwners = el('section', 'property-offer-panel__section parcel-owner-section');
+        const select = publicSource ? el('select', 'property-ownership-source__select') : null;
+        if (select) {
+            const label = el('label', 'property-ownership-source', t('ownershipSource', 'Ownership source'));
+            const option = (value, text) => { const node = el('option', '', text); node.value = value; return node; };
+            select.append(option('public', publicSource.label), option('lens', t('myLens', 'My lens')));
+            select.value = parcelOwnerView;
+            label.append(select);
+            body.append(label, publicOwners);
+        }
+        body.append(holder);
+
+        const offers = el('section', 'property-offer-panel__section');
+        offers.append(el('h4', '', t('offersOnIt', 'Offers on it')));
+        const list = el('ul', 'property-market__list');
+        offers.append(list);
+        body.append(offers);
+
+        const own = el('section', 'property-offer-panel__section');
+        const actions = el('div', 'cb-actions cb-actions--grid');
+        body.append(own, actions);
+        const action = (label, run, primary) => {
+            const button = el('button', `btn${primary ? ' btn-primary' : ''}`, label);
+            button.type = 'button';
+            button.addEventListener('click', run);
+            actions.append(button);
+        };
+        action(t('sellIt', 'Put up for sale'), () => { leave(); D().open({ direction: 'sell', asset, city: normalizedCity }); }, true);
+        action(t('bidOnIt', 'Offer to buy'), () => { leave(); D().open({ direction: 'buy', asset, city: normalizedCity }); });
+        action(t('askConfirm', 'Ask lens members to confirm you hold it'), () => requestHolding({ asset, city: normalizedCity, parent: parent?.() }));
+        action(t('stateHolder', 'State who holds it (as a lens member)'), () => stateHolder({ asset, onDone: renderLens }));
+
+        async function renderLens(focusLens = false) {
+            if (holder.hidden) return;
             const mine = wallet();
-            body.replaceChildren();
-            const holder = el('section', 'property-offer-panel__section'); body.append(holder);
-            const offers = el('section', 'property-offer-panel__section'); offers.append(el('h4', '', t('offersOnIt', 'Offers on it')));
-            const list = el('ul', 'property-market__list'); offers.append(list); body.append(offers);
-            const own = el('section', 'property-offer-panel__section'); body.append(own);
-            const actions = el('div', 'cb-actions cb-actions--grid'); body.append(actions);
-            const action = (label, run, primary) => { const b = el('button', `btn${primary ? ' btn-primary' : ''}`, label); b.type = 'button'; b.addEventListener('click', run); actions.append(b); };
-            action(t('sellIt', 'Put up for sale'), () => { leave(); D().open({ direction: 'sell', asset, city: normalizedCity }); }, true);
-            action(t('bidOnIt', 'Offer to buy'), () => { leave(); D().open({ direction: 'buy', asset, city: normalizedCity }); });
-            action(t('askConfirm', 'Ask lens members to confirm you hold it'), () => requestHolding({ asset, city: normalizedCity, parent: parent?.() }));
-            action(t('stateHolder', 'State who holds it (as a lens member)'), () => stateHolder({ asset, onDone: render }));
-            const hash = root.PropertyOfferRecord.assetHash(asset);
             const members = (root.LensPicker?.getEntries?.() || []).map(entry => entry.address).filter(Boolean);
             const lensHeading = el('h4', '', t('yourLens', 'According to your lens'));
-            holder.append(lensHeading);
             const holderText = el('div', 'property-offer-panel__holder');
-            holder.append(holderText);
+            holder.replaceChildren(lensHeading, holderText);
+            own.replaceChildren();
             if (focusLens) {
                 lensHeading.tabIndex = -1;
                 lensHeading.focus({ preventScroll: true });
             }
-            if (members.length) {
-                holderText.textContent = t('reading', 'Reading Solana…');
-            } else {
+            if (!members.length) {
                 const choose = el('button', 'btn btn-quiet', t('chooseLens', 'Choose lens members'));
                 choose.type = 'button';
                 choose.addEventListener('click', () => root.LensPicker.show({
                     parent: parent?.(),
                     onClose: entries => {
-                        if (entries.length && holder.isConnected) void render(document.activeElement === choose);
+                        if (entries.length && holder.isConnected) void renderLens(document.activeElement === choose);
                     }
                 }));
                 holderText.append(el('p', 'sheet-note', t('noLens', 'You have not chosen whom you trust yet. Choose lens members to see who holds this.')), choose);
+                return;
             }
-            const [view, rows] = await Promise.allSettled([members.length ? bridge().lensView([...new Set([...members, ...(mine ? [mine] : [])])], asset) : Promise.resolve(null),
-                root.PropertyOfferSync.list({ asset: hash, status: 'open,committed,settled', limit: 20 })]);
-            if (view.status === 'rejected') holderText.textContent = view.reason.message;
-            else if (members.length) {
+            holderText.textContent = t('reading', 'Reading Solana…');
+            try {
+                const [view] = await Promise.all([
+                    bridge().lensView([...new Set([...members, ...(mine ? [mine] : [])])], asset),
+                    root.KeyLabel.loadNames()
+                ]);
+                if (holderText.parentNode !== holder || holder.hidden) return;
                 holderText.replaceChildren();
-                const lensViews = view.value.views.filter(v => members.includes(v.member));
+                const lensViews = view.views.filter(v => members.includes(v.member));
                 const named = [...new Set(lensViews.filter(v => v.holder).map(v => v.holder))];
                 if (named.length === 1) holderText.append(el('span', '', t('holderIs', 'Held by ')), keyEl(named[0], mine));
                 else if (named.length > 1) { holderText.append(el('span', '', t('holderConflict', 'Your lens members disagree: '))); named.forEach(k => holderText.append(keyEl(k, mine))); }
@@ -169,23 +198,45 @@
                 const ul = el('ul', 'property-offer-panel__members');
                 for (const v of lensViews) { const li = el('li'); li.append(keyEl(v.member, mine), el('span', 'property-offer-panel__mark', v.holder ? t('says', 'says {{holder}}', { holder: root.KeyLabel.short(v.holder) }) : t('saysNothing', 'states nothing'))); ul.append(li); }
                 holder.append(ul);
-                const self = mine && view.value.views.find(v => v.member === mine);
+                const self = mine && view.views.find(v => v.member === mine);
                 if (self?.first) {
                     own.append(el('h4', '', t('yourStatement', 'Your statement as a lens member')));
                     const p = el('p', '', t('youStated', 'You stated the first holder: ')); p.append(keyEl(self.first.holder, mine)); own.append(p);
                     const withdraw = el('button', 'btn btn-quiet', t('withdraw', 'Withdraw my statement')); withdraw.type = 'button';
-                    withdraw.addEventListener('click', () => root.BusyControl.track(withdraw, async () => { await bridge().withdraw({ attestation: self.first.address }); await render(); }));
+                    withdraw.addEventListener('click', () => root.BusyControl.track(withdraw, async () => { await bridge().withdraw({ attestation: self.first.address }); await renderLens(); }));
                     own.append(withdraw);
                 }
+            } catch (error) {
+                holderText.textContent = error.message;
             }
-            if (rows.status === 'rejected') list.append(el('li', 'sheet-note', rows.reason.message));
-            else if (!rows.value.propertyOffers?.length) list.append(el('li', 'sheet-note', t('noOffers', 'No offers on it yet.')));
-            else rows.value.propertyOffers.forEach(row => list.append(offerRow(row, r => { leave(); void openRow(r); })));
-        };
-        const hasLens = root.LensPicker?.getEntries?.().length > 0;
-        void render();
-        root.KeyLabel.loadNames().then(() => { if (hasLens && body.isConnected) void render(); });
-        return { refresh: render };
+        }
+
+        function showOwnerView() {
+            const showPublic = select?.value === 'public';
+            holder.hidden = showPublic;
+            own.hidden = showPublic;
+            publicOwners.hidden = !showPublic;
+            if (showPublic && !publicOwners.hasChildNodes()) {
+                void root.ParcelsOwnershipUi.mountPublicOwners(publicOwners, asset.id, publicSource.id);
+            } else if (!showPublic) {
+                void renderLens();
+            }
+        }
+
+        select?.addEventListener('change', () => {
+            parcelOwnerView = select.value;
+            showOwnerView();
+        });
+        showOwnerView();
+
+        const hash = root.PropertyOfferRecord.assetHash(asset);
+        root.PropertyOfferSync.list({ asset: hash, status: 'open,committed,settled', limit: 20 })
+            .then(({ propertyOffers }) => {
+                if (!propertyOffers?.length) list.append(el('li', 'sheet-note', t('noOffers', 'No offers on it yet.')));
+                else propertyOffers.forEach(row => list.append(offerRow(row, r => { leave(); void openRow(r); })));
+            })
+            .catch(error => list.append(el('li', 'sheet-note', error.message)));
+        return { refresh: renderLens };
     }
 
     /** The asset's sheet in a dialog (a flat, or a coin on the map). */
