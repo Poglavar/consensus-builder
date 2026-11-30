@@ -11,6 +11,40 @@ const sources = ['a', 'b'].map((suffix, index) => ({
   scenario: 'family1', scenarios: ['family1', 'family2'], default: index === 0,
   capabilities: { areas: true, volumes: true },
 }));
+
+test('Layers groups Roads controls by source and names the detection strategy', async ({ mockApi: page }) => {
+  await page.setViewportSize({ width: 350, height: 900 });
+  await openCity(page);
+  await openLayerSection(page, 'roads');
+  const roads = page.locator('#layers-sheet [data-section="roads"]');
+  const combined = roads.locator('#detectExistingRoadsButton');
+  await expect(combined).toHaveAccessibleName('Load existing roads');
+
+  const osm = roads.locator('[data-road-source="osm"]');
+  const dgu = roads.locator('[data-road-source="dgu"]');
+  const official = roads.locator('[data-road-source="cityPlan"]');
+  await expect(osm.locator('#showOSMRoadLines')).toBeVisible();
+  await expect(osm.locator('#showLegacyRoadCenterlines')).toBeVisible();
+  await expect(osm.locator('#analyzeAllRoadsButton')).toBeVisible();
+  await expect(dgu.locator('#showWFSPolygons')).toBeHidden();
+  await dgu.locator('summary').press('Enter');
+  await expect(dgu.locator('#showWFSPolygons')).toBeVisible();
+  await expect(official.locator('#showGovernmentRoadPlan')).toBeHidden();
+  await official.locator('summary').press('Enter');
+  await expect(official.locator('#showGovernmentRoadPlan')).toBeVisible();
+  await expect(official.locator('#showGUPRoadLines')).toBeVisible();
+  await expect(official.locator('#applyGovernmentRoadPlanButton')).toBeVisible();
+  expect(await roads.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+
+  await page.evaluate(() => {
+    const win = window as any;
+    win.CadastralParcelRepository = { ...win.CadastralParcelRepository, roadClassificationAvailable: () => false };
+    win.MapShell.revealControl('detectExistingRoadsButton');
+  });
+  await expect(combined).toBeFocused();
+  await expect(combined).toHaveAccessibleName('Detect roads using all sources');
+});
+
 const reference = {
   proposalId: 'source:zagreb-gup-2025:record-1', providerId: sources[0].id, recordId: 'record-1',
   edition: 'test', revision: 'revision-1', city: 'zagreb', parcelId: null, scenario: 'family1',

@@ -1692,8 +1692,16 @@
             "title": "Roads",
             "showLayer": "Show roads",
             "existingTitle": "Existing roads",
-            "detectExisting": "Detect existing roads",
-            "detectExistingTooltip": "Detect existing roads using all available data",
+            "detectExisting": "Detect roads using all sources",
+            "detectExistingTooltip": "Check OpenStreetMap, the cadastre and the city plan where available.",
+            "loadExisting": "Load existing roads",
+            "loadExistingTooltip": "Load roads from the curated road inventory.",
+            "findExisting": "Find existing roads",
+            "source": {
+                "osm": "OpenStreetMap (OSM)",
+                "dgu": "DGU",
+                "cityPlan": "Official city plan"
+            },
             "detectAi": "Detect roads using AI",
             "detectAiTooltip": "Detect roads using AI (future feature)",
             "drawAlgorithmic": "Draw new roads algorithmically",

@@ -524,8 +524,16 @@
             "title": "Vias",
             "showLayer": "Mostrar vias",
             "existingTitle": "Vias existentes",
-            "detectExisting": "Detetar vias existentes",
-            "detectExistingTooltip": "Detetar vias existentes com todos os dados disponíveis",
+            "detectExisting": "Detetar vias em todas as fontes",
+            "detectExistingTooltip": "Consultar o OpenStreetMap, o cadastro e o plano municipal quando houver dados.",
+            "loadExisting": "Carregar vias existentes",
+            "loadExistingTooltip": "Carregar vias do inventário verificado.",
+            "findExisting": "Encontrar vias existentes",
+            "source": {
+                "osm": "OpenStreetMap (OSM)",
+                "dgu": "DGU",
+                "cityPlan": "Plano municipal oficial"
+            },
             "detectAi": "Detetar vias com IA",
             "detectAiTooltip": "Detetar vias com IA (funcionalidade futura)",
             "drawAlgorithmic": "Desenhar novas vias por algoritmos",

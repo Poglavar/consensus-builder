@@ -103,6 +103,10 @@ uses the reader with a dated municipal KMZ export and exposes zoning areas for i
 
 The wrapper schema is intentionally stable while `config` stays adapter-owned. For example, the custom parcel/building transport config is validated by `canonicalConfig` in `backend/parcels/custom-source-config.js`; imagery config is decoded in `frontend/js/imagery-source.js`; economics snapshots are normalized by `rateTable` in `frontend/js/economic-sources.js`. Do not duplicate these validations as a competing universal config format. Update the machine-readable operation contract when a consumer-visible normalized field, unit, null/partial meaning or provenance rule changes; keep implementation findings and change history in separate documents.
 
+Layers → Roads groups controls under OpenStreetMap, DGU and Official city plan. The action above
+those groups loads the configured road inventory where available. Elsewhere it runs the available
+source detectors for the current view.
+
 ### OpenStreetMap through our backend
 
 OSM is read through one backend chain (`backend/buildings/osm-reference.js` `createOverpassCellSource`):

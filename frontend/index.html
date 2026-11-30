@@ -1075,101 +1075,13 @@
                             data-i18n-key="sidebar.roads.title">Roads</span>
                     </summary>
                     <div class="sheet-section-body">
-                        <div class="checkbox-group">
-                                <label data-i18n-key="sidebar.roads.govPlanTooltip" data-i18n-attr="title">
-                                    <input type="checkbox" id="showGovernmentRoadPlan">
-                                    <span id="governmentRoadPlanLabel" data-i18n-key="sidebar.roads.govPlanToggle">Government road plan</span>
-                                </label>
-                            </div>
-                        <div class="checkbox-group">
-                            <label data-i18n-key="sidebar.roads.osmLinesTooltip" data-i18n-attr="title">
-                                <input type="checkbox" id="showOSMRoadLines" onchange="toggleOSMRoadLines()">
-                                <span data-i18n-key="sidebar.roads.osmLinesToggle">OSM road lines</span>
-                            </label>
-                        </div>
-                        <div class="checkbox-group">
-                            <label data-i18n-key="sidebar.roads.gupLinesTooltip" data-i18n-attr="title">
-                                <input type="checkbox" id="showGUPRoadLines" onchange="toggleGUPRoadLines()">
-                                <span data-i18n-key="sidebar.roads.gupLinesToggle">GUP road lines</span>
-                            </label>
-                        </div>
-                        <div class="checkbox-group">
-                            <label data-i18n-key="sidebar.roads.dguPolygonsTooltip" data-i18n-attr="title">
-                                <input type="checkbox" id="showWFSPolygons" onchange="toggleWFSPolygons()">
-                                <span data-i18n-key="sidebar.roads.dguPolygonsToggle">DGU usage polygons</span>
-                            </label>
-                        </div>
-                        <div class="checkbox-group">
-                            <label data-i18n-key="sidebar.roads.centerlinesTooltip" data-i18n-attr="title">
-                                <input type="checkbox" id="showLegacyRoadCenterlines" onchange="toggleLegacyRoadCenterlines()">
-                                <span data-i18n-key="sidebar.roads.centerlinesToggle">Existing road centrelines</span>
-                            </label>
-                        </div>
-
-                        <div class="control-group">
-                            <div class="control-group-title" data-i18n-key="sidebar.roads.existingTitle">Existing roads
-                            </div>
-                            <div class="cb-actions cb-actions--grid">
-                                <button type="button" id="detectExistingRoadsButton" class="btn"
-                                    data-i18n-key="sidebar.roads.detectExistingTooltip" data-i18n-attr="title"
-                                    onclick="detectExistingRoads()">
-                                    <i class="fas fa-road" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.detectExisting">Detect existing roads</span>
-                                </button>
-                                <button type="button" class="btn btn-block" onclick="detectRoadsUsingAI()" disabled hidden
-                                    data-i18n-key="sidebar.roads.detectAiTooltip" data-i18n-attr="title">
-                                    <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.detectAi">Detect roads using AI</span>
-                                </button>
-                                <button type="button" class="btn btn-block" onclick="algorithmicRoads()" disabled hidden
-                                    data-i18n-key="sidebar.roads.drawAlgorithmicTooltip" data-i18n-attr="title">
-                                    <i class="fas fa-diagram-project" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.drawAlgorithmic">Draw new roads
-                                        algorithmically</span>
-                                </button>
-                                <button type="button" class="btn btn-block" onclick="drawOSMRoads()"
-                                    data-i18n-key="sidebar.roads.drawOsmTooltip" data-i18n-attr="title">
-                                    <i class="fas fa-pen" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.drawOsm">Draw roads from OSM</span>
-                                </button>
-                                <button type="button" class="btn btn-block" onclick="detectRoadsFromOSM()"
-                                    data-i18n-key="sidebar.roads.detectOsmTooltip" data-i18n-attr="title">
-                                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.detectOsm">Detect roads from OSM</span>
-                                </button>
-                                <button type="button" class="btn btn-block" onclick="drawGUPRoads()"
-                                    data-i18n-key="sidebar.roads.drawGupTooltip" data-i18n-attr="title">
-                                    <i class="fas fa-pen" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.drawGup">Draw roads from GUP</span>
-                                </button>
-                                <button type="button" class="btn btn-block" onclick="detectRoadsFromGUP()"
-                                    data-i18n-key="sidebar.roads.detectGupTooltip" data-i18n-attr="title">
-                                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.detectGup">Detect roads from GUP</span>
-                                </button>
-                                <button type="button" class="btn btn-block" onclick="drawWFSRoadParcels()"
-                                    data-i18n-key="sidebar.roads.drawDguTooltip" data-i18n-attr="title">
-                                    <i class="fas fa-pen" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.drawDgu">Draw roads from DGU</span>
-                                </button>
-                                <button type="button" class="btn btn-block" onclick="detectRoadsFromWFS()"
-                                    data-i18n-key="sidebar.roads.detectDguTooltip" data-i18n-attr="title">
-                                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.detectDgu">Detect roads from DGU</span>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="control-group">
-                            <div class="control-group-title" data-i18n-key="sidebar.roads.plansTitle">Plans and
-                                designs
-                            </div>
-                            <div class="cb-actions">
-                                <button type="button" id="applyGovernmentRoadPlanButton" class="btn btn-block"
-                                    data-i18n-key="sidebar.roads.applyGovPlanTooltip" data-i18n-attr="title">
-                                    <i class="fas fa-map-location-dot" aria-hidden="true"></i>
-                                    <span data-i18n-key="sidebar.roads.applyGovPlan">Apply official road plan</span>
-                                </button>
-                            </div>
+                        <div class="cb-actions roads-combined-actions">
+                            <button type="button" id="detectExistingRoadsButton" class="btn"
+                                data-i18n-key="sidebar.roads.detectExistingTooltip" data-i18n-attr="title"
+                                onclick="detectExistingRoads()">
+                                <i class="fas fa-road" aria-hidden="true"></i>
+                                <span data-i18n-key="sidebar.roads.detectExisting">Detect roads using all sources</span>
+                            </button>
                         </div>
                         <!-- Progress container for road detection -->
                         <div id="progressContainer" class="progress-container" style="display: none; margin-top: 10px;">
@@ -1179,57 +1091,167 @@
                             <div id="progressText" class="progress-text" data-i18n-key="sidebar.roads.progressText">
                                 Processing…</div>
                         </div>
-                        <div class="cb-actions road-analysis-actions">
-                            <button type="button" id="analyzeAllRoadsButton" class="btn btn-block"
-                                data-i18n-key="sidebar.roads.analyzeOsmTooltip" data-i18n-attr="title"
-                                onclick="analyzeAllOSMRoadSegmentsInView()">
-                                <i class="fas fa-chart-line" aria-hidden="true"></i>
-                                <span data-i18n-key="sidebar.roads.analyzeOsm">Analyze roads OSM</span>
+                        <details class="roads-source" data-road-source="osm" open>
+                            <summary class="sheet-section-title">
+                                <i class="fas fa-map" aria-hidden="true"></i>
+                                <span data-i18n-key="sidebar.roads.source.osm">OpenStreetMap (OSM)</span>
+                            </summary>
+                            <div class="roads-source-body">
+                                <div class="checkbox-group">
+                                    <label data-i18n-key="sidebar.roads.osmLinesTooltip" data-i18n-attr="title">
+                                        <input type="checkbox" id="showOSMRoadLines" onchange="toggleOSMRoadLines()">
+                                        <span data-i18n-key="sidebar.roads.osmLinesToggle">OSM road lines</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <label data-i18n-key="sidebar.roads.centerlinesTooltip" data-i18n-attr="title">
+                                        <input type="checkbox" id="showLegacyRoadCenterlines" onchange="toggleLegacyRoadCenterlines()">
+                                        <span data-i18n-key="sidebar.roads.centerlinesToggle">Existing road centrelines</span>
+                                    </label>
+                                </div>
+                                <div class="cb-actions cb-actions--grid">
+                                    <button type="button" class="btn btn-block" onclick="drawOSMRoads()"
+                                        data-i18n-key="sidebar.roads.drawOsmTooltip" data-i18n-attr="title">
+                                        <i class="fas fa-pen" aria-hidden="true"></i>
+                                        <span data-i18n-key="sidebar.roads.drawOsm">Draw roads from OSM</span>
+                                    </button>
+                                    <button type="button" class="btn btn-block" onclick="detectRoadsFromOSM()"
+                                        data-i18n-key="sidebar.roads.detectOsmTooltip" data-i18n-attr="title">
+                                        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                                        <span data-i18n-key="sidebar.roads.detectOsm">Detect roads from OSM</span>
+                                    </button>
+                                </div>
+                                <div class="cb-actions road-analysis-actions">
+                                    <button type="button" id="analyzeAllRoadsButton" class="btn btn-block"
+                                        data-i18n-key="sidebar.roads.analyzeOsmTooltip" data-i18n-attr="title"
+                                        onclick="analyzeAllOSMRoadSegmentsInView()">
+                                        <i class="fas fa-chart-line" aria-hidden="true"></i>
+                                        <span data-i18n-key="sidebar.roads.analyzeOsm">Analyze roads OSM</span>
+                                    </button>
+                                </div>
+                                <div class="checkbox-group" id="road-analysis-toggle" style="display: none;">
+                                    <label data-i18n-key="sidebar.roads.analysisToggleTooltip" data-i18n-attr="title">
+                                        <input type="checkbox" id="toggleRoadAnalysisResults"
+                                            onchange="toggleRoadAnalysisVisibility()">
+                                        <span data-i18n-key="sidebar.roads.analysisToggle">Show road analysis results</span>
+                                    </label>
+                                </div>
+                                <!-- Road Legend -->
+                                <div class="control-group-title" id="road-legend-title" style="margin-top: 12px; display: none;"
+                                    data-i18n-key="sidebar.roads.legendTitle">
+                                    Road legend</div>
+                                <div class="road-legend" id="road-legend" style="display: none;">
+                                    <div>
+                                        <span class="legend-swatch" style="background:white; border:1px solid #ccc;"></span>
+                                        <input type="number" id="legend-min-0" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="0" style="width:40px;">–<input type="number"
+                                            id="legend-max-0" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="3" style="width:40px;"> m
+                                    </div>
+                                    <div>
+                                        <span class="legend-swatch" style="background:blue;"></span>
+                                        <input type="number" id="legend-min-1" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="3" style="width:40px;">–<input type="number"
+                                            id="legend-max-1" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="5" style="width:40px;"> m
+                                    </div>
+                                    <div>
+                                        <span class="legend-swatch" style="background:green;"></span>
+                                        <input type="number" id="legend-min-2" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="5" style="width:40px;">–<input type="number"
+                                            id="legend-max-2" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="7" style="width:40px;"> m
+                                    </div>
+                                    <div>
+                                        <span class="legend-swatch" style="background:yellow;"></span>
+                                        <input type="number" id="legend-min-3" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="7" style="width:40px;">–<input type="number"
+                                            id="legend-max-3" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="9" style="width:40px;"> m
+                                    </div>
+                                    <div>
+                                        <span class="legend-swatch" style="background:orange;"></span>
+                                        <input type="number" id="legend-min-4" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="9" style="width:40px;">–<input type="number"
+                                            id="legend-max-4" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="12" style="width:40px;"> m
+                                    </div>
+                                    <div>
+                                        <span class="legend-swatch" style="background:black;"></span>
+                                        <input type="number" id="legend-min-5" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="12" style="width:40px;">+ m
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="roads-source" data-road-source="dgu">
+                            <summary class="sheet-section-title">
+                                <i class="fas fa-table-cells-large" aria-hidden="true"></i>
+                                <span data-i18n-key="sidebar.roads.source.dgu">DGU</span>
+                            </summary>
+                            <div class="roads-source-body">
+                                <div class="checkbox-group">
+                                    <label data-i18n-key="sidebar.roads.dguPolygonsTooltip" data-i18n-attr="title">
+                                        <input type="checkbox" id="showWFSPolygons" onchange="toggleWFSPolygons()">
+                                        <span data-i18n-key="sidebar.roads.dguPolygonsToggle">DGU usage polygons</span>
+                                    </label>
+                                </div>
+                                <div class="cb-actions cb-actions--grid">
+                                    <button type="button" class="btn btn-block" onclick="drawWFSRoadParcels()"
+                                        data-i18n-key="sidebar.roads.drawDguTooltip" data-i18n-attr="title">
+                                        <i class="fas fa-pen" aria-hidden="true"></i>
+                                        <span data-i18n-key="sidebar.roads.drawDgu">Draw roads from DGU</span>
+                                    </button>
+                                    <button type="button" class="btn btn-block" onclick="detectRoadsFromWFS()"
+                                        data-i18n-key="sidebar.roads.detectDguTooltip" data-i18n-attr="title">
+                                        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                                        <span data-i18n-key="sidebar.roads.detectDgu">Detect roads from DGU</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="roads-source" data-road-source="cityPlan">
+                            <summary class="sheet-section-title">
+                                <i class="fas fa-scroll" aria-hidden="true"></i>
+                                <span data-i18n-key="sidebar.roads.source.cityPlan">Official city plan</span>
+                            </summary>
+                            <div class="roads-source-body">
+                                <div class="checkbox-group">
+                                    <label data-i18n-key="sidebar.roads.govPlanTooltip" data-i18n-attr="title">
+                                        <input type="checkbox" id="showGovernmentRoadPlan">
+                                        <span id="governmentRoadPlanLabel" data-i18n-key="sidebar.roads.govPlanToggle">Government road plan</span>
+                                    </label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <label data-i18n-key="sidebar.roads.gupLinesTooltip" data-i18n-attr="title">
+                                        <input type="checkbox" id="showGUPRoadLines" onchange="toggleGUPRoadLines()">
+                                        <span data-i18n-key="sidebar.roads.gupLinesToggle">GUP road lines</span>
+                                    </label>
+                                </div>
+                                <div class="cb-actions cb-actions--grid">
+                                    <button type="button" class="btn btn-block" onclick="drawGUPRoads()"
+                                        data-i18n-key="sidebar.roads.drawGupTooltip" data-i18n-attr="title">
+                                        <i class="fas fa-pen" aria-hidden="true"></i>
+                                        <span data-i18n-key="sidebar.roads.drawGup">Draw roads from GUP</span>
+                                    </button>
+                                    <button type="button" class="btn btn-block" onclick="detectRoadsFromGUP()"
+                                        data-i18n-key="sidebar.roads.detectGupTooltip" data-i18n-attr="title">
+                                        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                                        <span data-i18n-key="sidebar.roads.detectGup">Detect roads from GUP</span>
+                                    </button>
+                                </div>
+                                <div class="cb-actions">
+                                    <button type="button" id="applyGovernmentRoadPlanButton" class="btn btn-block"
+                                        data-i18n-key="sidebar.roads.applyGovPlanTooltip" data-i18n-attr="title">
+                                        <i class="fas fa-map-location-dot" aria-hidden="true"></i>
+                                        <span data-i18n-key="sidebar.roads.applyGovPlan">Apply official road plan</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </details>
+                        <div class="cb-actions cb-actions--grid">
+                            <button type="button" class="btn btn-block" onclick="detectRoadsUsingAI()" disabled hidden
+                                data-i18n-key="sidebar.roads.detectAiTooltip" data-i18n-attr="title">
+                                <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+                                <span data-i18n-key="sidebar.roads.detectAi">Detect roads using AI</span>
+                            </button>
+                            <button type="button" class="btn btn-block" onclick="algorithmicRoads()" disabled hidden
+                                data-i18n-key="sidebar.roads.drawAlgorithmicTooltip" data-i18n-attr="title">
+                                <i class="fas fa-diagram-project" aria-hidden="true"></i>
+                                <span data-i18n-key="sidebar.roads.drawAlgorithmic">Draw new roads
+                                    algorithmically</span>
                             </button>
                         </div>
-                        <div class="checkbox-group" id="road-analysis-toggle" style="display: none;">
-                            <label data-i18n-key="sidebar.roads.analysisToggleTooltip" data-i18n-attr="title">
-                                <input type="checkbox" id="toggleRoadAnalysisResults"
-                                    onchange="toggleRoadAnalysisVisibility()">
-                                <span data-i18n-key="sidebar.roads.analysisToggle">Show road analysis results</span>
-                            </label>
-                        </div>
-                        <!-- Road Legend -->
-                        <div class="control-group-title" id="road-legend-title" style="margin-top: 12px; display: none;"
-                            data-i18n-key="sidebar.roads.legendTitle">
-                            Road legend</div>
-                        <div class="road-legend" id="road-legend" style="display: none;">
-                            <div>
-                                <span class="legend-swatch" style="background:white; border:1px solid #ccc;"></span>
-                                <input type="number" id="legend-min-0" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="0" style="width:40px;">–<input type="number"
-                                    id="legend-max-0" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="3" style="width:40px;"> m
-                            </div>
-                            <div>
-                                <span class="legend-swatch" style="background:blue;"></span>
-                                <input type="number" id="legend-min-1" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="3" style="width:40px;">–<input type="number"
-                                    id="legend-max-1" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="5" style="width:40px;"> m
-                            </div>
-                            <div>
-                                <span class="legend-swatch" style="background:green;"></span>
-                                <input type="number" id="legend-min-2" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="5" style="width:40px;">–<input type="number"
-                                    id="legend-max-2" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="7" style="width:40px;"> m
-                            </div>
-                            <div>
-                                <span class="legend-swatch" style="background:yellow;"></span>
-                                <input type="number" id="legend-min-3" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="7" style="width:40px;">–<input type="number"
-                                    id="legend-max-3" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="9" style="width:40px;"> m
-                            </div>
-                            <div>
-                                <span class="legend-swatch" style="background:orange;"></span>
-                                <input type="number" id="legend-min-4" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="9" style="width:40px;">–<input type="number"
-                                    id="legend-max-4" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="12" style="width:40px;"> m
-                            </div>
-                            <div>
-                                <span class="legend-swatch" style="background:black;"></span>
-                                <input type="number" id="legend-min-5" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="12" style="width:40px;">+ m
-                            </div>
-                        </div>
-</div>
+                    </div>
                 </details>
 
                 <details class="accordion-section" data-section="schelling-plan" data-map-modes="2d">

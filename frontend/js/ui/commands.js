@@ -370,7 +370,7 @@
         { id: 'stations.cancel', group: 'stations', surfaces: ['palette'], modes: ['2d'], when: ctx => !!(ctx && ctx.global && typeof ctx.global.isTransitStationPlacementActive === 'function' && ctx.global.isTransitStationPlacementActive()), run: callGlobal('cancelTransitStationPlacement'),
             labelKey: 'sidebar.stations.cancel', fallbackLabel: 'Cancel placement', icon: 'fas fa-xmark' },
         control('detectExistingRoadsButton', { id: 'roads.detectExisting', group: 'roads', surfaces: ['layers'],
-            labelKey: 'sidebar.roads.detectExisting', fallbackLabel: 'Detect Existing Roads', icon: 'fas fa-road' }),
+            labelKey: 'sidebar.roads.findExisting', fallbackLabel: 'Find existing roads', icon: 'fas fa-road' }),
         { id: 'roads.drawOsm', group: 'roads', surfaces: ['layers'], run: callGlobal('drawOSMRoads'),
             labelKey: 'sidebar.roads.drawOsm', fallbackLabel: 'Draw Roads from OSM', icon: 'fas fa-road' },
         { id: 'roads.detectOsm', group: 'roads', surfaces: ['layers'], run: callGlobal('detectRoadsFromOSM'),

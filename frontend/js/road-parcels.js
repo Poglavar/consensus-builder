@@ -160,6 +160,17 @@
         catch (_) { return false; }
     }
 
+    global.document?.addEventListener?.('mapshell:sheetopened', event => {
+        if (event.detail?.id !== 'layers-sheet') return;
+        const button = global.document.getElementById('detectExistingRoadsButton');
+        const label = button?.querySelector('span[data-i18n-key]');
+        if (!label) return;
+        const curated = curatedRoadsAvailable();
+        label.dataset.i18nKey = curated ? 'sidebar.roads.loadExisting' : 'sidebar.roads.detectExisting';
+        button.dataset.i18nKey = curated ? 'sidebar.roads.loadExistingTooltip' : 'sidebar.roads.detectExistingTooltip';
+        global.i18n?.applyTranslations?.(button);
+    });
+
     // Repaint only the parcels whose class just changed. Every other layer was styled from the
     // registry when it was drawn (parcels/styles.js asks isRoad); restyling the whole fabric here
     // cost 35–390 ms of main thread per fetch, growing with the ground loaded.

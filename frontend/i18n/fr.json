@@ -524,8 +524,16 @@
             "title": "Voirie",
             "showLayer": "Afficher la voirie",
             "existingTitle": "Voies existantes",
-            "detectExisting": "Détecter les voies existantes",
-            "detectExistingTooltip": "Détecter les voies existantes à l’aide de toutes les données disponibles",
+            "detectExisting": "Détecter les voies avec toutes les sources",
+            "detectExistingTooltip": "Consulter OpenStreetMap, le cadastre et le plan de la ville selon les données disponibles.",
+            "loadExisting": "Charger les voies existantes",
+            "loadExistingTooltip": "Charger les voies depuis l’inventaire vérifié.",
+            "findExisting": "Trouver les voies existantes",
+            "source": {
+                "osm": "OpenStreetMap (OSM)",
+                "dgu": "DGU",
+                "cityPlan": "Plan officiel de la ville"
+            },
             "detectAi": "Détecter les voies à l’aide de l’IA",
             "detectAiTooltip": "Détecter les voies à l’aide de l’IA (fonctionnalité à venir)",
             "drawAlgorithmic": "Tracer de nouvelles voies par algorithme",

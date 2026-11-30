@@ -1692,8 +1692,16 @@
             "title": "Жолдар",
             "showLayer": "Жолдарды көрсету",
             "existingTitle": "Бар жолдар",
-            "detectExisting": "Бар жолдарды табу",
-            "detectExistingTooltip": "Қолжетімді барлық деректер бойынша бар жолдарды табу",
+            "detectExisting": "Барлық дереккөзден жолдарды анықтау",
+            "detectExistingTooltip": "Қолжетімді болса, OpenStreetMap, кадастр және қала жоспары деректерін тексеру.",
+            "loadExisting": "Қолданыстағы жолдарды жүктеу",
+            "loadExistingTooltip": "Жолдарды тексерілген тізілімнен жүктеу.",
+            "findExisting": "Қолданыстағы жолдарды табу",
+            "source": {
+                "osm": "OpenStreetMap (OSM)",
+                "dgu": "DGU",
+                "cityPlan": "Қаланың ресми жоспары"
+            },
             "detectAi": "Жолдарды ЖИ көмегімен табу",
             "detectAiTooltip": "Жолдарды ЖИ көмегімен табу (болашақ мүмкіндік)",
             "drawAlgorithmic": "Жаңа жолдарды алгоритм бойынша салу",

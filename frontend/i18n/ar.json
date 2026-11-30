@@ -544,8 +544,16 @@
             "title": "الطرق",
             "showLayer": "إظهار الطرق",
             "existingTitle": "الطرق القائمة",
-            "detectExisting": "اكتشاف الطرق القائمة",
-            "detectExistingTooltip": "اكتشاف الطرق القائمة باستخدام جميع البيانات المتاحة",
+            "detectExisting": "اكتشف الطرق من جميع المصادر",
+            "detectExistingTooltip": "تحقّق من OpenStreetMap والسجل المساحي ومخطط المدينة حيث تتوفر بياناتها.",
+            "loadExisting": "حمّل الطرق القائمة",
+            "loadExistingTooltip": "حمّل الطرق من سجل الطرق المُراجع.",
+            "findExisting": "اعثر على الطرق القائمة",
+            "source": {
+                "osm": "OpenStreetMap (OSM)",
+                "dgu": "DGU",
+                "cityPlan": "مخطط المدينة الرسمي"
+            },
             "detectAi": "اكتشاف الطرق باستخدام الذكاء الاصطناعي",
             "detectAiTooltip": "اكتشاف الطرق باستخدام الذكاء الاصطناعي (ميزة مستقبلية)",
             "drawAlgorithmic": "رسم طرق جديدة خوارزميا",
