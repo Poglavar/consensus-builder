@@ -197,7 +197,10 @@ test('watched-area and site context panels dismiss through their original cleanu
   await expect(monitor).toBeVisible();
   await monitor.locator(':scope > .mobile-dock-sheet-handle').focus();
   await page.keyboard.press('Home');
+  // A downward drag minimizes the monitor (4932b5f9b); its Close button is the cleanup that dismisses it.
   await dragHandle(page, monitor, 140);
+  await expect(monitor).toHaveClass(/is-minimized/);
+  await monitor.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(monitor).toHaveCount(0);
   expect(new URL(page.url()).pathname).toBe('/');
   await openCity(page);
