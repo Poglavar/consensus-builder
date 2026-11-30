@@ -281,7 +281,7 @@ test('an agreement whose design is taken off the map warns that it does not matc
   await openAgreementContentTab(page, 'Actions');
   await agreementPanel(page).getByRole('button', { name: 'See plan', exact: true }).press('Enter');
   const plan = page.locator('#click-stack .click-stack__section[data-kind="plans"]');
-  await expect(plan.getByRole('tab', { name: 'Designs (1)', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expect(plan.getByRole('tab', { name: 'Actions', exact: true })).toHaveAttribute('aria-selected', 'true');
   expect(await isLayoutApplied(page, layoutId)).toBe(false);
 });
 

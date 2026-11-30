@@ -2344,6 +2344,11 @@
             "from": "Provenance",
             "newParcel": "Nouvelle parcelle",
             "noChange": "Aucun changement",
+            "owners": "Propriétaires",
+            "currentOwners": "Propriétaires actuels",
+            "ownersOf": "Propriétaires de {{parcelId}}",
+            "search": "Rechercher des parcelles",
+            "noMatch": "Aucune parcelle ne correspond.",
             "empty": "Les projets sélectionnés n’occupent aucun terrain cadastré."
         },
         "sections": {

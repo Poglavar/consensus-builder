@@ -8650,6 +8650,11 @@
             "from": "From",
             "newParcel": "New parcel",
             "noChange": "No change",
+            "owners": "Owners",
+            "currentOwners": "Current owners",
+            "ownersOf": "Owners of {{parcelId}}",
+            "search": "Search parcels",
+            "noMatch": "No parcel matches.",
             "empty": "The selected designs take no cadastral land."
         },
         "allocation": {

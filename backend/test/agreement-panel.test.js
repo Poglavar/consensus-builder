@@ -296,6 +296,48 @@ describe('allocationLines', () => {
     });
 });
 
+describe('parcel tables', () => {
+    it('names owners once per row: Current owners on the input, the source parcel on a new piece, Public', () => {
+        globalThis.CbFormat = format;
+        const value = agreement();
+        value.allocations[0] = { output: value.outputs[0].hash, to: { kind: 'public' } };
+        const inputs = panel.inputsHtml(value);
+        expect(inputs).toContain('data-agreement-inputs');
+        expect(inputs).not.toContain('Owner(s) of parcel');
+        expect(inputs.match(/<td>Current owners<\/td>/g)).toHaveLength(2);
+        const lines = panel.allocationLines(value);
+        expect(lines.map(line => line.owners)).toEqual(['Public', 'Owners of k10', 'Owners of k9', 'Owners of k9']);
+        const outputs = panel.outputsHtml(lines);
+        expect(outputs).toMatch(/<th scope="row"><button[^>]+data-agreement-inspect="output"[^>]*>New parcel 2<\/button><\/th><td>Owners of k10<\/td>/);
+        // Three columns, each a sort button; four rows are read without a search field.
+        expect(outputs.match(/data-agreement-sort="(parcel|owners|area)"/g)).toEqual(['data-agreement-sort="parcel"', 'data-agreement-sort="owners"', 'data-agreement-sort="area"']);
+        expect(outputs).not.toContain('data-agreement-filter=');
+    });
+
+    it('names recorded owners and keeps an unchanged parcel with them', () => {
+        globalThis.CbFormat = format;
+        const kept = { hash: record.outputHash(rect(3, 0, 5, 2)), pieceId: 'k10', areaM2: 300, fromParcelIds: ['k10'], producedBy: null, role: 'parcel', geometry: rect(3, 0, 5, 2) };
+        const value = agreement({ outputs: [kept], allocations: [] });
+        expect(panel.allocationLines(value)[0].owners).toBe('Current owners');
+        value.rule = { ...value.rule, approvalConfig: { rights: { parcels: [{ parcelId: 'k10', complete: true, owners: [{ ownerId: 'ana', share: '1/1' }] }] } } };
+        expect(panel.allocationLines(value)[0].owners).toMatch(/^ana /);
+        expect(panel.inputsHtml(value)).toMatch(/k10<\/button> <span[^>]+data-agreement-no-change[^]*?<td>ana /);
+    });
+
+    it('sorts ids naturally, areas by size with unknown last, and searches every word', () => {
+        const rows = [{ parcel: '10', owners: 'Ben', area: 50 }, { parcel: '2', owners: 'ana', area: null }, { parcel: '1', owners: 'Cy', area: 300 }];
+        expect(panel.sortParcelRows(rows, 'parcel').map(row => row.parcel)).toEqual(['1', '2', '10']);
+        expect(panel.sortParcelRows(rows, 'parcel', 'descending').map(row => row.parcel)).toEqual(['10', '2', '1']);
+        expect(panel.sortParcelRows(rows, 'owners').map(row => row.owners)).toEqual(['ana', 'Ben', 'Cy']);
+        expect(panel.sortParcelRows(rows, 'area').map(row => row.area)).toEqual([50, 300, null]);
+        expect(panel.sortParcelRows(rows, 'area', 'descending').map(row => row.area)).toEqual([300, 50, null]);
+        expect(rows.filter(row => panel.parcelRowMatches(row, 'BEN 1')).map(row => row.parcel)).toEqual(['10']);
+        expect(rows.filter(row => panel.parcelRowMatches(row, '  ')).length).toBe(3);
+        const many = Array.from({ length: 6 }, (_, index) => ({ id: `p${index}`, label: `p${index}`, owners: 'x', areaM2: index }));
+        expect(panel.parcelTableHtml(many, 'input')).toContain('data-agreement-filter="input"');
+    });
+});
+
 describe('ledgerRows', () => {
     it('shows each party\'s contribution, receipt, signed net change and cash, the public last', () => {
         const rows = panel.ledgerRows({
@@ -502,7 +544,7 @@ describe('panel HTML', () => {
         const closeButton = { setAttribute: vi.fn(), title: '' };
         const panelNode = {
             classList: { values: new Set(), add(value) { this.values.add(value); }, remove(value) { this.values.delete(value); }, contains(value) { return this.values.has(value); } },
-            addEventListener: vi.fn(), setAttribute: vi.fn(),
+            addEventListener: vi.fn(), setAttribute: vi.fn(), querySelectorAll: () => [],
             querySelector: selector => selector === '#agreement-panel-title' ? title
                 : selector === '.agreement-panel-kind' ? { textContent: '' }
                 : selector === '[data-agreement-action="close"]' ? closeButton

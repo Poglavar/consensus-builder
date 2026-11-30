@@ -8696,6 +8696,11 @@
             "from": "Porijeklo",
             "newParcel": "Nova čestica",
             "noChange": "Bez promjene",
+            "owners": "Vlasnici",
+            "currentOwners": "Sadašnji vlasnici",
+            "ownersOf": "Vlasnici čestice {{parcelId}}",
+            "search": "Pretraži čestice",
+            "noMatch": "Nijedna čestica ne odgovara.",
             "empty": "Odabrani dizajni ne zauzimaju katastarsko zemljište."
         },
         "allocation": {

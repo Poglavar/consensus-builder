@@ -571,6 +571,51 @@ button.apartment-round-overview__level:focus-visible { outline: 2px solid var(--
     text-align: left;
 }
 
+/* ---- Parcel tables (Input and Output parcels): each header sorts; a long table has a search field ---- */
+.agreement-panel-parcels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cb-space-2);
+}
+
+.agreement-panel-filter {
+    width: 100%;
+    min-width: 0;
+}
+
+.agreement-panel-parcel-table thead th:nth-child(2),
+.agreement-panel-parcel-table td:nth-child(2) {
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.agreement-panel-parcel-table tbody th .cb-link {
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.agreement-panel-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cb-space-1);
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.agreement-panel-sort:focus-visible {
+    outline: 2px solid var(--cb-focus);
+    outline-offset: 1px;
+}
+
+.agreement-panel-sort__mark {
+    color: var(--cb-text-muted);
+}
+
 /* On a phone the five columns fit a 360px sheet at the small size; narrower, the table scrolls. */
 @media (max-width: 767.98px) {
     .agreement-panel-ledger {

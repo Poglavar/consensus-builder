@@ -8677,6 +8677,11 @@
             "from": "Origen",
             "newParcel": "Parcela nueva",
             "noChange": "Sin cambios",
+            "owners": "Propietarios",
+            "currentOwners": "Propietarios actuales",
+            "ownersOf": "Propietarios de {{parcelId}}",
+            "search": "Buscar parcelas",
+            "noMatch": "Ninguna parcela coincide.",
             "empty": "Los diseños seleccionados no ocupan suelo catastral."
         },
         "allocation": {

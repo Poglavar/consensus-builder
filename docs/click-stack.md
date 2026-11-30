@@ -96,8 +96,11 @@ this bar, retaining their editors, controls, loading behavior and state:
   sale listing when one is available. In 3D, parcel selection controls and Tools show a link to the
   Map with the same parcel and tab. Choosing a design tool starts it on the Map.
 - Agreements: Actions, Decisions, Input parcels, Output parcels when present, and Persons for owners'
-  agreements. **See plan** is first in Actions and opens the exact plan's Designs list. Decisions groups
-  status, publication, approvals, voting, chain controls and the rule. Outputs contains allocations;
+  agreements. **See plan** is first in Actions and opens the exact plan's Actions. Decisions groups
+  status, publication, approvals, voting, chain controls and the rule. Input parcels and Output
+  parcels are tables of parcel, owners and area: each header sorts, and six or more rows get a
+  search field. Owners are named where the rule records them, else Current owners (or Owners of
+  the source parcel for a new one). Outputs contains allocations;
   Persons contains ownership outcomes and separate By parcel party / By person disclosures.
 - Built: Info with facts and collapsed source evidence. Permitted adds Options for
   configurations and Rules for limits, conditions and frontage assumptions.

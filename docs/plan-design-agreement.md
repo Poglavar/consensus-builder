@@ -436,7 +436,7 @@ the `proposal:<id>` rows. It never takes part in `ParcelMutation`: an agreement 
   `section#agreement-panel.info-panel.right-dock-panel.agreement-panel` (the plan view's pattern):
   status badge (current or stale with reasons), designs (`[data-agreement-design=<id>]` selects the
   design on the map), land, allocations, ledger, rule summary, actions
-  `[data-agreement-action=plan|edit|download|close]`. **See plan** opens the Plan's Designs tab.
+  `[data-agreement-action=plan|edit|download|close]`. **See plan** opens the Plan's Actions tab.
 - `frontend/js/agreement-list.js` — `window.AgreementList.open()`: a dialog listing the local
   agreements (`.agreement-item[data-agreement-id]`) with "Create agreement" (`[data-agreement-action=create]`).
 - Entry points: the sidebar button `#agreementsButton` ("Agreements", command `proposals.agreements`)

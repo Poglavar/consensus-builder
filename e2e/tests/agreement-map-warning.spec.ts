@@ -28,7 +28,7 @@ test('See plan opens the agreement’s exact revision without applying it', asyn
   await expect(seePlan.locator('.cb-icon-plan')).toHaveCount(1);
   await seePlan.press('Enter');
   const plan = stackSection(page, 'plans');
-  await expect(plan.getByRole('tab', { name: 'Designs (1)', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expect(plan.getByRole('tab', { name: 'Actions', exact: true })).toHaveAttribute('aria-selected', 'true');
   expect(new URL(page.url()).searchParams.get('plan')).toBe(planCid);
   expect(await isApplied()).toBe(false);
 

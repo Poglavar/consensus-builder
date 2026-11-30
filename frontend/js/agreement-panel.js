@@ -116,6 +116,26 @@
         return NO_VALUE;
     }
 
+    // An input parcel's owners for the parcel tables: their names and shares where the rule records
+    // them, else Current owners (the row already names the parcel).
+    function currentOwnersText(agreement, parcelId, tr = t) {
+        const named = ownersText(parcelId, agreement?.rule?.approvalConfig?.rights);
+        return named === partyLabel(parcelId) ? tr('agreement.land.currentOwners', 'Current owners') : named;
+    }
+
+    // Who owns an output parcel afterwards: Public, Proposer, or the owners of an input parcel, by
+    // name where known, else Current owners on that same parcel and "Owners of <parcel>" elsewhere.
+    // An unchanged parcel no line allocates stays with its current owners.
+    function receiverText(agreement, to, parcel, tr = t) {
+        if (to?.kind === 'public') return tr('agreement.allocation.public', 'Public');
+        if (to?.kind === 'proposer') return tr('agreement.allocation.proposer', 'Proposer');
+        const from = to?.kind === 'party' ? recordApi().parcelOfParty(idOf(to.ownerKey)) : parcel?.unchanged ? parcel.parcelId : null;
+        if (!from) return to?.kind === 'party' ? idOf(to.ownerKey) : NO_VALUE;
+        const owners = currentOwnersText(agreement, from, tr);
+        return owners !== tr('agreement.land.currentOwners', 'Current owners') || (parcel?.unchanged && String(parcel.parcelId) === String(from))
+            ? owners : tr('agreement.land.ownersOf', 'Owners of {{parcelId}}', { parcelId: from });
+    }
+
     // One line per output parcel, in the record's order: an unchanged input parcel by its id, any
     // other as "New parcel n" (AgreementRecord.outputParcels), its area and who receives it.
     function allocationLines(agreement, tr = t) {
@@ -135,7 +155,8 @@
                 hasGeometry: !!output?.geometry,
                 area: format().formatArea(output && output.areaM2, { missing: NO_VALUE }),
                 kind: to && ['public', 'proposer', 'party'].includes(to.kind) ? to.kind : null,
-                to: recipientText(to, names, tr)
+                to: recipientText(to, names, tr),
+                owners: receiverText(agreement, to, parcel, tr)
             };
         });
     }
@@ -579,21 +600,64 @@
             + who(tr('agreement.outcomes.severalList', 'Several pieces:'), outcomes.several, 'several'));
     }
 
-    // The Output parcels tab: one row per output parcel, as Input parcels lists its parcels: an
-    // unchanged parcel by its id with No change, a new one as New parcel n, its area, and who
-    // receives it when the agreement allocates it; then the open ground among them.
+    // The Output parcels tab: one table row per output parcel, as Input parcels lists its parcels: an
+    // unchanged parcel by its id with No change, a new one as New parcel n, who owns it afterwards and
+    // its area; then the open ground among them.
     function outputsHtml(lines, summary = null, tr = t) {
         if (!lines.length) return '';
-        const items = lines.map(line => `<li data-agreement-piece="${esc(line.hash)}">`
-            + `<button type="button" class="cb-option agreement-panel-object" data-agreement-inspect="output" data-agreement-object-id="${esc(line.hash)}" aria-pressed="false"${line.hasGeometry ? '' : ' disabled'}>`
-            + `<span class="agreement-panel-design__text"><span>${esc(line.label)}</span>`
-            + (line.kind ? `<span class="agreement-panel-design__type"><i class="fas fa-arrow-right" aria-hidden="true"></i> ${esc(line.to)}</span>` : '') + '</span>'
-            + (line.unchanged ? noChangeBadge(tr) : '')
-            + `<span>${esc(line.area)}</span></button></li>`).join('');
+        const rows = lines.map(line => ({ id: line.hash, label: line.label, owners: line.owners || line.to || NO_VALUE, areaM2: line.areaM2,
+            unchanged: line.unchanged, disabled: !line.hasGeometry, piece: true }));
         const openGround = summary && finite(summary.openGroundM2) && summary.openGroundM2 > 0
             ? `<p class="agreement-panel-meta">${esc(tr('agreement.land.openGround', 'Open ground: {{area}}', { area: format().formatArea(summary.openGroundM2) }))}</p>`
             : '';
-        return `<ul class="agreement-panel-inputs" data-agreement-outputs>${items}</ul>${openGround}`;
+        return parcelTableHtml(rows, 'output', tr) + openGround;
+    }
+
+    // Parcel tables search from this many rows; fewer are read at a glance.
+    const PARCEL_SEARCH_FROM = 6;
+    const PARCEL_COLUMNS = ['parcel', 'owners', 'area'];
+
+    // Input or output parcels as a table: the parcel (inspects it on the map), its owners and its
+    // area. Each column header sorts; a longer table gets a search field. The order and the search
+    // are applied in the page (applyParcelTable), so a redraw keeps them.
+    function parcelTableHtml(rows, kind, tr = t) {
+        const labels = { parcel: tr('agreement.land.parcel', 'Parcel'), owners: tr('agreement.land.owners', 'Owners'), area: tr('agreement.land.area', 'Area') };
+        const head = PARCEL_COLUMNS.map(key => `<th scope="col" aria-sort="none"><button type="button" class="agreement-panel-sort" data-agreement-sort="${key}">`
+            + `${esc(labels[key])}<span class="agreement-panel-sort__mark" aria-hidden="true"></span></button></th>`).join('');
+        const body = rows.map(row => `<tr data-agreement-row-inspect data-agreement-parcel-row data-sort-parcel="${esc(row.label)}" data-sort-owners="${esc(row.owners)}"`
+            + ` data-sort-area="${finite(row.areaM2) ? row.areaM2 : ''}"${row.piece ? ` data-agreement-piece="${esc(row.id)}"` : ''}>`
+            + `<th scope="row"><button type="button" class="cb-link" data-agreement-inspect="${kind}" data-agreement-object-id="${esc(row.id)}" aria-pressed="false"${row.disabled ? ' disabled' : ''}>${esc(row.label)}</button>`
+            + (row.unchanged ? ` ${noChangeBadge(tr)}` : '') + '</th>'
+            + `<td>${esc(row.owners)}</td><td>${esc(format().formatArea(row.areaM2, { missing: NO_VALUE }))}</td></tr>`).join('');
+        const search = rows.length >= PARCEL_SEARCH_FROM
+            ? `<input type="search" class="agreement-panel-filter" data-agreement-filter="${kind}" aria-label="${esc(tr('agreement.land.search', 'Search parcels'))}" placeholder="${esc(tr('agreement.land.search', 'Search parcels'))}">`
+            : '';
+        return `<div class="agreement-panel-parcels" data-agreement-parcels="${kind}">${search}`
+            + `<div class="agreement-panel-ledger-scroll"><table class="agreement-panel-ledger agreement-panel-parcel-table"${kind === 'output' ? ' data-agreement-outputs' : ' data-agreement-inputs'}>`
+            + `<thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`
+            + `<p class="agreement-panel-meta" data-agreement-filter-empty hidden>${esc(tr('agreement.land.noMatch', 'No parcel matches.'))}</p></div>`;
+    }
+
+    // Parcel rows ({ parcel, owners, area }) in a column's order: ids and names in natural order
+    // (2 before 10), areas by size with unknown ones last either way; ties keep the record's order.
+    function sortParcelRows(rows, key, direction = 'ascending') {
+        const sign = direction === 'descending' ? -1 : 1;
+        const text = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+        return rows.map((row, index) => ({ row, index })).sort((a, b) => {
+            if (key === 'area') {
+                const x = finite(a.row.area) ? a.row.area : null, y = finite(b.row.area) ? b.row.area : null;
+                if (x === null || y === null) return x === y ? a.index - b.index : x === null ? 1 : -1;
+                return (x - y) * sign || a.index - b.index;
+            }
+            return text.compare(String(a.row[key] ?? ''), String(b.row[key] ?? '')) * sign || a.index - b.index;
+        }).map(entry => entry.row);
+    }
+
+    // Whether a parcel row matches the search: every word in its parcel id or owners, any case.
+    function parcelRowMatches(row, query) {
+        const words = String(query || '').toLocaleLowerCase().split(/\s+/).filter(Boolean);
+        const text = `${row.parcel} ${row.owners}`.toLocaleLowerCase();
+        return words.every(word => text.includes(word));
     }
 
     function ledgerHtml({ rows = [], sponsor = '', error = null } = {}, tr = t, { title = null, collapsible = false, open = false } = {}) {
@@ -629,11 +693,9 @@
     // Input parcels, each marked No change when it is also an output parcel as it is.
     function inputsHtml(agreement, tr = t) {
         const kept = new Set(recordApi().outputParcels(agreement.inputs, agreement.outputs || []).filter(row => row.unchanged).map(row => row.parcelId));
-        const rows = (agreement.inputs?.parcels || []).map(parcel => `<li><button type="button" class="cb-option agreement-panel-object" data-agreement-inspect="input" data-agreement-object-id="${esc(parcel.parcelId)}" aria-pressed="false">`
-            + `<span class="agreement-panel-design__text"><span>${esc(parcel.parcelId)}</span><span class="agreement-panel-design__type">${esc(ownersText(parcel.parcelId, agreement.rule?.approvalConfig?.rights))}</span></span>`
-            + (kept.has(String(parcel.parcelId)) ? noChangeBadge(tr) : '')
-            + `<span>${esc(format().formatArea(parcel.areaM2, { missing: NO_VALUE }))}</span></button></li>`).join('');
-        return `<ul class="agreement-panel-inputs">${rows}</ul>`;
+        const rows = (agreement.inputs?.parcels || []).map(parcel => ({ id: parcel.parcelId, label: String(parcel.parcelId),
+            owners: currentOwnersText(agreement, parcel.parcelId, tr), areaM2: parcel.areaM2, unchanged: kept.has(String(parcel.parcelId)) }));
+        return rows.length ? parcelTableHtml(rows, 'input', tr) : '';
     }
 
     // ---- the agreement record: everything an official reviews, signs and files ------------------------
@@ -935,7 +997,9 @@
         const state = {
             token: 0, id: null, agreement: null, check: null, checking: false, error: null, panel: null, wired: false, remote: null,
             chain: null, chainToken: 0, chainBusy: null, readOnlyAgreement: null, readOnlyDesigns: null,
-            tab: 'decision', inspected: [], inspectedKey: null
+            tab: 'decision', inspected: [], inspectedKey: null,
+            // Each parcel table's chosen order and search, kept across redraws of the same agreement.
+            parcelTables: {}
         };
         const community = win.CommunityConsultation?.createController(win, {
             changed: () => { if (isOpen()) renderPanel(); }
@@ -1001,6 +1065,7 @@
                 </div>
                 <div class="panel-body" data-agreement-region="body"></div>`;
             panel.addEventListener('click', onPanelClick);
+            panel.addEventListener('input', onParcelSearch);
             panel.addEventListener('keydown', onTabKeyDown);
             panel.addEventListener('pointerover', event => onInspectionHover(event, true));
             panel.addEventListener('pointerout', event => onInspectionHover(event, false));
@@ -1104,6 +1169,7 @@
             close.setAttribute('aria-label', closeLabel);
             close.title = closeLabel;
             panel.querySelector('[data-agreement-region="body"]').innerHTML = bodyHtml();
+            panel.querySelectorAll('[data-agreement-parcels]').forEach(applyParcelTable);
             updateFundingClock(panel);
             if (state.chainBusy?.done) {
                 const control = panel.querySelector(`[data-agreement-action="${state.chainBusy.action}"]`);
@@ -2004,9 +2070,46 @@
             showInspection(features, { zoom: true });
         }
 
+        // A parcel table in its chosen order (sortParcelRows), showing the rows its search matches.
+        function applyParcelTable(table) {
+            const setting = state.parcelTables[table.dataset.agreementParcels] || {};
+            const body = table.querySelector('tbody');
+            const rows = [...body.children].map(tr => ({ tr, parcel: tr.dataset.sortParcel, owners: tr.dataset.sortOwners,
+                area: tr.dataset.sortArea === '' ? null : Number(tr.dataset.sortArea) }));
+            if (setting.key) body.append(...sortParcelRows(rows, setting.key, setting.direction).map(row => row.tr));
+            table.querySelectorAll('[data-agreement-sort]').forEach(button => {
+                const on = button.dataset.agreementSort === setting.key;
+                button.closest('th').setAttribute('aria-sort', on ? setting.direction : 'none');
+                button.querySelector('.agreement-panel-sort__mark').textContent = on ? (setting.direction === 'descending' ? '↓' : '↑') : '↕';
+            });
+            const search = table.querySelector('[data-agreement-filter]');
+            if (search && search.value !== (setting.query || '')) search.value = setting.query || '';
+            let shown = 0;
+            rows.forEach(row => { const hit = parcelRowMatches(row, setting.query); row.tr.hidden = !hit; shown += hit ? 1 : 0; });
+            table.querySelector('[data-agreement-filter-empty]').hidden = shown > 0;
+        }
+
+        function onParcelSearch(event) {
+            const search = event.target.closest('[data-agreement-filter]');
+            if (!search) return;
+            const kind = search.dataset.agreementFilter;
+            state.parcelTables[kind] = { ...state.parcelTables[kind], query: search.value };
+            applyParcelTable(search.closest('[data-agreement-parcels]'));
+        }
+
         function onPanelClick(event) {
             const tab = event.target.closest('[data-agreement-properties-tab]');
             if (tab) { activateTab(tab.dataset.agreementPropertiesTab); return; }
+            // A column header sorts its parcel table, ascending first, then flips.
+            const sort = event.target.closest('[data-agreement-sort]');
+            if (sort) {
+                const table = sort.closest('[data-agreement-parcels]'), kind = table.dataset.agreementParcels;
+                const current = state.parcelTables[kind] || {};
+                const direction = current.key === sort.dataset.agreementSort && current.direction === 'ascending' ? 'descending' : 'ascending';
+                state.parcelTables[kind] = { ...current, key: sort.dataset.agreementSort, direction };
+                applyParcelTable(table);
+                return;
+            }
             const object = event.target.closest('[data-agreement-inspect]') || event.target.closest('[data-agreement-row-inspect]')?.querySelector('button');
             if (object && !object.disabled) { win.BusyControl.track(object, () => inspectObject(object)).catch(error => win.showStyledAlert(error.message)); return; }
             const action = event.target.closest('[data-agreement-action]');
@@ -2031,10 +2134,10 @@
                 }
                 case 'plan': win.BusyControl.track(action, async () => {
                     await win.ClickStack.showPlan(state.agreement.plan, { designs: state.agreement.designs, draft: !state.agreement.published });
-                    // See plan opens the Plan's canonical Designs list.
+                    // See plan opens the Plan's Actions, where it is applied or compared.
                     await Promise.resolve();
                     const body = doc.querySelector('#click-stack.visible .is-selected .click-stack__body, #three-click-stack.visible .is-selected .click-stack__body');
-                    win.ClickStackNavigation?.selectPage(body, 'relation-designs');
+                    win.ClickStackNavigation?.selectPage(body, 'actions');
                 }).catch(error => win.showStyledAlert(error.message)); break;
                 case 'propose': win.BusyControl.track(action, () => propose()); break;
                 case 'share': share(); break;
@@ -2105,7 +2208,7 @@
             community?.reset();
             voting?.reset();
             if (state.id !== agreementId) {
-                state.tab = 'decision'; state.inspected = []; state.inspectedKey = null;
+                state.tab = 'decision'; state.inspected = []; state.inspectedKey = null; state.parcelTables = {};
                 state.remote = null;
                 state.chain = null;
                 state.chainBusy = null;
@@ -2204,7 +2307,7 @@
     return {
         titleOf, statusOf, landSummary, ownerOutcomes, allocationLines, ledgerRows, personRows, personsHtml, ruleSummary, ruleShort, designRows, groundIds, partyLabel,
         statusHtml, actionsHtml, remoteStatusOf, observedRemote, publishedHtml, readFromHtml, designsHtml, landHtml, outputsHtml, outcomesHtml, ledgerHtml, ruleHtml,
-        inputsHtml, fundingTermsHtml, fundingAmountView, fundingCountdown, inspectionFeatures, tabbedHtml, compareTerms,
+        inputsHtml, parcelTableHtml, sortParcelRows, parcelRowMatches, fundingTermsHtml, fundingAmountView, fundingCountdown, inspectionFeatures, tabbedHtml, compareTerms,
         shortKey, chainStatusText, mintReadiness, isBinding, chainHtml, nonBindingChainHtml, identityRows, signingSummaryHtml, recordHtml, browserPanel
     };
 });

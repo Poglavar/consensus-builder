@@ -2344,6 +2344,11 @@
             "from": "Origem",
             "newParcel": "Nova parcela",
             "noChange": "Sem alterações",
+            "owners": "Proprietários",
+            "currentOwners": "Proprietários atuais",
+            "ownersOf": "Proprietários de {{parcelId}}",
+            "search": "Pesquisar parcelas",
+            "noMatch": "Nenhuma parcela corresponde.",
             "empty": "Os projetos selecionados não ocupam terrenos cadastrais."
         },
         "sections": {

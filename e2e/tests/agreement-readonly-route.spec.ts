@@ -36,7 +36,7 @@ test('a Plan agreement link opens terms without applying or storing designs', as
   await expect(panel).toBeVisible({ timeout: 90_000 });
   await expect(panel).toHaveAttribute('data-agreement-cid', cid);
   await expect(panel.locator('.agreement-panel-designs, [data-agreement-design]')).toHaveCount(0);
-  // Opened from a link, the agreement is read-only, and no note says so.
+  // Opened from the plan's Agreements without a stored copy, the agreement is read-only, and no note says so.
   await expect(panel).toHaveAttribute('data-agreement-check', 'read-only');
   await expect(panel).not.toContainText('Read-only');
   await expect(panel.locator('[data-agreement-status], [data-agreement-action="edit"], [data-agreement-action="delete"], [data-agreement-action="propose"]')).toHaveCount(0);
@@ -58,7 +58,7 @@ test('a Plan agreement link opens terms without applying or storing designs', as
 
   await seePlan.press('Enter');
   const plan = primary.locator('#click-stack .click-stack__section[data-kind="plans"]');
-  await expect(plan.getByRole('tab', { name: 'Designs (1)', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expect(plan.getByRole('tab', { name: 'Actions', exact: true })).toHaveAttribute('aria-selected', 'true');
   expect(new URL(primary.url()).searchParams.get('plan')).toBe(planCid);
   expect(await primary.evaluate(() => (window as any).AgreementStore.list())).toEqual([]);
   expect(await primary.evaluate(() => (window as any).proposalStorage.getAllProposals())).toEqual([]);

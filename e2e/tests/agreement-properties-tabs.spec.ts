@@ -87,6 +87,16 @@ for (const width of [1280, 390]) {
     await tab(/^Output parcels \(\d+\)$/).scrollIntoViewIfNeeded(); await tab(/^Output parcels \(\d+\)$/).click();
     const output = panel.locator('[data-agreement-inspect="output"]').first(); await output.click();
     await expect(output).toHaveAttribute('aria-pressed', 'true'); await expect(page.locator('path.agreement-map-focus').first()).toBeVisible();
+    // Output parcels is a table whose headers sort it: Area once puts the smallest first, again the largest.
+    const outputs = panel.locator('[data-agreement-parcels="output"]');
+    await expect(outputs.locator('thead th')).toHaveText([/^Parcel/, /^Owners/, /^Area/]);
+    await expect(outputs).not.toContainText('Owner(s) of parcel');
+    const areas = () => outputs.locator('tbody tr').evaluateAll(rows => rows.map(row => Number((row as HTMLElement).dataset.sortArea)));
+    const sortArea = outputs.getByRole('button', { name: /^Area/ });
+    await sortArea.click(); await expect(outputs.locator('th[aria-sort="ascending"]')).toHaveText(/^Area/);
+    const up = await areas(); expect(up).toEqual([...up].sort((a, b) => a - b));
+    await sortArea.press('Enter'); await expect(outputs.locator('th[aria-sort="descending"]')).toHaveText(/^Area/);
+    const down = await areas(); expect(down).toEqual([...down].sort((a, b) => b - a));
     await tab(/^Persons \(\d+\)$/).scrollIntoViewIfNeeded(); await tab(/^Persons \(\d+\)$/).click();
     // Ownership outcomes and party rows live in Persons, not beside output geometry.
     const persons = panel.getByRole('tabpanel', { name: /^Persons \(\d+\)$/ });
