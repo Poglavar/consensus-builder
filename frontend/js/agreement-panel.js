@@ -621,8 +621,8 @@
     // area. Each column header sorts; a longer table gets a search field. The order and the search
     // are applied in the page (applyParcelTable), so a redraw keeps them.
     function parcelTableHtml(rows, kind, tr = t) {
-        const labels = { parcel: tr('agreement.land.parcel', 'Parcel'), owners: tr('agreement.land.owners', 'Owners'), area: tr('agreement.land.area', 'Area') };
-        const head = PARCEL_COLUMNS.map(key => `<th scope="col" aria-sort="none"><button type="button" class="agreement-panel-sort" data-agreement-sort="${key}">`
+        const labels = { parcel: tr('agreement.land.parcel', 'Parcel'), owners: tr('panel.parcel.metrics.owners', 'Owners'), area: tr('agreement.land.area', 'Area') };
+        const head = PARCEL_COLUMNS.map(key => `<th scope="col" aria-sort="none"><button type="button" class="cb-link cb-link--quiet agreement-panel-sort" data-agreement-sort="${key}">`
             + `${esc(labels[key])}<span class="agreement-panel-sort__mark" aria-hidden="true"></span></button></th>`).join('');
         const body = rows.map(row => `<tr data-agreement-row-inspect data-agreement-parcel-row data-sort-parcel="${esc(row.label)}" data-sort-owners="${esc(row.owners)}"`
             + ` data-sort-area="${finite(row.areaM2) ? row.areaM2 : ''}"${row.piece ? ` data-agreement-piece="${esc(row.id)}"` : ''}>`

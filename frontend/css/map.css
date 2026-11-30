@@ -1598,7 +1598,7 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 
 .click-stack__selector-value {
     grid-area: 1 / 1;
-    z-index: 1;
+    z-index: var(--cb-z-local-1);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1631,7 +1631,7 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     top: 50%;
     right: var(--cb-space-2);
     transform: translateY(-50%);
-    z-index: 2;
+    z-index: var(--cb-z-local-2);
     color: var(--cb-text-muted);
     pointer-events: none;
 }

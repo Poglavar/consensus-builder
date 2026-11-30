@@ -13,12 +13,10 @@
 
     function t(key, fallback, params = {}) {
         let value = null;
-        try {
-            if (root.i18n && typeof root.i18n.t === 'function') {
-                value = root.i18n.t(key, params);
-                if (value === key) value = null;
-            }
-        } catch (_) { }
+        if (root.i18n && typeof root.i18n.t === 'function') {
+            value = root.i18n.t(key, params);
+            if (value === key) value = null;
+        }
         let output = value || fallback;
         Object.keys(params).forEach(name => {
             output = String(output).replace(new RegExp(`\\{\\{\\s*${name}\\s*\\}\\}|\\{${name}\\}`, 'g'), String(params[name]));

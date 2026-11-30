@@ -102,7 +102,7 @@
                 active++;
                 return task().finally(() => { active--; });
             });
-            queue = run.catch(() => {});
+            queue = run.catch(() => { /* The caller gets this failure through `run`; the queue moves on. */ });
             return run;
         }
 

@@ -226,7 +226,7 @@
             filters.append(segmented('side', t('market.side', 'Offer type'), [['', t('market.all', 'All')], ['sell', t('forSale', 'For sale')], ['buy', t('wanted', 'Wanted')]],
                 state.side, value => { state.side = value; }));
         }
-        filters.append(segmented('kind', t('market.kind', 'Property'), [['', t('market.all', 'All')], ['flat', t('market.flats', 'Flats')], ['parcel', t('market.plots', 'Plots')]], state.kind, value => { state.kind = value; }));
+        filters.append(segmented('kind', t('market.kind', 'Property'), [['', t('market.all', 'All')], ['flat', t('building.flats', 'Flats')], ['parcel', t('market.plots', 'Plots')]], state.kind, value => { state.kind = value; }));
         filters.append(segmented('scope', t('market.scope', 'Location'), [
             ['area', t('market.scopeArea', 'Map area')],
             ['city', t('market.scopeCity', 'This city'), !hasNamedCity()],

@@ -88,7 +88,7 @@ describe('the left-edge mode strip is never covered on phones', () => {
     // sheet runs edge to edge and the strip is always in the upper third of the screen.
     it('hangs the mode strip from the top clearance on phones, and nothing lifts it from below', () => {
         const [block] = mediaBlocksContaining(mapCss, '(max-width: 767.98px)', '--map-mode-stack-bottom');
-        expect(ruleBody(block, '(?:^|\\n)\\s*body')).toMatch(/--map-mode-stack-bottom:\s*calc\(var\(--map-shell-top-clearance\)\s*\+\s*276px\)/);
+        expect(ruleBody(block, '(?:^|\\n)\\s*body')).toMatch(/--map-mode-stack-bottom:\s*calc\(var\(--map-shell-top-clearance\)\s*\+\s*324px\)/);
         expect(mapShellCss).not.toContain('--info-panel-mobile-inset: var(--map-mode-strip)');
     });
 

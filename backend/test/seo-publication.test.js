@@ -24,7 +24,7 @@ describe('public SEO entry points', () => {
         expect(html).toMatch(/<meta name="description" content="[^"]*community zoning designs[^"]*"/);
         expect(html).toContain('an open ArcGIS alternative'); // search description only
         expect(html).toContain('does not create an adopted zoning plan');
-        expect(html).toContain('href="/">Explore the urban planning map</a>');
+        expect(html).toContain('href="/">Open the map</a>');
         const visibleDocument = html.slice(html.indexOf('<body'), html.indexOf('</body>'));
         expect(visibleDocument).not.toMatch(/ArcGIS|Esri/i);
         expect(html).toContain('href="css/urban-planning.css"');

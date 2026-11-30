@@ -11,7 +11,7 @@ describe('proposal details authoring contract', () => {
     it('labels fresh pointer placement as Duplicate', () => {
         expect(detailsSource).toContain("panel.proposal.actions.duplicateDesign'");
         expect(detailsSource).toContain("panel.proposal.actions.duplicateDesignHint'");
-        expect(detailsSource).toContain('onclick="startDesignDuplication(${inlineJsArg(proposalKey)})"');
+        expect(detailsSource).toContain('onclick: `startDesignDuplication(${inlineJsArg(proposalKey)})`');
         // No proposal id may be pasted raw into an inline handler; see inlineJsArg in shared-utils.js.
         expect(detailsSource).not.toMatch(/on(click|change|input)="[^"]*'\$\{/);
         expect(detailsSource).not.toContain('class="btn btn-primary btn-propose-proposal"');
@@ -23,17 +23,17 @@ describe('proposal details authoring contract', () => {
         expect(detailsSource).toContain("typeof editProposalGeometry === 'function'");
         expect(detailsSource).toContain('canEditProposalGeometry(fullProposal || proposal)');
         // The edit action is a secondary `btn` (docs/design-language.md) with its hook class.
-        expect(detailsSource).toMatch(/class="btn[^"]*btn-edit-geometry"/);
+        expect(detailsSource).toMatch(/className: 'btn[^']*btn-edit-geometry'/);
         expect(detailsSource).toMatch(/const additionalActionsHtml = [^;]*\bcrossSectionButtonHtml\b[^;]*\beditGeometryButtonHtml\b/);
-        expect(detailsSource).toContain('onclick="editProposalGeometry(${inlineJsArg(proposalKey)})"');
+        expect(detailsSource).toContain('onclick: `editProposalGeometry(${inlineJsArg(proposalKey)})`');
     });
 
     // The one in-place geometry action is a road's cross-section — the same rule as its node
     // handles — and only where proposals/road-actions-model.js says it applies.
     it('gates the road cross-section button on RoadActionsModel and runs it through RoadActions', () => {
-        expect(detailsSource).toContain('class="btn btn-quiet btn-cross-section"');
+        expect(detailsSource).toContain("className: 'btn btn-quiet btn-cross-section'");
         expect(detailsSource).toContain("RoadActionsModel.isActionAvailable('crossSection', roadActionFacts)");
-        expect(detailsSource).toContain("onclick=\"RoadActions.runAction('crossSection', RoadActions.factsFor(${inlineJsArg(proposalKey)}))\"");
+        expect(detailsSource).toContain("onclick: `RoadActions.runAction('crossSection', RoadActions.factsFor(${inlineJsArg(proposalKey)}))`");
     });
 
     it.each(['en', 'hr', 'sr', 'es'])('%s describes click-to-place duplication', locale => {

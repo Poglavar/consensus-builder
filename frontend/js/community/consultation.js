@@ -83,7 +83,7 @@
         let url;
         try { url = results().httpsUrl(image); } catch (_) { return ''; }
         // The picture is a button: the agreement panel opens it enlarged (data-agreement-action).
-        return `<figure class="community-pictures"><button type="button" class="community-pictures__open" data-agreement-action="enlarge-picture">`
+        return `<figure class="community-pictures"><button type="button" class="cb-link community-pictures__open" data-agreement-action="enlarge-picture">`
             + `<img src="${esc(url)}" alt="${esc(tr('community.pictures', 'Before / after'))}" loading="lazy"></button>`
             + `<figcaption class="agreement-panel-meta">${esc(tr('community.pictures', 'Before / after'))}</figcaption></figure>`;
     }

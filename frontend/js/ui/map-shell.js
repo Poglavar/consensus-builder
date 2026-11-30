@@ -328,7 +328,7 @@
 
     const modeNames = {
         '2d': ['mapShell.mapModeNames.map', 'Map'],
-        '3d': ['mapShell.mapModeNames.model', '3D Model'],
+        '3d': ['mapShell.mapModeNames.model', '3D model'],
         photo: ['mapShell.mapModeNames.photo', '3D Photo']
     };
     const requestMode = mode => mode === '3d' ? 'model' : mode;

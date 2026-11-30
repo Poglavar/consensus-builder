@@ -595,21 +595,11 @@ button.apartment-round-overview__level:focus-visible { outline: 2px solid var(--
     overflow-wrap: anywhere;
 }
 
+/* A sortable column header: a quiet shared link (cb-link--quiet) laid out beside its direction mark. */
 .agreement-panel-sort {
     display: inline-flex;
     align-items: center;
     gap: var(--cb-space-1);
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-}
-
-.agreement-panel-sort:focus-visible {
-    outline: 2px solid var(--cb-focus);
-    outline-offset: 1px;
 }
 
 .agreement-panel-sort__mark {
@@ -706,8 +696,8 @@ button.apartment-round-overview__level:focus-visible { outline: 2px solid var(--
 .community-pictures { margin: 0; }
 .community-pictures img { display: block; width: 100%; height: auto; border-radius: var(--cb-radius-sm); }
 /* The picture opens enlarged: a bare button around it. */
-.community-pictures__open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--cb-radius-sm); }
-.community-pictures__open:focus-visible { outline: 2px solid var(--cb-focus); outline-offset: 2px; }
+/* The picture is a button: the shared link reset (button.cb-link) laid out as a block. */
+.community-pictures .community-pictures__open { display: block; width: 100%; cursor: zoom-in; }
 .community-pictures-dialog img { display: block; width: 100%; height: auto; }
 
 .community-report {

@@ -280,6 +280,7 @@ describe('every groundStats string is translated', () => {
     const sources = [
         '../../frontend/js/proposals/plan-stats.js',
         '../../frontend/js/proposals/grain-score.js',
+        '../../frontend/js/proposals/design-stats.js',
         '../../frontend/js/three-mode.js'
     ].map(read).join('\n');
     const keys = [...new Set([...sources.matchAll(/'groundStats\.([A-Za-z]+)'/g)].map(m => m[1]))];

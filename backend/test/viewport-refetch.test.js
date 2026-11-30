@@ -190,7 +190,7 @@ describe('planning view refresh', () => {
     function planningHarness({ view, zoom = 19, descriptor = { id: 'src', parcelStudy: true, capabilities: { areas: false } }, fail = () => null, zoningAreas = 'off' }) {
         const source = read('../../frontend/js/planning/views.js');
         const body = parse(source).program.body.find(node => node.type === 'ExpressionStatement').expression.callee.body.body;
-        const functions = ['refresh', 'refreshOverview', 'resetOverview', 'freeze', 'invalidate', 'joinAreas', 'markFailed', 'loadRestrictions', 'withRestrictions'].map(name => {
+        const functions = ['refresh', 'refreshOverview', 'resetOverview', 'detachOverviewLayer', 'readViewportCell', 'freeze', 'invalidate', 'joinAreas', 'markFailed', 'loadRestrictions', 'withRestrictions'].map(name => {
             const node = body.find(entry => entry.type === 'FunctionDeclaration' && entry.id.name === name);
             return source.slice(node.start, node.end);
         });
@@ -206,7 +206,7 @@ describe('planning view refresh', () => {
             URL, Date, console: { ...console, error: vi.fn() }, Promise, Math, Array, ready: true, catalogReady: true, core: scene, request: 0, items: [], payload: null, status: 'loading', progress: null, telemetry: { track() {} },
             viewCache: scene.createViewportCache({ limit: 2048 }), CELL_CONCURRENCY: 2, assembled: '', failedCells: 0, drawn: new Map(),
             zoningViewportCache: scene.createViewportCache({ limit: 12 }), overviewSourceId: '', overview: null,
-            overviewOnly: false, overviewRead: null, overviewLayer: null, overviewDisplay: '',
+            overviewOnly: false, overviewActive: false, overviewRead: null, overviewLayer: null, overviewRenderer: null, overviewDisplay: '',
             overviewSource: source => Boolean(source?.zoningOverview),
             policy: () => ({ permitted: 'ghost' }), store: { get: () => state, select: vi.fn() }, selected: () => null,
             ensureSources: async () => true, readPermittedJson: response => response.json(), sourceOptions: [descriptor], sourceId: descriptor.id, scenarioId: '', scenarioParam: () => '',
@@ -220,6 +220,7 @@ describe('planning view refresh', () => {
             root: {
                 PlanningLoading: { track: (_kind, promise) => promise },
                 dispatchEvent: vi.fn(),
+                map: { hasLayer: () => false, removeLayer: vi.fn() },
                 ZoningOverview: { load: vi.fn(async source => ({ sourceId: source.id, entries: [], items: [] })) },
                 LoadView: { current: () => ({ mode: box.mode || '2d', bbox: box.current, zoom: box.zoom,
                     centre: [(box.current[1] + box.current[3]) / 2, (box.current[0] + box.current[2]) / 2] }) },
@@ -243,7 +244,9 @@ describe('planning view refresh', () => {
         expect(loadViewport).not.toHaveBeenCalled();
         box.zoom = 15.18;
         await context.refresh();
-        expect(context.overviewSourceId).toBe('');
+        // Past the detail zoom the overview is hidden but kept, so zooming back out does not reload it.
+        expect(context.overviewSourceId).toBe(descriptor.id);
+        expect(context.overviewActive).toBe(false);
         expect(loadViewport).toHaveBeenCalledTimes(1);
         const url = new URL(loadViewport.mock.lastCall[0]);
         expect(url.pathname).toBe('/planning/representations');

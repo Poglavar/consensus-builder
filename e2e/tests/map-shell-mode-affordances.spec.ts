@@ -76,7 +76,7 @@ test('Compare, Measure, Sun and Layers show the destination when their controls 
   await expect(sun).toBeHidden();
   await page.locator('#sun-button').click();
   await expect(sun.locator('#sun-enabled')).toBeHidden();
-  await sun.getByRole('button', { name: 'Switch to 3D Model to use this' }).press('Enter');
+  await sun.getByRole('button', { name: 'Switch to 3D model to use this' }).press('Enter');
   await expect(sun.locator('#sun-enabled')).toBeVisible({ timeout: 25_000 });
   await sun.getByRole('button', { name: 'Close' }).click();
 
@@ -85,7 +85,7 @@ test('Compare, Measure, Sun and Layers show the destination when their controls 
   await page.locator('#compare-button').click();
   const compare = page.locator('#compare-sheet');
   await expect(compare.locator('#planning-compare-enable')).toBeHidden();
-  await compare.getByRole('button', { name: 'Switch to 3D Model to use this' }).click();
+  await compare.getByRole('button', { name: 'Switch to 3D model to use this' }).click();
   await expect(compare.locator('#planning-compare-enable')).toBeVisible();
   await compare.getByRole('button', { name: 'Close' }).click();
 
@@ -113,7 +113,7 @@ test('Map Design Stats opens that design and tab in Model', async ({ mockApi: pa
   await showProposal(page, design);
   const source = page.locator('#click-stack [data-kind="designs"].is-expanded');
   await source.getByRole('tab', { name: 'Stats', exact: true }).click();
-  await source.getByRole('button', { name: 'Switch to 3D Model to use this' }).click();
+  await source.getByRole('button', { name: 'Switch to 3D model to use this' }).click();
 
   const destination = page.locator('#three-click-stack [data-kind="designs"].is-expanded');
   await expect(destination.getByRole('tab', { name: 'Stats', exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 25_000 });

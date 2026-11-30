@@ -53,7 +53,7 @@ test('a published building design lists indexed flats in its own tab', async ({ 
   const mapFloorArea = mapStats.getByRole('row', { name: /Floor area/ }).getByRole('cell').last();
   await expect(mapFloorArea).toHaveText(/[1-9].*m²/);
   const expectedFloorArea = await mapFloorArea.innerText();
-  await expect(mapStats.getByRole('button', { name: 'Switch to 3D Model to use this' })).toHaveCount(0);
+  await expect(mapStats.getByRole('button', { name: 'Switch to 3D model to use this' })).toHaveCount(0);
 
   await page.locator('#mode-3d-toggle').click();
   await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 20_000 });

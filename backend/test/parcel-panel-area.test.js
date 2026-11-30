@@ -13,18 +13,18 @@ const CityMoney = require('../../frontend/js/city-money.js');
 const EconomicSources = require('../../frontend/js/economic-sources.js');
 const { buildParcelPriceEstimate } = require('../../frontend/js/financials.js');
 
-// The panel's own lines, from the parcel's properties to its price label (showParcelInfoPanel).
+// The panel's own lines, from the parcel's properties to its price label (renderParcelMeasurements).
 const panelSource = readFileSync(new URL('../../frontend/js/parcels/ui/parcel-panel.js', import.meta.url), 'utf8');
 function panelFigures(feature) {
-    const start = panelSource.indexOf('const props = feature?.properties || {};', panelSource.indexOf('function showParcelInfoPanel('));
-    const end = panelSource.indexOf('const ownerLabel', start);
+    const start = panelSource.indexOf('const props = feature?.properties || {};', panelSource.indexOf('function renderParcelMeasurements('));
+    const end = panelSource.indexOf('const formattedPrice', start);
     expect(start).toBeGreaterThan(0);
     expect(end).toBeGreaterThan(start);
     const london = { id: 'london', currency: { code: 'GBP' }, economics: { sources: ['uk-mhclg-land-2023'] },
         map: { defaultCenter: [51.5097885891913, -0.126303973484058] } };
     const global = { turf, ParcelMenuModel, EconomicSources, ParcelPriceModel: { buildEstimate: buildParcelPriceEstimate },
         CityMoney: CityMoney.forCity(() => london) };
-    const context = vm.createContext({ global, CbFormat, feature });
+    const context = vm.createContext({ global, CbFormat, feature, tParcel: (_key, _vars, fallback) => fallback });
     return vm.runInContext(`(() => { ${panelSource.slice(start, end)}; return { area, formattedArea, estimate }; })()`, context);
 }
 // About 20 m × 20 m at the Angel, Islington, with no area field, as HMLR serves it.

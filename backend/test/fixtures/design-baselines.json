@@ -336,7 +336,9 @@
       "important": 0
     }
   },
-  "conflicts": [],
+  "conflicts": [
+    ".cb-segmented__option @(max-width: 767.98px) | css/primitives.css > css/mobile-sheets.css | min-height"
+  ],
   "i18n": {
     "titleCaseLabels": 24,
     "caseConflicts": 16,

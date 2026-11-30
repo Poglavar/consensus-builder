@@ -450,7 +450,8 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
 
 /* Parcel info panel now uses .panel-header structure */
 
-:is(#parcel-info-panel, .model-parcel-measurements) .metric-group {
+#parcel-info-panel .metric-group,
+.model-parcel-measurements .metric-group {
     margin-bottom: 6px;
     display: flex;
     flex-direction: row;
@@ -458,17 +459,20 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
     gap: 8px;
 }
 
-:is(#parcel-info-panel, .model-parcel-measurements) dl.metric-group {
+#parcel-info-panel dl.metric-group,
+.model-parcel-measurements dl.metric-group {
     margin-top: 0;
 }
 
 /* The Info tab's facts, two to a row, each in a light box. */
-:is(#parcel-info-panel, .model-parcel-measurements) .parcel-metric-row {
+#parcel-info-panel .parcel-metric-row,
+.model-parcel-measurements .parcel-metric-row {
     display: flex;
     gap: var(--cb-space-2);
 }
 
-:is(#parcel-info-panel, .model-parcel-measurements) .parcel-metric-row .metric-group {
+#parcel-info-panel .parcel-metric-row .metric-group,
+.model-parcel-measurements .parcel-metric-row .metric-group {
     flex: 1 1 0;
     min-width: 0;
     border: 1px solid var(--cb-line);
@@ -485,7 +489,8 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
         font-size: var(--cb-text-base);
     }
 
-    :is(#parcel-info-panel, .model-parcel-measurements) .parcel-metric-row .metric-group {
+    #parcel-info-panel .parcel-metric-row .metric-group,
+    .model-parcel-measurements .parcel-metric-row .metric-group {
         padding: 6px var(--cb-space-2);
     }
 
@@ -517,12 +522,14 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
 }
 
 /* A long label (a modeled estimate's rate) puts its value on the next line rather than splitting it. */
-:is(#parcel-info-panel, .model-parcel-measurements) .parcel-metric-row .metric-group {
+#parcel-info-panel .parcel-metric-row .metric-group,
+.model-parcel-measurements .parcel-metric-row .metric-group {
     flex-wrap: wrap;
 }
 
 /* The land rate's source under the estimate (EconomicSourceSettings.renderSource). */
-:is(#parcel-info-panel, .model-parcel-measurements) .parcel-price-source {
+#parcel-info-panel .parcel-price-source,
+.model-parcel-measurements .parcel-price-source {
     margin: 0 0 var(--cb-space-2);
 }
 
