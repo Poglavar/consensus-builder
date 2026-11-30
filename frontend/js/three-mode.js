@@ -7025,15 +7025,13 @@
     // else its source's. A block's mesh keeps its source geometry and shows the chosen height as its
     // vertical scale, so rebuilding a scene never needs the survey again. Answers arrive window by
     // window, nearest the view's centre first, and the blocks grow to them (buildings/height-growth.js).
-    const surveyedHeights = new Map();
     const heightSurveyAsked = new Set();
     const heightGrowth = window.HeightGrowth.create();
     let heightGrowthFrame = null, heightGrowthCentre = null, heightSurveyRun = null;
     let lastHeightsMode = heightsMode();
     function heightsMode() { return window.PlanningViews?.getState?.()?.existingHeights || 'survey'; }
     function surveyedHeightFor(key) {
-        if (!key || heightsMode() !== 'survey') return null;
-        return surveyedHeights.get(key) ?? window.HeightSurveyClient?.peekHeight?.(key) ?? null;
+        return window.HeightSurveyClient?.peekHeight?.(key) ?? null;
     }
     function chosenHeight(key, sourceM) {
         return window.HeightGrowth.targetHeight({ sourceM, measuredM: surveyedHeightFor(key), mode: heightsMode() });
@@ -7101,38 +7099,15 @@
         const survey = client.surveyFor(asks[0]);
         const run = heightSurveyRun = { survey, asked: asks.length, answered: 0, started: performance.now() };
         updateBuildingsSourceNote();
+        if (xrayScope === 'built') updateXrayControls();
         client.measureAround(asks, {
             around: heightGrowthCentre,
             onWindow: results => {
-                const changed = new Set();
                 for (const [key, result] of results) {
-                    if (typeof result?.heightM === 'number' && Number.isFinite(result.heightM)) { surveyedHeights.set(key, result.heightM); changed.add(key); }
                     // A survey that did not answer is asked again the next time the scene loads.
-                    else if (result?.rejection === 'survey-unavailable') heightSurveyAsked.delete(key);
+                    if (result?.rejection === 'survey-unavailable') heightSurveyAsked.delete(key);
                 }
                 run.answered += results.size;
-                if (changed.size && client.usesSurvey()) {
-                    growBuildingsTo(changed);
-                    if (xrayScope === 'built') {
-                        let invalidated = false;
-                        for (const key of changed) {
-                            const answer = suggestedExisting.answers.get(key);
-                            if (answer) {
-                                removeSuggestedExistingGroups(answer.groups);
-                                suggestedExisting.answers.delete(key);
-                                invalidated = true;
-                            }
-                        }
-                        suggestedExisting.candidatesSignature = null;
-                        if (invalidated) {
-                            syncSuggestedExistingTotals();
-                            xrayVisibilityDirty = true;
-                            updateXrayControls();
-                            refreshApartmentSelection();
-                        }
-                        updateSuggestedExistingLayouts(true);
-                    }
-                }
                 if (heightSurveyRun === run) updateBuildingsSourceNote();
             }
         }).then(() => {
@@ -7140,8 +7115,20 @@
         }).catch(error => {
             asks.forEach(ask => heightSurveyAsked.delete(ask.id));
             console.warn(`[${new Date().toISOString()}] [3D] Building heights could not be measured`, error);
+        }).finally(() => {
+            run.answered = run.asked;
+            if (heightSurveyRun !== run) return;
+            updateBuildingsSourceNote();
+            if (xrayScope === 'built') updateXrayControls();
         });
     }
+    window.addEventListener('heightSurveyUpdated', event => {
+        if (!isActive || heightsMode() !== 'survey') return;
+        const keys = new Set(event.detail.keys);
+        growBuildingsTo(keys);
+        if (xrayScope === 'built') refreshSurveyedExistingLayouts(keys);
+        updateBuildingsSourceNote();
+    });
     window.HeightSurveyClient?.ready?.then(() => {
         if (isActive && heightsMode() === 'survey') measureSceneHeights();
     });
@@ -7177,7 +7164,8 @@
             ? threeI18n('threeMode.buildingsSource.osm', 'OpenStreetMap buildings')
             : (info.sourceNames.get(id) || id));
         const run = heightsMode() === 'survey' ? heightSurveyRun : null;
-        const surveyed = run ? (nearbyProposalBuildings || []).filter(bld => bld.height_source && surveyedHeights.has(threeBuildingKey(bld))) : [];
+        const surveyed = heightsMode() === 'survey'
+            ? (nearbyProposalBuildings || []).filter(bld => bld.height_source && surveyedHeightFor(threeBuildingKey(bld))) : [];
         if (run && run.answered < run.asked) {
             parts.push(threeI18n('threeMode.buildingsSource.surveying', 'measuring heights: {{done}} of {{total}}', { done: run.answered, total: run.asked }));
         } else if (surveyed.length) {
@@ -10547,7 +10535,7 @@
         return suggestedExisting.records;
     }
     // Buildings that may get an estimated layout within the drop radius, in the proximity planner's
-    // frame (metres): housing or no stated use, no published interior, a height flatsHeight accepts.
+    // frame (metres): a use with a suggested layout or no stated use, no published interior, and a usable height.
     function suggestedExistingCandidates(position, k) {
         const pool = Array.isArray(window.buildingFeaturePool) ? window.buildingFeaturePool : [];
         const records = suggestedExistingRecords();
@@ -10574,7 +10562,7 @@
             // lays out the same buildings at the same heights.
             if (!window.EstimatedLayoutInputs.existingShape(feature, record, {
                 buildingUse: window.BuildingUse, buildingHeight: window.BuildingHeight,
-                surveyedHeightOf: () => (typeof surveyedHeightFor === 'function' ? surveyedHeightFor(key) : null)
+                surveyedHeightOf: () => surveyedHeightFor(key)
             })) continue;
             candidates.set(key, { key, x, y, feature, record });
         }
@@ -10592,6 +10580,19 @@
     }
     function syncSuggestedExistingTotals() {
         suggestedPlanTotals.existing = [...suggestedExisting.answers.values()].reduce((sum, answer) => sum + (answer?.groups.length || 0), 0);
+    }
+    function refreshSurveyedExistingLayouts(keys) {
+        const state = suggestedExisting;
+        for (const key of keys) {
+            state.pending.delete(key);
+            removeSuggestedExistingGroups(state.answers.get(key)?.groups);
+            state.answers.delete(key);
+        }
+        state.candidatesSignature = null;
+        syncSuggestedExistingTotals();
+        updateSuggestedExistingLayouts(true);
+        updateXrayControls();
+        invalidateThreeView();
     }
     function updateSuggestedExistingLayouts(force = false) {
         if (!floorPlanProximity || !origin3857 || !camera || buildingBuildPending) return;
@@ -10692,7 +10693,7 @@
                 if (!current()) return settle(null);
                 if (!slice.result.floorPlans) continue;
                 const modelled = { type: 'Feature', geometry: slice.footprint.geometry, properties: { ...props, floorPlans: slice.result.floorPlans } };
-                const group = await appendBuildingFloorPlans(modelled, material, Math.max(0.1, slice.result.summary.heightM - 0.002), feature, 'existing-suggested');
+                const group = await appendBuildingFloorPlans(modelled, material, Math.max(0.1, slice.result.summary.heightM - 0.002), feature, 'existing-suggested', current);
                 if (group?.isObject3D) {
                     // The apartment panel says when the storeys come from the atlas's satellite estimate.
                     group.userData.heightEstimated = heightEstimated || null;
@@ -10794,7 +10795,7 @@
     // `family`: 'planned' (a design's model or suggested layout) or 'existing-suggested'; existing
     // buildings' models are added by addExistingFloorPlanGroup (disposeFloorPlans). Returns the group,
     // true when the drawing is already shown.
-    async function appendBuildingFloorPlans(feature, proxyMaterial, proxyHeightM, inspectionFeature = null, family = 'planned') {
+    async function appendBuildingFloorPlans(feature, proxyMaterial, proxyHeightM, inspectionFeature = null, family = 'planned', isRequested = () => true) {
         const plans = feature?.properties?.floorPlans;
         const scope = family === 'planned' ? 'proposed' : 'built';
         if (xrayScope !== scope || !floorPlanGroup || !plans) return false;
@@ -10806,7 +10807,7 @@
             if (renderedFloorPlanKeys.has(key)) return true;
             const isExisting = family === 'existing-suggested';
             const generation = isExisting ? suggestedExisting.generation : buildingsWorkGeneration, target = floorPlanGroup;
-            const current = () => isActive && xrayScope === scope && floorPlanGroup === target
+            const current = () => isRequested() && isActive && xrayScope === scope && floorPlanGroup === target
                 && (isExisting ? suggestedExisting.generation : buildingsWorkGeneration) === generation;
             const group = retainedFloorPlans.take(key, floorPlanGroup, family, proxyMaterial) || await floorPlanRenderer.createBuildingGroupCooperative(THREE, feature,
                 (lng, lat) => latLngToXY(lat, lng), floorPlanGeometry,
@@ -11017,7 +11018,7 @@
         if (answer?.groups?.some(group => group.visible && group.userData.detailVisible !== false)) return null;
         const record = suggestedExistingRecords().get(key) || null;
         const env = { buildingUse: window.BuildingUse, buildingHeight: window.BuildingHeight,
-            surveyedHeightOf: () => (typeof surveyedHeightFor === 'function' ? surveyedHeightFor(key) : null) };
+            surveyedHeightOf: () => surveyedHeightFor(key) };
         const direct = window.EstimatedLayoutInputs?.existingSkipReason?.(feature, record, env) || null;
         if (direct) return direct;
         if (answer?.skipReason) return answer.skipReason;
@@ -11570,6 +11571,8 @@
                 (typeof buildingBuildPending !== 'undefined' && buildingBuildPending)
                 || (typeof suggestedExisting !== 'undefined' && suggestedExisting.pending.size > 0)
                 || (typeof floorModelLoads !== 'undefined' && floorModelLoads.pending.size > 0)
+                || (xrayScope === 'built' && typeof heightSurveyRun !== 'undefined' && heightSurveyRun
+                    && heightsMode() === 'survey' && heightSurveyRun.answered < heightSurveyRun.asked)
                 || (typeof window !== 'undefined' && window.EstimatedLayouts && typeof suggestedFloorPlans !== 'undefined' && suggestedFloorPlans && typeof layoutsPage === 'function' && layoutsPage().pending)
             );
             const progress = xrayToolbar.querySelector?.('.three-xray-progress');

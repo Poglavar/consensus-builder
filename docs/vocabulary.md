@@ -1460,7 +1460,7 @@ The deterministic area value used in agreement input and output commitments, exp
 
 A drawing or architectural layout describing a whole storey or an accommodation unit. The source drawing, its interpreted reconstruction and an estimated layout are distinct artifacts. The app generates estimated layouts from building dimensions and typical floor plans.
 
-In X-ray, **Proposed** shows interiors of buildings in designs and **Built** shows interiors of existing buildings. Each view uses available floor models and estimates layouts for eligible buildings that lack them.
+In X-ray, **Proposed** shows interiors of buildings in designs and **Built** shows interiors of existing buildings. Each view uses available floor models and estimates layouts for eligible buildings that lack them. For Built estimates, the active height survey takes precedence over source heights, and a stated office use gets a central-core office layout.
 
 ### Published floor plan
 

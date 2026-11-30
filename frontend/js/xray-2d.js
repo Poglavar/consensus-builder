@@ -229,7 +229,7 @@
         // (`source:id`) an answer ({ entry, unavailable }) or a pending AbortController, for estimated
         // layouts and floor models apart.
         built: { blocksKey: null, blocksReady: false, blocks: new Map(), centres: new WeakMap(), generation: null, access: null, heightsMode: null,
-            surveyAsked: new Set(), estimates: new Map(), estimatesPending: new Map(), models: new Map(), modelsPending: new Map() }
+            surveyAsked: new Set(), surveyPending: 0, estimates: new Map(), estimatesPending: new Map(), models: new Map(), modelsPending: new Map() }
     };
 
     function modules() {
@@ -355,6 +355,7 @@
         const key = `${global.CityConfigManager?.getCurrentCityId?.() || ''}|${centre.lng.toFixed(3)},${centre.lat.toFixed(3)}`;
         if (built.blocksKey === key) return;
         built.blocksKey = key;
+        built.surveyAsked.clear();
         const radiusKm = global.__floorPlanProximity.DEFAULTS.unloadRadiusM / 1000;
         const [w, s, e, n] = turf.bbox(turf.circle([centre.lng, centre.lat], radiusKm, { units: 'kilometers' }));
         Promise.all([global.BuildingSourceClient.loadBox({ kind: 'near', box: [w, s, e, n] }),
@@ -429,9 +430,12 @@
             asks.push({ id: key, geometry: feature.geometry });
         }
         if (!asks.length) return;
+        built.surveyPending++;
         client.measureAround(asks, { around: [centre.lng, centre.lat] }).catch(error => {
-            asks.forEach(ask => built.surveyAsked.delete(ask.id));
             console.warn(`${stamp()} Building heights could not be measured`, error);
+        }).finally(() => {
+            built.surveyPending--;
+            scheduleDraw();
         });
     }
 
@@ -756,7 +760,8 @@
             syncBuilt(map.getCenter());
             const built = state.built;
             entries.push(...builtEntries());
-            waiting = built.blocksReady ? built.estimatesPending.size + built.modelsPending.size : 1;
+            waiting = built.blocksReady ? built.estimatesPending.size + built.modelsPending.size
+                + (built.heightsMode === 'survey' ? built.surveyPending : 0) : 1;
             unavailable = [...built.estimates.values()].filter(answer => answer?.unavailable).length;
         } else {
             const view = map.getBounds().pad(VIEW_PAD);
@@ -1113,8 +1118,13 @@
         global.addEventListener('proposedBuildingsUpdated', scheduleDraw);
         global.addEventListener('planningviewchange', scheduleDraw);
         global.addEventListener('heightSurveyUpdated', event => {
-            if (!state.active || state.scope !== 'built') return;
-            for (const key of event?.detail?.keys || []) state.built.estimates.delete(String(key));
+            if (!state.active || state.scope !== 'built' || !global.HeightSurveyClient.usesSurvey()) return;
+            const built = state.built;
+            for (const key of event.detail.keys) {
+                built.estimatesPending.get(key)?.abort();
+                built.estimatesPending.delete(key);
+                built.estimates.delete(key);
+            }
             scheduleDraw();
         });
         global.HeightSurveyClient?.ready?.then(() => {

@@ -700,8 +700,10 @@ describe('three-mode Xray wiring', () => {
         const disposed = [];
         const parent = { remove: vi.fn() };
         const camera = { position: { x: 0, y: 0, z: 600 } };
+        const surveyed = new Map();
         const page = { buildingFeaturePool: pool, proposedBuildings: [], STOREY_HEIGHT_M: 3, ensureBuildingFootprintsForBounds: ensure, blocks: records,
             BuildingUse: require('../../frontend/js/building-use.js'), BuildingHeight: require('../../frontend/js/building-height.js'),
+            HeightSurveyClient: { peekHeight: key => surveyed.get(key) },
             EstimatedLayoutInputs: require('../../frontend/js/estimated-layout-inputs.js'),
             turf: { bbox: feature => feature === 'circle' ? [-1, -1, 1, 1] : [feature.x, 0, feature.x, 0] }, __defaultFloorPlanContext: { neighbourPool: () => [] } };
         // The page's layouts plan one at a time, as the worker requires.
@@ -717,6 +719,7 @@ describe('three-mode Xray wiring', () => {
                 material: 'ghost-material', poolKey: null, poolRevision: 0, records: null, recordsRevision: null,
                 candidates: new Map(), candidatesSignature: null, candidatesPool: null, queue: Promise.resolve(), generation: 0, contextKey: null };
             this.state=suggestedExisting;
+            this.refreshSurveyedExistingLayouts=refreshSurveyedExistingLayouts;
             const suggestedExistingCentres = new WeakMap();`, {
             records, camera, floorPlanProximity: require('../../frontend/js/floor-plan-proximity.js'),
             window: page, layoutsPage: () => layouts,
@@ -729,6 +732,7 @@ describe('three-mode Xray wiring', () => {
             floorPlanRenderer: { disposeGroup: group => disposed.push(group.userData.id) },
             appendBuildingFloorPlans: vi.fn(async feature => ({ isObject3D: true, parent, userData: { id: feature.properties.id, floorPlanKey: feature.properties.id } }))
         }, ['ensureSuggestedExistingPool', 'suggestedExistingCandidates', 'suggestedExistingRecords', 'planSuggestedExisting',
+            'surveyedHeightFor', 'refreshSurveyedExistingLayouts',
             'suggestedExistingInScope', 'removeSuggestedExistingGroups', 'syncSuggestedExistingTotals', 'resetSuggestedExisting', 'layoutOptions']);
         // X-ray Built switched on from a high overview: nothing is planned, no footprints are asked for.
         update(true);
@@ -744,7 +748,8 @@ describe('three-mode Xray wiring', () => {
         await flush();
         expect(c.xrayBuiltOutOfReach).toBe(false);
         expect(ensure).toHaveBeenCalledOnce();
-        expect(planBuilding.mock.calls.map(([feature]) => feature.properties.id)).toEqual(['b5', 'atlas20', 'b40']);
+        expect(planBuilding.mock.calls.map(([feature]) => feature.properties.id)).toEqual(['b5', 'b10', 'atlas20']);
+        expect(planBuilding.mock.calls[1][1]).toMatchObject({ heightM: 9, owner: { properties: { use: 'office' } } });
         const atlas = planBuilding.mock.calls.find(([feature]) => feature.properties.id === 'atlas20')[1];
         expect(atlas).toMatchObject({ heightM: 15, storeyFallbackM: 3, accessOverride: 'corridor', existing: true });
         expect(c.state.answers.get('osm:atlas20').groups[0].userData.heightEstimated).toBe('satellite');
@@ -756,14 +761,22 @@ describe('three-mode Xray wiring', () => {
         await flush();
         expect(planBuilding).toHaveBeenCalledTimes(3);
         expect(disposed).toEqual([]);
+        // A survey replaces one derived layout at its measured height and keeps the other interiors.
+        surveyed.set('osm:b10', 24);
+        c.refreshSurveyedExistingLayouts(new Set(['osm:b10']));
+        await flush();
+        expect(planBuilding).toHaveBeenCalledTimes(4);
+        expect(planBuilding.mock.calls[3][1]).toMatchObject({ heightM: 24, owner: { properties: { use: 'office' } } });
+        expect(disposed).toEqual(['b10']);
+        disposed.length = 0;
         // A small move asks nothing; leaving them more than 300 m behind drops their groups, and only theirs.
         camera.position.x = 10;
         update();
-        expect(planBuilding).toHaveBeenCalledTimes(3);
+        expect(planBuilding).toHaveBeenCalledTimes(4);
         camera.position.x = 460;
         update();
         await flush();
-        expect(disposed.sort()).toEqual(['atlas20', 'b40', 'b5']);
+        expect(disposed.sort()).toEqual(['atlas20', 'b10', 'b5']);
         expect(planBuilding.mock.calls.at(-1)[0].properties.id).toBe('b400');
         expect([...c.state.answers.keys()]).toEqual(['osm:b400']);
         // X-ray off: everything goes.

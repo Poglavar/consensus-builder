@@ -19,6 +19,63 @@ function block(object_id: number, [w, s, e, n]: number[], extra = {}) {
     .map(coordinates => ({ type: 'Polygon', coordinates: [coordinates] })), ...extra };
 }
 
+test('Built X-ray replaces a pending source layout with the surveyed office layout', async ({ mockApi: page }) => {
+  await mockBuildingScene(page);
+  const office = { id: EXISTING.id, box: [15.98290, 45.80020, 15.98335, 45.80045] };
+  await page.route('**/buildings/cell', async route => {
+    const { kind, bbox } = route.request().postDataJSON();
+    const [w, s, e, n] = office.box;
+    const items = kind === 'footprints' ? [{ id: office.id, height_m: 12, use: 'office',
+      geometry: { type: 'Polygon', coordinates: [ring(w, s, e, n)] } }]
+      : kind === 'near' ? [block(office.id, office.box)] : null;
+    if (!items) return route.fallback();
+    await route.fulfill({ json: { supported: true, kind, bbox, complete: true, items } });
+  });
+  await openCity(page);
+  await page.evaluate(async id => {
+    const w = window as any;
+    await w.__ensureXrayModules();
+    const service = w.EstimatedLayouts.page();
+    const existing = service.existing;
+    const client = w.HeightSurveyClient;
+    const survey = new Map<string, number>();
+    const isOffice = (key: string) => key.endsWith(`:${id}`);
+    client.surveyFor = (feature: any) => String(feature.properties?.id) === String(id);
+    client.peekHeight = (key: string) => survey.get(key) ?? null;
+    client.measureAround = async (asks: { id: string }[]) => {
+      await new Promise<void>(resolve => { w.__deliverOfficeSurvey = resolve; });
+      const key = asks.find(ask => isOffice(ask.id))!.id;
+      survey.set(key, 24);
+      w.dispatchEvent(new CustomEvent('heightSurveyUpdated', { detail: { keys: [key] } }));
+    };
+    service.existing = async (feature: any, options: any) => {
+      const result = await existing(feature, options);
+      if (result?.request.heightM === 12) {
+        options.signal.addEventListener('abort', () => { w.__sourceOfficeAborted = true; }, { once: true });
+        await new Promise<void>(resolve => { w.__releaseSourceOffice = resolve; });
+      } else if (result) {
+        const layout = result.planned.slices[0].result;
+        w.__surveyedOfficeLayout = { height: result.request.heightM, scheme: layout.summary.scheme, offices: layout.summary.officeStoreys };
+      }
+      return result;
+    };
+  }, office.id);
+  await openPlanningSection(page, 'floor-plans');
+  await page.evaluate(() => (window as any).map.setView([45.80032, 15.98312], 19, { animate: false }));
+  await page.locator('#three-mode-xray').click();
+  const toolbar = page.locator('#three-xray-toolbar');
+  await toolbar.getByRole('button', { name: 'Built', exact: true }).press('Enter');
+  await expect.poll(() => page.evaluate(() => !!(window as any).__releaseSourceOffice && !!(window as any).__deliverOfficeSurvey)).toBe(true);
+  await expect(toolbar).toHaveAttribute('aria-busy', 'true');
+  await page.evaluate(() => (window as any).__deliverOfficeSurvey());
+  await expect.poll(() => page.evaluate(() => (window as any).__surveyedOfficeLayout)).toMatchObject({ height: 24, scheme: 'core', offices: 8 });
+  await expect.poll(() => page.evaluate(() => (window as any).__sourceOfficeAborted)).toBe(true);
+  await expect(page.locator('#three-mode-floor-cutaway option')).toHaveCount(8);
+  await page.evaluate(() => (window as any).__releaseSourceOffice());
+  await expect(toolbar).toHaveAttribute('aria-busy', 'false');
+  await expect(page.locator('#three-mode-floor-cutaway option')).toHaveCount(8);
+});
+
 test('X-ray on the 2D map chooses a flat by a click, steps storeys, and the model view opens the same flat and storey', async ({ mockApi: page }) => {
   test.setTimeout(150_000);
   await mockBuildingScene(page);
