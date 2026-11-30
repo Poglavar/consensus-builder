@@ -141,8 +141,17 @@ test.describe('Map shell sheets @features', () => {
     await compareBtn.click();
     await expect(compareSheet).toBeVisible();
     await expect(buildingsSheet).toBeHidden();
-    const [stripBox, compareBox] = await Promise.all([compareBtn.boundingBox(), compareSheet.boundingBox()]);
+    const [stripBox, compareBox, controlsBox] = await Promise.all([
+      compareBtn.boundingBox(), compareSheet.boundingBox(), page.locator('#map-search-slot').boundingBox(),
+    ]);
     expect(compareBox!.x).toBeGreaterThanOrEqual(stripBox!.x + stripBox!.width);
+    expect(compareBox!.y).toBeGreaterThanOrEqual(controlsBox!.y + controlsBox!.height);
+
+    await page.keyboard.press('Escape');
+    await expect(compareSheet).toBeHidden();
+    await expect(compareBtn).toBeFocused();
+    await compareBtn.press('Enter');
+    await expect(compareSheet).toBeVisible();
 
     await buildingsBtn.click();
     await expect(buildingsSheet).toBeVisible();
