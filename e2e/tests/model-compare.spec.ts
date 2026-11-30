@@ -206,14 +206,18 @@ test('Compare draws permitted massing and a design side by side on the map and i
   const convert = design.locator('.btn-convert-freeform');
   await expect(convert).toHaveText('Convert to freeform building');
   const labelLayout = await convert.evaluate(button => {
+    const style = getComputedStyle(button);
     const label = document.createRange();
     label.selectNodeContents(button.lastChild!);
     const lines = Array.from(label.getClientRects()).filter(line => line.width > 0);
     const pill = button.nextElementSibling!.firstElementChild!.getBoundingClientRect();
-    return { lines: lines.length, overlaps: lines.some(line => line.top < pill.bottom && line.bottom > pill.top
-      && line.right > pill.left && line.left < pill.right) };
+    return { lines: lines.length,
+      centered: style.paddingBlockStart === style.paddingBlockEnd && style.paddingInlineStart === style.paddingInlineEnd,
+      overlaps: lines.some(line => line.top < pill.bottom && line.bottom > pill.top
+        && line.right > pill.left && line.left < pill.right) };
   });
   expect(labelLayout.lines).toBeLessThanOrEqual(2);
+  expect(labelLayout.centered).toBe(true);
   expect(labelLayout.overlaps).toBe(false);
   await design.locator('.proposal-primary-actions').screenshot({ path: testInfo.outputPath('model-design-actions-390.png') });
   const compare = design.getByRole('button', { name: 'Before / after', exact: true });

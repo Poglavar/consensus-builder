@@ -177,7 +177,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(46%, 136px), 1fr));
     align-content: start;
-    gap: 6px;
+    gap: var(--cb-space-2) 6px;
     margin: 0;
 }
 #proposal-details-panel .proposal-primary-actions > .btn,
@@ -196,22 +196,22 @@
 #proposal-details-panel .proposal-primary-actions > .proposal-publish-later,
 #proposal-details-panel .proposal-primary-actions > .proposal-action-note { grid-column: 1 / -1; order: 1; margin: 0; }
 #proposal-details-panel .proposal-mode-gated-action { position: relative; display: grid; min-width: 0; }
-#proposal-details-panel .proposal-mode-gated-action > .btn { padding-block-start: var(--cb-space-5); }
+/* The pill straddles the corner and uses the gap between rows for clearance. */
 #proposal-details-panel .proposal-mode-gate-link {
     position: absolute;
-    inset-block-start: 0;
+    inset-block-start: calc(-1 * var(--cb-space-2));
     inset-inline-end: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 24px;
     min-width: 30px;
-    padding-block-end: var(--cb-space-2);
+    padding-block-end: var(--cb-space-3);
     box-sizing: border-box;
     white-space: nowrap;
 }
 #proposal-details-panel .proposal-mode-gated-action .cb-badge {
-    height: 16px;
+    height: var(--cb-space-3);
     padding: 0 var(--cb-space-1);
 }
 #proposal-details-panel .proposal-mode-gate-link.cb-busy::before {

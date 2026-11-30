@@ -197,7 +197,8 @@ for (const width of [1280, 390]) {
     const buttonBounds = (await edit.boundingBox())!;
     const pillBounds = (await pill.boundingBox())!;
     expect(pillBounds.x + pillBounds.width).toBeCloseTo(buttonBounds.x + buttonBounds.width, 0);
-    expect(pillBounds.y).toBeCloseTo(buttonBounds.y, 0);
+    expect(pillBounds.y).toBeLessThanOrEqual(buttonBounds.y);
+    expect(pillBounds.y + pillBounds.height).toBeGreaterThan(buttonBounds.y);
     await design3d.locator('.proposal-primary-actions').screenshot({ path: testInfo.outputPath(`design-action-pills-${width}.png`) });
     await pill.focus();
     await page.keyboard.press('Enter');
