@@ -1056,6 +1056,10 @@ A zoning area in the state urban-planning cadastre's Astana snapshot. It carries
 
 A functional zone in one of the named Almaty detailed plans in the state urban-planning cadastre. A bounded housing class in the local plan label supplies its upper storey count for a height-derived Permitted envelope. The plan name, captured date and zone ID identify the evidence. Approval metadata is unrecorded in the published snapshot. See [Almaty planning sources](almaty-plan-source.md).
 
+### Functional zone (Shymkent)
+
+A polygon in the municipal functional-zoning layer. The snapshot edition and municipal placemark ID identify the record. It carries the municipality's use label and any stated existing or planned stage. The plan revision and parcel-level dimensions remain unresolved. The polygon can supply a design site by reference. See [Shymkent functional zoning](reports/Kazakhstan%20planning%20and%20building%20sources.md#shymkent-functional-zoning).
+
 ### Treatment area (Bogotá)
 
 A zoning area of Bogotá's POT treatment map (Decreto 555/2021): one polygon with a treatment (consolidación, renovación, desarrollo, mejoramiento integral, conservación), an optional typology (`TA`, detached) and a height code. A storey count on the map is the base height; a range's upper number, development ranges and instrument codes are evidence, not geometry. A blank Consolidación polygon is an equipamiento whose storeys Decreto 253/2026 assigns by polygon; a blank Renovación polygon has a resulting height. Storeys become metres through the decree's clear height plus an assumed slab ([Bogotá POT source](bogota-pot-source.md)).

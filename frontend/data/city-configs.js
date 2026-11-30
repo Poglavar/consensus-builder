@@ -11574,6 +11574,7 @@
                 liveRadiusKm: 8,
                 attribution: '<a href="https://map.gov4c.kz/egkn/">Kazakhstan EGKN public cadastral map</a> · Shymkent’s five district views · native cadastral numbers; ownership and boundary update dates unestablished'
             },
+            planning: { sourceIds: ['shymkent-municipal-zoning-2026-11-30'] },
             // Merged in list order: the national survey's footprints and storeys, then OpenStreetMap's, then the atlas's
             // (Microsoft's machine-learning footprints) where neither has one; the atlas's predicted heights for the rest.
             buildings: { sources: [{ id: 'kz-nsdi-buildings', name: 'Kazakhstan NSDI buildings', attribution: 'Kazakhstan National Spatial Data Infrastructure' }, { id: 'osm' }, { id: 'global-building-atlas', name: 'GlobalBuildingAtlas footprints', attribution: 'GlobalBuildingAtlas, TU Munich (CC BY-NC 4.0)' }], combine: 'union', heightEstimates: 'global-building-atlas' },

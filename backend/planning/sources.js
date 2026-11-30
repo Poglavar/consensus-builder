@@ -10,6 +10,7 @@ import { createAlatauGenplanProvider, alatauGenplanSource } from './providers/al
 import { createAstanaGenplanProvider, astanaGenplanSource } from './providers/astana-genplan.js';
 import { almatyDetailedPlanSource, createAlmatyDetailedPlanProvider } from './providers/almaty-detailed-plan.js';
 import { almatyGenplanSource, createAlmatyGenplanProvider } from './providers/almaty-genplan.js';
+import { shymkentZoningSource, createShymkentZoningProvider } from './providers/shymkent-zoning.js';
 import { createHash } from 'node:crypto';
 import configuredSources from '../../frontend/data/planning-sources.json' with { type: 'json' };
 import { parseAtlasSources, createAtlasUrlProvider } from './atlas-url-sources.js';
@@ -26,6 +27,7 @@ builtInDefinitions.push(SourceRuntime.source('planning', 'alatau-genplan', alata
 builtInDefinitions.push(SourceRuntime.source('planning', 'astana-genplan', astanaGenplanSource, { label: astanaGenplanSource.label }));
 builtInDefinitions.push(SourceRuntime.source('planning', 'kz-detailed-plan', almatyDetailedPlanSource, { label: almatyDetailedPlanSource.label }));
 builtInDefinitions.push(SourceRuntime.source('planning', 'kz-genplan-drawing', almatyGenplanSource, { label: almatyGenplanSource.label }));
+builtInDefinitions.push(SourceRuntime.source('planning', 'kz-municipal-zoning', shymkentZoningSource, { label: shymkentZoningSource.label }));
 export const planningSourceRegistry = SourceRuntime.createRegistry({
     abstraction: 'planning',
     adapters: {
@@ -57,7 +59,8 @@ export const planningSourceRegistry = SourceRuntime.createRegistry({
         'alatau-genplan': { custom: false, create: createAlatauGenplanProvider },
         'astana-genplan': { custom: false, create: createAstanaGenplanProvider },
         'kz-detailed-plan': { custom: false, create: createAlmatyDetailedPlanProvider },
-        'kz-genplan-drawing': { custom: false, create: createAlmatyGenplanProvider }
+        'kz-genplan-drawing': { custom: false, create: createAlmatyGenplanProvider },
+        'kz-municipal-zoning': { custom: false, create: createShymkentZoningProvider }
     },
     sources: [...builtInDefinitions, ...parseAtlasSources(JSON.stringify(configuredSources.sources))
         .map(metadata => SourceRuntime.source('planning', 'atlas-url', metadata, { label: metadata.label }))],

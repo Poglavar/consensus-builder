@@ -45,7 +45,18 @@ UGT's existing OSM reader returned 117 footprints with no height or floor tags i
 
 ## Shymkent functional zoning
 
-Resolution No. 916 of 17 October 2023 approved Shymkent's general plan through 2035. The city announced a public discussion on a draft revision. The municipal geoportal's `genplan_polygon_funczones` layer supplies a rendered WMS overlay and returns labelled polygons and proposed status, where present, through point inspection. The service does not state which plan revision the layer represents. The city's WFS is disabled. A local zoning snapshot like Astana's or Alatau's would need verified vector polygons and a revision identifier. Shymkent currently has no planning source registered in UGT. [Approved plan](https://old.adilet.zan.kz/rus/docs/P2300000916) · [Draft revision announcement](https://www.gov.kz/org/shymkent/press/news/details/1309565?directionId=_2363&lang=ru) · [Municipal geoportal](https://geo-shym.kz/map/)
+Resolution No. 916 of 17 October 2023 approved Shymkent's general plan through 2035. The city announced a public discussion on a draft revision. The municipal geoportal publishes functional zoning but gives no revision identifier for the layer. UGT uses the 30 November 2026 municipal export as a dated zoning reference. The date identifies the snapshot edition. [Approved plan](https://primeminister.kz/ru/decisions/17102023-916) · [Draft revision announcement](https://www.gov.kz/org/shymkent/press/news/details/1309565?directionId=_2363&lang=ru) · [Municipal geoportal](https://geo-shym.kz/map/)
+
+The city configuration selects `shymkent-municipal-zoning-2026-11-30` through the registered `kz-municipal-zoning` adapter. **Fit plan** frames the whole source overview. From zoom 15 the map reads detailed polygons for its viewport. The map and MCP use the complete source record for inspection and design sites. The adapter carries the municipal zone label and any stated existing or planned stage. Assessment status and building dimensions are unset.
+
+The snapshot starts from the municipal WMS layer `genplan_polygon_funczones` in its advertised KMZ format. This export provides original polygon rings and placemark IDs even though WFS is disabled. It contains 24,555 placemarks. Two have no usable polygon after removing collapsed rings. The snapshot carries the other 24,553 IDs and marks 271 topological repairs in the source evidence. It preserves separate IDs where source features overlap. [Municipal KMZ export](https://geo-shym.kz/geoserver/gis_shymkent/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=genplan_polygon_funczones&STYLES=&SRS=EPSG%3A4326&BBOX=69.22,42.06,69.95,42.50&WIDTH=2048&HEIGHT=2048&FORMAT=application%2Fvnd.google-earth.kmz&format_options=kmattr%3Atrue)
+
+Rebuild the assets from the original municipal capture. A later capture needs its own source edition.
+
+```sh
+python3 backend/scripts/read-shymkent-zoning-kmz.py municipal-city.kmz municipal-city.geojson.gz
+node backend/scripts/build-kz-genplan-snapshot.mjs shymkent-municipal-zoning-2026-11-30 municipal-city.geojson.gz
+```
 
 ## A small official data request is more valuable than another backdrop
 

@@ -81,7 +81,8 @@ capacity. The configured source uses the same adapter for its other representati
 [Astana zoning reference](astana-genplan-source.md) uses the same Kazakh cadastre snapshot reader
 as [Alatau](alatau-genplan-source.md), with its own use classification and source capabilities.
 The [Almaty detailed plans](almaty-plan-source.md) use the same reader with the separate
-`kz:pdpzone` layer and its plan-specific labels.
+`kz:pdpzone` layer and its plan-specific labels. [Shymkent functional zoning](reports/Kazakhstan%20planning%20and%20building%20sources.md#shymkent-functional-zoning)
+uses the reader with a dated municipal KMZ export and exposes zoning areas for inspection and design sites.
 
 | Abstraction | Current adapter boundary and normalized operation | Preparation constraints |
 | --- | --- | --- |

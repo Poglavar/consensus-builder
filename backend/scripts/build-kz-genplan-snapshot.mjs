@@ -11,6 +11,7 @@ import { alatauGenplanSource, interpretZone } from '../planning/providers/alatau
 import { astanaGenplanSource, interpretAstanaZone } from '../planning/providers/astana-genplan.js';
 import { almatyDetailedPlanSource, interpretAlmatyDetailedZone } from '../planning/providers/almaty-detailed-plan.js';
 import { almatyGenplanSource, interpretAlmatyDrawing } from '../planning/providers/almaty-genplan.js';
+import { shymkentZoningSource, interpretShymkentZone } from '../planning/providers/shymkent-zoning.js';
 import { genplanRecordId, compareGenplanIds } from '../planning/providers/kz-genplan.js';
 
 const [sourceId, input] = process.argv.slice(2);
@@ -18,7 +19,8 @@ const sources = new Map([
     [alatauGenplanSource.id, { descriptor: alatauGenplanSource, interpret: interpretZone }],
     [astanaGenplanSource.id, { descriptor: astanaGenplanSource, interpret: interpretAstanaZone }],
     [almatyDetailedPlanSource.id, { descriptor: almatyDetailedPlanSource, interpret: interpretAlmatyDetailedZone }],
-    [almatyGenplanSource.id, { descriptor: almatyGenplanSource, interpret: interpretAlmatyDrawing }]
+    [almatyGenplanSource.id, { descriptor: almatyGenplanSource, interpret: interpretAlmatyDrawing }],
+    [shymkentZoningSource.id, { descriptor: shymkentZoningSource, interpret: interpretShymkentZone, repairPolygons: true }]
 ]);
 const source = sources.get(sourceId);
 if (!source || !input) throw new Error('Pass a source ID followed by a complete FeatureCollection (.json or .gz), or --fetch.');
@@ -81,6 +83,28 @@ function validateSource(source) {
 }
 
 const geos = await initGeos();
+function polygonParts(shape) {
+    if (shape.type === 'Polygon') return [shape.coordinates];
+    if (shape.type === 'MultiPolygon') return shape.coordinates;
+    if (shape.type === 'GeometryCollection') return shape.geometries.flatMap(polygonParts);
+    return [];
+}
+
+function repairPolygon(feature) {
+    const original = geojsonToGeosGeom(feature.geometry, geos);
+    try {
+        if (geos.GEOSisValid(original) === 1) return feature;
+        const repaired = geos.GEOSMakeValid(original);
+        if (!repaired) throw new Error(`Could not repair zone ${feature.id}`);
+        try {
+            const coordinates = polygonParts(geosGeomToGeojson(repaired, geos));
+            const geometry = { type: 'MultiPolygon', coordinates };
+            if (!validateGeometry(geometry)) throw new Error(`Zone ${feature.id} has no usable repaired polygon`);
+            return { ...feature, geometry, properties: { ...feature.properties, geometryRepair: 'make-valid' } };
+        } finally { geos.GEOSGeom_destroy(repaired); }
+    } finally { geos.GEOSGeom_destroy(original); }
+}
+
 function overviewGeometry(feature) {
     // The 2D overview stops at zoom 15. Simplify at roughly 10 m, then round to roughly 1 m.
     const simplified = simplify(feature, { tolerance: 0.0001, highQuality: true });
@@ -124,7 +148,8 @@ function writeAsset(file, bytes) {
 
 const data = input === '--fetch' ? await fetchAllZones()
     : JSON.parse(input.endsWith('.gz') ? gunzipSync(readFileSync(input)) : readFileSync(input, 'utf8'));
-const features = validateSource(data).map(feature => ({
+const sourceFeatures = validateSource(data);
+const features = (source.repairPolygons ? sourceFeatures.map(repairPolygon) : sourceFeatures).map(feature => ({
     type: 'Feature', id: recordId(feature), properties: feature.properties, geometry: feature.geometry
 }));
 const collection = { type: 'FeatureCollection', source: sourceId, numberMatched: features.length, features };
@@ -139,6 +164,7 @@ writeAsset(overviewFile, simplified);
 const countPositions = geometry => coordReduce(geometry, count => count + 1, 0);
 console.log(JSON.stringify({
     zones: features.length, bbox: overview.bbox,
+    ...(source.repairPolygons ? { repairedZones: features.filter(feature => feature.properties.geometryRepair).length } : {}),
     positions: countPositions(collection),
     overviewPositions: overview.zones.reduce((total, [, , geometry]) => total + countPositions(geometry), 0),
     exactBytes: exact.length, exactGzipBytes: packed.length,
