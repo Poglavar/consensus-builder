@@ -37,12 +37,15 @@ test.describe('Parcel info panel tabs @core', () => {
         const source = host.getByRole('combobox', { name: 'Ownership source' });
         await expect(source).toHaveValue('public');
         await expect(source.locator('option:checked')).toHaveText('DGU · OSS Uređena zemlja');
-        await expect(owners.getByRole('heading', { name: 'Owners (2)' })).toBeVisible();
+        const ownersHeading = owners.getByRole('heading', { name: 'Owners (2)' });
+        await expect(ownersHeading).toBeVisible();
         const provenance = owners.locator('.parcel-owner-provenance');
         const publisher = provenance.locator('.parcel-owner-source');
         const date = provenance.getByText('Source observed · 2024');
         await expect(publisher).toHaveText('Državna geodetska uprava');
         await expect(date).toBeVisible();
+        expect((await provenance.boundingBox())!.y).toBeGreaterThan((await source.boundingBox())!.y);
+        expect((await provenance.boundingBox())!.y).toBeLessThan((await ownersHeading.boundingBox())!.y);
         if (width === 1280) expect((await publisher.boundingBox())!.y).toBeCloseTo((await date.boundingBox())!.y);
         expect(await provenance.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
         await expect(owners.locator('.owner-row')).toHaveText([/Example holder.*1\/3/s, /Other holder.*Share unavailable/s]);

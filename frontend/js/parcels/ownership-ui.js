@@ -766,15 +766,15 @@
             return `<div class="owner-row"><span>${escapeHtml(owner.name)}</span><span class="parcel-owner-share">${escapeHtml(share)}</span></div>`;
         });
         host.innerHTML = `
+            ${attribution || formattedDate ? `<p class="property-offer-panel__hint parcel-owner-provenance">
+                ${attribution ? `<span class="parcel-owner-source">${escapeHtml(attribution)}</span>` : ''}
+                ${formattedDate ? `<span>${escapeHtml(dateLabel)} · ${escapeHtml(formattedDate)}</span>` : ''}
+            </p>` : ''}
             <div class="parcel-owner-header">
                 <h4 class="parcel-owner-header-label"><span data-i18n-key="panel.parcel.metrics.owners">${escapeHtml(ownersLabel)}</span>${owners.length ? ` (${owners.length})` : ''}</h4>
                 ${typeLabel ? `<span class="cb-badge parcel-ownership-type-label ownership-type-${escapeHtml(typeKey)}">${escapeHtml(typeLabel)}</span>` : ''}
                 ${owners.length ? `<span class="parcel-owner-header-label parcel-owner-header-share">${escapeHtml(shareLabel)}</span>` : ''}
             </div>
-            ${attribution || formattedDate ? `<p class="property-offer-panel__hint parcel-owner-provenance">
-                ${attribution ? `<span class="parcel-owner-source">${escapeHtml(attribution)}</span>` : ''}
-                ${formattedDate ? `<span>${escapeHtml(dateLabel)} · ${escapeHtml(formattedDate)}</span>` : ''}
-            </p>` : ''}
             ${owners.length ? `<div class="parcel-owners-container">${ownerRows.join('')}</div>` : `<p class="sheet-note" role="status">${escapeHtml(message)}</p>`}
         `;
     }
