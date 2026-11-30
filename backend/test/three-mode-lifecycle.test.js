@@ -118,8 +118,11 @@ it('resolves a caller waiting on scene readiness as false when the pending scene
         storeyPointerListeners: {},
         apartmentPanel: null,
         xrayToolbar: null,
+        setXrayToolbarBusy: null,
         xrayZoomNote: null,
         apartmentHoverNote: null,
+        xraySkipLabelsEl: null,
+        xraySkipLabelPool: [],
         // X-ray's controls are the page's (xray-controls.js), and its layouts the page's (estimated-layouts.js).
         XrayControls: { release() {} },
         xrayView: {},

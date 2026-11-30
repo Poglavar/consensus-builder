@@ -82,6 +82,9 @@
     let xrayScope = apartmentAddress ? (apartmentAddress.building.startsWith('design::') ? 'proposed' : 'built')
         : ['proposed', 'built'].includes(requestedXray) ? requestedXray : null;
     let xrayToolbar = null;
+    let setXrayToolbarBusy = null;
+    let xrayDetailsInRange = false;
+    const xrayWork = new Set();
     let xrayScopeButtons = null;
     let xrayButton = null;
     let xrayNote = null;
@@ -7026,6 +7029,7 @@
     // vertical scale, so rebuilding a scene never needs the survey again. Answers arrive window by
     // window, nearest the view's centre first, and the blocks grow to them (buildings/height-growth.js).
     const heightSurveyAsked = new Set();
+    const pendingHeightSurveys = new Set();
     const heightGrowth = window.HeightGrowth.create();
     let heightGrowthFrame = null, heightGrowthCentre = null, heightSurveyRun = null;
     let lastHeightsMode = heightsMode();
@@ -7098,8 +7102,9 @@
         if (!asks.length) return;
         const survey = client.surveyFor(asks[0]);
         const run = heightSurveyRun = { survey, asked: asks.length, answered: 0, started: performance.now() };
+        pendingHeightSurveys.add(run);
         updateBuildingsSourceNote();
-        if (xrayScope === 'built') updateXrayControls();
+        syncXrayBusy();
         client.measureAround(asks, {
             around: heightGrowthCentre,
             onWindow: results => {
@@ -7116,10 +7121,11 @@
             asks.forEach(ask => heightSurveyAsked.delete(ask.id));
             console.warn(`[${new Date().toISOString()}] [3D] Building heights could not be measured`, error);
         }).finally(() => {
+            pendingHeightSurveys.delete(run);
+            syncXrayBusy();
             run.answered = run.asked;
             if (heightSurveyRun !== run) return;
             updateBuildingsSourceNote();
-            if (xrayScope === 'built') updateXrayControls();
         });
     }
     window.addEventListener('heightSurveyUpdated', event => {
@@ -10330,14 +10336,13 @@
         queueThreeFrame();
     }
 
-    // What a hit means for X-ray's storeys (three-storey-drag.js storeyTarget) on a building whose
-    // apartments can be chosen and whose storeys show in detail: { kind, level, group, building, bands }.
+    // What a hit means for X-ray's storeys for a selectable building with an open, detailed storey.
     function storeyTargetOfHit(hit) {
         if (!hit || !xrayScope || !camera) return null;
         let group = hit.object;
         while (group && !group.userData.cbFloorPlan) group = group.parent;
         const building = apartmentSelectionKey(group);
-        if (!group?.userData.outlineRings?.length || group.userData.detailVisible === false || !building || !apartmentCatalog(group).length) return null;
+        if (!group?.userData.outlineRings?.length || group.userData.detailVisible === false || !building) return null;
         const bands = storeyBandsOf(group);
         const openLevel = floorPlanProximity.openLevel(bands.map(band => band.level), group.userData.cutawayLevel ?? null);
         // A point just short of the hit along the view ray: outside the footprint when an outer wall was hit.
@@ -10457,7 +10462,7 @@
     }
 
     // North-only single-aspect corridor flats (default-floor-plans.js flags them): a thin red patch
-    // on each storey they occupy, inside that storey's group so the cutaway hides it with the storey.
+    // on the open storey, built with that storey's detail.
     function appendFlaggedFlats(group, result) {
         const flagged = (result?.summary?.flats || []).filter(flat => flat.flag && flat.rings?.length);
         if (!flagged.length || !group?.isObject3D || group.userData.flaggedFlatsShown) return 0;
@@ -10465,7 +10470,6 @@
         // These floor patches are opaque warnings, with ordinary depth occlusion. The building
         // ghost material uses EqualDepth/stencil and needs a separate depth prepass; carrying that
         // state into this single batched mesh rejects its pixels against the grey floor slabs.
-        const material = configureBuildingMaterial(buildingMaterials.flagged.clone(), 1);
         let count = 0;
         group.children.filter(floor => floor.userData?.cbFloorPlanFloor && floor.userData.level >= 0).forEach(floor => {
             const storey = result.floorPlans.storeys.find(item => item.id === floor.userData.id);
@@ -10473,12 +10477,14 @@
             const polygons = flagged.filter(flat => here.has(flat.id)).flatMap(flat => flat.rings.map(ring =>
                 [ring.map(p => latLngToXY(p[1], p[0]))]));
             if (!polygons.length) return;
-            const mesh = floorPlanRenderer.createFloorOverlay(THREE, polygons, material);
-            mesh.userData.cbSuggestedFlag = 'north-single-aspect';
-            floor.userData.triangleCount += mesh.geometry.attributes.position.count / 3;
-            floor.add(mesh); count++;
+            floorPlanRenderer.setFloorOverlay(floor, () => {
+                const material = configureBuildingMaterial(buildingMaterials.flagged.clone(), 1);
+                const mesh = floorPlanRenderer.createFloorOverlay(THREE, polygons, material);
+                mesh.userData.cbSuggestedFlag = 'north-single-aspect';
+                return mesh;
+            });
+            count++;
         });
-        if (!count) material.dispose();
         return count;
     }
 
@@ -10518,13 +10524,14 @@
         if (suggestedExisting.poolKey === key) return;
         suggestedExisting.poolKey = key;
         const [west, south, east, north] = turf.bbox(turf.circle(turf.point([at.lng, at.lat]), radiusM / 1000, { units: 'kilometers' }));
-        Promise.resolve(window.ensureBuildingFootprintsForBounds([[south, west], [north, east]])).then(() => {
+        const request = Promise.resolve(window.ensureBuildingFootprintsForBounds([[south, west], [north, east]])).then(() => {
             suggestedExisting.poolRevision++;
             if (suggestedExisting.poolKey === key) updateSuggestedExistingLayouts(true);
         }, error => {
             if (suggestedExisting.poolKey === key) suggestedExisting.poolKey = null;
             console.error(`[${new Date().toISOString()}] [3D] Footprints for typical layouts could not be loaded`, error);
         });
+        trackXrayWork(request);
     }
     // The 3D blocks by key, for the heights the footprint pool lacks (an atlas estimate, a city mesh).
     function suggestedExistingRecords() {
@@ -10637,7 +10644,7 @@
             loaded: state.answers, pending: state.pending, maxResident: SUGGESTED_EXISTING_CAP, first });
         plan.cancel.forEach(key => state.pending.delete(key));
         plan.unload.forEach(key => { removeSuggestedExistingGroups(state.answers.get(key)?.groups); state.answers.delete(key); });
-        plan.load.forEach(key => planSuggestedExisting(candidates.get(key)));
+        plan.load.forEach(key => trackXrayWork(planSuggestedExisting(candidates.get(key))));
         const inReach = [...candidates.values()].filter(item => Math.hypot(item.x - position[0], item.y - position[1], position[2])
             <= floorPlanProximity.DEFAULTS.loadRadiusM).length;
         suggestedPlanTotals.existingCapped = inReach > SUGGESTED_EXISTING_CAP;
@@ -10786,6 +10793,7 @@
         const plan = floorPlanProximity.planFloorPlanLoads({ enabled, camera: position, candidates,
             loaded: floorModelLoads.models, pending: floorModelLoads.pending });
         plan.cancel.forEach(key => { floorModelLoads.pending.get(key)?.abort(); floorModelLoads.pending.delete(key); });
+        if (plan.cancel.length) syncXrayBusy();
         let dropped = false;
         plan.unload.forEach(key => { if (floorModelLoads.models.get(key)) dropped = true; floorModelLoads.models.delete(key); });
         plan.load.forEach(key => requestFloorModel(key, buildings.get(key)));
@@ -10812,7 +10820,7 @@
             const group = retainedFloorPlans.take(key, floorPlanGroup, family, proxyMaterial) || await floorPlanRenderer.createBuildingGroupCooperative(THREE, feature,
                 (lng, lat) => latLngToXY(lat, lng), floorPlanGeometry,
                 { proxyMaterial, proxyHeightM, useSourceShellAtDistance: family === 'existing-suggested', turf },
-                { forEach: sceneWork.forEach, isCurrent: current });
+                { forEach: sceneWork.forEach, isCurrent: current, onDetailWork: trackXrayWork, onDetailChange: xrayDetailChanged });
             if (!current()) { if (group) floorPlanRenderer.disposeGroup(group); return false; }
             if (group) {
                 if (inspectionFeature) group.userData.planningBuiltFeature = inspectionFeature;
@@ -10856,6 +10864,7 @@
         const placeholder = { building: true };
         existingFloorPlanGroups.set(key, placeholder);
         existingFloorPlanQueue = existingFloorPlanQueue.then(() => addExistingFloorPlanGroup(key, placeholder));
+        trackXrayWork(existingFloorPlanQueue);
     }
     async function addExistingFloorPlanGroup(key, placeholder) {
         const owned = () => existingFloorPlanGroups.get(key) === placeholder;
@@ -10869,7 +10878,8 @@
             properties: { ...shell.building.properties, floorPlans: model.floorPlans } };
         try {
             group = await floorPlanRenderer.createBuildingGroupCooperative(THREE, feature, (lng, lat) => latLngToXY(lat, lng), floorPlanGeometry,
-            { proxyMaterial: shell.material, proxyHeightM: building3DHeightMeters(shell.building), turf }, { forEach: sceneWork.forEach, isCurrent: current });
+                { proxyMaterial: shell.material, proxyHeightM: building3DHeightMeters(shell.building), turf },
+                { forEach: sceneWork.forEach, isCurrent: current, onDetailWork: trackXrayWork, onDetailChange: xrayDetailChanged });
         } catch (error) {
             floorPlanErrors++;
             console.error(`[${new Date().toISOString()}] [3D] Invalid floor plans for building ${key}`, error);
@@ -10951,17 +10961,25 @@
             }
         }
         const shownStoreys = floorPlanProximity.visibleStoreyDetails(storeys);
+        const rangeChanged = xrayDetailsInRange !== (shownStoreys.size > 0);
+        xrayDetailsInRange = shownStoreys.size > 0;
+        let changedDetail = false;
         for (const item of candidates) {
             const levels = shownStoreys.get(item.key) || new Set();
             const changed = floorPlanRenderer.setVisibleStoreys(THREE, item.group, levels);
-            if (floorPlanRenderer.setDetailVisibility(item.group, levels.size > 0) || changed) { apartmentHover?.invalidate(); sceneVisualRevision++; }
+            const ready = item.group.userData.visibleStoreys.size > 0;
+            if (floorPlanRenderer.setDetailVisibility(item.group, ready) || changed) {
+                changedDetail = true;
+                apartmentHover?.invalidate();
+                sceneVisualRevision++;
+            }
         }
         const detailShown = candidates.some(item => item.group.visible && item.group.userData.detailVisible);
-        if (detailShown !== xrayDetailShown) {
+        if (rangeChanged || detailShown !== xrayDetailShown) {
             xrayDetailShown = detailShown;
             syncXrayZoomNote();
-            refreshApartmentSelection();
         }
+        if (changedDetail || rangeChanged) refreshApartmentSelection();
     }
 
     // Whether the chosen building is a published design's not applied here (building-unit-links.js).
@@ -10985,7 +11003,8 @@
             unappliedNode.hidden = !unapplied;
             if (unappliedNode.dataset) unappliedNode.textContent = unapplied ? (unappliedNode.dataset.text || '') : '';
         }
-        xrayZoomNote.hidden = !(unapplied || (xrayOn && (planned || (xrayScope === 'built' && xrayBuiltOutOfReach) || cameraTooFar) && !xrayDetailShown));
+        xrayZoomNote.hidden = !(unapplied || (xrayOn && (planned || (xrayScope === 'built' && xrayBuiltOutOfReach) || cameraTooFar)
+            && !xrayDetailShown && !xrayDetailsInRange));
         // No storey to choose while the floor plans are too far to show (the zoom note's place on phones).
         if (floorCutawayControl) floorCutawayControl.hidden = !xrayOn || !floorCutawayLevels.length || !xrayZoomNote.hidden;
     }
@@ -11556,6 +11575,30 @@
         writeXrayView();
     }
 
+    function syncXrayBusy() {
+        if (!setXrayToolbarBusy || window.XrayControls.current() !== xrayView) return;
+        const visible = isActive && !!xrayScope && !(realisticLayerActive && xrayScope === 'built');
+        const surveyPending = xrayScope === 'built' && heightsMode() === 'survey' && pendingHeightSurveys.size > 0;
+        setXrayToolbarBusy(visible && (buildingBuildPending || buildingRefreshQueue.pending || surveyPending
+            || [...xrayWork].some(work => work.scope === xrayScope)
+            || (xrayScope === 'built' && (suggestedExisting.pending.size > 0 || floorModelLoads.pending.size > 0))));
+    }
+
+    function trackXrayWork(promise) {
+        if (!xrayScope) return promise;
+        const work = { scope: xrayScope };
+        xrayWork.add(work);
+        syncXrayBusy();
+        const settled = () => { xrayWork.delete(work); syncXrayBusy(); };
+        promise.then(settled, settled);
+        return promise;
+    }
+
+    function xrayDetailChanged() {
+        xrayVisibilityDirty = true;
+        return nextDrawnFrame();
+    }
+
     function updateXrayControls() {
         xrayVisibilityDirty = true;
         apartmentHover?.invalidate();
@@ -11567,18 +11610,7 @@
             for (const [scope, button] of Object.entries(xrayScopeButtons)) {
                 button.setAttribute('aria-pressed', String(scope === xrayScope));
             }
-            const busy = visible && Boolean(
-                (typeof buildingBuildPending !== 'undefined' && buildingBuildPending)
-                || (typeof suggestedExisting !== 'undefined' && suggestedExisting.pending.size > 0)
-                || (typeof floorModelLoads !== 'undefined' && floorModelLoads.pending.size > 0)
-                || (xrayScope === 'built' && typeof heightSurveyRun !== 'undefined' && heightSurveyRun
-                    && heightsMode() === 'survey' && heightSurveyRun.answered < heightSurveyRun.asked)
-                || (typeof window !== 'undefined' && window.EstimatedLayouts && typeof suggestedFloorPlans !== 'undefined' && suggestedFloorPlans && typeof layoutsPage === 'function' && layoutsPage().pending)
-            );
-            const progress = xrayToolbar.querySelector?.('.three-xray-progress');
-            if (progress) progress.hidden = !busy;
-            xrayToolbar.classList?.toggle('is-busy', busy);
-            xrayToolbar.setAttribute?.('aria-busy', String(busy));
+            syncXrayBusy();
         }
         if (suggestedAccessControl) {
             suggestedAccessControl.hidden = !visible;
@@ -11721,6 +11753,7 @@
         suggestedAccessSelect = row.accessSelect;
         xrayNote = row.note;
         xrayToolbar = bar.toolbar;
+        setXrayToolbarBusy = bar.setBusy;
         xrayScopeButtons = bar.scopeButtons;
         floorCutawayControl = bar.storeyControl;
         floorCutawaySelect = bar.storeySelect;
@@ -12052,7 +12085,9 @@
         const done = buildingRefreshQueue.request(options.family || 'all');
         // The queue is pending from this request until its last build has finished.
         noteSceneWork();
+        syncXrayBusy();
         done.then(noteSceneWork, noteSceneWork);
+        done.then(syncXrayBusy, syncXrayBusy);
         return done;
     }
 
@@ -12063,6 +12098,7 @@
         const rebuildProposed = family !== 'existing';
         const previous = buildingDisplaySnapshot;
         buildingBuildPending = true;
+        syncXrayBusy();
         buildingDisplaySnapshot = null;
         // Build replacements off-scene. Cooperative work yields between buildings; clearing
         // the displayed groups first would expose an empty or partially rebuilt city each time.
@@ -12152,6 +12188,7 @@
             }
             if (generation === buildingsWorkGeneration) {
                 buildingBuildPending = false;
+                syncXrayBusy();
                 // Interiors that arrived or left during the build, and the new shells' visibility.
                 if (committed) {
                     reconcileExistingFloorPlans();
@@ -13042,10 +13079,12 @@
         facadeStyleSelect = null;
         facadeNote = null;
         xrayToolbar = null;
+        setXrayToolbarBusy = null;
         xrayZoomNote = null;
         suggestedAccessControl = null;
         suggestedAccessSelect = null;
         xrayDetailShown = false;
+        xrayDetailsInRange = false;
         xrayScopeButtons = null;
         xrayButton = null;
         xrayNote = null;

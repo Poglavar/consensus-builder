@@ -22,6 +22,16 @@ const render = d => buildFloorPlanGeometry({properties:{floorPlans:d}},project);
 const bounds = part => part.rings[0].reduce((b,p)=>[Math.min(b[0],p[0]),Math.min(b[1],p[1]),Math.max(b[2],p[0]),Math.max(b[3],p[1])],[Infinity,Infinity,-Infinity,-Infinity]);
 
 describe('building floor architecture', () => {
+    it('allows a generated tower in X-ray when its repeated layout fits the budget on its own', () => {
+        const tower = data(), layout = tower.layouts[0];
+        layout.architecture.openings = Array.from({ length: 154 }, () => ({ ...layout.architecture.openings[1] }));
+        tower.storeys = Array.from({ length: 48 }, (_, level) => ({ ...tower.storeys[0], id: `s${level}`, level, elevationM: level * 3 }));
+        expect(validateFloorPlans(tower, { detailPerLayout: true })).toContain('floorPlans.storeys: expanded model must not exceed 50000 solid parts');
+        tower.suggested = true;
+        layout.source = { kind: 'generated', generator: 'test', parameters: {} };
+        expect(validateFloorPlans(tower)).toContain('floorPlans.storeys: expanded model must not exceed 50000 solid parts');
+        expect(validateFloorPlans(tower, { detailPerLayout: true })).toEqual([]);
+    });
     it('projects XY once per shared layout, preserves slab holes, and keeps metre heights separate', () => {
         const d=data();d.storeys.push({...d.storeys[0],id:'f2',level:2,elevationM:10.5,source:{url:'https://example.test/floor2'}});
         const floors=render(d),wall=floors[0].parts[0],slab=floors[0].parts.find(p=>p.kind==='slab');

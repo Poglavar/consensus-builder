@@ -71,7 +71,7 @@
         return gaps;
     }
 
-    function validateFloorPlans(data) {
+    function validateFloorPlans(data, { detailPerLayout = false } = {}) {
         const errors = [];
         if (!data || typeof data !== 'object' || Array.isArray(data)) return ['floorPlans: must be an object'];
         if (data.schema !== SCHEMA) errors.push(error('floorPlans.schema', `must equal ${SCHEMA}`));
@@ -139,8 +139,13 @@
         });
         if (!errors.length) {
             const layoutSizes = new Map(layouts.map(layout => [layout.id, estimateArchitectureParts(layout.architecture)]));
-            const count = storeys.reduce((sum, storey) => sum + layoutSizes.get(storey.layoutId), 0);
-            if (count > 50000) errors.push(error('floorPlans.storeys', 'expanded model must not exceed 50000 solid parts'));
+            if (detailPerLayout && data.suggested === true) {
+                for (const [index, layout] of layouts.entries()) {
+                    if (layoutSizes.get(layout.id) > 50000) errors.push(error(`floorPlans.layouts[${index}]`, 'layout must not exceed 50000 solid parts'));
+                }
+            } else if (storeys.reduce((sum, storey) => sum + layoutSizes.get(storey.layoutId), 0) > 50000) {
+                errors.push(error('floorPlans.storeys', 'expanded model must not exceed 50000 solid parts'));
+            }
         }
         return errors;
     }
@@ -301,10 +306,11 @@
         return parts;
     }
 
-    function buildFloorPlanGeometry(feature, project) {
+    // Index all levels without projecting or expanding any of their architectural detail.
+    function floorPlanIndex(feature, project, { detailPerLayout = true } = {}) {
         const plans = feature?.properties?.floorPlans;
-        if (plans == null) return [];
-        const errors = validateFloorPlans(plans);
+        if (plans == null) return null;
+        const errors = validateFloorPlans(plans, { detailPerLayout });
         if (errors.length) throw new Error(`Invalid floorPlans: ${errors.join('; ')}`);
         if (typeof project !== 'function') throw new Error('buildFloorPlanGeometry requires a project(lng, lat) function');
         const c = plans.registration.corners;
@@ -315,20 +321,35 @@
             if (!Array.isArray(point) || point.length !== 2 || !point.every(finite)) throw new Error('Projection must return finite [x,y] coordinates');
             return point;
         };
-        const layouts = new Map(plans.layouts.map(layout => [layout.id, {
-            source: layout.source, parts: buildArchitectureParts(layout.architecture, interpolate),
-            apartmentRegions: (layout.architecture.apartmentRegions || []).map(region => ({
-                id: region.id, flag: region.flag || null, polygons: region.polygons.map(polygon => polygon.map(ring => ring.map(p => interpolate(...p))))
-            }))
-        }]));
-        return plans.storeys.map(storey => ({
-            id: storey.id, level: storey.level, layoutId: storey.layoutId,
-            elevationM: storey.elevationM, elevationBasis: storey.elevationBasis,
-            parts: layouts.get(storey.layoutId).parts,
-            apartmentRegions: layouts.get(storey.layoutId).apartmentRegions,
-            apartmentCount: (storey.units || []).filter(unit => unit.kind === 'apartment').length,
-            sourceUrl: storey.source?.url || layouts.get(storey.layoutId).source.url
-        }));
+        const layouts = new Map(plans.layouts.map(layout => [layout.id, layout]));
+        const sizes = new Map(plans.layouts.map(layout => [layout.id, estimateArchitectureParts(layout.architecture)]));
+        const floors = plans.storeys.map(storey => {
+            const layout = layouts.get(storey.layoutId);
+            return { id: storey.id, level: storey.level, layoutId: storey.layoutId,
+                elevationM: storey.elevationM, elevationBasis: storey.elevationBasis,
+                heightM: layout.architecture.wallHeightM,
+                triangleCount: sizes.get(layout.id) * 12,
+                apartmentCount: (storey.units || []).filter(unit => unit.kind === 'apartment').length,
+                sourceUrl: storey.source?.url || layout.source.url };
+        });
+        function geometryOf(layoutId) {
+            const { architecture } = layouts.get(layoutId);
+            return { parts: buildArchitectureParts(architecture, interpolate),
+                apartmentRegions: (architecture.apartmentRegions || []).map(region => ({
+                    id: region.id, flag: region.flag || null, polygons: region.polygons.map(polygon => polygon.map(ring => ring.map(p => interpolate(...p))))
+                })) };
+        }
+        return { floors, geometryOf };
+    }
+
+    function buildFloorPlanGeometry(feature, project) {
+        const index = floorPlanIndex(feature, project, { detailPerLayout: false });
+        if (!index) return [];
+        const layouts = new Map();
+        return index.floors.map(floor => {
+            if (!layouts.has(floor.layoutId)) layouts.set(floor.layoutId, index.geometryOf(floor.layoutId));
+            return { ...floor, ...layouts.get(floor.layoutId) };
+        });
     }
     // Refresh presentation data on already materialized buildings without replaying
     // the proposal or changing any footprint, authored record or lifecycle state.
@@ -377,8 +398,8 @@
 
     // One storey of a model as plain WGS84 GeoJSON for 2D maps and thumbnails: wall and slab
     // polygons, opening and stair runs as lines, each tagged with its kind. No Three.js, no DOM.
-    function floorPlanToGeoJSON(plans, level) {
-        const errors = validateFloorPlans(plans);
+    function floorPlanToGeoJSON(plans, level, { detailPerLayout = false } = {}) {
+        const errors = validateFloorPlans(plans, { detailPerLayout });
         if (errors.length) throw new Error(`Invalid floorPlans: ${errors.join('; ')}`);
         const storey = plans.storeys.find(entry => entry.level === level);
         if (!storey) return { type: 'FeatureCollection', features: [] };
@@ -403,7 +424,7 @@
         lineFeatures('railing', architecture.railings);
         return { type: 'FeatureCollection', features };
     }
-    const api = { buildLocalUnitParts, SCHEMA, UNIT_KINDS, ARCHITECTURE_SCHEMA, buildingSourceId, uncoveredFloorBands, validateArchitecture, validateFloorPlans, buildFloorPlanGeometry, refreshRegisteredFloorPlans, registrationToLngLat, floorPlanToGeoJSON };
+    const api = { buildLocalUnitParts, SCHEMA, UNIT_KINDS, ARCHITECTURE_SCHEMA, buildingSourceId, uncoveredFloorBands, validateArchitecture, validateFloorPlans, floorPlanIndex, buildFloorPlanGeometry, refreshRegisteredFloorPlans, registrationToLngLat, floorPlanToGeoJSON };
     global.__buildingFloorPlans = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

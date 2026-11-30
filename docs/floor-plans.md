@@ -252,6 +252,12 @@ flats up to 160 m², shops on the ground floor from three storeys. Post-war slab
 the contemporary defaults. The detailed interior replaces its exterior shell in both Solid and Transparent display.
 The apartment picker labels generated units as estimated.
 
+X-ray indexes the levels, elevations and reusable layouts of the whole building when its model arrives.
+The 3D view builds detailed geometry for the open storey when it comes into view, caches the three most
+recent layouts per building, and uses the shell for the closed storeys. The 2D map draws the open
+storey. The solid-part limit applies per layout for generated estimates and across the whole model for
+published floor plans. The toolbar shows progress while X-ray is loading data or building visible detail.
+
 ### How it is wired
 
 ```mermaid
@@ -266,7 +272,8 @@ sequenceDiagram
     CX->>GEN: planDefaultFloorPlans(slice, floors, storey, neighbours, front)
     GEN-->>CX: floorPlans (suggested) or warnings
     CX-->>TM: per slice, cached by content key
-    TM->>R: createBuildingGroup(feature + floorPlans) — same path as evidence models
+    TM->>R: Index storeys from floorPlans, using the same path as published models
+    TM->>R: Build an uncached layout when its storey opens in view
     TM->>TM: red volume for flagged slices; note lines; streets fetched per cell, rebuild once
 ```
 

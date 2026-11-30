@@ -55,23 +55,45 @@ const api={buildFloorPlanGeometry:()=>[
 const floorApi=api;
 const rendererApi=renderer;
 const create=()=>renderer.createBuildingGroup(THREE,feature,()=>[0,0],api);
+function indexApi(floors) {
+    return { floorPlanIndex: () => ({
+        floors: floors.map(({ parts, apartmentRegions, ...floor }) => ({ ...floor,
+            heightM: Math.max(...parts.map(part => part.baseM + part.heightM)), triangleCount: parts.length * 12 })),
+        geometryOf: id => floors.find(floor => floor.layoutId === id)
+    }) };
+}
 
 describe('three-floor-plans volumetric adapter',()=>{
-    it('builds the same group cooperatively, one budgeted step per part list, and gives up when it is no longer wanted',async()=>{
+    it('indexes every storey, builds only the open layout, and reuses it on identical storeys',async()=>{
         const sceneWork=require('../../frontend/js/three-scene-work.js');
-        const shape=group=>group.children.map(floor=>[floor.name,floor.position.z,floor.children.map(mesh=>[mesh.name,mesh.geometry.attributes.position.count])]);
-        let steps=0;
-        const work={forEach:(items,visit,options)=>{steps++;return sceneWork.forEach(items,visit,{...options,yieldTask:()=>Promise.resolve()});}};
-        const cooperative=await renderer.createBuildingGroupCooperative(THREE,feature,()=>[0,0],api,{},work);
-        expect(shape(cooperative)).toEqual(shape(create()));
-        expect(cooperative.userData).toMatchObject({floorCount:2,cbFloorPlan:true});
-        // One layout shared by both storeys: wall, slab and glass parts, each built once.
+        const floors=[...api.buildFloorPlanGeometry(),{id:'c',level:2,elevationM:6,layoutId:'y',parts:parts.slice(0,1)}];
+        let steps=0, pending;
+        const work={forEach:(items,visit,options)=>{steps++;return sceneWork.forEach(items,visit,options);},
+            onDetailWork: task=>{pending=task;}};
+        const group=await renderer.createBuildingGroupCooperative(THREE,feature,()=>[0,0],indexApi(floors),{},work);
+        expect(group.userData.availableLevels).toEqual([0,1,2]);
+        expect(group.children.every(floor=>floor.children.length===0)).toBe(true);
+        expect(steps).toBe(0);
+        const open=level=>renderer.setVisibleStoreys(THREE,group,new Set([level]));
+        open(1);
+        expect(group.userData.visibleStoreys.size).toBe(0);
+        await pending;
+        open(1);
+        const mesh=group.children[1].children[0];
+        expect(mesh).toBeDefined();
+        open(0);
+        expect(group.children[0].children[0]).toBe(mesh);
+        expect(group.children[1].children).toHaveLength(0);
         expect(steps).toBe(3);
-        Extrusion.sources=[];
-        let wanted=true;
-        const dropped=await renderer.createBuildingGroupCooperative(THREE,feature,()=>[0,0],api,{},{isCurrent:()=>wanted,
-            forEach:(items,visit,options)=>{wanted=false;return sceneWork.forEach(items,visit,options);}});
-        expect(dropped).toBeNull();
+        open(2);
+        await pending;
+        open(2);
+        expect(group.children[2].children[0]).not.toBe(mesh);
+        expect(steps).toBe(4);
+        open(1);
+        expect(group.children[1].children[0]).toBe(mesh);
+        renderer.disposeGroup(group);
+        expect(mesh.geometry.disposeCount).toBe(1);
     });
     it('batches by material, forwards holes, retains prism heights, and shares repeated layouts',()=>{
         Extrusion.sources=[];
@@ -205,10 +227,14 @@ describe('three-floor-plans volumetric adapter',()=>{
         const floors=[0,1].map(level=>({id:`f${level}`,layoutId:'same',level,elevationM:level*3,parts:sharedParts,apartmentRegions}));
         let clips=0;
         const t={difference:(...args)=>{clips++;return turf.difference(...args);}};
-        const group=await renderer.createBuildingGroupCooperative(THREE,feature,()=>[0,0],
-            {buildFloorPlanGeometry:()=>floors},{turf:t},
-            {forEach:async(items,visit)=>{items.forEach(visit);return true;}});
+        let pending;
+        const group=await renderer.createBuildingGroupCooperative(THREE,feature,()=>[0,0],indexApi(floors),{turf:t},
+            {forEach:async(items,visit)=>{items.forEach(visit);return true;},onDetailWork:task=>{pending=task;}});
+        renderer.setVisibleStoreys(THREE,group,new Set([0]));
+        await pending;
+        renderer.setVisibleStoreys(THREE,group,new Set([0]));
         const regions=group.children[0].userData.nonApartmentRegions;
+        renderer.setVisibleStoreys(THREE,group,new Set([1]));
         expect(regions).toBe(group.children[1].userData.nonApartmentRegions);
         expect(clips).toBe(1); // The common tread never overlaps an apartment; the second storey shares everything.
         const contains=(region,x,y)=>region.polygons.some(rings=>turf.booleanPointInPolygon(turf.point([x,y]),turf.polygon(rings)));
@@ -219,12 +245,22 @@ describe('three-floor-plans volumetric adapter',()=>{
         expect(regions[1].elevationM).toBeCloseTo(1.2);expect(contains(regions[1],4.5,2)).toBe(true);
         renderer.disposeGroup(group);
     });
-    it('releases partial geometry when cooperative building fails',async()=>{
+    it('releases partial geometry when the open floor leaves before work finishes',async()=>{
         const allocated=[];
         class Tracked extends Geometry {constructor(){super();allocated.push(this);}}
-        let lists=0;
-        await expect(renderer.createBuildingGroupCooperative({...THREE,BufferGeometry:Tracked},feature,()=>[0,0],api,{},
-            {forEach:async(items,visit)=>{if(++lists===2)throw new Error('cancelled source');items.forEach(visit);return true;}})).rejects.toThrow('cancelled source');
+        let lists=0,pending,release;
+        const three={...THREE,BufferGeometry:Tracked};
+        const group=await renderer.createBuildingGroupCooperative(three,feature,()=>[0,0],indexApi(api.buildFloorPlanGeometry()),{},
+            {onDetailWork:task=>{pending=task;},forEach:async(items,visit,{isCurrent})=>{
+                if(++lists===2) await new Promise(resolve=>{release=resolve;});
+                if(!isCurrent()) return false;
+                items.forEach(visit);return true;
+            }});
+        renderer.setVisibleStoreys(three,group,new Set([0]));
+        await new Promise(resolve=>setImmediate(resolve));
+        renderer.setVisibleStoreys(three,group,new Set());
+        release();
+        await pending;
         expect(allocated.length).toBeGreaterThan(0);expect(allocated.every(g=>g.disposeCount===1)).toBe(true);
     });
     it('creates only uncovered proxy bands and owns its cloned material',()=>{

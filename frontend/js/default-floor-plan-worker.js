@@ -2,10 +2,17 @@
 const version = self.location.search;
 importScripts(...['../vendor/turf-6.5.0/turf.min.js', 'building-floor-plans.js', '../vendor/interior-viewer/interior-planner.js'].map(path => path + version));
 const cache = new Map();
+// Generated estimates use reusable layouts and the map expands one open storey at a time.
+const generator = {
+    ...self.__defaultFloorPlans,
+    planDefaultFloorPlans: (input, options) => self.__defaultFloorPlans.planDefaultFloorPlans(input, {
+        ...options, validate: plans => self.__buildingFloorPlans.validateFloorPlans(plans, { detailPerLayout: true })
+    })
+};
 self.onmessage = ({ data: { id, feature, context } }) => {
     try {
         const result = self.__defaultFloorPlanContext.planBuilding(feature,
-            { ...context, cache, turf: self.turf, generator: self.__defaultFloorPlans });
+            { ...context, cache, turf: self.turf, generator });
         self.postMessage({ id, result });
     } catch (error) {
         self.postMessage({ id, error: { name: error.name, message: error.message } });

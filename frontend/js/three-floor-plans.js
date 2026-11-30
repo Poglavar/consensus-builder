@@ -6,6 +6,10 @@
     // evidence-backed interior; the two must never be mistaken for one another in the same scene.
     const SUGGESTED_COLORS = { wall: 0xd8e4ef, slab: 0xa9b7c4, door: 0x7a8ea2, frame: 0x3a4a5a, glass: 0x9ccbe0, stair: 0xa3b1bd, railing: 0x5a6b7a };
 
+    const openFloors = new WeakMap();
+    const MAX_CACHED_LAYOUTS = 3;
+    let detailQueue = Promise.resolve();
+
     function materialFor(THREE, kind, colors = COLORS) {
         return new THREE.MeshPhongMaterial({
             color: colors[kind], side: THREE.DoubleSide, depthTest: true,
@@ -89,9 +93,9 @@
         const suggested = props.floorPlans.suggested === true;
         const colors = suggested ? SUGGESTED_COLORS : COLORS;
         const wrapper = new THREE.Group(), layouts = new Map(), materials = new Map(), tops = new Map();
-        const nonApartmentRegions = prepared?.nonApartmentRegions || new Map();
+        const nonApartmentRegions = new Map();
         for (const floor of floors) if (!tops.has(floor.layoutId)) {
-            tops.set(floor.layoutId, floor.parts.reduce((top, part) => Math.max(top, part.baseM + part.heightM), 0));
+            tops.set(floor.layoutId, prepared ? floor.heightM : floor.parts.reduce((top, part) => Math.max(top, part.baseM + part.heightM), 0));
         }
         wrapper.userData = {
             cbFloorPlan: true, suggested, proposalId: props.proposalId ?? props.proposal_id ?? null,
@@ -105,16 +109,15 @@
         };
         for (const floor of floors) {
             let layout = layouts.get(floor.layoutId);
-            if (!layout) {
-                const byKind = prepared ? null : layoutParts([floor]).get(floor.layoutId);
-                layout = prepared ? prepared.geometries.get(floor.layoutId)
-                    : new Map([...byKind].map(([kind, parts]) => [kind, geometryFor(THREE, parts)]));
+            if (!prepared && !layout) {
+                const byKind = layoutParts([floor]).get(floor.layoutId);
+                layout = new Map([...byKind].map(([kind, parts]) => [kind, geometryFor(THREE, parts)]));
                 for (const kind of layout.keys()) if (!materials.has(kind)) materials.set(kind, materialFor(THREE, kind, colors));
                 layouts.set(floor.layoutId, layout);
                 if (!prepared && options.turf) nonApartmentRegions.set(floor.layoutId,
                     hoverSurfaces(floor).map(nonApartmentRegionBuilder(floor, options.turf)).filter(Boolean));
             }
-            const triangleCount = [...layout.values()].reduce((sum, geometry) => sum + geometry.attributes.position.count / 3, 0);
+            const triangleCount = layout ? [...layout.values()].reduce((sum, geometry) => sum + geometry.attributes.position.count / 3, 0) : floor.triangleCount;
             const floorGroup = new THREE.Group();
             floorGroup.name = `FloorPlan:${floor.id}`;
             floorGroup.position.z = floor.elevationM;
@@ -125,12 +128,8 @@
                 apartmentRegions: floor.apartmentRegions || [],
                 nonApartmentRegions: nonApartmentRegions.get(floor.layoutId) || []
             };
-            for (const [kind, geometry] of layout) {
-                const mesh = new THREE.Mesh(geometry, materials.get(kind));
-                mesh.name = `FloorPart:${kind}`;
-                mesh.userData.floorPartKind = kind;
-                floorGroup.add(mesh);
-            }
+            for (const [kind, geometry] of layout || []) floorGroup.add(floorMesh(THREE, kind, geometry, materials.get(kind)));
+            floorGroup.visible = !prepared;
             wrapper.add(floorGroup);
         }
         // Keep source massing only in intervals with no reconstructed floor. This also
@@ -179,6 +178,10 @@
         return new THREE.Mesh(geometryFor(THREE, polygons.map(rings => ({ rings, baseM: .02, heightM: .05 }))), material);
     }
 
+    function setFloorOverlay(floor, create) {
+        floor.userData.createOverlay = create;
+    }
+
     function setDetailVisibility(group, visible) {
         if (!group?.userData?.cbFloorPlan || group.userData.detailVisible === visible) return false;
         group.userData.detailVisible = visible;
@@ -187,6 +190,12 @@
     }
 
     function setVisibleStoreys(THREE, group, levels) {
+        const state = openFloors.get(group);
+        if (state) {
+            const floor = group.children.find(child => child.userData.cbFloorPlanFloor && levels.has(child.userData.level));
+            const ready = requestOpenFloor(THREE, group, state, floor);
+            levels = ready ? levels : new Set();
+        }
         const previous = group.userData.visibleStoreys;
         if (group.userData.storeyBandCutaway === group.userData.cutawayLevel && previous && previous.size === levels.size && [...levels].every(level => previous.has(level))) return false;
         group.userData.storeyBandCutaway = group.userData.cutawayLevel;
@@ -247,6 +256,13 @@
     function disposeGroup(group) {
         if (!group?.userData?.cbFloorPlan) return;
         const geometries = new Set(), materials = new Set();
+        const state = openFloors.get(group);
+        if (state) {
+            openFloors.delete(group);
+            state.pending = null;
+            state.cache.forEach(entry => entry.meshes.forEach(mesh => geometries.add(mesh.geometry)));
+            state.materials.forEach(material => materials.add(material));
+        }
         group.traverse(object => {
             if (object.geometry) geometries.add(object.geometry);
             if (object.material) materials.add(object.material);
@@ -335,47 +351,117 @@
         }
         return group;
     }
-    // The same group as createBuildingGroup, with its extrusions spread over tasks by `work.forEach`
-    // (three-scene-work.js: a time budget per task), so adding one building does not hold a frame.
-    // Resolves null when `work.isCurrent()` turns false; the geometry built so far is disposed.
+    function floorMesh(THREE, kind, geometry, material) {
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.name = `FloorPart:${kind}`;
+        mesh.userData.floorPartKind = kind;
+        return mesh;
+    }
+
+    // Register storeys immediately for the picker, drag bands and apartment addresses. Detailed
+    // geometry is requested when a storey is selected by the view's visibility budget.
     async function createBuildingGroupCooperative(THREE, feature, project, geometryApi, options, work) {
         const api = geometryApi || global.__buildingFloorPlans;
-        const floors = api.buildFloorPlanGeometry(feature, project);
-        if (!floors.length) return null;
-        const isCurrent = work.isCurrent || (() => true);
-        const geometries = new Map(), nonApartmentRegions = new Map(), built = [];
-        let completed = false;
-        try {
-            for (const [layoutId, byKind] of layoutParts(floors)) {
-                const layout = new Map();
-                for (const [kind, parts] of byKind) {
-                    const positions = [], normals = [];
-                    if (!await work.forEach(parts, part => extrudeInto(THREE, part, positions, normals), { isCurrent })) {
-                        return null;
-                    }
-                    const geometry = mergedGeometry(THREE, positions, normals);
-                    built.push(geometry);
-                    layout.set(kind, geometry);
-                }
-                geometries.set(layoutId, layout);
-                if (options.turf) {
-                    const floor = floors.find(floor => floor.layoutId === layoutId), regions = [];
-                    const regionFor = nonApartmentRegionBuilder(floor, options.turf);
-                    if (!await work.forEach(hoverSurfaces(floor), (part, index) => {
-                        const region = regionFor(part, index);
-                        if (region) regions.push(region);
-                    }, { isCurrent })) return null;
-                    nonApartmentRegions.set(layoutId, regions);
-                }
+        if (work.isCurrent && !work.isCurrent()) return null;
+        const index = api.floorPlanIndex(feature, project);
+        if (!index?.floors.length) return null;
+        const group = createBuildingGroup(THREE, feature, project, api, options, index);
+        group.userData.visibleStoreys = new Set();
+        openFloors.set(group, { index, options, work, cache: new Map(), materials: new Map(), failed: new Set(),
+            pending: null, attached: null });
+        return group;
+    }
+
+    function requestOpenFloor(THREE, group, state, floor) {
+        const layoutId = floor?.userData.layoutId;
+        if (state.attached?.floor !== floor && state.attached) {
+            const { floor: old, entry, overlay } = state.attached;
+            entry.meshes.forEach(mesh => old.remove(mesh));
+            old.userData.apartmentRegions = [];
+            old.userData.nonApartmentRegions = [];
+            if (overlay) {
+                old.remove(overlay);
+                overlay.geometry.dispose();
+                overlay.material.dispose();
             }
-            const group = createBuildingGroup(THREE, feature, project, api, options, { floors, geometries, nonApartmentRegions });
-            completed = true;
-            return group;
+            state.attached = null;
+        }
+        if (state.pending?.layoutId !== layoutId) state.pending = null;
+        if (layoutId == null) return false;
+        const cached = state.cache.get(layoutId);
+        if (cached) {
+            if (!state.attached) {
+                cached.meshes.forEach(mesh => floor.add(mesh));
+                const overlay = floor.userData.createOverlay?.();
+                if (overlay) floor.add(overlay);
+                Object.assign(floor.userData, { apartmentRegions: cached.apartmentRegions, nonApartmentRegions: cached.nonApartmentRegions,
+                    triangleCount: cached.triangles + (overlay ? overlay.geometry.attributes.position.count / 3 : 0) });
+                state.attached = { floor, entry: cached, overlay };
+                state.cache.delete(layoutId);
+                state.cache.set(layoutId, cached);
+            }
+            return true;
+        }
+        if (!state.pending && !state.failed.has(layoutId)) {
+            const job = state.pending = { layoutId };
+            detailQueue = detailQueue.then(() => buildOpenLayout(THREE, group, state, job))
+                .catch(error => {
+                    if (state.pending !== job) return;
+                    state.failed.add(layoutId);
+                    console.error('[3D] Could not draw X-ray storey', floor.userData.level, error);
+                });
+            const task = detailQueue.finally(() => {
+                if (state.pending !== job) return;
+                state.pending = null;
+                return state.work.onDetailChange?.();
+            });
+            state.work.onDetailWork?.(task);
+        }
+        return false;
+    }
+
+    async function buildOpenLayout(THREE, group, state, job) {
+        const current = () => openFloors.get(group) === state && state.pending === job;
+        if (!current()) return;
+        const { layoutId } = job, floor = state.index.geometryOf(layoutId);
+        const built = new Map(), regions = [];
+        let cached = false;
+        try {
+            for (const [kind, parts] of layoutParts([{ ...floor, layoutId }]).get(layoutId)) {
+                const positions = [], normals = [];
+                if (!await state.work.forEach(parts, part => extrudeInto(THREE, part, positions, normals), { isCurrent: current })) return;
+                built.set(kind, mergedGeometry(THREE, positions, normals));
+            }
+            if (state.options.turf) {
+                const regionFor = nonApartmentRegionBuilder(floor, state.options.turf);
+                if (!await state.work.forEach(hoverSurfaces(floor), (part, index) => {
+                    const region = regionFor(part, index);
+                    if (region) regions.push(region);
+                }, { isCurrent: current })) return;
+            }
+            if (!current()) return;
+            const colors = group.userData.suggested ? SUGGESTED_COLORS : COLORS;
+            const meshes = [...built].map(([kind, geometry]) => {
+                if (!state.materials.has(kind)) state.materials.set(kind, materialFor(THREE, kind, colors));
+                return floorMesh(THREE, kind, geometry, state.materials.get(kind));
+            });
+            const triangles = meshes.reduce((sum, mesh) => sum + mesh.geometry.attributes.position.count / 3, 0);
+            for (const child of group.children) if (child.userData.layoutId === layoutId) {
+                child.userData.triangleCount = triangles;
+            }
+            state.cache.set(layoutId, { meshes, triangles, apartmentRegions: floor.apartmentRegions, nonApartmentRegions: regions });
+            cached = true;
+            if (state.cache.size > MAX_CACHED_LAYOUTS) {
+                const oldest = state.cache.keys().next().value;
+                state.cache.get(oldest).meshes.forEach(mesh => mesh.geometry.dispose());
+                state.cache.delete(oldest);
+            }
         } finally {
-            if (!completed) built.forEach(geometry => geometry.dispose());
+            if (!cached) built.forEach(geometry => geometry.dispose());
         }
     }
-    const api = { createLocalUnitGroup, createBuildingGroup, createBuildingGroupCooperative, setCutaway, setDetailVisibility, setVisibleStoreys, createFloorOverlay, disposeGroup, createRetainedPlans, summarize, renderCutaway };
+    const api = { createLocalUnitGroup, createBuildingGroup, createBuildingGroupCooperative, setCutaway, setDetailVisibility, setVisibleStoreys,
+        createFloorOverlay, setFloorOverlay, disposeGroup, createRetainedPlans, summarize, renderCutaway };
     global.__threeFloorPlans = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

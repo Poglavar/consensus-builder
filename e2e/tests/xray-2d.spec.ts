@@ -22,8 +22,11 @@ function block(object_id: number, [w, s, e, n]: number[], extra = {}) {
 test('Built X-ray replaces a pending source layout with the surveyed office layout', async ({ mockApi: page }) => {
   await mockBuildingScene(page);
   const office = { id: EXISTING.id, box: [15.98290, 45.80020, 15.98335, 45.80045] };
+  let holdNextView = false, newRequests = 0, releaseNewView!: () => void;
+  const newView = new Promise<void>(resolve => { releaseNewView = resolve; });
   await page.route('**/buildings/cell', async route => {
     const { kind, bbox } = route.request().postDataJSON();
+    if (holdNextView && kind === 'near') { newRequests++; await newView; }
     const [w, s, e, n] = office.box;
     const items = kind === 'footprints' ? [{ id: office.id, height_m: 12, use: 'office',
       geometry: { type: 'Polygon', coordinates: [ring(w, s, e, n)] } }]
@@ -74,6 +77,85 @@ test('Built X-ray replaces a pending source layout with the surveyed office layo
   await page.evaluate(() => (window as any).__releaseSourceOffice());
   await expect(toolbar).toHaveAttribute('aria-busy', 'false');
   await expect(page.locator('#three-mode-floor-cutaway option')).toHaveCount(8);
+  holdNextView = true;
+  await page.evaluate(() => (window as any).map.panTo([45.80032, 15.98912], { animate: false }));
+  await expect.poll(() => newRequests).toBeGreaterThan(0);
+  await expect(toolbar).toHaveAttribute('aria-busy', 'true');
+  await expect(toolbar.locator('.three-xray-progress')).toBeVisible();
+  holdNextView = false;
+  releaseNewView();
+  await expect(toolbar).toHaveAttribute('aria-busy', 'false');
+});
+
+test('3D X-ray shows progress for an uncached storey after the initial layout and reuses it when revisited', async ({ mockApi: page }) => {
+  await mockBuildingScene(page);
+  const [w, s, e, n] = MODELLED.box;
+  const footprint = { type: 'Polygon', coordinates: [ring(w, s, e, n)] };
+  const layout = (id: string) => ({ id, source: { url: 'https://example.test/office-model', sha256: 'fixture' }, architecture: {
+    schema: 'consensus-builder.floor-architecture.v1', dimensionsM: [24, 18], wallHeightM: 2.8, slabThicknessM: .2,
+    walls: [[ring(0, 0, .1, 1).slice(0, 4)]], slabs: [[ring(0, 0, 1, 1).slice(0, 4)]], landings: [], openings: [], stairs: [], railings: []
+  } });
+  const model = { footprint, floorPlans: { schema: 'consensus-builder.building-floor-plans.v3',
+    registration: { basis: 'corners', corners: ring(w, s, e, n).slice(0, 4) }, layouts: [layout('ground'), layout('typical')],
+    storeys: [0, 1, 2].map(level => ({ id: `s${level}`, level, elevationM: level * 3, elevationBasis: 'documented', layoutId: level ? 'typical' : 'ground' })) } };
+  await page.route('**/buildings/cell', async route => {
+    const { kind, bbox } = route.request().postDataJSON();
+    const items = kind === 'footprints' ? [{ id: MODELLED.id, geometry: footprint }]
+      : kind === 'near' ? [block(MODELLED.id, MODELLED.box, { floorPlansAvailable: { city: 'test-city', source: 'test-3d' } })] : null;
+    if (!items) return route.fallback();
+    await route.fulfill({ json: { supported: true, kind, bbox, complete: true, items } });
+  });
+  await page.route('**/buildings/floor-model?**', route => route.fulfill({ json: { model } }));
+  await openCity(page);
+  await openPlanningSection(page, 'floor-plans');
+  await page.evaluate(() => (window as any).map.setView([45.80028, 15.98345], 19, { animate: false }));
+  await page.locator('#three-mode-xray').click();
+  await page.locator('#three-xray-built').click();
+  await page.evaluate(async () => {
+    const w = window as any;
+    await w.__ensure3DModeStack();
+    const worker = w.__threeSceneWork, forEach = worker.forEach;
+    worker.forEach = async (items: any[], visit: any, options: any) => {
+      if (w.__pauseXrayLayout && items[0]?.rings && items[0]?.kind === 'wall') {
+        w.__pauseXrayLayout = false;
+        await new Promise<void>(resolve => { w.__releaseXrayLayout = resolve; });
+      }
+      return forEach(items, visit, options);
+    };
+  });
+  await page.locator('#mode-3d-toggle').click();
+  await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 20_000 });
+  await expect.poll(() => page.evaluate(([w, s, e, n]) => (window as any).applyThree3DGeoView({
+    targetLat: (s + n) / 2, targetLng: (w + e) / 2, pitchRad: -1.2, range: 80 }), MODELLED.box)).toBe(true);
+  const openFloor = () => page.evaluate(() => {
+    const w = window as any;
+    const group = w.getThreeModeInternals().scene.getObjectByName('FloorPlans')?.children.find((item: any) => item.userData.floorPlanFamily === 'existing-model');
+    return group?.children.filter((storey: any) => storey.userData.cbFloorPlanFloor && storey.children.length).map((storey: any) => ({
+      level: storey.userData.level, mesh: storey.children[0].uuid
+    }));
+  });
+  await expect.poll(openFloor, { timeout: 20_000 }).toMatchObject([{ level: 2 }]);
+  const top = (await openFloor())[0];
+  await page.evaluate(() => {
+    const w = window as any;
+    const group = w.getThreeModeInternals().scene.getObjectByName('FloorPlans').children.find((item: any) => item.userData.floorPlanFamily === 'existing-model');
+    return w.XrayControls.open({ scope: 'built', building: group.userData.apartmentBuilding });
+  });
+  const toolbar = page.locator('#three-xray-toolbar'), picker = page.getByRole('combobox', { name: 'Open storey' });
+  await expect(toolbar).toHaveAttribute('aria-busy', 'false');
+  await page.evaluate(() => { (window as any).__pauseXrayLayout = true; });
+  await picker.focus();
+  await picker.selectOption('0');
+  await expect.poll(() => page.evaluate(() => Boolean((window as any).__releaseXrayLayout))).toBe(true);
+  await expect(toolbar).toHaveAttribute('aria-busy', 'true');
+  await expect(toolbar.locator('.three-xray-progress')).toBeVisible();
+  await expect(picker).toBeFocused();
+  await page.evaluate(() => (window as any).__releaseXrayLayout());
+  await expect.poll(openFloor).toMatchObject([{ level: 0 }]);
+  await expect(toolbar).toHaveAttribute('aria-busy', 'false');
+  await picker.selectOption('1');
+  await expect.poll(openFloor).toEqual([{ level: 1, mesh: top.mesh }]);
+  await expect.poll(() => new URL(page.url()).searchParams.get('storey')).toBe('1');
 });
 
 test('X-ray on the 2D map chooses a flat by a click, steps storeys, and the model view opens the same flat and storey', async ({ mockApi: page }) => {

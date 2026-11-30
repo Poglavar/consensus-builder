@@ -118,7 +118,8 @@
             toolbar.setAttribute('aria-busy', String(active));
         };
 
-        const panel = win.ThreeApartmentPanel.create({
+        let panel = null;
+        const getPanel = () => panel ??= win.ThreeApartmentPanel?.create({
             translate: t,
             onChoose: key => send('choose', key),
             onClose: () => send('closePanel'),
@@ -127,7 +128,7 @@
             onFloorHover: level => send('floorHover', level)
         });
         barParts = { toolbar, scopeButtons, storeyControl, storeySelect, upButton, downButton, apartmentsButton, closeButton,
-            zoomNote, zoomIn, zoomPart, unappliedPart, progress, setBusy, panel };
+            zoomNote, zoomIn, zoomPart, unappliedPart, progress, setBusy, get panel() { return getPanel(); } };
         return barParts;
     }
 
@@ -155,7 +156,7 @@
             barParts.unappliedPart.textContent = '';
             barParts.setBusy(false);
             barParts.apartmentsButton.hidden = true;
-            barParts.panel.hide();
+            barParts.panel?.hide();
         }
     }
 

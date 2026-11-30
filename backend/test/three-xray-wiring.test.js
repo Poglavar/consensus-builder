@@ -28,7 +28,8 @@ function extracted(name, variables = '', stubs = {}, helpers = []) {
         builtDisplay: 'solid', nativeApartmentBuilding: () => null, registerApartmentBuilding() {}, refreshApartmentSelection() {},
         buildingUnitLinks: require('../../frontend/js/building-unit-links.js'),
         realisticLayerActive: false, buildingsWorkGeneration: 0, xrayVisibilityDirty: false, xrayBuiltOutOfReach: false,
-        xrayScope: null, suggestedPlanner: null, floorCutawayLevel: null, existingFloorPlanShells: new Map(),
+        xrayScope: null, xrayDetailsInRange: false, suggestedPlanner: null, floorCutawayLevel: null, existingFloorPlanShells: new Map(),
+        syncXrayBusy() {}, trackXrayWork: promise => promise, xrayDetailChanged() {},
         threeBuildingKey: building => [building.source, building.object_id].join(':'),
         suggestedStreetLoader: null, suggestedStreetRefreshPending: false, ...stubs, calls };
     // Every building's cut goes through cutawayFor (the chosen building's floor, or every building's).
@@ -634,10 +635,14 @@ describe('three-mode Xray wiring', () => {
                 { id: 's1', units: [{ id: 'flat-1-1', kind: 'apartment', flag: 'north-single-aspect' }, { id: 'flat-2-1', kind: 'apartment' }] },
                 { id: 's2', units: [{ id: 'flat-1-2', kind: 'apartment', flag: 'north-single-aspect' }, { id: 'flat-2-2', kind: 'apartment' }] }] }
         };
-        const [paint] = extracted('appendFlaggedFlats', `const buildingMaterials={flagged:{clone:()=>({ dispose() {} })}};`, { THREE: {}, latLngToXY: (lat, lng) => [lng, lat], configureBuildingMaterial: () => 'red-copy', floorPlanRenderer: { createFloorOverlay: (_three, polygons, material) => {
+        const [paint] = extracted('appendFlaggedFlats', `const buildingMaterials={flagged:{clone:()=>({ dispose() {} })}};`, { THREE: {}, latLngToXY: (lat, lng) => [lng, lat], configureBuildingMaterial: () => 'red-copy', floorPlanRenderer: {
+            setFloorOverlay: (level, create) => { level.overlay = create; }, createFloorOverlay: (_three, polygons, material) => {
             const mesh = { userData: {}, geometry: { attributes: { position: { count: 3 } } }, material, polygons }; meshes.push(mesh); return mesh; } } });
         expect(paint(group, result)).toBe(2);
-        expect(floors.map(f => f.children.length)).toEqual([0, 0, 1, 1]);
+        expect(floors.map(f => Boolean(f.overlay))).toEqual([false, false, true, true]);
+        expect(meshes).toHaveLength(0);
+        floors[2].overlay();
+        expect(meshes).toHaveLength(1);
         expect(meshes.every(mesh => mesh.material === 'red-copy' && mesh.userData.cbSuggestedFlag === 'north-single-aspect')).toBe(true);
         expect(meshes[0].polygons).toEqual([[[[16, 45], [16.0001, 45], [16.0001, 45.0001], [16, 45]]]]);
         expect(paint(group, { summary: { flats: [] }, floorPlans: result.floorPlans })).toBe(0);
