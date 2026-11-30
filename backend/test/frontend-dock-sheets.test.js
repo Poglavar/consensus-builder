@@ -28,6 +28,17 @@ describe('dock sheets', () => {
         expect(openingTag(/<div id="map-shell-bottom-right"[^>]*>/)).toMatch(/\sdata-sheet-anchor[\s>]/);
     });
 
+    it('exposes the same navigation and sheets in map, model and aerial views', () => {
+        const row = openingTag(/<div id="map-shell-bottom-right"[^>]*>/);
+        expect(row).not.toContain('data-map-modes');
+        for (const id of ['proposals-sheet', ...DOCK_SHEETS]) {
+            expect(openingTag(new RegExp(`<button[^>]*data-sheet-target="${id}"[^>]*>`))).not.toContain('data-map-modes');
+            expect(openingTag(new RegExp(`<section id="${id}"[^>]*>`))).not.toContain('data-map-modes');
+        }
+        const css = fs.readFileSync(path.join(FRONTEND, 'css/map-shell.css'), 'utf8');
+        expect(css).not.toMatch(/body\.three-mode-active\s*\{[^}]*--map-shell-dock-height/);
+    });
+
     it('keep Bets and Activity together in the shell stylesheet', () => {
         const cssDir = path.join(FRONTEND, 'css');
         const offenders = [];

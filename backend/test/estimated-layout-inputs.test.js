@@ -71,17 +71,24 @@ describe('estimated layout inputs', () => {
             heightM: 15, storeyFallbackM: 3.3, neighbours: ['neighbour'], accessOverride: 'auto' });
     });
 
-    it('lays an existing building out at its footprint\'s height, else its 3D block\'s; none with a floor model, another use or no height', () => {
+    it('lays an existing building out at its surveyed height, footprint height, or 3D block height; includes offices, skips public/industrial or no height', () => {
         const page = { buildingUse, buildingHeight: require('../../frontend/js/building-height.js') };
         const atlas = { height_source: 'estimated', height_estimate_source: 'global-building-atlas', z_min: 0, z_max: 18 };
         expect(inputs.existingShape(square({ floors: 4 }), atlas, page)).toMatchObject({ heightM: 12, heightEstimated: null });
         expect(inputs.existingShape(square({}), atlas, page)).toMatchObject({ heightM: 18, heightEstimated: 'satellite' });
         expect(inputs.existingShape(square({}), { z_min: 0, z_max: 9 }, page)).toMatchObject({ heightM: 9 });
+        // An active height survey (e.g. EA 1 m LiDAR) supplies height even when OSM has only a seeded default.
+        expect(inputs.existingShape(square({}), { height_source: 'estimated', z_min: 0, z_max: 9 }, { ...page, surveyedHeightOf: () => 22.5 }))
+            .toMatchObject({ heightM: 22.5, heightEstimated: null });
         // Its own floor model is its flats, marked on the footprint or the block.
         expect(inputs.existingShape(square({ floors: 4 }), { ...atlas, floorPlansAvailable: { city: 'c', source: 's' } }, page)).toBeNull();
         expect(inputs.existingShape(square({ floors: 4, floorPlansAvailable: {} }), null, page)).toBeNull();
-        expect(inputs.existingShape(square({ floors: 4, use: 'office' }), null, page)).toBeNull();
+        // Existing office buildings use the central-core office layout; public and industrial stay skipped.
+        expect(inputs.existingShape(square({ floors: 4, use: 'office' }), null, page)).toMatchObject({ heightM: 12, statedUse: 'office' });
+        const officeReq = inputs.existing(square({ id: 'o1' }), { heightM: 24, heightEstimated: null, statedUse: 'office' }, env());
+        expect(officeReq.context.owner.properties.use).toBe('office');
         expect(inputs.existingShape(square({}), { z_min: 0, z_max: 9, use: 'industrial' }, page)).toBeNull();
+        expect(inputs.existingShape(square({}), { z_min: 0, z_max: 9, use: 'public' }, page)).toBeNull();
         // The seeded default guess, or a block with no extent, is no height.
         expect(inputs.existingShape(square({}), { height_source: 'estimated', z_min: 0, z_max: 9 }, page)).toBeNull();
         expect(inputs.existingShape(square({}), {}, page)).toBeNull();
@@ -92,7 +99,9 @@ describe('estimated layout inputs', () => {
         const page = { buildingUse, buildingHeight: require('../../frontend/js/building-height.js') };
         expect(inputs.existingSkipReason(square({ floors: 4, use: 'public' }), null, page)).toBe('public');
         expect(inputs.existingSkipReason(square({ use: 'public' }), null, page)).toBe('public');
-        expect(inputs.existingSkipReason(square({ floors: 4, use: 'office' }), null, page)).toBe('office');
+        expect(inputs.existingSkipReason(square({ floors: 4, use: 'office' }), null, page)).toBeNull();
+        expect(inputs.existingSkipReason(square({ use: 'office' }), { height_source: 'estimated', z_min: 0, z_max: 12 }, page)).toBe('no-height');
+        expect(inputs.existingSkipReason(square({ use: 'office' }), { height_source: 'estimated', z_min: 0, z_max: 12 }, { ...page, surveyedHeightOf: () => 28 })).toBeNull();
         expect(inputs.existingSkipReason(square({ floors: 4, use: 'industrial' }), null, page)).toBe('industrial');
         expect(inputs.existingSkipReason(square({}), { height_source: 'estimated', z_min: 0, z_max: 9 }, page)).toBe('no-height');
         expect(inputs.existingSkipReason(square({ floors: 4 }), null, page)).toBeNull();

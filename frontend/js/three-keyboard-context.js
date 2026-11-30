@@ -48,6 +48,7 @@
         // Keep the browser/OS default (refresh, location bar, etc.) but do not let application-level
         // 2D listeners observe modifier shortcuts while the 3D context owns the document.
         if (input.ctrlKey || input.metaKey || input.altKey) return 'block-2d-native';
+        if (input.key === '/') return 'pass'; // Focus the shared map search.
         if (input.key === 'Escape' && input.walkPickActive) return 'cancel-walk';
         if (input.key === 'Escape' && input.hasIsolation) return 'clear-isolation';
         return 'block-2d';

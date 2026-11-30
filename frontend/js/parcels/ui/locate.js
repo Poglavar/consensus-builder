@@ -134,7 +134,12 @@
             console.info(`[${new Date().toISOString()}] [locate] lookup failed for`, value, error && error.message);
             return { ok: false, reason: 'notFound', message: t('locateNotFound', 'Parcel not found') };
         }
-        const layer = deps.LiveParcelFabric.get(value) ? deps.ParcelPresenter.getLayer(value) : null;
+        const feature = deps.LiveParcelFabric.get(value);
+        if (feature && deps.isThreeModeActive?.()) {
+            deps.ClickStack.showParcel(feature);
+            return { ok: true, parcelId: value };
+        }
+        const layer = feature ? deps.ParcelPresenter.getLayer(value) : null;
         const foundId = layer ? ((deps.ParcelPresenter.getIdForLayer && deps.ParcelPresenter.getIdForLayer(layer)) || value) : null;
         if (!foundId || typeof selectParcel !== 'function') {
             return { ok: false, reason: 'notFound', message: t('locateNotFound', 'Parcel not found') };

@@ -39,6 +39,16 @@ describe('locateParcelById', () => {
         expect(page.selectParcel).toHaveBeenCalledWith('HR-335550-1813/6');
     });
 
+    it('opens a 3D search hit in the scene even without a Leaflet layer', async () => {
+        const { page } = fakePage({ present: ['HR-1-1'] });
+        page.isThreeModeActive = () => true;
+        page.ClickStack = { showParcel: vi.fn() };
+        page.ParcelPresenter.getLayer = () => null;
+        await expect(locateParcelById('HR-1-1', page)).resolves.toEqual({ ok: true, parcelId: 'HR-1-1' });
+        expect(page.ClickStack.showParcel).toHaveBeenCalledWith({ id: 'HR-1-1' });
+        expect(page.selectParcel).not.toHaveBeenCalled();
+    });
+
     it('reports a parcel the cadastre does not have, without selecting anything', async () => {
         const { page } = fakePage({ present: [] });
         const result = await locateParcelById('HR-1-1', page);

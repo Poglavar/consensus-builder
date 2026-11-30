@@ -68,25 +68,6 @@ body.app-loading .map-search {
 .map-search__chip[data-share-state="shared"] .map-search__planet { color: var(--cb-success); }
 .map-search__chip[data-share-state="local"] .map-search__planet { color: var(--cb-warning); }
 
-/* Keep the planet's place/share status and globe action in both model and aerial 3D. */
-body.three-mode-active .map-search {
-    width: var(--map-search-height);
-    min-width: 0;
-    padding: 0;
-}
-body.three-mode-active .map-search .map-search__chip {
-    display: inline-flex;
-    justify-content: center;
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    padding: 0;
-    background: transparent;
-}
-body.three-mode-active .map-search :is(.map-search__chip-label, .map-search__chip-action, .map-search__field, .map-search__back, .map-search__results) {
-    display: none;
-}
-
 .map-search__chip-label,
 .map-search__chip-action {
     grid-area: 1 / 2;
@@ -193,9 +174,9 @@ body.three-mode-active .map-search :is(.map-search__chip-label, .map-search__chi
 .map-search__results {
     position: absolute;
     top: calc(100% + 6px);
-    left: 0;
+    left: calc(var(--map-mode-strip) - var(--map-shell-edge));
     width: max(100%, var(--map-search-width));
-    max-width: calc(100vw - 2 * var(--map-shell-edge));
+    max-width: calc(100vw - var(--map-mode-strip) - var(--map-shell-edge));
     max-height: min(65dvh, calc(100dvh - var(--map-search-height) - 40px));
     overflow-y: auto;
     overflow-x: hidden;
@@ -437,7 +418,7 @@ body.three-mode-active .map-search :is(.map-search__chip-label, .map-search__chi
     .map-search__chip { grid-template-columns: 1fr 1fr; }
     .map-search__chip-label { grid-area: 1 / 1 / auto / -1; }
     .map-search__planet { grid-area: 2 / 1; justify-self: end; }
-    body:not(.three-mode-active) .map-search__chip::after {
+    .map-search__chip::after {
         content: "";
         grid-area: 2 / 2;
         justify-self: start;

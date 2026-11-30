@@ -55,6 +55,8 @@ describe('3D keyboard context', () => {
         expect(classifyThreeModeKeydown({ active: true, key: 'K', ctrlKey: true })).toBe('pass');
         expect(classifyThreeModeKeydown({ active: true, key: 'k', ctrlKey: true, altKey: true })).toBe('block-2d-native');
         expect(classifyThreeModeKeydown({ active: true, key: 'k' })).toBe('block-2d');
+        expect(classifyThreeModeKeydown({ active: true, key: '/' })).toBe('pass');
+        expect(classifyThreeModeKeydown({ active: true, key: '/', ctrlKey: true })).toBe('block-2d-native');
         // three-mode.js feeds the open-overlay state from the shell.
         expect(threeModeSource).toMatch(/overlayOpen: !!\(document\.body\.classList\.contains\('map-sheet-open'\)/);
         expect(threeModeSource).toContain('window.MapShell.isBlockingDialogOpen()');

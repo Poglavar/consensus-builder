@@ -146,9 +146,8 @@
         return { ids: out, needsMunicipality };
     }
 
-    // Configured cities matching the query, best first; the empty query lists them all with the
-    // current city first. Each: { id, label, rank, current }.
-    function rankCities(query, cities, currentCityId) {
+    // Browsing uses the globe's agreement counts. Typing always ranks by the matched name.
+    function rankCities(query, cities, currentCityId, agreementCounts) {
         const list = Array.isArray(cities) ? cities : [];
         const text = String(query || '').trim();
         const scored = list.map(city => {
@@ -157,9 +156,11 @@
             const names = [label, String(city.id).replace(/_/g, ' ')].concat(Array.isArray(city.aliases) ? city.aliases : []);
             const ranks = text ? names.map(name => matchRank(String(name), text)).filter(r => r !== null) : [0];
             const best = ranks.length ? Math.min(...ranks) : null;
-            return { id: city.id, label, rank: best, current: city.id === currentCityId };
+            return { id: city.id, label, rank: best, current: city.id === currentCityId,
+                agreements: agreementCounts?.get(city.id) || 0 };
         }).filter(item => item.rank !== null);
-        scored.sort((a, b) => (text ? 0 : (b.current - a.current)) || (a.rank - b.rank) || a.label.localeCompare(b.label));
+        scored.sort((a, b) => (text ? a.rank - b.rank : b.agreements - a.agreements || b.current - a.current)
+            || a.label.localeCompare(b.label));
         return scored;
     }
 

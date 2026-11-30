@@ -48,14 +48,18 @@
         return 10; // ~3 storeys, the shared default for an unknown building
     }
 
-    // The height an estimated flat layout may use for an existing building, cheapest truth first:
-    // its footprint's measured height, then its storey count (× STOREY_HEIGHT_M), then the drawn 3D
-    // block's height when a source gave it (a city model's mesh, a measured height or storeys), and
-    // last the building atlas's satellite estimate, flagged `estimated: 'satellite'`. A seeded
-    // default guess (an `estimated` block with no outside source) is no height for flats: null.
+    // The height an estimated layout may use for an existing building: an active LiDAR height survey
+    // first (matching the 3D shell's surveyed height), else its footprint's measured height, then its
+    // storey count (× STOREY_HEIGHT_M), then the drawn 3D block's height when a source gave it (a city
+    // model's mesh, a measured height or storeys), and last the building atlas's satellite estimate,
+    // flagged `estimated: 'satellite'`. A seeded default guess (an `estimated` block with no outside
+    // source) is no height for layouts: null.
     // `props`: the footprint's properties (height_m, floors, or any tag the estimator reads);
-    // `record`: the 3D block record or null; `recordHeightM`: that block's drawn height in metres.
-    function flatsHeight(props, record = null, recordHeightM = null) {
+    // `record`: the 3D block record or null; `recordHeightM`: that block's drawn height in metres;
+    // `surveyedHeightM`: an active height survey's measurement (e.g. EA 1 m LiDAR) or null.
+    function flatsHeight(props, record = null, recordHeightM = null, surveyedHeightM = null) {
+        const surveyed = positiveNumber(surveyedHeightM);
+        if (surveyed !== null) return { heightM: surveyed, estimated: null };
         const p = props || {};
         const measured = positiveNumber(p.height_m);
         if (measured !== null) return { heightM: measured, estimated: null };

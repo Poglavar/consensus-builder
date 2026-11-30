@@ -29,6 +29,13 @@
         const width = typeof options.width === 'number' && options.width > 0 ? options.width : null;
         const alignRight = (anchor.left + anchor.width / 2) > midline;
         const place = { top: null, bottom: null, left: null, right: null, maxHeight: 0 };
+        if (options.beside && width && anchor.right + gap + width <= viewport.width - margin) {
+            place.left = anchor.right + gap;
+            if (opensDown) place.top = Math.max(margin, anchor.top);
+            else place.bottom = Math.max(margin, viewport.height - anchor.bottom);
+            place.maxHeight = viewport.height - (place.top ?? place.bottom) - margin;
+            return place;
+        }
         if (opensDown) {
             place.top = anchor.bottom + gap;
             place.maxHeight = viewport.height - place.top - margin;
@@ -141,7 +148,9 @@
         const anchorEl = trigger.closest('[data-sheet-anchor]') || trigger;
         const rect = anchorEl.getBoundingClientRect();
         // The sheet is already shown (display: flex) when this runs, so its width is its CSS width.
-        const place = placePopover(rect, { width: win.innerWidth, height: win.innerHeight }, { width: sheet.offsetWidth || 0 });
+        const place = placePopover(rect, { width: win.innerWidth, height: win.innerHeight }, {
+            width: sheet.offsetWidth, beside: sheet.getAttribute('data-sheet-placement') === 'beside'
+        });
         const px = value => (value === null ? 'auto' : `${Math.round(value)}px`);
         sheet.style.setProperty('--sheet-top', px(place.top));
         sheet.style.setProperty('--sheet-bottom', px(place.bottom));

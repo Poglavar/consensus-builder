@@ -35,6 +35,7 @@
         coverage: null,
         coverageRequested: false,
         cityCatalog: null,
+        cityActivity: null,
         marker: null,
         enterPendingFor: null    // the query a bare Enter was pressed on while results were loading
     };
@@ -126,10 +127,21 @@
         }).addTo(win.map);
     }
 
-    function panTo(lat, lon, zoom) {
+    const searchPosition = () => win.map ? win.MapShare.position(win) : null;
+
+    function panTo(lat, lon, zoom, { mark = true } = {}) {
+        if (win.isThreeModeActive?.()) {
+            const camera = win.getThree3DGeoView();
+            const target = { ...camera, targetLat: lat, targetLng: lon };
+            const view = win.LoadView.ofCamera(target, win.getThree3DViewport());
+            if (!view) throw new Error('MapSearch: the 3D camera is not ready');
+            target.range *= 2 ** (view.zoom - zoom);
+            if (!win.applyThree3DGeoView(target)) throw new Error('MapSearch: the 3D camera could not move');
+            return;
+        }
         if (!win.map || typeof win.map.setView !== 'function') throw new Error('MapSearch: the map is not ready');
         win.map.setView([lat, lon], zoom);
-        dropMarker(lat, lon);
+        if (mark) dropMarker(lat, lon);
     }
 
     // ---- world coverage (lazy: only the search box and the globe need it) ----
@@ -163,17 +175,32 @@
         return Object.assign({ rank: 2, icon: 'fas fa-circle', sublabel: '' }, spec, note ? { note } : {});
     }
 
+    // /activity/cities gives the globe its painted dots and is HTTP-cached for one minute.
+    async function refreshCityActivity() {
+        const backend = win.getBackendBase();
+        const activity = { backend, counts: state.cityActivity?.backend === backend ? state.cityActivity.counts : null };
+        state.cityActivity = activity;
+        try {
+            const response = await win.fetch(`${backend.replace(/\/+$/, '')}/activity/cities`, { signal: win.AbortSignal.timeout(8000) });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const { cities } = await response.json();
+            activity.counts = new Map(cities.map(city => [city.id, city.agreements]));
+            if (state.cityActivity === activity && state.open && (state.mode === 'cities' || !state.query.trim())) render();
+        } catch (error) {
+            console.warn('[map-search] City agreement counts could not load', error);
+        }
+    }
+
     function citiesGroup(query, withLocation) {
         const current = currentCityId();
-        const items = Model.rankCities(query, configuredCities(), current).slice(0, Model.GROUP_LIMITS.cities).map(city => item({
+        const cities = Model.rankCities(query, configuredCities(), current, state.cityActivity?.counts);
+        const items = cities.slice(0, Model.GROUP_LIMITS.cities).map(city => item({
             key: `city:${city.id}`,
             kind: 'city',
             rank: city.rank,
             icon: city.current ? 'fas fa-location-dot' : 'fas fa-city',
             label: city.label,
-            sublabel: city.current
-                ? t('mapSearch.currentCity', 'Current city')
-                : t('mapSearch.switchCity', 'Opens this city (reloads the map)'),
+            sublabel: city.current ? t('mapSearch.currentCity', 'Current city') : '',
             current: city.current,
             run: () => runCity(city.id)
         }));
@@ -421,7 +448,7 @@
     }
 
     function schedule(source, query, delay, fetcher) {
-        const centre = source === state.places ? win.map?.getCenter() : null;
+        const centre = source === state.places ? searchPosition() : null;
         const key = [win.getBackendBase(), win.i18n?.getLanguage(), centre?.lat.toFixed(5), centre?.lng.toFixed(5), query.toLowerCase()].join('|');
         if (source.key === key && source.query === query && ['loading', 'done'].includes(source.status)) return;
         if (source.timer) win.clearTimeout(source.timer);
@@ -483,7 +510,7 @@
 
     async function fetchPlaces(query, signal) {
         const params = new win.URLSearchParams({ q: query, limit: '5' });
-        const centre = win.map && typeof win.map.getCenter === 'function' ? win.map.getCenter() : null;
+        const centre = searchPosition();
         if (centre) {
             params.set('lat', centre.lat.toFixed(5));
             params.set('lon', centre.lng.toFixed(5));
@@ -530,7 +557,7 @@
             const config = m.getCurrentCityConfig();
             const centre = m.getCityCenter(config);
             close({ blur: true });
-            if (centre && win.map) win.map.setView(centre, (config.map && config.map.defaultZoom) || win.map.getZoom());
+            if (centre && win.map) panTo(centre[0], centre[1], config.map?.defaultZoom ?? searchPosition().zoom, { mark: false });
             return;
         }
         // Each city keeps its own local store, so switching only costs a reload (no confirmation —
@@ -681,9 +708,10 @@
 
     function render() {
         if (!state.list) return;
+        const activeKey = state.selectable[state.activeIndex]?.key;
         state.groups = state.open ? buildGroups() : [];
         state.selectable = Model.selectableItems(state.groups);
-        if (state.activeIndex >= state.selectable.length) state.activeIndex = state.selectable.length - 1;
+        if (activeKey) state.activeIndex = state.selectable.findIndex(entry => entry.key === activeKey);
         const list = state.list;
         list.textContent = '';
         let optionIndex = 0;
@@ -772,7 +800,10 @@
     function openList() {
         // Source choices may have changed since the previous search. Reuse this snapshot across
         // keystrokes and remote responses, then refresh it when the search is reopened.
-        if (!state.open) state.cityCatalog = null;
+        if (!state.open) {
+            state.cityCatalog = null;
+            refreshCityActivity();
+        }
         state.open = true;
         state.root.classList.add('is-open');
         ensureCoverage();
@@ -921,13 +952,8 @@
     function syncTexts() {
         state.cityCatalog = null;
         if (!state.input) return;
-        // Without a cadastre (explore) there are no parcels to find.
-        const config = manager();
-        const parcels = !(config && typeof config.hasParcelData === 'function') || config.hasParcelData();
-        state.input.placeholder = parcels
-            ? t('mapSearch.placeholder', 'Search places, parcels, designs…')
-            : t('mapSearch.placeholderNoParcels', 'Search places, designs…');
-        state.input.setAttribute('aria-label', t('mapSearch.label', 'Search the map'));
+        state.input.placeholder = t('mapSearch.label', 'Search the map');
+        state.input.setAttribute('aria-label', state.input.placeholder);
         state.searchButton.setAttribute('aria-label', t('mapSearch.open', 'Search'));
         state.searchButton.title = t('mapSearch.open', 'Search');
         state.clear.setAttribute('aria-label', t('mapSearch.clear', 'Clear'));
@@ -996,9 +1022,7 @@
 
     // ---- public API ----
     function focus() {
-        // In 3D this control is just the planet; search remains a 2D interaction.
-        if (win.__mapModeState?.desired !== '2d' && win.__mapModeState) return;
-        if (!state.input) return;
+        if (!state.input || state.input.disabled) return;
         expand();
         state.input.focus();
         try { state.input.select(); } catch (_) { }

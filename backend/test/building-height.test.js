@@ -50,6 +50,10 @@ describe('estimateBuildingHeightMeters', () => {
 
 describe('flatsHeight: the height estimated flats may use for an existing building', () => {
     const atlas = { height_source: 'estimated', height_estimate_source: 'global-building-atlas' };
+    it('takes an active LiDAR height survey measurement first, ahead of source height or estimates', () => {
+        expect(flatsHeight({}, { height_source: 'estimated' }, 9, 18.4)).toEqual({ heightM: 18.4, estimated: null });
+        expect(flatsHeight({ floors: 4 }, atlas, 30, 15.2)).toEqual({ heightM: 15.2, estimated: null });
+    });
     it('takes the footprint\'s measured height, then its storeys, before any 3D block', () => {
         expect(flatsHeight({ height_m: 21, floors: 5 }, atlas, 30)).toEqual({ heightM: 21, estimated: null });
         expect(flatsHeight({ floors: 5 }, atlas, 30)).toEqual({ heightM: 5 * STOREY_HEIGHT_M, estimated: null });

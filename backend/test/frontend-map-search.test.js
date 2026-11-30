@@ -2,7 +2,9 @@
 // query classification, parcel-id candidates, city/proposal ranking, group ordering, where a
 // geocoded place sits relative to the cities, recent searches, keyboard selection — plus every
 // string the search box and the command palette use being translated in all four locales.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { makeDocument, makeEvent } from './helpers/fake-dom.js';
+import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -130,10 +132,17 @@ describe('parcel id candidates', () => {
 });
 
 describe('ranking', () => {
-    it('lists every city for an empty query, the current one first', () => {
+    it('lists every city for an empty query, the current one first without activity data', () => {
         const ranked = Model.rankCities('', CITIES, 'split');
         expect(ranked[0]).toMatchObject({ id: 'split', current: true });
         expect(ranked).toHaveLength(CITIES.length);
+    });
+
+    it('browses by agreement count, breaking ties alphabetically, while typed matches keep their relevance', () => {
+        const counts = new Map([['zagreb', 7], ['split', 2], ['new_york', 2]]);
+        expect(Model.rankCities('  ', CITIES, 'ljubljana', counts).map(city => city.id))
+            .toEqual(['zagreb', 'new_york', 'split', 'ljubljana', 'belgrade']);
+        expect(Model.rankCities('croatia', CITIES, 'zagreb', counts).map(city => city.id)).toEqual(['split', 'zagreb']);
     });
 
     it('ranks exact, then prefix, then word-start city matches, accent-insensitively', () => {
@@ -379,6 +388,51 @@ describe('index.html wiring', () => {
         // The palette has no settings button since 7ed6200e9; Ctrl/Cmd-K and the search box open it.
         expect(indexHtml).toContain('id="map-search-slot"');
     });
+});
+
+it('opens model-view Search, keeps the keyboard choice through a city reorder and moves the active camera', async () => {
+    const document = makeDocument();
+    document.body.innerHTML = '<div id="map-search-slot"></div>';
+    const camera = { targetLat: 45.81, targetLng: 15.97, pitchRad: -0.7, headingDeg: 45, range: 300 };
+    const viewport = { widthPx: 1000, heightPx: 800, fovDeg: 40 };
+    const LoadView = require('../../frontend/js/load-view.js');
+    const zoom = LoadView.ofCamera(camera, viewport).zoom;
+    let sendCounts;
+    const win = {
+        document, SearchModel: Model, LoadView, AbortSignal, addEventListener: vi.fn(),
+        __mapModeState: { desired: 'model' }, isThreeModeActive: () => true,
+        getThree3DGeoView: () => camera, getThree3DViewport: () => viewport,
+        applyThree3DGeoView: vi.fn(() => true), map: { setView: vi.fn() },
+        MapShare: { compositionStatus: () => 'shared', position: () => ({ camera, zoom, lat: camera.targetLat, lng: camera.targetLng }) },
+        CityConfigManager: { getCurrentCityId: () => 'split', getCityLabel: () => 'Split, Croatia',
+            getAvailableCities: () => CITIES, getCityCenter: city => city.center, getPlaceDataKey: id => CITIES.find(c => c.id === id).parcelSource },
+        getBackendBase: () => 'https://api.example', fetch: vi.fn(() => new Promise(resolve => { sendCounts = resolve; }))
+    };
+    vm.runInNewContext(fs.readFileSync(path.join(FRONTEND, 'js/ui/map-search.js'), 'utf8'), { window: win, console });
+    win.MapSearch.initialize();
+    const list = document.getElementById('map-search-results');
+    // The small test DOM handles attribute selectors, but not CSS :not().
+    const query = list.querySelectorAll.bind(list);
+    list.querySelectorAll = selector => selector === '[role="option"]:not([aria-disabled="true"])'
+        ? query('[role="option"]').filter(el => el.getAttribute('aria-disabled') !== 'true') : query(selector);
+    const input = document.getElementById('map-search-input');
+    document.querySelector('.map-search__icon-button').click();
+    expect(input.getAttribute('aria-expanded')).toBe('true');
+    expect(input.placeholder).toBe('Search the map');
+    input.dispatchEvent(makeEvent('keydown', { key: 'ArrowDown' }));
+    input.dispatchEvent(makeEvent('keydown', { key: 'ArrowDown' }));
+    const selected = () => document.getElementById(input.getAttribute('aria-activedescendant')).textContent;
+    expect(selected()).toContain('Split, Croatia');
+    expect(win.fetch).toHaveBeenCalledWith('https://api.example/activity/cities', expect.anything());
+    sendCounts({ ok: true, json: async () => ({ cities: [{ id: 'zagreb', agreements: 9 }] }) });
+    await vi.waitFor(() => expect(list.querySelector('.map-search__item--city').textContent).toBe('Zagreb, Croatia'));
+    expect(selected()).toContain('Split, Croatia');
+    input.value = '45.8101, 15.9701';
+    input.dispatchEvent(makeEvent('input'));
+    input.dispatchEvent(makeEvent('keydown', { key: 'Enter' }));
+    await vi.waitFor(() => expect(win.applyThree3DGeoView).toHaveBeenCalledWith(
+        expect.objectContaining({ targetLat: 45.8101, targetLng: 15.9701, headingDeg: 45, pitchRad: -0.7 })));
+    expect(win.map.setView).not.toHaveBeenCalled();
 });
 
 describe('translations', () => {

@@ -239,12 +239,12 @@ that is settled.
 ### Existing buildings
 
 **Built** X-ray displays published floor plans where available. It estimates residential
-interiors from nearby source footprints and heights, with up to 24 in a 200 m neighbourhood (of the
+and central-core office interiors from nearby source footprints and heights, with up to 24 in a 200 m neighbourhood (of the
 camera in the model view, of the map's centre on the 2D map; from high up the note offers Zoom in).
-A building's height is its footprint's, else its own 3D block's, which the page's estimated layouts
+A building's height is its active height survey's measurement (e.g. Environment Agency 1 m LiDAR when Built → Heights is on Survey), else its footprint's, else its own 3D block's, which the page's estimated layouts
 look up themselves, so both views lay it out at the same height; a building whose block marks a
 floor model of its own shows that model instead.
-A footprint without a height stays a plain volume. While X-ray is on, buildings without floor plans carry a short decluttered reason label (`Public building`, `Office building`, `Industrial building`, `No height data`, `Too small for layout`, `Move closer for X-ray`, or `3D model`) on screen and on hover in both 3D and 2D (`EstimatedLayoutInputs.existingSkipReason` / `plannedSkipReason` / `skipReasonLabel`). The Built layer’s coverage filter determines
+A footprint without a height stays a plain volume. While X-ray is on, buildings without floor plans carry a short decluttered reason label (`Public building`, `Industrial building`, `No height data`, `Too small for layout`, `Move closer for X-ray`, or `3D model`) on screen and on hover in both 3D and 2D (`EstimatedLayoutInputs.existingSkipReason` / `plannedSkipReason` / `skipReasonLabel`). The Built layer’s coverage filter determines
 whether to include buildings that a design replaces. Era presets choose the rules from whatever the footprint says: a construction year where
 one exists, else the storey height as a proxy. Pre-war (or storeys of 3.4 m and more): no lift,
 flats up to 160 m², shops on the ground floor from three storeys. Post-war slabs (or storeys up to

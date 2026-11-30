@@ -446,7 +446,7 @@ In 3D, sharing can include the captured camera position and angle, independently
 
 The browser address follows completed view switches and the current 3D camera target, heading, pitch and range. Moving the camera updates the view without publishing designs or changing the plan referenced by the address. Private draft preview references remain in the address while navigating their view.
 
-The planet in the city/search control indicates whether the current address reproduces the applied composition: green when it names the same published design revisions, orange when local edits or different membership are absent from that address. Saved but unapplied designs do not affect the indicator. Camera movement alone does not change it. In 3D the control shows only the icon and retains its globe action.
+The planet in the city/search control indicates whether the current address reproduces the applied composition: green when it names the same published design revisions, orange when local edits or different membership are absent from that address. Saved but unapplied designs do not affect the indicator. Camera movement alone does not change it. In every map view the city chip opens the globe and the adjacent magnifier opens Search.
 
 Its social preview is a derived 2D image of the included designs' authored map geometry, framed together independently of the interactive camera. The image is cached by the unique set of design CIDs and renderer revision; it is not authored plan content. Missing or failed images can be regenerated from those published records.
 

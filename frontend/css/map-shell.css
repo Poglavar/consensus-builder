@@ -72,6 +72,43 @@ body.three-mode-active .map-view-pills {
     top: var(--map-shell-top-clearance);
 }
 
+@media (min-width: 768px) {
+    /* Keep view controls beside open Search. The top row also reserves the profile and Settings. */
+    body.map-search-expanded {
+        --map-search-controls-start: calc(var(--map-mode-strip) + var(--map-search-width) + var(--map-shell-gap));
+    }
+    body.map-search-expanded .map-view-pills,
+    body.map-search-expanded #three-container .three-mode-isolation-banner,
+    body.map-search-expanded #three-xray-toolbar.three-xray-toolbar {
+        left: var(--map-search-controls-start);
+        right: calc(var(--map-shell-edge) + 3 * (var(--map-shell-button-size) + var(--map-shell-gap)));
+        margin-inline: auto;
+        width: fit-content;
+        transform: none;
+    }
+    body.map-search-expanded .map-view-pills {
+        top: var(--map-shell-top-clearance);
+        right: var(--map-shell-top-clearance);
+    }
+    body.map-search-expanded .map-view-pills .map-view-pill {
+        max-width: min(480px, calc(100vw - var(--map-search-controls-start) - var(--map-shell-top-clearance)));
+    }
+    /* X-ray can wrap onto several lines. Keep it below the highlight pills and isolation banner. */
+    body.map-search-expanded #three-xray-toolbar.three-xray-toolbar {
+        inset-block-start: var(--map-shell-top-clearance);
+        right: var(--map-shell-top-clearance);
+    }
+    body.map-search-expanded:has(.map-view-pill) #three-xray-toolbar {
+        inset-block-start: calc(var(--map-shell-top-clearance) + var(--cb-control-height-lg) + var(--map-shell-gap));
+    }
+    body.map-search-expanded:not(.three-mode-active):has(.map-view-pill + .map-view-pill) #three-xray-toolbar {
+        inset-block-start: calc(var(--map-shell-top-clearance) + 2 * (var(--cb-control-height-lg) + var(--map-shell-gap)));
+    }
+    body.map-search-expanded #three-xray-toolbar .three-xray-main {
+        flex-wrap: wrap;
+    }
+}
+
 .map-view-pill {
     display: flex;
     align-items: center;
@@ -268,13 +305,6 @@ body.three-mode-active:not(.three-scene-drawn) #three-container canvas {
     visibility: hidden;
 }
 
-/* The 3D scene uses its selection controls; the map navigation row belongs to 2D. Reclaim its
-   clearance as well as hiding its buttons, while respecting a phone's home indicator. */
-body.three-mode-active {
-    --map-shell-dock-height: env(safe-area-inset-bottom, 0px);
-    --map-shell-bottom-clearance: calc(env(safe-area-inset-bottom, 0px) + var(--map-shell-gap));
-}
-
 /* The site tool's panel is a compact card of its own (site-tool.css). */
 .area-monitor-creation-panel {
     position: fixed;
@@ -405,7 +435,8 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
     --map-shell-icon-size: 20px;
 }
 
-:is(#map-search-slot, #map-shell-top-right) > .map-shell-button > i.fas {
+#map-search-slot > .map-shell-button > i.fas,
+#map-shell-top-right > .map-shell-button > i.fas {
     font-size: var(--map-shell-icon-size);
 }
 

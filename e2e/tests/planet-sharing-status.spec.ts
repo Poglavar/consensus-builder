@@ -113,7 +113,7 @@ test('planet follows local creation, exact plan membership, edits, application a
 });
 
 for (const mode of ['model', 'photo'] as const) {
-  test(`${mode} keeps the status planet alone and opens the globe`, async ({ mockApi: page }) => {
+  test(`${mode} keeps the city chip, globe action and keyboard search`, async ({ mockApi: page }) => {
     await page.setViewportSize(mode === 'model' ? { width: 1280, height: 844 } : { width: 320, height: 757 });
     await stubBasemapTiles(page);
     await mockBuildingScene(page);
@@ -128,20 +128,14 @@ for (const mode of ['model', 'photo'] as const) {
     await expect.poll(() => page.evaluate(() => (window as any).__mapModeState), { timeout: ENTRY_MS }).toEqual({ desired: mode, pending: false });
     await expect(planet).toBeVisible();
     await expect(planet.locator('.map-search__planet')).toBeVisible();
-    await expect(planet.locator('.map-search__chip-label').first()).toBeHidden();
-    await expect(planet.locator('.map-search__chip-action')).toBeHidden();
-    await expect(page.locator('.map-search__field')).toBeHidden();
-    const box = await planet.boundingBox();
-    expect(box).toBeTruthy();
-    expect(Math.abs(box!.width - box!.height)).toBeLessThan(2);
+    await expect(planet.locator('.map-search__chip-label').first()).toBeVisible();
+    await expect(page.locator('.map-search__icon-button')).toBeVisible();
     await expect(planet).toHaveAttribute('data-share-state', 'shared');
     await page.keyboard.press('/');
-    await expect(page.locator('#map-search-input')).toBeHidden();
-    await page.locator('#mode-2d-toggle').click();
-    await expect(planet.locator('.map-search__chip-label').first()).toBeVisible();
-    await expect(page.locator('.map-search__field')).toBeVisible();
-    await page.locator(mode === 'model' ? '#mode-3d-toggle' : '#mode-realistic-toggle').click();
-    await expect.poll(() => page.evaluate(() => (window as any).__mapModeState), { timeout: ENTRY_MS }).toEqual({ desired: mode, pending: false });
+    await expect(page.locator('#map-search-input')).toBeFocused();
+    await expect(page.getByRole('listbox')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape');
     await planet.click();
     await expect(page.locator('#world-view')).toBeVisible({ timeout: 15_000 });
   });

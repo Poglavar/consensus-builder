@@ -71,7 +71,7 @@
         function identityOf(kind, feature, known, options) {
             const p = feature.properties || {};
             return context.hashText(JSON.stringify([kind, known.steppedKey || [p.proposalId ?? null, p.buildingIndex ?? null, p.sourceFeatureId ?? feature.id ?? p.id ?? p.object_id ?? null],
-                known.subject.geometry, known.heightM, (known.parts || []).map((part, index) => [part.geometry, known.partHeights?.[index] ?? null]),
+                known.subject.geometry, known.heightM, known.statedUse ?? null, (known.parts || []).map((part, index) => [part.geometry, known.partHeights?.[index] ?? null]),
                 known.rules ?? null, options.accessOverride ?? 'auto', options.representation ?? null, options.salt ?? null,
                 options.scene?.key ?? null, options.emitRooms === true]));
         }

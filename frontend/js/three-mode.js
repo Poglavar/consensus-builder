@@ -7031,8 +7031,12 @@
     let heightGrowthFrame = null, heightGrowthCentre = null, heightSurveyRun = null;
     let lastHeightsMode = heightsMode();
     function heightsMode() { return window.PlanningViews?.getState?.()?.existingHeights || 'survey'; }
+    function surveyedHeightFor(key) {
+        if (!key || heightsMode() !== 'survey') return null;
+        return surveyedHeights.get(key) ?? window.HeightSurveyClient?.peekHeight?.(key) ?? null;
+    }
     function chosenHeight(key, sourceM) {
-        return window.HeightGrowth.targetHeight({ sourceM, measuredM: surveyedHeights.get(key), mode: heightsMode() });
+        return window.HeightGrowth.targetHeight({ sourceM, measuredM: surveyedHeightFor(key), mode: heightsMode() });
     }
     function scaleToChosenHeight(mesh, bld) {
         if (!bld?.height_source) return;
@@ -7107,7 +7111,28 @@
                     else if (result?.rejection === 'survey-unavailable') heightSurveyAsked.delete(key);
                 }
                 run.answered += results.size;
-                if (changed.size && client.usesSurvey()) growBuildingsTo(changed);
+                if (changed.size && client.usesSurvey()) {
+                    growBuildingsTo(changed);
+                    if (xrayScope === 'built') {
+                        let invalidated = false;
+                        for (const key of changed) {
+                            const answer = suggestedExisting.answers.get(key);
+                            if (answer) {
+                                removeSuggestedExistingGroups(answer.groups);
+                                suggestedExisting.answers.delete(key);
+                                invalidated = true;
+                            }
+                        }
+                        suggestedExisting.candidatesSignature = null;
+                        if (invalidated) {
+                            syncSuggestedExistingTotals();
+                            xrayVisibilityDirty = true;
+                            updateXrayControls();
+                            refreshApartmentSelection();
+                        }
+                        updateSuggestedExistingLayouts(true);
+                    }
+                }
                 if (heightSurveyRun === run) updateBuildingsSourceNote();
             }
         }).then(() => {
@@ -7117,6 +7142,9 @@
             console.warn(`[${new Date().toISOString()}] [3D] Building heights could not be measured`, error);
         });
     }
+    window.HeightSurveyClient?.ready?.then(() => {
+        if (isActive && heightsMode() === 'survey') measureSceneHeights();
+    });
     // Built → Heights changed: the blocks grow or shrink to the newly chosen heights.
     window.addEventListener('planningviewchange', () => {
         const mode = heightsMode();
@@ -7126,6 +7154,11 @@
         if (view) heightGrowthCentre = [view.targetLng, view.targetLat];
         growBuildingsTo();
         if (mode === 'survey') measureSceneHeights();
+        if (xrayScope === 'built') {
+            disposeFloorPlans({ planned: false, existingSuggested: true });
+            updateSuggestedExistingLayouts(true);
+            updateXrayControls();
+        }
         updateBuildingsSourceNote();
     });
     let buildingsSourceNoteEl = null;
@@ -10539,7 +10572,10 @@
             const record = records.get(key) || null;
             // The rule the page's layouts plan by (estimated-layout-inputs.js existingShape), so the 2D map
             // lays out the same buildings at the same heights.
-            if (!window.EstimatedLayoutInputs.existingShape(feature, record, { buildingUse: window.BuildingUse, buildingHeight: window.BuildingHeight })) continue;
+            if (!window.EstimatedLayoutInputs.existingShape(feature, record, {
+                buildingUse: window.BuildingUse, buildingHeight: window.BuildingHeight,
+                surveyedHeightOf: () => (typeof surveyedHeightFor === 'function' ? surveyedHeightFor(key) : null)
+            })) continue;
             candidates.set(key, { key, x, y, feature, record });
         }
         return candidates;
@@ -10980,7 +11016,8 @@
         const answer = suggestedExisting.answers.get(key);
         if (answer?.groups?.some(group => group.visible && group.userData.detailVisible !== false)) return null;
         const record = suggestedExistingRecords().get(key) || null;
-        const env = { buildingUse: window.BuildingUse, buildingHeight: window.BuildingHeight };
+        const env = { buildingUse: window.BuildingUse, buildingHeight: window.BuildingHeight,
+            surveyedHeightOf: () => (typeof surveyedHeightFor === 'function' ? surveyedHeightFor(key) : null) };
         const direct = window.EstimatedLayoutInputs?.existingSkipReason?.(feature, record, env) || null;
         if (direct) return direct;
         if (answer?.skipReason) return answer.skipReason;

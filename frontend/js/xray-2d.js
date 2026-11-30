@@ -228,8 +228,8 @@
         // Built: the 3D blocks around the centre (heights, floor-model marks), and per building
         // (`source:id`) an answer ({ entry, unavailable }) or a pending AbortController, for estimated
         // layouts and floor models apart.
-        built: { blocksKey: null, blocksReady: false, blocks: new Map(), centres: new WeakMap(), generation: null, access: null,
-            estimates: new Map(), estimatesPending: new Map(), models: new Map(), modelsPending: new Map() }
+        built: { blocksKey: null, blocksReady: false, blocks: new Map(), centres: new WeakMap(), generation: null, access: null, heightsMode: null,
+            surveyAsked: new Set(), estimates: new Map(), estimatesPending: new Map(), models: new Map(), modelsPending: new Map() }
     };
 
     function modules() {
@@ -393,7 +393,9 @@
             const p = feature.properties || {};
             const id = p.object_id ?? p.id ?? feature.id;
             const key = blockKey(p.source, id);
-            if (!global.EstimatedLayoutInputs.existingShape(feature, built.blocks.get(key) || null, env)) continue;
+            if (!global.EstimatedLayoutInputs.existingShape(feature, built.blocks.get(key) || null, {
+                ...env, surveyedHeightOf: () => global.HeightSurveyClient?.peekHeight?.(key) ?? null
+            })) continue;
             estimates.set(key, { key, x, y, feature, building: existingAddress(p.source, id) });
         }
         for (const [key, record] of built.blocks) {
@@ -405,19 +407,50 @@
         return { estimates, models };
     }
 
+    function ensureBuiltSurveyHeights(centre) {
+        const client = global.HeightSurveyClient;
+        if (!client?.usesSurvey?.() || typeof client.measureAround !== 'function') return;
+        const built = state.built, turf = global.turf;
+        const mx = 111320 * Math.cos(centre.lat * Math.PI / 180), my = 110540;
+        const reach = global.__floorPlanProximity.DEFAULTS.loadRadiusM;
+        const asks = [];
+        for (const feature of Array.isArray(global.buildingFeaturePool) ? global.buildingFeaturePool : []) {
+            if (!feature?.geometry) continue;
+            const p = feature.properties || {};
+            const id = p.object_id ?? p.id ?? feature.id;
+            const key = blockKey(p.source, id);
+            if (built.surveyAsked.has(key) || client.peekHeight?.(key) != null) continue;
+            const box = bboxOf(feature, turf);
+            if (!box) continue;
+            const x = ((box[0] + box[2]) / 2 - centre.lng) * mx, y = ((box[1] + box[3]) / 2 - centre.lat) * my;
+            if (Math.hypot(x, y) > reach) continue;
+            if (!client.surveyFor?.(feature)) continue;
+            built.surveyAsked.add(key);
+            asks.push({ id: key, geometry: feature.geometry });
+        }
+        if (!asks.length) return;
+        client.measureAround(asks, { around: [centre.lng, centre.lat] }).catch(error => {
+            asks.forEach(ask => built.surveyAsked.delete(ask.id));
+            console.warn(`${stamp()} Building heights could not be measured`, error);
+        });
+    }
+
     // Asks for the nearest buildings' layouts and models a few at a time, and drops those well past the
     // radius (floor-plan-proximity.js, as the model view does around its camera).
     function syncBuilt(centre) {
         const built = state.built, proximity = global.__floorPlanProximity;
         const service = global.EstimatedLayouts.page();
-        if (built.generation !== service.generation || built.access !== state.access) {
+        const heightsMode = global.PlanningViews?.getState?.()?.existingHeights || 'survey';
+        if (built.generation !== service.generation || built.access !== state.access || built.heightsMode !== heightsMode) {
             built.estimatesPending.forEach(controller => controller.abort());
             built.estimatesPending.clear();
             built.estimates.clear();
             built.generation = service.generation;
             built.access = state.access;
+            built.heightsMode = heightsMode;
         }
         ensureBlocks(centre);
+        ensureBuiltSurveyHeights(centre);
         if (!built.blocksReady) return;
         const { estimates, models } = builtCandidates(centre);
         const requested = state.address?.building;
@@ -621,7 +654,9 @@
                 if (built.estimatesPending.has(key) || built.modelsPending.has(key)) continue;
                 if (built.models.get(key)?.entry || built.estimates.get(key)?.entry) continue;
                 const record = built.blocks.get(key) || null;
-                let reason = inputs.existingSkipReason(feature, record, env);
+                let reason = inputs.existingSkipReason(feature, record, {
+                    ...env, surveyedHeightOf: () => global.HeightSurveyClient?.peekHeight?.(key) ?? null
+                });
                 if (!reason) {
                     const ans = built.estimates.get(key);
                     if (ans?.unavailable) reason = 'unavailable';
@@ -1077,6 +1112,14 @@
         // and another Planned form asks for other layouts: both are drawn again.
         global.addEventListener('proposedBuildingsUpdated', scheduleDraw);
         global.addEventListener('planningviewchange', scheduleDraw);
+        global.addEventListener('heightSurveyUpdated', event => {
+            if (!state.active || state.scope !== 'built') return;
+            for (const key of event?.detail?.keys || []) state.built.estimates.delete(String(key));
+            scheduleDraw();
+        });
+        global.HeightSurveyClient?.ready?.then(() => {
+            if (state.active && state.scope === 'built') scheduleDraw();
+        });
         global.document.addEventListener('keydown', onKeyDown);
         const mode = global.__mapModeState;
         if (mode ? mode.desired === '2d' && !mode.pending : requestedView(global.location.search) === '2d') activate();

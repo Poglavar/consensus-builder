@@ -260,25 +260,18 @@ test.describe('Map shell sheets @features', () => {
     await expect.poll(async () => (await sheet.boundingBox())!.height).toBeLessThanOrEqual(collapsed + 1);
   });
 
-  test('bottom navigation disappears in 3D and returns in 2D without reserving space', async ({ mockApi: page }) => {
+  test('model view keeps the phone dock and opens Lists above it', async ({ mockApi: page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     const bar = page.locator('#map-shell-bottom-right');
     await expect(bar).toBeVisible();
     // Exercise the shell's actual mode reaction without starting a WebGL renderer.
     await page.evaluate(() => document.body.classList.add('three-mode-active'));
-    await expect(bar).toBeHidden();
-    await expect.poll(() => page.evaluate(() => {
-      const probe = document.createElement('div');
-      probe.style.height = 'var(--map-shell-dock-height)';
-      document.body.appendChild(probe);
-      const height = probe.getBoundingClientRect().height;
-      probe.remove();
-      return height;
-    })).toBe(0);
-    await page.evaluate(() => document.body.classList.remove('three-mode-active'));
     await expect(bar).toBeVisible();
     await page.locator(selectors.proposalsButton).click();
-    await expect(page.locator(selectors.proposalsSheet)).toBeVisible();
+    const sheet = page.locator(selectors.proposalsSheet);
+    await expect(sheet).toBeVisible();
+    const [dockBox, sheetBox] = await Promise.all([bar.boundingBox(), sheet.boundingBox()]);
+    expect(sheetBox!.y + sheetBox!.height).toBeLessThanOrEqual(dockBox!.y + 1);
   });
 
   test('Escape closes the open sheet and returns focus to its button', async ({ mockApi: page }) => {

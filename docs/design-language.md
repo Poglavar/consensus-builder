@@ -234,8 +234,8 @@ palette is the legend beside each tick.
 
 ## Phone layout
 
-- The 2D bottom dock contains **Lists**, **Activity** and **Bets**. On a phone the buttons share a
-  full-width translucent bar (`--cb-glass-veil`). On a wide map the three buttons sit together
+- The bottom dock contains **Lists**, **Activity**, **Bets** and **Market**. On a phone the buttons share a
+  full-width translucent bar (`--cb-glass-veil`). On a wide map the buttons sit together
   at the centre of the bottom edge. Its height is `--map-shell-bar-height` in both layouts, and
   `--map-shell-bottom-clearance` keeps the tray and toast above it. The credits and scale sit
   directly on the map in opposite corners, above the bar on a phone and in the pills' row on a
@@ -252,7 +252,7 @@ palette is the legend beside each tick.
 - Map-context panels start at half-height. Navigation lists, Settings and long forms start expanded.
   A sheet about something on the map (the click stack, a parcel or design panel, an editor)
   covers the navigation dock, as a place sheet does in a maps app, and the dock returns when it
-  closes; the dock's own sheets (Lists, Activity, Bets) stop above it, since it moves between them.
+  closes; the dock's own sheets (Lists, Activity, Bets, Market) stop above it, since it moves between them.
   Blocking forms may fill the phone. Headers
   and actions stay reachable while content scrolls. Visual-viewport changes re-clamp the sheet.
 - Short confirmations keep direct action buttons and have no resize handle. Primary and compact
@@ -261,7 +261,8 @@ palette is the legend beside each tick.
 
 ## Map shell structure
 
-- The bottom navigation belongs to the 2D map. The model and aerial views use their selection controls.
+- The 2D map, model view and aerial view share the bottom navigation, city chip and Search.
+  City browsing puts cities with agreements first. The city label includes the country.
 - **Layers** and **Buildings and zoning** sit beside each other in the left toolbar. On desktop,
   both panels open directly below the toolbar, beside the left view strip (never over it, so the
   view can change while a panel is open). On phones,
@@ -327,13 +328,13 @@ The names to use for the shell's elements in follow-up discussion.
 |---|---|
 | **search box** | top-left omnibox (`#map-search-slot`): cities, parcels, places and commands |
 | **Buildings and zoning** button and sheet | beside the search box (`#planning-views-button`, `#planning-views`); owns Permitted (source, Zoning map, Massing, legend, status/Retry), Built (sources, heights, 3D radius), Proposed (3D non-buildable plots), Highlight by use, Facades and Floor plans (X-ray) |
-| **Compare** button and sheet | top of the left view strip (`#compare-button`, `#compare-sheet`); side-by-side comparison divider in 2D and 3D model view |
+| **Compare** button and sheet | top of the left view strip (`#compare-button`, `#compare-sheet`). The sheet opens beside its button on desktop and at the bottom on phones. |
 | **user bubble** | top-right `#username-display`: profile name or Guest |
 | **Layers** button and sheet | beside **Buildings and zoning** in the left toolbar. Opens controls for the surrounding map and scene, with a quiet footer link to Buildings and zoning. |
 | **Settings** button and sheet | top-right; Appearance, Data & assumptions, Help & about, and Advanced (Local (browser) data, Simulation, Diagnostics, Reset browser data) |
 | **view strip** | left edge: Compare (2D and 3D model view), 2D map, 3D models, 3D aerial imagery (`map-mode-tile`), AI render, Sun and shadows (3D model view), and Walk-through |
 | **scale / Measure** button and sheet | bottom-right 2D map scale bar (`#measurement-button` wrapping Leaflet's scale line, opening `#measurement-sheet` above it) |
-| **bottom dock** | **Lists**, **Activity** and **Bets** each open a dock sheet. |
+| **bottom dock** | **Lists**, **Activity**, **Bets** and **Market** each open a dock sheet. |
 | **running dot** | the pulsing dot on the Activity button while the simulation runs |
 | **status line**, **notice**, **banner card** | the three message families (see Messages) |
 | **click stack** | the right-screen panel (`#click-stack`) listing what lies under a click |

@@ -720,7 +720,7 @@
             </div>
         </section>
         <!-- Side by side comparison in the model view and on the map (js/three-compare.js, js/compare-on-map.js). -->
-        <section id="compare-sheet" class="map-sheet map-sheet--left planning-compare-sheet" role="dialog" aria-labelledby="compare-sheet-title" hidden data-map-modes="2d 3d">
+        <section id="compare-sheet" class="map-sheet planning-compare-sheet" data-sheet-placement="beside" role="dialog" aria-labelledby="compare-sheet-title" hidden data-map-modes="2d 3d">
             <div class="map-sheet-header">
                 <h2 id="compare-sheet-title" class="map-sheet-title" data-i18n-key="planningViews.tabs.compare">Compare</h2>
                 <button type="button" class="map-sheet-close close-circle-btn close-circle-btn--lg" data-sheet-close
@@ -768,7 +768,7 @@
         </div>
 
         <!-- Lists opens the right panel. Activity and Bets open above the navigation row. -->
-        <div id="map-shell-bottom-right" class="map-shell-cluster map-shell-cluster--bottom-right" data-map-modes="2d" data-sheet-anchor>
+        <div id="map-shell-bottom-right" class="map-shell-cluster map-shell-cluster--bottom-right" data-sheet-anchor>
             <button type="button" id="proposals-button" class="map-shell-button map-shell-button--labelled"
                 data-sheet-target="proposals-sheet" aria-controls="proposals-sheet" aria-expanded="false"
                 title="Lists" data-i18n-key="lists.title" data-i18n-attr="title">

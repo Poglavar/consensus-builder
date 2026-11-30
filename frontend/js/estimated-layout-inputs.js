@@ -82,18 +82,20 @@
     /**
      * What an existing building is laid out as, or null when it gets no estimated layout: it has a floor
      * model of its own (its footprint or 3D block marks `floorPlansAvailable`), its source states a use
-     * other than housing, or no height flats may use (building-height.js flatsHeight).
+     * without a suggested layout (public, industrial), or no height layouts may use (building-height.js
+     * flatsHeight, including an active LiDAR height survey).
      * @param feature its footprint (the page's footprint pool); `record` its 3D block ('near' cell item) or null
-     * @param env { buildingUse, buildingHeight }
-     * @returns { subject, heightM, heightEstimated } — heightEstimated 'satellite' for the atlas's estimate
+     * @param env { buildingUse, buildingHeight, surveyedHeightOf?(feature, record) }
+     * @returns { subject, heightM, heightEstimated, statedUse? } — heightEstimated 'satellite' for the atlas's estimate
      */
     function existingShape(feature, record, env) {
         const props = feature?.properties || {};
         if (!feature?.geometry || props.floorPlansAvailable || record?.floorPlansAvailable) return null;
         const statedUse = env.buildingUse.normalize(props.use ?? record?.use);
-        if (statedUse && !env.buildingUse.housesPeople(statedUse)) return null;
-        const height = env.buildingHeight.flatsHeight(props, record, record ? env.buildingHeight.recordHeightM(record) : null);
-        return height ? { subject: feature, heightM: height.heightM, heightEstimated: height.estimated } : null;
+        if (statedUse && !env.buildingUse.hasSuggestedLayout(statedUse)) return null;
+        const surveyedHeightM = typeof env.surveyedHeightOf === 'function' ? env.surveyedHeightOf(feature, record) : null;
+        const height = env.buildingHeight.flatsHeight(props, record, record ? env.buildingHeight.recordHeightM(record) : null, surveyedHeightM);
+        return height ? { subject: feature, heightM: height.heightM, heightEstimated: height.estimated, ...(statedUse ? { statedUse } : {}) } : null;
     }
 
     // Why an existing building is not shown in Built X-ray, or null when it has a floor model or is
@@ -102,8 +104,9 @@
         const props = feature?.properties || {};
         if (!feature?.geometry || props.floorPlansAvailable || record?.floorPlansAvailable) return null;
         const statedUse = env.buildingUse.normalize(props.use ?? record?.use);
-        if (statedUse && !env.buildingUse.housesPeople(statedUse)) return statedUse;
-        const height = env.buildingHeight.flatsHeight(props, record, record ? env.buildingHeight.recordHeightM(record) : null);
+        if (statedUse && !env.buildingUse.hasSuggestedLayout(statedUse)) return statedUse;
+        const surveyedHeightM = typeof env.surveyedHeightOf === 'function' ? env.surveyedHeightOf(feature, record) : null;
+        const height = env.buildingHeight.flatsHeight(props, record, record ? env.buildingHeight.recordHeightM(record) : null, surveyedHeightM);
         return height ? null : 'no-height';
     }
 
@@ -159,10 +162,15 @@
         return !((scope === 'surviving' && replaced) || (scope === 'removed' && !replaced));
     }
 
-    // An existing building's layout request: its existingShape() with no parcels.
-    function existing(feature, { heightM, heightEstimated }, env) {
-        return { subject: feature, heightM, heightEstimated, context: {
-            owner: feature, existing: true, parcels: [], region: env.region, roads: env.roadsFor(feature), heightM,
+    // An existing building's layout request: its existingShape() with no parcels. When a stated use
+    // came from the 3D block record rather than the footprint, carry it on owner.properties so the
+    // planner chooses the matching scheme (e.g. central-core open plan for offices).
+    function existing(feature, { heightM, heightEstimated, statedUse = null }, env) {
+        const owner = statedUse && !feature?.properties?.use
+            ? { ...feature, properties: { ...(feature?.properties || {}), use: statedUse } }
+            : feature;
+        return { subject: feature, heightM, heightEstimated, ...(statedUse ? { statedUse } : {}), context: {
+            owner, existing: true, parcels: [], region: env.region, roads: env.roadsFor(feature), heightM,
             storeyFallbackM: env.storeyFallbackM, neighbours: env.neighboursOf(feature), accessOverride: env.accessOverride,
             ...(env.emitRooms ? { emitRooms: true } : {})
         } };
@@ -246,6 +254,15 @@
         const parcelsAt = bbox => scene ? parcelsIn(scene.parcels, bbox, turf) : (win.LiveParcelFabric?.queryBounds?.(bbox, { includeCorridors: true }) || []);
         return {
             buildingUse: win.BuildingUse, buildingHeight: win.BuildingHeight, proposedBuildings: designs, region, accessOverride, storeyFallbackM, emitRooms,
+            surveyedHeightOf: (feature, record) => {
+                const client = win.HeightSurveyClient;
+                if (!client?.peekHeight) return null;
+                const props = feature?.properties || {};
+                const source = record?.source ?? props.source;
+                const id = record?.object_id ?? props.object_id ?? props.id ?? feature?.id;
+                if (!source || id == null) return null;
+                return client.peekHeight(`${source}:${id}`);
+            },
             drawPlan: feature => win.UrbanRuleVariation.plannedDrawPlan(feature, representation, { turf }, salt),
             heightOf: feature => win.estimateBuildingHeightMeters(feature),
             parcelsFor: subject => {

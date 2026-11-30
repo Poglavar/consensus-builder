@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { load } from 'cheerio';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
@@ -128,6 +129,30 @@ function bootMapShell({ phone = false, editors = null } = {}) {
 }
 
 describe('MapShell mode capabilities', () => {
+    it.each([false, true])('positions Compare beside its button on desktop and as a bottom sheet on phones (phone=%s)', phone => {
+        const { win } = bootMapShell({ phone });
+        const $ = load(fs.readFileSync(path.join(FRONTEND, 'index.html'), 'utf8'));
+        const trigger = new FakeElement({ attributes: $('#compare-button').attr() });
+        const markup = $('#' + trigger.getAttribute('data-sheet-target'));
+        const sheet = new FakeElement({ id: markup.attr('id'), classes: markup.attr('class').split(' '), attributes: markup.attr() });
+        sheet.offsetWidth = 440;
+        trigger.getBoundingClientRect = () => ({ left: 10, right: 50, top: 470, bottom: 510, width: 40, height: 40 });
+        win.MapShell.openSheet(sheet, { trigger, focus: false });
+        if (phone) {
+            expect(sheet.style.values.size).toBe(0);
+        } else {
+            expect(sheet.style.values.get('--sheet-left')).toBe('58px');
+            expect(sheet.style.values.get('--sheet-bottom')).toBe('290px');
+            expect(sheet.style.values.get('--sheet-max-height')).toBe('500px');
+        }
+    });
+
+    it('gives each Compare selector a full row even on phones', () => {
+        const css = fs.readFileSync(path.join(FRONTEND, 'css/planning-views.css'), 'utf8');
+        expect(css).toMatch(/\.planning-compare-sides\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\);/);
+        expect(css).toMatch(/@media \(max-width: 767\.98px\)\s*\{\s*\.planning-views, \.planning-compare-sheet\s*\{ width: auto;/);
+    });
+
     it('initializes view controls without opening supported sheets, then closes an incompatible active sheet', () => {
         const { win, doc, body, modes, measureSheet, activitySheet, nav } = bootMapShell();
         const shell = win.MapShell;
