@@ -29,9 +29,10 @@
 #proposals-sheet #designs-browse { overflow: visible; flex: none; }
 .lists-item { border: 1px solid var(--cb-line); border-radius: var(--cb-radius-md); padding: var(--cb-space-2) var(--cb-space-3); display: grid; gap: var(--cb-space-1); min-width: 0; cursor: pointer; }
 .lists-item.is-selected { border-color: var(--cb-primary); }
-.lists-item__heading { display: flex; align-items: start; gap: var(--cb-space-2); }
-.lists-item__heading { align-items: center; }
-.lists-item__title { margin: 0; overflow-wrap: anywhere; flex: 1; font-size: 1rem; font-weight: 600; }
+.lists-item__heading { display: flex; align-items: center; gap: var(--cb-space-2); }
+.lists-item__identity { display: grid; grid-template-columns: minmax(0, 1fr); flex: 1; min-width: 0; gap: var(--cb-space-1); }
+.lists-item__title { margin: 0; overflow-wrap: anywhere; font-size: 1rem; font-weight: 600; }
+.lists-item__identity > .record-id { justify-self: start; overflow: hidden; text-overflow: ellipsis; }
 .lists-item:focus-visible { outline: 2px solid var(--cb-primary); outline-offset: 2px; }
 .lists-item__selection { padding-block: var(--cb-space-2); }
 .lists-item__badges { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cb-space-1) var(--cb-space-2); }
@@ -53,8 +54,6 @@
 .lists-item[data-list-tone="water"] { --lists-accent: var(--cb-info); }
 .lists-item[data-list-tone="building"], .lists-item[data-list-tone="plan"] { --lists-accent: var(--cb-primary); }
 .lists-item[data-list-tone="agreement"] { --lists-accent: var(--cb-warning); }
-.lists-item__title { min-width: 0; }
-.lists-item__heading > .record-id { flex: none; max-width: min(10rem, 40%); overflow: hidden; text-overflow: ellipsis; }
 .lists-item__icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: 0 0 32px; border-radius: var(--cb-radius-sm); color: var(--lists-accent); background: color-mix(in srgb, var(--lists-accent) 10%, transparent); }
 .lists-share-icon { color: var(--cb-info); }
 .lists-item__remove { margin-inline-start: auto; }

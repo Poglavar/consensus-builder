@@ -599,8 +599,10 @@
                 item.addEventListener('mouseenter', () => hover(row, kind));
                 item.addEventListener('mouseleave', () => unhover(row, kind));
                 const mark = node('span', 'lists-item__icon'); mark.append(icon(appearance[0]));
-                heading.append(mark, title);
-                if (recordId) heading.append(win.RecordLabel.badge(doc, recordId, recordIds));
+                const identity = node('div', 'lists-item__identity');
+                identity.append(title);
+                if (recordId) identity.append(win.RecordLabel.badge(doc, recordId, recordIds));
+                heading.append(mark, identity);
                 item.append(heading);
                 const badges = node('div', 'lists-item__badges');
                 // No "Status unknown" here: a record without a lifecycle (every design of an imported

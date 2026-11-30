@@ -35,7 +35,13 @@ async function assertCardsStayAligned(page: Page, viewportWidth: number): Promis
   for (const row of [rows.first(), rows.last()]) {
     await row.scrollIntoViewIfNeeded();
     expect(await row.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
-    await expect(row.locator('.lists-item__title')).toBeInViewport();
+    const title = row.locator('.lists-item__title');
+    await expect(title).toBeInViewport();
+    const heading = (await row.locator('.lists-item__heading').boundingBox())!;
+    const titleBox = (await title.boundingBox())!;
+    const idBox = (await row.locator('.record-id').boundingBox())!;
+    expect(idBox.y).toBeGreaterThanOrEqual(titleBox.y + titleBox.height);
+    expect(titleBox.x + titleBox.width).toBeCloseTo(heading.x + heading.width, 0);
     await expect(row.locator('.fa-tree')).toBeVisible();
     await expect(row.getByRole('button', { name: 'Share', exact: true })).toBeInViewport();
     await expect(row.getByRole('button', { name: 'Delete draft', exact: true })).toBeInViewport();
