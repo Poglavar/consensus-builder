@@ -771,8 +771,10 @@
                 ${typeLabel ? `<span class="cb-badge parcel-ownership-type-label ownership-type-${escapeHtml(typeKey)}">${escapeHtml(typeLabel)}</span>` : ''}
                 ${owners.length ? `<span class="parcel-owner-header-label parcel-owner-header-share">${escapeHtml(shareLabel)}</span>` : ''}
             </div>
-            ${attribution ? `<p class="property-offer-panel__hint parcel-owner-source">${escapeHtml(attribution)}</p>` : ''}
-            ${formattedDate ? `<p class="property-offer-panel__hint">${escapeHtml(dateLabel)} · ${escapeHtml(formattedDate)}</p>` : ''}
+            ${attribution || formattedDate ? `<p class="property-offer-panel__hint parcel-owner-provenance">
+                ${attribution ? `<span class="parcel-owner-source">${escapeHtml(attribution)}</span>` : ''}
+                ${formattedDate ? `<span>${escapeHtml(dateLabel)} · ${escapeHtml(formattedDate)}</span>` : ''}
+            </p>` : ''}
             ${owners.length ? `<div class="parcel-owners-container">${ownerRows.join('')}</div>` : `<p class="sheet-note" role="status">${escapeHtml(message)}</p>`}
         `;
     }

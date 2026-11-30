@@ -38,8 +38,13 @@ test.describe('Parcel info panel tabs @core', () => {
         await expect(source).toHaveValue('public');
         await expect(source.locator('option:checked')).toHaveText('DGU · OSS Uređena zemlja');
         await expect(owners.getByRole('heading', { name: 'Owners (2)' })).toBeVisible();
-        await expect(owners.locator('.parcel-owner-source')).toHaveText('Državna geodetska uprava');
-        await expect(owners.getByText('Source observed · 2024')).toBeVisible();
+        const provenance = owners.locator('.parcel-owner-provenance');
+        const publisher = provenance.locator('.parcel-owner-source');
+        const date = provenance.getByText('Source observed · 2024');
+        await expect(publisher).toHaveText('Državna geodetska uprava');
+        await expect(date).toBeVisible();
+        if (width === 1280) expect((await publisher.boundingBox())!.y).toBeCloseTo((await date.boundingBox())!.y);
+        expect(await provenance.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
         await expect(owners.locator('.owner-row')).toHaveText([/Example holder.*1\/3/s, /Other holder.*Share unavailable/s]);
         const headingOrder = await host.locator('.property-offer-panel h4:visible').allTextContents();
         expect(headingOrder.slice(0, 2)).toEqual(['Owners (2)', 'Offers on it']);

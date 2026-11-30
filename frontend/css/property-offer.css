@@ -28,6 +28,14 @@
 .property-offer-panel__parcels li > span, .property-offer-panel__payouts li > span { color: var(--cb-text-muted); }
 .property-offer-panel__locate { overflow-wrap: anywhere; }
 .property-offer-panel__hint { margin: 0; color: var(--cb-text-muted); }
+.parcel-owner-provenance {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--cb-space-1) var(--cb-space-2);
+    overflow-wrap: anywhere;
+}
 .property-offer-panel__actions { justify-content: flex-end; flex-wrap: wrap; gap: var(--cb-space-2); }
 @media (max-width: 34rem) {
     .property-offer-panel__facts > div, .property-offer-panel__parcels li, .property-offer-panel__payouts li { flex-direction: column; align-items: stretch; }
