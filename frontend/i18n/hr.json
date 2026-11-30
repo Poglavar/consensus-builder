@@ -11301,7 +11301,7 @@
         "acceptBid": "Prihvati ovu ponudu",
         "alreadyConfirmed": "Već ste potvrdili ovu ponudu.",
         "alreadyStated": "Ovaj član leće već je dao ovu izjavu.",
-        "askConfirm": "Zatraži od članova leće da potvrde da ste imatelj",
+        "askConfirm": "Zatraži izjavu",
         "asset": {
             "flat": "{{storey}}, stan {{flat}}",
             "plot": "Čestica {{id}}"
@@ -11410,7 +11410,7 @@
         "stateAction": "Potpiši izjavu",
         "statedBy": "Navodi to članova vaše leće: {{count}}",
         "stateHint": "Kao član leće izjavljujete tko je prvi imatelj. Vidjet će to svatko tko vam vjeruje; prodaje koje kasnije potvrdite prenose ga dalje. Možete izjaviti jednog prvog imatelja po čestici ili stanu i povući izjavu.",
-        "stateHolder": "Izjavi tko je imatelj (kao član leće)",
+        "stateHolder": "Daj izjavu",
         "stateTheyHold": "Izjavi da je imatelj",
         "stateTitle": "Izjavite tko je imatelj",
         "status": {

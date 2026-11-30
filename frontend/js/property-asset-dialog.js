@@ -155,8 +155,8 @@
         };
         action(t('sellIt', 'Put up for sale'), () => { leave(); D().open({ direction: 'sell', asset, city: normalizedCity }); }, true);
         action(t('bidOnIt', 'Offer to buy'), () => { leave(); D().open({ direction: 'buy', asset, city: normalizedCity }); });
-        action(t('askConfirm', 'Ask lens members to confirm you hold it'), () => requestHolding({ asset, city: normalizedCity, parent: parent?.() }));
-        action(t('stateHolder', 'State who holds it (as a lens member)'), () => stateHolder({ asset, onDone: renderLens }));
+        action(t('askConfirm', 'Ask for attestation'), () => requestHolding({ asset, city: normalizedCity, parent: parent?.() }));
+        action(t('stateHolder', 'Make an attestation'), () => stateHolder({ asset, onDone: renderLens }));
 
         async function renderLens(focusLens = false) {
             if (holder.hidden) return;

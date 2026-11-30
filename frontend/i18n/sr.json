@@ -11301,7 +11301,7 @@
         "acceptBid": "Prihvati ovu ponudu",
         "alreadyConfirmed": "Već ste potvrdili ovu ponudu.",
         "alreadyStated": "Ovaj član sočiva već je dao ovu izjavu.",
-        "askConfirm": "Zatraži od članova sočiva da potvrde da ste imalac",
+        "askConfirm": "Zatraži izjavu",
         "asset": {
             "flat": "{{storey}}, stan {{flat}}",
             "plot": "Parcela {{id}}"
@@ -11410,7 +11410,7 @@
         "stateAction": "Potpiši izjavu",
         "statedBy": "To navodi članova vašeg sočiva: {{count}}",
         "stateHint": "Kao član sočiva izjavljujete ko je prvi imalac. Videće to svako ko vam veruje; prodaje koje kasnije potvrdite prenose ga dalje. Možete izjaviti jednog prvog imaoca po parceli ili stanu i povući izjavu.",
-        "stateHolder": "Izjavi ko je imalac (kao član sočiva)",
+        "stateHolder": "Daj izjavu",
         "stateTheyHold": "Izjavi da je imalac",
         "stateTitle": "Izjavite ko je imalac",
         "status": {

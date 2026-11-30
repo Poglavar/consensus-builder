@@ -11248,7 +11248,7 @@
         "acceptBid": "Accepter cette offre",
         "alreadyConfirmed": "Vous avez déjà confirmé cette offre.",
         "alreadyStated": "Ce membre du prisme a déjà fait cette déclaration.",
-        "askConfirm": "Demander à des membres du prisme de confirmer que vous le détenez",
+        "askConfirm": "Demander une attestation",
         "asset": {
             "flat": "{{storey}}, appartement {{flat}}",
             "plot": "Parcelle {{id}}"
@@ -11357,7 +11357,7 @@
         "stateAction": "Signer la déclaration",
         "statedBy": "{{count}} membre(s) de votre prisme le déclarent",
         "stateHint": "Vous déclarez, en tant que membre du prisme, qui en est le premier détenteur. Quiconque vous fait confiance le verra ; les ventes que vous confirmerez ensuite le transmettront. Vous pouvez déclarer un premier détenteur par parcelle ou appartement, et le retirer.",
-        "stateHolder": "Déclarer qui le détient (en tant que membre du prisme)",
+        "stateHolder": "Émettre une attestation",
         "stateTheyHold": "Déclarer le détenteur",
         "stateTitle": "Déclarez qui le détient",
         "status": {

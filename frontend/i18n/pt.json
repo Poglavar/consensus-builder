@@ -11248,7 +11248,7 @@
         "acceptBid": "Aceitar esta oferta",
         "alreadyConfirmed": "Já confirmou esta oferta.",
         "alreadyStated": "Este membro da lente já fez esta declaração.",
-        "askConfirm": "Pedir a membros da lente que confirmem que é o titular",
+        "askConfirm": "Pedir uma declaração",
         "asset": {
             "flat": "{{storey}}, apartamento {{flat}}",
             "plot": "Parcela {{id}}"
@@ -11357,7 +11357,7 @@
         "stateAction": "Assinar a declaração",
         "statedBy": "{{count}} membro(s) da sua lente o declaram",
         "stateHint": "Declara, como membro da lente, quem é o primeiro titular. Quem confiar em si verá a declaração; as vendas que confirmar depois transferem-na. Pode declarar um primeiro titular por parcela ou apartamento, e retirá-lo.",
-        "stateHolder": "Declarar quem é o titular (como membro da lente)",
+        "stateHolder": "Emitir uma declaração",
         "stateTheyHold": "Declarar que é o titular",
         "stateTitle": "Declare quem é o titular",
         "status": {

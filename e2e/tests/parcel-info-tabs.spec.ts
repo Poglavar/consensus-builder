@@ -64,6 +64,15 @@ test.describe('Parcel info panel tabs @core', () => {
         expect(boxes[0].x).toBeCloseTo(boxes[2].x);
         expect(boxes[0].width).toBeCloseTo(boxes[1].width);
         expect(await actions.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+
+        const askDialog = page.getByRole('dialog', { name: 'Ask lens members to confirm you hold this' });
+        await actions.getByRole('button', { name: 'Ask for attestation', exact: true }).press('Enter');
+        await expect(askDialog).toBeVisible();
+        await askDialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+        const makeDialog = page.getByRole('dialog', { name: 'State who holds this' });
+        await actions.getByRole('button', { name: 'Make an attestation', exact: true }).press('Enter');
+        await expect(makeDialog).toBeVisible();
+        await makeDialog.getByRole('button', { name: 'Cancel', exact: true }).click();
       };
       const expectCopiesId = async (button: ReturnType<typeof page.locator>, key: string) => {
         await expect(button).toHaveText(PARCEL_ID);

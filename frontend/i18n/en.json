@@ -11241,7 +11241,7 @@
         "acceptBid": "Accept this offer",
         "alreadyConfirmed": "You have already confirmed this offer.",
         "alreadyStated": "This lens member has already made this statement.",
-        "askConfirm": "Ask lens members to confirm you hold it",
+        "askConfirm": "Ask for attestation",
         "asset": {
             "flat": "{{storey}}, flat {{flat}}",
             "plot": "Plot {{id}}"
@@ -11350,7 +11350,7 @@
         "stateAction": "Sign the statement",
         "statedBy": "{{count}} of your lens members state it",
         "stateHint": "You state, as a lens member, who first holds this. Anyone who trusts you will see it; sales you confirm later move it on. You can state one first holder per plot or flat, and withdraw it.",
-        "stateHolder": "State who holds it (as a lens member)",
+        "stateHolder": "Make an attestation",
         "stateTheyHold": "State they hold it",
         "stateTitle": "State who holds this",
         "status": {
