@@ -250,6 +250,7 @@
     function render({ keepBody = null } = {}) {
         if (!keepBody) global.AgreementPanel?.release?.(state.el);
         const el = ensureElement();
+        const keptFocus = keepBody?.contains(doc.activeElement) ? doc.activeElement : null;
         const restoreCriticFocus = global.ClickStackNavigation?.rememberCriticFocus?.(el);
         const { stack } = state;
         global.SelectionAddress?.write(global.SelectionAddress.selectionOf(stack, model.selectedInstance));
@@ -337,6 +338,8 @@
         const dismiss = () => (state.stack?.topRef === 'selection:current' ? dismissSelection() : close());
         global.ClickStackNavigation?.frame(el, stack, ICONS, rowTitle, expand, dismiss);
         if (keepBody) global.ClickStackNavigation?.content(keepBody, stack.expanded, model.selectedInstance(stack, stack.expanded)?.id);
+        // Moving the same panel into a refreshed stack detaches and blurs its active control.
+        if (keptFocus?.isConnected && doc.activeElement === doc.body) keptFocus.focus({ preventScroll: true });
         syncAgreements();
         if (restoreCriticFocus) queueMicrotask(restoreCriticFocus);
     }

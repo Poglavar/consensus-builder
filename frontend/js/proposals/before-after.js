@@ -418,8 +418,10 @@
             },
             warn: (...args) => console.warn(...args),
             onChange: (active, { key, focusParcelId } = {}) => {
+                if (active && w.ThreeCompare?.isActive()) w.ThreeCompare.stop();
                 const agreement = typeof key === 'string' && key.startsWith(AGREEMENT_KEY_PREFIX);
-                w.document.querySelectorAll('.btn-compare-proposal').forEach(button => button.setAttribute('aria-pressed', String(active && !agreement)));
+                w.document.querySelectorAll('.btn-compare-proposal[aria-pressed]:not([data-model-compare-design])')
+                    .forEach(button => button.setAttribute('aria-pressed', String(active && !agreement)));
                 w.document.querySelectorAll('.btn-compare-parcel').forEach(button => {
                     button.setAttribute('aria-pressed', String(active && !!focusParcelId && button.dataset.focusParcel === String(focusParcelId)));
                 });

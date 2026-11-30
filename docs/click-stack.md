@@ -221,8 +221,10 @@ replace one with its own (the model view reads buildings from its scene).
     model view's section (which has no panel), list the parcels as Input parcels and Output
     parcels tabs, in that order. The panel re-renders when the design's formed parcels change, so
     a layout opened before it has replayed onto the map does not keep a count of 0. **Add to plan** heads
-    the Actions tab in the map and model view; the hosted panel's footer does not repeat it. Starting Before / after from it folds the stack to its
-    rows (the card stays hosted, so the comparison keeps running); a row click unfolds it.
+    the Actions tab in the map and model view; the hosted panel's footer does not repeat it. Before / after
+    folds the stack to its rows and starts the map divider or, in Model view, compares Built today with
+    the selected design. A row click unfolds the stack. A 2D pill on a map-only action opens the same
+    design's Actions tab in 2D and focuses that action.
 - A proposal opened from a list, shared link, restored selection, or just placed (an editor's Done,
   a one-click structure, the create dialog) opens the
   stack at a point inside it with its Design section expanded, instead of a card of its own. No

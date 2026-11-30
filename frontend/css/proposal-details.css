@@ -173,38 +173,56 @@
 }
 
 #proposal-details-panel .panel-footer:empty { display: none; }
-#proposal-details-panel .proposal-primary-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(var(--cb-control-height), max-content); align-content: start; gap: 8px; margin: 0; }
-#proposal-details-panel .proposal-primary-actions > .btn { grid-column: auto; order: 0; min-width: 0; white-space: normal; }
+#proposal-details-panel .proposal-primary-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(46%, 136px), 1fr));
+    align-content: start;
+    gap: 6px;
+    margin: 0;
+}
+#proposal-details-panel .proposal-primary-actions > .btn,
+#proposal-details-panel .proposal-mode-gated-action > .btn,
+.click-stack__actions--design > .btn {
+    grid-column: auto;
+    order: 0;
+    min-width: 0;
+    padding: var(--cb-space-1) var(--cb-space-2);
+    gap: var(--cb-space-1);
+    font-size: var(--cb-text-md);
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
 #proposal-details-panel .proposal-primary-actions > .proposal-publish-later,
 #proposal-details-panel .proposal-primary-actions > .proposal-action-note { grid-column: 1 / -1; order: 1; margin: 0; }
-#proposal-details-panel .proposal-primary-actions > .btn[data-mode-gate="2d"] { opacity: 0.58; }
-#proposal-details-panel .proposal-action-mode-tag {
+#proposal-details-panel .proposal-mode-gated-action { position: relative; display: grid; min-width: 0; }
+#proposal-details-panel .proposal-mode-gated-action > .btn { padding-block-start: var(--cb-space-5); }
+#proposal-details-panel .proposal-mode-gate-link {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-height: 24px;
+    min-width: 30px;
+    padding-block-end: var(--cb-space-2);
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+#proposal-details-panel .proposal-mode-gated-action .cb-badge {
+    height: 16px;
     padding: 0 var(--cb-space-1);
-    border-radius: var(--cb-radius-sm);
-    border: 1px solid currentColor;
-    font-size: var(--cb-text-xs);
-    font-weight: var(--cb-weight-semibold);
-    line-height: 1.25;
-    opacity: 0.8;
-    margin-inline-start: auto;
 }
-#proposal-details-panel .proposal-mode-gate-note {
-    font-size: var(--cb-text-sm);
-    color: var(--cb-text-muted);
-    line-height: 1.4;
-}
-#proposal-details-panel .proposal-mode-gate-link {
-    font-size: inherit;
-    font-weight: var(--cb-weight-semibold);
-    text-align: start;
+#proposal-details-panel .proposal-mode-gate-link.cb-busy::before {
+    margin: 0 var(--cb-space-1);
 }
 
 #proposal-details-panel:not(.is-minimized) .btn-proposal-details { display: none; }
 @media (max-width: 767.98px) {
-    #proposal-details-panel .proposal-actions-group button {
-        overflow-wrap: break-word;
+    #proposal-details-panel .proposal-primary-actions .btn,
+    .click-stack__actions--design > .btn {
+        min-height: var(--cb-control-height-touch);
     }
 
     /* Details is a full-screen reader; the compact card leaves the map and navigation visible. */
@@ -258,6 +276,7 @@
     #proposal-details-panel:not(.is-minimized) .panel-header h3 { font-size: var(--cb-text-lg); font-weight: var(--cb-weight-semibold); }
     #proposal-details-panel .panel-header__actions button { min-width: 44px; min-height: 44px; }
     #proposal-details-panel .proposal-primary-actions > button,
+    #proposal-details-panel:not(.is-hosted) .proposal-mode-gated-action,
     #proposal-details-panel > .mobile-dock-sheet-handle { display: none; }
     #proposal-details-panel .panel-body { padding: 16px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); }
     #proposal-details-panel .panel-footer { padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); border-radius: 0; }

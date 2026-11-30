@@ -71,14 +71,14 @@ for (const width of [1280, 390]) {
     const designShot = testInfo.outputPath(`design-details-${width}.png`);
     await page.screenshot({ path: designShot });
     await testInfo.attach(`Design details ${width}px`, { path: designShot, contentType: 'image/png' });
-    expect(await designActions.first().evaluate(button => getComputedStyle(button).fontSize)).toBe('14px');
+    expect(await designActions.first().evaluate(button => getComputedStyle(button).fontSize)).toBe('13px');
 
     // A late stylesheet theme changes shared typography tokens; rendered provider content follows.
-    await page.addStyleTag({ content: ':root { --cb-text-base: 15px; --cb-text-lg: 17px; --cb-text-sm: 13px; }' });
+    await page.addStyleTag({ content: ':root { --cb-text-base: 15px; --cb-text-lg: 17px; --cb-text-md: 14px; --cb-text-sm: 13px; }' });
     const designRow = design.locator('.click-stack__row');
     expect(await designRow.evaluate(element => getComputedStyle(element).fontSize)).toBe('15px');
     expect(await designRow.evaluate(element => getComputedStyle(element).fontFamily)).toBe(baseFamily);
-    expect(await designActions.first().evaluate(button => getComputedStyle(button).fontSize)).toBe('15px');
+    expect(await designActions.first().evaluate(button => getComputedStyle(button).fontSize)).toBe('14px');
 
     // Show a real plan through ClickStack.showPlan and the app's DesignMemberships renderer.
     await page.evaluate(async id => {
@@ -186,12 +186,24 @@ for (const width of [1280, 390]) {
     await design3d.locator(`#proposal-action-btn-${proposalId}`).click();
     await expect.poll(() => page.evaluate(id => !(window as any).proposalStorage.getProposal(id)?.applied, proposalId)).toBe(true);
     await expect(page.locator('body')).toHaveClass(/three-mode-active/);
-    // 2D-only editing buttons stay in place, disabled, with a Switch to 2D link.
+    // The mode switch sits on the corner as its own keyboard target.
     await expect(design3d.locator('.btn-edit-geometry')).toBeDisabled();
     await expect(design3d.locator('.btn-edit-geometry')).toHaveAttribute('data-mode-gate', '2d');
-    await design3d.locator('[data-action="switch-to-2d-design"]').click();
+    const edit = design3d.locator('.btn-edit-geometry');
+    const pill = design3d.getByRole('button', { name: 'Switch to 2D to use this function (Edit geometry)' });
+    await expect(edit).toHaveText('Edit geometry');
+    await expect(pill).toHaveText('2D');
+    await expect(pill).toHaveCSS('white-space', 'nowrap');
+    const buttonBounds = (await edit.boundingBox())!;
+    const pillBounds = (await pill.boundingBox())!;
+    expect(pillBounds.x + pillBounds.width).toBeCloseTo(buttonBounds.x + buttonBounds.width, 0);
+    expect(pillBounds.y).toBeCloseTo(buttonBounds.y, 0);
+    await design3d.locator('.proposal-primary-actions').screenshot({ path: testInfo.outputPath(`design-action-pills-${width}.png`) });
+    await pill.focus();
+    await page.keyboard.press('Enter');
     await expect(stack2d.locator('[data-page="actions"]')).toHaveAttribute('aria-selected', 'true');
     await expect(stack2d.locator('.proposal-primary-actions')).toBeVisible();
     await expect(stack2d.locator('.btn-edit-geometry')).toBeEnabled();
+    await expect(stack2d.locator('.btn-edit-geometry')).toBeFocused();
   });
 }

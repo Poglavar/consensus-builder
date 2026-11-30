@@ -2155,8 +2155,6 @@
                 "deleteHint": "Deletes the object and its idea entirely.",
                 "editGeometry": "Edit geometry",
                 "requires2dHint": "Switch to 2D to use this function",
-                "switchTo2dSingle": "Switch to 2D to use this function",
-                "switchTo2dMany": "Switch to 2D to use these functions",
                 "courtyardParcel": "Courtyard as a parcel",
                 "courtyardParcelHint": "Parcels keep their own fenced ground. Lay out the courtyard as a parcel of its own to share it.",
                 "editGeometryUnavailable": "This design type cannot be reshaped (or it is minted and immutable).",

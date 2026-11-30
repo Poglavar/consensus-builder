@@ -67,7 +67,7 @@ async function recordPasses(page: Page, designId: string, { lawn = false, ground
 // A design's title as a pattern: the picker shows it with the time the design was made.
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-test('Compare draws permitted massing and a design side by side on the map and in the model view, swaps and ends', async ({ mockApi: page }) => {
+test('Compare draws permitted massing and a design side by side on the map and in the model view, swaps and ends', async ({ mockApi: page }, testInfo) => {
   await mockBuildingScene(page);
   await openCity(page);
   const designId = await createBuilding(page);
@@ -196,6 +196,41 @@ test('Compare draws permitted massing and a design side by side on the map and i
     for (let object = mesh; object; object = object.parent) visible &&= object.visible !== false;
     return visible;
   }, designId)).toBe(true);
+
+  // The Design card compares Built today against its own design directly in the same renderer.
+  await page.locator('#compare-sheet [data-sheet-close]').click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(id => (window as any).showThreeModeDesign(id), designId);
+  const design = page.locator('#three-click-stack .click-stack__section[data-kind="designs"]');
+  await design.locator('[data-page="actions"]').click();
+  const convert = design.locator('.btn-convert-freeform');
+  await expect(convert).toHaveText('Convert to freeform building');
+  const labelLayout = await convert.evaluate(button => {
+    const label = document.createRange();
+    label.selectNodeContents(button.lastChild!);
+    const lines = Array.from(label.getClientRects()).filter(line => line.width > 0);
+    const pill = button.nextElementSibling!.firstElementChild!.getBoundingClientRect();
+    return { lines: lines.length, overlaps: lines.some(line => line.top < pill.bottom && line.bottom > pill.top
+      && line.right > pill.left && line.left < pill.right) };
+  });
+  expect(labelLayout.lines).toBeLessThanOrEqual(2);
+  expect(labelLayout.overlaps).toBe(false);
+  await design.locator('.proposal-primary-actions').screenshot({ path: testInfo.outputPath('model-design-actions-390.png') });
+  const compare = design.getByRole('button', { name: 'Before / after', exact: true });
+  await expect(compare).toBeEnabled();
+  await compare.focus();
+  await page.keyboard.press('Enter');
+  await expect(handle).toBeFocused();
+  await expect(design.locator('.click-stack__row')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#compare-sheet')).toBeHidden();
+  await expect(page.locator('#three-container .map-compare__label--before')).toHaveText('Built today');
+  await expect(page.locator('#three-container .map-compare__label--after')).toHaveText(`Design: ${title}`);
+  expect((await recordPasses(page, designId)).passes.map((pass: any) => pass.designDrawn)).toEqual([false, true]);
+  await page.locator('#three-container .map-compare__close').click();
+  await expect(handle).toHaveCount(0);
+  await design.locator('.click-stack__row').click();
+  await design.locator('[data-page="actions"]').click();
+  await expect(compare).toHaveAttribute('aria-pressed', 'false');
 });
 
 test('a saved plan that is not applied is a side: it is read without applying and its building draws on its half alone', async ({ mockApi: page }) => {

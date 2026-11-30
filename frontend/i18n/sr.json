@@ -2170,8 +2170,6 @@
                 "deleteHint": "Briše objekat i njegovu ideju u potpunosti.",
                 "editGeometry": "Uredi geometriju",
                 "requires2dHint": "Prebaci na 2D da koristiš ovu funkciju",
-                "switchTo2dSingle": "Prebaci na 2D da koristiš ovu funkciju",
-                "switchTo2dMany": "Prebaci na 2D da koristiš ove funkcije",
                 "courtyardParcel": "Dvorište kao parcela",
                 "courtyardParcelHint": "Parcele zadržavaju sopstveno ograđeno zemljište. Oblikujte dvorište kao zasebnu parcelu da bi bilo zajedničko.",
                 "editGeometryUnavailable": "Ovaj tip dizajna ne može se preoblikovati (ili je mintovan i nepromenljiv).",

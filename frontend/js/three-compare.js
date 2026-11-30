@@ -590,6 +590,16 @@
         syncDivider();
     }
 
+    const isDesignComparison = id => !!state.model && isActive(state.model) && state.left === 'built' && state.right === `design:${id}`;
+
+    function toggleDesignComparison(id) {
+        if (!state.model || global.PhotorealMode?.isActive()) return;
+        if (isDesignComparison(id)) return setEnabled(false);
+        global.ThreeClickStack?.collapse();
+        show({ left: 'built', right: `design:${id}`, openSheet: false });
+        state.divider?.handleEl.focus({ preventScroll: true });
+    }
+
     // The divider over the canvas or map: present while the comparison draws, labelled with the two
     // sides. It moves to the other view when the model view opens or closes.
     function syncDivider() {
@@ -602,6 +612,9 @@
         }
         renderStatus(state.enabled && scene() ? readinessOf() : null);
         const active = isActive();
+        doc.querySelectorAll('[data-model-compare-design]').forEach(button => {
+            button.setAttribute('aria-pressed', String(isDesignComparison(button.dataset.modelCompareDesign)));
+        });
         if (state.divider && (!active || state.dividerScene !== scene())) {
             state.divider.dispose();
             state.divider = null;
@@ -615,6 +628,7 @@
             scene()?.invalidate();
             return;
         }
+        global.ProposalBeforeAfter?.dispose();
         const current = sides();
         // The scene draws what the sides' unapplied plan members add (the model view builds meshes).
         scene().compareChanged?.();
@@ -695,15 +709,15 @@
         refresh();
     }
 
-    // Opens the comparison between two sides (select values, e.g. `plan:<cid>` or `built`): the
-    // Compare sheet with the sides chosen and the divider on. Compare plans uses it.
-    function show({ left, right } = {}) {
-        publishedWanted = true;
+    // Opens a comparison between two sides (select values, e.g. `plan:<cid>` or `built`).
+    // Compare plans opens the picker too; the Design card goes directly to the divider.
+    function show({ left, right, openSheet = true } = {}) {
+        if (openSheet) publishedWanted = true;
         state.options = collectOptions();
         if (pure.parseSide(left, state.options)) state.left = left;
         if (pure.parseSide(right, state.options)) state.right = right;
         state.enabled = true;
-        global.MapShell?.openSheet?.('compare-sheet');
+        if (openSheet) global.MapShell?.openSheet?.('compare-sheet');
         refresh();
     }
 
@@ -741,5 +755,6 @@
     else wire();
 
     return Object.freeze({ ...pure, attach, detach, attachMap, refresh, isActive, sides, show,
+        isDesignComparison, toggleDesignComparison, stop: () => setEnabled(false),
         getState: () => ({ ...state, model: undefined, map: undefined, divider: undefined, dividerScene: undefined, before: undefined, onMap: !!state.map && !state.model }) });
 });

@@ -31,7 +31,7 @@ const renderEnd = source.indexOf('\nfunction rerenderProposalDetailsForLanguage(
 if (renderStart < 0 || renderEnd <= renderStart) throw new Error('Could not isolate proposal details renderer');
 const renderSource = `let proposalDetailsEscapeHandler = null;\n${source.slice(renderStart, renderEnd)}`;
 
-function render(proposal, { applied = false, road = false, lifecycle = 'Active', actionError = '', forkOffer = false, sourceFeature = null, sourceFeatures = null, sourceReplaced = false, relatedProposals = null, formed = null, threeMode = false } = {}) {
+function render(proposal, { applied = false, road = false, lifecycle = 'Active', actionError = '', forkOffer = false, sourceFeature = null, sourceFeatures = null, sourceReplaced = false, relatedProposals = null, formed = null, threeMode = false, photo = false } = {}) {
     // Model the renderer's deferred HTML mount as well as its direct innerHTML path.
     const timers = [];
     const htmlContainer = () => ({ innerHTML: '', appendChild(node) { this.innerHTML += node.innerHTML; } });
@@ -64,6 +64,9 @@ function render(proposal, { applied = false, road = false, lifecycle = 'Active',
         ObjectList: require('../../frontend/js/ui/object-list.js'),
         CityMoney: require('../../frontend/js/city-money.js'),
         ProposalDesignGoals: require('../../frontend/js/proposals/design-goals.js'),
+        ProposalBeforeAfter: { canCompare: () => applied, isActive: () => false },
+        ThreeCompare: { isDesignComparison: () => false },
+        PhotorealMode: { isActive: () => photo },
         i18n: null,
         __proposalMapActionFailures: actionError ? { [String(proposal.proposalId)]: actionError } : {},
         __proposalGroundForkOffers: forkOffer ? { [String(proposal.proposalId)]: true } : {},
@@ -103,7 +106,7 @@ function render(proposal, { applied = false, road = false, lifecycle = 'Active',
         ProposalManager: { applyProposal() {}, unapplyProposal() {}, _getProposalDescendants: () => [] },
         APPLY_DISABLED_TYPE_KEYS: new Set(),
         ensureArrayOfStrings: value => Array.isArray(value) ? value.map(String) : [],
-        inlineJsArg: value => JSON.stringify(String(value ?? '')),
+        inlineJsArg: require('../../frontend/js/shared-utils.js').inlineJsArg,
         getProposalI18nHelper: () => (_key, fallback, params = {}) => fallback.replace(/\{\{(\w+)\}\}/g, (match, key) => params[key] ?? match),
         getProposalDisplayTitle: item => item.title || 'Untitled', getProposalDisplayTypeLabel: () => '',
         getProposalDisplayDescription: () => '', isProposalApplied: () => applied,
@@ -391,7 +394,7 @@ describe('proposal details action footer', () => {
         const $ = parse(result.footer.innerHTML);
         const add = $('.btn-add-to-plan');
         expect(add.text()).toContain('Add to plan');
-        expect(result.footer.innerHTML).toContain('window.PlanDialog.addDesign("plan-target")');
+        expect($('.btn-add-to-plan').attr('onclick')).toContain('window.PlanDialog.addDesign("plan-target")');
         expect($('.btn-share-proposal').attr('title')).toBe('Share this design');
         expect($('.btn-share-proposal').attr('onclick')).toContain('shareProposalFromDetails()');
     });
@@ -419,26 +422,33 @@ describe('proposal details action footer', () => {
         expect(parse(garden.footer.innerHTML)('.btn-donate-proposal, .btn-pledge-proposal, .proposal-support-actions').length).toBe(0);
     });
 
-    it('keeps 3D-compatible actions active in 3D while disabling 2D-only edits in place with a Switch to 2D link', () => {
+    it('uses model comparison and gives every 2D-only action its own mode switch', () => {
         const proposal = published({ proposalId: 'london-1', goal: 'park', title: 'London tower', cadastreParcelIds: [] });
         const result = render(proposal, { threeMode: true });
         const $ = parse(result.footer.innerHTML);
         expect($('#proposal-action-btn-london-1').attr('disabled')).toBeUndefined();
-        expect(result.footer.innerHTML).toContain('applyProposalToMap("london-1")');
+        expect($('#proposal-action-btn-london-1').attr('onclick')).toBe('applyProposalToMap("london-1")');
         expect($('.btn-share-proposal').attr('disabled')).toBeUndefined();
         for (const selector of ['.btn-duplicate-design', '.btn-edit-geometry']) {
             expect($(selector).length).toBe(1);
             expect($(selector).attr('disabled')).toBe('disabled');
-            expect($(selector).attr('aria-disabled')).toBe('true');
             expect($(selector).attr('data-mode-gate')).toBe('2d');
-            expect($(selector).attr('aria-describedby')).toBe('proposal-mode-gate-2d-note');
-            expect($(selector).find('.proposal-action-mode-tag').text().trim()).toBe('2D');
+            expect($(selector).text()).not.toContain('2D');
             expect($(selector).attr('onclick')).toBeUndefined();
+            const pill = $(selector).next('[data-action="switch-to-2d-design"]');
+            expect(pill.text().trim()).toBe('2D');
+            expect(pill.attr('aria-label')).toContain($(selector).text().trim());
+            expect(pill.attr('onclick')).toBe('switchDesignActionsTo2D("london-1", this)');
         }
-        const link = $('#proposal-mode-gate-2d-note [data-action="switch-to-2d-design"]');
-        expect(link.length).toBe(1);
-        expect(link.text().trim()).toBe('Switch to 2D to use these functions');
-        expect(result.footer.innerHTML).toContain('switchDesignActionsTo2D("london-1", this)');
+        expect($('[data-action="switch-to-2d-design"]')).toHaveLength(2);
+        const model = parse(render(proposal, { applied: true, threeMode: true }).footer.innerHTML);
+        expect(model('.btn-compare-proposal').attr('disabled')).toBeUndefined();
+        expect(model('.btn-compare-proposal').attr('onclick')).toBe('window.ThreeCompare.toggleDesignComparison("london-1")');
+        const photo = parse(render(proposal, { applied: true, threeMode: true, photo: true }).footer.innerHTML);
+        expect(photo('.btn-compare-proposal').attr('disabled')).toBe('disabled');
+        expect(photo('.btn-compare-proposal').next('[data-action="switch-to-2d-design"]').text()).toBe('2D');
+        const map = parse(render(proposal, { applied: true }).footer.innerHTML);
+        expect(map('.btn-compare-proposal').attr('onclick')).toContain('toggleProposalBeforeAfter("london-1")');
 
         const track = published({ proposalId: 'track-3d', goal: 'road-track', title: 'Tram', cadastreParcelIds: [], roadProposal: { definition: { points: [[[15.96, 45.8], [15.961, 45.8]]] } } });
         const $track = parse(render(track, { applied: true, road: true, threeMode: true }).footer.innerHTML);
