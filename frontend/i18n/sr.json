@@ -7797,6 +7797,7 @@
     },
     "parcelSources": {
         "unavailableTitle": "Katastarske parcele nisu dostupne",
+        "turnOff": "Isključi katastarske parcele",
         "recent": "Nedavne provere izvora",
         "attribution": "Korisnički izabran izvor parcela",
         "title": "Izaberi izvor parcela",
@@ -7823,6 +7824,7 @@
     },
     "imagerySources": {
         "unavailableTitle": "Snimci nisu dostupni",
+        "turnOff": "Isključi snimke",
         "title": "Izaberi izvor snimaka",
         "intro": "Dodaj javni HTTPS URL XYZ pločica (sa {z}, {x}, {y}) ili WMS servis za ovo područje. Snimci su vizuelna pozadina; ne menjaju parcele ni zgrade.",
         "url": "URL izvora snimaka",
@@ -7879,6 +7881,7 @@
         "outlinedName": "{{name}} kao kontura",
         "cors": "Ovaj servis ne dozvoljava pregledačima da ga direktno čitaju.",
         "unavailableTitle": "Zgrade nisu dostupne",
+        "turnOff": "Isključi zgrade",
         "title": "Izaberi izvor zgrada",
         "intro": "Dodaj javni HTTPS URL osnova zgrada za ovaj grad, CityJSON ili CityGML datoteke ili OpenStreetMap ogledala (adresa Overpass API-ja koja se završava na /interpreter). Isprobavamo svaki podržani format i čitamo polje visine ili broja etaža ako postoji; ostale visine se procenjuju.",
         "url": "URL izvora zgrada",

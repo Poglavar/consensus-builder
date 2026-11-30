@@ -474,7 +474,7 @@ async function fetchBuildingCells(bounds, { announce = false } = {}) {
         if (summary.failed) {
             reportBuildingsUnavailable(summary.retryAfter, () => {
                 loader.retry();
-                fetchBuildingCells(bounds, { announce: true });
+                return fetchBuildingCells(bounds, { announce: true });
             }, sources[0], summary.status);
         } else clearBuildingsUnavailable();
         if (announce && typeof updateStatus === 'function') {
@@ -494,10 +494,11 @@ async function fetchBuildingCells(bounds, { announce = false } = {}) {
 }
 
 // A building load whose upstream failed (throttled OpenStreetMap, a person's own source down): said in
-// the building banner, with Retry and the source chooser, never silently. Each source keeps its own
+// the building banner while the layer is shown. Each source keeps its own
 // back-off in the cell loader, so one source's failure never pauses another.
 // `source` is the id of the source that failed (the first in use for the view).
 function reportBuildingsUnavailable(retryAfter, retry, source = null, status = null) {
+    if (window.PlanningViews?.isBuiltVisible() === false) return;
     const seconds = Number(retryAfter);
     console.warn(`[${new Date().toISOString()}] [buildings] building data unavailable${seconds > 0 ? `; retry in ${seconds}s` : ''}`);
     const settings = window.ParcelSourceSettings;
@@ -541,6 +542,7 @@ window.fetchBuildings = fetchBuildings;
 let outlineBuildingsByKey = new Map();
 let drawnOutlineSources = '';
 async function fetchOutlineBuildings(boundsOverride = null) {
+    if (window.PlanningViews?.isBuiltVisible() === false) return;
     const loader = window.BuildingCellLoader;
     if (!boundsOverride) {
         try {
@@ -564,7 +566,7 @@ async function fetchOutlineBuildings(boundsOverride = null) {
             });
         } });
         if (summary.failed) {
-            reportBuildingsUnavailable(summary.retryAfter, () => { loader.retry(); fetchOutlineBuildings(boundsOverride); }, entry.id, summary.status);
+            reportBuildingsUnavailable(summary.retryAfter, () => { loader.retry(); return fetchOutlineBuildings(boundsOverride); }, entry.id, summary.status);
         }
     }));
     drawOutlineBuildings();
@@ -596,12 +598,13 @@ function drawOutlineBuildings() {
     }
     window.outlineBuildingLayer = null;
     // The profiler measures against what is drawn: say when the outlined sources on the map change.
-    const drawnNow = [...outlinedIds].sort().join('+');
+    const shownInView = window.PlanningViews?.isBuiltVisible() !== false;
+    const drawnNow = shownInView ? [...outlinedIds].sort().join('+') : '';
     if (drawnNow !== drawnOutlineSources) {
         drawnOutlineSources = drawnNow;
         try { document.dispatchEvent(new CustomEvent('building-layers-changed')); } catch (_) { }
     }
-    if (!outlineBuildingsByKey.size) return;
+    if (!shownInView || !outlineBuildingsByKey.size) return;
     let view = null;
     try { view = map.getBounds().pad(0.2); } catch (_) { return; }
     const inView = [...outlineBuildingsByKey.entries()].filter(([, feature]) => {
@@ -976,10 +979,13 @@ function syncBuiltLayerVisibility() {
     syncBuildingZoomGate();
     const shown = window.PlanningViews?.isBuiltVisible();
     if (buildingLayer && map.hasLayer(buildingLayer) && !shown) map.removeLayer(buildingLayer);
+    if (!shown) clearBuildingsUnavailable();
+    drawOutlineBuildings();
     if (!shown || !isTwoDimensionalViewportActive()) return;
     if (map.getZoom() < BUILDING_MIN_ZOOM) { window.announceBuildingZoomGate?.(); return; }
     if (buildingLayer && !map.hasLayer(buildingLayer)) buildingLayer.addTo(map);
     fetchBuildings(null, { announce: true });
+    fetchOutlineBuildings();
 }
 window.syncBuiltLayerVisibility = syncBuiltLayerVisibility;
 window.addEventListener('mapmodechange', event => {

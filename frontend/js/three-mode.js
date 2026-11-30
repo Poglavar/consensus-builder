@@ -853,6 +853,10 @@
         if (!policy) return;
         const state = window.PlanningViews.getState();
         const geometryChanged = plannedRepresentation !== state.proposedForm || buildOutDisplaySalt !== state.proposedVariation;
+        if (builtDisplay === 'off' && policy.existing !== 'off' && ['failed', 'partial'].includes(nearbyBuildingsOutcome)) {
+            nearbyProposalBuildingsKey = null;
+            if (isActive) ensureNearbyProposalBuildings();
+        }
         builtDisplay = policy.existing;
         plannedDisplay = policy.proposed;
         plannedRepresentation = state.proposedForm;
@@ -7303,7 +7307,7 @@
             if (isActive && summary.done < summary.total) rebuild3DBuildingsOnly({ family: 'existing' });
         };
         const combine = manager.getBuildingCombine?.(anchor[1], anchor[0]) || 'first';
-        window.BuildingCellLoader.load({ kind: 'near', sources, combine, cells, signal, onCell: landed, onProgress: progress })
+        return window.BuildingCellLoader.load({ kind: 'near', sources, combine, cells, signal, onCell: landed, onProgress: progress })
             .then(summary => {
                 if (!current()) return;
                 nearbyProposalBuildings = settled();
@@ -7347,8 +7351,9 @@
     // Said in the building banner (map-core.js), whose Retry asks for this scene's band again.
     function reportNearbyBuildingsUnavailable(retryAfter, status = null, source = null) {
         window.reportBuildingsUnavailable?.(retryAfter, () => {
+            window.BuildingCellLoader.retry();
             nearbyProposalBuildingsKey = null;
-            ensureNearbyProposalBuildings();
+            return ensureNearbyProposalBuildings();
         }, source, status);
     }
 

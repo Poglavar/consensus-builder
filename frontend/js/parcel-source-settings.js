@@ -427,14 +427,20 @@
         if (!building) input.focus();
         return dialog;
     }
-    // The failure banners, one per kind, are sections of the shared banner card (design-language.md, Messages): both
-    // failing at once reads as one card with one line per source. Parcel choices live in the ground
-    // fallback dialog; building failures retain their own retry/source actions.
+    // Each layer can be switched off from its section of the shared banner card.
     const BANNERS = {
-        parcel: { id: 'parcel-source-status', title: ['parcelSources.unavailableTitle', 'Parcels unavailable'], icon: 'fas fa-draw-polygon', choose: ['groundFallback.reopen', 'Choose how to continue'] },
-        imagery: { id: 'imagery-source-status', title: ['imagerySources.unavailableTitle', 'Imagery unavailable'], icon: 'fas fa-satellite', retry: ['imagerySources.retry', 'Retry imagery'], choose: ['imagerySources.title', 'Choose an imagery source'], defaultRetry: () => {} },
-        building: { id: 'building-source-status', title: ['buildingSources.unavailableTitle', 'Buildings unavailable'], icon: 'fas fa-building', retry: ['buildingSources.retry', 'Retry buildings'], choose: ['buildingSources.title', 'Choose a building source'],
-            defaultRetry: () => {} }
+        parcel: { id: 'parcel-source-status', title: ['parcelSources.unavailableTitle', 'Parcels unavailable'], icon: 'fas fa-draw-polygon',
+            choose: ['groundFallback.reopen', 'Choose how to continue'], off: ['parcelSources.turnOff', 'Turn off parcels'],
+            turnOff: global => global.ParcelGroundFallback.continueWithoutParcels() },
+        imagery: { id: 'imagery-source-status', title: ['imagerySources.unavailableTitle', 'Imagery unavailable'], icon: 'fas fa-satellite',
+            retry: ['imagerySources.retry', 'Retry imagery'], choose: ['imagerySources.title', 'Choose an imagery source'], off: ['imagerySources.turnOff', 'Turn off imagery'],
+            turnOff: global => global.BasemapManager.turnOffImagery() },
+        building: { id: 'building-source-status', title: ['buildingSources.unavailableTitle', 'Buildings unavailable'], icon: 'fas fa-building',
+            retry: ['buildingSources.retry', 'Retry buildings'], choose: ['buildingSources.title', 'Choose a building source'], off: ['buildingSources.turnOff', 'Turn off buildings'],
+            turnOff: global => {
+                global.PlanningViews.setBuiltVisible(false);
+                if (new URLSearchParams(global.location.search).get('xray') === 'built') global.XrayControls?.current()?.close();
+            } }
     };
     function reportFailure(global, message, kind = 'parcel', retry = null) {
         const doc = global.document;
@@ -454,15 +460,26 @@
             const button = ([key, fallback], action) => {
                 const node = doc.createElement('button'); node.type = 'button'; node.className = 'btn';
                 const value = global.i18n?.t?.(key); node.textContent = value && value !== key ? value : fallback;
-                node.addEventListener('click', action); banner.append(node);
+                node.addEventListener('click', () => action(node)); banner.append(node);
+                return node;
             };
             if (kind === 'parcel') {
                 button(spec.choose, () => global.ParcelGroundFallback.openOptions());
             } else {
                 // A retry is an attempt, not recovery. Only this source's successful load clears it.
-                button(spec.retry, () => { const again = banner.retry || spec.defaultRetry; again(global); });
+                banner.retryButton = button(spec.retry, async node => {
+                    if (!banner.retry || global.BusyControl.isBusy(node)) return;
+                    try { await global.BusyControl.track(node, banner.retry); }
+                    catch (error) { console.warn('Could not retry the layer', error); }
+                });
                 button(spec.choose, () => open(global, kind));
             }
+            button(spec.off, node => {
+                const hadFocus = doc.activeElement === node;
+                spec.turnOff(global);
+                banner.remove();
+                if (hadFocus) doc.getElementById('map')?.focus({ preventScroll: true });
+            });
             button(['parcelSources.dismiss', 'Dismiss source warning'], () => banner.remove());
             // The shared banner card (js/ui/banner-stack.js); a bare document gets a plain stack.
             const stackApi = global.__BannerStack;
@@ -474,6 +491,7 @@
         }
         banner.querySelector('p').textContent = message;
         if (typeof retry === 'function') banner.retry = retry;
+        if (banner.retryButton) banner.retryButton.hidden = !banner.retry;
     }
     function clearFailure(global, kind = 'parcel') { global.document?.getElementById((BANNERS[kind] || BANNERS.parcel).id)?.remove(); }
     // The building banner's text: whose data failed, and when asking again is worth it.

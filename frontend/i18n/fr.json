@@ -6334,6 +6334,7 @@
     "parcelSources": {
         "close": "Fermer",
         "unavailableTitle": "Parcelles indisponibles",
+        "turnOff": "Masquer les parcelles",
         "recent": "Vérifications récentes des sources",
         "attribution": "Source parcellaire choisie par l’utilisateur",
         "title": "Choisir une source parcellaire",
@@ -10195,6 +10196,7 @@
     },
     "imagerySources": {
         "unavailableTitle": "Imagerie indisponible",
+        "turnOff": "Désactiver l’imagerie",
         "title": "Choisir une source d’imagerie",
         "intro": "Ajoutez une URL HTTPS publique de tuiles XYZ (avec {z}, {x}, {y}) ou un service WMS pour cette zone. L’imagerie sert de fond visuel ; elle ne modifie ni les parcelles ni les bâtiments.",
         "url": "URL de la source d’imagerie",
@@ -10251,6 +10253,7 @@
         "outlinedName": "{{name}} en contour",
         "cors": "Ce service ne permet pas aux navigateurs de le lire directement.",
         "unavailableTitle": "Bâtiments indisponibles",
+        "turnOff": "Masquer les bâtiments",
         "title": "Choisir une source de bâtiments",
         "intro": "Ajoutez une URL HTTPS publique d’emprises de bâtiments pour cette ville, d’un fichier CityJSON ou CityGML, ou celle d’un miroir OpenStreetMap (une adresse d’API Overpass se terminant par /interpreter). Nous essayons chaque format pris en charge et lisons un champ de hauteur ou de nombre de niveaux lorsqu’il existe ; les autres hauteurs sont estimées.",
         "url": "URL de la source de bâtiments",

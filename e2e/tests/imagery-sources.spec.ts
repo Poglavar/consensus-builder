@@ -67,8 +67,8 @@ test.describe('Imagery area sources', () => {
     await expect(dialog.locator('#parcel-source-url')).toHaveValue(source.endpoint);
     await dialog.getByRole('button', { name: 'Close', exact: true }).click();
     await expect(dialog).toBeHidden();
-    await openLayerSection(page, 'base-map');
-    await page.locator('#tile-source-select').selectOption('openstreetmap');
+    await page.getByRole('button', { name: 'Turn off imagery', exact: true }).press('Enter');
+    await expect(page.locator('#imagery-source-status')).toHaveCount(0);
     expect(await page.evaluate(() => (window as any).BasemapManager.getCurrentBasemapKey())).toBe('openstreetmap');
     expect(page.url()).not.toContain('imagerySource=');
     await page.reload({ waitUntil: 'domcontentloaded' }); await waitForMapReady(page);

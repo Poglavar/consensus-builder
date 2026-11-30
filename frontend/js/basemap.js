@@ -102,12 +102,20 @@
             layer = L.tileLayer('', options);
             layer.getTileUrl = function (coords) { return global.ImagerySource.tileUrl(base, source, coords); };
             var failed = false;
-            layer.on('tileload', function () { if (!failed) global.ParcelSourceSettings.clearFailure(global, 'imagery'); });
+            layer.on('load', function () { if (!failed) global.ParcelSourceSettings.clearFailure(global, 'imagery'); });
             layer.on('tileerror', function () {
                 failed = true;
                 var key = 'imagerySources.unavailable', translated = global.i18n?.t?.(key);
                 global.ParcelSourceSettings.reportFailure(global, translated && translated !== key ? translated : 'Imagery could not be loaded. Retry or choose another source.',
-                    'imagery', function () { currentBaseMapKey = null; applyBasemap(global.map, 'imagery'); });
+                    'imagery', function () {
+                        return new Promise(function (resolve) {
+                            function settle() { layer.off('load remove', settle); resolve(); }
+                            layer.on('load remove', settle);
+                            failed = false;
+                            layer.redraw();
+                            if (!layer.isLoading()) settle();
+                        });
+                    });
             });
         } else {
             // Overzoom reuses native tiles; vector detail stays crisp without finer tile requests.
@@ -168,8 +176,8 @@
         }
         if (baseTileLayer) {
             try {
-                baseTileLayer.off();
                 map.removeLayer(baseTileLayer);
+                baseTileLayer.off();
             } catch (_) { }
         }
 
@@ -189,6 +197,20 @@
         return baseTileLayer;
     }
 
+    function clearImageryChoice() {
+        var city = global.CityConfigManager?.getCurrentCityId?.();
+        try { (global.BrowserWorkspace?.storage || global.localStorage).removeItem(global.ParcelSourceSettings.storageKey(city, global, 'imagery')); } catch (_) {}
+        var url = new URL(global.location.href);
+        url.searchParams.delete('imagerySource');
+        global.history.replaceState(global.history.state, '', url.href);
+        document.querySelector('#tile-source-select option[value="imagery"]')?.remove();
+    }
+
+    function turnOffImagery() {
+        clearImageryChoice();
+        applyBasemap(global.map, getStoredBasemapKey());
+    }
+
     function initBasemapSelector(map) {
         try {
             var select = document.getElementById('tile-source-select');
@@ -202,13 +224,9 @@
                 select.value = initialKey;
             }
             select.addEventListener('change', function () {
-                if (select.value !== 'imagery') {
-                    var city = global.CityConfigManager?.getCurrentCityId?.();
-                    try { (global.BrowserWorkspace?.storage || global.localStorage).removeItem(global.ParcelSourceSettings.storageKey(city, global, 'imagery')); } catch (_) {}
-                    var url = new URL(global.location.href); url.searchParams.delete('imagerySource'); global.history.replaceState(null, '', url.href);
-                    select.querySelector('option[value="imagery"]')?.remove();
-                }
-                applyBasemap(map, select.value);
+                var key = select.value;
+                if (key !== 'imagery') clearImageryChoice();
+                applyBasemap(map, key);
             });
         } catch (_) { }
     }
@@ -229,6 +247,7 @@
             return 'https://api.maptiler.com/tiles/satellite-v2/' + tile.z + '/' + tile.x + '/' + tile.y + '.jpg?key=' + MAPTILER_API_KEY;
         },
         applyBasemap: applyBasemap,
+        turnOffImagery: turnOffImagery,
         initBasemapSelector: initBasemapSelector,
         getTileLoadingStats: getTileLoadingStats,
         getStoredBasemapKey: getStoredBasemapKey,

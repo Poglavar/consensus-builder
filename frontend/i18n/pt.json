@@ -6334,6 +6334,7 @@
     "parcelSources": {
         "close": "Fechar",
         "unavailableTitle": "Parcelas indisponíveis",
+        "turnOff": "Desativar parcelas",
         "recent": "Verificações recentes de fontes",
         "attribution": "Fonte de parcelas selecionada pelo utilizador",
         "title": "Escolher uma fonte de parcelas",
@@ -10195,6 +10196,7 @@
     },
     "imagerySources": {
         "unavailableTitle": "Imagens indisponíveis",
+        "turnOff": "Desativar imagens",
         "title": "Escolher uma fonte de imagens",
         "intro": "Adicione um URL HTTPS público de mosaicos XYZ (com {z}, {x}, {y}) ou um serviço WMS para esta área. As imagens são um fundo visual; não alteram as parcelas nem os edifícios.",
         "url": "URL da fonte de imagens",
@@ -10251,6 +10253,7 @@
         "outlinedName": "{{name}} em contorno",
         "cors": "Este serviço não permite que os navegadores o leiam diretamente.",
         "unavailableTitle": "Edifícios indisponíveis",
+        "turnOff": "Desativar edifícios",
         "title": "Escolher uma fonte de edifícios",
         "intro": "Adicione um URL HTTPS público de áreas de implantação de edifícios para esta cidade, de um ficheiro CityJSON ou CityGML ou de um servidor espelho do OpenStreetMap (um endereço da Overpass API terminado em /interpreter). Testamos cada formato suportado e lemos um campo de altura ou de número de pisos quando existe; as restantes alturas são estimadas.",
         "url": "URL da fonte de edifícios",

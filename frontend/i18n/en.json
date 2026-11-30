@@ -7755,6 +7755,7 @@
     },
     "parcelSources": {
         "unavailableTitle": "Parcels unavailable",
+        "turnOff": "Turn off parcels",
         "recent": "Recent source checks",
         "attribution": "User-selected parcel source",
         "title": "Choose a parcel source",
@@ -7781,6 +7782,7 @@
     },
     "imagerySources": {
         "unavailableTitle": "Imagery unavailable",
+        "turnOff": "Turn off imagery",
         "title": "Choose an imagery source",
         "intro": "Add a public HTTPS XYZ tile URL (with {z}, {x}, {y}) or WMS service for this area. Imagery is a visual background; it does not change parcels or buildings.",
         "url": "Imagery source URL",
@@ -7837,6 +7839,7 @@
         "outlinedName": "{{name}} outlined",
         "cors": "This service does not allow browsers to read it directly.",
         "unavailableTitle": "Buildings unavailable",
+        "turnOff": "Turn off buildings",
         "title": "Choose a building source",
         "intro": "Add a public HTTPS URL of building footprints for this city, of a CityJSON or CityGML file, or of an OpenStreetMap mirror (an Overpass API address ending in /interpreter). We try each supported format and read a height or storey field when it has one; other heights are estimated.",
         "url": "Building source URL",

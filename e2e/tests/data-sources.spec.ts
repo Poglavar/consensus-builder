@@ -256,6 +256,42 @@ test.describe('Data sources @features', () => {
     await expect(page.locator('#parcel-source-status')).toContainText('Parcel source is still unavailable.');
   });
 
+  test('turning off unavailable buildings stops viewport retries and survives a reload on a narrow screen', async ({ mockApi: page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    let requests = 0;
+    await page.route('**/buildings/cell', route => {
+      requests += 1;
+      return route.fulfill({ status: 503, json: { error: 'Building source unavailable' } });
+    });
+    await openCity(page);
+    await page.evaluate(() => (window as any).PlanningViews.setBuiltVisible(true));
+    const banner = page.locator('#building-source-status');
+    const turnOff = banner.getByRole('button', { name: 'Turn off buildings', exact: true });
+    await expect(turnOff).toBeInViewport();
+    await turnOff.press('Enter');
+    await expect(banner).toHaveCount(0);
+    await expect(page.locator('#map')).toBeFocused();
+    await expect.poll(() => page.evaluate(() => {
+      const w = window as any;
+      return JSON.parse(w.PersistentStorage.getItem('cb_planning_display')).existing;
+    })).toBe('off');
+
+    const before = requests;
+    await page.evaluate(() => (window as any).map.panBy([500, 0], { animate: false }));
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await waitForMapReady(page);
+    await expect.poll(() => page.evaluate(() => (window as any).PlanningViews.isBuiltVisible())).toBe(false);
+    await expect(banner).toHaveCount(0);
+    expect(requests).toBe(before);
+
+    // A failed read initiated by analysis can finish after the display was switched off.
+    await page.evaluate(() => (window as any).reportBuildingsUnavailable(60));
+    await expect(banner).toHaveCount(0);
+    await page.evaluate(() => (window as any).PlanningViews.setBuiltVisible(true));
+    await expect(banner).toBeVisible();
+    await expect.poll(() => requests).toBeGreaterThan(before);
+  });
+
   test('source warnings identify each layer and clear independently', async ({ mockApi: page }) => {
     await openCity(page);
     // A parcel load that succeeds clears the parcel warning (as it should), so the startup read

@@ -279,7 +279,7 @@ describe('building failure banner', () => {
 
     it('keeps one building banner in the corner stack, updates it in place, and retries with the latest callback', () => {
         const document = fakeDocument();
-        const global = { document };
+        const global = { document, BusyControl: { isBusy: () => false, track: (_node, work) => work() } };
         const firstRetry = vi.fn(), latestRetry = vi.fn();
         settings.reportFailure(global, 'buildings failed', 'building', firstRetry);
         settings.reportFailure(global, 'buildings still failing', 'building', latestRetry);
@@ -288,9 +288,9 @@ describe('building failure banner', () => {
         const banner = document.getElementById('building-source-status');
         expect(banner.querySelector('p').textContent).toBe('buildings still failing');
         expect(banner.querySelector('h3').textContent).toBe('Buildings unavailable');
-        const [retry, choose, dismiss] = banner.querySelectorAll('button');
-        expect([retry.textContent, choose.textContent, dismiss.textContent]).toEqual([
-            'Retry buildings', 'Choose a building source', 'Dismiss source warning'
+        const [retry, choose, turnOff, dismiss] = banner.querySelectorAll('button');
+        expect([retry.textContent, choose.textContent, turnOff.textContent, dismiss.textContent]).toEqual([
+            'Retry buildings', 'Choose a building source', 'Turn off buildings', 'Dismiss source warning'
         ]);
         retry.listeners.click();
         expect(latestRetry).toHaveBeenCalledTimes(1);
@@ -355,9 +355,27 @@ describe('building failure banner', () => {
         settings.reportFailure(global, 'source unavailable');
         const banner = document.getElementById('parcel-source-status');
         const buttons = banner.querySelectorAll('button');
-        expect(buttons.map(node => node.textContent)).toEqual(['Choose how to continue', 'Dismiss source warning']);
+        expect(buttons.map(node => node.textContent)).toEqual(['Choose how to continue', 'Turn off parcels', 'Dismiss source warning']);
         buttons[0].listeners.click();
         expect(openOptions).toHaveBeenCalledOnce();
+    });
+
+    it.each([
+        ['parcel', 'Turn off parcels', 'ParcelGroundFallback', 'continueWithoutParcels', []],
+        ['building', 'Turn off buildings', 'PlanningViews', 'setBuiltVisible', [false]],
+        ['imagery', 'Turn off imagery', 'BasemapManager', 'turnOffImagery', []]
+    ])('switches off the %s layer through its existing control', (kind, label, owner, method, args) => {
+        const document = fakeDocument();
+        const turnOff = vi.fn();
+        const closeXray = vi.fn();
+        const global = { document, location: { search: '?xray=built' }, XrayControls: { current: () => ({ close: closeXray }) },
+            [owner]: { [method]: turnOff } };
+        settings.reportFailure(global, 'source unavailable', kind);
+        const banner = document.getElementById(kind + '-source-status');
+        banner.querySelectorAll('button').find(node => node.textContent === label).listeners.click();
+        expect(turnOff).toHaveBeenCalledExactlyOnceWith(...args);
+        expect(closeXray).toHaveBeenCalledTimes(kind === 'building' ? 1 : 0);
+        expect(document.getElementById(kind + '-source-status')).toBeNull();
     });
 
     it('accepts an OpenStreetMap mirror as a building choice only', () => {
