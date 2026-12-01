@@ -1600,9 +1600,8 @@
         async function measureNeighbours() {
             const section = part('[data-agreement-neighbour-effects]');
             section.hidden = false;
-            // A street code the plan claims adds its own readings (Strong Suburbs' 30° from the boundary).
-            const codeGuides = Object.assign({}, ...(root.StreetCode?.claimedCodes(state.plan?.content) || []).map(set => set.neighbourGuides || {}));
-            const result = await root.PlanAnalysisControls.runEffects(root, async () => state.plan, section, { guides: Object.keys(codeGuides).length ? codeGuides : null });
+            const multipleBasisPoints = state.values.neighbourCompensation?.multipleBasisPoints ?? null;
+            const result = await root.PlanAnalysisControls.runEffects(root, async () => state.plan, section, { multipleBasisPoints });
             if (state.closed || !result) return;
             state.neighbours.result = result;
             state.neighbours.ticked = new Set((result.lots || []).filter(lot => lot.status === 'fail').map(lot => idOf(lot.id)));

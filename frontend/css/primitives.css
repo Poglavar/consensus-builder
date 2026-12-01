@@ -815,15 +815,17 @@ button.cb-link {
 
 /* ---- Tabs ----
    <div class="cb-tabs" role="tablist"><button class="cb-tab" role="tab" aria-selected="true">…</button>…</div>
-   A text row with a primary underline on the selected tab. The strip scrolls sideways when the
-   tabs do not fit. */
+   Bordered folder-style tabs: inactive tabs sit recessed with a border; the selected tab takes
+   the panel's surface background, merges into the panel below, and carries a primary accent border
+   on ::after so the indicator holds without colour alone and in forced-colors mode. The strip
+   scrolls sideways when the tabs do not fit. */
 .cb-tabs {
     display: flex;
     align-items: stretch;
     gap: var(--cb-space-1);
     margin: 0;
-    padding: 0;
-    border-bottom: 1px solid var(--cb-line);
+    padding: var(--cb-space-1) 0 0;
+    border-bottom: 1px solid var(--cb-line-strong);
     overflow-x: auto;
     /* The tabs overlap the strip's rule by 1px (margin-bottom: -1px); with overflow-y left to
        follow overflow-x that pixel made every strip a vertical scroller that swallowed wheel
@@ -837,13 +839,14 @@ button.cb-link {
 }
 
 .cb-tab {
+    position: relative;
     appearance: none;
     flex: 0 0 auto;
     margin: 0 0 -1px;
     padding: var(--cb-space-2) var(--cb-space-3);
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: none;
+    border: 1px solid var(--cb-line-strong);
+    border-radius: var(--cb-radius-sm) var(--cb-radius-sm) 0 0;
+    background: var(--cb-bg);
     color: var(--cb-text-muted);
     font: inherit;
     font-size: var(--cb-text-base);
@@ -851,7 +854,7 @@ button.cb-link {
     line-height: 1.3;
     white-space: nowrap;
     cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .cb-tabs--fill .cb-tab {
@@ -859,14 +862,27 @@ button.cb-link {
     text-align: center;
 }
 
-.cb-tab:hover {
+.cb-tab:not([aria-selected="true"]):hover {
     color: var(--cb-text);
+    background: var(--cb-surface-2);
 }
 
 .cb-tab[aria-selected="true"] {
-    color: var(--cb-primary);
-    border-bottom-color: var(--cb-primary);
+    z-index: var(--cb-z-local-1);
+    background: var(--cb-surface);
+    color: var(--cb-text-strong);
+    border-color: var(--cb-line-strong);
+    border-bottom-color: var(--cb-surface);
     font-weight: var(--cb-weight-semibold);
+}
+
+.cb-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: -1px -1px auto -1px;
+    border-top: 2px solid var(--cb-primary);
+    border-radius: var(--cb-radius-sm) var(--cb-radius-sm) 0 0;
+    pointer-events: none;
 }
 
 .cb-tab:focus-visible {

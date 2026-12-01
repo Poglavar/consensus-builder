@@ -14950,6 +14950,11 @@
       "id": "control-d7dfdd9aee9329-1",
       "source": "js/agreement-panel.js",
       "markup": "<input type=\"number\" min=\"0\" step=\"100\" value=\"${DEFAULT_ESTIMATE_LOSS_UNITS}\" data-compensation-estimator-input aria-label=\"${esc(tr('agreement.neighbours.estimate.loss', 'Assumed market-value loss ({{currency}})', { currency }))}\">"
+    },
+    {
+      "id": "control-5f4d0feeef4f38-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<button type=\"button\" class=\"btn\" data-agreement-action=\"effects\" data-neighbour-effects-control=\"${canEffects === 'code' ? 'plan-code' : ''}\"${canEffects === 'pending' ? ' hidden' : ''}>"
     }
   ],
   "variantExclusions": [

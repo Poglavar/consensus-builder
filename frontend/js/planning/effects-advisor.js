@@ -101,7 +101,10 @@
                 known.set(city, { guides });
                 // Controls drawn before the guides were known (a design card) show or stay hidden.
                 if (city === root.CityConfigManager?.getCurrentCityId?.()) {
-                    for (const control of root.document?.querySelectorAll?.('[data-neighbour-effects-control]') || []) control.hidden = !guides;
+                    for (const control of root.document?.querySelectorAll?.('[data-neighbour-effects-control]') || []) {
+                        if (!guides && control.getAttribute('data-neighbour-effects-control') === 'plan-code') continue;
+                        control.hidden = !guides;
+                    }
                 }
             }, () => {});
         }

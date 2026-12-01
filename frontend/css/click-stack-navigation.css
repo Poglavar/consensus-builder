@@ -1,8 +1,9 @@
 /* One content tab bar in either inspector; object tabs and explicit sizing on phones. */
 .click-stack__object-tabs, .click-stack__size { display: none; }
 .click-stack__dismiss { display: inline-flex; flex: 0 0 auto; }
-.click-stack__content-tabs { flex: 0 0 auto; flex-wrap: wrap; overflow-x: visible; row-gap: 0; column-gap: var(--cb-space-1); position: sticky; top: 0; z-index: var(--cb-z-local-2); background: var(--cb-surface); }
-.click-stack__content-tabs > .cb-tab { flex: 0 0 auto; white-space: nowrap; padding: var(--cb-space-2); }
+.click-stack__content-tabs { flex: 0 0 auto; flex-wrap: wrap; overflow-x: visible; row-gap: var(--cb-space-1); column-gap: var(--cb-space-1); position: sticky; top: 0; z-index: var(--cb-z-local-2); padding: var(--cb-space-1); border: 1px solid var(--cb-line); border-radius: var(--cb-radius-md); background: var(--cb-bg); }
+.click-stack__content-tabs > .cb-tab { flex: 0 0 auto; margin: 0; white-space: nowrap; padding: var(--cb-space-2); border-radius: var(--cb-radius-sm); }
+.click-stack__content-tabs > .cb-tab[aria-selected="true"] { background: var(--cb-surface); border-color: var(--cb-line-strong); }
 .click-stack__plan-analysis { display: grid; gap: var(--cb-space-2); justify-items: start; }
 .click-stack__plan-analysis > .lists-critics { width: 100%; }
 /* Plan stats and Effects on neighbours: standard half-width buttons; the effects read out spans the row below. */
@@ -71,7 +72,7 @@
     #click-stack.is-mobile-full .is-selected, #three-click-stack.is-mobile-full .is-selected,
     #click-stack.is-mobile-full .click-stack__card, #three-click-stack.is-mobile-full .click-stack__card,
     #click-stack.is-mobile-full .click-stack__body, #three-click-stack.is-mobile-full .click-stack__body { flex: 1 1 auto; }
-    .click-stack__content-tabs { min-height: 44px; margin-inline: calc(-1 * var(--cb-space-2)); }
+    .click-stack__content-tabs { min-height: 44px; margin-inline: calc(-1 * var(--cb-space-2)); border-inline: 0; border-radius: 0; }
     .click-stack__content-tabs > .cb-tab { min-height: 44px; }
     .click-stack__selector-wrap { padding: 0; }
     #three-click-stack .is-hosted .panel-body { flex: none; max-height: none; overflow: visible; }

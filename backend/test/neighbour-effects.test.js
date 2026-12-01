@@ -392,3 +392,27 @@ describe('snapshot of an affected plot for an agreement', () => {
             .toEqual({ parcelId: 'p', rights: ['privacy'], readings: [{ kind: 'distance', before: null, after: 14.2, guide: 21, grade: 'fail' }] });
     });
 });
+
+describe('PlanAnalysisControls.runEffects street-code guides', () => {
+    const PlanAnalysisControls = require('../../frontend/js/ui/plan-analysis-controls.js');
+
+    it('merges claimed street-code neighbourGuides automatically and honors an agreement multiple override', async () => {
+        const calls = [];
+        const win = {
+            map: {},
+            PlanAnalysis: { prepare: async plan => ({ records: [{ plan }] }) },
+            __planDecision: { permittedBuildings: () => [{ id: 'b1' }] },
+            StreetCode: { claimedCodes: plan => (plan?.codes || []).map(() => ({ neighbourGuides: { boundary: { degrees: 30, effect: 'compensation', multipleBasisPoints: 15000 } } })) },
+            NeighbourEffectsAdvisor: {
+                render: () => {},
+                show: () => {},
+                assess: (input, done) => { calls.push(input); done({ status: 'ok', lots: [], guides: input.guides }); }
+            }
+        };
+        const plan = { cid: 'plan-1', content: { codes: [{ id: 'gb-strong-suburbs', version: '2025-11' }] } };
+        await PlanAnalysisControls.runEffects(win, async () => plan, {});
+        expect(calls[0].guides.boundary).toEqual({ degrees: 30, effect: 'compensation', multipleBasisPoints: 15000 });
+        await PlanAnalysisControls.runEffects(win, async () => plan, {}, { multipleBasisPoints: 20000 });
+        expect(calls[1].guides.boundary).toEqual({ degrees: 30, effect: 'compensation', multipleBasisPoints: 20000 });
+    });
+});

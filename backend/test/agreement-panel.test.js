@@ -495,6 +495,20 @@ describe('panel HTML', () => {
         }
     });
 
+    it('offers Effects on neighbours directly on agreements with a plan when guides apply', () => {
+        const plan = { cid: 'plan-1', title: 'Calbourne Avenue plan' };
+        const ready = panel.actionsHtml({ published: true, readOnly: true, plan, canEffects: 'ready' });
+        expect(ready).toContain('data-agreement-action="effects"');
+        expect(ready).toContain('data-agreement-effects');
+        expect(ready).not.toMatch(/data-agreement-action="effects"[^>]*\bhidden\b/);
+        const code = panel.actionsHtml({ published: true, readOnly: true, plan, canEffects: 'code' });
+        expect(code).toContain('data-neighbour-effects-control="plan-code"');
+        expect(code).not.toMatch(/data-agreement-action="effects"[^>]*\bhidden\b/);
+        const pending = panel.actionsHtml({ published: true, readOnly: true, plan, canEffects: 'pending' });
+        expect(pending).toMatch(/data-agreement-action="effects"[^>]*\bhidden\b/);
+        expect(panel.actionsHtml({ published: true, readOnly: true, canEffects: 'ready' })).not.toContain('data-agreement-action="effects"');
+    });
+
     it('offers Propose only for a current agreement not yet proposed, and no Edit once proposed', () => {
         const draft = panel.actionsHtml({ canPropose: true });
         expect(draft).toMatch(/class="btn btn-primary" data-agreement-action="propose"/);

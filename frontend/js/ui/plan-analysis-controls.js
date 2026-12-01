@@ -39,13 +39,21 @@
     // neighbouring plots (planning/effects-advisor.js), listed there and coloured on the map. Answers
     // the assessment (the agreement editor adds its plots as affected parcels), or undefined when a
     // newer one replaced it.
-    // `guides`: readings a street code the plan claims adds to the place's (agreement editor).
-    async function runEffects(win, getPlan, section, { guides = null } = {}) {
+    // Any street code the plan claims adds its own neighbour guides (Strong Suburbs' 30° boundary);
+    // `guides` overrides those, and `multipleBasisPoints` overrides the boundary compensation
+    // multiple used by the per-plot payout estimator.
+    async function runEffects(win, getPlan, section, { guides = null, multipleBasisPoints = null } = {}) {
         const advisor = win.NeighbourEffectsAdvisor;
         advisor.render(section, null);
-        const prepared = await win.PlanAnalysis.prepare(await getPlan(), {});
+        const plan = await getPlan();
+        const prepared = await win.PlanAnalysis.prepare(plan, {});
         const buildings = win.__planDecision.permittedBuildings(prepared.records);
-        const result = await new Promise(resolve => advisor.assess({ buildings, ...(guides ? { guides } : {}) }, resolve));
+        const codeGuides = Object.assign({}, ...(win.StreetCode?.claimedCodes(plan?.content || plan) || []).map(set => set.neighbourGuides || {}));
+        const mergedGuides = { ...codeGuides, ...(guides || {}) };
+        if (mergedGuides.boundary && Number.isFinite(multipleBasisPoints) && multipleBasisPoints > 0) {
+            mergedGuides.boundary = { ...mergedGuides.boundary, multipleBasisPoints };
+        }
+        const result = await new Promise(resolve => advisor.assess({ buildings, ...(Object.keys(mergedGuides).length ? { guides: mergedGuides } : {}) }, resolve));
         if (!result) return undefined;
         advisor.render(section, result);
         advisor.show(win.map, result);

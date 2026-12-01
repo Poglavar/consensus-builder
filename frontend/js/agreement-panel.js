@@ -314,10 +314,11 @@
     // immutable, so it has no Edit (a change is a new agreement). Bet appears when the markets offer
     // one on the agreement (window.AgreementBets.available).
     // plan: { cid, title } of the agreement's plan; its button opens the plan's Designs tab.
-    function actionsHtml({ canPropose = false, published = false, canBet = false, canCounter = false, readOnly = false, plan = null } = {}, tr = t) {
+    function actionsHtml({ canPropose = false, published = false, canBet = false, canCounter = false, readOnly = false, plan = null, canEffects = false } = {}, tr = t) {
         canPropose = canPropose && !readOnly;
         return '<div class="agreement-panel-actions">'
             + (plan ? `<button type="button" class="btn" data-agreement-action="plan" title="${esc(recordLabel().label(plan.title, plan.cid))}"><i class="fas cb-icon-plan" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.seePlan', 'See plan'))}</button>` : '')
+            + (plan && canEffects ? `<button type="button" class="btn" data-agreement-action="effects" data-neighbour-effects-control="${canEffects === 'code' ? 'plan-code' : ''}"${canEffects === 'pending' ? ' hidden' : ''}><i class="fas fa-sun" aria-hidden="true"></i> ${esc(tr('neighbourEffects.title', 'Effects on neighbours'))}</button>` : '')
             + (canPropose ? `<button type="button" class="btn btn-primary" data-agreement-action="propose"><i class="fas fa-paper-plane" aria-hidden="true"></i> ${esc(tr('agreement.publish.propose', 'Propose'))}</button>` : '')
             // A proposed agreement's link, with the share dialog's posting options.
             + (published ? `<button type="button" class="btn" data-agreement-action="share"><i class="fas fa-share-alt" aria-hidden="true"></i> ${esc(tr('panel.proposal.actions.share', 'Share'))}</button>` : '')
@@ -326,6 +327,7 @@
             + (canCounter ? `<button type="button" class="btn" data-agreement-action="counter"><i class="fas fa-reply" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.counter', 'Counter-agreement'))}</button>` : '')
             + `<button type="button" class="btn" data-agreement-action="download"><i class="fas fa-download" aria-hidden="true"></i> ${esc(tr('common.download', 'Download'))}</button>`
             + `<button type="button" class="btn" data-agreement-action="record"><i class="fas fa-file-lines" aria-hidden="true"></i> ${esc(tr('agreement.record.open', 'Agreement record'))}</button>`
+            + (plan && canEffects ? '<section class="neighbour-effects agreement-panel-effects" data-agreement-effects role="status" aria-live="polite" hidden></section>' : '')
             + '</div>';
     }
 
@@ -1180,9 +1182,13 @@
                     + ledgerHtml(ledger, t, { title: t('agreement.panel.ledger.byParty', 'By parcel party'), collapsible: true, open: true })
                     + personsHtml(persons, t, { title: t('agreement.panel.ledger.byPerson', 'By person'), collapsible: true }) } : {}) };
             if (!(state.tab in panels)) state.tab = 'decision';
+            const hasCodeGuides = !!(agreement.plan && win.StreetCode?.claimedCodes(agreement.plan.content)?.some(set => set.neighbourGuides));
+            const canEffects = !!(agreement.plan && win.PlanAnalysisControls && win.NeighbourEffectsAdvisor)
+                ? (hasCodeGuides ? 'code' : win.NeighbourEffectsAdvisor.applies() ? 'ready' : 'pending')
+                : false;
             return (win.CommunityConsultation ? win.CommunityConsultation.picturesHtml(state.remote) : '')
                 + actionsHtml({ canPropose: current && !published, published, canBet: binding && agreement.rule.electorate !== 'investors' && betAvailable(agreement), canCounter: true, readOnly,
-                plan: agreement.plan ? { cid: agreement.plan.cid, title: agreement.plan.content?.title } : null })
+                plan: agreement.plan ? { cid: agreement.plan.cid, title: agreement.plan.content?.title } : null, canEffects })
                 + tabbedHtml(panels, state.tab, t, counts);
         }
 
@@ -2209,7 +2215,7 @@
             const actionName = action.getAttribute('data-agreement-action');
             const fundingAction = state.agreement?.rule?.electorate === 'investors' && ['contract', 'refresh-funding', 'mint', 'confirm-funding', 'attest', 'execute', 'cancel', 'expire'].includes(actionName);
             // A lens member confirms from a shared link too (confirm-member needs no local designs).
-            if (state.readOnlyAgreement && !fundingAction && !['close', 'link', 'plan', 'scheme-guide', 'counter', 'download', 'record', 'confirm-member'].includes(actionName)) return;
+            if (state.readOnlyAgreement && !fundingAction && !['close', 'link', 'plan', 'effects', 'scheme-guide', 'counter', 'download', 'record', 'confirm-member'].includes(actionName)) return;
             switch (actionName) {
                 case 'close': close(); break;
                 case 'contract': {
@@ -2230,6 +2236,18 @@
                     await Promise.resolve();
                     const body = doc.querySelector('#click-stack.visible .is-selected .click-stack__body, #three-click-stack.visible .is-selected .click-stack__body');
                     win.ClickStackNavigation?.selectPage(body, 'actions');
+                }).catch(error => win.showStyledAlert(error.message)); break;
+                case 'effects': win.BusyControl.track(action, async () => {
+                    const agreement = state.agreement;
+                    const section = state.panel?.querySelector('[data-agreement-effects]');
+                    if (!agreement?.plan || !section || !win.PlanAnalysisControls) return;
+                    section.hidden = false;
+                    const getPlan = async () => ({
+                        ...(agreement.plan.content ? agreement.plan : await win.NamedPlans.fetchPlan(agreement.plan.cid)),
+                        ...(agreement.published ? { published: true } : {})
+                    });
+                    const multipleBasisPoints = agreement.rule?.neighbourCompensation?.multipleBasisPoints ?? null;
+                    await win.PlanAnalysisControls.runEffects(win, getPlan, section, { multipleBasisPoints });
                 }).catch(error => win.showStyledAlert(error.message)); break;
                 case 'propose': win.BusyControl.track(action, () => propose()); break;
                 case 'share': share(); break;
