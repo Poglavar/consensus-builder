@@ -12,7 +12,7 @@ import { openAndClosePopup } from '../helpers/controls';
 const FRONTEND = path.resolve(__dirname, '../../frontend');
 const PAGES = fs.readdirSync(FRONTEND).filter(name => name.endsWith('.html') && name !== 'index.html').sort();
 
-type Link = { index: number; href: string; target: string; download: boolean; text: string };
+type Link = { index: number; href: string; target: string; download: boolean; text: string; source: string };
 
 // Fallback content inside <video>, <audio> or <noscript> is never shown while the browser supports them,
 // and an anchor with a button role is a button (its own specs press it).
@@ -22,8 +22,13 @@ async function linksOf(page: Page): Promise<Link[]> {
   return page.locator(SHOWN).evaluateAll(anchors => anchors.map((anchor, index) => ({
     index, href: (anchor as HTMLAnchorElement).href, target: anchor.getAttribute('target') || '',
     download: anchor.hasAttribute('download'), text: (anchor.textContent || anchor.getAttribute('aria-label') || '').trim().slice(0, 60),
+    // The coverage server marks each link with its source site; plain runs fall back to the address.
+    source: anchor.getAttribute('data-ui-control') || (anchor as HTMLAnchorElement).href,
   })));
 }
+
+// A table of records repeats one source link per row: follow each source site (or address) once.
+const oncePerSource = (links: Link[]) => links.filter((link, index) => links.findIndex(other => other.source === link.source) === index);
 
 // Documents on other origins get a stub page; scripts, styles and data keep their normal routes.
 async function stubOtherSites(page: Page, appOrigin: string) {
@@ -41,11 +46,14 @@ for (const file of PAGES) {
     const appOrigin = new URL(baseURL!).origin;
     await stubOtherSites(page, appOrigin);
     const pageUrl = `/${file}`;
-    await page.goto(pageUrl);
-    const links = await linksOf(page);
+    // Pages that read their data first (the coverage report, the source explorer) show their links once it
+    // has arrived; a page that keeps polling never goes idle, so this wait is bounded.
+    const open = async () => { await page.goto(pageUrl); await page.waitForLoadState('networkidle', { timeout: 30_000 }).catch(() => {}); };
+    await open();
+    const links = oncePerSource(await linksOf(page));
     for (const link of links) {
       await test.step(`${link.text || link.href} → ${link.href}`, async () => {
-        if (page.url() !== new URL(pageUrl, appOrigin).href) await page.goto(pageUrl);
+        if (page.url() !== new URL(pageUrl, appOrigin).href) await open();
         const anchor = page.locator(SHOWN).nth(link.index);
         // A link inside a closed disclosure is reached the way a reader reaches it: by opening it.
         const closed = await anchor.evaluate(a => { const list: number[] = []; for (let d = a.closest('details'); d; d = d.parentElement?.closest('details') || null) if (!(d as HTMLDetailsElement).open) list.unshift(Array.from(document.querySelectorAll('details')).indexOf(d as HTMLDetailsElement)); return list; });
@@ -64,11 +72,22 @@ for (const file of PAGES) {
           if (id) expect(await page.evaluate(id => !!(document.getElementById(id) || document.getElementsByName(id)[0]), id), `#${id} exists on ${file}`).toBe(true);
           return;
         }
+        if (link.download) {
+          // A same-origin download link: headed Chrome under the coverage harness reports no download event
+          // for it (headless does), so the link is followed and the file it names must be served.
+          await follow();
+          const response = await page.request.get(link.href);
+          expect(response.status(), `${link.href} answers`).toBeLessThan(400);
+          return;
+        }
         const check = async (target: Page) => {
           // A file the browser cannot show (subtitles, data) is saved instead of opened.
           const saved = target.waitForEvent('download').then(download => download.url());
-          const opened = target.waitForURL(url => url.href === link.href, { waitUntil: 'commit' }).then(() => target.url());
-          expect(await Promise.any([saved, opened])).toBe(link.href);
+          // Chrome upgrades a plain http address to https when the site offers it.
+          const same = (href: string) => href === link.href || (link.href.startsWith('http:') && href === link.href.replace(/^http:/, 'https:'));
+          const opened = target.waitForURL(url => same(url.href), { waitUntil: 'commit' }).then(() => target.url());
+          const reached = await Promise.any([saved, opened]).catch((error: AggregateError) => { throw new Error(`${link.href} neither opened nor saved: ${error.errors.map(e => e.message.split('\n')[0]).join(' | ')}`); });
+          expect(same(reached), `${link.href} opened`).toBe(true);
           if (new URL(link.href).origin === appOrigin) {
             const response = await target.request.get(link.href);
             expect(response.status(), `${link.href} answers`).toBeLessThan(400);

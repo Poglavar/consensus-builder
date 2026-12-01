@@ -1,12 +1,15 @@
 import { test, expect } from '../helpers/fixtures';
 import { clickMapPoint, expandStackSection, openCity, PARCEL_ID } from '../helpers/runtime';
+import { clickSheetButton } from '../helpers/app';
 
 test('a phone map click leads to a saved park at the top of Designs', async ({ mockApi: page }) => {
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await openCity(page);
-  // Lists, Activity, Bets and Market (the property market sheet, c582eaa31).
-  await expect(page.locator('#map-shell-bottom-right').getByRole('button')).toHaveCount(4);
+  // Phones show one navigation launcher (122e822c7) whose tray holds Lists, Activity, Bets and Market
+  // (the property market sheet, c582eaa31).
+  await expect(page.locator('#map-shell-bottom-right').getByRole('button')).toHaveCount(1);
+  await expect(page.locator('#map-navigation-tray button')).toHaveCount(4);
   await clickMapPoint(page, 15.9822, 45.80025);
   await expandStackSection(page, 'parcels');
   const park = page.locator('#click-stack').getByRole('button', { name: 'Park', exact: true });
@@ -19,7 +22,7 @@ test('a phone map click leads to a saved park at the top of Designs', async ({ m
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect.poll(localPark).toMatchObject({ proposalId, applied: true });
   await page.getByRole('button', { name: 'Close inspector', exact: true }).click();
-  await page.getByRole('button', { name: 'Lists', exact: true }).click();
+  await clickSheetButton(page, 'proposals-button');
   await expect(page.getByRole('button', { name: 'Create plan', exact: true })).toBeVisible();
   await expect(page.locator('#proposal-list-host .lists-item').first()).toContainText(title);
 });

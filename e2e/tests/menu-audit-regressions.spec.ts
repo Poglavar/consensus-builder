@@ -191,7 +191,8 @@ test('phone menus fit the viewport and dismiss; Designs separates publication fr
   await page.setViewportSize({ width: 390, height: 844 });
   await openCity(page);
   for (const id of ['layers', 'settings', 'measurement', 'proposals', 'bets', 'activity']) {
-    await page.locator(`#${id}-button`).click();
+    // Phones reach the destinations through the navigation launcher (122e822c7).
+    await clickSheetButton(page, `${id}-button`);
     const sheet = page.locator(`#${id}-sheet`);
     await expect(sheet).toBeVisible();
     const box = await sheet.boundingBox();

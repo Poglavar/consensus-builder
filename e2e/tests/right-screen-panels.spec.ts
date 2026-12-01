@@ -1,5 +1,6 @@
 import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel } from '../helpers/runtime';
+import { clickSheetButton } from '../helpers/app';
 
 for (const width of [1600, 1000, 390]) {
   test(`right screen panels share the stack width and stay within the viewport at ${width}px`, async ({ mockApi: page }, testInfo) => {
@@ -19,7 +20,8 @@ for (const width of [1600, 1000, 390]) {
     const barBefore = await page.locator('#map-shell-bottom-right').boundingBox();
     for (const name of ['settings', 'proposals']) {
       const panel = page.locator(`#${name}-sheet`);
-      await page.locator(`#${name}-button`).click();
+      // Phones reach the destinations through the navigation launcher (122e822c7).
+      await clickSheetButton(page, `${name}-button`);
       await expect(panel).toBeVisible();
       const box = await panel.boundingBox();
       if (!box) throw new Error(`${name} did not open`);

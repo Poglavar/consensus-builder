@@ -11543,7 +11543,16 @@
       "source": "how-to-use-buildings.html",
       "markup": "<a href=\"videos/howto/2026-10-26/freeform.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-buildings.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/freeform\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-c62eea3d08bf7d-1",
@@ -11564,7 +11573,16 @@
       "source": "how-to-use-buildings.html",
       "markup": "<a href=\"videos/howto/2026-10-26/block.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-buildings.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/block\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-99412a345c3094-1",
@@ -11585,7 +11603,16 @@
       "source": "how-to-use-buildings.html",
       "markup": "<a href=\"videos/howto/2026-10-26/row.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-buildings.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/row\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-64f95fbddf10b8-1",
@@ -11606,7 +11633,16 @@
       "source": "how-to-use-buildings.html",
       "markup": "<a href=\"videos/howto/2026-10-26/detached.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-buildings.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/detached\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-d4c733cbc60720-1",
@@ -11669,7 +11705,16 @@
       "source": "how-to-use-park-square.html",
       "markup": "<a href=\"videos/howto/2026-10-26/park.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-park-square.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/park\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-5e2329eb7d4430-1",
@@ -11690,7 +11735,16 @@
       "source": "how-to-use-park-square.html",
       "markup": "<a href=\"videos/howto/2026-10-26/square.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-park-square.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/square\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-6d85137bd2ffb0-1",
@@ -11711,7 +11765,16 @@
       "source": "how-to-use-park-square.html",
       "markup": "<a href=\"videos/howto/2026-10-26/lake.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-park-square.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/lake\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-e0c971a14a8ec2-1",
@@ -11781,7 +11844,16 @@
       "source": "how-to-use-reparcellization.html",
       "markup": "<a href=\"videos/howto/2026-10-26/readjustment.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-reparcellization.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/readjustment\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-7d87bf489d2225-1",
@@ -11844,7 +11916,16 @@
       "source": "how-to-use-road.html",
       "markup": "<a href=\"videos/howto/2026-10-26/road.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-road.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/road\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-f05b7bc4ab3929-1",
@@ -11865,7 +11946,16 @@
       "source": "how-to-use-road.html",
       "markup": "<a href=\"videos/howto/2026-10-26/track.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-road.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/track\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-33c3d74be89c96-1",
@@ -11886,7 +11976,16 @@
       "source": "how-to-use-road.html",
       "markup": "<a href=\"videos/howto/2026-10-26/station.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-road.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/station\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-716b5c5d71cf11-1",
@@ -11949,7 +12048,16 @@
       "source": "how-to-use-views.html",
       "markup": "<a href=\"videos/howto/2026-10-26/block.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-views.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/block\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-ff46395d1338fd-1",
@@ -11977,7 +12085,16 @@
       "source": "how-to-use-views.html",
       "markup": "<a href=\"videos/howto/2026-10-26/counterproposal.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "how-to-use-views.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/counterproposal\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-368021cb2a2f4a-1",
@@ -12717,7 +12834,7 @@
             "parcel-build-btn--buildings"
           ],
           "attrs": {
-            "data-parcel-tool": "buildings"
+            "onclick": "BusyControl.track(this, () => startParcelBuildTool('buildings'))"
           }
         },
         {
@@ -12726,7 +12843,7 @@
             "parcel-build-btn--row"
           ],
           "attrs": {
-            "data-parcel-tool": "row"
+            "onclick": "BusyControl.track(this, () => startParcelBuildTool('row'))"
           }
         },
         {
@@ -12735,7 +12852,7 @@
             "parcel-build-btn--parcelBased"
           ],
           "attrs": {
-            "data-parcel-tool": "parcelBased"
+            "onclick": "BusyControl.track(this, () => startParcelBuildTool('parcelBased'))"
           }
         },
         {
@@ -12744,7 +12861,7 @@
             "parcel-build-btn--single"
           ],
           "attrs": {
-            "data-parcel-tool": "single"
+            "onclick": "BusyControl.track(this, () => startParcelBuildTool('single'))"
           }
         },
         {
@@ -12753,7 +12870,7 @@
             "parcel-build-btn--parcel-layout"
           ],
           "attrs": {
-            "data-parcel-tool": "parcel-layout"
+            "onclick": "BusyControl.track(this, () => startParcelBuildTool('parcel-layout'))"
           }
         },
         {
@@ -12762,7 +12879,7 @@
             "parcel-build-btn--park"
           ],
           "attrs": {
-            "data-parcel-tool": "park"
+            "onclick": "BusyControl.track(this, () => startParcelBuildTool('park'))"
           }
         },
         {
@@ -12771,7 +12888,7 @@
             "parcel-build-btn--square"
           ],
           "attrs": {
-            "data-parcel-tool": "square"
+            "onclick": "BusyControl.track(this, () => startParcelBuildTool('square'))"
           }
         },
         {
@@ -12780,79 +12897,87 @@
             "parcel-build-btn--lake"
           ],
           "attrs": {
-            "data-parcel-tool": "lake"
+            "onclick": "BusyControl.track(this, () => startParcelBuildTool('lake'))"
           }
         },
         {
           "name": "Open Block design editor",
           "classes": [
-            "parcel-build-btn"
+            "parcel-build-btn",
+            "parcel-build-btn--buildings"
           ],
           "attrs": {
-            "data-parcel-tool": "parcel-build-btn"
+            "onclick": "BusyControl.track(this, () => SiteTool.build('buildings'))"
           }
         },
         {
           "name": "Open Row houses plot flow",
           "classes": [
-            "parcel-build-btn"
+            "parcel-build-btn",
+            "parcel-build-btn--row"
           ],
           "attrs": {
-            "data-parcel-tool": "parcel-build-btn"
+            "onclick": "BusyControl.track(this, () => SiteTool.build('row'))"
           }
         },
         {
           "name": "Open Detached plot flow",
           "classes": [
-            "parcel-build-btn"
+            "parcel-build-btn",
+            "parcel-build-btn--parcelBased"
           ],
           "attrs": {
-            "data-parcel-tool": "parcel-build-btn"
+            "onclick": "BusyControl.track(this, () => SiteTool.build('parcelBased'))"
           }
         },
         {
           "name": "Open Freeform design editor",
           "classes": [
-            "parcel-build-btn"
+            "parcel-build-btn",
+            "parcel-build-btn--single"
           ],
           "attrs": {
-            "data-parcel-tool": "parcel-build-btn"
+            "onclick": "BusyControl.track(this, () => SiteTool.build('single'))"
           }
         },
         {
           "name": "Open Subdivide on a site with open ground",
           "classes": [
-            "parcel-build-btn"
+            "parcel-build-btn",
+            "parcel-build-btn--parcel-layout"
           ],
           "attrs": {
-            "data-parcel-tool": "parcel-build-btn"
+            "onclick": "BusyControl.track(this, () => SiteTool.build('parcel-layout'))"
           }
         },
         {
           "name": "Create a Park on the authored site",
           "classes": [
-            "parcel-build-btn"
+            "parcel-build-btn",
+            "parcel-build-btn--park"
           ],
           "attrs": {
-            "data-parcel-tool": "parcel-build-btn"
+            "onclick": "BusyControl.track(this, () => SiteTool.build('park'))"
           }
         },
         {
           "name": "Create a Square on the authored site",
           "classes": [
-            "parcel-build-btn"
+            "parcel-build-btn",
+            "parcel-build-btn--square"
           ],
           "attrs": {
-            "data-parcel-tool": "parcel-build-btn"
+            "onclick": "BusyControl.track(this, () => SiteTool.build('square'))"
           }
         },
         {
           "name": "Create a Lake on the authored site",
           "classes": [
-            "parcel-build-btn"
+            "parcel-build-btn",
+            "parcel-build-btn--lake"
           ],
           "attrs": {
-            "data-parcel-tool": "parcel-build-btn"
+            "onclick": "BusyControl.track(this, () => SiteTool.build('lake'))"
           }
         }
       ],
@@ -12871,7 +12996,7 @@
             "parcel-transport-btn--roadInParcel"
           ],
           "attrs": {
-            "data-parcel-tool": "roadInParcel"
+            "onclick": "BusyControl.track(this, () => startParcelTransportTool('roadInParcel'))"
           },
           "interaction": "click"
         },
@@ -12881,7 +13006,7 @@
             "parcel-transport-btn--roadInParcel"
           ],
           "attrs": {
-            "data-parcel-tool": "roadInParcel"
+            "onclick": "BusyControl.track(this, () => SiteTool.transport('roadInParcel'))"
           },
           "interaction": "click"
         },
@@ -12891,7 +13016,8 @@
             "parcel-transport-btn--roadStation"
           ],
           "attrs": {
-            "data-parcel-tool": "roadStation"
+            "data-station-type": "bus",
+            "onclick": "BusyControl.track(this, () => startParcelTransportTool('roadStation'))"
           },
           "interaction": "click"
         },
@@ -12901,7 +13027,8 @@
             "parcel-transport-btn--roadStation"
           ],
           "attrs": {
-            "data-parcel-tool": "roadStation"
+            "data-station-type": "bus",
+            "onclick": "BusyControl.track(this, () => SiteTool.transport('roadStation'))"
           },
           "interaction": "click"
         },
@@ -12911,7 +13038,8 @@
             "parcel-transport-btn--trackStation"
           ],
           "attrs": {
-            "data-parcel-tool": "trackStation"
+            "data-station-type": "track",
+            "onclick": "BusyControl.track(this, () => startParcelTransportTool('trackStation'))"
           },
           "interaction": "click"
         },
@@ -12921,7 +13049,8 @@
             "parcel-transport-btn--trackStation"
           ],
           "attrs": {
-            "data-parcel-tool": "trackStation"
+            "data-station-type": "track",
+            "onclick": "BusyControl.track(this, () => SiteTool.transport('trackStation'))"
           },
           "interaction": "click"
         },
@@ -12931,7 +13060,7 @@
             "parcel-transport-btn--road"
           ],
           "attrs": {
-            "data-parcel-tool": "road"
+            "onclick": "BusyControl.track(this, () => startParcelTransportTool('road'))"
           },
           "interaction": "click"
         },
@@ -12941,7 +13070,7 @@
             "parcel-transport-btn--road"
           ],
           "attrs": {
-            "data-parcel-tool": "road"
+            "onclick": "BusyControl.track(this, () => SiteTool.transport('road'))"
           },
           "interaction": "click"
         },
@@ -12951,7 +13080,7 @@
             "parcel-transport-btn--track"
           ],
           "attrs": {
-            "data-parcel-tool": "track"
+            "onclick": "BusyControl.track(this, () => startParcelTransportTool('track'))"
           },
           "interaction": "click"
         },
@@ -12961,7 +13090,7 @@
             "parcel-transport-btn--track"
           ],
           "attrs": {
-            "data-parcel-tool": "track"
+            "onclick": "BusyControl.track(this, () => SiteTool.transport('track'))"
           },
           "interaction": "click"
         }
@@ -13200,7 +13329,16 @@
       "source": "kako-koristiti-cesta.html",
       "markup": "<a href=\"videos/howto/2026-10-26/road.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-cesta.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/road\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-05bf437054263e-1",
@@ -13221,7 +13359,16 @@
       "source": "kako-koristiti-cesta.html",
       "markup": "<a href=\"videos/howto/2026-10-26/track.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-cesta.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/track\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-9783384cac7b38-1",
@@ -13242,7 +13389,16 @@
       "source": "kako-koristiti-cesta.html",
       "markup": "<a href=\"videos/howto/2026-10-26/station.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-cesta.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/station\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-2ea59ea3f2f022-1",
@@ -13305,7 +13461,16 @@
       "source": "kako-koristiti-park-trg.html",
       "markup": "<a href=\"videos/howto/2026-10-26/park.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-park-trg.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/park\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-613cb87ee24523-1",
@@ -13326,7 +13491,16 @@
       "source": "kako-koristiti-park-trg.html",
       "markup": "<a href=\"videos/howto/2026-10-26/square.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-park-trg.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/square\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-21151063fa041f-1",
@@ -13347,7 +13521,16 @@
       "source": "kako-koristiti-park-trg.html",
       "markup": "<a href=\"videos/howto/2026-10-26/lake.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-park-trg.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/lake\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-2cbeafc4292811-1",
@@ -13417,7 +13600,16 @@
       "source": "kako-koristiti-prikazi.html",
       "markup": "<a href=\"videos/howto/2026-10-26/block.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-prikazi.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/block\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-29b4153d6096aa-1",
@@ -13445,7 +13637,16 @@
       "source": "kako-koristiti-prikazi.html",
       "markup": "<a href=\"videos/howto/2026-10-26/counterproposal.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-prikazi.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/counterproposal\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-cc1f2fb2fd7373-1",
@@ -13515,7 +13716,16 @@
       "source": "kako-koristiti-reparcelacija.html",
       "markup": "<a href=\"videos/howto/2026-10-26/readjustment.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-reparcelacija.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/readjustment\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-286f3832a887e1-1",
@@ -13578,7 +13788,16 @@
       "source": "kako-koristiti-zgrade.html",
       "markup": "<a href=\"videos/howto/2026-10-26/freeform.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-zgrade.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/freeform\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-aaf074a355d463-1",
@@ -13599,7 +13818,16 @@
       "source": "kako-koristiti-zgrade.html",
       "markup": "<a href=\"videos/howto/2026-10-26/block.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-zgrade.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/block\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-cdc3cb45dc00f8-1",
@@ -13620,7 +13848,16 @@
       "source": "kako-koristiti-zgrade.html",
       "markup": "<a href=\"videos/howto/2026-10-26/row.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-zgrade.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/row\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-0af4d82b1fd852-1",
@@ -13641,7 +13878,16 @@
       "source": "kako-koristiti-zgrade.html",
       "markup": "<a href=\"videos/howto/2026-10-26/detached.mp4\">",
       "interaction": "click",
-      "controlType": "link"
+      "controlType": "link",
+      "exempt": "Fallback content inside <video>: browsers that play the video never show it.",
+      "mustRemainInactive": true,
+      "guards": [
+        {
+          "source": "kako-koristiti-zgrade.html",
+          "pattern": "<video\\b[^>]*>(?:(?!</video>)[\\s\\S])*?<a href=\"videos/howto/2026-10-26/detached\\.mp4\">",
+          "occurrences": 1
+        }
+      ]
     },
     {
       "id": "control-0440af5a1e7dc3-1",
