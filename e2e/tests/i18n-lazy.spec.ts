@@ -17,6 +17,8 @@ for (const example of [
     const heading = page.locator(example.page === 'parcel-coverage-report' ? '#report-title' : 'h1');
     await expect(heading).toHaveText(example.heading);
     expect(requested.sort()).toEqual(['en', example.lang].sort());
+    // The coverage report parses and renders its 6 MB data after the title; the page is busy until then.
+    if (example.page === 'parcel-coverage-report') await expect(page.locator('#report-content')).toBeVisible({ timeout: 30_000 });
     await selectNativeOption(page.locator(example.selector), example.page === 'parcel-coverage-report' ? 'en' : 'en-US');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     expect(requested).toHaveLength(2);

@@ -120,5 +120,16 @@ test.describe('Government plan and road analysis controls @features', () => {
     await expect(page.locator('#measurements-tab')).toBeVisible();
     await expect(page.locator('#tools-tab')).toBeHidden();
     await expect(page.locator('#info-content')).toContainText(PARCEL_ID);
+    // Each of the standalone panel's other tabs shows its own page and hides the one before it.
+    let shown = page.locator('#measurements-tab');
+    for (const tab of ['propose-tab', 'proposals-tab', 'ownership-tab', 'tools-tab']) {
+      const button = parcelPanel.locator(`#parcel-${tab}-button`);
+      await expect(button).toBeVisible();
+      await button.click();
+      await expect(button).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator(`#${tab}`)).toBeVisible();
+      await expect(shown).toBeHidden();
+      shown = page.locator(`#${tab}`);
+    }
   });
 });
