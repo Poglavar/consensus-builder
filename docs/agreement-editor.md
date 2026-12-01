@@ -320,8 +320,22 @@ absent, so agreements without neighbours keep their CIDs and context hashes.
 affected, an unknown effect or right, another right without a note, a malformed reading, amounts
 that are not whole cents of at least 0, a loss without its stater, compensation without a stated
 loss under a multiple other than 1×, a compensation whose consideration is not the multiple of its
-loss, a preset whose multiple differs, and affected parcels outside an owners' agreement. The
+loss, a preset whose multiple differs, and affected parcels in a crowdfunding agreement. The
 dialog, `validateAgreementContent` and MCP give the same message.
+
+A community vote (a street vote or a block vote) carries the same `affected` list and
+`rule.neighbourCompensation`, with compensation only: Strong Suburbs pays neighbours on other streets
+built over beyond 30° from their boundary without their consent (paras 54–57), so the vote's pass
+rule is unchanged and `approvalSubject` names no waiver parcels. `settle` derives each payment as
+it does for owners (the multiple × the stated loss) but writes no money line, since a vote moves no
+cash: the payment stays on the entry as a term of the vote, which the sponsor (the proposer) pays
+if it passes. `affectedIssues` (run by `validate` for a vote, and by `validateAgreementContent`)
+also refuses a waiver in a vote (`affected-vote-waiver`) and a plot of the voted block
+(`affected-voter`). Plots on the voted street are voters (paras 51–52); the record cannot refuse
+them, because a street reference lists only its corner plots, so the editor keeps the street last
+picked with Street here out of the measured candidates and a corner plot stays eligible (para 80.3).
+Waivers of the light planes (paras 35, 52) stay in the owners' agreement on the same plan.
+Published votes keep their CIDs; a vote gains neighbours only by publishing a new one.
 
 The editor's **Neighbours** tab (last of five) has **Find affected neighbours**, which measures the
 plan as the plan panel's Effects on neighbours does and lists its plots with tick boxes (those
@@ -329,14 +343,24 @@ beyond a guide ticked; input parcels and parcels already added disabled), **Add 
 **Add a neighbouring parcel by its id** for places without neighbour guides. Each neighbour is a card
 with Case, Rights given, a note, its readings, Stated loss, Loss stated by, Valuer reference and
 Payment (read-only while it follows a stated loss). Rules has **Compensation to neighbours** (1×,
-the Strong Suburbs preset with its source, or another multiple). Persons marks neighbour parties;
-the agreement panel's Persons tab, the agreement record and What you sign list the neighbours and
-their terms; the approval card lists each waiver as approved or pending.
+the Strong Suburbs preset with its source, or another multiple), for an owners' agreement under
+its compensation and for a vote on its own. In a vote the tab opens with a note that compensation
+needs no consent and the voted street's or block's plots are voters; Case offers compensation only,
+measured plots are added as compensation, and the voted plots are listed but disabled ("on the
+voted street or block: a voter"). Persons marks neighbour parties;
+the agreement panel's Persons tab (a vote's Decisions tab), the agreement record and What you sign
+list the neighbours and their terms (Neighbour, Case, Rights given, Readings when added, Stated
+loss, Neighbour's payment), the multiple with its preset's source and, for a vote, that the
+payments are terms of the vote; the approval card lists each waiver as approved or pending. An
+agreement opened from the index (`/agreements/<cid>`) keeps its `affected` list.
 
 MCP parity: `ugt_draft_agreement` and `ugt_edit_agreement` take `affected` (the whole list; an edit
 replaces it, null removes all) and `neighbourCompensation` (null returns to 1×);
 `ugt_inspect_agreement` returns `affected`, `neighbourCompensation` and the parties with neighbours
-marked `affected`. MCP has no effects tool, so an agent states readings itself when it has them.
+marked `affected`. A `community-vote` draft or edit takes the same `affected` and
+`neighbourCompensation` (compensation only) and inspection returns them; turning an owners'
+agreement into a vote keeps them. MCP has no effects tool, so an agent states readings itself when
+it has them.
 
 ## Value-basis settlement and scheme distribution rules (2026-10-28)
 

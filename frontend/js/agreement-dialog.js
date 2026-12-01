@@ -208,35 +208,42 @@
     // is owed compensation instead, unless it lies on the street the plan is for (`onStreet`): those
     // neighbours consent (paras 51–52), they are not compensated. A corner plot of that street
     // (`corner`, also on another street) is compensated as a house not on the street (para 80.3).
-    function affectedEntry(snapshot, { compensated = false, onStreet = false, corner = false } = {}) {
-        const owed = compensated && (!onStreet || corner) && Array.isArray(snapshot.readings) && snapshot.readings.some(reading => reading.kind === 'boundary' && reading.grade === 'fail');
+    // A community vote (`vote`) takes no waivers: every neighbour it lists is compensated.
+    function affectedEntry(snapshot, { compensated = false, onStreet = false, corner = false, vote = false } = {}) {
+        const owed = vote || (compensated && (!onStreet || corner) && Array.isArray(snapshot.readings) && snapshot.readings.some(reading => reading.kind === 'boundary' && reading.grade === 'fail'));
         return { parcelId: idOf(snapshot.parcelId), effect: owed ? 'compensation' : 'waiver', rights: Array.isArray(snapshot.rights) ? snapshot.rights.slice() : [],
             note: null, readings: Array.isArray(snapshot.readings) ? snapshot.readings.slice() : [], loss: null, considerationCents: 0 };
     }
 
     // After measuring: a tick box per affected plot (those beyond a guide ticked), the plots already
-    // added or among the inputs disabled, and the action that adds the ticked ones.
-    function candidatesHtml(result, { ticked = new Set(), addedIds = new Set(), inputIds = new Set() } = {}) {
+    // added or among the inputs disabled, and the action that adds the ticked ones. In a community
+    // vote (`vote`) the plots of the voted street or block (`voterIds`, corners excluded) are voters
+    // and disabled too, and each plot is added as compensation.
+    function candidatesHtml(result, { ticked = new Set(), addedIds = new Set(), inputIds = new Set(), voterIds = new Set(), vote = false } = {}) {
         const lots = result && Array.isArray(result.lots) ? result.lots : [];
         if (!lots.length) return '';
+        const isTaken = id => addedIds.has(id) || inputIds.has(id) || voterIds.has(id);
         const rows = lots.map(lot => {
             const id = idOf(lot.id);
-            const taken = addedIds.has(id) || inputIds.has(id);
+            const taken = isTaken(id);
             const grade = GRADE_TEXT[lot.status] ? GRADE_TEXT[lot.status]() : '';
             const label = t('agreement.neighbours.candidate', 'Parcel {{parcelId}}, {{grade}}', { parcelId: id, grade })
-                + (addedIds.has(id) ? ` · ${t('agreement.neighbours.added', 'already in this agreement')}` : inputIds.has(id) ? ` · ${t('agreement.neighbours.isInput', 'an input parcel')}` : '');
+                + (addedIds.has(id) ? ` · ${t('agreement.neighbours.added', 'already in this agreement')}` : inputIds.has(id) ? ` · ${t('agreement.neighbours.isInput', 'an input parcel')}`
+                    : voterIds.has(id) ? ` · ${t('agreement.neighbours.isVoter', 'on the voted street or block: a voter')}` : '');
             return `<li><label class="proposal-editor-check"><input type="checkbox" data-agreement-neighbour-candidate="${esc(id)}"${ticked.has(id) && !taken ? ' checked' : ''}${taken ? ' disabled' : ''}> ${esc(label)}</label></li>`;
         }).join('');
-        const count = lots.filter(lot => ticked.has(idOf(lot.id)) && !addedIds.has(idOf(lot.id)) && !inputIds.has(idOf(lot.id))).length;
+        const count = lots.filter(lot => ticked.has(idOf(lot.id)) && !isTaken(idOf(lot.id))).length;
         return `<fieldset class="agreement-fieldset agreement-neighbour-candidates" data-agreement-neighbour-candidates-list><legend>${esc(t('agreement.neighbours.candidates', 'Add affected plots to this agreement'))}</legend>`
-            + `<p class="agreement-hint">${esc(t('agreement.neighbours.candidatesHint', 'Plots beyond a guide are ticked. Each is added as a waiver with its readings; set its terms below.'))}</p>`
+            + `<p class="agreement-hint">${esc(vote ? t('agreement.neighbours.candidatesVoteHint', 'Plots beyond a guide are ticked. Each is added as compensation with its readings; set its stated loss below.')
+                : t('agreement.neighbours.candidatesHint', 'Plots beyond a guide are ticked. Each is added as a waiver with its readings; set its terms below.'))}</p>`
             + `<ul class="agreement-neighbour-candidates__list">${rows}</ul>`
             + `<button type="button" class="btn btn-primary" data-agreement-action="neighbours-add-ticked"${count ? '' : ' disabled'}>${esc(t('agreement.neighbours.addTicked', 'Add ticked plots ({{count}})', { count }))}</button></fieldset>`;
     }
 
     // One affected parcel's terms: its case, the rights it gives, a note, its readings, a stated loss
     // and who stated it, and the payment (derived from the loss for compensation with a stated loss).
-    function affectedRowHtml(entry, { currency = '', multiple = 10000, rights = null, names = new Map() } = {}) {
+    // A community vote's Case offers compensation only (a waiver it still holds stays shown, refused).
+    function affectedRowHtml(entry, { currency = '', multiple = 10000, rights = null, names = new Map(), vote = false } = {}) {
         const id = idOf(entry.parcelId);
         const key = `affected-${id.replace(/[^A-Za-z0-9_-]/g, '_')}`;
         const field = (name, label, control) => `<label class="proposal-editor-field"><span>${esc(label)}</span>${control}</label>`;
@@ -249,7 +256,8 @@
             : `<p class="agreement-hint">${esc(t('agreement.neighbours.noReadings', 'No readings: added by its parcel id.'))}</p>`;
         return `<li class="agreement-affected" data-agreement-affected="${esc(id)}"><fieldset class="agreement-fieldset" aria-labelledby="${key}-legend">`
             + `<legend id="${key}-legend">${esc(ownersText(id, rights, names) === partyLabel(id) ? partyLabel(id) : `${partyLabel(id)}: ${ownersText(id, rights, names)}`)}</legend>`
-            + field('effect', t('agreement.neighbours.effectLabel', 'Case'), select('effect', entry.effect, [['waiver', EFFECT_TEXT.waiver()], ['compensation', EFFECT_TEXT.compensation()]]))
+            + field('effect', t('agreement.neighbours.effectLabel', 'Case'), select('effect', entry.effect,
+                [['waiver', EFFECT_TEXT.waiver()], ['compensation', EFFECT_TEXT.compensation()]].filter(([option]) => !vote || option === 'compensation' || option === entry.effect)))
             + `<fieldset class="agreement-affected__rights"><legend>${esc(t('agreement.neighbours.rights', 'Rights given'))}</legend>`
             + recordApi().AFFECTED_RIGHTS.map(right => `<label class="proposal-editor-check"><input type="checkbox" data-affected-right="${right}"${given.has(right) ? ' checked' : ''}> ${esc(RIGHT_TEXT[right]())}</label>`).join('')
             + '</fieldset>'
@@ -266,13 +274,15 @@
             + '</fieldset></li>';
     }
 
-    // The Neighbours tab's list and its add-by-id control; owners' agreements only.
+    // The Neighbours tab's list and its add-by-id control, for an owners' agreement or a community
+    // vote; a vote says that it compensates without consent and that its own street's plots vote.
     function neighboursHtml({ entries = [], electorate = 'owners', currency = '', multiple = 10000, rights = null, names = new Map() } = {}) {
-        if (electorate !== 'owners') return `<p class="agreement-notice">${esc(t('agreement.neighbours.ownersOnly', 'Affected neighbours are parties to an owners’ agreement only.'))}</p>`;
+        const vote = electorate === 'community';
         const list = entries.length
-            ? `<ul class="agreement-affected-list" data-agreement-affected-list>${entries.map(entry => affectedRowHtml(entry, { currency, multiple, rights, names })).join('')}</ul>`
+            ? `<ul class="agreement-affected-list" data-agreement-affected-list>${entries.map(entry => affectedRowHtml(entry, { currency, multiple, rights, names, vote })).join('')}</ul>`
             : `<p class="agreement-hint" data-agreement-affected-empty>${esc(t('agreement.neighbours.none', 'No affected neighbours yet.'))}</p>`;
-        return list + `<div class="agreement-neighbour-add"><label class="proposal-editor-field"><span>${esc(t('agreement.neighbours.byId', 'Add a neighbouring parcel by its id'))}</span>`
+        return (vote ? `<p class="agreement-hint" data-agreement-neighbours-vote>${esc(t('agreement.neighbours.voteHint', 'A vote compensates neighbours without their consent, so they do not change how it passes. Plots on the voted street or in the voted block are voters, not compensated; a corner plot also on another street can be. Each payment is a term of the vote.'))}</p>` : '')
+            + list + `<div class="agreement-neighbour-add"><label class="proposal-editor-field"><span>${esc(t('agreement.neighbours.byId', 'Add a neighbouring parcel by its id'))}</span>`
             + '<input type="text" data-agreement-neighbour-id autocomplete="off"></label>'
             + `<button type="button" class="btn" data-agreement-action="neighbour-add">${esc(t('agreement.neighbours.add', 'Add neighbour'))}</button></div>`;
     }
@@ -392,12 +402,13 @@
             allocations: owners ? outputs.map(output => ({ output: output.hash, to: allocationTo(chosen[output.hash]) })).filter(line => line.to) : [],
             money: { currency: state.currency || null, lines: [] },
             valuation: owners && settlement.method === 'value' ? valuationRows(values.valuation, inputs.parcels || [], outputs) : null,
-            // Neighbours who give a right and no land; their cash lines are derived by settle.
-            affected: owners && Array.isArray(values.affected) ? values.affected : [],
-            rule: owners
-                ? { electorate: 'owners', binding: values.binding === true, approvalConfig: state.approvalConfig || null, ...lensRule(state), settlement,
-                    ...(values.neighbourCompensation ? { neighbourCompensation: values.neighbourCompensation } : {}) }
-                : { electorate: 'community', binding: false, approvalConfig: null, lens: [] },
+            // Neighbours who give a right and no land; settle derives their payments (an owners'
+            // agreement's cash lines; a vote's terms, since a vote moves no cash).
+            affected: Array.isArray(values.affected) ? values.affected : [],
+            rule: {
+                ...(owners ? { electorate: 'owners', binding: values.binding === true, approvalConfig: state.approvalConfig || null, ...lensRule(state), settlement }
+                    : { electorate: 'community', binding: false, approvalConfig: null, lens: [] }),
+                ...(values.neighbourCompensation ? { neighbourCompensation: values.neighbourCompensation } : {}) },
             consultation: owners ? null : { organiser: values.organiser || null, participationUrl: values.participationUrl || null,
                 ...(values.voting ? { voting: values.voting } : {}) },
             deadline: deadlineFromDate(values.deadline)
@@ -433,7 +444,9 @@
         'affected-amount': () => t('agreement.errors.affectedAmount', 'A neighbour’s payment and stated loss must be amounts of at least 0, with who stated the loss.'),
         'affected-loss-required': () => t('agreement.errors.affectedLossRequired', 'Compensation is a multiple of a stated loss: state each compensated neighbour’s loss.'),
         'affected-consideration': () => t('agreement.errors.affectedConsideration', 'A compensated neighbour’s payment must be the set multiple of their stated loss.'),
-        'affected-electorate': () => t('agreement.errors.affectedElectorate', 'Only an owners’ agreement can carry affected neighbours.'),
+        'affected-electorate': () => t('agreement.errors.affectedElectorate', 'Only an owners’ agreement or a community vote can carry affected neighbours.'),
+        'affected-vote-waiver': () => t('agreement.errors.affectedVoteWaiver', 'A vote cannot take a waiver: choose compensation for every neighbour, or remove them.'),
+        'affected-voter': () => t('agreement.errors.affectedVoter', 'A plot of the voted block is a voter: remove it from Neighbours.'),
         'neighbour-multiple': () => t('agreement.errors.neighbourMultiple', 'Set a positive multiple of the stated loss for compensating neighbours.'),
         'no-designs': () => t('agreement.errors.noDesigns', 'Choose at least one design.'),
         'design-not-applied': () => t('agreement.errors.designNotApplied', 'Every design must be applied to the map.'),
@@ -1493,7 +1506,7 @@
             try { entries = draft().affected; } catch (_) { /* the validation names the problem */ }
             target.innerHTML = neighboursHtml({ entries, electorate: state.values.electorate, currency: state.currency,
                 multiple: api.lossMultipleOf({ neighbourCompensation: state.values.neighbourCompensation }), rights: state.approvalConfig?.rights, names: ownerNames() });
-            part('[data-agreement-action="neighbours-measure"]').disabled = state.values.electorate !== 'owners' || !state.plan || state.loading || !!state.landError;
+            part('[data-agreement-action="neighbours-measure"]').disabled = !['owners', 'community'].includes(state.values.electorate) || !state.plan || state.loading || !!state.landError;
             refocus(target, key);
             renderCandidates();
             renderTabLabels();
@@ -1503,11 +1516,23 @@
             if (!target) return;
             const key = focusKey(target);
             const result = state.neighbours.result;
-            target.innerHTML = state.values.electorate !== 'owners' || !result ? ''
+            const vote = state.values.electorate === 'community';
+            target.innerHTML = !['owners', 'community'].includes(state.values.electorate) || !result ? ''
                 : result.status === 'notApplicable' ? `<p class="agreement-hint">${esc(t('agreement.neighbours.noGuides', 'This place states no neighbour guides, so nothing is measured: add a neighbouring parcel by its id.'))}</p>`
                     : candidatesHtml(result, { ticked: state.neighbours.ticked, addedIds: new Set(state.values.affected.map(entry => idOf(entry.parcelId))),
-                        inputIds: new Set(state.land.inputs.parcels.map(parcel => idOf(parcel.parcelId))) });
+                        inputIds: new Set(state.land.inputs.parcels.map(parcel => idOf(parcel.parcelId))), voterIds: vote ? voterIds() : new Set(), vote });
             refocus(target, key);
+        }
+        // The voted street's plots (the street last picked with Street here, its corner plots aside)
+        // and the voted block's: the voters of a community vote, whom it never compensates.
+        function streetPlots() {
+            const pick = root.StreetPicker?.lastPick?.() || null;
+            const corners = new Set([...(pick?.reference?.corners || []), ...(state.values.voting?.street?.corners || [])].map(row => idOf(row.parcelId)));
+            return { street: new Set((pick?.cadastreIds || []).map(idOf)), corners };
+        }
+        function voterIds() {
+            const { street, corners } = streetPlots();
+            return new Set([...[...street].filter(id => !corners.has(id)), ...(state.values.voting?.block?.parcelIds || []).map(idOf)]);
         }
         // The default rights snapshot (local owners) follows the neighbours as it follows the land.
         function neighboursChanged() {
@@ -1618,7 +1643,9 @@
             source.innerHTML = setup().html({ config: state.approvalConfig, lens: state.lens, cadastreParcelIds: state.land.inputs.parcels.map(p => p.parcelId), heading: false, ...schemeView() });
             const container = part('[data-agreement-rule-form]'); container.replaceChildren(); container.hidden = !owners;
             const rules = source.querySelector('[data-approval-rules-card]'); if (owners && rules) container.appendChild(rules);
-            part('[data-agreement-settlement]').innerHTML = owners ? settlementHtml() : '';
+            // A vote settles no land; it keeps the multiple its compensated neighbours are paid.
+            part('[data-agreement-settlement]').innerHTML = owners ? settlementHtml()
+                : state.values.electorate === 'community' ? `<div data-agreement-neighbour-compensation>${neighbourCompensationHtml(state.values.neighbourCompensation)}</div>` : '';
             renderLens();
             part('[data-agreement-binding-control]').hidden = !owners;
             part('[data-agreement-binding]').disabled = !owners;
@@ -1782,14 +1809,14 @@
                 const ticked = state.neighbours.result.lots.filter(lot => state.neighbours.ticked.has(idOf(lot.id)));
                 const inputs = new Set(state.land.inputs.parcels.map(parcel => idOf(parcel.parcelId)));
                 // Plots along the street last picked with Street here are on the plan's own street;
-                // its corner plots are on another street too.
-                const pick = root.StreetPicker?.lastPick?.() || null;
-                const street = new Set((pick?.cadastreIds || []).map(idOf));
-                const corners = new Set((pick?.reference?.corners || []).map(row => idOf(row.parcelId)));
+                // its corner plots are on another street too. A vote's voters are never added.
+                const { street, corners } = streetPlots();
+                const vote = state.values.electorate === 'community';
+                const voters = vote ? voterIds() : new Set();
                 const compensated = state.neighbours.result.guides?.boundary?.effect === 'compensation';
-                const added = addAffected(ticked.filter(lot => !inputs.has(idOf(lot.id)))
+                const added = addAffected(ticked.filter(lot => !inputs.has(idOf(lot.id)) && !voters.has(idOf(lot.id)))
                     .map(lot => affectedEntry(root.NeighbourEffects.snapshot(lot, state.neighbours.result.guides),
-                        { compensated, onStreet: street.has(idOf(lot.id)), corner: corners.has(idOf(lot.id)) })));
+                        { compensated, onStreet: street.has(idOf(lot.id)), corner: corners.has(idOf(lot.id)), vote })));
                 // Said in the candidates' live region; focus goes to the first added parcel's terms.
                 part('[data-agreement-neighbour-candidates]').insertAdjacentHTML('afterbegin', `<p class="agreement-hint" role="status" data-agreement-neighbours-added>${esc(t('agreement.neighbours.addedCount', 'Added {{count}} neighbouring parcel(s): set each one’s terms below.', { count: added.length }))}</p>`);
                 (added.length ? part(`[data-agreement-affected="${root.CSS.escape(added[0].parcelId)}"] [data-affected-field="effect"]`) : null)?.focus();
@@ -1797,7 +1824,7 @@
             if (button.dataset.agreementAction === 'neighbour-add') {
                 const input = part('[data-agreement-neighbour-id]');
                 const id = idOf(input.value);
-                if (id) { addAffected([affectedEntry({ parcelId: id })]); part('[data-agreement-neighbour-id]')?.focus(); }
+                if (id) { addAffected([affectedEntry({ parcelId: id }, { vote: state.values.electorate === 'community' })]); part('[data-agreement-neighbour-id]')?.focus(); }
             }
             if (button.dataset.affectedRemove !== undefined) {
                 const id = button.dataset.affectedRemove;

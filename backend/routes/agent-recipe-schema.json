@@ -345,7 +345,7 @@
         "affected": {
           "type": "array",
           "minItems": 1,
-          "description": "Owners' agreements only; absent when none. Affected parcels: neighbours outside the input land who give a right and no land. Each is the party parcel-owner:<parcelId> (never also an input parcel). A waiver's owners must all approve (whatever the owners' tests count); compensation is paid without consent. The sponsor pays each its consideration as a money line under any settlement.",
+          "description": "Owners' agreements and community votes; absent when none. Affected parcels: neighbours outside the input land who give a right and no land. Each is the party parcel-owner:<parcelId> (never also an input parcel). A waiver's owners must all approve (whatever the owners' tests count); compensation is paid without consent. In an owners' agreement the sponsor pays each its consideration as a money line under any settlement. A community vote takes compensation only (no waiver) and its considerations are terms of the vote, not money lines; a plot of the block that votes is a voter, never affected.",
           "items": {
             "type": "object",
             "required": ["parcelId", "effect", "rights", "readings", "loss", "considerationCents"],
@@ -355,7 +355,7 @@
               "rights": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["daylight", "sunlight", "outlook", "garden", "privacy", "other"] }, "description": "Sorted; other needs a note." },
               "note": { "type": ["string", "null"] },
               "readings": { "type": "array", "description": "Snapshot of the Effects on neighbours readings the entry rests on.", "items": { "type": "object", "required": ["kind", "before", "after", "guide", "grade"], "properties": {
-                "kind": { "enum": ["garden", "sunlight", "sky", "noSky", "angle", "splay", "distance"] },
+                "kind": { "enum": ["garden", "sunlight", "sky", "noSky", "angle", "splay", "distance", "boundary"] },
                 "before": { "type": ["number", "null"] }, "after": { "type": ["number", "null"] }, "guide": { "type": ["number", "null"] },
                 "grade": { "enum": ["fail", "below", "minor", "screen"] } }, "additionalProperties": false } },
               "loss": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["amountCents", "statedBy", "valuerRef"], "properties": {

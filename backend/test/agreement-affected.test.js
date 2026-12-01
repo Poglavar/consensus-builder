@@ -1,5 +1,5 @@
 // Affected parcels: neighbours who give a right (light, a garden limit) and no land, as parties of an
-// owners' agreement. Covers the record (shape, consideration, cash lines, validation, published
+// owners' agreement, and compensated neighbours as terms of a community vote. Covers the record (shape, consideration, cash lines, validation, published
 // object), the approval engine (a waiver needs its owners' approval whatever the tests count), the
 // derived persons, the HTTP publication check and the lens member's check of a waiver's rights.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -58,6 +58,17 @@ function agreement({ affected, neighbourCompensation, settlement = { method: 'no
 }
 const STRONG_SUBURBS = { multipleBasisPoints: 15000, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } };
 const codes = list => list.map(row => row.code);
+// The same plan put to a community vote (a street vote): no allocations, no cash, a voter list; the
+// house behind on another street (t3) compensated at Strong Suburbs' 150% of a valuer's stated loss.
+const VOTING = { schema: 'community-voting/v2', id: '0b7f3a52-4c1e-4d8a-9f2b-6a1c3e5d7f90', codeHashes: ['a'.repeat(64), 'b'.repeat(64)] };
+function vote({ affected, neighbourCompensation = STRONG_SUBURBS, voting = VOTING } = {}) {
+    const owners = agreement();
+    return record.settle({ ...owners, allocations: [], money: { currency: 'GBP', lines: [] },
+        affected: affected ?? [{ parcelId: 't3', effect: 'compensation', rights: ['outlook'], readings: [{ kind: 'boundary', before: 19.3, after: 48.4, guide: 30, grade: 'fail' }],
+            loss: { amountCents: 2000000, statedBy: 'valuer', valuerRef: 'RICS 0002' } }],
+        rule: { electorate: 'community', binding: false, approvalConfig: null, lens: [], ...(neighbourCompensation ? { neighbourCompensation } : {}) },
+        consultation: { organiser: null, participationUrl: null, voting } });
+}
 
 describe('affected parcels in the agreement record', () => {
     it('pays each affected party its consideration from the sponsor: a waiver its stated amount, compensation its stated loss', () => {
@@ -119,9 +130,10 @@ describe('affected parcels in the agreement record', () => {
         expect(codes(record.validate(lowered).errors)).toContain('affected-consideration');
     });
 
-    it('is for owners\' agreements only', () => {
-        const community = { ...agreement(), rule: { electorate: 'community', binding: false, approvalConfig: null, lens: [] }, allocations: [], money: { currency: 'GBP', lines: [] }, consultation: null };
-        expect(codes(record.validate(community).errors)).toContain('affected-electorate');
+    it('is for owners\' agreements and community votes, never crowdfunding', () => {
+        const funding = { ...agreement(), rule: { electorate: 'investors', binding: true, approvalConfig: null, lens: [] }, allocations: [], money: { currency: 'GBP', lines: [] }, consultation: null };
+        expect(codes(record.affectedIssues(funding))).toContain('affected-electorate');
+        expect(codes(record.affectedIssues(vote()))).toEqual([]);
     });
 
     it('publishes the affected parcels only when there are any, so other agreements keep their bytes', () => {
@@ -140,6 +152,72 @@ describe('affected parcels in the agreement record', () => {
         expect(record.approvalSubject(agreement({ affected: [] }))).not.toHaveProperty('waiverParcelIds');
         const rights = record.rightsFromInputs(settled.inputs, () => [], settled.affected);
         expect(rights.parcels.map(row => [row.parcelId, row.areaM2, row.complete])).toEqual([['t1', 200, false], ['t2', null, false], ['t3', null, false]]);
+    });
+});
+
+describe('compensated neighbours in a community vote', () => {
+    it('derives the payment as the multiple of the stated loss, as a term of the vote with no cash line', () => {
+        const settled = vote();
+        expect(settled.affected[0].considerationCents).toBe(3000000);
+        expect(settled.money.lines).toEqual([]);
+        expect(record.validate(settled)).toMatchObject({ valid: true, errors: [] });
+        // At 1× (none set) the payment is the stated loss itself.
+        expect(vote({ neighbourCompensation: null }).affected[0].considerationCents).toBe(2000000);
+        // A payment that is not the multiple of the loss is refused, as in an owners' agreement.
+        const lowered = JSON.parse(JSON.stringify(settled));
+        lowered.affected[0].considerationCents = 2000000;
+        expect(codes(record.validate(lowered).errors)).toContain('affected-consideration');
+        // Under a multiple other than 1× it needs a stated loss.
+        expect(codes(record.validate(vote({ affected: [{ parcelId: 't3', effect: 'compensation', rights: ['outlook'], considerationCents: 100 }] })).errors)).toContain('affected-loss-required');
+    });
+
+    it('adds no consent to the vote: no waiver, and no neighbour in the approval subject', () => {
+        expect(record.approvalSubject(vote())).not.toHaveProperty('waiverParcelIds');
+        const waiver = vote({ affected: [{ parcelId: 't2', effect: 'waiver', rights: ['daylight'], considerationCents: 500000 }] });
+        expect(codes(record.validate(waiver).errors)).toEqual(['affected-vote-waiver']);
+        expect(record.approvalSubject(waiver)).not.toHaveProperty('waiverParcelIds');
+    });
+
+    it('refuses a plot of the block that votes: its owners are voters', () => {
+        const block = { ...VOTING, block: { parcelSourceId: 'gb-hmlr', parcelIds: ['t3', 't5'] } };
+        expect(codes(record.validate(vote({ voting: block })).errors)).toEqual(['affected-voter']);
+        expect(record.validate(vote({ voting: { ...VOTING, block: { parcelSourceId: 'gb-hmlr', parcelIds: ['t5'] } } })).valid).toBe(true);
+    });
+
+    it('publishes the neighbours and the multiple with the vote, and the index accepts and refuses them as the record does', () => {
+        const object = record.published(vote(), null, { requireSponsor: false });
+        expect(object.affected).toEqual([{ parcelId: 't3', effect: 'compensation', rights: ['outlook'], note: null,
+            readings: [{ kind: 'boundary', before: 19.3, after: 48.4, guide: 30, grade: 'fail' }],
+            loss: { amountCents: 2000000, statedBy: 'valuer', valuerRef: 'RICS 0002' }, considerationCents: 3000000 }]);
+        expect(object.rule.neighbourCompensation).toEqual(STRONG_SUBURBS);
+        expect(object.money.lines).toEqual([]);
+        const NOW_MS = Date.parse('2026-11-27T12:00:00.000Z');
+        expect(validateAgreementContent(object, { now: NOW_MS })).toMatchObject({ ok: true });
+        const waiver = JSON.parse(JSON.stringify(object));
+        waiver.affected[0].effect = 'waiver';
+        expect(validateAgreementContent(waiver, { now: NOW_MS })).toMatchObject({ ok: false, section: 'neighbours', error: expect.stringMatching(/cannot take a waiver/) });
+        const raised = JSON.parse(JSON.stringify(object));
+        raised.affected[0].considerationCents = 4000000;
+        expect(validateAgreementContent(raised, { now: NOW_MS })).toMatchObject({ ok: false, section: 'neighbours', error: expect.stringMatching(/1\.5× its stated loss/) });
+        const empty = JSON.parse(JSON.stringify(object));
+        empty.affected = [];
+        expect(validateAgreementContent(empty, { now: NOW_MS })).toMatchObject({ ok: false, section: 'neighbours' });
+        // A vote still moves no cash: a money line to the neighbour is refused.
+        const paid = JSON.parse(JSON.stringify(object));
+        paid.money.lines = [{ ownerKey: BEHIND, amountCents: 3000000 }];
+        expect(validateAgreementContent(paid, { now: NOW_MS })).toMatchObject({ ok: false, section: 'money' });
+    });
+
+    it('lists each compensated plot with its readings, stated loss, who stated it, the multiple and the payment in the record', () => {
+        const panel = require('../../frontend/js/agreement-panel.js');
+        const value = vote();
+        const html = panel.recordHtml({ agreement: value, ledger: { rows: [], sponsor: '', error: null }, rule: panel.ruleSummary(value.rule), deadline: '', lens: [], threshold: null });
+        const row = html.slice(html.indexOf('data-agreement-affected-table'));
+        expect(row).toContain('Angle from the plot boundary: 19° → 48° (guide 30°), beyond a guide');
+        expect(row).toContain('<td>20000 GBP · Valuer (RICS 0002)</td><td>30000 GBP</td>');
+        expect(row).toMatch(/Compensation is 1\.5× the stated loss\./);
+        expect(row).toContain('Strong Suburbs: 150% of the loss in market value (paras 54–57)');
+        expect(row).toContain('data-agreement-affected-vote');
     });
 });
 
@@ -225,8 +303,27 @@ describe('the agreement editor\'s Neighbours tab (pure parts)', () => {
         expect(built.money.lines).toEqual([{ ownerKey: BEHIND, amountCents: 300000 }]);
         expect(built.rule.neighbourCompensation).toEqual(STRONG_SUBURBS);
         expect(record.validate(built).valid).toBe(true);
-        // A community agreement carries none, whatever the form still holds.
-        expect(Dialog.recordFromForm(state, { ...values, electorate: 'community' }).affected).toEqual([]);
+        // A community vote carries them as terms of the vote: the same payment, no cash line.
+        const asVote = Dialog.recordFromForm(state, { ...values, electorate: 'community' });
+        expect(asVote.affected[0].considerationCents).toBe(300000);
+        expect(asVote.money.lines).toEqual([]);
+        expect(asVote.rule).toEqual({ electorate: 'community', binding: false, approvalConfig: null, lens: [], settlement: null, neighbourCompensation: STRONG_SUBURBS });
+        expect(record.validate(asVote).valid).toBe(true);
+    });
+
+    it('adds every plot to a vote as compensation, and keeps the voted street\'s and block\'s plots out as voters', () => {
+        expect(Dialog.affectedEntry({ parcelId: 't2', rights: ['daylight'], readings: [reading] }, { vote: true }).effect).toBe('compensation');
+        const html = Dialog.candidatesHtml({ lots: [lot('t2', 'fail'), lot('t6', 'fail')] }, { ticked: new Set(['t2', 't6']), voterIds: new Set(['t6']), vote: true });
+        expect(html).toMatch(/data-agreement-neighbour-candidate="t6" disabled/);
+        expect(html).toMatch(/on the voted street or block: a voter/);
+        expect(html).toMatch(/Add ticked plots \(1\)/);
+        expect(html).toMatch(/added as compensation/);
+        // In a vote, Case offers compensation only; a waiver it still holds stays visible so its error can be fixed.
+        const row = entry => Dialog.affectedRowHtml({ parcelId: 't3', rights: ['garden'], readings: [], loss: null, considerationCents: 0, ...entry }, { vote: true });
+        expect(row({ effect: 'compensation' })).not.toMatch(/value="waiver"/);
+        expect(row({ effect: 'waiver' })).toMatch(/value="waiver" selected/);
+        expect(Dialog.neighboursHtml({ electorate: 'community' })).toMatch(/data-agreement-neighbours-vote/);
+        expect(Dialog.neighboursHtml({ electorate: 'owners' })).not.toMatch(/data-agreement-neighbours-vote/);
     });
 
     it('ticks the plots beyond a guide, disables those already added or among the inputs, and adds snapshots as waivers', () => {
@@ -257,7 +354,6 @@ describe('the agreement editor\'s Neighbours tab (pure parts)', () => {
         expect(Dialog.readingText(reading)).toBe('Sky: 31.2% → 22.4% (guide 27%), beyond a guide');
         const waiver = Dialog.affectedRowHtml({ parcelId: 't2', effect: 'waiver', rights: [], readings: [], loss: null, considerationCents: 500000 }, { currency: 'GBP' });
         expect(waiver).not.toMatch(/readonly/);
-        expect(Dialog.neighboursHtml({ electorate: 'community' })).toMatch(/owners’ agreement only/);
         expect(Dialog.neighbourCompensationHtml(STRONG_SUBURBS)).toMatch(/value="gb-strong-suburbs@2026-11-27" selected/);
         expect(Dialog.neighbourCompensationHtml(null)).toMatch(/<option value="" selected>/);
     });

@@ -268,6 +268,22 @@ describe('agreement MCP editing surface', () => {
             .rejects.toThrow(/input parcel/);
         await expect(tools.editAgreement({ plan: edited.draftArtifact, expectedCid: edited.cid, terms: { affected: [{ parcelId: 'C', effect: 'compensation', rights: ['garden'] }], neighbourCompensation: strongSuburbs } }))
             .rejects.toThrow(/stated loss/);
+        // A community vote compensates neighbours as terms of the vote: no waiver, no cash line.
+        const voted = await tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'community-vote', affected: [compensation], neighbourCompensation: strongSuburbs });
+        expect(voted.agreement.rule).toMatchObject({ electorate: 'community', neighbourCompensation: strongSuburbs });
+        expect(voted.agreement.affected.map(entry => [entry.parcelId, entry.effect, entry.considerationCents])).toEqual([['C', 'compensation', 150000]]);
+        expect(voted.agreement.money.lines).toEqual([]);
+        const votedInspection = await tools.inspectAgreement({ plan: voted.draftArtifact });
+        expect(votedInspection.affected.map(entry => [entry.parcelId, entry.considerationCents])).toEqual([['C', 150000]]);
+        expect(votedInspection.neighbourCompensation).toEqual(strongSuburbs);
+        await expect(tools.editAgreement({ plan: voted.draftArtifact, expectedCid: voted.cid, terms: { affected: [waiver, compensation] } }))
+            .rejects.toThrow(/cannot take a waiver/);
+        const revote = await tools.editAgreement({ plan: voted.draftArtifact, expectedCid: voted.cid, terms: { neighbourCompensation: null } });
+        expect(revote.agreement.affected.map(entry => [entry.parcelId, entry.considerationCents])).toEqual([['C', 100000]]);
+        // Turning an owners' agreement into a vote keeps its compensated neighbours.
+        const turned = await tools.editAgreement({ plan: edited.draftArtifact, expectedCid: edited.cid, terms: { rulePreset: 'community-vote' } });
+        expect(turned.agreement.affected.map(entry => [entry.parcelId, entry.effect])).toEqual([['C', 'compensation']]);
+        expect(turned.agreement.money.lines).toEqual([]);
         const edit = schemas().get('ugt_edit_agreement');
         expect(edit.safeParse({ plan: namedPlan.plan, expectedCid: drafted.cid, terms: { affected: [{ ...waiver, rights: ['view'] }] } }).success).toBe(false);
         expect(edit.safeParse({ plan: namedPlan.plan, expectedCid: drafted.cid, terms: { affected: [waiver], neighbourCompensation: strongSuburbs } }).success).toBe(true);

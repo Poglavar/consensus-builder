@@ -70,7 +70,7 @@ export const MCP_FEATURES = Object.freeze([
         undo: 'When canUndo is true, use ugt_edit_shared_plan with undoLastAgentChange: true, the inspected expectedVersion and expectedCid, and no content edits. The agent must hold control.' },
     { feature: 'individual-designs', inspect: 'ugt_inspect_design', edit: 'ugt_modify_design', granularEdit: 'ugt_edit_design', publish: 'ugt_publish_design' },
     { feature: 'agreements', create: 'ugt_draft_agreement', inspect: 'ugt_inspect_agreement', edit: 'ugt_edit_agreement', publish: 'ugt_propose_agreement',
-        affectedNeighbours: 'Owners’ agreements: affected lists neighbours giving a right and no land; a waiver needs their owners’ approval, compensation is neighbourCompensation × a stated loss. Send the whole list.' },
+        affectedNeighbours: 'Owners’ agreements and community votes: affected lists neighbours giving a right and no land; a waiver needs their owners’ approval (owners’ agreements only), compensation is neighbourCompensation × a stated loss, paid without consent (in a vote, a term of the vote; the voted street’s or block’s own plots are voters, a corner plot on another street is compensated). Send the whole list.' },
     { feature: 'source-discovery', inspect: 'ugt_list_sources', instructions: 'ugt_help' },
     { feature: 'app-guides', instructions: 'ugt_help', topics: ['app', 'app/parcel-layout'] },
     { feature: 'private-draft-recovery', export: 'ugt_export_draft' },

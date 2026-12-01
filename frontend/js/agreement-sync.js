@@ -100,6 +100,8 @@
             allocations: content.allocations,
             money: content.money,
             valuation: content.valuation ?? null,
+            // The affected neighbours are terms of the published object, as committed.
+            ...(content.affected == null ? {} : { affected: content.affected }),
             rule: content.rule,
             ...(content.funding == null ? {} : { funding: content.funding }),
             consultation: content.consultation,

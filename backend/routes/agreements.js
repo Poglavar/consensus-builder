@@ -246,7 +246,17 @@ export function validateAgreementContent(content, { now = Date.now(), designCids
         if (rule.approvalConfig != null) return invalid('rule', 'A community vote has no owner approval rule.');
         if (content.allocations.length) return invalid('allocation', 'A community consultation has no land allocations.');
         if (money.lines.length) return invalid('money', 'A community consultation has no financial transfers.');
-        if (content.affected != null || rule.neighbourCompensation != null) return invalid('neighbours', 'Only an owners’ agreement can carry affected neighbours.');
+        // A vote may compensate neighbours (no waivers, no cash lines): the record judges the terms.
+        if (content.affected != null || rule.neighbourCompensation != null) {
+            if (content.affected != null && (!Array.isArray(content.affected) || !content.affected.length)) {
+                return invalid('neighbours', 'Affected parcels are a non-empty list, or absent.');
+            }
+            try {
+                const [issue] = agreementRecord.affectedIssues({ ...content, id: 'publication-check', plan: null, designs: [],
+                    outputs: content.outputs.map(output => ({ ...output, pieceId: output.hash, geometry: null })) });
+                if (issue) return invalid(issue.section, issue.message);
+            } catch (error) { return invalid(error.section || 'neighbours', error.message); }
+        }
     } else if (rule.approvalConfig != null) {
         // The rights snapshot and the policy are counted by this engine; one it cannot read is refused here.
         try {

@@ -650,3 +650,96 @@ test('a Strong Suburbs street vote checks the plan against the street code it cl
   expect(saved.consultation.voting.streetCode).toMatchObject({ set: { id: 'gb-strong-suburbs-street-code', version: '2021' }, planCid: saved.plan.cid, street: null,
     buildings: [{ factId: 'osm:way/201', verdict: 'unknown', failing: [], excluded: [] }] });
 });
+
+// Strong Suburbs paras 54–57: a street vote compensates a neighbour on another street whose plot it
+// builds over, at 150% of a stated loss, without the neighbour's consent: a term of the vote, no cash.
+test('a street vote compensates a neighbour on another street at the Strong Suburbs multiple, saved and shown in Decisions', async ({ mockApi: page }) => {
+  test.setTimeout(180_000);
+  await stubBasemapTiles(page);
+  const { layoutId } = await applyLayout(page);
+  await page.evaluate(id => {
+    const w = window as any;
+    const plan = w.PlanComposition.create('Street vote plan', [w.proposalStorage.getProposal(id)], w.MapShare.capture(w));
+    w.PlanWorkspace.save(plan); w.PlanDialog.details(plan);
+  }, layoutId);
+  await page.getByRole('button', { name: 'Create agreement', exact: true }).click();
+  const editor = agreementEditor(page), roster = editor.locator('[data-voting-roster]');
+  await editor.getByRole('tab', { name: 'Rules', exact: true }).click();
+  await editor.locator('[data-agreement-electorate][value="community"]').check();
+  await editor.locator('[data-agreement-title]').fill('Street vote with a compensated neighbour');
+  await roster.locator('[data-roster-count]').fill('2');
+  await roster.locator('[data-roster-action="generate"]').click();
+  await roster.getByLabel('Ballot rule').selectOption({ label: 'Street vote — 2023 government consultation' });
+  const downloaded = page.waitForEvent('download');
+  await roster.locator('[data-roster-action="save"]').click();
+  await downloaded;
+  // A vote keeps the multiple its compensated neighbours are paid: Strong Suburbs' 150%.
+  await selectNativeOption(editor.getByLabel('Compensation to neighbours'), { value: 'gb-strong-suburbs@2026-11-27' });
+  await expect(editor.locator('[data-agreement-neighbour-source] a')).toContainText('Strong Suburbs');
+  await editor.getByRole('tab', { name: 'Neighbours (0)' }).click();
+  await expect(editor.locator('[data-agreement-neighbours-vote]')).toContainText('Plots on the voted street or in the voted block are voters');
+  await expect(editor.getByRole('button', { name: 'Find affected neighbours' })).toBeEnabled();
+  const id = editor.getByLabel('Add a neighbouring parcel by its id');
+  await id.fill('n-42');
+  await id.press('Enter');
+  const row = editor.locator('[data-agreement-affected="n-42"]');
+  // In a vote the only case is compensation, owed without the neighbour's consent.
+  await expect(row.getByLabel('Case').locator('option')).toHaveText(['Compensation: owed without their consent']);
+  await row.getByLabel('Outlook and sky').check();
+  await row.getByLabel(/^Stated loss in market value/).fill('20000');
+  await row.getByLabel(/^Stated loss in market value/).press('Tab');
+  await selectNativeOption(row.getByLabel('Loss stated by'), { value: 'valuer' });
+  await row.getByLabel('Valuer reference (optional)').fill('RICS 0002');
+  const payment = row.getByLabel(/^Payment to them/);
+  await expect(payment).toHaveValue('30000');
+  await expect(payment).toHaveAttribute('readonly', '');
+  await expect(editorSave(editor)).toBeEnabled();
+  await editorSave(editor).click();
+  await editorClosed(page);
+  const [saved] = await storedAgreements(page);
+  expect(saved.rule).toMatchObject({ electorate: 'community', binding: false, approvalConfig: null,
+    neighbourCompensation: { multipleBasisPoints: 15000, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } } });
+  expect(saved.affected).toEqual([{ parcelId: 'n-42', effect: 'compensation', rights: ['outlook'], note: null, readings: [],
+    loss: { amountCents: 2000000, statedBy: 'valuer', valuerRef: 'RICS 0002' }, considerationCents: 3000000 }]);
+  // The vote moves no cash and asks no neighbour's consent.
+  expect(saved.money.lines).toEqual([]);
+  expect(await page.evaluate(agreementId => (window as any).AgreementRecord.approvalSubject((window as any).AgreementStore.get(agreementId)), saved.id)).not.toHaveProperty('waiverParcelIds');
+  // The vote's Decisions tab lists the neighbour's terms.
+  await page.evaluate(agreementId => (window as any).AgreementPanel.open(agreementId), saved.id);
+  await openAgreementDecision(page);
+  const terms = agreementPanel(page).locator('[data-agreement-affected-table]');
+  await expect(terms).toBeVisible();
+  await expect(terms.locator('tbody tr')).toHaveCount(1);
+  await expect(terms.locator('tbody tr')).toContainText('Owner(s) of parcel n-42');
+  await expect(terms.locator('tbody tr')).toContainText('Valuer (RICS 0002)');
+  await expect(agreementPanel(page).locator('[data-agreement-affected-multiple]')).toContainText('Compensation is 1.5× the stated loss.');
+  await expect(agreementPanel(page).locator('[data-agreement-affected-vote]')).toContainText('Terms of the vote');
+});
+
+test('a published street vote lists each compensated neighbour with its readings, stated loss, multiple and payment', async ({ mockApi: page }) => {
+  test.setTimeout(180_000);
+  await stubBasemapTiles(page); await openCity(page);
+  const initial = await proposeOverPark(page, { title: 'Calbourne Avenue street vote' }), index = pageIndex(page);
+  const content = await page.evaluate(id => {
+    const w = window as any, record = w.AgreementStore.get(id);
+    const reading = { kind: 'boundary', before: 19.3, after: 48.4, guide: 30, grade: 'fail' };
+    const vote = w.AgreementRecord.settle({ ...record, published: null,
+      affected: [{ parcelId: 'n-7', effect: 'compensation', rights: ['outlook'], readings: [reading], loss: { amountCents: 2000000, statedBy: 'valuer', valuerRef: 'RICS 0002' } }],
+      rule: { ...record.rule, neighbourCompensation: { multipleBasisPoints: 15000, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } } } });
+    return w.AgreementRecord.published(vote, null, { requireSponsor: false });
+  }, initial.id);
+  expect(content.rule.electorate).toBe('community');
+  const cid = fileAgreement(index, content);
+  await page.goto(`/agreements/${cid}?city=zg`);
+  await expect(agreementPanel(page)).toBeVisible({ timeout: 45_000 });
+  await openAgreementDecision(page);
+  const row = agreementPanel(page).locator('[data-agreement-affected-table] tbody tr');
+  await expect(row).toHaveCount(1, { timeout: 45_000 });
+  await expect(row).toContainText('Owner(s) of parcel n-7');
+  await expect(row).toContainText('Compensation: owed without their consent');
+  await expect(row).toContainText('Angle from the plot boundary: 19° → 48° (guide 30°), beyond a guide');
+  await expect(row).toContainText('Valuer (RICS 0002)');
+  await expect(row.locator('td').nth(4)).toContainText('30');
+  await expect(agreementPanel(page).locator('[data-agreement-affected-multiple]')).toContainText('Compensation is 1.5× the stated loss.');
+  await expect(agreementPanel(page).locator('[data-agreement-affected-multiple] a')).toHaveAttribute('href', 'https://policyexchange.org.uk/wp-content/uploads/2022/10/Strong-Suburbs.pdf');
+});

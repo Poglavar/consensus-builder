@@ -6,7 +6,8 @@
 // agreement/v1 object with that object's CID (M2). Parties are abstract: each input parcel is one
 // party, its owner(s); real people live only in the rule's rights snapshot (agreement-persons.js).
 // An affected parcel (a neighbour who gives a right and no land) is a party of the same kind: it
-// is paid its consideration, and when it waives the right its owners must approve.
+// is paid its consideration, and when it waives the right its owners must approve. A community
+// vote carries compensated neighbours only, as terms of the vote rather than cash lines.
 (function (root, factory) {
     const api = factory(root);
     if (typeof module === 'object' && module.exports) module.exports = api;
@@ -783,14 +784,16 @@
     // share of its value gain (the entitlement minus the value it put in). Lines need every value.
     // Each affected parcel's party is paid its consideration by the sponsor, whatever the land
     // settlement; a compensation's consideration follows from its stated loss (considerationOf).
+    // A community vote derives the same consideration as a term of the vote: it moves no cash.
     function settle(raw) {
         const agreement = normalize(raw);
         const terms = agreement.rule.settlement;
         agreement.money.lines = [];
+        if (!['owners', 'community'].includes(agreement.rule.electorate)) return agreement;
+        agreement.affected.forEach(entry => { entry.considerationCents = considerationOf(entry, agreement.rule); });
         if (agreement.rule.electorate !== 'owners') return agreement;
         const lines = landLines(agreement, terms);
         agreement.affected.forEach(entry => {
-            entry.considerationCents = considerationOf(entry, agreement.rule);
             if (entry.considerationCents !== 0) lines.push({ ownerKey: partyKey(entry.parcelId), amountCents: entry.considerationCents });
         });
         agreement.money.lines = lines;
@@ -843,7 +846,9 @@
      * effect and at least one known right ('other' with a note), carries well-formed readings, whole
      * non-negative cents and a known stater of its loss; compensation under a multiple other than 1×
      * states a loss, and its consideration is that multiple of it. The rule's multiple is positive
-     * and, when it names a preset, the preset's. Empty for an agreement without neighbours.
+     * and, when it names a preset, the preset's. A community vote takes compensation only (paid
+     * without consent, so the vote's rule is unchanged) and never a plot of the block that votes:
+     * its owners are voters. Empty for an agreement without neighbours.
      * @returns {{ code, message, section, parcelId? }[]}
      */
     function affectedIssues(raw) {
@@ -851,8 +856,10 @@
         const issues = [];
         const add = (code, message, parcelId) => { issues.push({ code, message, section: 'neighbours', ...(parcelId ? { parcelId } : {}) }); };
         const terms = agreement.rule.neighbourCompensation;
+        const electorate = agreement.rule.electorate;
+        const compensates = electorate === 'owners' || electorate === 'community';
         if (terms != null) {
-            if (agreement.rule.electorate !== 'owners') add('neighbour-multiple', 'Only an owners’ agreement compensates neighbours.');
+            if (!compensates) add('neighbour-multiple', 'Only an owners’ agreement or a community vote compensates neighbours.');
             else if (!isObject(terms) || Object.keys(terms).some(key => !['multipleBasisPoints', 'preset'].includes(key))
                 || !(Number.isSafeInteger(terms.multipleBasisPoints) && terms.multipleBasisPoints > 0)) {
                 add('neighbour-multiple', 'The multiple of a neighbour’s stated loss must be a positive number of basis points (10000 is 1×).');
@@ -863,16 +870,20 @@
             }
         }
         if (!agreement.affected.length) return issues;
-        if (agreement.rule.electorate !== 'owners') {
-            add('affected-electorate', 'Only an owners’ agreement can carry affected neighbours.');
+        if (!compensates) {
+            add('affected-electorate', 'Only an owners’ agreement or a community vote can carry affected neighbours.');
             return issues;
         }
         const inputIds = new Set(agreement.inputs.parcels.map(parcel => parcel.parcelId));
         const multiple = lossMultipleOf(agreement.rule);
+        const vote = electorate === 'community';
+        const blockIds = new Set(vote ? agreement.consultation?.voting?.block?.parcelIds || [] : []);
         agreement.affected.forEach(entry => {
             const id = entry.parcelId;
             if (inputIds.has(id)) add('affected-input', `Parcel ${id} is an input parcel: its owners are already parties and cannot also be an affected neighbour.`, id);
-            if (!AFFECTED_EFFECTS.includes(entry.effect)) add('affected-effect', `Affected parcel ${id} must be a waiver or compensation.`, id);
+            if (blockIds.has(id)) add('affected-voter', `Parcel ${id} is in the block that votes: its owners are voters, not compensated neighbours.`, id);
+            if (vote && entry.effect === 'waiver') add('affected-vote-waiver', `A community vote cannot take a waiver from affected parcel ${id}: it compensates neighbours, which needs no consent.`, id);
+            else if (!AFFECTED_EFFECTS.includes(entry.effect)) add('affected-effect', `Affected parcel ${id} must be a waiver or compensation.`, id);
             if (!entry.rights.length || entry.rights.some(right => !AFFECTED_RIGHTS.includes(right))) {
                 add('affected-rights', `Affected parcel ${id} must give at least one right from: ${AFFECTED_RIGHTS.join(', ')}.`, id);
             } else if (entry.rights.includes('other') && !entry.note) add('affected-note', `Affected parcel ${id} gives another right: say which in its note.`, id);

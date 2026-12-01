@@ -23,7 +23,7 @@
 
     const format = () => root.CbFormat || (typeof require === 'function' ? require('./format.js') : null);
     const { titleOf, ruleSummary, ruleShort, shortKey, chainStatusText, CHAIN_STATUS } = root.AgreementList || require('./agreement-list.js');
-    const { ownersText, partyLabel, sponsorLine, affectedRows, lensSummaryHtml } = root.AgreementPresentation || require('./agreement-presentation.js');
+    const { ownersText, partyLabel, sponsorLine, affectedRows, lensSummaryHtml, numberText } = root.AgreementPresentation || require('./agreement-presentation.js');
     const groundApi = () => root.AgreementGround || (typeof require === 'function' ? require('./agreement-ground.js') : null);
     const recordApi = () => root.AgreementRecord || (typeof require === 'function' ? require('./agreement-record.js') : null);
     const personsApi = () => root.AgreementPersons || (typeof require === 'function' ? require('./agreement-persons.js') : null);
@@ -727,12 +727,24 @@
         return `<div class="agreement-panel-ledger-scroll"><table class="agreement-panel-ledger"${hook}><thead><tr>${head.map(label => `<th scope="col">${esc(label)}</th>`).join('')}</tr></thead>`
             + `<tbody>${rows.map(cells => `<tr><th scope="row">${esc(cells[0])}</th>${cells.slice(1).map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     }
-    // The agreement's affected neighbours and their terms (affectedRows); '' without any.
+    // The agreement's affected neighbours and their terms (affectedRows): the readings each rests on,
+    // the stated loss and who stated it, the payment, and the multiple of the loss that compensation
+    // pays (with its preset's source). A vote's payments are terms of the vote. '' without any.
+    const PRESET_TEXT = { 'gb-strong-suburbs': tr => tr('agreement.neighbours.multiple.strongSuburbs', 'Strong Suburbs: 150% of the loss in market value (paras 54–57)') };
     function affectedTable(agreement, tr = t) {
         const rows = affectedRows(agreement, agreement?.money?.currency || '');
-        return plainTable([tr('agreement.neighbours.party', 'Neighbour'), tr('agreement.neighbours.effectLabel', 'Case'), tr('agreement.neighbours.rights', 'Rights given'),
-            tr('agreement.neighbours.lossColumn', 'Stated loss'), tr('agreement.neighbours.paymentColumn', 'Neighbour’s payment')],
-        rows.map(row => [row.party, row.effect, row.rights, row.loss, row.payment]), ' data-agreement-affected-table');
+        const table = plainTable([tr('agreement.neighbours.party', 'Neighbour'), tr('agreement.neighbours.effectLabel', 'Case'), tr('agreement.neighbours.rights', 'Rights given'),
+            tr('agreement.neighbours.readings', 'Readings when added'), tr('agreement.neighbours.lossColumn', 'Stated loss'), tr('agreement.neighbours.paymentColumn', 'Neighbour’s payment')],
+        rows.map(row => [row.party, row.effect, row.rights, row.readings.length ? row.readings.join('; ') : NO_VALUE, row.loss, row.payment]), ' data-agreement-affected-table');
+        if (!table) return '';
+        const rule = agreement.rule || {};
+        const preset = rule.neighbourCompensation?.preset ? recordApi().neighbourPreset(rule.neighbourCompensation.preset.id, rule.neighbourCompensation.preset.version) : null;
+        const compensated = (agreement.affected || []).some(entry => entry && entry.effect === 'compensation');
+        const multiple = compensated ? `<p class="agreement-panel-meta" data-agreement-affected-multiple>${esc(tr('agreement.neighbours.multipleTerm', 'Compensation is {{multiple}} the stated loss.', { multiple: `${numberText(recordApi().lossMultipleOf(rule) / 10000, 2)}×` }))}`
+            + (preset ? ` <a class="cb-link cb-link--external" href="${esc(preset.source.url)}" target="_blank" rel="noopener">${esc(PRESET_TEXT[preset.id] ? PRESET_TEXT[preset.id](tr) : preset.id)}</a>` : '') + '</p>' : '';
+        const vote = rule.electorate === 'community'
+            ? `<p class="agreement-panel-meta" data-agreement-affected-vote>${esc(tr('agreement.neighbours.voteTerms', 'Terms of the vote: if it passes, the sponsor pays each compensated neighbour the amount shown. Compensation needs no neighbour’s consent and does not change how the vote passes.'))}</p>` : '';
+        return table + multiple + vote;
     }
     function ledgerTable(ledger, tr, { only = null } = {}) {
         const rows = (ledger.rows || []).filter(row => !only || only(row));
@@ -1124,7 +1136,9 @@
                 + (binding ? chainHtml({ ...chainView(agreement), readOnly }) : nonBindingChainHtml(agreement.published))
                 // Lens members decide a binding agreement; a vote is counted without them.
                 + (binding && agreement.published?.cid && win.LensLinks ? `<p><a class="cb-link" target="_blank" rel="noopener" href="${esc(win.LensLinks.pageUrl({ agreement: agreement.published.cid, city: agreement.city }))}">${esc(t('lensWalk.follow', 'Follow the lens decision'))}</a></p>` : '')
-                + ruleHtml(rule, deadline, t, { owners: agreement.rule?.electorate === 'owners', scheme: !!win.AgreementRecord.schemeOf(agreement.rule) });
+                + ruleHtml(rule, deadline, t, { owners: agreement.rule?.electorate === 'owners', scheme: !!win.AgreementRecord.schemeOf(agreement.rule) })
+                // A vote has no Persons tab: its compensated neighbours are terms of the vote, shown here.
+                + (agreement.rule?.electorate === 'community' && (agreement.affected || []).length ? sectionHtml(t('agreement.neighbours.heading', 'Affected neighbours'), affectedTable(agreement, t)) : '');
             const hasOutputs = (agreement.outputs || []).length > 0;
             const hasPeople = agreement.rule?.electorate === 'owners';
             const land = landSummary(agreement);

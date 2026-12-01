@@ -56,7 +56,8 @@ a rule set's `neighbourGuides` in `frontend/data/planning-sources.json`, which a
   beyond the guide when the design rises over `degrees` and above what stood. A street code the plan
   claims adds it in the agreement editor's Neighbours tab (Strong Suburbs para. 54: 30°, `effect:
   "compensation"`): a plot added from it is owed compensation rather than giving a waiver, unless it lies
-  along the street last picked with Street here (neighbours on the same street consent, paras 51–52).
+  along the street last picked with Street here (neighbours on the same street consent, paras 51–52;
+  in a street vote they are voters and are not offered, and every plot added is compensated).
   Its right is outlook. Heights are the buildings' heights as this section reads them (Heights, below).
 - Only `gb-eng-planning` (England) states guides today.
 
