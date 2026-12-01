@@ -666,6 +666,15 @@ test('a Strong Suburbs street vote checks the plan against the street code it cl
   expect(saved.rule.neighbourCompensation).toEqual({ multipleBasisPoints: 15000, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } });
   expect(saved.consultation.voting.streetCode).toMatchObject({ set: { id: 'gb-strong-suburbs-street-code', version: '2021' }, planCid: saved.plan.cid, street: null,
     buildings: [{ factId: 'osm:way/201', verdict: 'unknown', failing: [], excluded: [] }] });
+  // A counter-agreement on a vote without a recorded check checks the plan as it opens: the check
+  // waits for the plan's design, so it reads its one building, not "0 of 0", without Check again.
+  await page.evaluate(record => {
+    const { streetCode: _check, ...voting } = record.consultation.voting;
+    void (window as any).AgreementDialog.open({ from: { ...record, consultation: { ...record.consultation, voting } } });
+  }, saved);
+  await expect(editor).toBeVisible();
+  await editor.getByRole('tab', { name: 'Rules', exact: true }).click();
+  await expect(code).toContainText('0 of 1 buildings meet the code, 0 break it, 1 not known yet', { timeout: 45_000 });
 });
 
 // Strong Suburbs paras 54–57: a street vote compensates a neighbour on another street whose plot it

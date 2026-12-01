@@ -1033,6 +1033,8 @@
         state.afterLand = () => {
             decideStreet();
             if (blockRule(state.values.voting) && !chosenBlock) { state.values.voting = withEligibility(state.values.voting); renderBlock(); codeChanged(); issues(); }
+            // A street code check that waited for the plan's designs runs now (codeChanged).
+            codeChanged(); issues();
         };
         const withStreet = value => {
             if (!value) return value;
@@ -1160,8 +1162,14 @@
             const set = claimedCode();
             return set ? `${set.id}@${set.version}|${state.plan?.cid}|${street.included === true ? JSON.stringify(street.reference) : ''}|${JSON.stringify(state.values.voting?.block || null)}|${requiredCode(state.values.voting) ? 'required' : 'advice'}` : null;
         };
+        // The check reads the plan's designs, which deriveLand reads after the dialog opens or a plan
+        // is chosen: until they are this plan's, it waits, and afterLand (deriveLand's end) runs it.
         function codeChanged() {
             const key = codeKey();
+            if (key && (state.loading || state.derivedPlanCid !== state.plan?.cid)) {
+                log(`street code check waits for the designs of plan ${state.plan?.cid}`);
+                return;
+            }
             // No code to check: the section still says when the rule needs one the plan does not claim.
             if (key === code.key) { if (!key) renderCode(); return; }
             // A recorded check is kept only for the plan and street it read (the record's planCid and
@@ -1741,7 +1749,7 @@
             const sequence = ++state.sequence;
             state.loading = true; state.landError = null; saveButton.disabled = true; renderLand();
             try {
-                state.designs = []; state.land = emptyLand(); state.fingerprints = new Map();
+                state.designs = []; state.land = emptyLand(); state.fingerprints = new Map(); state.derivedPlanCid = null;
                 if (state.plan) {
                     const selected = root.PlanWorkspace.appliedMembers(state.plan);
                     if (!selected) throw new Error(t('agreement.workflow.planNotApplied', 'Apply every design of this saved plan before reading its land.'));
@@ -1752,6 +1760,8 @@
                     if (state.closed || sequence !== state.sequence) return;
                     state.land = root.AgreementGround.derive({ designs: selected, fabric: root.LiveParcelFabric,
                         originals: groundApi().originalsById(loaded.features, root.LiveParcelFabric.featureId) });
+                    // The designs and land now are this plan's: what a street code check reads.
+                    state.derivedPlanCid = state.plan.cid;
                     reconcileAllocations();
                     const ownerOf = localOwners();
                     state.approvalConfig = ruleConfigAfterDerive(state.approvalConfig, state.land.inputs, inputs => api.rightsFromInputs(inputs, ownerOf, state.values.affected));
