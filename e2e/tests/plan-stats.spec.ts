@@ -1,8 +1,19 @@
 import { openPlanActions } from '../helpers/plan-actions';
 import { test, expect } from '../helpers/fixtures';
 import { selectNativeOption } from '../helpers/controls';
-import { openCity, createBuilding, createSpace } from '../helpers/runtime';
+import { openCity, createBuilding, createSpace, stackSection } from '../helpers/runtime';
 import { mockFootprintCells } from '../helpers/mocks/building-data';
+import { agreementPanel, openAgreementContentTab, openAgreementDecision, panelStatus, proposeOverPark } from '../helpers/agreements';
+import type { Page } from '@playwright/test';
+
+// Plan stats of a saved plan from its Lists row (the first test's way in).
+async function openSavedPlanStats(page: Page, title: string, ids: string[]) {
+  const row = await openPlanActions(page, title, ids);
+  await row.getByRole('button', { name: 'Plan stats', exact: true }).click();
+  const modal = page.locator('#plan-stats-modal');
+  await expect(modal.locator('[data-plan-stat="scope"]')).toContainText(title);
+  return modal;
+}
 
 test.describe('Plan arithmetic @features', () => {
   test('a saved plan counts its unapplied building independently of an unrelated applied park', async ({ mockApi: page }) => {
@@ -72,6 +83,155 @@ test.describe('Plan arithmetic @features', () => {
     expect(await value('floor-area')).toBe(floorArea);
     await modal.getByRole('button', { name: 'Close plan stats' }).click();
     await expect(modal).toBeHidden();
+  });
+
+  // Each price is a slider over the city's range and an exact number, kept in step; the figure it
+  // prices follows either (sale price → sales value, construction → construction cost, and so on).
+  test('every price in Plan stats moves its figure from its slider and from its number', async ({ mockApi: page }) => {
+    test.setTimeout(120_000);
+    await openCity(page);
+    const building = await createBuilding(page);
+    const modal = await openSavedPlanStats(page, 'Priced plan', [building]);
+    const figure = (key: string) => modal.locator(`[data-plan-stat="${key}"]`).evaluate(node => node.textContent || '');
+    await expect.poll(() => figure('sales-value')).toMatch(/\d/);
+    for (const [key, priced] of [['price', 'sales-value'], ['construction', 'cost-construction'], ['dev-charge', 'cost-dev-charge'],
+      ['land', 'cost-acquisition'], ['sale-tax', 'cost-tax'], ['rent', 'annual-rent']]) {
+      const slider = modal.locator(`#plan-stats-${key}-slider`);
+      const input = modal.locator(`#plan-stats-${key}`);
+      // By keyboard: End takes the slider to the top of the range (Home when it is there already).
+      const before = await figure(priced);
+      const atTop = await slider.evaluate((el: HTMLInputElement) => el.value === el.max);
+      await slider.focus();
+      await page.keyboard.press(atTop ? 'Home' : 'End');
+      const slid = await slider.inputValue();
+      await expect(input, `${key} number follows its slider`).toHaveValue(slid);
+      await expect.poll(() => figure(priced), { message: `${priced} follows the ${key} slider` }).not.toBe(before);
+      // The exact number moves the slider and the figure back.
+      // Halfway along the range, on one of the slider's steps.
+      const { typed, step } = await slider.evaluate((el: HTMLInputElement) => {
+        const min = Number(el.min), step = el.step === 'any' ? 0 : Number(el.step), half = (Number(el.max) - min) / 2;
+        return { typed: String(step ? min + Math.round(half / step) * step : min + half), step };
+      });
+      const afterSlide = await figure(priced);
+      await input.fill(typed);
+      await input.press('Tab');
+      await expect.poll(() => figure(priced), { message: `${priced} follows the ${key} number` }).not.toBe(afterSlide);
+      expect(Math.abs(Number(await slider.inputValue()) - Number(await input.inputValue()))).toBeLessThanOrEqual(step);
+    }
+    await modal.getByRole('button', { name: 'Close plan stats' }).click();
+    await expect(modal).toBeHidden();
+  });
+
+  // A published plan can be named in a link: Plan stats copies one that opens it, and its comparison
+  // with what stands today copies one that opens that comparison (stats-link.js).
+  test('Plan stats and its comparison with today copy links naming the published plan', async ({ mockApi: page }) => {
+    test.setTimeout(120_000);
+    await page.addInitScript(() => {
+      (window as any).__copied = [];
+      Object.defineProperty(navigator, 'clipboard', { configurable: true,
+        value: { writeText: async (text: string) => { (window as any).__copied.push(text); } } });
+    });
+    await openCity(page);
+    const { id } = await proposeOverPark(page, { title: 'Park agreement', author: 'Stats fixture' });
+    const planCid = await page.evaluate(agreementId => (window as any).AgreementStore.get(agreementId).plan.cid, id);
+    await page.evaluate(agreementId => (window as any).AgreementPanel.open(agreementId), id);
+    await panelStatus(page, 'current');
+    await openAgreementDecision(page);
+    await openAgreementContentTab(page, 'Actions');
+    await agreementPanel(page).getByRole('button', { name: 'See plan', exact: true }).click();
+    const plan = stackSection(page, 'plans');
+    await plan.getByRole('tab', { name: 'Stats & analysis', exact: true }).click();
+    await plan.getByRole('button', { name: 'Plan stats', exact: true }).click();
+    const modal = page.locator('#plan-stats-modal');
+    const copied = () => page.evaluate(() => (window as any).__copied as string[]);
+    const statsCopy = modal.locator('[data-plan-stats-copy-link]');
+    await expect(statsCopy).toBeEnabled();
+    await statsCopy.click();
+    await expect.poll(async () => (await copied()).length).toBe(1);
+    expect(new URL((await copied())[0]).searchParams.get('planStats')).toBe(planCid);
+
+    await modal.getByRole('button', { name: 'Compare with what stands today', exact: true }).click();
+    const comparison = page.getByRole('dialog', { name: 'Compare plans', exact: true });
+    await expect(comparison.locator('th.plan-compare__plan')).toHaveText(['Present state', 'Park agreement']);
+    const compareCopy = comparison.locator('[data-plan-compare-copy-link]');
+    await expect(compareCopy).toBeEnabled();
+    await compareCopy.click();
+    await expect.poll(async () => (await copied()).length).toBe(2);
+    expect(new URL((await copied())[1]).searchParams.get('comparePlans')).toBe(planCid);
+  });
+
+  // A column a passing failure left unmeasured, and agreements that could not be read, can be asked
+  // for again; Measure on narrows every column to one parcel; the table downloads and prints.
+  test('a comparison measures again, reads agreements again, measures on one parcel, downloads as CSV and prints', async ({ mockApi: page }) => {
+    test.setTimeout(120_000);
+    await openCity(page);
+    const building = await createBuilding(page);
+    await page.evaluate(id => (window as any).ProposalManager.unapplyProposal(id), building);
+    await openPlanActions(page, 'Houses only', [building]);
+    await page.locator('#proposals-button').click();
+    await openPlanActions(page, 'Houses again', [building]);
+    // The first parcel binding and the first agreements lookup of the comparison fail once.
+    await page.route('**/designs/binding', route => route.fulfill({ status: 503, json: { error: 'Binding unavailable' } }), { times: 1 });
+    await page.route(url => url.pathname === '/agreements' && url.searchParams.has('plan'),
+      route => route.fulfill({ status: 503, json: { error: 'Index unavailable' } }), { times: 1 });
+    await page.getByRole('button', { name: 'Compare plans', exact: true }).click();
+    for (const title of ['Houses only', 'Houses again']) await page.getByRole('checkbox', { name: new RegExp(title) }).check();
+    await page.locator('[data-lists-compare]').click();
+    const dialog = page.locator('.plan-compare-dialog');
+    const table = dialog.locator('[data-plan-compare]');
+    const row = (label: RegExp) => table.locator('tr').filter({ has: page.locator('th[scope="row"]', { hasText: label }) }).locator('td');
+
+    const measureAgain = dialog.locator('[data-plan-compare-retry]');
+    const readAgain = dialog.locator('[data-plan-compare-backing-retry]');
+    await expect(measureAgain).toHaveCount(1);
+    await expect(measureAgain).toHaveAccessibleName('Measure Houses only again');
+    await expect(table.locator('th.plan-compare__plan').nth(1)).toContainText('Not measured');
+    // Measuring a column again also reads its agreements again, so the failed lookup is retried first.
+    await expect(readAgain).toHaveCount(1);
+    await expect(row(/^Agreements backing the plan/).filter({ has: page.locator('[data-plan-compare-backing-retry]') })).toContainText('Not read: Membership lookup returned HTTP 503');
+    await readAgain.click();
+    await expect(readAgain).toHaveCount(0);
+    await expect(row(/^Agreements backing the plan/).filter({ hasText: 'Not read' })).toHaveCount(0);
+
+    await measureAgain.click();
+    await expect(dialog.locator('.plan-compare__error')).toHaveCount(0);
+    await expect(dialog.locator('.plan-compare__status')).toHaveCount(0, { timeout: 30_000 });
+    await expect(table.locator('th.plan-compare__plan')).toHaveText(['Present state', 'Houses only', 'Houses again']);
+    expect((await row(/^Buildings/).allInnerTexts()).slice(1).map(text => text.split(' ')[0])).toEqual(['1', '1']);
+    await expect(row(/^Agreements backing the plan/)).toHaveText(['—', 'No agreements on this plan revision', 'No agreements on this plan revision']);
+
+    // Measure on one parcel: every column counts only what stands on it, and says so.
+    const scope = dialog.locator('[data-plan-compare-scope]');
+    const scopeNote = dialog.locator('.plan-compare__scope-note');
+    await expect(scope).toHaveValue('all');
+    await expect(scopeNote).toBeHidden();
+    await selectNativeOption(scope, 'parcel:0');
+    await expect(scope).toHaveValue('parcel:0');
+    await expect(scopeNote).toBeVisible();
+    await expect(dialog.locator('.plan-compare__status')).toHaveCount(0, { timeout: 30_000 });
+    const parcelArea = Number((await scope.locator('option:checked').innerText()).match(/\(([\d,]+) m²/)![1].replace(/,/g, ''));
+    for (const text of (await row(/^Plan area/).allInnerTexts()).slice(1)) expect(Number(text.replace(/[^\d]/g, ''))).toBeLessThanOrEqual(parcelArea);
+
+    const download = page.waitForEvent('download');
+    await dialog.locator('[data-plan-compare-csv]').click();
+    const csv = await download;
+    expect(csv.suggestedFilename()).toMatch(/^compare-plans-\d{4}-\d{2}-\d{2}\.csv$/);
+    const chunks: Buffer[] = [];
+    for await (const chunk of (await csv.createReadStream())!) chunks.push(Buffer.from(chunk));
+    const text = Buffer.concat(chunks).toString('utf8');
+    expect(text).toContain('Present state');
+    expect(text).toMatch(/Houses only \(baf[a-z2-7]+\)/);
+    expect(text).toContain('Agreements backing the plan');
+
+    // Print is the operating system's dialog: the page prints the comparison alone while it is open.
+    await page.evaluate(() => {
+      const w = window as any;
+      w.__printed = [];
+      w.print = () => { w.__printed.push(document.documentElement.classList.contains('plan-compare-printing')); w.dispatchEvent(new Event('afterprint')); };
+    });
+    await dialog.locator('[data-plan-compare-print]').click();
+    await expect.poll(() => page.evaluate(() => (window as any).__printed)).toEqual([true]);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('plan-compare-printing'))).toBe(false);
   });
 
   test('compare designs measures saved and published designs side by side without applying or storing them', async ({ mockApi: page }) => {

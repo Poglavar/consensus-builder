@@ -4,6 +4,8 @@ import { createBuilding, openCity, openParcel, PARCEL_ID, PARCEL_GEOMETRY } from
 import { selectNativeOption } from '../helpers/controls';
 import { openLayerSection, openPlanningSection } from '../helpers/layers';
 import { mockBuildingScene, mockFootprintCells } from '../helpers/mocks/building-data';
+import { mockPhotoTiles } from '../helpers/mocks/photo-data';
+import { followLink } from '../helpers/links';
 
 const sources = ['a', 'b'].map((suffix, index) => ({
   id: suffix === 'a' ? 'zagreb-gup-2025' : 'zagreb-gup-2016', city: 'zagreb', label: `Planning edition ${suffix.toUpperCase()}`,
@@ -474,10 +476,13 @@ test('Permitted links to the registered source and distinguishes its published r
   expect(configUrl.searchParams.get('source')).toBe(general.id);
   expect(configUrl.searchParams.get('backend')).toBe(await page.evaluate(() => (window as any).getBackendBase()));
   expect(configUrl.hash).toBe('#source-config-title');
+  // Both links open in a new window: the registered source's page here and the plan's own publication.
+  await followLink(page, config, configUrl.href);
   const sourceUrl = permitted.locator('.planning-source-url');
   await expect(sourceUrl).toHaveAttribute('href', general.url);
   await expect(sourceUrl).toHaveAttribute('target', '_blank');
   await expect(sourceUrl).toHaveAccessibleName(`Published reference (${general.url})`);
+  await followLink(page, sourceUrl, general.url);
   await expect(panel.locator('.planning-scenario-select')).toBeHidden();
   available = [general, unavailable];
   await page.reload({ waitUntil: 'domcontentloaded' });
@@ -487,6 +492,69 @@ test('Permitted links to the registered source and distinguishes its published r
   await expect(config).toHaveAttribute('href', new RegExp(unavailable.id));
   await expect(sourceUrl).toBeHidden();
   await expect(sourceUrl).not.toHaveAttribute('href');
+});
+
+// Where a height survey covers the map, Built → Heights chooses whose heights the buildings use.
+test('Built Heights switches between a covering height survey and the building source', async ({ mockApi: page }) => {
+  await page.route('**/data/height-surveys.json*', route => route.fulfill({ json: { schemaVersion: 1, surveys: [{
+    id: 'fixture-lidar', name: 'Fixture LiDAR survey', adapter: 'wcs-surface-terrain', coverage: { bbox: [15.9, 45.7, 16.1, 45.9] },
+  }] } }));
+  await page.route('**/planning/**', async route => {
+    if (!['xhr', 'fetch'].includes(route.request().resourceType())) return route.fallback();
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith('/sources')) return route.fulfill({ json: { city: 'zagreb', sources } });
+    return route.fulfill({ json: payload() });
+  });
+  await openCity(page);
+  await page.locator('#planning-views-button').click();
+  const panel = page.locator('#planning-views');
+  await panel.locator('[data-role="existing"] .planning-role-disclosure > summary').press('Enter');
+  const heights = panel.getByRole('combobox', { name: 'Heights', exact: true });
+  await expect(heights).toBeVisible();
+  await expect(heights.locator('option[value="survey"]')).toHaveText('Fixture LiDAR survey');
+  const usesSurvey = () => page.evaluate(() => (window as any).HeightSurveyClient.usesSurvey());
+  expect(await usesSurvey()).toBe(true);
+  await selectNativeOption(heights, 'source');
+  expect(await page.evaluate(() => (window as any).PlanningViews.getState().existingHeights)).toBe('source');
+  expect(await usesSurvey()).toBe(false);
+  expect(new URL(page.url()).searchParams.get('existingHeights')).toBe('source');
+  await selectNativeOption(heights, 'survey');
+  expect(await usesSurvey()).toBe(true);
+  expect(new URL(page.url()).searchParams.get('existingHeights')).toBeNull();
+});
+
+// Photo view draws no zoning areas: the Permitted row's zoning field offers the model view, which
+// opens with the Zoning map control in focus.
+test('Permitted zoning in photo view opens the model view with the Zoning map control in focus', async ({ mockApi: page }) => {
+  test.setTimeout(90_000);
+  await mockBuildingScene(page);
+  const tiles = await mockPhotoTiles(page);
+  await page.route('**/planning/**', async route => {
+    if (!['xhr', 'fetch'].includes(route.request().resourceType())) return route.fallback();
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith('/sources')) return route.fulfill({ json: { city: 'zagreb', sources } });
+    return route.fulfill({ json: payload() });
+  });
+  await openCity(page);
+  await page.locator('#mode-realistic-toggle').click();
+  await expect(page.locator('#three-container canvas')).toBeVisible({ timeout: 15_000 });
+  await expect.poll(tiles.requests, { timeout: 20_000 }).toBeGreaterThan(0);
+  await expect(page.locator('body')).toHaveClass(/realistic-mode-active/);
+  await page.getByRole('button', { name: 'Buildings and zoning', exact: true }).click();
+  const permitted = page.locator('#planning-views .planning-layer-row[data-role="permitted"]');
+  const disclosure = permitted.locator('.planning-role-disclosure');
+  if (await disclosure.getAttribute('open') === null) await disclosure.locator('> summary').press('Enter');
+  const zoning = permitted.locator('#planning-zoning-areas');
+  await expect(zoning).toBeHidden();
+  const openModel = permitted.getByRole('button', { name: '3D model view', exact: true });
+  await expect(openModel).toBeVisible();
+  await openModel.click();
+  await expect.poll(() => page.evaluate(() => (window as any).__mapModeState.desired)).toBe('model');
+  await expect(page.locator('body')).not.toHaveClass(/realistic-mode-active/);
+  await expect(page.locator('body')).toHaveClass(/three-mode-active/);
+  await expect(openModel).toBeHidden();
+  await expect(zoning).toBeVisible();
+  await expect(zoning).toBeFocused();
 });
 
 test('Permitted and Proposed keep dice beside appearance on the collapsed row and disable it when not rollable @features', async ({ mockApi: page }) => {
@@ -582,6 +650,9 @@ test('saved parcel evidence opens its pinned source without creating a proposal 
   await expect(inspector.getByRole('heading', { name: 'Pinned planning source', exact: true })).toBeVisible();
   expect(requestedRecord).toBe(reference.recordId);
   expect(await page.evaluate(() => (window as any).PlanningViews.getSelected().proposalId)).toBe(reference.proposalId);
+  // The pinned record names its source's publication.
+  await inspector.locator('.planning-evidence summary').click();
+  await followLink(page, inspector.getByRole('link', { name: /^Published reference\b/ }), sources[0].url);
   await inspector.getByRole('button', { name: 'Close', exact: true }).click();
   expect(await page.evaluate(id => ({
     parcel: (window as any).LiveParcelFabric.get(id), proposals: (window as any).proposalStorage.getAllProposals(),

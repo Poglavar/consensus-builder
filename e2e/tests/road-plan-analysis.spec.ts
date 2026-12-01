@@ -1,6 +1,6 @@
 import { openLayerSection, openRoadSource } from '../helpers/layers';
 import { test, expect } from '../helpers/fixtures';
-import { clickMapPoint, openCity, openParcel, parcelTab } from '../helpers/runtime';
+import { clickMapPoint, openCity, openParcel, parcelTab, PARCEL_ID } from '../helpers/runtime';
 import { installLayerDatasets } from '../helpers/mocks/layer-datasets';
 
 const PARCEL_IDS = ['HR-335754-1234', 'HR-335754-1235', 'HR-335754-1236', 'HR-335754-1237', 'HR-335754-1238'];
@@ -107,5 +107,18 @@ test.describe('Government plan and road analysis controls @features', () => {
     await expect(page.locator('#road-analysis-panel')).toHaveClass(/visible/);
     await page.locator('#road-analysis-panel .close-button').click();
     await expect(page.locator('#road-analysis-panel')).not.toHaveClass(/visible/);
+
+    // The analysis took the dock from the click stack, which left the parcel panel open on its own,
+    // with its own tab strip: its Measurements tab shows the parcel's measurements in place of Tools.
+    const parcelPanel = page.locator('#parcel-info-panel');
+    await expect(parcelPanel).toBeVisible();
+    await expect(parcelPanel).not.toHaveClass(/is-hosted/);
+    const measurements = parcelPanel.getByRole('tab', { name: 'Measurements', exact: true });
+    await expect(page.locator('#tools-tab')).toBeVisible();
+    await measurements.click();
+    await expect(measurements).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#measurements-tab')).toBeVisible();
+    await expect(page.locator('#tools-tab')).toBeHidden();
+    await expect(page.locator('#info-content')).toContainText(PARCEL_ID);
   });
 });

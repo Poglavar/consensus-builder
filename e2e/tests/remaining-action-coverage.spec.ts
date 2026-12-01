@@ -22,4 +22,21 @@ test.describe('Remaining reachable actions @features', () => {
       return w.ParcelGroundFallback.isWithoutParcels(w.CityConfigManager.getCurrentCityId());
     })).toBe(true);
   });
+
+  test('Turn off parcels on the parcel failure banner reloads the view without the parcel register', async ({ mockApi: page }) => {
+    await openCity(page);
+    const city = await page.evaluate(() => (window as any).CityConfigManager.getCurrentCityId());
+    expect(await page.evaluate(id => (window as any).ParcelGroundFallback.isWithoutParcels(id), city)).toBe(false);
+    await page.evaluate(() => {
+      (window as any).ParcelSourceSettings.reportFailure(window, 'Fixture parcel source unavailable.', 'parcel');
+    });
+    const banner = page.locator('#parcel-source-status');
+    await expect(banner).toBeVisible();
+    // The choice is kept for the session and the page reloads on the same route (ground-fallback.js continueWithoutParcels).
+    const reload = page.waitForNavigation();
+    await banner.getByRole('button', { name: 'Turn off parcels', exact: true }).click();
+    await reload;
+    await expect.poll(() => page.evaluate(id => (window as any).ParcelGroundFallback?.isWithoutParcels(id), city)).toBe(true);
+    await expect(page.locator('#parcel-source-status')).toHaveCount(0);
+  });
 });

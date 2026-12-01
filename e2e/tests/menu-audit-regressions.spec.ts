@@ -28,7 +28,6 @@ test('profile history and its accessible close label follow every supported loca
 
 test('NYC coverage reports ground area and fits its dialog at desktop and phone widths', async ({ mockApi: page }) => {
   await stubBasemapTiles(page);
-  await page.route('**/parcel-nyc?**', route => route.fulfill({ json: { type: 'FeatureCollection', features: [] } }));
   await page.goto('/?city=new_york&at=40.71236,-74.00595,18&reduceMotion=1', { waitUntil: 'domcontentloaded' });
   await waitForMapReady(page);
   await page.waitForFunction(() => (window as any).CadastralParcelRepository?.snapshot().boundsKeys.length > 0);

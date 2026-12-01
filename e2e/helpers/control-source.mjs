@@ -60,7 +60,9 @@ export function instrumentControls(source, filename) {
       const isSlider = /\brole\s*=\s*\\?["']slider\\?["']/.test(snippet);
       const isField = isSlider || tag === 'select' || tag === 'textarea' || (tag === 'input' && !['button', 'submit', 'reset', 'hidden'].includes(inputType));
       // Every authored link with an href is a control: following it is behaviour a test must exercise.
-      const isLink = tag === 'a' && !hasButtonClass(classes) && /\bhref\s*=/.test(snippet)
+      // An anchor with an id but no href is a link whose address a script assigns by that id (the backend's
+      // schema links on the Sources page, for example); a bare named anchor is only a bookmark.
+      const isLink = tag === 'a' && !hasButtonClass(classes) && /\b(?:href|id)\s*=/.test(snippet)
         && !/\brole\s*=\s*\\?["']button\\?["']/.test(snippet);
       if (isLink) { add(start, snippet, 'element', undefined, start + match[0].length, null, 'click', 'link'); continue; }
       if (tag !== 'button' && !/\brole\s*=\s*\\?["']button\\?["']/.test(snippet)
@@ -162,8 +164,25 @@ export function sourceFiles(root = frontendRoot, { includeStyles = false } = {})
   };
   descend(path.join(root, 'js'));
   if (includeStyles) descend(path.join(root, 'css'));
-  for (const entry of fs.readdirSync(root)) if (entry.endsWith('.html')) files.push(path.join(root, entry));
+  files.push(...htmlPages(root));
   return files.sort();
+}
+
+// The coverage server instruments every page it serves, so pages in subfolders (the generated vocabulary)
+// belong to the inventory as much as the root pages. Scratch, third-party and dependency folders hold no pages
+// of this site.
+const NOT_PAGES = new Set(['tmp', 'vendor', 'node_modules']);
+export function htmlPages(root = frontendRoot) {
+  const pages = [];
+  const descend = directory => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const full = path.join(directory, entry.name);
+      if (entry.isDirectory()) { if (!NOT_PAGES.has(entry.name)) descend(full); }
+      else if (entry.name.endsWith('.html')) pages.push(full);
+    }
+  };
+  descend(root);
+  return pages.sort();
 }
 
 export function sourceInventory(root = frontendRoot) {

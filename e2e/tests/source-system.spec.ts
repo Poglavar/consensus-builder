@@ -3,6 +3,7 @@ import { runInNewContext } from 'node:vm';
 import { test, expect } from '../helpers/fixtures';
 import { openCity } from '../helpers/runtime';
 import { selectNativeOption } from '../helpers/controls';
+import { followLink } from '../helpers/links';
 import type { Page, Route } from '@playwright/test';
 
 const contractModule = { exports: {} as any };
@@ -87,6 +88,9 @@ test.describe('Sources and adapters explorer @features', () => {
     await expect(page.getByRole('heading', { name: 'Sources & adapters', exact: true })).toBeVisible();
     await expect(page.locator('#source-status')).toContainText('2 abstractions · 3 registered sources');
     expect(new URL(page.url()).searchParams.get('backend')).toBe(backend);
+    // The references list leads to the parcel and imagery formats page.
+    await followLink(page, page.getByRole('link', { name: 'Parcel and imagery formats', exact: true }),
+      url => url.pathname === '/parcel-source-formats.html');
   });
 
   test('loads source contracts, switches adapters and sources, and translates the static explorer labels', async ({ mockApi: page }) => {
@@ -141,6 +145,14 @@ test.describe('Sources and adapters explorer @features', () => {
     const download = await downloaded;
     expect(download.suggestedFilename()).toBe('source-contracts.v1.json');
     expect(JSON.parse(readFileSync((await download.path())!, 'utf8'))).toEqual(metadataFixture().contracts);
+
+    // The reference links open the chosen abstraction's contract and the shared schemas on the backend read.
+    for (const [id, address] of [['source-contract-link', '/source-system/contracts/parcels'],
+      ['source-wrapper-schema', '/source-system/schemas/source'], ['source-operations-schema', '/source-system/schemas/operations']]) {
+      await page.goto(`/sources.html?backend=${encodeURIComponent(backend)}&abstraction=parcels`, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('#source-content')).toBeVisible();
+      await followLink(page, page.locator(`#${id}`), backend + address);
+    }
   });
 
   test('keeps a failed metadata load visibly failed and Retry loads the configured sources', async ({ mockApi: page }) => {

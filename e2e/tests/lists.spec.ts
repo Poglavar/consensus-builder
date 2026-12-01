@@ -1,8 +1,10 @@
 import { test, expect } from '../helpers/fixtures';
-import { openCity, stubBasemapTiles } from '../helpers/runtime';
-import { proposeOverPark } from '../helpers/agreements';
+import { openCity, stubBasemapTiles, createBuilding } from '../helpers/runtime';
+import { proposeOverPark, editorOpen, editorCancel, editorClosed } from '../helpers/agreements';
 import { selectNativeOption } from '../helpers/controls';
 import { clickSheetButton } from '../helpers/app';
+import { followLink } from '../helpers/links';
+import { openPlanActions } from '../helpers/plan-actions';
 
 for (const width of [1280, 390]) {
   test(`Lists shares filters, composes and inspects plans, and deletes only drafts at ${width}px`, async ({ mockApi: page }) => {
@@ -277,6 +279,38 @@ for (const width of [1280, 390]) {
     await expect(importedDesign.getByRole('button', { name: 'Delete draft', exact: true })).toBeVisible();
   });
 }
+
+// Lists' own controls beside its rows: where it reads from (the app-wide Settings choice), the file
+// formats page, and a saved plan's Developer crowdfunding, which opens the agreement editor for investors.
+test('Lists chooses where it reads from, links the file formats, and starts developer crowdfunding from a plan', async ({ mockApi: page }) => {
+  test.setTimeout(120_000);
+  await stubBasemapTiles(page);
+  await openCity(page);
+  const building = await createBuilding(page);
+  const row = await openPlanActions(page, 'Crowdfunded plan', [building]);
+  const planCid = await page.evaluate(() => (window as any).PlanWorkspace.list().find((plan: any) => plan.content.title === 'Crowdfunded plan').cid);
+  const sheet = page.locator('#proposals-sheet');
+  await row.getByRole('button', { name: 'Developer crowdfunding', exact: true }).click();
+  const editor = await editorOpen(page, 'Create agreement');
+  await expect(editor.locator('input[name="agreement-electorate"][value="investors"]')).toBeChecked();
+  await expect(editor.locator('[data-agreement-plan]')).toHaveValue(planCid);
+  await editorCancel(editor).click();
+  await editorClosed(page);
+
+  await clickSheetButton(page, 'proposals-button');
+  await expect(sheet).toBeVisible();
+  await followLink(page, sheet.locator('#lists-actions .lists-actions__help'), url => url.pathname.endsWith('/plan-files.html'));
+
+  const kept = () => page.evaluate(() => localStorage.getItem('cb.readFrom'));
+  const readFrom = sheet.locator('select[data-lists-read-from]');
+  await expect(readFrom).toHaveValue('server');
+  await selectNativeOption(readFrom, 'chain');
+  await expect.poll(() => page.evaluate(() => (window as any).ReadSource.get())).toBe('chain');
+  await expect.poll(kept).toBe('chain');
+  await selectNativeOption(readFrom, 'server');
+  await expect.poll(() => page.evaluate(() => (window as any).ReadSource.get())).toBe('server');
+  await expect.poll(kept).toBe('server');
+});
 
 test('Load more appends the next page of saved plans', async ({ mockApi: page }) => {
   const offsets: number[] = [];

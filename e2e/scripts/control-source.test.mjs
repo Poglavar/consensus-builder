@@ -57,10 +57,10 @@ test('runtime button roles and generic factories preserve the real element and r
   assert.equal(instrumented.sites[0].interaction, 'auto');
 });
 
-test('button-styled anchors are buttons, links with an href are links, and an anchor without href is neither', () => {
-  const source = `const markup = '<a href="/one" class="btn btn-action">Share</a><a href="/two" class="lens-link-btn">Explorer</a><a href="/about">About</a><a name="top">Top</a>'; globalThis.output = markup;`;
+test('button-styled anchors are buttons, links with an href or an id are links, and a bare named anchor is neither', () => {
+  const source = `const markup = '<a href="/one" class="btn btn-action">Share</a><a href="/two" class="lens-link-btn">Explorer</a><a href="/about">About</a><a name="top">Top</a><a id="schema-link" class="cb-link">Schema</a>'; globalThis.output = markup;`;
   const instrumented = instrumentControls(source, 'js/links.js');
-  assert.deepEqual(instrumented.sites.map(site => [site.interaction, site.controlType]), [['click', 'button'], ['click', 'button'], ['click', 'link']]);
+  assert.deepEqual(instrumented.sites.map(site => [site.interaction, site.controlType]), [['click', 'button'], ['click', 'button'], ['click', 'link'], ['click', 'link']]);
   const original = {}, candidate = {};
   vm.runInNewContext(source, original);
   vm.runInNewContext(instrumented.code, candidate);
@@ -146,8 +146,11 @@ test('guard source files can include styles without adding CSS to the control in
     fs.writeFileSync(path.join(root, 'js', 'app.js'), '');
     fs.writeFileSync(path.join(root, 'css', 'panel.css'), '.heading { display: none; }');
     fs.writeFileSync(path.join(root, 'index.html'), '<button>Open</button>');
+    // Served pages in subfolders are inventoried; scratch and third-party folders are not.
+    for (const folder of ['vocabulary/1', 'tmp', 'vendor/lib']) fs.mkdirSync(path.join(root, folder), { recursive: true });
+    for (const page of ['vocabulary/1/index.html', 'tmp/scratch.html', 'vendor/lib/demo.html']) fs.writeFileSync(path.join(root, page), '<a href="#x">X</a>');
     const names = options => sourceFiles(root, options).map(file => path.relative(root, file));
-    assert.deepEqual(names(), ['index.html', 'js/app.js']);
-    assert.deepEqual(names({ includeStyles: true }), ['css/panel.css', 'index.html', 'js/app.js']);
+    assert.deepEqual(names(), ['index.html', 'js/app.js', 'vocabulary/1/index.html']);
+    assert.deepEqual(names({ includeStyles: true }), ['css/panel.css', 'index.html', 'js/app.js', 'vocabulary/1/index.html']);
   } finally { fs.rmSync(root, { recursive: true }); }
 });

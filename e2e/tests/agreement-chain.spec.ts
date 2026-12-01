@@ -28,10 +28,6 @@ test.beforeEach(async ({ mockApi: page }) => {
   await page.route('**/parcel-sources/**', route => route.fulfill({
     status: 200, contentType: 'application/json', body: JSON.stringify({ type: 'FeatureCollection', features: [] }),
   }));
-  // The local API is addressed by the page's own host, which is 127.0.0.1 under the control config.
-  await page.route(/^http:\/\/(localhost|127\.0\.0\.1):3000\/parcel-nyc/, route => route.fulfill({
-    status: 200, contentType: 'application/json', body: JSON.stringify({ type: 'FeatureCollection', features: [] }),
-  }));
 });
 
 const SPONSOR = '7v54NWdBtkjuAFJrLGsS2SXnuk8nKam81mZJeeYxVFi9';

@@ -25,6 +25,10 @@ export async function followLink(page: Page, link: Locator, expected: Expected):
     return route.fallback();
   };
   await context.route('**/*', stub);
+  // The page's own routes take precedence over the context's, and a page mock that sends requests it does not
+  // answer on with route.continue() (the '**/parcels**' API mock, for example) would bypass the stub; the same
+  // stub on the page itself is consulted first and falls back to them for everything but the navigation.
+  await page.route('**/*', stub);
   try {
     await expect(link).toBeVisible();
     const target = await link.getAttribute('target');
@@ -41,6 +45,7 @@ export async function followLink(page: Page, link: Locator, expected: Expected):
     }
     return reached;
   } finally {
+    await page.unroute('**/*', stub);
     await context.unroute('**/*', stub);
   }
 }

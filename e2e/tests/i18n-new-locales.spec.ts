@@ -74,9 +74,6 @@ test('Arabic feedback is readable on a phone, preserves URL direction and switch
 });
 
 test('all locale buttons fit in a phone dialog and support Arabic, Russian and Kazakh selection', async ({ mockApi: page }) => {
-  // New York's parcel register is the local API, which the fixture leaves unanswered. A failed load
-  // opens the parcel recovery dialog over this one once its retries run out, so answer it empty.
-  await page.route('**/parcel-nyc?**', route => route.fulfill({ json: { type: 'FeatureCollection', features: [] } }));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/?city=new_york&lang=en&reduceMotion=1', { waitUntil: 'domcontentloaded' });
   await page.evaluate(async () => {

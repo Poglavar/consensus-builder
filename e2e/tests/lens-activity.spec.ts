@@ -1,5 +1,6 @@
 import { test, expect } from '../helpers/fixtures';
 import { cidOfObject } from '../../frontend/js/cid.js';
+import { followLink } from '../helpers/links';
 
 const content = { schema: 'agreement/v1', title: 'Library by the lake' };
 const cid = cidOfObject(content);
@@ -38,6 +39,8 @@ test('opens an issuer’s exact statement and retains the agreement and map cont
   await expect(feed.locator('time').first()).toHaveAttribute('datetime', decision.issuedAt);
   expect(requests.at(-1)?.searchParams.get('address')).toBe(address);
   expect(requests.at(-1)?.searchParams.get('agreementCid')).toBe(cid);
+  // The statement's account opens on Solana Explorer.
+  await followLink(page, feed.getByRole('link', { name: new RegExp(`^${address}`) }).first(), `https://explorer.solana.com/address/${address}?cluster=devnet`);
   const summary = feed.getByText('Statement details', { exact: true });
   await summary.focus(); await page.keyboard.press('Enter');
   await expect(feed.getByText('case-1', { exact: true })).toBeHidden();

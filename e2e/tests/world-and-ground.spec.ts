@@ -442,6 +442,32 @@ test.describe('World navigation and open ground @features', () => {
     await expect.poll(() => page.evaluate(() => Math.abs((window as any).map.getCenter().lat - 23.7104))).toBeLessThan(0.001);
   });
 
+  // Street here on open ground reads the street at the clicked point, as it does on a road parcel.
+  test('Street here on open ground opens the street picker for the street at the click', async ({ mockApi: page }) => {
+    const points: string[] = [];
+    await page.route('**/streets/segments?**', route => {
+      points.push(new URL(route.request().url()).searchParams.get('point')!);
+      return route.fulfill({ json: {
+        street: { name: 'Open Ground Street', wayIds: ['201'], lengthM: 40, official: null, officialIds: [], complete: true },
+        points: [], coverage: { ways: 'overpass', waysComplete: true, buildings: 'osm', numbers: 'osm' },
+        segments: [{ id: '0.0', chain: 0, fromM: 0, toM: 40, lengthM: 40, coordinates: [[15.9814, 45.8008], [15.9820, 45.8008]], wayIds: ['201'], numbers: [],
+          from: { id: 'p0', kind: 'end', point: [15.9814, 45.8008] }, to: { id: 'p1', kind: 'end', point: [15.9820, 45.8008] } }] } });
+    });
+    await openCity(page);
+    await page.evaluate(() => (window as any).map.setView([45.8008, 15.9817], 18, { animate: false }));
+    await clickMapPoint(page, 15.9817, 45.8008);
+    const ground = page.locator('#click-stack .click-stack__section[data-kind="ground"]');
+    await expect(ground).toBeVisible();
+    await ground.locator('[data-command="ground.street"]').click();
+    const picker = page.getByRole('dialog', { name: 'Open Ground Street' });
+    await expect(picker).toBeVisible();
+    expect(points).toHaveLength(1);
+    const [lng, lat] = points[0].split(',').map(Number);
+    expect(Math.abs(lng - 15.9817)).toBeLessThan(0.00005);
+    expect(Math.abs(lat - 45.8008)).toBeLessThan(0.00005);
+    await expect(picker.getByRole('radio', { name: 'North side' })).toBeVisible();
+  });
+
   test('open ground can draw a site and cancel it without binding an unrelated parcel', async ({ mockApi: page }) => {
     await openCity(page);
     await page.evaluate(() => (window as any).map.setView([45.8008, 15.9817], 18, { animate: false }));

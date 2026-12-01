@@ -23,12 +23,6 @@ const basemapKey = (page: import('@playwright/test').Page) => page.evaluate(() =
 const drawnTiles = (page: import('@playwright/test').Page) => page.evaluate(() => document.querySelectorAll('.leaflet-tile-pane canvas').length);
 
 test.describe('OpenStreetMap, no buildings @features', () => {
-  // New York's parcel register is the local API, which the fixture leaves unanswered. A failed load
-  // opens the parcel recovery dialog over the map once its retries run out, so answer it empty.
-  test.beforeEach(async ({ mockApi: page }) => {
-    await page.route('**/parcel-nyc?**', route => route.fulfill({ json: { type: 'FeatureCollection', features: [] } }));
-  });
-
   test('the base-map select draws OpenFreeMap tiles and keeps the choice', async ({ mockApi: page }) => {
     const tileRequests = await serveOpenFreeMap(page);
     await page.goto('/');

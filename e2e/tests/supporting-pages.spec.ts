@@ -4,6 +4,7 @@ import { openAndClosePopup, selectNativeOption } from '../helpers/controls';
 import { test, expect } from '../helpers/fixtures';
 import { cidOfObject } from '../helpers/mocks/shared-server';
 import { openCity } from '../helpers/runtime';
+import { followLink } from '../helpers/links';
 
 // Agreements and designs are named by their CIDs (plan-design-agreement.md, M2/M3).
 const AGREEMENT_CID = cidOfObject({ schema: 'agreement/v1', title: 'Supporting pages agreement' });
@@ -108,6 +109,11 @@ test.describe('Supporting pages @core', () => {
     await page.locator('#tx-search').fill('Alpha');
     await expect(page.locator('#tx-tbody tr')).toHaveCount(1);
     await expect(page.locator('#tx-tbody')).toContainText('sig-alpha');
+    // A transaction and the watched wallet each open on the configured explorer; the link leaves its row folded.
+    const alphaRow = page.locator('#tx-tbody tr.tx-row[data-signature="sig-alpha"]');
+    await followLink(page, alphaRow.getByRole('link', { name: /^Solana Explorer/ }), 'https://explorer.solana.com/tx/sig-alpha?cluster=devnet');
+    await expect(alphaRow).toHaveAttribute('aria-expanded', 'false');
+    await followLink(page, page.locator('a.tx-link[href*="/address/wallet-one"]').first(), 'https://explorer.solana.com/address/wallet-one?cluster=devnet');
     await page.locator('#tx-filter-clear').click();
     const listReadsBeforeRefresh = calls.filter(call => call.startsWith('GET /transactions?limit=25')).length;
     await page.locator('#tx-refresh').click();
@@ -161,6 +167,9 @@ test.describe('Supporting pages @core', () => {
 
     await page.goto('/lens.html?view=members');
     await page.locator('#lc-operator > summary').click();
+    // The guide to running your own lens member is the backend's agents page.
+    const backend = await page.evaluate(() => String((window as any).getBackendBase()).replace(/\/+$/, ''));
+    await followLink(page, page.locator('#lc-run-own'), `${backend}/docs/agents`);
     await page.locator('#lc-service-url').fill('http://lens-member.test');
     await page.locator('#lc-service-load').click();
     await expect(page.locator('#lc-directory')).toContainText('Test Lens');

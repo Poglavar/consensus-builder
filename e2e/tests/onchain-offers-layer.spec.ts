@@ -67,6 +67,13 @@ test('a link that names an offer arrives with the layer on and that offer marked
   await expect(page.locator('.property-offer-marker--focused')).toHaveCount(1);
   await expect(page.locator('.property-offer-marker--focused')).toHaveClass(/property-offer-marker--sell/);
   await expect(page.locator('#showOnchainOffersCheckbox')).toBeChecked();
+  // Its coin opens the plot it offers, with the offers on it.
+  await page.locator('.property-offer-marker--focused').click();
+  const dialog = page.locator('.cb-dialog.property-offer-dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText(`Plot ${plot.id}`);
+  await expect(dialog.getByRole('heading', { name: 'Offers on it' })).toBeVisible();
+  await expect(dialog.locator('.property-market__list li').first()).toContainText('For sale');
 });
 
 test('a plot with an offer on chain shows a coin on its Ownership tab, and the tab lists the offer', async ({ mockApi: page }) => {

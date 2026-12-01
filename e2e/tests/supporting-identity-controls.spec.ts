@@ -139,6 +139,9 @@ test.describe('Supporting identity controls @core', () => {
     await expect(cityToken.locator('[data-city-token-claim]')).toBeDisabled();
     await expect(status).toContainText('Tokens claimed!');
     await followLink(page, status.getByRole('link', { name: 'View transaction' }), 'https://sepolia.basescan.org/tx/0xclaim-identity');
+    // The explainer's "its own token" opens the token on the same chain's explorer.
+    await followLink(page, cityToken.getByRole('link', { name: /its own token/ }),
+      'https://sepolia.basescan.org/token/0x0000000000000000000000000000000000000001');
     await cityToken.locator('.city-token-close').click();
     await expect(cityToken).toHaveCount(0);
     await expect(profile).toBeVisible();

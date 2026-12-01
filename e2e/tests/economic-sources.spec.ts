@@ -19,9 +19,6 @@ async function quietExternalMapSources(page: import('@playwright/test').Page): P
   for (const host of ['tile.openstreetmap.org', 'api.maptiler.com', 'overpass-api.de', 'overpass.kumi.systems', 'overpass.private.coffee']) {
     await page.route(`https://${host}/**`, route => route.abort());
   }
-  // New York's parcel register is the local API, which the fixture leaves unanswered. A failed load
-  // opens the parcel recovery dialog over Settings once its retries run out, so answer it empty.
-  await page.route('**/parcel-nyc?**', route => route.fulfill({ json: { type: 'FeatureCollection', features: [] } }));
 }
 
 async function reloadAfter(page: import('@playwright/test').Page, action: () => Promise<void>): Promise<void> {
@@ -67,9 +64,20 @@ test.describe('Valuation and costs sources @features', () => {
     await dialog.locator('#economic-rate-roadLand').fill('123');
     await dialog.locator('#economic-rate-sale').fill('6543');
     await dialog.locator('#economic-rate-construction').fill('2345');
+    await dialog.locator('#economic-rate-rent').fill('31');
+    // The sale tax is typed as a percentage and stored as a share of the sale price.
+    await dialog.locator('#economic-rate-saleTax').fill('8');
+    await dialog.locator('#economic-rate-devCharge').fill('45');
     await reloadAfter(page, () => dialog.locator('button[form="economic-source-form"]').click());
 
     const state = await economicState(page);
+    const savedRates = Object.fromEntries(JSON.parse(state.saved).rates.map((rate: any) => [rate.metric, rate.amount]));
+    expect(savedRates).toMatchObject({ rent: 31, saleTax: 0.08, devCharge: 45 });
+    // The rates in use after the reload are the typed ones.
+    const inUse = await page.evaluate(() => (window as any).CityMoney.currentEconomicRates());
+    for (const [metric, amount] of [['rent', 31], ['saleTax', 0.08], ['devCharge', 45]] as const) {
+      expect(inUse[metric]).toMatchObject({ amount, sourceId: 'local-rates', basis: 'assumption' });
+    }
     expect(state.cityId).toBe('new_york');
     expect(state.land).toBe(321);
     expect(state.roadLand).toBe(123);

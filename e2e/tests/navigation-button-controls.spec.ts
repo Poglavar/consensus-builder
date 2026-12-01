@@ -59,6 +59,15 @@ test.describe('Navigation button controls @features', () => {
     await legend.click();
     await expect(legend).toHaveAttribute('aria-expanded', 'true');
     await expect(world.locator('.world-legend')).toHaveClass(/world-legend--open/);
+    // The legend's How it works opens the site introduction; closing it returns focus to the link.
+    const how = world.getByRole('button', { name: 'How it works', exact: true });
+    await how.click();
+    const intro = page.locator('#site-intro-modal');
+    await expect(intro).toBeVisible();
+    await expect(intro.locator('[data-site-intro-close]').first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(intro).toBeHidden();
+    await expect(how).toBeFocused();
     await legend.click();
     await expect(legend).toHaveAttribute('aria-expanded', 'false');
 

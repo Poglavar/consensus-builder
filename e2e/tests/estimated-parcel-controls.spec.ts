@@ -2,6 +2,7 @@
 import { test, expect } from '../helpers/fixtures';
 import { waitForMapReady } from '../helpers/app';
 import { selectNativeOption } from '../helpers/controls';
+import { followLink } from '../helpers/links';
 import type { Page } from '@playwright/test';
 
 const DGU_WFS = 'https://oss.uredjenazemlja.hr/OssWebServices/wfs**';
@@ -91,6 +92,10 @@ test('estimated parcel controls collapse, tune, generate, cancel, export, remove
     await expand.click();
     await expect(collapse).toHaveAttribute('aria-expanded', 'true');
     await expect(panel).not.toHaveClass(/is-collapsed/);
+
+    // The imagery and context credits open their copyright pages.
+    await followLink(page, panel.getByRole('link', { name: '© MapTiler', exact: true }), 'https://www.maptiler.com/copyright/');
+    await followLink(page, panel.getByRole('link', { name: '© OpenStreetMap contributors', exact: true }), 'https://www.openstreetmap.org/copyright');
 
     const size = panel.locator('#parcel-estimate-size');
     const generate = panel.getByRole('button', { name: 'Generate estimates', exact: true });

@@ -2,7 +2,7 @@ import { test, expect } from '../helpers/fixtures';
 import type { Page } from '@playwright/test';
 import { openCity } from '../helpers/runtime';
 import { connectWalletByConnectorId, injectMockSolanaWallet, waitForBlockchainRuntime } from '../helpers/blockchain';
-import { selectNativeOption } from '../helpers/controls';
+import { fillNativeDateTime, selectNativeOption } from '../helpers/controls';
 import { followLink } from '../helpers/links';
 import { marketsPayload, pageIndex, MarketFixture } from '../helpers/mocks/shared-server';
 import { fileIndexedAgreement, MINTED_ACCOUNT, OPEN_POOL, selectDevnetUsdc } from '../helpers/agreements';
@@ -137,6 +137,12 @@ test.describe('Bets sheet @features', () => {
     await selectNativeOption(sheet.locator('[data-bets-asset]'), 'devnet-usdc');
     await expect.poll(() => page.evaluate(() => (window as any).BetsTrading.asset())).toBe('devnet-usdc');
     await expect(sheet.locator('#bets-standings')).toBeHidden();
+
+    // Another city's bet is a link that opens the app in that city on the bet.
+    await worldTab.click();
+    await expect(worldRow).toBeVisible();
+    await followLink(page, worldRow.locator('a.bets-row__title'), url => url.pathname === '/' && url.searchParams.get('city') === 'new_york'
+      && url.searchParams.get('bets') === ACCOUNT && url.searchParams.get('market') === OPEN_POOL.address);
   });
 
   test('an unknown chain status shows no bet or settle action even after the agreement deadline', async ({ mockApi: page }) => {
@@ -459,6 +465,24 @@ test.describe('Bets sheet @features', () => {
     await expect(page.locator('#proposalMarketOverlay .cb-dialog__title')).toHaveText(QUESTION, { timeout: 30_000 });
   });
 
+  // The dialog's links leave the app: the pool and agreement accounts on the Solana explorer, the
+  // oracle's settlement terms for this agreement and pool, and X's compose page with the bet's link.
+  test('the bet dialog links open its accounts on the explorer, its settlement terms and a post on X', async ({ mockApi: page }) => {
+    fileContest(page);
+    await page.goto(`/?city=zg&bets=${ACCOUNT}&reduceMotion=1`);
+    const dialog = page.locator('#proposalMarketOverlay');
+    await expect(dialog.locator('.cb-dialog__title')).toHaveText(QUESTION, { timeout: 30_000 });
+    const links = dialog.locator('.bets-dialog__links');
+    await followLink(page, links.getByRole('link', { name: /Pool account/ }), `https://explorer.solana.com/address/${OPEN_POOL.address}?cluster=devnet`);
+    await followLink(page, links.getByRole('link', { name: /Agreement account/ }), `https://explorer.solana.com/address/${ACCOUNT}?cluster=devnet`);
+    await followLink(page, links.getByRole('link', { name: /Settlement terms/ }), url => url.pathname === '/oracle/recipes/agreement-execution-by-deadline-v1'
+      && url.searchParams.get('agreement') === ACCOUNT && url.searchParams.get('market') === OPEN_POOL.address);
+    const shared = await expectedLink(page);
+    await followLink(page, dialog.getByRole('link', { name: 'Post on X' }), url => url.origin === 'https://x.com' && url.pathname === '/intent/post'
+      && url.searchParams.get('url') === shared && /Will Plan-led infill execute/.test(url.searchParams.get('text') || ''));
+    await expect(dialog).toBeVisible();
+  });
+
   // LMSR prices remain defined even if no shares have yet been bought on the other side.
   test('one-sided LMSR inventory keeps a finite quote instead of implying certainty', async ({ mockApi: page }) => {
     fileContest(page, { ...OPEN_POOL, qNo: '0' });
@@ -588,10 +612,16 @@ test.describe('Bets sheet @features', () => {
     await page.locator(`#bets-sheet .bets-row[data-market="${OPEN_POOL.address}"] .bets-row__title`).click();
     const dialog = page.locator('#proposalMarketOverlay');
     await dialog.getByRole('button', { name: 'Open another market' }).click();
-    await dialog.getByLabel('Question type').selectOption('zagreb-gazette-v1/adopted');
-    await dialog.getByLabel('Closes at (UTC)').fill('2027-03-31');
+    await selectNativeOption(dialog.getByLabel('Question type'), 'zagreb-gazette-v1/adopted');
+    await fillNativeDateTime(dialog.getByLabel('Closes at (UTC)'), '2027-03-31');
     await dialog.getByLabel('Decision or plan identifier').fill('UPU Riverside');
+    // The subject starts from the agreement and its land; the creator can name it otherwise.
+    await expect(dialog.getByLabel('Subject name')).toHaveValue(TITLE);
+    await expect(dialog.getByLabel('Public authority')).toHaveValue('City of Zagreb');
     await expect(dialog.getByLabel('Parcel IDs')).toHaveValue('HR-335614-2311');
+    await dialog.getByLabel('Subject name').fill('Riverside block');
+    await dialog.getByLabel('Public authority').fill('City Assembly of Zagreb');
+    await dialog.getByLabel('Parcel IDs').fill('HR-335614-2311, HR-335614-2312');
     await expect(dialog.getByLabel('Permit number (optional)')).toBeHidden();
     await dialog.getByLabel('Credential public key').fill(OPEN_POOL.address);
     await dialog.getByLabel('Schema public key').fill(SOLANA_WALLET);
@@ -608,7 +638,8 @@ test.describe('Bets sheet @features', () => {
     await expect.poll(() => page.evaluate(() => (window as any).__marketSeedCalls[0])).toMatchObject({
       proposal: ACCOUNT, wallet: SOLANA_WALLET, closesAt: Date.parse('2027-03-31T23:59:59Z') / 1000,
       external: { credential: OPEN_POOL.address, schema: SOLANA_WALLET, tuple: { milestone: 'adopted', deadline: '2027-03-31T23:59:59Z',
-        subject: { jurisdiction: 'HR-ZAGREB', parcelIds: ['HR-335614-2311'] }, evidence: { source: 'zagreb-gazette-v1', planId: 'UPU Riverside' } } }
+        subject: { jurisdiction: 'HR-ZAGREB', authority: 'City Assembly of Zagreb', label: 'Riverside block', parcelIds: ['HR-335614-2311', 'HR-335614-2312'] },
+        evidence: { source: 'zagreb-gazette-v1', planId: 'UPU Riverside' } } }
     });
   });
 

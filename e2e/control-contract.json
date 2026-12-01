@@ -3027,6 +3027,13 @@
           "attrs": {
             "data-agreement-tab": "rules"
           }
+        },
+        {
+          "name": "Agreement neighbours tab",
+          "attrs": {
+            "data-agreement-tab": "neighbours"
+          },
+          "interaction": "click"
         }
       ]
     },
@@ -3829,13 +3836,6 @@
           "interaction": "click"
         },
         {
-          "name": "Open the agreement from its bet dialog",
-          "label": "Open the agreement",
-          "classes": [
-            "btn"
-          ]
-        },
-        {
           "name": "Expand agreements on overlapping ground",
           "labelPattern": ".+ on overlapping ground$",
           "classes": [
@@ -4028,13 +4028,114 @@
           "interaction": "click"
         },
         {
-          "name": "Seed a USDC market from the bet dialog",
-          "label": "Seed USDC market",
+          "name": "Open the agreement from its bet dialog",
+          "label": "Open agreement",
+          "classes": [
+            "btn"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Open the market form from the bet dialog",
+          "labelPattern": "^Open (?:a USDC|another) market$",
+          "classes": [
+            "btn",
+            "btn-quiet"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Open a market from its form",
+          "label": "Open market",
           "classes": [
             "btn",
             "btn-primary"
           ],
+          "attrs": {
+            "type": "submit"
+          },
           "interaction": "click"
+        },
+        {
+          "name": "Take back the opener's stake",
+          "labelPattern": "^Take back my stake \\(.+\\)$",
+          "classes": [
+            "btn",
+            "btn-success"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Open an account or transaction on the block explorer",
+          "labelPattern": "^(?:Agreement account|Pool account|Market account|View on the block explorer)$",
+          "classes": [
+            "cb-link",
+            "cb-link--external"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Open the bet's settlement terms",
+          "label": "Settlement terms",
+          "classes": [
+            "cb-link",
+            "cb-link--external"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Post the bet on X",
+          "label": "Post on X",
+          "classes": [
+            "btn",
+            "btn-quiet"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Choose a new market's question type",
+          "labelPattern": "^Agreement execution|^\\w+ · ",
+          "interaction": "change"
+        },
+        {
+          "name": "Enter a new market's closing time",
+          "label": "Closes at (UTC)",
+          "interaction": "change"
+        },
+        {
+          "name": "Enter a new market's liquidity",
+          "label": "Liquidity b (USDC)",
+          "interaction": "change"
+        },
+        {
+          "name": "Enter a new market's subject name",
+          "label": "Subject name",
+          "interaction": "change"
+        },
+        {
+          "name": "Enter a new market's public authority",
+          "label": "Public authority",
+          "interaction": "change"
+        },
+        {
+          "name": "Enter a new market's parcel IDs",
+          "label": "Parcel IDs",
+          "interaction": "change"
+        },
+        {
+          "name": "Enter a new market's decision or plan identifier",
+          "label": "Decision or plan identifier",
+          "interaction": "change"
+        },
+        {
+          "name": "Enter a new market's credential public key",
+          "label": "Credential public key",
+          "interaction": "change"
+        },
+        {
+          "name": "Enter a new market's schema public key",
+          "label": "Schema public key",
+          "interaction": "change"
         }
       ],
       "exhaustiveVariants": true,
@@ -4170,10 +4271,18 @@
           "interaction": "click"
         },
         {
-          "name": "Seed a market from Bets",
-          "label": "Seed USDC market",
+          "name": "Open a market from a Bets row",
+          "label": "Open a USDC market",
           "classes": [
             "btn"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Open another city's bet from the world scope",
+          "classes": [
+            "cb-link",
+            "bets-row__title"
           ],
           "interaction": "click"
         }
@@ -4560,6 +4669,30 @@
           "name": "Place a track station",
           "attrs": {
             "data-command": "ground.trackStation"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Copy the link of the open click-stack section",
+          "classes": [
+            "click-stack__copy-link"
+          ],
+          "attrs": {
+            "data-action": "copy-link"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "parcelStreet",
+          "attrs": {
+            "data-command": "parcel.street"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "groundStreet",
+          "attrs": {
+            "data-command": "ground.street"
           },
           "interaction": "click"
         }
@@ -5206,6 +5339,27 @@
             "type": "file"
           },
           "interaction": "change"
+        },
+        {
+          "name": "Edit economic-rate-rent",
+          "attrs": {
+            "id": "economic-rate-rent"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Edit economic-rate-saleTax",
+          "attrs": {
+            "id": "economic-rate-saleTax"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Edit economic-rate-devCharge",
+          "attrs": {
+            "id": "economic-rate-devCharge"
+          },
+          "interaction": "change"
         }
       ],
       "exhaustiveVariants": true,
@@ -5253,17 +5407,26 @@
       "id": "control-319a82a95ff109-1",
       "source": "js/lens-console.js",
       "markup": "doc.createElement(tag)",
-      "exempt": "This generic element helper only creates content, table cells, links and options; it has no button callsite.",
-      "mustRemainInactive": true,
-      "guards": [
+      "interaction": "auto",
+      "controlType": "dynamic",
+      "variants": [
         {
-          "source": "js/lens-console.js",
-          "pattern": "\\bel\\(['\"]button['\"]",
-          "occurrences": 0
+          "name": "Open an address on Solana Explorer",
+          "classes": [
+            "lc-mono"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Open a statement, issuer or agreement in the lens console",
+          "classes": [
+            "cb-link"
+          ],
+          "interaction": "click"
         }
       ],
-      "interaction": "auto",
-      "controlType": "dynamic"
+      "exhaustiveVariants": true,
+      "dispatchEvidence": "The lens console element helper creates content plus two kinds of link: explorerLink (cb-link cb-link--external lc-mono, an address on Solana Explorer) and internalLink (cb-link, a lens console selection: a statement, an issuer's statements or an agreement). It creates no buttons."
     },
     {
       "id": "control-3e8048d7b90695-1",
@@ -5401,16 +5564,6 @@
             "data-list-filter": "sort"
           },
           "interaction": "change"
-        },
-        {
-          "name": "Plan stats",
-          "label": "Plan stats",
-          "interaction": "click"
-        },
-        {
-          "name": "Urban rooster",
-          "label": "Urban rooster",
-          "interaction": "click"
         },
         {
           "name": "Compare plans",
@@ -5552,6 +5705,48 @@
         {
           "name": "Download a list record",
           "label": "Download",
+          "classes": [
+            "btn"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Show a list's designs on the map",
+          "classes": [
+            "lists-on-map"
+          ],
+          "attrs": {
+            "data-lists-on-map": ""
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Unapply every design a list shows",
+          "classes": [
+            "lists-unapply-all"
+          ],
+          "attrs": {
+            "data-lists-unapply-all": ""
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Choose where Lists reads from",
+          "attrs": {
+            "data-lists-read-from": ""
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Open the list file formats page",
+          "classes": [
+            "lists-actions__help"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Start developer crowdfunding from a saved plan",
+          "label": "Developer crowdfunding",
           "classes": [
             "btn"
           ],
@@ -6183,6 +6378,21 @@
         {
           "name": "Choose an imagery source",
           "label": "Choose an imagery source"
+        },
+        {
+          "name": "Turn off buildings",
+          "label": "Turn off buildings",
+          "interaction": "click"
+        },
+        {
+          "name": "Turn off parcels",
+          "label": "Turn off parcels",
+          "interaction": "click"
+        },
+        {
+          "name": "Turn off imagery",
+          "label": "Turn off imagery",
+          "interaction": "click"
         }
       ],
       "exhaustiveVariants": true,
@@ -6260,6 +6470,20 @@
             "btn"
           ],
           "label": "Remove a plot"
+        },
+        {
+          "name": "Open the MapTiler imagery credit",
+          "attrs": {
+            "href": "https://www.maptiler.com/copyright/"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Open the OpenStreetMap context credit",
+          "attrs": {
+            "href": "https://www.openstreetmap.org/copyright"
+          },
+          "interaction": "click"
         }
       ],
       "exhaustiveVariants": true,
@@ -6501,11 +6725,6 @@
           "interaction": "click"
         },
         {
-          "name": "Copy a published plan link",
-          "label": "Copy link",
-          "interaction": "click"
-        },
-        {
           "name": "Enter a plan name",
           "interaction": "change",
           "attrs": {
@@ -6582,6 +6801,13 @@
           "classes": [
             "btn"
           ],
+          "interaction": "click"
+        },
+        {
+          "name": "Start developer crowdfunding from a plan",
+          "attrs": {
+            "data-plan-action": "create-crowdfunding"
+          },
           "interaction": "click"
         }
       ]
@@ -6667,36 +6893,6 @@
           "interaction": "change"
         },
         {
-          "name": "Change an existing/proposed planning layer display",
-          "classes": [
-            "planning-layer-select"
-          ],
-          "attrs": {
-            "data-planning-setting": "existing"
-          },
-          "interaction": "change"
-        },
-        {
-          "name": "Change a permitted layer display",
-          "classes": [
-            "planning-layer-select"
-          ],
-          "attrs": {
-            "data-planning-setting": "permitted"
-          },
-          "interaction": "change"
-        },
-        {
-          "name": "Change a proposed layer display",
-          "classes": [
-            "planning-layer-select"
-          ],
-          "attrs": {
-            "data-planning-setting": "proposed"
-          },
-          "interaction": "change"
-        },
-        {
           "name": "Change planning layer details",
           "classes": [
             "planning-layer-select"
@@ -6727,16 +6923,6 @@
           "interaction": "change"
         },
         {
-          "name": "Change zoning areas display",
-          "classes": [
-            "planning-layer-select"
-          ],
-          "attrs": {
-            "data-planning-setting": "zoningAreas"
-          },
-          "interaction": "change"
-        },
-        {
           "name": "Change permitted representation",
           "attrs": {
             "data-planning-setting": "permittedForm"
@@ -6748,6 +6934,77 @@
           "classes": [
             "planning-configurations__pick"
           ],
+          "interaction": "click"
+        },
+        {
+          "name": "Choose whose heights Built uses",
+          "classes": [
+            "planning-layer-select"
+          ],
+          "attrs": {
+            "data-planning-setting": "existingHeights"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Change permitted massing coverage",
+          "classes": [
+            "planning-layer-select"
+          ],
+          "attrs": {
+            "data-planning-setting": "permittedScope"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Open a building's floor plans in X-ray",
+          "classes": [
+            "planning-building-xray"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Change the massing view from the inspector",
+          "classes": [
+            "planning-change-massing"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Fit the whole zoning plan",
+          "classes": [
+            "planning-fit-plan"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Open the model view from photo-view zoning",
+          "classes": [
+            "planning-zoning-photo-action"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Open the registered source configuration",
+          "classes": [
+            "planning-source-configuration"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Open a published planning reference or citation",
+          "classes": [
+            "cb-link--external"
+          ],
+          "interaction": "click"
+        },
+        {
+          "name": "Use a zoning area as a design site",
+          "classes": [
+            "btn",
+            "btn-primary"
+          ],
+          "labelPattern": "^Use (?:this|the government-plan) area as a design site$",
           "interaction": "click"
         }
       ],
@@ -8460,6 +8717,137 @@
             "data-plan-compare-backing-retry": ""
           },
           "interaction": "click"
+        },
+        {
+          "name": "Compare a plan with what stands today",
+          "attrs": {
+            "data-plan-stats-compare-today": ""
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Copy the Plan stats link",
+          "attrs": {
+            "data-plan-stats-copy-link": ""
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Copy the comparison link",
+          "attrs": {
+            "data-plan-compare-copy-link": ""
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Change construction cost assumption",
+          "classes": [
+            "plan-stats-input"
+          ],
+          "attrs": {
+            "data-assumption": "construction"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Change development charge assumption",
+          "classes": [
+            "plan-stats-input"
+          ],
+          "attrs": {
+            "data-assumption": "dev-charge"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Change land price assumption",
+          "classes": [
+            "plan-stats-input"
+          ],
+          "attrs": {
+            "data-assumption": "land"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Change sale tax assumption",
+          "classes": [
+            "plan-stats-input"
+          ],
+          "attrs": {
+            "data-assumption": "sale-tax"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Change rent assumption",
+          "classes": [
+            "plan-stats-input"
+          ],
+          "attrs": {
+            "data-assumption": "rent"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Slide the sale price",
+          "classes": [
+            "plan-stats-slider"
+          ],
+          "attrs": {
+            "data-price-slider": "price"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Slide the construction cost",
+          "classes": [
+            "plan-stats-slider"
+          ],
+          "attrs": {
+            "data-price-slider": "construction"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Slide the development charge",
+          "classes": [
+            "plan-stats-slider"
+          ],
+          "attrs": {
+            "data-price-slider": "dev-charge"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Slide the land price",
+          "classes": [
+            "plan-stats-slider"
+          ],
+          "attrs": {
+            "data-price-slider": "land"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Slide the sale tax",
+          "classes": [
+            "plan-stats-slider"
+          ],
+          "attrs": {
+            "data-price-slider": "sale-tax"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Slide the rent",
+          "classes": [
+            "plan-stats-slider"
+          ],
+          "attrs": {
+            "data-price-slider": "rent"
+          },
+          "interaction": "change"
         }
       ],
       "exhaustiveVariants": true,
@@ -9500,6 +9888,13 @@
           "classes": [
             "tx-row"
           ]
+        },
+        {
+          "name": "Open a transaction or watched address on the explorer",
+          "classes": [
+            "tx-link"
+          ],
+          "interaction": "click"
         }
       ],
       "exhaustiveVariants": true,
@@ -9987,23 +10382,6 @@
       "id": "control-7ba5cbac1568b4-1",
       "source": "js/user-management.js",
       "markup": "document.createElement(url ? 'a' : 'span')",
-      "exempt": "The city token explainer replaces plain text with an external text link when a URL is known; this factory only creates a span or an anchor without button styling.",
-      "mustRemainInactive": true,
-      "guards": [
-        {
-          "source": "js/user-management.js",
-          "includes": "const next = document.createElement(url ? 'a' : 'span');"
-        },
-        {
-          "source": "js/user-management.js",
-          "includes": "next.className = 'cb-link cb-link--external';"
-        },
-        {
-          "source": "js/user-management.js",
-          "pattern": "function setCityTokenLink\\(url\\)",
-          "occurrences": 1
-        }
-      ],
       "interaction": "auto",
       "controlType": "dynamic"
     },
@@ -10176,6 +10554,13 @@
             "world-search__input"
           ],
           "interaction": "change"
+        },
+        {
+          "name": "Open the site introduction from the legend",
+          "classes": [
+            "world-legend__how"
+          ],
+          "interaction": "click"
         }
       ],
       "exhaustiveVariants": true,
@@ -12413,23 +12798,7 @@
       "source": "index.html",
       "markup": "<button type=\"button\" class=\"cb-tab parcel-tab-btn parcel-tab-btn--icon\" role=\"tab\" aria-selected=\"false\" id=\"parcel-measurements-tab-button\" aria-controls=\"measurements-tab\" data-parcel-tab-id=\"measurements-tab\" onclick=\"(window.Parcels?.proposals?.switchParcelTab || window.switchParcelTab || function(){})(this, 'measurements-tab')\" aria-label=\"Measurements\" title=\"Measurements\" data-i18n-key=\"panel.parcel.tabMeasurements\" data-i18n-attr=\"aria-label,title\">",
       "interaction": "click",
-      "controlType": "button",
-      "exempt": "Hosted parcel tabs are proxy entries in ClickStackNavigation; every 2D parcel-panel entry routes through ClickStack, and 3D uses its own parcel panel.",
-      "mustRemainInactive": true,
-      "guards": [
-        {
-          "source": "css/click-stack-navigation.css",
-          "includes": ".has-content-tabs .parcel-tabs,"
-        },
-        {
-          "source": "js/click-stack/click-stack-navigation.js",
-          "includes": "selected.native?.getAttribute('aria-selected') !== 'true' && selected.native?.click();"
-        },
-        {
-          "source": "js/parcels/ui/parcel-panel.js",
-          "includes": "return global.ClickStack.showParcel(feature);"
-        }
-      ]
+      "controlType": "button"
     },
     {
       "id": "control-cc51563bf5b15f-1",
@@ -14322,6 +14691,321 @@
       "markup": "<a class=\"cb-link\" href=\"/roadmap.html\">",
       "interaction": "click",
       "controlType": "link"
+    },
+    {
+      "id": "control-648ebc9293f74c-1",
+      "source": "lens.html",
+      "markup": "<a id=\"lc-run-own\" class=\"cb-link cb-link--external\" target=\"_blank\" rel=\"noopener noreferrer\" data-i18n-key=\"lensConsole.runOwnLink\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ef63ed2bb5ca39-1",
+      "source": "sources.html",
+      "markup": "<a id=\"source-contract-link\" class=\"cb-link\" data-i18n-key=\"sourceSystem.familyContract\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ff310811fbd30b-1",
+      "source": "sources.html",
+      "markup": "<a id=\"source-wrapper-schema\" class=\"cb-link\" data-i18n-key=\"sourceSystem.wrapperSchema\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-7266f7f8fc0021-1",
+      "source": "sources.html",
+      "markup": "<a id=\"source-operations-schema\" class=\"cb-link\" data-i18n-key=\"sourceSystem.operationsSchema\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4a3fedfd452417-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"vocabulary.jsonld\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6a218baa026a4c-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#classes\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-18e606232f28f2-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#properties\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4d3738a2fd8346-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#concepts\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-a55df9706e6ad6-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#Design\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-2d71541dfc9fb5-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#Agreement\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-0626cddf353c36-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#Plan\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-5f5d5bb2b37a56-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#DesignSite\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d74ace565709d6-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#CadastreReference\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-af2d2b1210b5a4-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#cid\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-6b376d1c3bf582-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#authorLabel\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-2269825e68f28d-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#declaredGoal\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ce0177d51acb69-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#designGoal\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-badcd560d0ea3e-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#site\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-25e5d3b658816c-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#plan\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-24a9ec82be6a9b-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#decisionRule\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-cacfb36537c3de-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#agreementDeadline\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9517e9056e73f3-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#cadastreReference\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-688508eca0a19f-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#declaredIdentifier\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ecb675e568aac1-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-as-is\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-165f3df607ac27-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-square\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-940042e1b6b2d7-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-park\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-2adf0824768a76-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-lake\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-d7b6676a942c90-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-station\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-17426a34d51f60-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-single\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ccb0270223808d-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-buildings\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-afaf6818d3d9e0-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-row\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-85a0fe7a30b0f1-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-parcelBased\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-4cf22dc1ce22c5-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-urban-rule\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-33714ac34bcc4e-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-road-track\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-340f571f5a714a-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-parcel-layout\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f07b817772f669-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#goal-ownership-transfer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-fd09b3dea43c48-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#rule-owner-deal\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-ca4f0d20425f72-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#rule-owner-vote\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-7c3778b4c0695e-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"#rule-community-vote\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-f2af8acdb579e9-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"https://schema.org/CreativeWork\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-c14bfb4724e4ed-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"https://www.w3.org/TR/prov-o/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-999a3061ad2b5b-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"https://docs.ogc.org/is/22-047r1/22-047r1.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-b2370e1bf2e960-1",
+      "source": "vocabulary/1/index.html",
+      "markup": "<a href=\"https://www.w3.org/TR/skos-reference/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-829afb07d645bb-1",
+      "source": "vocabulary/index.html",
+      "markup": "<a href=\"1/\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-26eb8e8643aec0-1",
+      "source": "vocabulary/index.html",
+      "markup": "<a href=\"1/vocabulary.jsonld\">",
+      "interaction": "click",
+      "controlType": "link"
     }
   ],
   "variantExclusions": [
@@ -14491,6 +15175,21 @@
       "interaction": "click",
       "attrs": {
         "href": "roadmap.html"
+      }
+    },
+    {
+      "name": "Open the plot or flat a For sale on chain coin offers",
+      "interaction": "click",
+      "classes": [
+        "property-offer-marker",
+        "leaflet-interactive"
+      ]
+    },
+    {
+      "name": "Map attribution: Leaflet",
+      "interaction": "click",
+      "attrs": {
+        "href": "https://leafletjs.com"
       }
     }
   ]

@@ -5,6 +5,7 @@ import { test, expect } from '../helpers/fixtures';
 import { cidOfObject } from '../../frontend/js/cid.js';
 import { AGREEMENT_PROGRAM_ID } from '../helpers/mocks/shared-server';
 import { selectNativeOption } from '../helpers/controls';
+import { followLink } from '../helpers/links';
 
 const SPONSOR = 'AoVsGaj8MSJ6xwKxfFxo9iZWH3enC8RRTXKH2fx2F8os';
 const A = 'GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB';
@@ -92,6 +93,10 @@ test.describe('lens agreement walkthrough', () => {
     await expect(page.locator('.lc-check', { hasText: 'The funding target is reached' })).toContainText('2 of 5 USDC');
     await expect(page.locator('.lc-check', { hasText: 'Lens members confirm' })).toContainText('No lens: the program checks the funding target itself.');
     await expect(page.locator('#lc-walkthrough')).not.toContainText('Awaiting');
+    // Open agreement leaves the walkthrough for the agreement on the city's map, on the same backend.
+    await followLink(page, page.getByRole('link', { name: 'Open agreement', exact: true }), url => url.pathname === '/'
+      && url.searchParams.get('agreement') === record.cid && url.searchParams.get('city') === 'alatau'
+      && url.searchParams.get('backend') === 'http://localhost:3099');
   });
 
   test('shows an unminted agreement as waiting, and an unreadable chain with a retry', async ({ mockApi: page }) => {

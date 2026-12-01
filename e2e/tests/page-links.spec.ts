@@ -10,7 +10,13 @@ import { test, expect } from '../helpers/fixtures';
 import { openAndClosePopup } from '../helpers/controls';
 
 const FRONTEND = path.resolve(__dirname, '../../frontend');
-const PAGES = fs.readdirSync(FRONTEND).filter(name => name.endsWith('.html') && name !== 'index.html').sort();
+// Pages in subfolders (the generated vocabulary) are pages of the site too; scratch, third-party and dependency
+// folders are not (the same pages the control inventory in helpers/control-source.mjs lists).
+const NOT_PAGES = new Set(['tmp', 'vendor', 'node_modules']);
+const pagesIn = (folder: string): string[] => fs.readdirSync(path.join(FRONTEND, folder), { withFileTypes: true }).flatMap(entry =>
+  entry.isDirectory() ? (NOT_PAGES.has(entry.name) ? [] : pagesIn(path.posix.join(folder, entry.name)))
+    : entry.name.endsWith('.html') ? [path.posix.join(folder, entry.name)] : []);
+const PAGES = pagesIn('').filter(name => name !== 'index.html').sort();
 
 type Link = { index: number; href: string; target: string; download: boolean; text: string; source: string };
 
