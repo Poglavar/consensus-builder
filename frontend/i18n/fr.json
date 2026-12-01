@@ -2576,7 +2576,7 @@
             "schemeRule": "{{reason}}",
             "householdsTooFew": "Cette règle de vote exige au moins {{min}} ménages ; la liste en compte {{households}}.",
             "longResidentsMissing": "Cette règle compte les habitants inscrits à leur adresse depuis au moins {{years}} ans : indiquez leurs années à l’adresse dans la liste.",
-            "blockMissing": "Cette règle porte sur un îlot : formez l’îlot contenant le terrain du plan avec Détecter l’îlot sur la carte, puis nommez-le ici."
+            "blockMissing": "Cette règle porte sur un îlot : formez l’îlot contenant le terrain du plan avec (Re)former les îlots dans la section Îlots parcellaires, puis nommez-le ici."
         },
         "warnings": {
             "ruleNotReady": "La règle ne peut pas encore être évaluée : {{reason}}",
@@ -10588,7 +10588,7 @@
         "block": {
             "title": "Îlot",
             "named": "Le vote couvre l’îlot de {{count}} parcelles qui contient le terrain du plan.",
-            "none": "Cette règle de vote porte sur un îlot. Formez l’îlot contenant le terrain du plan avec Détecter l’îlot sur la carte, puis utilisez-le ici.",
+            "none": "Cette règle de vote porte sur un îlot. Formez l’îlot contenant le terrain du plan avec (Re)former les îlots dans la section Îlots parcellaires, puis utilisez-le ici.",
             "hint": "L’enregistrement garde les parcelles de l’îlot par identifiant. Ses habitants votent, et les plans de lumière du code partent de son bord et de ses parcelles.",
             "use": "Utiliser l’îlot formé"
         },

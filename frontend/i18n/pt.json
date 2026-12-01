@@ -2576,7 +2576,7 @@
             "schemeRule": "{{reason}}",
             "householdsTooFew": "Esta regra de votação precisa de pelo menos {{min}} agregados; a lista tem {{households}}.",
             "longResidentsMissing": "Esta regra conta os residentes registados na sua morada há pelo menos {{years}} anos: indique os seus anos na morada na lista.",
-            "blockMissing": "Esta regra aplica-se a um quarteirão: forme o quarteirão com o terreno do plano com Detetar quarteirão no mapa e indique-o aqui."
+            "blockMissing": "Esta regra aplica-se a um quarteirão: forme o quarteirão com o terreno do plano com (Re)formar quarteirões na secção Quarteirões de parcelas e indique-o aqui."
         },
         "warnings": {
             "ruleNotReady": "Ainda não é possível avaliar a regra: {{reason}}",
@@ -10588,7 +10588,7 @@
         "block": {
             "title": "Quarteirão",
             "named": "A votação abrange o quarteirão de {{count}} lotes onde está o terreno do plano.",
-            "none": "Esta regra de votação aplica-se a um quarteirão. Forme o quarteirão com o terreno do plano com Detetar quarteirão no mapa e use-o aqui.",
+            "none": "Esta regra de votação aplica-se a um quarteirão. Forme o quarteirão com o terreno do plano com (Re)formar quarteirões na secção Quarteirões de parcelas e use-o aqui.",
             "hint": "O registo guarda os lotes do quarteirão pelo id. Votam os seus residentes, e os planos de luz do código sobem do seu limite e dos seus lotes.",
             "use": "Usar o quarteirão formado"
         },

@@ -8777,7 +8777,7 @@
             "schemeRule": "{{reason}}",
             "householdsTooFew": "Esta regla de votación necesita al menos {{min}} hogares; la lista tiene {{households}}.",
             "longResidentsMissing": "Esta regla cuenta a los residentes empadronados en su dirección al menos {{years}} años: indique sus años en la dirección en la lista.",
-            "blockMissing": "Esta regla se aplica a una manzana: forme la manzana con el suelo del plan con Detectar manzana en el mapa y nómbrela aquí."
+            "blockMissing": "Esta regla se aplica a una manzana: forme la manzana con el suelo del plan con (Re)formar bloques en la sección Bloques de parcelas y nómbrela aquí."
         },
         "warnings": {
             "ruleNotReady": "Todavía no se puede evaluar la regla: {{reason}}",
@@ -10609,7 +10609,7 @@
         "block": {
             "title": "Manzana",
             "named": "La votación cubre la manzana de {{count}} parcelas donde está el suelo del plan.",
-            "none": "Esta regla de votación se aplica a una manzana. Forme la manzana con el suelo del plan con Detectar manzana en el mapa y úsela aquí.",
+            "none": "Esta regla de votación se aplica a una manzana. Forme la manzana con el suelo del plan con (Re)formar bloques en la sección Bloques de parcelas y úsela aquí.",
             "hint": "El registro guarda las parcelas de la manzana por su id. Votan sus residentes, y los planos de luz del código se elevan desde su borde y sus parcelas.",
             "use": "Usar la manzana formada"
         },

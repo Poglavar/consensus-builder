@@ -8796,7 +8796,7 @@
             "schemeRule": "{{reason}}",
             "householdsTooFew": "Ovo pravilo glasanja treba najmanje {{min}} kućanstava; popis birača ima {{households}}.",
             "longResidentsMissing": "Ovo pravilo broji stanovnike prijavljene na adresi najmanje {{years}} godina: navedite njihove godine na adresi u popisu birača.",
-            "blockMissing": "Ovo se glasanje održava u bloku: oblikujte blok sa zemljištem plana pomoću Prepoznaj blok na karti, pa ga navedite ovdje."
+            "blockMissing": "Ovo se glasanje održava u bloku: oblikujte blok sa zemljištem plana pomoću (Ponovno) formiraj blokove u odjeljku Blokovi čestica, pa ga navedite ovdje."
         },
         "warnings": {
             "ruleNotReady": "Pravilo se još ne može procijeniti: {{reason}}",
@@ -10638,7 +10638,7 @@
         "block": {
             "title": "Blok",
             "named": "Glasanje obuhvaća blok od {{count}} čestica na kojem je zemljište plana.",
-            "none": "Ovo se glasanje održava u bloku. Oblikujte blok sa zemljištem plana pomoću Prepoznaj blok na karti, a zatim ga upotrijebite ovdje.",
+            "none": "Ovo se glasanje održava u bloku. Oblikujte blok sa zemljištem plana pomoću (Ponovno) formiraj blokove u odjeljku Blokovi čestica, a zatim ga upotrijebite ovdje.",
             "hint": "Zapis čuva čestice bloka po oznakama. Glasaju njegovi stanovnici, a svjetlosne ravnine koda dižu se od njegova ruba i čestica.",
             "use": "Upotrijebi oblikovani blok"
         },

@@ -456,7 +456,7 @@
         'voting-street-code-stale': () => t('agreement.errors.streetCodeStale', 'The plan or the street changed since the last street code check: check again.'),
         'voting-households-too-few': issue => t('agreement.errors.householdsTooFew', 'This ballot rule needs at least {{min}} households; the voter list has {{households}}.', { min: issue.min, households: issue.households }),
         'voting-long-residents-missing': issue => t('agreement.errors.longResidentsMissing', 'This ballot rule counts the residents registered at their address for at least {{years}} years: give their years at the address in the voter list.', { years: issue.years }),
-        'voting-block-missing': () => t('agreement.errors.blockMissing', 'This ballot rule is held on a block: form the block that holds the plan’s land with Detect block on the map, then name it here.'),
+        'voting-block-missing': () => t('agreement.errors.blockMissing', 'This ballot rule is held on a block: form the block that holds the plan’s land with (Re)form blocks in the Parcel blocks section, then name it here.'),
         'rule-invalid': reason => t('agreement.errors.ruleInvalid', 'The decision rule is incomplete: {{reason}}', { reason }),
         'rule-community-binding': () => t('agreement.errors.ruleCommunityBinding', 'A community vote cannot be binding.'),
         'deadline-invalid': () => t('agreement.errors.deadlineInvalid', 'The deadline must be a date in the future.'),
@@ -1035,7 +1035,7 @@
             return requiredCode(rest) && code.evidence ? { ...rest, streetCode: code.evidence } : rest;
         };
         // The block a vote held on a block covers (a ballot rule with `unit: 'block'`, Create Mews): the
-        // record's own, else the parcel block formed on the map (Detect block) that holds the plan's land.
+        // record's own, else the parcel block formed on the map ((Re)form blocks) that holds the plan's land.
         const blockNode = doc.createElement('section');
         blockNode.className = 'voting-block';
         blockNode.hidden = true;
@@ -1076,7 +1076,7 @@
             const block = state.values.voting.block;
             blockNode.innerHTML = `<h4>${esc(t('voting.block.title', 'Block'))}</h4>`
                 + (block ? `<p role="status">${esc(t('voting.block.named', 'The vote covers the block of {{count}} plots that holds the plan’s land.', { count: block.parcelIds.length }))}</p>`
-                    : `<p role="alert">${esc(t('voting.block.none', 'This ballot rule is held on a block. Form the block that holds the plan’s land with Detect block on the map, then use it here.'))}</p>`)
+                    : `<p role="alert">${esc(t('voting.block.none', 'This ballot rule is held on a block. Form the block that holds the plan’s land with (Re)form blocks in the Parcel blocks section, then use it here.'))}</p>`)
                 + `<p class="agreement-hint">${esc(t('voting.block.hint', 'The record keeps the block’s plots by parcel id. Its residents vote, and the code’s light planes rise from its edge and its plots.'))}</p>`
                 + `<button type="button" class="btn btn-secondary" data-voting-block>${esc(t('voting.block.use', 'Use the formed block'))}</button>`;
             blockNode.querySelector('[data-voting-block]').addEventListener('click', () => {

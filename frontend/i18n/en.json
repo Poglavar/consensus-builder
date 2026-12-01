@@ -8750,7 +8750,7 @@
             "schemeRule": "{{reason}}",
             "householdsTooFew": "This ballot rule needs at least {{min}} households; the voter list has {{households}}.",
             "longResidentsMissing": "This ballot rule counts the residents registered at their address for at least {{years}} years: give their years at the address in the voter list.",
-            "blockMissing": "This ballot rule is held on a block: form the block that holds the plan’s land with Detect block on the map, then name it here."
+            "blockMissing": "This ballot rule is held on a block: form the block that holds the plan’s land with (Re)form blocks in the Parcel blocks section, then name it here."
         },
         "warnings": {
             "ruleNotReady": "The rule cannot be evaluated yet: {{reason}}",
@@ -10581,7 +10581,7 @@
         "block": {
             "title": "Block",
             "named": "The vote covers the block of {{count}} plots that holds the plan’s land.",
-            "none": "This ballot rule is held on a block. Form the block that holds the plan’s land with Detect block on the map, then use it here.",
+            "none": "This ballot rule is held on a block. Form the block that holds the plan’s land with (Re)form blocks in the Parcel blocks section, then use it here.",
             "hint": "The record keeps the block’s plots by parcel id. Its residents vote, and the code’s light planes rise from its edge and its plots.",
             "use": "Use the formed block"
         },
