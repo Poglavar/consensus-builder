@@ -52,9 +52,10 @@
     // Several buildings' facts as a Map id → building; at most 200 per request, as the contract
     // allows. The API keeps a read 5 minutes; fresh asks the source again ("Check again" after an edit).
     async function readMany(ids, { fetchFn = fetch, base = apiRoot(), fresh = false } = {}) {
+        const unique = [...new Set(ids)];
         const found = new Map();
-        for (let i = 0; i < ids.length; i += 200) {
-            const batch = ids.slice(i, i + 200);
+        for (let i = 0; i < unique.length; i += 200) {
+            const batch = unique.slice(i, i + 200);
             const response = await fetchFn(`${base}/building-facts?ids=${batch.map(encodeURIComponent).join(',')}${fresh ? '&fresh=1' : ''}`, { cache: 'no-store' });
             if (!response.ok) throw new Error(`Building facts HTTP ${response.status}`);
             const answer = await response.json();

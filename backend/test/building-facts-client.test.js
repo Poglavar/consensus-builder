@@ -38,6 +38,13 @@ describe('building facts client', () => {
         await expect(facts.read('osm:way/123', { fetchFn: async () => new Response('busy', { status: 502 }) })).rejects.toThrow('HTTP 502');
         await expect(facts.read('osm:way/9', { fetchFn: async () => new Response(JSON.stringify(answer(house))) })).rejects.toThrow('Invalid');
     });
+    it('deduplicates repeated ids before requesting building-facts batches', async () => {
+        const fetchFn = vi.fn(async () => new Response(JSON.stringify(answer(house))));
+        const got = await facts.readMany(['osm:way/123', 'osm:way/123', 'osm:way/123'], { fetchFn, base: 'https://example.test/api' });
+        expect(fetchFn).toHaveBeenCalledTimes(1);
+        expect(fetchFn).toHaveBeenCalledWith('https://example.test/api/building-facts?ids=osm%3Away%2F123', { cache: 'no-store' });
+        expect(got.get('osm:way/123').facts.storeys.value).toBe(3);
+    });
     // OpenStreetMap shows an edit on Overpass a minute or two after it is saved: Check again keeps
     // reading until a building's version moves, and gives up after its last attempt.
     it('after an edit, reads again until the source shows a change', async () => {

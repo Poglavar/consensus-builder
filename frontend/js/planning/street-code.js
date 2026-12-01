@@ -294,7 +294,7 @@
      * Returns Map building key → facts. `drawings` (a Map) is filled with what each building was
      * judged against, for drawing it (planeDrawings below).
      */
-    async function planeFacts(set, { buildings, street = null, block = null, read, attempt, slicer, drawings = null }) {
+    async function planeFacts(set, { buildings, street = null, block = null, read, attempt, slicer, drawings = null, prefetched = null }) {
         const P = planesApi(), S = slicerApi();
         const out = new Map(buildings.map(building => [building.key, {}]));
         const specs = planeSpecs(set);
@@ -307,26 +307,16 @@
         const plotRows = rows => (rows || []).filter(row => row?.geometry).map(row => ({ id: String(row.id), polygons: polygonsOf(row.geometry, project) }));
         const wantsBlock = specs.some(([, spec]) => BLOCK_BASES.includes(spec.from)) || set.tallest;
         const wantsAround = specs.some(([, spec]) => !BLOCK_BASES.includes(spec.from));
-        const blockRows = wantsBlock && block && read.plots ? await attempt('plots', () => read.plots({ parcelSourceId: block.parcelSourceId, parcelIds: block.parcelIds })) : null;
-        const blockPlots = blockRows ? plotRows(blockRows) : null;
+        const wantsHeights = specs.some(([, spec]) => spec.from === 'blockEdge' && spec.raisedBy === 'existing') || Boolean(set.tallest);
         const aroundBox = boxAround([], geometries, AROUND_M);
-        const aroundRows = wantsAround && read.plots ? await attempt('plots', () => read.plots({ bbox: aroundBox })) : null;
+        const [blockRows, aroundRows] = await Promise.all([
+            prefetched && 'blockRows' in prefetched ? prefetched.blockRows
+                : (wantsBlock && block && read.plots ? attempt('plots', () => read.plots({ parcelSourceId: block.parcelSourceId, parcelIds: block.parcelIds })) : null),
+            prefetched && 'aroundRows' in prefetched ? prefetched.aroundRows
+                : (wantsAround && read.plots ? attempt('plots', () => read.plots({ bbox: aroundBox })) : null),
+        ]);
+        const blockPlots = blockRows ? plotRows(blockRows) : null;
         const aroundPlots = aroundRows ? plotRows(aroundRows) : null;
-        // The existing buildings around, with their heights where a source states them (never guessed).
-        let existing = null, existingFootprints = [];
-        if (read.buildingsNear && read.facts) {
-            existing = await attempt('buildings', async () => {
-                const blockBox = blockRows?.length ? boxAround([], [...geometries, ...blockRows.map(row => row.geometry)], 5) : null;
-                const found = await read.buildingsNear(blockBox || aroundBox);
-                existingFootprints = found.map(feature => feature?.geometry).filter(Boolean);
-                const ids = [...new Set(found.map(feature => factsApi().factIdOf(feature, feature.id)).filter(Boolean))];
-                const answers = ids.length ? await read.facts(ids) : new Map();
-                return found.filter(feature => feature?.geometry).map(feature => {
-                    const id = factsApi().factIdOf(feature, feature.id);
-                    return { id: id || String(feature.id), polygons: polygonsOf(feature.geometry, project), heightM: positive(answers.get(id)?.facts?.height_m?.value) };
-                });
-            });
-        }
         const massings = new Map(buildings.map(building => {
             const massing = massingOf(building, project);
             // Its footprint points and box, sampled once: which plots it stands on is read from them.
@@ -338,15 +328,39 @@
         const near = (a, b, m = 1) => a[0] <= b[2] + m && a[2] >= b[0] - m && a[1] <= b[3] + m && a[3] >= b[1] - m;
         // A building stands on a plot when some of its footprint points lie inside it.
         const standsOn = (plot, massing) => near(plotBox(plot), massing.box) && massing.points.some(p => P.inPolygons(plot.polygons, p) && P.edgeDistance(plot.polygons, p) > P.TOLERANCE_M);
+        const inBlockCache = new Map();
+        const inBlock = row => {
+            if (!inBlockCache.has(row)) { const pts = P.massingPoints(row.polygons, 2), box = P.boxOf(pts); inBlockCache.set(row, Boolean(blockPlots?.length) && blockPlots.some(plot => standsOn(plot, { points: pts, box }))); }
+            return inBlockCache.get(row);
+        };
+        // The existing buildings around; their facts (height_m) are read only when the set uses them
+        // (blockEdge raised by existing buildings, or tallest), and then only for buildings in the block.
+        let existing = null, existingFootprints = [];
+        if (read.buildingsNear && (!wantsHeights || read.facts)) {
+            existing = await attempt('buildings', async () => {
+                const blockBox = blockRows?.length ? boxAround([], [...geometries, ...blockRows.map(row => row.geometry)], 5) : null;
+                const needBox = blockBox || aroundBox;
+                const found = prefetched?.near && boxContains(prefetched.near.box, needBox)
+                    ? prefetched.near.features
+                    : await read.buildingsNear(needBox);
+                existingFootprints = found.map(feature => feature?.geometry).filter(Boolean);
+                const rows = found.filter(feature => feature?.geometry).map(feature => {
+                    const id = factsApi().factIdOf(feature, feature.id);
+                    return { id: id || String(feature.id), factId: id, polygons: polygonsOf(feature.geometry, project), heightM: null };
+                });
+                if (wantsHeights && blockPlots?.length) {
+                    const blockRowsNeedingFacts = rows.filter(row => row.factId && inBlock(row));
+                    const ids = [...new Set(blockRowsNeedingFacts.map(row => row.factId))];
+                    const answers = ids.length ? await read.facts(ids) : new Map();
+                    for (const row of blockRowsNeedingFacts) row.heightM = positive(answers.get(row.factId)?.facts?.height_m?.value);
+                }
+                return rows;
+            });
+        }
         // Existing buildings the plan raises, or that a new building stands over, are the plan's own.
         const ownSources = new Set(buildings.map(b => b.factId).filter(Boolean));
         const others = building => (existing || []).filter(row => !ownSources.has(row.id)
             && !(building.kind === 'new' && P.standsOn(row.polygons, massings.get(building.key).polygons)));
-        const inBlockCache = new Map();
-        const inBlock = row => {
-            if (!inBlockCache.has(row)) { const pts = P.massingPoints(row.polygons, 2), box = P.boxOf(pts); inBlockCache.set(row, blockPlots.some(plot => standsOn(plot, { points: pts, box }))); }
-            return inBlockCache.get(row);
-        };
         const sliced = steps => S.runSliced(steps, slicer);
         // What a building was judged against: its massing, and per plane the plane (made when drawn)
         // and the ground it is not drawn over.
@@ -464,6 +478,12 @@
         const lat = points[0][1], dy = metres / 110540, dx = metres / (111320 * Math.cos(lat * Math.PI / 180));
         return [Math.min(...points.map(p => p[0])) - dx, Math.min(...points.map(p => p[1])) - dy, Math.max(...points.map(p => p[0])) + dx, Math.max(...points.map(p => p[1])) + dy];
     }
+    const boxContains = (outer, inner) => Boolean(outer && inner && outer[0] <= inner[0] && outer[1] <= inner[1] && outer[2] >= inner[2] && outer[3] >= inner[3]);
+    function buildingsWithin(features, street, reachM) {
+        const origin = street[0][0], project = projector(origin[0], origin[1]);
+        const lines = street.map(line => line.map(project));
+        return features.filter(feature => feature?.geometry && areaToLines(ringsOf(feature.geometry).map(polygon => polygon.map(ring => ring.map(project))), lines, reachM) <= reachM);
+    }
 
     /**
      * The whole check of a plan against a street code. `designs`: the plan's design contents.
@@ -482,47 +502,83 @@
         const buildings = planBuildings(designs);
         const lines = street || [];
         const geometries = buildings.map(b => b.geometry).filter(Boolean);
-        // A set's density cap and historic limit (Strong Suburbs paras 30 and 37) only where it states them.
-        const densityBox = set.density ? boxAround(lines, geometries, set.density.reachM + 50) : null;
-        const density = read.density && densityBox ? await attempt('density', () => read.density(densityBox)) : null;
-        const cap = set.density ? storeyCap(set, { areas: density ? density.areas : null, street, buildings }) : null;
-        // Para 37: the buildings within reach of the street and their dates and storeys.
-        let near = null;
-        if (set.historic && street && read.buildingsNear && read.facts) {
-            near = await attempt('historic', async () => {
-                const found = await read.buildingsNear(boxAround(lines, [], set.historic.reachM + 10));
-                const ids = [...new Set(found.map(feature => factsApi().factIdOf(feature, feature.id)).filter(Boolean))];
-                const answers = ids.length ? await read.facts(ids) : new Map();
-                return found.map(feature => {
-                    const answer = answers.get(factsApi().factIdOf(feature, feature.id));
-                    return { id: feature.id, geometry: feature.geometry, built: answer?.facts?.built?.value || null, storeys: answer?.facts?.storeys?.value ?? null };
-                });
-            });
+        // One per-check facts cache so overlapping historic, plan and plane reads never ask twice.
+        const factCache = new Map();
+        async function cachedReadFacts(ids) {
+            if (!read.facts) return null;
+            const unique = [...new Set((ids || []).filter(Boolean))];
+            const missing = unique.filter(id => !factCache.has(id));
+            if (missing.length) {
+                const fetched = await read.facts(missing);
+                if (fetched) for (const id of missing) factCache.set(id, fetched.get(id) ?? null);
+            }
+            const out = new Map();
+            for (const id of unique) {
+                const entry = factCache.get(id);
+                if (entry) out.set(id, entry);
+            }
+            return out;
         }
-        const historic = set.historic ? historicLimit(set, { street, near }) : null;
-        const ids = [...new Set(buildings.map(b => b.factId).filter(Boolean))];
-        const contracts = ids.length && read.facts ? await attempt('facts', () => read.facts(ids)) : null;
-        // Designations: one read over the box around all the plan's buildings, then one per building
-        // only where it found any. The box, not the buildings' outlines: a street's worth of outlines
-        // is too long for the source's request (HTTP 414), and nothing in the box is nothing under them.
+        const cachedRead = read.facts ? { ...read, facts: cachedReadFacts } : read;
+        // Independent initial reads run together: density, designations box screen, historic nearby
+        // buildings and the plots planeFacts needs.
+        const densityBox = set.density ? boxAround(lines, geometries, set.density.reachM + 50) : null;
+        const historicBox = set.historic && street && read.buildingsNear && read.facts ? boxAround(lines, [], set.historic.reachM + 10) : null;
         const datasets = datasetsOf(set);
-        let designationsOf = () => null;
+        let allBox = null;
         if (read.designations && geometries.length) {
             const points = geometries.flatMap(geometry => ringsOf(geometry).flatMap(polygon => polygon[0] || []));
             const [w, s, e, n] = [Math.min(...points.map(p => p[0])), Math.min(...points.map(p => p[1])), Math.max(...points.map(p => p[0])), Math.max(...points.map(p => p[1]))];
-            const all = { type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] };
-            const found = await attempt('designations', () => read.designations(all, datasets));
-            if (Array.isArray(found) && !found.length) designationsOf = () => [];
-            else if (Array.isArray(found)) {
+            allBox = { type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] };
+        }
+        const specs = planeSpecs(set);
+        const hasPlanes = Boolean(specs.length || set.tallest) && Boolean(geometries.length);
+        const wantsBlock = hasPlanes && (specs.some(([, spec]) => BLOCK_BASES.includes(spec.from)) || Boolean(set.tallest));
+        const wantsAround = hasPlanes && specs.some(([, spec]) => !BLOCK_BASES.includes(spec.from));
+        const aroundBox = wantsAround ? boxAround([], geometries, AROUND_M) : null;
+        const [density, historicFound, boxDesignations, blockRows, aroundRows] = await Promise.all([
+            read.density && densityBox ? attempt('density', () => read.density(densityBox)) : null,
+            historicBox ? attempt('historic', () => read.buildingsNear(historicBox)) : null,
+            allBox ? attempt('designations', () => read.designations(allBox, datasets)) : null,
+            wantsBlock && block && read.plots ? attempt('plots', () => read.plots({ parcelSourceId: block.parcelSourceId, parcelIds: block.parcelIds })) : null,
+            wantsAround && aroundBox && read.plots ? attempt('plots', () => read.plots({ bbox: aroundBox })) : null,
+        ]);
+        const cap = set.density ? storeyCap(set, { areas: density ? density.areas : null, street, buildings }) : null;
+        // Para 37: keep only buildings actually within reach of the street before asking for facts,
+        // and combine their ids with the plan's own buildings into one facts read.
+        const historicReach = Array.isArray(historicFound) ? buildingsWithin(historicFound, street, set.historic.reachM) : null;
+        const historicIds = historicReach ? [...new Set(historicReach.map(feature => factsApi().factIdOf(feature, feature.id)).filter(Boolean))] : [];
+        const planIds = [...new Set(buildings.map(b => b.factId).filter(Boolean))];
+        const combinedIds = [...new Set([...historicIds, ...planIds])];
+        const contracts = combinedIds.length && read.facts ? await attempt('facts', () => cachedReadFacts(combinedIds)) : null;
+        const near = historicReach && (!historicIds.length || contracts)
+            ? historicReach.map(feature => {
+                const answer = contracts?.get(factsApi().factIdOf(feature, feature.id));
+                return { id: feature.id, geometry: feature.geometry, built: answer?.facts?.built?.value || null, storeys: answer?.facts?.storeys?.value ?? null };
+            })
+            : null;
+        const historic = set.historic ? historicLimit(set, { street, near }) : null;
+        // Designations: one read over the box around all the plan's buildings, then one per building
+        // only where it found any. The box, not the buildings' outlines: a street's worth of outlines
+        // is too long for the source's request (HTTP 414), and nothing in the box is nothing under them.
+        let designationsOf = () => null;
+        if (allBox) {
+            if (Array.isArray(boxDesignations) && !boxDesignations.length) designationsOf = () => [];
+            else if (Array.isArray(boxDesignations)) {
                 const per = new Map();
                 for (const building of buildings) {
-                    per.set(building.key, building.geometry ? await attempt('designations', () => read.designations(building.geometry, found)) : null);
+                    per.set(building.key, building.geometry ? await attempt('designations', () => read.designations(building.geometry, boxDesignations)) : null);
                 }
                 designationsOf = building => per.get(building.key) ?? null;
             }
         }
         const drawings = new Map();
-        const planes = await planeFacts(set, { buildings, street, block, read, attempt, slicer, drawings });
+        const prefetched = {
+            ...(wantsBlock ? { blockRows } : {}),
+            ...(wantsAround ? { aroundRows } : {}),
+            ...(Array.isArray(historicFound) ? { near: { box: historicBox, features: historicFound } } : {}),
+        };
+        const planes = await planeFacts(set, { buildings, street, block, read: cachedRead, attempt, slicer, drawings, prefetched });
         const judged = buildings.map(building => {
             const contract = building.factId && contracts ? contracts.get(building.factId) || null : null;
             const facts = factsFor(set, building, { cap, historic, designations: designationsOf(building), contract, planes: planes.get(building.key) });

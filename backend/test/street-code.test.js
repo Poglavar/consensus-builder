@@ -330,4 +330,58 @@ describe('light planes in a street code', () => {
         expect(slicer.pauses).toBeGreaterThan(5);
         expect(slicer.longestSliceMs).toBeLessThan(250);
     }, 60000);
+    it('reads building facts once per needed building: skips out-of-reach historic buildings, unused plane heights and duplicate near reads', async () => {
+        const factCalls = [];
+        const nearCalls = [];
+        const plots = [plot('P', 26, 4, 38, 30), plot('Q', 38, 4, 50, 30), plot('R', 26, 30, 38, 60)];
+        // w36 is the plan's own house (5-15m from street); w40 is within 100m (5-15m); w99 is 105m away (in 110m bbox, outside 100m reach).
+        const near = [
+            { type: 'Feature', id: 'w36', geometry: box(30, 5, 36, 15), properties: {} },
+            { type: 'Feature', id: 'w40', geometry: box(42, 5, 48, 15), properties: {} },
+            { type: 'Feature', id: 'w99', geometry: box(30, 105, 36, 110), properties: {} },
+        ];
+        const outcome = await StreetCode.check(set, {
+            designs: [{ geometry: { buildings: [house()] } }],
+            street,
+            read: {
+                density: async () => ({ areas, sources: [] }),
+                designations: async () => [],
+                plots: async () => plots,
+                buildingsNear: async bbox => { nearCalls.push(bbox); return near; },
+                facts: async ids => { factCalls.push([...ids]); return contract({}); },
+            },
+        });
+        expect(outcome.buildings).toHaveLength(1);
+        // Combined historic + plan ids in one facts call, excluding w99 (>100m) and never repeating in planeFacts.
+        expect(factCalls).toHaveLength(1);
+        expect(factCalls[0].sort()).toEqual(['osm:way/36', 'osm:way/40']);
+        // 60m around the house (y: -55..75) fits inside the 110m historic box (y: -110..110), so buildingsNear runs once.
+        expect(nearCalls).toHaveLength(1);
+
+        // Create Mews asks facts only for existing buildings inside the block, not ones outside it.
+        const mewsFactCalls = [];
+        const outside = { type: 'Feature', id: 'w900', geometry: box(-40, 10, -30, 20), properties: {} };
+        const mewsOutcome = await runMews({
+            facts: async ids => { mewsFactCalls.push([...ids]); return factsOf()(ids); },
+            buildings: [cottage()],
+        });
+        expect(mewsOutcome.buildings).toHaveLength(1);
+        expect(mewsFactCalls).toHaveLength(1);
+        expect(mewsFactCalls[0].sort()).toEqual(['osm:way/1', 'osm:way/2', 'osm:way/3', 'osm:way/4']);
+
+        const filteredCalls = [];
+        await StreetCode.check(mews, {
+            designs: [{ geometry: { buildings: [cottage()] } }],
+            street: null,
+            block,
+            read: {
+                plots: async query => (query.parcelIds ? blockPlots.filter(p => query.parcelIds.includes(p.id)) : blockPlots),
+                buildingsNear: async () => [...houses.map(h => ({ type: 'Feature', id: h.id, geometry: h.geometry, properties: {} })), outside],
+                facts: async ids => { filteredCalls.push([...ids]); return factsOf()(ids); },
+                designations: async () => [],
+            },
+        });
+        expect(filteredCalls).toHaveLength(1);
+        expect(filteredCalls[0].sort()).toEqual(['osm:way/1', 'osm:way/2', 'osm:way/3', 'osm:way/4']);
+    });
 });
