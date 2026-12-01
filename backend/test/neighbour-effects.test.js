@@ -204,6 +204,45 @@ describe('effects on neighbouring plots', () => {
         expect(lost.points.every(([lng, lat, z]) => lng >= w && lng <= e && lat >= s && lat <= n && z < 1)).toBe(true);
     });
 
+    it('draws the 21 m guide from the window towards the design, and the nearer wall short of it', () => {
+        const [north] = assess([{ id: 'block', geometry: rect(1, 2, 9, 35), heightM: 6 }]).lots;
+        const guide = north.distance.marks.find(mark => mark.role === 'guide'), measured = north.distance.marks.find(mark => mark.role === 'measured');
+        const length = mark => { const [a, b] = mark.points.map(([lng, lat]) => effects.projector(LNG, LAT).point([lng, lat])); return Math.hypot(b[0] - a[0], b[1] - a[1]); };
+        expect(length(guide)).toBeCloseTo(21, 1);
+        expect(length(measured)).toBeCloseTo(north.distance.after, 1);
+        expect(guide.points[0]).toEqual(measured.points[0]);
+    });
+    it('draws the boundary guide rising at its angle under the line to the design\'s top', () => {
+        const code = require('../../frontend/js/planning/eligibility.js').get('gb-strong-suburbs-street-code', '2021').neighbourGuides;
+        const [north] = effects.assess({ site: [SITE], lots: [NORTH], existing: [OLD_HOUSE], proposed: [{ id: 'slab', geometry: rect(1, 2, 9, 22), heightM: 9 }], guides: code }).lots;
+        const guide = north.boundary.marks.find(mark => mark.role === 'guide'), measured = north.boundary.marks.find(mark => mark.role === 'measured');
+        // 8 m from the boundary: the 30° line is 0.1 + 8·tan30° ≈ 4.72 m high there, the building 9 m.
+        expect(guide.points[1][2]).toBeCloseTo(0.1 + 8 * Math.tan(30 * Math.PI / 180), 1);
+        expect(measured.points[1][2]).toBe(9);
+        expect(guide.points[0]).toEqual(measured.points[0]);
+    });
+    it('plays a garden\'s 21 March: the same points and share of 2 hours as the garden reading, in sun before and in shade after', () => {
+        const slab = { id: 'slab', geometry: rect(-100, 2, 110, 28), heightM: 30 };
+        const [north] = assess([slab]).lots;
+        const day = effects.sunDay(sunCalc, '2026-03-21', LAT, LNG);
+        // In the order of the day, every 10 minutes while the sun is up: the garden reading's positions.
+        expect(day.positions.map(p => p.altitude).sort((a, b) => b - a)).toEqual(SUN.positions.map(p => p.altitude));
+        expect(day.positions.every((p, i) => !i || p.instant - day.positions[i - 1].instant === 600000)).toBe(true);
+        const played = effects.gardenDay({ site: [SITE], existing: [NORTH_HOUSE, OLD_HOUSE], proposed: [slab], lot: NORTH, day, guide: ENGLAND.garden });
+        expect(played.steps).toHaveLength(day.positions.length);
+        expect(played.share.before).toBeCloseTo(north.garden.before, 9);
+        expect(played.share.after).toBeCloseTo(north.garden.after, 9);
+        // At noon most of the garden is in sun before the slab and little of it after.
+        const noon = played.steps[Math.floor(played.steps.length / 2)];
+        const lit = list => list.reduce((sum, on) => sum + on, 0);
+        expect(lit(noon.before)).toBeGreaterThan(lit(noon.after));
+        expect(lit(noon.before)).toBeGreaterThan(played.points.length / 2);
+        // The points the reading marks as losing their hours lose them here too.
+        const lost = played.points.filter((_, i) => played.hours.before[i] >= 2 && played.hours.after[i] < 2);
+        expect(lost.length).toBe(north.garden.marks[0].points.length);
+        // A plot all under a house that stays has no garden.
+        expect(effects.gardenDay({ site: [SITE], existing: [NORTH_HOUSE], proposed: [slab], lot: { geometry: rect(2, 51, 8, 57) }, day, guide: ENGLAND.garden })).toBeNull();
+    });
     it('counts sun on 21 March only while the sun is up', () => {
         expect(SUN.positions.length * SUN.stepMin).toBeGreaterThan(11.5 * 60);
         expect(SUN.positions.length * SUN.stepMin).toBeLessThan(12.7 * 60);

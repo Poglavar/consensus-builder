@@ -150,17 +150,24 @@
     // The sun's positions over a day at a place, every `stepMin` minutes while it is up:
     // [{ altitude, dx, dy }] with (dx, dy) the horizontal unit vector towards the sun (east, north).
     function sunPath(sunCalc, dateISO, lat, lng, stepMin = MEASURE.sunStepMin) {
-        const [year, month, day] = String(dateISO).split('-').map(Number);
-        const solarMidnight = Date.UTC(year, month - 1, day) - lng / 15 * 3600000;
-        const path = [];
-        for (let minutes = 0; minutes < 1440; minutes += stepMin) {
-            const { altitude, azimuth } = sunCalc.getPosition(new Date(solarMidnight + minutes * 60000), lat, lng);
-            // SunCalc's azimuth runs from south, positive towards west.
-            if (altitude > 0) path.push({ altitude, tan: Math.tan(altitude), dx: -Math.sin(azimuth), dy: -Math.cos(azimuth) });
-        }
+        const path = sunDay(sunCalc, dateISO, lat, lng, stepMin).positions.slice();
         // Highest first: a garden point finds its two hours sooner, and the count stops there.
         path.sort((a, b) => b.altitude - a.altitude);
         return { stepMin, positions: path };
+    }
+    // The same positions in the order of the day, each with its `instant` (ms since 1970), for
+    // playing the day (gardenDay).
+    function sunDay(sunCalc, dateISO, lat, lng, stepMin = MEASURE.sunStepMin) {
+        const [year, month, day] = String(dateISO).split('-').map(Number);
+        const solarMidnight = Date.UTC(year, month - 1, day) - lng / 15 * 3600000;
+        const positions = [];
+        for (let minutes = 0; minutes < 1440; minutes += stepMin) {
+            const instant = solarMidnight + minutes * 60000;
+            const { altitude, azimuth } = sunCalc.getPosition(new Date(instant), lat, lng);
+            // SunCalc's azimuth runs from south, positive towards west.
+            if (altitude > 0) positions.push({ instant, altitude, tan: Math.tan(altitude), dx: -Math.sin(azimuth), dy: -Math.cos(azimuth) });
+        }
+        return { stepMin, positions };
     }
     // The sun over a year at a place, for probable sunlight hours (BRE BR 209 3.2.4: the hours the
     // sun is expected to shine on unobstructed ground, allowing for the place's average cloudiness):
@@ -409,6 +416,49 @@
         return { areaM2: after.total * step * step, before: share.before, after: share.after, status,
             marks: [{ type: 'points', role: 'lost', points: lost.map(([x, y]) => [x, y, 0.15]) }] };
     }
+    /**
+     * A plot's garden through the garden guide's day, for playing it: the points the garden reading
+     * samples (`points`, lng/lat), whether each is garden before and after (`open`), and at each of
+     * the day's positions (`day`: sunDay(...)) which are in sun before the design and after it
+     * (`steps`: [{ instant, before: [0|1], after: [0|1] }]). `hours` is each point's hours of sun,
+     * and `share` the share of the garden with the guide's `hours` of it: the garden reading's.
+     * Answers null when the plot has no garden. Input: assess()'s { site, existing, proposed }, the
+     * plot `lot` ({ geometry }), `day` and `guide` (the garden guide).
+     */
+    function gardenDay({ site, existing, proposed, lot, day, guide }) {
+        const frame = frameOf({ site, existing, proposed });
+        if (!frame) return null;
+        const { projection, project, design, removed, kept } = frame;
+        const parts = partsOf(lot.geometry, project);
+        if (!parts.length) return null;
+        const box = joinBoxes(parts.map(part => part.box));
+        const near = solids => solids.filter(solid => boxesApart(solid.box, box) <= MEASURE.maxReachM);
+        const [stays, goes, comes] = [near(kept), near(removed), near(design)];
+        const covered = (solids, x, y) => solids.some(solid => inParts(solid.parts, x, y));
+        // The garden reading's grid.
+        const step = Math.max(1, Math.sqrt(areaOf(parts) / MEASURE.maxGardenPoints));
+        const points = [], open = { before: [], after: [] };
+        for (let x = box[0] + step / 2; x < box[2]; x += step) for (let y = box[1] + step / 2; y < box[3]; y += step) {
+            if (!inParts(parts, x, y) || covered(stays, x, y)) continue;
+            points.push([x, y]);
+            open.before.push(!covered(goes, x, y));
+            open.after.push(!covered(comes, x, y));
+        }
+        if (!points.length) return null;
+        const hours = { before: points.map(() => 0), after: points.map(() => 0) };
+        const steps = day.positions.map(position => {
+            const lit = (solids, i) => !stays.some(solid => shades(solid, points[i][0], points[i][1], position)) && !solids.some(solid => shades(solid, points[i][0], points[i][1], position));
+            const before = points.map((_, i) => (open.before[i] && lit(goes, i) ? 1 : 0));
+            const after = points.map((_, i) => (open.after[i] && lit(comes, i) ? 1 : 0));
+            before.forEach((on, i) => { hours.before[i] += on * day.stepMin / 60; hours.after[i] += after[i] * day.stepMin / 60; });
+            return { instant: position.instant, before, after };
+        });
+        const shareOf = state => {
+            const garden = points.filter((_, i) => open[state][i]);
+            return garden.length ? points.filter((_, i) => open[state][i] && hours[state][i] >= guide.hours - 1e-9).length / garden.length : null;
+        };
+        return { points: points.map(point => projection.lngLat(point)), open, steps, hours, share: { before: shareOf('before'), after: shareOf('after') }, stepMin: day.stepMin };
+    }
     // The worst wall of a lot's buildings for each reading the place has a guide for: the sky a wall
     // facing the design sees before and after, the nearest facing wall of the design (and, before,
     // of what the design replaces), the angle the design rises to in front of a window (`angle`) and
@@ -462,9 +512,7 @@
                     const near = { before: was, after, guideM: guides.distance.metres, buildingId: building.id };
                     // Only a wall brought within the guide counts; beyond it a closer wall is no effect.
                     near.status = near.after < near.guideM - 1e-9 && (near.before === null || near.after < near.before - SAME.distance) ? 'fail' : 'same';
-                    if (!distance || near.after < distance.after) distance = { ...near, marks: [
-                        { type: 'point', role: 'window', points: [[...closest.from, h0]] },
-                        { type: 'line', role: 'measured', points: [[...closest.from, h0], [...closest.to, h0]] }] };
+                    if (!distance || near.after < distance.after) distance = { ...near, marks: distanceMarks(closest, h0, guides.distance.metres) };
                 }
                 if (guides.angle && after <= reachM) for (const point of windowPoints(wall)) {
                     const come = facingAngle(design, point, wall.nx, wall.ny, h0);
@@ -530,6 +578,17 @@
             { type: 'line', role: 'measured', points: [[x, y, h0], [x + wall.nx * come.t, y + wall.ny * come.t, come.heightM]] }
         ];
     }
+    // The facing distance drawn: the window, the guide's distance from it towards the design (dashed),
+    // and the line to the design's nearest wall (solid), which falls short of it when the wall is nearer.
+    function distanceMarks({ from, to, distance }, h0, guideM) {
+        const marks = [{ type: 'point', role: 'window', points: [[...from, h0]] }];
+        if (distance > 1e-6) {
+            const dx = (to[0] - from[0]) / distance, dy = (to[1] - from[1]) / distance;
+            marks.push({ type: 'line', role: 'guide', points: [[...from, h0], [from[0] + dx * guideM, from[1] + dy * guideM, h0]] });
+        }
+        marks.push({ type: 'line', role: 'measured', points: [[...from, h0], [...to, h0]] });
+        return marks;
+    }
     // The splay test drawn: the window, the plan line on the ground from below it at the guide's
     // angle out to the building's end, and the elevation line on the wall falling at that angle
     // from the building's top corner nearest the window, past the window, to the ground.
@@ -569,8 +628,14 @@
         const before = boundaryAngle(removed, shape), after = boundaryAngle(design, shape);
         const beyond = after.angle > guide.degrees + 1e-9 && after.angle > before.angle + SAME.angle;
         const status = beyond ? 'fail' : after.angle > before.angle + SAME.angle ? 'minor' : 'same';
-        // The drawing: the line from the boundary to the top of the design where it is steepest.
-        const marks = after.mark ? [{ type: 'line', role: 'measured', points: [[...after.mark.from, 0.1], [...after.mark.to, after.mark.heightM]] }] : [];
+        // The drawing: the guide's line rising from the boundary at its angle towards the design (dashed),
+        // and the line from the boundary to the top of the design where it is steepest (solid).
+        const marks = [];
+        if (after.mark) {
+            const { from, to, heightM } = after.mark, run = Math.hypot(to[0] - from[0], to[1] - from[1]);
+            if (run > 1e-6) marks.push({ type: 'line', role: 'guide', points: [[...from, 0.1], [...to, 0.1 + run * Math.tan(guide.degrees * RAD)]] });
+            marks.push({ type: 'line', role: 'measured', points: [[...from, 0.1], [...to, heightM]] });
+        }
         return { before: before.angle, after: after.angle, degrees: guide.degrees, effect: guide.effect || null, status, marks };
     }
     // How a reading against a guide of a level and an allowance (after at least `level`, or at least
@@ -802,5 +867,5 @@
         return { parcelId: String(lot.id), rights, readings };
     }
 
-    return { MEASURE, KINDS, GRADES, sunPath, sunYear, sunlightGrade, skyComponent, assess, noSky, statusOf: lot => worst(KINDS.map(kind => lot[kind]?.status)), projector, harm, changes, arrange, snapshot };
+    return { MEASURE, KINDS, GRADES, sunPath, sunDay, gardenDay, sunYear, sunlightGrade, skyComponent, assess, noSky, statusOf: lot => worst(KINDS.map(kind => lot[kind]?.status)), projector, harm, changes, arrange, snapshot };
 });

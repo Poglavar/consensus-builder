@@ -60,3 +60,59 @@ describe('light planes', () => {
         expect(P.apart([rect(2, 2, 8, 8)], [rect(10, 0, 20, 20)])).toBeCloseTo(2, 6);
     });
 });
+
+// The drawing of a plane (light-planes.js drawing): the same points and heights the check reads, so
+// what is drawn red is what the verdict says pierces it, and the surface is the plane's own height.
+describe('light planes drawn', () => {
+    it('marks exactly the points check() finds through the plane, from the plane up to the top', () => {
+        const plane = { base: line, baseHeightM: 0, angle: 20, raisers: [] };
+        // 4 m tall from 10 m out: through the 20° plane until it is 4 / tan20° ≈ 11 m from the base.
+        const massing = box([rect(0, 10, 6, 16)], 4);
+        const drawn = P.drawing(plane, massing);
+        expect(P.check(plane, massing).status).toBe('pierced');
+        expect(drawn.breaches.length).toBeGreaterThan(0);
+        expect(drawn.breaches.every(({ at: [, y] }) => y * Math.tan(20 * Math.PI / 180) < 4)).toBe(true);
+        expect(drawn.breaches.every(({ fromM, topM, at }) => topM === 4 && Math.abs(fromM - P.heightAt(plane, at).heightM) < 1e-9)).toBe(true);
+        // A building under the plane has nothing red; nor does a kept volume (it is never judged).
+        expect(P.drawing(plane, box([rect(0, 10, 6, 16)], 3.5)).breaches).toEqual([]);
+        expect(P.drawing({ ...plane, angle: 70 }, box([rect(0, 0, 6, 6)], 7, 7)).breaches).toEqual([]);
+        // Through it within an existing volume of unknown height: not red, but uncertain, as the verdict is unknown.
+        const unknownKept = P.drawing({ ...plane, angle: 70 }, box([rect(0, 0, 6, 6)], 10, null));
+        expect(P.check({ ...plane, angle: 70 }, box([rect(0, 0, 6, 6)], 10, null)).status).toBe('unknown');
+        expect(unknownKept.breaches).toEqual([]);
+        expect(unknownKept.uncertain.length).toBeGreaterThan(0);
+        expect(P.drawing(plane, { polygons: [rect(0, 10, 6, 16)], topAt: () => null, exemptBelowM: 0 }).unknown).toBe(true);
+    });
+    it('agrees with the verdict on every case the check is tested on', () => {
+        const angle = { northOfEastWest: 45, fromSouth: { base: 35, perDegree: 1 / 9 } };
+        const cases = [[{ base: line, baseHeightM: 0, angle: 20, raisers: [P.raiser([rect(-20, 2, 30, 8)], 9)] }, box([rect(0, 20, 6, 26)], 16)],
+            [{ base: line, baseHeightM: 0, angle, raisers: [] }, box([rect(0, -16, 6, -10)], 7.2)],
+            [{ base: line, baseHeightM: 0, angle, raisers: [] }, box([rect(0, 10, 6, 16)], 9.5)],
+            [{ base: line, baseHeightM: 0, angle: 70, raisers: [] }, box([rect(0, 0, 6, 6)], 10, 7)]];
+        for (const [plane, massing] of cases) expect(P.drawing(plane, massing).breaches.length > 0).toBe(P.check(plane, massing).status === 'pierced');
+    });
+    it('draws the plane rising from its base at its angle, cut off over the building and out of the plots it protects', () => {
+        // The plot protected lies south of the base line (y < 0): the plane rises north of it, at 45°.
+        const plane = { base: line, baseHeightM: 0, angle: 45, raisers: [] };
+        const drawn = P.drawing(plane, box([rect(0, 4, 6, 10)], 6), { outside: [[rect(-20, -30, 30, 0)]] });
+        const { positions, indices } = drawn.surface;
+        expect(indices.length % 3).toBe(0);
+        const vertices = Array.from({ length: positions.length / 3 }, (_, i) => positions.slice(i * 3, i * 3 + 3));
+        // Every vertex is the plane's height there (the nearest base point at 45°: the distance), capped 2 m over the top.
+        expect(drawn.capM).toBe(8);
+        for (const [x, y, z] of vertices) expect(z).toBeCloseTo(Math.min(P.heightAt(plane, [x, y]).heightM, 8), 9);
+        // Nothing is drawn inside the protected plot: every triangle's middle lies north of its boundary.
+        for (let i = 0; i < indices.length; i += 3) {
+            const y = (vertices[indices[i]][1] + vertices[indices[i + 1]][1] + vertices[indices[i + 2]][1]) / 3;
+            expect(y).toBeGreaterThan(-1);
+        }
+        // The base is drawn as lines near the building.
+        expect(drawn.lines.length).toBeGreaterThan(10);
+        expect(drawn.lines.every(([a, b]) => a[1] === 0 && b[1] === 0)).toBe(true);
+        // A plane from a block's edge is drawn only over the block.
+        const inside = P.drawing(plane, box([rect(0, 4, 6, 10)], 6), { within: [[rect(-5, 0, 12, 40)]] });
+        const xs = Array.from({ length: inside.surface.positions.length / 3 }, (_, i) => inside.surface.positions[i * 3]);
+        expect(Math.min(...xs)).toBeGreaterThanOrEqual(-5 - 2);
+        expect(Math.max(...xs)).toBeLessThanOrEqual(12 + 2);
+    });
+});

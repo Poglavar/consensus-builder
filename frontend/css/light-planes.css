@@ -1,0 +1,11 @@
+/* A street code's light planes on the 2D map (js/planning/light-plane-view.js), for the building
+   picked in the agreement editor's code check: each plane's base dashed, as a guide line, and the
+   building's ground where it rises through a plane solid red (orange where it does unless its
+   existing volume, of unknown height, was that high). The 3D model view draws the planes
+   themselves from the same palette roles (three-mode.js syncLightPlanes3D). */
+.light-plane-base { stroke: var(--cb-info); stroke-width: 3px; stroke-dasharray: 6 4; fill: none; }
+.light-plane-breach { stroke: var(--cb-danger); stroke-width: 1px; fill: var(--cb-danger); fill-opacity: 0.6; }
+/* Through a plane unless the building's existing volume, of unknown height, was that high: not known. */
+.light-plane-breach--uncertain { stroke: var(--cb-warning); fill: var(--cb-warning); }
+/* The code check's per-building control. */
+.voting-street-code__planes[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 1px; }

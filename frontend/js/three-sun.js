@@ -546,7 +546,29 @@
         return altitudeDeg === null ? null : { altitudeDeg, azimuthRad: attached.sun.azimuth };
     }
 
+    // Another view shows a moment (Effects on neighbours playing a garden's day): the sun stands at
+    // that instant at the scene's place, on and paused, through the same path as the sheet's slider,
+    // so only the light and its shadow map move. release() puts back what the person had chosen.
+    // Answers whether a scene took it (none while the model view is not open).
+    let held = null;
+    function showInstant(instantMs) {
+        const a = attached;
+        const place = a && (a.place || placeOf(a.getOrigin()));
+        if (!place || !Number.isFinite(instantMs)) return false;
+        if (!held) held = { enabled: state.enabled, playing: state.playing, dateISO: state.dateISO, minutes: state.minutes };
+        const instant = new Date(instantMs), c = core();
+        Object.assign(state, { enabled: true, playing: false, dateISO: c.localDateISO(instant, place.timeZone), minutes: c.localMinutes(instant, place.timeZone) });
+        changed();
+        return true;
+    }
+    function release() {
+        if (!held) return;
+        Object.assign(state, held);
+        held = null;
+        changed();
+    }
+
     bindSheet();
 
-    return { attach, detach, state, applyShadowFlags, resolveSun, placeOf, currentAltitudeDeg, currentSun, emphasise, DAY_CYCLE_MS, EMPHASIS_SHARE };
+    return { attach, detach, state, applyShadowFlags, resolveSun, placeOf, currentAltitudeDeg, currentSun, emphasise, showInstant, release, DAY_CYCLE_MS, EMPHASIS_SHARE };
 });

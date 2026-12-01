@@ -110,3 +110,28 @@ describe('the design shadow emphasis', () => {
         expect(emphasis.dispose).toHaveBeenCalled();
     });
 });
+
+// Effects on neighbours plays a garden's day through the scene's sun (three-sun.js showInstant): the
+// sun stands at each instant, paused, and release() gives back what the person had chosen.
+describe('a moment shown from another view', () => {
+    it('stands the sun at an instant in the place\'s own clock and gives the person\'s choice back', () => {
+        Object.assign(sun.state, { enabled: false, playing: true, dateISO: null, minutes: null });
+        const { light, handle } = setup();
+        // 21 March, 10:40 GMT in London: the place's wall clock reads 10:40 on that day.
+        const at = Date.UTC(2026, 2, 21, 10, 40);
+        expect(sun.showInstant(at)).toBe(true);
+        expect(sun.state).toMatchObject({ enabled: true, playing: false, dateISO: '2026-03-21', minutes: 640 });
+        handle.beforeRender({ fullFrame: true, sceneChanged: true }, NOON);
+        const position = require('../../frontend/vendor/suncalc-1.9.0/suncalc.js').getPosition(new Date(at), 51.5, -0.1);
+        expect(sun.currentAltitudeDeg()).toBeCloseTo(position.altitude * 180 / Math.PI, 6);
+        expect(light.castShadow).toBe(true);
+        // A later instant moves it on; release puts back the switched-off, playing sun.
+        sun.showInstant(Date.UTC(2026, 2, 21, 16, 0));
+        expect(sun.state.minutes).toBe(960);
+        sun.release();
+        // (A playing day resolves its clock at once, so only the choice itself is compared.)
+        expect(sun.state).toMatchObject({ enabled: false, playing: true, dateISO: null });
+        handle.detach();
+        expect(sun.showInstant(at)).toBe(false);
+    });
+});

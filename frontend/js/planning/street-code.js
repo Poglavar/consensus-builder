@@ -291,9 +291,10 @@
      * `tallest_existing_m`). Reads, all awaited: the vote's block plots, the plots around the plan and
      * the existing buildings with their building facts. The geometry runs in slices that hand the
      * browser back its thread (work-slicer.js), so a long street never freezes the page.
-     * Returns Map building key → facts.
+     * Returns Map building key → facts. `drawings` (a Map) is filled with what each building was
+     * judged against, for drawing it (planeDrawings below).
      */
-    async function planeFacts(set, { buildings, street = null, block = null, read, attempt, slicer }) {
+    async function planeFacts(set, { buildings, street = null, block = null, read, attempt, slicer, drawings = null }) {
         const P = planesApi(), S = slicerApi();
         const out = new Map(buildings.map(building => [building.key, {}]));
         const specs = planeSpecs(set);
@@ -347,6 +348,13 @@
             return inBlockCache.get(row);
         };
         const sliced = steps => S.runSliced(steps, slicer);
+        // What a building was judged against: its massing, and per plane the plane (made when drawn)
+        // and the ground it is not drawn over.
+        const drawn = (building, name, planeOf, clip) => {
+            if (!drawings) return;
+            if (!drawings.has(building.key)) drawings.set(building.key, { origin, massing: massings.get(building.key), planes: [] });
+            drawings.get(building.key).planes.push({ name, planeOf, clip });
+        };
         for (const [name, spec] of specs) {
             const plots = BLOCK_BASES.includes(spec.from) ? blockPlots : aroundPlots;
             if (BLOCK_BASES.includes(spec.from) && !block) { unknownAll(name, 'noBlock'); continue; }
@@ -366,6 +374,7 @@
                     const around = otherBuildings.filter(row => blockPlots.length && inBlock(row));
                     const raisers = spec.raisedBy === 'existing' ? around.filter(row => finite(row.heightM)).map(row => P.raiser(row.polygons, row.heightM)) : [];
                     const result = await sliced(P.checkSteps({ ...plane(edge), raisers }, massing));
+                    drawn(building, name, () => ({ ...plane(edge), raisers }), { within: blockPlots.map(plot => plot.polygons) });
                     // Pierced under the raised line we know, but a building of unknown height in between could raise it more.
                     const unsure = result.status === 'pierced' && spec.raisedBy === 'existing' && around.some(row => !finite(row.heightM));
                     fact = unsure ? { status: 'unknown', reason: 'raisersUnknown', parcels: [] } : { ...result, parcels: [] };
@@ -384,6 +393,9 @@
                         if (along) protectedPlots = protectedPlots.filter(plot => !along.has(plot.id));
                         const results = [];
                         for (const plot of protectedPlots) { results.push({ id: plot.id, result: await sliced(P.checkSteps(plane(P.boundaryPoints(plot.polygons)), massing)) }); await slicer.checkpoint(); }
+                        // Drawn as one plane from all their boundaries: its height is the lowest of theirs, so
+                        // it is pierced where any of theirs is.
+                        if (protectedPlots.length) drawn(building, name, () => plane(protectedPlots.flatMap(plot => P.boundaryPoints(plot.polygons))), { outside: protectedPlots.map(plot => plot.polygons) });
                         fact = combine(results);
                     }
                 }
@@ -411,6 +423,36 @@
             }
         }
         return out;
+    }
+
+    /**
+     * A checked building's light planes drawn (light-planes.js drawing, from the very plane and
+     * massing it was judged on), in lng/lat with heights in metres: per plane the test that reads it
+     * (`testId`, `cite`), its verdict's status and the plots it names, the plane's surface as
+     * triangles ({ positions: [lng, lat, z, …], indices }), its base lines ([[[lng, lat], [lng, lat]]])
+     * and the points of the building through it (`breaches`: { at: [lng, lat], fromM, topM }, each the
+     * middle of a `stepM` square), or through it unless its existing volume, of unknown height, was that
+     * high (`uncertain`). [] for a building with no plane drawn (none reached it).
+     */
+    function planeDrawings(set, building) {
+        const recorded = building?.lightPlanes;
+        if (!recorded) return [];
+        const P = planesApi(), [lng0, lat0] = recorded.origin;
+        const kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110540;
+        const lngLat = ([x, y]) => [lng0 + x / kx, lat0 + y / ky];
+        return recorded.planes.map(({ name, planeOf, clip }) => {
+            const test = set.tests.find(each => each.fact === `plane_${name}`);
+            const fact = building.facts?.[`plane_${name}`]?.value || null;
+            const drawn = P.drawing(planeOf(), recorded.massing, clip);
+            const positions = [];
+            const points = drawn.surface?.positions || [];
+            for (let i = 0; i < points.length; i += 3) positions.push(...lngLat([points[i], points[i + 1]]), points[i + 2]);
+            return { name, testId: test?.id || null, cite: test?.cite || null, status: fact?.status || 'unknown', parcels: fact?.parcels || [], stepM: P.STEP_M,
+                surface: drawn.surface ? { positions, indices: drawn.surface.indices } : null, capM: drawn.capM,
+                lines: drawn.lines.map(line => line.map(lngLat)),
+                breaches: drawn.breaches.map(row => ({ at: lngLat(row.at), fromM: row.fromM, topM: row.topM })),
+                uncertain: drawn.uncertain.map(row => ({ at: lngLat(row.at), fromM: row.fromM, topM: row.topM })) };
+        });
     }
 
     // The datasets a set reads designations from.
@@ -479,11 +521,12 @@
                 designationsOf = building => per.get(building.key) ?? null;
             }
         }
-        const planes = await planeFacts(set, { buildings, street, block, read, attempt, slicer });
+        const drawings = new Map();
+        const planes = await planeFacts(set, { buildings, street, block, read, attempt, slicer, drawings });
         const judged = buildings.map(building => {
             const contract = building.factId && contracts ? contracts.get(building.factId) || null : null;
             const facts = factsFor(set, building, { cap, historic, designations: designationsOf(building), contract, planes: planes.get(building.key) });
-            return { ...building, facts, contract, result: judge(set, facts) };
+            return { ...building, facts, contract, result: judge(set, facts), lightPlanes: drawings.get(building.key) || null };
         });
         return { set: { id: set.id, version: set.version }, street: Boolean(street), cap, historic, buildings: judged,
             sources: density?.sources || [], errors };
@@ -585,5 +628,5 @@
         return { ...outcome, streetApproximate: approximate, errors: streetError ? [streetError, ...outcome.errors] : outcome.errors };
     }
 
-    return { planBuildings, capOf, storeyCap, historicLimit, factsFor, judge, check, checkPlan, readers, unchecked, claimedCodes, describe, datasetsOf, areaToLines, projector };
+    return { planBuildings, capOf, storeyCap, historicLimit, factsFor, judge, check, checkPlan, planeDrawings, readers, unchecked, claimedCodes, describe, datasetsOf, areaToLines, projector };
 });

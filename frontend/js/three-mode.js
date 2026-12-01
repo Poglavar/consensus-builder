@@ -1661,9 +1661,11 @@
             object = new THREE.LineSegments2(geometry, material);
             if (guide) object.computeLineDistances();
         } else if (mark.type === 'plane') {
+            // A quad (the angle test's plane) or any outline (a room's working plane for the no-sky
+            // line), triangulated in plan.
             const geometry = new THREE.BufferGeometry();
             geometry.setAttribute('position', new THREE.Float32BufferAttribute(points.flat(), 3));
-            geometry.setIndex([0, 1, 2, 0, 2, 3]);
+            geometry.setIndex(THREE.ShapeUtils.triangulateShape(points.map(([x, y]) => new THREE.Vector2(x, y)), []).flat());
             object = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.18,
                 side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
         } else if (mark.role === 'window') {
@@ -1684,6 +1686,10 @@
         neighbourEffectsGroup.add(object);
     }
     window.addEventListener('neighbourEffectsChanged', syncNeighbourEffects3D);
+
+    // A garden's day and a street code's light planes (three-effect-drawings.js), drawn with the scene's helpers.
+    window.__threeEffectDrawings.attach({ three: () => THREE, scene: () => scene, isActive: () => isActive, coordsToXY,
+        markOwnedGeometry, markOwnedMaterial, clearGroupChildren, invalidate: invalidateThreeView, frameIsolatedFeatures });
 
     // A scene opened straight from a link knows the parcel only by id: the map has not read its
     // ground yet, so the parcel is fetched before the map section opens on it.
@@ -12855,6 +12861,7 @@
         applyModeVisibility();
         rebuildPlanningSources3D();
         syncNeighbourEffects3D();
+        window.__threeEffectDrawings?.sync?.();
         if (window.activeProposalDraftComparison?.draftId && typeof window.renderProposalDraftComparison === 'function') {
             window.renderProposalDraftComparison(
                 window.activeProposalDraftComparison.draftId,

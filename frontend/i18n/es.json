@@ -9204,7 +9204,16 @@
             "w": "oeste",
             "nw": "noroeste"
         },
-        "boundary": "Se eleva {{after}} sobre el lindero de la parcela, por encima de la línea de {{degrees}} (antes: {{before}})"
+        "boundary": "Se eleva {{after}} sobre el lindero de la parcela, por encima de la línea de {{degrees}} (antes: {{before}})",
+        "dayPlay": "Reproducir el {{date}}",
+        "dayPause": "Pausar el {{date}}",
+        "dayStop": "Detener el día",
+        "dayStep": "Siguiente hora del {{date}}",
+        "dayTime": "Hora del {{date}}",
+        "daySun": "al sol: {{before}} del jardín antes, {{after}} después",
+        "dayHours": "Horas de sol el {{date}}, media del jardín: {{before}} h antes, {{after}} h después",
+        "dayNone": "Esta parcela no tiene jardín que mostrar.",
+        "dayFailed": "No se pudo mostrar el día del jardín: {{reason}}"
     },
     "permittedCheck": {
         "heightUnknown": "Altura {{measured}}: el límite depende de la altura existente, que no consta",
@@ -10611,7 +10620,12 @@
             "unchecked": "Reglas que la aplicación no comprueba",
             "check": "Comprobar el código",
             "waiver": "{{cite}}: los propietarios de {{parcels}} pueden renunciar a ello",
-            "waiverHint": "Sus renuncias se dan en el acuerdo de propietarios sobre este plan: añada esas parcelas en Vecinos como renuncia."
+            "waiverHint": "Sus renuncias se dan en el acuerdo de propietarios sobre este plan: añada esas parcelas en Vecinos como renuncia.",
+            "planes": "Mostrar planos de luz",
+            "planesHidden": "Planos de luz ocultos.",
+            "planesPierced": "Planos de luz de {{house}} dibujados en el mapa: {{count}}. En rojo: donde atraviesa un plano ({{cites}}).",
+            "planesClear": "Planos de luz de {{house}} dibujados en el mapa: {{count}}. Queda por debajo de todos.",
+            "planesUncertain": "Planos de luz de {{house}} dibujados en el mapa: {{count}}. En naranja: donde atraviesa un plano, salvo que su altura existente, que no se conoce, llegara a tanto ({{cites}})."
         },
         "block": {
             "title": "Manzana",

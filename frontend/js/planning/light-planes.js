@@ -128,26 +128,42 @@
         while (!step.done) step = steps.next();
         return step.value;
     }
-    function* checkSteps(plane, massing, { stepM = STEP_M } = {}) {
+    // The shallowest angle a plane's lines rise at, and how far from a base point a line can still be
+    // the lowest under a top of `topM` (beyond it, skipped).
+    const shallowestOf = angle => (finite(angle) ? angle : Math.min(angle.northOfEastWest, angle.fromSouth.base));
+    const reachOf = (plane, topM, stepM) => (topM + Math.max(0, plane.baseHeightM || 0, ...(plane.raisers || []).map(raiser => raiser.heightM)))
+        / Math.tan(shallowestOf(plane.angle) * RAD) + stepM;
+    // A massing's points with their tops and the reach of the plane's lines over them, or null when a
+    // top is unknown. checkSteps and drawing read the same points, so a drawing shows the verdict.
+    function prepared(plane, massing, stepM) {
         const points = massingPoints(massing.polygons, stepM);
         const tops = points.map(p => massing.topAt(p));
-        if (!points.length || tops.some(top => !finite(top))) return { status: 'unknown', clearM: null, at: null, from: null };
-        const highest = Math.max(...tops);
-        const shallowest = finite(plane.angle) ? plane.angle : Math.min(plane.angle.northOfEastWest, plane.angle.fromSouth.base);
-        const lift = Math.max(plane.baseHeightM || 0, ...(plane.raisers || []).map(raiser => raiser.heightM));
-        const reachM = (highest + Math.max(0, lift)) / Math.tan(shallowest * RAD) + stepM;
-        const exempt = massing.exemptBelowM;
+        if (!points.length || tops.some(top => !finite(top))) return null;
+        return { points, tops, reachM: reachOf(plane, Math.max(...tops), stepM), exempt: massing.exemptBelowM };
+    }
+    // The room above point i of a prepared massing under the plane: null where its kept volume is
+    // never judged; else { p, topM, heightM (the plane), from, room (negative when through it),
+    // unsure (through it within a volume that may be existing, of unknown height) }.
+    function roomAt(plane, { points, tops, reachM, exempt }, i) {
+        const p = points[i];
+        if (finite(exempt) && tops[i] <= exempt) return null;
+        const { heightM, from } = heightAt(plane, p, reachM);
+        if (!finite(heightM)) return { p, topM: tops[i], heightM, from, room: Infinity, unsure: false };
+        const room = (finite(exempt) ? Math.max(heightM, exempt) : heightM) - tops[i];
+        return { p, topM: tops[i], heightM, from, room, unsure: room < -TOLERANCE_M && exempt === null };
+    }
+    function* checkSteps(plane, massing, { stepM = STEP_M } = {}) {
+        const ready = prepared(plane, massing, stepM);
+        if (!ready) return { status: 'unknown', clearM: null, at: null, from: null };
         let worst = { clearM: Infinity, at: null, from: null }, unsure = false;
-        for (let i = 0; i < points.length; i++) {
-            const p = points[i];
-            if (finite(exempt) && tops[i] <= exempt) continue;
-            const { heightM, from } = heightAt(plane, p, reachM);
+        for (let i = 0; i < ready.points.length; i++) {
+            const point = roomAt(plane, ready, i);
+            if (!point) continue;
             yield;
-            if (!finite(heightM)) continue;
-            const room = (finite(exempt) ? Math.max(heightM, exempt) : heightM) - tops[i];
+            if (point.room === Infinity) continue;
             // Above the plane but within a volume that may be existing, of unknown height: unknown.
-            if (room < -TOLERANCE_M && exempt === null) { unsure = true; continue; }
-            if (room < worst.clearM) worst = { clearM: room, at: p, from };
+            if (point.unsure) { unsure = true; continue; }
+            if (point.room < worst.clearM) worst = { clearM: point.room, at: point.p, from: point.from };
         }
         if (unsure && !(worst.clearM < -TOLERANCE_M)) return { status: 'unknown', clearM: null, at: null, from: null };
         if (worst.clearM === Infinity) return { status: 'clear', clearM: null, at: null, from: null };
@@ -171,8 +187,61 @@
         return out;
     }
 
+    /**
+     * A plane drawn over a massing, from the points and lines check() reads, so the drawing cannot
+     * disagree with the verdict: `breaches`, the massing's points above the plane ({ at, fromM: the
+     * plane there, or the kept volume when higher, topM }), which check() finds it pierced at;
+     * `uncertain`, those above it within a volume that may be existing, of unknown height (they make
+     * the verdict unknown rather than pierced);
+     * `surface`, the plane's height every `gridM` over the massing and the ground its lines rise
+     * across towards it, as triangles ({ positions: [x, y, z, …], indices }), cut off at `capM`
+     * (default 2 m over the massing's top) and leaving out ground in `outside` (the protected plots,
+     * which the plane rises from) or not in `within` (a block's plots, for a plane from its edge);
+     * `lines`, the base as segments [[a, b]] between neighbouring base points, within the plane's
+     * reach of the massing. `unknown` when a top is unknown (nothing is drawn).
+     */
+    function drawing(plane, massing, { outside = [], within = null, stepM = STEP_M, gridM = 2, capM = null } = {}) {
+        const ready = prepared(plane, massing, stepM);
+        if (!ready) return { unknown: true, breaches: [], uncertain: [], surface: null, lines: [], capM: null };
+        const breaches = [], uncertain = [];
+        for (let i = 0; i < ready.points.length; i++) {
+            const point = roomAt(plane, ready, i);
+            if (point?.unsure) uncertain.push({ at: point.p, fromM: point.heightM, topM: point.topM });
+            else if (point && point.room < -TOLERANCE_M) breaches.push({ at: point.p, fromM: Math.max(point.heightM, finite(ready.exempt) ? ready.exempt : 0), topM: point.topM });
+        }
+        const cap = finite(capM) ? capM : Math.max(...ready.tops) + 2;
+        const reachM = reachOf(plane, cap, gridM);
+        const [w, s, e, n] = boxOf(ready.points);
+        const x0 = w - reachM, y0 = s - reachM, cols = Math.ceil((e - w + 2 * reachM) / gridM), rows = Math.ceil((n - s + 2 * reachM) / gridM);
+        const heights = new Float64Array((cols + 1) * (rows + 1));
+        for (let r = 0; r <= rows; r++) for (let c = 0; c <= cols; c++) heights[r * (cols + 1) + c] = heightAt(plane, [x0 + c * gridM, y0 + r * gridM], reachM).heightM;
+        const positions = [], indices = [], vertex = new Map();
+        const at = (c, r) => {
+            const key = r * (cols + 1) + c;
+            if (!vertex.has(key)) { vertex.set(key, positions.length / 3); positions.push(x0 + c * gridM, y0 + r * gridM, Math.min(heights[key], cap)); }
+            return vertex.get(key);
+        };
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+            const corners = [heights[r * (cols + 1) + c], heights[r * (cols + 1) + c + 1], heights[(r + 1) * (cols + 1) + c + 1], heights[(r + 1) * (cols + 1) + c]];
+            if (!corners.every(finite) || Math.min(...corners) > cap) continue;
+            const middle = [x0 + (c + 0.5) * gridM, y0 + (r + 0.5) * gridM];
+            if (outside.some(polygons => inPolygons(polygons, middle)) || (within && !within.some(polygons => inPolygons(polygons, middle)))) continue;
+            const [a, b, cc, d] = [at(c, r), at(c + 1, r), at(c + 1, r + 1), at(c, r + 1)];
+            indices.push(a, b, cc, a, cc, d);
+        }
+        // The base between neighbouring points (sampled every stepM, so a gap over 1.5 steps is a
+        // break between boundaries), within reach of the massing.
+        const lines = [];
+        const near = ([x, y]) => x >= w - reachM && x <= e + reachM && y >= s - reachM && y <= n + reachM;
+        for (let i = 0; i + 1 < plane.base.length; i++) {
+            const a = plane.base[i], b = plane.base[i + 1];
+            if (Math.hypot(b[0] - a[0], b[1] - a[1]) <= 1.5 * stepM && (near(a) || near(b))) lines.push([a, b]);
+        }
+        return { unknown: false, breaches, uncertain, surface: indices.length ? { positions, indices } : null, lines, capM: cap };
+    }
+
     // The boundary points of polygons, every stepM.
-    const boundaryPoints = (polygons, stepM = STEP_M) => polygons.flatMap(polygon => polygon.flatMap(ring => sampleRing(ring, stepM)));
+    const boundaryPoints =(polygons, stepM = STEP_M) => polygons.flatMap(polygon => polygon.flatMap(ring => sampleRing(ring, stepM)));
     // Whether a massing stands on a plot: some of its footprint points lie inside it.
     function standsOn(plotPolygons, massingPolygons, { stepM = STEP_M } = {}) {
         return massingPoints(massingPolygons, stepM).some(p => inPolygons(plotPolygons, p) && edgeDistance(plotPolygons, p) > TOLERANCE_M);
@@ -185,5 +254,5 @@
     }
     const raiser = (polygons, heightM) => ({ polygons, heightM, box: boxOf(polygons.flatMap(polygon => polygon[0])) });
 
-    return { STEP_M, TOLERANCE_M, sampleRing, inPolygons, edgeDistance, boxOf, massingPoints, degreesFor, heightAt, check, checkSteps, outerEdge, boundaryPoints, standsOn, apart, raiser };
+    return { STEP_M, TOLERANCE_M, sampleRing, inPolygons, edgeDistance, boxOf, massingPoints, degreesFor, heightAt, check, checkSteps, drawing, outerEdge, boundaryPoints, standsOn, apart, raiser };
 });

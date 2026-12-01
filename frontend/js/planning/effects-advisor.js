@@ -162,7 +162,8 @@
             surveys: [...new Set(existing.map(record => record.survey).filter(Boolean))], sunshine: sunlight.station };
         // What was measured, kept for readings taken later on demand (the no-sky line), with each
         // existing building's footprint by its id (the page's footprint pool), for its layout.
-        inputs.set(answer, { site, existing, proposed, footprints: new Map(pool.map((feature, i) => [String(idOf(feature) ?? `building-${i}`), feature])) });
+        inputs.set(answer, { site, existing, proposed, footprints: new Map(pool.map((feature, i) => [String(idOf(feature) ?? `building-${i}`), feature])),
+            place: { lat: (bbox[1] + bbox[3]) / 2, lng: (bbox[0] + bbox[2]) / 2 } });
         return answer;
     }
 
@@ -358,6 +359,8 @@
             }
             lines.append(line);
         }
+        // A garden's day, played: the garden guide's day in the 3D model view's sun, its points in sun or shade.
+        if (guides.garden && lot.garden) lines.append(dayControls(lot, container, result));
         item.append(name, ' ', badges, lines);
         return item;
     }
@@ -408,6 +411,8 @@
         if (!container) return;
         if (kind === undefined) kind = shownKind.get(container) ?? null;
         shownKind.set(container, kind);
+        // A day being played belongs to the list it was started from.
+        if (played?.container === container) stopDay();
         const status = result?.status || 'measuring';
         // A place without neighbour guides has no section.
         container.hidden = status === 'notApplicable';
@@ -450,6 +455,195 @@
             : t('neighbourEffects.noSunshine')));
     }
 
+    // ---- A garden's day, played ----
+    // The garden guide's day (21 March in England) for one listed plot: Play runs the sun through it in
+    // the 3D model view (three-sun.js showInstant; the scene's own shadows move, nothing is rebuilt)
+    // and the plot's garden points turn sun, shade or lost (in sun before the design, in shade after)
+    // on both maps, with the share of the garden in sun before and after at that time. The points'
+    // sun and shade come from the worker once per plot (NeighbourEffects.gardenDay), so a step only
+    // recolours them. Under reduced motion Play steps an hour; the slider moves 10 minutes a step.
+    const DAY_STEP_MS = 300;        // one 10-minute step of the day every 0.3 s while playing: 12 h in about 22 s
+    const REDUCED_STEPS = 6;        // under reduced motion, Play moves an hour a press
+    const TZ_SCRIPT = 'vendor/tz-lookup-11.7.0/tz.js';
+    let played = null, tzLoading = null;
+    const reducedMotion = () => !!(root.__reducedMotion || root.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+    function timeZoneAt(lat, lng) {
+        if (!root.tzlookup) {
+            tzLoading ??= new Promise((resolve, reject) => {
+                const tag = document.createElement('script');
+                tag.src = root.appendBuildToken ? root.appendBuildToken(TZ_SCRIPT) : TZ_SCRIPT;
+                tag.onload = resolve;
+                tag.onerror = () => { tzLoading = null; tag.remove(); reject(new Error(`Failed to load ${TZ_SCRIPT}`)); };
+                document.head.appendChild(tag);
+            });
+            return tzLoading.then(() => root.tzlookup(lat, lng));
+        }
+        return Promise.resolve(root.tzlookup(lat, lng));
+    }
+    // One plot's garden through the guide's day, measured in the worker from the assessment's inputs,
+    // with the place's time zone for the clock: gardenDay's answer plus { timeZone, date } (MM-DD), or null.
+    async function gardenDayOf(result, lot) {
+        const input = inputs.get(result), guide = result.guides?.garden, geometry = result.geometries?.get(lot.id);
+        if (!input || !guide || !geometry) return null;
+        const started = performance.now();
+        const sun = root.NeighbourEffects.sunDay(await sunCalc(), `${new Date().getUTCFullYear()}-${guide.date}`, input.place.lat, input.place.lng);
+        const [answer, timeZone] = await Promise.all([inWorker({ site: input.site, existing: input.existing, proposed: input.proposed, lot: { geometry }, day: sun, guide }, 'gardenDay'),
+            timeZoneAt(input.place.lat, input.place.lng)]);
+        log(`garden day on plot ${lot.id}: ${answer?.points.length ?? 0} points, ${answer?.steps.length ?? 0} steps, ${Math.round(performance.now() - started)} ms`);
+        return answer ? { ...answer, timeZone, date: guide.date } : null;
+    }
+    // Each point's state at a step: sun (in sun after), lost (in sun before, not after), gained (the
+    // other way) or shade (in neither).
+    const stateAt = (data, index) => data.steps[index].after.map((after, i) => (after ? (data.steps[index].before[i] ? 'sun' : 'gained') : data.steps[index].before[i] ? 'lost' : 'shade'));
+    // The day shown, for the 3D model view (three-mode.js): { lotId, points: [[lng, lat]], states, instant } or null.
+    function day() {
+        if (!played?.data) return null;
+        return { lotId: played.lot.id, points: played.data.points, states: stateAt(played.data, played.index), instant: played.data.steps[played.index].instant };
+    }
+    const dayChanged = () => { drawDay(); root.dispatchEvent?.(new CustomEvent('neighbourEffectsDayChanged')); };
+    function dayControls(lot, container, result) {
+        const line = element('li', 'neighbour-effects__day');
+        const date = dayOf(result.guides.garden.date);
+        const play = element('button', 'btn btn-sm neighbour-effects__day-play');
+        play.type = 'button';
+        const stop = element('button', 'btn btn-sm neighbour-effects__day-stop', t('neighbourEffects.dayStop'));
+        stop.type = 'button';
+        const slider = element('input', 'neighbour-effects__day-time');
+        slider.type = 'range';
+        slider.min = '0';
+        slider.step = '1';
+        const label = element('label', 'neighbour-effects__day-label');
+        label.append(element('span', '', t('neighbourEffects.dayTime', { date })), slider);
+        // The clock and the counts, read out politely: on every step taken by hand, and on the hour while playing.
+        const clock = element('p', 'neighbour-effects__day-clock');
+        const status = element('p', 'neighbour-effects__day-status');
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        const totals = element('p', 'neighbour-effects__day-totals');
+        const panel = element('div', 'neighbour-effects__day-panel');
+        panel.append(label, clock, totals);
+        // The clock changes every step while playing: inside a list that is itself a live region (a
+        // plan's Effects section), it stays silent; the status below speaks for it.
+        panel.setAttribute('aria-live', 'off');
+        const controls = element('div', 'neighbour-effects__day-controls');
+        controls.append(play, stop);
+        line.append(icon('garden'), ' ', controls, panel, status);
+        const view = { line, play, stop, slider, clock, status, totals, panel, date };
+        const sync = () => {
+            const mine = played?.lot.id === lot.id && played.container === container;
+            const playing = mine && !!played.timer;
+            play.textContent = playing ? t('neighbourEffects.dayPause', { date }) : reducedMotion() && mine && played.data ? t('neighbourEffects.dayStep', { date }) : t('neighbourEffects.dayPlay', { date });
+            play.setAttribute('aria-pressed', String(playing));
+            stop.hidden = !mine;
+            panel.hidden = !(mine && played.data);
+        };
+        view.sync = sync;
+        play.addEventListener('click', () => {
+            if (played?.lot.id === lot.id && played.container === container && played.data) {
+                if (played.timer) { pauseDay(true); return; }
+                if (reducedMotion()) { stepDay(REDUCED_STEPS, true); return; }
+                startTimer();
+                return;
+            }
+            stopDay();
+            // The plot played is the plot pointed at: its readings are drawn too.
+            if (pinned !== lot.id) pin(lot.id, container);
+            played = { lot, container, view, data: null, index: 0, timer: null };
+            sync();
+            // Through the advisor, so a page test can answer it as it answers assess.
+            const work = root.NeighbourEffectsAdvisor.gardenDayOf(result, lot).then(data => {
+                if (played?.view !== view) return;
+                if (!data) { status.textContent = t('neighbourEffects.dayNone'); stopDay(); return; }
+                played.data = data;
+                slider.max = String(data.steps.length - 1);
+                // The garden's average hours of sun over the day, before and after.
+                const mean = state => { const open = data.hours[state].filter((_, i) => data.open[state][i]); return open.length ? open.reduce((a, b) => a + b, 0) / open.length : 0; };
+                totals.textContent = t('neighbourEffects.dayHours', { date, before: format().formatNumber(mean('before'), { maxFractionDigits: 1 }), after: format().formatNumber(mean('after'), { maxFractionDigits: 1 }) });
+                showStep(0, true);
+                if (!reducedMotion()) startTimer();
+                sync();
+            }, error => {
+                console.error(`[${new Date().toISOString()}] [neighbour-effects] The garden's day could not be measured on plot ${lot.id}`, error);
+                status.textContent = t('neighbourEffects.dayFailed', { reason: error?.message || String(error) });
+                stopDay();
+            });
+            root.BusyControl?.track?.(play, work);
+        });
+        stop.addEventListener('click', () => { stopDay(); play.focus(); });
+        slider.addEventListener('input', () => { pauseDay(false); showStep(Number(slider.value), true); });
+        sync();
+        return line;
+    }
+    // Shows step `index` of the day played: the sun there, the points' states, the clock and counts.
+    function showStep(index, announce) {
+        const { data, view } = played;
+        played.index = Math.max(0, Math.min(data.steps.length - 1, index));
+        const step = data.steps[played.index];
+        root.__threeSun?.showInstant?.(step.instant);
+        const time = new Intl.DateTimeFormat(format().currentLocale(), { hour: '2-digit', minute: '2-digit', timeZone: data.timeZone }).format(new Date(step.instant));
+        const lit = state => { const open = data.open[state].filter(Boolean).length; return open ? step[state].reduce((a, b) => a + b, 0) / open : 0; };
+        const counts = t('neighbourEffects.daySun', { before: share(lit('before')), after: share(lit('after')) });
+        view.slider.value = String(played.index);
+        view.slider.setAttribute('aria-valuetext', time);
+        view.clock.textContent = `${view.date}, ${time}: ${counts}`;
+        view.clock.dataset.time = time;
+        view.clock.dataset.minutes = String(Math.round((step.instant - data.steps[0].instant) / 60000));
+        if (announce) view.status.textContent = `${view.date}, ${time}: ${counts}`;
+        dayChanged();
+    }
+    function stepDay(by, announce) {
+        if (!played?.data) return;
+        const last = played.data.steps.length - 1;
+        if (played.index >= last) { pauseDay(true); return; }
+        // On the hour while playing (every sixth 10-minute step) the time is read out.
+        const next = Math.min(last, played.index + by);
+        showStep(next, announce || next === last || next % 6 === 0);
+        if (next >= last) pauseDay(false);
+    }
+    function startTimer() {
+        if (!played?.data || played.timer) return;
+        if (played.index >= played.data.steps.length - 1) showStep(0, false);
+        played.timer = setInterval(() => stepDay(1, false), DAY_STEP_MS);
+        played.view.sync();
+    }
+    function pauseDay(announce) {
+        if (!played) return;
+        if (played.timer) { clearInterval(played.timer); played.timer = null; }
+        if (announce && played.data) played.view.status.textContent = played.view.clock.textContent;
+        played.view.sync();
+    }
+    // Stops the day played: the drawing goes and the 3D sun is back as the person left it.
+    function stopDay() {
+        if (!played) return;
+        const view = played.view;
+        if (played.timer) clearInterval(played.timer);
+        played = null;
+        root.__threeSun?.release?.();
+        view.sync();
+        dayChanged();
+    }
+    // The day's points on the 2D map, in their state's class; a step changes only their classes.
+    let dayLayer = null, dayMarkers = [];
+    function drawDay() {
+        const shown = day();
+        if (!shown || !shownOn || !root.L) {
+            dayLayer?.remove();
+            dayLayer = null;
+            dayMarkers = [];
+            return;
+        }
+        if (!dayLayer || dayMarkers.length !== shown.points.length || dayLayer.lotId !== shown.lotId) {
+            dayLayer?.remove();
+            dayMarkers = shown.points.map(([lng, lat]) => root.L.circleMarker([lat, lng], { radius: 3, className: 'neighbour-effect-day', interactive: false }));
+            dayLayer = root.L.layerGroup(dayMarkers).addTo(shownOn);
+            dayLayer.lotId = shown.lotId;
+        }
+        shown.states.forEach((state, i) => {
+            const path = dayMarkers[i].getElement?.();
+            if (path) path.setAttribute('class', `neighbour-effect-day neighbour-effect-day--${state}`);
+        });
+    }
+
     // The affected plots drawn on `map`, coloured by how badly each is affected; replaces the last.
     // Each plot's path is kept by its id, for the list to point at.
     let layer = null, shownOn = null, pinned = null, marksLayer = null;
@@ -490,6 +684,7 @@
     let listed = null;
     const listItem = id => listed?.querySelector?.(`.neighbour-effects__name[data-plot-id="${root.CSS?.escape ? root.CSS.escape(id) : id}"]`)?.closest('.neighbour-effects__plot') || null;
     function clear() {
+        stopDay();
         if (layer) { layer.remove(); layer = null; }
         plotLayers.clear();
         shownLots.clear();
@@ -563,5 +758,5 @@
         }
     }
 
-    root.NeighbourEffectsAdvisor = { assess, assessDesign, guidesFor, applies, render, busy, show, clear, highlight, pin, plots, setOpen, isOpen, roomsOf };
+    root.NeighbourEffectsAdvisor = { assess, assessDesign, guidesFor, applies, render, busy, show, clear, highlight, pin, plots, setOpen, isOpen, roomsOf, gardenDayOf, day, stopDay };
 })(window);

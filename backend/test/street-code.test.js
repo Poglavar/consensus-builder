@@ -251,6 +251,29 @@ describe('light planes in a street code', () => {
         expect(recorded.buildings[0].verdict).toBe('waivable');
         expect(Eligibility.normalizeCodeEvidence(recorded)).toEqual(recorded);
     });
+    it('draws each plane the cottage was judged on, red only where the verdict has it through the plane', async () => {
+        const local = ([lng, lat]) => [(lng + 0.2) / M_LNG, (lat - 51.5) / M_LAT];
+        const through = (await runMews({ buildings: [cottage({}, [18, 26, 24, 32])] })).buildings[0];
+        const drawn = Object.fromEntries(StreetCode.planeDrawings(mews, through).map(plane => [plane.name, plane]));
+        expect(Object.keys(drawn).sort()).toEqual(['plots', 'privacy', 'street']);
+        expect(drawn.plots).toMatchObject({ testId: 'cmPlotPlane', cite: '26e', status: 'pierced', parcels: ['B'], stepM: 1 });
+        // Through the 70° plane from B's boundary (x = 24) where it is under 5 m: the last 1.8 m of the cottage.
+        expect(drawn.plots.breaches.length).toBeGreaterThan(0);
+        expect(drawn.plots.breaches.every(row => local(row.at)[0] > 24 - 5 / Math.tan(70 * Math.PI / 180) - 0.05 && row.topM === 5 && row.fromM < 5)).toBe(true);
+        // The street plane it clears is drawn with nothing red; its base is the block's edge.
+        expect(drawn.street.status).toBe('clear');
+        expect(drawn.street.breaches).toEqual([]);
+        expect(drawn.street.lines.length).toBeGreaterThan(0);
+        expect(drawn.street.lines.flat().map(local).every(([x, y]) => x < 0.6 || x > 47.4 || y < 0.6 || y > 79.4)).toBe(true);
+        // Each surface: triangles over local metres, the plane's height at every vertex up to 2 m over the top.
+        for (const plane of Object.values(drawn)) {
+            expect(plane.surface.indices.length % 3).toBe(0);
+            expect(Math.max(...plane.surface.positions.filter((_, i) => i % 3 === 2))).toBeLessThanOrEqual(plane.capM + 1e-9);
+        }
+        // A cottage clear of every plane has no red at all.
+        const clear = (await runMews()).buildings[0];
+        expect(StreetCode.planeDrawings(mews, clear).every(plane => plane.breaches.length === 0)).toBe(true);
+    });
     it('leaves the 20° street plane unknown while a building between could raise it (26a), and caps height 9 m over the tallest (26h)', async () => {
         // 13 m tall, 14 m from the west street: over its 20° line (5.1 m) whatever stands in between,
         // so with the houses' heights known it breaks the code; with one unknown it is not known yet.

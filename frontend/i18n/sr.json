@@ -9227,7 +9227,16 @@
             "w": "zapadu",
             "nw": "severozapadu"
         },
-        "boundary": "Diže se {{after}} iznad međe parcele, preko linije od {{degrees}} (pre: {{before}})"
+        "boundary": "Diže se {{after}} iznad međe parcele, preko linije od {{degrees}} (pre: {{before}})",
+        "dayPlay": "Pusti {{date}}",
+        "dayPause": "Pauziraj {{date}}",
+        "dayStop": "Zaustavi dan",
+        "dayStep": "Sledeći sat dana {{date}}",
+        "dayTime": "Vreme na dan {{date}}",
+        "daySun": "na suncu: {{before}} bašte pre, {{after}} posle",
+        "dayHours": "Sati sunca na dan {{date}}, prosek bašte: {{before}} h pre, {{after}} h posle",
+        "dayNone": "Ova parcela nema baštu za prikaz.",
+        "dayFailed": "Dan u bašti nije moguće prikazati: {{reason}}"
     },
     "permittedCheck": {
         "heightUnknown": "Visina {{measured}}: granica zavisi od postojeće visine, koja nije zabeležena",
@@ -10640,7 +10649,12 @@
             "unchecked": "Pravila koja aplikacija ne proverava",
             "check": "Proveri kod",
             "waiver": "{{cite}}: vlasnici parcela {{parcels}} mogu da se toga odreknu",
-            "waiverHint": "Njihova odricanja daju se u sporazumu vlasnika o ovom planu: dodajte te parcele pod Susedi kao odricanje."
+            "waiverHint": "Njihova odricanja daju se u sporazumu vlasnika o ovom planu: dodajte te parcele pod Susedi kao odricanje.",
+            "planes": "Prikaži svetlosne ravni",
+            "planesHidden": "Svetlosne ravni sakrivene.",
+            "planesPierced": "Svetlosne ravni za {{house}} ucrtane na mapu: {{count}}. Crveno: gde se zgrada uzdiže kroz ravan ({{cites}}).",
+            "planesClear": "Svetlosne ravni za {{house}} ucrtane na mapu: {{count}}. Zgrada ostaje ispod svih.",
+            "planesUncertain": "Svetlosne ravni za {{house}} ucrtane na mapu: {{count}}. Narandžasto: gde se zgrada uzdiže kroz ravan, osim ako je njena postojeća visina, koja nije poznata, bila tolika ({{cites}})."
         },
         "block": {
             "title": "Blok",

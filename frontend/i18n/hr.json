@@ -9227,7 +9227,16 @@
             "w": "zapadu",
             "nw": "sjeverozapadu"
         },
-        "boundary": "Diže se {{after}} iznad međe čestice, preko crte od {{degrees}} (prije: {{before}})"
+        "boundary": "Diže se {{after}} iznad međe čestice, preko crte od {{degrees}} (prije: {{before}})",
+        "dayPlay": "Pokreni {{date}}",
+        "dayPause": "Pauziraj {{date}}",
+        "dayStop": "Zaustavi dan",
+        "dayStep": "Sljedeći sat dana {{date}}",
+        "dayTime": "Vrijeme na dan {{date}}",
+        "daySun": "na suncu: {{before}} vrta prije, {{after}} poslije",
+        "dayHours": "Sati sunca na dan {{date}}, prosjek vrta: {{before}} h prije, {{after}} h poslije",
+        "dayNone": "Ova čestica nema vrta za prikaz.",
+        "dayFailed": "Dan u vrtu nije moguće prikazati: {{reason}}"
     },
     "permittedCheck": {
         "heightUnknown": "Visina {{measured}}: granica ovisi o postojećoj visini, koja nije zabilježena",
@@ -10640,7 +10649,12 @@
             "unchecked": "Pravila koja aplikacija ne provjerava",
             "check": "Provjeri kod",
             "waiver": "{{cite}}: vlasnici čestica {{parcels}} mogu se toga odreći",
-            "waiverHint": "Njihova se odricanja daju u sporazumu vlasnika o ovom planu: dodajte te čestice pod Susjedi kao odricanje."
+            "waiverHint": "Njihova se odricanja daju u sporazumu vlasnika o ovom planu: dodajte te čestice pod Susjedi kao odricanje.",
+            "planes": "Prikaži svjetlosne ravnine",
+            "planesHidden": "Svjetlosne ravnine skrivene.",
+            "planesPierced": "Svjetlosne ravnine za {{house}} ucrtane na kartu: {{count}}. Crveno: gdje se zgrada uzdiže kroz ravninu ({{cites}}).",
+            "planesClear": "Svjetlosne ravnine za {{house}} ucrtane na kartu: {{count}}. Zgrada ostaje ispod svih.",
+            "planesUncertain": "Svjetlosne ravnine za {{house}} ucrtane na kartu: {{count}}. Narančasto: gdje se zgrada uzdiže kroz ravninu, osim ako je njezina postojeća visina, koja nije poznata, bila tolika ({{cites}})."
         },
         "block": {
             "title": "Blok",

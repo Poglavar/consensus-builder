@@ -1180,6 +1180,8 @@
             const set = claimedCode();
             if (!set || code.busy) return;
             code.busy = true; code.error = null; renderCode();
+            // Planes drawn from the last check go with it.
+            root.LightPlaneView?.clear();
             const work = async () => {
                 const designs = draft().designs.map(design => root.proposalStorage.getProposal(design.proposalId)).filter(Boolean);
                 const city = state.plan?.content?.view?.city || root.CityConfigManager?.getCurrentCityId?.() || null;
@@ -1244,14 +1246,34 @@
                         + (test.link ? ` <a class="cb-link cb-link--external" href="${esc(test.link.url)}" target="_blank" rel="noopener">${esc(test.link.text)}</a>` : '') + '</li>').join('');
                     // The plots whose owners may waive the light planes the building pierces.
                     const waivers = verdict === 'waivable' ? root.BuildingEligibility.waiverPlots(set, building.result).map(row => `<li>${esc(t('voting.streetCode.waiver', '{{cite}}: the owners of {{parcels}} may waive it', { cite: row.cite, parcels: row.parcels.join(', ') || '?' }))}</li>`).join('') : '';
-                    return `<li data-verdict="${esc(verdict)}"><span>${esc(name(building))}</span> <strong>${esc(CODE_VERDICT[verdict]())}</strong>`
+                    // Its light planes drawn on the map, from the planes it was judged on (planning/light-plane-view.js).
+                    const planesKey = `${building.design}:${building.index}`;
+                    const planes = building.lightPlanes && root.LightPlaneView ? ` <button type="button" class="btn btn-sm btn-secondary voting-street-code__planes" data-voting-code-planes="${esc(planesKey)}" aria-pressed="${root.LightPlaneView.shownKey() === planesKey}">`
+                        + `<i class="fas fa-sun" aria-hidden="true"></i> ${esc(t('voting.streetCode.planes', 'Show light planes'))}</button>` : '';
+                    return `<li data-verdict="${esc(verdict)}"><span>${esc(name(building))}</span> <strong>${esc(CODE_VERDICT[verdict]())}</strong>${planes}`
                         + (waivers ? `<ul class="voting-eligibility__tests">${waivers}</ul><p class="agreement-hint">${esc(t('voting.streetCode.waiverHint', 'Their waivers are given in the owners’ agreement on this plan: add those plots under Neighbours as a waiver.'))}</p>` : '')
                         + (items ? `<ul class="voting-eligibility__tests" aria-label="${esc(t('voting.eligibility.testsOf', 'Tests not passed by {{house}}', { house: name(building) }))}">${items}</ul>` : '') + '</li>';
                 }).join('')}</ul>` : outcome ? `<p class="agreement-hint">${esc(t('voting.streetCode.noBuildings', 'The plan has no buildings to check.'))}</p>` : '')
                 + `<details class="voting-street-code__unchecked"><summary>${esc(t('voting.streetCode.unchecked', 'Rules the app does not check'))}</summary><ul>${unchecked}</ul></details>`
                 + `<p class="agreement-hint"><a class="cb-link cb-link--external" href="${esc(set.source.url)}" target="_blank" rel="noopener">${esc(set.source.label)}</a></p>`
-                + `<button type="button" class="btn btn-secondary" data-voting-code-check${code.busy ? ' disabled' : ''}>${esc(outcome ? t('voting.eligibility.again', 'Check again') : t('voting.streetCode.check', 'Check the code'))}</button>`;
+                + `<button type="button" class="btn btn-secondary" data-voting-code-check${code.busy ? ' disabled' : ''}>${esc(outcome ? t('voting.eligibility.again', 'Check again') : t('voting.streetCode.check', 'Check the code'))}</button>`
+                + '<p class="agreement-hint" role="status" data-voting-code-planes-status></p>';
             codeNode.querySelector('[data-voting-code-check]').addEventListener('click', event => checkCode(event.currentTarget));
+            // A building's light planes on the map, one building at a time; pressed again, they go.
+            for (const control of codeNode.querySelectorAll('[data-voting-code-planes]')) control.addEventListener('click', () => {
+                const key = control.dataset.votingCodePlanes, building = judged.find(each => `${each.design}:${each.index}` === key);
+                const status = codeNode.querySelector('[data-voting-code-planes-status]');
+                if (root.LightPlaneView.shownKey() === key || !building) { root.LightPlaneView.clear(); status.textContent = t('voting.streetCode.planesHidden', 'Light planes hidden.'); }
+                else {
+                    const drawn = root.LightPlaneView.show(set, building, { key, label: name(building) });
+                    const cites = rows => drawn.filter(plane => plane[rows].length).map(plane => plane.cite).join(', ');
+                    const pierced = cites('breaches'), uncertain = cites('uncertain');
+                    status.textContent = pierced ? t('voting.streetCode.planesPierced', 'Light planes of {{house}} drawn on the map: {{count}}. Red: where it rises through a plane ({{cites}}).', { house: name(building), count: drawn.length, cites: pierced })
+                        : uncertain ? t('voting.streetCode.planesUncertain', 'Light planes of {{house}} drawn on the map: {{count}}. Orange: where it rises through a plane unless its existing height, which is not known, was that high ({{cites}}).', { house: name(building), count: drawn.length, cites: uncertain })
+                            : t('voting.streetCode.planesClear', 'Light planes of {{house}} drawn on the map: {{count}}. It stays under all of them.', { house: name(building), count: drawn.length });
+                }
+                for (const each of codeNode.querySelectorAll('[data-voting-code-planes]')) each.setAttribute('aria-pressed', String(root.LightPlaneView.shownKey() === each.dataset.votingCodePlanes));
+            });
         }
         const roster = root.CommunityVotingRoster?.mount(part('[data-voting-roster]'), {
             value: state.values.voting,
@@ -1420,6 +1442,7 @@
             state.closed = true; roster?.destroy(); clearInspection(); listeners.abort(); auxiliary?.close(); unregisterEscape?.();
             // The plots this editor's measurement coloured on the map go with it.
             if (state.neighbours.result) root.NeighbourEffectsAdvisor?.clear?.();
+            root.LightPlaneView?.clear();
             if (session === current) session = null;
             panel.classList.remove('visible'); body.replaceChildren(); doc.body.classList.remove('agreement-editor-open');
             if (modal.open) modal.close();

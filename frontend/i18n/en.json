@@ -9176,7 +9176,16 @@
             "w": "west",
             "nw": "north-west"
         },
-        "boundary": "Rises {{after}} above the plot boundary, over the {{degrees}} line (before: {{before}})"
+        "boundary": "Rises {{after}} above the plot boundary, over the {{degrees}} line (before: {{before}})",
+        "dayPlay": "Play {{date}}",
+        "dayPause": "Pause {{date}}",
+        "dayStop": "Stop the day",
+        "dayStep": "Next hour of {{date}}",
+        "dayTime": "Time on {{date}}",
+        "daySun": "in sun: {{before}} of the garden before, {{after}} after",
+        "dayHours": "Hours of sun on {{date}}, garden average: {{before}} h before, {{after}} h after",
+        "dayNone": "This plot has no garden to show.",
+        "dayFailed": "The garden’s day could not be shown: {{reason}}"
     },
     "permittedCheck": {
         "heightUnknown": "Height {{measured}}: the limit depends on the existing height, which is not recorded",
@@ -10583,7 +10592,12 @@
             "unchecked": "Rules the app does not check",
             "check": "Check the code",
             "waiver": "{{cite}}: the owners of {{parcels}} may waive it",
-            "waiverHint": "Their waivers are given in the owners’ agreement on this plan: add those plots under Neighbours as a waiver."
+            "waiverHint": "Their waivers are given in the owners’ agreement on this plan: add those plots under Neighbours as a waiver.",
+            "planes": "Show light planes",
+            "planesHidden": "Light planes hidden.",
+            "planesPierced": "Light planes of {{house}} drawn on the map: {{count}}. Red: where it rises through a plane ({{cites}}).",
+            "planesClear": "Light planes of {{house}} drawn on the map: {{count}}. It stays under all of them.",
+            "planesUncertain": "Light planes of {{house}} drawn on the map: {{count}}. Orange: where it rises through a plane unless its existing height, which is not known, was that high ({{cites}})."
         },
         "block": {
             "title": "Block",

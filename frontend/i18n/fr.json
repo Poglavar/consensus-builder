@@ -9355,7 +9355,16 @@
             "w": "ouest",
             "nw": "nord-ouest"
         },
-        "boundary": "S’élève de {{after}} au-dessus de la limite de la parcelle, au-delà de la ligne de {{degrees}} (avant : {{before}})"
+        "boundary": "S’élève de {{after}} au-dessus de la limite de la parcelle, au-delà de la ligne de {{degrees}} (avant : {{before}})",
+        "dayPlay": "Lire le {{date}}",
+        "dayPause": "Mettre en pause le {{date}}",
+        "dayStop": "Arrêter la journée",
+        "dayStep": "Heure suivante du {{date}}",
+        "dayTime": "Heure le {{date}}",
+        "daySun": "au soleil : {{before}} du jardin avant, {{after}} après",
+        "dayHours": "Heures de soleil le {{date}}, moyenne du jardin : {{before}} h avant, {{after}} h après",
+        "dayNone": "Cette parcelle n’a pas de jardin à montrer.",
+        "dayFailed": "La journée du jardin n’a pas pu être affichée : {{reason}}"
     },
     "permittedCheck": {
         "heightUnknown": "Hauteur {{measured}} : la limite dépend de la hauteur existante, qui n’est pas connue",
@@ -10590,7 +10599,12 @@
             "unchecked": "Règles que l’application ne vérifie pas",
             "check": "Vérifier le code",
             "waiver": "{{cite}} : les propriétaires de {{parcels}} peuvent y renoncer",
-            "waiverHint": "Leurs renonciations figurent dans l’accord des propriétaires sur ce plan : ajoutez ces parcelles sous Voisins comme renonciation."
+            "waiverHint": "Leurs renonciations figurent dans l’accord des propriétaires sur ce plan : ajoutez ces parcelles sous Voisins comme renonciation.",
+            "planes": "Afficher les plans de lumière",
+            "planesHidden": "Plans de lumière masqués.",
+            "planesPierced": "Plans de lumière de {{house}} tracés sur la carte : {{count}}. En rouge : là où il traverse un plan ({{cites}}).",
+            "planesClear": "Plans de lumière de {{house}} tracés sur la carte : {{count}}. Il reste sous chacun d’eux.",
+            "planesUncertain": "Plans de lumière de {{house}} tracés sur la carte : {{count}}. En orange : là où il traverse un plan, sauf si sa hauteur existante, inconnue, atteignait ce niveau ({{cites}})."
         },
         "block": {
             "title": "Îlot",

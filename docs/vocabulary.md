@@ -779,6 +779,12 @@ building over the bare line is not known yet), the block's other plots, the plot
 attached to it, and the plots near the plan not on the voted street. An existing building the plan raises
 keeps its existing volume: only what rises above its existing height is judged, and while that height is
 unknown a piercing is not known yet. The check runs in slices that hand the browser back its thread.
+A checked building's planes are drawn from the very planes and massing it was judged on
+(`StreetCode.planeDrawings`, `LightPlanes.drawing`), so a drawing cannot disagree with its verdict: the
+agreement editor's code check has **Show light planes** per building, which draws on the 2D map each
+plane's base dashed and the building's ground where it rises through a plane red, and in the 3D model
+view each plane as a see-through surface rising from its base at its angle (the planes from several
+protected plots as one, the lowest of theirs), with the part of the building through it in red.
 
 The first is `gb-strong-suburbs-street-code@2021`, Strong Suburbs (Hughes and Southwood, Policy Exchange
 2021) for the Strong Suburbs street vote:

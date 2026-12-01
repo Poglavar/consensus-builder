@@ -9355,7 +9355,16 @@
             "w": "oeste",
             "nw": "noroeste"
         },
-        "boundary": "Sobe {{after}} acima da estrema do lote, além da linha de {{degrees}} (antes: {{before}})"
+        "boundary": "Sobe {{after}} acima da estrema do lote, além da linha de {{degrees}} (antes: {{before}})",
+        "dayPlay": "Reproduzir {{date}}",
+        "dayPause": "Pausar {{date}}",
+        "dayStop": "Parar o dia",
+        "dayStep": "Hora seguinte de {{date}}",
+        "dayTime": "Hora em {{date}}",
+        "daySun": "ao sol: {{before}} do jardim antes, {{after}} depois",
+        "dayHours": "Horas de sol em {{date}}, média do jardim: {{before}} h antes, {{after}} h depois",
+        "dayNone": "Este lote não tem jardim para mostrar.",
+        "dayFailed": "Não foi possível mostrar o dia do jardim: {{reason}}"
     },
     "permittedCheck": {
         "heightUnknown": "Altura {{measured}}: o limite depende da altura existente, que não está registada",
@@ -10590,7 +10599,12 @@
             "unchecked": "Regras que a aplicação não verifica",
             "check": "Verificar o código",
             "waiver": "{{cite}}: os proprietários de {{parcels}} podem renunciar",
-            "waiverHint": "As suas renúncias são dadas no acordo dos proprietários sobre este plano: adicione esses lotes em Vizinhos como renúncia."
+            "waiverHint": "As suas renúncias são dadas no acordo dos proprietários sobre este plano: adicione esses lotes em Vizinhos como renúncia.",
+            "planes": "Mostrar planos de luz",
+            "planesHidden": "Planos de luz ocultos.",
+            "planesPierced": "Planos de luz de {{house}} desenhados no mapa: {{count}}. A vermelho: onde atravessa um plano ({{cites}}).",
+            "planesClear": "Planos de luz de {{house}} desenhados no mapa: {{count}}. Fica abaixo de todos.",
+            "planesUncertain": "Planos de luz de {{house}} desenhados no mapa: {{count}}. A laranja: onde atravessa um plano, a menos que a sua altura existente, que não se conhece, chegasse a tanto ({{cites}})."
         },
         "block": {
             "title": "Quarteirão",

@@ -65,5 +65,24 @@
 .neighbour-effect-mark--window { stroke: var(--cb-map-highlight-ink); stroke-width: 2px; fill: var(--cb-map-highlight); fill-opacity: 1; }
 .neighbour-effect-mark--lost { stroke-width: 0; fill-opacity: 0.85; }
 
+/* A garden's day played (effects-advisor.js dayControls): Play/Pause and Stop, then a time slider,
+   the clock with the share of the garden in sun before and after, and the day's average hours. */
+.neighbour-effects__day { list-style: none; margin: var(--cb-space-1) 0 0; }
+.neighbour-effects__day-controls { display: inline-flex; flex-wrap: wrap; gap: var(--cb-space-1); }
+.neighbour-effects__day-play[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 1px; }
+.neighbour-effects__day-panel { display: grid; gap: var(--cb-space-1); margin-top: var(--cb-space-1); }
+.neighbour-effects__day-panel[hidden], .neighbour-effects__day-stop[hidden] { display: none; }
+.neighbour-effects__day-label { display: grid; gap: var(--cb-space-1); }
+.neighbour-effects__day-time { width: 100%; min-width: 0; }
+.neighbour-effects__day-clock, .neighbour-effects__day-totals, .neighbour-effects__day-status { margin: 0; }
+.neighbour-effects__day-clock { font-weight: 600; font-variant-numeric: tabular-nums; }
+.neighbour-effects__day-status { font-size: var(--cb-text-xs); opacity: 0.8; }
+/* Its points on the map: in sun (the sun's colour), lost to the design's shadow, gained, in shade. */
+.neighbour-effect-day { stroke-width: 0; fill-opacity: 0.9; }
+.neighbour-effect-day--sun { fill: var(--cb-sun-noon); }
+.neighbour-effect-day--lost { fill: var(--cb-danger); }
+.neighbour-effect-day--gained { fill: var(--cb-success); }
+.neighbour-effect-day--shade { fill: var(--cb-text-muted); }
+
 /* The Effects button and section on a plan or design card (js/ui/plan-analysis-controls.js effects). */
 .plan-effects { margin-top: var(--cb-space-2); }

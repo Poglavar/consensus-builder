@@ -103,9 +103,32 @@ order; a plot where no room loses sky says how many rooms were measured.
 for the sky, rays from the window to the design's top edge where it now stands above all else; for
 the angle test, its plane rising from the wall at the guide's angle and the line from the window to
 the top of what the design puts in front of it; for the splay test, the plan line on the ground and
-the elevation line on the wall; for the facing distance, the line between the nearest points; for
-the garden, the points that lose their hours of sun. Guide lines are dashed, what the design does
-is solid, in the reading's colour.
+the elevation line on the wall; for the facing distance, the guide's distance from the window
+towards the design and the line to the design's nearest wall, which falls short of it when the wall
+is nearer; for the angle from the plot boundary, the guide's line rising at its angle from the
+boundary point nearest the design and the line from there to the design's top; for sunlight over
+the year, rays from the window to the design's top edge in the directions the sun comes from; for
+the no-sky line, the room's windows, its working plane and the points on it that lose their sight
+of the sky; for the garden, the points that lose their hours of sun. Guide lines are dashed, what the
+design does is solid, in the reading's colour. Every reading is drawn in 3D; on the 2D map its ground
+trace. What cannot be drawn as a shape is the sunlight reading's weighting by the place's sunshine
+records: the rays show where the design stands in the sun's way, not how much sunshine that is.
+
+**A garden's day.** A plot with a garden reading has **Play 21 March** (the garden guide's day in
+the reader's words) under its readings. It measures the plot's garden through the day once, in the
+worker (`NeighbourEffects.gardenDay`: the garden reading's own points and sun positions, every 10
+minutes while the sun is up), points the list at the plot and plays the day: the 3D model view's sun
+stands at each time in turn (`three-sun.js` `showInstant`, as the sun sheet's slider does, so only the
+light and its shadow map move and the design's shadow stands out where the editor emphasises it),
+and the garden's points on both maps are in sun (the sun's colour), lost (in sun before the design,
+in shade after: red), gained (green) or in shade (grey). A time slider (keyboard: arrows) moves 10
+minutes a step; the clock line gives the time at the place and the share of the garden in sun before
+and after; a line under it gives the garden's average hours of sun over the day, before and after.
+While playing, Play is **Pause**; **Stop the day** ends it and gives the sun back as the person left
+it. The time is read out politely on the hour while playing and at every step taken by hand. Under
+reduced motion (the `?reduceMotion=1` parameter or the system setting) Play does not run on its own:
+after the first press it reads **Next hour of 21 March** and moves an hour a press. The share of the
+garden with the guide's hours over the whole day is the garden reading's (unit-tested together).
 
 **Loss** is the share of a plot's sunlit garden or of its sky that it loses, or for a facing wall
 how far it now stands inside 21 m, as a share of 21 m.
@@ -164,7 +187,10 @@ heights.
   `backend/test/neighbour-effects.test.js`).
 - `frontend/js/planning/neighbour-effects-worker.js`: runs them off the page's thread.
 - `frontend/js/planning/effects-advisor.js`: gathers plots, buildings and heights from the map,
-  renders the section and the map colouring (`backend/test/effects-advisor.test.js`).
+  renders the section and the map colouring (`backend/test/effects-advisor.test.js`), and plays a
+  garden's day (`e2e/tests/neighbour-effects-garden-day.spec.ts`).
+- `frontend/js/three-effect-drawings.js`: the garden's day in the 3D model view (and a street code's
+  light planes); `three-sun.js` `showInstant`/`release` stand the sun at its times.
 - `frontend/js/ui/plan-analysis-controls.js` `effects`, `runEffects`, `designPlan`: the button for
   plans and designs.
 
