@@ -1045,13 +1045,24 @@
             return rule?.unit === 'block' ? rule : null;
         };
         let chosenBlock = state.values.voting?.block || null;
+        // A formed block holds map pieces: a plan that lays out parcels replaces its cadastral parcels with
+        // pieces (`<parcel>#p-…`). The plan's land and the record both name cadastral parcels, so each piece
+        // is read as the cadastral parcels it comes from (as the street picker does).
+        const cadastreOf = id => {
+            const fabric = root.LiveParcelFabric, feature = fabric?.get?.(id);
+            const bases = feature ? fabric.explicitCadastreIds(feature).map(String) : [];
+            return bases.length ? bases : [String(id).replace(/#.*$/, '')];
+        };
         const formedBlock = () => {
-            const names = new Set([...landIds()].map(id => root.blockStorage?.blockNameForParcel?.(id)).filter(Boolean));
-            if (names.size !== 1) return null;
-            const formed = root.blockStorage.blocks.get([...names][0]);
+            const land = landIds();
+            const names = [...(root.blockStorage?.blocks || new Map())]
+                .filter(([, block]) => (block.parcelIds || []).some(id => cadastreOf(id).some(parcelId => land.has(parcelId))))
+                .map(([name]) => name);
+            if (names.length !== 1) return null;
+            const formed = root.blockStorage.blocks.get(names[0]);
             const city = state.plan?.content?.view?.city || root.CityConfigManager?.getCurrentCityId?.() || null;
             const sourceId = root.DesignSync?.parcelSourceIdOf?.(city);
-            return formed?.parcelIds?.length && sourceId ? { parcelSourceId: String(sourceId), parcelIds: [...new Set(formed.parcelIds.map(String))].sort() } : null;
+            return formed?.parcelIds?.length && sourceId ? { parcelSourceId: String(sourceId), parcelIds: [...new Set(formed.parcelIds.flatMap(cadastreOf))].sort() } : null;
         };
         const withBlock = value => {
             if (!value) return value;
