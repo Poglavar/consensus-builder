@@ -332,7 +332,7 @@
             // Plan stats and Effects on neighbours are a row of standard half-width buttons; the effects
             // read out below them at full width (css/click-stack-navigation.css).
             const analysisActions = node('div', 'cb-actions click-stack__plan-analysis-actions');
-            analysisActions.append(analysis.stats(win, doc, getPlan, instance), analysis.effects(win, doc, getPlan));
+            analysisActions.append(analysis.stats(win, doc, getPlan, instance), analysis.effects(win, doc, getPlan, { title: instance.title || instance.content?.title || '' }));
             analysisActions.querySelectorAll('.btn-sm').forEach(button => button.classList.remove('btn-sm'));
             analysisPage.append(analysisActions, analysis.critics(win, doc, getPlan, {
                 open: true,

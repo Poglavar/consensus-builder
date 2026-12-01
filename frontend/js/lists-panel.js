@@ -705,8 +705,8 @@
                 }
                 item.append(actions);
                 // Effects on neighbours: a plan's new buildings, or a design's as its one-member plan.
-                if (kind === 'plans') item.append(analysis.effects(win, doc, () => planOf(row)));
-                if (kind === 'designs') item.append(analysis.effects(win, doc, async () => designPlan(await designRecord(row))));
+                if (kind === 'plans') item.append(analysis.effects(win, doc, () => planOf(row), { title: row.title || '' }));
+                if (kind === 'designs') item.append(analysis.effects(win, doc, async () => designPlan(await designRecord(row)), { title: row.title || '' }));
                 if (kind === 'plans') {
                     // A refresh can replace the card before the native details toggle event runs.
                     const open = cached?.item.querySelector('.lists-critics')?.open ?? state.openCritics.has(row.key);

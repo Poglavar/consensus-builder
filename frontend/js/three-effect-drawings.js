@@ -156,12 +156,21 @@
         ctx.invalidate();
     }
 
+    function focusNeighbourPlot3D(event) {
+        if (!ctx?.isActive?.()) return;
+        const geometry = event?.detail?.geometry;
+        if (!geometry) return;
+        ctx.frameIsolatedFeatures([{ type: 'Feature', properties: {}, geometry }]);
+        ctx.invalidate();
+    }
+
     // ctx: { three(), scene(), isActive(), coordsToXY, markOwnedGeometry, markOwnedMaterial,
     //        clearGroupChildren, invalidate, frameIsolatedFeatures }
     function attach(context) {
         ctx = context;
         root.addEventListener('neighbourEffectsDayChanged', syncNeighbourDay3D);
         root.addEventListener('lightPlanesChanged', syncLightPlanes3D);
+        root.addEventListener('neighbourEffectsFocus', focusNeighbourPlot3D);
     }
     // A scene was entered: both drawings as they stand.
     function sync() {

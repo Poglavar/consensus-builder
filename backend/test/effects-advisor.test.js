@@ -293,10 +293,57 @@ describe('Plots in the list point at the map', () => {
         // The angle line says which reading decides.
         expect(textOf(section)).toContain('neighbourEffects.screen(neighbourEffects.kind.sky())');
     });
+
+    it('clears previous hover without re-parenting paths, isolates a single reading on hover/click, and frames on click only', () => {
+        const dispatched = [];
+        const { advisor, window } = loadWithWindow();
+        window.dispatchEvent = event => dispatched.push(event);
+        const { paths, map, drawn } = withMap(advisor, window);
+        map.fitBounds = vi.fn();
+        const marks = [{ type: 'point', role: 'window', points: [[1, 2, 1.6]] },
+            { type: 'line', role: 'measured', points: [[1, 2, 1.6], [1, 3, 30]] }];
+        const lotA = { ...AFFECTED.lots[0], id: 'a',
+            angle: { before: 0, after: 40, degrees: 25, status: 'screen', marks },
+            garden: { ...AFFECTED.lots[0].garden, marks: [{ type: 'points', role: 'lost', points: [[5, 6, 0.15]] }] } };
+        const lotB = { ...AFFECTED.lots[0], id: 'b', direction: 's', garden: null,
+            distance: { before: null, after: 12, status: 'fail', marks: [{ type: 'line', role: 'measured', points: [[2, 3, 1], [2, 4, 1]] }] } };
+        const result = { ...AFFECTED, guides: { ...GUIDES, angle: { degrees: 25, then: 'sky' } },
+            geometries: new Map([['a', { type: 'Polygon' }], ['b', { type: 'Polygon' }]]), lots: [lotA, lotB] };
+        const section = element('section');
+        advisor.render(section, result);
+        advisor.show(map, result);
+        // Hovering plot A then plot B directly clears A even if mouseout was missed, and never calls bringToFront on hover.
+        paths[0].handlers.mouseover();
+        expect(paths[0].lit()).toBe(true);
+        expect(paths[0].bringToFront).not.toHaveBeenCalled();
+        paths[1].handlers.mouseover();
+        expect(paths[0].lit()).toBe(false);
+        expect(paths[1].lit()).toBe(true);
+        expect(map.fitBounds).not.toHaveBeenCalled();
+        paths[1].handlers.mouseout();
+        expect(paths[1].lit()).toBe(false);
+        // Hovering a single reading button shows ONLY that component's marks in both 2D and 3D.
+        const readingButtons = [];
+        const walk = node => { if (typeof node !== 'string') { if (node.tag === 'button' && node.className.includes('neighbour-effects__reading-btn')) readingButtons.push(node); node.children.forEach(walk); } };
+        walk(section);
+        const angleBtn = readingButtons.find(btn => btn.dataset.plotId === 'a' && btn.dataset.readingKind === 'angle');
+        expect(angleBtn).toBeTruthy();
+        angleBtn.onmouseenter();
+        expect(advisor.plots().find(plot => plot.id === 'a').marks.every(mark => mark.kind === 'angle')).toBe(true);
+        expect(drawn.filter(group => group.shown)[0].layers.length).toBe(2);
+        expect(map.fitBounds).not.toHaveBeenCalled();
+        // Clicking the reading pins just that effect and focuses the 2D camera on the parcel.
+        angleBtn.onclick();
+        angleBtn.onmouseleave();
+        expect(paths[0].lit()).toBe(true);
+        expect(advisor.plots().find(plot => plot.id === 'a').marks.every(mark => mark.kind === 'angle')).toBe(true);
+        expect(map.fitBounds).toHaveBeenCalledTimes(1);
+    });
 });
 
 describe('Effects on a saved plan', () => {
-    it("assesses the plan's new buildings and shows the result in the section and on the map", async () => {
+    it("assesses the plan's new buildings, caches repeat visits, and recalculates when forced", async () => {
+        controls.clearEffectsCache();
         const records = [{ proposalId: 'p1' }];
         const buildings = [{ id: 'p1#0', footprint: {}, heightM: 20 }];
         const advisor = { render: vi.fn(), show: vi.fn(), assess: vi.fn((design, answer) => answer(AFFECTED)) };
@@ -312,5 +359,13 @@ describe('Effects on a saved plan', () => {
         expect(advisor.assess.mock.calls[0][0]).toEqual({ buildings });
         expect(advisor.render).toHaveBeenLastCalledWith(section, AFFECTED);
         expect(advisor.show).toHaveBeenCalledWith(win.map, AFFECTED);
+        // Repeat run for the same plan hits the cache without re-running prepare or assess.
+        await controls.runEffects(win, async () => ({ cid: 'plan' }), section);
+        expect(win.PlanAnalysis.prepare).toHaveBeenCalledTimes(1);
+        expect(advisor.assess).toHaveBeenCalledTimes(1);
+        // Forcing recalculates.
+        await controls.runEffects(win, async () => ({ cid: 'plan' }), section, { force: true });
+        expect(win.PlanAnalysis.prepare).toHaveBeenCalledTimes(2);
+        expect(advisor.assess).toHaveBeenCalledTimes(2);
     });
 });

@@ -138,6 +138,9 @@
         const tallest = Math.max(...proposed.map(record => record.heightM));
         const reachM = Math.max(effects.MEASURE.minReachM, Math.min(effects.MEASURE.maxReachM, effects.MEASURE.reachFactor * tallest));
         const around = metresBox(bbox, reachM + effects.MEASURE.maxReachM / 2);
+        if (typeof root.CadastralParcelRepository?.ensureBounds === 'function' && root.L?.latLngBounds) {
+            await root.CadastralParcelRepository.ensureBounds(root.L.latLngBounds([around[1], around[0]], [around[3], around[2]])).catch(() => {});
+        }
         const pieces = fabric.peekBounds(around, { includeCorridors: false }).filter(piece => ['Polygon', 'MultiPolygon'].includes(piece?.geometry?.type));
         const lots = pieces.map(piece => ({ id: String(piece.properties.parcelId), geometry: piece.geometry }));
         const footprints = proposed.map(record => turf.feature(record.geometry));
@@ -319,7 +322,7 @@
         const name = element('button', 'cb-link neighbour-effects__name', t('neighbourEffects.plot', { direction: t(DIRECTION_KEYS[lot.direction]), distance: metres(lot.distanceM) }));
         name.type = 'button';
         name.dataset.plotId = lot.id;
-        name.setAttribute('aria-pressed', String(pinned === lot.id));
+        name.setAttribute('aria-pressed', String(pinned === lot.id && !pinnedKind));
         name.addEventListener('mouseenter', () => highlight(lot.id, true));
         name.addEventListener('focus', () => highlight(lot.id, true));
         name.addEventListener('mouseleave', () => highlight(lot.id, false));
@@ -335,7 +338,18 @@
         const lines = element('ul', 'neighbour-effects__readings');
         for (const { kind, status } of effects.changes(lot)) {
             const line = element('li', `neighbour-effects__reading neighbour-effects__reading--${status}`);
-            line.append(icon(kind, status), ' ', readingText(lot, kind, guides));
+            const control = element('button', 'cb-link neighbour-effects__reading-btn');
+            control.type = 'button';
+            control.dataset.plotId = lot.id;
+            control.dataset.readingKind = kind;
+            control.setAttribute('aria-pressed', String(pinned === lot.id && pinnedKind === kind));
+            control.append(icon(kind, status), ' ', readingText(lot, kind, guides));
+            control.addEventListener('mouseenter', () => highlight(lot.id, true, kind));
+            control.addEventListener('focus', () => highlight(lot.id, true, kind));
+            control.addEventListener('mouseleave', () => highlight(lot.id, false, kind));
+            control.addEventListener('blur', () => highlight(lot.id, false, kind));
+            control.addEventListener('click', () => pin(lot.id, container, kind));
+            line.append(control);
             lines.append(line);
         }
         // The no-sky line is measured on demand: it lays out the rooms of the plot's buildings first.
@@ -437,7 +451,8 @@
         li.append(details);
         return li;
     }
-    // Filter buttons: all plots, or only those where one kind of reading changed (sorted by it).
+    // Component list: all plots, or only those where one checked component changed (hover previews
+    // just that component on the map; click filters both the list and the map).
     function filters(container, result, kind) {
         const group = element('div', 'neighbour-effects__filters');
         group.setAttribute('role', 'group');
@@ -445,11 +460,22 @@
         const option = (value, label, count) => {
             const control = element('button', 'btn btn-sm neighbour-effects__filter');
             control.type = 'button';
+            control.dataset.effectFilter = value || 'all';
             control.setAttribute('aria-pressed', String(kind === value));
             if (value) control.append(icon(value), ' ');
             control.append(`${label} (${count})`);
             control.disabled = !count;
-            control.addEventListener('click', () => render(container, result, { kind: value }));
+            control.addEventListener('mouseenter', () => { if (count) previewKind(value); });
+            control.addEventListener('focus', () => { if (count) previewKind(value); });
+            control.addEventListener('mouseleave', () => previewKind(undefined));
+            control.addEventListener('blur', () => previewKind(undefined));
+            control.addEventListener('click', () => {
+                previewFilterKind = null;
+                activeFilterKind = value;
+                render(container, result, { kind: value });
+                syncFocus();
+                changed();
+            });
             return control;
         };
         group.append(option(null, t('neighbourEffects.filterAll'), result.lots.length));
@@ -719,13 +745,45 @@
 
     // The affected plots drawn on `map`, coloured by how badly each is affected; replaces the last.
     // Each plot's path is kept by its id, for the list to point at.
-    let layer = null, shownOn = null, pinned = null, marksLayer = null;
+    let layer = null, shownOn = null, pinned = null, pinnedKind = null, marksLayer = null;
+    let lit = null, litKind = null, pointed = null, shownResult = null;
+    let activeFilterKind = null, previewFilterKind = null, mapMouseOutHandler = null;
     const plotLayers = new Map(), shownLots = new Map();
+    const effectiveFilterKind = () => (previewFilterKind !== null ? previewFilterKind : activeFilterKind);
+    const plotMatchesKind = (lot, kind) => !kind || (!!lot && !!lot[kind] && lot[kind].status !== 'same');
+    function pointListItem(id) {
+        if (pointed && pointed !== id) listItem(pointed)?.classList.remove('is-pointed');
+        pointed = id || null;
+        if (pointed) listItem(pointed)?.classList.add('is-pointed');
+    }
+    function syncFocus() {
+        const filterKind = effectiveFilterKind();
+        for (const [id, path] of plotLayers) {
+            const lot = shownLots.get(id);
+            const matches = plotMatchesKind(lot, filterKind);
+            const focused = matches && (id === lit || id === pinned);
+            const el = path.getElement?.();
+            if (el) {
+                el.classList.toggle('neighbour-effect--focus', focused);
+                el.classList.toggle('neighbour-effect--dimmed', !matches);
+            }
+        }
+    }
+    function previewKind(kind) {
+        const next = kind === undefined ? null : kind;
+        if (previewFilterKind === next) return;
+        previewFilterKind = next;
+        syncFocus();
+        changed();
+    }
     function show(map, result) {
         // A new result replaces the plots but keeps the list it was rendered into.
         const list = listed;
+        const keptFilter = list ? (shownKind.get(list) ?? null) : null;
         clear();
         listed = list;
+        activeFilterKind = keptFilter;
+        shownResult = result || null;
         if (!map || !result?.lots?.length) return;
         shownOn = map;
         for (const lot of result.lots) shownLots.set(lot.id, lot);
@@ -738,11 +796,12 @@
             bubblingMouseEvents: false,
             style: feature => ({ className: `neighbour-effect ${STATUS_CLASS[feature.properties.status] || ''}` })
         }).addTo(map);
+        layer.bringToFront?.();
         layer.eachLayer(path => {
             const id = path.feature.properties.id;
             plotLayers.set(id, path);
-            path.on('mouseover', () => { highlight(id, true); listItem(id)?.classList.add('is-pointed'); });
-            path.on('mouseout', () => { highlight(id, false); listItem(id)?.classList.remove('is-pointed'); });
+            path.on('mouseover', () => { highlight(id, true); pointListItem(id); });
+            path.on('mouseout', () => { highlight(id, false); if (pointed === id) pointListItem(null); });
             path.on('click', () => {
                 if (!listed) return;
                 pin(id, listed);
@@ -751,6 +810,12 @@
                 name?.focus?.({ preventScroll: true });
             });
         });
+        mapMouseOutHandler = () => {
+            if (lit !== null) highlight(lit, false);
+            if (pointed !== null) pointListItem(null);
+        };
+        shownOn.on?.('mouseout', mapMouseOutHandler);
+        syncFocus();
         changed();
     }
     // The list item of a plot in the list the map points into.
@@ -758,28 +823,46 @@
     const listItem = id => listed?.querySelector?.(`.neighbour-effects__name[data-plot-id="${root.CSS?.escape ? root.CSS.escape(id) : id}"]`)?.closest('.neighbour-effects__plot') || null;
     function clear() {
         stopDay();
+        if (shownOn && mapMouseOutHandler) shownOn.off?.('mouseout', mapMouseOutHandler);
+        mapMouseOutHandler = null;
+        if (pointed) pointListItem(null);
         if (layer) { layer.remove(); layer = null; }
         plotLayers.clear();
         shownLots.clear();
+        shownResult = null;
         listed = null;
         shownOn = null;
         pinned = null;
+        pinnedKind = null;
         lit = null;
+        litKind = null;
+        activeFilterKind = null;
+        previewFilterKind = null;
         changed();
     }
     // The 3D model view draws the same plots (three-mode.js syncNeighbourEffects3D): it reads them
     // here and is told when they or the highlighted one change.
-    let lit = null;
+    function focusedKindFor(id) {
+        const filterKind = effectiveFilterKind();
+        if (lit === id) return litKind || filterKind || null;
+        if (pinned === id) return pinnedKind || filterKind || null;
+        return filterKind || null;
+    }
     // Each plot, and for the one pointed at, its readings drawn (`marks`: the windows, each guide's
     // lines and planes, and what the design does to them; points [lng, lat, metres up]).
     function plots() {
-        return [...plotLayers.entries()].map(([id, path]) => {
-            const focus = id === (lit ?? pinned);
-            return { id, geometry: path.feature.geometry, status: path.feature.properties.status, focus: focus || id === pinned,
-                marks: focus ? marksOf(shownLots.get(id)) : [] };
-        });
+        const filterKind = effectiveFilterKind();
+        const focusedId = lit ?? pinned;
+        return [...plotLayers.entries()]
+            .filter(([id]) => plotMatchesKind(shownLots.get(id), filterKind))
+            .map(([id, path]) => {
+                const focus = id === focusedId;
+                return { id, geometry: path.feature.geometry, status: path.feature.properties.status, focus: focus || id === pinned,
+                    marks: focus ? marksOf(shownLots.get(id), focusedKindFor(id)) : [] };
+            });
     }
-    const marksOf = lot => !lot ? [] : root.NeighbourEffects.changes(lot)
+    const marksOf = (lot, onlyKind = null) => !lot ? [] : root.NeighbourEffects.changes(lot)
+        .filter(({ kind }) => !onlyKind || kind === onlyKind)
         .flatMap(({ kind, status }) => (lot[kind].marks || []).map(mark => ({ ...mark, kind, status })));
     // The pointed-at plot's readings drawn on the 2D map: each line and plane as its ground trace,
     // windows as dots, the garden's lost sun as small dots, in their reading's colour.
@@ -788,9 +871,11 @@
         marksLayer = null;
         const focused = lit ?? pinned;
         if (!shownOn || !focused || !root.L) return;
+        const lot = shownLots.get(focused);
+        if (!plotMatchesKind(lot, effectiveFilterKind())) return;
         const latLngs = mark => mark.points.map(([lng, lat]) => [lat, lng]);
         const style = mark => ({ className: `neighbour-effect-mark neighbour-effect-mark--${mark.role} neighbour-effect-mark--${mark.type} ${STATUS_CLASS[mark.status] || ''}`, interactive: false });
-        marksLayer = root.L.layerGroup(marksOf(shownLots.get(focused)).flatMap(mark => {
+        marksLayer = root.L.layerGroup(marksOf(lot, focusedKindFor(focused)).flatMap(mark => {
             if (mark.type === 'line') return [root.L.polyline(latLngs(mark), style(mark))];
             if (mark.type === 'plane') return [root.L.polygon(latLngs(mark), style(mark))];
             return latLngs(mark).map(point => root.L.circleMarker(point, { ...style(mark), radius: mark.role === 'window' ? 5 : 2.5 }));
@@ -806,29 +891,68 @@
         changed();
     }
     const isOpen = () => open;
-    // A plot stands out on the map while the list points at it; the pinned one stays out.
-    function highlight(id, on) {
-        const path = plotLayers.get(id);
-        if (!path) return;
-        const shown = on || pinned === id;
-        path.getElement?.()?.classList.toggle('neighbour-effect--focus', shown);
-        if (shown) path.bringToFront?.();
-        lit = on ? id : lit === id ? null : lit;
+    // A plot stands out on the map while the list or map points at it; the pinned one stays out.
+    // Never moves DOM nodes (no bringToFront on hover), so mouseout always fires and clears focus.
+    function highlight(id, on, kind = null) {
+        if (!plotLayers.has(id)) return;
+        if (on) {
+            lit = id;
+            litKind = kind || null;
+        } else if (lit === id && (!kind || litKind === kind)) {
+            lit = null;
+            litKind = null;
+        }
+        syncFocus();
         changed();
     }
-    // A click on a plot's name: it stays highlighted (another click lets go) and comes into view.
-    function pin(id, container) {
-        const previous = pinned;
-        pinned = previous === id ? null : id;
-        if (previous && previous !== id) highlight(previous, false);
-        highlight(id, pinned === id);
-        for (const name of container.querySelectorAll?.('.neighbour-effects__name') || []) name.setAttribute('aria-pressed', String(name.dataset.plotId === pinned));
-        const path = plotLayers.get(id);
-        // The 2D map stays still while the 3D view is open (three-mode.js), so only 2D pans.
-        if (pinned === id && path && shownOn && !root.document?.body?.classList.contains('three-mode-active')) {
-            const bounds = path.getBounds();
-            if (!shownOn.getBounds().contains(bounds)) shownOn.panTo(bounds.getCenter());
+    function syncPressed(container) {
+        if (!container?.querySelectorAll) return;
+        for (const btn of container.querySelectorAll('.neighbour-effects__name')) {
+            if (btn.dataset?.readingKind) continue;
+            btn.setAttribute('aria-pressed', String(btn.dataset.plotId === pinned && !pinnedKind));
         }
+        for (const btn of container.querySelectorAll('.neighbour-effects__reading-btn')) {
+            if (!btn.dataset?.readingKind) continue;
+            btn.setAttribute('aria-pressed', String(btn.dataset.plotId === pinned && btn.dataset.readingKind === pinnedKind));
+        }
+    }
+    // Moves the 2D or 3D camera to frame the clicked plot cleanly (hover never moves the camera).
+    function focusCamera(id) {
+        const path = plotLayers.get(id);
+        const geometry = path?.feature?.geometry || shownResult?.geometries?.get?.(id) || null;
+        if (root.document?.body?.classList?.contains('three-mode-active')) {
+            if (geometry) root.dispatchEvent?.(new CustomEvent('neighbourEffectsFocus', { detail: { id, geometry } }));
+            return;
+        }
+        if (!path || !shownOn) return;
+        const bounds = path.getBounds?.();
+        if (!bounds) return;
+        if (typeof shownOn.fitBounds === 'function') {
+            const panel = root.document?.querySelector?.('#neighbour-effects-panel, #click-stack.visible');
+            const mobile = root.matchMedia?.('(max-width: 767.98px)')?.matches;
+            const mapBox = shownOn.getContainer?.()?.getBoundingClientRect?.();
+            const panelBox = panel?.getBoundingClientRect?.();
+            const rightPad = (!mobile && mapBox && panelBox && panelBox.width > 0)
+                ? Math.max(40, Math.round(mapBox.right - panelBox.left + 24)) : 40;
+            const bottomPad = (mobile && mapBox && panelBox && panelBox.height > 0)
+                ? Math.max(70, Math.round(mapBox.bottom - panelBox.top + 20)) : 70;
+            shownOn.fitBounds(bounds, { paddingTopLeft: [40, 80], paddingBottomRight: [rightPad, bottomPad], maxZoom: 19, animate: true });
+        } else if (typeof shownOn.panTo === 'function') {
+            if (!shownOn.getBounds || !shownOn.getBounds().contains(bounds)) shownOn.panTo(bounds.getCenter());
+        }
+    }
+    // A click on a plot's name or on one of its readings: pins it (another click lets go) and
+    // frames that parcel with the camera.
+    function pin(id, container, kind = null) {
+        const same = pinned === id && (pinnedKind ?? null) === (kind ?? null);
+        pinned = same ? null : id;
+        pinnedKind = same ? null : (kind ?? null);
+        lit = null;
+        litKind = null;
+        syncFocus();
+        syncPressed(container);
+        changed();
+        if (pinned === id) focusCamera(id);
     }
 
     root.NeighbourEffectsAdvisor = { assess, assessDesign, guidesFor, applies, render, busy, show, clear, highlight, pin, plots, setOpen, isOpen, roomsOf, gardenDayOf, day, stopDay };

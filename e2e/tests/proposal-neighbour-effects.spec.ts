@@ -23,13 +23,17 @@ test('a building design measures its effects on neighbours where the city has ne
   await expect(effects).toHaveText('Effects on neighbours');
   await effects.click();
 
-  const section = design.locator('#proposal-details-panel [data-design-effects]');
+  const panel = page.locator('#neighbour-effects-panel');
+  const section = panel.locator('[data-neighbour-effects-body]');
+  await expect(panel).toBeVisible();
   await expect(section).toBeVisible();
   await expect(section).not.toHaveAttribute('aria-busy', 'true', { timeout: 60_000 });
-  // The new building was measured: the section names the outcome and what the heights are based on.
+  // The new building was measured: the standalone panel names the outcome and what the heights are based on.
   await expect(section).toHaveAttribute('data-status', /^(clear|affected|fail)$/);
   await expect(section.locator('.neighbour-effects__headline')).toBeVisible();
   await expect(section.locator('.neighbour-effects__basis').first()).toBeVisible();
+  await panel.locator('[data-neighbour-effects-action="close"]').click();
+  await expect(panel).toBeHidden();
 });
 
 test('effects on neighbours shows a per-plot compensation estimator for plots beyond a compensation boundary guide', async ({ mockApi: page }) => {

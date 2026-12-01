@@ -469,12 +469,12 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
     ` : '';
 
     // Effects on neighbours: the design's new buildings, as its one-member plan, against the
-    // neighbouring plots; the section below the actions shows them (ui/plan-analysis-controls.js).
+    // neighbouring plots, opened in the standalone Neighbour effects panel (ui/plan-analysis-controls.js).
     // Only where the city's rule sets state neighbour guides: hidden until they are known
     // (effects-advisor.js shows [data-neighbour-effects-control] once they are read).
     const effectsButtonHtml = proposalKey && window.NeighbourEffectsAdvisor
         ? `
-        <button type="button" class="btn btn-design-effects" data-neighbour-effects-control ${window.NeighbourEffectsAdvisor.applies() ? '' : 'hidden'} onclick="BusyControl.track(this, () => window.PlanAnalysisControls.runEffects(window, () => window.PlanAnalysisControls.designPlan(window, window.proposalStorage.getProposal(${inlineJsArg(proposalKey)})), this.closest('.proposal-primary-actions').parentElement.querySelector('[data-design-effects]')))">
+        <button type="button" class="btn btn-design-effects" data-neighbour-effects-control ${window.NeighbourEffectsAdvisor.applies() ? '' : 'hidden'} onclick="BusyControl.track(this, () => { const rec = window.proposalStorage.getProposal(${inlineJsArg(proposalKey)}); return window.PlanAnalysisControls.openEffectsPanel(window, document, { title: rec?.title || rec?.name || '', getPlan: () => window.PlanAnalysisControls.designPlan(window, rec), returnFocus: this }); })">
             <i class="fas fa-sun" aria-hidden="true"></i> ${tProposal('neighbourEffects.title', 'Effects on neighbours')}
         </button>
     ` : '';
@@ -650,7 +650,6 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
             ${shareRefusalNote ? `<p class="proposal-publish-later" id="proposal-publish-later-note">${safeAgentText(shareRefusalNote)}</p>` : ''}
             ${crossSectionApplyFirst ? `<p class="proposal-action-note" id="proposal-cross-section-note">${safeAgentText(tProposal('panel.road.crossSectionApplyFirst', 'Apply this road to the map to edit its lanes and widths.'))}</p>` : ''}
         </div>
-        ${effectsButtonHtml ? '<section class="neighbour-effects" data-design-effects role="status" aria-live="polite" hidden></section>' : ''}
         ${mapActionFailureHtml}
     `;
     const escapedProposalDescription = proposalDisplayDescription

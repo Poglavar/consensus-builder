@@ -21,8 +21,25 @@
 /* A plot's name points at it on the map (hover, focus, click to keep it highlighted). */
 .neighbour-effects__name { font-weight: 600; text-align: start; color: inherit; }
 .neighbour-effects__name[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; border-radius: var(--cb-radius-sm); }
-.neighbour-effects__readings { margin: 0; padding-left: var(--cb-space-3); }
+.neighbour-effects__readings { margin: var(--cb-space-1) 0 0; padding-left: var(--cb-space-2); list-style: none; display: grid; gap: 2px; }
 .neighbour-effects__reading--fail { font-weight: 600; }
+.neighbour-effects__reading-btn {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--cb-space-1);
+    width: 100%;
+    padding: 2px var(--cb-space-1);
+    border-radius: var(--cb-radius-sm);
+    color: inherit;
+    text-align: start;
+    text-decoration: none;
+}
+.neighbour-effects__reading-btn:hover { background: var(--cb-surface-3); text-decoration: none; }
+.neighbour-effects__reading-btn[aria-pressed="true"] {
+    background: var(--cb-primary-soft);
+    color: var(--cb-primary-soft-ink);
+    outline: 1px solid var(--cb-primary);
+}
 /* Filter buttons: all plots, or one kind of reading. */
 .neighbour-effects__filters { display: flex; flex-wrap: wrap; gap: var(--cb-space-1); margin: var(--cb-space-1) 0 0; }
 .neighbour-effects__filter[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 1px; }
@@ -54,6 +71,7 @@
 .neighbour-effect--below { stroke: var(--cb-warning); fill: var(--cb-warning); }
 .neighbour-effect--minor { stroke: var(--cb-success); fill: var(--cb-success); }
 .neighbour-effect--focus { stroke-width: 5px; fill-opacity: 0.6; }
+.neighbour-effect--dimmed { opacity: 0; pointer-events: none; }
 .neighbour-effect--screen { stroke: var(--cb-info); fill: var(--cb-info); }
 
 /* The pointed-at plot's readings drawn (effects-advisor.js drawMarks): the guide's lines dashed,
@@ -98,3 +116,46 @@
 
 /* The Effects button and section on a plan or design card (js/ui/plan-analysis-controls.js effects). */
 .plan-effects { margin-top: var(--cb-space-2); }
+
+/* Standalone persistent Effects on neighbours panel (outside the click stack so clicking around
+   or toggling 2D/3D keeps the panel and map overlays open). */
+.neighbour-effects-panel {
+    position: fixed;
+    z-index: var(--cb-z-sheet);
+    top: calc(var(--map-shell-top-clearance) + var(--cb-space-2));
+    right: var(--right-dock-gap);
+    width: min(26rem, calc(100vw - 2 * var(--right-dock-gap)));
+    max-height: calc(100dvh - var(--map-shell-top-clearance) - var(--cb-space-2) - var(--right-dock-bottom));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.neighbour-effects-panel [hidden] { display: none; }
+.neighbour-effects-panel__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--cb-space-2);
+    padding: var(--cb-space-3);
+    border-bottom: 1px solid var(--cb-line);
+}
+.neighbour-effects-panel__heading { display: grid; gap: 2px; min-width: 0; }
+.neighbour-effects-panel__subtitle {
+    margin: 0;
+    font-size: var(--cb-text-sm);
+    color: var(--cb-text-muted);
+    overflow-wrap: anywhere;
+}
+.neighbour-effects-panel__actions { display: inline-flex; align-items: center; gap: var(--cb-space-1); }
+.neighbour-effects-panel__body { padding: var(--cb-space-3); overflow: auto; min-height: 0; }
+.neighbour-effects-panel .neighbour-effects { margin-top: 0; }
+@media (max-width: 767.98px) {
+    .neighbour-effects-panel {
+        top: auto;
+        right: var(--cb-space-2);
+        bottom: calc(var(--right-dock-bottom) + var(--cb-space-2));
+        left: var(--cb-space-2);
+        width: auto;
+        max-height: 54dvh;
+    }
+}

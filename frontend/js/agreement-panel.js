@@ -327,7 +327,6 @@
             + (canCounter ? `<button type="button" class="btn" data-agreement-action="counter"><i class="fas fa-reply" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.counter', 'Counter-agreement'))}</button>` : '')
             + `<button type="button" class="btn" data-agreement-action="download"><i class="fas fa-download" aria-hidden="true"></i> ${esc(tr('common.download', 'Download'))}</button>`
             + `<button type="button" class="btn" data-agreement-action="record"><i class="fas fa-file-lines" aria-hidden="true"></i> ${esc(tr('agreement.record.open', 'Agreement record'))}</button>`
-            + (plan && canEffects ? '<section class="neighbour-effects agreement-panel-effects" data-agreement-effects role="status" aria-live="polite" hidden></section>' : '')
             + '</div>';
     }
 
@@ -2239,15 +2238,15 @@
                 }).catch(error => win.showStyledAlert(error.message)); break;
                 case 'effects': win.BusyControl.track(action, async () => {
                     const agreement = state.agreement;
-                    const section = state.panel?.querySelector('[data-agreement-effects]');
-                    if (!agreement?.plan || !section || !win.PlanAnalysisControls) return;
-                    section.hidden = false;
+                    if (!agreement?.plan || !win.PlanAnalysisControls) return;
                     const getPlan = async () => ({
                         ...(agreement.plan.content ? agreement.plan : await win.NamedPlans.fetchPlan(agreement.plan.cid)),
                         ...(agreement.published ? { published: true } : {})
                     });
                     const multipleBasisPoints = agreement.rule?.neighbourCompensation?.multipleBasisPoints ?? null;
-                    await win.PlanAnalysisControls.runEffects(win, getPlan, section, { multipleBasisPoints });
+                    await win.PlanAnalysisControls.openEffectsPanel(win, doc, {
+                        title: titleOf(agreement), getPlan, multipleBasisPoints, returnFocus: action
+                    });
                 }).catch(error => win.showStyledAlert(error.message)); break;
                 case 'propose': win.BusyControl.track(action, () => propose()); break;
                 case 'share': share(); break;

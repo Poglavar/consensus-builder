@@ -499,7 +499,6 @@ describe('panel HTML', () => {
         const plan = { cid: 'plan-1', title: 'Calbourne Avenue plan' };
         const ready = panel.actionsHtml({ published: true, readOnly: true, plan, canEffects: 'ready' });
         expect(ready).toContain('data-agreement-action="effects"');
-        expect(ready).toContain('data-agreement-effects');
         expect(ready).not.toMatch(/data-agreement-action="effects"[^>]*\bhidden\b/);
         const code = panel.actionsHtml({ published: true, readOnly: true, plan, canEffects: 'code' });
         expect(code).toContain('data-neighbour-effects-control="plan-code"');

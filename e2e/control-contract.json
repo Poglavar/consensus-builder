@@ -14955,6 +14955,16 @@
       "id": "control-5f4d0feeef4f38-1",
       "source": "js/agreement-panel.js",
       "markup": "<button type=\"button\" class=\"btn\" data-agreement-action=\"effects\" data-neighbour-effects-control=\"${canEffects === 'code' ? 'plan-code' : ''}\"${canEffects === 'pending' ? ' hidden' : ''}>"
+    },
+    {
+      "id": "control-00c4bcb9ff1020-2",
+      "source": "js/ui/plan-analysis-controls.js",
+      "markup": "doc.createElement('button')"
+    },
+    {
+      "id": "control-00c4bcb9ff1020-3",
+      "source": "js/ui/plan-analysis-controls.js",
+      "markup": "doc.createElement('button')"
     }
   ],
   "variantExclusions": [
