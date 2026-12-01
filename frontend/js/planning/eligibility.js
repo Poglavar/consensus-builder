@@ -66,8 +66,9 @@
         // unless half the buildings on the street already have more floors (then the existing total).
         historic: { reachM: 100, builtBefore: 1918, count: 10, storeys: 3, setbacks: 1, streetReachM: 40 },
         // Para 54: a neighbour on another street is owed compensation for building over a 30° angle of
-        // elevation from the boundary of their plot (Effects on neighbours, `boundary`).
-        neighbourGuides: { boundary: { degrees: 30, effect: 'compensation', cite: '54' } },
+        // elevation from the boundary of their plot (Effects on neighbours, `boundary`), at 150% of
+        // market-value loss (para 55).
+        neighbourGuides: { boundary: { degrees: 30, effect: 'compensation', cite: '54', multipleBasisPoints: 15000 } },
         // Light planes (planning/light-planes.js) the `underPlane` tests read, by where they rise from:
         // `otherStreetPlots`, the plots near the plan not on the voted street (para 35.1: 45° on a line
         // running north of due east or west, else 35° plus a ninth of its angle from due south);

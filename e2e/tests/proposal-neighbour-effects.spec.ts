@@ -31,3 +31,33 @@ test('a building design measures its effects on neighbours where the city has ne
   await expect(section.locator('.neighbour-effects__headline')).toBeVisible();
   await expect(section.locator('.neighbour-effects__basis').first()).toBeVisible();
 });
+
+test('effects on neighbours shows a per-plot compensation estimator for plots beyond a compensation boundary guide', async ({ mockApi: page }) => {
+  test.setTimeout(120_000);
+  await openCity(page);
+  await page.evaluate(() => {
+    const w = window as any;
+    const host = document.createElement('section');
+    host.id = 'test-effects-estimate-host';
+    host.className = 'neighbour-effects';
+    document.body.appendChild(host);
+    w.NeighbourEffectsAdvisor.render(host, {
+      status: 'affected',
+      guides: { boundary: { degrees: 30, effect: 'compensation', cite: '54', multipleBasisPoints: 15000 } },
+      lots: [{ id: 'plot-9', status: 'fail', direction: 'n', distanceM: 12,
+        boundary: { status: 'fail', before: 18, after: 44, guide: 30 } }],
+      surveys: [], estimated: 0, sunshine: null
+    });
+  });
+  const estimate = page.locator('#test-effects-estimate-host [data-neighbour-estimate="plot-9"]');
+  await expect(estimate).toBeVisible();
+  await estimate.locator('summary').click();
+  const output = estimate.locator('.neighbour-effects__estimate-output');
+  await expect(output).toContainText('1.5×');
+  await expect(output).toContainText('7');
+  await estimate.locator('.neighbour-effects__estimate-input').fill('12000');
+  await expect(output).toContainText('18');
+  await estimate.locator('.neighbour-effects__estimate-slider').fill('20000');
+  await expect(estimate.locator('.neighbour-effects__estimate-input')).toHaveValue('20000');
+  await expect(output).toContainText('30');
+});

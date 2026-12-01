@@ -361,8 +361,78 @@
         }
         // A garden's day, played: the garden guide's day in the 3D model view's sun, its points in sun or shade.
         if (guides.garden && lot.garden) lines.append(dayControls(lot, container, result));
+        // Compensation estimator: when a street code compensates plots over its boundary angle, let
+        // the reader enter an assumed market-value loss for this plot and see the estimated payout.
+        if (guides.boundary?.effect === 'compensation' && lot.boundary?.status === 'fail') lines.append(estimateControls(lot, guides.boundary));
         item.append(name, ' ', badges, lines);
         return item;
+    }
+    // Local-only payout estimator for a plot eligible for boundary compensation (e.g. Strong Suburbs
+    // para 54, 150% of market-value loss). Never writes to any agreement.
+    function estimateControls(lot, boundaryGuide) {
+        const multiple = Number.isFinite(boundaryGuide?.multipleBasisPoints) && boundaryGuide.multipleBasisPoints > 0 ? boundaryGuide.multipleBasisPoints : 15000;
+        const multipleText = `${format().formatNumber(multiple / 10000, { maxFractionDigits: 2 })}×`;
+        const currency = root.CityMoney?.currencyOf?.(root.CityConfigManager?.getCurrentCity?.()) || 'GBP';
+        const formatMoney = units => {
+            if (!Number.isFinite(units) || units < 0) return '—';
+            const cents = Math.round(units * 100);
+            const est = root.AgreementPresentation?.estimateCompensationCents
+                ? root.AgreementPresentation.estimateCompensationCents(cents, multiple)
+                : Math.round(cents * multiple / 10000);
+            if (root.AgreementPresentation?.moneyText) return root.AgreementPresentation.moneyText(est, currency);
+            return `${format().formatNumber(est / 100, { maxFractionDigits: 2 })} ${currency}`;
+        };
+        const formatRaw = units => (root.AgreementPresentation?.moneyText
+            ? root.AgreementPresentation.moneyText(Math.round(units * 100), currency)
+            : `${format().formatNumber(units, { maxFractionDigits: 0 })} ${currency}`);
+        const defaultLoss = 5000;
+        const li = element('li', 'neighbour-effects__estimate-item');
+        const details = element('details', 'neighbour-effects__estimate');
+        details.dataset.neighbourEstimate = String(lot.id);
+        details.append(element('summary', '', t('neighbourEffects.estimateTitle')));
+        const panel = element('div', 'neighbour-effects__estimate-panel');
+        const label = element('label', 'neighbour-effects__estimate-label');
+        label.append(element('span', '', t('neighbourEffects.estimateLoss', { currency })));
+        const slider = element('input', 'neighbour-effects__estimate-slider');
+        slider.type = 'range';
+        slider.min = '0';
+        slider.max = '50000';
+        slider.step = '500';
+        slider.value = String(defaultLoss);
+        slider.style.setProperty('--attr-min', '0');
+        slider.style.setProperty('--attr-max', '50000');
+        slider.style.setProperty('--control-value', String(defaultLoss));
+        slider.setAttribute('aria-valuetext', formatRaw(defaultLoss));
+        const input = element('input', 'neighbour-effects__estimate-input');
+        input.type = 'number';
+        input.min = '0';
+        input.step = '100';
+        input.value = String(defaultLoss);
+        input.setAttribute('aria-label', t('neighbourEffects.estimateLoss', { currency }));
+        label.append(slider, input);
+        const output = element('output', 'neighbour-effects__estimate-output');
+        output.setAttribute('role', 'status');
+        const note = element('p', 'neighbour-effects__estimate-note', t('neighbourEffects.estimateNote'));
+        const update = units => {
+            output.textContent = t('neighbourEffects.estimateOutput', { multiple: multipleText, amount: formatMoney(units) });
+            slider.style.setProperty('--control-value', slider.value);
+            if (Number.isFinite(Number(slider.value))) slider.setAttribute('aria-valuetext', formatRaw(Number(slider.value)));
+        };
+        slider.addEventListener('input', () => { input.value = slider.value; update(Number(slider.value)); });
+        input.addEventListener('input', () => {
+            const raw = input.value.trim();
+            const units = raw === '' ? NaN : Number(raw);
+            if (Number.isFinite(units) && units >= 0) {
+                if (units > Number(slider.max)) { slider.max = String(Math.ceil(units / 1000) * 1000); slider.style.setProperty('--attr-max', slider.max); }
+                slider.value = String(units);
+            }
+            update(units);
+        });
+        update(defaultLoss);
+        panel.append(label, output, note);
+        details.append(panel);
+        li.append(details);
+        return li;
     }
     // Filter buttons: all plots, or only those where one kind of reading changed (sorted by it).
     function filters(container, result, kind) {

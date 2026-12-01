@@ -318,7 +318,8 @@
               "type": "object",
               "required": ["multipleBasisPoints"],
               "properties": {
-                "multipleBasisPoints": { "type": "integer", "minimum": 1, "description": "Compensation to an affected parcel as a multiple of its stated loss, in basis points (10000 = 1×). Absent means 1×." },
+                "multipleBasisPoints": { "type": "integer", "minimum": 1, "description": "Compensation to an affected parcel as a multiple of market-value loss, in basis points (10000 = 1×). Absent means 1×." },
+                "method": { "type": ["string", "null"], "maxLength": 500, "description": "How market-value loss is established (required when any compensated neighbour omits considerationCents)." },
                 "preset": { "type": "object", "required": ["id", "version"], "properties": { "id": { "const": "gb-strong-suburbs" }, "version": { "const": "2026-11-27" } }, "additionalProperties": false,
                   "description": "gb-strong-suburbs@2026-11-27 fixes 15000 (150% of the loss of market value: Policy Exchange's Strong Suburbs first offer to neighbours on other streets, paras 54–57)." }
               },
@@ -345,10 +346,10 @@
         "affected": {
           "type": "array",
           "minItems": 1,
-          "description": "Owners' agreements and community votes; absent when none. Affected parcels: neighbours outside the input land who give a right and no land. Each is the party parcel-owner:<parcelId> (never also an input parcel). A waiver's owners must all approve (whatever the owners' tests count); compensation is paid without consent. In an owners' agreement the sponsor pays each its consideration as a money line under any settlement. A community vote takes compensation only (no waiver) and its considerations are terms of the vote, not money lines; a plot of the block that votes is a voter, never affected.",
+          "description": "Owners' agreements and community votes; absent when none. Affected parcels: neighbours outside the input land who give a right and no land. Each is the party parcel-owner:<parcelId> (never also an input parcel). A waiver's owners must all approve (whatever the owners' tests count); compensation is paid without consent, either under rule.neighbourCompensation (multiple + valuation method, considerationCents null) or as an optional fixed considerationCents directly (no multiplier; required on binding owners' agreements). In an owners' agreement the sponsor pays each fixed consideration as a money line under any settlement. A community vote takes compensation only (no waiver) and moves no cash; a plot of the street or block that votes is a voter, never affected (except a corner plot of a voted street).",
           "items": {
             "type": "object",
-            "required": ["parcelId", "effect", "rights", "readings", "loss", "considerationCents"],
+            "required": ["parcelId", "effect", "rights", "readings", "considerationCents"],
             "properties": {
               "parcelId": { "$ref": "#/$defs/text" },
               "effect": { "enum": ["waiver", "compensation"] },
@@ -358,10 +359,7 @@
                 "kind": { "enum": ["garden", "sunlight", "sky", "noSky", "angle", "splay", "distance", "boundary"] },
                 "before": { "type": ["number", "null"] }, "after": { "type": ["number", "null"] }, "guide": { "type": ["number", "null"] },
                 "grade": { "enum": ["fail", "below", "minor", "screen"] } }, "additionalProperties": false } },
-              "loss": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["amountCents", "statedBy", "valuerRef"], "properties": {
-                "amountCents": { "type": "integer", "minimum": 0 }, "statedBy": { "enum": ["sponsor", "valuer"] }, "valuerRef": { "type": ["string", "null"] } }, "additionalProperties": false }],
-                "description": "A stated loss in market value; never derived from the readings. Required for compensation when the rule's multiple is not 1×." },
-              "considerationCents": { "type": "integer", "minimum": 0, "description": "Whole cents paid to the party: free for a waiver; for compensation with a stated loss, round(loss × rule.neighbourCompensation multiple)." }
+              "considerationCents": { "type": ["integer", "null"], "minimum": 0, "description": "Whole cents paid to the party, or null for compensation governed by rule.neighbourCompensation (multiple + valuation method). Required as an integer for waivers and binding owners' agreements; an integer on compensation is a fixed payment directly (no multiplier applied)." }
             },
             "additionalProperties": false
           }

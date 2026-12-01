@@ -521,7 +521,7 @@ test('Find affected neighbours ticks the plots beyond a guide and adds them as w
   expect(await page.evaluate(id => (window as any).AgreementRecord.approvalSubject((window as any).AgreementStore.get(id)).waiverParcelIds, saved.id)).toEqual(['n-1', 'n-2']);
 });
 
-test('a neighbour added by parcel id is compensated at the Strong Suburbs multiple of a stated loss, by keyboard, on a phone', async ({ mockApi: page }, testInfo) => {
+test('a neighbour added by parcel id is compensated with a fixed amount, by keyboard, on a phone', async ({ mockApi: page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const { layoutId } = await applyLayout(page);
   const editor = await create(page, layoutId);
@@ -546,18 +546,19 @@ test('a neighbour added by parcel id is compensated at the Strong Suburbs multip
   await expect(editorSave(editor)).toBeDisabled();
   await row.getByLabel('Garden limit').check();
   await selectNativeOption(row.getByLabel('Case'), { value: 'compensation' });
-  await row.getByLabel(/^Stated loss in market value/).fill('1000');
-  await expect(row.getByLabel(/^Payment to them/)).toHaveValue('1000');
-  // Rules: Strong Suburbs' 150 % applies to the stated loss.
+  // Without a valuation method in Rules or a fixed amount, compensation cannot be saved yet.
+  await expect(editor.locator('[data-agreement-issue="neighbour-method-required"]')).toBeVisible();
+  await row.getByLabel(/^Fixed compensation amount/).fill('1500');
+  // Rules: Strong Suburbs' 150% + valuation method can be set, while the fixed amount stays exact.
   await editor.getByRole('tab', { name: 'Rules', exact: true }).click();
   await selectNativeOption(editor.getByLabel('Compensation to neighbours'), { value: 'gb-strong-suburbs@2026-11-27' });
   await expect(editor.locator('[data-agreement-neighbour-source] a')).toContainText('Strong Suburbs');
+  await expect(editor.getByLabel('Method for establishing market-value loss')).toHaveValue(/RICS-nominated surveyor/);
   // The multiple's source opens the Policy Exchange report it quotes.
   await followLink(page, editor.locator('[data-agreement-neighbour-source] a'), 'https://policyexchange.org.uk/wp-content/uploads/2022/10/Strong-Suburbs.pdf');
   await editor.getByRole('tab', { name: 'Neighbours (1)' }).click();
-  const payment = row.getByLabel(/^Payment to them/);
+  const payment = row.getByLabel(/^Fixed compensation amount/);
   await expect(payment).toHaveValue('1500');
-  await expect(payment).toHaveAttribute('readonly', '');
   await editor.getByRole('tab', { name: /^Persons \(\d+\)$/ }).click();
   await expect(editor.locator('[data-agreement-neighbour-party]')).toHaveCount(1);
   await editor.getByRole('tab', { name: 'Neighbours (1)' }).click();
@@ -569,21 +570,21 @@ test('a neighbour added by parcel id is compensated at the Strong Suburbs multip
   await editorSave(editor).click();
   await expect(editor).toBeHidden();
   const [saved] = await storedAgreements(page);
-  expect(saved.affected).toEqual([{ parcelId: 'n-42', effect: 'compensation', rights: ['garden'], note: null, readings: [],
-    loss: { amountCents: 100000, statedBy: 'sponsor', valuerRef: null }, considerationCents: 150000 }]);
+  expect(saved.affected).toEqual([{ parcelId: 'n-42', effect: 'compensation', rights: ['garden'], note: null, readings: [], considerationCents: 150000 }]);
   expect(saved.money.lines).toContainEqual({ ownerKey: 'parcel-owner:n-42', amountCents: 150000 });
-  expect(saved.rule.neighbourCompensation).toEqual({ multipleBasisPoints: 15000, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } });
+  expect(saved.rule.neighbourCompensation).toMatchObject({ multipleBasisPoints: 15000, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } });
+  expect(saved.rule.neighbourCompensation.method).toMatch(/RICS-nominated surveyor/);
   // Reopened, the terms are as saved; removing the neighbour keeps focus in the tab.
   await page.evaluate(agreementId => { void (window as any).AgreementDialog.open({ agreementId }); }, saved.id);
   await expect(editor).toBeVisible();
   await editor.getByRole('tab', { name: 'Neighbours (1)' }).click();
-  await expect(row.getByLabel(/^Payment to them/)).toHaveValue('1500');
+  await expect(row.getByLabel(/^Fixed compensation amount/)).toHaveValue('1500');
   await row.getByRole('button', { name: 'Remove n-42 from the agreement' }).click();
   await expect(editor.getByRole('tab', { name: 'Neighbours (0)' })).toBeVisible();
   await expect(editor.getByLabel('Add a neighbouring parcel by its id')).toBeFocused();
 });
 
-test('neighbours added with Add neighbour keep a note, a valuer’s reference, a waiver payment and another multiple', async ({ mockApi: page }) => {
+test('neighbours added with Add neighbour keep a note, a fixed compensation amount, a waiver payment and custom rule method', async ({ mockApi: page }) => {
   const { layoutId } = await applyLayout(page);
   const editor = await create(page, layoutId);
   await editor.getByRole('tab', { name: 'Neighbours (0)' }).click();
@@ -596,37 +597,32 @@ test('neighbours added with Add neighbour keep a note, a valuer’s reference, a
   await editor.getByRole('button', { name: 'Add neighbour', exact: true }).click();
   await expect(editor.getByRole('tab', { name: 'Neighbours (2)' })).toBeVisible();
   const first = editor.locator('[data-agreement-affected="n-7"]'), second = editor.locator('[data-agreement-affected="n-8"]');
-  // n-7 is compensated for a valuer's stated loss; its note names the right.
+  // n-7 is compensated with a fixed sum; its note names the right.
   await first.getByLabel('Daylight').check();
   await first.getByLabel('Note (which right, if another)').fill('Rear bedroom window');
   await selectNativeOption(first.getByLabel('Case'), { value: 'compensation' });
-  await first.getByLabel(/^Stated loss in market value/).fill('400');
-  await first.getByLabel(/^Stated loss in market value/).press('Tab');
-  await selectNativeOption(first.getByLabel('Loss stated by'), { value: 'valuer' });
-  await first.getByLabel('Valuer reference (optional)').fill('RICS-2026-17');
-  await expect(first.getByLabel(/^Payment to them/)).toHaveValue('400');
+  await first.getByLabel(/^Fixed compensation amount/).fill('800');
   // n-8 waives a garden limit for a payment the sponsor states.
   await second.getByLabel('Garden limit').check();
   await second.getByLabel(/^Payment to them/).fill('250');
-  // Rules: another multiple of the stated loss doubles n-7's payment and leaves the waiver's alone.
+  // Rules: custom multiple + valuation method recorded alongside the fixed payments without multiplying them.
   await editor.getByRole('tab', { name: 'Rules', exact: true }).click();
   await selectNativeOption(editor.getByLabel('Compensation to neighbours'), { value: 'custom' });
-  const multiple = editor.getByLabel('Multiple of the stated loss');
+  const multiple = editor.getByLabel('Multiple of market-value loss');
   await expect(multiple).toBeVisible();
   await multiple.fill('2');
+  await editor.getByLabel('Method for establishing market-value loss').fill('Independent chartered surveyor');
   await editor.getByRole('tab', { name: 'Neighbours (2)' }).click();
-  await expect(first.getByLabel(/^Payment to them/)).toHaveValue('800');
+  await expect(first.getByLabel(/^Fixed compensation amount/)).toHaveValue('800');
   await expect(first.getByLabel('Note (which right, if another)')).toHaveValue('Rear bedroom window');
-  await expect(first.getByLabel('Valuer reference (optional)')).toHaveValue('RICS-2026-17');
   await expect(second.getByLabel(/^Payment to them/)).toHaveValue('250');
   await expect(editorSave(editor)).toBeEnabled();
   await editorSave(editor).click();
   await expect(editor).toBeHidden();
   const [saved] = await storedAgreements(page);
   expect(saved.affected.map((entry: any) => entry.parcelId)).toEqual(['n-7', 'n-8']);
-  expect(saved.affected[0]).toMatchObject({ effect: 'compensation', rights: ['daylight'], note: 'Rear bedroom window',
-    loss: { amountCents: 40000, statedBy: 'valuer', valuerRef: 'RICS-2026-17' }, considerationCents: 80000 });
+  expect(saved.affected[0]).toMatchObject({ effect: 'compensation', rights: ['daylight'], note: 'Rear bedroom window', considerationCents: 80000 });
   expect(saved.affected[1]).toMatchObject({ effect: 'waiver', rights: ['garden'], note: null, considerationCents: 25000 });
-  expect(saved.rule.neighbourCompensation).toEqual({ multipleBasisPoints: 20000 });
+  expect(saved.rule.neighbourCompensation).toEqual({ multipleBasisPoints: 20000, method: 'Independent chartered surveyor' });
   expect(saved.money.lines).toEqual(expect.arrayContaining([{ ownerKey: 'parcel-owner:n-7', amountCents: 80000 }, { ownerKey: 'parcel-owner:n-8', amountCents: 25000 }]));
 });

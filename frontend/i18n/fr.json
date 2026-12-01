@@ -1924,7 +1924,7 @@
             "noGuides": "Ce lieu ne fixe aucun repère pour les voisins, rien n’est donc mesuré : ajoutez une parcelle voisine par son identifiant.",
             "candidates": "Ajouter les parcelles concernées à cet accord",
             "candidatesHint": "Les parcelles au-delà d’un guide sont cochées. Chacune est ajoutée comme renonciation avec ses mesures, ou comme indemnité due quand le code de rue du plan le prévoit ; fixez ses conditions ci-dessous.",
-            "candidatesVoteHint": "Les parcelles au-delà d’un guide sont cochées. Chacune est ajoutée comme indemnisation avec ses mesures ; indiquez sa perte déclarée ci-dessous.",
+            "candidatesVoteHint": "Les parcelles hors guide sont cochées. Chacune est ajoutée comme indemnisation avec ses mesures ; laissez le paiement vide pour utiliser la méthode dans Règles ou saisissez un montant fixe.",
             "candidate": "Parcelle {{parcelId}}, {{grade}}",
             "added": "déjà dans cet accord",
             "isInput": "une parcelle d’entrée",
@@ -1934,7 +1934,7 @@
             "byId": "Ajouter une parcelle voisine par son identifiant",
             "add": "Ajouter le voisin",
             "none": "Aucun voisin concerné pour l’instant.",
-            "voteHint": "Un vote indemnise les voisins sans leur consentement : ils ne changent donc pas la façon dont il est adopté. Les parcelles de la rue ou de l’îlot soumis au vote appartiennent aux votants et ne sont pas indemnisées ; une parcelle d’angle donnant aussi sur une autre rue peut l’être. Chaque paiement est une condition du vote.",
+            "voteHint": "Un vote indemnise les voisins sans leur consentement et ne change pas son adoption. Les parcelles de la rue ou de l’îlot qui vote sont électrices, non indemnisées ; une parcelle d’angle sur une autre rue peut l’être. L’indemnisation suit le multiplicateur et la méthode dans Règles sauf montant fixe.",
             "party": "Voisin",
             "effectLabel": "Cas",
             "effect": {
@@ -1960,26 +1960,36 @@
                 "minor": "une perte mineure",
                 "screen": "un premier contrôle franchi"
             },
-            "loss": "Perte déclarée de valeur vénale ({{currency}})",
-            "statedBy": "Perte déclarée par",
-            "stater": {
-                "sponsor": "Estimation du sponsor",
-                "valuer": "Expert évaluateur"
-            },
-            "valuerRef": "Référence de l’expert (facultatif)",
             "payment": "Paiement au voisin ({{currency}})",
-            "derived": "{{multiple}} la perte déclarée, comme le fixent les Règles.",
             "remove": "Retirer {{parcelId}} de l’accord",
-            "lossColumn": "Perte déclarée",
             "paymentColumn": "Paiement au voisin",
-            "multipleTerm": "L’indemnisation est de {{multiple}} la perte déclarée.",
-            "voteTerms": "Conditions du vote : s’il est adopté, le sponsor paie à chaque voisin indemnisé le montant indiqué. L’indemnisation ne demande pas le consentement du voisin et ne change pas la façon dont le vote est adopté.",
+            "multipleTerm": "L’indemnisation est de {{multiple}} la perte de valeur marchande.",
+            "voteTerms": "Conditions du vote : s’il est adopté, le promoteur paie chaque voisin indemnisé selon ces conditions. L’indemnisation ne requiert pas le consentement du voisin et ne change pas l’adoption du vote.",
             "multiple": {
                 "label": "Indemnisation des voisins",
-                "none": "1× la perte déclarée (aucun multiple fixé)",
+                "none": "1× la perte de valeur marchande (non défini)",
                 "strongSuburbs": "Strong Suburbs : 150 % de la perte de valeur marchande (par. 54–57)",
                 "custom": "Autre multiple",
-                "value": "Multiple de la perte déclarée"
+                "value": "Multiplicateur de la perte de valeur marchande"
+            },
+            "fixedPayment": "Montant d’indemnisation fixe (facultatif, {{currency}})",
+            "byMethodPlaceholder": "Selon méthode d’évaluation",
+            "byMethodHint": "Sans montant fixe : déterminé par la méthode d’évaluation dans Règles ({{multiple}}).",
+            "fixedHint": "Montant fixe d’indemnisation (le multiplicateur dans Règles ne s’applique pas en plus).",
+            "paymentByMethod": "Selon méthode d’évaluation ({{multiple}})",
+            "methodTerm": "Méthode d’évaluation : {{method}}",
+            "method": {
+                "label": "Méthode d’évaluation de la perte de valeur marchande",
+                "placeholder": "ex. expert indépendant en cas de litige"
+            },
+            "estimate": {
+                "title": "Estimer l’indemnisation",
+                "loss": "Perte de valeur marchande supposée ({{currency}})",
+                "output": "Indemnisation estimée ({{multiple}}) : {{amount}} par parcelle",
+                "note": "Estimation uniquement selon la perte saisie. Ne fait pas partie de l’accord.",
+                "rowLoss": "Perte supposée ({{currency}})",
+                "rowLossFor": "Perte de valeur marchande supposée pour {{party}} ({{currency}})",
+                "rowPayout": "Est. {{amount}} ({{multiple}})"
             }
         },
         "funding": {
@@ -2534,14 +2544,12 @@
             "affectedRights": "Cochez au moins un droit cédé par chaque voisin.",
             "affectedNote": "Précisez dans la note quel autre droit un voisin cède.",
             "affectedReading": "Les mesures d’un voisin nomment un type ou un niveau que l’application ne mesure pas.",
-            "affectedAmount": "Le paiement et la perte déclarée d’un voisin doivent être des montants d’au moins 0, avec l’auteur de la déclaration.",
-            "affectedLossRequired": "L’indemnisation est un multiple d’une perte déclarée : déclarez la perte de chaque voisin indemnisé.",
-            "affectedConsideration": "Le paiement d’un voisin indemnisé doit être le multiple fixé de sa perte déclarée.",
+            "affectedAmount": "Le paiement à un voisin doit être un montant d’au moins 0.",
             "affectedElectorate": "Seul un accord de propriétaires ou un vote de la communauté peut comporter des voisins concernés.",
             "affectedVoteWaiver": "Un vote ne peut pas recevoir de renonciation : choisissez l’indemnisation pour chaque voisin, ou retirez-le.",
             "affectedVoter": "Une parcelle de la rue ou de l’îlot soumis au vote appartient à un votant (sauf une parcelle d’angle donnant aussi sur une autre rue) : retirez-la des Voisins.",
             "streetPlotsMissing": "La rue soumise au vote ne liste pas les parcelles qui la bordent : décochez-la, ou choisissez-la de nouveau avec Rue ici.",
-            "neighbourMultiple": "Fixez un multiple positif de la perte déclarée pour indemniser les voisins.",
+            "neighbourMultiple": "Définissez un multiplicateur positif de la perte de valeur marchande pour indemniser les voisins.",
             "consultationOrganiser": "Saisissez le site de l’organisateur ou un identifiant did:web valide.",
             "consultationParticipationUrl": "Saisissez une URL de participation HTTPS sans identifiants de connexion.",
             "eligibilityNoHouses": "Le plan ne surélève aucun bâtiment existant d’une mansarde ; ce vote de rue n’a donc rien à couvrir.",
@@ -2583,7 +2591,10 @@
             "schemeRule": "{{reason}}",
             "householdsTooFew": "Cette règle de vote exige au moins {{min}} ménages ; la liste en compte {{households}}.",
             "longResidentsMissing": "Cette règle compte les habitants inscrits à leur adresse depuis au moins {{years}} ans : indiquez leurs années à l’adresse dans la liste.",
-            "blockMissing": "Cette règle porte sur un îlot : formez l’îlot contenant le terrain du plan avec (Re)former les îlots dans la section Îlots parcellaires, puis nommez-le ici."
+            "blockMissing": "Cette règle porte sur un îlot : formez l’îlot contenant le terrain du plan avec (Re)former les îlots dans la section Îlots parcellaires, puis nommez-le ici.",
+            "affectedAmountRequired": "Un accord contraignant des propriétaires exige un montant fixe d’indemnisation pour chaque voisin indemnisé.",
+            "neighbourMethod": "Décrivez la méthode d’évaluation de la perte de valeur marchande en texte (500 caractères max).",
+            "neighbourMethodRequired": "Indiquez la méthode d’évaluation de la perte de valeur marchande dans Règles ou saisissez un montant fixe pour chaque voisin."
         },
         "warnings": {
             "ruleNotReady": "La règle ne peut pas encore être évaluée : {{reason}}",
@@ -9364,7 +9375,11 @@
         "daySun": "au soleil : {{before}} du jardin avant, {{after}} après",
         "dayHours": "Heures de soleil le {{date}}, moyenne du jardin : {{before}} h avant, {{after}} h après",
         "dayNone": "Cette parcelle n’a pas de jardin à montrer.",
-        "dayFailed": "La journée du jardin n’a pas pu être affichée : {{reason}}"
+        "dayFailed": "La journée du jardin n’a pas pu être affichée : {{reason}}",
+        "estimateTitle": "Estimer l’indemnisation",
+        "estimateLoss": "Perte de valeur marchande supposée ({{currency}})",
+        "estimateOutput": "Indemnisation estimée ({{multiple}}) : {{amount}}",
+        "estimateNote": "Estimation uniquement selon la perte saisie. Ne fait partie d’aucun accord."
     },
     "permittedCheck": {
         "heightUnknown": "Hauteur {{measured}} : la limite dépend de la hauteur existante, qui n’est pas connue",

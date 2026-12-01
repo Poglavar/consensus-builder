@@ -22,7 +22,7 @@
     const recordLabel = () => root.RecordLabel || (typeof require === 'function' ? require('./ui/record-label.js') : null);
     const isNumber = value => typeof value === 'number' && Number.isFinite(value);
     const { t, esc, moneyText, numberText, partyLabel, ownersText, sponsorLine, readingText, affectedRows,
-        lensSummaryHtml, RIGHT_TEXT, EFFECT_TEXT, STATER_TEXT, GRADE_TEXT } = root.AgreementPresentation || require('./agreement-presentation.js');
+        lensSummaryHtml, RIGHT_TEXT, EFFECT_TEXT, GRADE_TEXT } = root.AgreementPresentation || require('./agreement-presentation.js');
     const setup = () => root.ProposalApprovalSetup;
     const emptyLand = () => ({ inputs: { parcels: [], openGroundM2: 0 }, outputs: [] });
 
@@ -212,7 +212,7 @@
     function affectedEntry(snapshot, { compensated = false, onStreet = false, corner = false, vote = false } = {}) {
         const owed = vote || (compensated && (!onStreet || corner) && Array.isArray(snapshot.readings) && snapshot.readings.some(reading => reading.kind === 'boundary' && reading.grade === 'fail'));
         return { parcelId: idOf(snapshot.parcelId), effect: owed ? 'compensation' : 'waiver', rights: Array.isArray(snapshot.rights) ? snapshot.rights.slice() : [],
-            note: null, readings: Array.isArray(snapshot.readings) ? snapshot.readings.slice() : [], loss: null, considerationCents: 0 };
+            note: null, readings: Array.isArray(snapshot.readings) ? snapshot.readings.slice() : [], considerationCents: owed ? null : 0 };
     }
 
     // After measuring: a tick box per affected plot (those beyond a guide ticked), the plots already
@@ -234,26 +234,36 @@
         }).join('');
         const count = lots.filter(lot => ticked.has(idOf(lot.id)) && !isTaken(idOf(lot.id))).length;
         return `<fieldset class="agreement-fieldset agreement-neighbour-candidates" data-agreement-neighbour-candidates-list><legend>${esc(t('agreement.neighbours.candidates', 'Add affected plots to this agreement'))}</legend>`
-            + `<p class="agreement-hint">${esc(vote ? t('agreement.neighbours.candidatesVoteHint', 'Plots beyond a guide are ticked. Each is added as compensation with its readings; set its stated loss below.')
+            + `<p class="agreement-hint">${esc(vote ? t('agreement.neighbours.candidatesVoteHint', 'Plots beyond a guide are ticked. Each is added as compensation with its readings; leave payment blank to use the valuation method in Rules, or enter a fixed amount.')
                 : t('agreement.neighbours.candidatesHint', 'Plots beyond a guide are ticked. Each is added as a waiver with its readings; set its terms below.'))}</p>`
             + `<ul class="agreement-neighbour-candidates__list">${rows}</ul>`
             + `<button type="button" class="btn btn-primary" data-agreement-action="neighbours-add-ticked"${count ? '' : ' disabled'}>${esc(t('agreement.neighbours.addTicked', 'Add ticked plots ({{count}})', { count }))}</button></fieldset>`;
     }
 
-    // One affected parcel's terms: its case, the rights it gives, a note, its readings, a stated loss
-    // and who stated it, and the payment (derived from the loss for compensation with a stated loss).
-    // A community vote's Case offers compensation only (a waiver it still holds stays shown, refused).
+    // One affected parcel's terms: its case, the rights it gives, a note, its readings, and either
+    // a fixed payment (waiver, binding owners' agreement, or optional fixed offer on a vote) or empty
+    // on compensation to use the multiple and valuation method stated in Rules.
+    function compensationHintText(entry, multiple) {
+        if (entry.effect !== 'compensation') return '';
+        if (entry.considerationCents === null || entry.considerationCents === undefined) {
+            return t('agreement.neighbours.byMethodHint', 'No fixed amount: determined by the valuation method in Rules ({{multiple}}).', { multiple: multipleText(multiple) });
+        }
+        return t('agreement.neighbours.fixedHint', 'Fixed compensation amount (the multiplier in Rules is not applied on top).');
+    }
     function affectedRowHtml(entry, { currency = '', multiple = 10000, rights = null, names = new Map(), vote = false } = {}) {
         const id = idOf(entry.parcelId);
         const key = `affected-${id.replace(/[^A-Za-z0-9_-]/g, '_')}`;
         const field = (name, label, control) => `<label class="proposal-editor-field"><span>${esc(label)}</span>${control}</label>`;
         const select = (name, value, options) => `<select data-affected-field="${name}">${options.map(([option, text]) => `<option value="${esc(option)}"${option === value ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select>`;
         const given = new Set(Array.isArray(entry.rights) ? entry.rights : []);
-        const loss = entry.loss || null;
-        const derived = entry.effect === 'compensation' && loss && Number.isSafeInteger(loss.amountCents);
+        const compensation = entry.effect === 'compensation';
         const readings = Array.isArray(entry.readings) && entry.readings.length
             ? `<ul class="agreement-affected__readings" aria-label="${esc(t('agreement.neighbours.readings', 'Readings when added'))}">${entry.readings.map(reading => `<li>${esc(readingText(reading))}</li>`).join('')}</ul>`
             : `<p class="agreement-hint">${esc(t('agreement.neighbours.noReadings', 'No readings: added by its parcel id.'))}</p>`;
+        const paymentLabel = compensation
+            ? t('agreement.neighbours.fixedPayment', 'Fixed compensation amount (optional, {{currency}})', { currency })
+            : t('agreement.neighbours.payment', 'Payment to them ({{currency}})', { currency });
+        const hint = compensationHintText(entry, multiple);
         return `<li class="agreement-affected" data-agreement-affected="${esc(id)}"><fieldset class="agreement-fieldset" aria-labelledby="${key}-legend">`
             + `<legend id="${key}-legend">${esc(ownersText(id, rights, names) === partyLabel(id) ? partyLabel(id) : `${partyLabel(id)}: ${ownersText(id, rights, names)}`)}</legend>`
             + field('effect', t('agreement.neighbours.effectLabel', 'Case'), select('effect', entry.effect,
@@ -263,13 +273,9 @@
             + '</fieldset>'
             + field('note', t('agreement.neighbours.note', 'Note (which right, if another)'), `<input type="text" data-affected-field="note" value="${esc(entry.note || '')}" autocomplete="off">`)
             + readings
-            + field('loss', t('agreement.neighbours.loss', 'Stated loss in market value ({{currency}})', { currency }),
-                `<input type="number" min="0" step="0.01" data-affected-field="loss" value="${esc(loss ? centsText(loss.amountCents) : '')}">`)
-            + field('statedBy', t('agreement.neighbours.statedBy', 'Loss stated by'), select('statedBy', loss ? loss.statedBy : 'sponsor', [['sponsor', STATER_TEXT.sponsor()], ['valuer', STATER_TEXT.valuer()]]))
-            + field('valuerRef', t('agreement.neighbours.valuerRef', 'Valuer reference (optional)'), `<input type="text" data-affected-field="valuerRef" value="${esc(loss && loss.valuerRef || '')}" autocomplete="off">`)
-            + field('consideration', t('agreement.neighbours.payment', 'Payment to them ({{currency}})', { currency }),
-                `<input type="number" min="0" step="0.01" data-affected-field="consideration" value="${esc(centsText(entry.considerationCents))}"${derived ? ' readonly aria-readonly="true"' : ''}>`)
-            + (derived ? `<p class="agreement-hint" data-affected-derived>${esc(t('agreement.neighbours.derived', '{{multiple}} the stated loss, as Rules set it.', { multiple: multipleText(multiple) }))}</p>` : '')
+            + field('consideration', paymentLabel,
+                `<input type="number" min="0" step="0.01" data-affected-field="consideration" value="${esc(centsText(entry.considerationCents))}"${compensation ? ` placeholder="${esc(t('agreement.neighbours.byMethodPlaceholder', 'By valuation method'))}"` : ''}>`)
+            + (compensation ? `<p class="agreement-hint" data-affected-payment-hint>${esc(hint)}</p>` : '')
             + `<button type="button" class="btn btn-sm" data-affected-remove="${esc(id)}">${esc(t('agreement.neighbours.remove', 'Remove {{parcelId}} from the agreement', { parcelId: id }))}</button>`
             + '</fieldset></li>';
     }
@@ -281,25 +287,27 @@
         const list = entries.length
             ? `<ul class="agreement-affected-list" data-agreement-affected-list>${entries.map(entry => affectedRowHtml(entry, { currency, multiple, rights, names, vote })).join('')}</ul>`
             : `<p class="agreement-hint" data-agreement-affected-empty>${esc(t('agreement.neighbours.none', 'No affected neighbours yet.'))}</p>`;
-        return (vote ? `<p class="agreement-hint" data-agreement-neighbours-vote>${esc(t('agreement.neighbours.voteHint', 'A vote compensates neighbours without their consent, so they do not change how it passes. Plots on the voted street or in the voted block are voters, not compensated; a corner plot also on another street can be. Each payment is a term of the vote.'))}</p>` : '')
+        return (vote ? `<p class="agreement-hint" data-agreement-neighbours-vote>${esc(t('agreement.neighbours.voteHint', 'A vote compensates neighbours without their consent, so they do not change how it passes. Plots on the voted street or in the voted block are voters, not compensated; a corner plot also on another street can be. Compensation follows the multiplier and method in Rules unless a fixed amount is entered.'))}</p>` : '')
             + list + `<div class="agreement-neighbour-add"><label class="proposal-editor-field"><span>${esc(t('agreement.neighbours.byId', 'Add a neighbouring parcel by its id'))}</span>`
             + '<input type="text" data-agreement-neighbour-id autocomplete="off"></label>'
             + `<button type="button" class="btn" data-agreement-action="neighbour-add">${esc(t('agreement.neighbours.add', 'Add neighbour'))}</button></div>`;
     }
 
-    // Rules: the multiple of a neighbour's stated loss that compensation pays, a preset or another.
-    function neighbourCompensationHtml(terms) {
+    // Rules: the multiple of market-value loss and the valuation method for compensating neighbours.
+    function neighbourCompensationHtml(terms, { custom = false } = {}) {
         const api = recordApi();
         const preset = terms && terms.preset ? `${terms.preset.id}@${terms.preset.version}` : '';
-        const value = !terms ? '' : preset || 'custom';
-        const options = [['', t('agreement.neighbours.multiple.none', '1× the stated loss (none set)')],
+        const value = !terms ? '' : preset || (custom || terms.multipleBasisPoints !== 10000 ? 'custom' : '');
+        const options = [['', t('agreement.neighbours.multiple.none', '1× the market-value loss (none set)')],
             ...api.NEIGHBOUR_PRESETS.map(row => [`${row.id}@${row.version}`, PRESET_TEXT[row.id] ? PRESET_TEXT[row.id]() : row.id]),
             ['custom', t('agreement.neighbours.multiple.custom', 'Another multiple')]];
         const chosen = preset ? api.neighbourPreset(terms.preset.id, terms.preset.version) : null;
         return `<label class="proposal-editor-field"><span>${esc(t('agreement.neighbours.multiple.label', 'Compensation to neighbours'))}</span><select data-agreement-neighbour-preset>`
             + options.map(([option, text]) => `<option value="${esc(option)}"${option === value ? ' selected' : ''}>${esc(text)}</option>`).join('') + '</select></label>'
-            + `<label class="proposal-editor-field"${value === 'custom' ? '' : ' hidden'}><span>${esc(t('agreement.neighbours.multiple.value', 'Multiple of the stated loss'))}</span>`
+            + `<label class="proposal-editor-field"${value === 'custom' ? '' : ' hidden'}><span>${esc(t('agreement.neighbours.multiple.value', 'Multiple of market-value loss'))}</span>`
             + `<input type="number" min="0.01" step="0.01" data-agreement-neighbour-multiple value="${esc(terms ? String(terms.multipleBasisPoints / 10000) : '')}"></label>`
+            + `<label class="proposal-editor-field"><span>${esc(t('agreement.neighbours.method.label', 'Method for establishing market-value loss'))}</span>`
+            + `<input type="text" maxlength="${api.MAX_COMPENSATION_METHOD}" data-agreement-neighbour-method value="${esc(terms && terms.method ? terms.method : '')}" placeholder="${esc(t('agreement.neighbours.method.placeholder', 'e.g. RICS-nominated surveyor if disputed'))}" autocomplete="off"></label>`
             + (chosen ? `<p class="agreement-hint" data-agreement-neighbour-source><a class="cb-link cb-link--external" href="${esc(chosen.source.url)}" target="_blank" rel="noopener">${esc(chosen.source.name)}</a></p>` : '');
     }
 
@@ -441,13 +449,14 @@
         'affected-rights': () => t('agreement.errors.affectedRights', 'Tick at least one right each neighbour gives.'),
         'affected-note': () => t('agreement.errors.affectedNote', 'Say in the note which other right a neighbour gives.'),
         'affected-reading': () => t('agreement.errors.affectedReading', 'A neighbour’s readings name a kind or grade the app does not measure.'),
-        'affected-amount': () => t('agreement.errors.affectedAmount', 'A neighbour’s payment and stated loss must be amounts of at least 0, with who stated the loss.'),
-        'affected-loss-required': () => t('agreement.errors.affectedLossRequired', 'Compensation is a multiple of a stated loss: state each compensated neighbour’s loss.'),
-        'affected-consideration': () => t('agreement.errors.affectedConsideration', 'A compensated neighbour’s payment must be the set multiple of their stated loss.'),
+        'affected-amount': () => t('agreement.errors.affectedAmount', 'A neighbour’s payment must be an amount of at least 0.'),
+        'affected-amount-required': () => t('agreement.errors.affectedAmountRequired', 'A binding owners’ agreement needs a fixed compensation amount for each compensated neighbour.'),
         'affected-electorate': () => t('agreement.errors.affectedElectorate', 'Only an owners’ agreement or a community vote can carry affected neighbours.'),
         'affected-vote-waiver': () => t('agreement.errors.affectedVoteWaiver', 'A vote cannot take a waiver: choose compensation for every neighbour, or remove them.'),
         'affected-voter': () => t('agreement.errors.affectedVoter', 'A plot of the voted street or block is a voter (a corner plot also on another street aside): remove it from Neighbours.'),
-        'neighbour-multiple': () => t('agreement.errors.neighbourMultiple', 'Set a positive multiple of the stated loss for compensating neighbours.'),
+        'neighbour-multiple': () => t('agreement.errors.neighbourMultiple', 'Set a positive multiple of market-value loss for compensating neighbours.'),
+        'neighbour-method': () => t('agreement.errors.neighbourMethod', 'Describe the method for establishing market-value loss in plain text (up to 500 characters).'),
+        'neighbour-method-required': () => t('agreement.errors.neighbourMethodRequired', 'State the method for establishing market-value loss in Rules, or enter a fixed compensation amount for each neighbour.'),
         'no-designs': () => t('agreement.errors.noDesigns', 'Choose at least one design.'),
         'design-not-applied': () => t('agreement.errors.designNotApplied', 'Every design must be applied to the map.'),
         'no-inputs': () => t('agreement.errors.noInputs', 'The designs take no cadastral land.'),
@@ -1611,13 +1620,15 @@
                 if (target.checked) rights.add(target.dataset.affectedRight); else rights.delete(target.dataset.affectedRight);
                 entry.rights = [...rights].sort();
             }
-            entry.effect = value('effect');
+            const nextEffect = value('effect');
+            const changedEffect = nextEffect !== entry.effect;
+            entry.effect = nextEffect;
             entry.note = value('note').trim() || null;
-            // An amount being typed that is not one yet stays unreadable, so the validation names it.
-            const loss = cashCents(value('loss'));
-            entry.loss = loss === null ? null : { amountCents: loss, statedBy: value('statedBy'), valuerRef: value('valuerRef').trim() || null };
+            // For compensation, blank means governed by Rules (null); for a waiver, blank is 0.
+            // An amount being typed that is not a number yet stays NaN, so validation names it.
             const consideration = cashCents(value('consideration'));
-            entry.considerationCents = consideration === null ? 0 : consideration;
+            if (changedEffect && entry.effect === 'compensation' && consideration === 0) entry.considerationCents = null;
+            else entry.considerationCents = entry.effect === 'compensation' ? consideration : (consideration === null ? 0 : consideration);
         }
         function settlementHtml() {
             const terms = state.values.settlement, limit = api.contributionLimit({ approvalConfig: state.approvalConfig });
@@ -1631,7 +1642,7 @@
                 + valueHint
                 + `<label class="proposal-editor-field"${enabled ? '' : ' hidden'}><span>${esc(t('agreement.workflow.rate', 'Compensation per m² ({{currency}})', { currency: state.currency }))}</span><input type="range" min="0" max="${Math.max(100000, terms.rateCentsPerM2)}" step="100" value="${terms.rateCentsPerM2}" data-agreement-rate-slider><input type="number" min="0" max="100000000" step="0.01" value="${terms.rateCentsPerM2 / 100}" data-agreement-rate aria-label="${esc(t('agreement.workflow.rate', 'Compensation per m² ({{currency}})', { currency: state.currency }))}"></label>`
                 + (enabled && limit ? `<label class="proposal-editor-field"><span>${esc(t('agreement.workflow.contribution', 'Land contribution (%)'))}</span><input type="range" min="0" max="${limit}" step="1" value="${terms.contributionBasisPoints}" data-agreement-contribution><output data-agreement-contribution-value>${terms.contributionBasisPoints / 100}%</output></label><p class="agreement-hint">${esc(t('agreement.workflow.contributionHint', 'Compensation covers differences from the remaining land entitlement after this contribution.'))}</p>` : '')
-                + `<div data-agreement-neighbour-compensation>${neighbourCompensationHtml(state.values.neighbourCompensation)}</div>`;
+                + `<div data-agreement-neighbour-compensation>${neighbourCompensationHtml(state.values.neighbourCompensation, { custom: state.customMultiple })}</div>`;
         }
         function readRule() {
             const container = part('[data-agreement-rule-form]');
@@ -1696,7 +1707,7 @@
             const rules = source.querySelector('[data-approval-rules-card]'); if (owners && rules) container.appendChild(rules);
             // A vote settles no land; it keeps the multiple its compensated neighbours are paid.
             part('[data-agreement-settlement]').innerHTML = owners ? settlementHtml()
-                : state.values.electorate === 'community' ? `<div data-agreement-neighbour-compensation>${neighbourCompensationHtml(state.values.neighbourCompensation)}</div>` : '';
+                : state.values.electorate === 'community' ? `<div data-agreement-neighbour-compensation>${neighbourCompensationHtml(state.values.neighbourCompensation, { custom: state.customMultiple })}</div>` : '';
             renderLens();
             part('[data-agreement-binding-control]').hidden = !owners;
             part('[data-agreement-binding]').disabled = !owners;
@@ -1959,17 +1970,20 @@
                 }
                 if (target.matches('[data-affected-right], [data-affected-field]')) {
                     updateAffected(target);
-                    // Selects, tick boxes and a committed loss change what the row shows (the derived
-                    // payment and its note); other typed fields were taken as typed (input below).
-                    if (target.matches('select, [type="checkbox"], [data-affected-field="loss"]')) renderNeighbours();
+                    if (target.matches('select, [type="checkbox"]')) renderNeighbours();
                     renderPersons(); issues(); return;
                 }
                 if (target.matches('[data-agreement-neighbour-preset]')) {
                     state.multipleChosen = true;
+                    state.customMultiple = target.value === 'custom';
                     const chosen = recordApi().NEIGHBOUR_PRESETS.find(row => `${row.id}@${row.version}` === target.value);
-                    state.values.neighbourCompensation = chosen ? { multipleBasisPoints: chosen.multipleBasisPoints, preset: { id: chosen.id, version: chosen.version } }
-                        : target.value === 'custom' ? { multipleBasisPoints: state.values.neighbourCompensation?.multipleBasisPoints || 10000 } : null;
-                    part('[data-agreement-neighbour-compensation]').innerHTML = neighbourCompensationHtml(state.values.neighbourCompensation);
+                    const keptMethod = state.values.neighbourCompensation?.method?.trim() || null;
+                    state.values.neighbourCompensation = chosen
+                        ? { multipleBasisPoints: chosen.multipleBasisPoints, method: chosen.method, preset: { id: chosen.id, version: chosen.version } }
+                        : target.value === 'custom'
+                            ? { multipleBasisPoints: state.values.neighbourCompensation?.multipleBasisPoints || 10000, ...(keptMethod ? { method: keptMethod } : {}) }
+                            : (keptMethod ? { multipleBasisPoints: 10000, method: keptMethod } : null);
+                    part('[data-agreement-neighbour-compensation]').innerHTML = neighbourCompensationHtml(state.values.neighbourCompensation, { custom: state.customMultiple });
                     part('[data-agreement-neighbour-preset]').focus();
                     renderNeighbours(); renderPersons(); issues(); return;
                 }
@@ -2083,25 +2097,36 @@
             const target = event.target, terms = state.values.settlement;
             if (target.matches('[data-affected-field]:not(select)')) {
                 updateAffected(target);
-                // A compensation's payment follows its stated loss as it is typed (read-only while it does).
                 const row = target.closest('[data-agreement-affected]');
-                try {
-                    const settled = draft().affected.find(entry => idOf(entry.parcelId) === row.dataset.agreementAffected);
-                    const payment = row.querySelector('[data-affected-field="consideration"]');
-                    const derived = !!settled && settled.effect === 'compensation' && !!settled.loss && Number.isSafeInteger(settled.loss.amountCents);
-                    if (payment !== target) {
-                        payment.readOnly = derived;
-                        if (derived) { payment.setAttribute('aria-readonly', 'true'); payment.value = centsText(settled.considerationCents); }
-                        else payment.removeAttribute('aria-readonly');
-                    }
-                } catch (_) { /* the validation names the problem */ }
+                const entry = state.values.affected.find(item => idOf(item.parcelId) === row?.dataset.agreementAffected);
+                const hint = row?.querySelector('[data-affected-payment-hint]');
+                if (entry && hint) hint.textContent = compensationHintText(entry, api.lossMultipleOf({ neighbourCompensation: state.values.neighbourCompensation }));
                 renderPersons(); issues(); return;
             }
             if (target.matches('[data-agreement-neighbour-multiple]')) {
                 state.multipleChosen = true;
                 const multiple = Number(target.value);
-                state.values.neighbourCompensation = { multipleBasisPoints: target.value.trim() && Number.isFinite(multiple) ? Math.round(multiple * 10000) : NaN };
+                const keptMethod = state.values.neighbourCompensation?.method?.trim() || null;
+                state.values.neighbourCompensation = {
+                    multipleBasisPoints: target.value.trim() && Number.isFinite(multiple) ? Math.round(multiple * 10000) : NaN,
+                    ...(keptMethod ? { method: keptMethod } : {})
+                };
                 renderNeighbours(); renderPersons(); issues(); return;
+            }
+            if (target.matches('[data-agreement-neighbour-method]')) {
+                state.multipleChosen = true;
+                const method = target.value.trim() || null;
+                const prev = state.values.neighbourCompensation;
+                if (!method && (!prev || (!prev.preset && prev.multipleBasisPoints === 10000))) {
+                    state.values.neighbourCompensation = null;
+                } else {
+                    state.values.neighbourCompensation = {
+                        multipleBasisPoints: prev ? prev.multipleBasisPoints : 10000,
+                        ...(prev?.preset ? { preset: prev.preset } : {}),
+                        ...(method ? { method } : {})
+                    };
+                }
+                issues(); return;
             }
             if (target.matches('[data-agreement-funding-target]')) { state.values.funding.targetInput = target.value; const amount = api.parseUsdc(target.value); state.values.funding.targetUsdcAtomic = amount === null ? '' : String(amount); issues(); return; }
             if (target.matches('[data-agreement-rate-slider]')) {

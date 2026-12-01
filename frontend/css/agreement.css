@@ -613,6 +613,79 @@ button.apartment-round-overview__level:focus-visible { outline: 2px solid var(--
     }
 }
 
+/* Local-only compensation estimator in the agreement panel's Affected neighbours section. */
+.agreement-compensation-estimator {
+    display: grid;
+    gap: var(--cb-space-2);
+    margin-top: var(--cb-space-2);
+    padding: var(--cb-space-2) var(--cb-space-3);
+    border: 1px solid var(--cb-line);
+    border-radius: var(--cb-radius-md);
+    background: var(--cb-surface-2);
+    min-width: 0;
+}
+.agreement-compensation-estimator__title {
+    margin: 0;
+    font-size: var(--cb-text-sm);
+    font-weight: var(--cb-weight-semibold);
+    color: var(--cb-text-strong);
+}
+.agreement-compensation-estimator__controls {
+    display: grid;
+    gap: var(--cb-space-1);
+    min-width: 0;
+}
+.agreement-compensation-estimator__field {
+    display: grid;
+    gap: var(--cb-space-1);
+    min-width: 0;
+    font-size: var(--cb-text-sm);
+}
+.agreement-compensation-estimator__field input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    accent-color: var(--cb-primary);
+}
+.agreement-compensation-estimator__field input[type="range"]:focus-visible {
+    outline: 2px solid var(--cb-primary);
+    outline-offset: 2px;
+}
+.agreement-compensation-estimator__field input[type="number"] {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.agreement-compensation-estimator__output {
+    font-size: var(--cb-text-sm);
+    font-weight: var(--cb-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--cb-text-strong);
+}
+.agreement-compensation-row {
+    display: grid;
+    gap: var(--cb-space-1);
+    min-width: 7.5rem;
+    text-align: left;
+    white-space: normal;
+}
+.agreement-compensation-row__field {
+    display: grid;
+    gap: 2px;
+    font-size: var(--cb-text-xs);
+    color: var(--cb-text-muted);
+}
+.agreement-compensation-row__field input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.agreement-compensation-row__payout {
+    font-size: var(--cb-text-xs);
+    font-weight: var(--cb-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--cb-text-strong);
+}
+
 /* ---- The Agreements list (a CbDialog) ---- */
 .agreement-list-body {
     display: flex;

@@ -32,13 +32,14 @@
     // without their consent. The rights a neighbour gives, a closed list ('other' needs a note).
     const AFFECTED_EFFECTS = ['waiver', 'compensation'];
     const AFFECTED_RIGHTS = ['daylight', 'sunlight', 'outlook', 'garden', 'privacy', 'other'];
-    // Who stated a compensation's loss in market value: never a value the app derives from its readings.
-    const LOSS_STATERS = ['sponsor', 'valuer'];
+    const MAX_COMPENSATION_METHOD = 500;
     // The Effects on neighbours readings a snapshot may name (planning/neighbour-effects.js KINDS) and
     // their grades (beyond a guide, below its level within its allowance, minor, a crossed first check).
     const READING_KINDS = ['garden', 'sunlight', 'sky', 'noSky', 'angle', 'splay', 'distance', 'boundary'];
     const READING_GRADES = ['fail', 'below', 'minor', 'screen'];
-    // Compensation is a multiple of the stated loss, in basis points of it; 1× when the rule sets none.
+    // Compensation is a multiple of market-value loss, in basis points of it (1× when the rule sets
+    // none), paired with the method for establishing that loss. Individual neighbours may omit a fixed
+    // payment (governed by the multiple and method) or state a fixed amount directly (no multiplier).
     // A preset names a published figure; `verified: false` until its citation has been checked.
     // Strong Suburbs (checked against the text 2026-11-27): neighbours on other streets are eligible
     // where building rises over 30° from their plot's boundary (para. 54); the implementer's first
@@ -47,6 +48,7 @@
     // offer, else on the implementer (para. 57). The figure did not change, so the version stays.
     const NEIGHBOUR_PRESETS = Object.freeze([Object.freeze({
         id: 'gb-strong-suburbs', version: '2026-11-27', multipleBasisPoints: 15000, verified: true,
+        method: 'Proposer’s offer, or binding assessment of market-value loss by a RICS-nominated surveyor if disputed (paras 55–57).',
         source: Object.freeze({ name: 'Policy Exchange, Strong Suburbs (2021), paras 54–57 (p. 54): a first offer of 150% of the loss of market value to neighbours on other streets built over beyond 30° from their boundary; a RICS-nominated surveyor\'s second assessment binds both, its £2000 fee paid by the neighbour when it is at most the offer, else by the implementer',
             url: 'https://policyexchange.org.uk/wp-content/uploads/2022/10/Strong-Suburbs.pdf' })
     })]);
@@ -59,16 +61,16 @@
     const SOURCE_COMPENSATION = Object.freeze({ preset: 'gb-strong-suburbs',
         rules: ['gb-street-vote-strong-suburbs', 'gb-block-vote-create-mews'], codes: ['gb-strong-suburbs-street-code', 'gb-create-mews-block-code'] });
     /**
-     * The multiple a community vote starts with when none is given: its source's preset when its
-     * ballot rule or a code its plan claims states one, else null (1×). The author may change it.
+     * The compensation rule a community vote starts with when none is given: its source's preset when
+     * its ballot rule or a code its plan claims states one, else null (1×). The author may change it.
      * @param voting the vote's consultation.voting, or null; planContent the plan/v1 content, or null
-     * @returns {{ multipleBasisPoints, preset: { id, version } } | null}
+     * @returns {{ multipleBasisPoints, method, preset: { id, version } } | null}
      */
     function defaultNeighbourCompensation({ voting = null, planContent = null } = {}) {
         const stated = SOURCE_COMPENSATION.rules.includes(voting?.rule?.id)
             || (Array.isArray(planContent?.codes) && planContent.codes.some(code => SOURCE_COMPENSATION.codes.includes(code?.id)));
         const preset = stated ? NEIGHBOUR_PRESETS.filter(row => row.id === SOURCE_COMPENSATION.preset).at(-1) : null;
-        return preset ? { multipleBasisPoints: preset.multipleBasisPoints, preset: { id: preset.id, version: preset.version } } : null;
+        return preset ? { multipleBasisPoints: preset.multipleBasisPoints, method: preset.method, preset: { id: preset.id, version: preset.version } } : null;
     }
     const regimes = () => root.ProposalApprovalRegimes
         || (typeof require === 'function' ? require('./proposals/approval-regimes.js') : null);
@@ -313,9 +315,11 @@
         return { inputs: rows(raw.inputs, 'parcelId', 'input parcel'), outputs: rows(raw.outputs, 'output', 'output') };
     }
 
-    // Affected parcels: [{ parcelId, effect, rights, note, readings, loss, considerationCents }], in
-    // the given order. Only an unusable shape throws (section 'neighbours'); kinds, amounts and the
-    // rest are kept as given for affectedIssues to report. An agreement without any has [].
+    // Affected parcels: [{ parcelId, effect, rights, note, readings, considerationCents }], in the
+    // given order. Only an unusable shape throws (section 'neighbours'); kinds, amounts and the rest
+    // are kept as given for affectedIssues to report. For compensation, null means governed by
+    // rule.neighbourCompensation (multiple + valuation method); an integer is a fixed payment without
+    // the multiplier applied. An agreement without any has [].
     function affectedOf(list) {
         if (list === undefined || list === null) return [];
         if (!Array.isArray(list)) fail('Affected parcels must be a list.', 'neighbours');
@@ -328,9 +332,9 @@
             seen.add(parcelId);
             if (!Array.isArray(entry.rights)) fail(`Affected parcel ${parcelId} needs the list of rights it gives.`, 'neighbours');
             if (entry.readings != null && !Array.isArray(entry.readings)) fail(`The readings of affected parcel ${parcelId} must be a list.`, 'neighbours');
-            if (entry.loss != null && !isObject(entry.loss)) fail(`The stated loss of affected parcel ${parcelId} must be an object.`, 'neighbours');
             const rights = [...new Set(entry.rights.map(right => (typeof right === 'string' ? right.trim() : right)))]
                 .sort((a, b) => compare(String(a), String(b)));
+            const hasAmount = entry.considerationCents !== undefined && entry.considerationCents !== null;
             return {
                 parcelId,
                 effect: entry.effect,
@@ -339,24 +343,26 @@
                 readings: (entry.readings || []).map(reading => (isObject(reading)
                     ? { kind: reading.kind, before: reading.before ?? null, after: reading.after ?? null, guide: reading.guide ?? null, grade: reading.grade ?? null }
                     : fail(`A reading of affected parcel ${parcelId} is invalid.`, 'neighbours'))),
-                loss: entry.loss == null ? null : { amountCents: entry.loss.amountCents, statedBy: entry.loss.statedBy, valuerRef: textOf(entry.loss.valuerRef) },
-                considerationCents: entry.considerationCents ?? 0
+                considerationCents: hasAmount ? entry.considerationCents : (entry.effect === 'compensation' ? null : 0)
             };
         });
     }
 
-    // The multiple of a stated loss that compensation pays, in basis points (10000 = 1×, none set).
+    // The multiple of market-value loss that compensation pays, in basis points (10000 = 1×, none set).
     function lossMultipleOf(rule) {
         const value = rule?.neighbourCompensation?.multipleBasisPoints;
         return value === undefined || value === null ? BASIS_POINTS : value;
     }
-    // What an affected parcel's party is paid: by compensation with a stated loss, the rule's multiple
-    // of that loss in whole cents; otherwise the amount the agreement states.
-    function considerationOf(entry, rule) {
-        if (entry.effect === 'compensation' && entry.loss && Number.isSafeInteger(entry.loss.amountCents)) {
-            return Math.round(entry.loss.amountCents * lossMultipleOf(rule) / BASIS_POINTS);
-        }
-        return entry.considerationCents;
+    // How market-value loss is established for rule-based compensation, or null when unstated.
+    function compensationMethodOf(rule) {
+        const terms = rule?.neighbourCompensation;
+        if (!isObject(terms)) return null;
+        return textOf(terms.method);
+    }
+    // What an affected parcel's party is paid as a fixed sum: whole cents when stated, else null
+    // (compensation determined later under rule.neighbourCompensation).
+    function considerationOf(entry) {
+        return entry && entry.considerationCents !== null && entry.considerationCents !== undefined ? entry.considerationCents : null;
     }
 
     // A unit value as the ledger counts it: whole cents of at least 0, else null (unknown).
@@ -801,19 +807,19 @@
     // By value: each party is entitled to the share of the distributed land's value that matches the
     // value it put in; it receives the entitlement minus the value it got, and pays the scheme's
     // share of its value gain (the entitlement minus the value it put in). Lines need every value.
-    // Each affected parcel's party is paid its consideration by the sponsor, whatever the land
-    // settlement; a compensation's consideration follows from its stated loss (considerationOf).
-    // A community vote derives the same consideration as a term of the vote: it moves no cash.
+    // Each affected parcel's party is paid its fixed consideration by the sponsor in an owners'
+    // agreement, whatever the land settlement; compensation determined by method has no cash line.
+    // A community vote moves no cash: its compensation terms stay on the vote record.
     function settle(raw) {
         const agreement = normalize(raw);
         const terms = agreement.rule.settlement;
         agreement.money.lines = [];
-        if (!['owners', 'community'].includes(agreement.rule.electorate)) return agreement;
-        agreement.affected.forEach(entry => { entry.considerationCents = considerationOf(entry, agreement.rule); });
         if (agreement.rule.electorate !== 'owners') return agreement;
         const lines = landLines(agreement, terms);
         agreement.affected.forEach(entry => {
-            if (entry.considerationCents !== 0) lines.push({ ownerKey: partyKey(entry.parcelId), amountCents: entry.considerationCents });
+            if (isCents(entry.considerationCents) && entry.considerationCents > 0) {
+                lines.push({ ownerKey: partyKey(entry.parcelId), amountCents: entry.considerationCents });
+            }
         });
         agreement.money.lines = lines;
         return agreement;
@@ -862,12 +868,13 @@
     const isReadingNumber = value => value === null || finite(value);
     /**
      * The terms of the affected parcels (section 'neighbours'): each is no input parcel, names a known
-     * effect and at least one known right ('other' with a note), carries well-formed readings, whole
-     * non-negative cents and a known stater of its loss; compensation under a multiple other than 1×
-     * states a loss, and its consideration is that multiple of it. The rule's multiple is positive
-     * and, when it names a preset, the preset's. A community vote takes compensation only (paid
-     * without consent, so the vote's rule is unchanged) and never a plot of the block or the street
-     * that votes, a street's corner plot aside: its owners are voters. Empty without neighbours.
+     * effect and at least one known right ('other' with a note), carries well-formed readings, and
+     * either states a whole non-negative consideration directly (required for waivers and for binding
+     * owners' agreements) or leaves compensation null to be determined by rule.neighbourCompensation
+     * (multiple + valuation method). The rule's multiple is positive, its method (when given) is plain
+     * text, and when it names a preset its multiple matches the preset. A community vote takes
+     * compensation only (paid without consent, so the vote's rule is unchanged) and never a plot of
+     * the block or the street that votes, a street's corner plot aside: its owners are voters.
      * @returns {{ code, message, section, parcelId? }[]}
      */
     function affectedIssues(raw) {
@@ -879,13 +886,19 @@
         const compensates = electorate === 'owners' || electorate === 'community';
         if (terms != null) {
             if (!compensates) add('neighbour-multiple', 'Only an owners’ agreement or a community vote compensates neighbours.');
-            else if (!isObject(terms) || Object.keys(terms).some(key => !['multipleBasisPoints', 'preset'].includes(key))
+            else if (!isObject(terms) || Object.keys(terms).some(key => !['multipleBasisPoints', 'method', 'preset'].includes(key))
                 || !(Number.isSafeInteger(terms.multipleBasisPoints) && terms.multipleBasisPoints > 0)) {
-                add('neighbour-multiple', 'The multiple of a neighbour’s stated loss must be a positive number of basis points (10000 is 1×).');
-            } else if (terms.preset != null) {
-                const preset = isObject(terms.preset) ? neighbourPreset(terms.preset.id, terms.preset.version) : null;
-                if (!preset) add('neighbour-multiple', 'The neighbour compensation names an unknown preset.');
-                else if (preset.multipleBasisPoints !== terms.multipleBasisPoints) add('neighbour-multiple', `${preset.id} (${preset.version}) sets a multiple of ${preset.multipleBasisPoints / BASIS_POINTS}×.`);
+                add('neighbour-multiple', 'The multiple of a neighbour’s market-value loss must be a positive number of basis points (10000 is 1×).');
+            } else {
+                if (terms.method !== undefined && terms.method !== null
+                    && (typeof terms.method !== 'string' || !terms.method.trim() || terms.method.trim().length > MAX_COMPENSATION_METHOD)) {
+                    add('neighbour-method', `Describe the method for establishing market-value loss in plain text (up to ${MAX_COMPENSATION_METHOD} characters).`);
+                }
+                if (terms.preset != null) {
+                    const preset = isObject(terms.preset) ? neighbourPreset(terms.preset.id, terms.preset.version) : null;
+                    if (!preset) add('neighbour-multiple', 'The neighbour compensation names an unknown preset.');
+                    else if (preset.multipleBasisPoints !== terms.multipleBasisPoints) add('neighbour-multiple', `${preset.id} (${preset.version}) sets a multiple of ${preset.multipleBasisPoints / BASIS_POINTS}×.`);
+                }
             }
         }
         if (!agreement.affected.length) return issues;
@@ -894,14 +907,16 @@
             return issues;
         }
         const inputIds = new Set(agreement.inputs.parcels.map(parcel => parcel.parcelId));
-        const multiple = lossMultipleOf(agreement.rule);
+        const method = compensationMethodOf(agreement.rule);
         const vote = electorate === 'community';
+        const bindingOwners = electorate === 'owners' && agreement.rule.binding === true;
         const voting = vote ? agreement.consultation?.voting : null;
         const blockIds = new Set(voting?.block?.parcelIds || []);
         // The voted street's plots vote (paras 51–52); its corner plots are also on another street
         // and may be compensated like a house not on the street (para 80.3).
         const corners = new Set((voting?.street?.corners || []).map(row => row.parcelId));
         const streetIds = new Set((voting?.street?.parcelIds || []).filter(id => !corners.has(id)));
+        let needsMethod = false;
         agreement.affected.forEach(entry => {
             const id = entry.parcelId;
             if (inputIds.has(id)) add('affected-input', `Parcel ${id} is an input parcel: its owners are already parties and cannot also be an affected neighbour.`, id);
@@ -916,17 +931,18 @@
                 || ![reading.before, reading.after, reading.guide].every(isReadingNumber))) {
                 add('affected-reading', `A reading of affected parcel ${id} names an unknown kind or grade, or a value that is not a number.`, id);
             }
-            if (!isCents(entry.considerationCents)) add('affected-amount', `The consideration of affected parcel ${id} must be whole cents of at least 0.`, id);
-            if (entry.loss && (!isCents(entry.loss.amountCents) || !LOSS_STATERS.includes(entry.loss.statedBy))) {
-                add('affected-amount', `The stated loss of affected parcel ${id} needs whole cents of at least 0 and who stated it (${LOSS_STATERS.join(' or ')}).`, id);
-            }
-            if (entry.effect === 'compensation' && !entry.loss && multiple !== BASIS_POINTS) {
-                add('affected-loss-required', `Compensation to affected parcel ${id} is a multiple of a stated loss: state the loss and who stated it.`, id);
-            }
-            if (entry.effect === 'compensation' && entry.loss && isCents(entry.loss.amountCents) && entry.considerationCents !== considerationOf(entry, agreement.rule)) {
-                add('affected-consideration', `The compensation of affected parcel ${id} must be ${multiple / BASIS_POINTS}× its stated loss.`, id);
+            if (entry.effect === 'waiver') {
+                if (!isCents(entry.considerationCents)) add('affected-amount', `The consideration of affected parcel ${id} must be whole cents of at least 0.`, id);
+            } else if (entry.effect === 'compensation') {
+                if (entry.considerationCents === null) {
+                    if (bindingOwners) add('affected-amount-required', `A binding owners’ agreement needs a fixed compensation amount for affected parcel ${id}.`, id);
+                    else if (!method) needsMethod = true;
+                } else if (!isCents(entry.considerationCents)) {
+                    add('affected-amount', `The compensation of affected parcel ${id} must be whole cents of at least 0, or empty to use the valuation method.`, id);
+                }
             }
         });
+        if (needsMethod) add('neighbour-method-required', 'State the method for establishing market-value loss in Rules, or enter a fixed compensation amount for each neighbour.');
         return issues;
     }
 
@@ -1317,8 +1333,8 @@
         rightsFromInputs, approvalSubject, stableStringify, published, publishedCid, consultationOf, participationUrl,
         planReference, matchesPlan, PARTY_PREFIX, partyKey, parcelOfParty, partyName, landParties, defaultAllocations, outputParcels, settle, landBalance, contributionLimit, settlementValid, DEFAULT_SETTLEMENT,
         METHODS, schemeOf, schemeCheck, settlementIssues, valueGainOf,
-        AFFECTED_EFFECTS, AFFECTED_RIGHTS, LOSS_STATERS, READING_KINDS, READING_GRADES, NEIGHBOUR_PRESETS, neighbourPreset, defaultNeighbourCompensation,
-        affectedIssues, lossMultipleOf, considerationOf, waiverParcelIds,
+        AFFECTED_EFFECTS, AFFECTED_RIGHTS, MAX_COMPENSATION_METHOD, READING_KINDS, READING_GRADES, NEIGHBOUR_PRESETS, neighbourPreset, defaultNeighbourCompensation,
+        affectedIssues, lossMultipleOf, compensationMethodOf, considerationOf, waiverParcelIds,
         MAX_LENSES, lensThresholdOf, lensRuleError,
         MAX_CONTRACT_BYTES, parseUsdc, formatUsdc, fundingError, crowdfundingError, apartmentUnitKey, apartmentTermsHash, apartmentLocator, apartmentUnitLocator
     };

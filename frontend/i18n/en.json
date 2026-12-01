@@ -8401,7 +8401,7 @@
             "noGuides": "This place states no neighbour guides, so nothing is measured: add a neighbouring parcel by its id.",
             "candidates": "Add affected plots to this agreement",
             "candidatesHint": "Plots beyond a guide are ticked. Each is added as a waiver with its readings, or as owed compensation where the plan's street code says so; set its terms below.",
-            "candidatesVoteHint": "Plots beyond a guide are ticked. Each is added as compensation with its readings; set its stated loss below.",
+            "candidatesVoteHint": "Plots beyond a guide are ticked. Each is added as compensation with its readings; leave payment blank to use the valuation method in Rules, or enter a fixed amount.",
             "candidate": "Parcel {{parcelId}}, {{grade}}",
             "added": "already in this agreement",
             "isInput": "an input parcel",
@@ -8411,7 +8411,7 @@
             "byId": "Add a neighbouring parcel by its id",
             "add": "Add neighbour",
             "none": "No affected neighbours yet.",
-            "voteHint": "A vote compensates neighbours without their consent, so they do not change how it passes. Plots on the voted street or in the voted block are voters, not compensated; a corner plot also on another street can be. Each payment is a term of the vote.",
+            "voteHint": "A vote compensates neighbours without their consent, so they do not change how it passes. Plots on the voted street or in the voted block are voters, not compensated; a corner plot also on another street can be. Compensation follows the multiplier and method in Rules unless a fixed amount is entered.",
             "party": "Neighbour",
             "effectLabel": "Case",
             "effect": {
@@ -8437,26 +8437,36 @@
                 "minor": "a minor loss",
                 "screen": "a first check crossed"
             },
-            "loss": "Stated loss in market value ({{currency}})",
-            "statedBy": "Loss stated by",
-            "stater": {
-                "sponsor": "Sponsor’s estimate",
-                "valuer": "Valuer"
-            },
-            "valuerRef": "Valuer reference (optional)",
             "payment": "Payment to them ({{currency}})",
-            "derived": "{{multiple}} the stated loss, as Rules set it.",
             "remove": "Remove {{parcelId}} from the agreement",
-            "lossColumn": "Stated loss",
             "paymentColumn": "Neighbour’s payment",
-            "multipleTerm": "Compensation is {{multiple}} the stated loss.",
-            "voteTerms": "Terms of the vote: if it passes, the sponsor pays each compensated neighbour the amount shown. Compensation needs no neighbour’s consent and does not change how the vote passes.",
+            "multipleTerm": "Compensation is {{multiple}} the market-value loss.",
+            "voteTerms": "Terms of the vote: if it passes, the sponsor pays each compensated neighbour under these terms. Compensation needs no neighbour’s consent and does not change how the vote passes.",
             "multiple": {
                 "label": "Compensation to neighbours",
-                "none": "1× the stated loss (none set)",
+                "none": "1× the market-value loss (none set)",
                 "strongSuburbs": "Strong Suburbs: 150% of the loss in market value (paras 54–57)",
                 "custom": "Another multiple",
-                "value": "Multiple of the stated loss"
+                "value": "Multiple of market-value loss"
+            },
+            "fixedPayment": "Fixed compensation amount (optional, {{currency}})",
+            "byMethodPlaceholder": "By valuation method",
+            "byMethodHint": "No fixed amount: determined by the valuation method in Rules ({{multiple}}).",
+            "fixedHint": "Fixed compensation amount (the multiplier in Rules is not applied on top).",
+            "paymentByMethod": "By valuation method ({{multiple}})",
+            "methodTerm": "Valuation method: {{method}}",
+            "method": {
+                "label": "Method for establishing market-value loss",
+                "placeholder": "e.g. RICS-nominated surveyor if disputed"
+            },
+            "estimate": {
+                "title": "Estimate compensation",
+                "loss": "Assumed market-value loss ({{currency}})",
+                "output": "Estimated compensation ({{multiple}}): {{amount}} per plot",
+                "note": "Estimate only — based on the loss you enter. Not part of the agreement.",
+                "rowLoss": "Assumed loss ({{currency}})",
+                "rowLossFor": "Assumed market-value loss for {{party}} ({{currency}})",
+                "rowPayout": "Est. {{amount}} ({{multiple}})"
             }
         },
         "funding": {
@@ -8708,14 +8718,12 @@
             "affectedRights": "Tick at least one right each neighbour gives.",
             "affectedNote": "Say in the note which other right a neighbour gives.",
             "affectedReading": "A neighbour’s readings name a kind or grade the app does not measure.",
-            "affectedAmount": "A neighbour’s payment and stated loss must be amounts of at least 0, with who stated the loss.",
-            "affectedLossRequired": "Compensation is a multiple of a stated loss: state each compensated neighbour’s loss.",
-            "affectedConsideration": "A compensated neighbour’s payment must be the set multiple of their stated loss.",
+            "affectedAmount": "A neighbour’s payment must be an amount of at least 0.",
             "affectedElectorate": "Only an owners’ agreement or a community vote can carry affected neighbours.",
             "affectedVoteWaiver": "A vote cannot take a waiver: choose compensation for every neighbour, or remove them.",
             "affectedVoter": "A plot of the voted street or block is a voter (a corner plot also on another street aside): remove it from Neighbours.",
             "streetPlotsMissing": "The voted street does not list the plots along it: untick it, or pick it again with Street here.",
-            "neighbourMultiple": "Set a positive multiple of the stated loss for compensating neighbours.",
+            "neighbourMultiple": "Set a positive multiple of market-value loss for compensating neighbours.",
             "consultationOrganiser": "Enter an organiser website or a valid did:web identifier.",
             "consultationParticipationUrl": "Enter an HTTPS participation URL without credentials.",
             "eligibilityNoHouses": "The plan raises no existing building with a mansard, so this street vote has nothing to cover.",
@@ -8757,7 +8765,10 @@
             "schemeRule": "{{reason}}",
             "householdsTooFew": "This ballot rule needs at least {{min}} households; the voter list has {{households}}.",
             "longResidentsMissing": "This ballot rule counts the residents registered at their address for at least {{years}} years: give their years at the address in the voter list.",
-            "blockMissing": "This ballot rule is held on a block: form the block that holds the plan’s land with (Re)form blocks in the Parcel blocks section, then name it here."
+            "blockMissing": "This ballot rule is held on a block: form the block that holds the plan’s land with (Re)form blocks in the Parcel blocks section, then name it here.",
+            "affectedAmountRequired": "A binding owners’ agreement needs a fixed compensation amount for each compensated neighbour.",
+            "neighbourMethod": "Describe the method for establishing market-value loss in plain text (up to 500 characters).",
+            "neighbourMethodRequired": "State the method for establishing market-value loss in Rules, or enter a fixed compensation amount for each neighbour."
         },
         "warnings": {
             "ruleNotReady": "The rule cannot be evaluated yet: {{reason}}",
@@ -9185,7 +9196,11 @@
         "daySun": "in sun: {{before}} of the garden before, {{after}} after",
         "dayHours": "Hours of sun on {{date}}, garden average: {{before}} h before, {{after}} h after",
         "dayNone": "This plot has no garden to show.",
-        "dayFailed": "The garden’s day could not be shown: {{reason}}"
+        "dayFailed": "The garden’s day could not be shown: {{reason}}",
+        "estimateTitle": "Estimate compensation",
+        "estimateLoss": "Assumed market-value loss ({{currency}})",
+        "estimateOutput": "Estimated compensation ({{multiple}}): {{amount}}",
+        "estimateNote": "Estimate only — based on the loss you enter. Not part of any agreement."
     },
     "permittedCheck": {
         "heightUnknown": "Height {{measured}}: the limit depends on the existing height, which is not recorded",

@@ -84,5 +84,17 @@
 .neighbour-effect-day--gained { fill: var(--cb-success); }
 .neighbour-effect-day--shade { fill: var(--cb-text-muted); }
 
+/* Local-only compensation estimator under a plot eligible for boundary compensation. */
+.neighbour-effects__estimate-item { list-style: none; margin: var(--cb-space-1) 0 0; }
+.neighbour-effects__estimate { font-size: var(--cb-text-xs); }
+.neighbour-effects__estimate summary { cursor: pointer; font-weight: 600; }
+.neighbour-effects__estimate-panel { display: grid; gap: var(--cb-space-1); margin-top: var(--cb-space-1); }
+.neighbour-effects__estimate-label { display: grid; gap: var(--cb-space-1); }
+.neighbour-effects__estimate-slider { width: 100%; min-width: 0; accent-color: var(--cb-primary); }
+.neighbour-effects__estimate-slider:focus-visible { outline: 2px solid var(--cb-primary); outline-offset: 2px; }
+.neighbour-effects__estimate-input { width: 100%; min-width: 0; box-sizing: border-box; }
+.neighbour-effects__estimate-output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.neighbour-effects__estimate-note { margin: 0; opacity: 0.8; }
+
 /* The Effects button and section on a plan or design card (js/ui/plan-analysis-controls.js effects). */
 .plan-effects { margin-top: var(--cb-space-2); }

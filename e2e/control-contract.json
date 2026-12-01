@@ -2777,21 +2777,6 @@
       "markup": "<input type=\"text\" data-affected-field=\"note\" value=\"${esc(entry.note || '')}\" autocomplete=\"off\">"
     },
     {
-      "id": "control-b37123383b45d5-1",
-      "source": "js/agreement-dialog.js",
-      "markup": "<input type=\"number\" min=\"0\" step=\"0.01\" data-affected-field=\"loss\" value=\"${esc(loss ? centsText(loss.amountCents) : '')}\">"
-    },
-    {
-      "id": "control-02a521c8aa0d84-1",
-      "source": "js/agreement-dialog.js",
-      "markup": "<input type=\"text\" data-affected-field=\"valuerRef\" value=\"${esc(loss && loss.valuerRef || '')}\" autocomplete=\"off\">"
-    },
-    {
-      "id": "control-a4d6c584525d1d-1",
-      "source": "js/agreement-dialog.js",
-      "markup": "<input type=\"number\" min=\"0\" step=\"0.01\" data-affected-field=\"consideration\" value=\"${esc(centsText(entry.considerationCents))}\"${derived ? ' readonly aria-readonly=\"true\"' : ''}>"
-    },
-    {
       "id": "control-c6677c806d3dd4-1",
       "source": "js/agreement-dialog.js",
       "markup": "<button type=\"button\" class=\"btn btn-sm\" data-affected-remove=\"${esc(id)}\">"
@@ -14930,6 +14915,41 @@
       "markup": "<a href=\"1/vocabulary.jsonld\">",
       "interaction": "click",
       "controlType": "link"
+    },
+    {
+      "id": "control-cf5469ddfd1974-1",
+      "source": "js/agreement-dialog.js",
+      "markup": "<input type=\"number\" min=\"0\" step=\"0.01\" data-affected-field=\"consideration\" value=\"${esc(centsText(entry.considerationCents))}\"${compensation ? ` placeholder=\"${esc(t('agreement.neighbours.byMethodPlaceholder', 'By valuation method'))}\"` : ''}>"
+    },
+    {
+      "id": "control-819d439910de18-1",
+      "source": "js/agreement-dialog.js",
+      "markup": "<input type=\"text\" maxlength=\"${api.MAX_COMPENSATION_METHOD}\" data-agreement-neighbour-method value=\"${esc(terms && terms.method ? terms.method : '')}\" placeholder=\"${esc(t('agreement.neighbours.method.placeholder', 'e.g. RICS-nominated surveyor if disputed'))}\" autocomplete=\"off\">"
+    },
+    {
+      "id": "control-e1d73331fa24a1-1",
+      "source": "js/agreement-dialog.js",
+      "markup": "<button type=\"button\" class=\"btn btn-sm btn-secondary voting-street-code__planes\" data-voting-code-planes=\"${esc(planesKey)}\" aria-pressed=\"${root.LightPlaneView.shownKey() === planesKey}\">"
+    },
+    {
+      "id": "control-311f1de63c888b-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<input type=\"number\" min=\"0\" step=\"100\" value=\"${DEFAULT_ESTIMATE_LOSS_UNITS}\" data-compensation-row-loss=\"${esc(row.parcelId)}\" aria-label=\"${esc(tr('agreement.neighbours.estimate.rowLossFor', 'Assumed market-value loss for {{party}} ({{currency}})', { party: row.party, currency }))}\">"
+    },
+    {
+      "id": "control-5599bba27780f8-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${esc(preset.source.url)}\" target=\"_blank\" rel=\"noopener\">"
+    },
+    {
+      "id": "control-fb9260833f04cf-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<input type=\"range\" min=\"0\" max=\"50000\" step=\"500\" value=\"${DEFAULT_ESTIMATE_LOSS_UNITS}\" data-compensation-estimator-slider aria-valuetext=\"${esc(moneyText(DEFAULT_ESTIMATE_LOSS_UNITS * 100, currency))}\" style=\"--attr-min:0;--attr-max:50000;--control-value:${DEFAULT_ESTIMATE_LOSS_UNITS}\">"
+    },
+    {
+      "id": "control-d7dfdd9aee9329-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<input type=\"number\" min=\"0\" step=\"100\" value=\"${DEFAULT_ESTIMATE_LOSS_UNITS}\" data-compensation-estimator-input aria-label=\"${esc(tr('agreement.neighbours.estimate.loss', 'Assumed market-value loss ({{currency}})', { currency }))}\">"
     }
   ],
   "variantExclusions": [

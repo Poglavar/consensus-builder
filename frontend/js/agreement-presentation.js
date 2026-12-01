@@ -75,7 +75,7 @@
     }
 
     // Literal keys, so the locale coverage test sees each one. The closed lists are the record's
-    // (AgreementRecord.AFFECTED_RIGHTS, AFFECTED_EFFECTS, LOSS_STATERS).
+    // (AgreementRecord.AFFECTED_RIGHTS, AFFECTED_EFFECTS).
     const RIGHT_TEXT = {
         daylight: () => t('agreement.neighbours.right.daylight', 'Daylight'),
         sunlight: () => t('agreement.neighbours.right.sunlight', 'Sunlight'),
@@ -88,10 +88,6 @@
     const EFFECT_TEXT = {
         waiver: () => t('agreement.neighbours.effect.waiver', 'Waiver: they give the right and must approve'),
         compensation: () => t('agreement.neighbours.effect.compensation', 'Compensation: owed without their consent')
-    };
-    const STATER_TEXT = {
-        sponsor: () => t('agreement.neighbours.stater.sponsor', 'Sponsor’s estimate'),
-        valuer: () => t('agreement.neighbours.stater.valuer', 'Valuer')
     };
     const GRADE_TEXT = {
         fail: () => t('agreement.neighbours.grade.fail', 'beyond a guide'),
@@ -130,18 +126,32 @@
         });
     }
 
+    // Local-only payout estimate from an assumed market-value loss (in whole cents) and a rule's
+    // multiple in basis points (10000 = 1×); null when the loss is not a non-negative number.
+    function estimateCompensationCents(lossCents, multipleBasisPoints = 10000) {
+        if (!isNumber(lossCents) || lossCents < 0 || !isNumber(multipleBasisPoints) || multipleBasisPoints <= 0) return null;
+        return Math.round(lossCents * multipleBasisPoints / 10000);
+    }
+
     // An agreement's affected parcels in words, for read-only views (agreement panel, record, signing).
     function affectedRows(agreement, currency) {
         const rule = (agreement && agreement.rule) || {};
-        return (agreement && Array.isArray(agreement.affected) ? agreement.affected : []).map(entry => ({
-            parcelId: idOf(entry.parcelId),
-            party: ownersText(entry.parcelId, rule.approvalConfig && rule.approvalConfig.rights),
-            effect: EFFECT_TEXT[entry.effect] ? EFFECT_TEXT[entry.effect]() : String(entry.effect),
-            rights: (entry.rights || []).map(right => (RIGHT_TEXT[right] ? RIGHT_TEXT[right]() : String(right))).join(', ') + (entry.note ? ` (${entry.note})` : ''),
-            loss: entry.loss && isNumber(entry.loss.amountCents) ? `${moneyText(entry.loss.amountCents, currency)} · ${STATER_TEXT[entry.loss.statedBy] ? STATER_TEXT[entry.loss.statedBy]() : entry.loss.statedBy}${entry.loss.valuerRef ? ` (${entry.loss.valuerRef})` : ''}` : '—',
-            payment: isNumber(entry.considerationCents) ? moneyText(entry.considerationCents, currency) : '—',
-            readings: (entry.readings || []).map(readingText)
-        }));
+        const multiple = rule.neighbourCompensation && isNumber(rule.neighbourCompensation.multipleBasisPoints)
+            ? rule.neighbourCompensation.multipleBasisPoints : 10000;
+        return (agreement && Array.isArray(agreement.affected) ? agreement.affected : []).map(entry => {
+            const byMethod = entry.effect === 'compensation' && (entry.considerationCents === null || entry.considerationCents === undefined);
+            return {
+                parcelId: idOf(entry.parcelId),
+                party: ownersText(entry.parcelId, rule.approvalConfig && rule.approvalConfig.rights),
+                effect: EFFECT_TEXT[entry.effect] ? EFFECT_TEXT[entry.effect]() : String(entry.effect),
+                rights: (entry.rights || []).map(right => (RIGHT_TEXT[right] ? RIGHT_TEXT[right]() : String(right))).join(', ') + (entry.note ? ` (${entry.note})` : ''),
+                byMethod,
+                considerationCents: isNumber(entry.considerationCents) ? entry.considerationCents : null,
+                payment: isNumber(entry.considerationCents) ? moneyText(entry.considerationCents, currency)
+                    : byMethod ? t('agreement.neighbours.paymentByMethod', 'By valuation method ({{multiple}})', { multiple: `${numberText(multiple / 10000, 2)}×` }) : '—',
+                readings: (entry.readings || []).map(readingText)
+            };
+        });
     }
 
     // The lens in plain words (editor, panel, mint dialog): how many members must confirm, every
@@ -172,6 +182,6 @@
             + '</div>';
     }
 
-    return { t, esc, moneyText, numberText, partyLabel, ownersText, sponsorLine, readingText, affectedRows,
-        lensSummaryHtml, RIGHT_TEXT, EFFECT_TEXT, STATER_TEXT, GRADE_TEXT };
+    return { t, esc, moneyText, numberText, partyLabel, ownersText, sponsorLine, readingText, affectedRows, estimateCompensationCents,
+        lensSummaryHtml, RIGHT_TEXT, EFFECT_TEXT, GRADE_TEXT };
 });

@@ -8447,7 +8447,7 @@
             "noGuides": "Ovo mjesto ne propisuje smjernice za susjede pa se ništa ne mjeri: dodajte susjednu česticu po njezinoj oznaci.",
             "candidates": "Dodaj pogođene čestice ovom sporazumu",
             "candidatesHint": "Čestice preko smjernice su označene. Svaka se dodaje kao odricanje s očitanjima, ili kao dugovana naknada gdje to traži ulični kod plana; uvjete postavite ispod.",
-            "candidatesVoteHint": "Čestice preko smjernice su označene. Svaka se dodaje kao naknada s očitanjima; navedeni gubitak postavite ispod.",
+            "candidatesVoteHint": "Čestice izvan smjernice su označene. Svaka se dodaje kao naknada s očitanjima; ostavite iznos prazan za metodu procjene iz Pravila ili unesite fiksni iznos.",
             "candidate": "Čestica {{parcelId}}, {{grade}}",
             "added": "već je u ovom sporazumu",
             "isInput": "ulazna čestica",
@@ -8457,7 +8457,7 @@
             "byId": "Dodaj susjednu česticu po oznaci",
             "add": "Dodaj susjeda",
             "none": "Još nema pogođenih susjeda.",
-            "voteHint": "Glasanje susjedima daje naknadu bez njihova pristanka, pa oni ne mijenjaju način na koji glasanje prolazi. Čestice u ulici ili bloku o kojem se glasa pripadaju glasačima i ne dobivaju naknadu; kutna čestica koja je i u drugoj ulici može je dobiti. Svaka isplata uvjet je glasanja.",
+            "voteHint": "Glasanje susjedima daje naknadu bez njihove suglasnosti, pa ne mijenjaju prolazak glasanja. Čestice u ulici ili bloku koji glasa su glasači i ne dobivaju naknadu; kutna čestica na drugoj ulici može. Naknada slijedi množitelj i metodu iz Pravila osim ako je unesen fiksni iznos.",
             "party": "Susjed",
             "effectLabel": "Slučaj",
             "effect": {
@@ -8483,26 +8483,36 @@
                 "minor": "manji gubitak",
                 "screen": "prekoračena prva provjera"
             },
-            "loss": "Navedeni gubitak tržišne vrijednosti ({{currency}})",
-            "statedBy": "Gubitak naveo",
-            "stater": {
-                "sponsor": "Procjena pokrovitelja",
-                "valuer": "Procjenitelj"
-            },
-            "valuerRef": "Oznaka procjene (neobavezno)",
             "payment": "Isplata susjedu ({{currency}})",
-            "derived": "{{multiple}} navedenog gubitka, kako je postavljeno u Pravilima.",
             "remove": "Ukloni {{parcelId}} iz sporazuma",
-            "lossColumn": "Navedeni gubitak",
             "paymentColumn": "Isplata susjedu",
-            "multipleTerm": "Naknada iznosi {{multiple}} navedenog gubitka.",
-            "voteTerms": "Uvjeti glasanja: ako glasanje prođe, pokrovitelj svakom susjedu s naknadom isplaćuje prikazani iznos. Naknada ne traži pristanak susjeda i ne mijenja način na koji glasanje prolazi.",
+            "multipleTerm": "Naknada iznosi {{multiple}} gubitka tržišne vrijednosti.",
+            "voteTerms": "Uvjeti glasanja: ako prođe, predlagatelj plaća svakom susjedu naknadu prema ovim uvjetima. Naknada ne traži suglasnost susjeda i ne mijenja prolazak glasanja.",
             "multiple": {
                 "label": "Naknada susjedima",
-                "none": "1× navedeni gubitak (nije postavljeno)",
+                "none": "1× gubitka tržišne vrijednosti (nije zadano)",
                 "strongSuburbs": "Strong Suburbs: 150 % gubitka tržišne vrijednosti (t. 54–57)",
                 "custom": "Drugi višekratnik",
-                "value": "Višekratnik navedenog gubitka"
+                "value": "Množitelj gubitka tržišne vrijednosti"
+            },
+            "fixedPayment": "Fiksni iznos naknade (neobavezno, {{currency}})",
+            "byMethodPlaceholder": "Po metodi procjene",
+            "byMethodHint": "Bez fiksnog iznosa: određuje se metodom procjene u Pravilima ({{multiple}}).",
+            "fixedHint": "Fiksni iznos naknade (množitelj iz Pravila se ne primjenjuje dodatno).",
+            "paymentByMethod": "Po metodi procjene ({{multiple}})",
+            "methodTerm": "Metoda procjene: {{method}}",
+            "method": {
+                "label": "Metoda utvrđivanja gubitka tržišne vrijednosti",
+                "placeholder": "npr. neovisni procjenitelj u slučaju spora"
+            },
+            "estimate": {
+                "title": "Procjena naknade",
+                "loss": "Pretpostavljeni gubitak tržišne vrijednosti ({{currency}})",
+                "output": "Procijenjena naknada ({{multiple}}): {{amount}} po čestici",
+                "note": "Samo procjena na temelju unesenog gubitka. Nije dio sporazuma.",
+                "rowLoss": "Pretpostavljeni gubitak ({{currency}})",
+                "rowLossFor": "Pretpostavljeni gubitak tržišne vrijednosti za {{party}} ({{currency}})",
+                "rowPayout": "Procj. {{amount}} ({{multiple}})"
             }
         },
         "funding": {
@@ -8754,14 +8764,12 @@
             "affectedRights": "Označite barem jedno pravo koje svaki susjed daje.",
             "affectedNote": "U bilješci navedite koje drugo pravo susjed daje.",
             "affectedReading": "Očitanja susjeda navode vrstu ili ocjenu koju aplikacija ne mjeri.",
-            "affectedAmount": "Isplata i navedeni gubitak susjeda moraju biti iznosi od najmanje 0, uz to tko je naveo gubitak.",
-            "affectedLossRequired": "Naknada je višekratnik navedenog gubitka: navedite gubitak svakog susjeda kojem se plaća naknada.",
-            "affectedConsideration": "Isplata susjedu s naknadom mora biti postavljeni višekratnik njegova navedenog gubitka.",
+            "affectedAmount": "Isplata susjedu mora biti iznos od najmanje 0.",
             "affectedElectorate": "Samo vlasnički sporazum ili glasanje zajednice može imati pogođene susjede.",
             "affectedVoteWaiver": "Glasanje ne može primiti odricanje: za svakog susjeda odaberite naknadu ili ga uklonite.",
             "affectedVoter": "Čestica ulice ili bloka o kojem se glasa pripada glasaču (osim kutne čestice koja je i u drugoj ulici): uklonite je iz Susjeda.",
             "streetPlotsMissing": "Ulica o kojoj se glasa ne navodi čestice uz nju: odznačite je ili je ponovno odaberite naredbom Ulica ovdje.",
-            "neighbourMultiple": "Postavite pozitivan višekratnik navedenog gubitka za naknadu susjedima.",
+            "neighbourMultiple": "Zadajte pozitivan množitelj gubitka tržišne vrijednosti za naknadu susjedima.",
             "consultationOrganiser": "Unesite mrežnu stranicu organizatora ili valjan did:web identifikator.",
             "consultationParticipationUrl": "Unesite HTTPS URL za sudjelovanje bez vjerodajnica.",
             "eligibilityNoHouses": "Plan ne nadograđuje mansardom nijednu postojeću zgradu, pa ovo glasanje nema što obuhvatiti.",
@@ -8803,7 +8811,10 @@
             "schemeRule": "{{reason}}",
             "householdsTooFew": "Ovo pravilo glasanja treba najmanje {{min}} kućanstava; popis birača ima {{households}}.",
             "longResidentsMissing": "Ovo pravilo broji stanovnike prijavljene na adresi najmanje {{years}} godina: navedite njihove godine na adresi u popisu birača.",
-            "blockMissing": "Ovo se glasanje održava u bloku: oblikujte blok sa zemljištem plana pomoću (Ponovno) formiraj blokove u odjeljku Blokovi čestica, pa ga navedite ovdje."
+            "blockMissing": "Ovo se glasanje održava u bloku: oblikujte blok sa zemljištem plana pomoću (Ponovno) formiraj blokove u odjeljku Blokovi čestica, pa ga navedite ovdje.",
+            "affectedAmountRequired": "Obvezujući sporazum vlasnika zahtijeva fiksni iznos naknade za svakog susjeda s naknadom.",
+            "neighbourMethod": "Opišite metodu utvrđivanja gubitka tržišne vrijednosti u tekstu (do 500 znakova).",
+            "neighbourMethodRequired": "Navedite metodu utvrđivanja gubitka tržišne vrijednosti u Pravilima ili unesite fiksni iznos naknade za svakog susjeda."
         },
         "warnings": {
             "ruleNotReady": "Pravilo se još ne može procijeniti: {{reason}}",
@@ -9236,7 +9247,11 @@
         "daySun": "na suncu: {{before}} vrta prije, {{after}} poslije",
         "dayHours": "Sati sunca na dan {{date}}, prosjek vrta: {{before}} h prije, {{after}} h poslije",
         "dayNone": "Ova čestica nema vrta za prikaz.",
-        "dayFailed": "Dan u vrtu nije moguće prikazati: {{reason}}"
+        "dayFailed": "Dan u vrtu nije moguće prikazati: {{reason}}",
+        "estimateTitle": "Procjena naknade",
+        "estimateLoss": "Pretpostavljeni gubitak tržišne vrijednosti ({{currency}})",
+        "estimateOutput": "Procijenjena naknada ({{multiple}}): {{amount}}",
+        "estimateNote": "Samo procjena na temelju unesenog gubitka. Nije dio sporazuma."
     },
     "permittedCheck": {
         "heightUnknown": "Visina {{measured}}: granica ovisi o postojećoj visini, koja nije zabilježena",

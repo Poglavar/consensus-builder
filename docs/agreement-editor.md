@@ -296,81 +296,23 @@ diagnostic logging was removed. Mixed stack-panel and entry-point changes remain
 
 ## Affected neighbours
 
-User decision (2026-11-27): an owners' agreement may carry neighbours who give a right the plan
-affects (daylight, sunlight, outlook and sky, a garden limit, privacy and overlooking, or another
-right with a note) and no land, as Strong Suburbs' waivers and compensation require. The record's
-`affected` list holds, per neighbouring parcel: `parcelId` (never an input parcel), `effect`
-(`waiver` or `compensation`), `rights`, `note`, `readings` (the Effects on neighbours snapshot:
-kind, before, after, guide, grade), `loss` (`{ amountCents, statedBy: sponsor | valuer, valuerRef }`
-or null) and `considerationCents`. Its party is `parcel-owner:<parcelId>`; the sponsor pays it a
-money line of its consideration under every land settlement (by area, by value or none). A
-waiver's consideration is stated freely; compensation is `rule.neighbourCompensation.multipleBasisPoints`
-(10000 = 1×, the default) × the stated loss, rounded to whole cents. The Strong Suburbs preset
-(`gb-strong-suburbs@2026-11-27`, 150 %) is marked unverified until its citation is checked. The
-app never derives a loss from its readings.
+An owners' agreement or community vote may carry neighbours who give a right the plan affects (daylight, sunlight, outlook and sky, a garden limit, privacy and overlooking, or another right with a note) and no land, as Strong Suburbs' waivers and compensation require. The record's `affected` list holds, per neighbouring parcel: `parcelId` (never an input parcel), `effect` (`waiver` or `compensation`), `rights`, `note`, `readings` (the Effects on neighbours snapshot: kind, before, after, guide, grade), and `considerationCents` (whole cents ≥ 0, or `null` for rule-based compensation). Its party is `parcel-owner:<parcelId>`.
 
-A waiver's owners are parties to the decision: the approval subject lists its parcel in
-`waiverParcelIds`, every owner of it must approve whatever the owners' tests count (`tally.waivers`,
-`waiverMet`), and a lens member checks those parcels' rights against its registry as it does the
-inputs. Compensated neighbours approve nothing. Land balance, scheme caps and party counts ignore
-affected parcels. `affected` and `neighbourCompensation` are left out of the published object when
-absent, so agreements without neighbours keep their CIDs and context hashes.
+Compensation works in two ways:
+- **By valuation rule (`considerationCents: null`):** the agreement commits `rule.neighbourCompensation.multipleBasisPoints` (10000 = 1×, the default) and `rule.neighbourCompensation.method` (plain text describing how market-value loss is established, up to 500 characters; prefilled by the Strong Suburbs preset `gb-strong-suburbs@2026-11-27` at 150% with paras 55–57's RICS surveyor method). No per-house amounts are stored in the agreement; allowed on community votes and nonbinding owners' agreements, and requires `method`.
+- **By fixed amount (`considerationCents`: whole cents ≥ 0):** a direct payment to that neighbour without applying the multiplier on top. Optional on community votes and nonbinding owners' agreements; required on waivers and binding owners' agreements (where the sponsor pays a money line for every positive fixed consideration under any land settlement).
 
-`AgreementRecord.affectedIssues` (inside `settlementIssues`) refuses an input parcel listed as
-affected, an unknown effect or right, another right without a note, a malformed reading, amounts
-that are not whole cents of at least 0, a loss without its stater, compensation without a stated
-loss under a multiple other than 1×, a compensation whose consideration is not the multiple of its
-loss, a preset whose multiple differs, and affected parcels in a crowdfunding agreement. The
-dialog, `validateAgreementContent` and MCP give the same message.
+The app never derives a loss from its readings. Local-only payout estimators in the agreement panel's Affected neighbours section and in Effects on neighbours let readers move a slider or enter an assumed market-value loss per plot to preview estimated payouts under the multiple without writing estimates into any agreement.
 
-A community vote (a street vote or a block vote) carries the same `affected` list and
-`rule.neighbourCompensation`, with compensation only: Strong Suburbs pays neighbours on other streets
-built over beyond 30° from their boundary without their consent (paras 54–57), so the vote's pass
-rule is unchanged and `approvalSubject` names no waiver parcels. `settle` derives each payment as
-it does for owners (the multiple × the stated loss) but writes no money line, since a vote moves no
-cash: the payment stays on the entry as a term of the vote, which the sponsor (the proposer) pays
-if it passes. `affectedIssues` (run by `validate` for a vote, and by `validateAgreementContent`)
-also refuses a waiver in a vote (`affected-vote-waiver`) and a voter's plot (`affected-voter`): a
-plot of the voted block, or a plot of the voted street (paras 51–52) that is not one of its corner
-plots (para 80.3). The street reference (`consultation.voting.street`) lists every plot along the
-part on the chosen side (`parcelIds`, as Street here and `ugt_select_parcels` action street select
-them) with its corner plots among them; `CommunityVoting.streetIssues` makes a named street without
-them an error when the agreement is saved (`voting-street-plots-missing`) and the index refuses to
-publish one. The editor lists the voters' plots but disables them among the measured candidates.
-Waivers of the light planes (paras 35, 52) stay in the owners' agreement on the same plan.
-Published votes keep their CIDs; a vote gains neighbours only by publishing a new one.
+A waiver's owners are parties to the decision: the approval subject lists its parcel in `waiverParcelIds`, every owner of it must approve whatever the owners' tests count (`tally.waivers`, `waiverMet`), and a lens member checks those parcels' rights against its registry as it does the inputs. Compensated neighbours approve nothing. Land balance, scheme caps and party counts ignore affected parcels. `affected` and `neighbourCompensation` are left out of the published object when absent, so agreements without neighbours keep their CIDs and context hashes.
 
-A new vote held under the Strong Suburbs street vote or the Create Mews block vote, or on a plan
-claiming the Strong Suburbs or Create Mews code, starts with Compensation to neighbours at the Strong
-Suburbs preset (150%; Create Mews para 34, p. 60, entitles neighbours not on the block to Strong
-Suburbs' compensation), shown in Rules (`AgreementRecord.defaultNeighbourCompensation`). Once the
-author chooses a multiple, or for an agreement saved before, it is left as it is. MCP drafting does
-the same when `neighbourCompensation` is not given (`null` keeps 1×).
+`AgreementRecord.affectedIssues` (inside `settlementIssues` for owners, and `validate` for community votes) refuses an input parcel listed as affected, an unknown effect or right, another right without a note, a malformed reading, negative or non-integer amounts, a missing fixed amount on a binding owners' agreement (`affected-amount-required`), rule-based compensation without a valuation method (`neighbour-method-required`), a malformed valuation method (`neighbour-method`), a preset whose multiple differs, affected parcels in a crowdfunding agreement, a waiver in a vote (`affected-vote-waiver`), and a voter's plot (`affected-voter`: a plot of the voted block, or a non-corner plot of the voted street). The dialog, `validateAgreementContent` and MCP give the same message.
 
-The editor's **Neighbours** tab (last of five) has **Find affected neighbours**, which measures the
-plan as the plan panel's Effects on neighbours does and lists its plots with tick boxes (those
-beyond a guide ticked; input parcels and parcels already added disabled), **Add ticked plots**, and
-**Add a neighbouring parcel by its id** for places without neighbour guides. Each neighbour is a card
-with Case, Rights given, a note, its readings, Stated loss, Loss stated by, Valuer reference and
-Payment (read-only while it follows a stated loss). Rules has **Compensation to neighbours** (1×,
-the Strong Suburbs preset with its source, or another multiple), for an owners' agreement under
-its compensation and for a vote on its own. In a vote the tab opens with a note that compensation
-needs no consent and the voted street's or block's plots are voters; Case offers compensation only,
-measured plots are added as compensation, and the voted plots are listed but disabled ("on the
-voted street or block: a voter"). Persons marks neighbour parties;
-the agreement panel's Persons tab (a vote's Decisions tab), the agreement record and What you sign
-list the neighbours and their terms (Neighbour, Case, Rights given, Readings when added, Stated
-loss, Neighbour's payment), the multiple with its preset's source and, for a vote, that the
-payments are terms of the vote; the approval card lists each waiver as approved or pending. An
-agreement opened from the index (`/agreements/<cid>`) keeps its `affected` list.
+A new vote held under the Strong Suburbs street vote or the Create Mews block vote, or on a plan claiming the Strong Suburbs or Create Mews code, starts with Compensation to neighbours at the Strong Suburbs preset (150% + its valuation method; Create Mews para 34, p. 60, entitles neighbours not on the block to Strong Suburbs' compensation), shown in Rules (`AgreementRecord.defaultNeighbourCompensation`). Once the author chooses a multiple or method, or for an agreement saved before, it is left as it is. MCP drafting does the same when `neighbourCompensation` is not given (`null` keeps 1×).
 
-MCP parity: `ugt_draft_agreement` and `ugt_edit_agreement` take `affected` (the whole list; an edit
-replaces it, null removes all) and `neighbourCompensation` (null returns to 1×);
-`ugt_inspect_agreement` returns `affected`, `neighbourCompensation` and the parties with neighbours
-marked `affected`. A `community-vote` draft or edit takes the same `affected` and
-`neighbourCompensation` (compensation only) and inspection returns them; turning an owners'
-agreement into a vote keeps them. MCP has no effects tool, so an agent states readings itself when
-it has them.
+The editor's **Neighbours** tab (last of five) has **Find affected neighbours**, which measures the plan as the plan panel's Effects on neighbours does and lists its plots with tick boxes (those beyond a guide ticked; input parcels, voters in a vote, and parcels already added disabled), **Add ticked plots**, and **Add a neighbouring parcel by its id**. Each neighbour card has Case, Rights given, a note, its readings, and Payment (optional fixed compensation amount for compensation, blank = governed by Rules). Rules has **Compensation to neighbours** (1×, Strong Suburbs preset, or another multiple) and **Method for establishing market-value loss**. The agreement panel's Persons tab (a vote's Decisions tab) lists the neighbours, the multiplier, the valuation method, and a local-only payout estimator for rule-based rows; the agreement record and What you sign print the static terms without the estimator. An agreement opened from the index (`/agreements/<cid>`) keeps its `affected` list.
+
+MCP parity: `ugt_draft_agreement` and `ugt_edit_agreement` take `affected` (the whole list; an edit replaces it, null removes all) and `neighbourCompensation` (`multipleBasisPoints`, `method`, optional `preset`; null returns to 1×); `ugt_inspect_agreement` returns `affected`, `neighbourCompensation` (including `method`) and the parties with neighbours marked `affected`. A `community-vote` draft or edit takes the same `affected` (compensation only, `considerationCents` optional) and `neighbourCompensation` and inspection returns them.
 
 ## Value-basis settlement and scheme distribution rules (2026-10-28)
 

@@ -1924,7 +1924,7 @@
             "noGuides": "Este local não define referências para vizinhos, por isso nada é medido: adicione uma parcela vizinha pelo seu id.",
             "candidates": "Adicionar parcelas afetadas a este acordo",
             "candidatesHint": "Os lotes além de uma orientação estão marcados. Cada um é acrescentado como renúncia com as suas leituras, ou como compensação devida quando o código de rua do plano o diz; defina os termos abaixo.",
-            "candidatesVoteHint": "Os lotes além de uma orientação estão marcados. Cada um é acrescentado como compensação com as suas leituras; defina a perda declarada abaixo.",
+            "candidatesVoteHint": "Os lotes fora do guia estão marcados. Cada um é adicionado como compensação com suas leituras; deixe o pagamento vazio para usar o método de avaliação em Regras ou informe um valor fixo.",
             "candidate": "Parcela {{parcelId}}, {{grade}}",
             "added": "já está neste acordo",
             "isInput": "uma parcela de entrada",
@@ -1934,7 +1934,7 @@
             "byId": "Adicionar uma parcela vizinha pelo seu id",
             "add": "Adicionar vizinho",
             "none": "Ainda não há vizinhos afetados.",
-            "voteHint": "Uma votação compensa os vizinhos sem o seu consentimento, por isso eles não mudam a forma como é aprovada. Os lotes da rua ou do quarteirão votado são de votantes e não são compensados; um lote de esquina que também dá para outra rua pode ser. Cada pagamento é uma condição da votação.",
+            "voteHint": "Uma votação compensa vizinhos sem consentimento, sem alterar a aprovação. Lotes da rua ou quadra votante são eleitores, não compensados; um lote de esquina com outra rua pode ser. A compensação segue o multiplicador e o método em Regras salvo valor fixo.",
             "party": "Vizinho",
             "effectLabel": "Caso",
             "effect": {
@@ -1960,26 +1960,36 @@
                 "minor": "uma perda menor",
                 "screen": "um primeiro controlo ultrapassado"
             },
-            "loss": "Perda declarada de valor de mercado ({{currency}})",
-            "statedBy": "Perda declarada por",
-            "stater": {
-                "sponsor": "Estimativa do patrocinador",
-                "valuer": "Avaliador"
-            },
-            "valuerRef": "Referência do avaliador (opcional)",
             "payment": "Pagamento ao vizinho ({{currency}})",
-            "derived": "{{multiple}} a perda declarada, conforme as Regras.",
             "remove": "Retirar {{parcelId}} do acordo",
-            "lossColumn": "Perda declarada",
             "paymentColumn": "Pagamento ao vizinho",
-            "multipleTerm": "A compensação é {{multiple}} a perda declarada.",
-            "voteTerms": "Condições da votação: se for aprovada, o patrocinador paga a cada vizinho compensado o valor indicado. A compensação não precisa do consentimento do vizinho nem muda a forma como a votação é aprovada.",
+            "multipleTerm": "A compensação é {{multiple}} da perda de valor de mercado.",
+            "voteTerms": "Termos da votação: se aprovada, o proponente paga cada vizinho compensado segundo estes termos. A compensação não exige consentimento do vizinho nem altera a aprovação.",
             "multiple": {
                 "label": "Compensação aos vizinhos",
-                "none": "1× a perda declarada (nenhum definido)",
+                "none": "1× a perda de valor de mercado (não definido)",
                 "strongSuburbs": "Strong Suburbs: 150 % da perda de valor de mercado (par. 54–57)",
                 "custom": "Outro múltiplo",
-                "value": "Múltiplo da perda declarada"
+                "value": "Multiplicador da perda de valor de mercado"
+            },
+            "fixedPayment": "Valor fixo de compensação (opcional, {{currency}})",
+            "byMethodPlaceholder": "Pelo método de avaliação",
+            "byMethodHint": "Sem valor fixo: determinado pelo método de avaliação em Regras ({{multiple}}).",
+            "fixedHint": "Valor fixo de compensação (o multiplicador em Regras não é aplicado sobre ele).",
+            "paymentByMethod": "Pelo método de avaliação ({{multiple}})",
+            "methodTerm": "Método de avaliação: {{method}}",
+            "method": {
+                "label": "Método para estabelecer a perda de valor de mercado",
+                "placeholder": "ex.: avaliador independente em caso de disputa"
+            },
+            "estimate": {
+                "title": "Estimar compensação",
+                "loss": "Perda de valor de mercado assumida ({{currency}})",
+                "output": "Compensação estimada ({{multiple}}): {{amount}} por lote",
+                "note": "Apenas estimativa com base na perda informada. Não faz parte do acordo.",
+                "rowLoss": "Perda assumida ({{currency}})",
+                "rowLossFor": "Perda de valor de mercado assumida para {{party}} ({{currency}})",
+                "rowPayout": "Est. {{amount}} ({{multiple}})"
             }
         },
         "funding": {
@@ -2534,14 +2544,12 @@
             "affectedRights": "Assinale pelo menos um direito que cada vizinho cede.",
             "affectedNote": "Indique na nota que outro direito um vizinho cede.",
             "affectedReading": "As medições de um vizinho indicam um tipo ou grau que a aplicação não mede.",
-            "affectedAmount": "O pagamento e a perda declarada de um vizinho têm de ser montantes de pelo menos 0, com quem declarou a perda.",
-            "affectedLossRequired": "A compensação é um múltiplo de uma perda declarada: declare a perda de cada vizinho compensado.",
-            "affectedConsideration": "O pagamento a um vizinho compensado tem de ser o múltiplo definido da sua perda declarada.",
+            "affectedAmount": "O pagamento a um vizinho deve ser um valor de pelo menos 0.",
             "affectedElectorate": "Só um acordo de proprietários ou uma votação da comunidade pode incluir vizinhos afetados.",
             "affectedVoteWaiver": "Uma votação não aceita renúncias: escolha compensação para cada vizinho, ou remova-o.",
             "affectedVoter": "Um lote da rua ou do quarteirão votado é de um votante (exceto um lote de esquina que também dá para outra rua): remova-o de Vizinhos.",
             "streetPlotsMissing": "A rua votada não lista os lotes ao longo dela: desmarque-a ou escolha-a de novo com Rua aqui.",
-            "neighbourMultiple": "Defina um múltiplo positivo da perda declarada para compensar os vizinhos.",
+            "neighbourMultiple": "Defina um multiplicador positivo da perda de valor de mercado para compensar vizinhos.",
             "consultationOrganiser": "Introduza um site do organizador ou um identificador did:web válido.",
             "consultationParticipationUrl": "Introduza um URL de participação HTTPS sem credenciais.",
             "eligibilityNoHouses": "O plano não eleva nenhum edifício existente com uma mansarda, pelo que esta votação nada tem a abranger.",
@@ -2583,7 +2591,10 @@
             "schemeRule": "{{reason}}",
             "householdsTooFew": "Esta regra de votação precisa de pelo menos {{min}} agregados; a lista tem {{households}}.",
             "longResidentsMissing": "Esta regra conta os residentes registados na sua morada há pelo menos {{years}} anos: indique os seus anos na morada na lista.",
-            "blockMissing": "Esta regra aplica-se a um quarteirão: forme o quarteirão com o terreno do plano com (Re)formar quarteirões na secção Quarteirões de parcelas e indique-o aqui."
+            "blockMissing": "Esta regra aplica-se a um quarteirão: forme o quarteirão com o terreno do plano com (Re)formar quarteirões na secção Quarteirões de parcelas e indique-o aqui.",
+            "affectedAmountRequired": "Um acordo vinculativo de proprietários exige um valor fixo de compensação para cada vizinho compensado.",
+            "neighbourMethod": "Descreva o método para estabelecer a perda de valor de mercado em texto (até 500 caracteres).",
+            "neighbourMethodRequired": "Informe o método para estabelecer a perda de valor de mercado em Regras ou digite um valor fixo para cada vizinho."
         },
         "warnings": {
             "ruleNotReady": "Ainda não é possível avaliar a regra: {{reason}}",
@@ -9364,7 +9375,11 @@
         "daySun": "ao sol: {{before}} do jardim antes, {{after}} depois",
         "dayHours": "Horas de sol em {{date}}, média do jardim: {{before}} h antes, {{after}} h depois",
         "dayNone": "Este lote não tem jardim para mostrar.",
-        "dayFailed": "Não foi possível mostrar o dia do jardim: {{reason}}"
+        "dayFailed": "Não foi possível mostrar o dia do jardim: {{reason}}",
+        "estimateTitle": "Estimar compensação",
+        "estimateLoss": "Perda de valor de mercado assumida ({{currency}})",
+        "estimateOutput": "Compensação estimada ({{multiple}}): {{amount}}",
+        "estimateNote": "Apenas estimativa com base na perda informada. Não faz parte de nenhum acordo."
     },
     "permittedCheck": {
         "heightUnknown": "Altura {{measured}}: o limite depende da altura existente, que não está registada",

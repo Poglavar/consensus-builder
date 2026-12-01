@@ -59,6 +59,10 @@ a rule set's `neighbourGuides` in `frontend/data/planning-sources.json`, which a
   along the street last picked with Street here (neighbours on the same street consent, paras 51–52;
   in a street vote they are voters and are not offered, and every plot added is compensated).
   Its right is outlook. Heights are the buildings' heights as this section reads them (Heights, below).
+  Each plot beyond a compensation boundary guide also gets an expandable **Estimate compensation**
+  control with a slider and numeric input for assumed market-value loss, showing the estimated
+  payout at the code's multiple (150% for Strong Suburbs); the estimate is local only and never
+  written into any agreement.
 - Only `gb-eng-planning` (England) states guides today.
 
 ## Where it shows

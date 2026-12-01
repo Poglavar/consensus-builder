@@ -241,12 +241,14 @@ describe('agreement MCP editing surface', () => {
         expect(draft.safeParse({ plan: namedPlan.plan, settlement: { method: 'worth', rateCentsPerM2: 0, contributionBasisPoints: 0 } }).success).toBe(false);
     });
 
-    it('adds, edits and removes affected neighbours through MCP, deriving their cash and reporting them on inspection', async () => {
+    it('adds, edits and removes affected neighbours through MCP, supporting method-based and fixed compensation', async () => {
         const { tools, namedPlan } = await runtime();
-        const strongSuburbs = { multipleBasisPoints: 15000, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } };
+        const method = AgreementRecord.NEIGHBOUR_PRESETS[0].method;
+        const strongSuburbs = { multipleBasisPoints: 15000, method, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } };
         const waiver = { parcelId: 'B', effect: 'waiver', rights: ['daylight'], readings: [{ kind: 'sky', before: 30, after: 21, guide: 27, grade: 'fail' }], considerationCents: 250000 };
-        const compensation = { parcelId: 'C', effect: 'compensation', rights: ['garden'], loss: { amountCents: 100000, statedBy: 'sponsor' } };
-        const drafted = await tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'owner-vote', affected: [waiver, compensation], neighbourCompensation: strongSuburbs,
+        const fixedComp = { parcelId: 'C', effect: 'compensation', rights: ['garden'], considerationCents: 150000 };
+        const methodComp = { parcelId: 'C', effect: 'compensation', rights: ['garden'], considerationCents: null };
+        const drafted = await tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'owner-vote', affected: [waiver, fixedComp], neighbourCompensation: strongSuburbs,
             settlement: { method: 'none', rateCentsPerM2: 0, contributionBasisPoints: 0 } });
         expect(drafted.agreement.affected.map(entry => [entry.parcelId, entry.effect, entry.considerationCents])).toEqual([['B', 'waiver', 250000], ['C', 'compensation', 150000]]);
         expect(drafted.agreement.money.lines).toEqual([{ ownerKey: 'parcel-owner:B', amountCents: 250000 }, { ownerKey: 'parcel-owner:C', amountCents: 150000 }]);
@@ -256,41 +258,42 @@ describe('agreement MCP editing surface', () => {
         expect(inspected.neighbourCompensation).toEqual(strongSuburbs);
         expect(inspected.parties.filter(party => party.affected).map(party => [party.ownerKey, party.cashCents])).toEqual([['parcel-owner:B', 250000], ['parcel-owner:C', 150000]]);
         expect(inspected.cashSchedule.sponsorCents).toBe(-400000);
-        // Removing the waiver and the multiple: the list is replaced, compensation falls back to 1× its loss.
-        const edited = await tools.editAgreement({ plan: drafted.draftArtifact, expectedCid: drafted.cid, terms: { affected: [compensation], neighbourCompensation: null } });
-        expect(edited.agreement.affected.map(entry => [entry.parcelId, entry.considerationCents])).toEqual([['C', 100000]]);
+        // Removing the waiver and the rule keeps the fixed compensation amount directly.
+        const edited = await tools.editAgreement({ plan: drafted.draftArtifact, expectedCid: drafted.cid, terms: { affected: [fixedComp], neighbourCompensation: null } });
+        expect(edited.agreement.affected.map(entry => [entry.parcelId, entry.considerationCents])).toEqual([['C', 150000]]);
         expect(edited.agreement.rule).not.toHaveProperty('neighbourCompensation');
         const cleared = await tools.editAgreement({ plan: edited.draftArtifact, expectedCid: edited.cid, terms: { affected: null } });
         expect(cleared.agreement).not.toHaveProperty('affected');
         expect(cleared.agreement.money.lines).toEqual([]);
-        // An input parcel is no neighbour; compensation under a multiple needs a stated loss.
+        // An input parcel is no neighbour; method-based compensation without a method is refused.
         await expect(tools.editAgreement({ plan: edited.draftArtifact, expectedCid: edited.cid, terms: { affected: [{ ...waiver, parcelId: 'A' }] } }))
             .rejects.toThrow(/input parcel/);
-        await expect(tools.editAgreement({ plan: edited.draftArtifact, expectedCid: edited.cid, terms: { affected: [{ parcelId: 'C', effect: 'compensation', rights: ['garden'] }], neighbourCompensation: strongSuburbs } }))
-            .rejects.toThrow(/stated loss/);
-        // A community vote compensates neighbours as terms of the vote: no waiver, no cash line.
-        const voted = await tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'community-vote', affected: [compensation], neighbourCompensation: strongSuburbs });
+        await expect(tools.editAgreement({ plan: edited.draftArtifact, expectedCid: edited.cid, terms: { affected: [methodComp], neighbourCompensation: { multipleBasisPoints: 15000 } } }))
+            .rejects.toThrow(/method for establishing/);
+        // A community vote compensates neighbours by rule (considerationCents null) with no waiver and no cash line.
+        const voted = await tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'community-vote', affected: [methodComp], neighbourCompensation: strongSuburbs });
         expect(voted.agreement.rule).toMatchObject({ electorate: 'community', neighbourCompensation: strongSuburbs });
-        expect(voted.agreement.affected.map(entry => [entry.parcelId, entry.effect, entry.considerationCents])).toEqual([['C', 'compensation', 150000]]);
+        expect(voted.agreement.affected.map(entry => [entry.parcelId, entry.effect, entry.considerationCents])).toEqual([['C', 'compensation', null]]);
         expect(voted.agreement.money.lines).toEqual([]);
         const votedInspection = await tools.inspectAgreement({ plan: voted.draftArtifact });
-        expect(votedInspection.affected.map(entry => [entry.parcelId, entry.considerationCents])).toEqual([['C', 150000]]);
+        expect(votedInspection.affected.map(entry => [entry.parcelId, entry.considerationCents])).toEqual([['C', null]]);
         expect(votedInspection.neighbourCompensation).toEqual(strongSuburbs);
-        await expect(tools.editAgreement({ plan: voted.draftArtifact, expectedCid: voted.cid, terms: { affected: [waiver, compensation] } }))
+        await expect(tools.editAgreement({ plan: voted.draftArtifact, expectedCid: voted.cid, terms: { affected: [waiver, methodComp] } }))
             .rejects.toThrow(/cannot take a waiver/);
-        const revote = await tools.editAgreement({ plan: voted.draftArtifact, expectedCid: voted.cid, terms: { neighbourCompensation: null } });
-        expect(revote.agreement.affected.map(entry => [entry.parcelId, entry.considerationCents])).toEqual([['C', 100000]]);
-        // A Strong Suburbs street vote starts at the Strong Suburbs multiple when none is given; null keeps 1×.
+        // Optional fixed amount on a community vote stays exact even when neighbourCompensation is cleared.
+        const revote = await tools.editAgreement({ plan: voted.draftArtifact, expectedCid: voted.cid, terms: { affected: [fixedComp], neighbourCompensation: null } });
+        expect(revote.agreement.affected.map(entry => [entry.parcelId, entry.considerationCents])).toEqual([['C', 150000]]);
+        // A Strong Suburbs street vote starts at the Strong Suburbs preset (150% + method) when none is given; null keeps 1×.
         const consultation = { organiser: null, participationUrl: null, voting: { schema: 'community-voting/v2', id: '0b7f3a52-4c1e-4d8a-9f2b-6a1c3e5d7f90',
             codeHashes: ['a'.repeat(64)], rule: { id: 'gb-street-vote-strong-suburbs', version: '2026-11-25' } } };
-        const strongVote = await tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'community-vote', consultation, affected: [compensation] });
+        const strongVote = await tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'community-vote', consultation, affected: [methodComp] });
         expect(strongVote.agreement.rule.neighbourCompensation).toEqual(strongSuburbs);
-        expect(strongVote.agreement.affected[0].considerationCents).toBe(150000);
-        const plainVote = await tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'community-vote', consultation, affected: [compensation], neighbourCompensation: null });
+        expect(strongVote.agreement.affected[0].considerationCents).toBeNull();
+        const plainVote = await tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'community-vote', consultation, affected: [fixedComp], neighbourCompensation: null });
         expect(plainVote.agreement.rule).not.toHaveProperty('neighbourCompensation');
         // The voted street's plots are voters: one that is not a corner plot is refused as a neighbour.
         const street = { name: 'Hughes Road', osmWayIds: ['11'], part: 'street', side: 'both', parcelIds: ['C', 'D'], corners: [{ parcelId: 'D', streets: ['Cross Road'] }] };
-        await expect(tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'community-vote', affected: [compensation],
+        await expect(tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'community-vote', affected: [methodComp],
             consultation: { ...consultation, voting: { ...consultation.voting, street } } })).rejects.toThrow(/on the street that votes/);
         // Turning an owners' agreement into a vote keeps its compensated neighbours.
         const turned = await tools.editAgreement({ plan: edited.draftArtifact, expectedCid: edited.cid, terms: { rulePreset: 'community-vote' } });
@@ -298,7 +301,7 @@ describe('agreement MCP editing surface', () => {
         expect(turned.agreement.money.lines).toEqual([]);
         const edit = schemas().get('ugt_edit_agreement');
         expect(edit.safeParse({ plan: namedPlan.plan, expectedCid: drafted.cid, terms: { affected: [{ ...waiver, rights: ['view'] }] } }).success).toBe(false);
-        expect(edit.safeParse({ plan: namedPlan.plan, expectedCid: drafted.cid, terms: { affected: [waiver], neighbourCompensation: strongSuburbs } }).success).toBe(true);
+        expect(edit.safeParse({ plan: namedPlan.plan, expectedCid: drafted.cid, terms: { affected: [methodComp], neighbourCompensation: strongSuburbs } }).success).toBe(true);
     });
 
     it('preserves explicit currency when terms select another existing named plan', async () => {

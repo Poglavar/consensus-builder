@@ -117,17 +117,18 @@ describe('recordFromPublished', () => {
         expect(AgreementRecord.publishedCid(imported)).toBe(cid);
     });
 
-    it('keeps a vote\'s compensated neighbours and their multiple through publication and import, under the same CID', () => {
+    it('keeps a vote\'s compensated neighbours, multiple and valuation method through publication and import, under the same CID', () => {
+        const method = AgreementRecord.NEIGHBOUR_PRESETS[0].method;
         const original = AgreementRecord.settle(agreement({ allocations: [], money: { currency: 'EUR', lines: [] },
-            rule: { electorate: 'community', binding: false, approvalConfig: null, lens: [], neighbourCompensation: { multipleBasisPoints: 15000, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } } },
-            affected: [{ parcelId: 'k11', effect: 'compensation', rights: ['outlook'], readings: [{ kind: 'boundary', before: 19.3, after: 48.4, guide: 30, grade: 'fail' }],
-                loss: { amountCents: 2000000, statedBy: 'valuer', valuerRef: 'RICS 0002' } }],
+            rule: { electorate: 'community', binding: false, approvalConfig: null, lens: [], neighbourCompensation: { multipleBasisPoints: 15000, method, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } } },
+            affected: [{ parcelId: 'k11', effect: 'compensation', rights: ['outlook'], readings: [{ kind: 'boundary', before: 19.3, after: 48.4, guide: 30, grade: 'fail' }], considerationCents: null }],
             consultation: { organiser: null, participationUrl: null } }));
         const content = AgreementRecord.published(original);
         const cid = AgreementRecord.publishedCid(original);
         const imported = AgreementSync.recordFromPublished({ cid, content, plan: original.plan }, { id: 'ag-imported', apiBase: API, localIdOf });
         expect(imported.affected).toEqual(content.affected);
-        expect(imported.affected[0].considerationCents).toBe(3000000);
+        expect(imported.affected[0].considerationCents).toBeNull();
+        expect(imported.rule.neighbourCompensation.method).toBe(method);
         expect(AgreementRecord.publishedCid(imported)).toBe(cid);
     });
 

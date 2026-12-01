@@ -82,8 +82,9 @@ test('a Create Mews block vote names the formed block over a parcel layout and k
   await editorClosed(page);
   const [saved] = await storedAgreements(page);
   expect(saved.consultation.voting.rule).toEqual({ id: 'gb-block-vote-create-mews', version: '2026-11-27' });
-  // Create Mews para 34: neighbours not on the block are compensated as in Strong Suburbs (150% of their loss).
-  expect(saved.rule.neighbourCompensation).toEqual({ multipleBasisPoints: 15000, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } });
+  // Create Mews para 34: neighbours not on the block are compensated as in Strong Suburbs (150% + valuation method).
+  expect(saved.rule.neighbourCompensation).toMatchObject({ multipleBasisPoints: 15000, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } });
+  expect(saved.rule.neighbourCompensation.method).toMatch(/RICS-nominated surveyor/);
   expect(saved.consultation.voting.block.parcelIds).toEqual(secondBlock);
   expect(saved.consultation.voting.block.parcelIds).toContain(PARCEL_ID);
   expect(saved.consultation.voting.streetCode.set).toEqual({ id: 'gb-create-mews-block-code', version: '2022' });

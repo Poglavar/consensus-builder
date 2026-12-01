@@ -170,10 +170,11 @@ export function createMcpPlanTools({ read, drafts, agreements, appOrigin, resolv
             distributableValueCents: ledger?.distributableValueCents ?? null, publicValueCents: ledger?.publicValueCents ?? null, proposerValueCents: ledger?.proposerValueCents ?? null,
             scheme: community || crowdfunding ? null : schemeReport(plan.agreement),
             // Neighbours who give a right and no land: a waiver's owners must approve, compensation is
-            // paid without consent; each party's consideration is in parties and cashSchedule. A vote
-            // compensates only, its payments are terms of the vote (each entry's considerationCents).
+            // paid without consent under rule.neighbourCompensation (multiple + valuation method) or as
+            // an optional fixed considerationCents (no multiplier). A vote compensates only, with no cash lines.
             affected: crowdfunding ? null : plan.agreement.affected ?? [],
             neighbourCompensation: crowdfunding ? null : { multipleBasisPoints: AgreementRecord.lossMultipleOf(plan.agreement.rule),
+                method: AgreementRecord.compensationMethodOf(plan.agreement.rule),
                 preset: plan.agreement.rule.neighbourCompensation?.preset ?? null },
             cashSchedule: ledger?.money ?? null,
             total: matched.length, offset, truncated: offset + limit < matched.length,
