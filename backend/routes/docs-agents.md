@@ -378,9 +378,13 @@ lens member verifies that decision and attests it:
   `rule.neighbourCompensation.multipleBasisPoints` (10000 = 1×, the default) × the stated loss. With
   `ugt_edit_agreement`, `terms.affected` replaces the whole list. A community vote (street or block vote)
   may carry compensated neighbours too, never a waiver: compensation adds no consent to the vote's rule,
-  and each entry's `considerationCents` is a term of the vote, not a money line (a vote has none). In a
-  street vote the plots on the voted street are voters, not compensated (a corner plot also on another
-  street may be); in a block vote a plot of the block is refused.
+  and each entry's `considerationCents` is a term of the vote, not a money line (a vote has none). The
+  plots of the voted street (`consultation.voting.street.parcelIds`, which a published street vote must
+  list) and of the voted block (`consultation.voting.block.parcelIds`) are voters and are refused as
+  affected, except a corner plot of the street (`street.corners`, also on another street, para 80.3). A
+  vote under `gb-street-vote-strong-suburbs` or `gb-block-vote-create-mews`, or on a plan claiming the
+  Strong Suburbs or Create Mews code, starts at the Strong Suburbs multiple (150%) when
+  `ugt_draft_agreement` is given no `neighbourCompensation`; `null` keeps 1×.
 - A scheme pinned in `rule.approvalConfig.regime` (`{ "id", "version" }`, see `GET $(base)/agents/mcp` resource
   `ugt://schemes`) also rules the distribution: a per-owner or pool cap on land given up, the area or value
   basis, the fewest parties, and no proposer acquisition under an authority-led scheme. The index refuses an

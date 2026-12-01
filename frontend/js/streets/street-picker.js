@@ -4,7 +4,8 @@
 // runs along the chosen part on the chosen side into the ordinary parcel selection, the same path the
 // chat agent uses (ChatNavigation.apply), so the plan, agreement and street-vote flows take them
 // unchanged. The last pick is kept for the street vote to name (lastPick); its street reference lists
-// the corner plots selected (plots also along another road at a part's end). Geometry is the pure
+// the plots selected by their cadastral parcels and, among them, the corner plots (plots also along
+// another road at a part's end). Geometry is the pure
 // streets/street-segments.js; the street comes from GET /streets/segments.
 (function (root, factory) {
     const api = factory(root);
@@ -206,7 +207,7 @@
                 const cornerRows = new Map();
                 for (const [id, names] of corners) for (const parcelId of cadastreOf(id)) cornerRows.set(parcelId, [...new Set([...(cornerRows.get(parcelId) || []), ...names])]);
                 const reference = S.reference(found.street, segment, side, (segment && segment.official) || official || null,
-                    [...cornerRows].map(([parcelId, names]) => ({ parcelId, streets: names })));
+                    [...cornerRows].map(([parcelId, names]) => ({ parcelId, streets: names })), cadastreIds);
                 last = { city: city(), reference, parcelIds: ids, cadastreIds, label: `${found.street.name} · ${where} · ${sideText}` };
                 const message = t('streets.picker.selected', 'Selected {{count}} parcels along {{street}}: {{where}}, {{side}}.', { count: ids.length, street: found.street.name, where, side: sideText.toLowerCase() })
                     + (complete ? '' : ` ${t('streets.picker.incomplete', 'Some parcels here have not loaded; check the map.')}`);

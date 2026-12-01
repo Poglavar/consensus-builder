@@ -127,6 +127,12 @@
         if (rule.unit === 'block' && !config.block) issues.push({ code: 'block-missing' });
         return issues;
     }
+    // What a named street still lacks, checked when the agreement is saved like ruleIssues: the plots
+    // along it (`street.parcelIds`), whose owners vote and so are never compensated as neighbours.
+    // A street picked before the reference listed them is picked again. Empty when nothing is missing.
+    function streetIssues(config) {
+        return config?.street && !config.street.parcelIds ? [{ code: 'street-plots-missing' }] : [];
+    }
     function normaliseBlock(raw) {
         if (!exact(raw, ['parcelSourceId', 'parcelIds']) || typeof raw.parcelSourceId !== 'string' || !raw.parcelSourceId || raw.parcelSourceId.length > 3507
             || !Array.isArray(raw.parcelIds) || !raw.parcelIds.length || raw.parcelIds.length > 500
@@ -230,5 +236,5 @@
         return `Person,Household,${years ? 'Years,' : ''}Code\r\n` + entries.map(row => `${cell(row.label)},${cell(row.household || '')},${years ? `${Number.isFinite(row.years) ? row.years : ''},` : ''}${cell(row.code)}`).join('\r\n');
     }
     return { ALPHABET, CODE_LENGTH, MAX_ENTRIES, MAX_BATCH, ITERATIONS, CHOICES, HASH, UUID, SCHEMA, exact, normalizeCode, formatCode,
-        generateCode, codeHash, configuration, ruleIssues, normaliseBlock, householdsOf, longResidentsOf, residentsCsv, generateEntries, localFile, importLocalFile, distributionCsv };
+        generateCode, codeHash, configuration, ruleIssues, streetIssues, normaliseBlock, householdsOf, longResidentsOf, residentsCsv, generateEntries, localFile, importLocalFile, distributionCsv };
 });

@@ -51,6 +51,8 @@
     const ROAD_DEFAULT_WIDTH_M = 6;
     const KIND_PRIORITY = { end: 0, branch: 1, 'bridge-start': 2, 'bridge-end': 2, overpass: 3, bend: 4, 'gap-start': 5, 'gap-end': 5 };
     const SIDES = ['left', 'right', 'both'];
+    // The most plots a street reference lists along it (the MCP parcel selection's own limit).
+    const MAX_STREET_PLOTS = 5000;
     const KINDS = ['end', 'branch', 'bridge-start', 'bridge-end', 'overpass', 'bend', 'gap-start', 'gap-end', 'number'];
 
     const EARTH_RADIUS_M = 6378137;
@@ -606,13 +608,16 @@
      * The `consultation.voting.street` reference of a whole street or one segment of it, by side.
      * `corners`: the selected corner plots ([{ parcelId, streets }], plotsAlong `corner`), recorded so
      * the vote and its compensation defaults treat them as Strong Suburbs para 80 does.
+     * `parcelIds`: every plot along the part on the side (the corner plots among them): its owners
+     * vote, so the vote never compensates one of them unless it is a corner plot (paras 51–52, 80.3).
      */
-    function reference(street, segment, side, official = null, corners = []) {
+    function reference(street, segment, side, official = null, corners = [], parcelIds = []) {
         if (!SIDES.includes(side)) fail('The side must be left, right or both.');
         const out = { name: street.name, osmWayIds: (segment ? segment.wayIds : street.wayIds).slice().sort(), part: segment ? 'segment' : 'street', side };
         if (official) out.official = { scheme: official.scheme, id: String(official.id) };
         if (segment) { out.from = endRecord(segment.from); out.to = endRecord(segment.to); }
         if (Array.isArray(corners) && corners.length) out.corners = corners.map(row => ({ parcelId: String(row.parcelId), streets: (row.streets || []).slice(0, 8) }));
+        if (Array.isArray(parcelIds) && parcelIds.length) out.parcelIds = [...new Set(parcelIds.map(String))];
         return normaliseReference(out);
     }
     const text = (value, max) => typeof value === 'string' && value.trim() && value.length <= max;
@@ -633,7 +638,7 @@
     function normaliseReference(raw) {
         if (!raw || typeof raw !== 'object' || Array.isArray(raw)) fail('The street reference must be an object.');
         const keys = Object.keys(raw);
-        if (keys.some(key => !['name', 'official', 'osmWayIds', 'part', 'from', 'to', 'side', 'corners'].includes(key))) fail('The street reference has unknown fields.');
+        if (keys.some(key => !['name', 'official', 'osmWayIds', 'part', 'from', 'to', 'side', 'corners', 'parcelIds'].includes(key))) fail('The street reference has unknown fields.');
         if (!text(raw.name, 200)) fail('The street needs its name.');
         if (!['street', 'segment'].includes(raw.part)) fail('The street reference covers a whole street or a segment.');
         if (!SIDES.includes(raw.side)) fail('The side must be left, right or both.');
@@ -659,6 +664,14 @@
                 seen.add(row.parcelId);
                 return { parcelId: row.parcelId, streets: [...row.streets] };
             });
+        }
+        // The plots along it, sorted (their owners vote); a corner plot is one of them.
+        if (raw.parcelIds != null) {
+            if (!Array.isArray(raw.parcelIds) || !raw.parcelIds.length || raw.parcelIds.length > MAX_STREET_PLOTS
+                || raw.parcelIds.some(id => !text(id, 250)) || new Set(raw.parcelIds).size !== raw.parcelIds.length) fail(`A street reference lists 1–${MAX_STREET_PLOTS} distinct plots along it.`);
+            out.parcelIds = [...raw.parcelIds].sort();
+            const plots = new Set(out.parcelIds);
+            if ((out.corners || []).some(row => !plots.has(row.parcelId))) fail('A corner plot is one of the plots along the street.');
         }
         return out;
     }

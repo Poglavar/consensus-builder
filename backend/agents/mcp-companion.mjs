@@ -19,7 +19,8 @@ const BallotRules = require('../../frontend/js/community/ballot-rules.js');
 const AgreementRecord = require('../../frontend/js/agreement-record.js');
 const StreetSegments = require('../../frontend/js/streets/street-segments.js');
 const codeHash = z.string().regex(/^[a-f0-9]{64}$/);
-// A street vote's street: the streetReference ugt_select_parcels action street returns. Its full
+// A street vote's street: the streetReference ugt_select_parcels action street returns, with the
+// plots along it (parcelIds) and the corner plots among them. Its full
 // shape is checked by the record (streets/street-segments.js normaliseReference), which keeps this
 // schema small in the chat tool catalogue.
 const streetReference = z.unknown();
@@ -69,7 +70,7 @@ const consultation = z.object({ organiser: z.string().max(2048).nullable(), part
     const neighbourCompensation = z.object({ multipleBasisPoints: z.number().int().positive().describe('10000 = 1×.'),
         preset: z.object({ id: z.string().min(1), version: z.string().min(1) }).strict().optional()
             .describe(`A preset fixes the multiple: ${AgreementRecord.NEIGHBOUR_PRESETS.map(preset => `${preset.id}@${preset.version} = ${preset.multipleBasisPoints}${preset.verified ? '' : ' (figure unverified)'}`).join('; ')}.`) }).strict()
-        .describe('Compensation to affected parcels as a multiple of their stated loss; absent means 1×.');
+        .describe('Compensation to affected parcels as a multiple of their stated loss; absent means 1×, except that a drafted Strong Suburbs street vote or Create Mews block vote (by ballot rule or the code its plan claims) starts at gb-strong-suburbs (150%); null keeps 1×.');
     const approvalConfig = z.object({ schema: z.literal('proposal-approval/v1'), rights: z.record(z.string(), z.unknown()).nullable().optional(),
         policy: z.record(z.string(), z.unknown()), regime: z.object({ id: z.string().min(1), version: z.string().min(1) }).strict().optional() }).strict();
     const agreementRule = z.object({ electorate: z.enum(['owners', 'community', 'investors']), binding: z.boolean(),

@@ -9,6 +9,7 @@ import { cityMoney, cityPlanningRuleSetIds } from '../scripts/lib/frontend-city-
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const BallotRules = require('../../frontend/js/community/ballot-rules.js');
+const AgreementRecord = require('../../frontend/js/agreement-record.js');
 const Eligibility = require('../../frontend/js/planning/eligibility.js');
 const BuildingFacts = require('../../frontend/js/buildings/building-facts.js');
 const StreetCode = require('../../frontend/js/planning/street-code.js');
@@ -205,6 +206,13 @@ export function createMcpAgreementTools({ read, drafts, appOrigin, readFacts = i
             if (neighbourCompensation === null) delete rule.neighbourCompensation;
             else if (neighbourCompensation) rule.neighbourCompensation = neighbourCompensation;
             if (rule.electorate === 'community') rule.settlement = null;
+            // A vote whose source states its neighbours' compensation (a Strong Suburbs street vote, a
+            // Create Mews block vote, or a plan claiming either code) takes that multiple when none is
+            // given; neighbourCompensation: null keeps 1×.
+            if (rule.electorate === 'community' && neighbourCompensation === undefined && rule.neighbourCompensation == null) {
+                const terms = AgreementRecord.defaultNeighbourCompensation({ voting: consultation?.voting, planContent: selected.plan });
+                if (terms) rule.neighbourCompensation = terms;
+            }
             if (rule.electorate === 'community') consultation = await votingWithEligibility(consultation, designs.map(d => d.content), { readFacts });
             const { recorded: streetCodeRecord, ...streetCode } = rule.electorate === 'community'
                 ? await streetCodeCheck(consultation, selected.plan, designs.map(d => d.content), { readers: serverReaders(read, readFacts, resolved.parcelSourceId), planCid: selected.cid }) || {} : {};

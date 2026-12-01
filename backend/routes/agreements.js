@@ -38,6 +38,7 @@ const approval = require('../../frontend/js/proposals/approval.js');
 const agreementRecord = require('../../frontend/js/agreement-record.js');
 const apartmentClient = require('../../frontend/js/solana/pledge-client.js').configure({ web3: require('@solana/web3.js') });
 const communityDidWeb = require('../../frontend/js/community/did-web.js');
+const communityVoting = require('../../frontend/js/community/voting.js');
 const cityMoney = require('../../frontend/js/city-money.js');
 
 export const AGREEMENT_TABLE = 'consensus.agreement';
@@ -285,6 +286,10 @@ export function validateAgreementContent(content, { now = Date.now(), designCids
             }
             if (!canonicalBytes(consultation).equals(canonicalBytes(agreementRecord.consultationOf(consultation, rule.electorate)))) {
                 return invalid('consultation', 'Consultation metadata must have its canonical shape.');
+            }
+            // A newly published street vote lists the plots along its street (their owners vote).
+            if (consultation.voting && communityVoting.streetIssues(consultation.voting).length) {
+                return invalid('consultation', 'The voted street must list the plots along it: pick the street again.');
             }
         } catch (error) {
             return invalid('consultation', error.message);

@@ -330,12 +330,22 @@ rule is unchanged and `approvalSubject` names no waiver parcels. `settle` derive
 it does for owners (the multiple × the stated loss) but writes no money line, since a vote moves no
 cash: the payment stays on the entry as a term of the vote, which the sponsor (the proposer) pays
 if it passes. `affectedIssues` (run by `validate` for a vote, and by `validateAgreementContent`)
-also refuses a waiver in a vote (`affected-vote-waiver`) and a plot of the voted block
-(`affected-voter`). Plots on the voted street are voters (paras 51–52); the record cannot refuse
-them, because a street reference lists only its corner plots, so the editor keeps the street last
-picked with Street here out of the measured candidates and a corner plot stays eligible (para 80.3).
+also refuses a waiver in a vote (`affected-vote-waiver`) and a voter's plot (`affected-voter`): a
+plot of the voted block, or a plot of the voted street (paras 51–52) that is not one of its corner
+plots (para 80.3). The street reference (`consultation.voting.street`) lists every plot along the
+part on the chosen side (`parcelIds`, as Street here and `ugt_select_parcels` action street select
+them) with its corner plots among them; `CommunityVoting.streetIssues` makes a named street without
+them an error when the agreement is saved (`voting-street-plots-missing`) and the index refuses to
+publish one. The editor lists the voters' plots but disables them among the measured candidates.
 Waivers of the light planes (paras 35, 52) stay in the owners' agreement on the same plan.
 Published votes keep their CIDs; a vote gains neighbours only by publishing a new one.
+
+A new vote held under the Strong Suburbs street vote or the Create Mews block vote, or on a plan
+claiming the Strong Suburbs or Create Mews code, starts with Compensation to neighbours at the Strong
+Suburbs preset (150%; Create Mews para 34, p. 60, entitles neighbours not on the block to Strong
+Suburbs' compensation), shown in Rules (`AgreementRecord.defaultNeighbourCompensation`). Once the
+author chooses a multiple, or for an agreement saved before, it is left as it is. MCP drafting does
+the same when `neighbourCompensation` is not given (`null` keeps 1×).
 
 The editor's **Neighbours** tab (last of five) has **Find affected neighbours**, which measures the
 plan as the plan panel's Effects on neighbours does and lists its plots with tick boxes (those

@@ -51,6 +51,25 @@
             url: 'https://policyexchange.org.uk/wp-content/uploads/2022/10/Strong-Suburbs.pdf' })
     })]);
     const neighbourPreset = (id, version) => NEIGHBOUR_PRESETS.find(preset => preset.id === id && preset.version === version) || null;
+    // The votes whose own source states the compensation of neighbours they build over, by ballot
+    // rule or by the code the plan claims: Strong Suburbs' street vote and street code (paras 54–57),
+    // and Create Mews' block vote and block code, whose para 34 (p. 60) entitles "neighbours not on
+    // the block ... to compensation as per the provisions in Strong Suburbs, detailed proposal
+    // clauses 54 et seq.", so the same 150%.
+    const SOURCE_COMPENSATION = Object.freeze({ preset: 'gb-strong-suburbs',
+        rules: ['gb-street-vote-strong-suburbs', 'gb-block-vote-create-mews'], codes: ['gb-strong-suburbs-street-code', 'gb-create-mews-block-code'] });
+    /**
+     * The multiple a community vote starts with when none is given: its source's preset when its
+     * ballot rule or a code its plan claims states one, else null (1×). The author may change it.
+     * @param voting the vote's consultation.voting, or null; planContent the plan/v1 content, or null
+     * @returns {{ multipleBasisPoints, preset: { id, version } } | null}
+     */
+    function defaultNeighbourCompensation({ voting = null, planContent = null } = {}) {
+        const stated = SOURCE_COMPENSATION.rules.includes(voting?.rule?.id)
+            || (Array.isArray(planContent?.codes) && planContent.codes.some(code => SOURCE_COMPENSATION.codes.includes(code?.id)));
+        const preset = stated ? NEIGHBOUR_PRESETS.filter(row => row.id === SOURCE_COMPENSATION.preset).at(-1) : null;
+        return preset ? { multipleBasisPoints: preset.multipleBasisPoints, preset: { id: preset.id, version: preset.version } } : null;
+    }
     const regimes = () => root.ProposalApprovalRegimes
         || (typeof require === 'function' ? require('./proposals/approval-regimes.js') : null);
 
@@ -847,8 +866,8 @@
      * non-negative cents and a known stater of its loss; compensation under a multiple other than 1×
      * states a loss, and its consideration is that multiple of it. The rule's multiple is positive
      * and, when it names a preset, the preset's. A community vote takes compensation only (paid
-     * without consent, so the vote's rule is unchanged) and never a plot of the block that votes:
-     * its owners are voters. Empty for an agreement without neighbours.
+     * without consent, so the vote's rule is unchanged) and never a plot of the block or the street
+     * that votes, a street's corner plot aside: its owners are voters. Empty without neighbours.
      * @returns {{ code, message, section, parcelId? }[]}
      */
     function affectedIssues(raw) {
@@ -877,11 +896,17 @@
         const inputIds = new Set(agreement.inputs.parcels.map(parcel => parcel.parcelId));
         const multiple = lossMultipleOf(agreement.rule);
         const vote = electorate === 'community';
-        const blockIds = new Set(vote ? agreement.consultation?.voting?.block?.parcelIds || [] : []);
+        const voting = vote ? agreement.consultation?.voting : null;
+        const blockIds = new Set(voting?.block?.parcelIds || []);
+        // The voted street's plots vote (paras 51–52); its corner plots are also on another street
+        // and may be compensated like a house not on the street (para 80.3).
+        const corners = new Set((voting?.street?.corners || []).map(row => row.parcelId));
+        const streetIds = new Set((voting?.street?.parcelIds || []).filter(id => !corners.has(id)));
         agreement.affected.forEach(entry => {
             const id = entry.parcelId;
             if (inputIds.has(id)) add('affected-input', `Parcel ${id} is an input parcel: its owners are already parties and cannot also be an affected neighbour.`, id);
             if (blockIds.has(id)) add('affected-voter', `Parcel ${id} is in the block that votes: its owners are voters, not compensated neighbours.`, id);
+            if (streetIds.has(id)) add('affected-voter', `Parcel ${id} is on the street that votes and not on a corner: its owners are voters, not compensated neighbours.`, id);
             if (vote && entry.effect === 'waiver') add('affected-vote-waiver', `A community vote cannot take a waiver from affected parcel ${id}: it compensates neighbours, which needs no consent.`, id);
             else if (!AFFECTED_EFFECTS.includes(entry.effect)) add('affected-effect', `Affected parcel ${id} must be a waiver or compensation.`, id);
             if (!entry.rights.length || entry.rights.some(right => !AFFECTED_RIGHTS.includes(right))) {
@@ -1060,11 +1085,12 @@
             const rules = root.CommunityBallotRules || (typeof require === 'function' ? require('./community/ballot-rules.js') : null);
             // What the record still lacks for its rule: twenty households, the long residents, the block (Create Mews).
             const votingApi = root.CommunityVoting || (typeof require === 'function' ? require('./community/voting.js') : null);
-            for (const issue of voting ? votingApi.ruleIssues(voting) : []) {
+            for (const issue of voting ? [...votingApi.ruleIssues(voting), ...votingApi.streetIssues(voting)] : []) {
                 const message = {
                     'households-too-few': `This ballot rule needs at least ${issue.min} households; the voter list has ${issue.households}.`,
                     'long-residents-missing': `This ballot rule counts the residents registered at their address for at least ${issue.years} years: give their years at the address in the voter list.`,
                     'block-missing': 'This ballot rule is held on a block: name the block whose residents vote.',
+                    'street-plots-missing': 'The voted street does not list the plots along it: untick it, or pick it again with Street here.',
                 }[issue.code];
                 add(errors, 'consultation', `voting-${issue.code}`, message, issue.code === 'households-too-few' ? { min: issue.min, households: issue.households } : issue.code === 'long-residents-missing' ? { years: issue.years } : undefined);
             }
@@ -1291,7 +1317,7 @@
         rightsFromInputs, approvalSubject, stableStringify, published, publishedCid, consultationOf, participationUrl,
         planReference, matchesPlan, PARTY_PREFIX, partyKey, parcelOfParty, partyName, landParties, defaultAllocations, outputParcels, settle, landBalance, contributionLimit, settlementValid, DEFAULT_SETTLEMENT,
         METHODS, schemeOf, schemeCheck, settlementIssues, valueGainOf,
-        AFFECTED_EFFECTS, AFFECTED_RIGHTS, LOSS_STATERS, READING_KINDS, READING_GRADES, NEIGHBOUR_PRESETS, neighbourPreset,
+        AFFECTED_EFFECTS, AFFECTED_RIGHTS, LOSS_STATERS, READING_KINDS, READING_GRADES, NEIGHBOUR_PRESETS, neighbourPreset, defaultNeighbourCompensation,
         affectedIssues, lossMultipleOf, considerationOf, waiverParcelIds,
         MAX_LENSES, lensThresholdOf, lensRuleError,
         MAX_CONTRACT_BYTES, parseUsdc, formatUsdc, fundingError, crowdfundingError, apartmentUnitKey, apartmentTermsHash, apartmentLocator, apartmentUnitLocator

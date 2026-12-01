@@ -280,6 +280,18 @@ describe('agreement MCP editing surface', () => {
             .rejects.toThrow(/cannot take a waiver/);
         const revote = await tools.editAgreement({ plan: voted.draftArtifact, expectedCid: voted.cid, terms: { neighbourCompensation: null } });
         expect(revote.agreement.affected.map(entry => [entry.parcelId, entry.considerationCents])).toEqual([['C', 100000]]);
+        // A Strong Suburbs street vote starts at the Strong Suburbs multiple when none is given; null keeps 1×.
+        const consultation = { organiser: null, participationUrl: null, voting: { schema: 'community-voting/v2', id: '0b7f3a52-4c1e-4d8a-9f2b-6a1c3e5d7f90',
+            codeHashes: ['a'.repeat(64)], rule: { id: 'gb-street-vote-strong-suburbs', version: '2026-11-25' } } };
+        const strongVote = await tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'community-vote', consultation, affected: [compensation] });
+        expect(strongVote.agreement.rule.neighbourCompensation).toEqual(strongSuburbs);
+        expect(strongVote.agreement.affected[0].considerationCents).toBe(150000);
+        const plainVote = await tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'community-vote', consultation, affected: [compensation], neighbourCompensation: null });
+        expect(plainVote.agreement.rule).not.toHaveProperty('neighbourCompensation');
+        // The voted street's plots are voters: one that is not a corner plot is refused as a neighbour.
+        const street = { name: 'Hughes Road', osmWayIds: ['11'], part: 'street', side: 'both', parcelIds: ['C', 'D'], corners: [{ parcelId: 'D', streets: ['Cross Road'] }] };
+        await expect(tools.draftAgreement({ plan: namedPlan.draftArtifact, rulePreset: 'community-vote', affected: [compensation],
+            consultation: { ...consultation, voting: { ...consultation.voting, street } } })).rejects.toThrow(/on the street that votes/);
         // Turning an owners' agreement into a vote keeps its compensated neighbours.
         const turned = await tools.editAgreement({ plan: edited.draftArtifact, expectedCid: edited.cid, terms: { rulePreset: 'community-vote' } });
         expect(turned.agreement.affected.map(entry => [entry.parcelId, entry.effect])).toEqual([['C', 'compensation']]);

@@ -58,7 +58,7 @@
         "block": { "type": "object", "additionalProperties": false, "required": ["parcelSourceId", "parcelIds"],
           "properties": { "parcelSourceId": { "type": "string", "minLength": 1 }, "parcelIds": { "type": "array", "minItems": 1, "maxItems": 500, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } } },
           "description": "v2 only. The block whose residents vote (a ballot rule with unit block): its plots, sorted parcel ids of one parcel source." },
-        "street": { "type": "object", "description": "v2 only. The street or segment whose residents vote (streets/street-segments.js normaliseReference)." },
+        "street": { "type": "object", "description": "v2 only. The street or segment whose residents vote (streets/street-segments.js normaliseReference): name, OSM ways, part, side, its ends for a segment, `parcelIds` (every plot along it on that side, sorted; required when an agreement is saved or published) and `corners` (the corner plots among them, each with its other streets). Its plots are voters: an affected neighbour may be one only if it is a corner plot (Strong Suburbs paras 51–52, 80.3)." },
         "eligibility": { "type": "object", "description": "v2 only. The building eligibility check a rule requiring it recorded (planning/eligibility.js normalizeEvidence)." },
         "streetCode": { "type": "object", "description": "v2 only. The street code check a rule requiring it recorded (planning/eligibility.js normalizeCodeEvidence); its street field keys the street or block it read." }
       },

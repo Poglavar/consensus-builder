@@ -294,4 +294,18 @@ describe('corner plots', () => {
         expect(() => S.normaliseReference({ ...ref, corners: [{ parcelId: 'x' }] })).toThrow(/corner plot/);
         expect(() => S.normaliseReference({ ...ref, corners: [...ref.corners, ...ref.corners] })).toThrow(/once/);
     });
+
+    it('the street reference lists every plot along it, sorted, with the corner plots among them', () => {
+        const hughes = cut(features());
+        const plots = along(hughes, 0, 'left');
+        const corners = plots.filter(plot => plot.corner).map(plot => ({ parcelId: plot.id, streets: plot.corner.streets }));
+        const ref = S.reference(hughes, hughes.segments[0], 'left', null, corners, plots.map(plot => plot.id).reverse());
+        expect(ref.parcelIds).toEqual(['corner-west', 'h1', 'h2']);
+        expect(S.normaliseReference(JSON.parse(JSON.stringify(ref)))).toEqual(ref);
+        expect(S.reference(hughes, hughes.segments[0], 'left', null, corners)).not.toHaveProperty('parcelIds');
+        // A corner plot is one of the plots along it; plots are listed once, at least one.
+        expect(() => S.normaliseReference({ ...ref, parcelIds: ['h1', 'h2'] })).toThrow(/corner plot is one of the plots/);
+        expect(() => S.normaliseReference({ ...ref, parcelIds: ['h1', 'h1', 'corner-west'] })).toThrow(/distinct plots/);
+        expect(() => S.normaliseReference({ ...ref, parcelIds: [] })).toThrow(/distinct plots/);
+    });
 });

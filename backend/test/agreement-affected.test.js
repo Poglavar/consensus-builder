@@ -184,6 +184,39 @@ describe('compensated neighbours in a community vote', () => {
         expect(record.validate(vote({ voting: { ...VOTING, block: { parcelSourceId: 'gb-hmlr', parcelIds: ['t5'] } } })).valid).toBe(true);
     });
 
+    it('refuses a plot on the voted street unless it is a corner plot also on another street (paras 51–52, 80.3)', () => {
+        const street = { name: 'Calbourne Avenue', osmWayIds: ['101'], part: 'street', side: 'both', parcelIds: ['t3', 't4', 't5'], corners: [{ parcelId: 't5', streets: ['Ravenna Road'] }] };
+        const onStreet = vote({ voting: { ...VOTING, street } });
+        expect(codes(record.validate(onStreet).errors)).toEqual(['affected-voter']);
+        expect(record.validate(onStreet).errors[0].message).toMatch(/on the street that votes/);
+        const corner = vote({ voting: { ...VOTING, street }, affected: [{ parcelId: 't5', effect: 'compensation', rights: ['outlook'], loss: { amountCents: 100000, statedBy: 'sponsor' } }] });
+        expect(record.validate(corner)).toMatchObject({ valid: true, errors: [] });
+        const NOW_MS = Date.parse('2026-11-27T12:00:00.000Z');
+        expect(validateAgreementContent(record.published(onStreet, null, { requireSponsor: false }), { now: NOW_MS }))
+            .toMatchObject({ ok: false, section: 'neighbours', error: expect.stringMatching(/on the street that votes/) });
+        expect(validateAgreementContent(record.published(corner, null, { requireSponsor: false }), { now: NOW_MS })).toMatchObject({ ok: true });
+    });
+
+    it('needs a named street to list the plots along it, when saved and when published', () => {
+        const street = { name: 'Calbourne Avenue', osmWayIds: ['101'], part: 'street', side: 'both' };
+        const unlisted = vote({ voting: { ...VOTING, street } });
+        expect(codes(record.validate(unlisted).errors)).toEqual(['voting-street-plots-missing']);
+        const NOW_MS = Date.parse('2026-11-27T12:00:00.000Z');
+        expect(validateAgreementContent(record.published(unlisted, null, { requireSponsor: false }), { now: NOW_MS }))
+            .toMatchObject({ ok: false, section: 'consultation', error: expect.stringMatching(/list the plots along it/) });
+    });
+
+    it('starts a Strong Suburbs or Create Mews vote at the Strong Suburbs multiple, by its ballot rule or its plan\'s code', () => {
+        const preset = record.defaultNeighbourCompensation;
+        expect(preset({ voting: { rule: { id: 'gb-street-vote-strong-suburbs', version: '2026-11-27' } } })).toEqual(STRONG_SUBURBS);
+        // Create Mews para 34 (p. 60): neighbours not on the block are compensated as in Strong Suburbs.
+        expect(preset({ voting: { rule: { id: 'gb-block-vote-create-mews', version: '2026-11-27' } } })).toEqual(STRONG_SUBURBS);
+        expect(preset({ planContent: { codes: [{ id: 'gb-strong-suburbs-street-code', version: '2021' }] } })).toEqual(STRONG_SUBURBS);
+        expect(preset({ planContent: { codes: [{ id: 'gb-create-mews-block-code', version: '2022' }] } })).toEqual(STRONG_SUBURBS);
+        expect(preset({ voting: { rule: { id: 'gb-street-vote-consultation-2023', version: '2026-11-25' } } })).toBeNull();
+        expect(preset()).toBeNull();
+    });
+
     it('publishes the neighbours and the multiple with the vote, and the index accepts and refuses them as the record does', () => {
         const object = record.published(vote(), null, { requireSponsor: false });
         expect(object.affected).toEqual([{ parcelId: 't3', effect: 'compensation', rights: ['outlook'], note: null,

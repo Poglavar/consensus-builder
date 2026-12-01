@@ -516,9 +516,23 @@ test('a street vote names the street segment picked with Street here', async ({ 
   await editorSave(editor).click();
   await editorClosed(page);
   const [saved] = await storedAgreements(page);
+  // The plots along it, by cadastral parcel: their owners vote.
+  const plots: string[] = await page.evaluate(() => [...(window as any).StreetPicker.lastPick().cadastreIds].map(String).sort());
   expect(saved.consultation.voting.street).toEqual({ name: 'Acacia Avenue', osmWayIds: ['101'], part: 'segment', side: 'left',
     official: { scheme: 'GB-USRN', id: '21000001' }, from: { kind: 'branch', names: ['Mill Lane'], point: start.map((v: number) => Math.round(v * 1e7) / 1e7) },
-    to: { kind: 'end', point: end.map((v: number) => Math.round(v * 1e7) / 1e7) } });
+    to: { kind: 'end', point: end.map((v: number) => Math.round(v * 1e7) / 1e7) }, parcelIds: plots });
+  // A plot on the voted street that is not a corner plot is a voter, never a compensated neighbour.
+  const voter = plots.find(id => !saved.inputs.parcels.some((parcel: any) => parcel.parcelId === id))!;
+  expect(voter).toBeTruthy();
+  await page.evaluate(agreementId => { void (window as any).AgreementDialog.open({ agreementId }); }, saved.id);
+  await expect(editor).toBeVisible();
+  await editor.getByRole('tab', { name: 'Neighbours (0)' }).click();
+  const id = editor.getByLabel('Add a neighbouring parcel by its id');
+  await id.fill(voter);
+  await id.press('Enter');
+  await editor.locator(`[data-agreement-affected="${voter}"]`).getByLabel('Outlook and sky').check();
+  await expect(editor.locator('[data-agreement-issue="affected-voter"]')).toContainText('A plot of the voted street or block is a voter');
+  await expect(editorSave(editor)).toBeDisabled();
 });
 
 // Street here, on a road parcel's click stack, reads the street at the click: the picker offers each
@@ -621,6 +635,8 @@ test('a Strong Suburbs street vote checks the plan against the street code it cl
   await expect(code).toBeHidden();
   await roster.getByLabel('Ballot rule').selectOption({ label: 'Street vote — Strong Suburbs' });
   await expect(roster.locator('[data-roster-rule-code]')).toContainText('Held only on a plan that claims the Strong Suburbs street code');
+  // Strong Suburbs compensates neighbours on other streets at 150% of their loss (paras 54–57): the vote starts there.
+  await expect(editor.getByLabel('Compensation to neighbours')).toHaveValue('gb-strong-suburbs@2026-11-27');
   await expect(code).toContainText('Street code: Strong Suburbs street code');
   await expect(code).toContainText('0 of 1 buildings meet the code, 1 break it');
   const building = code.locator('li[data-verdict="breaks"]');
@@ -647,6 +663,7 @@ test('a Strong Suburbs street vote checks the plan against the street code it cl
   await editorClosed(page);
   const [saved] = await storedAgreements(page);
   expect(saved.consultation.voting.rule).toEqual({ id: 'gb-street-vote-strong-suburbs', version: '2026-11-27' });
+  expect(saved.rule.neighbourCompensation).toEqual({ multipleBasisPoints: 15000, preset: { id: 'gb-strong-suburbs', version: '2026-11-27' } });
   expect(saved.consultation.voting.streetCode).toMatchObject({ set: { id: 'gb-strong-suburbs-street-code', version: '2021' }, planCid: saved.plan.cid, street: null,
     buildings: [{ factId: 'osm:way/201', verdict: 'unknown', failing: [], excluded: [] }] });
 });
@@ -673,7 +690,8 @@ test('a street vote compensates a neighbour on another street at the Strong Subu
   const downloaded = page.waitForEvent('download');
   await roster.locator('[data-roster-action="save"]').click();
   await downloaded;
-  // A vote keeps the multiple its compensated neighbours are paid: Strong Suburbs' 150%.
+  // Under a rule whose source states no compensation, the vote starts at 1×; the author chooses Strong Suburbs' 150%.
+  await expect(editor.getByLabel('Compensation to neighbours')).toHaveValue('');
   await selectNativeOption(editor.getByLabel('Compensation to neighbours'), { value: 'gb-strong-suburbs@2026-11-27' });
   await expect(editor.locator('[data-agreement-neighbour-source] a')).toContainText('Strong Suburbs');
   await editor.getByRole('tab', { name: 'Neighbours (0)' }).click();

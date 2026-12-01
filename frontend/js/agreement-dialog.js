@@ -446,7 +446,7 @@
         'affected-consideration': () => t('agreement.errors.affectedConsideration', 'A compensated neighbour’s payment must be the set multiple of their stated loss.'),
         'affected-electorate': () => t('agreement.errors.affectedElectorate', 'Only an owners’ agreement or a community vote can carry affected neighbours.'),
         'affected-vote-waiver': () => t('agreement.errors.affectedVoteWaiver', 'A vote cannot take a waiver: choose compensation for every neighbour, or remove them.'),
-        'affected-voter': () => t('agreement.errors.affectedVoter', 'A plot of the voted block is a voter: remove it from Neighbours.'),
+        'affected-voter': () => t('agreement.errors.affectedVoter', 'A plot of the voted street or block is a voter (a corner plot also on another street aside): remove it from Neighbours.'),
         'neighbour-multiple': () => t('agreement.errors.neighbourMultiple', 'Set a positive multiple of the stated loss for compensating neighbours.'),
         'no-designs': () => t('agreement.errors.noDesigns', 'Choose at least one design.'),
         'design-not-applied': () => t('agreement.errors.designNotApplied', 'Every design must be applied to the map.'),
@@ -469,6 +469,7 @@
         'voting-street-code-stale': () => t('agreement.errors.streetCodeStale', 'The plan or the street changed since the last street code check: check again.'),
         'voting-households-too-few': issue => t('agreement.errors.householdsTooFew', 'This ballot rule needs at least {{min}} households; the voter list has {{households}}.', { min: issue.min, households: issue.households }),
         'voting-long-residents-missing': issue => t('agreement.errors.longResidentsMissing', 'This ballot rule counts the residents registered at their address for at least {{years}} years: give their years at the address in the voter list.', { years: issue.years }),
+        'voting-street-plots-missing': () => t('agreement.errors.streetPlotsMissing', 'The voted street does not list the plots along it: untick it, or pick it again with Street here.'),
         'voting-block-missing': () => t('agreement.errors.blockMissing', 'This ballot rule is held on a block: form the block that holds the plan’s land with (Re)form blocks in the Parcel blocks section, then name it here.'),
         'rule-invalid': reason => t('agreement.errors.ruleInvalid', 'The decision rule is incomplete: {{reason}}', { reason }),
         'rule-community-binding': () => t('agreement.errors.ruleCommunityBinding', 'A community vote cannot be binding.'),
@@ -950,7 +951,10 @@
                 fundingDeadlineDirty: false },
             loading: false, closed: false, sequence: 0, attempted: false, landError: null,
             // The last Effects on neighbours measurement of the plan and the plots ticked in it.
-            neighbours: { result: null, ticked: new Set() }
+            neighbours: { result: null, ticked: new Set() },
+            // Whether the multiple of a neighbour's stated loss is the author's own: an existing
+            // agreement's, or one chosen in Rules. Until then a vote takes its source's default.
+            multipleChosen: !!base
         };
         state.values.funding = base?.funding ? { ...base.funding, targetInput: api.formatUsdc(base.funding.targetUsdcAtomic) } : { targetInput: '', targetUsdcAtomic: '', contract: null };
         state.contractSequence = 0;
@@ -1252,7 +1256,7 @@
         const roster = root.CommunityVotingRoster?.mount(part('[data-voting-roster]'), {
             value: state.values.voting,
             changed: (value, pending) => {
-                state.values.voting = withEligibility(value); rosterPending = pending; renderStreet(); renderBlock();
+                state.values.voting = withEligibility(value); rosterPending = pending; renderStreet(); renderBlock(); defaultMultiple();
                 const set = requiredSet(value), key = set ? `${set.id}@${set.version}` : null;
                 if (key !== eligibility.key) { eligibility.key = key; eligibility.evidence = null; eligibility.judged = null; if (set) checkEligibility(); }
                 renderEligibility(); codeChanged(); issues();
@@ -1523,12 +1527,14 @@
                         inputIds: new Set(state.land.inputs.parcels.map(parcel => idOf(parcel.parcelId))), voterIds: vote ? voterIds() : new Set(), vote });
             refocus(target, key);
         }
-        // The voted street's plots (the street last picked with Street here, its corner plots aside)
-        // and the voted block's: the voters of a community vote, whom it never compensates.
+        // The voted street's plots (the vote's street reference, else the street last picked with
+        // Street here, its corner plots aside) and the voted block's: the voters of a community vote,
+        // whom it never compensates.
         function streetPlots() {
             const pick = root.StreetPicker?.lastPick?.() || null;
-            const corners = new Set([...(pick?.reference?.corners || []), ...(state.values.voting?.street?.corners || [])].map(row => idOf(row.parcelId)));
-            return { street: new Set((pick?.cadastreIds || []).map(idOf)), corners };
+            const reference = state.values.voting?.street || pick?.reference || null;
+            const corners = new Set((reference?.corners || []).map(row => idOf(row.parcelId)));
+            return { street: new Set((reference?.parcelIds || pick?.cadastreIds || []).map(idOf)), corners };
         }
         function voterIds() {
             const { street, corners } = streetPlots();
@@ -1637,7 +1643,21 @@
             } catch (_) { /* as above */ }
             return { schemeStatus, schemeCheck };
         }
+        // A new vote whose source states its neighbours' compensation (a Strong Suburbs street vote,
+        // a Create Mews block vote, or a plan claiming either code) starts at that multiple, shown in
+        // Rules, until the author chooses one (AgreementRecord.defaultNeighbourCompensation).
+        function defaultMultiple() {
+            if (state.values.electorate !== 'community' || state.multipleChosen || state.values.neighbourCompensation) return;
+            const terms = api.defaultNeighbourCompensation({ voting: state.values.voting, planContent: state.plan?.content });
+            if (!terms) return;
+            state.values.neighbourCompensation = terms;
+            log(`neighbour compensation defaults to ${terms.preset.id} (${terms.multipleBasisPoints} basis points) for this vote`);
+            const holder = part('[data-agreement-neighbour-compensation]');
+            if (holder) holder.innerHTML = neighbourCompensationHtml(terms);
+            renderNeighbours();
+        }
         function renderRule() {
+            defaultMultiple();
             const owners = state.values.electorate === 'owners';
             const source = doc.createElement('div');
             source.innerHTML = setup().html({ config: state.approvalConfig, lens: state.lens, cadastreParcelIds: state.land.inputs.parcels.map(p => p.parcelId), heading: false, ...schemeView() });
@@ -1912,6 +1932,7 @@
                     renderPersons(); issues(); return;
                 }
                 if (target.matches('[data-agreement-neighbour-preset]')) {
+                    state.multipleChosen = true;
                     const chosen = recordApi().NEIGHBOUR_PRESETS.find(row => `${row.id}@${row.version}` === target.value);
                     state.values.neighbourCompensation = chosen ? { multipleBasisPoints: chosen.multipleBasisPoints, preset: { id: chosen.id, version: chosen.version } }
                         : target.value === 'custom' ? { multipleBasisPoints: state.values.neighbourCompensation?.multipleBasisPoints || 10000 } : null;
@@ -2044,6 +2065,7 @@
                 renderPersons(); issues(); return;
             }
             if (target.matches('[data-agreement-neighbour-multiple]')) {
+                state.multipleChosen = true;
                 const multiple = Number(target.value);
                 state.values.neighbourCompensation = { multipleBasisPoints: target.value.trim() && Number.isFinite(multiple) ? Math.round(multiple * 10000) : NaN };
                 renderNeighbours(); renderPersons(); issues(); return;
