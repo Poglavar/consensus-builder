@@ -201,12 +201,14 @@ export function streetUnits(cellStreets) {
 // The file a street's check is kept in, by its unit id.
 export const streetSlug = id => String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-');
 // A kept check stands only for what it read: whether `result` (a street's kept check) covers exactly the
-// `buildings` ([{ id, existingHeightM }]) that front the street now, each at the existing height it has now (a
-// street checked before its houses were measured is checked again).
+// `buildings` ([{ id, existingHeightM, built }]) that front the street now, each at the existing height and with
+// the build date ({ from, to }) it has now (a street checked before its houses were measured or dated is checked
+// again).
 export function checkCovers(result, buildings) {
     if (!result || !Array.isArray(result.buildings) || result.buildings.length !== buildings.length) return false;
-    const kept = new Map(result.buildings.map(building => [building.id, building.existingHeightM ?? null]));
-    return kept.size === buildings.length && buildings.every(building => kept.has(building.id) && kept.get(building.id) === (building.existingHeightM ?? null));
+    const readOf = building => JSON.stringify([building.existingHeightM ?? null, building.built ? [building.built.from ?? null, building.built.to ?? null] : null]);
+    const kept = new Map(result.buildings.map(building => [building.id, readOf(building)]));
+    return kept.size === buildings.length && buildings.every(building => kept.get(building.id) === readOf(building));
 }
 
 // The plots in a box ({ bbox } → [{ id, geometry }]), for the street code's light planes, read a cell at a time

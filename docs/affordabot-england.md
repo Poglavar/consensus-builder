@@ -79,10 +79,14 @@ published**.
    dated), so the check returns "possible", never "clear":
    - Build dates: energy certificates carry an age band per home, keyed by its address number
      (UPRN), under the Open Government Licence apart from the address fields. Payoff: the pre-1918
-     exclusion and the historic limit decided for most houses. Effort: a register import in the
-     shared API from the certificate service's download (signed in with GOV.UK One Login, by local
-     authority or the whole of England and Wales, about 3 GB zipped), placed on the map with
-     Ordnance Survey's open address points.
+     exclusion and the historic limit decided for most houses. The import is built in the shared
+     API (`api/scripts/import-energy-certificates.js` in `cadastre-data`: the register
+     `energy-certificates` beside Colouring Britain), so the building facts give these dates with
+     no change here. Effort left per district: the certificate service's download for its local
+     authority (signed in with GOV.UK One Login; the link comes by email), Ordnance Survey's open
+     address points once (620 MB), one import run, and a rerun of the estimate. The whole of
+     England and Wales at once (about 3 GB zipped) needs an import that does not hold the homes in
+     memory.
    - Households: Ordnance Survey's open address points per outline. Payoff: gain per household
      rather than per mapped outline, and the count a vote needs. Effort: one import.
 2. **Which districts.** The Office for National Statistics' price to earnings ratio orders them

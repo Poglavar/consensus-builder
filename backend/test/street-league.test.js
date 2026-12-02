@@ -66,6 +66,17 @@ describe('street units', () => {
         expect(checkCovers(kept, [{ id: 'a', existingHeightM: 7.2 }, { id: 'c', existingHeightM: null }])).toBe(false);
         expect(checkCovers(null, [])).toBe(false);
     });
+    it('sends a street back to be checked when a house has been dated since, or dated otherwise', () => {
+        const kept = { buildings: [{ id: 'a', existingHeightM: 7.2, built: { from: 1930, to: 1949 } }, { id: 'b', existingHeightM: 7 }] };
+        const now = (a, b) => [{ id: 'a', existingHeightM: 7.2, built: a }, { id: 'b', existingHeightM: 7, built: b }];
+        expect(checkCovers(kept, now({ from: 1930, to: 1949 }, null))).toBe(true);
+        // The same date with its keys in another order is the same date.
+        expect(checkCovers(kept, now({ to: 1949, from: 1930 }, undefined))).toBe(true);
+        expect(checkCovers(kept, now({ from: 1930, to: 1949 }, { from: 1930, to: 1949 }))).toBe(false);
+        expect(checkCovers(kept, now({ from: 1900, to: 1949 }, null))).toBe(false);
+        expect(checkCovers(kept, now({ from: 1930, to: null }, null))).toBe(false);
+        expect(checkCovers(kept, now(null, null))).toBe(false);
+    });
     it('puts a height survey\'s measurement on a cell row in place of the facts\' height, and keeps why it measured none', () => {
         const row = { id: 'a', existingHeightM: 7, contract: {} };
         const survey = { id: 'gb-ea-lidar-composite-1m', name: 'EA' };

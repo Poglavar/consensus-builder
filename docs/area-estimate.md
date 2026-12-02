@@ -16,8 +16,9 @@ Every building in the area is judged; nothing is sampled.
   [Street](vocabulary.md#street): the connected road ways of one name. A named footpath is no
   street, and two streets of the same name in the area are two streets, each checked on its own.
 - **Facts:** the shared API's building facts for every building (OSM tags, the heritage register,
-  building registers for build dates). These are the facts the building card and the agreement
-  editor read.
+  building registers for build dates: Colouring Britain and, where a district's file has been
+  imported, the age band on each home's energy certificate). These are the facts the building card
+  and the agreement editor read.
 - **Heights:** each building's existing height as the app measures it for one plan, from the
   [height survey](vocabulary.md#height-survey) that covers it (in England the Environment Agency's
   1 m laser survey): surface less ground over the cells inside the footprint, the 90th percentile as
@@ -64,9 +65,9 @@ building by building. It gives three tiers:
 
 Each tier has its added floor area, homes, value, cost, profit and the viable part (profit above
 zero). The per-cell and per-street files keep each building's verdict and figures. A rerun resumes
-from them; a street's kept check stands only for the very buildings it read at the heights they had,
-so a street that has gained or lost a building, or whose houses have been measured since, is checked
-again.
+from them; a street's kept check stands only for the very buildings it read, at the heights and
+build dates they had, so a street that has gained or lost a building, or whose houses have been
+measured or dated since, is checked again.
 
 ## Street league
 

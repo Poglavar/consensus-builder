@@ -238,6 +238,8 @@ async function main() {
         const features = rows.map(r => ({ type: 'Feature', id: r.id, geometry: r.footprint, properties: { osm_id: `w${r.id.split('/')[1]}` } }));
         const grouped = streetsOf(features, streets);
         const rowById = new Map(rows.map(r => [r.id, r]));
+        // What a street's check reads of a building besides its outline: its measured height and its build date.
+        const readOf = id => ({ existingHeightM: rowById.get(id)?.existingHeightM ?? null, built: rowById.get(id)?.built ?? null });
         for (const r of rows) factsCache.set(r.id, r.contract);
         const readers = StreetCode.readers({ fetch: (url, init) => fetch(url.startsWith('/') ? APP_API + url : url, init), backendBase: APP_API, sharedApi: SHARED_API,
             config: PLANNING_SOURCES, ruleSetIds, readFacts });
@@ -279,15 +281,16 @@ async function main() {
             n++;
             if (!name) continue;
             const file = path.join(out, 'streets', `${streetSlug(name)}.json`);
-            // A kept check stands only for the very buildings it read: a street that has gained or lost one is checked again.
+            // A kept check stands only for the very buildings it read, at the heights and build dates it read: a street
+            // that has gained or lost one, or whose houses have since been measured or dated, is checked again.
             let result = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-            if (result && !checkCovers(result, list.map(f => ({ id: f.id, existingHeightM: rowById.get(f.id)?.existingHeightM ?? null })))) { log(`street ${name}: its kept check read other buildings; checked again`); result = null; }
+            if (result && !checkCovers(result, list.map(f => ({ id: f.id, ...readOf(f.id) })))) { log(`street ${name}: its kept check read other buildings; checked again`); result = null; }
             if (!result) {
                 const lines = unitById.get(name).lines;
                 // The cap first (the density near the street), then each building at it with one setback storey (a mansard).
                 const cap = StreetCode.storeyCap(SS, { areas: [...densityAreas.values()], street: lines, buildings: list.map(f => ({ geometry: f.geometry })) });
                 const walls = cap.value ?? cap.bound;
-                if (!walls) { result = { name, cap, buildings: list.map(f => ({ id: f.id, existingHeightM: rowById.get(f.id)?.existingHeightM ?? null, verdict: 'unknown', reason: 'no storey cap' })) }; }
+                if (!walls) { result = { name, cap, buildings: list.map(f => ({ id: f.id, ...readOf(f.id), verdict: 'unknown', reason: 'no storey cap' })) }; }
                 else {
                     // Every building at the given walls with one setback storey (a mansard), checked and measured together.
                     let outcome = null;
@@ -299,7 +302,7 @@ async function main() {
                         return outcome.buildings.map((b, i) => {
                             const m = measured[i];
                             const kept = m.keptGfaM2, assumedKept = assumeStoreys ? m.footprintM2 * Math.min(m.floors, assumeStoreys) : null;
-                            return { id: list[i].id, existingHeightM: rowById.get(list[i].id)?.existingHeightM ?? null, verdict: b.result.verdict, failing: b.result.tests.filter(t => t.status === 'fail').map(t => t.id),
+                            return { id: list[i].id, ...readOf(list[i].id), verdict: b.result.verdict, failing: b.result.tests.filter(t => t.status === 'fail').map(t => t.id),
                                 unknown: b.result.tests.filter(t => t.status === 'unknown').map(t => t.id),
                                 // Each failing test as the check gives it (a plane's clearance in metres, below zero when crossed, and its plots).
                                 why: b.result.tests.filter(t => t.status === 'fail').map(t => JSON.stringify(t).slice(0, 400)),
