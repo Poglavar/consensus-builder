@@ -362,12 +362,15 @@
                 pin(lot.id, container, pinnedKind);
             }
         });
-        // Status icons beside the plot label: every changed reading plus 21 March garden (when
-        // present) and Room daylight (when calculable or checked), coloured by status.
+        // Status icons beside the plot label and items inside the expanded list share the exact
+        // same KINDS order and status colours (including 21 March garden and on-demand Room daylight).
         const badges = element('span', 'neighbour-effects__badges');
+        const lines = element('ul', 'neighbour-effects__readings');
+        lines.hidden = !isExpanded;
         const changedByKind = new Map(effects.changes(lot).map(entry => [entry.kind, entry.status]));
         for (const kind of effects.KINDS) {
-            let status = changedByKind.get(kind) || null;
+            const changedStatus = changedByKind.get(kind) || null;
+            let status = changedStatus;
             let title = t(KIND_KEYS[kind]);
             if (!status && kind === 'garden' && guides.garden && lot.garden) {
                 status = 'minor';
@@ -379,65 +382,64 @@
             const badge = icon(kind, status);
             badge.title = title;
             badges.append(badge);
-        }
-        const lines = element('ul', 'neighbour-effects__readings');
-        lines.hidden = !isExpanded;
-        for (const { kind, status } of effects.changes(lot)) {
-            const line = element('li', `neighbour-effects__reading neighbour-effects__reading--${status}`);
-            const control = element('button', 'cb-link neighbour-effects__reading-btn');
-            control.type = 'button';
-            control.dataset.plotId = lot.id;
-            control.dataset.readingKind = kind;
-            control.setAttribute('aria-pressed', String(pinned === lot.id && pinnedKind === kind));
-            control.append(icon(kind, status), ' ', readingText(lot, kind, guides));
-            const onEnter = () => highlight(lot.id, true, kind);
-            const onLeave = () => highlight(lot.id, false, kind);
-            if (kind === 'boundary' || kind === 'angle') {
-                line.addEventListener('mouseenter', onEnter);
-                line.addEventListener('mouseleave', onLeave);
-            } else {
-                control.addEventListener('mouseenter', onEnter);
-                control.addEventListener('mouseleave', onLeave);
-            }
-            control.addEventListener('focus', onEnter);
-            control.addEventListener('blur', onLeave);
-            control.addEventListener('click', () => pin(lot.id, container, kind));
-            line.append(control);
-            if (kind === 'boundary' || kind === 'angle') {
-                const explainer = angleExplainerBox(lot, kind, guides);
-                const visible = (lit === lot.id && litKind === kind) || (pinned === lot.id && pinnedKind === kind);
-                explainer.hidden = !visible;
-                explainerList(container).push(explainer);
-                line.append(explainer);
-            }
-            lines.append(line);
-        }
-        // The no-sky line is measured on demand: it lays out the rooms of the plot's buildings first.
-        if (guides.noSky && lot.buildingIds?.length && (!lot.noSky || lot.noSky.status === 'same')) {
-            const line = element('li', 'neighbour-effects__reading neighbour-effects__reading--pending');
-            line.append(icon('noSky'), ' ');
-            if (lot.noSky) line.append(lot.noSky.rooms ? t('neighbourEffects.noSkySame', { count: lot.noSky.rooms }) : t('neighbourEffects.noSkyNone'));
-            else {
-                const button = element('button', 'btn btn-sm neighbour-effects__calculate', t('neighbourEffects.calculate'));
-                button.type = 'button';
-                button.addEventListener('click', () => {
-                    const work = calculateNoSky(result, lot);
-                    root.BusyControl?.track?.(button, work);
-                    work.then(() => {
-                        const map = shownOn;
-                        render(container, result);
-                        if (map) show(map, result);
-                    }, error => {
-                        console.error(`[${new Date().toISOString()}] [neighbour-effects] The no-sky line could not be measured on plot ${lot.id}`, error);
-                        line.replaceChildren(icon('noSky'), ' ', t('neighbourEffects.noSkyFailed', { reason: error?.message || String(error) }));
+            if (changedStatus) {
+                const line = element('li', `neighbour-effects__reading neighbour-effects__reading--${status}`);
+                const control = element('button', 'cb-link neighbour-effects__reading-btn');
+                control.type = 'button';
+                control.dataset.plotId = lot.id;
+                control.dataset.readingKind = kind;
+                control.setAttribute('aria-pressed', String(pinned === lot.id && pinnedKind === kind));
+                control.append(icon(kind, status), ' ', readingText(lot, kind, guides));
+                const onEnter = () => highlight(lot.id, true, kind);
+                const onLeave = () => highlight(lot.id, false, kind);
+                if (kind === 'boundary' || kind === 'angle') {
+                    line.addEventListener('mouseenter', onEnter);
+                    line.addEventListener('mouseleave', onLeave);
+                } else {
+                    control.addEventListener('mouseenter', onEnter);
+                    control.addEventListener('mouseleave', onLeave);
+                }
+                control.addEventListener('focus', onEnter);
+                control.addEventListener('blur', onLeave);
+                control.addEventListener('click', () => pin(lot.id, container, kind));
+                line.append(control);
+                if (kind === 'boundary' || kind === 'angle') {
+                    const explainer = angleExplainerBox(lot, kind, guides);
+                    const visible = (lit === lot.id && litKind === kind) || (pinned === lot.id && pinnedKind === kind);
+                    explainer.hidden = !visible;
+                    explainerList(container).push(explainer);
+                    line.append(explainer);
+                }
+                lines.append(line);
+                if (kind === 'garden' && guides.garden && lot.garden) lines.append(dayControls(lot, container, result, status));
+            } else if (kind === 'garden') {
+                // Garden sunlight meets guide unchanged: 21 March animation still appears in garden's slot.
+                lines.append(dayControls(lot, container, result, status));
+            } else if (kind === 'noSky') {
+                // The no-sky line is measured on demand: it lays out the rooms of the plot's buildings first.
+                const line = element('li', `neighbour-effects__reading neighbour-effects__reading--${status}`);
+                line.append(icon('noSky', status), ' ');
+                if (lot.noSky) line.append(lot.noSky.rooms ? t('neighbourEffects.noSkySame', { count: lot.noSky.rooms }) : t('neighbourEffects.noSkyNone'));
+                else {
+                    const button = element('button', 'btn btn-sm neighbour-effects__calculate', t('neighbourEffects.calculate'));
+                    button.type = 'button';
+                    button.addEventListener('click', () => {
+                        const work = calculateNoSky(result, lot);
+                        root.BusyControl?.track?.(button, work);
+                        work.then(() => {
+                            const map = shownOn;
+                            render(container, result);
+                            if (map) show(map, result);
+                        }, error => {
+                            console.error(`[${new Date().toISOString()}] [neighbour-effects] The no-sky line could not be measured on plot ${lot.id}`, error);
+                            line.replaceChildren(icon('noSky', 'pending'), ' ', t('neighbourEffects.noSkyFailed', { reason: error?.message || String(error) }));
+                        });
                     });
-                });
-                line.append(t('neighbourEffects.noSkyPrompt'), ' ', button);
+                    line.append(t('neighbourEffects.noSkyPrompt'), ' ', button);
+                }
+                lines.append(line);
             }
-            lines.append(line);
         }
-        // A garden's day, played: the garden guide's day in the 3D model view's sun, its points in sun or shade.
-        if (guides.garden && lot.garden) lines.append(dayControls(lot, container, result));
         // Compensation estimator: when a street code compensates plots over its boundary angle, let
         // the reader enter an assumed market-value loss for this plot and see the estimated payout.
         if (guides.boundary?.effect === 'compensation' && lot.boundary?.status === 'fail') lines.append(estimateControls(lot, guides.boundary));
@@ -661,7 +663,7 @@
         return { lotId: played.lot.id, points: played.data.points, states: stateAt(played.data, played.index), instant: played.data.steps[played.index].instant };
     }
     const dayChanged = () => { drawDay(); root.dispatchEvent?.(new CustomEvent('neighbourEffectsDayChanged')); };
-    function dayControls(lot, container, result) {
+    function dayControls(lot, container, result, iconStatus = 'minor') {
         const line = element('li', 'neighbour-effects__day');
         const date = dayOf(result.guides.garden.date);
         const play = element('button', 'btn btn-sm neighbour-effects__day-play');
@@ -680,15 +682,28 @@
         status.setAttribute('role', 'status');
         status.setAttribute('aria-live', 'polite');
         const totals = element('p', 'neighbour-effects__day-totals');
+        // Colour key for the animated garden points: yellow = in sun, red = lost to proposal, grey = already shaded, green = gained.
+        const legend = element('ul', 'neighbour-effects__day-legend');
+        const swatch = (kind, key) => {
+            const item = element('li', 'neighbour-effects__day-legend-item');
+            const dot = element('span', `neighbour-effects__day-swatch neighbour-effects__day-swatch--${kind}`);
+            dot.setAttribute('aria-hidden', 'true');
+            item.append(dot, ' ', t(key));
+            return item;
+        };
+        const gainedItem = swatch('gained', 'neighbourEffects.dayLegendGained');
+        gainedItem.hidden = true;
+        legend.append(swatch('sun', 'neighbourEffects.dayLegendSun'), swatch('lost', 'neighbourEffects.dayLegendLost'),
+            swatch('shade', 'neighbourEffects.dayLegendShade'), gainedItem);
         const panel = element('div', 'neighbour-effects__day-panel');
-        panel.append(label, clock, totals);
+        panel.append(label, clock, totals, legend);
         // The clock changes every step while playing: inside a list that is itself a live region (a
         // plan's Effects section), it stays silent; the status below speaks for it.
         panel.setAttribute('aria-live', 'off');
         const controls = element('div', 'neighbour-effects__day-controls');
         controls.append(play, stop);
-        line.append(icon('garden'), ' ', controls, panel, status);
-        const view = { line, play, stop, slider, clock, status, totals, panel, date };
+        line.append(icon('garden', iconStatus), ' ', controls, panel, status);
+        const view = { line, play, stop, slider, clock, status, totals, panel, gainedItem, date };
         const sync = () => {
             const mine = played?.lot.id === lot.id && played.container === container;
             const playing = mine && !!played.timer;
@@ -721,6 +736,7 @@
                 // The garden's average hours of sun over the day, before and after.
                 const mean = state => { const open = data.hours[state].filter((_, i) => data.open[state][i]); return open.length ? open.reduce((a, b) => a + b, 0) / open.length : 0; };
                 totals.textContent = t('neighbourEffects.dayHours', { date, before: format().formatNumber(mean('before'), { maxFractionDigits: 1 }), after: format().formatNumber(mean('after'), { maxFractionDigits: 1 }) });
+                view.gainedItem.hidden = !data.steps.some(step => step.after.some((after, i) => after && !step.before[i]));
                 showStep(0, true);
                 if (!reducedMotion()) startTimer();
                 sync();

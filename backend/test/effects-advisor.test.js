@@ -344,7 +344,7 @@ describe('Plots in the list point at the map', () => {
         expect(map.fitBounds).toHaveBeenCalledTimes(1);
     });
 
-    it('includes garden (21 March) and room daylight (no-sky) status icons in the collapsed plot badges', () => {
+    it('includes garden (21 March) and room daylight (no-sky) status icons in the same order and colours in badges and list', () => {
         const advisor = load();
         const guides = { ...GUIDES, noSky: { ratio: 0.8, workingPlaneM: 0.85, rooms: ['living'] } };
         const lot = { id: 'p1', status: 'fail', direction: 'n', distanceM: 7, buildingIds: ['h1'],
@@ -354,12 +354,21 @@ describe('Plots in the list point at the map', () => {
         advisor.render(section, { ...AFFECTED, guides, lots: [lot] });
         const item = section.children.find(child => child.tag === 'ul').children[0];
         const badges = item.children.find(child => child && child.className === 'neighbour-effects__badges');
-        const classes = badges.children.map(node => node.className);
-        expect(classes).toEqual(expect.arrayContaining([
-            expect.stringContaining('fa-sun neighbour-effects__icon neighbour-effects__icon--minor'),
-            expect.stringContaining('fa-house-chimney-window neighbour-effects__icon neighbour-effects__icon--pending'),
-            expect.stringContaining('fa-left-right neighbour-effects__icon neighbour-effects__icon--fail')
-        ]));
+        const list = item.children.find(child => child && child.tag === 'ul');
+        const badgeClasses = badges.children.map(node => node.className);
+        const firstIconOf = li => {
+            let found = null;
+            const walk = n => { if (found || typeof n === 'string') return; if (n.tag === 'i') { found = n.className; return; } (n.children || []).forEach(walk); };
+            walk(li);
+            return found;
+        };
+        const listIconClasses = list.children.map(firstIconOf);
+        expect(badgeClasses).toEqual([
+            'fas fa-sun neighbour-effects__icon neighbour-effects__icon--minor',
+            'fas fa-house-chimney-window neighbour-effects__icon neighbour-effects__icon--pending',
+            'fas fa-left-right neighbour-effects__icon neighbour-effects__icon--fail'
+        ]);
+        expect(listIconClasses).toEqual(badgeClasses);
     });
 });
 
