@@ -63,6 +63,8 @@
 .neighbour-effects__icon--minor { color: var(--cb-success); }
 /* A crossed first check: its detailed reading decides, so it is information, not a grade. */
 .neighbour-effects__icon--screen { color: var(--cb-info); }
+/* An on-demand check not yet calculated (e.g. Room daylight / no-sky line). */
+.neighbour-effects__icon--pending { color: var(--cb-text-muted); opacity: 0.7; }
 .neighbour-effects__guides { margin: var(--cb-space-2) 0 0; font-size: var(--cb-text-xs); }
 .neighbour-effects__guides summary { cursor: pointer; font-weight: 600; }
 .neighbour-effects__guides p { margin: var(--cb-space-1) 0 0; }
@@ -98,16 +100,20 @@
     white-space: nowrap;
 }
 
-/* Live side-view elevation diagram and visual key shown on hover/selection. */
+/* Indented side-view elevation diagram shown directly below an angle/boundary reading on hover or click. */
 .neighbour-effects__explainer {
     display: grid;
     gap: var(--cb-space-1);
-    margin-top: var(--cb-space-2);
+    margin: var(--cb-space-1) 0 var(--cb-space-1) var(--cb-space-3);
     padding: var(--cb-space-2);
     border: 1px solid var(--cb-line-strong);
+    border-left: 3px solid var(--cb-info);
     border-radius: var(--cb-radius-sm);
     background: var(--cb-surface);
 }
+.neighbour-effects__explainer--fail { border-left-color: var(--cb-danger); }
+.neighbour-effects__explainer--below { border-left-color: var(--cb-warning); }
+.neighbour-effects__explainer--minor { border-left-color: var(--cb-success); }
 .neighbour-effects__explainer[hidden] { display: none; }
 .neighbour-effects__explainer-text { margin: 0; font-size: var(--cb-text-xs); line-height: var(--cb-leading); color: var(--cb-text); }
 .neighbour-diagram { width: 100%; max-width: 264px; height: auto; display: block; margin-inline: auto; }

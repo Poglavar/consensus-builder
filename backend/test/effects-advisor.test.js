@@ -326,22 +326,40 @@ describe('Plots in the list point at the map', () => {
         expect(map.fitBounds).not.toHaveBeenCalled();
         paths[1].handlers.mouseout();
         expect(paths[1].lit()).toBe(false);
-        // Hovering a single reading button shows ONLY that component's marks in both 2D and 3D.
+        // Hovering a single reading shows ONLY that component's marks in both 2D and 3D.
         const readingButtons = [];
         const walk = node => { if (typeof node !== 'string') { if (node.tag === 'button' && node.className.includes('neighbour-effects__reading-btn')) readingButtons.push(node); node.children.forEach(walk); } };
         walk(section);
         const angleBtn = readingButtons.find(btn => btn.dataset.plotId === 'a' && btn.dataset.readingKind === 'angle');
         expect(angleBtn).toBeTruthy();
-        angleBtn.onmouseenter();
+        angleBtn.onfocus();
         expect(advisor.plots().find(plot => plot.id === 'a').marks.every(mark => mark.kind === 'angle')).toBe(true);
         expect(drawn.filter(group => group.shown)[0].layers.length).toBe(2);
         expect(map.fitBounds).not.toHaveBeenCalled();
         // Clicking the reading pins just that effect and focuses the 2D camera on the parcel.
         angleBtn.onclick();
-        angleBtn.onmouseleave();
+        angleBtn.onblur();
         expect(paths[0].lit()).toBe(true);
         expect(advisor.plots().find(plot => plot.id === 'a').marks.every(mark => mark.kind === 'angle')).toBe(true);
         expect(map.fitBounds).toHaveBeenCalledTimes(1);
+    });
+
+    it('includes garden (21 March) and room daylight (no-sky) status icons in the collapsed plot badges', () => {
+        const advisor = load();
+        const guides = { ...GUIDES, noSky: { ratio: 0.8, workingPlaneM: 0.85, rooms: ['living'] } };
+        const lot = { id: 'p1', status: 'fail', direction: 'n', distanceM: 7, buildingIds: ['h1'],
+            garden: { before: 0.9, after: 0.9, status: 'same' },
+            distance: { before: null, after: 12, status: 'fail' } };
+        const section = element('section');
+        advisor.render(section, { ...AFFECTED, guides, lots: [lot] });
+        const item = section.children.find(child => child.tag === 'ul').children[0];
+        const badges = item.children.find(child => child && child.className === 'neighbour-effects__badges');
+        const classes = badges.children.map(node => node.className);
+        expect(classes).toEqual(expect.arrayContaining([
+            expect.stringContaining('fa-sun neighbour-effects__icon neighbour-effects__icon--minor'),
+            expect.stringContaining('fa-house-chimney-window neighbour-effects__icon neighbour-effects__icon--pending'),
+            expect.stringContaining('fa-left-right neighbour-effects__icon neighbour-effects__icon--fail')
+        ]));
     });
 });
 
