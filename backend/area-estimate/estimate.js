@@ -90,6 +90,27 @@ export function existingHeightOf(contract, floorHeightM = 3.5) {
     return null;
 }
 
+// A fetch for a run's reads that asks again when the server answers 502, 503 or 504 or the request itself fails:
+// `attempts` times at most, waiting gapMs × the attempt's number in between. The last attempt's answer (or error)
+// is handed back as it is. Only the host is logged, never the address. `wait(ms)` is passed in by tests.
+export function createRetryingFetch({ fetchImpl, attempts = 3, gapMs = 20000, log = () => {},
+    wait = ms => new Promise(resolve => setTimeout(resolve, ms)) } = {}) { // backoff before the next request
+    const hostOf = url => { try { return new URL(String(url)).host; } catch { return 'the server'; } };
+    return async (url, init) => {
+        for (let attempt = 1; ; attempt++) {
+            try {
+                const response = await fetchImpl(url, init);
+                if (![502, 503, 504].includes(response.status) || attempt >= attempts) return response;
+                log(`${hostOf(url)} answered HTTP ${response.status}; asking again (${attempt}/${attempts - 1})`);
+            } catch (error) {
+                if (attempt >= attempts) throw error;
+                log(`${hostOf(url)}: ${error.message}; asking again (${attempt}/${attempts - 1})`);
+            }
+            await wait(gapMs * attempt);
+        }
+    };
+}
+
 // A fetch that asks one service no faster than it allows: each request starts at least `gapMs` after the one
 // before, one at a time, and a refusal for asking too often (HTTP 429) waits `coolMs` and asks again, `refusals`
 // times at most, before the refusal is handed back. `wait(ms)` and `now()` are passed in by tests.
@@ -203,9 +224,10 @@ export const streetSlug = id => String(id).toLowerCase().replace(/[^a-z0-9]+/g, 
 // A kept check stands only for what it read: whether `result` (a street's kept check) covers exactly the
 // `buildings` ([{ id, existingHeightM, built }]) that front the street now, each at the existing height and with
 // the build date ({ from, to }) it has now (a street checked before its houses were measured or dated is checked
-// again).
+// again). A check in which a read failed (`errors`) does not stand either: its unknowns may be only the failure's.
 export function checkCovers(result, buildings) {
     if (!result || !Array.isArray(result.buildings) || result.buildings.length !== buildings.length) return false;
+    if (Array.isArray(result.errors) && result.errors.length) return false;
     const readOf = building => JSON.stringify([building.existingHeightM ?? null, building.built ? [building.built.from ?? null, building.built.to ?? null] : null]);
     const kept = new Map(result.buildings.map(building => [building.id, readOf(building)]));
     return kept.size === buildings.length && buildings.every(building => kept.get(building.id) === readOf(building));

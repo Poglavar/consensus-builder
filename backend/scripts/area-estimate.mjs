@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { createOverpassCellSource, PRIORITY } from '../buildings/osm-reference.js';
 import { moneyOf } from '../agents/mcp-compare.js';
 import proj4 from 'proj4';
-import { cellsOf, centreOf, inGeometry, factIdOf, judgeEligibility, existingHeightOf, extendedFeature, streetsOf, streetUnits, streetSlug, checkCovers, withSurveyHeight, createPacedFetch, summarize, plotReader, tallestPassing, DESIGN_DETAILS } from '../area-estimate/estimate.js';
+import { cellsOf, centreOf, inGeometry, factIdOf, judgeEligibility, existingHeightOf, extendedFeature, streetsOf, streetUnits, streetSlug, checkCovers, withSurveyHeight, createPacedFetch, createRetryingFetch, summarize, plotReader, tallestPassing, DESIGN_DETAILS } from '../area-estimate/estimate.js';
 
 const require = createRequire(import.meta.url);
 const Eligibility = require('../../frontend/js/planning/eligibility.js');
@@ -231,6 +231,7 @@ async function main() {
 
     // 2. Streets: every named street's buildings, raised to the most the street code allows there, checked as a plan.
     const ssRows = [];
+    let failedReadStreets = 0;
     if (rules.includes('strong-suburbs')) {
         // Each separate street of a name is checked on its own (streetUnits): two streets of one name are two.
         const streets = streetUnits(cellFiles.flatMap(c => c.streets));
@@ -241,7 +242,9 @@ async function main() {
         // What a street's check reads of a building besides its outline: its measured height and its build date.
         const readOf = id => ({ existingHeightM: rowById.get(id)?.existingHeightM ?? null, built: rowById.get(id)?.built ?? null });
         for (const r of rows) factsCache.set(r.id, r.contract);
-        const readers = StreetCode.readers({ fetch: (url, init) => fetch(url.startsWith('/') ? APP_API + url : url, init), backendBase: APP_API, sharedApi: SHARED_API,
+        // The street code's reads ask again after a gateway error (the constraint source answers 502 and 504 at times).
+        const readersFetch = createRetryingFetch({ fetchImpl: (url, init) => fetch(url.startsWith('/') ? APP_API + url : url, init), log });
+        const readers = StreetCode.readers({ fetch: readersFetch, backendBase: APP_API, sharedApi: SHARED_API,
             config: PLANNING_SOURCES, ruleSetIds, readFacts });
         const allBuildings = features;
         // The density areas around the whole area, read once in 0.1° tiles (the source's limit).
@@ -282,9 +285,10 @@ async function main() {
             if (!name) continue;
             const file = path.join(out, 'streets', `${streetSlug(name)}.json`);
             // A kept check stands only for the very buildings it read, at the heights and build dates it read: a street
-            // that has gained or lost one, or whose houses have since been measured or dated, is checked again.
+            // that has gained or lost one, or whose houses have since been measured or dated, is checked again, and
+            // so is one whose check had a failed read.
             let result = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-            if (result && !checkCovers(result, list.map(f => ({ id: f.id, ...readOf(f.id) })))) { log(`street ${name}: its kept check read other buildings; checked again`); result = null; }
+            if (result && !checkCovers(result, list.map(f => ({ id: f.id, ...readOf(f.id) })))) { log(`street ${name}: its kept check no longer stands; checked again`); result = null; }
             if (!result) {
                 const lines = unitById.get(name).lines;
                 // The cap first (the density near the street), then each building at it with one setback storey (a mansard).
@@ -319,6 +323,7 @@ async function main() {
                 fs.writeFileSync(file, JSON.stringify(result));
                 log(`street ${n}/${grouped.size} ${name}: ${list.length} buildings, cap ${walls ?? 'unknown'}${result.checks ? `, ${result.checks} checks` : ''}`);
             }
+            if (result.errors?.length) failedReadStreets++;
             for (const b of result.buildings) {
                 const at = rowById.get(b.id)?.at;
                 // Ceiling heights are the design's to state, not the site's: a building whose only unknown tests are
@@ -338,14 +343,15 @@ async function main() {
         heightSurveyUnmeasured: rows.reduce((m, r) => { const why = r.heightSurvey?.rejection || (r.heightSurvey ? null : 'not-asked'); if (why) m[why] = (m[why] || 0) + 1; return m; }, {}) };
     if (rules.includes('living-tradition')) summary.livingTradition = summarize(rows.map(r => ({ ...r.lt })));
     if (rules.includes('strong-suburbs')) {
-        summary.strongSuburbs = { designDetailsTakenAsMet: DESIGN_DETAILS, storeyHeightM: FLOOR_H, ...summarize(ssRows) };
+        summary.strongSuburbs = { designDetailsTakenAsMet: DESIGN_DETAILS, storeyHeightM: FLOOR_H, streetsWithFailedReads: failedReadStreets, ...summarize(ssRows) };
         if (assumeStoreys) summary.strongSuburbsAssumed = { assumption: `buildings of unknown height taken as ${assumeStoreys} storeys`,
             ...summarize(ssRows.map(r => ({ ...r, addedM2: r.addedM2 ?? r.assumedAddedM2, money: r.money ?? r.assumedMoney }))) };
     }
     summary.elapsedS = Math.round((Date.now() - started) / 1000);
     fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify(summary, null, 1));
-    log(`done: ${rows.length} buildings in ${cellFiles.length}/${cells.length} cells${missingCells ? ` (${missingCells} to rerun)` : ''} · ${summary.elapsedS} s · ${path.join(out, 'summary.json')}`);
-    if (missingCells) process.exitCode = 1;
+    log(`done: ${rows.length} buildings in ${cellFiles.length}/${cells.length} cells${missingCells ? ` (${missingCells} to rerun)` : ''}${failedReadStreets ? ` · ${failedReadStreets} streets had a failed read (a rerun checks them again)` : ''} · ${summary.elapsedS} s · ${path.join(out, 'summary.json')}`);
+    // A run with cells unread or street checks a read failed in is not a clean run: a rerun takes just those.
+    if (missingCells || failedReadStreets) process.exitCode = 1;
 }
 
 main().catch(err => { console.error(`[${ts()}] [area-estimate] failed: ${err.stack || err.message}`); process.exit(1); });

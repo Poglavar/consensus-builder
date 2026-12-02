@@ -328,6 +328,12 @@
         const near = (a, b, m = 1) => a[0] <= b[2] + m && a[2] >= b[0] - m && a[1] <= b[3] + m && a[3] >= b[1] - m;
         // A building stands on a plot when some of its footprint points lie inside it.
         const standsOn = (plot, massing) => near(plotBox(plot), massing.box) && massing.points.some(p => P.inPolygons(plot.polygons, p) && P.edgeDistance(plot.polygons, p) > P.TOLERANCE_M);
+        // An existing building's footprint points and box, sampled once however many plots ask whether it stands on them.
+        const sampledRows = new Map();
+        const sampled = row => {
+            if (!sampledRows.has(row)) { const points = P.massingPoints(row.polygons); sampledRows.set(row, { points, box: P.boxOf(points) }); }
+            return sampledRows.get(row);
+        };
         const inBlockCache = new Map();
         const inBlock = row => {
             if (!inBlockCache.has(row)) { const pts = P.massingPoints(row.polygons, 2), box = P.boxOf(pts); inBlockCache.set(row, Boolean(blockPlots?.length) && blockPlots.some(plot => standsOn(plot, { points: pts, box }))); }
@@ -402,7 +408,7 @@
                             const ownPolygons = plots.filter(plot => own.includes(plot.id)).flatMap(plot => plot.polygons);
                             protectedPlots = protectedPlots.filter(plot => P.apart(ownPolygons, plot.polygons) <= 0.5);
                             // Para 52 protects only a neighbour whose house is not attached to this one.
-                            if (spec.unattached) protectedPlots = protectedPlots.filter(plot => !otherBuildings.some(row => P.standsOn(plot.polygons, row.polygons) && P.apart(massing.polygons, row.polygons) <= 0.5));
+                            if (spec.unattached) protectedPlots = protectedPlots.filter(plot => !otherBuildings.some(row => standsOn(plot, sampled(row)) && P.apart(massing.polygons, row.polygons) <= 0.5));
                         }
                         if (along) protectedPlots = protectedPlots.filter(plot => !along.has(plot.id));
                         const results = [];

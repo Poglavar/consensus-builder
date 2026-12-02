@@ -2,7 +2,7 @@
 // of one name are checked apart, only houses count, each house's standing under the code, the sums and the ranking.
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
-import { streetUnits, streetsOf, streetSlug, checkCovers, withSurveyHeight, createPacedFetch, homesIn } from '../area-estimate/estimate.js';
+import { streetUnits, streetsOf, streetSlug, checkCovers, withSurveyHeight, createPacedFetch, createRetryingFetch, homesIn } from '../area-estimate/estimate.js';
 import { DEFAULTS, houseLike, standingOf, buildPeriods, candidateOf, rank, leagueCsv } from '../area-estimate/street-league.js';
 
 const require = createRequire(import.meta.url);
@@ -65,6 +65,34 @@ describe('street units', () => {
         expect(checkCovers(kept, [...now(7.2, null), { id: 'c', existingHeightM: null }])).toBe(false);
         expect(checkCovers(kept, [{ id: 'a', existingHeightM: 7.2 }, { id: 'c', existingHeightM: null }])).toBe(false);
         expect(checkCovers(null, [])).toBe(false);
+    });
+    it('does not keep a street check in which a read failed', () => {
+        const buildings = [{ id: 'a', existingHeightM: 7.2 }];
+        expect(checkCovers({ buildings, errors: [] }, buildings)).toBe(true);
+        expect(checkCovers({ buildings, errors: [{ read: 'designations', message: 'Constraint source HTTP 504' }] }, buildings)).toBe(false);
+    });
+    it('asks a server again after a gateway error or a failed request, and hands back the last answer', async () => {
+        const waits = [], said = [];
+        const answers = queue => async () => { const next = queue.shift(); if (next instanceof Error) throw next; return { status: next }; };
+        const fetchWith = queue => createRetryingFetch({ fetchImpl: answers(queue), attempts: 3, gapMs: 1000, wait: async ms => { waits.push(ms); }, log: line => said.push(line) });
+        // Two gateway errors, then the answer: two waits, each longer than the one before.
+        expect((await fetchWith([504, 502, 200])('https://example.org/secret-path?key=1')).status).toBe(200);
+        expect(waits).toEqual([1000, 2000]);
+        // Only the host is logged.
+        expect(said.join(' ')).toContain('example.org answered HTTP 504');
+        expect(said.join(' ')).not.toContain('secret-path');
+        // An answer that is no gateway error is handed back at once, a refusal included.
+        waits.length = 0;
+        expect((await fetchWith([404])('https://example.org/x')).status).toBe(404);
+        expect((await fetchWith([429])('https://example.org/x')).status).toBe(429);
+        expect(waits).toEqual([]);
+        // A server that keeps failing: the last answer stands after three attempts.
+        expect((await fetchWith([503, 503, 503, 200])('https://example.org/x')).status).toBe(503);
+        expect(waits).toEqual([1000, 2000]);
+        // A request that fails is asked again; one that fails every time throws its last error.
+        waits.length = 0;
+        expect((await fetchWith([new Error('socket hang up'), 200])('https://example.org/x')).status).toBe(200);
+        await expect(fetchWith([new Error('a'), new Error('b'), new Error('c')])('https://example.org/x')).rejects.toThrow('c');
     });
     it('sends a street back to be checked when a house has been dated since, or dated otherwise', () => {
         const kept = { buildings: [{ id: 'a', existingHeightM: 7.2, built: { from: 1930, to: 1949 } }, { id: 'b', existingHeightM: 7 }] };
