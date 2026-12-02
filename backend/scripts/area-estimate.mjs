@@ -64,6 +64,7 @@ const FLOOR_H = 3.5;
 // unless it sets its own signal, so a request the server never answers is retried instead of stalling the run (two
 // such requests held one run for 22 and 12 minutes).
 const READ_TIMEOUT_MS = 180000;
+const READERS_TIMEOUT_MS = 30000;
 // Height survey reads: the gap between requests, the wait after a refusal for asking too often, and the widest
 // window (a 0.01° cell is about 700 m by 1,100 m).
 const HEIGHT_GAP_MS = 3000;
@@ -242,8 +243,12 @@ async function main() {
         // What a street's check reads of a building besides its outline: its measured height and its build date.
         const readOf = id => ({ existingHeightM: rowById.get(id)?.existingHeightM ?? null, built: rowById.get(id)?.built ?? null });
         for (const r of rows) factsCache.set(r.id, r.contract);
-        // The street code's reads ask again after a gateway error (the constraint source answers 502 and 504 at times).
-        const readersFetch = createRetryingFetch({ fetchImpl: (url, init) => fetch(url.startsWith('/') ? APP_API + url : url, init), log });
+        // The street code's reads (the constraint source's designations) answer within a second when they answer at
+        // all, and at times hang until the source's own gateway gives up after two minutes (HTTP 504). So each is
+        // given READERS_TIMEOUT_MS, asked a second time after a gateway error, and then left failed: the street's
+        // check is not kept and a rerun takes it again.
+        const readersFetch = createRetryingFetch({ attempts: 2, gapMs: 5000, log,
+            fetchImpl: (url, init = {}) => fetch(url.startsWith('/') ? APP_API + url : url, { ...init, signal: init.signal ?? AbortSignal.timeout(READERS_TIMEOUT_MS) }) });
         const readers = StreetCode.readers({ fetch: readersFetch, backendBase: APP_API, sharedApi: SHARED_API,
             config: PLANNING_SOURCES, ruleSetIds, readFacts });
         const allBuildings = features;
@@ -272,7 +277,15 @@ async function main() {
             }
         });
         log(`plots from ${parcelSourceId}`);
-        const read = { ...readers, plots,
+        // A building's designations do not depend on the height tried: the two or three checks of one street ask the
+        // source once (a failed read is not kept, so the next check asks again).
+        const designationsKept = new Map();
+        const designations = readers.designations && (async (geometry, datasets) => {
+            const key = JSON.stringify([geometry, datasets]);
+            if (!designationsKept.has(key)) designationsKept.set(key, await readers.designations(geometry, datasets));
+            return designationsKept.get(key);
+        });
+        const read = { ...readers, ...(designations ? { designations } : {}), plots,
             density: async () => ({ areas: [...densityAreas.values()], sources: [] }),
             // The area's buildings are already read: the ones near a street come from them (outside the area, none).
             buildingsNear: async ([w, s, e, n]) => allBuildings.filter(f => { const c = centreOf(f.geometry); return c[0] >= w && c[0] <= e && c[1] >= s && c[1] <= n; }) };
@@ -290,6 +303,7 @@ async function main() {
             let result = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
             if (result && !checkCovers(result, list.map(f => ({ id: f.id, ...readOf(f.id) })))) { log(`street ${name}: its kept check no longer stands; checked again`); result = null; }
             if (!result) {
+                designationsKept.clear();
                 const lines = unitById.get(name).lines;
                 // The cap first (the density near the street), then each building at it with one setback storey (a mansard).
                 const cap = StreetCode.storeyCap(SS, { areas: [...densityAreas.values()], street: lines, buildings: list.map(f => ({ geometry: f.geometry })) });
