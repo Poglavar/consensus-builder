@@ -1,6 +1,10 @@
 <!-- Server Affordabot operations and evidence limits. -->
 # Affordabot
 
+**Paused since 2 December 2026:** the scheduled job is removed on the server while the bot is re-aimed
+at England ([plan](../../docs/affordabot-england.md)), and its monitor check is muted. The rest of this
+page describes the six-city run as it ran; the activation command below resumes it.
+
 One scheduled research design a day (07:20 UTC), using the existing algorithmic proposer
 (`agents/run.mjs`): the design is published by its CID under a binding owners' agreement over its
 parcel (Affordabot is registered as the parcel's sole owner in the lens member's devnet owner registry),

@@ -1,9 +1,9 @@
 <!-- Open plan: Affordabot re-aimed at England, as the finder of streets where neighbours could vote themselves more homes. -->
 # Affordabot for England
 
-An open plan. Affordabot today drafts one courtyard a day on a vacant plot in six overseas cities
-([operations](../backend/agents/AFFORDABOT.md)). This plan re-aims it at England. The owner agreed
-the purpose below on 2 December 2026, "for now"; the first stages are built.
+An open plan. Affordabot drafted one courtyard a day on a vacant plot in six overseas cities
+([operations](../backend/agents/AFFORDABOT.md)); that run is paused. This plan re-aims it at England.
+The owner agreed the purpose below on 2 December 2026, "for now"; the first stages are built.
 
 ## Purpose
 
@@ -89,11 +89,12 @@ published**.
      memory.
    - Households: Ordnance Survey's open address points per outline. Payoff: gain per household
      rather than per mapped outline, and the count a vote needs. Effort: one import.
-2. **Which districts.** The Office for National Statistics' price to earnings ratio orders them
-   (2025: Kensington and Chelsea 25.2, Richmond 17.6, Westminster 16.0, Elmbridge 15.7, St Albans
-   15.0, Barnet 14.9). Strong Suburbs suits the interwar districts (Barnet, Harrow, Redbridge,
-   Merton, Ealing); the older ones are Living Tradition's. A district takes about five hours of
-   paced reads, so scans run on a server, resumable.
+2. **Which districts.** Havering is scanned; Barnet and Harrow follow (the owner's choice). After
+   them the Office for National Statistics' price to earnings ratio orders the rest (2025:
+   Kensington and Chelsea 25.2, Richmond 17.6, Westminster 16.0, Elmbridge 15.7, St Albans 15.0,
+   Barnet 14.9). Strong Suburbs suits the interwar districts (Barnet, Harrow, Redbridge, Merton,
+   Ealing); the older ones are Living Tradition's. A district takes about five hours of paced
+   reads and as long again to check its streets, so scans are resumable and belong on a server.
 3. **Draft the top street.** A plan that raises each changeable house to the storeys its check
    passed, with a mansard, built by the authoring code the Block editor and MCP share, claiming the
    code. No vote is drafted: a vote needs the street's own residents, which a bot must not invent.
