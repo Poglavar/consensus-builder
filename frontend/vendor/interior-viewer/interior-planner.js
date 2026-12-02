@@ -1,4 +1,4 @@
-/* InteriorPlanner 1.21.0 — generated from the interior-viewer repository; do not edit. */
+/* InteriorPlanner 1.23.0 — generated from the interior-viewer repository; do not edit. */
 var InteriorGeometryDependency = typeof module === "object" && module.exports ? require("./interior-geometry.js") : globalThis.InteriorGeometry;
 "use strict";
 var InteriorPlanner = (() => {
@@ -2123,8 +2123,8 @@ var InteriorPlanner = (() => {
           PARTITION_M,
           // The clip helpers, exported so their failure reporting is tested directly.
           _clip: { intersect, difference, unionAll },
-          // Room common sense (tiles, squeezed floor, depths along a wall), exported for its tests.
-          _sense: { squeezedZones, sharedStretches, evenDepths, roomFloor, tilesFromRooms, settleTiles }
+          // Room common sense (tiles, squeezed floor, depths along a wall), exported for its tests and house layouts.
+          _sense: { squeezedZones, sharedStretches, evenDepths, roomFloor, tilesFromRooms, settleTiles, finishTiles, mainPart, sharedLength, inside }
         };
         global.__defaultFloorPlanRooms = api;
         if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -3501,6 +3501,1077 @@ var InteriorPlanner = (() => {
     }
   });
 
+  // src/planner/default-floor-plan-house.js
+  var require_default_floor_plan_house = __commonJS({
+    "src/planner/default-floor-plan-house.js"(exports, module) {
+      (function(global) {
+        "use strict";
+        const base = () => global && global.__defaultFloorPlans || require_default_floor_plans();
+        const roomsApi = () => global && global.__defaultFloorPlanRooms || require_default_floor_plan_rooms();
+        const ARCHETYPES = Object.freeze([
+          "bungalow",
+          "victorian-outrigger",
+          "narrow-terrace",
+          "suburban-semi",
+          "double-fronted"
+        ]);
+        const HOUSE_RULES = Object.freeze({
+          minFootprintM2: 24,
+          maxFootprintM2: 165,
+          minWidthM: 2.8,
+          maxFloors: 4,
+          minStoreyHeightM: 2.2,
+          maxStoreyHeightM: 6,
+          exteriorWallM: 0.28,
+          narrowExteriorWallM: 0.24,
+          slabThicknessM: 0.2,
+          partitionM: 0.12,
+          maxRiserM: 0.22,
+          targetRiserM: 0.21,
+          minGoingM: 0.22,
+          targetGoingM: 0.225,
+          stairWidthM: 0.9,
+          narrowStairWidthM: 0.85,
+          railingHeightM: 0.9,
+          frontDoorWidthM: 0.9,
+          frontDoorHeightM: 2.05,
+          gardenDoorWidthM: 1.6,
+          gardenDoorHeightM: 2.1,
+          regulationBasis: "Approved Document K Table 1.1 (private stairs <= 220 mm rise, >= 220 mm going, 900 mm guarding)"
+        });
+        const closed = (ring) => ring.length && (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) ? [...ring, ring[0]] : ring;
+        const round1 = (value) => Math.round(value * 10) / 10;
+        function outerRingAndBox(footprint) {
+          const g = base()._geometry;
+          const polygons = g.polygonsOf(footprint);
+          if (!polygons.length) return null;
+          const outerLngLat = polygons.map((rings) => rings[0]).reduce((best, ring) => {
+            const area = Math.abs(g.ringArea(ring.map((p) => [p[0] * 1e5, p[1] * 1e5])));
+            return !best || area > best.area ? { ring, area } : best;
+          }, null).ring;
+          const anchor = outerLngLat.reduce((s, p) => [s[0] + p[0] / outerLngLat.length, s[1] + p[1] / outerLngLat.length], [0, 0]);
+          const frame = g.makeFrame(anchor[0], anchor[1]);
+          let ringM = g.cleanRing(outerLngLat.map(frame.toMeters), 0.02);
+          if (ringM.length < 3) return null;
+          if (g.ringArea(ringM) < 0) ringM = ringM.slice().reverse();
+          const areaM2 = Math.abs(g.ringArea(ringM));
+          const axis = g.mainAxis(ringM);
+          const perp = g.leftNormal(axis);
+          const us = ringM.map((p) => p[0] * axis[0] + p[1] * axis[1]);
+          const vs = ringM.map((p) => p[0] * perp[0] + p[1] * perp[1]);
+          const spanU = Math.max(...us) - Math.min(...us);
+          const spanV = Math.max(...vs) - Math.min(...vs);
+          return { outerLngLat, anchor, frame, ringM, areaM2, axis, minSpanM: Math.min(spanU, spanV), maxSpanM: Math.max(spanU, spanV) };
+        }
+        function wantsHouseLayout(input, rules) {
+          if (!input || !rules) return false;
+          const region = String(rules.region || "").toUpperCase();
+          if (region !== "GB" && rules.scheme !== "house") return false;
+          if (rules.scheme === "apartment" || rules.access === "corridor") return false;
+          if (Array.isArray(input.unitTargets) && input.unitTargets.length > 1) return false;
+          if (input.stairs && input.stairs.count > 1) return false;
+          if (Array.isArray(input.plates) && input.plates.length > 1) return false;
+          if (input.typology === "block") return false;
+          if (Array.isArray(input.storeyUses) && input.storeyUses.length && input.storeyUses.every((u) => u !== "residential")) return false;
+          const floors = Number.isInteger(input.floors) ? input.floors : null;
+          if (!floors || floors < 1 || floors > HOUSE_RULES.maxFloors) return false;
+          const measured = outerRingAndBox(input.footprint);
+          if (!measured) return false;
+          if (measured.areaM2 < HOUSE_RULES.minFootprintM2 || measured.areaM2 > HOUSE_RULES.maxFootprintM2) return false;
+          if (measured.minSpanM < HOUSE_RULES.minWidthM) return false;
+          return true;
+        }
+        function spanAtV(t, feature, v, umin, umax) {
+          const g = base()._geometry;
+          const band = g.rect(t, umin - 1, umax + 1, v - 0.1, v + 0.1);
+          const clip = g.intersectOrNull(t, feature, band);
+          if (!clip || g.polygonsArea(clip) < 0.02) return null;
+          let lo = Infinity, hi = -Infinity;
+          for (const rings of g.polygonsOf(clip)) for (const p of rings[0]) {
+            lo = Math.min(lo, p[0]);
+            hi = Math.max(hi, p[0]);
+          }
+          return hi - lo > 0.5 ? [lo, hi] : null;
+        }
+        function detectOutrigger(t, inner, iu0, iu1, iv0, iv1) {
+          const D = iv1 - iv0;
+          if (D < 7.6) return null;
+          const frontSpan = spanAtV(t, inner, iv0 + 0.2 * D, iu0, iu1);
+          const rearSpan = spanAtV(t, inner, iv0 + 0.82 * D, iu0, iu1);
+          if (!frontSpan || !rearSpan) return null;
+          const Wf = frontSpan[1] - frontSpan[0];
+          const Wr = rearSpan[1] - rearSpan[0];
+          if (Wf < 3.6 || Wr < 1.8 || Wf - Wr < 1.1) return null;
+          let vStep = null;
+          for (let v = iv0 + 2.4; v <= iv1 - 1.8; v += 0.25) {
+            const s = spanAtV(t, inner, v, iu0, iu1);
+            if (s && s[1] - s[0] < Wf - 0.8) {
+              vStep = v;
+              break;
+            }
+          }
+          if (vStep === null || vStep - iv0 < 4.2 || iv1 - vStep < 2) return null;
+          const leftGap = Math.abs(rearSpan[0] - frontSpan[0]);
+          const rightGap = Math.abs(frontSpan[1] - rearSpan[1]);
+          const side = leftGap <= rightGap ? "left" : "right";
+          return { side, vStep, uRange: rearSpan, widthM: Wr, depthM: iv1 - vStep, frontSpan, frontWidthM: Wf };
+        }
+        function detectArchetype(floors, W, D, outrigger) {
+          if (floors === 1) return "bungalow";
+          if (outrigger) return "victorian-outrigger";
+          if (W >= 7.4) return "double-fronted";
+          if (W >= 4.8) return "suburban-semi";
+          return "narrow-terrace";
+        }
+        function pickHallSide(archetype, outrigger, edgesUV) {
+          if (archetype === "victorian-outrigger" && outrigger) return outrigger.side;
+          const leftEdges = edgesUV.filter((e) => e.inward[0] > 0.6);
+          const rightEdges = edgesUV.filter((e) => e.inward[0] < -0.6);
+          const partyLeft = leftEdges.some((e) => e.party);
+          const partyRight = rightEdges.some((e) => e.party);
+          const blindLeft = leftEdges.some((e) => e.blind);
+          const blindRight = rightEdges.some((e) => e.blind);
+          if (partyLeft && !partyRight) return blindRight ? "left" : "right";
+          if (partyRight && !partyLeft) return blindLeft ? "right" : "left";
+          return "left";
+        }
+        function computeStair(storeyHeightM, widthM, D, iv0, iv1, opts = {}) {
+          const risers = Math.max(10, Math.min(20, Math.ceil(storeyHeightM / HOUSE_RULES.targetRiserM)));
+          const treads = risers - 1;
+          const desiredRun = treads * HOUSE_RULES.targetGoingM;
+          const maxRun = opts.maxRunM || Math.max(1.8, D - 2.1);
+          const runM = Math.min(desiredRun, maxRun);
+          const riserM = storeyHeightM / risers;
+          const goingM = runM / treads;
+          let v0;
+          if (opts.v0 !== void 0) v0 = opts.v0;
+          else if (D >= 9) v0 = iv0 + Math.min(2.6, Math.max(1.8, (D - runM) * 0.34));
+          else if (D >= 6) v0 = iv0 + Math.max(1.15, Math.min(2, (D - runM) * 0.3));
+          else v0 = iv0 + Math.max(0.95, (D - runM) / 2);
+          const v1 = Math.min(iv1 - 0.95, v0 + runM);
+          v0 = Math.max(iv0 + 0.85, v1 - runM);
+          return { widthM, risers, treads, riserM, goingM, runM: v1 - v0, v0, v1 };
+        }
+        function makeXMapper(iu0, iu1, hallSide) {
+          const W = iu1 - iu0;
+          const toU = (x) => hallSide === "left" ? iu0 + x : iu1 - x;
+          const pad = 1;
+          return {
+            W,
+            toU,
+            // Pad outer boundaries (x0 <= 0 or x1 >= W) by 1 m so bay windows / skews clip cleanly inside `inner`.
+            uRange(x0, x1) {
+              const a = x0 <= 1e-6 ? -pad : x0;
+              const b = x1 >= W - 1e-6 ? W + pad : x1;
+              const u0 = toU(a), u1 = toU(b);
+              return u0 <= u1 ? [u0, u1] : [u1, u0];
+            },
+            exactURange(x0, x1) {
+              const u0 = toU(x0), u1 = toU(x1);
+              return u0 <= u1 ? [u0, u1] : [u1, u0];
+            }
+          };
+        }
+        function padVRange(v0, v1, iv0, iv1) {
+          const pad = 1;
+          return [v0 <= iv0 + 1e-6 ? iv0 - pad : v0, v1 >= iv1 - 1e-6 ? iv1 + pad : v1];
+        }
+        function buildArchetypePlan({ archetype, floors, W, D, iu0, iu1, iv0, iv1, hallSide, outrigger, storeyHeightM }) {
+          const g = base()._geometry;
+          const X = makeXMapper(iu0, iu1, hallSide);
+          const vPad = (a, b) => padVRange(a, b, iv0, iv1);
+          const boxX = (x0, x1, v0, v1) => [...X.uRange(x0, x1), ...vPad(v0, v1)];
+          const boxU = (u0, u1, v0, v1) => [
+            u0 <= iu0 + 1e-6 ? iu0 - 1 : u0,
+            u1 >= iu1 - 1e-6 ? iu1 + 1 : u1,
+            ...vPad(v0, v1)
+          ];
+          if (archetype === "bungalow") {
+            if (W >= 6.5) {
+              const hallW3 = Math.min(1.8, Math.max(1.3, W * 0.2));
+              const uH0 = iu0 + (W - hallW3) / 2, uH1 = uH0 + hallW3;
+              const vBath = D >= 5.6 ? iv1 - Math.min(2.4, D * 0.3) : iv1 - Math.min(2, D * 0.38);
+              const vMid2 = iv0 + D * 0.5;
+              const groundSpecs3 = [
+                { kind: "hall", boxes: [boxU(uH0, uH1, iv0, vBath)] },
+                { kind: "bathroom", boxes: [boxU(uH0, uH1, vBath, iv1)] }
+              ];
+              if (D >= 5.6) {
+                groundSpecs3.push(
+                  { kind: "living", boxes: [boxU(iu0, uH0, iv0, vMid2)] },
+                  { kind: "kitchen", boxes: [boxU(iu0, uH0, vMid2, iv1)] },
+                  { kind: "bedroom", boxes: [boxU(uH1, iu1, iv0, vMid2)] },
+                  { kind: "bedroom", boxes: [boxU(uH1, iu1, vMid2, iv1)] }
+                );
+              } else {
+                groundSpecs3.push(
+                  { kind: "living", boxes: [boxU(iu0, uH0, iv0, iv1)] },
+                  { kind: "bedroom", boxes: [boxU(uH1, iu1, iv0, iv1)] }
+                );
+              }
+              return { stair: null, groundSpecs: groundSpecs3, upperSpecs: null, groundDoor: [(uH0 + uH1) / 2, iv0 + 0.5], upperDoor: null };
+            }
+            const hallW2 = Math.min(1.4, Math.max(1.05, W * 0.26));
+            if (D >= 6) {
+              const vMid2 = iv0 + D * 0.48;
+              const vHallEnd = Math.min(iv1 - 2.2, vMid2 + 1.15);
+              const splitX = Math.max(hallW2 + 0.4, Math.min(W - 2.4, W * 0.44));
+              const groundSpecs3 = [
+                { kind: "hall", boxes: [boxX(0, hallW2, iv0, vHallEnd)] },
+                { kind: "living", boxes: [boxX(hallW2, W, iv0, vMid2)] },
+                { kind: "kitchen", boxes: [boxX(0, splitX, vHallEnd, iv1)] },
+                { kind: "bedroom", boxes: [boxX(splitX, W, vHallEnd, iv1), boxX(hallW2, W, vMid2, vHallEnd)] }
+              ];
+              if (D >= 8.2 && splitX >= 1.6) {
+                const vBath0 = vMid2;
+                const vBath1 = Math.min(iv1 - 2.4, vMid2 + 2);
+                groundSpecs3.length = 0;
+                groundSpecs3.push(
+                  { kind: "hall", boxes: [boxX(0, hallW2, iv0, vBath1 + 0.9)] },
+                  { kind: "living", boxes: [boxX(hallW2, W, iv0, vBath0)] },
+                  { kind: "bathroom", boxes: [boxX(hallW2, W, vBath0, vBath1)] },
+                  { kind: "kitchen", boxes: [boxX(0, Math.max(hallW2 + 0.5, W * 0.46), vBath1 + 0.9, iv1)] },
+                  { kind: "bedroom", boxes: [boxX(Math.max(hallW2 + 0.5, W * 0.46), W, vBath1 + 0.9, iv1), boxX(hallW2, W, vBath1, vBath1 + 0.9)] }
+                );
+              }
+              return { stair: null, groundSpecs: groundSpecs3, upperSpecs: null, groundDoor: [X.toU(hallW2 / 2), iv0 + 0.5], upperDoor: null };
+            }
+            const groundSpecs2 = [
+              { kind: "hall", boxes: [boxX(0, hallW2, iv0, iv1)] },
+              { kind: "living", boxes: [boxX(hallW2, W, iv0, iv0 + D * 0.52)] },
+              { kind: "bedroom", boxes: [boxX(hallW2, W, iv0 + D * 0.52, iv1)] }
+            ];
+            return { stair: null, groundSpecs: groundSpecs2, upperSpecs: null, groundDoor: [X.toU(hallW2 / 2), iv0 + 0.5], upperDoor: null };
+          }
+          if (archetype === "victorian-outrigger" && outrigger) {
+            const Wf = Math.max(W, outrigger.frontWidthM);
+            const Wout = Math.min(Wf - 1, outrigger.widthM);
+            const mainD = outrigger.vStep - iv0;
+            const hallW2 = Math.min(1.25, Math.max(0.95, Wout * 0.36));
+            const stairW2 = Math.min(HOUSE_RULES.narrowStairWidthM, hallW2 - 0.08);
+            const maxStairRun = Math.max(2, mainD - 2.3);
+            const vStair0 = iv0 + Math.min(2.7, Math.max(1.2, (mainD - Math.min(2.9, maxStairRun)) * 0.42));
+            const st2 = computeStair(storeyHeightM, stairW2, mainD, iv0, outrigger.vStep, { maxRunM: maxStairRun, v0: vStair0 });
+            const stairU2 = X.exactURange(0, stairW2);
+            const stair2 = { ...st2, u0: stairU2[0], u1: stairU2[1], uMid: (stairU2[0] + stairU2[1]) / 2 };
+            const vMid2 = iv0 + mainD * 0.52;
+            const groundSpecs2 = [
+              { kind: "hall", boxes: [boxX(0, hallW2, iv0, outrigger.vStep)] },
+              { kind: "living", boxes: [boxX(hallW2, Wf, iv0, vMid2)] },
+              { kind: "living", boxes: [boxX(hallW2, Wf, vMid2, outrigger.vStep)] },
+              { kind: "kitchen", boxes: [boxX(0, Wf, outrigger.vStep, iv1)] }
+              // clipped to outrigger by `inner`
+            ];
+            const landCorrW = Math.min(1.05, Math.max(0.9, (Wf - hallW2) * 0.28));
+            const upperSpecs2 = [];
+            if (stair2.v0 - iv0 >= 2.3 && Wf - (hallW2 + landCorrW) >= 2.2) {
+              upperSpecs2.push(
+                { kind: "bedroom", boxes: [boxX(0, Wf, iv0, stair2.v0)] },
+                { kind: "hall", boxes: [boxX(0, hallW2, stair2.v1, outrigger.vStep), boxX(hallW2, hallW2 + landCorrW, stair2.v0, outrigger.vStep)] },
+                { kind: "bedroom", boxes: [boxX(hallW2 + landCorrW, Wf, stair2.v0, outrigger.vStep)] }
+              );
+            } else {
+              const vBedSplit = Math.max(stair2.v0 + 0.8, Math.min(stair2.v1 + 0.2, iv0 + mainD * 0.5));
+              upperSpecs2.push(
+                { kind: "bedroom", boxes: [boxX(hallW2, Wf, iv0, vBedSplit), ...stair2.v0 - iv0 >= 1.5 ? [boxX(0, hallW2, iv0, stair2.v0)] : []] },
+                { kind: "hall", boxes: [
+                  ...stair2.v0 - iv0 < 1.5 ? [boxX(0, hallW2, iv0, stair2.v0)] : [],
+                  boxX(0, hallW2, stair2.v1, outrigger.vStep),
+                  boxX(hallW2, hallW2 + landCorrW, Math.max(stair2.v0, vBedSplit - 1), outrigger.vStep)
+                ] },
+                { kind: "bedroom", boxes: [boxX(hallW2 + landCorrW, Wf, vBedSplit, outrigger.vStep)] }
+              );
+            }
+            if (outrigger.depthM >= 4.8 && Wout >= 2.4) {
+              const vOutMid = outrigger.vStep + Math.min(2.4, outrigger.depthM * 0.44);
+              const passW = 0.95;
+              upperSpecs2[1].boxes.push(boxX(0, passW, outrigger.vStep, vOutMid));
+              upperSpecs2.push(
+                { kind: "bathroom", boxes: [boxX(passW, Wf, outrigger.vStep, vOutMid)] },
+                { kind: "bedroom", boxes: [boxX(0, Wf, vOutMid, iv1)] }
+              );
+            } else {
+              upperSpecs2.push({ kind: "bathroom", boxes: [boxX(0, Wf, outrigger.vStep, iv1)] });
+            }
+            return {
+              stair: stair2,
+              groundSpecs: groundSpecs2,
+              upperSpecs: upperSpecs2,
+              groundDoor: [X.toU(hallW2 / 2), iv0 + 0.45],
+              upperDoor: [X.toU(hallW2 / 2), Math.min(outrigger.vStep - 0.35, stair2.v1 + 0.35)]
+            };
+          }
+          if (archetype === "double-fronted") {
+            const hallW2 = Math.min(2.2, Math.max(1.85, W * 0.22));
+            const uH0 = iu0 + (W - hallW2) / 2, uH1 = uH0 + hallW2;
+            const stairW2 = HOUSE_RULES.stairWidthM;
+            if (D >= 5.6) {
+              const vStair0 = iv0 + Math.min(1.6, Math.max(1.15, (D - 3) * 0.22));
+              const maxRun = Math.max(2.2, D - 3.4);
+              const st3 = computeStair(storeyHeightM, stairW2, D, iv0, iv1, { maxRunM: maxRun, v0: vStair0 });
+              const stair3 = { ...st3, u0: uH0, u1: uH0 + stairW2, uMid: uH0 + stairW2 / 2 };
+              const vSplit = iv0 + D * 0.5;
+              const vBath0 = Math.max(stair3.v1 + 1.05, Math.min(iv1 - 1.8, iv1 - Math.min(2.5, D * 0.28)));
+              const hasRearService = iv1 - vBath0 >= 1.5;
+              const groundSpecs3 = [
+                { kind: "hall", boxes: [boxU(uH0, uH1, iv0, hasRearService ? vBath0 : iv1)] },
+                { kind: "living", boxes: [boxU(iu0, uH0, iv0, vSplit)] },
+                { kind: "living", boxes: [boxU(iu0, uH0, vSplit, iv1)] },
+                { kind: "living", boxes: [boxU(uH1, iu1, iv0, vSplit)] },
+                { kind: "kitchen", boxes: [boxU(uH1, iu1, vSplit, iv1)] },
+                ...hasRearService ? [{ kind: "wc", boxes: [boxU(uH0, uH1, vBath0, iv1)] }] : []
+              ];
+              const upperSpecs3 = [
+                { kind: "hall", boxes: [
+                  boxU(uH0, uH1, iv0, stair3.v0),
+                  boxU(uH0 + stairW2, uH1, stair3.v0, hasRearService ? vBath0 : iv1),
+                  boxU(uH0, uH0 + stairW2, stair3.v1, hasRearService ? vBath0 : iv1)
+                ] },
+                { kind: "bedroom", boxes: [boxU(iu0, uH0, iv0, vSplit)] },
+                { kind: "bedroom", boxes: [boxU(iu0, uH0, vSplit, iv1)] },
+                { kind: "bedroom", boxes: [boxU(uH1, iu1, iv0, vSplit)] },
+                { kind: "bedroom", boxes: [boxU(uH1, iu1, vSplit, iv1)] },
+                ...hasRearService ? [{ kind: "bathroom", boxes: [boxU(uH0, uH1, vBath0, iv1)] }] : []
+              ];
+              return {
+                stair: stair3,
+                groundSpecs: groundSpecs3,
+                upperSpecs: upperSpecs3,
+                groundDoor: [(uH0 + uH1) / 2, iv0 + 0.45],
+                upperDoor: [uH0 + stairW2 + (hallW2 - stairW2) / 2, Math.min(vBath0 - 0.3, stair3.v1 + 0.35)]
+              };
+            }
+            const st2 = computeStair(storeyHeightM, stairW2, D, iv0, iv1, { maxRunM: Math.max(1.8, D - 1.9), v0: iv0 + 0.95 });
+            const stair2 = { ...st2, u0: uH0, u1: uH0 + stairW2, uMid: uH0 + stairW2 / 2 };
+            const groundSpecs2 = [
+              { kind: "hall", boxes: [boxU(uH0, uH1, iv0, iv1)] },
+              { kind: "living", boxes: [boxU(iu0, uH0, iv0, iv1)] },
+              { kind: "kitchen", boxes: [boxU(uH1, iu1, iv0, iv1)] }
+            ];
+            const upperSpecs2 = [
+              { kind: "hall", boxes: [
+                boxU(uH0, uH1, iv0, stair2.v0),
+                boxU(uH0 + stairW2, uH1, stair2.v0, iv1),
+                boxU(uH0, uH0 + stairW2, stair2.v1, iv1)
+              ] },
+              { kind: "bedroom", boxes: [boxU(iu0, uH0, iv0, iv1)] },
+              { kind: "bedroom", boxes: [boxU(uH1, iu1, iv0, iv1)] }
+            ];
+            return {
+              stair: stair2,
+              groundSpecs: groundSpecs2,
+              upperSpecs: upperSpecs2,
+              groundDoor: [(uH0 + uH1) / 2, iv0 + 0.45],
+              upperDoor: [uH0 + stairW2 + (hallW2 - stairW2) / 2, Math.min(iv1 - 0.3, stair2.v1 + 0.3)]
+            };
+          }
+          if (archetype === "suburban-semi") {
+            const hallW2 = Math.min(2.4, Math.max(1.85, W * 0.34));
+            const stairW2 = HOUSE_RULES.stairWidthM;
+            if (D >= 5.6) {
+              const st3 = computeStair(storeyHeightM, stairW2, D, iv0, iv1);
+              const stairU3 = X.exactURange(0, stairW2);
+              const stair3 = { ...st3, u0: stairU3[0], u1: stairU3[1], uMid: (stairU3[0] + stairU3[1]) / 2 };
+              const vKitchen0 = Math.max(stair3.v1 + 0.95, Math.min(iv1 - 2.3, iv1 - Math.min(4.2, D * 0.36)));
+              const vFront = Math.min(vKitchen0 - 1.15, iv0 + Math.min(4.8, Math.max(2.9, D * 0.44)));
+              const groundSpecs3 = [
+                { kind: "hall", boxes: [boxX(0, hallW2, iv0, vKitchen0)] },
+                { kind: "kitchen", boxes: [boxX(0, hallW2, vKitchen0, iv1)] },
+                { kind: "living", boxes: [boxX(hallW2, W, iv0, vFront)] },
+                { kind: "living", boxes: [boxX(hallW2, W, vFront, iv1)] }
+              ];
+              const hasBoxBed = hallW2 >= 1.85 && stair3.v0 - iv0 >= 2.05;
+              const vBath0 = Math.max(stair3.v1 + 1.05, Math.min(iv1 - 2, iv1 - Math.min(3.4, D * 0.31)));
+              const vBedSplit = Math.min(vBath0 - 1.15, Math.max(stair3.v0 + 1.15, iv0 + D * 0.46));
+              const upperSpecs3 = [];
+              if (hasBoxBed) {
+                upperSpecs3.push(
+                  { kind: "bedroom", boxes: [boxX(0, hallW2, iv0, stair3.v0)] },
+                  { kind: "hall", boxes: [boxX(stairW2, hallW2, stair3.v0, vBath0), boxX(0, stairW2, stair3.v1, vBath0)] }
+                );
+              } else {
+                upperSpecs3.push(
+                  { kind: "hall", boxes: [boxX(0, hallW2, iv0, stair3.v0), boxX(stairW2, hallW2, stair3.v0, vBath0), boxX(0, stairW2, stair3.v1, vBath0)] }
+                );
+              }
+              upperSpecs3.push(
+                { kind: "bathroom", boxes: [boxX(0, hallW2, vBath0, iv1)] },
+                { kind: "bedroom", boxes: [boxX(hallW2, W, iv0, vBedSplit)] },
+                { kind: "bedroom", boxes: [boxX(hallW2, W, vBedSplit, iv1)] }
+              );
+              return {
+                stair: stair3,
+                groundSpecs: groundSpecs3,
+                upperSpecs: upperSpecs3,
+                groundDoor: [X.toU(hallW2 / 2), iv0 + 0.45],
+                upperDoor: [X.toU((stairW2 + hallW2) / 2), Math.min(vBath0 - 0.3, stair3.v1 + 0.3)]
+              };
+            }
+            const st2 = computeStair(storeyHeightM, stairW2, D, iv0, iv1, { maxRunM: Math.max(1.8, D - 1.9), v0: iv0 + 0.95 });
+            const stairU2 = X.exactURange(0, stairW2);
+            const stair2 = { ...st2, u0: stairU2[0], u1: stairU2[1], uMid: (stairU2[0] + stairU2[1]) / 2 };
+            const splitX = hallW2 + (W - hallW2) * 0.55;
+            const groundSpecs2 = [
+              { kind: "hall", boxes: [boxX(0, hallW2, iv0, iv1)] },
+              { kind: "living", boxes: [boxX(hallW2, splitX, iv0, iv1)] },
+              { kind: "kitchen", boxes: [boxX(splitX, W, iv0, iv1)] }
+            ];
+            const upperSpecs2 = [
+              { kind: "hall", boxes: [boxX(0, hallW2, iv0, stair2.v0), boxX(stairW2, hallW2, stair2.v0, iv1), boxX(0, stairW2, stair2.v1, iv1)] },
+              { kind: "bedroom", boxes: [boxX(hallW2, W, iv0, iv0 + D * 0.52)] },
+              { kind: "bedroom", boxes: [boxX(hallW2, W, iv0 + D * 0.52, iv1)] }
+            ];
+            return {
+              stair: stair2,
+              groundSpecs: groundSpecs2,
+              upperSpecs: upperSpecs2,
+              groundDoor: [X.toU(hallW2 / 2), iv0 + 0.45],
+              upperDoor: [X.toU((stairW2 + hallW2) / 2), Math.min(iv1 - 0.3, stair2.v1 + 0.3)]
+            };
+          }
+          const hallW = Math.min(1.15, Math.max(0.95, W * 0.27));
+          const stairW = Math.min(HOUSE_RULES.narrowStairWidthM, hallW - 0.08);
+          if (D >= 7.8) {
+            const maxRun = Math.min(3.15, Math.max(2.2, D - 5.5));
+            const vStair0 = iv0 + Math.min(3.4, Math.max(2.5, (D - maxRun - 1) * 0.48));
+            const st2 = computeStair(storeyHeightM, stairW, D, iv0, iv1, { maxRunM: maxRun, v0: vStair0 });
+            const stairU2 = X.exactURange(0, stairW);
+            const stair2 = { ...st2, u0: stairU2[0], u1: stairU2[1], uMid: (stairU2[0] + stairU2[1]) / 2 };
+            const vKitchen0 = Math.min(iv1 - 2.6, Math.max(stair2.v1 + 0.2, iv0 + D * 0.55));
+            const vLandEnd = Math.min(iv1 - 2.4, stair2.v1 + 1.05);
+            const landX1 = Math.min(W - 1.25, stairW + 0.95);
+            const groundSpecs2 = [
+              { kind: "hall", boxes: [boxX(0, hallW, iv0, vKitchen0)] },
+              { kind: "living", boxes: [boxX(hallW, W, iv0, vKitchen0)] },
+              { kind: "kitchen", boxes: [boxX(0, W, vKitchen0, iv1)] }
+            ];
+            const upperSpecs2 = [
+              { kind: "bedroom", boxes: [boxX(0, W, iv0, stair2.v0)] },
+              { kind: "hall", boxes: [boxX(stairW, landX1, stair2.v0, vLandEnd), boxX(0, stairW, stair2.v1, vLandEnd)] },
+              { kind: "bathroom", boxes: [boxX(landX1, W, stair2.v0, vLandEnd)] },
+              { kind: "bedroom", boxes: [boxX(0, W, vLandEnd, iv1)] }
+            ];
+            return {
+              stair: stair2,
+              groundSpecs: groundSpecs2,
+              upperSpecs: upperSpecs2,
+              groundDoor: [X.toU(hallW / 2), iv0 + 0.45],
+              upperDoor: [X.toU((stairW + landX1) / 2), Math.min(vLandEnd - 0.25, stair2.v1 + 0.35)]
+            };
+          }
+          if (D >= 5.6) {
+            const maxRun = Math.min(2.7, Math.max(2, D - 2.4));
+            const vStair0 = iv0 + Math.max(1, Math.min(1.6, (D - maxRun) * 0.28));
+            const st2 = computeStair(storeyHeightM, stairW, D, iv0, iv1, { maxRunM: maxRun, v0: vStair0 });
+            const stairU2 = X.exactURange(0, stairW);
+            const stair2 = { ...st2, u0: stairU2[0], u1: stairU2[1], uMid: (stairU2[0] + stairU2[1]) / 2 };
+            const vSplit = Math.max(stair2.v1, iv0 + D * 0.52);
+            const vLandEnd = Math.min(iv1 - 1.7, stair2.v1 + 0.95);
+            const bathW = Math.min(W - 2, Math.max(1.35, W * 0.4));
+            const landX1 = Math.min(W - 1.8, Math.max(hallW, stairW + 0.9));
+            const groundSpecs2 = [
+              { kind: "hall", boxes: [boxX(0, hallW, iv0, vSplit)] },
+              { kind: "living", boxes: [boxX(hallW, W, iv0, vSplit)] },
+              { kind: "kitchen", boxes: [boxX(0, W, vSplit, iv1)] }
+            ];
+            const upperSpecs2 = [
+              { kind: "bedroom", boxes: [boxX(hallW, W, iv0, stair2.v1 - 0.4), ...stair2.v0 - iv0 >= 1.2 ? [boxX(0, hallW, iv0, stair2.v0)] : []] },
+              { kind: "hall", boxes: [
+                ...stair2.v0 - iv0 < 1.2 ? [boxX(0, hallW, iv0, stair2.v0)] : [],
+                boxX(0, landX1, stair2.v1, vLandEnd),
+                boxX(hallW, landX1, Math.max(stair2.v0, stair2.v1 - 0.9), stair2.v1)
+              ] },
+              { kind: "bathroom", boxes: [boxX(0, bathW, vLandEnd, iv1)] },
+              { kind: "bedroom", boxes: [boxX(bathW, W, vLandEnd, iv1), boxX(landX1, W, stair2.v1 - 0.4, vLandEnd)] }
+            ];
+            return {
+              stair: stair2,
+              groundSpecs: groundSpecs2,
+              upperSpecs: upperSpecs2,
+              groundDoor: [X.toU(hallW / 2), iv0 + 0.45],
+              upperDoor: [X.toU(stairW / 2), Math.min(vLandEnd - 0.25, stair2.v1 + 0.3)]
+            };
+          }
+          const st = computeStair(storeyHeightM, stairW, D, iv0, iv1, { maxRunM: Math.max(1.8, D - 1.8), v0: iv0 + 0.9 });
+          const stairU = X.exactURange(0, stairW);
+          const stair = { ...st, u0: stairU[0], u1: stairU[1], uMid: (stairU[0] + stairU[1]) / 2 };
+          const vMid = iv0 + D * 0.52;
+          const groundSpecs = [
+            { kind: "hall", boxes: [boxX(0, hallW, iv0, iv1)] },
+            { kind: "living", boxes: [boxX(hallW, W, iv0, vMid)] },
+            { kind: "kitchen", boxes: [boxX(hallW, W, vMid, iv1)] }
+          ];
+          const upperSpecs = [
+            { kind: "hall", boxes: [boxX(0, hallW, iv0, stair.v0), boxX(0, hallW, stair.v1, iv1)] },
+            { kind: "bedroom", boxes: [boxX(hallW, W, iv0, iv1)] }
+          ];
+          return {
+            stair,
+            groundSpecs,
+            upperSpecs,
+            groundDoor: [X.toU(hallW / 2), iv0 + 0.45],
+            upperDoor: [X.toU(hallW / 2), Math.min(iv1 - 0.3, stair.v1 + 0.3)]
+          };
+        }
+        function materializeTiles(t, floorPoly, specs, rooms) {
+          const g = base()._geometry;
+          const sense = rooms._sense;
+          const nodes = [];
+          let claimed = null;
+          for (const spec of specs) {
+            const boxFeatures = spec.boxes.map(([u0, u1, v0, v1]) => g.rect(t, u0, u1, v0, v1)).filter(Boolean);
+            if (!boxFeatures.length) continue;
+            let region = g.intersectOrNull(t, floorPoly, g.unionAll(t, boxFeatures));
+            if (region && claimed) region = g.differenceOrNull(t, region, claimed);
+            if (!region || g.polygonsArea(region) < 0.2) continue;
+            const clean = sense.mainPart(t, region);
+            if (!clean || g.polygonsArea(clean) < 0.2) continue;
+            nodes.push({ kind: spec.kind, polygon: clean });
+            claimed = claimed ? g.unionAll(t, [claimed, clean]) : clean;
+          }
+          const leftover = claimed ? g.differenceOrNull(t, floorPoly, claimed) : null;
+          if (leftover && g.polygonsArea(leftover) >= 0.08) {
+            for (const rings of g.polygonsOf(leftover)) {
+              const piece = t.polygon(rings);
+              if (g.polygonsArea(piece) < 0.08) continue;
+              let best = null;
+              for (const node of nodes) {
+                const shared = sense.sharedLength(piece, node.polygon);
+                if (shared >= 0.2 && (!best || shared > best.shared)) best = { node, shared };
+              }
+              if (best) {
+                const merged = g.unionAll(t, [best.node.polygon, piece]);
+                if (merged && g.polygonsOf(merged).length === 1) best.node.polygon = merged;
+              }
+            }
+          }
+          for (let i = nodes.length - 1; i >= 0; i--) {
+            if (nodes[i].kind === "hall" || g.polygonsArea(nodes[i].polygon) >= 1 || nodes.length <= 1) continue;
+            let best = null;
+            for (const other of nodes) {
+              if (other === nodes[i]) continue;
+              const shared = sense.sharedLength(nodes[i].polygon, other.polygon);
+              if (shared >= 0.3 && (!best || shared > best.shared)) best = { node: other, shared };
+            }
+            if (best) {
+              const merged = g.unionAll(t, [best.node.polygon, nodes[i].polygon]);
+              if (merged) {
+                best.node.polygon = merged;
+                nodes.splice(i, 1);
+              }
+            }
+          }
+          return nodes;
+        }
+        function stairEnclosures(t, stair, inner, nodes, rooms) {
+          const g = base()._geometry;
+          const sense = rooms._sense;
+          const P = HOUSE_RULES.partitionM;
+          const walls = [], railings = [];
+          const hallNodes = nodes.filter((n) => n.kind === "hall");
+          const roomNodes = nodes.filter((n) => n.kind !== "hall");
+          const inList = (list, pt) => list.some((n) => sense.inside(n.polygon, pt));
+          const sides = [
+            { a: [stair.u0, stair.v0], b: [stair.u0, stair.v1], out: [-1, 0], mid: [stair.u0, (stair.v0 + stair.v1) / 2] },
+            { a: [stair.u1, stair.v0], b: [stair.u1, stair.v1], out: [1, 0], mid: [stair.u1, (stair.v0 + stair.v1) / 2] },
+            { a: [stair.u0, stair.v0], b: [stair.u1, stair.v0], out: [0, -1], mid: [(stair.u0 + stair.u1) / 2, stair.v0] }
+          ];
+          for (const side of sides) {
+            const probe = g.add(side.mid, side.out, 0.25);
+            if (inList(hallNodes, probe)) {
+              railings.push({ a: side.a, b: side.b, heightM: HOUSE_RULES.railingHeightM });
+            } else if (inList(roomNodes, probe)) {
+              const w = g.intersectOrNull(t, inner, g.strip(t, side.a, side.b, P));
+              if (w && g.polygonsArea(w) > 5e-3) walls.push(w);
+            }
+          }
+          return { walls, railings };
+        }
+        function clampOpening(spec, wallHeightM) {
+          const sillM = Math.max(0, Math.min(spec.sillM, Math.max(0, wallHeightM - 0.45)));
+          const heightM = Math.max(0.35, Math.min(spec.heightM, wallHeightM - sillM - 0.02));
+          return { sillM: Math.round(sillM * 1e3) / 1e3, heightM: Math.round(heightM * 1e3) / 1e3 };
+        }
+        function glazeHouseStorey(t, out, env, rooms) {
+          const g = base()._geometry;
+          const sense = rooms._sense;
+          const { facades, wallM, wallHeightM, isGround } = env;
+          const openFacades = facades.filter((f) => !f.party && !f.blind);
+          const cutFor = (opening) => out.cuts.push(g.strip(t, opening.a, opening.b, opening.depthM + 0.06));
+          const placedOn = /* @__PURE__ */ new Map();
+          const isFree = (fIdx, s0, s1) => !(placedOn.get(fIdx) || []).some(([a, b]) => s0 < b + 0.15 && s1 > a - 0.15);
+          const record = (fIdx, s0, s1) => {
+            if (!placedOn.has(fIdx)) placedOn.set(fIdx, []);
+            placedOn.get(fIdx).push([s0, s1]);
+          };
+          const placeWindow = (facade, s0, s1, widthM, rawSpec, roomKind, kind = "window") => {
+            const span = s1 - s0;
+            const w = Math.min(widthM, Math.max(0.55, span - 0.3));
+            const mid = (s0 + s1) / 2;
+            const a0 = mid - w / 2, b0 = mid + w / 2;
+            if (!isFree(facade.index, a0, b0)) return false;
+            const spec = clampOpening(rawSpec, wallHeightM);
+            const line = (s) => g.add(g.add(facade.a, facade.d, s), facade.inward, wallM / 2);
+            const opening = { kind, a: line(a0), b: line(b0), depthM: wallM, sillM: spec.sillM, heightM: spec.heightM, room: roomKind };
+            out.openings.push(opening);
+            cutFor(opening);
+            record(facade.index, a0, b0);
+            return true;
+          };
+          if (isGround) {
+            const hall = out.rooms.find((r) => r.kind === "hall") || out.rooms[0];
+            const frontFacades = openFacades.slice().sort((a, b) => (b.isFront ? 1 : 0) - (a.isFront ? 1 : 0) || b.inward[1] - a.inward[1]);
+            let placed = false;
+            for (const f of frontFacades) {
+              const run = hall ? rooms.facadeRun(t, hall.polygon, f, wallM) : null;
+              if (!run) continue;
+              for (const [s0, s1] of rooms.freeRuns(f, run, 0.72)) {
+                const w = Math.min(HOUSE_RULES.frontDoorWidthM, Math.max(0.76, s1 - s0 - 0.08));
+                const mid = (s0 + s1) / 2;
+                const a0 = mid - w / 2, b0 = mid + w / 2;
+                const line = (s) => g.add(g.add(f.a, f.d, s), f.inward, wallM / 2);
+                const p = line(a0), q = line(b0);
+                const h = Math.min(HOUSE_RULES.frontDoorHeightM, wallHeightM - 0.05);
+                const door = {
+                  kind: "door",
+                  a: p,
+                  b: q,
+                  depthM: wallM,
+                  sillM: 0,
+                  heightM: Math.round(h * 1e3) / 1e3,
+                  hinge: q,
+                  openTip: g.add(q, f.inward, w),
+                  room: "entrance"
+                };
+                out.openings.push(door);
+                cutFor(door);
+                record(f.index, a0, b0);
+                placed = true;
+                break;
+              }
+              if (placed) break;
+            }
+            if (!placed && frontFacades.length) {
+              const f = frontFacades[0];
+              const runs = rooms.freeRuns(f, [0, f.lengthM], 0.95);
+              if (runs.length) {
+                const [s0, s1] = runs[0], mid = (s0 + s1) / 2, w = HOUSE_RULES.frontDoorWidthM;
+                const line = (s) => g.add(g.add(f.a, f.d, s), f.inward, wallM / 2);
+                const p = line(mid - w / 2), q = line(mid + w / 2);
+                const h = Math.min(HOUSE_RULES.frontDoorHeightM, wallHeightM - 0.05);
+                const door = {
+                  kind: "door",
+                  a: p,
+                  b: q,
+                  depthM: wallM,
+                  sillM: 0,
+                  heightM: Math.round(h * 1e3) / 1e3,
+                  hinge: q,
+                  openTip: g.add(q, f.inward, w),
+                  room: "entrance"
+                };
+                out.openings.push(door);
+                cutFor(door);
+                record(f.index, mid - w / 2, mid + w / 2);
+              }
+            }
+          }
+          for (const room of out.rooms) {
+            if (room.kind === "hall" && isGround) continue;
+            const touching = [];
+            for (const f of openFacades) {
+              const run = rooms.facadeRun(t, room.polygon, f, wallM);
+              if (!run) continue;
+              for (const piece of rooms.freeRuns(f, run, 0.7)) {
+                const primary = Math.abs(f.inward[1]) >= 0.5;
+                const isRear = f.inward[1] < -0.5;
+                touching.push({ f, s0: piece[0], s1: piece[1], len: piece[1] - piece[0], primary, isRear });
+              }
+            }
+            if (!touching.length) continue;
+            touching.sort((a, b) => (b.primary ? 1 : 0) - (a.primary ? 1 : 0) || b.len - a.len);
+            if (room.kind === "living") {
+              let done = 0;
+              for (const item of touching) {
+                if (done >= 2) break;
+                if (!item.primary && done >= 1 && item.len < 2.2) continue;
+                if (isGround && item.isRear && item.len >= 1.9) {
+                  if (placeWindow(item.f, item.s0, item.s1, HOUSE_RULES.gardenDoorWidthM, { sillM: 0, heightM: HOUSE_RULES.gardenDoorHeightM }, "living", "glazedDoor")) done++;
+                } else if (item.len >= 4.6) {
+                  const mid = (item.s0 + item.s1) / 2;
+                  const a = placeWindow(item.f, item.s0 + 0.1, mid - 0.1, 1.5, { sillM: 0.8, heightM: 1.45 }, "living");
+                  const b = placeWindow(item.f, mid + 0.1, item.s1 - 0.1, 1.5, { sillM: 0.8, heightM: 1.45 }, "living");
+                  if (a || b) done++;
+                } else if (placeWindow(item.f, item.s0, item.s1, item.primary ? 2.1 : 1.4, { sillM: 0.8, heightM: 1.45 }, "living")) {
+                  done++;
+                }
+              }
+            } else if (room.kind === "kitchen") {
+              let done = 0;
+              for (const item of touching) {
+                if (done >= 2) break;
+                if (isGround && item.isRear && item.len >= 2.8) {
+                  const mid = item.s0 + item.len * 0.56;
+                  const a = placeWindow(item.f, item.s0 + 0.1, mid - 0.1, 1.35, { sillM: 1, heightM: 1.2 }, "kitchen");
+                  const b = placeWindow(item.f, mid + 0.1, item.s1 - 0.1, 0.9, { sillM: 0, heightM: HOUSE_RULES.frontDoorHeightM }, "kitchen", "glazedDoor");
+                  if (a || b) done++;
+                } else if (placeWindow(item.f, item.s0, item.s1, 1.45, { sillM: 1, heightM: 1.2 }, "kitchen")) {
+                  done++;
+                }
+              }
+            } else if (room.kind === "bedroom") {
+              let done = 0;
+              for (const item of touching) {
+                if (done >= 2) break;
+                if (!item.primary && done >= 1) continue;
+                if (item.primary && item.len >= 4.4) {
+                  const mid = (item.s0 + item.s1) / 2;
+                  const a = placeWindow(item.f, item.s0 + 0.1, mid - 0.1, 1.35, { sillM: 0.85, heightM: 1.35 }, "bedroom");
+                  const b = placeWindow(item.f, mid + 0.1, item.s1 - 0.1, 1.35, { sillM: 0.85, heightM: 1.35 }, "bedroom");
+                  if (a || b) done++;
+                } else if (placeWindow(item.f, item.s0, item.s1, 1.55, { sillM: 0.85, heightM: 1.35 }, "bedroom")) {
+                  done++;
+                }
+              }
+            } else if (room.kind === "bathroom" || room.kind === "wc") {
+              const item = touching[0];
+              placeWindow(item.f, item.s0, item.s1, 0.8, { sillM: 1.45, heightM: 0.75 }, room.kind);
+            } else if (room.kind === "hall" && !isGround) {
+              const item = touching.find((x) => x.len >= 0.9);
+              if (item) placeWindow(item.f, item.s0, item.s1, 1, { sillM: 0.95, heightM: 1.25 }, "hall");
+            }
+          }
+        }
+        function planHouseFloorPlans(input, options = {}) {
+          const api2 = base();
+          const g = api2._geometry;
+          const t = g.T(options);
+          if (!t) throw new Error("default-floor-plan-house: turf is not available");
+          const rooms = options && options.rooms || roomsApi();
+          const rules = api2.rulesFor(options);
+          const emitRooms = options.emitRooms === true;
+          const warnings = [];
+          const summary = {
+            scheme: "house",
+            archetype: null,
+            cores: 0,
+            apartmentsPerFloor: 0,
+            dwellings: 0,
+            apartmentAreasM2: [],
+            lift: false,
+            highRise: false,
+            coreM: null,
+            frontBasis: null,
+            frontEdge: null,
+            region: rules.region,
+            groundFloorUse: "residential",
+            garageLevels: 0,
+            rooms: 0
+          };
+          const fail = () => ({ floorPlans: null, warnings, summary });
+          const floors = Number.isInteger(input.floors) ? input.floors : null;
+          if (!floors || floors < 1 || floors > HOUSE_RULES.maxFloors) {
+            g.warn(warnings, "floors-unknown", "error", "The number of storeys is outside the house range (1-4).");
+            return fail();
+          }
+          const storeyHeightM = g.finite(input.storeyHeightM) && input.storeyHeightM > 0 ? input.storeyHeightM : 2.7;
+          if (storeyHeightM < HOUSE_RULES.minStoreyHeightM || storeyHeightM > HOUSE_RULES.maxStoreyHeightM) {
+            g.warn(warnings, "storey-height-implausible", "error", `A storey height of ${storeyHeightM.toFixed(2)} m is outside 2.2-6 m.`);
+            return fail();
+          }
+          const measured = outerRingAndBox(input.footprint);
+          if (!measured) {
+            g.warn(warnings, "invalid-footprint", "error", "The footprint is not a polygon.");
+            return fail();
+          }
+          const { frame, ringM, areaM2 } = measured;
+          const wallM = measured.minSpanM < 3.8 ? HOUSE_RULES.narrowExteriorWallM : HOUSE_RULES.exteriorWallM;
+          const bufferedLngLat = t.buffer(t.polygon([closed(ringM.map(frame.toDegrees))]), -wallM, { units: "meters" });
+          const innerPolygons = g.polygonsOf(bufferedLngLat).map((rings) => rings.map((ring) => ring.map(frame.toMeters)));
+          if (!innerPolygons.length) {
+            g.warn(warnings, "too-small-for-walls", "error", "Too small to hold exterior walls.");
+            return fail();
+          }
+          const neighboursM = (input.neighbours || []).flatMap(g.polygonsOf).map((rings) => t.polygon(rings.map((ring) => ring.map(frame.toMeters))));
+          const sunSign = measured.anchor[1] >= 0 ? 1 : -1;
+          const edges = ringM.map((a, index) => {
+            const b = ringM[(index + 1) % ringM.length];
+            const d = g.unit(g.vec(a, b));
+            const inward = g.leftNormal(d);
+            const lengthM = g.len(g.vec(a, b));
+            const partyRuns = g.partyRunsOf(t, a, b, d, inward, lengthM, neighboursM);
+            const party = partyRuns.reduce((sum, run) => sum + run[1] - run[0], 0) >= lengthM / 2;
+            return { index, a, b, d, inward, lengthM, party, partyRuns, blind: false, sun: sunSign * inward[1] };
+          });
+          for (const hint of input.blindEdges || []) {
+            const edge = g.matchEdge(edges, hint, frame);
+            if (edge) edge.blind = true;
+          }
+          const exterior = edges.filter((e) => !e.party);
+          if (!exterior.length) {
+            g.warn(warnings, "no-exterior-edge", "error", "Every edge is a party wall; there is no facade for an entrance.");
+            return fail();
+          }
+          let front = null, frontBasis = "longest";
+          if (input.front && Array.isArray(input.front.a) && Array.isArray(input.front.b)) {
+            const match = g.matchEdge(edges, input.front, frame);
+            if (match && !match.party) {
+              front = match;
+              frontBasis = input.front.basis || "user";
+              match.blind = false;
+            }
+          }
+          if (!front) {
+            const partyEdges = edges.filter((e) => e.party);
+            const open = exterior.filter((e) => !e.blind);
+            const pool = open.length ? open : exterior;
+            let preferred = pool;
+            if (partyEdges.length) {
+              const ref = partyEdges.reduce((best, e) => e.lengthM > best.lengthM ? e : best, partyEdges[0]);
+              const perp = pool.filter((e) => Math.abs(e.d[0] * ref.d[0] + e.d[1] * ref.d[1]) < 0.5 && e.lengthM >= 2);
+              if (perp.length) preferred = perp;
+            }
+            front = preferred.reduce((best, e) => e.lengthM > best.lengthM ? e : best, preferred[0]);
+            front.blind = false;
+            if (!input.front) g.warn(warnings, "front-assumed-longest", "notice", "No street data: the entrance faces an open facade.");
+          }
+          summary.frontBasis = frontBasis;
+          summary.frontEdge = { a: frame.toDegrees(front.a), b: frame.toDegrees(front.b), lengthM: front.lengthM };
+          const axis = g.finite(input.axisDeg) ? [Math.cos(input.axisDeg * Math.PI / 180), Math.sin(input.axisDeg * Math.PI / 180)] : g.mainAxis(ringM);
+          const frameU = g.squareTo(axis, front.d);
+          const frameV = g.leftNormal(frameU);
+          const toUV = (p) => {
+            const r = g.vec(front.a, p);
+            return [r[0] * frameU[0] + r[1] * frameU[1], r[0] * frameV[0] + r[1] * frameV[1]];
+          };
+          const fromUV = ([u, v]) => g.add(g.add(front.a, frameU, u), frameV, v);
+          const ringUV = ringM.map(toUV);
+          const us = ringUV.map((p) => p[0]), vs = ringUV.map((p) => p[1]);
+          const umin = Math.min(...us), umax = Math.max(...us), vmin = Math.min(...vs), vmax = Math.max(...vs);
+          const Wbox = umax - umin, Hbox = vmax - vmin;
+          if (Wbox < 2.2 || Hbox < 2.2) {
+            g.warn(warnings, "invalid-footprint", "error", "The footprint is too narrow for a house layout.");
+            return fail();
+          }
+          const fp = t.polygon([closed(ringUV)]);
+          const inner = innerPolygons.length === 1 ? t.polygon(innerPolygons[0].map((ring) => ring.map(toUV))) : t.multiPolygon(innerPolygons.map((rings) => rings.map((ring) => ring.map(toUV))));
+          const usableM2 = g.polygonsArea(inner);
+          const exteriorWalls = g.differenceOrNull(t, fp, inner);
+          const edgesUV = edges.map((edge) => {
+            const a = toUV(edge.a), b = toUV(edge.b), d = g.unit(g.vec(a, b));
+            return { ...edge, a, b, d, inward: g.leftNormal(d), isFront: edge.index === front.index };
+          });
+          const facades = edgesUV.map((edge) => ({
+            index: edge.index,
+            a: edge.a,
+            b: edge.b,
+            d: edge.d,
+            inward: edge.inward,
+            lengthM: edge.lengthM,
+            party: edge.party,
+            partyRuns: edge.partyRuns,
+            blind: edge.blind,
+            isFront: edge.isFront,
+            sun: edge.sun
+          }));
+          const iu0 = umin + wallM, iu1 = umax - wallM, iv0 = vmin + wallM, iv1 = vmax - wallM;
+          const W = iu1 - iu0, D = iv1 - iv0;
+          if (W < 2.2 || D < 2.2) {
+            g.warn(warnings, "too-small-for-walls", "error", "Too small inside its exterior walls for rooms.");
+            return fail();
+          }
+          const outrigger = floors >= 2 ? detectOutrigger(t, inner, iu0, iu1, iv0, iv1) : null;
+          const archetype = detectArchetype(floors, W, D, outrigger);
+          const hallSide = pickHallSide(archetype, outrigger, edgesUV);
+          const plan = buildArchetypePlan({ archetype, floors, W, D, iu0, iu1, iv0, iv1, hallSide, outrigger, storeyHeightM });
+          summary.archetype = archetype;
+          const slabThicknessM = HOUSE_RULES.slabThicknessM;
+          const wallHeightM = Math.round((storeyHeightM - slabThicknessM) * 1e3) / 1e3;
+          const stairVoid = plan.stair ? g.rect(t, plan.stair.u0, plan.stair.u1, plan.stair.v0, plan.stair.v1) : null;
+          const upperFloor = stairVoid ? g.differenceOrNull(t, inner, stairVoid) || inner : inner;
+          const upperSlab = stairVoid ? g.differenceOrNull(t, fp, stairVoid) || fp : fp;
+          const furnishFloor = (floorPoly, specs, doorPt, isGround) => {
+            const out = { rooms: [], partitions: [], openings: [], cuts: [], railings: [] };
+            const tiles = materializeTiles(t, floorPoly, specs, rooms);
+            if (!tiles.length) {
+              out.rooms.push({ kind: isGround ? "living" : "bedroom", polygon: floorPoly, areaM2: round1(g.polygonsArea(floorPoly)) });
+            } else {
+              const env = { t, door: doorPt, facades, wallM, wallHeightM, storeyHeightM, isGround };
+              rooms._sense.finishTiles(t, floorPoly, tiles, out, env);
+              if (!isGround && plan.stair) {
+                const enc = stairEnclosures(t, plan.stair, inner, tiles, rooms);
+                out.partitions.push(...enc.walls);
+                out.railings.push(...enc.railings);
+              }
+            }
+            glazeHouseStorey(t, out, { facades, wallM, wallHeightM, isGround }, rooms);
+            return out;
+          };
+          const ground = furnishFloor(inner, plan.groundSpecs, plan.groundDoor, true);
+          const upper = floors >= 2 ? furnishFloor(upperFloor, plan.upperSpecs, plan.upperDoor, false) : null;
+          const uv = ([u, v]) => [g.round6(Math.min(1, Math.max(0, (u - umin) / Wbox))), g.round6(Math.min(1, Math.max(0, (v - vmin) / Hbox)))];
+          const polygonData = (feature) => g.polygonsOf(feature).filter((rings) => Math.abs(g.ringArea(rings[0])) >= 0.01).map((rings) => rings.filter((ring, index) => index === 0 || Math.abs(g.ringArea(ring)) >= 0.01).map((ring) => g.cleanRing(ring, 4e-3).map(uv)).filter((ring) => ring.length >= 3));
+          const openingData = (o) => ({
+            kind: o.kind,
+            a: uv(o.a),
+            b: uv(o.b),
+            depthM: o.depthM,
+            sillM: o.sillM,
+            heightM: Math.round(Math.min(o.heightM, wallHeightM - o.sillM) * 1e3) / 1e3,
+            ...o.hinge ? { hinge: uv(o.hinge), openTip: uv(o.openTip) } : {},
+            ...o.room ? { room: o.room } : {}
+          });
+          const stairEntry = plan.stair ? {
+            a: uv([plan.stair.uMid, plan.stair.v0]),
+            b: uv([plan.stair.uMid, plan.stair.v1]),
+            widthM: g.round2(plan.stair.widthM),
+            steps: plan.stair.treads,
+            fromM: 0,
+            toM: Math.round(storeyHeightM * 1e3) / 1e3
+          } : null;
+          const parameters = {
+            scheme: "house",
+            archetype,
+            hallSide,
+            storeyHeightM,
+            floors,
+            cores: 0,
+            lift: false,
+            highRise: false,
+            frontBasis,
+            region: rules.region,
+            groundFloorUse: "residential",
+            garageLevels: 0,
+            widthM: g.round2(Wbox),
+            depthM: g.round2(Hbox),
+            rules: {
+              exteriorWallM: wallM,
+              partitionM: HOUSE_RULES.partitionM,
+              stairWidthM: plan.stair ? plan.stair.widthM : null,
+              maxRiserM: HOUSE_RULES.maxRiserM,
+              minGoingM: HOUSE_RULES.minGoingM
+            }
+          };
+          const source = { kind: "generated", generator: api2.GENERATOR_ID, parameters };
+          const buildingId = typeof input.buildingId === "string" && input.buildingId ? input.buildingId : "building";
+          const makeArchitecture = (furnished, slabPoly, unitPoly, includeStair) => {
+            const walls = g.wallsLessCuts(t, [exteriorWalls, ...furnished.partitions], furnished.cuts);
+            const region = {
+              id: "house-1",
+              polygons: polygonData(unitPoly),
+              flag: null,
+              basis: `Generated English house layout (${archetype})`,
+              ...emitRooms ? {
+                kind: "apartment",
+                rooms: furnished.rooms.map((room) => ({ kind: room.kind, areaM2: room.areaM2, polygons: polygonData(room.polygon) }))
+              } : {}
+            };
+            return {
+              schema: api2.ARCHITECTURE_SCHEMA,
+              dimensionsM: [Math.round(Wbox * 1e4) / 1e4, Math.round(Hbox * 1e4) / 1e4],
+              wallHeightM,
+              slabThicknessM,
+              walls: polygonData(walls),
+              slabs: polygonData(slabPoly),
+              landings: [],
+              openings: furnished.openings.map(openingData),
+              stairs: includeStair && stairEntry ? [stairEntry] : [],
+              railings: furnished.railings.map((r) => ({ a: uv(r.a), b: uv(r.b), heightM: r.heightM })),
+              apartmentRegions: [region],
+              inference: {
+                wallFootprints: "generated house default",
+                openings: "generated house default",
+                verticalDimensions: "estimated",
+                glazingTypes: "assumed",
+                stairRise: plan.stair ? `${plan.stair.risers} risers of ${Math.round(plan.stair.riserM * 1e3)} mm, going ${Math.round(plan.stair.goingM * 1e3)} mm` : "single-storey (no stair)"
+              },
+              quality: { floorAreaM2: g.round2(areaM2), usableAreaM2: g.round2(usableM2), cores: 0, lift: false, highRise: false }
+            };
+          };
+          const layouts = [
+            { id: `${buildingId}:house-ground`, source, architecture: makeArchitecture(ground, fp, inner, floors >= 2) }
+          ];
+          if (floors >= 3) {
+            layouts.push({ id: `${buildingId}:house-upper`, source, architecture: makeArchitecture(upper, upperSlab, upperFloor, true) });
+          }
+          if (floors >= 2) {
+            layouts.push({ id: `${buildingId}:house-top`, source, architecture: makeArchitecture(upper, upperSlab, upperFloor, false) });
+          }
+          const groundAreaM2 = round1(usableM2);
+          const upperAreaM2 = round1(g.polygonsArea(upperFloor));
+          const roomList = (furnished) => furnished.rooms.map((r) => ({ kind: r.kind, areaM2: r.areaM2 }));
+          const storeyList = [];
+          for (let level = 0; level < floors; level++) {
+            const isGround = level === 0;
+            const isTop = level === floors - 1;
+            const layoutId = isGround ? `${buildingId}:house-ground` : isTop ? `${buildingId}:house-top` : `${buildingId}:house-upper`;
+            const furnished = isGround ? ground : upper;
+            storeyList.push({
+              id: `${buildingId}:house-storey-${level}`,
+              level,
+              elevationM: Math.round(level * storeyHeightM * 1e3) / 1e3,
+              elevationBasis: "estimated",
+              layoutId,
+              units: [{
+                id: `house-1-${level}`,
+                dwellingId: "house-1",
+                kind: "apartment",
+                areaM2: isGround ? groundAreaM2 : upperAreaM2,
+                rooms: roomList(furnished)
+              }]
+            });
+          }
+          const corners = [[umin, vmin], [umax, vmin], [umax, vmax], [umin, vmax]].map((p) => frame.toDegrees(fromUV(p)).map((value) => Math.round(value * 1e9) / 1e9));
+          const floorPlans = {
+            schema: api2.PLANS_SCHEMA,
+            suggested: true,
+            generator: { id: api2.GENERATOR_ID, parameters, warnings: warnings.slice() },
+            registration: {
+              corners,
+              basis: `Generated English house layout (${archetype}) on the oriented bounding rectangle of the footprint; u follows the street facade.`,
+              accuracy: "generated",
+              frontBasis,
+              frontEdge: summary.frontEdge
+            },
+            layouts,
+            storeys: storeyList,
+            notes: [
+              `English single-family house (${archetype}, ${g.round2(Wbox)} \xD7 ${g.round2(Hbox)} m, ${floors} storey${floors > 1 ? "s" : ""}).`,
+              plan.stair ? `Private straight stair: ${plan.stair.risers} risers of ${Math.round(plan.stair.riserM * 1e3)} mm, going ${Math.round(plan.stair.goingM * 1e3)} mm, ${Math.round(plan.stair.widthM * 100)} cm wide (${HOUSE_RULES.regulationBasis}).` : "Single-storey bungalow (no stair).",
+              "Windows are placed on free facades only; party walls and boundary walls stay blind."
+            ]
+          };
+          const validate = typeof options.validate === "function" ? options.validate : global.__buildingFloorPlans && global.__buildingFloorPlans.validateFloorPlans;
+          if (validate) {
+            const errors = validate(floorPlans);
+            if (errors.length) throw new Error(`default-floor-plan-house produced an invalid model: ${errors.join("; ")}`);
+          }
+          const totalHouseAreaM2 = round1(groundAreaM2 + Math.max(0, floors - 1) * upperAreaM2);
+          const totalRooms = ground.rooms.length + (upper ? (floors - 1) * upper.rooms.length : 0);
+          const toLngLat = (p) => frame.toDegrees(fromUV(p)).map((value) => Math.round(value * 1e9) / 1e9);
+          summary.apartmentsPerFloor = 1;
+          summary.dwellings = 1;
+          summary.heightM = floors * storeyHeightM;
+          summary.apartmentAreasM2 = [totalHouseAreaM2];
+          summary.rooms = totalRooms;
+          summary.shopsOnGround = 0;
+          summary.flats = [{
+            id: "house-1",
+            dwellingId: "house-1",
+            type: archetype,
+            areaM2: totalHouseAreaM2,
+            flag: null,
+            rings: g.polygonsOf(inner).map((rings) => rings[0].map(toLngLat))
+          }];
+          return { floorPlans, warnings, summary };
+        }
+        const api = { HOUSE_RULES, ARCHETYPES, wantsHouseLayout, planHouseFloorPlans, detectArchetype };
+        global.__defaultFloorPlanHouse = api;
+        if (typeof module !== "undefined" && module.exports) module.exports = api;
+      })(typeof window !== "undefined" ? window : globalThis);
+    }
+  });
+
   // src/planner/default-floor-plans.js
   var require_default_floor_plans = __commonJS({
     "src/planner/default-floor-plans.js"(exports, module) {
@@ -3531,6 +4602,21 @@ var InteriorPlanner = (() => {
             corridorWidthM: 1.5,
             maxDeadEndM: 15,
             maxStairSpacingM: 40
+          }),
+          GB: Object.freeze({
+            region: "GB",
+            regulationBasis: "Approved Document K (common/private stairs), Approved Document B (18 m high-rise)",
+            maxRiserM: 0.17,
+            minTreadM: 0.25,
+            flightWidthM: 1.1,
+            landingDepthM: 1.2,
+            apartmentDoorM: 0.9,
+            liftDoorM: 0.9,
+            liftCabinM: [1.1, 1.4],
+            highRiseAboveM: 18,
+            corridorWidthM: 1.2,
+            maxDeadEndM: 15,
+            maxStairSpacingM: 30
           }),
           generic: Object.freeze({
             region: "generic",
@@ -3643,6 +4729,15 @@ var InteriorPlanner = (() => {
           if (options && options.core) return options.core;
           if (global && global.__defaultFloorPlanCore) return global.__defaultFloorPlanCore;
           return typeof __require === "function" ? require_default_floor_plan_core() : null;
+        }
+        function houseModule(options) {
+          if (options && options.house) return options.house;
+          if (global && global.__defaultFloorPlanHouse) return global.__defaultFloorPlanHouse;
+          try {
+            return typeof __require === "function" ? require_default_floor_plan_house() : null;
+          } catch (_) {
+            return null;
+          }
         }
         function roomsModule(options) {
           if (options && options.rooms) return options.rooms;
@@ -4676,6 +5771,8 @@ var InteriorPlanner = (() => {
           const emitRooms = options.emitRooms === true;
           const central = coreModule(options);
           if (central && central.wantsCentralCore(input, rules)) return central.planCoreFloorPlans(input, options);
+          const house = houseModule(options);
+          if (!yardCore && house && house.wantsHouseLayout(input, rules)) return house.planHouseFloorPlans(input, options);
           const well = central && typeof central.stairWellOf === "function" && !yardCore && !(Array.isArray(input.passages) && input.passages.length) && !(input.stairs && (input.stairs.fixed || input.stairs.count > 1)) ? central.stairWellOf(input.footprint, { ...central.CORE_RULES, ...rules }) : null;
           if (well) {
             const roundWell = central.planCoreFloorPlans({ ...input, stairs: {
@@ -5735,7 +6832,7 @@ var InteriorPlanner = (() => {
           ARCHITECTURE_SCHEMA,
           // The clip helpers, exported so their failure reporting is tested directly.
           _clip: { unionAll, differenceOrNull, intersectOrNull },
-          // Shared with the central-core scheme (default-floor-plan-core.js).
+          // Shared with the central-core and house schemes (default-floor-plan-core.js, default-floor-plan-house.js).
           _geometry: {
             T,
             finite,
@@ -5760,6 +6857,7 @@ var InteriorPlanner = (() => {
             unionAll,
             differenceOrNull,
             intersectOrNull,
+            wallsLessCuts,
             partyRunsOf,
             matchEdge,
             coreParts,
@@ -6110,10 +7208,20 @@ var InteriorPlanner = (() => {
           const edges = edgesOf(ring, frame, neighbours, turf2);
           const exterior = edges.filter((edge) => !edge.party && edge.lengthM >= 2);
           if (!exterior.length) return null;
+          const allowShortFront = !!(deps && deps.allowShortFront);
           const box = longAxisOf(edges.map((edge) => edge.aM));
-          const alongAxis = box && box.aspect >= 1.15 ? exterior.filter((edge) => Math.abs(edge.d[0] * box.axis[0] + edge.d[1] * box.axis[1]) >= Math.cos(30 * Math.PI / 180)) : [];
+          const alongAxis = !allowShortFront && box && box.aspect >= 1.15 ? exterior.filter((edge) => Math.abs(edge.d[0] * box.axis[0] + edge.d[1] * box.axis[1]) >= Math.cos(30 * Math.PI / 180)) : [];
           const candidates = alongAxis.length ? alongAxis : exterior;
-          const longest = candidates.reduce((best2, edge) => edge.lengthM > best2.lengthM ? edge : best2, candidates[0]);
+          let fallbackPool = candidates;
+          if (allowShortFront) {
+            const partyEdges = edges.filter((edge) => edge.party);
+            if (partyEdges.length) {
+              const ref = partyEdges.reduce((best2, edge) => edge.lengthM > best2.lengthM ? edge : best2, partyEdges[0]);
+              const perp = candidates.filter((edge) => Math.abs(edge.d[0] * ref.d[0] + edge.d[1] * ref.d[1]) < 0.5);
+              if (perp.length) fallbackPool = perp;
+            }
+          }
+          const longest = fallbackPool.reduce((best2, edge) => edge.lengthM > best2.lengthM ? edge : best2, fallbackPool[0]);
           const fallback = { a: longest.a, b: longest.b, basis: "longest", street: null, distanceM: null };
           const roadList = Array.isArray(roads) ? roads.filter(Boolean) : [];
           if (!roadList.length) return fallback;
@@ -6281,10 +7389,21 @@ var InteriorPlanner = (() => {
             ...access.access !== "auto" ? { access: access.access, accessBasis: access.basis } : {}
           };
           const rulesHash = hashText(JSON.stringify(rules));
+          const isHouseSlice = (footprint) => {
+            const reg = String(rules.region || "").toUpperCase();
+            if (reg !== "GB" && rules.scheme !== "house") return false;
+            if (rules.scheme === "apartment" || rules.access === "corridor" || typology === "block") return false;
+            if (!floors || floors < 1 || floors > 4) return false;
+            if (context.stairs && context.stairs.count > 1) return false;
+            if (storeyUses.length && storeyUses.every((u) => u !== "residential")) return false;
+            const a = areaOf(footprint, turf2);
+            return a >= 24 && a <= 165;
+          };
           const units = [];
           let droppedWings = 0;
           slices.forEach((slice, index) => {
-            const { wings, dropped } = stepped ? { wings: [slice.footprint], dropped: 0 } : decomposeIntoWings(slice.footprint, turf2);
+            const keepWhole = stepped || isHouseSlice(slice.footprint);
+            const { wings, dropped } = keepWhole ? { wings: [slice.footprint], dropped: 0 } : decomposeIntoWings(slice.footprint, turf2);
             droppedWings += dropped;
             wings.forEach((wing, wingIndex) => units.push({ ...slice, footprint: wing, sliceFootprint: slice.footprint, sliceIndex: index, wing: wings.length > 1 ? wingIndex : null }));
           });
@@ -6292,7 +7411,7 @@ var InteriorPlanner = (() => {
           const results = units.map((unit2, index) => {
             const siblings = footprints.filter((_, i) => i !== index);
             const nearby = [...siblings, ...around];
-            const front = context.front && Array.isArray(context.front.a) && Array.isArray(context.front.b) ? { basis: "known", ...context.front } : roads ? resolveFront(unit2.footprint, roads, { turf: turf2, neighbours: nearby }) : outlineFront(unit2, turf2);
+            const front = context.front && Array.isArray(context.front.a) && Array.isArray(context.front.b) ? { basis: "known", ...context.front } : roads ? resolveFront(unit2.footprint, roads, { turf: turf2, neighbours: nearby, allowShortFront: !stepped && isHouseSlice(unit2.footprint) }) : outlineFront(unit2, turf2);
             const setbackM = rules.blindFacadeSetbackM || generator.DEFAULT_RULES && generator.DEFAULT_RULES.blindFacadeSetbackM || 3;
             const blindEdges = blindEdgesFor(unit2.footprint, unit2.parcelFeature, roads, front, { turf: turf2, setbackM });
             const key = [
@@ -6502,7 +7621,7 @@ var InteriorPlanner = (() => {
   // interior-version:package-version
   var require_package_version = __commonJS({
     "interior-version:package-version"(exports, module) {
-      module.exports = { version: "1.21.0" };
+      module.exports = { version: "1.23.0" };
     }
   });
 
@@ -6516,10 +7635,11 @@ var InteriorPlanner = (() => {
       var rooms = require_default_floor_plan_rooms();
       var generator = require_default_floor_plans();
       var core = require_default_floor_plan_core();
+      var house = require_default_floor_plan_house();
       var context = require_default_floor_plan_context();
       var workerClient = require_default_floor_plan_worker_client();
       var clipReport = require_clip_report();
-      module.exports = { version: require_package_version().version, generator, rooms, core, context, buildingUse, workerClient, clipReport };
+      module.exports = { version: require_package_version().version, generator, rooms, core, house, context, buildingUse, workerClient, clipReport };
     }
   });
   return require_planner();

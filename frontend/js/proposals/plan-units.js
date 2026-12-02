@@ -26,17 +26,30 @@
     }
 
     // { apartments, shopNetM2, workNetM2 } from a floor-plan model (building-floor-plans v3): the
-    // apartments on every storey, the shops' net area, and the offices' net area, which includes the
-    // apartments of a storey the use gives to offices (mixed: the first floor).
+    // apartments on every storey (multi-storey dwellings sharing a dwellingId count once), the
+    // shops' net area, and the offices' net area, which includes the apartments of a storey the use
+    // gives to offices (mixed: the first floor).
     function countModel(floorPlans, use = null) {
         const storeys = (Array.isArray(floorPlans && floorPlans.storeys) ? floorPlans.storeys : []).filter(storey => !(storey.level < 0));
         const uses = use ? useApi().storeyUses(use, storeys.length) : [];
         const area = (units, kind) => units.filter(unit => unit.kind === kind).reduce((sum, unit) => sum + (Number(unit.areaM2) || 0), 0);
+        const seenDwellings = new Set();
         return storeys.reduce((sum, storey, index) => {
             const units = Array.isArray(storey.units) ? storey.units : [];
             const office = uses[Number.isInteger(storey.level) ? storey.level : index] === 'office';
+            let storeyApts = 0;
+            if (!office) {
+                for (const unit of units) {
+                    if (unit.kind !== 'apartment') continue;
+                    if (unit.dwellingId) {
+                        if (seenDwellings.has(unit.dwellingId)) continue;
+                        seenDwellings.add(unit.dwellingId);
+                    }
+                    storeyApts += 1;
+                }
+            }
             return {
-                apartments: sum.apartments + (office ? 0 : units.filter(unit => unit.kind === 'apartment').length),
+                apartments: sum.apartments + storeyApts,
                 workNetM2: sum.workNetM2 + area(units, 'office') + (office ? area(units, 'apartment') : 0),
                 shopNetM2: sum.shopNetM2 + area(units, 'shop')
             };

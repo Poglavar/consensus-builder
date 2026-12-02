@@ -67,6 +67,18 @@ describe('counting a building', () => {
         expect(kiosk.apartments).toBeUndefined();
         expect(typeof kiosk.reason).toBe('string');
     });
+    it('counts a multi-storey English single-family house as one dwelling', async () => {
+        const win = { turf, __defaultFloorPlanContext: context, BuildingUse: buildingUse, BuildingHeight: buildingHeight, proposedBuildings: [],
+            buildingFeaturePool: [], UrbanRuleVariation: { plannedDrawPlan: feature => ({ buildOut: feature, massing: null }) },
+            CityConfigManager: { getCurrentCityConfig: () => ({ currency: { locale: 'en-GB' } }) },
+            estimateBuildingHeightMeters: feature => feature.properties.height };
+        const plan = vi.fn(async (subject, request) => context.planBuilding(subject, { ...request, turf, generator }));
+        const gbLayouts = layouts.create({ inputs, context, turf, readStreets: async () => [], ensureFootprints: async () => undefined,
+            readBlocks: async () => ({ items: [], failed: 0 }), plan, env: (options, streetsFor) => inputs.pageEnv(win, { ...options, streetsFor }) });
+        const semi = rectangle(0, 0, 7, 11, { height: 6.2, use: 'residential' });
+        const counted = await countOne(semi, { layouts: gbLayouts });
+        expect(counted).toEqual({ apartments: 1, shopNetM2: 0, workNetM2: 0 });
+    });
     it('leaves a building to the rule when the streets or neighbours its layout needs cannot be loaded', async () => {
         const block = rectangle(0, 0, 24, 12, { height: 15, use: 'residential' });
         const down = service({ streets: async () => { throw new Error('HTTP 503'); } });

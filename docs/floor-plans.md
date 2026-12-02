@@ -107,6 +107,17 @@ write into the proposal.
 
 ### What the default is
 
+- **English single-family houses (`region: 'GB'`).** Residential buildings of 1–4 storeys and
+  house-scale footprints (24–165 m²) in Great Britain use private domestic layouts
+  (`default-floor-plan-house.js`) instead of a multi-unit apartment stair core. Five standard
+  archetypes cover typical footprints: narrow terrace / two-up two-down, Victorian/Edwardian
+  L-shaped terrace with rear outrigger (kept intact rather than split into wings), suburban
+  1930s semi-detached / wide terrace, wide double-fronted detached / semi, and single-storey
+  bungalow. Front entrances follow the street-facing facade even when it is shorter than the
+  side flank, stairs follow Approved Document K private dimensions with aligned upper stair voids
+  and 900 mm guard railings, ground and upper floors have distinct room programmes (living/kitchen
+  below, bedrooms/bathroom above), and all storeys share a `dwellingId` so Plan stats counts one
+  dwelling per house.
 - **Access: point cores or a corridor.** A floor plate at least 15 m deep inside its exterior walls
   (two rows of about 6.5 m and a 1.5 m corridor) gets a double-loaded corridor; a shallower one
   gets point-access cores. A building's **Access** (`point`, `corridor`, or unset for automatic)

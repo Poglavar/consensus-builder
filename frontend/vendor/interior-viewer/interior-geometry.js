@@ -1,4 +1,4 @@
-/* InteriorGeometry 1.21.0 — generated from the interior-viewer repository; do not edit. */
+/* InteriorGeometry 1.23.0 — generated from the interior-viewer repository; do not edit. */
 "use strict";
 var InteriorGeometry = (() => {
   var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -140,7 +140,7 @@ var InteriorGeometry = (() => {
         if (!errors.length) {
           const layoutSizes = new Map(layouts.map((layout) => [layout.id, estimateArchitectureParts(layout.architecture)]));
           const count = storeys.reduce((sum, storey) => sum + layoutSizes.get(storey.layoutId), 0);
-          if (count > 5e4) errors.push(error("floorPlans.storeys", "expanded model must not exceed 50000 solid parts"));
+          if (count > MAX_SOLID_PARTS) errors.push(error("floorPlans.storeys", `expanded model must not exceed ${MAX_SOLID_PARTS} solid parts`));
         }
         return errors;
       }
@@ -231,9 +231,25 @@ var InteriorGeometry = (() => {
         }
         return errors;
       }
+      var GUARD_TOP_M = 0.055;
+      var POST_WIDTH_M = 0.05;
+      var PICKET_WIDTH_M = 0.02;
+      var MAX_PICKET_GAP_M = 0.09;
+      var MAX_RAILING_BAY_M = 1.15;
+      var MAX_SOLID_PARTS = 5e4;
+      function railingLayout(span) {
+        const bays = Math.max(1, Math.ceil(span / MAX_RAILING_BAY_M));
+        const postWidth = Math.min(POST_WIDTH_M, span / (bays + 1));
+        const bayWidth = Math.max(0, (span - (bays + 1) * postWidth) / bays);
+        const pickets = Math.max(0, Math.ceil((bayWidth - MAX_PICKET_GAP_M) / (PICKET_WIDTH_M + MAX_PICKET_GAP_M)));
+        return { bays, postWidth, bayWidth, pickets };
+      }
       function estimateArchitectureParts(model) {
         const span = (item) => Math.hypot((item.b[0] - item.a[0]) * model.dimensionsM[0], (item.b[1] - item.a[1]) * model.dimensionsM[1]);
-        return model.walls.length + model.slabs.length + model.landings.length + (model.platforms || []).length + model.openings.reduce((n, item) => n + 8 + Math.ceil(span(item) / 1.4), 0) + model.stairs.reduce((n, item) => n + item.steps, 0) + model.railings.reduce((n, item) => n + 3 + Math.ceil(span(item) / 1.15), 0);
+        return model.walls.length + model.slabs.length + model.landings.length + (model.platforms || []).length + model.openings.reduce((n, item) => n + 8 + Math.ceil(span(item) / 1.4), 0) + model.stairs.reduce((n, item) => n + item.steps, 0) + model.railings.reduce((n, item) => {
+          const { bays, pickets } = railingLayout(span(item));
+          return n + 2 + bays * (1 + pickets);
+        }, 0);
       }
       function buildArchitectureParts(model, projectUv) {
         const [width, height] = model.dimensionsM;
@@ -300,14 +316,22 @@ var InteriorGeometry = (() => {
           }
         }
         for (const rail of model.railings) {
-          const a = metric(rail.a), b = metric(rail.b), size = length(a, b);
-          strip("railing", a, b, 0.055, rail.heightM - 0.055, 0.055);
-          strip("railing", a, b, 0.035, rail.heightM * 0.5, 0.035);
-          const posts = Math.ceil(size / 1.15);
-          for (let post = 0; post <= posts; post++) {
-            const centre = lerp(a, b, post / posts), direction = [(b[0] - a[0]) / size, (b[1] - a[1]) / size];
-            strip("railing", [centre[0] - 0.025 * direction[0], centre[1] - 0.025 * direction[1]], [centre[0] + 0.025 * direction[0], centre[1] + 0.025 * direction[1]], 0.05, 0, rail.heightM);
+          const a = metric(rail.a), b = metric(rail.b), span = length(a, b);
+          const { bays, postWidth, bayWidth, pickets } = railingLayout(span);
+          const underside = rail.heightM - GUARD_TOP_M;
+          strip("railing", a, b, GUARD_TOP_M, underside, GUARD_TOP_M);
+          const upright = (start, width2) => {
+            strip("railing", lerp(a, b, start / span), lerp(a, b, (start + width2) / span), width2, 0, underside);
+          };
+          const gap = (bayWidth - pickets * PICKET_WIDTH_M) / (pickets + 1);
+          for (let bay = 0; bay < bays; bay++) {
+            const start = bay * (postWidth + bayWidth);
+            upright(start, postWidth);
+            for (let picket = 0; picket < pickets; picket++) {
+              upright(start + postWidth + gap + picket * (gap + PICKET_WIDTH_M), PICKET_WIDTH_M);
+            }
           }
+          upright(span - postWidth, postWidth);
         }
         return parts;
       }
@@ -374,6 +398,9 @@ var InteriorGeometry = (() => {
       function buildLocalUnitParts(architecture) {
         const errors = validateArchitecture(architecture);
         if (errors.length) throw new Error(errors.join("; "));
+        if (estimateArchitectureParts(architecture) > MAX_SOLID_PARTS) {
+          throw new Error(`Expanded architecture must not exceed ${MAX_SOLID_PARTS} solid parts`);
+        }
         const [width, depth] = architecture.dimensionsM;
         return buildArchitectureParts(architecture, (u, v) => [u * width, (1 - v) * depth]);
       }

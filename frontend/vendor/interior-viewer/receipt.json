@@ -1,10 +1,10 @@
 {
   "package": "@urban-game-theory/interior-viewer",
-  "version": "1.21.0",
-  "commit": "e5b3d99",
+  "version": "1.23.0",
+  "commit": "871d9e6",
   "note": "Copied from the interior-viewer repository dist/; never edit these files here. The planner (suggested layouts, the X-ray, Plan stats) is shared with the Iskaznica; interior-geometry.js is what the planner bundle requires in node (the tests); the page validates with js/building-floor-plans.js.",
   "files": {
-    "interior-planner.js": "54cf78da950b45ba3fb907814063ff01a8424e84175b769a0422f3931e99e267",
-    "interior-geometry.js": "63089615cb83c4b44aa46bf84c27d7f8902d5484d4d3fc395acaf6d008a60535"
+    "interior-planner.js": "d4feace0a1498f02be7d75c925e2557d3fd3e89e57326763ba5aa643905e3c28",
+    "interior-geometry.js": "475a4dcc57282c46bf1f252c63edb2bed4d6e06d46eb49040ef4ba27ef64abec"
   }
 }
