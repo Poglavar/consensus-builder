@@ -79,7 +79,7 @@ Each document describes a current contract, an open plan or research. Verificati
 **Agents and MCP**
 
 - [Human–AI map editing: accessibility, ergonomics and next steps](student-ai.md).
-- [MCP design of record](mcp.md), [workflow](mcp-workflow.md), [editing contract](mcp-editing.md), [agent working plan](agent-working-plan.md) (open plan), [directory listings](mcp-directory-submissions.md).
+- [MCP design of record](mcp.md), [workflow](mcp-workflow.md), [editing contract](mcp-editing.md), [agent working plan](agent-working-plan.md) (open plan), [Affordabot for England](affordabot-england.md) (open plan), [directory listings](mcp-directory-submissions.md).
 - [Chat with an agent inside the app](chat-agent.md): hosted drafting and editing through the public MCP tools, private conversations, spend caps and model evaluation.
 
 **Hackathon and plans**
