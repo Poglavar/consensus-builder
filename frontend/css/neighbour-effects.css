@@ -16,12 +16,15 @@
 .neighbour-effects[data-status="fail"] { border-left-color: var(--cb-danger); }
 .neighbour-effects .cb-kicker { margin: 0; }
 .neighbour-effects__headline { margin: var(--cb-space-1) 0 0; font-weight: 600; }
-.neighbour-effects__plots { margin: var(--cb-space-1) 0 0; padding-left: var(--cb-space-3); }
+.neighbour-effects__plots { margin: var(--cb-space-1) 0 0; padding-left: 0; list-style: none; }
 .neighbour-effects__plot { margin: 0 0 var(--cb-space-1); }
-/* A plot's name points at it on the map (hover, focus, click to keep it highlighted). */
-.neighbour-effects__name { font-weight: 600; text-align: start; color: inherit; }
+/* A plot's name points at it on the map (hover, focus, click to expand and keep it highlighted). */
+.neighbour-effects__name { display: inline-flex; align-items: center; gap: var(--cb-space-1); font-weight: 600; text-align: start; color: inherit; }
+.neighbour-effects__chevron { width: 0.85em; font-size: var(--cb-text-xs); transition: transform 0.15s ease; }
+.neighbour-effects__name[aria-expanded="true"] .neighbour-effects__chevron { transform: rotate(90deg); }
 .neighbour-effects__name[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; border-radius: var(--cb-radius-sm); }
-.neighbour-effects__readings { margin: var(--cb-space-1) 0 0; padding-left: var(--cb-space-2); list-style: none; display: grid; gap: 2px; }
+.neighbour-effects__readings { margin: var(--cb-space-1) 0 0; padding-left: var(--cb-space-3); list-style: none; display: grid; gap: 2px; }
+.neighbour-effects__readings[hidden] { display: none; }
 .neighbour-effects__reading--fail { font-weight: 600; }
 .neighbour-effects__reading-btn {
     display: inline-flex;
@@ -80,8 +83,48 @@
 .neighbour-effect-mark--guide { stroke-dasharray: 6 4; }
 .neighbour-effect-mark--plane { fill-opacity: 0.15; }
 .neighbour-effect-mark--measured { stroke-width: 3px; }
-.neighbour-effect-mark--window { stroke: var(--cb-map-highlight-ink); stroke-width: 2px; fill: var(--cb-map-highlight); fill-opacity: 1; }
+.neighbour-effect-mark--window,
+.neighbour-effect-mark--boundary { stroke: var(--cb-map-highlight-ink); stroke-width: 2px; fill: var(--cb-map-highlight); fill-opacity: 1; }
 .neighbour-effect-mark--lost { stroke-width: 0; fill-opacity: 0.85; }
+.neighbour-effect-tooltip {
+    padding: 2px var(--cb-space-2);
+    border: 1px solid var(--cb-line-strong);
+    border-radius: var(--cb-radius-sm);
+    background: var(--cb-surface);
+    color: var(--cb-text-strong);
+    font-size: var(--cb-text-xs);
+    font-weight: var(--cb-weight-semibold);
+    box-shadow: var(--cb-shadow-sm);
+    white-space: nowrap;
+}
+
+/* Live side-view elevation diagram and visual key shown on hover/selection. */
+.neighbour-effects__explainer {
+    display: grid;
+    gap: var(--cb-space-1);
+    margin-top: var(--cb-space-2);
+    padding: var(--cb-space-2);
+    border: 1px solid var(--cb-line-strong);
+    border-radius: var(--cb-radius-sm);
+    background: var(--cb-surface);
+}
+.neighbour-effects__explainer[hidden] { display: none; }
+.neighbour-effects__explainer-text { margin: 0; font-size: var(--cb-text-xs); line-height: var(--cb-leading); color: var(--cb-text); }
+.neighbour-diagram { width: 100%; max-width: 264px; height: auto; display: block; margin-inline: auto; }
+.neighbour-diagram__ground { stroke: var(--cb-line-strong); stroke-width: 1.5; }
+.neighbour-diagram__building { fill: var(--cb-surface-3); stroke: var(--cb-text-muted); stroke-width: 1.5; }
+.neighbour-diagram__guide-fill { fill: var(--cb-info); fill-opacity: 0.14; }
+.neighbour-diagram__guide-line { stroke: var(--cb-info); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.neighbour-diagram__excess-fill { fill: var(--cb-danger); fill-opacity: 0.24; }
+.neighbour-diagram__excess-bar { stroke: var(--cb-danger); stroke-width: 3; }
+.neighbour-diagram__measured-line { stroke: var(--cb-danger); stroke-width: 2; }
+.neighbour-diagram--minor .neighbour-diagram__measured-line { stroke: var(--cb-success); }
+.neighbour-diagram--below .neighbour-diagram__measured-line { stroke: var(--cb-warning); }
+.neighbour-diagram--screen .neighbour-diagram__measured-line { stroke: var(--cb-info); }
+.neighbour-diagram__origin { fill: var(--cb-map-highlight); stroke: var(--cb-map-highlight-ink); stroke-width: 1.5; }
+.neighbour-diagram__label { fill: var(--cb-text-muted); font-size: 9.5px; font-family: var(--cb-font-sans); }
+.neighbour-diagram__label--strong { fill: var(--cb-text-strong); font-weight: 600; }
+.neighbour-diagram__label--excess { fill: var(--cb-danger); font-weight: 700; }
 
 /* A garden's day played (effects-advisor.js dayControls): Play/Pause and Stop, then a time slider,
    the clock with the share of the garden in sun before and after, and the day's average hours. */

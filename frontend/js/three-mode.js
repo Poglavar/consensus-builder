@@ -1660,6 +1660,13 @@
                 transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
             object = new THREE.LineSegments2(geometry, material);
             if (guide) object.computeLineDistances();
+        } else if (mark.type === 'triangle') {
+            // Vertical elevation triangle (e.g. boundary 30° guide triangle and the excess wedge above it).
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(points.flat(), 3));
+            geometry.setIndex([0, 1, 2]);
+            object = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: colour, transparent: true,
+                opacity: mark.role === 'excess' ? 0.34 : 0.16, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
         } else if (mark.type === 'plane') {
             // A quad (the angle test's plane) or any outline (a room's working plane for the no-sky
             // line), triangulated in plan.
@@ -1668,7 +1675,7 @@
             geometry.setIndex(THREE.ShapeUtils.triangulateShape(points.map(([x, y]) => new THREE.Vector2(x, y)), []).flat());
             object = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.18,
                 side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
-        } else if (mark.role === 'window') {
+        } else if (mark.role === 'window' || mark.role === 'boundary') {
             object = new THREE.Mesh(new THREE.SphereGeometry(0.8, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(colours.window),
                 depthTest: false, depthWrite: false, toneMapped: false }));
             object.position.set(...points[0]);

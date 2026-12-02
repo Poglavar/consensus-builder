@@ -518,7 +518,10 @@
                     const come = facingAngle(design, point, wall.nx, wall.ny, h0);
                     if (!come) continue;
                     const went = facingAngle(removed, point, wall.nx, wall.ny, h0);
-                    const reading = { before: went ? went.degrees : 0, after: come.degrees, degrees: guides.angle.degrees, buildingId: building.id };
+                    const guideHeightM = h0 + come.t * Math.tan(guides.angle.degrees * RAD);
+                    const reading = { before: went ? went.degrees : 0, after: come.degrees, degrees: guides.angle.degrees,
+                        runM: come.t, baseHeightM: h0, heightM: come.heightM, guideHeightM, excessM: Math.max(0, come.heightM - guideHeightM),
+                        buildingId: building.id };
                     reading.status = reading.after > guides.angle.degrees + 1e-9 && reading.after > reading.before + SAME.angle ? crossed('angle') : 'same';
                     if (worse(reading, angle)) angle = { ...reading, marks: angleMarks(point, wall, come, h0, guides.angle.degrees) };
                 }
@@ -629,14 +632,30 @@
         const beyond = after.angle > guide.degrees + 1e-9 && after.angle > before.angle + SAME.angle;
         const status = beyond ? 'fail' : after.angle > before.angle + SAME.angle ? 'minor' : 'same';
         // The drawing: the guide's line rising from the boundary at its angle towards the design (dashed),
-        // and the line from the boundary to the top of the design where it is steepest (solid).
+        // the line from the boundary to the top of the design where it is steepest (solid), the ground
+        // point on the boundary, and the vertical right-angled guide/excess triangles for 3D.
         const marks = [];
+        let runM = null, heightM = null, guideHeightM = null, excessM = null;
         if (after.mark) {
-            const { from, to, heightM } = after.mark, run = Math.hypot(to[0] - from[0], to[1] - from[1]);
-            if (run > 1e-6) marks.push({ type: 'line', role: 'guide', points: [[...from, 0.1], [...to, 0.1 + run * Math.tan(guide.degrees * RAD)]] });
+            const { from, to } = after.mark;
+            heightM = after.mark.heightM;
+            runM = Math.hypot(to[0] - from[0], to[1] - from[1]);
+            guideHeightM = runM * Math.tan(guide.degrees * RAD);
+            excessM = Math.max(0, heightM - guideHeightM);
+            const guideTop = 0.1 + guideHeightM;
+            if (runM > 1e-6) marks.push({ type: 'line', role: 'guide', points: [[...from, 0.1], [...to, guideTop]] });
             marks.push({ type: 'line', role: 'measured', points: [[...from, 0.1], [...to, heightM]] });
+            marks.push({ type: 'point', role: 'boundary', points: [[...from, 0.1]] });
+            if (runM > 1e-6) {
+                marks.push({ type: 'triangle', role: 'guide', points: [[...from, 0.1], [...to, 0.1], [...to, guideTop]] });
+                if (heightM > guideTop + 0.05) {
+                    marks.push({ type: 'triangle', role: 'excess', points: [[...from, 0.1], [...to, guideTop], [...to, heightM]] });
+                    marks.push({ type: 'line', role: 'excess', points: [[...to, guideTop], [...to, heightM]] });
+                }
+            }
         }
-        return { before: before.angle, after: after.angle, degrees: guide.degrees, effect: guide.effect || null, status, marks };
+        return { before: before.angle, after: after.angle, degrees: guide.degrees, effect: guide.effect || null,
+            runM, baseHeightM: 0, heightM, guideHeightM, excessM, status, marks };
     }
     // How a reading against a guide of a level and an allowance (after at least `level`, or at least
     // `ratio` times before) grades: 'fail' beyond the guide; 'below' under the level but within the

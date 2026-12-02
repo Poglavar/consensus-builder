@@ -237,7 +237,11 @@ describe('Plots in the list point at the map', () => {
         advisor.show(map, TWO);
         const items = section.children.find(child => child.tag === 'ul').children;
         const names = items.map(item => item.children[0]);
+        const readingsLists = items.map(item => item.children.find(child => child && child.tag === 'ul'));
         expect(names.map(name => name.tag)).toEqual(['button', 'button']);
+        // Plots start collapsed so long lists stay compact until a plot is clicked.
+        expect(names.every(name => name.attributes['aria-expanded'] === 'false')).toBe(true);
+        expect(readingsLists.every(list => list.hidden === true)).toBe(true);
         const [a, b] = paths;
         names[1].onmouseenter();
         expect(b.lit()).toBe(true);

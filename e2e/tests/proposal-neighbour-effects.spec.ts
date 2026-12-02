@@ -53,6 +53,7 @@ test('effects on neighbours shows a per-plot compensation estimator for plots be
       surveys: [], estimated: 0, sunshine: null
     });
   });
+  await page.locator('#test-effects-estimate-host .neighbour-effects__name').click();
   const estimate = page.locator('#test-effects-estimate-host [data-neighbour-estimate="plot-9"]');
   await expect(estimate).toBeVisible();
   await estimate.locator('summary').click();

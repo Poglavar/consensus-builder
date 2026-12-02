@@ -314,20 +314,54 @@
         return value.before === null ? t('neighbourEffects.distanceNew', { after: reading(value.after), metres: metres(guides.distance.metres) })
             : t('neighbourEffects.distance', { before: reading(value.before), after: reading(value.after), metres: metres(guides.distance.metres) });
     }
+    const expandedPlots = new WeakMap();
+    const expandedSet = container => {
+        let set = expandedPlots.get(container);
+        if (!set) { set = new Set(); expandedPlots.set(container, set); }
+        return set;
+    };
+    function setPlotExpanded(container, id, open) {
+        if (!container) return;
+        const set = expandedSet(container);
+        if (open) set.add(id); else set.delete(id);
+        const escaped = root.CSS?.escape ? root.CSS.escape(id) : id;
+        const name = container.querySelector?.(`.neighbour-effects__name[data-plot-id="${escaped}"]`);
+        const item = name?.closest?.('.neighbour-effects__plot');
+        const readings = item?.querySelector?.('.neighbour-effects__readings');
+        if (name) name.setAttribute('aria-expanded', String(!!open));
+        if (readings) readings.hidden = !open;
+    }
     function plotItem(lot, container, result) {
         const effects = root.NeighbourEffects, guides = result.guides;
         const item = element('li', `neighbour-effects__plot neighbour-effects__plot--${lot.status}`);
-        // The plot's name points at it on the map: hover or focus highlights it, a click keeps it
-        // highlighted and brings it into view.
-        const name = element('button', 'cb-link neighbour-effects__name', t('neighbourEffects.plot', { direction: t(DIRECTION_KEYS[lot.direction]), distance: metres(lot.distanceM) }));
+        const isExpanded = expandedSet(container).has(lot.id) || pinned === lot.id;
+        // The plot's name points at it on the map: hover or focus highlights it, a click expands
+        // its readings, pins it on the map, and brings it into view.
+        const name = element('button', 'cb-link neighbour-effects__name');
         name.type = 'button';
         name.dataset.plotId = lot.id;
         name.setAttribute('aria-pressed', String(pinned === lot.id && !pinnedKind));
+        name.setAttribute('aria-expanded', String(isExpanded));
+        const chevron = element('i', 'fas fa-chevron-right neighbour-effects__chevron');
+        chevron.setAttribute('aria-hidden', 'true');
+        name.append(chevron, t('neighbourEffects.plot', { direction: t(DIRECTION_KEYS[lot.direction]), distance: metres(lot.distanceM) }));
         name.addEventListener('mouseenter', () => highlight(lot.id, true));
         name.addEventListener('focus', () => highlight(lot.id, true));
         name.addEventListener('mouseleave', () => highlight(lot.id, false));
         name.addEventListener('blur', () => highlight(lot.id, false));
-        name.addEventListener('click', () => pin(lot.id, container));
+        name.addEventListener('click', () => {
+            const willOpen = lines.hidden;
+            const set = expandedSet(container);
+            if (willOpen) set.add(lot.id); else set.delete(lot.id);
+            name.setAttribute('aria-expanded', String(willOpen));
+            lines.hidden = !willOpen;
+            if (willOpen) {
+                if (pinned !== lot.id || pinnedKind) pin(lot.id, container);
+                else focusCamera(lot.id);
+            } else if (pinned === lot.id) {
+                pin(lot.id, container, pinnedKind);
+            }
+        });
         // What it loses, as icons coloured by status; the readings below say it in words.
         const badges = element('span', 'neighbour-effects__badges');
         for (const { kind, status } of effects.changes(lot)) {
@@ -336,6 +370,7 @@
             badges.append(badge);
         }
         const lines = element('ul', 'neighbour-effects__readings');
+        lines.hidden = !isExpanded;
         for (const { kind, status } of effects.changes(lot)) {
             const line = element('li', `neighbour-effects__reading neighbour-effects__reading--${status}`);
             const control = element('button', 'cb-link neighbour-effects__reading-btn');
@@ -530,8 +565,11 @@
         if (status === 'clear') container.append(element('p', 'neighbour-effects__headline', t('neighbourEffects.clear')));
         else {
             const fails = result.lots.filter(lot => lot.status === 'fail').length;
+            const explainer = element('div', 'neighbour-effects__explainer');
+            explainer.dataset.neighbourEffectsExplainer = '';
+            explainer.hidden = true;
             container.append(element('p', 'neighbour-effects__headline', t('neighbourEffects.summary', { count: result.lots.length, fail: fails })),
-                filters(container, result, kind));
+                filters(container, result, kind), explainer);
             const [beyond, below, minor] = root.NeighbourEffects.arrange(result.lots, { kind });
             const beyondKey = result.guides.binding ? 'neighbourEffects.groupBeyondBinding' : 'neighbourEffects.groupBeyond';
             // The list the map points into: a plot clicked on the map is selected here.
@@ -645,9 +683,11 @@
                 return;
             }
             stopDay();
-            // The plot played is the plot pointed at: its readings are drawn too.
+            // The plot played is the plot pointed at, while unrelated window/sky rays stay hidden during 21 March playback.
+            setPlotExpanded(container, lot.id, true);
             if (pinned !== lot.id) pin(lot.id, container);
             played = { lot, container, view, data: null, index: 0, timer: null };
+            changed();
             sync();
             // Through the advisor, so a page test can answer it as it answers assess.
             const work = root.NeighbourEffectsAdvisor.gardenDayOf(result, lot).then(data => {
@@ -720,6 +760,7 @@
         root.__threeSun?.release?.();
         view.sync();
         dayChanged();
+        changed();
     }
     // The day's points on the 2D map, in their state's class; a step changes only their classes.
     let dayLayer = null, dayMarkers = [];
@@ -804,6 +845,7 @@
             path.on('mouseout', () => { highlight(id, false); if (pointed === id) pointListItem(null); });
             path.on('click', () => {
                 if (!listed) return;
+                setPlotExpanded(listed, id, true);
                 pin(id, listed);
                 const name = listItem(id)?.querySelector('.neighbour-effects__name');
                 name?.scrollIntoView?.({ block: 'nearest' });
@@ -857,31 +899,149 @@
             .filter(([id]) => plotMatchesKind(shownLots.get(id), filterKind))
             .map(([id, path]) => {
                 const focus = id === focusedId;
+                const playingHere = played?.lot.id === id;
                 return { id, geometry: path.feature.geometry, status: path.feature.properties.status, focus: focus || id === pinned,
-                    marks: focus ? marksOf(shownLots.get(id), focusedKindFor(id)) : [] };
+                    marks: focus && !playingHere ? marksOf(shownLots.get(id), focusedKindFor(id)) : [] };
             });
     }
     const marksOf = (lot, onlyKind = null) => !lot ? [] : root.NeighbourEffects.changes(lot)
         .filter(({ kind }) => !onlyKind || kind === onlyKind)
         .flatMap(({ kind, status }) => (lot[kind].marks || []).map(mark => ({ ...mark, kind, status })));
+    // Short 2D map tooltip explaining an angle/boundary sightline in plain numbers.
+    function angleSummaryText(lot, kind) {
+        const value = lot?.[kind];
+        if (!value || !Number.isFinite(value.after)) return '';
+        const parts = [`${degrees(value.after)} vs ${degrees(value.degrees)} guide`];
+        if (Number.isFinite(value.runM)) parts.push(`${reading(value.runM)} away`);
+        if (Number.isFinite(value.excessM) && value.excessM > 0.05) parts.push(`+${reading(value.excessM)} over`);
+        return parts.join(' · ');
+    }
+    // Side-view SVG cross-section of a boundary or window elevation angle, showing the horizontal
+    // distance, the dashed guide slope triangle, the building height, and any excess above the guide.
+    function angleDiagramSvg(lot, kind) {
+        if (typeof document?.createElementNS !== 'function') return null;
+        const value = lot?.[kind];
+        if (!value || !Number.isFinite(value.runM) || !Number.isFinite(value.heightM)) return null;
+        const NS = 'http://www.w3.org/2000/svg';
+        const svgEl = (tag, attrs = {}, text) => {
+            const node = document.createElementNS(NS, tag);
+            for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+            if (text !== undefined) node.textContent = text;
+            return node;
+        };
+        const baseM = Number.isFinite(value.baseHeightM) ? value.baseHeightM : 0;
+        const guideM = Number.isFinite(value.guideHeightM) ? value.guideHeightM : baseM + value.runM * Math.tan(value.degrees * Math.PI / 180);
+        const heightM = value.heightM;
+        const maxH = Math.max(heightM, guideM, baseM + 1, 4);
+        const x0 = 36, x1 = 212, groundY = 90, topPad = 14, drawH = groundY - topPad;
+        const yOf = m => Math.round((groundY - (Math.max(0, m) / maxH) * drawH) * 10) / 10;
+        const yBase = yOf(baseM), yGuide = yOf(guideM), yTop = yOf(heightM);
+        const over = heightM > guideM + 0.05;
+        const svg = svgEl('svg', { viewBox: '0 0 264 110', class: `neighbour-diagram neighbour-diagram--${value.status || 'minor'}`, 'aria-hidden': 'true' });
+        // Ground line
+        svg.append(svgEl('line', { x1: 14, y1: groundY, x2: 250, y2: groundY, class: 'neighbour-diagram__ground' }));
+        // Proposed building silhouette on the right
+        svg.append(svgEl('rect', { x: x1, y: yTop, width: 34, height: Math.max(2, groundY - yTop), class: 'neighbour-diagram__building' }));
+        // Guide right-angled triangle (dashed slope)
+        svg.append(svgEl('polygon', { points: `${x0},${yBase} ${x1},${yBase} ${x1},${yGuide}`, class: 'neighbour-diagram__guide-fill' }));
+        // Excess wedge above the guide line
+        if (over) {
+            svg.append(svgEl('polygon', { points: `${x0},${yBase} ${x1},${yGuide} ${x1},${yTop}`, class: 'neighbour-diagram__excess-fill' }));
+            svg.append(svgEl('line', { x1: x1, y1: yGuide, x2: x1, y2: yTop, class: 'neighbour-diagram__excess-bar' }));
+        }
+        // Dashed guide sightline and solid measured sightline
+        svg.append(svgEl('line', { x1: x0, y1: yBase, x2: x1, y2: yGuide, class: 'neighbour-diagram__guide-line' }));
+        svg.append(svgEl('line', { x1: x0, y1: yBase, x2: x1, y2: yTop, class: 'neighbour-diagram__measured-line' }));
+        // Origin point (plot boundary or facing window)
+        svg.append(svgEl('circle', { cx: x0, cy: yBase, r: 4, class: 'neighbour-diagram__origin' }));
+        // Labels
+        svg.append(svgEl('text', { x: x0, y: groundY + 14, 'text-anchor': 'middle', class: 'neighbour-diagram__label' }, kind === 'boundary' ? 'Boundary' : 'Window'));
+        svg.append(svgEl('text', { x: (x0 + x1) / 2, y: groundY + 14, 'text-anchor': 'middle', class: 'neighbour-diagram__label' }, reading(value.runM)));
+        svg.append(svgEl('text', { x: x1 + 17, y: Math.max(11, yTop - 3), 'text-anchor': 'middle', class: 'neighbour-diagram__label neighbour-diagram__label--strong' }, reading(heightM)));
+        svg.append(svgEl('text', { x: x1 - 4, y: Math.min(groundY - 3, yGuide + 14), 'text-anchor': 'end', class: 'neighbour-diagram__label' }, `${degrees(value.degrees)} (${reading(guideM)})`));
+        if (over) {
+            svg.append(svgEl('text', { x: x1 - 4, y: Math.max(12, (yTop + yGuide) / 2 + 3), 'text-anchor': 'end', class: 'neighbour-diagram__label neighbour-diagram__label--excess' }, `+${reading(heightM - guideM)}`));
+        }
+        return svg;
+    }
+    // Updates the live hover/selection explainer card above the plot list (no list reflow under the cursor).
+    function updateExplainer() {
+        const host = listed?.querySelector?.('[data-neighbour-effects-explainer]');
+        if (!host) return;
+        const focused = lit ?? pinned;
+        const lot = focused ? shownLots.get(focused) : null;
+        if (!lot || played?.lot.id === focused || !plotMatchesKind(lot, effectiveFilterKind())) {
+            host.hidden = true;
+            host.replaceChildren();
+            return;
+        }
+        const kind = focusedKindFor(focused)
+            || (lot.boundary && lot.boundary.status !== 'same' ? 'boundary' : lot.angle && lot.angle.status !== 'same' ? 'angle' : null);
+        if (!kind || !lot[kind] || lot[kind].status === 'same') {
+            host.hidden = true;
+            host.replaceChildren();
+            return;
+        }
+        const value = lot[kind];
+        const parts = [];
+        if (kind === 'boundary' || kind === 'angle') {
+            const svg = angleDiagramSvg(lot, kind);
+            if (svg) parts.push(svg);
+            const fromLabel = kind === 'boundary' ? 'this plot’s closest boundary' : 'the facing window';
+            let caption;
+            if (Number.isFinite(value.runM) && Number.isFinite(value.heightM)) {
+                const guideH = Number.isFinite(value.guideHeightM) ? value.guideHeightM : value.runM * Math.tan(value.degrees * Math.PI / 180);
+                const over = Number.isFinite(value.excessM) && value.excessM > 0.05;
+                caption = over
+                    ? `Side view from ${fromLabel} (${reading(value.runM)} away): the ${reading(value.heightM)} building rises at ${degrees(value.after)} — ${reading(value.excessM)} above the ${degrees(value.degrees)} guide line (${reading(guideH)}). The line on the 2D map shows this ground path.`
+                    : `Side view from ${fromLabel} (${reading(value.runM)} away): the ${reading(value.heightM)} building rises at ${degrees(value.after)}, within the ${degrees(value.degrees)} guide height (${reading(guideH)}).`;
+            } else {
+                caption = readingText(lot, kind, shownResult?.guides || {});
+            }
+            parts.push(element('p', 'neighbour-effects__explainer-text', caption));
+        } else {
+            const guides = shownResult?.guides || {};
+            const hints = {
+                garden: `Dots on the map mark garden spots dropping below ${format().formatNumber(guides.garden?.hours || 2)} h of sun on ${guides.garden?.date ? dayOf(guides.garden.date) : 'the test day'}.`,
+                sky: 'Rays from the yellow window dot show sky directions blocked by the proposed building.',
+                sunlight: 'Rays from the yellow window dot show annual sun paths blocked by the proposed building.',
+                distance: 'Dashed line shows the guide separation; solid line shows the distance to the proposed wall.',
+                noSky: 'Shaded floor zone marks where direct sky is no longer visible from the room window.',
+                splay: 'Dashed lines show the 45° clearance zone beside the facing window.'
+            };
+            if (!hints[kind]) { host.hidden = true; host.replaceChildren(); return; }
+            parts.push(element('p', 'neighbour-effects__explainer-text', hints[kind]));
+        }
+        host.replaceChildren(...parts);
+        host.hidden = false;
+    }
     // The pointed-at plot's readings drawn on the 2D map: each line and plane as its ground trace,
-    // windows as dots, the garden's lost sun as small dots, in their reading's colour.
+    // windows and boundary origins as dots, the garden's lost sun as small dots, in their reading's colour.
     function drawMarks() {
         marksLayer?.remove();
         marksLayer = null;
         const focused = lit ?? pinned;
-        if (!shownOn || !focused || !root.L) return;
+        if (!shownOn || !focused || !root.L || played?.lot.id === focused) return;
         const lot = shownLots.get(focused);
         if (!plotMatchesKind(lot, effectiveFilterKind())) return;
         const latLngs = mark => mark.points.map(([lng, lat]) => [lat, lng]);
         const style = mark => ({ className: `neighbour-effect-mark neighbour-effect-mark--${mark.role} neighbour-effect-mark--${mark.type} ${STATUS_CLASS[mark.status] || ''}`, interactive: false });
         marksLayer = root.L.layerGroup(marksOf(lot, focusedKindFor(focused)).flatMap(mark => {
-            if (mark.type === 'line') return [root.L.polyline(latLngs(mark), style(mark))];
+            if (mark.type === 'triangle') return [];
+            if (mark.type === 'line' && mark.role === 'excess') return [];
+            if (mark.type === 'line') {
+                const line = root.L.polyline(latLngs(mark), style(mark));
+                if (mark.role === 'measured' && (mark.kind === 'boundary' || mark.kind === 'angle') && typeof line.bindTooltip === 'function') {
+                    const label = angleSummaryText(lot, mark.kind);
+                    if (label) line.bindTooltip(label, { permanent: true, direction: 'top', className: 'neighbour-effect-tooltip', offset: [0, -6] });
+                }
+                return [line];
+            }
             if (mark.type === 'plane') return [root.L.polygon(latLngs(mark), style(mark))];
-            return latLngs(mark).map(point => root.L.circleMarker(point, { ...style(mark), radius: mark.role === 'window' ? 5 : 2.5 }));
+            return latLngs(mark).map(point => root.L.circleMarker(point, { ...style(mark), radius: (mark.role === 'window' || mark.role === 'boundary') ? 5 : 2.5 }));
         })).addTo(shownOn);
     }
-    const changed = () => { drawMarks(); root.dispatchEvent?.(new CustomEvent('neighbourEffectsChanged')); };
+    const changed = () => { drawMarks(); updateExplainer(); root.dispatchEvent?.(new CustomEvent('neighbourEffectsChanged')); };
     // Whether the Effects tab is the one shown in the building editor: the 3D model view then makes
     // the design's shadow stand out (three-sun.js emphasise).
     let open = false;

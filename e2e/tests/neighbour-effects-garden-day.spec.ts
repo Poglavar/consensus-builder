@@ -36,6 +36,8 @@ test('Play 21 March steps a garden through the day, sun before and after, and St
   await placeFreeformBuilding(page);
   await page.getByRole('tab', { name: /^Effects on neighbours/ }).click();
   const effects = page.locator('#single-building-effects');
+  // Plots start collapsed; click the plot to expand its readings and garden-day controls.
+  await effects.getByRole('button', { name: 'Plot to the north, 2 m away', exact: true }).click();
   const play = effects.getByRole('button', { name: /^Play (21 March|March 21)$/ });
   await expect(play).toBeVisible();
   await expect(effects.getByRole('button', { name: 'Stop the day', exact: true })).toBeHidden();

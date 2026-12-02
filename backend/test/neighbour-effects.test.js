@@ -85,6 +85,12 @@ describe('effects on neighbouring plots', () => {
         expect(beyond.boundary).toMatchObject({ degrees: 30, effect: 'compensation', status: 'fail' });
         expect(beyond.boundary.after).toBeCloseTo(48.37, 1);
         expect(beyond.boundary.before).toBeCloseTo(19.29, 1);
+        expect(beyond.boundary.runM).toBeCloseTo(8, 1);
+        expect(beyond.boundary.heightM).toBeCloseTo(9, 1);
+        expect(beyond.boundary.excessM).toBeCloseTo(9 - 8 * Math.tan(30 * Math.PI / 180), 1);
+        expect(beyond.boundary.marks.some(mark => mark.type === 'triangle' && mark.role === 'guide')).toBe(true);
+        expect(beyond.boundary.marks.some(mark => mark.type === 'triangle' && mark.role === 'excess')).toBe(true);
+        expect(beyond.boundary.marks.some(mark => mark.type === 'point' && mark.role === 'boundary')).toBe(true);
         expect(effects.snapshot(beyond, code)).toMatchObject({ rights: ['outlook'], readings: [{ kind: 'boundary', guide: 30, grade: 'fail' }] });
         // The house it replaces, rebuilt as it was: nothing changes, nothing is listed.
         expect(lot(low)).toBeUndefined();
