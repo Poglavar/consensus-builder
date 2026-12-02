@@ -2,7 +2,7 @@
 // of one name are checked apart, only houses count, each house's standing under the code, the sums and the ranking.
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
-import { streetUnits, streetsOf, streetSlug, checkCovers, homesIn } from '../area-estimate/estimate.js';
+import { streetUnits, streetsOf, streetSlug, checkCovers, withSurveyHeight, createPacedFetch, homesIn } from '../area-estimate/estimate.js';
 import { DEFAULTS, houseLike, standingOf, buildPeriods, candidateOf, rank, leagueCsv } from '../area-estimate/street-league.js';
 
 const require = createRequire(import.meta.url);
@@ -54,13 +54,45 @@ describe('street units', () => {
         expect(grouped.get('Station Road (w20)').map(f => f.id)).toEqual(['w2']);
         expect(grouped.has('Station Road')).toBe(false);
     });
-    it('lets a kept check stand only for the very buildings it read', () => {
-        const kept = { buildings: [{ id: 'a' }, { id: 'b' }] };
-        expect(checkCovers(kept, ['b', 'a'])).toBe(true);
-        expect(checkCovers(kept, ['a'])).toBe(false);
-        expect(checkCovers(kept, ['a', 'b', 'c'])).toBe(false);
-        expect(checkCovers(kept, ['a', 'c'])).toBe(false);
+    it('lets a kept check stand only for the very buildings it read, at the heights they have now', () => {
+        const kept = { buildings: [{ id: 'a', existingHeightM: 7.2 }, { id: 'b' }] };
+        const now = (a, b) => [{ id: 'b', existingHeightM: b }, { id: 'a', existingHeightM: a }];
+        expect(checkCovers(kept, now(7.2, null))).toBe(true);
+        // A house measured since, or measured anew, sends the street back to be checked.
+        expect(checkCovers(kept, now(7.2, 6.9))).toBe(false);
+        expect(checkCovers(kept, now(7.4, null))).toBe(false);
+        expect(checkCovers(kept, [{ id: 'a', existingHeightM: 7.2 }])).toBe(false);
+        expect(checkCovers(kept, [...now(7.2, null), { id: 'c', existingHeightM: null }])).toBe(false);
+        expect(checkCovers(kept, [{ id: 'a', existingHeightM: 7.2 }, { id: 'c', existingHeightM: null }])).toBe(false);
         expect(checkCovers(null, [])).toBe(false);
+    });
+    it('puts a height survey\'s measurement on a cell row in place of the facts\' height, and keeps why it measured none', () => {
+        const row = { id: 'a', existingHeightM: 7, contract: {} };
+        const survey = { id: 'gb-ea-lidar-composite-1m', name: 'EA' };
+        expect(withSurveyHeight(row, { heightM: 7.2349, eaveM: 5.199, confidence: 'high', survey, surveyedFrom: '2018-04-18', surveyedTo: '2018-04-18' })).toEqual({ id: 'a', contract: {},
+            existingHeightM: 7.23, heightSurvey: { id: survey.id, heightM: 7.23, eaveM: 5.2, confidence: 'high', surveyedFrom: '2018-04-18', surveyedTo: '2018-04-18' } });
+        // No height from the survey: the facts' height stays, with the survey's reason.
+        expect(withSurveyHeight(row, { rejection: 'no-building-seen', survey })).toEqual({ ...row, heightSurvey: { id: survey.id, rejection: 'no-building-seen' } });
+        expect(withSurveyHeight({ ...row, existingHeightM: null }, { rejection: 'outside-surveys' })).toMatchObject({ existingHeightM: null, heightSurvey: { id: null, rejection: 'outside-surveys' } });
+        // A survey that did not answer says nothing about the building: asked again next time.
+        expect(withSurveyHeight(row, { rejection: 'survey-unavailable', survey })).toBe(row);
+        expect(withSurveyHeight(row, undefined)).toBe(row);
+    });
+    it('asks a rate-limited service one request at a time, a gap apart, and waits out a refusal', async () => {
+        let clock = 0;
+        const waits = [], starts = [], statuses = [200, 429, 429, 200, 429, 429, 429, 429];
+        const paced = createPacedFetch({ gapMs: 3000, coolMs: 90000, refusals: 3, now: () => clock, wait: async ms => { waits.push(ms); clock += ms; },
+            fetchImpl: async url => { starts.push([url, clock]); clock += 400; return { status: statuses.shift() }; } });
+        // Asked together: served in turn. The second is refused twice and asked again after each wait.
+        const [first, second] = await Promise.all([paced('a'), paced('b')]);
+        expect([first.status, second.status]).toEqual([200, 200]);
+        expect(starts.map(([url]) => url)).toEqual(['a', 'b', 'b', 'b']);
+        // Starts 3 s apart at least; after a refusal the wait already exceeds the gap.
+        expect(starts[1][1] - starts[0][1]).toBe(3000);
+        expect(waits).toEqual([2600, 90000, 90000]);
+        // Refused four times running: the refusal is handed back after three waits.
+        expect((await paced('c')).status).toBe(429);
+        expect(waits.slice(3)).toEqual([2600, 90000, 90000, 90000]);
     });
     it('finds the same street for every building as measuring it against every street would', () => {
         // A seeded scatter of streets and houses over 3 km; the brute-force answer is worked out here.
@@ -111,7 +143,9 @@ describe('street league', () => {
         expect(standingOf(SS, { failing: ['ssListed'] })).toBe('excluded');
         expect(standingOf(SS, { failing: ['ssLightPlanes', 'ssPre1918'] })).toBe('excluded');
         expect(standingOf(SS, { failing: ['ssStoreys'] })).toBe('breaks');
+        // A plane from other streets' plots needs their owners' waiver; the 70° plane only the neighbour beside.
         expect(standingOf(SS, { failing: ['ssLightPlanes', 'ssDetached'] })).toBe('waiver');
+        expect(standingOf(SS, { failing: ['ssDetached'] })).toBe('beside');
         expect(standingOf(SS, { failing: [], unknown: ['ssPre1918', 'ssCeilingMin'] })).toBe('possible');
         // The ceiling tests are the designer's to meet: unknown there alone leaves the house clear.
         expect(standingOf(SS, { failing: [], unknown: ['ssCeilingMin', 'ssSetbackCeiling'] })).toBe('clear');
@@ -126,7 +160,7 @@ describe('street league', () => {
         for (let i = 0; i < 8; i++) add(`p${i}`, 70, { addedM2: null, assumedAddedM2: 100, walls: 3 });
         add('clear', 70, { unknown: ['ssCeilingMin'], addedM2: 80, walls: 3 }, { built: { from: 1934, to: 1934 }, existingHeightM: 7 });
         add('waiver1', 70, { failing: ['ssLightPlanes'], why: [why('ssLightPlanes', ['P1', 'P2'])], addedM2: 50, walls: 2 }, { existingHeightM: 6 });
-        add('waiver2', 70, { failing: ['ssLightPlanes'], why: [why('ssLightPlanes', ['P2', 'P3'])], addedM2: 50, walls: 2 });
+        add('beside', 70, { failing: ['ssDetached'], why: [why('ssDetached', ['P2', 'S1'])], addedM2: 50, walls: 2 });
         add('old', 70, { failing: ['ssPre1918'], unknown: [], addedM2: 70, walls: 3 }, { built: { from: 1890, to: 1890 } });
         add('garage', 20, { addedM2: null, assumedAddedM2: 999, walls: 3 });
         return { rows, result: { name: 'Oak Close', walls: 3, cap: { value: 3, bound: 3, lowest: { name: 'Area 1' } },
@@ -138,11 +172,11 @@ describe('street league', () => {
         const { rows, result } = street();
         const c = candidateOf({ unit, result, rows, set: SS, priceOf });
         expect(c).toMatchObject({ id: 'Oak Close', checked: true, dropped: null, buildings: 13, houses: 12, changeable: 11, cap: 3, capArea: 'Area 1', storeys: 3,
-            standing: { clear: 1, possible: 8, waiver: 2, excluded: 1, breaks: 0 }, neighbourPlots: 3, neighbourPlotsAtLeast: false,
+            standing: { clear: 1, possible: 8, beside: 1, waiver: 1, excluded: 1, breaks: 0 }, otherStreetPlots: 2, besidePlots: 2, plotsAtLeast: false,
             facts: { datesKnown: 2, heightsKnown: 2 }, addedM2: 980, assumedM2: 800, homes: homesIn(980), value: 9800, totalCost: 5880, profit: 3920,
             profitPerHouse: Math.round(3920 / 11) });
         // The excluded house and the garage add nothing; neither do the designer's ceiling tests count as unknown.
-        expect(c.failing).toEqual({ ssLightPlanes: 2, ssPre1918: 1 });
+        expect(c.failing).toEqual({ ssLightPlanes: 1, ssDetached: 1, ssPre1918: 1 });
         expect(c.unknown).toEqual({ ssPre1918: 10 });
         expect(c.lengthM).toBe(120);
         expect(c.at[0]).toBeCloseTo(at(60, 0)[0], 9);
@@ -181,20 +215,21 @@ describe('street league', () => {
         const long = why('ssLightPlanes', Array.from({ length: 40 }, (_, i) => `GB-PLOT-${1000 + i}`)).slice(0, 400);
         const cut = { ...result, buildings: result.buildings.map(b => (b.id === 'waiver1' ? { ...b, why: [long] } : b)) };
         const c = candidateOf({ unit, result: cut, rows, set: SS, priceOf });
-        expect(c.neighbourPlotsAtLeast).toBe(true);
-        expect(c.neighbourPlots).toBeGreaterThan(20);
-        expect(c.neighbourPlots).toBeLessThan(42);
+        expect(c.plotsAtLeast).toBe(true);
+        expect(c.otherStreetPlots).toBeGreaterThan(20);
+        expect(c.otherStreetPlots).toBeLessThan(40);
     });
     it('ranks by what each changeable house stands to gain and counts the streets left out by reason', () => {
-        const row = (id, profitPerHouse, homes, dropped = null) => ({ id, at: [0, 51], houses: 12, changeable: 12, cap: 3, storeys: 3, standing: { clear: 0, possible: 12, waiver: 0, excluded: 0, breaks: 0 },
-            neighbourPlots: 0, neighbourhood: id === 'High Road' ? { before1919Share: 0.0412, homes: 900 } : null, facts: { datesKnown: 0, heightsKnown: 0 }, addedM2: 1, assumedM2: 1, homes, value: 1, totalCost: 1, profit: 1, profitPerHouse, dropped });
+        const row = (id, profitPerHouse, homes, dropped = null) => ({ id, at: [0, 51], houses: 12, changeable: 12, cap: 3, storeys: 3, standing: { clear: 0, possible: 12, beside: 0, waiver: 0, excluded: 0, breaks: 0 },
+            otherStreetPlots: 0, besidePlots: 0, neighbourhood: id === 'High Road' ? { before1919Share: 0.0412, homes: 900 } : null, facts: { datesKnown: 0, heightsKnown: 0 }, addedM2: 1, assumedM2: 1, homes, value: 1, totalCost: 1, profit: 1, profitPerHouse, dropped });
         const league = rank([row('Low Road', 500, 9), row('High Road', 900, 2), row('Tie, More Homes', 500, 20), row('Shed Lane', null, 0, 'mostly-not-houses'), row('Short Way', null, 0, 'too-few-houses'), row('Tiny Mews', null, 0, 'too-few-houses')]);
         expect(league.streets.map(c => c.id)).toEqual(['High Road', 'Tie, More Homes', 'Low Road']);
         expect(league.dropped).toEqual({ 'mostly-not-houses': 1, 'too-few-houses': 2 });
         const lines = leagueCsv(league.streets).trim().split('\n');
         expect(lines).toHaveLength(4);
         expect(lines[0].startsWith('street,lat,lng,houses,changeable,storey_cap')).toBe(true);
-        expect(lines[1]).toBe('High Road,51.000000,0.000000,12,12,3,3,0,12,0,0,0,0,0,0,0.041,1,1,2,1,1,1,900');
-        expect(lines[2]).toBe('"Tie, More Homes",51.000000,0.000000,12,12,3,3,0,12,0,0,0,0,0,0,,1,1,20,1,1,1,500');
+        expect(lines[0].includes('possible,need_neighbour_beside,need_other_street_waiver,excluded,breaks_code,other_street_plots,')).toBe(true);
+        expect(lines[1]).toBe('High Road,51.000000,0.000000,12,12,3,3,0,12,0,0,0,0,0,0,0,0.041,1,1,2,1,1,1,900');
+        expect(lines[2]).toBe('"Tie, More Homes",51.000000,0.000000,12,12,3,3,0,12,0,0,0,0,0,0,0,,1,1,20,1,1,1,500');
     });
 });

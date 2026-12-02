@@ -59,12 +59,12 @@ const priceOf = (addedM2, at) => {
     const money = moneyOf({ city: summary.city, floorAreaM2: addedM2, keptFloorAreaM2: 0, plots: [], at });
     return { value: money.value, totalCost: money.totalCost, profit: money.profit };
 };
-// A street's kept check counts only while it covers the very buildings that front the street now (else: unchecked,
-// until the estimate is run again).
+// A street's kept check counts only while it covers the very buildings that front the street now, at the heights
+// they have now (else: unchecked, until the estimate is run again).
 const candidates = units.map(unit => {
     const file = path.join(dir, 'streets', `${streetSlug(unit.id)}.json`);
     const kept = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-    return candidateOf({ unit, result: checkCovers(kept, fronted.get(unit.id).map(feature => feature.id)) ? kept : null, rows, set, priceOf, periods, options });
+    return candidateOf({ unit, result: checkCovers(kept, fronted.get(unit.id).map(feature => ({ id: feature.id, existingHeightM: rows.get(feature.id)?.existingHeightM ?? null }))) ? kept : null, rows, set, priceOf, periods, options });
 });
 const league = rank(candidates);
 const assumption = summary.strongSuburbsAssumed?.assumption || null;
@@ -77,9 +77,9 @@ fs.writeFileSync(path.join(dir, 'league.csv'), leagueCsv(league.streets));
 const money = n => (typeof n === 'number' ? n.toLocaleString('en-GB') : '—');
 log(`${summary.city}: ${units.length} streets with buildings, ${league.streets.length} listed; left out: ${Object.entries(league.dropped).map(([why, n]) => `${why} ${n}`).join(', ') || 'none'}`);
 if (assumption) log(`houses of unknown height are counted as the estimate states: ${assumption}`);
-console.log(['street', 'houses', 'cap', 'clear', 'possible', 'waiver', 'excluded', 'pre-1919 nearby', 'added m²', 'homes', 'profit', 'per house'].join(' | '));
+console.log(['street', 'houses', 'cap', 'clear', 'possible', 'beside', 'waiver', 'excluded', 'heights', 'pre-1919 nearby', 'added m²', 'homes', 'profit', 'per house'].join(' | '));
 for (const c of league.streets.slice(0, Number(opt('--top') || 25))) {
-    console.log([c.id, c.houses, c.cap ?? `≤${c.capBound ?? '?'}`, c.standing.clear, c.standing.possible, c.standing.waiver, c.standing.excluded,
+    console.log([c.id, c.houses, c.cap ?? `≤${c.capBound ?? '?'}`, c.standing.clear, c.standing.possible, c.standing.beside, c.standing.waiver, c.standing.excluded, `${c.facts.heightsKnown}/${c.houses}`,
         c.neighbourhood ? `${Math.round(c.neighbourhood.before1919Share * 100)}%` : '—', money(c.addedM2), c.homes, money(c.profit), money(c.profitPerHouse)].join(' | '));
 }
 log(`wrote ${path.join(dir, 'league.json')} and league.csv`);

@@ -239,10 +239,11 @@
         throw Object.assign(new Error(`The height survey did not answer after ${attempts} attempts: ${last?.message}`), { code: 'unavailable' });
     }
 
-    // Buildings grouped so no window is wider than MAX_WINDOW_M: by the grid cell of their first vertex,
-    // the grid anchored at the group's own south-west corner (so a group that fits is one window).
-    function windowsFor(entries) {
-        const size = MAX_WINDOW_M, firsts = entries.map(entry => polygonsOf(entry.metric)[0][0][0]);
+    // Buildings grouped so no window is wider than `size` (MAX_WINDOW_M unless given): by the grid cell of
+    // their first vertex, the grid anchored at the group's own south-west corner (so a group that fits is
+    // one window).
+    function windowsFor(entries, size = MAX_WINDOW_M) {
+        const firsts = entries.map(entry => polygonsOf(entry.metric)[0][0][0]);
         const x0 = Math.min(...firsts.map(([x]) => x)), y0 = Math.min(...firsts.map(([, y]) => y));
         const groups = new Map();
         for (const [index, entry] of entries.entries()) {
@@ -263,14 +264,14 @@
     // (metric [x, y]) first, then the rest as four strips (north, south, east, west of the core), each
     // cut by windowsFor where it is wider than MAX_WINDOW_M. A survey service limits how often it may
     // be asked, so a view costs about five windows, not a grid of small ones.
-    function windowsAround(entries, centre, coreM) {
+    function windowsAround(entries, centre, coreM, size = MAX_WINDOW_M) {
         const half = coreM / 2, groups = { core: [], north: [], south: [], east: [], west: [] };
         for (const entry of entries) {
             const [x, y] = polygonsOf(entry.metric)[0][0][0], dx = x - centre[0], dy = y - centre[1];
             const side = Math.abs(dx) <= half && Math.abs(dy) <= half ? 'core' : dy > half ? 'north' : dy < -half ? 'south' : dx > 0 ? 'east' : 'west';
             groups[side].push(entry);
         }
-        return Object.values(groups).filter(group => group.length).flatMap(group => windowsFor(group));
+        return Object.values(groups).filter(group => group.length).flatMap(group => windowsFor(group, size));
     }
     const mapCoords = (geometry, fn) => ({ type: geometry.type, coordinates: geometry.type === 'Polygon'
         ? geometry.coordinates.map(ring => ring.map(fn)) : geometry.coordinates.map(poly => poly.map(ring => ring.map(fn))) });
@@ -300,8 +301,10 @@
     // building id. `measure(buildings)` takes [{ id, geometry }] (GeoJSON in WGS84) and resolves to
     // a Map id → result: { heightM, eaveM, confidence, survey, surveyedFrom, surveyedTo } when
     // measured, or { rejection } when not (`outside-surveys` where no survey covers the building,
-    // `survey-unavailable` when its service never answered).
-    function createMeasurer({ surveys, proj4, fetchImpl = (...args) => fetch(...args), log = () => {}, attemptMs, attempts, backoffMs }) {
+    // `survey-unavailable` when its service never answered). `maxWindowM`: the widest window read at
+    // once (MAX_WINDOW_M unless given); a job that measures a whole district asks for fewer, larger ones,
+    // since the service limits how often it may be asked.
+    function createMeasurer({ surveys, proj4, fetchImpl = (...args) => fetch(...args), log = () => {}, attemptMs, attempts, backoffMs, maxWindowM = MAX_WINDOW_M }) {
         const patience = { fetchImpl, log, ...(attemptMs ? { attemptMs } : {}), ...(attempts ? { attempts } : {}), ...(backoffMs !== undefined ? { backoffMs } : {}) };
         if (!proj4) throw new TypeError('A height measurer needs proj4.');
         const cache = new Map(), projections = new Map();
@@ -349,7 +352,7 @@
             for (const { survey, entries } of pending.values()) {
                 const datesRead = datesFor(survey, entries, { ...patience, signal });
                 const centre = around ? projectorOf(survey).forward(around) : null;
-                for (const window of centre && coreM ? windowsAround(entries, centre, coreM) : windowsFor(entries)) {
+                for (const window of centre && coreM ? windowsAround(entries, centre, coreM, maxWindowM) : windowsFor(entries, maxWindowM)) {
                     const [minx, miny, maxx, maxy] = window.box;
                     windows.push({ survey, window, datesRead, distance: centre ? Math.hypot((minx + maxx) / 2 - centre[0], (miny + maxy) / 2 - centre[1]) : 0 });
                 }

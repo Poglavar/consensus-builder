@@ -113,6 +113,17 @@ describe('height survey', () => {
         expect(calls.filter(url => url.includes('ogc/features'))).toHaveLength(1);
     });
 
+    it('reads a district in fewer, larger windows when asked to', async () => {
+        // Houses 900 m apart: two windows at the usual 600 m, one at 1,200 m (two requests each, and the dates once).
+        const far = { id: 'far', geometry: metricRect(531341.5 + 900, 184606, 531348.5 + 900, 184612.5) };
+        const usual = [], wide = [];
+        await measurer(fixtureFetch(usual)).measure([GARDEN, far]);
+        await measurer(fixtureFetch(wide), { maxWindowM: 1200 }).measure([GARDEN, far]);
+        const coverages = calls => calls.filter(url => url.includes('GetCoverage')).length;
+        expect(coverages(usual)).toBe(4);
+        expect(coverages(wide)).toBe(2);
+        expect(survey.windowsFor([{ metric: { type: 'Polygon', coordinates: [[[0, 0], [5, 0], [5, 5], [0, 0]]] } }, { metric: { type: 'Polygon', coordinates: [[[900, 0], [905, 0], [905, 5], [900, 0]]] } }], 1200)).toHaveLength(1);
+    });
     it('cuts a view into a core and at most four strips, not a grid of small windows', () => {
         const project = proj4('EPSG:4326', EA.proj4);
         const entries = [];

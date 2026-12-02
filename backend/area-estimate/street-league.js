@@ -20,32 +20,40 @@ export function houseLike({ footprintM2, building = null }, options = {}) {
     return building === null || building === undefined || building === 'yes' || HOUSE_TAGS.has(building);
 }
 
+// Whose plots a waivable test protects: 'other' when its light plane rises from the plots of other streets (their
+// owners are outside the vote, and may waive it for consideration), else 'beside' (the plots beside the building,
+// as a rule on the same street).
+function protects(set, id) {
+    const fact = set.tests.find(test => test.id === id)?.fact || '';
+    return fact.startsWith('plane_') && set.planes?.[fact.slice('plane_'.length)]?.from === 'otherStreetPlots' ? 'other' : 'beside';
+}
 // One checked building's standing under the code: 'excluded' (a test fails that takes it out of what a street vote
-// may change), 'breaks' (another fails that no one can waive), 'waiver' (it fails only tests the protected
-// neighbours may waive), 'possible' (nothing fails, a fact is unknown) or 'clear'. The designer's own choices
-// (DESIGN_DETAILS) are taken as met.
+// may change), 'breaks' (another fails that no one can waive), 'waiver' (it fails a test only owners on other
+// streets may waive), 'beside' (it fails only tests the neighbour beside it may waive), 'possible' (nothing fails,
+// a fact is unknown) or 'clear'. The designer's own choices (DESIGN_DETAILS) are taken as met.
 export function standingOf(set, building) {
     const failing = building.failing || [];
     const effect = id => set.tests.find(test => test.id === id)?.effect || null;
     if (failing.some(id => effect(id) === 'excluded')) return 'excluded';
     if (failing.some(id => effect(id) !== 'waivable')) return 'breaks';
-    if (failing.length) return 'waiver';
+    if (failing.length) return failing.some(id => protects(set, id) === 'other') ? 'waiver' : 'beside';
     return (building.unknown || []).some(id => !DESIGN_DETAILS.includes(id)) ? 'possible' : 'clear';
 }
 
-// The plots a building's waivable failures name. The estimate keeps each failing test as JSON text cut at 400
-// characters, its plots last: every plot id kept whole counts, and `cut` says the list may be longer.
+// The plots a building's waivable failures name, by whose they are (protects). The estimate keeps each failing
+// test as JSON text cut at 400 characters, its plots last: every plot id kept whole counts, and `cut` says the
+// list may be longer.
 const WHY_LIMIT = 400;
-function protectedPlots(building) {
-    const plots = [];
+function protectedPlots(set, building) {
+    const plots = { other: [], beside: [] };
     let cut = false;
     for (const text of building.why || []) {
-        const start = text.indexOf('"parcels":[');
-        if (start < 0) continue;
+        const start = text.indexOf('"parcels":['), id = /"id":"([^"]+)"/.exec(text)?.[1];
+        if (start < 0 || !id) continue;
         if (text.length >= WHY_LIMIT) cut = true;
-        for (const match of text.slice(start + '"parcels":['.length).matchAll(/"((?:[^"\\]|\\.)*)"/g)) plots.push(match[1]);
+        for (const match of text.slice(start + '"parcels":['.length).matchAll(/"((?:[^"\\]|\\.)*)"/g)) plots[protects(set, id)].push(match[1]);
     }
-    return { plots, cut };
+    return { ...plots, cut };
 }
 
 // The homes of each small area by when they were built, from the rows of the Valuation Office Agency's council
@@ -86,10 +94,11 @@ function lengthOf(line) {
  * the estimate keeps it ({ cap, walls, historic, buildings: [{ id, failing, unknown, why, addedM2, assumedAddedM2,
  * walls }] }), or null when the estimate has not checked this street. `rows`: Map building id → the estimate's cell
  * row ({ at, built, existingHeightM, building, contract }). `priceOf(addedM2, at)` → { value, totalCost, profit } at
- * the city's prices there, or null. Floor area counts only on houses the vote could change (clear, possible or
- * needing a waiver); a house of unknown height counts at the estimate's stated assumption (`assumedM2`).
- * `neighbourPlots`: the plots on other streets whose owners would have to waive a light plane (at least that many
- * when `neighbourPlotsAtLeast`).
+ * the city's prices there, or null. Floor area counts only on houses the vote could change (clear, possible, or
+ * needing a neighbour beside or a waiver); a house of unknown height counts at the estimate's stated assumption
+ * (`assumedM2`). `otherStreetPlots`: the plots on other streets whose owners would have to waive a light plane;
+ * `besidePlots`: the plots beside a house whose owners would have to agree to it (each at least that many when
+ * `plotsAtLeast`).
  * `periods` (buildPeriods), when given, adds `neighbourhood`: the share of homes built before 1919 around it.
  * `dropped` says why a street is not a candidate, else null.
  */
@@ -104,8 +113,8 @@ export function candidateOf({ unit, result, rows, set, priceOf, periods = null, 
         const row = rows.get(building.id);
         return houseLike({ footprintM2: row?.contract?.facts?.footprint_m2?.value ?? null, building: row?.building }, opts);
     });
-    const standing = { clear: 0, possible: 0, waiver: 0, excluded: 0, breaks: 0 };
-    const failing = {}, unknown = {}, plots = new Set();
+    const standing = { clear: 0, possible: 0, beside: 0, waiver: 0, excluded: 0, breaks: 0 };
+    const failing = {}, unknown = {}, otherPlots = new Set(), besidePlots = new Set();
     let plotsCut = false;
     let addedM2 = 0, assumedM2 = 0, value = 0, totalCost = 0, profit = 0, priced = 0, changeable = 0, datesKnown = 0, heightsKnown = 0, storeys = 0;
     for (const house of houses) {
@@ -118,7 +127,12 @@ export function candidateOf({ unit, result, rows, set, priceOf, periods = null, 
         for (const id of house.unknown || []) if (!DESIGN_DETAILS.includes(id)) unknown[id] = (unknown[id] || 0) + 1;
         if (stands === 'excluded' || stands === 'breaks') continue;
         changeable++;
-        if (stands === 'waiver') { const named = protectedPlots(house); for (const plot of named.plots) plots.add(plot); plotsCut = plotsCut || named.cut; }
+        if (stands === 'waiver' || stands === 'beside') {
+            const named = protectedPlots(set, house);
+            for (const plot of named.other) otherPlots.add(plot);
+            for (const plot of named.beside) besidePlots.add(plot);
+            plotsCut = plotsCut || named.cut;
+        }
         if (finite(house.walls)) storeys = Math.max(storeys, house.walls);
         const measured = finite(house.addedM2) ? house.addedM2 : null;
         const added = measured ?? (finite(house.assumedAddedM2) ? house.assumedAddedM2 : 0);
@@ -133,7 +147,7 @@ export function candidateOf({ unit, result, rows, set, priceOf, periods = null, 
         historic: result.historic ? { value: result.historic.value, reason: result.historic.reason ?? null,
             before1918: result.historic.before1918 ?? null, unknownDates: result.historic.unknownDates ?? null } : null,
         neighbourhood: neighbourhoodAge(result.cap?.areas, periods),
-        standing, failing, unknown, neighbourPlots: plots.size, neighbourPlotsAtLeast: plotsCut, facts: { datesKnown, heightsKnown },
+        standing, failing, unknown, otherStreetPlots: otherPlots.size, besidePlots: besidePlots.size, plotsAtLeast: plotsCut, facts: { datesKnown, heightsKnown },
         addedM2: Math.round(addedM2), assumedM2: Math.round(assumedM2), homes: homesIn(addedM2),
         value: Math.round(value), totalCost: Math.round(totalCost), profit: Math.round(profit),
         profitPerHouse: changeable && priced ? Math.round(profit / changeable) : null };
@@ -157,8 +171,9 @@ export function rank(candidates) {
 
 const CSV_COLUMNS = [['street', c => c.id], ['lat', c => c.at?.[1]?.toFixed(6) ?? ''], ['lng', c => c.at?.[0]?.toFixed(6) ?? ''],
     ['houses', c => c.houses], ['changeable', c => c.changeable], ['storey_cap', c => c.cap ?? ''], ['storeys_checked', c => c.storeys ?? ''],
-    ['clear', c => c.standing.clear], ['possible', c => c.standing.possible], ['need_waiver', c => c.standing.waiver],
-    ['excluded', c => c.standing.excluded], ['breaks_code', c => c.standing.breaks], ['neighbour_plots', c => c.neighbourPlots],
+    ['clear', c => c.standing.clear], ['possible', c => c.standing.possible], ['need_neighbour_beside', c => c.standing.beside],
+    ['need_other_street_waiver', c => c.standing.waiver], ['excluded', c => c.standing.excluded], ['breaks_code', c => c.standing.breaks],
+    ['other_street_plots', c => c.otherStreetPlots],
     ['dates_known', c => c.facts.datesKnown], ['heights_known', c => c.facts.heightsKnown],
     ['neighbourhood_pre1919_share', c => (c.neighbourhood ? c.neighbourhood.before1919Share.toFixed(3) : '')],
     ['added_m2', c => c.addedM2], ['of_which_assumed_m2', c => c.assumedM2], ['homes', c => c.homes],

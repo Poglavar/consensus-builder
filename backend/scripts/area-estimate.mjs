@@ -20,13 +20,16 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { createOverpassCellSource, PRIORITY } from '../buildings/osm-reference.js';
 import { moneyOf } from '../agents/mcp-compare.js';
-import { cellsOf, centreOf, inGeometry, factIdOf, judgeEligibility, existingHeightOf, extendedFeature, streetsOf, streetUnits, streetSlug, checkCovers, summarize, plotReader, tallestPassing, DESIGN_DETAILS } from '../area-estimate/estimate.js';
+import proj4 from 'proj4';
+import { cellsOf, centreOf, inGeometry, factIdOf, judgeEligibility, existingHeightOf, extendedFeature, streetsOf, streetUnits, streetSlug, checkCovers, withSurveyHeight, createPacedFetch, summarize, plotReader, tallestPassing, DESIGN_DETAILS } from '../area-estimate/estimate.js';
 
 const require = createRequire(import.meta.url);
 const Eligibility = require('../../frontend/js/planning/eligibility.js');
 const StreetCode = require('../../frontend/js/planning/street-code.js');
 const Facts = require('../../frontend/js/buildings/building-facts.js');
 const PlanYield = require('../../frontend/js/proposals/plan-yield.js');
+const HeightSurvey = require('../../frontend/js/buildings/height-survey.js');
+const HEIGHT_SURVEYS = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../../frontend/data/height-surveys.json', import.meta.url)), 'utf8')).surveys;
 const PLANNING_SOURCES = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../../frontend/data/planning-sources.json', import.meta.url)), 'utf8'));
 
 const ts = () => new Date().toISOString();
@@ -61,6 +64,11 @@ const FLOOR_H = 3.5;
 // unless it sets its own signal, so a request the server never answers is retried instead of stalling the run (two
 // such requests held one run for 22 and 12 minutes).
 const READ_TIMEOUT_MS = 180000;
+// Height survey reads: the gap between requests, the wait after a refusal for asking too often, and the widest
+// window (a 0.01° cell is about 700 m by 1,100 m).
+const HEIGHT_GAP_MS = 3000;
+const HEIGHT_COOL_MS = 90000;
+const HEIGHT_WINDOW_M = 1200;
 const fetchOnce = globalThis.fetch;
 globalThis.fetch = (url, init = {}) => fetchOnce(url, { ...init, signal: init.signal ?? AbortSignal.timeout(READ_TIMEOUT_MS) });
 // The street-code tests about what the designer chooses (ceiling heights) are DESIGN_DETAILS (estimate.js): counted
@@ -182,6 +190,41 @@ async function main() {
         log(`cell ${index + 1}/${cells.length} ${cell.key}: ${mine.length} buildings · ETA ${Math.round(rate * (cells.length - index - 1) / 1000)} s`);
     }
     if (skipped) log(`${skipped} cells were already done (resumed)`);
+
+    // 1b. Heights: each building's existing height as the app measures it for one plan, from the height survey that
+    // covers it (surface less terrain inside its footprint), in place of a height the facts state. A cell at a time,
+    // one window read at once, kept in the cell's file; a building the survey measures no height for keeps the
+    // facts' height and the survey's reason. A cell whose survey did not answer is asked again by a rerun.
+    // The survey's service refuses a burst (the Environment Agency's answered HTTP 429 after some 23 requests in
+    // 30 s, 2 December 2026, and states no limit): a request every HEIGHT_GAP_MS, a cell in one window where it
+    // fits (two requests), and a refusal waited out. A cell the survey still does not answer ends the heights and
+    // the run, for a rerun to take up: streets are not checked on half-measured houses.
+    const pacedFetch = createPacedFetch({ fetchImpl: (url, init = {}) => fetchOnce(url, { ...init, signal: AbortSignal.any([init.signal, AbortSignal.timeout(READ_TIMEOUT_MS)].filter(Boolean)) }),
+        gapMs: HEIGHT_GAP_MS, coolMs: HEIGHT_COOL_MS, log: message => log(`height survey: ${message}`) });
+    // The measurer's own patience (6 s an attempt) would give up on a request still waiting its turn.
+    const said = new Set();
+    const measurer = HeightSurvey.createMeasurer({ surveys: HEIGHT_SURVEYS, proj4, fetchImpl: pacedFetch, maxWindowM: HEIGHT_WINDOW_M, attemptMs: 15 * 60 * 1000, attempts: 2,
+        // The measurer says the same thing once a building: each message once a cell is enough.
+        log: message => { if (!said.has(message)) { said.add(message); log(`height survey: ${message}`); } } });
+    let measuredCells = 0, unanswered = 0;
+    const heightsStarted = Date.now();
+    for (const [index, cell] of cells.entries()) {
+        const file = path.join(out, 'cells', `${cell.key}.json`);
+        if (!fs.existsSync(file)) continue;
+        const kept = JSON.parse(fs.readFileSync(file, 'utf8'));
+        const lacking = kept.rows.filter(row => row.heightSurvey === undefined && row.footprint);
+        if (!lacking.length) continue;
+        said.clear();
+        const results = await measurer.measure(lacking.map(row => ({ id: row.id, geometry: row.footprint })), { concurrency: 1 });
+        kept.rows = kept.rows.map(row => (row.heightSurvey === undefined ? withSurveyHeight(row, results.get(row.id)) : row));
+        fs.writeFileSync(file, JSON.stringify(kept));
+        measuredCells++;
+        unanswered = kept.rows.filter(row => row.heightSurvey === undefined && row.footprint).length;
+        const got = kept.rows.filter(row => typeof row.heightSurvey?.heightM === 'number').length;
+        log(`heights ${index + 1}/${cells.length} ${cell.key}: ${got}/${kept.rows.length} buildings measured · ETA ${Math.round((Date.now() - heightsStarted) / measuredCells * (cells.length - index - 1) / 1000)} s`);
+        if (unanswered) break;
+    }
+    if (unanswered) throw new Error(`The height survey did not answer for ${unanswered} buildings of a cell; the cells measured are kept. Run again to go on.`);
     const cellFiles = cells.map(c => path.join(out, 'cells', `${c.key}.json`)).filter(f => fs.existsSync(f)).map(f => JSON.parse(fs.readFileSync(f, 'utf8')));
     const rows = cellFiles.flatMap(c => c.rows);
     const missingCells = cells.length - cellFiles.length;
@@ -238,13 +281,13 @@ async function main() {
             const file = path.join(out, 'streets', `${streetSlug(name)}.json`);
             // A kept check stands only for the very buildings it read: a street that has gained or lost one is checked again.
             let result = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-            if (result && !checkCovers(result, list.map(f => f.id))) { log(`street ${name}: its kept check read other buildings; checked again`); result = null; }
+            if (result && !checkCovers(result, list.map(f => ({ id: f.id, existingHeightM: rowById.get(f.id)?.existingHeightM ?? null })))) { log(`street ${name}: its kept check read other buildings; checked again`); result = null; }
             if (!result) {
                 const lines = unitById.get(name).lines;
                 // The cap first (the density near the street), then each building at it with one setback storey (a mansard).
                 const cap = StreetCode.storeyCap(SS, { areas: [...densityAreas.values()], street: lines, buildings: list.map(f => ({ geometry: f.geometry })) });
                 const walls = cap.value ?? cap.bound;
-                if (!walls) { result = { name, cap, buildings: list.map(f => ({ id: f.id, verdict: 'unknown', reason: 'no storey cap' })) }; }
+                if (!walls) { result = { name, cap, buildings: list.map(f => ({ id: f.id, existingHeightM: rowById.get(f.id)?.existingHeightM ?? null, verdict: 'unknown', reason: 'no storey cap' })) }; }
                 else {
                     // Every building at the given walls with one setback storey (a mansard), checked and measured together.
                     let outcome = null;
@@ -256,7 +299,7 @@ async function main() {
                         return outcome.buildings.map((b, i) => {
                             const m = measured[i];
                             const kept = m.keptGfaM2, assumedKept = assumeStoreys ? m.footprintM2 * Math.min(m.floors, assumeStoreys) : null;
-                            return { id: list[i].id, verdict: b.result.verdict, failing: b.result.tests.filter(t => t.status === 'fail').map(t => t.id),
+                            return { id: list[i].id, existingHeightM: rowById.get(list[i].id)?.existingHeightM ?? null, verdict: b.result.verdict, failing: b.result.tests.filter(t => t.status === 'fail').map(t => t.id),
                                 unknown: b.result.tests.filter(t => t.status === 'unknown').map(t => t.id),
                                 // Each failing test as the check gives it (a plane's clearance in metres, below zero when crossed, and its plots).
                                 why: b.result.tests.filter(t => t.status === 'fail').map(t => JSON.stringify(t).slice(0, 400)),
@@ -288,7 +331,8 @@ async function main() {
     // 3. The summary.
     const summary = { city, area: { bbox: area.bbox, smallAreas: area.areas }, generatedAt: ts(), cells: cells.length, cellsMissing: missingCells,
         buildings: rows.length, builtKnown: rows.filter(r => r.built).length, builtBySource: rows.reduce((m, r) => { if (r.builtSource) m[r.builtSource] = (m[r.builtSource] || 0) + 1; return m; }, {}),
-        heightKnown: rows.filter(r => r.existingHeightM !== null).length };
+        heightKnown: rows.filter(r => r.existingHeightM !== null).length, heightBySurvey: rows.filter(r => typeof r.heightSurvey?.heightM === 'number').length,
+        heightSurveyUnmeasured: rows.reduce((m, r) => { const why = r.heightSurvey?.rejection || (r.heightSurvey ? null : 'not-asked'); if (why) m[why] = (m[why] || 0) + 1; return m; }, {}) };
     if (rules.includes('living-tradition')) summary.livingTradition = summarize(rows.map(r => ({ ...r.lt })));
     if (rules.includes('strong-suburbs')) {
         summary.strongSuburbs = { designDetailsTakenAsMet: DESIGN_DETAILS, storeyHeightM: FLOOR_H, ...summarize(ssRows) };

@@ -2,8 +2,8 @@
 # Affordabot for England
 
 An open plan. Affordabot today drafts one courtyard a day on a vacant plot in six overseas cities
-([operations](../backend/agents/AFFORDABOT.md)). This plan re-aims it at England. The purpose below
-is proposed and awaits the owner's decision; the first stage is built.
+([operations](../backend/agents/AFFORDABOT.md)). This plan re-aims it at England. The owner agreed
+the purpose below on 2 December 2026, "for now"; the first stages are built.
 
 ## Purpose
 
@@ -66,21 +66,23 @@ published**.
 | Stage | What happens | State |
 |---|---|---|
 | Areas | The districts to scan, least affordable first | Open (item 2) |
-| Streets, checked | Every building of a district judged street by street | Built: [area estimate](area-estimate.md) |
+| Streets, checked | Every building of a district measured and judged street by street | Built: [area estimate](area-estimate.md) |
 | Listed | The streets of houses ranked by gain per house | Built: [street league](area-estimate.md#street-league) |
 | Drafted | The top street as a plan in the app | Open (item 3) |
 | Published | The plan public, with its evidence | Open (item 4) |
 
 ## Open items
 
-1. **House facts.** No source dates the houses or gives their heights on most suburban streets, so
-   the check returns "possible", never "clear" (Havering: 9% of buildings dated, 2% with a height).
-   - Heights: the Environment Agency's 1 m laser survey (surface less ground), open without a key.
-     Payoff: real added floor area and light plane verdicts. Effort: a height source in the shared
-     API's building facts, as the Croatian laser heights are.
-   - Build dates: energy certificates carry an age band per home. Payoff: the pre-1918 exclusion and
-     the historic limit decided for most houses. Effort: a register import in the shared API; needs
-     a GOV.UK One Login account for the download.
+1. **House facts.** Heights are measured: the estimate asks the app's
+   [height survey](vocabulary.md#height-survey) (the Environment Agency's 1 m laser survey in
+   England) for every building. Still missing on most suburban streets (Havering: 9% of buildings
+   dated), so the check returns "possible", never "clear":
+   - Build dates: energy certificates carry an age band per home, keyed by its address number
+     (UPRN), under the Open Government Licence apart from the address fields. Payoff: the pre-1918
+     exclusion and the historic limit decided for most houses. Effort: a register import in the
+     shared API from the certificate service's download (signed in with GOV.UK One Login, by local
+     authority or the whole of England and Wales, about 3 GB zipped), placed on the map with
+     Ordnance Survey's open address points.
    - Households: Ordnance Survey's open address points per outline. Payoff: gain per household
      rather than per mapped outline, and the count a vote needs. Effort: one import.
 2. **Which districts.** The Office for National Statistics' price to earnings ratio orders them

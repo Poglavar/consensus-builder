@@ -260,6 +260,8 @@ in commits.
 
 ## Chain, markets and agents
 
+- 2026-12-02: Affordabot for England finds the streets and blocks where the neighbours' own consent is what is missing (street votes, mews blocks, mansard terraces), not sites a developer could buy; the user agreed "for now". Plan: `docs/affordabot-england.md`.
+
 - 2026-10-25: Dated LMSR points books support participation without a wallet. Label simulated visitors until outside participants exist, and verify the devnet trading path after deployment.
 - 2026-11-24: User decision: funded devnet-USDC LMSR markets are permissionless and multiple exact market accounts may bind one agreement; public catalogues rank by `b`, and each selected account carries its own terms and settlement state.
 - 2026-10-12: Streamline (docs/streamline.md, plan of record): deadline per market (reverses "no deadline"), LMSR instead of parimutuel, no-wallet points path, duplicate persona proposals deleted; keep "Bet on cities" in both senses.

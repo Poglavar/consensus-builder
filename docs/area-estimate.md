@@ -18,14 +18,25 @@ Every building in the area is judged; nothing is sampled.
 - **Facts:** the shared API's building facts for every building (OSM tags, the heritage register,
   building registers for build dates). These are the facts the building card and the agreement
   editor read.
+- **Heights:** each building's existing height as the app measures it for one plan, from the
+  [height survey](vocabulary.md#height-survey) that covers it (in England the Environment Agency's
+  1 m laser survey): surface less ground over the cells inside the footprint, the 90th percentile as
+  the height. It takes the place of a height the facts state. The existing storeys are that height
+  over the estimate's storey height. A building the survey measures no height for keeps the facts'
+  height with the survey's reason (no building seen, too few cells). The flight dates are kept: a
+  house built or raised since shows what stood before.
+  - The survey's service refuses a burst (HTTP 429 after some 23 requests in 30 s, 2 December 2026),
+    so the estimate asks once every 3 s, a cell in one window, and waits out a refusal. A cell it
+    still does not answer ends the run, for a rerun to take up: streets are not checked on
+    half-measured houses.
 - **Living Tradition (mansards):** each building against the building eligibility set. Eligible or
   possibly eligible buildings get the mansard storey Plan stats measures on their footprint, with
   party walls from the buildings around.
 - **Strong Suburbs:** each street's buildings redrawn on their footprints at the street's storey cap
   (from the density near it) with one setback storey (a mansard). Each street is then checked with
   `StreetCode.check`, the same check the agreement editor and `ugt_draft_agreement` run. The added
-  floor area is the redrawn floor area less what the building has. A building whose height the
-  facts do not give is counted as unmeasured. `--assume-storeys N` also reports them at N storeys,
+  floor area is the redrawn floor area less what the building has. A building with no measured or
+  stated height is counted as unmeasured. `--assume-storeys N` also reports them at N storeys,
   as a stated assumption beside the measured figures.
   - Each building is taken at the tallest height up to the cap that fails no test: one failing only
     tests that depend on height (storeys, the setback plane, the light planes, the historic cap) is
@@ -53,8 +64,9 @@ building by building. It gives three tiers:
 
 Each tier has its added floor area, homes, value, cost, profit and the viable part (profit above
 zero). The per-cell and per-street files keep each building's verdict and figures. A rerun resumes
-from them; a street's kept check stands only for the very buildings it read, so a street that has
-gained or lost a building is checked again.
+from them; a street's kept check stands only for the very buildings it read at the heights they had,
+so a street that has gained or lost a building, or whose houses have been measured since, is checked
+again.
 
 ## Street league
 
@@ -67,13 +79,15 @@ are in `backend/area-estimate/street-league.js`.
   one outline counts as one. A street is listed with at least 10 houses making up at least 80% of
   its buildings. The streets left out are counted by reason.
 - **Each house's standing**, from the code's own effects: clear, possible (nothing fails, a fact is
-  unknown), needing a waiver (it fails only tests the protected neighbours may waive), excluded, or
-  breaking the code. Floor area counts only on houses the vote could change.
+  unknown), needing the neighbour beside it (it fails only the plane from the plot beside, which
+  that neighbour may waive), needing a waiver from another street (it fails a plane from the plots
+  of other streets), excluded, or breaking the code. Floor area counts only on houses the vote
+  could change.
 - **Order:** what the added floor area is worth per changeable house (profit at the city's prices,
   as in the estimate), then homes added. Every column is in `league.csv`; nothing is weighted.
 - **Unknown facts stay visible:** the houses with a known build date and height, the floor area
   that rests on the estimate's stated height assumption, and the plots on other streets whose
-  owners would have to waive a light plane.
+  owners would have to waive a light plane (they are outside the vote).
 - **Neighbourhood age:** `--build-periods` takes the Valuation Office Agency's council tax stock
   by build period (CTSOP4.1) and adds the share of homes built before 1919 in the small areas the
   street's storey cap was read from. It says how likely the pre-1918 exclusion is where no source
@@ -81,6 +95,6 @@ are in `backend/area-estimate/street-league.js`.
 
 ## Cost
 
-Each cell is one Overpass call (6 Tracestrack credits). The building facts are read 200 buildings
-at a time, each read also asking Overpass. The run is serial and paced. Its time is mostly those
+Each cell is one Overpass call (6 Tracestrack credits) and three height survey requests (about
+6 MB). The building facts are read 200 buildings at a time, each read also asking Overpass. The run is serial and paced. Its time is mostly those
 reads, and it is logged per cell and per street with an ETA.

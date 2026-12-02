@@ -90,6 +90,43 @@ export function existingHeightOf(contract, floorHeightM = 3.5) {
     return null;
 }
 
+// A fetch that asks one service no faster than it allows: each request starts at least `gapMs` after the one
+// before, one at a time, and a refusal for asking too often (HTTP 429) waits `coolMs` and asks again, `refusals`
+// times at most, before the refusal is handed back. `wait(ms)` and `now()` are passed in by tests.
+export function createPacedFetch({ fetchImpl, gapMs, coolMs, refusals = 3, log = () => {},
+    wait = ms => new Promise(resolve => setTimeout(resolve, ms)), now = () => Date.now() }) {
+    let queue = Promise.resolve(), last = -Infinity;
+    async function ask(url, init) {
+        for (let refused = 0; ; refused++) {
+            const since = now() - last;
+            if (since < gapMs) await wait(gapMs - since);
+            last = now();
+            const response = await fetchImpl(url, init);
+            if (response.status !== 429 || refused >= refusals) return response;
+            log(`asked too often (HTTP 429); waiting ${Math.round(coolMs / 1000)} s before asking again (${refused + 1}/${refusals})`);
+            await wait(coolMs);
+        }
+    }
+    return (url, init) => {
+        const answer = queue.then(() => ask(url, init));
+        queue = answer.catch(() => {});
+        return answer;
+    };
+}
+
+// A cell row with what a height survey measured for its building (frontend/js/buildings/height-survey.js measure():
+// surface less terrain inside the footprint). The survey's height takes the place of the one the facts give, as it
+// does for one plan in the app, and `heightSurvey` keeps what the survey said: its id, the height and eave,
+// confidence and flight dates, or the reason it measured none. A survey that did not answer leaves the row as it
+// is, to be asked again.
+export function withSurveyHeight(row, result) {
+    if (!result || result.rejection === 'survey-unavailable') return row;
+    const id = result.survey?.id ?? null, round = value => Math.round(value * 100) / 100;
+    if (!finite(result.heightM)) return { ...row, heightSurvey: { id, rejection: result.rejection || 'unmeasured' } };
+    return { ...row, existingHeightM: round(result.heightM), heightSurvey: { id, heightM: round(result.heightM), eaveM: finite(result.eaveM) ? round(result.eaveM) : null,
+        confidence: result.confidence ?? null, surveyedFrom: result.surveyedFrom ?? null, surveyedTo: result.surveyedTo ?? null } };
+}
+
 // What one mansard adds on an existing building: the mansard storey's floor area (from the footprint and the
 // party walls with `siblings`, as Plan stats measures it); null when the roof cannot be fitted.
 export function mansardAddedM2(feature, siblings) {
@@ -163,11 +200,13 @@ export function streetUnits(cellStreets) {
 }
 // The file a street's check is kept in, by its unit id.
 export const streetSlug = id => String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-');
-// A kept check stands only for the very buildings it read: whether `result` (a street's kept check) covers exactly
-// the buildings `ids` that front the street now.
-export function checkCovers(result, ids) {
-    const kept = new Set((result?.buildings || []).map(building => building.id));
-    return Boolean(result) && kept.size === ids.length && result.buildings.length === ids.length && ids.every(id => kept.has(id));
+// A kept check stands only for what it read: whether `result` (a street's kept check) covers exactly the
+// `buildings` ([{ id, existingHeightM }]) that front the street now, each at the existing height it has now (a
+// street checked before its houses were measured is checked again).
+export function checkCovers(result, buildings) {
+    if (!result || !Array.isArray(result.buildings) || result.buildings.length !== buildings.length) return false;
+    const kept = new Map(result.buildings.map(building => [building.id, building.existingHeightM ?? null]));
+    return kept.size === buildings.length && buildings.every(building => kept.has(building.id) && kept.get(building.id) === (building.existingHeightM ?? null));
 }
 
 // The plots in a box ({ bbox } → [{ id, geometry }]), for the street code's light planes, read a cell at a time
