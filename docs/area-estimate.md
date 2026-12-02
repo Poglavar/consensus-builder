@@ -12,7 +12,9 @@ Every building in the area is judged; nothing is sampled.
   (England's MSOAs, so "Havering" is the borough), read from the shared API.
 - **Buildings and streets:** OpenStreetMap through the app's Overpass chain (Tracestrack first),
   in 0.01° cells. A building belongs to the cell its footprint's centre lies in, and to the named
-  street nearest that centre within 40 m.
+  street nearest that centre within 40 m. A street is the app's
+  [Street](vocabulary.md#street): the connected road ways of one name. A named footpath is no
+  street, and two streets of the same name in the area are two streets, each checked on its own.
 - **Facts:** the shared API's building facts for every building (OSM tags, the heritage register,
   building registers for build dates). These are the facts the building card and the agreement
   editor read.
@@ -51,7 +53,31 @@ building by building. It gives three tiers:
 
 Each tier has its added floor area, homes, value, cost, profit and the viable part (profit above
 zero). The per-cell and per-street files keep each building's verdict and figures. A rerun resumes
-from them.
+from them; a street's kept check stands only for the very buildings it read, so a street that has
+gained or lost a building is checked again.
+
+## Street league
+
+`backend/scripts/street-league.mjs --estimate <folder>` ranks a finished estimate's streets as
+street vote candidates, from the estimate's own files (it asks no source anything). Its pure parts
+are in `backend/area-estimate/street-league.js`.
+
+- **Candidates:** streets of houses. A house is a mapped building of 35–300 m² whose
+  OpenStreetMap tag, where the cell kept it, is a house's; a pair of semi-detached houses drawn as
+  one outline counts as one. A street is listed with at least 10 houses making up at least 80% of
+  its buildings. The streets left out are counted by reason.
+- **Each house's standing**, from the code's own effects: clear, possible (nothing fails, a fact is
+  unknown), needing a waiver (it fails only tests the protected neighbours may waive), excluded, or
+  breaking the code. Floor area counts only on houses the vote could change.
+- **Order:** what the added floor area is worth per changeable house (profit at the city's prices,
+  as in the estimate), then homes added. Every column is in `league.csv`; nothing is weighted.
+- **Unknown facts stay visible:** the houses with a known build date and height, the floor area
+  that rests on the estimate's stated height assumption, and the plots on other streets whose
+  owners would have to waive a light plane.
+- **Neighbourhood age:** `--build-periods` takes the Valuation Office Agency's council tax stock
+  by build period (CTSOP4.1) and adds the share of homes built before 1919 in the small areas the
+  street's storey cap was read from. It says how likely the pre-1918 exclusion is where no source
+  dates the houses; it decides no verdict.
 
 ## Cost
 

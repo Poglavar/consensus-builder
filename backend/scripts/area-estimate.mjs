@@ -20,7 +20,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { createOverpassCellSource, PRIORITY } from '../buildings/osm-reference.js';
 import { moneyOf } from '../agents/mcp-compare.js';
-import { cellsOf, centreOf, inGeometry, factIdOf, judgeEligibility, existingHeightOf, extendedFeature, streetsOf, summarize, plotReader, tallestPassing } from '../area-estimate/estimate.js';
+import { cellsOf, centreOf, inGeometry, factIdOf, judgeEligibility, existingHeightOf, extendedFeature, streetsOf, streetUnits, streetSlug, checkCovers, summarize, plotReader, tallestPassing, DESIGN_DETAILS } from '../area-estimate/estimate.js';
 
 const require = createRequire(import.meta.url);
 const Eligibility = require('../../frontend/js/planning/eligibility.js');
@@ -63,10 +63,8 @@ const FLOOR_H = 3.5;
 const READ_TIMEOUT_MS = 180000;
 const fetchOnce = globalThis.fetch;
 globalThis.fetch = (url, init = {}) => fetchOnce(url, { ...init, signal: init.signal ?? AbortSignal.timeout(READ_TIMEOUT_MS) });
-// Street-code tests about what the designer chooses inside the storeys (ceiling heights), which no check of a site
-// can settle: 3.5 m storeys leave a 2.5 m ceiling under any ordinary floor, and the setback storey's ceiling is set
-// within its roof. An estimate counts them as met and says so.
-const DESIGN_DETAILS = ['ssCeilingMin', 'ssSetbackCeiling'];
+// The street-code tests about what the designer chooses (ceiling heights) are DESIGN_DETAILS (estimate.js): counted
+// as met, and said so in the summary.
 // Tests whose result depends on the height proposed: a building failing only these is tried a storey lower.
 const HEIGHT_TESTS = ['ssStoreys', 'ssSetbackPlane', 'ssLightPlanes', 'ssDetached', 'ssHistoric'];
 const LT = Eligibility.get('gb-living-tradition-mansards', '2026-11-27');
@@ -84,9 +82,9 @@ const fetchCell = createOverpassCellSource({
             if (el.type !== 'way' || !Array.isArray(el.geometry)) continue;
             const pts = el.geometry.map(g => [g.lon, g.lat]);
             if (el.tags?.building !== undefined && pts.length >= 4 && pts[0][0] === pts.at(-1)[0] && pts[0][1] === pts.at(-1)[1]) {
-                features.push({ type: 'Feature', id: `w${el.id}`, geometry: { type: 'Polygon', coordinates: [pts] }, properties: { osm_id: `w${el.id}`, kind: 'building' } });
+                features.push({ type: 'Feature', id: `w${el.id}`, geometry: { type: 'Polygon', coordinates: [pts] }, properties: { osm_id: `w${el.id}`, kind: 'building', building: el.tags.building } });
             } else if (el.tags?.highway && el.tags?.name) {
-                features.push({ type: 'Feature', id: `w${el.id}`, geometry: { type: 'LineString', coordinates: pts }, properties: { osm_id: `w${el.id}`, kind: 'street', name: el.tags.name } });
+                features.push({ type: 'Feature', id: `w${el.id}`, geometry: { type: 'LineString', coordinates: pts }, properties: { osm_id: `w${el.id}`, kind: 'street', name: el.tags.name, highway: el.tags.highway } });
             }
         }
         return { features: features.slice(0, cap), truncated: features.length > cap };
@@ -171,14 +169,14 @@ async function main() {
         const rows = mine.map(f => {
             const id = factIdOf(f), contract = contracts.get(id), at = centreOf(f.geometry);
             const row = { id, at, footprint: f.geometry, existingHeightM: existingHeightOf(contract, FLOOR_H), built: contract?.facts?.built?.value ?? null,
-                builtSource: contract?.facts?.built?.source ?? null, contract: contract ?? null };
+                builtSource: contract?.facts?.built?.source ?? null, building: f.properties.building ?? null, contract: contract ?? null };
             if (rules.includes('living-tradition')) {
                 const lt = judgeEligibility(LT, contract, f, buildings);
                 row.lt = { ...lt, money: moneyAt(lt.addedM2, at) };
             }
             return row;
         });
-        const streets = fc.features.filter(f => f.properties.kind === 'street').map(f => ({ name: f.properties.name, id: f.id, line: f.geometry.coordinates }));
+        const streets = fc.features.filter(f => f.properties.kind === 'street').map(f => ({ name: f.properties.name, id: f.id, highway: f.properties.highway, line: f.geometry.coordinates }));
         fs.writeFileSync(file, JSON.stringify({ cell, rows, streets }));
         const done = index + 1 - skipped, rate = (Date.now() - started) / Math.max(1, done);
         log(`cell ${index + 1}/${cells.length} ${cell.key}: ${mine.length} buildings · ETA ${Math.round(rate * (cells.length - index - 1) / 1000)} s`);
@@ -191,9 +189,9 @@ async function main() {
     // 2. Streets: every named street's buildings, raised to the most the street code allows there, checked as a plan.
     const ssRows = [];
     if (rules.includes('strong-suburbs')) {
-        const byName = new Map();
-        for (const c of cellFiles) for (const s of c.streets) { if (!byName.has(s.name)) byName.set(s.name, new Map()); byName.get(s.name).set(s.id, s.line); }
-        const streets = [...byName].map(([name, lines]) => ({ name, lines: [...lines.values()] }));
+        // Each separate street of a name is checked on its own (streetUnits): two streets of one name are two.
+        const streets = streetUnits(cellFiles.flatMap(c => c.streets));
+        const unitById = new Map(streets.map(unit => [unit.id, unit]));
         const features = rows.map(r => ({ type: 'Feature', id: r.id, geometry: r.footprint, properties: { osm_id: `w${r.id.split('/')[1]}` } }));
         const grouped = streetsOf(features, streets);
         const rowById = new Map(rows.map(r => [r.id, r]));
@@ -237,11 +235,12 @@ async function main() {
         for (const [name, list] of ordered) {
             n++;
             if (!name) continue;
-            const file = path.join(out, 'streets', `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`);
-            let result;
-            if (fs.existsSync(file)) result = JSON.parse(fs.readFileSync(file, 'utf8'));
-            else {
-                const lines = streets.find(s => s.name === name).lines;
+            const file = path.join(out, 'streets', `${streetSlug(name)}.json`);
+            // A kept check stands only for the very buildings it read: a street that has gained or lost one is checked again.
+            let result = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+            if (result && !checkCovers(result, list.map(f => f.id))) { log(`street ${name}: its kept check read other buildings; checked again`); result = null; }
+            if (!result) {
+                const lines = unitById.get(name).lines;
                 // The cap first (the density near the street), then each building at it with one setback storey (a mansard).
                 const cap = StreetCode.storeyCap(SS, { areas: [...densityAreas.values()], street: lines, buildings: list.map(f => ({ geometry: f.geometry })) });
                 const walls = cap.value ?? cap.bound;

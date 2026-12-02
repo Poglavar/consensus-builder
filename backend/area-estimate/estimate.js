@@ -7,8 +7,14 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const Eligibility = require('../../frontend/js/planning/eligibility.js');
 const PlanYield = require('../../frontend/js/proposals/plan-yield.js');
+const Streets = require('../../frontend/js/streets/street-segments.js');
 
 const finite = value => typeof value === 'number' && Number.isFinite(value);
+
+// Street-code tests about what the designer chooses inside the storeys (ceiling heights), which no check of a site
+// can settle: 3.5 m storeys leave a 2.5 m ceiling under any ordinary floor, and the setback storey's ceiling is set
+// within its roof. An estimate counts them as met and says so.
+export const DESIGN_DETAILS = Object.freeze(['ssCeilingMin', 'ssSetbackCeiling']);
 
 // The cells of a box, `size` degrees each, as [w, s, e, n], row by row (a stable order for checkpoints).
 export function cellsOf([w, s, e, n], size) {
@@ -119,9 +125,51 @@ function pointSegment([px, py], [ax, ay], [bx, by]) {
     const t = len ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len)) : 0;
     return Math.hypot(px - ax - t * dx, py - ay - t * dy);
 }
-// The named street each building fronts: the nearest named street line within `maxM` of its footprint's
-// centre. streets: [{ name, lines: [[lng, lat]...] }]. Returns Map name → [feature]; buildings fronting none
-// are under ''.
+const wayNumber = id => Number(String(id).replace(/^\D+/, ''));
+// The streets a street code is checked on, from the named ways the cells read ([{ name, id, highway, line }], a way
+// once however many cells returned it). A street is the app's Street (streets/street-segments.js streetWays): the
+// connected road ways of one name, so a named footpath is no street and two streets of one name in the area are two
+// (372 of the 4,671 names read for Havering were several). Each is keyed by its lowest way id, the same from run
+// to run; its id is the name alone when the name has one street in the area, else the name with the key, e.g.
+// "Station Road (w123)". → [{ id, name, key, lines, wayIds }]
+export function streetUnits(cellStreets) {
+    const ways = Streets.normaliseWays((cellStreets || []).filter(street => street && Array.isArray(street.line)).map(street => ({ type: 'Feature', id: street.id,
+        properties: { name: street.name, highway_type: street.highway }, geometry: { type: 'LineString', coordinates: street.line } })))
+        .sort((a, b) => wayNumber(a.id) - wayNumber(b.id));
+    const byName = new Map();
+    for (const way of ways) {
+        // Only road ways make a street: a named path of the same name must not link two streets into one.
+        const name = Streets.ROAD_CLASSES.has(way.highway) ? Streets.normaliseName(way.name) : '';
+        if (!name) continue;
+        if (!byName.has(name)) byName.set(name, []);
+        byName.get(name).push(way);
+    }
+    const units = [];
+    for (const named of byName.values()) {
+        const taken = new Set(), streets = [];
+        for (const seed of named) {
+            if (taken.has(seed.id)) continue;
+            const street = Streets.streetWays(named, { seedWayId: seed.id });
+            for (const way of street) taken.add(way.id);
+            streets.push(street);
+        }
+        for (const street of streets) {
+            const key = `w${street[0].id}`;
+            units.push({ id: streets.length > 1 ? `${street[0].name} (${key})` : street[0].name, name: street[0].name, key,
+                lines: street.map(way => way.coords), wayIds: street.map(way => `w${way.id}`) });
+        }
+    }
+    return units;
+}
+// The file a street's check is kept in, by its unit id.
+export const streetSlug = id => String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+// A kept check stands only for the very buildings it read: whether `result` (a street's kept check) covers exactly
+// the buildings `ids` that front the street now.
+export function checkCovers(result, ids) {
+    const kept = new Set((result?.buildings || []).map(building => building.id));
+    return Boolean(result) && kept.size === ids.length && result.buildings.length === ids.length && ids.every(id => kept.has(id));
+}
+
 // The plots in a box ({ bbox } → [{ id, geometry }]), for the street code's light planes, read a cell at a time
 // with readCell(cellBbox) and the last `keep` cells kept: a parcel source answers a cell in tens of seconds, and
 // streets taken in cell order ask for the same few cells again and again.
@@ -148,19 +196,41 @@ export function plotReader(readCell, { size = 0.01, keep = 12 } = {}) {
     };
 }
 
+// The street each building fronts: the nearest street line within `maxM` of its footprint's centre.
+// streets: [{ id?, name, lines: [[lng, lat]...] }] (streetUnits; a street without an id is keyed by its name).
+// Returns Map street id → [feature]; buildings fronting none are under ''.
 export function streetsOf(features, streets, maxM = 40) {
+    // Every street segment is filed under the grid cells its reach touches (its box grown by `maxM`, with a margin),
+    // so a building is measured only against the segments filed under its centre's cell, in the streets' order: the
+    // same answer as measuring it against them all, which took minutes for a borough (45,000 buildings against
+    // 150,000 street points).
+    const segments = [];
+    let maxLat = 0;
+    for (const street of streets) for (const line of street.lines) for (let i = 0; i + 1 < line.length; i++) {
+        segments.push({ key: street.id ?? street.name, a: line[i], b: line[i + 1] });
+        maxLat = Math.max(maxLat, Math.abs(line[i][1]), Math.abs(line[i + 1][1]));
+    }
+    const dy = maxM * 1.05 / 110540, dx = maxM * 1.05 / (111320 * Math.max(0.01, Math.cos(maxLat * Math.PI / 180)));
+    const grid = new Map();
+    segments.forEach((segment, index) => {
+        const x0 = Math.floor((Math.min(segment.a[0], segment.b[0]) - dx) / dx), x1 = Math.floor((Math.max(segment.a[0], segment.b[0]) + dx) / dx);
+        const y0 = Math.floor((Math.min(segment.a[1], segment.b[1]) - dy) / dy), y1 = Math.floor((Math.max(segment.a[1], segment.b[1]) + dy) / dy);
+        for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+            const key = `${x}_${y}`;
+            if (!grid.has(key)) grid.set(key, []);
+            grid.get(key).push(index);
+        }
+    });
     const out = new Map();
     for (const feature of features) {
         const centre = centreOf(feature.geometry);
         if (!centre) continue;
         const project = metresTo(centre);
         let best = { name: '', d: maxM };
-        for (const street of streets) for (const line of street.lines) {
-            const pts = line.map(project);
-            for (let i = 0; i + 1 < pts.length; i++) {
-                const d = pointSegment([0, 0], pts[i], pts[i + 1]);
-                if (d < best.d) best = { name: street.name, d };
-            }
+        for (const index of grid.get(`${Math.floor(centre[0] / dx)}_${Math.floor(centre[1] / dy)}`) || []) {
+            const segment = segments[index];
+            const d = pointSegment([0, 0], project(segment.a), project(segment.b));
+            if (d < best.d) best = { name: segment.key, d };
         }
         if (!out.has(best.name)) out.set(best.name, []);
         out.get(best.name).push(feature);
