@@ -49,6 +49,23 @@ test.describe('Area monitor @features', () => {
     });
   }
 
+  // The list answers in pages of at most 200 (GET /area-monitors?limit=&offset=); the panel reads them all.
+  test('the watched list reads every page of a list longer than one page', async ({ mockApi: page }) => {
+    const all = Array.from({ length: 530 }, (_, i) => ({ id: i + 1, name: `Watched area ${i + 1}`, parcelCount: 1, createdAt: '2026-10-23T10:00:00Z' }));
+    const asked: string[] = [];
+    await page.route(url => url.pathname.endsWith('/area-monitors'), route => {
+      const url = new URL(route.request().url());
+      asked.push(url.search);
+      const limit = Math.min(200, Number(url.searchParams.get('limit') || 100)), offset = Number(url.searchParams.get('offset') || 0);
+      return route.fulfill({ json: { monitors: all.slice(offset, offset + limit) } });
+    });
+    await page.goto('/?city=zg&reduceMotion=1');
+    await waitForMapReady(page);
+    await openWatchedAreas(page);
+    await expect(page.locator('#activity-watched-areas-list .area-monitor-list-item')).toHaveCount(530);
+    expect(asked.slice(0, 3)).toEqual(['?limit=200&offset=0', '?limit=200&offset=200', '?limit=200&offset=400']);
+  });
+
   test('draw control enters and Escape exits real polygon drawing mode', async ({ mockApi: page }) => {
     await page.goto('/?city=zg');
     await waitForMapReady(page);

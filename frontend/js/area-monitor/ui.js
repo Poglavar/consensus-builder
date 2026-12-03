@@ -228,15 +228,25 @@
         return payload;
     }
 
+    // Every watched area: the list answers in pages (GET /area-monitors?limit=&offset=, at most
+    // 200 a page), read until a page comes back short. Bounded, so a misbehaving server cannot loop it.
+    const MONITOR_PAGE = 200;
+    const MAX_MONITOR_PAGES = 50;
     async function fetchAreaMonitorList() {
         const backendBase = getBackendBase();
-        const response = await fetch(`${backendBase}/area-monitors`);
-        if (!response.ok) {
-            const body = await response.json().catch(() => ({}));
-            throw new Error(body.error || `Server error (${response.status})`);
+        const monitors = [];
+        for (let page = 0; page < MAX_MONITOR_PAGES; page++) {
+            const response = await fetch(`${backendBase}/area-monitors?limit=${MONITOR_PAGE}&offset=${page * MONITOR_PAGE}`);
+            if (!response.ok) {
+                const body = await response.json().catch(() => ({}));
+                throw new Error(body.error || `Server error (${response.status})`);
+            }
+            const payload = await response.json();
+            const rows = Array.isArray(payload?.monitors) ? payload.monitors : [];
+            monitors.push(...rows);
+            if (rows.length < MONITOR_PAGE) break;
         }
-        const payload = await response.json();
-        return Array.isArray(payload?.monitors) ? payload.monitors : [];
+        return monitors;
     }
 
     // One watched area. In the centred "other monitors" dialog it is a cb-option row
