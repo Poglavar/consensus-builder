@@ -70,7 +70,8 @@ function station(intent, parcels) {
 // editor uses): the existing buildings at least half inside the site, each redrawn on its own
 // footprint at `existing.floors` storeys ('exact') or its existing height plus
 // `existing.additionalFloors` ('additional'), with the roof. `buildings` are the caller's building
-// source footprints under the site (properties.id, .source, .height_m, .floors); it takes no land
+// source footprints under the site (properties.id, .source, .height_m, .floors), their heights already a
+// height survey's where one measures them; it takes no land
 // and carries no urban rule.
 function raisedExisting(intent, site, buildings) {
     const raised = runtime.raisedExisting, existing = intent.existing;
@@ -88,7 +89,7 @@ function raisedExisting(intent, site, buildings) {
     if (!raised.ROOFS.includes(settings.roof)) fail('invalid-roof', 'Choose a flat, pitched or mansard roof.', 'roof', { enum: raised.ROOFS });
     const footprints = raised.footprintsOnSite(buildings, site, turf);
     if (!footprints.length) fail('no-existing-buildings', 'The building sources show no existing building at least half inside this site.', 'existing.buildingSources', { minimumShareInsideSite: 0.5 });
-    if (rule === 'additional' && !raised.heightsKnown(footprints)) fail('existing-heights-unknown', 'The building sources state no height or storeys for these buildings, so there is nothing to add storeys to; use the exact rule.', 'existing.rule', { enum: ['exact'] });
+    if (rule === 'additional' && !raised.heightsKnown(footprints)) fail('existing-heights-unknown', 'No height survey measures these buildings and their building sources state no height or storeys, so there is nothing to add storeys to; use the exact rule.', 'existing.rule', { enum: ['exact'] });
     const features = raised.raise(footprints, settings, { blockName: intent.title ?? null });
     return publish(intent, { goal: 'buildings', site, buildingProposal: { typologyType: 'block', parameters: raised.parameters(settings) }, geometry: { buildings: features } });
 }

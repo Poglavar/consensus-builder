@@ -1,7 +1,8 @@
 // The browser's height surveys (buildings/height-survey.js): data/height-surveys.json read once at
-// load, one measurer for the session (so a building is measured once), and the two uses the app has:
-// filling the heights a relative rule term needs, measuring the building a card shows, and the 3D
-// model view's buildings, nearest first. Whether heights come from a survey at all is the Built
+// load, one measurer for the session (so a building is measured once), and the uses the app has:
+// filling the heights a relative rule term needs and those of the existing buildings a Block design
+// redraws (Based on existing buildings), measuring the building a card shows, and the 3D model
+// view's buildings, nearest first. Whether heights come from a survey at all is the Built
 // layer's Heights choice (planning/scene.js existingHeights).
 (function (root) {
     'use strict';

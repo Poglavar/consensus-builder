@@ -1,6 +1,9 @@
 // Based on existing buildings: the shared builder the Block editor and the MCP Block constructor
 // both redraw existing buildings with (frontend/js/raised-existing-buildings.js).
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import { parse } from '@babel/parser';
 import { describe, expect, it } from 'vitest';
 const require = createRequire(import.meta.url);
 const turf = require('@turf/turf');
@@ -59,6 +62,29 @@ describe('raised existing buildings', () => {
         expect(raised.map(feature => [feature.properties.sourceBuildingId, feature.properties.height])).toEqual([['a', 9]]);
         expect(Raised.heightsKnown(footprints)).toBe(true);
         expect(Raised.heightsKnown([{ id: 'b', height_m: null, floors: 0 }])).toBe(false);
+    });
+
+    it('gives the editor each existing building with the height survey\'s measurement in place of its source\'s', async () => {
+        // The Block editor's own loader (building-blocks.js ensureExistingFootprints), run with its collaborators stubbed.
+        const source = readFileSync(new URL('../../frontend/js/building-blocks.js', import.meta.url), 'utf8');
+        const loader = parse(source, { sourceType: 'script' }).program.body.find(node => node.type === 'FunctionDeclaration' && node.id.name === 'ensureExistingFootprints');
+        const asked = [];
+        const context = vm.createContext({ turf, existingFootprintsPromise: null, existingFootprints: null, getBlockQueryGeometry: () => site,
+            window: { RaisedExistingBuildings: Raised,
+                DemolitionIndex: { stockUnder: async () => [square(16.0001, 45.0001, 0.0002, { id: 'way/1', source: 'osm', height_m: null, floors: null }),
+                    square(16.0005, 45.0005, 0.0002, { id: 'way/2', source: 'osm', height_m: 12, floors: null })] },
+                // The survey measures way/1, which states no height, and gives none for way/2.
+                HeightSurveyClient: { fillHeights: async records => {
+                    asked.push(records.map(record => record.id));
+                    return records.map(record => (record.id === 'osm:way/1' ? { ...record, height_m: 8.4, height_source: 'measured' } : record));
+                } } } });
+        vm.runInContext(`${source.slice(loader.start, loader.end)}\nthis.__run = ensureExistingFootprints;`, context);
+        const footprints = await context.__run();
+        expect(asked).toEqual([['osm:way/1', 'osm:way/2']]);
+        expect(footprints.map(footprint => [footprint.id, footprint.height_m])).toEqual([['osm:way/1', 8.4], ['osm:way/2', 12]]);
+        // So a street the map states no heights for can be raised from what each house measures.
+        expect(Raised.heightsKnown(footprints)).toBe(true);
+        expect(Raised.raise(footprints, settings({ rule: 'additional', additionalFloors: 0 })).map(feature => feature.properties.existingHeight)).toEqual([8.4, 12]);
     });
 
     it('measures the storeys before and after by the design\'s storey height', () => {

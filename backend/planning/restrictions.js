@@ -38,6 +38,15 @@ async function measuredHeights(buildings, neighbours, fetchImpl) {
     const filled = await HeightSurvey.withSurveyedHeights(measurerFor(fetchImpl), all);
     return [buildings ? filled.slice(0, own) : buildings, neighbours ? filled.slice(own) : neighbours];
 }
+// Building records with the heights a height survey measures in place of their source's, for the existing
+// buildings a draft redraws (agents/mcp-drafts.js, Based on existing buildings), and how many a survey covers
+// yet gave no height for (not answering, no building seen): { records, unmeasured }. `idOf(record)` names a record.
+export async function surveyedHeights(records, { fetchImpl = fetch, idOf } = {}) {
+    const filled = await HeightSurvey.withSurveyedHeights(measurerFor(fetchImpl), records, { idOf });
+    const firstPoint = geometry => (geometry?.type === 'Polygon' ? geometry.coordinates[0]?.[0] : geometry?.type === 'MultiPolygon' ? geometry.coordinates[0]?.[0]?.[0] : null);
+    const covered = record => { const point = firstPoint(record?.geometry); return Boolean(point && HeightSurvey.surveyAt(heightSurveys.surveys, point)); };
+    return { records: filled, unmeasured: filled.filter(record => covered(record) && !(record.properties || record).height_survey).length };
+}
 
 // Permitted items (envelopes) with the city's prohibited designations cut out, as the map draws
 // them, and the same cut applied to `geometry` (an envelope's site a draft builds on). Items pass

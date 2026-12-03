@@ -325,7 +325,9 @@ describe('approval links', () => {
 describe('MCP Based on existing buildings draft', () => {
     const house = (west, properties) => ({ id: properties.id, height_m: properties.height_m ?? null, floors: null, geometry: { type: 'Polygon',
         coordinates: [[[west, 51.5002], [west + 0.0002, 51.5002], [west + 0.0002, 51.5004], [west, 51.5004], [west, 51.5002]]] } });
-    function drafts(answers) {
+    // No height survey answers in these tests unless one says so: every building keeps its source's height.
+    const sourceHeights = async records => ({ records, unmeasured: 0 });
+    function drafts(answers, surveyHeights = sourceHeights) {
         const reads = [];
         const read = { siteOfDesign: design => design.site,
             parcels: async () => { throw new Error('an outline reads no parcels'); },
@@ -338,7 +340,7 @@ describe('MCP Based on existing buildings draft', () => {
                 }
                 throw new Error(`Unexpected route ${path}`);
             } };
-        return { reads, tools: createMcpDraftTools({ appOrigin: 'https://app.example', read }) };
+        return { reads, tools: createMcpDraftTools({ appOrigin: 'https://app.example', read, surveyHeights }) };
     }
 
     it('reads the first building source that answers the site completely and redraws its buildings', async () => {
@@ -354,6 +356,35 @@ describe('MCP Based on existing buildings draft', () => {
         expect(result.design.geometry.buildings.map(building => building.properties)).toEqual([expect.objectContaining({
             basedOnExisting: true, sourceBuildingId: 'osm:way/1', existingHeight: 9, height: 9, roof: 'mansard', floorHeightM: 3 })]);
         expect(validateDesignContent(result.design)).toMatchObject({ ok: true });
+    });
+
+    it('takes each building\'s existing height from the height survey where one measures it, and says how many it did not measure', async () => {
+        const asked = [];
+        // The survey measures way/2, which states no height, and way/1 in place of its tagged 9 m; it sees no building at way/3.
+        const height = { 'way/1': 8.9, 'way/2': 8.4 };
+        const surveyHeights = async records => {
+            asked.push(records.map(record => `${record.properties.source}:${record.properties.id}`));
+            return { unmeasured: records.filter(record => !height[record.properties.id]).length,
+                records: records.map(record => (height[record.properties.id]
+                    ? { ...record, properties: { ...record.properties, height_m: height[record.properties.id], height_source: 'measured', height_survey: { id: 'test-survey' } } } : record)) };
+        };
+        const answers = { osm: { supported: true, truncated: false,
+            regions: { site: [house(-0.0998, { id: 'way/1', height_m: 9 }), house(-0.0994, { id: 'way/2' }), house(-0.0996, { id: 'way/3' })] } } };
+        const added = await drafts(answers, surveyHeights).tools.draftBuilding({ city: 'london', outline: site, typology: 'block', floorHeightM: 3, roof: 'mansard',
+            existing: { rule: 'additional', additionalFloors: 0, buildingSources: ['osm'] } });
+        expect(asked).toEqual([['osm:way/1', 'osm:way/2', 'osm:way/3']]);
+        // Both measured houses are redrawn from their measured heights; the one nothing measures or states has nothing to add to.
+        expect(added.design.geometry.buildings.map(building => [building.properties.sourceBuildingId, building.properties.existingHeight]))
+            .toEqual([['osm:way/1', 8.9], ['osm:way/2', 8.4]]);
+        expect(added.warnings.filter(text => text.includes('height survey'))).toEqual([expect.stringContaining('gave no height for 1 of its 3 existing buildings')]);
+        // Under the exact rule the unmeasured house is redrawn too, its existing height unknown.
+        const exact = await drafts(answers, surveyHeights).tools.draftBuilding({ city: 'london', outline: site, typology: 'block', floorHeightM: 3,
+            existing: { rule: 'exact', floors: 3, buildingSources: ['osm'] } });
+        expect(exact.design.geometry.buildings.map(building => building.properties.existingHeight)).toEqual([8.9, 8.4, null]);
+        // A site every building of which is measured carries no such warning.
+        const all = await drafts({ osm: { supported: true, truncated: false, regions: { site: [house(-0.0998, { id: 'way/1' })] } } }, surveyHeights)
+            .tools.draftBuilding({ city: 'london', outline: site, typology: 'block', existing: { rule: 'exact', floors: 3, buildingSources: ['osm'] } });
+        expect(all.warnings.filter(text => text.includes('height survey'))).toEqual([]);
     });
 
     it('never reads an incomplete answer as a site without buildings, and refuses fields the mode has no control for', async () => {
@@ -394,7 +425,7 @@ describe('MCP modify of a Based on existing buildings design', () => {
             if (path === '/buildings/under') return { supported: true, truncated: false, regions: { site: [house(-0.0998)] } };
             throw new Error(`Unexpected route ${path}`);
         } };
-    const draft = async existing => createMcpDraftTools({ appOrigin: 'https://app.example', read })
+    const draft = async existing => createMcpDraftTools({ appOrigin: 'https://app.example', read, surveyHeights: async records => ({ records, unmeasured: 0 }) })
         .draftBuilding({ city: 'london', outline: site, typology: 'block', floorHeightM: 3.5, roof: 'mansard', existing: { ...existing, buildingSources: ['osm'] } });
 
     it('redraws the storeys of an exact design and its saved parameters together', async () => {

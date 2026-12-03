@@ -13,7 +13,7 @@ const survey = require('../../frontend/js/buildings/height-survey.js');
 const terms = require('../../frontend/js/planning/rule-terms.js');
 const config = require('../../frontend/data/height-surveys.json');
 const proj4 = require('proj4');
-import { parcelRestrictions } from '../planning/restrictions.js';
+import { parcelRestrictions, surveyedHeights } from '../planning/restrictions.js';
 
 const fixture = name => readFileSync(new URL(`./fixtures/height-survey/${name}.tif`, import.meta.url));
 const SURFACE = fixture('surface'), TERRAIN = fixture('terrain');
@@ -188,5 +188,15 @@ describe('height survey', () => {
         const result = await parcelRestrictions({ city: 'london', parcel, buildings: [{ id: 'way/31026824', geometry: HOUSE.geometry, height_m: null, floors: 2 }], fetchImpl });
         expect(result.existing.heightM).toBeCloseTo(9.16, 2);
         expect(result.existing.buildings[0]).toMatchObject({ known: true, source: 'measured', survey: { id: EA.id, surveyedFrom: '2017-12-07' } });
+    });
+    it('gives a draft its existing buildings with measured heights, and counts those a survey covers but does not measure', async () => {
+        const feature = (record, properties) => ({ type: 'Feature', properties: { id: record.id, source: 'osm', floors: null, ...properties }, geometry: record.geometry });
+        const { records, unmeasured } = await surveyedHeights([feature(HOUSE, { height_m: 12 }), feature(GARDEN, { height_m: null })],
+            { fetchImpl: fixtureFetch(), idOf: record => `${record.properties.source}:${record.properties.id}` });
+        // The house's tagged 12 m gives way to the measurement; the garden, where the survey sees no building, keeps its own (none).
+        expect(records[0].properties).toMatchObject({ height_source: 'measured', height_survey: { id: EA.id } });
+        expect(records[0].properties.height_m).toBeCloseTo(9.16, 2);
+        expect(records[1].properties.height_m).toBeNull();
+        expect(unmeasured).toBe(1);
     });
 });

@@ -10,7 +10,7 @@ import { trustedMetadata } from './mcp-results.js';
 import { cityDrivingSide } from '../scripts/lib/frontend-city-money.mjs';
 import { MAX_SOURCE_BINDING_PARCELS } from '../parcels/source-binding.js';
 import { materializeWithApp } from './mcp-ground-runtime.js';
-import { restrictedEnvelopes } from '../planning/restrictions.js';
+import { restrictedEnvelopes, surveyedHeights } from '../planning/restrictions.js';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const DesignRecord = require('../../frontend/js/design-record.js');
@@ -48,7 +48,10 @@ function urbanRuleIntent(args) {
     return { ...args, ...parameters, kind: 'building', typology, ...(ruleKind == null ? {} : { ruleKind }), rule: undefined };
 }
 
-export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, resolvePlan, fetchImpl = fetch }) {
+// `surveyHeights(records)` → { records, unmeasured }: the existing buildings a draft redraws with a height
+// survey's measured heights (planning/restrictions.js surveyedHeights); tests give their own.
+export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, resolvePlan, fetchImpl = fetch,
+    surveyHeights = records => surveyedHeights(records, { fetchImpl, idOf: record => `${record.properties.source}:${record.properties.id}` }) }) {
     // The Permitted envelope a draft builds on, as the map draws it: the city's prohibited
     // designations (planning/restrictions.js) are cut out of it. Fails when nothing is left.
     async function permittedFootprint(city, envelope, items, box) {
@@ -195,9 +198,9 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
                 intent.height = items[0].metrics.heightM;
             }
         }
-        const existingBuildings = kind === 'building' && args.existing != null ? await existingStock(args, intent.site) : null;
+        const stock = kind === 'building' && args.existing != null ? await existingStock(args, intent.site) : null;
         const design = ['building', 'station', 'track'].includes(kind)
-            ? buildTypedDesign(intent, { parcels: parcelFeatures, existingBuildings }) : builder.build(intent, { turf });
+            ? buildTypedDesign(intent, { parcels: parcelFeatures, existingBuildings: stock?.buildings ?? null }) : builder.build(intent, { turf });
         const checked = designObject({ ...design, ...(intent.sourceReferences ? { sourceReferences: intent.sourceReferences } : {}), createdAt: design.authoredAt });
         // Roads join the roads of the plan the caller places them in (agent-working-plan.md), not here.
         const drafted = await result(checked.content, intent.parcelSourceId || args.parcelSourceId);
@@ -207,6 +210,8 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
             drafted.warnings.push('The building is the default 20 x 20 m footprint inside the site; pass footprint (the building outline) or coverage to shape it.');
         // As the Block editor's banner says before Done: an existing building redrawn whole that reaches
         // beyond the site keeps the design a draft until the land under it is in the site.
+        if (stock?.unmeasured) drafted.warnings.push(`The height survey covering this site gave no height for ${stock.unmeasured} of its ${stock.buildings.length} existing buildings `
+            + '(not answering, or no building seen there); each keeps its building source\'s height, or none. Draft again to ask the survey once more.');
         const outside = existingOutsideSite(checked.content);
         if (outside.length) drafted.warnings.push(`Buildings reaching beyond the site: ${outside.length}, ${Math.round(outside.reduce((sum, item) => sum + item.areaM2, 0) * 10) / 10} m² outside `
             + `(${outside.map(item => `${item.buildingId ?? 'unnamed'} ${item.areaM2} m²`).join(', ')}). The draft is kept, but it can be published or put on the map only once the land under them is in its site: `
@@ -216,7 +221,9 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
     // The existing buildings under a Based on existing buildings site, as the Block editor loads
     // them (demolition-index.js stockUnder): from the named building sources in order, the first
     // that answers the whole site completely, each as a source footprint (properties.id, .source,
-    // .height_m, .floors). An incomplete answer never reads as a site without buildings.
+    // .height_m, .floors). An incomplete answer never reads as a site without buildings. Each building's
+    // height is a height survey's measurement where one covers it, in place of its source's, as every rule
+    // result reads existing heights (docs/vocabulary.md, Height survey): { buildings, unmeasured }.
     async function existingStock(args, site) {
         const existing = args.existing;
         if ((args.typology ?? 'freeform') !== 'block') throw fail('existing-needs-block', 'Based on existing buildings is a Block design.', { action: 'Set typology to block.' });
@@ -229,7 +236,8 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
         for (const source of sources) {
             const answer = await read.request('/buildings/under', {}, { source, regions: [{ key: 'site', geometry: site }] });
             if (answer?.supported !== true || answer.truncated || answer.unavailable || !Array.isArray(answer.regions?.site)) continue;
-            return answer.regions.site.map(({ geometry, ...properties }) => ({ type: 'Feature', properties: { ...properties, source }, geometry }));
+            const measured = await surveyHeights(answer.regions.site.map(({ geometry, ...properties }) => ({ type: 'Feature', properties: { ...properties, source }, geometry })));
+            return { buildings: measured.records, unmeasured: measured.unmeasured };
         }
         throw fail('building-coverage-incomplete', 'No building source answered this site completely; its existing buildings are unknown.',
             { action: 'Retry, or name another building source for this place in existing.buildingSources.' });

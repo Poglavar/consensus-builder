@@ -159,7 +159,9 @@ buildingSources }` is the Block editor's Based on existing buildings: the existi
 least half inside the site (`parcelIds` or `outline`), read from the first of `buildingSources`
 that answers the site completely, are each redrawn on their own footprint at `floors` storeys
 (`rule: "exact"`) or at their existing height plus `additionalFloors` (`rule: "additional"`, 0
-allowed), with `floorHeightM` and `roof` (`flat`, `pitched` or `mansard`). The editor and the
+allowed), with `floorHeightM` and `roof` (`flat`, `pitched` or `mansard`). A building's existing
+height is a height survey's measurement where one covers it (England), else its source's; the result
+warns when the survey gave no height for some of the buildings. The editor and the
 constructor build the buildings and the saved `parameters` with the same module
 (`frontend/js/raised-existing-buildings.js`), so the result is the design the editor saves: no
 land taken, no urban rule, each building extended rather than replaced, and `ugt_compare` counts
