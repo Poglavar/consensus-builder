@@ -232,6 +232,11 @@ export function checkCovers(result, buildings) {
     const kept = new Map(result.buildings.map(building => [building.id, readOf(building)]));
     return kept.size === buildings.length && buildings.every(building => kept.get(building.id) === readOf(building));
 }
+// What a street's check reads of a building's cell row, and so what its kept check depends on (checkCovers).
+export const checkedRead = row => ({ existingHeightM: row?.existingHeightM ?? null, built: row?.built ?? null });
+// Whether a street's kept check stands for the buildings (features) that front the street now, each read from its
+// cell row (`rowOf(id)`). The estimate and the league both ask here, so they cannot read a row differently.
+export const checkStands = (result, features, rowOf) => checkCovers(result, features.map(feature => ({ id: feature.id, ...checkedRead(rowOf(feature.id)) })));
 
 // The plots in a box ({ bbox } → [{ id, geometry }]), for the street code's light planes, read a cell at a time
 // with readCell(cellBbox) and the last `keep` cells kept: a parcel source answers a cell in tens of seconds, and

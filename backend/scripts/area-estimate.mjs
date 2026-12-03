@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { createOverpassCellSource, PRIORITY } from '../buildings/osm-reference.js';
 import { moneyOf } from '../agents/mcp-compare.js';
 import proj4 from 'proj4';
-import { cellsOf, centreOf, inGeometry, factIdOf, judgeEligibility, existingHeightOf, extendedFeature, streetsOf, streetUnits, streetSlug, checkCovers, withSurveyHeight, createPacedFetch, createRetryingFetch, summarize, plotReader, tallestPassing, DESIGN_DETAILS } from '../area-estimate/estimate.js';
+import { cellsOf, centreOf, inGeometry, factIdOf, judgeEligibility, existingHeightOf, extendedFeature, streetsOf, streetUnits, streetSlug, checkStands, checkedRead, withSurveyHeight, createPacedFetch, createRetryingFetch, summarize, plotReader, tallestPassing, DESIGN_DETAILS } from '../area-estimate/estimate.js';
 
 const require = createRequire(import.meta.url);
 const Eligibility = require('../../frontend/js/planning/eligibility.js');
@@ -241,7 +241,7 @@ async function main() {
         const grouped = streetsOf(features, streets);
         const rowById = new Map(rows.map(r => [r.id, r]));
         // What a street's check reads of a building besides its outline: its measured height and its build date.
-        const readOf = id => ({ existingHeightM: rowById.get(id)?.existingHeightM ?? null, built: rowById.get(id)?.built ?? null });
+        const readOf = id => checkedRead(rowById.get(id));
         for (const r of rows) factsCache.set(r.id, r.contract);
         // The street code's reads (the constraint source's designations) answer within a second when they answer at
         // all, and at times hang until the source's own gateway gives up after two minutes (HTTP 504). So each is
@@ -301,7 +301,7 @@ async function main() {
             // that has gained or lost one, or whose houses have since been measured or dated, is checked again, and
             // so is one whose check had a failed read.
             let result = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-            if (result && !checkCovers(result, list.map(f => ({ id: f.id, ...readOf(f.id) })))) { log(`street ${name}: its kept check no longer stands; checked again`); result = null; }
+            if (result && !checkStands(result, list, id => rowById.get(id))) { log(`street ${name}: its kept check no longer stands; checked again`); result = null; }
             if (!result) {
                 designationsKept.clear();
                 const lines = unitById.get(name).lines;

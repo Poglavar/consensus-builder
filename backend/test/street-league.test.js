@@ -2,7 +2,7 @@
 // of one name are checked apart, only houses count, each house's standing under the code, the sums and the ranking.
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
-import { streetUnits, streetsOf, streetSlug, checkCovers, withSurveyHeight, createPacedFetch, createRetryingFetch, homesIn } from '../area-estimate/estimate.js';
+import { streetUnits, streetsOf, streetSlug, checkCovers, checkStands, checkedRead, withSurveyHeight, createPacedFetch, createRetryingFetch, homesIn } from '../area-estimate/estimate.js';
 import { DEFAULTS, houseLike, standingOf, buildPeriods, candidateOf, rank, leagueCsv } from '../area-estimate/street-league.js';
 
 const require = createRequire(import.meta.url);
@@ -104,6 +104,23 @@ describe('street units', () => {
         expect(checkCovers(kept, now({ from: 1900, to: 1949 }, null))).toBe(false);
         expect(checkCovers(kept, now({ from: 1930, to: null }, null))).toBe(false);
         expect(checkCovers(kept, now(null, null))).toBe(false);
+    });
+    it('judges a kept check against the cell rows of the buildings that front the street now, dates and heights alike', () => {
+        // What the estimate keeps of a row, and what the league reads back of it, is one reading.
+        const rows = new Map([
+            ['a', { id: 'a', existingHeightM: 7.2, built: { from: 1930, to: 1949 }, builtSource: 'energy-certificates', footprint: {} }],
+            ['b', { id: 'b', existingHeightM: null, built: null }]]);
+        const features = [{ id: 'a' }, { id: 'b' }];
+        expect(checkedRead(rows.get('a'))).toEqual({ existingHeightM: 7.2, built: { from: 1930, to: 1949 } });
+        expect(checkedRead(undefined)).toEqual({ existingHeightM: null, built: null });
+        const kept = { buildings: features.map(feature => ({ id: feature.id, ...checkedRead(rows.get(feature.id)), verdict: 'clear' })), errors: [] };
+        expect(checkStands(kept, features, id => rows.get(id))).toBe(true);
+        // A dated house keeps its street's check standing only for a reader that reads the date too.
+        expect(checkCovers(kept, features.map(feature => ({ id: feature.id, existingHeightM: rows.get(feature.id).existingHeightM })))).toBe(false);
+        const dated = new Map(rows).set('b', { id: 'b', existingHeightM: null, built: { from: 1950, to: 1966 } });
+        expect(checkStands(kept, features, id => dated.get(id))).toBe(false);
+        expect(checkStands(kept, [...features, { id: 'c' }], id => rows.get(id))).toBe(false);
+        expect(checkStands(null, features, id => rows.get(id))).toBe(false);
     });
     it('puts a height survey\'s measurement on a cell row in place of the facts\' height, and keeps why it measured none', () => {
         const row = { id: 'a', existingHeightM: 7, contract: {} };

@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { moneyOf } from '../agents/mcp-compare.js';
-import { streetUnits, streetsOf, streetSlug, checkCovers } from '../area-estimate/estimate.js';
+import { streetUnits, streetsOf, streetSlug, checkStands } from '../area-estimate/estimate.js';
 import { DEFAULTS, buildPeriods, candidateOf, rank, leagueCsv } from '../area-estimate/street-league.js';
 
 const require = createRequire(import.meta.url);
@@ -60,11 +60,11 @@ const priceOf = (addedM2, at) => {
     return { value: money.value, totalCost: money.totalCost, profit: money.profit };
 };
 // A street's kept check counts only while it covers the very buildings that front the street now, at the heights
-// they have now (else: unchecked, until the estimate is run again).
+// and with the build dates they have now (else: unchecked, until the estimate is run again).
 const candidates = units.map(unit => {
     const file = path.join(dir, 'streets', `${streetSlug(unit.id)}.json`);
     const kept = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-    return candidateOf({ unit, result: checkCovers(kept, fronted.get(unit.id).map(feature => ({ id: feature.id, existingHeightM: rows.get(feature.id)?.existingHeightM ?? null }))) ? kept : null, rows, set, priceOf, periods, options });
+    return candidateOf({ unit, result: checkStands(kept, fronted.get(unit.id), id => rows.get(id)) ? kept : null, rows, set, priceOf, periods, options });
 });
 const league = rank(candidates);
 const assumption = summary.strongSuburbsAssumed?.assumption || null;
