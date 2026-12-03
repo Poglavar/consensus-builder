@@ -195,6 +195,24 @@ describe('street league', () => {
         expect(houseLike({ footprintM2: null })).toBe(false);
         expect(houseLike({ footprintM2: 900 }, { houseMaxM2: 1000 })).toBe(true);
     });
+    it('does not count a block whose homes the certificates call flats as a house', () => {
+        // Wesley Close, Harrow: ten outlines of 222 m², each of seven to nine flats.
+        expect(houseLike({ footprintM2: 222, building: 'yes', dwellings: { homes: 8, kinds: { flat: 7, maisonette: 1 } } })).toBe(false);
+        expect(houseLike({ footprintM2: 120, dwellings: { homes: 2, kinds: { flat: 2 } } })).toBe(false);
+        // A terrace mapped as one outline, a house with one flat in it, and a house no certificate names stay houses.
+        expect(houseLike({ footprintM2: 222, building: 'yes', dwellings: { homes: 4, kinds: { house: 4 } } })).toBe(true);
+        expect(houseLike({ footprintM2: 140, dwellings: { homes: 2, kinds: { house: 1, flat: 1 } } })).toBe(true);
+        expect(houseLike({ footprintM2: 90, dwellings: { homes: 1, kinds: { bungalow: 1 } } })).toBe(true);
+        expect(houseLike({ footprintM2: 90, dwellings: null })).toBe(true);
+        // The league reads it from the building's facts: a street of such blocks has no houses to list.
+        const flats = id => [id, { id, footprint: null, building: 'yes', contract: { facts: { footprint_m2: { value: 222 }, dwellings: { value: { homes: 8, kinds: { flat: 8 } } } } } }];
+        const houses = id => [id, { id, footprint: null, building: 'yes', contract: { facts: { footprint_m2: { value: 110 }, dwellings: { value: { homes: 1, kinds: { house: 1 } } } } } }];
+        const street = (rows, ids) => candidateOf({ unit: { id: 'Test Close', name: 'Test Close', wayIds: ['w1'], lines: [[[0, 0], [0.001, 0]]] },
+            result: { buildings: ids.map(id => ({ id, verdict: 'unknown', failing: [], unknown: [] })) }, rows: new Map(rows), set: SS, priceOf: () => ({ value: 0, totalCost: 0, profit: 0 }) });
+        const ids = Array.from({ length: 10 }, (_, i) => `b${i}`);
+        expect(street(ids.map(flats), ids).houses).toBe(0);
+        expect(street(ids.map(houses), ids).houses).toBe(10);
+    });
     it('reads a house\'s standing from the code\'s own effects', () => {
         expect(standingOf(SS, { failing: ['ssListed'] })).toBe('excluded');
         expect(standingOf(SS, { failing: ['ssLightPlanes', 'ssPre1918'] })).toBe('excluded');

@@ -687,7 +687,10 @@ this app reads only that contract, never a source's own format. Each fact names 
 source's key and raw value; an unknown fact is unknown, never a default. "Built" is a span of
 years, so a date known only as "before 1913" still decides a rule about 1918. Footprint area and
 row size (how many buildings are joined to it by shared walls of at least 1.5 m) come from the
-source's geometry. OpenStreetMap
+source's geometry. `dwellings` counts the homes a building register describes in the outline by
+what it calls them (house, flat, maisonette, bungalow, park home), so far from the energy
+certificates of England and Wales: only homes with a certificate count, so it is a floor on the
+homes in the building, not their number. OpenStreetMap
 buildings are answered from OpenStreetMap through Overpass, a few minutes behind edits, and a missing fact is added there by whoever
 needs it (`building:parapet=yes|no` for a parapet along the whole street front). Croatian
 cadastre buildings are to join the same contract.

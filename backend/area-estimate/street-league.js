@@ -12,12 +12,16 @@ export const DEFAULTS = Object.freeze({ houseMinM2: 35, houseMaxM2: 300, minHous
 // OpenStreetMap building values that are dwelling houses; 'yes' and a missing value are decided by the footprint.
 const HOUSE_TAGS = new Set(['house', 'detached', 'semidetached_house', 'terrace', 'bungalow', 'residential']);
 
-// A mapped building that is a house (or a pair of semi-detached houses mapped as one): its footprint is a house's
-// and its tag, where the cell kept one, is a house's or says nothing.
-export function houseLike({ footprintM2, building = null }, options = {}) {
+// A mapped building that is a house (or a pair of semi-detached houses mapped as one): its footprint is a house's,
+// its tag, where the cell kept one, is a house's or says nothing, and the homes a building register describes in
+// it (`dwellings`: the building facts' { homes, kinds }, from the energy certificates) are not mostly flats or
+// maisonettes. A building with no such homes on record is judged by its footprint and tag alone.
+export function houseLike({ footprintM2, building = null, dwellings = null }, options = {}) {
     const opts = { ...DEFAULTS, ...options };
     if (!finite(footprintM2) || footprintM2 < opts.houseMinM2 || footprintM2 > opts.houseMaxM2) return false;
-    return building === null || building === undefined || building === 'yes' || HOUSE_TAGS.has(building);
+    if (!(building === null || building === undefined || building === 'yes' || HOUSE_TAGS.has(building))) return false;
+    const flats = (dwellings?.kinds?.flat || 0) + (dwellings?.kinds?.maisonette || 0);
+    return !(finite(dwellings?.homes) && dwellings.homes > 0 && flats * 2 > dwellings.homes);
 }
 
 // Whose plots a waivable test protects: 'other' when its light plane rises from the plots of other streets (their
@@ -111,7 +115,7 @@ export function candidateOf({ unit, result, rows, set, priceOf, periods = null, 
     const buildings = result.buildings || [];
     const houses = buildings.filter(building => {
         const row = rows.get(building.id);
-        return houseLike({ footprintM2: row?.contract?.facts?.footprint_m2?.value ?? null, building: row?.building }, opts);
+        return houseLike({ footprintM2: row?.contract?.facts?.footprint_m2?.value ?? null, building: row?.building, dwellings: row?.contract?.facts?.dwellings?.value ?? null }, opts);
     });
     const standing = { clear: 0, possible: 0, beside: 0, waiver: 0, excluded: 0, breaks: 0 };
     const failing = {}, unknown = {}, otherPlots = new Set(), besidePlots = new Set();

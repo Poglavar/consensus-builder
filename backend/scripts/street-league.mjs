@@ -27,7 +27,8 @@ const USAGE = `Usage: node scripts/street-league.mjs --estimate <dir> [options]
   --min-houses N   the fewest houses a street needs to be listed (default ${DEFAULTS.minHouses})
   --top N          how many streets to print (default 25); the files hold them all
   Writes league.json and league.csv into the estimate's folder. A house is a mapped building of
-  ${DEFAULTS.houseMinM2}–${DEFAULTS.houseMaxM2} m²; a street is listed when at least ${Math.round(DEFAULTS.minHouseShare * 100)}% of its buildings are houses.`;
+  ${DEFAULTS.houseMinM2}–${DEFAULTS.houseMaxM2} m² whose homes, where energy certificates name them, are not mostly flats;
+  a street is listed when at least ${Math.round(DEFAULTS.minHouseShare * 100)}% of its buildings are houses.`;
 if (args.includes('--help') || args.includes('-h') || !opt('--estimate')) {
     console.log(USAGE);
     process.exit(args.includes('--help') || args.includes('-h') ? 0 : 1);

@@ -77,7 +77,9 @@ are in `backend/area-estimate/street-league.js`.
 
 - **Candidates:** streets of houses. A house is a mapped building of 35–300 m² whose
   OpenStreetMap tag, where the cell kept it, is a house's; a pair of semi-detached houses drawn as
-  one outline counts as one. A street is listed with at least 10 houses making up at least 80% of
+  one outline counts as one. A building most of whose homes the energy certificates call flats or
+  maisonettes is none (the building facts' `dwellings`); one no certificate names is judged by its
+  footprint and tag alone. A street is listed with at least 10 houses making up at least 80% of
   its buildings. The streets left out are counted by reason.
 - **Each house's standing**, from the code's own effects: clear, possible (nothing fails, a fact is
   unknown), needing the neighbour beside it (it fails only the plane from the plot beside, which
