@@ -166,7 +166,8 @@
 
     // One test → { id, cite, status: pass | fail | unknown | unchecked | notApplicable, value }.
     // The operators are a closed set: builtBetween, builtFrom, factIs, factIsNot, factAtLeast,
-    // factAtMost, atMostFact (a fact against a limit fact; a limit of false means no limit),
+    // factAtMost, atMostFact (a fact against a limit fact; a limit of false means no limit, and an
+    // unknown limit that is `atLeast` some value wherever it applies passes a fact within that),
     // boundAtMost and boundBelowFails (the fact is an upper bound of what the rule limits: a bound
     // within the maximum passes, one under the minimum fails, else unknown), gradeNotIn, notListed,
     // notInAreas (the designation datasets a building lies in), passWhenFact (passes when a fact
@@ -188,7 +189,10 @@
             case 'atMostFact': {
                 const limit = valueOf(facts, test.limit);
                 if (limit === false) return result('pass', value);
-                return !finite(value) || !finite(limit) ? result('unknown', finite(value) ? value : undefined) : { ...result(value <= limit ? 'pass' : 'fail', value), limit };
+                if (finite(value) && finite(limit)) return { ...result(value <= limit ? 'pass' : 'fail', value), limit };
+                // The limit is not known, but wherever it applies it allows at least `atLeast`: within that, a pass either way.
+                const atLeast = facts && facts[test.limit] ? facts[test.limit].atLeast : null;
+                return finite(value) && finite(atLeast) && value <= atLeast ? result('pass', value) : result('unknown', finite(value) ? value : undefined);
             }
             case 'boundAtMost': return !finite(value) ? result('unknown') : result(value <= test.max ? 'pass' : 'unknown', value);
             case 'boundBelowFails': return !finite(value) ? result('unknown') : result(value < test.min ? 'fail' : 'unknown', value);

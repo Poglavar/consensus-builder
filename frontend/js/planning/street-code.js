@@ -178,12 +178,14 @@
      * could still decide it either way the restriction is unknown. Where half the buildings along the
      * street (within `streetReachM`) already have more floors, the existing total applies instead,
      * which is not measured here: unknown.
-     * Returns { value: storeys | false (no restriction) | null, before1918, unknownDates, reason }.
+     * Returns { value: storeys | false (no restriction) | null, before1918, unknownDates, reason }. An unknown
+     * restriction also says `atLeast`: wherever it applies it allows at least the code's storeys (3, or the
+     * taller existing total), so a building within them is within it whatever the count turns out to be.
      */
     function historicLimit(set, { street, near }) {
         const h = set.historic;
-        if (!street) return { value: null, before1918: null, unknownDates: null, reason: 'noStreet' };
-        if (!Array.isArray(near)) return { value: null, before1918: null, unknownDates: null, reason: 'buildingsUnread' };
+        if (!street) return { value: null, before1918: null, unknownDates: null, reason: 'noStreet', atLeast: h.storeys };
+        if (!Array.isArray(near)) return { value: null, before1918: null, unknownDates: null, reason: 'buildingsUnread', atLeast: h.storeys };
         const origin = street[0][0], project = projector(origin[0], origin[1]);
         const lines = street.map(line => line.map(project));
         const apart = building => areaToLines(ringsOf(building.geometry).map(polygon => polygon.map(ring => ring.map(project))), lines, h.reachM);
@@ -199,11 +201,11 @@
         }
         const counts = { before1918: before, unknownDates: unknown };
         if (before + unknown < h.count) return { value: false, ...counts, reason: null };
-        if (before < h.count) return { value: null, ...counts, reason: 'datesUnknown' };
+        if (before < h.count) return { value: null, ...counts, reason: 'datesUnknown', atLeast: h.storeys };
         const taller = along.filter(b => finite(b.storeys) && b.storeys > h.storeys + h.setbacks).length;
         const unsure = along.filter(b => !finite(b.storeys)).length;
-        if (along.length && taller * 2 >= along.length) return { value: null, ...counts, reason: 'existingTotal' };
-        if (along.length && (taller + unsure) * 2 >= along.length) return { value: null, ...counts, reason: 'storeysUnknown' };
+        if (along.length && taller * 2 >= along.length) return { value: null, ...counts, reason: 'existingTotal', atLeast: h.storeys };
+        if (along.length && (taller + unsure) * 2 >= along.length) return { value: null, ...counts, reason: 'storeysUnknown', atLeast: h.storeys };
         return { value: h.storeys, ...counts, reason: null };
     }
 
@@ -228,7 +230,8 @@
             { cap: cap.value ?? cap.bound ?? '?', density: lowest?.densityPerHa != null ? Math.round(lowest.densityPerHa) : '?', area: lowest ? `${lowest.name || lowest.code}` : '?' },
             cap.value === null && finite(cap.bound) ? { bound: cap.bound } : {});
         facts.historic_storeys = derived(historic.value === null ? `historicUnknown.${historic.reason}` : historic.value === false ? 'historicNone' : 'historicCap',
-            historic.value, { storeys: set.historic.storeys, setbacks: set.historic.setbacks, count: historic.before1918 ?? '?', unknown: historic.unknownDates ?? '?' });
+            historic.value, { storeys: set.historic.storeys, setbacks: set.historic.setbacks, count: historic.before1918 ?? '?', unknown: historic.unknownDates ?? '?' },
+            historic.value === null && finite(historic.atLeast) ? { atLeast: historic.atLeast } : {});
         facts.proposed_setbacks = derived('proposedSetbacks', building.setbacks, { setbacks: building.setbacks });
         // Para 31 allows one setback storey everywhere, para 32 a second where the cap is 4 or 5.
         const second = finite(cap.value) ? cap.value >= set.setbacks.second.minCap : null;

@@ -809,6 +809,7 @@ The first is `gb-strong-suburbs-street-code@2021`, Strong Suburbs (Hughes and So
 - **Historic streets (37):** ten or more buildings built before 1918 within 100 m of the street limit it
   to 3+1 storeys; undated buildings that could change the count leave it unknown; where half the
   buildings along the street (within 40 m) already exceed it, the existing total applies (not measured).
+  A building of at most 3 storeys passes while the limit is unknown, since no outcome would bar it.
 - **Light planes (35, 52), waivable:** from the boundary of each plot near the plan that is not on the
   voted street, 45° on a line running north of due east or west, else 35° plus a ninth of its angle from
   due south (35); 70° from the boundary of a neighbour whose house is not attached (52).

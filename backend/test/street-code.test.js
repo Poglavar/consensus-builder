@@ -145,6 +145,25 @@ describe('Strong Suburbs street code', () => {
         // Half the street already over 3+1: the existing total applies, which is not measured.
         expect(StreetCode.historicLimit(set, { street, near: near(10, old, 5) })).toMatchObject({ value: null, reason: 'existingTotal' });
     });
+    it('passes a building within 3 storeys while the historic limit is unknown, since no outcome would bar it (para 37)', () => {
+        // Whatever the unknown turns out to be (no limit, 3+1, or a taller existing total), three storeys are within it.
+        const undated = Array.from({ length: 10 }, (_, i) => ({ id: `w${i}`, geometry: box(i * 8, 20, i * 8 + 6, 28), built: null, storeys: 2 }));
+        const unknown = StreetCode.historicLimit(set, { street, near: undated });
+        expect(unknown).toMatchObject({ value: null, reason: 'datesUnknown', atLeast: 3 });
+        expect(StreetCode.historicLimit(set, { street: null, near: undated })).toMatchObject({ value: null, reason: 'noStreet', atLeast: 3 });
+        expect(StreetCode.historicLimit(set, { street, near: null })).toMatchObject({ value: null, reason: 'buildingsUnread', atLeast: 3 });
+        const test = set.tests.find(entry => entry.id === 'ssHistoric');
+        const judge = (storeys, limit) => Eligibility.evaluate({ ...set, tests: [test] }, { proposed_storeys: { value: storeys }, historic_storeys: limit }).tests[0].status;
+        const open = { value: null, atLeast: 3 };
+        expect(judge(2, open)).toBe('pass');
+        expect(judge(3, open)).toBe('pass');
+        expect(judge(4, open)).toBe('unknown');
+        expect(judge(null, open)).toBe('unknown');
+        // An unknown limit that says nothing more decides nothing; a known one decides as before.
+        expect(judge(2, { value: null })).toBe('unknown');
+        expect(judge(4, { value: 3 })).toBe('fail');
+        expect(judge(4, { value: false })).toBe('pass');
+    });
     // A row's houses, a single building and a parcel-based one are buildings like a block's: each is judged.
     it('judges the buildings of every typology, not only blocks', () => {
         const typed = type => ({ ...house(), properties: { ...house().properties, type } });
