@@ -111,6 +111,23 @@ export function createRetryingFetch({ fetchImpl, attempts = 3, gapMs = 20000, lo
     };
 }
 
+// One street's reads of a source through `ask` (async, any arguments): each distinct question is asked once, and
+// none at all once an ask has failed. A street's check with a failed read is not kept, so the questions left would
+// only wait out the same dead source one after another. `reset()` starts the next street.
+export function onceUntilFailure(ask) {
+    let kept = new Map(), down = null;
+    const read = async (...args) => {
+        if (down) throw down;
+        const key = JSON.stringify(args);
+        if (!kept.has(key)) {
+            try { kept.set(key, await ask(...args)); } catch (error) { down = error; throw error; }
+        }
+        return kept.get(key);
+    };
+    read.reset = () => { kept = new Map(); down = null; };
+    return read;
+}
+
 // A fetch that asks one service no faster than it allows: each request starts at least `gapMs` after the one
 // before, one at a time, and a refusal for asking too often (HTTP 429) waits `coolMs` and asks again, `refusals`
 // times at most, before the refusal is handed back. `wait(ms)` and `now()` are passed in by tests.

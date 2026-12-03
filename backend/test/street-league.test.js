@@ -2,7 +2,7 @@
 // of one name are checked apart, only houses count, each house's standing under the code, the sums and the ranking.
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
-import { streetUnits, streetsOf, streetSlug, checkCovers, checkStands, checkedRead, withSurveyHeight, createPacedFetch, createRetryingFetch, homesIn } from '../area-estimate/estimate.js';
+import { streetUnits, streetsOf, streetSlug, checkCovers, checkStands, checkedRead, onceUntilFailure, withSurveyHeight, createPacedFetch, createRetryingFetch, homesIn } from '../area-estimate/estimate.js';
 import { DEFAULTS, houseLike, standingOf, buildPeriods, candidateOf, rank, leagueCsv } from '../area-estimate/street-league.js';
 
 const require = createRequire(import.meta.url);
@@ -93,6 +93,26 @@ describe('street units', () => {
         waits.length = 0;
         expect((await fetchWith([new Error('socket hang up'), 200])('https://example.org/x')).status).toBe(200);
         await expect(fetchWith([new Error('a'), new Error('b'), new Error('c')])('https://example.org/x')).rejects.toThrow('c');
+    });
+    it('asks a street\'s source once per question, and not again in that street once it has failed', async () => {
+        const asked = [];
+        let down = false;
+        const read = onceUntilFailure(async (geometry, datasets) => { asked.push(geometry); if (down) throw new Error('Constraint source HTTP 504'); return [`${geometry}:${datasets.length}`]; });
+        expect(await read('a', ['x'])).toEqual(['a:1']);
+        expect(await read('a', ['x'])).toEqual(['a:1']);
+        expect(asked).toEqual(['a']);
+        // The source goes down on house b: houses c and d of the same street are not asked, and fail as b did.
+        down = true;
+        await expect(read('b', ['x'])).rejects.toThrow('HTTP 504');
+        await expect(read('c', ['x'])).rejects.toThrow('HTTP 504');
+        await expect(read('a', ['x'])).rejects.toThrow('HTTP 504');
+        expect(asked).toEqual(['a', 'b']);
+        // The next street asks again, and nothing of the street before is kept.
+        down = false;
+        read.reset();
+        expect(await read('c', ['x'])).toEqual(['c:1']);
+        expect(await read('a', ['x'])).toEqual(['a:1']);
+        expect(asked).toEqual(['a', 'b', 'c', 'a']);
     });
     it('sends a street back to be checked when a house has been dated since, or dated otherwise', () => {
         const kept = { buildings: [{ id: 'a', existingHeightM: 7.2, built: { from: 1930, to: 1949 } }, { id: 'b', existingHeightM: 7 }] };
