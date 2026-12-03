@@ -684,7 +684,8 @@ describe('panel HTML', () => {
         expect($('[data-record-about-place]').text()).toBe('Street: Calbourne Avenue · Both sides');
         expect($('[data-record-about-voters]').text()).toBe('3 residents in 2 households hold a voting code.');
         expect($('[data-record-about-code]').text()).toContain('Rules: Strong Suburbs street code');
-        expect($('[data-record-about-check]').text()).toBe('Checked on 28 Nov 2026: 0 of 1 buildings meet the code, 0 break it, 1 not known yet.');
+        expect($('[data-record-about-check]').text()).toBe('Checked against Strong Suburbs street code on 28 Nov 2026 (buildings: 1):');
+        expect($('[data-record-about-verdicts] li').map((_, li) => $(li).text()).get()).toEqual(['Not known yet: 1']);
         expect($('[data-record-about-buildings] .record-about__buildings > li > span').text()).toBe('Building way/1');
         expect($('[data-record-about-rule]').text()).toBe('Ballot rule: Street vote — Strong Suburbs');
         expect($('[data-record-about-deadline]').text()).toBe('Deadline: 31 Jan 2027');

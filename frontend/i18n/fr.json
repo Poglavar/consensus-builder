@@ -10472,9 +10472,10 @@
         "moreDescriptions": "Autres descriptions ({{count}})",
         "voters": "{{residents}} résidents de {{households}} foyers détiennent un code de vote.",
         "rules": "Règles : {{code}}",
-        "checked": "Vérifié le {{date}} : {{summary}}.",
-        "waivable": "{{count}} le respectent si les voisins y renoncent",
-        "excluded": "{{count}} en sont exclus",
+        "checked": "Vérifié selon {{code}} le {{date}} (bâtiments : {{total}}) :",
+        "checkedUndated": "Vérifié selon {{code}} (bâtiments : {{total}}) :",
+        "waivers": "Renonciations de voisins nécessaires : {{tests}}.",
+        "needsWaiver": "nécessite la renonciation d’un voisin : {{tests}}",
         "excludedBy": "exclu par {{tests}}",
         "buildings": "Résultat de chaque bâtiment"
     },

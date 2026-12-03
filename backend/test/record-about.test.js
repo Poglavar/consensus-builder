@@ -52,20 +52,29 @@ describe('the recorded check of a vote', () => {
             counts: { meets: 0, breaks: 0, excluded: 0, unknown: 2, waivable: 0 } });
         expect(check.groups.map(group => group.verdict)).toEqual(['unknown']);
         expect(check.groups[0].buildings[0].unknown).toEqual([{ id: 'ssPre1918', cite: '13' }, { id: 'ssLightPlanes', cite: '35' }]);
-        expect(about.checkSentence(check, tr)).toBe('Checked on 28 Nov 2026: 0 of 2 buildings meet the code, 0 break it, 2 not known yet.');
+        // The opening names the code and the number of buildings; only the verdicts that occur are counted.
+        expect(about.checkSentence(check, tr)).toBe('Checked against Strong Suburbs street code on 28 Nov 2026 (buildings: 2):');
+        expect(about.verdictCounts(check, tr)).toEqual([['unknown', 'Not known yet: 2']]);
+        expect(about.waiversSentence(check, tr)).toBe('');
     });
 
     it('says how many buildings meet the code only if neighbours waive, and which tests they fail', () => {
         const check = about.recordedCheck(createMews);
         expect(check.counts).toMatchObject({ waivable: 2, meets: 0 });
-        expect(about.checkSentence(check, tr)).toBe('Checked on 28 Nov 2026: 0 of 2 buildings meet the code, 0 break it, 0 not known yet, 2 meet it if neighbours waive.');
+        // No "0 of 2 buildings meet the code": the reader is told what the neighbours are asked to waive.
+        expect(about.checkSentence(check, tr)).toBe('Checked against Create Mews block plan code on 28 Nov 2026 (buildings: 2):');
+        expect(about.verdictCounts(check, tr)).toEqual([['waivable', 'Meets the code if neighbours waive: 2']]);
+        expect(check.waivers).toEqual([{ id: 'cmPlotPlane', cite: '26e', buildings: 2 }, { id: 'cmPrivacyPlane', cite: '26f', buildings: 2 }]);
+        expect(about.waiversSentence(check, tr)).toBe('Neighbours’ waivers needed: 26e Under the 70° planes from the other plots (2); 26f Under the 40° privacy planes from the other plots (2).');
         const $ = load(about.aboutHtml(about.aboutOf({ voting: createMews }), tr));
+        expect($('[data-record-about-verdicts] li').map((_, li) => $(li).text()).get()).toEqual(['Meets the code if neighbours waive: 2']);
+        expect($('[data-record-about-waivers]').text()).toContain('26e Under the 70° planes from the other plots (2)');
         const group = $('[data-record-about-buildings] li[data-verdict="waivable"]');
         expect(group.find('> strong').text()).toBe('Meets the code if neighbours waive (2)');
         const first = group.find('.record-about__buildings > li').first();
         expect(first.find('> span').text()).toBe('New building 1 of design 1');
         expect(first.find('.record-about__tests li').map((_, li) => $(li).text()).get()).toEqual([
-            'fails 26e Under the 70° planes from the other plots; 26f Under the 40° privacy planes from the other plots',
+            'needs a neighbour’s waiver: 26e Under the 70° planes from the other plots; 26f Under the 40° privacy planes from the other plots',
             'unknown 26h At most 9 m above the block’s tallest building']);
     });
 
@@ -74,7 +83,8 @@ describe('the recorded check of a vote', () => {
         expect(check).toMatchObject({ kind: 'eligibility', total: 2, counts: { eligible: 1, ineligible: 1, unknown: 0 } });
         expect(check.groups.map(group => group.verdict)).toEqual(['ineligible', 'eligible']);
         expect(check.groups[0].buildings[0].failing).toEqual([{ id: 'parapet', cite: '17.2' }]);
-        expect(about.checkSentence(check, tr)).toBe('Checked on 30 Nov 2026: 1 of 2 covered houses eligible.');
+        expect(about.checkSentence(check, tr)).toBe('Checked against Mansard storey (Living Tradition) on 30 Nov 2026 (buildings: 2):');
+        expect(about.verdictCounts(check, tr)).toEqual([['eligible', 'Eligible: 1'], ['ineligible', 'Not eligible: 1']]);
         const $ = load(about.aboutHtml(about.aboutOf({ voting: livingTradition }), tr));
         const failing = $('li[data-verdict="ineligible"] .record-about__buildings > li');
         expect(failing.find('> span').text()).toBe('Building way/71340998');
@@ -113,7 +123,9 @@ describe('the reader\'s summary', () => {
         expect($('[data-record-about-code]')).toHaveLength(1);
         expect($('[data-record-about-code]').text()).toContain('Rules: Strong Suburbs street code');
         expect($('[data-record-about-code] a').attr('href')).toBe('https://policyexchange.org.uk/wp-content/uploads/2022/10/Strong-Suburbs.pdf');
-        expect($('[data-record-about-check]').text()).toBe('Checked on 28 Nov 2026: 0 of 2 buildings meet the code, 0 break it, 2 not known yet.');
+        expect($('[data-record-about-check]').text()).toBe('Checked against Strong Suburbs street code on 28 Nov 2026 (buildings: 2):');
+        expect($('[data-record-about-verdicts] li').map((_, li) => $(li).text()).get()).toEqual(['Not known yet: 2']);
+        expect($('[data-record-about-waivers]')).toHaveLength(0);
         expect($('[data-record-about-buildings] summary').text()).toBe('How each building fares');
         expect($('[data-record-about-rule]').text()).toBe('Ballot rule: Street vote — Strong Suburbs');
         expect($('[data-record-about-rule-source]').text()).toContain('at least 60% of votes cast in favour');
@@ -122,7 +134,7 @@ describe('the reader\'s summary', () => {
         // The order a reader meets them in.
         expect($('[data-record-about] > *').map((_, el) => Object.keys(el.attribs).find(name => name.startsWith('data-record-about')) || el.tagName).get())
             .toEqual(['data-record-about-description', 'data-record-about-place', 'data-record-about-voters', 'data-record-about-code', 'data-record-about-check',
-                'data-record-about-buildings', 'data-record-about-rule', 'data-record-about-rule-source', 'data-record-about-deadline']);
+                'data-record-about-verdicts', 'data-record-about-buildings', 'data-record-about-rule', 'data-record-about-rule-source', 'data-record-about-deadline']);
     });
 
     it('names the block of a block vote', () => {

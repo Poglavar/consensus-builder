@@ -10589,9 +10589,10 @@
         "moreDescriptions": "Ещё описания ({{count}})",
         "voters": "Код для голосования есть у жителей: {{residents}}, домохозяйств: {{households}}.",
         "rules": "Правила: {{code}}",
-        "checked": "Проверено {{date}}: {{summary}}.",
-        "waivable": "{{count}} соответствуют, если соседи откажутся",
-        "excluded": "{{count}} исключены кодексом",
+        "checked": "Проверено по: {{code}}, {{date}} (зданий: {{total}}):",
+        "checkedUndated": "Проверено по: {{code}} (зданий: {{total}}):",
+        "waivers": "Нужны отказы соседей: {{tests}}.",
+        "needsWaiver": "нужен отказ соседа: {{tests}}",
         "excludedBy": "исключено по {{tests}}",
         "buildings": "Как проходит каждое здание"
     },

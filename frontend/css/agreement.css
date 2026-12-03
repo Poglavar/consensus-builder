@@ -776,7 +776,7 @@ button.apartment-round-overview__level:focus-visible { outline: 2px solid var(--
    descriptions in body text, then short muted lines and the recorded check's disclosure. */
 .record-about p { margin: 0; overflow-wrap: anywhere; }
 .record-about .agreement-panel-disclosure > :not(summary) { margin-block-end: var(--cb-space-2); }
-.record-about__groups, .record-about__buildings, .record-about__tests { margin: 0; padding-inline-start: var(--cb-space-4); font-size: var(--cb-text-sm); }
+.record-about__groups, .record-about__buildings, .record-about__tests, .record-about__verdicts { margin: 0; padding-inline-start: var(--cb-space-4); font-size: var(--cb-text-sm); }
 .record-about__groups { padding-inline-start: 0; list-style: none; display: grid; gap: var(--cb-space-2); }
 .record-about__tests { color: var(--cb-text-muted); }
 

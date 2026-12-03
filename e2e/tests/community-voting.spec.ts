@@ -830,7 +830,10 @@ test('a published block vote tells its reader what is proposed, who votes, under
   await expect(about.locator('[data-record-about-place]')).toHaveText('The vote covers the block of 3 plots that holds the plan’s land.');
   await expect(about.locator('[data-record-about-voters]')).toHaveText('2 residents in 2 households hold a voting code.');
   await expect(about.locator('[data-record-about-code]')).toContainText('Rules: Create Mews block plan code');
-  await expect(about.locator('[data-record-about-check]')).toHaveText(`Checked on ${await pageDate(page, '2026-11-28T16:11:03.430Z')}: 0 of 1 buildings meet the code, 0 break it, 0 not known yet, 1 meet it if neighbours waive.`);
+  // The check names its code, counts only the verdicts that occur and says what the neighbours are asked to waive.
+  await expect(about.locator('[data-record-about-check]')).toHaveText(`Checked against Create Mews block plan code on ${await pageDate(page, '2026-11-28T16:11:03.430Z')} (buildings: 1):`);
+  await expect(about.locator('[data-record-about-verdicts] li')).toHaveText(['Meets the code if neighbours waive: 1']);
+  await expect(about.locator('[data-record-about-waivers]')).toHaveText('Neighbours’ waivers needed: 26e Under the 70° planes from the other plots (1).');
   await expect(about.locator('[data-record-about-rule]')).toHaveText('Ballot rule: Block vote — Create Mews');
   await expect(about.locator('[data-record-about-rule-source]')).toContainText('at least two-thirds of eligible voters vote in favour');
   await expect(about.locator('[data-record-about-deadline]')).toHaveText(`Deadline: ${await pageDate(page, '2027-01-31T12:00:00.000Z')}`);
@@ -840,7 +843,7 @@ test('a published block vote tells its reader what is proposed, who votes, under
   const building = buildings.locator('li[data-verdict="waivable"]');
   await expect(building.locator('> strong')).toHaveText('Meets the code if neighbours waive (1)');
   await expect(building.locator('.record-about__buildings > li > span')).toHaveText('New building 1 of design 1');
-  await expect(building.locator('.record-about__tests li')).toHaveText(['fails 26e Under the 70° planes from the other plots', 'unknown 26h At most 9 m above the block’s tallest building']);
+  await expect(building.locator('.record-about__tests li')).toHaveText(['needs a neighbour’s waiver: 26e Under the 70° planes from the other plots', 'unknown 26h At most 9 m above the block’s tallest building']);
   // It opens the Actions page, above the actions, and gives way on the other pages.
   expect(await about.evaluate(el => !!(el.compareDocumentPosition(el.parentElement!.querySelector('.agreement-panel-actions')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await openAgreementDecision(page);

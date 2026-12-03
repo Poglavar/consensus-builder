@@ -10493,9 +10493,10 @@
         "moreDescriptions": "Más descripciones ({{count}})",
         "voters": "{{residents}} residentes de {{households}} hogares tienen un código de votación.",
         "rules": "Reglas: {{code}}",
-        "checked": "Comprobado el {{date}}: {{summary}}.",
-        "waivable": "{{count}} lo cumplen si los vecinos renuncian",
-        "excluded": "{{count}} quedan excluidos por él",
+        "checked": "Comprobado según {{code}} el {{date}} (edificios: {{total}}):",
+        "checkedUndated": "Comprobado según {{code}} (edificios: {{total}}):",
+        "waivers": "Renuncias de vecinos necesarias: {{tests}}.",
+        "needsWaiver": "necesita la renuncia de un vecino: {{tests}}",
         "excludedBy": "excluido por {{tests}}",
         "buildings": "Cómo queda cada edificio"
     },

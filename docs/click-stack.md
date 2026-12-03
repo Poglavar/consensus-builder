@@ -107,8 +107,10 @@ this bar, retaining their editors, controls, loading behavior and state:
   agreements. Actions opens with the before / after picture, then the same reader's summary as a
   plan's, followed by the actions; a vote's summary also says where it is held (its street or
   block), how many residents in how many households hold a voting code, the check of the code the
-  vote records (counts by verdict, the date checked, and **How each building fares** with each
-  building's failing, excluding and unknown tests by paragraph), its ballot rule with its
+  vote records (the code by name, the date checked, the number of buildings under each verdict
+  that occurs, the tests neighbours are asked to waive with the buildings each concerns, and
+  **How each building fares** with each building's failing, waivable, excluding and unknown tests
+  by paragraph), its ballot rule with its
   thresholds and source, and its deadline. The summary shows the record as it is and reads nothing
   from the network; without descriptions it names the plan and its number of designs. **See plan**
   is first in the actions and opens the exact plan's Actions. Decisions groups

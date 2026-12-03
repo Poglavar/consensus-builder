@@ -10465,9 +10465,10 @@
         "moreDescriptions": "Тағы сипаттамалар ({{count}})",
         "voters": "Дауыс беру коды бар тұрғындар: {{residents}}, үй шаруашылықтары: {{households}}.",
         "rules": "Ережелер: {{code}}",
-        "checked": "Тексерілген күні {{date}}: {{summary}}.",
-        "waivable": "{{count}} көршілер бас тартса, сай келеді",
-        "excluded": "{{count}} кодекстен шығарылған",
+        "checked": "Тексерілді: {{code}}, {{date}} (ғимараттар: {{total}}):",
+        "checkedUndated": "Тексерілді: {{code}} (ғимараттар: {{total}}):",
+        "waivers": "Көршілердің бас тартуы қажет: {{tests}}.",
+        "needsWaiver": "көршінің бас тартуы қажет: {{tests}}",
         "excludedBy": "шығарылған: {{tests}}",
         "buildings": "Әр ғимараттың нәтижесі"
     },

@@ -10465,9 +10465,10 @@
         "moreDescriptions": "More descriptions ({{count}})",
         "voters": "{{residents}} residents in {{households}} households hold a voting code.",
         "rules": "Rules: {{code}}",
-        "checked": "Checked on {{date}}: {{summary}}.",
-        "waivable": "{{count}} meet it if neighbours waive",
-        "excluded": "{{count}} are excluded by it",
+        "checked": "Checked against {{code}} on {{date}} (buildings: {{total}}):",
+        "checkedUndated": "Checked against {{code}} (buildings: {{total}}):",
+        "waivers": "Neighbours’ waivers needed: {{tests}}.",
+        "needsWaiver": "needs a neighbour’s waiver: {{tests}}",
         "excludedBy": "excluded by {{tests}}",
         "buildings": "How each building fares"
     },

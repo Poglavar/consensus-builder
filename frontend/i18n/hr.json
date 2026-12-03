@@ -10522,9 +10522,10 @@
         "moreDescriptions": "Još opisa ({{count}})",
         "voters": "Kod za glasanje ima {{residents}} stanovnika u {{households}} kućanstava.",
         "rules": "Pravila: {{code}}",
-        "checked": "Provjereno {{date}}: {{summary}}.",
-        "waivable": "{{count}} ga zadovoljava ako se susjedi odreknu",
-        "excluded": "{{count}} kod isključuje",
+        "checked": "Provjereno prema: {{code}}, {{date}} (zgrada: {{total}}):",
+        "checkedUndated": "Provjereno prema: {{code}} (zgrada: {{total}}):",
+        "waivers": "Potrebna su odricanja susjeda: {{tests}}.",
+        "needsWaiver": "potrebno odricanje susjeda: {{tests}}",
         "excludedBy": "isključeno zbog {{tests}}",
         "buildings": "Kako prolazi svaka zgrada"
     },

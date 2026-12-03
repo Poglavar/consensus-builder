@@ -31,6 +31,9 @@
     // The order a reader meets the verdicts in: what holds the vote back first, what passes last.
     const CODE_ORDER = ['breaks', 'excluded', 'waivable', 'unknown', 'meets'];
     const HOUSE_ORDER = ['ineligible', 'unknown', 'eligible'];
+    // The order the counts are read in: what stands as drawn first, then what a neighbour or a fact still decides.
+    const CODE_COUNT_ORDER = ['meets', 'waivable', 'unknown', 'breaks', 'excluded'];
+    const HOUSE_COUNT_ORDER = ['eligible', 'unknown', 'ineligible'];
     const MAX_SHOWN_DESCRIPTIONS = 3;
 
     // The designs' authored descriptions, trimmed, each exact text once, in the designs' order.
@@ -64,8 +67,12 @@
             const byId = id => ({ id, cite: set.tests.find(test => test.id === id)?.cite || '' });
             const buildings = rows(code.buildings).map(row => ({ verdict: row.verdict, factId: row.factId || null, kind: row.kind, design: row.design, index: row.index,
                 failing: list(row.failing).map(byId), excluded: list(row.excluded).map(byId), unknown: list(row.unknown).map(byId) }));
-            return { kind: 'streetCode', set: { id: set.id, version: set.version }, checkedAt: code.checkedAt || null, total: buildings.length,
-                counts: counts(CODE_ORDER, buildings), groups: group(CODE_ORDER, buildings) };
+            // The tests a neighbour may waive that some building fails, in the code's order, with how many buildings fail each.
+            const waivers = set.tests.filter(test => test.effect === 'waivable')
+                .map(test => ({ id: test.id, cite: test.cite || '', buildings: buildings.filter(row => row.failing.some(failed => failed.id === test.id)).length }))
+                .filter(test => test.buildings);
+            return { kind: 'streetCode', set: { id: set.id, version: set.version, name: set.text?.name || set.id }, checkedAt: code.checkedAt || null, total: buildings.length,
+                counts: counts(CODE_ORDER, buildings), groups: group(CODE_ORDER, buildings), waivers };
         }
         const houses = voting && voting.eligibility;
         if (houses && houses.set && Array.isArray(houses.houses)) {
@@ -75,8 +82,8 @@
             const byCite = cite => ({ id: set.tests.find(test => test.cite === cite)?.id || null, cite });
             const buildings = rows(houses.houses).map(row => ({ verdict: row.verdict, factId: row.id || null, kind: 'existing',
                 failing: list(row.failing).map(byCite), excluded: [], unknown: list(row.unknown).map(byCite) }));
-            return { kind: 'eligibility', set: { id: set.id, version: set.version }, checkedAt: houses.checkedAt || null, total: buildings.length,
-                counts: counts(HOUSE_ORDER, buildings), groups: group(HOUSE_ORDER, buildings) };
+            return { kind: 'eligibility', set: { id: set.id, version: set.version, name: set.text?.name || set.id }, checkedAt: houses.checkedAt || null, total: buildings.length,
+                counts: counts(HOUSE_ORDER, buildings), groups: group(HOUSE_ORDER, buildings), waivers: [] };
         }
         return null;
     }
@@ -132,31 +139,44 @@
         unknown: tr => tr('voting.eligibility.verdict.unknown', 'Unknown')
     };
 
-    // The recorded check in one sentence, the editor's words with the verdicts it leaves out added.
-    function checkSentence(check, tr = t) {
-        const c = check.counts;
-        const summary = check.kind === 'streetCode'
-            ? [tr('voting.streetCode.summary', '{{eligible}} of {{total}} buildings meet the code, {{ineligible}} break it, {{unknown}} not known yet',
-                { eligible: c.meets, total: check.total, ineligible: c.breaks, unknown: c.unknown }),
-            c.waivable ? tr('recordAbout.waivable', '{{count}} meet it if neighbours waive', { count: c.waivable }) : '',
-            c.excluded ? tr('recordAbout.excluded', '{{count}} are excluded by it', { count: c.excluded }) : ''].filter(Boolean).join(', ')
-            : tr('voting.eligibility.summary', '{{eligible}} of {{total}} covered houses eligible', { eligible: c.eligible, total: check.total });
-        const date = check.checkedAt ? formatApi().formatDate(check.checkedAt) : '';
-        return date ? tr('recordAbout.checked', 'Checked on {{date}}: {{summary}}.', { date, summary }) : `${summary}.`;
-    }
-
     // A code's and its tests' names, in the building card's words (planningViews.eligibility.*).
     const planningText = (key, fallback, tr) => tr(`planningViews.eligibility.${key}`, fallback);
+    const testText = (test, tr) => [test.cite, test.id ? planningText(`test.${test.id}`, test.id, tr) : ''].filter(Boolean).join(' ');
 
     function testsText(tests, tr) {
-        return tests.map(test => [test.cite, test.id ? planningText(`test.${test.id}`, test.id, tr) : ''].filter(Boolean).join(' ')).join('; ');
+        return tests.map(test => testText(test, tr)).join('; ');
+    }
+
+    // The line that opens the recorded check: the code it was made against by name, when, and of how many buildings.
+    function checkSentence(check, tr = t) {
+        const params = { code: planningText(`set.${check.set.id}`, check.set.name, tr), total: check.total,
+            date: check.checkedAt ? formatApi().formatDate(check.checkedAt) : '' };
+        return params.date ? tr('recordAbout.checked', 'Checked against {{code}} on {{date}} (buildings: {{total}}):', params)
+            : tr('recordAbout.checkedUndated', 'Checked against {{code}} (buildings: {{total}}):', params);
+    }
+
+    // How many buildings stand under each verdict that occurs (none is listed with a zero), as [verdict, text].
+    function verdictCounts(check, tr = t) {
+        const street = check.kind === 'streetCode';
+        const words = street ? CODE_VERDICT : HOUSE_VERDICT;
+        return (street ? CODE_COUNT_ORDER : HOUSE_COUNT_ORDER).filter(verdict => check.counts[verdict])
+            .map(verdict => [verdict, `${words[verdict](tr)}: ${check.counts[verdict]}`]);
+    }
+
+    // What the neighbours are asked to waive: each waivable test some building fails, with the number of buildings.
+    function waiversSentence(check, tr = t) {
+        if (!check.waivers.length) return '';
+        return tr('recordAbout.waivers', 'Neighbours’ waivers needed: {{tests}}.',
+            { tests: check.waivers.map(test => `${testText(test, tr)} (${test.buildings})`).join('; ') });
     }
 
     // Each building of the recorded check, grouped by verdict, with what it fails, is excluded by or leaves unknown.
     function buildingsHtml(check, tr = t) {
         const words = check.kind === 'streetCode' ? CODE_VERDICT : HOUSE_VERDICT;
+        const waivable = new Set(check.waivers.map(test => test.id));
         const lists = row => [
-            row.failing.length ? tr('voting.eligibility.fails', 'fails {{tests}}', { tests: testsText(row.failing, tr) }) : '',
+            row.failing.some(test => !waivable.has(test.id)) ? tr('voting.eligibility.fails', 'fails {{tests}}', { tests: testsText(row.failing.filter(test => !waivable.has(test.id)), tr) }) : '',
+            row.failing.some(test => waivable.has(test.id)) ? tr('recordAbout.needsWaiver', 'needs a neighbour’s waiver: {{tests}}', { tests: testsText(row.failing.filter(test => waivable.has(test.id)), tr) }) : '',
             row.excluded.length ? tr('recordAbout.excludedBy', 'excluded by {{tests}}', { tests: testsText(row.excluded, tr) }) : '',
             row.unknown.length ? tr('voting.eligibility.missingFacts', 'unknown {{tests}}', { tests: testsText(row.unknown, tr) }) : ''
         ].filter(Boolean);
@@ -191,7 +211,10 @@
         const codes = about.codes.map(code => `<p class="agreement-panel-meta" data-record-about-code="${esc(code.id)}">${esc(tr('recordAbout.rules', 'Rules: {{code}}',
             { code: planningText(`set.${code.id}`, code.fallback, tr) }))}`
             + (code.source?.url ? ` <a class="cb-link cb-link--external" href="${esc(code.source.url)}" target="_blank" rel="noopener">${esc(code.source.label)}</a>` : '') + '</p>').join('');
-        const check = about.check ? line(checkSentence(about.check, tr), 'data-record-about-check') + buildingsHtml(about.check, tr) : '';
+        const waivers = about.check ? waiversSentence(about.check, tr) : '';
+        const check = about.check ? line(checkSentence(about.check, tr), 'data-record-about-check')
+            + `<ul class="record-about__verdicts" data-record-about-verdicts>${verdictCounts(about.check, tr).map(([verdict, text]) => `<li data-verdict="${esc(verdict)}">${esc(text)}</li>`).join('')}</ul>`
+            + (waivers ? line(waivers, 'data-record-about-waivers') : '') + buildingsHtml(about.check, tr) : '';
         const rule = vote && vote.rule
             ? line(`${tr('voting.rule', 'Ballot rule')}: ${tr(`voting.ballotRules.${vote.rule.id}.name`, vote.rule.text.name)}`, 'data-record-about-rule')
                 + `<p class="agreement-panel-meta" data-record-about-rule-source>${esc(tr(`voting.ballotRules.${vote.rule.id}.source`, vote.rule.text.source))} `
@@ -202,5 +225,5 @@
             + proposal + place + voters + codes + check + rule + deadline + '</section>';
     }
 
-    return { CODE_ORDER, HOUSE_ORDER, MAX_SHOWN_DESCRIPTIONS, descriptions, recordedCheck, aboutOf, buildingName, checkSentence, aboutHtml };
+    return { CODE_ORDER, HOUSE_ORDER, MAX_SHOWN_DESCRIPTIONS, descriptions, recordedCheck, aboutOf, buildingName, checkSentence, verdictCounts, waiversSentence, aboutHtml };
 });

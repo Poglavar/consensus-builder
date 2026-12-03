@@ -10763,9 +10763,10 @@
         "moreDescriptions": "مزيد من الأوصاف ({{count}})",
         "voters": "يحمل {{residents}} من السكان في {{households}} أسرة رمز تصويت.",
         "rules": "القواعد: {{code}}",
-        "checked": "تم التحقق في {{date}}: {{summary}}.",
-        "waivable": "{{count}} تستوفيه إذا تنازل الجيران",
-        "excluded": "{{count}} مستبعدة بموجبه",
+        "checked": "تم التحقق وفق {{code}} في {{date}} (المباني: {{total}}):",
+        "checkedUndated": "تم التحقق وفق {{code}} (المباني: {{total}}):",
+        "waivers": "يلزم تنازل الجيران: {{tests}}.",
+        "needsWaiver": "يلزم تنازل أحد الجيران: {{tests}}",
         "excludedBy": "مستبعد بموجب {{tests}}",
         "buildings": "وضع كل مبنى"
     },
