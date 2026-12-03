@@ -4273,6 +4273,7 @@
             "parcel_source_downloading": "Descargando {{authority}}… {{loaded}} / {{total}} MB",
             "parcel_source_decompressing": "Descomprimiendo {{authority}}…",
             "parcel_source_processing": "Desempaquetando y procesando {{authority}}… {{done}} / {{total}} parcelas",
+            "parcel_source_grid": "Descargando la cuadrícula de coordenadas de Gran Bretaña… {{percent}}%",
             "parcel_source_cached": "Cargando parcelas en caché de {{authority}}…",
             "parcel_source_preparing": "Preparando parcelas para el mapa…",
             "tap_parcel_to_load": "Toca una parcela para cargar su límite. No está disponible la carga de parcelas de toda el área.",

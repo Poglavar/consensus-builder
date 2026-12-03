@@ -7178,6 +7178,7 @@
             "parcel_source_downloading": "جار تنزيل {{authority}}… {{loaded}} / {{total}} MB",
             "parcel_source_decompressing": "جار فك ضغط {{authority}}…",
             "parcel_source_processing": "جار استخراج بيانات {{authority}} ومعالجتها… {{done}} / {{total}} قطعة أرض",
+            "parcel_source_grid": "جارٍ تنزيل شبكة إحداثيات بريطانيا العظمى… {{percent}}%",
             "parcel_source_cached": "جار تحميل قطع الأراضي المخزنة مؤقتا لـ {{authority}}…",
             "parcel_source_preparing": "جار تجهيز قطع الأراضي للخريطة…",
             "tap_parcel_to_load": "اضغط على قطعة أرض لتحميل حدودها. تحميل قطع الأراضي على مستوى المنطقة غير متاح.",

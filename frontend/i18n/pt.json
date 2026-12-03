@@ -6923,6 +6923,7 @@
             "parcel_source_downloading": "A transferir {{authority}}… {{loaded}} / {{total}} MB",
             "parcel_source_decompressing": "A descomprimir {{authority}}…",
             "parcel_source_processing": "A extrair e processar {{authority}}… {{done}} / {{total}} parcelas",
+            "parcel_source_grid": "A descarregar a grelha de coordenadas da Grã-Bretanha… {{percent}}%",
             "parcel_source_cached": "A carregar parcelas em cache de {{authority}}…",
             "parcel_source_preparing": "A preparar as parcelas para o mapa…",
             "tap_parcel_to_load": "Toque numa parcela para carregar o respetivo limite. O carregamento de parcelas de toda a área está indisponível.",

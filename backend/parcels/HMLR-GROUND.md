@@ -21,8 +21,13 @@ projection and GEOS WebAssembly overlays run in the worker.
 
 Public EPSG:27700-to-geographic conversion uses the official Ordnance Survey
 OSTN15 NTv2 grid, verified by SHA-256 before loading. The grid is fetched lazily
-from the `uk-cadastre` R2 bucket, `https://uk-cadastre.urbangametheory.xyz/grids/<sha256>.gsb`;
-it is not embedded in the worker bundle. Missing,
+from the `uk-cadastre` R2 bucket, `https://uk-cadastre.urbangametheory.xyz/grids/<sha256>.gsb.br`:
+the brotli-encoded copy (4.8 MB for the 15.2 MB grid, stored with `Content-Encoding: br`, so the
+browser hands over the grid's own bytes; the plain `.gsb` stays beside it for older bundles).
+The download has no total clock: it ends only after a minute without a byte, and reports a
+`source-grid` progress event with its bytes to every waiting query, which restarts the page's
+silence limit and shows as "Downloading Great Britain's coordinate grid…". It is not embedded in
+the worker bundle. Missing,
 corrupt or out-of-grid resources fail the read. No approximate Helmert output
 or fitted map offset is used. The OS's 40 published control points are tested
 in both directions, and `coordinateOperation` identifies the grid on derived

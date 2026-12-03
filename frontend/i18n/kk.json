@@ -4246,6 +4246,7 @@
             "parcel_source_downloading": "Жүктелуде: {{authority}}… {{loaded}} / {{total}} МБ",
             "parcel_source_decompressing": "Мұрағаттан шығарылуда: {{authority}}…",
             "parcel_source_processing": "Ашылып, өңделуде: {{authority}}… учаскелер: {{done}} / {{total}}",
+            "parcel_source_grid": "Ұлыбританияның координаталық торы жүктелуде… {{percent}}%",
             "parcel_source_cached": "Кэштегі учаскелер жүктелуде: {{authority}}…",
             "parcel_source_preparing": "Учаскелер картаға дайындалуда…",
             "tap_parcel_to_load": "Шекарасын жүктеу үшін учаскені түртіңіз. Бүкіл аумақтың учаскелерін жүктеу қолжетімсіз.",

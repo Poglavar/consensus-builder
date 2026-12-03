@@ -4281,6 +4281,7 @@
             "parcel_source_downloading": "Preuzimanje {{authority}}… {{loaded}} / {{total}} MB",
             "parcel_source_decompressing": "Raspakiravanje {{authority}}…",
             "parcel_source_processing": "Raspakiravanje i obrada {{authority}}… {{done}} / {{total}} čestica",
+            "parcel_source_grid": "Preuzimanje koordinatne mreže Velike Britanije… {{percent}}%",
             "parcel_source_cached": "Učitavanje predmemoriranih čestica za {{authority}}…",
             "parcel_source_preparing": "Priprema čestica za kartu…",
             "tap_parcel_to_load": "Dodirnite česticu kako biste učitali njezinu granicu. Učitavanje čestica za cijelo područje nije dostupno.",

@@ -25,6 +25,13 @@
             const loaded = count(loadedBytes / 1e6, 1), total = count(totalBytes / 1e6, 1);
             return message('parcel_source_downloading', `Downloading ${authority}… ${loaded} / ${total} MB`, { authority, loaded, total });
         }
+        case 'source-grid': {
+            // Great Britain's coordinate grid, fetched once before any British parcel can be placed.
+            const { loadedBytes, totalBytes } = detail;
+            if (!Number.isFinite(loadedBytes) || loadedBytes < 0 || !Number.isFinite(totalBytes) || totalBytes <= 0 || loadedBytes > totalBytes) return null;
+            const percent = count(Math.floor(loadedBytes / totalBytes * 100));
+            return message('parcel_source_grid', `Downloading Great Britain’s coordinate grid… ${percent}%`, { percent });
+        }
         case 'source-decompress':
             return authority ? message('parcel_source_decompressing', `Decompressing ${authority}…`, { authority }) : null;
         case 'source-process': {

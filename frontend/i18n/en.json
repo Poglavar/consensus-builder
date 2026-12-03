@@ -4246,6 +4246,7 @@
             "parcel_source_downloading": "Downloading {{authority}}… {{loaded}} / {{total}} MB",
             "parcel_source_decompressing": "Decompressing {{authority}}…",
             "parcel_source_processing": "Unpacking and processing {{authority}}… {{done}} / {{total}} parcels",
+            "parcel_source_grid": "Downloading Great Britain’s coordinate grid… {{percent}}%",
             "parcel_source_cached": "Loading cached parcels for {{authority}}…",
             "parcel_source_preparing": "Preparing parcels for the map…",
             "tap_parcel_to_load": "Tap a parcel to load its boundary. Area-wide parcel loading is unavailable.",

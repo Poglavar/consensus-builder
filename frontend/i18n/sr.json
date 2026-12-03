@@ -4281,6 +4281,7 @@
             "parcel_source_downloading": "Preuzimanje {{authority}}… {{loaded}} / {{total}} MB",
             "parcel_source_decompressing": "Raspakivanje {{authority}}…",
             "parcel_source_processing": "Raspakivanje i obrada {{authority}}… {{done}} / {{total}} parcela",
+            "parcel_source_grid": "Preuzimanje koordinatne mreže Velike Britanije… {{percent}}%",
             "parcel_source_cached": "Učitavanje keširanih parcela za {{authority}}…",
             "parcel_source_preparing": "Priprema parcela za mapu…",
             "tap_parcel_to_load": "Dodirnite parcelu da biste učitali njenu granicu. Učitavanje parcela za celo područje nije dostupno.",

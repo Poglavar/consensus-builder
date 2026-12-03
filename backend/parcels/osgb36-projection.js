@@ -3,6 +3,7 @@ import proj4 from 'proj4';
 import { sha256Hex } from './portable-hash.js';
 
 export const OSTN15_GRID_SHA256 = 'bcb9c6b3b2760e2740fd80e2182fd2eec4e79038165bac703a9415ed1813dee2';
+export const OSTN15_GRID_BYTES = 15240384;
 export const OSTN15_OPERATION = 'OSGB36 to ETRS89 (2), EPSG:7709, OSTN15 NTv2; ETRS89 geographic coordinates used as WGS84 ensemble coordinates without inferring an epoch';
 
 const GRID_NAME = 'OSTN15_NTv2_OSGBtoETRS';
@@ -22,7 +23,7 @@ function asArrayBuffer(data) {
 /** Register the official OSTN15 NTv2 grid before using either transform. */
 export async function initializeOstn15(gridData) {
     const grid = asArrayBuffer(gridData);
-    if (grid.byteLength !== 15240384 || sha256Hex(new Uint8Array(grid)) !== OSTN15_GRID_SHA256) {
+    if (grid.byteLength !== OSTN15_GRID_BYTES || sha256Hex(new Uint8Array(grid)) !== OSTN15_GRID_SHA256) {
         throw new Error('OSTN15 grid integrity check failed');
     }
     if (initialized) return;

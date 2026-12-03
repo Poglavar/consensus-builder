@@ -10,6 +10,7 @@ import vm from 'node:vm';
 import { zipSync, strToU8 } from 'fflate';
 import { buildBrowserParcels } from '../scripts/build-browser-parcels.mjs';
 import { OSTN15_GRID_SHA256 } from '../parcels/osgb36-projection.js';
+import { OSTN15_GRID_URL } from '../parcels/browser-osgb36-grid-loader.js';
 import { browserParcelFactories } from '../parcels/browser-source-runtime.js';
 import catalog from '../../frontend/data/source-catalog.json' with { type: 'json' };
 
@@ -23,7 +24,8 @@ const browserGridLoader = { name: 'browser-osgb36-grid-loader', setup(builder) {
 } };
 
 async function browserGridResponse(url) {
-    if (String(url) !== `https://uk-cadastre.urbangametheory.xyz/grids/${OSTN15_GRID_SHA256}.gsb`) return null;
+    // The worker asks for the brotli copy, which a browser hands over decoded: the grid's own bytes.
+    if (String(url) !== OSTN15_GRID_URL) return null;
     const bytes = await readFile(ostn15GridPath);
     const arrayBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
     return { ok: true, status: 200, arrayBuffer: async () => arrayBuffer };
@@ -90,7 +92,7 @@ describe('static browser parcel adapters', () => {
             define: { 'import.meta.url': '"https://app.example/assets/hmlr.js"' }, plugins: [browserGridLoader], logLevel: 'silent' });
         let gridLoaded = false;
         let context;
-        context = vm.createContext({ console, crypto: webcrypto, AbortSignal, window: {}, self: { location: { href: 'https://app.example/worker.js' } },
+        context = vm.createContext({ console, crypto: webcrypto, AbortSignal, AbortController, window: {}, self: { location: { href: 'https://app.example/worker.js' } },
             TextEncoder, TextDecoder, URL, atob, btoa, setTimeout, clearTimeout });
         context.fetch = browserGridFetch(context, () => { gridLoaded = true; });
         vm.runInContext(output.outputFiles[0].text, context);
@@ -112,7 +114,7 @@ describe('static browser parcel adapters', () => {
             return setTimeout(callback, delay, ...args);
         };
         let gridLoaded = false;
-        const context = vm.createContext({ console, crypto:webcrypto, TextEncoder, TextDecoder, URL, AbortSignal,
+        const context = vm.createContext({ console, crypto:webcrypto, TextEncoder, TextDecoder, URL, AbortSignal, AbortController,
             setTimeout:browserSetTimeout, clearTimeout, structuredClone });
         context.fetch = browserGridFetch(context, () => { gridLoaded = true; });
         expect(vm.runInContext('typeof setImmediate + ":" + typeof process + ":" + typeof Buffer', context)).toBe('undefined:undefined:undefined');

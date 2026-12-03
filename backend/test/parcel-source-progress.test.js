@@ -13,6 +13,13 @@ describe('parcel source progress messages', () => {
             .toBe('Downloading South Oxfordshire District Council… 55.3 / 70.0 MB');
     });
 
+    it('says how far the download of Great Britain’s coordinate grid is', () => {
+        expect(format({ phase: 'source-grid', loadedBytes: 6_858_173, totalBytes: 15_240_384 })).toBe('Downloading Great Britain’s coordinate grid… 45%');
+        expect(format({ phase: 'source-grid', loadedBytes: 15_240_384, totalBytes: 15_240_384 })).toBe('Downloading Great Britain’s coordinate grid… 100%');
+        expect(format({ phase: 'source-grid', loadedBytes: 20, totalBytes: 10 })).toBeNull();
+        expect(format({ phase: 'source-grid' })).toBeNull();
+    });
+
     it('ignores unrelated progress and invalid counters', () => {
         expect(format({ done: 1, total: 2 })).toBeNull();
         expect(format({ phase: 'source-download', authority: 'Oxford', loadedBytes: 10 })).toBeNull();
@@ -28,12 +35,13 @@ describe('parcel source progress messages', () => {
             expect(typeof text, key).toBe('string');
             return text.replace(/\{\{(\w+)\}\}/g, (_match, param) => params[param]);
         };
-        for (const phase of ['source-download', 'source-decompress', 'source-process', 'source-cache', 'source-prepare']) {
+        for (const phase of ['source-download', 'source-decompress', 'source-process', 'source-cache', 'source-prepare', 'source-grid']) {
             const text = format({ phase, authority: 'Oxford', loadedBytes: 5e6, totalBytes: 20e6,
                 processedFeatures: 250, totalFeatures: 1000 }, { language, translate });
             expect(text).not.toMatch(/undefined|\{\{|status\.messages/);
-            if (phase !== 'source-prepare') expect(text).toContain('Oxford');
+            if (phase !== 'source-prepare' && phase !== 'source-grid') expect(text).toContain('Oxford');
+            if (phase === 'source-grid') expect(text).toContain('25');
         }
-        expect(new Set(keys).size).toBe(5);
+        expect(new Set(keys).size).toBe(6);
     });
 });

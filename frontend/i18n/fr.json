@@ -6923,6 +6923,7 @@
             "parcel_source_downloading": "Téléchargement de {{authority}}… {{loaded}} / {{total}} MB",
             "parcel_source_decompressing": "Décompression de {{authority}}…",
             "parcel_source_processing": "Extraction et traitement de {{authority}}… {{done}} / {{total}} parcelles",
+            "parcel_source_grid": "Téléchargement de la grille de coordonnées de Grande-Bretagne… {{percent}} %",
             "parcel_source_cached": "Chargement des parcelles en cache pour {{authority}}…",
             "parcel_source_preparing": "Préparation des parcelles pour la carte…",
             "tap_parcel_to_load": "Appuyez sur une parcelle pour charger ses limites. Le chargement des parcelles de toute une zone est indisponible.",

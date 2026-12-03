@@ -4325,6 +4325,7 @@
             "parcel_source_downloading": "Скачивание {{authority}}… {{loaded}} / {{total}} МБ",
             "parcel_source_decompressing": "Распаковка архива {{authority}}…",
             "parcel_source_processing": "Распаковка и обработка {{authority}}… участков: {{done}} / {{total}}",
+            "parcel_source_grid": "Загрузка координатной сетки Великобритании… {{percent}}%",
             "parcel_source_cached": "Загрузка кэшированных участков {{authority}}…",
             "parcel_source_preparing": "Подготовка участков для карты…",
             "tap_parcel_to_load": "Нажмите на участок, чтобы загрузить его границу. Загрузка участков по всей территории недоступна.",

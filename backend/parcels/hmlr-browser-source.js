@@ -418,6 +418,10 @@ export function createHmlrBrowserParcelSource(descriptor, { fetchImpl = globalTh
         try { onProgress(detail); } catch { /* Progress observers must never interrupt parcel loading. */ }
     }
 
+    // The coordinate grid's own download (in the browser), told to every waiting query as an
+    // archive's is, so a view's silence limit restarts while the grid arrives.
+    const gridProgress = detail => reportProgress({ phase: 'source-grid', ...detail });
+
     async function getManifest() {
         if (!manifestPromise) manifestPromise = (async () => {
             const controller = AbortSignal.timeout(30000);
@@ -599,7 +603,7 @@ export function createHmlrBrowserParcelSource(descriptor, { fetchImpl = globalTh
         };
         const indexArchive = async bytes => {
             unlessAbandoned();
-            if (previewing) await ensureOstn15();
+            if (previewing) await ensureOstn15(gridProgress);
             reportProgress({ phase: 'source-decompress', authority: authority.name });
             const parse = idleWatchdog(PARSE_IDLE_MS, 'HMLR authority archive processing stalled.');
             const signal = AbortSignal.any([parse.signal, cancelSignal]);
@@ -778,7 +782,7 @@ export function createHmlrBrowserParcelSource(descriptor, { fetchImpl = globalTh
         return (await getEngine()).resolve(context, { selectedIds: targetIds.map(id => `${ID_PREFIX}${id}`) });
     }
     async function tileQueryBounds(bounds, signal) {
-        await ensureOstn15();
+        await ensureOstn15(gridProgress);
         const { manifest, features } = await tileReader.candidatesInBounds(bounds, signal);
         if (features.length > MAX_QUERY_FEATURES) throw areaLimitError('HMLR browser query exceeds the parcel limit; use a smaller viewport.', 413);
         const meets = features.length ? await (await getEngine()).intersectsBounds(features, bounds) : [];
@@ -787,7 +791,7 @@ export function createHmlrBrowserParcelSource(descriptor, { fetchImpl = globalTh
         return outputForQuery(result, bboxPolygon(bounds), { releaseId: manifest.sourceRelease, sourceDate: manifest.sourceDate });
     }
     async function tileQueryIds(requested, signal) {
-        await ensureOstn15();
+        await ensureOstn15(gridProgress);
         const { features, listed } = await tileReader.featuresForIds(requested.map(item => item.nativeId), signal);
         const manifest = await tileReader.manifest(signal);
         const result = await resolveTileCandidates(features, signal);
@@ -829,7 +833,7 @@ export function createHmlrBrowserParcelSource(descriptor, { fetchImpl = globalTh
     async function councilQueryBounds(bounds, signal) {
         // The grid asset and the release manifest download together; routing the view to its
         // councils needs both, so neither waits for the other.
-        const grid = ensureOstn15();
+        const grid = ensureOstn15(gridProgress);
         const manifest = await getManifest();
         await grid;
         const routingBounds = hmlrRoutingBounds(bounds), viewport = bboxPolygon(bounds);
