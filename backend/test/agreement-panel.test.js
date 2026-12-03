@@ -666,6 +666,36 @@ describe('panel HTML', () => {
         expect(pieces.match(/data-agreement-piece=/g)).toHaveLength(4);
         expect(panel.outputsHtml([])).toBe('');
     });
+
+    // The reader's summary under the picture (record-about.js), from the agreement and its designs.
+    it('sums up a vote for a reader: its designs\' descriptions, street, voters, code, recorded check and rule', () => {
+        const designs = new Map([['d-1', { description: 'A mansard storey on each house of Calbourne Avenue.' }], ['d-2', { description: 'A mansard storey on each house of Calbourne Avenue.' }]]);
+        const vote = {
+            title: 'Calbourne Avenue street vote', deadline: '2027-01-31T12:00:00.000Z', designs: [{ proposalId: 'd-1' }, { proposalId: 'd-2' }, { proposalId: 'gone' }],
+            plan: { cid: 'plan-1', content: { title: 'Calbourne Avenue', designCids: ['c-1', 'c-2'], codes: [{ id: 'gb-strong-suburbs-street-code', version: '2021' }] } },
+            rule: { electorate: 'community', binding: false },
+            consultation: { voting: { rule: { id: 'gb-street-vote-strong-suburbs', version: '2026-11-27' }, codeHashes: ['a', 'b', 'c'], households: [['a', 'b'], ['c']],
+                street: { name: 'Calbourne Avenue', part: 'street', side: 'both' },
+                streetCode: { set: { id: 'gb-strong-suburbs-street-code', version: '2021' }, street: null, planCid: 'plan-1', checkedAt: '2026-11-28T16:43:26.580Z',
+                    buildings: [{ kind: 'existing', index: 0, design: 0, factId: 'osm:way/1', failing: [], excluded: [], unknown: ['ssPre1918'], verdict: 'unknown' }] } } }
+        };
+        const $ = load(panel.aboutHtml(vote, id => designs.get(id) || null));
+        expect($('[data-record-about-description]').map((_, p) => $(p).text()).get()).toEqual(['A mansard storey on each house of Calbourne Avenue.']);
+        expect($('[data-record-about-place]').text()).toBe('Street: Calbourne Avenue · Both sides');
+        expect($('[data-record-about-voters]').text()).toBe('3 residents in 2 households hold a voting code.');
+        expect($('[data-record-about-code]').text()).toContain('Rules: Strong Suburbs street code');
+        expect($('[data-record-about-check]').text()).toBe('Checked on 28 Nov 2026: 0 of 1 buildings meet the code, 0 break it, 1 not known yet.');
+        expect($('[data-record-about-buildings] .record-about__buildings > li > span').text()).toBe('Building way/1');
+        expect($('[data-record-about-rule]').text()).toBe('Ballot rule: Street vote — Strong Suburbs');
+        expect($('[data-record-about-deadline]').text()).toBe('Deadline: 31 Jan 2027');
+        // An owners' agreement on the same plan says what is proposed and under whose code, not a vote's lines.
+        const owners = load(panel.aboutHtml({ ...vote, rule: { electorate: 'owners', binding: true } }, id => designs.get(id) || null));
+        expect(owners('[data-record-about-description]')).toHaveLength(1);
+        expect(owners('[data-record-about-code]')).toHaveLength(1);
+        for (const hook of ['place', 'voters', 'check', 'rule', 'deadline']) expect(owners(`[data-record-about-${hook}]`)).toHaveLength(0);
+        // Nothing to say: no description, no code, not a vote.
+        expect(panel.aboutHtml({ ...vote, rule: { electorate: 'owners', binding: true }, plan: { cid: 'plan-1', content: { title: 'Plan', designCids: ['c-1'] } } }, () => null)).toBe('');
+    });
 });
 
 describe('Agreements list rows', () => {

@@ -8379,7 +8379,7 @@
             "details": "Read the organiser’s report",
             "signed": "Signed record"
         },
-        "intro": "This nonbinding agreement asks for non-binding community support. It gives no owner consent and moves no land or money.",
+        "intro": "This agreement asks for non-binding community support. It gives no owner consent and moves no land or money.",
         "takePart": "Take part",
         "organiser": "Organiser",
         "noReports": "No result has been reported yet.",
@@ -10459,6 +10459,17 @@
             "sendFailed": "Report was not sent. Download diagnostics or retry in one minute.",
             "sendUnavailable": "Report was not sent. Download diagnostics instead."
         }
+    },
+    "recordAbout": {
+        "label": "In short",
+        "moreDescriptions": "More descriptions ({{count}})",
+        "voters": "{{residents}} residents in {{households}} households hold a voting code.",
+        "rules": "Rules: {{code}}",
+        "checked": "Checked on {{date}}: {{summary}}.",
+        "waivable": "{{count}} meet it if neighbours waive",
+        "excluded": "{{count}} are excluded by it",
+        "excludedBy": "excluded by {{tests}}",
+        "buildings": "How each building fares"
     },
     "voting": {
         "streetCovered": "Street: {{street}}",

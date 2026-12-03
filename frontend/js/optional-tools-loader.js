@@ -10,7 +10,7 @@
         roadDetection: ['js/osm-roads-source.js', 'js/osm-road-coverage.js', 'js/road-detection.js'],
         singleBuilding: ['js/single-building.js'],
         designDuplication: ['js/design-duplication.js'],
-        designMemberships: ['js/design-memberships.js?v=20261128-stats-links'],
+        designMemberships: ['js/design-memberships.js?v=20261203-about'],
         agreementEditor: [agreementPresentation, 'js/agreement-dialog.js'],
         agreementPanel: [agreementPresentation, 'js/agreement-panel.js'],
         agreementFunding: ['js/solana/pledge-client.js', 'js/apartment-round.js', 'js/agreement-boost.js'],

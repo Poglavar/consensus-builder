@@ -29,6 +29,7 @@
     const personsApi = () => root.AgreementPersons || (typeof require === 'function' ? require('./agreement-persons.js') : null);
     const bridgeApi = () => root.AgreementBridge || (typeof require === 'function' ? require('./solana/agreement-bridge.js') : null);
     const recordLabel = () => root.RecordLabel || (typeof require === 'function' ? require('./ui/record-label.js') : null);
+    const aboutApi = () => root.RecordAbout || (typeof require === 'function' ? require('./record-about.js') : null);
 
     function t(key, fallback, params = {}) {
         let value = null;
@@ -308,6 +309,21 @@
         return '<div class="agreement-panel-note agreement-panel-note--warning agreement-panel-status" role="status" data-agreement-status="stale">'
             + `<p class="agreement-panel-status-text">${esc(text)}</p>`
             + '</div>';
+    }
+
+    // A reader's summary of an agreement (record-about.js): what its plan's designs propose, in their
+    // own descriptions, and the codes the plan claims; for a vote also where it is held, who holds a
+    // code, the check it records and how it is decided. designOf: proposalId → design record.
+    function aboutHtml(agreement, designOf, tr = t) {
+        const about = aboutApi();
+        if (!about || !agreement) return '';
+        const vote = agreement.rule?.electorate === 'community';
+        return about.aboutHtml(about.aboutOf({
+            designs: (agreement.designs || []).map(design => designOf(design.proposalId)).filter(Boolean),
+            plan: agreement.plan || null,
+            voting: vote ? agreement.consultation?.voting || null : null,
+            deadline: vote ? agreement.deadline || null : null
+        }), tr);
     }
 
     // Propose is the main action of a current agreement not yet proposed; a proposed agreement is
@@ -1186,6 +1202,8 @@
                 ? (hasCodeGuides ? 'code' : win.NeighbourEffectsAdvisor.applies() ? 'ready' : 'pending')
                 : false;
             return (win.CommunityConsultation ? win.CommunityConsultation.picturesHtml(state.remote) : '')
+                // Under the picture, above the actions: a reader's summary of the agreement.
+                + aboutHtml(agreement, designOf)
                 + actionsHtml({ canPropose: current && !published, published, canBet: binding && agreement.rule.electorate !== 'investors' && betAvailable(agreement), canCounter: true, readOnly,
                 plan: agreement.plan ? { cid: agreement.plan.cid, title: agreement.plan.content?.title } : null, canEffects })
                 + tabbedHtml(panels, state.tab, t, counts);
@@ -2415,7 +2433,7 @@
 
     return {
         titleOf, statusOf, landSummary, ownerOutcomes, allocationLines, ledgerRows, personRows, personsHtml, ruleSummary, ruleShort, designRows, groundIds, partyLabel,
-        statusHtml, actionsHtml, remoteStatusOf, observedRemote, publishedHtml, readFromHtml, designsHtml, landHtml, outputsHtml, outcomesHtml, ledgerHtml, ruleHtml,
+        statusHtml, aboutHtml, actionsHtml, remoteStatusOf, observedRemote, publishedHtml, readFromHtml, designsHtml, landHtml, outputsHtml, outcomesHtml, ledgerHtml, ruleHtml,
         inputsHtml, parcelTableHtml, sortParcelRows, parcelRowMatches, fundingTermsHtml, fundingAmountView, fundingCountdown, inspectionFeatures, tabbedHtml, compareTerms,
         shortKey, chainStatusText, mintReadiness, isBinding, chainHtml, nonBindingChainHtml, identityRows, signingSummaryHtml, recordHtml, browserPanel
     };

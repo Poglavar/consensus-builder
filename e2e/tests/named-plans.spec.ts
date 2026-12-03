@@ -71,3 +71,28 @@ test('a plan link whose first read fails offers Try again, which opens the plan'
   await expect(page).toHaveTitle('Arrival plan · Consensus Builder');
   expect(reads).toBe(2);
 });
+
+// A plan link draws the plan and opens its panel, as See plan does on a vote: its Actions say what
+// the designs propose and the code the plan claims. ?plan=<cid> keeps its own behaviour.
+test('a plan link opens the plan\'s panel with what it proposes and the code it claims', async ({ mockApi: page }) => {
+  test.setTimeout(120_000);
+  await stubBasemapTiles(page);
+  const index = pageIndex(page);
+  const description = 'A small garden on the corner plot, open to the street. Example scheme; the residents and votes are made up.';
+  const park = fileDesign(index, designRecords.published({ city: 'zg', title: 'Arrival garden', goal: 'park', site: PARCEL_GEOMETRY, description,
+    structureProposal: { kind: 'park', geometry: PARCEL_GEOMETRY }, createdAt: '2026-10-24T11:00:00Z' }));
+  const planCid = filePlan(index, planRecords.create('Arrival plan', [park], { at: '45.80025,15.9822,18', mode: '2d', city: 'zagreb', language: 'en' },
+    null, [{ id: 'gb-strong-suburbs-street-code', version: '2021' }]));
+  await page.goto(`/plans/${planCid}?city=zg&lang=en&reduceMotion=1`, { waitUntil: 'domcontentloaded' });
+  await waitForMapReady(page);
+  const section = page.locator('#click-stack.visible .click-stack__section[data-kind="plans"]');
+  await expect(section.locator('.click-stack__row')).toHaveAttribute('aria-expanded', 'true', { timeout: 45_000 });
+  await expect(section.locator('.click-stack__row-detail')).toHaveText('Arrival plan');
+  expect(await page.evaluate(() => (window as any).ClickStack.current().sections.find((s: any) => s.kind === 'plans').instances[0].cid)).toBe(planCid);
+  const about = section.locator('[data-record-about]');
+  await expect(about.locator('[data-record-about-description]')).toHaveText(description, { timeout: 45_000 });
+  await expect(about.locator('[data-record-about-code]')).toContainText('Rules: Strong Suburbs street code');
+  await expect(section.locator('.click-stack__content-tabs [role="tab"][aria-selected="true"]')).toHaveText('Actions');
+  // The plan is drawn as before.
+  await expect.poll(() => page.evaluate(cid => !!(window as any).PlanWorkspace.list().find((p: any) => p.cid === cid), planCid)).toBe(true);
+});

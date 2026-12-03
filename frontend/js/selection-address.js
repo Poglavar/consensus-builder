@@ -66,12 +66,25 @@
     // has done its work once the stack shows a selection: kept, a reload would import and apply
     // its designs again, so the address becomes the selection.
     const RECORD_PATH = /^\/(designs|plans|agreements|parcel)\/./;
+    // A plan link is the exception: it opens the plan's panel itself, and /plans/<cid> draws the plan
+    // where ?plan= only opens the panel. So it stays while the stack shows that plan or nothing, and
+    // the address goes on reproducing the map; any other selection takes the address as above.
+    const PLAN_PATH = /^\/plans\/([^/]+)\/?$/;
+    // commas are valid in a query: keep the view readable (WorldEntryModel.addressWithView)
+    const readable = url => url.toString().replace(/([?&]at=)([^&#]*)/, (match, key, value) => key + value.replace(/%2C/gi, ','));
 
     // The address with exactly this selection (null: none), or null when it already says so.
     function withSelection(href, selection) {
         const url = new URL(href);
         const wanted = selection ? String(selection.id) : null;
         const current = read(url.search);
+        const planLink = url.pathname.match(PLAN_PATH);
+        if (planLink && (!selection || (selection.kind === 'plans' && wanted === decodeURIComponent(planLink[1])))) {
+            if (!current && !url.searchParams.has(PARCEL_TAB)) return null;
+            Object.values(PARAMS).forEach(param => url.searchParams.delete(param));
+            url.searchParams.delete(PARCEL_TAB);
+            return readable(url);
+        }
         const keepTab = selection?.kind === 'parcels' && current?.kind === 'parcels' && current.id === wanted
             && parcelTabFromSearch(url.search);
         if (!RECORD_PATH.test(url.pathname) && (current ? current.kind === selection?.kind && current.id === wanted
@@ -81,8 +94,7 @@
         Object.values(PARAMS).forEach(param => url.searchParams.delete(param));
         if (!keepTab) url.searchParams.delete(PARCEL_TAB);
         if (selection) url.searchParams.set(PARAMS[selection.kind], wanted);
-        // commas are valid in a query: keep the view readable (WorldEntryModel.addressWithView)
-        return url.toString().replace(/([?&]at=)([^&#]*)/, (match, key, value) => key + value.replace(/%2C/gi, ','));
+        return readable(url);
     }
 
     // The address once the selected record was published under a new id (a draft's local key → its

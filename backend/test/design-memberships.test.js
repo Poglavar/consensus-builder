@@ -339,6 +339,44 @@ describe('read-only parent inspection', () => {
         expect(host.querySelector('.click-stack__share-plan')).toBeTruthy();
     });
 
+    // The plan card's map actions, which sync once the designs are read.
+    const planActions = win => ({ BusyControl: { isBusy: () => false, track: (_button, run) => run() },
+        NamedPlans: { ...win.NamedPlans, list: () => [] },
+        PlanWorkspace: { appliedMembers: vi.fn(() => null), standingMembers: vi.fn(() => []) } });
+
+    it('opens Actions with what the plan proposes and the code it claims, once its designs are read', async () => {
+        const doc = makeDocument(), host = doc.createElement('section'); doc.body.appendChild(host);
+        const f = fixture();
+        f.win.ClickStackRelations = { renderGroup: vi.fn(() => doc.createElement('div')) };
+        Object.assign(f.win, planActions(f.win));
+        const content = { title: 'Calbourne Avenue', designCids: ['d-1', 'd-2'], codes: [{ id: 'gb-strong-suburbs-street-code', version: '2021' }] };
+        const description = 'Strong Suburbs street code: a mansard storey on each house of Calbourne Avenue.';
+        const session = { groups: { plans: { loading: false, error: false, nextOffset: null } },
+            details: vi.fn(async () => ({ content, features: [], members: [{ proposal: { description } }, { proposal: { description } }] })) };
+        mountSection(host, 'plans', { id: 'plan-cid', cid: 'plan-cid', label: 'Calbourne Avenue' }, session, f.win);
+        await vi.waitFor(() => expect(host.querySelector('[data-record-about]')).toBeTruthy());
+        const about = host.querySelector('.click-stack__about');
+        expect(about.dataset.stackPageKey).toBe('actions');
+        // First on Actions, above the plan's buttons.
+        expect(about.nextSibling).toBe(host.querySelector('.click-stack__actions'));
+        expect(host.querySelectorAll('[data-record-about-description]').map(node => node.textContent)).toEqual([description]);
+        expect(host.querySelector('[data-record-about-code]').textContent).toContain('Rules: Strong Suburbs street code');
+        // A plan has no vote.
+        expect(host.querySelector('[data-record-about-voters]')).toBeNull();
+    });
+
+    it('gives a plan with no description and no code no summary', async () => {
+        const doc = makeDocument(), host = doc.createElement('section'); doc.body.appendChild(host);
+        const f = fixture();
+        f.win.ClickStackRelations = { renderGroup: vi.fn(() => doc.createElement('div')) };
+        Object.assign(f.win, planActions(f.win));
+        const session = { groups: { plans: { loading: false, error: false, nextOffset: null } },
+            details: vi.fn(async () => ({ content: { title: 'Plan', designCids: ['d-1'] }, features: [], members: [{ proposal: { description: '' } }] })) };
+        mountSection(host, 'plans', { id: 'plan-cid', cid: 'plan-cid', label: 'Plan' }, session, f.win);
+        await vi.waitFor(() => expect(f.win.ClickStackRelations.renderGroup).toHaveBeenCalled());
+        expect(host.querySelector('.click-stack__about')).toBeNull();
+    });
+
     it('offers Apply for a plan the membership lookup found, once its content has loaded', async () => {
         const doc = makeDocument(), host = doc.createElement('section'); doc.body.appendChild(host);
         const f = fixture();

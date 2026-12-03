@@ -96,6 +96,19 @@
             if (apiOverride) url.searchParams.set('backend', apiOverride);
             return url.href;
         }
+        // A plan link opens its panel as See plan does, once its designs are on the map: on the Map
+        // only, and never over a selection the inspector already shows.
+        async function showArrivedPlan(record) {
+            const stack = win.ClickStack;
+            if (!stack || stack.isOpen() || win.document.body.classList.contains('three-mode-active')) return;
+            try {
+                const plan = await win.PlanWorkspace.resolve({ ...record, published: true });
+                if (stack.isOpen()) return;
+                await stack.showPlan(plan, { designs: win.PlanComposition.localRecords(plan, { apiBase: win.DesignSync.apiBase() }), draft: false, frame: false });
+            } catch (error) {
+                win.console.warn(`[${new Date().toISOString()}] [NamedPlans] the panel of plan ${record.cid} could not open`, error);
+            }
+        }
         const arrive = () => routeCid ? fetchPlan(routeCid).then(record => ({ record })).catch(error => ({ error })) : null;
         return {
             link,
@@ -159,6 +172,7 @@
                 if (!loaded.blocked && !loaded.failed.length) {
                     win.showEphemeralMessage(t('proposals.share.named.opened', 'Opened “{{title}}”.', { title: current.content.title }), 6000, 'success');
                 }
+                await showArrivedPlan(current);
             }
         };
     }

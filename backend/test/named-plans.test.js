@@ -229,4 +229,37 @@ describe('named plan browser transport', () => {
         await NamedPlans.browser(win).fetchPlan(cid);
         expect(win.fetch).toHaveBeenCalledTimes(2);
     });
+    // A /plans/<cid> link draws the plan and opens its panel, as See plan does, on the Map only and
+    // never over what the inspector already shows.
+    function arrival({ open = false, three = false } = {}) {
+        const record = { cid, content, readFrom: 'server' };
+        const win = { location: new URL(`https://app.example/plans/${cid}`), PlanRecord, Cid, MapShare, ReadSource: readSource('server'),
+            resolveBackendBaseUrl: () => 'https://api.example', compactPlanArrival: { record, base: 'https://api.example', source: 'server' },
+            PersistentStorage: { getItem: () => null, setItem: vi.fn(), forEach() {} },
+            document: { title: '', body: { classList: { contains: name => three && name === 'three-mode-active' } } },
+            getProposalI18nHelper: () => (_key, fallback) => fallback, showEphemeralMessage: vi.fn(),
+            handleSharedDesignRoute: vi.fn(async () => ({ blocked: false, failed: [] })),
+            PlanWorkspace: { resolve: vi.fn(async row => ({ ...row, memberIds: ['local-a', 'local-b'] })) },
+            PlanComposition: { localRecords: vi.fn(() => [{ proposalId: 'local-a' }, { proposalId: 'local-b' }]) },
+            DesignSync: { apiBase: () => 'https://api.example' },
+            ClickStack: { isOpen: vi.fn(() => open), showPlan: vi.fn(async () => {}) }, console: { warn: vi.fn() } };
+        return win;
+    }
+    it('opens a linked plan\'s panel once its designs are drawn', async () => {
+        const win = arrival();
+        await NamedPlans.browser(win).open();
+        expect(win.handleSharedDesignRoute).toHaveBeenCalledWith(content.designCids, { frame: false, openDetails: false });
+        expect(win.PlanWorkspace.resolve).toHaveBeenCalledWith(expect.objectContaining({ cid, published: true }));
+        expect(win.ClickStack.showPlan).toHaveBeenCalledWith(expect.objectContaining({ cid, memberIds: ['local-a', 'local-b'] }),
+            { designs: [{ proposalId: 'local-a' }, { proposalId: 'local-b' }], draft: false, frame: false });
+        expect(win.handleSharedDesignRoute.mock.invocationCallOrder[0]).toBeLessThan(win.ClickStack.showPlan.mock.invocationCallOrder[0]);
+    });
+    it('leaves an inspector that already shows something, and the model and photo views, as they are', async () => {
+        for (const options of [{ open: true }, { three: true }]) {
+            const win = arrival(options);
+            await NamedPlans.browser(win).open();
+            expect(win.handleSharedDesignRoute).toHaveBeenCalled();
+            expect(win.ClickStack.showPlan).not.toHaveBeenCalled();
+        }
+    });
 });

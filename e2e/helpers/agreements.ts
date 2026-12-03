@@ -98,13 +98,15 @@ export function fileIndexedAgreement(index: SharedIndex, options: FiledAgreement
  * `minted` is given: then a binding owners' agreement with MINTED_SPONSOR, the index recording its
  * chain account and `pool`.
  */
-export async function proposeOverPark(page: Page, { title, author = 'Fixture author', minted = null, pool = null }:
-  { title: string; author?: string; minted?: MintedRecord | null; pool?: MarketFixture | null }): Promise<{ id: string; cid: string; designCid: string; parkId: string; parkTitle: string }> {
+export async function proposeOverPark(page: Page, { title, author = 'Fixture author', minted = null, pool = null, description = null }:
+  { title: string; author?: string; minted?: MintedRecord | null; pool?: MarketFixture | null; description?: string | null }): Promise<{ id: string; cid: string; designCid: string; parkId: string; parkTitle: string }> {
   const parkId = await createSpace(page, 'park');
   const onchain = minted ? onchainRecord(minted) : null;
-  const seeded = await page.evaluate(async ({ parkId, title, author, sponsor }) => {
+  const seeded = await page.evaluate(async ({ parkId, title, author, sponsor, description }) => {
     const w = window as any;
     const design = w.proposalStorage.getProposal(parkId);
+    // The design's authored description, when the spec gives one, is part of the published design.
+    if (description) design.description = description;
     const designCid = w.DesignRecord.cidOf(design);
     const planContent = w.PlanRecord.create(title, [designCid], w.MapShare.capture(w));
     const plan = { cid: w.Cid.cidOfObject(planContent), content: planContent };
@@ -133,7 +135,7 @@ export async function proposeOverPark(page: Page, { title, author = 'Fixture aut
     const cid = w.Cid.cidOfObject(content);
     const saved = w.AgreementStore.save({ ...record, published: { cid, publishedAt: createdAt, apiBase, sponsor } });
     return { id: String(saved.id), cid, designCid, content, plan, parkTitle: String(design.title), design: JSON.parse(JSON.stringify(w.DesignRecord.published(design))) };
-  }, { parkId, title, author, sponsor: onchain ? onchain.sponsor : null });
+  }, { parkId, title, author, sponsor: onchain ? onchain.sponsor : null, description });
   const index = pageIndex(page);
   // The browser's CIDs are the CIDs of the objects' canonical bytes (node's own computation).
   expect(fileDesign(index, seeded.design)).toBe(seeded.designCid);

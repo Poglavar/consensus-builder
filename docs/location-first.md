@@ -94,7 +94,9 @@ made before that is written to the address but is not opened a second time. With
 `camera` in the model and photo views) the camera stays where it was; without one the selection is framed, as a link is. A share
 link that opened a record (`/designs/<cid>`, `/plans/<cid>`, `/agreements/<cid>`, `/parcel/<id>`)
 gives way to the selection parameter as soon as the stack shows it, so a reload does not import and
-apply its designs again. A design, plan or agreement that exists only in this browser reopens only
+apply its designs again. A plan link is the exception: it opens the plan's panel itself, and
+`/plans/<cid>` draws the plan where `?plan=` only opens the panel, so its address stays while the
+stack shows that plan or nothing and gives way to any other selection. A design, plan or agreement that exists only in this browser reopens only
 here; a link for others is the Share button's.
 
 Moving the camera across a coverage edge inside a session: geography follows the camera without

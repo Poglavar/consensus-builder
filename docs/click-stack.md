@@ -75,7 +75,12 @@ this bar, retaining their editors, controls, loading behavior and state:
   Published building designs have a Flats tab that counts the flats listed in offers, developer rounds
   or holding requests. Cadastral land ownership is in the parcel's Ownership tab. Stats uses the same
   measurements and cost assumptions on the Map, in Model and in Photo.
-- Plans: Actions, Stats & analysis, Designs and Agreements; a plan has no Info tab. **Stats &
+- Plans: Actions, Stats & analysis, Designs and Agreements; a plan has no Info tab. A `/plans/<cid>`
+  link opens this section once the plan is drawn, in 2D, unless the inspector already shows
+  something. Actions opens with a short summary for a reader (`js/record-about.js`) once the
+  plan's designs are read: each design's own description (exact repeats once; three shown, the
+  rest in a disclosure) and the street codes the plan claims, with their source. A plan with
+  neither has no summary. **Stats &
   analysis** opens with Plan stats and Effects on neighbours as half-width buttons, then the same
   critic choices as Lists for the selected revision. Actions opens with **Apply to map** while a
   member is off the map and **Unapply** while one is on it, in the same first place, then Share
@@ -99,7 +104,14 @@ this bar, retaining their editors, controls, loading behavior and state:
   sale listing when one is available. In 3D, parcel selection controls and Tools show a link to the
   Map with the same parcel and tab. Choosing a design tool starts it on the Map.
 - Agreements: Actions, Decisions, Input parcels, Output parcels when present, and Persons for owners'
-  agreements. **See plan** is first in Actions and opens the exact plan's Actions. Decisions groups
+  agreements. Actions opens with the before / after picture, then the same reader's summary as a
+  plan's, followed by the actions; a vote's summary also says where it is held (its street or
+  block), how many residents in how many households hold a voting code, the check of the code the
+  vote records (counts by verdict, the date checked, and **How each building fares** with each
+  building's failing, excluding and unknown tests by paragraph), its ballot rule with its
+  thresholds and source, and its deadline. The summary shows the record as it is and reads nothing
+  from the network; without descriptions it names the plan and its number of designs. **See plan**
+  is first in the actions and opens the exact plan's Actions. Decisions groups
   status, publication, approvals, voting, chain controls and the rule. Input parcels and Output
   parcels are tables of parcel, owners and area: each header sorts, and six or more rows get a
   search field. Owners are named where the rule records them, else Current owners (or Owners of
@@ -156,7 +168,9 @@ replace one with its own (the model view reads buildings from its scene).
   right column can extend to the bottom edge while it clears those controls horizontally; where
   they overlap, its maximum height stops above the highest visible control with a small gap.
 - Collapsed headers are one row: the object kind followed by its selected name or parcel ID,
-  truncated with an ellipsis. The cadastral header has no copy button.
+  truncated with an ellipsis. The cadastral header has no copy button. An expanded Plan or single
+  Agreement header puts its title on its own line under the object kind, wrapping onto at most
+  three lines beside the header's buttons; the row keeps the whole title as its accessible name.
 - A collapsed Design header shows only “Design” and the selected name on one line, with no
   collection count or type badge. The expanded header shows the authored type as a prominent
   colored icon pill, repeated in its details; its name may wrap below the type row. Color

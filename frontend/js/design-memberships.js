@@ -9,6 +9,7 @@
 })(typeof window !== 'undefined' ? window : null, function () {
     'use strict';
     const PAGE_SIZE = 5;
+    const aboutApi = win => win.RecordAbout || (typeof require === 'function' ? require('./record-about.js') : null);
 
     function localAgreements(planCid, agreements, publishedCidOf) {
         return agreements.filter(agreement => agreement.plan?.cid === planCid).map(agreement => ({
@@ -470,13 +471,27 @@
             host.appendChild(summary);
             const details = node('div', 'click-stack__membership-details');
             host.appendChild(details);
+            // A reader's summary opens Actions once the designs are read: their descriptions and the
+            // codes the plan claims (record-about.js); a plan with nothing to say has none.
+            let about = null;
+            const renderAbout = data => {
+                const html = aboutApi(win)?.aboutHtml(aboutApi(win).aboutOf({ designs: data.members.map(member => member.proposal), plan: { cid: instance.cid, content: data.content } }), (key, fallback, params) => {
+                    const value = win.i18n.t(key, params);
+                    return value && value !== key ? value : String(fallback).replace(/\{\{\s*(\w+)\s*\}\}/g, (match, name) => (params && name in params ? String(params[name]) : match));
+                }) || '';
+                about?.remove(); about = null;
+                if (!html) return;
+                about = onActions(node('div', 'click-stack__about'));
+                about.innerHTML = html;
+                actions.before(about);
+            };
             const load = async () => {
                 details.replaceChildren(node('p', 'click-stack__facts', t('loading')));
                 try {
                     const data = session ? await session.details(kind, instance) : await inspect(kind, instance, win);
                     if (!host.isConnected) return;
                     Object.assign(instance, data);
-                    if (kind === 'plans') { syncMapActions?.(); renderSchedule(); }
+                    if (kind === 'plans') { syncMapActions?.(); renderSchedule(); renderAbout(data); }
                     onFocus(instance);
                     details.replaceChildren();
                     details.appendChild(win.ClickStackRelations.renderGroup({ kind: 'designs', relation: 'includedDesigns', instances: data.members, count: data.members.length }, doc, win));

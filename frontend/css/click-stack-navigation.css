@@ -26,7 +26,8 @@
 .has-content-tabs #proposal-details-panel[data-stack-page="actions"] .panel-body,
 .has-content-tabs #proposal-details-panel:not([data-stack-page="actions"]) .panel-footer { display: none; }
 .has-content-tabs .click-stack__agreement-properties[data-stack-page="actions"] .agreement-properties-tabpanel,
-.has-content-tabs .click-stack__agreement-properties:not([data-stack-page="actions"]) .panel-body > .agreement-panel-actions { display: none; }
+.has-content-tabs .click-stack__agreement-properties:not([data-stack-page="actions"]) .panel-body > .agreement-panel-actions,
+.has-content-tabs .click-stack__agreement-properties:not([data-stack-page="actions"]) .panel-body > [data-record-about] { display: none; }
 .has-content-tabs .click-stack__relation-label { display: none; }
 #click-stack .has-content-tabs .click-stack__strip, #three-click-stack .has-content-tabs .click-stack__strip { max-height: none; }
 .has-content-tabs .selected-parcels-list { max-height: none; }
@@ -78,4 +79,24 @@
     #three-click-stack .is-hosted .panel-body { flex: none; max-height: none; overflow: visible; }
     #three-click-stack #proposal-details-panel.is-hosted .proposal-primary-actions > button:not(.btn-proposal-details) { display: inline-flex; }
     #three-click-stack #proposal-details-panel.is-hosted .proposal-primary-actions > button[hidden] { display: none; }
+}
+
+/* An expanded plan's or agreement's title goes on its own line under the object kind and wraps
+   onto at most three lines instead of being cut to one; the row button keeps the whole title as its
+   accessible name. Several agreements name theirs in the selector instead (map.css). */
+#click-stack .click-stack__section.is-expanded:is([data-kind="plans"], [data-kind="agreements"]:not(:has(.click-stack__selector))) > .click-stack__card > .click-stack__heading > .click-stack__row,
+#three-click-stack .click-stack__section.is-expanded:is([data-kind="plans"], [data-kind="agreements"]:not(:has(.click-stack__selector))) > .click-stack__card > .click-stack__heading > .click-stack__row { flex-wrap: wrap; }
+#click-stack .click-stack__section.is-expanded:is([data-kind="plans"], [data-kind="agreements"]:not(:has(.click-stack__selector))) > .click-stack__card > .click-stack__heading .click-stack__chevron,
+#three-click-stack .click-stack__section.is-expanded:is([data-kind="plans"], [data-kind="agreements"]:not(:has(.click-stack__selector))) > .click-stack__card > .click-stack__heading .click-stack__chevron { margin-inline-start: auto; }
+#click-stack .click-stack__section.is-expanded:is([data-kind="plans"], [data-kind="agreements"]:not(:has(.click-stack__selector))) > .click-stack__card > .click-stack__heading .click-stack__row-detail,
+#three-click-stack .click-stack__section.is-expanded:is([data-kind="plans"], [data-kind="agreements"]:not(:has(.click-stack__selector))) > .click-stack__card > .click-stack__heading .click-stack__row-detail {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    order: 1;
+    flex: 1 0 100%;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }

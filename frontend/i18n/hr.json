@@ -8425,7 +8425,7 @@
             "details": "Pročitajte izvješće organizatora",
             "signed": "Potpisani zapis"
         },
-        "intro": "Ovo neobvezujući sporazum traži neobvezujuću podršku zajednice. Ne daje suglasnost vlasnika i ne prenosi zemljište ni novac.",
+        "intro": "Ovaj sporazum traži neobvezujuću podršku zajednice. Ne daje suglasnost vlasnika i ne prenosi zemljište ni novac.",
         "takePart": "Sudjelujte",
         "organiser": "Organizator",
         "noReports": "Rezultat još nije prijavljen.",
@@ -10516,6 +10516,17 @@
             "sendFailed": "Izvješće nije poslano. Preuzmite dijagnostiku ili pokušajte ponovno za jednu minutu.",
             "sendUnavailable": "Izvješće nije poslano. Umjesto toga preuzmite dijagnostiku."
         }
+    },
+    "recordAbout": {
+        "label": "Ukratko",
+        "moreDescriptions": "Još opisa ({{count}})",
+        "voters": "Kod za glasanje ima {{residents}} stanovnika u {{households}} kućanstava.",
+        "rules": "Pravila: {{code}}",
+        "checked": "Provjereno {{date}}: {{summary}}.",
+        "waivable": "{{count}} ga zadovoljava ako se susjedi odreknu",
+        "excluded": "{{count}} kod isključuje",
+        "excludedBy": "isključeno zbog {{tests}}",
+        "buildings": "Kako prolazi svaka zgrada"
     },
     "voting": {
         "streetCovered": "Ulica: {{street}}",

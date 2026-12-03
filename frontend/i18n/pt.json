@@ -7093,7 +7093,7 @@
             "details": "Ler o relatório do organizador",
             "signed": "Registo assinado"
         },
-        "intro": "Este acordo não vinculativo solicita apoio comunitário não vinculativo. Não constitui consentimento dos proprietários nem transfere terrenos ou dinheiro.",
+        "intro": "Este acordo solicita apoio comunitário não vinculativo. Não constitui consentimento dos proprietários nem transfere terrenos ou dinheiro.",
         "takePart": "Participar",
         "organiser": "Organizador",
         "noReports": "Ainda não foi comunicado nenhum resultado.",
@@ -10466,6 +10466,17 @@
             "sendFailed": "O relatório não foi enviado. Transfira os diagnósticos ou tente novamente dentro de um minuto.",
             "sendUnavailable": "O relatório não foi enviado. Transfira os diagnósticos em alternativa."
         }
+    },
+    "recordAbout": {
+        "label": "Em resumo",
+        "moreDescriptions": "Mais descrições ({{count}})",
+        "voters": "{{residents}} residentes em {{households}} agregados têm um código de votação.",
+        "rules": "Regras: {{code}}",
+        "checked": "Verificado a {{date}}: {{summary}}.",
+        "waivable": "{{count}} cumprem-no se os vizinhos renunciarem",
+        "excluded": "{{count}} são excluídos por ele",
+        "excludedBy": "excluído por {{tests}}",
+        "buildings": "Como fica cada edifício"
     },
     "voting": {
         "streetCovered": "Rua: {{street}}",

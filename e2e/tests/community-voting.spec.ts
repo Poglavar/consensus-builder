@@ -793,3 +793,85 @@ test('a published street vote lists each compensated neighbour with its readings
   await expect(agreementPanel(page).locator('[data-agreement-affected-multiple] a')).toHaveAttribute('href', 'https://policyexchange.org.uk/wp-content/uploads/2022/10/Strong-Suburbs.pdf');
   await expect(agreementPanel(page).locator('[data-agreement-compensation-estimator]')).toBeVisible();
 });
+
+// A first-time reader of a published vote: under the picture and above the actions, what the designs
+// propose (their own descriptions), where the vote is held and who holds a code, under whose code with
+// the check the vote records, and how it is decided. The record alone tells it: nothing is recomputed.
+const MEWS_DESCRIPTION = 'Create Mews block plan: a mews house at the end of each back garden of the block. Example scheme; the residents and votes are made up.';
+const MEWS_TITLE = 'Example: Chestnut Glen and Laburnum Avenue mews — block vote';
+async function publishBlockVote(page: any) {
+  const initial = await proposeOverPark(page, { title: 'Mews block vote', description: MEWS_DESCRIPTION }), index = pageIndex(page);
+  const base = index.agreements.get(initial.cid)!.content;
+  const voting = await page.evaluate(async (planCid: string) => {
+    const w = window as any, id = crypto.randomUUID();
+    const codeHashes = [await w.CommunityVoting.codeHash(id, 'KRM-TAV-DBN-WEX-HPS'), await w.CommunityVoting.codeHash(id, 'ABC-DEF-GHJ-KMN-PQR')];
+    return w.CommunityVoting.configuration({ schema: 'community-voting/v2', id, codeHashes, longResidents: [codeHashes[0]],
+      rule: { id: 'gb-block-vote-create-mews', version: '2026-11-27' }, block: { parcelSourceId: 'fixture', parcelIds: ['p-1', 'p-2', 'p-3'] },
+      streetCode: { set: { id: 'gb-create-mews-block-code', version: '2022' }, checkedAt: '2026-11-28T16:11:03.430Z', planCid, street: null,
+        buildings: [{ design: 0, index: 0, factId: null, kind: 'new', verdict: 'waivable', failing: ['cmPlotPlane'], excluded: [], unknown: ['cmTallest'] }] } });
+  }, base.planCid);
+  // The vote is the plan's only agreement: the draft it was made from leaves this device and the index.
+  await page.evaluate((id: string) => (window as any).AgreementStore.remove(id), initial.id);
+  index.agreements.delete(initial.cid);
+  return fileAgreement(index, { ...base, title: MEWS_TITLE, deadline: '2027-01-31T12:00:00.000Z', consultation: { organiser: null, participationUrl: null, voting } });
+}
+// A date as the page words it (its locale).
+const pageDate = (page: any, iso: string): Promise<string> => page.evaluate((value: string) => (window as any).CbFormat.formatDate(value), iso);
+
+test('a published block vote tells its reader what is proposed, who votes, under whose code, what the check found and how it is decided', async ({ mockApi: page }) => {
+  test.setTimeout(180_000);
+  await stubBasemapTiles(page); await openCity(page);
+  const cid = await publishBlockVote(page);
+  await page.goto(`/agreements/${cid}?city=zg`);
+  await expect(agreementPanel(page)).toBeVisible({ timeout: 45_000 });
+  const about = agreementPanel(page).locator('[data-record-about]');
+  await expect(about).toBeVisible({ timeout: 45_000 });
+  await expect(about.locator('[data-record-about-description]')).toHaveText(MEWS_DESCRIPTION);
+  await expect(about.locator('[data-record-about-place]')).toHaveText('The vote covers the block of 3 plots that holds the plan’s land.');
+  await expect(about.locator('[data-record-about-voters]')).toHaveText('2 residents in 2 households hold a voting code.');
+  await expect(about.locator('[data-record-about-code]')).toContainText('Rules: Create Mews block plan code');
+  await expect(about.locator('[data-record-about-check]')).toHaveText(`Checked on ${await pageDate(page, '2026-11-28T16:11:03.430Z')}: 0 of 1 buildings meet the code, 0 break it, 0 not known yet, 1 meet it if neighbours waive.`);
+  await expect(about.locator('[data-record-about-rule]')).toHaveText('Ballot rule: Block vote — Create Mews');
+  await expect(about.locator('[data-record-about-rule-source]')).toContainText('at least two-thirds of eligible voters vote in favour');
+  await expect(about.locator('[data-record-about-deadline]')).toHaveText(`Deadline: ${await pageDate(page, '2027-01-31T12:00:00.000Z')}`);
+  // Each building of the check, under its verdict, with the tests it fails and those not known.
+  const buildings = about.locator('[data-record-about-buildings]');
+  await buildings.locator('summary').click();
+  const building = buildings.locator('li[data-verdict="waivable"]');
+  await expect(building.locator('> strong')).toHaveText('Meets the code if neighbours waive (1)');
+  await expect(building.locator('.record-about__buildings > li > span')).toHaveText('New building 1 of design 1');
+  await expect(building.locator('.record-about__tests li')).toHaveText(['fails 26e Under the 70° planes from the other plots', 'unknown 26h At most 9 m above the block’s tallest building']);
+  // It opens the Actions page, above the actions, and gives way on the other pages.
+  expect(await about.evaluate(el => !!(el.compareDocumentPosition(el.parentElement!.querySelector('.agreement-panel-actions')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await openAgreementDecision(page);
+  await expect(about).toBeHidden();
+});
+
+// The inspector's header gives a long record title its own lines instead of cutting it short, at
+// desktop and phone widths, with its buttons beside it and nothing wider than the screen.
+test('a long agreement title wraps in the inspector header beside its buttons', async ({ mockApi: page }) => {
+  test.setTimeout(180_000);
+  await stubBasemapTiles(page); await openCity(page);
+  const cid = await publishBlockVote(page);
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto(`/agreements/${cid}?city=zg`);
+    await expect(agreementPanel(page)).toBeVisible({ timeout: 45_000 });
+    const heading = page.locator('#click-stack .click-stack__section.is-expanded[data-kind="agreements"] .click-stack__heading');
+    const title = heading.locator('.click-stack__row-detail');
+    await expect(title).toHaveText(MEWS_TITLE);
+    // Shown in full: more than one line, none of it clipped.
+    const box = await title.evaluate(el => ({ lines: el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight), clipped: el.scrollHeight > el.clientHeight + 1 }));
+    expect(box.lines, `${viewport.width}px`).toBeGreaterThan(1.5);
+    expect(box.clipped, `${viewport.width}px`).toBe(false);
+    // The header's buttons stay on screen, beside the title, and nothing scrolls sideways.
+    for (const name of ['Copy link', 'Show on map', 'Close inspector']) {
+      const button = heading.getByRole('button', { name, exact: true });
+      await expect(button).toBeVisible();
+      const rect = (await button.boundingBox())!;
+      expect(rect.x + rect.width, `${name} at ${viewport.width}px`).toBeLessThanOrEqual(viewport.width);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await expect(heading.locator('.click-stack__row')).toHaveAccessibleName(new RegExp(MEWS_TITLE));
+  }
+});

@@ -10488,6 +10488,17 @@
             "sendUnavailable": "No se envió el informe. Descarga los diagnósticos."
         }
     },
+    "recordAbout": {
+        "label": "En resumen",
+        "moreDescriptions": "Más descripciones ({{count}})",
+        "voters": "{{residents}} residentes de {{households}} hogares tienen un código de votación.",
+        "rules": "Reglas: {{code}}",
+        "checked": "Comprobado el {{date}}: {{summary}}.",
+        "waivable": "{{count}} lo cumplen si los vecinos renuncian",
+        "excluded": "{{count}} quedan excluidos por él",
+        "excludedBy": "excluido por {{tests}}",
+        "buildings": "Cómo queda cada edificio"
+    },
     "voting": {
         "streetCovered": "Calle: {{street}}",
         "street": {

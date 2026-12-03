@@ -7093,7 +7093,7 @@
             "details": "Lire le rapport de l’organisateur",
             "signed": "Enregistrement signé"
         },
-        "intro": "Cet accord non contraignant sollicite le soutien non contraignant de la communauté. Il ne vaut pas consentement des propriétaires et ne transfère ni terrain ni argent.",
+        "intro": "Cet accord sollicite le soutien non contraignant de la communauté. Il ne vaut pas consentement des propriétaires et ne transfère ni terrain ni argent.",
         "takePart": "Participer",
         "organiser": "Organisateur",
         "noReports": "Aucun résultat n’a encore été communiqué.",
@@ -10466,6 +10466,17 @@
             "sendFailed": "Le rapport n’a pas été envoyé. Téléchargez les diagnostics ou réessayez dans une minute.",
             "sendUnavailable": "Le rapport n’a pas été envoyé. Téléchargez plutôt les diagnostics."
         }
+    },
+    "recordAbout": {
+        "label": "En bref",
+        "moreDescriptions": "Autres descriptions ({{count}})",
+        "voters": "{{residents}} résidents de {{households}} foyers détiennent un code de vote.",
+        "rules": "Règles : {{code}}",
+        "checked": "Vérifié le {{date}} : {{summary}}.",
+        "waivable": "{{count}} le respectent si les voisins y renoncent",
+        "excluded": "{{count}} en sont exclus",
+        "excludedBy": "exclu par {{tests}}",
+        "buildings": "Résultat de chaque bâtiment"
     },
     "voting": {
         "streetCovered": "Rue : {{street}}",
