@@ -71,30 +71,50 @@ published**.
 | Drafted | The top street as a plan in the app | Open (item 3) |
 | Published | The plan public, with its evidence | Open (item 4) |
 
+What the first two districts show: hardly any house passes outright, and what stands in the way
+is a neighbour. Built to its street's storey cap, 79% of Havering's 31,754 listed houses cross
+the light plane of the plot beside them and 43% that of a plot on another street; both can be
+waived by that plot's owner. 351 are excluded (built before 1918, or listed), and 27 are clear.
+Harrow, as far as it is mapped: 81% and 47% of 5,326 houses, 65 excluded, 96 clear.
+
 ## Open items
 
 1. **House facts.** Heights are measured: the estimate asks the app's
    [height survey](vocabulary.md#height-survey) (the Environment Agency's 1 m laser survey in
-   England) for every building. Still missing on most suburban streets (Havering: 9% of buildings
-   dated), so the check returns "possible", never "clear":
-   - Build dates: energy certificates carry an age band per home, keyed by its address number
-     (UPRN), under the Open Government Licence apart from the address fields. Payoff: the pre-1918
-     exclusion and the historic limit decided for most houses. The import is built in the shared
-     API (`api/scripts/import-energy-certificates.js` in `cadastre-data`: the register
-     `energy-certificates` beside Colouring Britain), so the building facts give these dates with
-     no change here. Effort left per district: the certificate service's download for its local
-     authority (signed in with GOV.UK One Login; the link comes by email), Ordnance Survey's open
-     address points once (620 MB), one import run, and a rerun of the estimate. The whole of
-     England and Wales at once (about 3 GB zipped) needs an import that does not hold the homes in
-     memory.
+   England) for every building. Build dates come from energy certificates: an age band per home,
+   keyed by its address number (UPRN), under the Open Government Licence apart from the address
+   fields. They are the register `energy-certificates` of the shared API, beside Colouring Britain
+   (`api/scripts/import-energy-certificates.js` in `cadastre-data`), imported for Havering, Barnet
+   and Harrow, so the building facts give these dates with no change here. Of the listed houses
+   66% are dated in Havering and 84% in Harrow. Still open:
+   - Dates the certificates do not give. A home with no certificate has none, and the band
+     1900–1929 does not say which side of 1918 a house stands on. So the pre-1918 exclusion is
+     undecided for 41% of Havering's listed houses, and the historic limit for nearly all of them,
+     since it asks the date of every building within reach. Payoff of a second source of dates:
+     houses that can read "clear". Effort: not yet looked into.
+   - More districts. Effort per district: the certificate service's download for its local
+     authority (signed in with GOV.UK One Login; the link comes by email) and one import run on
+     the server from a copy without the address fields; Ordnance Survey's open address points
+     (620 MB) are read once for the homes' places. The whole of England and Wales at once (about
+     3 GB zipped) needs an import that does not hold the homes in memory.
+   - Building outlines. A district is only as complete as its outlines in OpenStreetMap: Harrow
+     has 11,033 where at least 59,000 homes hold a certificate, so 588 of its 808 streets show
+     fewer than ten houses and are not listed. Payoff of a second source of outlines: the rest of
+     such districts. Effort: not yet looked into.
+   - Local prices. The league prices every street at London's one sale price (18,729 pounds per
+     m²), which overstates the pounds in outer districts; the order of streets within a district
+     is the order by added floor area per house either way. Payoff of a price per district:
+     pound figures a resident can believe. Effort: not yet looked into.
    - Households: Ordnance Survey's open address points per outline. Payoff: gain per household
      rather than per mapped outline, and the count a vote needs. Effort: one import.
-2. **Which districts.** Havering is scanned; Barnet and Harrow follow (the owner's choice). After
+2. **Which districts.** Havering, Harrow and Barnet are the first three (the owner's choice). After
    them the Office for National Statistics' price to earnings ratio orders the rest (2025:
    Kensington and Chelsea 25.2, Richmond 17.6, Westminster 16.0, Elmbridge 15.7, St Albans 15.0,
    Barnet 14.9). Strong Suburbs suits the interwar districts (Barnet, Harrow, Redbridge, Merton,
    Ealing); the older ones are Living Tradition's. A district takes about five hours of paced
-   reads and as long again to check its streets, so scans are resumable and belong on a server.
+   reads, then about ten seconds a street to check (Havering's 1,554 streets: under four hours),
+   one district at a time, since a check holds the whole district in memory. Scans are resumable
+   and belong on a server.
 3. **Draft the top street.** A plan that raises each changeable house to the storeys its check
    passed, with a mansard, built by the authoring code the Block editor and MCP share, claiming the
    code. No vote is drafted: a vote needs the street's own residents, which a bot must not invent.
