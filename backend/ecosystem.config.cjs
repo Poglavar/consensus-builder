@@ -45,6 +45,10 @@ module.exports = {
       // Accounts per getMultipleAccounts request. Public devnet (SOLANA_RPC_URL) takes the protocol's
       // 100; a smaller batch multiplies requests into its per-IP rate limit (429s, ~40 s World bets reads).
       SOLANA_RPC_MAX_ACCOUNTS: '100',
+      // TEMPORARY (3 Dec 2026): no free-space floor for image/model uploads and stored map previews
+      // (utils/upload-guards.js defaults to 10 GiB). The disk has ~6 GB free; remove this line to
+      // restore the floor once space is freed.
+      UPLOAD_MIN_FREE_BYTES: '0',
       MAPTILER_PUBLIC_KEY,
       // --- AI scene render (paid, per-image) ---
       // The model is pinned server-side: /ai-scene/render ignores whatever model the client sends
