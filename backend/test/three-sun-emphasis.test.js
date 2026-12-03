@@ -65,6 +65,8 @@ const NOON = new Date(Date.UTC(2026, 5, 21, 12, 0));
 describe('the design shadow emphasis', () => {
     it("lets the sun's light through as before while nothing is emphasised", () => {
         sun.state.enabled = true;
+        // A sun standing at noon: a playing day would begin at sunrise when the view opens.
+        sun.state.playing = false;
         sun.state.dateISO = '2026-06-21';
         sun.state.minutes = 12 * 60;
         const { light, emphasis, renderer, passes, handle } = setup();
@@ -80,6 +82,8 @@ describe('the design shadow emphasis', () => {
 
     it("moves a share of the sun to a light only the design's casting meshes block, drawn in a pass of its own", () => {
         sun.state.enabled = true;
+        // A sun standing at noon: a playing day would begin at sunrise when the view opens.
+        sun.state.playing = false;
         sun.state.dateISO = '2026-06-21';
         sun.state.minutes = 12 * 60;
         const { scene, light, emphasis, design, renderer, passes, handle } = setup();

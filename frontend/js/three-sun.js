@@ -1,7 +1,8 @@
 // Sun and shadows in the 3D model view: the scene's directional light becomes the sun over the
 // scene's own location at a local date and time, and casts shadows. It is on by default and plays
-// the day — a full 24 h every DAY_CYCLE_MS, round and round — so the shadows move; the light steps
-// every PLAY_STEP_MINUTES, and a view with nothing else moving draws only those frames. The sun button
+// the day — a full 24 h every DAY_CYCLE_MS, round and round, from the morning each time the view
+// opens — so the shadows move; the light steps every PLAY_STEP_MINUTES, and a view with nothing else
+// moving draws only those frames. The sun button
 // (index.html #sun-button, slot 1 of the mode strip in model view) shows a sun whose colour follows
 // its height, or a moon at night, and opens #sun-sheet to switch it off, pause, or pick the time and
 // date. Times are the place's wall clock (its IANA zone from tz-lookup), not the viewer's.
@@ -18,9 +19,9 @@
     const CLOUDS_KEY = 'cb_3d_clouds_enabled'; // the drifting clouds (three-atmosphere.js), on by default
     const FLAG_SWEEP_MS = 1000;          // meshes added without a scene change pick up shadow flags within a second
     const MIN_CASTER_HEIGHT_M = 0.3;     // flat ground receives shadows but does not cast them
-    const DAY_CYCLE_MS = 60000;          // one full day of sun per minute while playing
+    const DAY_CYCLE_MS = 120000;         // one full day of sun every two minutes while playing
     const MAX_FRAME_DT_MS = 500;         // a stalled tab never jumps the sun forward by hours
-    const PLAY_STEP_MINUTES = 3;         // while playing, the light and shadows move in steps this long (~7 Hz)
+    const PLAY_STEP_MINUTES = 1.5;       // while playing, the light and shadows move in steps this long (~7 Hz)
     const STEP_MARGIN_MS = 20;           // asked on top of a step's wait, so the frame lands past the boundary
     const NOW_REFRESH_MS = 60000;        // a sun standing at "now" follows the real clock this often
     // While a design's shadow is emphasised (the Effects on neighbours tab), this share of the sun's
@@ -45,6 +46,9 @@
     // when the sun is computed, so they follow the scene to another city. Reduced motion starts paused.
     const state = { enabled: loadEnabled(), clouds: loadEnabled(CLOUDS_KEY), playing: !(root && root.__reducedMotion), dateISO: null, minutes: null };
     let attached = null;
+    // Set when the model view opens with the day playing (attach clears the clock an earlier visit
+    // left): the day then begins in the morning. A day the person paused keeps their time.
+    let startInMorning = false;
     // Whether the design's shadow stands out (emphasise()).
     let emphasised = false;
 
@@ -121,7 +125,9 @@
         }
         const day = dayCache.day;
         const minutes = state.minutes !== null ? state.minutes
+            : startInMorning && state.playing ? c.morningMinutes(c.localMinutes(now, place.timeZone), day)
             : dateISO === today ? c.initialMinutes(c.localMinutes(now, place.timeZone), day, state.playing) : day.solarNoon;
+        startInMorning = false;
         // A playing day runs on from wherever it starts.
         if (state.playing) state.minutes = minutes;
         const instant = c.localToInstant(dateISO, minutes, place.timeZone);
@@ -272,6 +278,7 @@
         el('sun-now')?.addEventListener('click', () => {
             state.dateISO = null;
             state.minutes = null;
+            startInMorning = false;
             changed();
         });
         root.document.addEventListener('mapshell:sheetopened', event => {
@@ -373,6 +380,8 @@
             ...options, defaults, mapSize, emphasis, emphasisHolder: new options.THREE.Group(), place: null, sun: null, sunDirty: true, frame: null,
             showingSun: null, lastSweep: 0, hooked: false
         };
+        startInMorning = state.playing;
+        if (startInMorning) state.minutes = null;
         syncPlayback();
         renderSheet();
         return { beforeRender, detach, onFrame, syncObjects };

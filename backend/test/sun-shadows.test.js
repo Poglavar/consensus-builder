@@ -108,6 +108,15 @@ describe('daylight at a place', () => {
         expect(core.initialMinutes(100, { sunrise: null, sunset: null, solarNoon: 720 }, true)).toBe(100);
     });
 
+    it('begins the day a newly opened view plays at sunrise, whatever the hour', () => {
+        const day = { sunrise: 300, sunset: 1240, solarNoon: 778 };
+        expect(core.morningMinutes(600, day)).toBe(300);
+        expect(core.morningMinutes(1300, day)).toBe(300);
+        expect(core.morningMinutes(100, day)).toBe(300);
+        // No sunrise that date (polar day or night): the present time.
+        expect(core.morningMinutes(100, { sunrise: null, sunset: null, solarNoon: 720 })).toBe(100);
+    });
+
     it('plays a full day per cycle and wraps past midnight', () => {
         expect(core.advanceMinutes(600, 60000, 60000)).toBeCloseTo(600, 9);
         expect(core.advanceMinutes(600, 1000, 60000)).toBeCloseTo(624, 9);
@@ -275,26 +284,29 @@ describe('the sun in the scene', () => {
 
     it('plays the day from a frame hook only while playing, one full day per cycle', () => {
         expect(hooks.size).toBe(0);
+        expect(threeSun.DAY_CYCLE_MS).toBe(120000);
         threeSun.state.playing = true;
-        threeSun.state.minutes = 600;
         handle = attach();
+        // Opening the view clears the playing clock; this playback is measured from 10:00.
+        threeSun.state.minutes = 600;
         expect(hooks.size).toBe(1);
         const lightAt = () => light.position.clone();
         handle.beforeRender({ fullFrame: false }, new Date('2026-06-21T10:00:00Z'));
         const before = lightAt();
         handle.onFrame(1000);
-        const wait = handle.onFrame(1000 + 50);   // 50 ms of a 60 s day = 1.2 minutes
+        const wait = handle.onFrame(1000 + 50);   // 50 ms of a 120 s day = 0.6 minutes
         expect(threeSun.state.minutes).toBeCloseTo(600 + 50 * 1440 / threeSun.DAY_CYCLE_MS, 9);
-        // The hook asks for its next frame just past the next 3-minute step: 1.8 minutes = 75 ms, plus a
-        // one-frame margin.
-        expect(wait).toBe(95);
+        // The hook asks for its next frame just past the next 1.5-minute step: 0.9 minutes = 75 ms, plus a
+        // one-frame margin (and a millisecond where the wrapped clock's division rounds up).
+        expect(wait).toBeGreaterThanOrEqual(95);
+        expect(wait).toBeLessThanOrEqual(96);
         renderer.shadowMap.needsUpdate = false;
         handle.beforeRender({ fullFrame: false }, new Date('2026-06-21T10:00:00Z'));
-        // The clock runs every frame, but the light (and the shadow pass) moves in 3-minute steps:
-        // 601.2 is still in the step that began at 600.
+        // The clock runs every frame, but the light (and the shadow pass) moves in 1.5-minute steps:
+        // 600.6 is still in the step that began at 600.
         expect(lightAt().x).toBe(before.x);
         expect(renderer.shadowMap.needsUpdate).toBe(false);
-        handle.onFrame(1000 + 150);  // 603.6 minutes: into the next step
+        handle.onFrame(1000 + 150);  // 601.8 minutes: into the next step
         expect(threeSun.state.minutes).toBeCloseTo(600 + 150 * 1440 / threeSun.DAY_CYCLE_MS, 9);
         handle.beforeRender({ fullFrame: false }, new Date('2026-06-21T10:00:00Z'));
         expect(lightAt().x).not.toBe(before.x);
@@ -308,7 +320,6 @@ describe('the sun in the scene', () => {
 
     it('pauses the playing day while the page has no focus and resumes where it stopped', () => {
         threeSun.state.playing = true;
-        threeSun.state.minutes = 600;
         let awake = true;
         handle = threeSun.attach({
             THREE: { PCFShadowMap: 1, SRGBColorSpace: THREE.SRGBColorSpace, DirectionalLight: THREE.DirectionalLight, Group: THREE.Group }, scene, renderer, light, hemi,
@@ -317,6 +328,7 @@ describe('the sun in the scene', () => {
             isPhotoActive: () => photo, isAwake: () => awake, invalidate: () => { invalidations++; }, excludedRoots: () => [],
             addFrameHook: fn => hooks.add(fn), removeFrameHook: fn => hooks.delete(fn)
         });
+        threeSun.state.minutes = 600;
         handle.onFrame(1000);
         handle.onFrame(1050);
         const played = threeSun.state.minutes;
@@ -339,6 +351,30 @@ describe('the sun in the scene', () => {
         handle.beforeRender({ fullFrame: true }, new Date('2026-06-21T22:00:00Z')); // midnight in Zagreb
         const day = core.daylight(SunCalc, '2026-06-22', ZAGREB.lat, ZAGREB.lng, ZAGREB.timeZone);
         expect(threeSun.state.minutes).toBe(day.sunrise);
+    });
+
+    it('begins a playing day at sunrise each time the view opens, also by day, and keeps a paused time', () => {
+        const noon = new Date('2026-06-21T10:00:00Z'); // 12:00 in Zagreb, the sun well up
+        const day = core.daylight(SunCalc, '2026-06-21', ZAGREB.lat, ZAGREB.lng, ZAGREB.timeZone);
+        threeSun.state.playing = true;
+        threeSun.state.dateISO = null;
+        handle = attach();
+        handle.beforeRender({ fullFrame: true }, noon);
+        expect(threeSun.state.minutes).toBe(day.sunrise);
+        // The day has run on into the evening; leaving the view and opening it again starts the morning again.
+        threeSun.state.minutes = 1200;
+        threeSun.detach();
+        handle = attach();
+        handle.beforeRender({ fullFrame: true }, noon);
+        expect(threeSun.state.minutes).toBe(day.sunrise);
+        // A day the person paused at a time opens at that time.
+        threeSun.state.playing = false;
+        threeSun.state.minutes = 900;
+        threeSun.detach();
+        handle = attach();
+        handle.beforeRender({ fullFrame: true }, noon);
+        expect(threeSun.state.minutes).toBe(900);
+        expect(light.castShadow).toBe(true);
     });
 
     it('puts the light up the sun ray over the place at the chosen local time, casting shadows', () => {

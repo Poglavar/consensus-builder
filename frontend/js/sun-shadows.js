@@ -164,6 +164,12 @@
         return playing ? day.sunrise : day.solarNoon;
     }
 
+    // Where a playing day begins each time the model view opens: sunrise, so the day is seen from
+    // its start whatever the hour. Where the sun neither rises nor sets that date, the present time.
+    function morningMinutes(nowMinutes, day) {
+        return day.sunrise === null ? nowMinutes : day.sunrise;
+    }
+
     // The playing day: one full 24 h turn every `cycleMs`, wrapping past midnight onto the same date.
     function advanceMinutes(minutes, elapsedMs, cycleMs) {
         if (![minutes, elapsedMs, cycleMs].every(isNumber) || cycleMs <= 0 || elapsedMs <= 0) return minutes;
@@ -198,6 +204,6 @@
 
     return {
         MINUTES_PER_DAY, zoneParts, zoneOffsetMs, localToInstant, localDateISO, localMinutes, formatMinutes,
-        sunDirection, sunStrength, sunGlow, skyLight, daylight, initialMinutes, advanceMinutes, shadowFrame
+        sunDirection, sunStrength, sunGlow, skyLight, daylight, initialMinutes, morningMinutes, advanceMinutes, shadowFrame
     };
 });
