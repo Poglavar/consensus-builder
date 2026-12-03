@@ -71,14 +71,15 @@ published**.
 | Drafted | The top street as a plan in the app | Open (item 3) |
 | Published | The plan public, with its evidence | Open (item 4) |
 
-What the first two districts show: what stands in the way is a neighbour. Built to its street's
-storey cap, 80% of Havering's 27,927 listed houses cross the light plane of the plot beside them
-and 42% that of a plot on another street; both can be waived by that plot's owner. 265 are
-excluded (built before 1918, or listed) and 2,246 fail no test (8%). Harrow, as far as it is
-mapped: 81% and 49% of 3,759 houses, 25 excluded, 346 failing none (9%). These figures are of
-each house under the full mansard; the estimate now tries the low mansard (3 m in all, the ceiling
-the code allows a setback storey) and measures ceilings from the geometry, so the districts are
-being checked again.
+What the first two districts show: what stands in the way is a neighbour. Harrow, as far as it
+is mapped, checked with the low mansard (3 m in all, the ceiling the code allows a setback storey)
+and ceilings measured from the geometry: of its 3,759 listed houses, built to their street's
+storey cap, 81% cross the light plane of the plot beside them and 48% that of a plot on another
+street; both can be waived by that plot's owner. 25 are excluded (built before 1918, or listed)
+and 360 fail no test (10%). No street of ordinary houses passes entirely: the best is 7 houses of
+12. Havering's first run, under the full mansard: 80% and 42% of 27,927 listed houses, 265
+excluded, 2,246 failing none (8%). Havering and then Barnet are being checked again with the low
+mansard.
 
 ## Open items
 
@@ -124,7 +125,24 @@ being checked again.
    passed, with a mansard, built by the authoring code the Block editor and MCP share, claiming the
    code. No vote is drafted: a vote needs the street's own residents, which a bot must not invent.
 4. **Run and publish.** One street a day replaces the six-city courtyard run: persona, schedule,
-   run record, outcome check and outreach queue. Publishing is a decision of the owner per release.
+   run record and outcome check. The bot publishes its proposals itself (the owner's decision of
+   3 December 2026); a person's part comes afterwards: choosing which of its proposals to endorse
+   and take to a council by hand. Open within it:
+   - What a proposal holds when no resident is known. A plan and its designs publish today. The
+     house-by-house check is recorded only on a vote, and a vote needs its residents' voting
+     codes, so a plan alone shows a reader its code but not the check. Payoff of a plan that
+     carries its own check: every proposal shows which houses pass and which need a neighbour.
+     Effort: a field on the plan record, its validation, and the panel reading it. Until then
+     the bot can state the check's result in the design's description, which costs nothing.
+   - Endorsing. Nothing on the site marks a published record as endorsed by a person. The nearest
+     existing things are an agreement a person proposes over the bot's plan under their own name,
+     and the signed result report of a consultation's organiser. Payoff of a mark: the proposals
+     a person stands behind can be listed and linked. Effort: a new kind of signed statement on a
+     record, shown on its panel and in Lists.
+   - Who may publish under the bot's name. A record's author is text its publisher wrote, so
+     anyone can publish as "affordabot" and appear on its page. Payoff of reserving the personas'
+     names on the server: the bot's page lists only its own work. Effort: one check where designs
+     and agreements are published, and a key for the bot.
 5. **A league page** on the site, so a resident can find their street.
 6. **More codes on the same funnel:** Create Mews blocks, Living Tradition terraces (the estimate
    already judges each building), and the 2026 national policy's own conditions for mansards and
