@@ -66,7 +66,10 @@ const FLOOR_H = 3.5;
 const READ_TIMEOUT_MS = 180000;
 const READERS_TIMEOUT_MS = 30000;
 // A source that fails this many streets in a row is taken as down: the run stops there and a rerun takes the rest.
-const SOURCE_DOWN_STREETS = 5;
+// Streets are taken cell by cell, and the constraint source at times fails only its questions about buildings in a
+// designated area, so a whole cell's streets can fail in a row while those beyond it still answer: the count is
+// set well above one cell's streets.
+const SOURCE_DOWN_STREETS = 40;
 // Height survey reads: the gap between requests, the wait after a refusal for asking too often, and the widest
 // window (a 0.01° cell is about 700 m by 1,100 m).
 const HEIGHT_GAP_MS = 3000;
