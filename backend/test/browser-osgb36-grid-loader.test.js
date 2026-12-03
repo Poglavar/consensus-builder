@@ -87,6 +87,49 @@ describe('the browser OSTN15 grid loader', () => {
         await again;
     });
 
+    it('takes the grid by pieces for an area: the list and the pieces under it, each checked, each once', async () => {
+        const { cutOstn15Pieces } = await import('../parcels/ostn15-pieces.js');
+        const cut = cutOstn15Pieces(grid);
+        const london = [528000, 178000, 536000, 186000], point = [530000, 180000];
+        // What the whole grid says, before the grid is registered by pieces (proj4 keeps one grid at a time).
+        vi.resetModules();
+        const whole = await import('../parcels/osgb36-projection.js');
+        await whole.initializeOstn15(grid);
+        const expected = whole.toWgs84(point);
+
+        let tamper = true;
+        const urls = [];
+        vi.stubGlobal('fetch', vi.fn(async url => {
+            urls.push(String(url));
+            const loader = await import('../parcels/browser-osgb36-grid-loader.js');
+            const name = String(url).slice(loader.OSTN15_PIECES_URL.length);
+            if (!String(url).startsWith(loader.OSTN15_PIECES_URL)) return new Response('no', { status: 404 });
+            if (name === 'manifest.json') return new Response(cut.manifestBytes);
+            const bytes = cut.pieces.get(name.replace(/\.bin$/, '')).slice();
+            if (tamper) bytes[0] ^= 1;
+            return new Response(bytes);
+        }));
+        const loader = await freshLoader();
+        const projection = await import('../parcels/osgb36-projection.js');
+        // A piece that is not the listed one is refused, and not kept.
+        await expect(loader.ensureOstn15Covering({ native: london })).rejects.toThrow(/integrity/);
+        expect(() => projection.toWgs84(point)).toThrow(expect.objectContaining({ code: projection.OSTN15_PIECE_MISSING }));
+        tamper = false;
+        urls.length = 0;
+        await loader.ensureOstn15Covering({ native: london });
+        expect(urls.length).toBeGreaterThanOrEqual(1);
+        expect(urls.length).toBeLessThanOrEqual(4);
+        expect(urls.every(url => /\/grids\/[a-f0-9]{64}\/pieces-32\/\d+_\d+\.bin$/.test(url))).toBe(true);
+        const converted = projection.toWgs84(point);
+        expect(Object.is(converted[0], expected[0]) && Object.is(converted[1], expected[1])).toBe(true);
+        // The same area again, and a view inside it, fetch nothing more.
+        urls.length = 0;
+        await loader.ensureOstn15Covering({ native: london });
+        await loader.ensureOstn15Covering({ wgs: [converted[0] - 0.001, converted[1] - 0.001, converted[0] + 0.001, converted[1] + 0.001] });
+        await loader.ensureOstn15Covering();
+        expect(urls).toEqual([]);
+    });
+
     it('refuses a file that is not the whole grid', async () => {
         const { fetchImpl, calls } = handFedFetch();
         vi.stubGlobal('fetch', fetchImpl);

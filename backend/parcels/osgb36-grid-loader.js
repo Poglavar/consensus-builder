@@ -8,3 +8,8 @@ export function ensureOstn15() {
         .then(initializeOstn15).catch(error => { pending = null; throw error; });
     return pending;
 }
+
+// Node has the whole grid at hand: an area needs nothing but that (the browser fetches pieces).
+export function ensureOstn15Covering() {
+    return ensureOstn15();
+}

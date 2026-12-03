@@ -1,7 +1,7 @@
 // Browser-capable deterministic HMLR ground resolution over a complete native-coordinate context.
 import initGeos from 'geos-wasm';
 import { geojsonToGeosGeom, geosGeomToGeojson } from 'geos-wasm/helpers';
-import { ensureOstn15 } from './osgb36-grid-loader.js';
+import { ensureOstn15Covering } from './osgb36-grid-loader.js';
 import { toWgs84, fromWgs84, OSTN15_OPERATION, OSTN15_GRID_SHA256 } from './osgb36-projection.js';
 import { sha256Hex } from './portable-hash.js';
 import { canonicalParcelFeature } from './source-contract.js';
@@ -125,8 +125,27 @@ function searchIndex(root, box, result = []) {
     return result;
 }
 
+// The National Grid extent of the features about to be converted. The engine has the OSTN15 grid
+// cover it first: the whole grid in Node, in a browser the pieces under it (osgb36-grid-loader.js).
+function nativeExtent(features) {
+    const box = [Infinity, Infinity, -Infinity, -Infinity];
+    const visit = value => {
+        if (typeof value?.[0] === 'number') {
+            box[0] = Math.min(box[0], value[0]); box[1] = Math.min(box[1], value[1]);
+            box[2] = Math.max(box[2], value[0]); box[3] = Math.max(box[3], value[1]);
+        } else if (Array.isArray(value)) value.forEach(visit);
+    };
+    for (const feature of features) visit(feature?.geometry?.coordinates);
+    // Coordinates that are not numbers are refused where each feature is validated.
+    return box.every(Number.isFinite) ? box : null;
+}
+async function coverGrid(features) {
+    const extent = nativeExtent(features);
+    if (extent) await ensureOstn15Covering({ native: extent });
+}
+
 export async function createHmlrBrowserGroundEngine() {
-    await ensureOstn15();
+    await ensureOstn15Covering();
     const geos = await initGeos();
     return Object.freeze({ async intersectsBounds(featuresNative27700, wgsBounds) {
         // Derived ground is a subset of its normalized projected input, so an input that misses
@@ -134,6 +153,7 @@ export async function createHmlrBrowserGroundEngine() {
         if (!Array.isArray(featuresNative27700)) throw new TypeError('Expected native HMLR features.');
         if (!Array.isArray(wgsBounds) || wgsBounds.length !== 4 || !wgsBounds.every(Number.isFinite)
             || wgsBounds[0] > wgsBounds[2] || wgsBounds[1] > wgsBounds[3]) throw new TypeError('Expected WGS84 bounds.');
+        await coverGrid(featuresNative27700);
         const [west, south, east, north] = [wgsBounds[0] - BOUNDS_TEST_PAD_DEGREES, wgsBounds[1] - BOUNDS_TEST_PAD_DEGREES,
             wgsBounds[2] + BOUNDS_TEST_PAD_DEGREES, wgsBounds[3] + BOUNDS_TEST_PAD_DEGREES];
         const rectangle = geojsonToGeosGeom({ type: 'Polygon', coordinates: [[[west, south], [east, south], [east, north], [west, north], [west, south]]] }, geos);
@@ -155,6 +175,7 @@ export async function createHmlrBrowserGroundEngine() {
         } finally { geos.GEOSGeom_destroy(rectangle); }
     }, async resolve(featuresNative27700, { selectedIds } = {}) {
         if (!Array.isArray(featuresNative27700)) throw new TypeError('Expected the complete native HMLR feature context.');
+        await coverGrid(featuresNative27700);
         const owned = new Set();
         const own = pointer => { if (!pointer) throw new Error('GEOS failed to create a geometry.'); owned.add(pointer); return pointer; };
         const dispose = pointer => { if (pointer && owned.delete(pointer)) geos.GEOSGeom_destroy(pointer); };

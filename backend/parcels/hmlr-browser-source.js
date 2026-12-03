@@ -1,8 +1,8 @@
 // Offline-first browser adapter for locally cached, SHA-verified HMLR authority snapshots.
 import { bbox as geometryBbox, bboxPolygon, booleanIntersects, feature as geoFeature } from '@turf/turf';
 import { hmlrRoutingProjection, hmlrRoutingBounds } from './hmlr-routing-projection.js';
-import { ensureOstn15 } from './osgb36-grid-loader.js';
-import { toWgs84 } from './osgb36-projection.js';
+import { ensureOstn15, ensureOstn15Covering } from './osgb36-grid-loader.js';
+import { toWgs84, OSTN15_PIECE_MISSING } from './osgb36-projection.js';
 import { HttpError } from '../utils/helpers.js';
 import { providerHttpError, upstreamError, areaLimitError, validateBounds, validateGeometry } from './source-contract.js';
 import { sha256Hex } from './portable-hash.js';
@@ -782,7 +782,8 @@ export function createHmlrBrowserParcelSource(descriptor, { fetchImpl = globalTh
         return (await getEngine()).resolve(context, { selectedIds: targetIds.map(id => `${ID_PREFIX}${id}`) });
     }
     async function tileQueryBounds(bounds, signal) {
-        await ensureOstn15(gridProgress);
+        // The grid under the view, for the view's own corners; the engine has it cover the parcels it converts.
+        await ensureOstn15Covering({ wgs: bounds });
         const { manifest, features } = await tileReader.candidatesInBounds(bounds, signal);
         if (features.length > MAX_QUERY_FEATURES) throw areaLimitError('HMLR browser query exceeds the parcel limit; use a smaller viewport.', 413);
         const meets = features.length ? await (await getEngine()).intersectsBounds(features, bounds) : [];
@@ -791,7 +792,6 @@ export function createHmlrBrowserParcelSource(descriptor, { fetchImpl = globalTh
         return outputForQuery(result, bboxPolygon(bounds), { releaseId: manifest.sourceRelease, sourceDate: manifest.sourceDate });
     }
     async function tileQueryIds(requested, signal) {
-        await ensureOstn15(gridProgress);
         const { features, listed } = await tileReader.featuresForIds(requested.map(item => item.nativeId), signal);
         const manifest = await tileReader.manifest(signal);
         const result = await resolveTileCandidates(features, signal);
@@ -806,11 +806,17 @@ export function createHmlrBrowserParcelSource(descriptor, { fetchImpl = globalTh
     // Tiles first; any failure other than the caller's own cancellation falls back to the import.
     async function fromTilesOr(read, fallback, signal) {
         if (tileReader && now() >= tileStoreRetryAt) {
-            try { return await read(); }
-            catch (error) {
-                if (signal?.aborted) throw signal.reason;
-                if (error?.status !== 413) tileStoreRetryAt = now() + TILE_STORE_RETRY_MS;
-                reportProgress({ phase: 'source-fallback', reason: String(error?.message || error) });
+            for (let attempt = 0; ; attempt++) {
+                try { return await read(); }
+                catch (error) {
+                    if (signal?.aborted) throw signal.reason;
+                    // A place whose grid piece was not read is no failure of the store: the whole
+                    // grid covers every place, and the read is made once more with it.
+                    if (error?.code === OSTN15_PIECE_MISSING && attempt === 0) { await ensureOstn15(gridProgress); continue; }
+                    if (error?.status !== 413) tileStoreRetryAt = now() + TILE_STORE_RETRY_MS;
+                    reportProgress({ phase: 'source-fallback', reason: String(error?.message || error) });
+                    break;
+                }
             }
         }
         try { return await fallback(); }

@@ -10,7 +10,8 @@ import vm from 'node:vm';
 import { zipSync, strToU8 } from 'fflate';
 import { buildBrowserParcels } from '../scripts/build-browser-parcels.mjs';
 import { OSTN15_GRID_SHA256 } from '../parcels/osgb36-projection.js';
-import { OSTN15_GRID_URL } from '../parcels/browser-osgb36-grid-loader.js';
+import { OSTN15_GRID_URL, OSTN15_PIECES_URL } from '../parcels/browser-osgb36-grid-loader.js';
+import { cutOstn15Pieces } from '../parcels/ostn15-pieces.js';
 import { browserParcelFactories } from '../parcels/browser-source-runtime.js';
 import catalog from '../../frontend/data/source-catalog.json' with { type: 'json' };
 
@@ -23,10 +24,19 @@ const browserGridLoader = { name: 'browser-osgb36-grid-loader', setup(builder) {
     }));
 } };
 
+// The store's grid files as a browser receives them (decoded): the whole grid, or the list of
+// pieces and each piece cut from it.
+let gridPieces;
 async function browserGridResponse(url) {
-    // The worker asks for the brotli copy, which a browser hands over decoded: the grid's own bytes.
-    if (String(url) !== OSTN15_GRID_URL) return null;
-    const bytes = await readFile(ostn15GridPath);
+    const href = String(url);
+    let bytes = null;
+    if (href === OSTN15_GRID_URL) bytes = await readFile(ostn15GridPath);
+    else if (href.startsWith(OSTN15_PIECES_URL)) {
+        gridPieces ||= cutOstn15Pieces(await readFile(ostn15GridPath));
+        const name = href.slice(OSTN15_PIECES_URL.length);
+        bytes = name === 'manifest.json' ? gridPieces.manifestBytes : gridPieces.pieces.get(name.replace(/\.bin$/, '')) || null;
+    }
+    if (!bytes) return null;
     const arrayBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
     return { ok: true, status: 200, arrayBuffer: async () => arrayBuffer };
 }
@@ -35,7 +45,7 @@ function browserGridFetch(context, onGridLoaded = () => {}) {
     return async url => {
         const response = await browserGridResponse(url);
         if (!response) return { ok: false, status: 404 };
-        onGridLoaded();
+        onGridLoaded(String(url));
         const source = await response.arrayBuffer();
         const vmBuffer = vm.runInContext(`new ArrayBuffer(${source.byteLength})`, context);
         new Uint8Array(vmBuffer).set(new Uint8Array(source));
@@ -90,19 +100,31 @@ describe('static browser parcel adapters', () => {
         const output = await build({ entryPoints: [fileURLToPath(new URL('../parcels/hmlr-browser-ground.js', import.meta.url))],
             platform: 'browser', bundle: true, format: 'iife', globalName: 'BrowserGround', write: false,
             define: { 'import.meta.url': '"https://app.example/assets/hmlr.js"' }, plugins: [browserGridLoader], logLevel: 'silent' });
-        let gridLoaded = false;
+        const fetched = [];
         let context;
         context = vm.createContext({ console, crypto: webcrypto, AbortSignal, AbortController, window: {}, self: { location: { href: 'https://app.example/worker.js' } },
             TextEncoder, TextDecoder, URL, atob, btoa, setTimeout, clearTimeout });
-        context.fetch = browserGridFetch(context, () => { gridLoaded = true; });
+        context.fetch = browserGridFetch(context, url => fetched.push(url));
         vm.runInContext(output.outputFiles[0].text, context);
         expect(vm.runInContext('typeof process + ":" + typeof Buffer + ":" + typeof require', context)).toBe('undefined:undefined:undefined');
         const engine = await context.BrowserGround.createHmlrBrowserGroundEngine();
-        const result = await engine.resolve([{ type: 'Feature', properties: { INSPIREID: '1' }, geometry: {
-            type: 'Polygon', coordinates: [[[530800,180200],[530810,180200],[530810,180210],[530800,180210],[530800,180200]]] } }]);
+        const feature = { type: 'Feature', properties: { INSPIREID: '1' }, geometry: {
+            type: 'Polygon', coordinates: [[[530800,180200],[530810,180200],[530810,180210],[530800,180210],[530800,180200]]] } };
+        const result = await engine.resolve([feature]);
         expect(result.features).toHaveLength(1);
         expect(result.features[0].id).toBe('GB-HMLR-BROWSER-v1-1');
-        expect(gridLoaded).toBe(true);
+        // The browser took the grid by pieces: the list, then the piece under the parcel, never the whole grid.
+        expect(fetched[0]).toBe(`${OSTN15_PIECES_URL}manifest.json`);
+        expect(fetched.length).toBeGreaterThanOrEqual(2);
+        expect(fetched.length).toBeLessThanOrEqual(5);
+        expect(fetched.slice(1).every(url => /\/pieces-32\/\d+_\d+\.bin$/.test(url))).toBe(true);
+        expect(fetched).not.toContain(OSTN15_GRID_URL);
+        // And the ground it derived is, coordinate for coordinate, what Node derives with the whole grid
+        // (this process's own engine and proj4; the bundle carries its own).
+        const { createHmlrBrowserGroundEngine } = await import('../parcels/hmlr-browser-ground.js');
+        const whole = await (await createHmlrBrowserGroundEngine()).resolve([feature]);
+        expect(JSON.stringify(result.features[0].geometry)).toBe(JSON.stringify(whole.features[0].geometry));
+        expect(JSON.stringify(result.features[0].properties)).toBe(JSON.stringify(whole.features[0].properties));
     }, 30000);
     it('parses a real ZIP-backed GML snapshot without Node setImmediate', async () => {
         const entryPoint = fileURLToPath(new URL('../parcels/gml-snapshot-source.js', import.meta.url));
