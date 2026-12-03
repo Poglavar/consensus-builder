@@ -406,6 +406,10 @@ describe('MCP Based on existing buildings draft', () => {
             { actions: {}, handler: fn => fn, readOnly: {} });
         const accepts = existing => tools.get('ugt_draft_building').safeParse({ city: 'london', outline: site, typology: 'block', roof: 'mansard', existing }).success;
         expect(accepts({ rule: 'exact', floors: 4, buildingSources: ['osm'] })).toBe(true);
+        // Every roof the editor offers, the low mansard among them; no other.
+        const roofs = roof => tools.get('ugt_draft_building').safeParse({ city: 'london', outline: site, typology: 'block', roof, existing: { rule: 'exact', floors: 2, buildingSources: ['osm'] } }).success;
+        expect(['flat', 'pitched', 'mansard', 'mansard-low'].map(roofs)).toEqual([true, true, true, true]);
+        expect(roofs('gambrel')).toBe(false);
         expect(accepts({ rule: 'additional', additionalFloors: 0, buildingSources: ['osm'] })).toBe(true);
         expect(accepts({ rule: 'exact', floors: 21, buildingSources: ['osm'] })).toBe(false);
         expect(accepts({ rule: 'exact', buildingSources: [] })).toBe(false);

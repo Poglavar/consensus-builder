@@ -412,6 +412,20 @@ describe('a mansard roof holds a storey', () => {
         expect(measured.roofRiseM).toBeLessThanOrEqual(4.25);
     });
 
+    it('holds the same storey under a low mansard, 3 m high at most', () => {
+        const row = roof => [house(0, { roof }), house(5, { roof }), house(10, { roof })];
+        const full = measureBuilding(row('mansard')[1], null, {}, row('mansard'));
+        const low = measureBuilding(row('mansard-low')[1], null, {}, row('mansard-low'));
+        expect(low.floors).toBe(4);
+        expect(low.mansardFloorAreaM2).toBeCloseTo(full.mansardFloorAreaM2, 6);
+        expect(low.gfaM2).toBeCloseTo(full.gfaM2, 6);
+        // The houses are 9 m deep: the full mansard rises 4.15 m over them, the low one 3 m.
+        expect(full.roofRiseM).toBeGreaterThan(4);
+        expect(low.roofRiseM).toBeCloseTo(3, 6);
+        expect(low.topHeightM).toBeCloseTo(12, 6);
+        expect(measureBuilding(house(0, { urbanRule: { roof: 'mansard-low', floorHeightM: 3 } }), null, {}).floors).toBe(4);
+    });
+
     it('is read from the rule too, and a pitched roof adds no floor', () => {
         const ruled = measureBuilding(house(0, { urbanRule: { roof: 'mansard', floorHeightM: 3 } }), null, {});
         expect(ruled.floors).toBe(4);

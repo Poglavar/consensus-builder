@@ -46,8 +46,9 @@ Every building in the area is judged; nothing is sampled.
   - The light planes (paras 35 and 52) read the plots around each street from the city's parcel
     source (`--parcel-source`, else its default), one 0.01° cell a read, the last few cells kept;
     streets are taken in cell order so a cell is read about once.
-  - The two ceiling tests (2.5 m minimum, 3 m in the setback storey) are about what the designer
-    chooses, not about the site, so the estimate takes them as met and says so.
+  - Every house is redrawn with 3.5 m storeys under a low mansard (the roof kept to 3 m in all, the
+    ceiling the code allows a setback storey), so the ceiling tests are measured and met. A kept
+    check stands only for that design.
 - **Money:** `moneyOf`, the rule of Plan stats and `ugt_compare`: value, all-in cost and profit of
   the added floor area at the city's prices where each building stands. Nothing is acquired,
   because the buildings are extended.

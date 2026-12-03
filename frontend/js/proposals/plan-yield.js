@@ -174,7 +174,7 @@
      * `siblings` are the design's other buildings: walls shared with them are party walls, which
      * decide the side the roof slopes to. A footprint with a courtyard carries no roof.
      */
-    function mansardStorey(feature, siblings) {
+    function mansardStorey(feature, siblings, kind = 'mansard') {
         const details = roofApi();
         if (!details) throw new Error('plan-yield: rule-building-details.js is not loaded, so a mansard cannot be measured');
         const parts = outerRingsOf(feature).filter(part => Array.isArray(part.ring) && part.ring.length >= 4);
@@ -187,7 +187,7 @@
         const neighbours = (siblings || []).filter(other => other && other !== feature)
             .flatMap(other => outerRingsOf(other).map(part => metres(part.ring)));
         const party = details.partyEdges(rings[0].xy, neighbours, 1);
-        const frame = details.roofFrame(rings[0].xy, { party, metresPerUnit: 1, kind: 'mansard' });
+        const frame = details.roofFrame(rings[0].xy, { party, metresPerUnit: 1, kind });
         if (!frame) return null;
         const floorAreaM2 = rings.reduce((sum, part) => sum + (part.holes ? 0 : details.mansardFloorAreaM2(part.xy, frame)), 0);
         return floorAreaM2 > 0 ? { floorAreaM2, riseM: frame.riseM } : null;
@@ -232,9 +232,11 @@
             measured.keptGfaM2 = existingHeightM === null ? null
                 : footprintM2 * Math.min(floors, Math.max(1, Math.round(existingHeightM / floorHeightM)));
         }
-        if (((rule && rule.roof) || props.roof) === 'mansard') {
+        // A mansard of either kind holds a storey (rule-building-details.js isMansard).
+        const roofKind = (rule && rule.roof) || props.roof;
+        if (roofKind === 'mansard' || roofKind === 'mansard-low') {
             const others = siblings || ((bp && Array.isArray(bp.buildings)) ? bp.buildings.map(entry => (entry && entry.feature) || entry) : []);
-            const mansard = mansardStorey(feature, others);
+            const mansard = mansardStorey(feature, others, roofKind);
             if (mansard) {
                 Object.assign(measured, { floors: floors + 1, gfaM2: measured.gfaM2 + mansard.floorAreaM2,
                     roofRiseM: mansard.riseM, topHeightM: heightM + mansard.riseM, mansardFloorAreaM2: mansard.floorAreaM2 });

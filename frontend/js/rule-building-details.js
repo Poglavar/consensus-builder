@@ -1,5 +1,5 @@
 // Pitched and mansard roofs, attic walls, gable windows, dormers and balconies for buildings drawn
-// under an urban rule (rule.roof 'pitched' or 'mansard', rule.balconyDepthM > 0) or carrying a roof
+// under an urban rule (rule.roof 'pitched', 'mansard' or 'mansard-low', rule.balconyDepthM > 0) or carrying a roof
 // of their own (properties.roof, a raised existing building). Pure plan geometry: footprints arrive as planar
 // [x, y] rings in any unit with `metresPerUnit` to convert, heights are metres. The 3D view turns
 // the result into meshes (three-rule-roofs.js); tests run it without a browser.
@@ -22,12 +22,18 @@
     'use strict';
 
     const ROOF_PITCH_DEG = 35;
-    const ROOF_KINDS = ['pitched', 'mansard'];
+    const ROOF_KINDS = ['pitched', 'mansard', 'mansard-low'];
     // The mansard of Living Tradition's guide (S. Hughes, Create Streets 2021): the lower slope at
     // most 70° and 2.25 m high, starting 15 inches behind the parapet; the upper slope at most 30°,
     // rising at most 2 m above the lower one (on a deep plot its pitch is lowered to stay under
     // that); an end of terrace or a free-standing building is hipped, not side-gabled.
     const MANSARD = Object.freeze({ setbackM: 0.38, lowerDeg: 70, lowerRiseM: 2.25, upperDeg: 30, upperRiseM: 2 });
+    // The low mansard ('mansard-low'): the same roof kept to 3 m in all, so the storey inside it is no
+    // higher than Strong Suburbs allows a setback storey (S. Hughes and B. Southwood, Policy Exchange
+    // 2021, para 36). Its upper slope rises only what the lower one leaves of those 3 m.
+    const MANSARD_LOW_RISE_M = 3;
+    const isMansard = kind => kind === 'mansard' || kind === 'mansard-low';
+    const upperRiseOf = kind => (kind === 'mansard-low' ? MANSARD_LOW_RISE_M - MANSARD.lowerRiseM : MANSARD.upperRiseM);
     const DORMER = Object.freeze({ widthM: 1.1, heightM: 1.2, sillM: 0.7, pitchM: 3, minFacadeM: 2.5 });
     const AXIS_TOLERANCE_DEG = 15;      // edges this close in direction count as one facade
     const BALCONY_FACADE_TOLERANCE_DEG = 25;
@@ -36,6 +42,10 @@
     const BALCONY_WIDTH_M = 3;
     const BALCONY_PITCH_M = 4.5;        // centre-to-centre spacing along a facade
     const SLAB_THICKNESS_M = 0.18;
+    // The thickness of a floor between storeys (and of a roof over the top one), as the interior model
+    // builds them (vendor/interior-viewer DEFAULT_RULES.slabThicknessM; a test keeps the two equal).
+    // A storey's ceiling is its height floor to floor less this.
+    const FLOOR_THICKNESS_M = 0.2;
     const RAILING_HEIGHT_M = 1;
     const RAILING_THICKNESS_M = 0.05;
     const WINDOW_SILL_M = 0.9;
@@ -157,13 +167,13 @@
     // the edge to the ridge line `halfDepthM` in. Cut where the building is too shallow for it.
     function roofProfile(kind, halfDepthM, pitch) {
         let points = [[0, 0], [halfDepthM, halfDepthM * Math.tan(pitch)]];
-        if (kind === 'mansard') {
+        if (isMansard(kind)) {
             const foot = MANSARD.setbackM + MANSARD.lowerRiseM / Math.tan(MANSARD.lowerDeg * Math.PI / 180);
             points = [[0, 0], [MANSARD.setbackM, 0], [foot, MANSARD.lowerRiseM]];
             // The upper slope reaches the ridge at 30°, or flatter where that would pass its limit.
             if (halfDepthM > foot) {
                 points.push([halfDepthM, MANSARD.lowerRiseM
-                    + Math.min(MANSARD.upperRiseM, (halfDepthM - foot) * Math.tan(MANSARD.upperDeg * Math.PI / 180))]);
+                    + Math.min(upperRiseOf(kind), (halfDepthM - foot) * Math.tan(MANSARD.upperDeg * Math.PI / 180))]);
             }
         }
         const out = [];
@@ -202,7 +212,7 @@
     }
 
     // Where the ridge sits and how the roof rises. `party` marks the ring's party walls; `kind` is
-    // 'pitched' (the default) or 'mansard'. `sides` are the roof's sloping sides, each a linear
+    // 'pitched' (the default), 'mansard' or 'mansard-low'. `sides` are the roof's sloping sides, each a linear
     // function of the plan point (sideDistance): the street and the garden side, and for a mansard
     // its free ends.
     function roofFrame(ring, options = {}) {
@@ -216,13 +226,13 @@
         const min = Math.min(...across), max = Math.max(...across);
         const pitch = (options.pitchDeg > 0 ? options.pitchDeg : ROOF_PITCH_DEG) * Math.PI / 180;
         const halfDepth = (max - min) / 2, ridge = (min + max) / 2;
-        const kind = options.kind === 'mansard' ? 'mansard' : 'pitched';
+        const kind = isMansard(options.kind) ? options.kind : 'pitched';
         const profile = roofProfile(kind, halfDepth * metresPerUnit, pitch);
         const sides = [
             { key: 1, n: [-normal[0], -normal[1]], c: ridge + halfDepth, along: axis },
             { key: -1, n: normal, c: halfDepth - ridge, along: axis }
         ];
-        if (kind === 'mansard') {
+        if (isMansard(kind)) {
             const along = footprint.map(p => p[0] * axis[0] + p[1] * axis[1]);
             const alongMin = Math.min(...along), alongMax = Math.max(...along);
             const free = freeEnds(footprint, party, axis, alongMin, alongMax, metresPerUnit);
@@ -365,7 +375,7 @@
     // depthM }: `center` is on the lower slope's foot, `depthM` how far back the dormer runs to
     // meet the slope at its own top.
     function dormers(ring, frame, party) {
-        if (frame.kind !== 'mansard' || frame.profile.length < 3) return [];
+        if (!isMansard(frame.kind) || frame.profile.length < 3) return [];
         const mpu = frame.metresPerUnit;
         const cosTolerance = Math.cos(BALCONY_FACADE_TOLERANCE_DEG * Math.PI / 180);
         const topM = DORMER.sillM + DORMER.heightM + 0.12;
@@ -560,7 +570,7 @@
     }
 
     return {
-        ROOF_PITCH_DEG, ROOF_KINDS, MANSARD, ccw, signedArea, partyEdges, ridgeAxis, roofKindOf, detailRuleOf, roofFrame,
+        ROOF_PITCH_DEG, ROOF_KINDS, MANSARD, MANSARD_LOW_RISE_M, FLOOR_THICKNESS_M, isMansard, ccw, signedArea, partyEdges, ridgeAxis, roofKindOf, detailRuleOf, roofFrame,
         roofHeightAt, roofSlopeLengthAt, roofFaces, mansardFloorAreaM2, atticWalls, gableWindows, dormers, dormerPrisms,
         balconies, prismPositions, balconyPrisms, windowPrisms, plan, roofShade
     };

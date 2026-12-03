@@ -243,3 +243,39 @@ describe('the mansard roof', () => {
         expect(D.detailRuleOf({ properties: { height: 9 } })).toBeNull();
     });
 });
+
+describe('the low mansard', () => {
+    // A free-standing house 10 m by 12 m (the roof spans its 10 m), and one only 4 m across.
+    const deep = [[0, 0], [10, 0], [10, 12], [0, 12]], shallow = [[0, 0], [5, 0], [5, 4], [0, 4]];
+
+    it('is the mansard kept to 3 m in all: the same lower slope under a flatter top', () => {
+        const full = D.roofFrame(deep, { kind: 'mansard' }), low = D.roofFrame(deep, { kind: 'mansard-low' });
+        expect(full.riseM).toBeCloseTo(D.MANSARD.lowerRiseM + D.MANSARD.upperRiseM, 6);
+        expect(low.riseM).toBeCloseTo(D.MANSARD_LOW_RISE_M, 6);
+        expect(D.MANSARD_LOW_RISE_M).toBe(3);
+        expect(low.kind).toBe('mansard-low');
+        expect(low.profile.slice(0, 3)).toEqual(full.profile.slice(0, 3));
+        // The storey inside has the same floor; only its height differs.
+        expect(D.mansardFloorAreaM2(deep, low)).toBeCloseTo(D.mansardFloorAreaM2(deep, full), 6);
+        expect(low.sides).toHaveLength(4);
+        // A building too shallow to reach 3 m carries the same roof either way.
+        expect(D.roofFrame(shallow, { kind: 'mansard-low' }).riseM).toBeCloseTo(D.roofFrame(shallow, { kind: 'mansard' }).riseM, 6);
+    });
+
+    it('is a mansard to everything that asks, and a roof kind a building or its rule may carry', () => {
+        expect(D.isMansard('mansard')).toBe(true);
+        expect(D.isMansard('mansard-low')).toBe(true);
+        expect(D.isMansard('pitched')).toBe(false);
+        expect(D.isMansard(null)).toBe(false);
+        expect(D.ROOF_KINDS).toEqual(['pitched', 'mansard', 'mansard-low']);
+        expect(D.roofKindOf({ properties: { roof: 'mansard-low' } })).toBe('mansard-low');
+        expect(D.roofKindOf({ properties: { urbanRule: { roof: 'mansard-low' } } })).toBe('mansard-low');
+        expect(D.plan({ type: 'Feature', properties: { roof: 'mansard-low', floorHeightM: 3, height: 6 }, geometry: { type: 'Polygon', coordinates: [[...deep, deep[0]]] } }, [], 1)?.pitched ?? true).toBe(true);
+    });
+
+    it('takes a floor to be as thick as the interior model builds it', () => {
+        const planner = require('../../frontend/vendor/interior-viewer/interior-planner.js');
+        expect(D.FLOOR_THICKNESS_M).toBe(planner.generator.DEFAULT_RULES.slabThicknessM);
+        expect(D.FLOOR_THICKNESS_M).toBe(planner.house.HOUSE_RULES.slabThicknessM);
+    });
+});

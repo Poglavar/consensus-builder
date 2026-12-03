@@ -11,11 +11,6 @@ const Streets = require('../../frontend/js/streets/street-segments.js');
 
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 
-// Street-code tests about what the designer chooses inside the storeys (ceiling heights), which no check of a site
-// can settle: 3.5 m storeys leave a 2.5 m ceiling under any ordinary floor, and the setback storey's ceiling is set
-// within its roof. An estimate counts them as met and says so.
-export const DESIGN_DETAILS = Object.freeze(['ssCeilingMin', 'ssSetbackCeiling']);
-
 // The cells of a box, `size` degrees each, as [w, s, e, n], row by row (a stable order for checkpoints).
 export function cellsOf([w, s, e, n], size) {
     const cells = [];
@@ -242,8 +237,11 @@ export const streetSlug = id => String(id).toLowerCase().replace(/[^a-z0-9]+/g, 
 // `buildings` ([{ id, existingHeightM, built }]) that front the street now, each at the existing height and with
 // the build date ({ from, to }) it has now (a street checked before its houses were measured or dated is checked
 // again). A check in which a read failed (`errors`) does not stand either: its unknowns may be only the failure's.
-export function checkCovers(result, buildings) {
+// Nor does one made for another design than `design` ({ roof, floorHeightM }: what each house was redrawn with),
+// when the caller says which design it tries now.
+export function checkCovers(result, buildings, design = null) {
     if (!result || !Array.isArray(result.buildings) || result.buildings.length !== buildings.length) return false;
+    if (design && (result.design?.roof !== design.roof || result.design?.floorHeightM !== design.floorHeightM)) return false;
     if (Array.isArray(result.errors) && result.errors.length) return false;
     const readOf = building => JSON.stringify([building.existingHeightM ?? null, building.built ? [building.built.from ?? null, building.built.to ?? null] : null]);
     const kept = new Map(result.buildings.map(building => [building.id, readOf(building)]));
@@ -252,8 +250,9 @@ export function checkCovers(result, buildings) {
 // What a street's check reads of a building's cell row, and so what its kept check depends on (checkCovers).
 export const checkedRead = row => ({ existingHeightM: row?.existingHeightM ?? null, built: row?.built ?? null });
 // Whether a street's kept check stands for the buildings (features) that front the street now, each read from its
-// cell row (`rowOf(id)`). The estimate and the league both ask here, so they cannot read a row differently.
-export const checkStands = (result, features, rowOf) => checkCovers(result, features.map(feature => ({ id: feature.id, ...checkedRead(rowOf(feature.id)) })));
+// cell row (`rowOf(id)`), under the design the caller tries (`design`, see checkCovers). The estimate and the league
+// both ask here, so they cannot read a row differently.
+export const checkStands = (result, features, rowOf, design = null) => checkCovers(result, features.map(feature => ({ id: feature.id, ...checkedRead(rowOf(feature.id)) })), design);
 
 // The plots in a box ({ bbox } → [{ id, geometry }]), for the street code's light planes, read a cell at a time
 // with readCell(cellBbox) and the last `keep` cells kept: a parcel source answers a cell in tens of seconds, and

@@ -97,6 +97,13 @@ describe('raised existing buildings', () => {
         expect(measured.keptGfaM2 / measured.gfaM2).toBeCloseTo(3 / 4, 6);
     });
 
+    it('offers the low mansard beside the other roofs and puts it on each raised building', () => {
+        expect(Raised.ROOFS).toEqual(['flat', 'pitched', 'mansard', 'mansard-low']);
+        const raised = Raised.raise([{ id: 'a', height_m: 7.4, geometry: site }], settings({ rule: 'exact', proposedHeightFloors: 2, roof: 'mansard-low' }));
+        expect(raised[0].properties).toMatchObject({ roof: 'mansard-low', height: 7, existingHeight: 7.4, floorHeightM: 3.5 });
+        expect(Raised.parameters(settings({ roof: 'mansard-low' })).roof).toBe('mansard-low');
+    });
+
     it('saves the parameters the editor reopens the design from', () => {
         expect(Raised.parameters(settings({ rule: 'additional', additionalFloors: 0, roof: 'mansard' }))).toEqual({
             mode: 'existing', typology: 'block', rule: 'additional', proposedHeightFloors: 6, additionalFloors: 0,

@@ -10,7 +10,7 @@
 })(typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : null), function () {
     'use strict';
     const RULES = Object.freeze(['exact', 'additional']);
-    const ROOFS = Object.freeze(['flat', 'pitched', 'mansard']);
+    const ROOFS = Object.freeze(['flat', 'pitched', 'mansard', 'mansard-low']);
     // The editor's sliders: storeys, added storeys and the storey height in metres.
     const LIMITS = Object.freeze({ proposedHeightFloors: [1, 20], additionalFloors: [0, 20], floorHeightM: [2.5, 5] });
     const DEFAULTS = Object.freeze({ rule: 'exact', proposedHeightFloors: 6, additionalFloors: 1, floorHeightM: 3.5, roof: 'flat' });

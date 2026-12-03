@@ -614,10 +614,11 @@ test('a Strong Suburbs street vote checks the plan against the street code it cl
   });
   await page.evaluate(({ id, footprint }) => {
     const w = window as any;
-    // The plan raises one existing house to four storeys with a mansard and claims the code.
+    // The plan raises one existing house to four storeys with a low mansard (the setback storey the code allows:
+    // 3 m in all, para 36) and claims the code.
     const design = w.proposalStorage.getProposal(id);
     design.geometry = { ...(design.geometry || {}), buildings: [{ type: 'Feature', geometry: footprint,
-      properties: { type: 'proposedBuilding', basedOnExisting: true, sourceBuildingId: 'w201', height: 12, floorHeightM: 3, roof: 'mansard' } }] };
+      properties: { type: 'proposedBuilding', basedOnExisting: true, sourceBuildingId: 'w201', height: 12, floorHeightM: 3, roof: 'mansard-low' } }] };
     const plan = w.PlanComposition.create('Strong street', [design], { ...w.MapShare.capture(w), city: 'london' }, null,
       [{ id: 'gb-strong-suburbs-street-code', version: '2021' }]);
     w.PlanWorkspace.save(plan); w.PlanDialog.details(plan);

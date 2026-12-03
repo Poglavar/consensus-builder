@@ -651,7 +651,9 @@ describe('the mansard roof on the rule', () => {
         for (const rule of [V.normalizeBlockRule({ roof: 'mansard' }), V.normalizeBlockRule({ typology: 'row', roof: 'mansard' }),
             V.normalizeParcelRule({ roof: 'mansard' })]) expect(rule.roof).toBe('mansard');
         expect(V.normalizeBlockRule({ roof: 'gambrel' })).not.toHaveProperty('roof');
-        expect(V.ROOF_KINDS).toEqual(['flat', 'pitched', 'mansard']);
+        expect(V.ROOF_KINDS).toEqual(['flat', 'pitched', 'mansard', 'mansard-low']);
+        // The low mansard (a roof storey kept to 3 m) is a roof like the others on every rule.
+        for (const rule of [V.normalizeBlockRule({ roof: 'mansard-low' }), V.normalizeParcelRule({ roof: 'mansard-low' })]) expect(rule.roof).toBe('mansard-low');
         const markup = V.extrasControlsMarkup('rule');
         expect(markup).toMatch(/<select id="rule-roof">/);
         for (const kind of V.ROOF_KINDS) expect(markup).toContain(`<option value="${kind}"`);

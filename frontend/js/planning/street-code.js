@@ -220,7 +220,11 @@
         const facts = { kind: { value: building.kind, source: 'design' } };
         if (contract?.found) for (const [name, fact] of Object.entries(contract.facts || {})) if (fact) facts[name] = fact;
         facts.designations = Array.isArray(designations) ? derived('designations', designations, { datasets: designations.join(', ') || '—' }) : derived('designationsUnread', null);
-        facts.storey_height_m = derived('storeyHeight', building.storeyHeightM, { metres: finite(building.storeyHeightM) ? Math.round(building.storeyHeightM * 100) / 100 : '?' });
+        // A storey's ceiling: its height floor to floor less the floor's thickness, as the interior model
+        // builds a storey (rule-building-details.js FLOOR_THICKNESS_M). The plan's geometry gives it; nothing is assumed.
+        const floorM = roofApi().FLOOR_THICKNESS_M, round2 = value => Math.round(value * 100) / 100;
+        const ceilingM = finite(building.storeyHeightM) ? round2(building.storeyHeightM - floorM) : null;
+        facts.ceiling_height_m = derived('ceilingHeight', ceilingM, { metres: ceilingM ?? '?', storey: finite(building.storeyHeightM) ? round2(building.storeyHeightM) : '?', floor: floorM });
         // The light planes and heights a set's planes and `tallest` derive (planeFacts below).
         if (planes) Object.assign(facts, planes);
         if (!set.density) return facts;
@@ -238,8 +242,12 @@
         facts.setbacks_allowed = derived('setbacksAllowed', second === null ? (building.setbacks <= 1 ? 1 : null) : second ? 2 : 1, { setbacks: second ? 2 : 1 });
         // The app's only setback storey is the mansard (rule-building-details.js): 0.38 m behind the
         // wall top, then 70°, so wholly under a 75° plane from the wall top.
-        if (building.setbacks > 0) facts.setback_under_plane = derived('setbackMansard', building.roof === 'mansard' ? true : null, { degrees: set.setbacks.first.degrees });
-        if (building.setbacks > 0) facts.setback_rise_m = derived('setbackRise', building.setbackRiseM, { metres: finite(building.setbackRiseM) ? Math.round(building.setbackRiseM * 100) / 100 : '?' });
+        if (building.setbacks > 0) facts.setback_under_plane = derived('setbackMansard', roofApi().isMansard(building.roof) ? true : null, { degrees: set.setbacks.first.degrees });
+        // The setback storey's ceiling is the highest point under its roof: the roof's rise less its thickness.
+        if (building.setbacks > 0) {
+            const setbackCeilingM = finite(building.setbackRiseM) ? round2(building.setbackRiseM - floorM) : null;
+            facts.setback_ceiling_m = derived('setbackCeiling', setbackCeilingM, { metres: setbackCeilingM ?? '?', rise: finite(building.setbackRiseM) ? round2(building.setbackRiseM) : '?' });
+        }
         return facts;
     }
     // atMostFact against a limit known only as an upper bound (the cap without the street): a value
@@ -271,7 +279,7 @@
         const polygons = polygonsOf(building.geometry, project);
         const walls = building.heightM;
         let topAt = () => (finite(walls) ? walls : null);
-        const kind = ['pitched', 'mansard'].includes(building.roof) ? building.roof : null;
+        const kind = roofApi().ROOF_KINDS.includes(building.roof) ? building.roof : null;
         if (kind && finite(walls) && polygons.length) {
             const details = roofApi();
             const ring = details.ccw(polygons.slice().sort((a, b) => Math.abs(details.signedArea(b[0])) - Math.abs(details.signedArea(a[0])))[0][0]);

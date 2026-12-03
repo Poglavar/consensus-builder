@@ -14,7 +14,7 @@ const box = (w, s, e, n) => ({ type: 'Polygon', coordinates: [[at(w, s), at(e, s
 // The street runs 140 m east along y = 0; the house stands 5–15 m north of it.
 const street = [[at(0, 0), at(140, 0)]];
 const house = (props = {}) => ({ type: 'Feature', geometry: box(30, 5, 36, 15),
-    properties: { type: 'proposedBuilding', basedOnExisting: true, sourceBuildingId: 'w36', height: 9, floorHeightM: 3, existingHeight: 6, roof: 'mansard', ...props } });
+    properties: { type: 'proposedBuilding', basedOnExisting: true, sourceBuildingId: 'w36', height: 9, floorHeightM: 3, existingHeight: 6, roof: 'mansard-low', ...props } });
 const area = (code, density, polygon) => ({ scheme: 'GB-MSOA-2021', code, name: code, populationYear: 2024, densityPerHa: density, geometry: polygon });
 // A (under the house) 45/ha → 3; B 55 m south 15/ha → 2; C 330 m north 10/ha, out of reach.
 const areas = [area('A', 45, box(-100, -10, 300, 150)), area('B', 15, box(-100, -200, 300, -55)), area('C', 10, box(-100, 330, 300, 500))];
@@ -63,15 +63,31 @@ describe('Strong Suburbs street code', () => {
         expect(unread.cap).toMatchObject({ value: null, reason: 'densityUnread' });
         expect(statuses(unread.buildings[0].result).ssStoreys).toBe('unknown');
     });
-    it('counts storeys only from a stated storey height, and judges ceilings from it as a bound (para 36)', async () => {
+    it('counts storeys only from a stated storey height, and measures the ceilings from the plan\'s geometry (para 36)', async () => {
         const unstated = await run({ house: house({ floorHeightM: undefined }) });
         expect(unstated.buildings[0]).toMatchObject({ storeys: null, storeyHeightM: null });
         expect(statuses(unstated.buildings[0].result)).toMatchObject({ ssStoreys: 'unknown', ssCeilingMax: 'unknown', ssCeilingMin: 'unknown' });
-        const ok = statuses((await run({ areas: [area('A', 130, areas[0].geometry)] })).buildings[0].result);
-        // A 3 m storey: the ceiling is under 3.5 m; whether it reaches 2.5 m depends on the floor's thickness.
-        expect(ok).toMatchObject({ ssStoreys: 'pass', ssCeilingMax: 'pass', ssCeilingMin: 'unknown' });
+        // A 3 m storey over a 0.2 m floor (the interior model's): a 2.8 m ceiling, within 2.5 to 3.5 m.
+        const roomy = (await run({ areas: [area('A', 130, areas[0].geometry)] })).buildings[0];
+        expect(statuses(roomy.result)).toMatchObject({ ssStoreys: 'pass', ssCeilingMax: 'pass', ssCeilingMin: 'pass', ssSetbackCeiling: 'pass' });
+        expect(roomy.facts.ceiling_height_m).toMatchObject({ value: 2.8, params: { metres: 2.8, storey: 3, floor: 0.2 } });
+        // A 2.6 m storey leaves a 2.4 m ceiling: under the minimum, for certain.
+        expect(statuses((await run({ house: house({ height: 7.8, floorHeightM: 2.6 }) })).buildings[0].result).ssCeilingMin).toBe('fail');
+        // A 4 m storey's ceiling is over the maximum: unknown, since para 36.1 allows what the existing ceilings already exceed.
         const tall = statuses((await run({ house: house({ height: 12, floorHeightM: 4 }) })).buildings[0].result);
-        expect(tall).toMatchObject({ ssCeilingMax: 'unknown' });
+        expect(tall).toMatchObject({ ssCeilingMax: 'unknown', ssCeilingMin: 'pass' });
+    });
+    it('holds the setback storey to a 3 m ceiling under its roof: the low mansard keeps it, the full one breaks it on this house (para 36)', async () => {
+        // The house is 6 m deep: the full mansard rises 3.29 m over it, the low one 3 m; the roof takes 0.2 m of that.
+        const low = (await run({ areas: [area('A', 130, areas[0].geometry)] })).buildings[0];
+        expect(low.facts.setback_ceiling_m).toMatchObject({ value: 2.8, params: { metres: 2.8, rise: 3 } });
+        expect(statuses(low.result)).toMatchObject({ ssSetbackCeiling: 'pass', ssSetbackPlane: 'pass' });
+        const full = (await run({ areas: [area('A', 130, areas[0].geometry)], house: house({ roof: 'mansard' }) })).buildings[0];
+        expect(full.facts.setback_ceiling_m.value).toBeGreaterThan(3);
+        expect(statuses(full.result)).toMatchObject({ ssSetbackCeiling: 'fail', ssSetbackPlane: 'pass' });
+        expect(Eligibility.codeVerdict(set, full.result)).toBe('breaks');
+        // A flat roof has no setback storey: the rule does not apply.
+        expect(statuses((await run({ house: house({ roof: undefined }) })).buildings[0].result).ssSetbackCeiling).toBe('notApplicable');
     });
     it('excludes a listed or pre-1918 building and one in a National Park, AONB or SSSI (paras 12, 13, 15)', async () => {
         const listed = await run({ contract: contract({ heritage: { ...notListed, value: { listed: true, grade: 'II' } } }) });
@@ -192,7 +208,7 @@ describe('the street code check a street vote records', () => {
     const record = outcome => Eligibility.codeEvidence(set, outcome, { planCid: PLAN_CID, street: reference }, '2026-11-27T15:00:00.000Z');
     it('tells a building the code excludes from one that breaks it and one not known yet', async () => {
         const breaks = record(await run());
-        expect(breaks.buildings).toEqual([{ design: 0, index: 0, factId: 'osm:way/36', kind: 'existing', verdict: 'breaks', failing: ['ssStoreys'], excluded: [], unknown: ['ssLightPlanes', 'ssCeilingMin', 'ssSetbackCeiling', 'ssDetached'] }]);
+        expect(breaks.buildings).toEqual([{ design: 0, index: 0, factId: 'osm:way/36', kind: 'existing', verdict: 'breaks', failing: ['ssStoreys'], excluded: [], unknown: ['ssLightPlanes', 'ssDetached'] }]);
         const listed = record(await run({ contract: contract({ heritage: { ...notListed, value: { listed: true, grade: 'II' } } }) }));
         expect(listed.buildings[0]).toMatchObject({ verdict: 'excluded', excluded: ['ssListed'], failing: ['ssStoreys'] });
         const unknown = record(await run({ street: null }));
@@ -237,9 +253,10 @@ describe('light planes in a street code', () => {
     const block = { parcelSourceId: 'test', parcelIds: ['A', 'B', 'C', 'D'] };
     const houses = [['h1', 4, 2, 20, 12, 9], ['h2', 28, 2, 44, 12, 9], ['h3', 4, 68, 20, 78, 9], ['h4', 28, 68, 44, 78, 9]]
         .map(([id, w, s, e, n, height]) => ({ id: `w${id.slice(1)}`, geometry: box(w, s, e, n), height }));
-    // A 5 m cottage on plot A: 14 m from the west street (20° plane 5.1 m), 6 m from B (40°: 5.03 m), 8 m from C.
-    const cottage = (props = {}, at = [14, 26, 18, 32]) => ({ type: 'Feature', geometry: box(...at),
-        properties: { type: 'proposedBuilding', height: 5, floors: 2, floorHeightM: 2.5, roof: null, ...props } });
+    // A 5.4 m cottage on plot A (two 2.7 m storeys, so 2.5 m ceilings): 15 m from the west street (20° plane 5.46 m),
+    // 6.5 m from B (40°: 5.45 m), 8 m from C.
+    const cottage = (props = {}, at = [15, 26, 17.5, 32]) => ({ type: 'Feature', geometry: box(...at),
+        properties: { type: 'proposedBuilding', height: 5.4, floors: 2, floorHeightM: 2.7, roof: null, ...props } });
     const factsOf = (heights = true) => async ids => new Map(ids.map(id => [id, { found: true, facts: { height_m: heights ? fact(houses.find(h => `osm:way/${h.id.slice(1)}` === id)?.height ?? null) : null } }]));
     const runMews = (options = {}) => StreetCode.check(mews, { designs: [{ geometry: { buildings: options.buildings || [cottage()] } }], street: null, block: 'block' in options ? options.block : block,
         read: { plots: async query => (query.parcelIds ? blockPlots.filter(p => query.parcelIds.includes(p.id)) : blockPlots), buildingsNear: async () => houses.map(h => ({ type: 'Feature', id: h.id, geometry: h.geometry, properties: {} })),
@@ -249,11 +266,12 @@ describe('light planes in a street code', () => {
         const outcome = await runMews();
         const result = outcome.buildings[0].result;
         expect(statuses(result)).toMatchObject({ cmStreetPlane: 'pass', cmPlotPlane: 'pass', cmPrivacyPlane: 'pass', cmTallest: 'pass', cmBlockSize: 'unchecked' });
-        // Only its ceilings stay unknown (the design states storey heights, not ceilings, para 28).
-        expect(Eligibility.codeVerdict(mews, result)).toBe('unknown');
-        expect(result.tests.filter(test => test.status === 'unknown').map(test => test.id)).toEqual(['cmCeilingMin']);
-        // A 2.4 m storey is under 2.5 m floor to floor, so it breaks para 28 for certain.
-        const low = (await runMews({ buildings: [cottage({ floorHeightM: 2.4, height: 4.8 })] })).buildings[0].result;
+        // Its ceilings are measured (2.7 m storeys less the 0.2 m floor: 2.5 m, para 28), so nothing is left unknown.
+        expect(statuses(result).cmCeilingMin).toBe('pass');
+        expect(Eligibility.codeVerdict(mews, result)).toBe('meets');
+        expect(result.tests.filter(test => test.status === 'unknown').map(test => test.id)).toEqual([]);
+        // A 2.5 m storey leaves a 2.3 m ceiling, so it breaks para 28 for certain.
+        const low = (await runMews({ buildings: [cottage({ floorHeightM: 2.5, height: 5 })] })).buildings[0].result;
         expect(statuses(low).cmCeilingMin).toBe('fail');
         expect(Eligibility.codeVerdict(mews, low)).toBe('breaks');
     });
@@ -276,9 +294,9 @@ describe('light planes in a street code', () => {
         const drawn = Object.fromEntries(StreetCode.planeDrawings(mews, through).map(plane => [plane.name, plane]));
         expect(Object.keys(drawn).sort()).toEqual(['plots', 'privacy', 'street']);
         expect(drawn.plots).toMatchObject({ testId: 'cmPlotPlane', cite: '26e', status: 'pierced', parcels: ['B'], stepM: 1 });
-        // Through the 70° plane from B's boundary (x = 24) where it is under 5 m: the last 1.8 m of the cottage.
+        // Through the 70° plane from B's boundary (x = 24) where it is under 5.4 m: the last 2 m of the cottage.
         expect(drawn.plots.breaches.length).toBeGreaterThan(0);
-        expect(drawn.plots.breaches.every(row => local(row.at)[0] > 24 - 5 / Math.tan(70 * Math.PI / 180) - 0.05 && row.topM === 5 && row.fromM < 5)).toBe(true);
+        expect(drawn.plots.breaches.every(row => local(row.at)[0] > 24 - 5.4 / Math.tan(70 * Math.PI / 180) - 0.05 && row.topM === 5.4 && row.fromM < 5.4)).toBe(true);
         // The street plane it clears is drawn with nothing red; its base is the block's edge.
         expect(drawn.street.status).toBe('clear');
         expect(drawn.street.breaches).toEqual([]);

@@ -804,8 +804,12 @@ The first is `gb-strong-suburbs-street-code@2021`, Strong Suburbs (Hughes and So
   shared API's `/api/population/small-areas`).
 - **Setback storeys (31–32):** one setback storey everywhere, a second where the cap is 4 or 5; the
   app's setback storey is the [mansard](#urban-rule-design), wholly under the 75° plane.
-- **Ceilings (36):** a design states storey heights (floor to floor), an upper bound of the ceiling: a
-  storey up to 3.5 m keeps the maximum, one under 2.5 m breaks the minimum, others are unknown.
+- **Ceilings (36):** measured from the plan's geometry. A storey's ceiling is its height floor to floor
+  less the floor's thickness (0.2 m, as the interior model builds it): at least 2.5 m, or it breaks the
+  minimum; one over 3.5 m is unknown, since para 36.1 allows what the existing ceilings already exceed,
+  which the app does not measure. The setback storey's ceiling is the highest point under its roof, its
+  rise less the same thickness: at most 3 m, which the low mansard keeps and the full one breaks on a
+  building deep enough for its roof to rise further.
 - **Historic streets (37):** ten or more buildings built before 1918 within 100 m of the street limit it
   to 3+1 storeys; undated buildings that could change the count leave it unknown; where half the
   buildings along the street (within 40 m) already exceed it, the existing total applies (not measured).
@@ -830,7 +834,7 @@ form of street vote"):
 - **Height (26h):** at most 9 m above the block's tallest existing building (its source heights; with
   one unknown the tallest is known only as a lower bound, and a building within that bound plus 9 m
   passes).
-- **Ceilings (28):** a storey under 2.5 m floor to floor breaks it; others are unknown.
+- **Ceilings (28):** measured as for Strong Suburbs: a storey's height floor to floor less the 0.2 m floor must leave 2.5 m.
 - **Not checked:** six homes on the block (1), street fronts (26b), infill (26c), railways and motorways
   (26d), buffers (26g).
 
@@ -874,9 +878,9 @@ How X-ray shows the interior of an uploaded building model: a horizontal cut 1.2
 
 An authored rule governing possible building form on land, such as Block, Row or Detached. The design's permitted envelopes express that rule; an example build-out illustrates one realization.
 
-Any of the three may also permit **balconies** (`balconyDepthM`: how far, in metres, they may stand out of the envelope; absent means none) and a roof (`roof`, absent means flat): a **slanted roof** (`"pitched"`: a roof with its attic set on the top floor, ridge parallel to the street side) or a **mansard** (`"mansard"`). Both ride on the rule each building carries.
+Any of the three may also permit **balconies** (`balconyDepthM`: how far, in metres, they may stand out of the envelope; absent means none) and a roof (`roof`, absent means flat): a **slanted roof** (`"pitched"`: a roof with its attic set on the top floor, ridge parallel to the street side) a **mansard** (`"mansard"`) or a **low mansard** (`"mansard-low"`). Each rides on the rule each building carries.
 
-A **mansard** is a roof holding a storey: on the street and the garden side it starts 0.38 m (15 inches) behind the wall top (the parapet), rises at 70° for 2.25 m, then at 30° for at most 2 m more, and is flat beyond that; walls shared with a neighbour rise as gables to its outline, and the lower slope carries dormer windows. These are the limits of the mansard guide in *Living Tradition* (S. Hughes, Create Streets, 2021). Its storey counts: one more storey, the footprint behind the two setbacks as floor area, and the roof's rise in the building's height for Compare plans and the Permitted check. A slanted roof's attic counts for none of these.
+A **mansard** is a roof holding a storey: on the street and the garden side it starts 0.38 m (15 inches) behind the wall top (the parapet), rises at 70° for 2.25 m, then at 30° for at most 2 m more, and is flat beyond that; walls shared with a neighbour rise as gables to its outline, and the lower slope carries dormer windows. A **low mansard** is the same roof kept to 3 m in all (its upper slope rises 0.75 m at most), so the storey inside it is no higher than Strong Suburbs allows a setback storey (para 36). These are the limits of the mansard guide in *Living Tradition* (S. Hughes, Create Streets, 2021). Its storey counts: one more storey, the footprint behind the two setbacks as floor area, and the roof's rise in the building's height for Compare plans and the Permitted check. A slanted roof's attic counts for none of these.
 
 ### Raised existing buildings
 

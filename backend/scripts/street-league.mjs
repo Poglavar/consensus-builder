@@ -61,11 +61,12 @@ const priceOf = (addedM2, at) => {
     return { value: money.value, totalCost: money.totalCost, profit: money.profit };
 };
 // A street's kept check counts only while it covers the very buildings that front the street now, at the heights
-// and with the build dates they have now (else: unchecked, until the estimate is run again).
+// and with the build dates they have now, under the design the estimate last tried (else: unchecked, until the
+// estimate is run again).
 const candidates = units.map(unit => {
     const file = path.join(dir, 'streets', `${streetSlug(unit.id)}.json`);
     const kept = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-    return candidateOf({ unit, result: checkStands(kept, fronted.get(unit.id), id => rows.get(id)) ? kept : null, rows, set, priceOf, periods, options });
+    return candidateOf({ unit, result: checkStands(kept, fronted.get(unit.id), id => rows.get(id), summary.strongSuburbs.design ?? null) ? kept : null, rows, set, priceOf, periods, options });
 });
 const league = rank(candidates);
 const assumption = summary.strongSuburbsAssumed?.assumption || null;

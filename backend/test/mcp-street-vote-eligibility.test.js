@@ -69,7 +69,7 @@ describe('agent street votes on a plan claiming a street code', async () => {
     const M_LNG = 1 / (111320 * Math.cos(51.5 * Math.PI / 180)), M_LAT = 1 / 110540;
     const at = (e, n) => [-0.2 + e * M_LNG, 51.5 + n * M_LAT];
     const box = (w, s, e, n) => ({ type: 'Polygon', coordinates: [[at(w, s), at(e, s), at(e, n), at(w, n), at(w, s)]] });
-    const house = { type: 'Feature', geometry: box(30, 5, 36, 15), properties: { type: 'proposedBuilding', basedOnExisting: true, sourceBuildingId: 'w36', height: 9, floorHeightM: 3, roof: 'mansard' } };
+    const house = { type: 'Feature', geometry: box(30, 5, 36, 15), properties: { type: 'proposedBuilding', basedOnExisting: true, sourceBuildingId: 'w36', height: 9, floorHeightM: 3, roof: 'mansard-low' } };
     const plan = { schema: 'plan/v1', title: 'Street', designCids: [], view: { at: '51.5,-0.2,17', mode: '2d', city: 'london' }, codes: [CODE] };
     const readers = () => ({ density: async () => ({ areas: [{ scheme: 'GB-MSOA-2021', code: 'E02000001', name: 'Low 001', densityPerHa: 15, geometry: box(-100, -10, 300, 150) }], sources: [] }),
         facts: async ids => new Map(ids.map(id => [id, { found: true, facts: { built: fact({ from: 1931, to: 1931 }), heritage: notListed } }])),
@@ -149,7 +149,8 @@ describe('agent block votes on a plan claiming the Create Mews code', async () =
     const readers = () => ({ facts: async ids => new Map(ids.map(id => [id, { found: true, facts: { height_m: fact(9) } }])),
         designations: async () => [], buildingsNear: async () => [{ type: 'Feature', id: 'w1', geometry: box(4, 2, 20, 12), properties: {} }],
         plots: async query => plots.filter(plot => !query.parcelIds || query.parcelIds.includes(plot.id)) });
-    const cottage = geometry => ({ type: 'Feature', geometry, properties: { type: 'proposedBuilding', height: 5, floors: 2, floorHeightM: 2.5, roof: null } });
+    // Two 2.7 m storeys: 2.5 m ceilings under the interior model's 0.2 m floor, as para 28 asks.
+    const cottage = geometry => ({ type: 'Feature', geometry, properties: { type: 'proposedBuilding', height: 5.4, floors: 2, floorHeightM: 2.7, roof: null } });
     const blockVoting = extra => ({ organiser: null, participationUrl: null, voting: { schema: 'community-voting/v2', id: '0b6f6a52-2f43-4c3e-9a51-0c0d6b1e2f11', codeHashes: ['a'.repeat(64)], rule: RULE, block, ...extra } });
     it('records a waivable cottage on the boundary, naming the plot whose owners may waive each plane', async () => {
         const report = await streetCodeCheck(blockVoting(), plan, [{ geometry: { buildings: [cottage(box(18, 26, 24, 32))] } }], { readers, planCid });

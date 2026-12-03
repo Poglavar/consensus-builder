@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { createOverpassCellSource, PRIORITY } from '../buildings/osm-reference.js';
 import { moneyOf } from '../agents/mcp-compare.js';
 import proj4 from 'proj4';
-import { cellsOf, centreOf, inGeometry, factIdOf, judgeEligibility, existingHeightOf, extendedFeature, streetsOf, streetUnits, streetSlug, checkStands, checkedRead, onceUntilFailure, withSurveyHeight, createPacedFetch, createRetryingFetch, summarize, plotReader, tallestPassing, DESIGN_DETAILS } from '../area-estimate/estimate.js';
+import { cellsOf, centreOf, inGeometry, factIdOf, judgeEligibility, existingHeightOf, extendedFeature, streetsOf, streetUnits, streetSlug, checkStands, checkedRead, onceUntilFailure, withSurveyHeight, createPacedFetch, createRetryingFetch, summarize, plotReader, tallestPassing } from '../area-estimate/estimate.js';
 
 const require = createRequire(import.meta.url);
 const Eligibility = require('../../frontend/js/planning/eligibility.js');
@@ -77,8 +77,9 @@ const HEIGHT_COOL_MS = 90000;
 const HEIGHT_WINDOW_M = 1200;
 const fetchOnce = globalThis.fetch;
 globalThis.fetch = (url, init = {}) => fetchOnce(url, { ...init, signal: init.signal ?? AbortSignal.timeout(READ_TIMEOUT_MS) });
-// The street-code tests about what the designer chooses (ceiling heights) are DESIGN_DETAILS (estimate.js): counted
-// as met, and said so in the summary.
+// The design every street is tried with: each house redrawn at the storeys tried, FLOOR_H each, under a low mansard
+// (the setback storey Strong Suburbs allows: 3 m in all, rule-building-details.js). A kept check stands only for it.
+const SS_DESIGN = Object.freeze({ roof: 'mansard-low', floorHeightM: FLOOR_H });
 // Tests whose result depends on the height proposed: a building failing only these is tried a storey lower.
 const HEIGHT_TESTS = ['ssStoreys', 'ssSetbackPlane', 'ssLightPlanes', 'ssDetached', 'ssHistoric'];
 const LT = Eligibility.get('gb-living-tradition-mansards', '2026-11-27');
@@ -306,21 +307,21 @@ async function main() {
             // that has gained or lost one, or whose houses have since been measured or dated, is checked again, and
             // so is one whose check had a failed read.
             let result = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-            if (result && !checkStands(result, list, id => rowById.get(id))) { log(`street ${name}: its kept check no longer stands; checked again`); result = null; }
+            if (result && !checkStands(result, list, id => rowById.get(id), SS_DESIGN)) { log(`street ${name}: its kept check no longer stands; checked again`); result = null; }
             const checkedNow = !result;
             if (!result) {
                 designations?.reset();
                 const lines = unitById.get(name).lines;
-                // The cap first (the density near the street), then each building at it with one setback storey (a mansard).
+                // The cap first (the density near the street), then each building at it with one setback storey (a low mansard).
                 const cap = StreetCode.storeyCap(SS, { areas: [...densityAreas.values()], street: lines, buildings: list.map(f => ({ geometry: f.geometry })) });
                 const walls = cap.value ?? cap.bound;
-                if (!walls) { result = { name, cap, buildings: list.map(f => ({ id: f.id, ...readOf(f.id), verdict: 'unknown', reason: 'no storey cap' })) }; }
+                if (!walls) { result = { name, design: SS_DESIGN, cap, buildings: list.map(f => ({ id: f.id, ...readOf(f.id), verdict: 'unknown', reason: 'no storey cap' })) }; }
                 else {
-                    // Every building at the given walls with one setback storey (a mansard), checked and measured together.
+                    // Every building at the given walls with one setback storey (a low mansard), checked and measured together.
                     let outcome = null;
                     const judge = async wallsOf => {
-                        const design = { buildingProposal: { typologyType: 'block', parameters: { mode: 'existing', roof: 'mansard' } },
-                            geometry: { buildings: list.map((f, i) => extendedFeature(f, { walls: wallsOf[i], floorHeightM: FLOOR_H, existingHeightM: rowById.get(f.id)?.existingHeightM ?? null })) } };
+                        const design = { buildingProposal: { typologyType: 'block', parameters: { mode: 'existing', roof: SS_DESIGN.roof } },
+                            geometry: { buildings: list.map((f, i) => extendedFeature(f, { walls: wallsOf[i], floorHeightM: SS_DESIGN.floorHeightM, existingHeightM: rowById.get(f.id)?.existingHeightM ?? null, roof: SS_DESIGN.roof })) } };
                         outcome = await StreetCode.check(SS, { designs: [design], street: lines, read });
                         const measured = design.geometry.buildings.map(b => PlanYield.measureBuilding(b, design.buildingProposal, {}, design.geometry.buildings));
                         return outcome.buildings.map((b, i) => {
@@ -337,7 +338,7 @@ async function main() {
                     // Each building at the tallest height up to the cap that fails nothing, down to its own storeys.
                     const minWalls = list.map(f => { const h = rowById.get(f.id)?.existingHeightM; return typeof h === 'number' && h > 0 ? Math.max(1, Math.round(h / FLOOR_H)) : 1; });
                     const stepped = await tallestPassing({ cap: walls, minWalls, judge, heightTests: HEIGHT_TESTS });
-                    result = { name, walls, checks: stepped.calls, cap: outcome.cap, historic: outcome.historic, errors: outcome.errors,
+                    result = { name, design: SS_DESIGN, walls, checks: stepped.calls, cap: outcome.cap, historic: outcome.historic, errors: outcome.errors,
                         buildings: stepped.buildings.map(b => ({ ...b.result, walls: b.walls })) };
                 }
                 fs.writeFileSync(file, JSON.stringify(result));
@@ -347,12 +348,9 @@ async function main() {
             if (result.errors?.length) { failedReadStreets++; failedInARow++; } else if (checkedNow) failedInARow = 0;
             for (const b of result.buildings) {
                 const at = rowById.get(b.id)?.at;
-                // Ceiling heights are the design's to state, not the site's: a building whose only unknown tests are
-                // those counts as eligible here (DESIGN_DETAILS, stated in the summary).
-                const verdict = b.verdict === 'unknown' && !(b.failing || []).length && (b.unknown || []).every(id => DESIGN_DETAILS.includes(id)) ? 'eligible' : b.verdict;
                 // Fails only tests a protected neighbour may waive (light planes): possible with the neighbours' waivers.
                 const waivable = (b.failing || []).length > 0 && b.failing.every(id => SS.tests.find(test => test.id === id)?.effect === 'waivable');
-                ssRows.push({ ...b, verdict, waivable, street: name, money: moneyAt(b.addedM2, at), assumedMoney: moneyAt(b.assumedAddedM2, at) });
+                ssRows.push({ ...b, waivable, street: name, money: moneyAt(b.addedM2, at), assumedMoney: moneyAt(b.assumedAddedM2, at) });
             }
         }
     }
@@ -364,7 +362,7 @@ async function main() {
         heightSurveyUnmeasured: rows.reduce((m, r) => { const why = r.heightSurvey?.rejection || (r.heightSurvey ? null : 'not-asked'); if (why) m[why] = (m[why] || 0) + 1; return m; }, {}) };
     if (rules.includes('living-tradition')) summary.livingTradition = summarize(rows.map(r => ({ ...r.lt })));
     if (rules.includes('strong-suburbs')) {
-        summary.strongSuburbs = { designDetailsTakenAsMet: DESIGN_DETAILS, storeyHeightM: FLOOR_H, streetsWithFailedReads: failedReadStreets, streetsNotReached, ...summarize(ssRows) };
+        summary.strongSuburbs = { design: SS_DESIGN, storeyHeightM: FLOOR_H, streetsWithFailedReads: failedReadStreets, streetsNotReached, ...summarize(ssRows) };
         if (assumeStoreys) summary.strongSuburbsAssumed = { assumption: `buildings of unknown height taken as ${assumeStoreys} storeys`,
             ...summarize(ssRows.map(r => ({ ...r, addedM2: r.addedM2 ?? r.assumedAddedM2, money: r.money ?? r.assumedMoney }))) };
     }

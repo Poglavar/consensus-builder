@@ -33,7 +33,7 @@
     const RULE_KINDS = ['max', 'range', 'exact']; // A / B / C in urban-rule-massing.md
     const DEFAULT_BALCONY_DEPTH_M = 2;
     const MAX_BALCONY_DEPTH_M = 5;
-    const ROOF_KINDS = ['flat', 'pitched', 'mansard'];
+    const ROOF_KINDS = ['flat', 'pitched', 'mansard', 'mansard-low'];
     // The detached rule's optional limits, each [min, max]. A limit is written only when set, so a
     // rule without it keeps exactly the shape (and the build-out) it always had.
     //   frontSetbackM / rearSetbackM — the yard along the street edge and opposite it; unset, the
@@ -126,7 +126,7 @@
         const extras = {};
         const balconyDepthM = Math.min(MAX_BALCONY_DEPTH_M, nonNegative(source.balconyDepthM, 0));
         if (balconyDepthM > 0) extras.balconyDepthM = balconyDepthM;
-        if (source.roof === 'pitched' || source.roof === 'mansard') extras.roof = source.roof;
+        if (ROOF_KINDS.includes(source.roof) && source.roof !== 'flat') extras.roof = source.roof;
         // What the buildings are for (building-use.js). A Block rule without one keeps the suggested
         // layout's own ground floor: shops from five storeys.
         const use = buildingUse().normalize(source.use);
@@ -943,7 +943,8 @@
     function roofOptionsMarkup() {
         return `<option value="flat" data-i18n-key="urbanRule.roofFlat" data-i18n-attr="text">Flat</option>
                         <option value="pitched" data-i18n-key="urbanRule.slantedRoof" data-i18n-attr="text">Slanted roof with attic</option>
-                        <option value="mansard" data-i18n-key="urbanRule.roofMansard" data-i18n-attr="text">Mansard (a storey in the roof)</option>`;
+                        <option value="mansard" data-i18n-key="urbanRule.roofMansard" data-i18n-attr="text">Mansard (a storey in the roof)</option>
+                        <option value="mansard-low" data-i18n-key="urbanRule.roofMansardLow" data-i18n-attr="text">Low mansard (a roof storey at most 3 m high)</option>`;
     }
 
     // `automaticUse`: the Block editor, whose rule may leave the use to the suggested layout.

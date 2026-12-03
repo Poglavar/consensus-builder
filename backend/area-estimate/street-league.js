@@ -3,7 +3,7 @@
 // with what the check found (houses clear, possible, needing a neighbour's waiver, excluded), what is still
 // unknown, the floor area and homes added and what that is worth per house. Pure: scripts/street-league.mjs reads
 // the estimate's files and the city's prices and calls these.
-import { DESIGN_DETAILS, homesIn } from './estimate.js';
+import { homesIn } from './estimate.js';
 
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 
@@ -34,14 +34,14 @@ function protects(set, id) {
 // One checked building's standing under the code: 'excluded' (a test fails that takes it out of what a street vote
 // may change), 'breaks' (another fails that no one can waive), 'waiver' (it fails a test only owners on other
 // streets may waive), 'beside' (it fails only tests the neighbour beside it may waive), 'possible' (nothing fails,
-// a fact is unknown) or 'clear'. The designer's own choices (DESIGN_DETAILS) are taken as met.
+// a fact is unknown) or 'clear'.
 export function standingOf(set, building) {
     const failing = building.failing || [];
     const effect = id => set.tests.find(test => test.id === id)?.effect || null;
     if (failing.some(id => effect(id) === 'excluded')) return 'excluded';
     if (failing.some(id => effect(id) !== 'waivable')) return 'breaks';
     if (failing.length) return failing.some(id => protects(set, id) === 'other') ? 'waiver' : 'beside';
-    return (building.unknown || []).some(id => !DESIGN_DETAILS.includes(id)) ? 'possible' : 'clear';
+    return (building.unknown || []).length ? 'possible' : 'clear';
 }
 
 // The plots a building's waivable failures name, by whose they are (protects). The estimate keeps each failing
@@ -128,7 +128,7 @@ export function candidateOf({ unit, result, rows, set, priceOf, periods = null, 
         const stands = standingOf(set, house);
         standing[stands]++;
         for (const id of house.failing || []) failing[id] = (failing[id] || 0) + 1;
-        for (const id of house.unknown || []) if (!DESIGN_DETAILS.includes(id)) unknown[id] = (unknown[id] || 0) + 1;
+        for (const id of house.unknown || []) unknown[id] = (unknown[id] || 0) + 1;
         if (stands === 'excluded' || stands === 'breaks') continue;
         changeable++;
         if (stands === 'waiver' || stands === 'beside') {

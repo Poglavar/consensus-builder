@@ -86,7 +86,7 @@ function raisedExisting(intent, site, buildings) {
         floorHeightM: number(intent.floorHeightM, raised.DEFAULTS.floorHeightM, 'floorHeightM', ...limit('floorHeightM')),
         roof: intent.roof ?? raised.DEFAULTS.roof
     };
-    if (!raised.ROOFS.includes(settings.roof)) fail('invalid-roof', 'Choose a flat, pitched or mansard roof.', 'roof', { enum: raised.ROOFS });
+    if (!raised.ROOFS.includes(settings.roof)) fail('invalid-roof', 'Choose a flat, pitched, mansard or mansard-low roof.', 'roof', { enum: raised.ROOFS });
     const footprints = raised.footprintsOnSite(buildings, site, turf);
     if (!footprints.length) fail('no-existing-buildings', 'The building sources show no existing building at least half inside this site.', 'existing.buildingSources', { minimumShareInsideSite: 0.5 });
     if (rule === 'additional' && !raised.heightsKnown(footprints)) fail('existing-heights-unknown', 'No height survey measures these buildings and their building sources state no height or storeys, so there is nothing to add storeys to; use the exact rule.', 'existing.rule', { enum: ['exact'] });
@@ -189,7 +189,7 @@ export function buildTypedDesign(intent, { parcels = [], existingBuildings = nul
     const minPlotAreaM2 = number(intent.minPlotAreaM2, 50, 'minPlotAreaM2', 0, 1_000_000);
     // Balconies may stand out of the envelope by balconyDepthM; a pitched roof adds an attic on top,
     // a mansard a storey inside the roof.
-    if (intent.roof != null && !['flat', 'pitched', 'mansard'].includes(intent.roof)) fail('invalid-roof', 'Choose a flat, pitched or mansard roof.', 'roof', { enum: ['flat', 'pitched', 'mansard'] });
+    if (intent.roof != null && !runtime.rules.ROOF_KINDS.includes(intent.roof)) fail('invalid-roof', 'Choose a flat, pitched, mansard or mansard-low roof.', 'roof', { enum: runtime.rules.ROOF_KINDS });
     // The design's use is its rule's (building-use.js): a Block may leave it automatic (shops on the
     // ground floor from five storeys), a Row or Detached rule starts as housing.
     const ruleUse = intent.use == null ? null : runtime.use.normalize(String(intent.use));

@@ -66,6 +66,20 @@ describe('street units', () => {
         expect(checkCovers(kept, [{ id: 'a', existingHeightM: 7.2 }, { id: 'c', existingHeightM: null }])).toBe(false);
         expect(checkCovers(null, [])).toBe(false);
     });
+    it('lets a kept check stand only for the design it tried, when the caller names one', () => {
+        const buildings = [{ id: 'a', existingHeightM: 7.2 }];
+        const low = { roof: 'mansard-low', floorHeightM: 3.5 };
+        const kept = { design: low, buildings };
+        expect(checkCovers(kept, buildings, low)).toBe(true);
+        expect(checkCovers(kept, buildings, { roof: 'mansard', floorHeightM: 3.5 })).toBe(false);
+        expect(checkCovers(kept, buildings, { roof: 'mansard-low', floorHeightM: 3 })).toBe(false);
+        // A check kept before designs were recorded stands for none, so its street is checked again.
+        expect(checkCovers({ buildings }, buildings, low)).toBe(false);
+        // A caller that names no design takes the check as it is.
+        expect(checkCovers({ buildings }, buildings)).toBe(true);
+        expect(checkStands(kept, [{ id: 'a' }], () => ({ existingHeightM: 7.2, built: null }), low)).toBe(true);
+        expect(checkStands(kept, [{ id: 'a' }], () => ({ existingHeightM: 7.2, built: null }), { roof: 'mansard', floorHeightM: 3.5 })).toBe(false);
+    });
     it('does not keep a street check in which a read failed', () => {
         const buildings = [{ id: 'a', existingHeightM: 7.2 }];
         expect(checkCovers({ buildings, errors: [] }, buildings)).toBe(true);
@@ -240,9 +254,10 @@ describe('street league', () => {
         // A plane from other streets' plots needs their owners' waiver; the 70° plane only the neighbour beside.
         expect(standingOf(SS, { failing: ['ssLightPlanes', 'ssDetached'] })).toBe('waiver');
         expect(standingOf(SS, { failing: ['ssDetached'] })).toBe('beside');
-        expect(standingOf(SS, { failing: [], unknown: ['ssPre1918', 'ssCeilingMin'] })).toBe('possible');
-        // The ceiling tests are the designer's to meet: unknown there alone leaves the house clear.
-        expect(standingOf(SS, { failing: [], unknown: ['ssCeilingMin', 'ssSetbackCeiling'] })).toBe('clear');
+        expect(standingOf(SS, { failing: [], unknown: ['ssPre1918'] })).toBe('possible');
+        // Any test left unknown keeps a house from clear: the ceilings are measured now, so none is taken as met.
+        expect(standingOf(SS, { failing: [], unknown: ['ssCeilingMax'] })).toBe('possible');
+        expect(standingOf(SS, { failing: [], unknown: [] })).toBe('clear');
     });
 
     const unit = { id: 'Oak Close', name: 'Oak Close', key: 'w5', lines: [[at(0, 0), at(60, 0), at(120, 0)]], wayIds: ['w5'] };
@@ -252,7 +267,7 @@ describe('street league', () => {
         const rows = new Map(), buildings = [];
         const add = (id, footprint, building, row = {}) => { rows.set(id, { at: at(10, 5), built: null, existingHeightM: null, contract: fact(footprint), ...row }); buildings.push({ id, failing: [], unknown: ['ssPre1918'], ...building }); };
         for (let i = 0; i < 8; i++) add(`p${i}`, 70, { addedM2: null, assumedAddedM2: 100, walls: 3 });
-        add('clear', 70, { unknown: ['ssCeilingMin'], addedM2: 80, walls: 3 }, { built: { from: 1934, to: 1934 }, existingHeightM: 7 });
+        add('clear', 70, { unknown: [], addedM2: 80, walls: 3 }, { built: { from: 1934, to: 1934 }, existingHeightM: 7 });
         add('waiver1', 70, { failing: ['ssLightPlanes'], why: [why('ssLightPlanes', ['P1', 'P2'])], addedM2: 50, walls: 2 }, { existingHeightM: 6 });
         add('beside', 70, { failing: ['ssDetached'], why: [why('ssDetached', ['P2', 'S1'])], addedM2: 50, walls: 2 });
         add('old', 70, { failing: ['ssPre1918'], unknown: [], addedM2: 70, walls: 3 }, { built: { from: 1890, to: 1890 } });
@@ -269,7 +284,7 @@ describe('street league', () => {
             standing: { clear: 1, possible: 8, beside: 1, waiver: 1, excluded: 1, breaks: 0 }, otherStreetPlots: 2, besidePlots: 2, plotsAtLeast: false,
             facts: { datesKnown: 2, heightsKnown: 2 }, addedM2: 980, assumedM2: 800, homes: homesIn(980), value: 9800, totalCost: 5880, profit: 3920,
             profitPerHouse: Math.round(3920 / 11) });
-        // The excluded house and the garage add nothing; neither do the designer's ceiling tests count as unknown.
+        // The excluded house and the garage add nothing.
         expect(c.failing).toEqual({ ssLightPlanes: 1, ssDetached: 1, ssPre1918: 1 });
         expect(c.unknown).toEqual({ ssPre1918: 10 });
         expect(c.lengthM).toBe(120);

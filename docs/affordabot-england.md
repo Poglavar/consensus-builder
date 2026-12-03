@@ -75,9 +75,10 @@ What the first two districts show: what stands in the way is a neighbour. Built 
 storey cap, 80% of Havering's 27,927 listed houses cross the light plane of the plot beside them
 and 42% that of a plot on another street; both can be waived by that plot's owner. 265 are
 excluded (built before 1918, or listed) and 2,246 fail no test (8%). Harrow, as far as it is
-mapped: 81% and 49% of 3,759 houses, 25 excluded, 346 failing none (9%). The league takes the two
-ceiling tests as met, since a design states no ceiling height; the app's own check leaves them
-unknown, so there no building reads "meets" yet.
+mapped: 81% and 49% of 3,759 houses, 25 excluded, 346 failing none (9%). These figures are of
+each house under the full mansard; the estimate now tries the low mansard (3 m in all, the ceiling
+the code allows a setback storey) and measures ceilings from the geometry, so the districts are
+being checked again.
 
 ## Open items
 

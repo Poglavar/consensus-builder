@@ -19,7 +19,7 @@
     const RULE_SETS = [{
         id: 'gb-living-tradition-mansards', version: '2026-11-27', planningRuleSet: 'gb-eng-planning',
         // The houses a plan covers: existing buildings it raises with this roof.
-        covers: { roof: 'mansard' },
+        covers: { roofs: ['mansard', 'mansard-low'] },
         source: { label: 'Samuel Hughes, Living Tradition (Create Streets, August 2021), para. 17', url: 'https://www.createstreets.com/wp-content/uploads/2025/07/Living-Tradition.pdf' },
         text: { name: 'Mansard eligibility' },
         tests: [
@@ -89,12 +89,13 @@
             { id: 'ssSetbacks', cite: '32', applies: 'setback', check: 'atMostFact', fact: 'proposed_setbacks', limit: 'setbacks_allowed' },
             // Para 35: a private right of the neighbours on other streets, which they may waive.
             { id: 'ssLightPlanes', cite: '35', check: 'underPlane', fact: 'plane_otherStreets', effect: 'waivable' },
-            // Ceilings: the design states storey heights (floor to floor); a ceiling is lower by the
-            // floor's thickness, which it does not state. So a storey of at most 3.5 m keeps the
-            // maximum and one under 2.5 m breaks the minimum; anything else is unknown.
-            { id: 'ssCeilingMax', cite: '36', check: 'boundAtMost', fact: 'storey_height_m', max: 3.5 },
-            { id: 'ssCeilingMin', cite: '36', check: 'boundBelowFails', fact: 'storey_height_m', min: 2.5 },
-            { id: 'ssSetbackCeiling', cite: '36', applies: 'setback', check: 'boundAtMost', fact: 'setback_rise_m', max: 3 },
+            // Ceilings, measured from the plan's geometry (street-code.js): a storey's is its height floor
+            // to floor less the floor's thickness, the setback storey's the highest point under its roof.
+            // A ceiling over the 3.5 m maximum is unknown, not a breach: para 36.1 allows what the
+            // existing ceilings already exceed, which the app does not measure.
+            { id: 'ssCeilingMax', cite: '36', check: 'boundAtMost', fact: 'ceiling_height_m', max: 3.5 },
+            { id: 'ssCeilingMin', cite: '36', check: 'factAtLeast', fact: 'ceiling_height_m', min: 2.5 },
+            { id: 'ssSetbackCeiling', cite: '36', applies: 'setback', check: 'factAtMost', fact: 'setback_ceiling_m', max: 3 },
             { id: 'ssAddedCeiling', cite: '36.2', applies: 'existing', check: 'unchecked', reason: 'ceilings' },
             { id: 'ssHistoric', cite: '37', check: 'atMostFact', fact: 'proposed_storeys', limit: 'historic_storeys' },
             { id: 'ssPlotUse', cite: '39', check: 'unchecked', reason: 'plotUse' },
@@ -139,7 +140,7 @@
             { id: 'cmPrivacyPlane', cite: '26f', check: 'underPlane', fact: 'plane_privacy', effect: 'waivable' },
             { id: 'cmBuffers', cite: '26g', check: 'unchecked', reason: 'buffers' },
             { id: 'cmTallest', cite: '26h', check: 'heightOver', fact: 'proposed_top_m', limit: 'tallest_existing_m', overM: 9 },
-            { id: 'cmCeilingMin', cite: '28', check: 'boundBelowFails', fact: 'storey_height_m', min: 2.5 },
+            { id: 'cmCeilingMin', cite: '28', check: 'factAtLeast', fact: 'ceiling_height_m', min: 2.5 },
         ],
     }];
     const byKey = new Map(RULE_SETS.map(set => [`${set.id}@${set.version}`, set]));
@@ -168,8 +169,8 @@
     // The operators are a closed set: builtBetween, builtFrom, factIs, factIsNot, factAtLeast,
     // factAtMost, atMostFact (a fact against a limit fact; a limit of false means no limit, and an
     // unknown limit that is `atLeast` some value wherever it applies passes a fact within that),
-    // boundAtMost and boundBelowFails (the fact is an upper bound of what the rule limits: a bound
-    // within the maximum passes, one under the minimum fails, else unknown), gradeNotIn, notListed,
+    // boundAtMost (a fact within the maximum passes; one over it is unknown, where the rule allows
+    // an exception the app does not measure), gradeNotIn, notListed,
     // notInAreas (the designation datasets a building lies in), passWhenFact (passes when a fact
     // that implies the condition holds, else unchecked), underPlane (a light plane's reading:
     // { status: clear | pierced | unknown, parcels } from planning/street-code.js), heightOver (a
@@ -195,7 +196,6 @@
                 return finite(value) && finite(atLeast) && value <= atLeast ? result('pass', value) : result('unknown', finite(value) ? value : undefined);
             }
             case 'boundAtMost': return !finite(value) ? result('unknown') : result(value <= test.max ? 'pass' : 'unknown', value);
-            case 'boundBelowFails': return !finite(value) ? result('unknown') : result(value < test.min ? 'fail' : 'unknown', value);
             case 'notListed': return !value || typeof value.listed !== 'boolean' ? result('unknown')
                 : { ...result(value.listed ? 'fail' : 'pass', value.listed ? 'listed' : 'not listed'), ...(value.grade ? { grade: value.grade } : {}) };
             case 'notInAreas': {
@@ -298,7 +298,7 @@
         for (const design of designs || []) {
             for (const building of design?.geometry?.buildings || []) {
                 const p = building?.properties || {};
-                if (p.basedOnExisting !== true || p.roof !== set.covers.roof) continue;
+                if (p.basedOnExisting !== true || !set.covers.roofs.includes(p.roof)) continue;
                 const id = factsApi().factIdOf({ properties: { id: p.sourceBuildingId } }, p.sourceBuildingId);
                 const key = id || `unknown:${p.sourceBuildingId ?? houses.size}`;
                 if (!houses.has(key)) houses.set(key, { id, sourceBuildingId: p.sourceBuildingId ?? null });

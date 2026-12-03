@@ -86,6 +86,8 @@ test('Balconies and a slanted roof are saved on the rule, restored on edit, and 
   await expect(depth).toHaveValue('1.5');
   await expect(roof).toHaveValue('pitched');
   await expect(roof.locator('option[value="mansard"]')).toHaveText(/Mansard/);
+  // The low mansard (a roof storey kept to 3 m) is offered beside it.
+  await expect(roof.locator('option[value="mansard-low"]')).toHaveText(/Low mansard/);
   await expect(use).toHaveValue('office');
   await selectNativeOption(use, '');
   await balconies.uncheck();
