@@ -10539,6 +10539,8 @@
         "measureEligibleSupport": "Soutien parmi tous les électeurs inscrits",
         "measureHouseholdTurnout": "Foyers ayant voté",
         "measureHouseholdSupport": "Foyers votants avec un vote de soutien",
+        "measureHouseholdEligibleSupport": "Foyers avec un vote de soutien, sur l'ensemble des foyers",
+        "measureLongResidentSupport": "Soutien parmi les résidents de longue date",
         "testDetail": "{{count}} sur {{total}} · il faut {{needed}} ({{rule}})",
         "atLeast": "au moins {{share}}",
         "moreThan": "plus de {{share}}",

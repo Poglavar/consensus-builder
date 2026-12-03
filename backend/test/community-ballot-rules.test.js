@@ -2,6 +2,7 @@
 // count by the published partition, and the voting record validates households and the rule.
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
+import fs from 'node:fs';
 
 const require = createRequire(import.meta.url);
 const Rules = require('../../frontend/js/community/ballot-rules.js');
@@ -196,4 +197,19 @@ describe('Create Mews block vote', () => {
         expect(back.entries.map(row => row.years)).toEqual([4, null, 2]);
         expect(V.distributionCsv(entries).split('\r\n')[0]).toBe('Person,Household,Years,Code');
     }, 30000);
+});
+
+// The vote view names each test of a ballot rule by its measure. A measure without wording shows
+// its internal name to the reader (Create Mews' two household and long-resident tests did).
+describe('the wording of ballot rule tests', () => {
+    require('../../frontend/js/community/voting-ui.js');
+    const TEXT = (globalThis.window || globalThis).CommunityVotingUI.MEASURE_TEXT;
+    it('names every measure a rule can test, in every language', () => {
+        expect(Object.keys(TEXT).sort()).toEqual([...Rules.MEASURES].sort());
+        expect(new Set(Object.values(TEXT).map(([, fallback]) => fallback)).size).toBe(Rules.MEASURES.length);
+        for (const language of ['en', 'hr', 'sr', 'es', 'fr', 'pt', 'ru', 'kk', 'ar']) {
+            const words = JSON.parse(fs.readFileSync(new URL(`../../frontend/i18n/${language}.json`, import.meta.url), 'utf8')).voting;
+            for (const [key] of Object.values(TEXT)) expect(words[key], `${language}: voting.${key}`).toEqual(expect.any(String));
+        }
+    });
 });

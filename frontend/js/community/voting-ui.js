@@ -13,7 +13,9 @@
         'cast-support':['measureCastSupport','Support among votes cast'],
         'eligible-support':['measureEligibleSupport','Support among all eligible voters'],
         'household-turnout':['measureHouseholdTurnout','Households that voted'],
-        'household-support':['measureHouseholdSupport','Voting households with a Support vote']
+        'household-support':['measureHouseholdSupport','Voting households with a Support vote'],
+        'household-eligible-support':['measureHouseholdEligibleSupport','Households with a Support vote, of all households'],
+        'long-resident-support':['measureLongResidentSupport','Support among long-term residents']
     };
     // The ballot rule's tests with what each needs, and the result: provisional while voting is open.
     function ruleHtml(summary) {
@@ -198,5 +200,5 @@
             reset(){for(const view of views.values())view.reset();}
         };
     }
-    root.CommunityVotingUI={createController};
+    root.CommunityVotingUI={createController,MEASURE_TEXT};
 })(typeof window !== 'undefined' ? window : globalThis);

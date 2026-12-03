@@ -10656,6 +10656,8 @@
         "measureEligibleSupport": "Поддержка среди всех имеющих право голоса",
         "measureHouseholdTurnout": "Проголосовавшие домохозяйства",
         "measureHouseholdSupport": "Проголосовавшие домохозяйства с голосом «за»",
+        "measureHouseholdEligibleSupport": "Домохозяйства с голосом «за», из всех домохозяйств",
+        "measureLongResidentSupport": "Поддержка среди давних жителей",
         "testDetail": "{{count}} из {{total}} · нужно {{needed}} ({{rule}})",
         "atLeast": "не менее {{share}}",
         "moreThan": "более {{share}}",

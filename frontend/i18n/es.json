@@ -10560,6 +10560,8 @@
         "measureEligibleSupport": "Apoyo entre todos los votantes habilitados",
         "measureHouseholdTurnout": "Hogares que votaron",
         "measureHouseholdSupport": "Hogares votantes con un voto de apoyo",
+        "measureHouseholdEligibleSupport": "Hogares con un voto de apoyo, de todos los hogares",
+        "measureLongResidentSupport": "Apoyo entre los residentes de larga duración",
         "testDetail": "{{count}} de {{total}} · necesita {{needed}} ({{rule}})",
         "atLeast": "al menos {{share}}",
         "moreThan": "más de {{share}}",

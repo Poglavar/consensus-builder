@@ -10589,6 +10589,8 @@
         "measureEligibleSupport": "Podrška među svim biračima sa pravom glasa",
         "measureHouseholdTurnout": "Domaćinstva koja su glasala",
         "measureHouseholdSupport": "Domaćinstva koja su glasala sa bar jednim glasom podrške",
+        "measureHouseholdEligibleSupport": "Domaćinstva sa bar jednim glasom podrške, od svih domaćinstava",
+        "measureLongResidentSupport": "Podrška među dugogodišnjim stanarima",
         "testDetail": "{{count}} od {{total}} · potrebno {{needed}} ({{rule}})",
         "atLeast": "najmanje {{share}}",
         "moreThan": "više od {{share}}",

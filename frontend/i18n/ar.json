@@ -10830,6 +10830,8 @@
         "measureEligibleSupport": "التأييد بين جميع من يحق لهم التصويت",
         "measureHouseholdTurnout": "الأسر التي صوّتت",
         "measureHouseholdSupport": "الأسر المصوّتة التي فيها صوت تأييد",
+        "measureHouseholdEligibleSupport": "الأسر التي فيها صوت تأييد، من جميع الأسر",
+        "measureLongResidentSupport": "التأييد بين السكان القدامى",
         "testDetail": "{{count}} من {{total}} · المطلوب {{needed}} ({{rule}})",
         "atLeast": "{{share}} على الأقل",
         "moreThan": "أكثر من {{share}}",

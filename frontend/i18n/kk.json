@@ -10532,6 +10532,8 @@
         "measureEligibleSupport": "Дауыс беру құқығы барлардың барлығы арасындағы қолдау",
         "measureHouseholdTurnout": "Дауыс берген үй шаруашылықтары",
         "measureHouseholdSupport": "Қолдау дауысы бар дауыс берген үй шаруашылықтары",
+        "measureHouseholdEligibleSupport": "Қолдау дауысы бар үй шаруашылықтары, барлық үй шаруашылықтарынан",
+        "measureLongResidentSupport": "Ұзақ уақыт тұратын тұрғындар арасындағы қолдау",
         "testDetail": "{{total}} ішінен {{count}} · қажет {{needed}} ({{rule}})",
         "atLeast": "кемінде {{share}}",
         "moreThan": "{{share}} мәнінен артық",
