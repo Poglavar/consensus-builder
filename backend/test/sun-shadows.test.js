@@ -108,13 +108,17 @@ describe('daylight at a place', () => {
         expect(core.initialMinutes(100, { sunrise: null, sunset: null, solarNoon: 720 }, true)).toBe(100);
     });
 
-    it('begins the day a newly opened view plays at sunrise, whatever the hour', () => {
+    it('begins the day a newly opened view plays in the morning, once the sun is 5° up, whatever the hour', () => {
         const day = { sunrise: 300, sunset: 1240, solarNoon: 778 };
-        expect(core.morningMinutes(600, day)).toBe(300);
-        expect(core.morningMinutes(1300, day)).toBe(300);
-        expect(core.morningMinutes(100, day)).toBe(300);
+        // A sun climbing a quarter of a degree a minute from the horizon is 5° up twenty minutes after sunrise.
+        const climbing = minutes => (minutes - 300) * 0.25 * DEG;
+        expect(core.morningMinutes(600, day, climbing)).toBe(320);
+        expect(core.morningMinutes(1300, day, climbing)).toBe(320);
+        expect(core.morningMinutes(100, day, climbing)).toBe(320);
+        // A winter sun that never stands that high: solar noon, its highest.
+        expect(core.morningMinutes(600, day, () => 3 * DEG)).toBe(778);
         // No sunrise that date (polar day or night): the present time.
-        expect(core.morningMinutes(100, { sunrise: null, sunset: null, solarNoon: 720 })).toBe(100);
+        expect(core.morningMinutes(100, { sunrise: null, sunset: null, solarNoon: 720 }, climbing)).toBe(100);
     });
 
     it('plays a full day per cycle and wraps past midnight', () => {
@@ -244,6 +248,12 @@ describe('the sun in the scene', () => {
         handle = attach();
     });
 
+    // The first five-minute step after sunrise at which the sun over Zagreb stands 5° high.
+    function morningOf(dateISO, day) {
+        return core.morningMinutes(0, day, minutes =>
+            SunCalc.getPosition(core.localToInstant(dateISO, minutes, ZAGREB.timeZone), ZAGREB.lat, ZAGREB.lng).altitude);
+    }
+
     function attach() {
         return threeSun.attach({
             THREE: { PCFShadowMap: 1, SRGBColorSpace: THREE.SRGBColorSpace, DirectionalLight: THREE.DirectionalLight, Group: THREE.Group }, scene, renderer, light, hemi,
@@ -350,23 +360,30 @@ describe('the sun in the scene', () => {
         handle = attach();
         handle.beforeRender({ fullFrame: true }, new Date('2026-06-21T22:00:00Z')); // midnight in Zagreb
         const day = core.daylight(SunCalc, '2026-06-22', ZAGREB.lat, ZAGREB.lng, ZAGREB.timeZone);
-        expect(threeSun.state.minutes).toBe(day.sunrise);
+        expect(threeSun.state.minutes).toBe(morningOf('2026-06-22', day));
+        expect(light.castShadow).toBe(true);
     });
 
-    it('begins a playing day at sunrise each time the view opens, also by day, and keeps a paused time', () => {
+    it('begins a playing day in the morning each time the view opens, also by day, and keeps a paused time', () => {
         const noon = new Date('2026-06-21T10:00:00Z'); // 12:00 in Zagreb, the sun well up
         const day = core.daylight(SunCalc, '2026-06-21', ZAGREB.lat, ZAGREB.lng, ZAGREB.timeZone);
+        const morning = morningOf('2026-06-21', day);
+        // After sunrise and well before noon, with the sun already casting shadows.
+        expect(morning).toBeGreaterThan(day.sunrise);
+        expect(morning).toBeLessThan(day.sunrise + 90);
         threeSun.state.playing = true;
         threeSun.state.dateISO = null;
         handle = attach();
         handle.beforeRender({ fullFrame: true }, noon);
-        expect(threeSun.state.minutes).toBe(day.sunrise);
+        expect(threeSun.state.minutes).toBe(morning);
+        expect(light.castShadow).toBe(true);
+        expect(threeSun.currentAltitudeDeg()).toBeGreaterThanOrEqual(5);
         // The day has run on into the evening; leaving the view and opening it again starts the morning again.
         threeSun.state.minutes = 1200;
         threeSun.detach();
         handle = attach();
         handle.beforeRender({ fullFrame: true }, noon);
-        expect(threeSun.state.minutes).toBe(day.sunrise);
+        expect(threeSun.state.minutes).toBe(morning);
         // A day the person paused at a time opens at that time.
         threeSun.state.playing = false;
         threeSun.state.minutes = 900;

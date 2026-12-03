@@ -164,10 +164,20 @@
         return playing ? day.sunrise : day.solarNoon;
     }
 
-    // Where a playing day begins each time the model view opens: sunrise, so the day is seen from
-    // its start whatever the hour. Where the sun neither rises nor sets that date, the present time.
-    function morningMinutes(nowMinutes, day) {
-        return day.sunrise === null ? nowMinutes : day.sunrise;
+    // Where a playing day begins each time the model view opens: the morning, at the first moment
+    // after sunrise that the sun stands MORNING_ALTITUDE above the horizon (`altitudeAt`: local
+    // minutes → radians), so the view opens lit, with long shadows. At sunrise itself the scene is
+    // still dark: direct light fades in from the horizon (sunStrength). A winter sun that never
+    // climbs that high begins at solar noon. Where the sun neither rises nor sets that date, the
+    // present time.
+    const MORNING_ALTITUDE = 5 * Math.PI / 180;
+    const MORNING_STEP_MINUTES = 5;
+    function morningMinutes(nowMinutes, day, altitudeAt) {
+        if (day.sunrise === null) return nowMinutes;
+        for (let minutes = day.sunrise; minutes < day.solarNoon; minutes += MORNING_STEP_MINUTES) {
+            if (altitudeAt(minutes) >= MORNING_ALTITUDE) return minutes;
+        }
+        return day.solarNoon;
     }
 
     // The playing day: one full 24 h turn every `cycleMs`, wrapping past midnight onto the same date.
@@ -203,7 +213,7 @@
     }
 
     return {
-        MINUTES_PER_DAY, zoneParts, zoneOffsetMs, localToInstant, localDateISO, localMinutes, formatMinutes,
+        MINUTES_PER_DAY, MORNING_ALTITUDE, zoneParts, zoneOffsetMs, localToInstant, localDateISO, localMinutes, formatMinutes,
         sunDirection, sunStrength, sunGlow, skyLight, daylight, initialMinutes, morningMinutes, advanceMinutes, shadowFrame
     };
 });
