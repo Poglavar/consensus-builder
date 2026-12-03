@@ -227,12 +227,13 @@ export function createIndexClient({
         return result.body;
     }
 
-    /** GET /agreements?city=&design=&parcel=&limit= → { agreements, count }, newest first. */
-    async function listAgreements({ city = null, design = null, parcel = null, limit = null } = {}) {
+    /** GET /agreements?city=&design=&parcel=&author=&limit= → { agreements, count }, newest first. */
+    async function listAgreements({ city = null, design = null, parcel = null, author = null, limit = null } = {}) {
         const query = new URLSearchParams();
         if (city) query.set('city', city);
         if (design) query.set('design', requireCid(design, 'design'));
         if (parcel) query.set('parcel', parcel);
+        if (typeof author === 'string' && author.trim()) query.set('author', author.trim());
         if (limit) query.set('limit', String(limit));
         const text = query.toString();
         const result = await call('GET', `/agreements${text ? `?${text}` : ''}`);

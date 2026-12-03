@@ -718,18 +718,20 @@
         }
 
         const indexPages = new Map();
-        function listPage({ city, area, offset = 0, search = '', sort = 'newest', force = false }) {
+        // author: only the designs whose author text equals it (GET /designs ?author=, trimmed, any case).
+        function listPage({ city, area, offset = 0, search = '', sort = 'newest', author = '', force = false }) {
             const params = new URLSearchParams({ limit: String(listLimit()) });
             if (area?.explore && area.bbox) params.set('bbox', area.bbox.join(','));
             else if (city) params.set('city', city);
             if (offset) params.set('offset', String(offset));
             if (search.trim()) params.set('q', search.trim());
+            if (author.trim()) params.set('author', author.trim());
             if (sort !== 'newest') params.set('order', sort);
             const key = backendBase() + '?' + params;
             const hit = indexPages.get(key);
             if (hit && (!hit.at || (!force && Date.now() - hit.at < DESIGN_AREA_MAX_AGE_MS))) return hit.promise;
             if (force && area?.explore) designAreas = null;
-            const read = area?.explore && area.bbox && !offset && !search && sort === 'newest'
+            const read = area?.explore && area.bbox && !offset && !search && !author.trim() && sort === 'newest'
                 ? exploreDesigns(area.bbox, params) : request('GET', '/designs?' + params, undefined, { deadline: true });
             const entry = { at: 0, promise: read.then(response => {
                 if (!response.ok || !Array.isArray(response.body?.designs)) throw new Error(response.body?.error || 'HTTP ' + response.status);

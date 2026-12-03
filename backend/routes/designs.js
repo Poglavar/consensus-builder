@@ -440,20 +440,25 @@ export function setupDesignsRoute(app, deps) {
         }
     });
 
-    // ?city=&bbox=minLng,minLat,maxLng,maxLat&parcel=id,id&goal=g,g&q=&order=newest|oldest|title&limit=&offset=&facets=goal
+    // ?city=&bbox=minLng,minLat,maxLng,maxLat&parcel=id,id&goal=g,g&q=&author=&order=newest|oldest|title&limit=&offset=&facets=goal
     // → { designs, count, total, hasMore, nextOffset, goals? }, newest first unless order=oldest. `q`
-    // matches the title, author or CID, case-insensitively. `parcel`
+    // matches the title, author or CID, case-insensitively; `author` keeps the designs whose author text
+    // equals it, trimmed and ignoring case (an empty one is no filter; the text is the publisher's own,
+    // not a verified identity). `parcel`
     // keeps the designs whose binding takes one of those parcels (a parcel's own list, however large
     // the parcel), `goal` those of these design types. `count` is the page's length and `total` every
     // match; facets=goal adds `goals`, the matches per design type with every filter but `goal`.
     app.get('/designs', async (req, res) => {
         const { city: rawCity, bbox: rawBbox, limit: rawLimit, q: rawQuery, parcel: rawParcel, goal: rawGoal,
-            order: rawOrder, offset: rawOffset, facets: rawFacets } = req.query;
+            order: rawOrder, offset: rawOffset, facets: rawFacets, author: rawAuthor } = req.query;
         if (rawCity !== undefined && (typeof rawCity !== 'string' || rawCity.length > MAX_CITY_LENGTH)) {
             return res.status(400).json({ error: `city must be a string of at most ${MAX_CITY_LENGTH} characters.`, code: 'bad-request' });
         }
         if (rawQuery !== undefined && (typeof rawQuery !== 'string' || rawQuery.length > 200)) {
             return res.status(400).json({ error: 'q must be a string of at most 200 characters.', code: 'bad-request' });
+        }
+        if (rawAuthor !== undefined && (typeof rawAuthor !== 'string' || rawAuthor.length > 255)) {
+            return res.status(400).json({ error: 'author must be a string of at most 255 characters.', code: 'bad-request' });
         }
         const parsed = rawBbox === undefined ? { bbox: null } : parseBbox(rawBbox);
         if (parsed.error) return res.status(400).json({ error: parsed.error, code: 'invalid-bbox' });
@@ -480,6 +485,11 @@ export function setupDesignsRoute(app, deps) {
         if (query) {
             params.push(`%${query.replace(/[\\%_]/g, match => `\\${match}`)}%`);
             clauses.push(`(title ILIKE $${params.length} OR author ILIKE $${params.length} OR cid ILIKE $${params.length})`);
+        }
+        const author = typeof rawAuthor === 'string' ? rawAuthor.trim() : '';
+        if (author) {
+            params.push(author);
+            clauses.push(`lower(btrim(author)) = lower($${params.length})`);
         }
         if (parsed.bbox) {
             params.push(...parsed.bbox);

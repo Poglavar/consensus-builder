@@ -55,6 +55,10 @@ Reading, first match wins:
    that city. Old links keep working.
 4. **Neither** → the stored city's centre, as today; a first visit opens the globe, as today.
 
+`?lists=<designs|plans|agreements>` (with `&author=<text>` on Designs and Agreements) opens that
+Lists tab, filtered by that author, over whatever view these rules pick. It is a shared link, so a
+first visit opens no globe; the address keeps it while the author filter is on.
+
 Outside every coverage the jurisdiction is **explore** (no parcels, geography still loads). Distance
 is used only to *suggest* the nearest covered city there, never to pick one. Explore is never asked
 for: a legacy `?city=explore` beside `?at=` is just the point (user, 2026-10-17: drop the mode, use

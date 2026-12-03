@@ -5138,6 +5138,9 @@
                 "noActors": "Aucun acteur ne correspond à ce filtre.",
                 "noActivity": "Aucune activité ne correspond à ce filtre.",
                 "chooseActor": "Choisissez un acteur pour consulter son activité.",
+                "proposalsHeading": "Propositions ({{count}})",
+                "otherHeading": "Autres activités ({{count}})",
+                "noProposals": "Aucun projet ni accord proposé.",
                 "eventHeading": "{{actor}} · {{action}}",
                 "sourceSimulation": "Simulation",
                 "entity": {
@@ -5183,6 +5186,9 @@
                 "refundDonations": "Rembourser un don",
                 "resultSuccess": "Résultat : succès",
                 "resultFailed": "Résultat : échec",
+                "attributionAuthor": "Identifié par l’auteur indiqué dans l’enregistrement (non vérifié) : {{author}}",
+                "attributionWallet": "Identifié par le portefeuille qui a signé la transaction",
+                "attributionRun": "Identifié par l’exécution de l’agent qui l’a enregistré",
                 "actorFallback": "Acteur",
                 "actor": "Acteur :",
                 "model": "Modèle :",
@@ -6953,6 +6959,7 @@
         "showSimulation": "Afficher l’activité de simulation",
         "recentLimit": "Seuls les {{count}} événements les plus récents sont chargés.",
         "scanWindow": "Les résultats filtrés examinent les {{count}} enregistrements les plus récents de chaque source.",
+        "actorWindow": "Seuls les {{count}} enregistrements les plus récents de cet acteur sont lus pour chaque source.",
         "localSimulation": "L’historique de simulation de la ville actuelle est stocké sur cet appareil."
     },
     "activityFeed": {

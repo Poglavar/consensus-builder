@@ -123,7 +123,7 @@ export function createUrbanGameTheoryMcpServer({ mode = 'local', env = process.e
 
     server.registerTool('ugt_activity', {
         title: 'Read unified human and agent activity',
-        description: 'Read the same activity stream used by the actor explorer for humans, algorithmic agents and LLM agents.',
+        description: 'Read the same activity stream used by the actor explorer for humans, algorithmic agents and LLM agents. With actor (an id, wallet or name), that actor\'s whole history is read, its proposals (designs published, agreements proposed) first, with counts; a design or agreement is attributed by its self-declared author text unless a wallet signed it.',
         inputSchema: z.object({
             limit: z.number().int().min(1).max(250).default(100),
             actor: z.string().optional(), source: z.string().optional(), action: z.string().optional()
@@ -137,6 +137,7 @@ export function createUrbanGameTheoryMcpServer({ mode = 'local', env = process.e
             city: z.string().max(100).optional(),
             design: designCid.optional().describe('Only agreements linking this design CID'),
             parcel: z.string().min(1).max(256).optional().describe('Only agreements taking this input parcel id'),
+            author: z.string().max(255).optional().describe('Only agreements whose author text equals this, trimmed and ignoring case. The author is the text its publisher wrote, not a verified identity.'),
             limit: z.number().int().min(1).max(1000).default(20)
         }), annotations: READ_ONLY
     }, handler(args => actions.listAgreements(args)));

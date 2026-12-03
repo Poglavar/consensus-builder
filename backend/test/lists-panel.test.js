@@ -5,7 +5,7 @@ import { makeDocument } from './helpers/fake-dom.js';
 import { testI18n } from './helpers/i18n.js';
 import { readSource } from './helpers/read-source.js';
 const require = createRequire(import.meta.url);
-const { stageOf, mergeRows, filterRows, indexQuery, chainRowsHere, browser } = require('../../frontend/js/lists-panel.js');
+const { stageOf, mergeRows, filterRows, indexQuery, linkFromSearch, hrefWithList, chainRowsHere, browser } = require('../../frontend/js/lists-panel.js');
 const NamedPlans = require('../../frontend/js/named-plans.js');
 const PlanRecord = require('../../frontend/js/plan-record.js');
 const Cid = require('../../frontend/js/cid.js');
@@ -34,6 +34,31 @@ describe('shared lists', () => {
         expect(Object.fromEntries(indexQuery('designs', { city: 'zg', area: { explore: false, bbox: null } }))).toEqual({ limit: '50', city: 'zg' });
         // Plans and agreements page by offset and stay city-scoped.
         expect(Object.fromEntries(indexQuery('plans', { city: 'zg', area: explore, offset: 50 }))).toEqual({ limit: '50', city: 'zg', offset: '50' });
+        // The author filter is the index's for designs and agreements; a plan has no author.
+        expect(Object.fromEntries(indexQuery('agreements', { city: 'london', author: ' affordabot ' }))).toEqual({ limit: '50', city: 'london', offset: '0', author: 'affordabot' });
+        expect(Object.fromEntries(indexQuery('plans', { city: 'london', author: 'affordabot' }))).toEqual({ limit: '50', city: 'london', offset: '0' });
+    });
+    it('keeps the rows whose author text equals the filter, trimmed and ignoring case', () => {
+        const authored = [{ title: 'A', author: 'affordabot' }, { title: 'B', author: ' AffordaBot ' }, { title: 'C', author: 'affordabot fan' }, { title: 'D' }];
+        expect(filterRows(authored, { author: 'Affordabot', sort: 'title' }).map(row => row.title)).toEqual(['A', 'B']);
+        expect(filterRows(authored, { author: '  ', sort: 'title' })).toHaveLength(4);
+    });
+    it('reads and writes the address of a list filtered by author, keeping the other parameters as written', () => {
+        expect(linkFromSearch('?city=london&lists=agreements&author=%20affordabot%20')).toEqual({ tab: 'agreements', author: 'affordabot' });
+        expect(linkFromSearch('?lists=designs')).toEqual({ tab: 'designs', author: '' });
+        expect(linkFromSearch('?lists=plans&author=x')).toEqual({ tab: 'plans', author: '' });
+        expect(linkFromSearch('?lists=bets&author=x')).toBeNull();
+        expect(linkFromSearch('?author=x')).toBeNull();
+        expect(hrefWithList('https://app.test/?city=london&at=51.5,-0.1,17', { tab: 'agreements', author: ' affordabot bot ' }))
+            .toBe('https://app.test/?city=london&at=51.5,-0.1,17&lists=agreements&author=affordabot%20bot');
+        expect(hrefWithList('https://app.test/?city=london&lists=designs&author=a', { tab: 'designs', author: 'b' })).toBe('https://app.test/?city=london&lists=designs&author=b');
+        // No author, the Plans list or a closed sheet: the address names no list.
+        for (const options of [{ tab: 'designs', author: '' }, { tab: 'plans', author: 'a' }, { tab: 'agreements', author: 'a', open: false }]) {
+            expect(hrefWithList('https://app.test/?city=london&lists=designs&author=a', options)).toBe('https://app.test/?city=london');
+        }
+        // What is written reads back as the same list.
+        expect(linkFromSearch(new URL(hrefWithList('https://app.test/?city=london', { tab: 'designs', author: 'Ana Publisher' })).search))
+            .toEqual({ tab: 'designs', author: 'Ana Publisher' });
     });
     it('lists each object once: a browser copy of a published object joins its server row, drafts stay', () => {
         const draft = { key: 'local-1', title: 'Draft', published: false, cid: null, local: { id: 'local-1' } };
@@ -379,6 +404,37 @@ describe('the Lists sheet', () => {
         f.indexAsked = () => f.win.fetch.mock.calls.length + f.win.DesignSync.listPage.mock.calls.length;
         return f;
     };
+
+    it('opens a list from its address filtered by author, asks the index for that author and keeps the address while the filter is on', async () => {
+        const f = listsSheet({
+            serverAgreements: [{ cid: 'bot-deal', title: 'Bot deal', author: 'affordabot' }, { cid: 'other-deal', title: 'Other deal', author: 'Ana' }],
+            serverDesigns: [{ cid: 'bot-design', title: 'Bot design', author: 'Affordabot' }, { cid: 'other-design', title: 'Other design', author: 'Ana' }]
+        });
+        f.win.location = { href: 'https://app.test/?city=london' };
+        f.win.history = { state: null, replaceState: (_state, _title, href) => { f.win.location.href = href; } };
+        await f.panel.openLink({ tab: 'agreements', author: 'affordabot' });
+        await vi.waitFor(() => expect(f.shown('agreement-list-host')).toEqual(['bot-deal']));
+        expect(f.fetchedUrls().find(url => url.includes('/agreements?'))).toContain('author=affordabot');
+        const field = () => f.doc.querySelector('[data-list-filter="author"]');
+        expect(field().value).toBe('affordabot');
+        expect(field().parentNode.textContent).toContain('Author');
+        expect(f.doc.getElementById('lists-filter-panel').hidden).toBe(false);
+        expect(f.win.location.href).toBe('https://app.test/?city=london&lists=agreements&author=affordabot');
+        // The Designs list keeps the same author, asked of the index.
+        await f.panel.select('designs');
+        await vi.waitFor(() => expect(f.shown('proposal-list-host')).toEqual(['bot-design']));
+        expect(f.win.DesignSync.listPage).toHaveBeenLastCalledWith(expect.objectContaining({ author: 'affordabot' }));
+        expect(f.win.location.href).toBe('https://app.test/?city=london&lists=designs&author=affordabot');
+        // Plans have no author: no field, and the address names no list.
+        await f.panel.select('plans');
+        expect(field()).toBeNull();
+        expect(f.win.location.href).toBe('https://app.test/?city=london');
+        // Cleared, the filter lists everyone's agreements and leaves the address.
+        await f.panel.select('agreements');
+        field().value = ''; field().dispatchEvent({ type: 'input', target: field() });
+        expect(f.win.location.href).toBe('https://app.test/?city=london');
+        await vi.waitFor(() => expect(f.shown('agreement-list-host')).toEqual(['bot-deal', 'other-deal']));
+    });
 
     it('reads our server alone by default: the chain is never asked, and Read from shows the app-wide choice', async () => {
         const f = chainSheet({ serverAgreements: [{ cid: 'indexed-agreement', title: 'From the index', createdAt: '2026-11-17T09:10:11.000Z' }] });

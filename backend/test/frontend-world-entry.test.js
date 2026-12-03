@@ -62,7 +62,8 @@ describe('shared routes and first visit', () => {
         { pathname: '/', search: '?scene=slug' }, { pathname: '/', search: '?photo' }, { pathname: '/', search: '?model=1' },
         { pathname: '/', search: '?at=-1.264,36.840,17' }, { pathname: '/', search: '?at=51.5,-0.1' },
         { pathname: '/bets/Ekpt4qMsJWyyraDfPfq2zkT1JwMsJCKrSmkoNGgHreFR', search: '?city=zg' },
-        { pathname: '/', search: '?city=zg&bets=Ekpt4qMsJWyyraDfPfq2zkT1JwMsJCKrSmkoNGgHreFR' }
+        { pathname: '/', search: '?city=zg&bets=Ekpt4qMsJWyyraDfPfq2zkT1JwMsJCKrSmkoNGgHreFR' },
+        { pathname: '/', search: '?city=london&lists=agreements&author=affordabot' }
     ];
     const plain = [
         { pathname: '/', search: '' }, { pathname: '/', search: '?city=zg' }, { pathname: '/', search: '?lang=hr&reduceMotion=1' },

@@ -5327,6 +5327,9 @@
                 "noActors": "لا توجد جهات فاعلة تطابق هذا المرشح.",
                 "noActivity": "لا يوجد نشاط يطابق هذا المرشح.",
                 "chooseActor": "اختر جهة فاعلة لعرض نشاطها.",
+                "proposalsHeading": "المقترحات ({{count}})",
+                "otherHeading": "نشاط آخر ({{count}})",
+                "noProposals": "لم تُقترح تصاميم أو اتفاقات.",
                 "eventHeading": "{{actor}} · {{action}}",
                 "sourceSimulation": "المحاكاة",
                 "entity": {
@@ -5372,6 +5375,9 @@
                 "refundDonations": "استرداد تبرّع",
                 "resultSuccess": "النتيجة: نجاح",
                 "resultFailed": "النتيجة: فشل",
+                "attributionAuthor": "محدد حسب اسم المؤلف المكتوب في السجل (غير موثق): {{author}}",
+                "attributionWallet": "محدد حسب المحفظة التي وقّعت المعاملة",
+                "attributionRun": "محدد حسب تشغيل الوكيل الذي سجّله",
                 "actorFallback": "جهة فاعلة",
                 "actor": "الجهة الفاعلة:",
                 "model": "النموذج:",
@@ -7208,6 +7214,7 @@
         "showSimulation": "عرض نشاط المحاكاة",
         "recentLimit": "لا يتم تحميل سوى أحدث {{count}} من الأحداث.",
         "scanWindow": "تفحص النتائج ضمن النطاق أحدث {{count}} من السجلات لكل مصدر.",
+        "actorWindow": "تُقرأ فقط أحدث {{count}} من سجلات هذه الجهة الفاعلة لكل مصدر.",
         "localSimulation": "يحفظ سجل المحاكاة على هذا الجهاز للمدينة الحالية."
     },
     "activityFeed": {

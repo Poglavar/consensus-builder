@@ -354,7 +354,12 @@ for labels. Apartment funding in the 3D view loads its own scripts independently
 The **Lists panel** contains **Designs**, **Plans**, and **Agreements** tabs. Each tab is one list: the
 server's published objects and this browser's drafts, one row per object (a browser's copy of a
 published object is its cache and joins that object's row). One **filters** section keeps the search,
-the stage filter (Draft, Published and, for agreements, On chain) and the ordering across tabs.
+the stage filter (Draft, Published and, for agreements, On chain), the ordering and, on Designs and
+Agreements, the **Author** field across tabs. Author keeps the records whose author text equals it
+(trimmed, ignoring case), asked of the index as `GET /designs?author=` and `GET /agreements?author=`;
+chain-only rows carry no author and drop out while it is set. While it is set the address names the
+list: `?city=<id>&lists=<designs|agreements>&author=<text>` opens that list filtered by that author
+(`?lists=plans` opens Plans), and closing the sheet or clearing the field removes it.
 Above the list, **Read from** shows the app-wide read source (**Our server**, **Chain** or **Both**;
 the same choice as Settings → Read published records from, not a list filter, so Reset filters
 leaves it). Our server lists every tab from its index; Chain lists agreements from the agreement

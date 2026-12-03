@@ -1,6 +1,7 @@
 import { test, expect } from '../helpers/fixtures';
 import { openCity, stubBasemapTiles, createBuilding } from '../helpers/runtime';
-import { proposeOverPark, editorOpen, editorCancel, editorClosed } from '../helpers/agreements';
+import { proposeOverPark, editorOpen, editorCancel, editorClosed, fileIndexedAgreement } from '../helpers/agreements';
+import { pageIndex } from '../helpers/mocks/shared-server';
 import { selectNativeOption } from '../helpers/controls';
 import { clickSheetButton } from '../helpers/app';
 import { followLink } from '../helpers/links';
@@ -310,6 +311,31 @@ test('Lists chooses where it reads from, links the file formats, and starts deve
   await selectNativeOption(readFrom, 'server');
   await expect.poll(() => page.evaluate(() => (window as any).ReadSource.get())).toBe('server');
   await expect.poll(kept).toBe('server');
+});
+
+// ?lists=<list>&author=<text> opens that list of the city filtered by author (lists-panel.js
+// linkFromSearch); the index is asked for that author, the Author field shows it, and the address
+// keeps the link while the filter is on.
+test('an author link opens the Agreements list filtered by that author, and the address reproduces it', async ({ mockApi: page }) => {
+  const index = pageIndex(page);
+  fileIndexedAgreement(index, { title: 'Bot street vote', author: 'Lists bot', createdAt: '2026-11-20T09:00:00.000Z', community: true });
+  fileIndexedAgreement(index, { title: 'Neighbour park deal', author: 'Someone else', createdAt: '2026-11-21T09:00:00.000Z', community: true });
+  await page.goto('/?city=zg&reduceMotion=1&lists=agreements&author=Lists%20bot');
+  const sheet = page.locator('#proposals-sheet');
+  await expect(sheet).toBeVisible({ timeout: 30_000 });
+  await expect(sheet.getByRole('tab', { name: 'Agreements', exact: true })).toHaveAttribute('aria-selected', 'true');
+  const rows = sheet.locator('#agreement-list-host .lists-item');
+  await expect(rows).toHaveCount(1, { timeout: 30_000 });
+  await expect(rows.first()).toContainText('Bot street vote');
+  await expect(sheet.getByRole('textbox', { name: 'Author' })).toHaveValue('Lists bot');
+  expect(index.requests.some(request => request.method === 'GET' && request.path.startsWith('/agreements?')
+    && new URLSearchParams(request.path.split('?')[1]).get('author') === 'Lists bot')).toBe(true);
+  await expect.poll(() => new URL(page.url()).searchParams.get('author')).toBe('Lists bot');
+  expect(new URL(page.url()).searchParams.get('lists')).toBe('agreements');
+  // Cleared, the list shows every author's agreements and the address names no list.
+  await sheet.getByRole('textbox', { name: 'Author' }).fill('');
+  await expect(rows).toHaveCount(2, { timeout: 30_000 });
+  expect(new URL(page.url()).searchParams.has('lists')).toBe(false);
 });
 
 test('Load more appends the next page of saved plans', async ({ mockApi: page }) => {

@@ -175,6 +175,9 @@ describe('MCP public source reads', () => {
         await reads.listDesigns({ city: 'alatau', parcelIds: ['P-1', 'P-2'], goals: ['park', 'road-track'], order: 'oldest', offset: 40, limit: 20 });
         const asked = new URL(fetchImpl.mock.calls[0][0]);
         expect(Object.fromEntries(asked.searchParams)).toEqual({ city: 'alatau', parcel: 'P-1,P-2', goal: 'park,road-track', order: 'oldest', offset: '40', limit: '20' });
+        // The Lists panel's author filter: passed to the index as written.
+        await reads.listDesigns({ city: 'london', author: 'affordabot' });
+        expect(Object.fromEntries(new URL(fetchImpl.mock.calls[1][0]).searchParams)).toEqual({ city: 'london', author: 'affordabot' });
     });
     it('reads selected permitted evidence without requiring a direct-dimensions study', async () => {
         const representation = { id: 'zagreb-upu-staro-trnje-b1:HR-335550-1', sourceEvidence: { calculationTrace: [{

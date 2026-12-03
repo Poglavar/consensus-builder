@@ -6510,6 +6510,7 @@
         "showSimulation": "Mostrar actividad de simulación",
         "recentLimit": "Solo se cargan los {{count}} eventos más recientes.",
         "scanWindow": "Los resultados acotados revisan los {{count}} registros más recientes por fuente.",
+        "actorWindow": "Solo se leen los {{count}} registros más recientes de este actor por fuente.",
         "localSimulation": "El historial de simulación se guarda en este dispositivo para la ciudad actual."
     },
     "gameDialogs": {
@@ -6551,6 +6552,9 @@
                 "noActors": "Ningún actor coincide con este filtro.",
                 "noActivity": "Ninguna actividad coincide con este filtro.",
                 "chooseActor": "Elige un actor para ver su actividad.",
+                "proposalsHeading": "Propuestas ({{count}})",
+                "otherHeading": "Otra actividad ({{count}})",
+                "noProposals": "No ha propuesto diseños ni acuerdos.",
                 "eventHeading": "{{actor}} · {{action}}",
                 "sourceSimulation": "Simulación",
                 "entity": {
@@ -6622,6 +6626,9 @@
                 "refundDonations": "Reembolsar una donación",
                 "resultSuccess": "Resultado: éxito",
                 "resultFailed": "Resultado: fallido",
+                "attributionAuthor": "Identificado por el autor escrito en el registro (sin verificar): {{author}}",
+                "attributionWallet": "Identificado por la billetera que firmó la transacción",
+                "attributionRun": "Identificado por la ejecución del agente que lo registró",
                 "actorFallback": "Actor",
                 "details": "Detalles",
                 "actor": "Actor:",

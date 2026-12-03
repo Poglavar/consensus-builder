@@ -334,6 +334,17 @@ describe('GET /designs', () => {
         expect(call.params).toEqual(['zagreb', '%park%', 15.9, 45.7, 16.1, 45.9, 5, 0]);
     });
 
+    it('filters by the author text, trimmed and ignoring case, alongside text search; an empty one is no filter', async () => {
+        const { call } = await listed('?city=london&q=park&author=%20Affordabot%20&limit=5');
+        expect(call.sql).toMatch(/WHERE city = \$1 AND \(title ILIKE \$2 OR author ILIKE \$2 OR cid ILIKE \$2\) AND lower\(btrim\(author\)\) = lower\(\$3\)/);
+        expect(call.params).toEqual(['london', '%park%', 'Affordabot', 5, 0]);
+        const { call: blank } = await listed('?author=%20');
+        expect(blank.sql).not.toMatch(/WHERE/);
+        const { res, call: refused } = await listed(`?author=${'a'.repeat(256)}`);
+        expect([res.status, res.body.code]).toEqual([400, 'bad-request']);
+        expect(refused).toBeUndefined();
+    });
+
     it('supports title ordering and CID text search', async () => {
         const { call } = await listed('?q=abc&order=title&limit=5');
         expect(call.sql).toMatch(/\(title ILIKE \$1 OR author ILIKE \$1 OR cid ILIKE \$1\)/);

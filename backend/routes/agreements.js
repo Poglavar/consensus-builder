@@ -30,7 +30,7 @@ import { rateLimit } from 'express-rate-limit';
 import { createVotingStore } from '../agreements/voting-store.js';
 import { setupVotingRoutes } from '../agreements/voting.js';
 import {
-    AGREEMENT_CLUSTERS, agreementAccountOf, createAgreementChain, isSignature, onchainFromAccount, refreshOnchain, writeOnchain
+    AGREEMENT_CLUSTERS, AGREEMENT_STATUS_SQL, agreementAccountOf, createAgreementChain, isSignature, onchainFromAccount, refreshOnchain, writeOnchain
 } from '../agreements/onchain.js';
 
 const require = createRequire(import.meta.url);
@@ -56,9 +56,8 @@ const MAX_ID_LENGTH = 256;
 
 // Once minted, executed, cancelled and expired come from the account (`onchain.status`, written by
 // POST /agreements/:cid/onchain and refreshed by oracle/agreement-lifecycle.js); otherwise, and while the
-// account is active, expired once the deadline has passed, else active.
-const STATUS_SQL = `CASE WHEN onchain->>'status' IN ('executed', 'cancelled', 'expired') THEN onchain->>'status'
-    WHEN deadline IS NOT NULL AND deadline <= now() THEN 'expired' ELSE 'active' END`;
+// account is active, expired once the deadline has passed, else active (agreements/onchain.js).
+const STATUS_SQL = AGREEMENT_STATUS_SQL;
 const COLUMNS = `cid, city, title, author, design_cids, input_parcel_ids, parcel_source_id, deadline, ${STATUS_SQL} AS status,
     content, onchain, screenshot_url, screenshot_before_url, screenshot_pair_url, created_at`;
 
@@ -804,10 +803,12 @@ export function setupAgreementsRoute(app, deps) {
         }
     });
 
-    // ?city=&plan=<cid>&design=<cid>&parcel=<id>&minted=1&limit=&offset= → { agreements, count, hasMore, nextOffset }, newest first. minted=1 keeps
-    // the agreements the index has recorded a chain account for (a non-null `onchain`).
+    // ?city=&plan=<cid>&design=<cid>&parcel=<id>&author=<text>&minted=1&limit=&offset= → { agreements, count, hasMore, nextOffset }, newest first. minted=1 keeps
+    // the agreements the index has recorded a chain account for (a non-null `onchain`). `author` keeps the
+    // agreements whose author text equals it, trimmed and ignoring case (an empty one is no filter); the
+    // author is what the publisher wrote, not a verified identity.
     app.get('/agreements', async (req, res) => {
-        const { city: rawCity, plan, design, parcel, minted, limit, offset: rawOffset } = req.query;
+        const { city: rawCity, plan, design, parcel, minted, limit, offset: rawOffset, author: rawAuthor } = req.query;
         if (rawCity !== undefined && !(typeof rawCity === 'string' && rawCity.length <= MAX_TEXT.city)) {
             return res.status(400).json({ error: `city must be a string of at most ${MAX_TEXT.city} characters.`, code: 'bad-request' });
         }
@@ -817,6 +818,9 @@ export function setupAgreementsRoute(app, deps) {
             return res.status(400).json({ error: 'parcel must be a parcel id.', code: 'bad-request' });
         }
         if (minted !== undefined && minted !== '1') return res.status(400).json({ error: 'minted must be 1.', code: 'bad-request' });
+        if (rawAuthor !== undefined && !(typeof rawAuthor === 'string' && rawAuthor.length <= MAX_TEXT.author)) {
+            return res.status(400).json({ error: `author must be a string of at most ${MAX_TEXT.author} characters.`, code: 'bad-request' });
+        }
         if (rawOffset !== undefined && (typeof rawOffset !== 'string' || !/^(0|[1-9]\d*)$/.test(rawOffset)
             || !Number.isSafeInteger(Number(rawOffset)) || Number(rawOffset) > 1000000)) {
             return res.status(400).json({ error: 'offset must be an integer from 0 to 1000000.', code: 'bad-request' });
@@ -842,6 +846,11 @@ export function setupAgreementsRoute(app, deps) {
         if (parcel !== undefined) {
             params.push(parcel);
             clauses.push(`input_parcel_ids @> ARRAY[$${params.length}]::text[]`);
+        }
+        const author = typeof rawAuthor === 'string' ? rawAuthor.trim() : '';
+        if (author) {
+            params.push(author);
+            clauses.push(`lower(btrim(author)) = lower($${params.length})`);
         }
         if (minted === '1') clauses.push('onchain IS NOT NULL');
         const pageLimit = parseListLimit(limit);

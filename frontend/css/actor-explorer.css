@@ -9,6 +9,9 @@
 .ae-intro { margin-bottom:16px; }
 .ae-intro p { max-width:72ch; margin:4px 0 0; color:var(--cb-text-muted); }
 .ae-section-title { margin:0; font-size:1.15rem; }
+/* One actor's activity: its proposals, then everything else, each under its own heading. */
+.ae-subsection-title { margin:12px 0 0; font-size:1rem; }
+.ae-more { margin-top:9px; }
 .ae-muted { color:var(--cb-text-muted); }
 .ae-filters,.ae-profiles,.ae-activity,.ae-run-detail { margin:0 0 14px; padding:12px; background:var(--cb-surface); border:1px solid var(--cb-line); border-radius:var(--cb-radius-lg); }
 /* Embedded sections share the dialog's glass instead of painting an opaque layer over it. */

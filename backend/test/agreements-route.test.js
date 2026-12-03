@@ -574,6 +574,19 @@ describe('GET /agreements', () => {
         expect(all.params).toEqual([101, 0]);
     });
 
+    it('filters by the author text, trimmed and ignoring case, with the other filters; an empty one is no filter', async () => {
+        const { res, call } = await listed('?city=london&author=%20Affordabot%20&limit=20');
+        expect(res.status).toBe(200);
+        expect(call.sql).toMatch(/AND city = \$1 AND lower\(btrim\(author\)\) = lower\(\$2\)/);
+        expect(call.params).toEqual(['london', 'Affordabot', 21, 0]);
+        const { call: blank } = await listed('?author=%20%20');
+        expect(blank.sql).not.toMatch(/btrim\(author\)/);
+        expect(blank.params).toEqual([101, 0]);
+        const { res: long, call: refused } = await listed(`?author=${'a'.repeat(256)}`);
+        expect([long.status, long.body.code]).toEqual([400, 'bad-request']);
+        expect(refused).toBeUndefined();
+    });
+
     it('excludes old inline-membership records from the collection query', async () => {
         const current = agreementRow(agreementContent([park]));
         const pool = createMockPool();

@@ -17,7 +17,9 @@ import { fileURLToPath } from 'node:url';
 import { buildAddressBook } from '../solana/address-book.js';
 import { decodeBase58, decodeParsedTransaction, loadIdls } from '../solana/tx-decoder.js';
 import { formatAtomicAmount } from '../utils/x402-payment.js';
-import { AGREEMENT_PROGRAM_ID, AgreementClient, agreementAccountOf, createAgreementChain } from '../agreements/onchain.js';
+import {
+    AGREEMENT_PROGRAM_ID, AGREEMENT_STATUS_SQL, AgreementClient, agreementAccountOf, createAgreementChain
+} from '../agreements/onchain.js';
 import { getMultipleAccountsBatched } from '../solana/account-batching.js';
 import { normalizeCityCode } from '../utils/city-code.js';
 import { createSingleFlightMemo } from '../utils/single-flight-memo.js';
@@ -61,9 +63,13 @@ const RECENT_CHAIN_ACTIONS = new Set([
 // The bet's own actions; the landing feed keeps room for them and links them to the bet.
 const BET_ACTIONS = new Set(['createMarket', 'stake', 'sell', 'resolve', 'claim']);
 
-// Agreement rows as the feeds read them, with the goal and site bounds of the agreement's first design.
+// Agreement rows as the feeds read them, with their author text, their status (the index's own, as
+// GET /agreements answers it: the outcome once executed, cancelled or expired) and the goal and site
+// bounds of the agreement's first design. consensus.design has no onchain or deadline column, so the
+// status expression's bare names are the agreement's.
 const AGREEMENT_ROWS = `
-    SELECT a.cid, a.city, a.title, a.created_at, a.onchain, a.content->>'sponsor' AS sponsor,
+    SELECT a.cid, a.city, a.title, a.author, a.created_at, a.onchain, a.content->>'sponsor' AS sponsor,
+           ${AGREEMENT_STATUS_SQL} AS status,
            d.goal AS design_goal, d.bounds AS design_bounds
       FROM consensus.agreement a
       LEFT JOIN consensus.design d ON d.cid = a.design_cids[1]`;
@@ -88,11 +94,34 @@ function asLimit(value) {
     return Math.min(parsed, 250);
 }
 
-function asOffset(value) {
+function asOffset(value, max = ACTIVITY_SCAN_WINDOW) {
     const parsed = Number(value);
     if (!Number.isInteger(parsed) || parsed < 0) return 0;
-    return Math.min(parsed, ACTIVITY_SCAN_WINDOW);
+    return Math.min(parsed, max);
 }
+
+// The personas by their name as an author text matches it: trimmed and ignoring case.
+const authorKey = value => (typeof value === 'string' ? value.trim().toLowerCase() : '');
+export function personaNameIndex(personas = []) {
+    const list = Array.isArray(personas) ? personas : Array.isArray(personas?.personas) ? personas.personas : [];
+    return new Map(list.filter(persona => typeof persona?.name === 'string' && persona.name.trim())
+        .map(persona => [authorKey(persona.name), persona.name.trim()]));
+}
+
+/**
+ * Who an index record (a design or an agreement) is by, from its author text alone: the record holds no
+ * wallet signature, so the text is what its publisher declared. A text naming one of our personas
+ * (personas.json) is that persona's actor, as its runs and its wallet's transactions name it (one
+ * profile, not two); any other text is a name-only actor of that text. No text, no actor.
+ */
+export function authorActor(author, { personaNames = new Map(), book = null } = {}) {
+    if (typeof author !== 'string' || !author.trim()) return null;
+    const persona = personaNames.get(authorKey(author));
+    if (persona) return { id: persona, name: persona, kind: 'agent', controller: 'algorithm', wallet: personaWallet(book, persona) };
+    return { id: String(author), name: String(author), kind: 'unknown', controller: 'unknown' };
+}
+
+const byAuthor = author => ({ basis: 'author', author: String(author) });
 
 function accountFor(instruction, role) {
     return instruction?.accounts?.find(account => account.role === role)?.address || null;
@@ -220,6 +249,8 @@ export function chainEvents(rows = [], {
                 action,
                 entity: { type: 'agreement', id: agreement.cid },
                 agreementAccount: agreement.account,
+                // How the actor is known: the transaction's signer (else its fee payer).
+                attribution: { basis: 'wallet', wallet: actor.wallet },
                 ok: decoded.status === 'success',
                 message: `${actor.name} submitted ${action.type} for agreement ${agreement.cid}.`,
                 transaction: decoded.signature,
@@ -237,10 +268,14 @@ export function chainEvents(rows = [], {
     return events;
 }
 
-/** One `propose` event per agreement row: the agreement published to the index, when it arrived there. */
-export function agreementEvents(rows = []) {
+/**
+ * One `propose` event per agreement row: the agreement published to the index, when it arrived there, by
+ * the actor its author text names (authorActor; `context` is { personaNames, book }).
+ */
+export function agreementEvents(rows = [], context = {}) {
     return rows.map(row => ({
         id: `agreement:${row.cid}:proposed`, source: 'live',
+        ...authorFields(row.author, context),
         action: { type: 'propose', agreementCid: row.cid },
         entity: { type: 'agreement', id: row.cid },
         ok: true, transaction: null, occurredAt: iso(row.created_at), recordedAt: iso(row.created_at),
@@ -248,11 +283,17 @@ export function agreementEvents(rows = []) {
     }));
 }
 
+// An index event's actor and how it is known (its record's author text), or nothing without a text.
+function authorFields(author, context) {
+    const actor = authorActor(author, context);
+    return actor ? { actor, attribution: byAuthor(author) } : {};
+}
+
 /** One `design` event per design row: the design published to the index, when it arrived there. */
-export function designEvents(rows = []) {
+export function designEvents(rows = [], context = {}) {
     return rows.map(row => ({
         id: `design:${row.cid}:published`, source: 'live',
-        ...(row.author ? { actor: { id: String(row.author), name: String(row.author), kind: 'unknown', controller: 'unknown' } } : {}),
+        ...authorFields(row.author, context),
         action: { type: 'design', designCid: row.cid },
         entity: { type: 'design', id: row.cid },
         ok: true, transaction: null, occurredAt: iso(row.created_at), recordedAt: iso(row.created_at),
@@ -281,6 +322,8 @@ function withSubject(event, { agreements = new Map(), designs = new Map() } = {}
         const location = centreOf(row.design_bounds);
         return {
             ...event, agreementName: row.title ?? null, designGoal: row.design_goal ?? null,
+            // The agreement's status now (active, executed, cancelled or expired): its outcome so far.
+            ...(row.status ? { agreementStatus: row.status } : {}),
             cityId: normalizeCityCode(row.city) || normalizeCityCode(event.cityId) || null,
             ...(location ? { location } : {})
         };
@@ -360,7 +403,7 @@ function runEvents(row, book = null) {
     const actor = runActor(row, summary, book);
     const recordedCity = normalizeCityCode(summary.city);
     const base = {
-        source: 'live', actor, ok: row.status !== 'failed',
+        source: 'live', actor, attribution: { basis: 'run', runId: row.run_id }, ok: row.status !== 'failed',
         occurredAt: row.updated_at || row.started_at, recordedAt: row.updated_at || row.started_at,
         runId: row.run_id,
         ...(recordedCity ? { cityId: recordedCity } : {}),
@@ -390,6 +433,8 @@ function runEvents(row, book = null) {
             id: event.id || `activity:${row.run_id}:${index}`,
             source: 'live',
             actor: activityActorForRun(event.actor, actor, row.persona),
+            // How the actor is known: the agent run that recorded the activity.
+            attribution: { basis: 'run', runId: row.run_id },
             runId: row.run_id,
             ...(!event.cityId && recordedCity ? { cityId: recordedCity } : {}),
             model: event.model || base.model,
@@ -407,6 +452,8 @@ function runEvents(row, book = null) {
 // Scope filters for /agent/activity (actor, source, action, agreement, run, city). Chain events are decoded
 // in JS, so filtering happens after projection; a filtered request scans a wider, still bounded,
 // window per source and reports it, so a client can tell "none in the window" from "none at all".
+// An actor filter is the exception: each source is asked for that actor's own records
+// (readActorActivity), so its whole history is read, up to this many records per source.
 export const ACTIVITY_SCAN_WINDOW = 1000;
 
 // Both feeds answer every visitor alike, and each world-view visitor polls /activity/recent every
@@ -415,6 +462,34 @@ export const ACTIVITY_SCAN_WINDOW = 1000;
 export const ACTIVITY_MEMO_TTL_MS = 20000;
 const ACTIVITY_MEMO_MAX_KEYS = 50;
 const RECENT_CACHE_CONTROL = 'public, max-age=15';
+
+// How far an actor's pages can reach: its newest ACTIVITY_SCAN_WINDOW records from each of five sources.
+const ACTOR_OFFSET_LIMIT = 5 * ACTIVITY_SCAN_WINDOW;
+
+// What an actor proposed: the designs it published and the agreements it proposed.
+const PROPOSAL_ACTIONS = new Set(['design', 'propose']);
+const isProposal = event => PROPOSAL_ACTIONS.has(event?.action?.type);
+const timeOf = event => Date.parse(event?.recordedAt || event?.occurredAt || 0) || 0;
+
+/** An actor's events as its page lists them: its proposals first, then everything else, each newest first. */
+export function actorOrder(events = []) {
+    const newest = events.slice().sort((left, right) => timeOf(right) - timeOf(left));
+    return [...newest.filter(isProposal), ...newest.filter(event => !isProposal(event))];
+}
+
+/**
+ * What an actor's history holds, as the Actors view counts a profile: every activity, its proposals
+ * (designs published, agreements proposed), the agreements its activity is about and its transactions.
+ */
+export function activityCounts(events = []) {
+    const agreements = new Set(events.filter(event => event?.entity?.type === 'agreement' && event.entity.id).map(event => String(event.entity.id)));
+    return {
+        activity: events.length,
+        proposals: events.filter(isProposal).length,
+        agreements: agreements.size,
+        transactions: events.filter(event => event?.transaction).length
+    };
+}
 
 // The account index (agreementAccountIndex) used to read every agreement with an account, unbounded.
 // No feed returns those rows: they only name the agreement a decoded transaction is about, so the
@@ -568,11 +643,15 @@ export function cityAgreementCounts(rows = []) {
 
 export function setupAgentActivityRoute(app, pool, {
     env = process.env,
-    book = buildAddressBook({ env, personas: readPersonas() }),
+    personas = readPersonas(),
+    book = buildAddressBook({ env, personas }),
     idls = loadIdls(path.join(__dirname, '..', '..', 'blockchain', 'solana', 'idl')),
     decode = decodeParsedTransaction
 } = {}) {
     const network = createAgreementChain({ env });
+    const personaNames = personaNameIndex(personas);
+    // What an index record's author text resolves to (authorActor).
+    const attribution = { personaNames, book };
     async function indexedEvents(rows, agreements) {
         const index = agreementAccountIndex(agreements);
         const parsed = rows.map(row => ({ ...row, raw: decode(row.raw, { book, idls }) }));
@@ -641,7 +720,7 @@ export function setupAgentActivityRoute(app, pool, {
             .map(row => [row.signature, row])).values()];
         const confirmedChainEvents = (await indexedEvents(transactionRows, withAccount.rows)).filter(event => event.ok === true && RECENT_CHAIN_ACTIONS.has(event.action.type));
         const agreements = byCid([...withAccount.rows, ...proposed.rows]);
-        const events = recentWithBets(mergeEvents(agreementEvents(proposed.rows), confirmedChainEvents), limit)
+        const events = recentWithBets(mergeEvents(agreementEvents(proposed.rows, attribution), confirmedChainEvents), limit)
             .map(event => withSubject(event, { agreements }));
         return { events, source: 'live' };
     }
@@ -671,8 +750,9 @@ export function setupAgentActivityRoute(app, pool, {
     app.get('/agent/activity', async (req, res) => {
         try {
             const limit = asLimit(req.query.limit);
-            const offset = asOffset(req.query.offset);
             const filters = activityFilters(req.query);
+            // One actor's history is read whole (readActorActivity), so its pages reach further.
+            const offset = asOffset(req.query.offset, filters.actor ? ACTOR_OFFSET_LIMIT : ACTIVITY_SCAN_WINDOW);
             res.json(await activityMemo.get(JSON.stringify([limit, offset, filters]), () => readAgentActivity(limit, filters, offset)));
         } catch (error) {
             console.error(`[${new Date().toISOString()}] GET /agent/activity failed:`, error);
@@ -680,7 +760,40 @@ export function setupAgentActivityRoute(app, pool, {
         }
     });
 
+    // Whom an ?actor= value names, as each source can be asked for it: the author texts (trimmed, lower
+    // case) of its designs and agreements, the personas its runs are under and the wallets its runs and
+    // transactions name. A persona is found by its name (as authorActor matches it) or its wallet;
+    // any other value is taken as it is, as an author text, a run persona and a wallet at once (a source
+    // where it is none of these finds nothing).
+    function actorSources(value) {
+        const entry = book?.entryFor?.(value);
+        const persona = personaNames.get(authorKey(value)) || (entry?.kind === 'wallet' ? entry.persona : null) || null;
+        if (!persona) return { authors: [authorKey(value)], personas: [value], wallets: [value] };
+        const wallet = personaWallet(book, persona);
+        return { authors: [authorKey(persona)], personas: [persona], wallets: wallet ? [wallet] : [] };
+    }
+
+    // The five sources' rows projected into one list of events, deduplicated and oldest first, with
+    // their subjects named and the filters applied.
+    async function projectActivity({ runs, transactions, withAccount, proposed, designs }, filters) {
+        const chain = await indexedEvents(transactions.rows, [...withAccount.rows, ...proposed.rows]);
+        const subjects = { agreements: byCid([...withAccount.rows, ...proposed.rows]), designs: byCid(designs.rows) };
+        const eventsBySource = [
+            ...agreementEvents(proposed.rows, attribution),
+            ...designEvents(designs.rows, attribution),
+            ...reconcileSubmissions(chain, runs.rows.flatMap(row => runEvents(row, book)))
+        ];
+        // A run can also describe an indexed publication. Every other remaining record
+        // is a distinct event, even two different instructions in one transaction.
+        return orderedEvents(eventsBySource, event =>
+            ['propose', 'design'].includes(event.action?.type) && event.entity?.id && !event.transaction
+                ? `${event.action.type}:${event.entity.id}` : event.id)
+            .map(event => withSubject(event, subjects))
+            .filter(event => matchesActivityFilters(event, filters));
+    }
+
     async function readAgentActivity(limit, filters, offset = 0) {
+        if (filters.actor) return readActorActivity(limit, filters, offset);
         const filtered = Object.keys(filters).length > 0;
         const window = filtered ? ACTIVITY_SCAN_WINDOW : offset > 0 ? Math.min(ACTIVITY_SCAN_WINDOW, offset + limit + 1) : limit;
         const [runs, transactions, withAccount, proposed, designs] = await Promise.all([
@@ -702,20 +815,7 @@ export function setupAgentActivityRoute(app, pool, {
             pool.query(`${AGREEMENT_ROWS} ORDER BY a.created_at DESC, a.cid LIMIT $1`, [window]),
             pool.query(`${DESIGN_ROWS} ORDER BY created_at DESC, cid LIMIT $1`, [window])
         ]);
-        const chain = await indexedEvents(transactions.rows, withAccount.rows);
-        const subjects = { agreements: byCid([...withAccount.rows, ...proposed.rows]), designs: byCid(designs.rows) };
-        const eventsBySource = [
-            ...agreementEvents(proposed.rows),
-            ...designEvents(designs.rows),
-            ...reconcileSubmissions(chain, runs.rows.flatMap(row => runEvents(row, book)))
-        ];
-        // A run can also describe an indexed publication. Every other remaining record
-        // is a distinct event, even two different instructions in one transaction.
-        const matched = orderedEvents(eventsBySource, event =>
-            ['propose', 'design'].includes(event.action?.type) && event.entity?.id && !event.transaction
-                ? `${event.action.type}:${event.entity.id}` : event.id)
-            .map(event => withSubject(event, subjects))
-            .filter(event => matchesActivityFilters(event, filters));
+        const matched = await projectActivity({ runs, transactions, withAccount, proposed, designs }, filters);
         const end = Math.max(0, matched.length - offset);
         const start = Math.max(0, end - limit);
         const events = matched.slice(start, end);
@@ -726,6 +826,59 @@ export function setupAgentActivityRoute(app, pool, {
         return {
             events, count: events.length, source: 'live', limit, offset, hasMore, nextOffset,
             ...(filtered ? { filters, scanWindow: ACTIVITY_SCAN_WINDOW } : {})
+        };
+    }
+
+    // One actor's history: each source is asked for that actor's own records (actorSources), the newest
+    // ACTIVITY_SCAN_WINDOW of them, so an actor's old proposals are not lost behind everyone's newer
+    // events. The page lists its proposals first (actorOrder), `counts` covers the whole history read,
+    // and `truncated` says a source held more of its records than were read. Agreements the actor's
+    // author text or wallet names join the account index, so its chain actions on them are found
+    // however old they are. No index helps the author and persona clauses: they scan the agreement,
+    // design and run tables, as the agreement list's own filters do.
+    async function readActorActivity(limit, filters, offset) {
+        const scope = actorSources(filters.actor);
+        const [runs, transactions, withAccount, proposed, designs] = await Promise.all([
+            pool.query(
+                `SELECT run_id, persona, mode, status, stage, summary, started_at, updated_at
+                   FROM consensus.agent_run
+                  WHERE persona = ANY($2::text[]) OR summary->>'wallet' = ANY($3::text[])
+                  ORDER BY updated_at DESC
+                  LIMIT $1`,
+                [ACTIVITY_SCAN_WINDOW, scope.personas, scope.wallets]
+            ),
+            scope.wallets.length ? pool.query(
+                `${TRANSACTION_ROWS}
+                  WHERE cluster = 'devnet' AND touched_addresses && $2::text[]
+                  ORDER BY block_time DESC NULLS LAST, slot DESC
+                  LIMIT $1`,
+                [ACTIVITY_SCAN_WINDOW, scope.wallets]
+            ) : { rows: [] },
+            pool.query(ACCOUNT_INDEX_SQL),
+            pool.query(
+                `${AGREEMENT_ROWS}
+                  WHERE lower(btrim(a.author)) = ANY($2::text[]) OR a.content->>'sponsor' = ANY($3::text[])
+                  ORDER BY a.created_at DESC, a.cid
+                  LIMIT $1`,
+                [ACTIVITY_SCAN_WINDOW, scope.authors, scope.wallets]
+            ),
+            pool.query(
+                `${DESIGN_ROWS}
+                  WHERE lower(btrim(author)) = ANY($2::text[])
+                  ORDER BY created_at DESC, cid
+                  LIMIT $1`,
+                [ACTIVITY_SCAN_WINDOW, scope.authors]
+            )
+        ]);
+        const ordered = actorOrder(await projectActivity({ runs, transactions, withAccount, proposed, designs }, filters));
+        const events = ordered.slice(offset, offset + limit);
+        const hasMore = offset + events.length < ordered.length;
+        return {
+            events, count: events.length, source: 'live', limit, offset, hasMore,
+            nextOffset: hasMore ? offset + events.length : null,
+            filters, order: 'proposals-first', counts: activityCounts(ordered),
+            truncated: [runs.rows, transactions.rows, proposed.rows, designs.rows].some(list => list.length >= ACTIVITY_SCAN_WINDOW),
+            actorWindow: ACTIVITY_SCAN_WINDOW
         };
     }
 

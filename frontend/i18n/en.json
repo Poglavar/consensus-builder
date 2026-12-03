@@ -6483,6 +6483,7 @@
         "showSimulation": "Show simulation activity",
         "recentLimit": "Only the most recent {{count}} events are loaded.",
         "scanWindow": "Scoped results scan the most recent {{count}} records per source.",
+        "actorWindow": "Only this actor's newest {{count}} records per source are read.",
         "localSimulation": "Simulation history is stored on this device for the current city."
     },
     "gameDialogs": {
@@ -6524,6 +6525,9 @@
                 "noActors": "No actors match this filter.",
                 "noActivity": "No activity matches this filter.",
                 "chooseActor": "Choose an actor to see its activity.",
+                "proposalsHeading": "Proposals ({{count}})",
+                "otherHeading": "Other activity ({{count}})",
+                "noProposals": "No designs or agreements proposed.",
                 "eventHeading": "{{actor}} · {{action}}",
                 "sourceSimulation": "Simulation",
                 "entity": {
@@ -6595,6 +6599,9 @@
                 "refundDonations": "Refund a donation",
                 "resultSuccess": "Result: success",
                 "resultFailed": "Result: failed",
+                "attributionAuthor": "Named by the record's author text (not verified): {{author}}",
+                "attributionWallet": "Named by the wallet that signed the transaction",
+                "attributionRun": "Named by the agent run that recorded it",
                 "actorFallback": "Actor",
                 "details": "Details",
                 "actor": "Actor:",

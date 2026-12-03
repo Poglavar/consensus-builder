@@ -6518,6 +6518,7 @@
         "showSimulation": "Prikaži simulacionu aktivnost",
         "recentLimit": "Učitano je samo najnovijih {{count}} događaja.",
         "scanWindow": "Ograničeni rezultati obuhvataju najnovijih {{count}} zapisa po izvoru.",
+        "actorWindow": "Čita se samo najnovijih {{count}} zapisa ovog aktera po izvoru.",
         "localSimulation": "Istorija simulacije čuva se na ovom uređaju za trenutni grad."
     },
     "gameDialogs": {
@@ -6562,6 +6563,9 @@
                 "noActors": "Nijedan akter ne odgovara filteru.",
                 "noActivity": "Nijedna aktivnost ne odgovara filteru.",
                 "chooseActor": "Izaberite aktera da biste videli njegovu aktivnost.",
+                "proposalsHeading": "Predlozi ({{count}})",
+                "otherHeading": "Ostale aktivnosti ({{count}})",
+                "noProposals": "Nema predloženih dizajna ni sporazuma.",
                 "eventHeading": "{{actor}} · {{action}}",
                 "sourceSimulation": "Simulacija",
                 "entity": {
@@ -6634,6 +6638,9 @@
                 "refundDonations": "Vrati donaciju",
                 "resultSuccess": "Ishod: uspeh",
                 "resultFailed": "Ishod: neuspeh",
+                "attributionAuthor": "Naveden prema autoru upisanom u zapis (neprovereno): {{author}}",
+                "attributionWallet": "Naveden prema novčaniku koji je potpisao transakciju",
+                "attributionRun": "Naveden prema pokretanju agenta koje ga je zabeležilo",
                 "actorFallback": "Akter",
                 "details": "Detalji",
                 "actor": "Akter:",

@@ -652,6 +652,10 @@ function bindSimulationBar() {
 // Activity data adapters for the Activity panel. The panel owns presentation and filter state;
 // this module owns source loading, cache metadata, and actions attached to shared activity rows.
 const ACTIVITY_PAGE_SIZE = 30;
+// One actor's page: the API lists its proposals first (routes/agent-activity.js readActorActivity), and
+// a bigger page lets the Actors view show all of them at once for most actors.
+const ACTOR_ACTIVITY_PAGE_SIZE = 100;
+const activityPageSize = filter => (filter?.actorId ? ACTOR_ACTIVITY_PAGE_SIZE : ACTIVITY_PAGE_SIZE);
 let liveAgentActivity = null; // unscoped feed; null = not fetched yet; Refresh clears it
 let liveAgentActivityMetadata = null;
 const scopedLiveActivityMetadata = new Map();
@@ -677,14 +681,15 @@ const UNSCOPED_ACTIVITY_KEY = `limit=${ACTIVITY_PAGE_SIZE}`;
 
 async function fetchLiveAgentActivity(filter = {}) {
     const more = Boolean(filter.more);
-    const key = liveActivityQuery(filter, { limit: ACTIVITY_PAGE_SIZE, offset: 0 });
+    const pageSize = activityPageSize(filter);
+    const key = liveActivityQuery(filter, { limit: pageSize, offset: 0 });
     const unscoped = key === UNSCOPED_ACTIVITY_KEY;
     const cached = unscoped ? liveAgentActivity : scopedLiveActivity.get(key);
     const cachedMeta = unscoped ? liveAgentActivityMetadata : scopedLiveActivityMetadata.get(key);
     if (!more && cached) return cached;
     const offset = more ? (cachedMeta?.nextOffset ?? null) : 0;
     if (more && (!cached || !cachedMeta?.hasMore || !Number.isInteger(offset))) return cached || [];
-    const query = liveActivityQuery(filter, { limit: ACTIVITY_PAGE_SIZE, offset });
+    const query = liveActivityQuery(filter, { limit: pageSize, offset });
     const requestKey = `${key}:${offset}`;
     if (!liveActivityRequests.has(requestKey)) {
         liveActivityRequests.set(requestKey, (async () => {
@@ -698,8 +703,13 @@ async function fetchLiveAgentActivity(filter = {}) {
             const nextOffset = payload.hasMore && Number.isInteger(payload.nextOffset) && payload.nextOffset > offset
                 ? payload.nextOffset : null;
             const metadata = {
-                limit: payload.limit ?? ACTIVITY_PAGE_SIZE,
+                limit: payload.limit ?? pageSize,
                 scanWindow: payload.scanWindow ?? cachedMeta?.scanWindow ?? null,
+                // One actor's whole history (?actor=): what it holds, and whether a source had more
+                // of its records than the API reads (actorWindow per source).
+                counts: payload.counts ?? null,
+                truncated: payload.truncated === true,
+                actorWindow: payload.actorWindow ?? null,
                 filters: payload.filters ?? cachedMeta?.filters ?? null,
                 loadedCount: events.length,
                 hasMore: Boolean(payload.hasMore && nextOffset !== null),
@@ -736,7 +746,7 @@ window.ActivityData = {
         if (refresh) clearLiveActivityCache();
         const normalizedFilter = { ...window.AgentActionEngine.EMPTY_ACTIVITY_FILTER, ...filter };
         const { events, failures } = await activitySource.load(normalizedFilter.source, { ...normalizedFilter, more });
-        const key = liveActivityQuery(normalizedFilter, { limit: ACTIVITY_PAGE_SIZE, offset: 0 });
+        const key = liveActivityQuery(normalizedFilter, { limit: activityPageSize(normalizedFilter), offset: 0 });
         const metadata = normalizedFilter.source === 'simulation'
             ? null
             : key === UNSCOPED_ACTIVITY_KEY

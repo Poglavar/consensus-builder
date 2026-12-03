@@ -10,8 +10,8 @@ import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
 import { Keypair } from '@solana/web3.js';
 import {
-    ACTIVITY_SCAN_WINDOW, activityFilters, agreementAccountIndex, agreementEvents, chainEvents, controllerOf, designEvents,
-    matchesActivityFilters, recentWithBets, runDetail, runEvents, setupAgentActivityRoute
+    ACTIVITY_SCAN_WINDOW, activityCounts, activityFilters, actorOrder, agreementAccountIndex, agreementEvents, authorActor, chainEvents,
+    controllerOf, designEvents, matchesActivityFilters, personaNameIndex, recentWithBets, runDetail, runEvents, setupAgentActivityRoute
 } from '../routes/agent-activity.js';
 import { AGREEMENT_PROGRAM_ID, AgreementClient, agreementAccountOf } from '../agreements/onchain.js';
 import { encodeBase58 } from '../solana/tx-decoder.js';
@@ -62,6 +62,8 @@ function poolFor({ proposed = ROWS, withAccount = ROWS, transactions = [], marke
             calls.push({ sql, params });
             if (sql.includes('consensus.agent_cost')) return { rows: costs };
             if (sql.includes('consensus.agent_run')) return { rows: runs };
+            // An actor's own transactions (touched_addresses && wallets): the fake's rows carry no addresses.
+            if (sql.includes('touched_addresses &&')) return { rows: transactions };
             if (sql.includes('touched_addresses')) return { rows: marketTransactions };
             if (sql.includes('consensus.solana_transaction')) return { rows: transactions };
             if (sql.includes('FROM consensus.design') && !sql.includes('consensus.agreement')) return { rows: designs };
@@ -516,5 +518,119 @@ describe('agent runs', () => {
         expect(response.body.count).toBe(1);
         expect(response.body.runs[0]).toMatchObject({ id: '2026-10-21-supporter-01', role: 'supporter', wallet: 'wallet-2', support: { type: 'pledge', agreementCid: AGREEMENT } });
         expect((await request(appFor(pool)).get('/agent/runs?controller=magic')).status).toBe(400);
+    });
+});
+
+// One actor's history (readActorActivity): its records are asked of each source by its author text,
+// persona and wallet, so its old proposals are found behind everyone's newer events; author texts that
+// name a persona resolve to that persona's actor.
+describe('actor-scoped activity', () => {
+    const BOT = 'affordabot';
+    const BOT_WALLET = Keypair.generate().publicKey.toBase58();
+    const personas = [{ name: BOT, wallet: BOT_WALLET }];
+    const book = { entries: [{ kind: 'wallet', persona: BOT, address: BOT_WALLET }],
+        entryFor: address => (address === BOT_WALLET ? { kind: 'wallet', persona: BOT, address } : null) };
+    const at = minutes => new Date(Date.UTC(2026, 9, 1) + minutes * 60000).toISOString();
+    const designRow = (n, author, minutes) => ({ cid: cidOfObject({ actorDesign: n }), city: 'london', goal: 'buildings', title: `Design ${n}`, author, bounds: null, created_at: at(minutes) });
+    const lower = value => String(value ?? '').trim().toLowerCase();
+    const newest = (rows, field) => rows.slice().sort((a, b) => Date.parse(b[field]) - Date.parse(a[field]));
+
+    // A pool that answers as the database would: actor clauses filter by their parameters, every
+    // statement keeps its LIMIT (newest first).
+    function actorPool({ designs = [], agreements = [], runs = [] } = {}) {
+        const calls = [];
+        return {
+            calls,
+            async query(sql, params = []) {
+                calls.push({ sql, params });
+                const limit = rows => rows.slice(0, params[0]);
+                if (sql.includes('consensus.agent_run')) {
+                    const scoped = sql.includes('persona = ANY') ? runs.filter(row => params[1].includes(row.persona) || params[2].includes(row.summary?.wallet)) : runs;
+                    return { rows: limit(newest(scoped, 'updated_at')) };
+                }
+                if (sql.includes('consensus.solana_transaction')) return { rows: [] };
+                if (sql.includes('FROM consensus.design') && !sql.includes('consensus.agreement')) {
+                    const scoped = sql.includes('lower(btrim(author)) = ANY') ? designs.filter(row => params[1].includes(lower(row.author))) : designs;
+                    return { rows: limit(newest(scoped, 'created_at')) };
+                }
+                if (sql.includes(WITH_ACCOUNT_SQL)) return { rows: [] };
+                if (sql.includes('FROM consensus.agreement a')) {
+                    const scoped = sql.includes('lower(btrim(a.author)) = ANY')
+                        ? agreements.filter(row => params[1].includes(lower(row.author)) || params[2].includes(row.sponsor)) : agreements;
+                    return { rows: limit(newest(scoped, 'created_at')) };
+                }
+                throw new Error(`unexpected statement ${sql}`);
+            }
+        };
+    }
+    const appWith = pool => {
+        const app = express();
+        setupAgentActivityRoute(app, pool, { personas, book, idls: {}, decode: raw => raw });
+        return app;
+    };
+
+    it('attributes an agreement by its author text, and a persona\'s name to that persona\'s actor', () => {
+        const context = { personaNames: personaNameIndex(personas), book };
+        const [byText] = agreementEvents([agreementRow(AGREEMENT, { author: 'Ana Publisher' })], context);
+        expect(byText).toMatchObject({ actor: { id: 'Ana Publisher', name: 'Ana Publisher', kind: 'unknown', controller: 'unknown' }, attribution: { basis: 'author', author: 'Ana Publisher' } });
+        expect(byText.actor).not.toHaveProperty('wallet');
+        const [byPersona] = designEvents([designRow(1, ' Affordabot ', 0)], context);
+        expect(byPersona.actor).toEqual({ id: BOT, name: BOT, kind: 'agent', controller: 'algorithm', wallet: BOT_WALLET });
+        expect(byPersona.attribution).toEqual({ basis: 'author', author: ' Affordabot ' });
+        expect(authorActor('', context)).toBeNull();
+        expect(authorActor('affordabot-fan', context)).toMatchObject({ id: 'affordabot-fan', kind: 'unknown' });
+    });
+
+    it('returns an actor\'s records older than the newest scan window, its proposals first, as one actor', async () => {
+        // 1100 newer designs by others push the bot's three designs and its agreement out of every window.
+        const designs = [...Array.from({ length: 1100 }, (_, n) => designRow(n + 10, 'Someone else', 1000 + n)),
+            designRow(1, BOT, 1), designRow(2, 'AffordaBot', 2), designRow(3, BOT, 3)];
+        const agreements = [agreementRow(AGREEMENT, { author: BOT, sponsor: BOT_WALLET, created_at: at(4), status: 'executed' })];
+        const runs = [{ ...run, run_id: 'bot-run', persona: BOT, status: 'failed', stage: 'started', summary: {}, updated_at: at(5000), started_at: at(5000) }];
+        const pool = actorPool({ designs, agreements, runs });
+        const wide = await request(appWith(pool)).get('/agent/activity?source=live&limit=250');
+        expect(wide.body.events.some(event => event.action.type === 'design' && event.actor?.id === BOT)).toBe(false);
+
+        const response = await request(appWith(pool)).get(`/agent/activity?actor=${BOT}&limit=250`);
+        expect(response.status).toBe(200);
+        expect(response.body.events.map(event => event.action.type)).toEqual(['propose', 'design', 'design', 'design', 'run_status']);
+        expect(response.body.events[0]).toMatchObject({ agreementStatus: 'executed', attribution: { basis: 'author', author: BOT } });
+        expect(new Set(response.body.events.map(event => event.actor.wallet))).toEqual(new Set([BOT_WALLET]));
+        expect(response.body).toMatchObject({ order: 'proposals-first', counts: { activity: 5, proposals: 4, agreements: 1, transactions: 0 }, truncated: false, hasMore: false });
+        expect(response.body).not.toHaveProperty('scanWindow');
+        // The design statement asked for the bot's author text, not the newest rows of everyone.
+        expect(pool.calls.find(call => call.sql.includes('FROM consensus.design') && call.params.length === 2).params[1]).toEqual([BOT]);
+
+        // The persona's wallet finds the same history, and the Actors view shows one profile for it.
+        const byWallet = await request(appWith(pool)).get(`/agent/activity?actor=${BOT_WALLET}&limit=250`);
+        expect(byWallet.body.events.map(event => event.id)).toEqual(response.body.events.map(event => event.id));
+        const ActorExplorer = require('../../frontend/js/actor-explorer.js');
+        expect(ActorExplorer.buildActorProfiles(response.body.events)).toHaveLength(1);
+    });
+
+    it('pages an actor\'s history by offset, proposals first, with hasMore and its whole counts', async () => {
+        const designs = [1, 2, 3].map(n => designRow(n, BOT, n));
+        const runs = [1, 2].map(n => ({ ...run, run_id: `bot-run-${n}`, persona: BOT, status: 'done', stage: 'chosen', summary: {}, updated_at: at(100 + n), started_at: at(100 + n) }));
+        const app = appWith(actorPool({ designs, runs }));
+        const first = await request(app).get(`/agent/activity?actor=${BOT}&limit=2`);
+        expect(first.body.events.map(event => event.designName)).toEqual(['Design 3', 'Design 2']);
+        expect(first.body).toMatchObject({ count: 2, offset: 0, hasMore: true, nextOffset: 2, counts: { activity: 5, proposals: 3 } });
+        const second = await request(app).get(`/agent/activity?actor=${BOT}&limit=2&offset=2`);
+        expect(second.body.events.map(event => event.designName || event.runId)).toEqual(['Design 1', 'bot-run-2']);
+        expect(second.body).toMatchObject({ hasMore: true, nextOffset: 4 });
+        const last = await request(app).get(`/agent/activity?actor=${BOT}&limit=2&offset=4`);
+        expect(last.body.events.map(event => event.runId)).toEqual(['bot-run-1']);
+        expect(last.body).toMatchObject({ hasMore: false, nextOffset: null });
+    });
+
+    it('orders proposals before other events and counts an actor\'s history', () => {
+        const events = [
+            { id: 'a', action: { type: 'run_status' }, recordedAt: at(9) },
+            { id: 'b', action: { type: 'design' }, entity: { type: 'design', id: DESIGN }, recordedAt: at(1) },
+            { id: 'c', action: { type: 'mint' }, entity: { type: 'agreement', id: AGREEMENT }, transaction: 'tx', recordedAt: at(8) },
+            { id: 'd', action: { type: 'propose' }, entity: { type: 'agreement', id: AGREEMENT }, recordedAt: at(2) }
+        ];
+        expect(actorOrder(events).map(event => event.id)).toEqual(['d', 'b', 'a', 'c']);
+        expect(activityCounts(events)).toEqual({ activity: 4, proposals: 2, agreements: 1, transactions: 1 });
     });
 });

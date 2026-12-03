@@ -248,6 +248,8 @@ describe('owner decisions and reads', () => {
         const listed = await client.listAgreements({ city: 'zagreb', design: designCid, parcel: 'HR-1', limit: 5 });
         expect(listed.count).toBe(1);
         expect(index.calls.at(-1).query).toEqual({ city: 'zagreb', design: designCid, parcel: 'HR-1', limit: '5' });
+        await client.listAgreements({ city: 'london', author: ' affordabot ' });
+        expect(index.calls.at(-1).query).toEqual({ city: 'london', author: 'affordabot' });
         await expect(client.listAgreements({ design: 'agent-1' })).rejects.toThrow(/design must be a CIDv1/);
     });
 });

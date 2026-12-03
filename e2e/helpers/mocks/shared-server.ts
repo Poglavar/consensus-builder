@@ -338,11 +338,14 @@ function indexDesign(index: SharedIndex, entry: any):
 function listDesigns(index: SharedIndex, params: URLSearchParams): Record<string, any>[] {
   const city = cityIdOf(params.get('city'));
   const query = (params.get('q') || '').trim().toLowerCase();
+  // ?author=: the author text equal to it, trimmed and ignoring case (routes/designs.js).
+  const author = (params.get('author') || '').trim().toLowerCase();
   const bbox = params.get('bbox')?.split(',').map(Number);
   const limit = Number.parseInt(params.get('limit') || '', 10);
   const rows = [...index.designs.values()].filter(row => {
     if (city && row.city !== city) return false;
     if (query && !`${row.title || ''}\n${row.author || ''}`.toLowerCase().includes(query)) return false;
+    if (author && String(row.author || '').trim().toLowerCase() !== author) return false;
     if (bbox && bbox.length === 4 && bbox.every(Number.isFinite)) {
       const polygons = groundPolygons(row.content || {});
       const box = turf.bboxPolygon(bbox);
@@ -489,8 +492,11 @@ export async function attachSharedIndex(page: Page, index: SharedIndex): Promise
         const parcel = url.searchParams.get('parcel');
         const city = cityIdOf(url.searchParams.get('city'));
         const minted = url.searchParams.get('minted');
+        // ?author=: the author text equal to it, trimmed and ignoring case (routes/agreements.js).
+        const author = (url.searchParams.get('author') || '').trim().toLowerCase();
         if (minted !== null && minted !== '1') return refuse(route, 400, 'bad-request', 'minted must be 1.');
         const agreements = [...index.agreements.values()].filter(row => (!design || row.designCids.includes(design))
+          && (!author || String(row.author || '').trim().toLowerCase() === author)
           && (!plan || row.planCid === plan)
           && (!parcel || row.inputParcelIds.includes(parcel)) && (!city || row.city === city)
           && (minted !== '1' || row.onchain)).reverse();

@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 
 const require = createRequire(import.meta.url);
-const { activityRowHtml, actorKey, backendBase, buildActorProfiles, eventDetail, eventsInvolvingActor, filterEvents, mount, runCostTotal } = require('../../frontend/js/actor-explorer.js');
+const { activityRowHtml, actorKey, attributionText, backendBase, buildActorProfiles, eventDetail, eventsInvolvingActor, filterEvents, groupActorActivity, mount, runCostTotal } = require('../../frontend/js/actor-explorer.js');
 
 const AGREEMENT = 'bafkreiftzbz2gpufkdckedn2fgb6jiq3qxd6zeohfzmgm42rysek3kuf7y';
 const MINTED = 'bafkreigb4spdl37uquwgdhzpvjfwicwgthlv2finkq5zibibrx66yk2eha';
@@ -459,5 +459,46 @@ describe('actor explorer view', () => {
         element.all().find(node => node.tagName === 'BUTTON' && node.className === 'cb-option' && node.attributes['aria-pressed'] === 'true').click();
         expect(selected.at(-1)).toBeNull();
         expect(seen).toContain('gameDialogs.log.actors.sourceSimulation');
+    });
+
+    // One actor (?activity=actor:<id>, or a chosen card): its proposals first under their count, then
+    // everything else; the counts are the whole history's when the host has them (the API's counts).
+    it('lists an actor\'s proposals before its other activity, with whole-history counts and Load more', async () => {
+        const bot = { id: 'affordabot', name: 'affordabot', kind: 'agent', controller: 'algorithm', wallet: 'bot-wallet' };
+        const botEvents = [
+            { id: 'run', actor: bot, action: { type: 'run_status' }, message: 'affordabot agent run failed: started.', ok: false, recordedAt: '2026-11-30T10:00:00Z', attribution: { basis: 'run', runId: 'r1' } },
+            { id: 'design', actor: bot, action: { type: 'design', designCid: DESIGN }, entity: { type: 'design', id: DESIGN }, recordedAt: '2026-11-01T10:00:00Z', attribution: { basis: 'author', author: 'affordabot' } },
+            { id: 'deal', actor: bot, action: { type: 'propose', agreementCid: AGREEMENT }, entity: { type: 'agreement', id: AGREEMENT }, agreementStatus: 'executed', recordedAt: '2026-11-02T10:00:00Z', attribution: { basis: 'author', author: 'affordabot' } }
+        ];
+        expect(groupActorActivity(botEvents).proposals.map(event => event.id)).toEqual(['design', 'deal']);
+        const loadMore = vi.fn(async () => {});
+        const { element, controller } = mountExplorerWithController({ events: botEvents, loadMore });
+        controller.selectActor('affordabot');
+        controller.setEvents(botEvents, { totals: { activity: 70, proposals: 69, agreements: 34, transactions: 0 }, hasMore: true });
+        const headings = element.all().filter(node => node.tagName === 'H3').map(node => node.textContent);
+        expect(headings).toEqual(['Proposals (69)', 'Other activity (1)']);
+        const groups = element.all().filter(node => node.attributes['data-actor-group']);
+        expect(groups.map(group => [group.attributes['data-actor-group'], group.children.map(item => item.children[0].textContent)])).toEqual([
+            ['proposals', ['affordabot · Proposed agreement', 'affordabot · Published design']],
+            ['other', ['affordabot · Run status']]
+        ]);
+        expect(element.all().find(node => node.className === 'cb-option__desc').textContent).toBe('70 activities · 34 agreements · 0 transactions');
+        expect(element.all().some(node => node.className === 'cb-badge cb-badge--neutral' && node.textContent === 'Executed')).toBe(true);
+        expect(element.all().some(node => node.textContent === 'Named by the record\'s author text (not verified): affordabot')).toBe(true);
+        element.all().find(node => node.attributes['data-actor-more'] !== undefined).click();
+        expect(loadMore).toHaveBeenCalledTimes(1);
+        // Without the host's counts the headings count what is loaded, and nothing is left to load.
+        controller.setEvents(botEvents);
+        expect(element.all().filter(node => node.tagName === 'H3').map(node => node.textContent)).toEqual(['Proposals (2)', 'Other activity (1)']);
+        expect(element.all().some(node => node.attributes['data-actor-more'] !== undefined)).toBe(false);
+    });
+
+    it('says in a row\'s Details how its actor is known: author text, signing wallet or agent run', () => {
+        const html = activityRowHtml({ ...events[4], attribution: { basis: 'author', author: '<Ana>' } });
+        expect(html).toContain('Named by the record&#39;s author text (not verified): &lt;Ana&gt;');
+        const t = (_key, fallback, params = {}) => fallback.replace(/\{\{(\w+)\}\}/g, (_m, name) => params[name] ?? '');
+        expect(attributionText({ basis: 'wallet', wallet: 'w' }, t)).toBe('Named by the wallet that signed the transaction');
+        expect(attributionText({ basis: 'run', runId: 'r' }, t)).toBe('Named by the agent run that recorded it');
+        expect(attributionText(null, t)).toBe('');
     });
 });

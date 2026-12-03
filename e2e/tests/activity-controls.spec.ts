@@ -311,6 +311,58 @@ test.describe('Activity and simulation controls @features', () => {
     await expect(modal.locator(`.activity-entity-link[data-entity-type="design"][data-entity-id="${second.designCid}"]`)).toHaveText('Open design');
   });
 
+  // ?activity=actor:<id>: the API reads that actor's whole history, proposals first, with its counts
+  // (routes/agent-activity.js readActorActivity); the Actors view lists its proposals under their count,
+  // then everything else, even when a run log is the newest event.
+  test('an actor link lists the actor\'s proposals first, then its other activity, with whole-history counts', async ({ mockApi: page }) => {
+    const requests: string[] = [];
+    const bot = { id: 'affordabot', name: 'affordabot', kind: 'agent', controller: 'algorithm', wallet: 'Hiv7iHiMk9Ybqf6KGqci1UZzvPDJVgRAWmDYysMa39Lt' };
+    const deal = cidOfObject({ schema: 'agreement/v1', title: 'Bot vote' });
+    const design = cidOfObject({ schema: 'design/v1', title: 'Bot terrace' });
+    const byAuthor = { basis: 'author', author: 'affordabot' };
+    await page.route('**/agent/activity**', async route => {
+      const request = route.request();
+      if (request.resourceType() !== 'fetch' && request.resourceType() !== 'xhr') return route.continue();
+      requests.push(new URL(request.url()).search);
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
+        events: [
+          { id: `agreement:${deal}:proposed`, source: 'live', actor: bot, attribution: byAuthor, action: { type: 'propose', agreementCid: deal },
+            entity: { type: 'agreement', id: deal }, agreementName: 'Bot vote', agreementStatus: 'expired', ok: true,
+            message: 'Agreement Bot vote was proposed.', occurredAt: '2026-11-02T10:00:00Z', recordedAt: '2026-11-02T10:00:00Z' },
+          { id: `design:${design}:published`, source: 'live', actor: bot, attribution: byAuthor, action: { type: 'design', designCid: design },
+            entity: { type: 'design', id: design }, designName: 'Bot terrace', ok: true,
+            message: 'Design Bot terrace was published.', occurredAt: '2026-11-01T10:00:00Z', recordedAt: '2026-11-01T10:00:00Z' },
+          { id: 'run:r1:started', source: 'live', actor: bot, attribution: { basis: 'run', runId: 'r1' }, action: { type: 'run_status', stage: 'started' },
+            runId: 'r1', ok: false, message: 'affordabot agent run failed: started.', occurredAt: '2026-11-30T10:00:00Z', recordedAt: '2026-11-30T10:00:00Z' }
+        ],
+        count: 3, source: 'live', limit: 100, offset: 0, hasMore: false, nextOffset: null, filters: { actor: 'affordabot' },
+        order: 'proposals-first', counts: { activity: 3, proposals: 2, agreements: 1, transactions: 0 }, truncated: false, actorWindow: 1000
+      }) });
+    });
+    await page.goto('/?city=zg&reduceMotion=1&activity=actor:affordabot');
+    const panel = page.locator('#activity-sheet');
+    await expect(panel).toBeVisible({ timeout: 30_000 });
+    await expect(panel.locator('[data-activity-view="actors"]')).toHaveAttribute('aria-selected', 'true');
+    // The scope is the API's, with the actor page size.
+    await expect.poll(() => requests.some(search => search === '?limit=100&actor=affordabot')).toBe(true);
+    const actors = panel.locator('#activity-actors-pane');
+    await expect(actors.getByRole('heading', { level: 3 })).toHaveText(['Proposals (2)', 'Other activity (1)'], { timeout: 30_000 });
+    const proposals = actors.locator('[data-actor-group="proposals"] > .ae-event');
+    await expect(proposals).toHaveCount(2);
+    await expect(proposals.first()).toContainText('Agreement Bot vote was proposed.');
+    await expect(proposals.first().locator('.cb-badge')).toHaveText('Expired');
+    await expect(proposals.nth(1)).toContainText('Design Bot terrace was published.');
+    await expect(actors.locator('[data-actor-group="other"] > .ae-event')).toContainText('affordabot agent run failed: started.');
+    // One profile for the bot, counted from its whole history.
+    await expect(actors.locator('.ae-profile-grid > .cb-option')).toHaveCount(1);
+    await expect(actors.locator('.ae-profile-grid .cb-option__desc').first()).toHaveText('3 activities · 1 agreement · 0 transactions');
+    // Details say how the bot is named: by the records' own author text.
+    await proposals.first().locator('summary').click();
+    await expect(proposals.first()).toContainText("Named by the record's author text (not verified): affordabot");
+    // The whole history is read: no note about a scan window.
+    await expect(panel.locator('#activity-panel-notices')).not.toContainText('records per source');
+  });
+
   test('an agreement row narrows the explorer to it and opens its panel; a design row opens the design', async ({ mockApi: page }) => {
     test.setTimeout(150_000);
     await openCity(page);

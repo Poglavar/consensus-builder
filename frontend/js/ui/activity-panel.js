@@ -84,6 +84,8 @@
             events: [], translate: t, showFilters: false,
             openEntity: entity => global.ActivityData.openEntity(entity),
             assetHref: global.ActivityData.assetHref,
+            // The chosen actor's next page (the API lists its proposals first).
+            loadMore: () => load(false, { more: true }),
             onSelectActor: actor => {
                 if (actor) open({ filter: { actorId: actor.id || actor.wallet || actor.name }, actorSelection: true });
                 else clearScope();
@@ -117,7 +119,8 @@
         content.innerHTML = rowsHtml + moreHtml;
         global.ActivityData?.bindRowActions();
         if (wasOnMore) content.querySelector('[data-activity-more]')?.focus?.({ preventScroll: true });
-        if (state.view === 'actors' || actors) mountActors().setEvents(visible);
+        // An actor's scope carries its whole history's counts (metadata.counts) and whether more is left to read.
+        if (state.view === 'actors' || actors) mountActors().setEvents(visible, { totals: metadata.counts || null, hasMore: serverHasMore });
         scope.replaceChildren();
         const scopeField = ['actorId', 'agreementCid', 'runId'].find(field => state.filter[field]);
         if (scopeField) {
@@ -135,8 +138,11 @@
         if (state.filter.cityScope === 'current') notice(panel('unlocatedHint', 'Events without a location appear under All cities.'), () => changeFilter('cityScope', 'all'), panel('showAllCities', 'Show all cities'));
         if (simulationCount && state.filter.source === 'live') notice(panel('hiddenSimulation', '{{count}} simulated events hidden', { count: simulationCount }), () => changeFilter('source', 'combined'), panel('showSimulation', 'Show'));
         if (state.filter.source !== 'live') notice(panel('localSimulation', 'Simulation history is stored on this device for the current city.'), null, null, true);
+        // An agreement, run or city scope reads the newest records of every source; an actor's scope reads
+        // that actor's own records, and says so only when it holds more than are read.
         if (state.filter.source !== 'simulation' && metadata.scanWindow) notice(panel('scanWindow', 'Scoped results scan the most recent {{count}} records per source.', { count: metadata.scanWindow }), null, null, true);
-        else if (state.filter.source !== 'simulation' && !serverHasMore && metadata.limit && metadata.loadedCount >= metadata.limit) notice(panel('recentLimit', 'Only the most recent {{count}} events are loaded.', { count: metadata.loadedCount }), null, null, true);
+        else if (state.filter.source !== 'simulation' && metadata.truncated) notice(panel('actorWindow', 'Only this actor\'s newest {{count}} records per source are read.', { count: metadata.actorWindow }), null, null, true);
+        else if (state.filter.source !== 'simulation' && !metadata.counts && !serverHasMore && metadata.limit && metadata.loadedCount >= metadata.limit) notice(panel('recentLimit', 'Only the most recent {{count}} events are loaded.', { count: metadata.loadedCount }), null, null, true);
     }
 
     async function load(refresh = false, { more = false } = {}) {

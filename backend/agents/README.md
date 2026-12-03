@@ -513,6 +513,15 @@ covered by the `UGT Agent Runner` check in `alerts-server-telegram/bot-list.json
 `GET /agent/activity` (`routes/agent-activity.js`) and opens `GET /agent/runs/:runId` when a run is
 selected, with the recorded rationales and exact `consensus.agent_cost` rows.
 
+`GET /agent/activity?actor=<id, wallet or name>` reads that actor's own records from every source
+(designs and agreements by author text, runs by persona or wallet, transactions by wallet), up to
+1000 per source, instead of the newest records of everyone: its page lists the actor's proposals
+first, then the rest, each newest first, with `counts` for the whole history read and `truncated`
+when a source held more. A design or agreement names its actor by its author text (`attribution`
+`{ basis: 'author' }`; self-declared, not verified); a text equal to a persona's name in
+`personas.json` resolves to that persona's actor and wallet. The other filters (`agreement`, `run`,
+`city`, `action`, `source`) still scan the newest 1000 records per source and say so (`scanWindow`).
+
 A complete public-source acceptance check can run against an ephemeral local hosted transport:
 
 ```sh

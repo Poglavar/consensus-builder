@@ -48,6 +48,12 @@ export const AGREEMENT_CLUSTERS = Object.freeze({
 // The program's status codes as the index spells them (lower case, by code).
 export const ONCHAIN_STATUSES = Object.freeze(['active', 'executed', 'cancelled', 'expired']);
 export const TERMINAL_STATUSES = Object.freeze(['executed', 'cancelled', 'expired']);
+// An index row's status as SQL over consensus.agreement's own columns: once minted, executed, cancelled
+// and expired come from the account (`onchain.status`, written by POST /agreements/:cid/onchain and
+// refreshed by oracle/agreement-lifecycle.js); otherwise, and while the account is active, expired once
+// the deadline has passed, else active. Shared by GET /agreements and the activity feeds.
+export const AGREEMENT_STATUS_SQL = `CASE WHEN onchain->>'status' IN ('executed', 'cancelled', 'expired') THEN onchain->>'status'
+    WHEN deadline IS NOT NULL AND deadline <= now() THEN 'expired' ELSE 'active' END`;
 // The lens issues `satisfied` only; an unmet agreement expires (lens-schemas.js LENS_DECISIONS).
 const DECISION_SATISFIED = AgreementClient.constants.DECISION_SATISFIED;
 if (!Number.isInteger(DECISION_SATISFIED)) throw new Error('agreement-client.js has no DECISION_SATISFIED code');

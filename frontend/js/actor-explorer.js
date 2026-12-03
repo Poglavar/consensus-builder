@@ -113,6 +113,10 @@
             entity: input.entity || null,
             agreementName: input.agreementName || null,
             designName: input.designName || null,
+            // The agreement's status now, as the index reads it: its outcome once executed, cancelled or expired.
+            agreementStatus: input.agreementStatus ? string(input.agreementStatus) : null,
+            // How the actor is known: { basis: 'author' (the record's own author text) | 'wallet' | 'run', … }.
+            attribution: input.attribution && typeof input.attribution === 'object' ? input.attribution : null,
             asset: input.asset && typeof input.asset === 'object' ? input.asset : null,
             source: string(input.source || 'local'),
             ok: input.ok !== false,
@@ -190,8 +194,42 @@
             batchId: item.batchId,
             transaction: item.transaction,
             provenance: item.provenance,
+            attribution: item.attribution,
             ok: item.ok
         };
+    }
+
+    // What an actor proposed (designs published, agreements proposed) and everything else it did,
+    // each in the order given: an actor's view lists the first before the second.
+    const PROPOSAL_ACTIONS = new Set(['design', 'propose']);
+    function groupActorActivity(events) {
+        const list = Array.isArray(events) ? events : [];
+        const isProposal = event => PROPOSAL_ACTIONS.has(event?.action?.type);
+        return { proposals: list.filter(isProposal), other: list.filter(event => !isProposal(event)) };
+    }
+
+    // How an event names its actor, in words for its Details: the record's own author text (declared by
+    // whoever published it, not verified), the wallet that signed, or the agent run that recorded it.
+    function attributionText(attribution, translate) {
+        const basis = attribution?.basis;
+        if (basis === 'author') return translate('gameDialogs.log.row.attributionAuthor', 'Named by the record\'s author text (not verified): {{author}}', { author: string(attribution.author) });
+        if (basis === 'wallet') return translate('gameDialogs.log.row.attributionWallet', 'Named by the wallet that signed the transaction');
+        if (basis === 'run') return translate('gameDialogs.log.row.attributionRun', 'Named by the agent run that recorded it');
+        return '';
+    }
+
+    // An agreement's outcome so far as a badge: its words and tone are the agreement list's
+    // (agreement-list.js) where the page has it, else the same words in a neutral tone.
+    const OUTCOME_WORDS = Object.freeze({
+        active: ['agreement.chain.status.active', 'Active'], executed: ['agreement.chain.status.executed', 'Executed'],
+        cancelled: ['agreement.chain.status.cancelled', 'Cancelled'], expired: ['agreement.chain.status.expired', 'Expired']
+    });
+    function outcomeBadge(status, translate) {
+        if (!status) return null;
+        const list = root?.AgreementList;
+        if (list?.chainStatusText && list?.chainStatusTone) return { label: list.chainStatusText(status, translate), tone: list.chainStatusTone(status) };
+        const words = OUTCOME_WORDS[status];
+        return { label: words ? translate(...words) : status, tone: 'neutral' };
     }
 
     function escapeHtml(value) {
@@ -238,8 +276,9 @@
             tr('source', 'Source: {{value}}', { value: event.source || 'unknown' }),
             tr('controller', 'Controller: {{value}}', { value: event.actor?.controller || 'unknown' }),
             tr('action', 'Action: {{value}}', { value: actionLabel(event.action?.type, translate) }),
-            event.ok === false ? tr('resultFailed', 'Result: failed') : tr('resultSuccess', 'Result: success')
-        ].map(escapeHtml).join(' · ');
+            event.ok === false ? tr('resultFailed', 'Result: failed') : tr('resultSuccess', 'Result: success'),
+            attributionText(event.attribution, translate)
+        ].filter(Boolean).map(escapeHtml).join(' · ');
         // Scope buttons drill into actor → agreement → run; the host explorer handles them.
         const scope = (field, value, label) => value
             ? `<button type="button" class="cb-link activity-scope-link" data-activity-scope="${field}" data-activity-value="${escapeHtml(value)}">${escapeHtml(label)}</button>`
@@ -333,7 +372,10 @@
     // openEntity({ type, id }): when the host can open an agreement, a design or a property offer in place
     // (the map), an event's entity is a button that calls it; the standalone page has no opener, so there
     // it is a plain label. assetHref(asset, cityId, offerCid) links the plot or flat a property action trades.
-    function mount(element, { events = [], loadRun = null, openEntity = null, assetHref = null, showFilters = true, onVisibleCount = null, translate = null, onSelectActor = null, showActivityWithoutActor = false } = {}) {
+    // loadMore(): the host reads the next page of the chosen actor's history; setEvents(events, { totals,
+    // hasMore }) then gives the page's events, that history's whole counts (the API's `counts`) and
+    // whether more of it is left to read.
+    function mount(element, { events = [], loadRun = null, openEntity = null, assetHref = null, showFilters = true, onVisibleCount = null, translate = null, onSelectActor = null, showActivityWithoutActor = false, loadMore = null } = {}) {
         if (!element || !root?.document) throw new Error('ActorExplorer.mount needs an element and a document');
         const doc = root.document;
         const t = translatorOf(translate);
@@ -342,6 +384,7 @@
         let selectedActor = null;
         let runRequest = 0;
         let runDetail = null;
+        let actorHistory = { totals: null, hasMore: false };
         element.replaceChildren();
         const filters = doc.createElement('div'); filters.className = 'ae-filters';
         const search = doc.createElement('input'); search.type = 'search';
@@ -439,11 +482,18 @@
                     ? ''
                     : ` · ${controllerLabel(profile.actor.controller, t)}`;
                 body.append(text(doc, 'span', profile.actor.name, 'cb-option__title'), text(doc, 'span', `${actorType}${controller}`, 'cb-badge'));
+                // The chosen actor's whole history when the host has its counts, else what is loaded.
+                const whole = state.actorKey === profile.key && actorHistory.totals ? actorHistory.totals : null;
+                const counts = {
+                    activity: whole?.activity ?? profile.activityCount,
+                    agreements: whole?.agreements ?? profile.agreementCids?.length,
+                    transactions: whole?.transactions ?? profile.transactionCount
+                };
                 if (!profile.retained) body.append(text(doc, 'span', [
                     // The dictionary picks the plural form from `count` (i18n.js lookupTemplate).
-                    t('gameDialogs.log.actors.countActivity', profile.activityCount === 1 ? '{{count}} activity' : '{{count}} activities', { count: profile.activityCount }),
-                    t('gameDialogs.log.actors.countAgreement', profile.agreementCids.length === 1 ? '{{count}} agreement' : '{{count}} agreements', { count: profile.agreementCids.length }),
-                    t('gameDialogs.log.actors.countTransaction', profile.transactionCount === 1 ? '{{count}} transaction' : '{{count}} transactions', { count: profile.transactionCount })
+                    t('gameDialogs.log.actors.countActivity', counts.activity === 1 ? '{{count}} activity' : '{{count}} activities', { count: counts.activity }),
+                    t('gameDialogs.log.actors.countAgreement', counts.agreements === 1 ? '{{count}} agreement' : '{{count}} agreements', { count: counts.agreements }),
+                    t('gameDialogs.log.actors.countTransaction', counts.transactions === 1 ? '{{count}} transaction' : '{{count}} transactions', { count: counts.transactions })
                 ].join(' · '), 'cb-option__desc'));
                 if (profile.actor.wallet) body.append(text(doc, 'code', short(profile.actor.wallet), 'ae-wallet'));
                 if (profile.modelCostUsd) body.append(text(doc, 'span', t('gameDialogs.log.actors.modelCost', '{{amount}} model cost', { amount: formatUsd(profile.modelCostUsd) }), 'cb-option__desc'));
@@ -456,64 +506,110 @@
             if (!cards.childElementCount) cards.append(text(doc, 'p', t('gameDialogs.log.actors.noActors', 'No actors match this filter.'), 'ae-empty'));
             profiles.append(cards);
 
-            activity.replaceChildren(text(doc, 'h2', t('gameDialogs.log.actors.activityCount', 'Activity ({{count}})', { count: visible.length }), 'ae-section-title'));
+            // Load more is drawn again with the list: keep the keyboard on it.
+            const wasOnMore = Boolean(doc.activeElement?.hasAttribute?.('data-actor-more'));
+            const totals = state.actorKey ? actorHistory.totals : null;
+            activity.replaceChildren(text(doc, 'h2', t('gameDialogs.log.actors.activityCount', 'Activity ({{count}})', { count: totals?.activity ?? visible.length }), 'ae-section-title'));
             if (!state.actorKey && !showActivityWithoutActor && !runDetail) {
                 activity.append(text(doc, 'p', t('gameDialogs.log.actors.chooseActor', 'Choose an actor to see its activity.'), 'ae-empty'));
                 renderRunDetail();
                 return;
             }
-            const list = doc.createElement('ol'); list.className = 'ae-list';
-            visible.forEach(event => {
-                const item = doc.createElement('li'); item.className = event.ok ? 'ae-event' : 'ae-event is-failed';
-                const heading = t('gameDialogs.log.actors.eventHeading', '{{actor}} · {{action}}', { actor: event.actor.name, action: actionLabel(event.action.type, t) });
-                item.append(text(doc, 'strong', heading));
-                if (event.source === 'simulation') item.append(text(doc, 'span', t('gameDialogs.log.actors.sourceSimulation', 'Simulation'), 'cb-badge'));
-                const message = text(doc, 'span', activityMessage(event, t), 'ae-event-message');
-                const messageIds = event.message.match(contentIdPattern);
-                if (messageIds) message.title = messageIds.join(' · ');
-                item.append(message);
-                item.append(text(doc, 'time', formatWhen(event.recordedAt), 'ae-muted'));
-                const meta = doc.createElement('div'); meta.className = 'ae-meta';
-                if (ENTITY_LABELS[event.entity?.type] && event.entity.id) {
-                    const entity = { type: event.entity.type, id: string(event.entity.id) };
-                    const label = t(`gameDialogs.log.actors.entity.${entity.type}`, `${ENTITY_LABELS[entity.type]} {{id}}`, { id: shortCid(entity.id) });
-                    if (typeof openEntity === 'function') {
-                        const button = text(doc, 'button', label, 'cb-link'); button.type = 'button';
-                        button.title = entity.id;
-                        // What the row is about: a host lists it as an object (activity-panel.js).
-                        button.setAttribute('data-entity-type', entity.type); button.setAttribute('data-entity-id', entity.id);
-                        button.addEventListener('click', () => openEntity(entity));
-                        meta.append(button);
-                    } else {
-                        meta.append(text(doc, 'span', label));
-                    }
+            const eventList = events => {
+                const list = doc.createElement('ol'); list.className = 'ae-list';
+                events.forEach(event => list.append(eventItem(event)));
+                return list;
+            };
+            if (state.actorKey) {
+                // One actor: what it proposed first, under its count (the whole history's where the host
+                // has it), then everything else it did.
+                const { proposals, other } = groupActorActivity(visible);
+                const proposalCount = totals?.proposals ?? proposals.length;
+                const otherCount = totals ? Math.max(0, totals.activity - totals.proposals) : other.length;
+                activity.append(text(doc, 'h3', t('gameDialogs.log.actors.proposalsHeading', 'Proposals ({{count}})', { count: proposalCount }), 'ae-subsection-title'));
+                const proposalList = eventList(proposals);
+                proposalList.setAttribute('data-actor-group', 'proposals');
+                if (!proposals.length) proposalList.append(text(doc, 'li', t('gameDialogs.log.actors.noProposals', 'No designs or agreements proposed.'), 'ae-empty'));
+                activity.append(proposalList);
+                activity.append(text(doc, 'h3', t('gameDialogs.log.actors.otherHeading', 'Other activity ({{count}})', { count: otherCount }), 'ae-subsection-title'));
+                const otherList = eventList(other);
+                otherList.setAttribute('data-actor-group', 'other');
+                if (!other.length) otherList.append(text(doc, 'li', t('gameDialogs.log.actors.noActivity', 'No activity matches this filter.'), 'ae-empty'));
+                activity.append(otherList);
+                if (actorHistory.hasMore && typeof loadMore === 'function') {
+                    const more = text(doc, 'button', t('lists.loadMore', 'Load more'), 'btn btn-sm ae-more'); more.type = 'button';
+                    more.setAttribute('data-actor-more', '');
+                    more.addEventListener('click', () => {
+                        const busy = root?.BusyControl;
+                        if (busy?.isBusy?.(more)) return;
+                        const work = busy?.track ? busy.track(more, loadMore) : loadMore();
+                        Promise.resolve(work).catch(error => root?.console?.error?.(`[${new Date().toISOString()}] [actors] the next page could not be read`, error));
+                    });
+                    activity.append(more);
+                    if (wasOnMore) more.focus?.({ preventScroll: true });
                 }
-                const assetUrl = ASSET_LINK[event.asset?.kind] && typeof assetHref === 'function' ? assetHref(event.asset, event.cityId, offerOf(event)) : null;
-                if (assetUrl) { const link = text(doc, 'a', t(...ASSET_LINK[event.asset.kind]), 'cb-link'); link.href = assetUrl; meta.append(link); }
-                if (event.transaction) {
-                    const transaction = text(doc, 'a', t('gameDialogs.log.actors.transaction', 'Transaction {{id}}', { id: short(event.transaction) }), 'cb-link cb-link--external ae-wallet');
-                    transaction.href = `https://explorer.solana.com/tx/${encodeURIComponent(event.transaction)}?cluster=devnet`;
-                    transaction.target = '_blank'; transaction.rel = 'noopener noreferrer';
-                    meta.append(transaction);
-                }
-                if (event.runId) {
-                    const run = text(doc, 'button', t('gameDialogs.log.actors.openRun', 'Run {{id}}', { id: short(event.runId) }), 'cb-link'); run.type = 'button'; run.addEventListener('click', () => openRun(event.runId)); meta.append(run);
-                }
-                if (event.model) meta.append(text(doc, 'span', t('gameDialogs.log.actors.eventModel', '{{model}}{{cost}}', { model: event.model, cost: event.modelCostUsd !== null ? ` · ${formatUsd(event.modelCostUsd)}` : '' }), 'cb-badge'));
-                item.append(meta);
-                const evidence = eventDetail(event);
-                if (evidence.rationale || evidence.transaction || evidence.provenance) {
-                    const more = doc.createElement('details'); more.append(text(doc, 'summary', t('gameDialogs.log.actors.evidence', 'Evidence')));
-                    if (evidence.rationale) more.append(text(doc, 'p', evidence.rationale));
-                    if (evidence.transaction) more.append(text(doc, 'p', t('gameDialogs.log.actors.transactionFull', 'Transaction: {{id}}', { id: evidence.transaction }), 'ae-provenance'));
-                    if (evidence.provenance) more.append(text(doc, 'pre', JSON.stringify(evidence.provenance, null, 2), 'ae-provenance'));
-                    item.append(more);
-                }
-                list.append(item);
-            });
+                renderRunDetail();
+                return;
+            }
+            const list = eventList(visible);
             if (!list.childElementCount) list.append(text(doc, 'li', t('gameDialogs.log.actors.noActivity', 'No activity matches this filter.'), 'ae-empty'));
             activity.append(list);
             renderRunDetail();
+        }
+
+        // One activity row of the Actors view: who did what, its subject, its transaction and run, and its evidence.
+        function eventItem(event) {
+            const item = doc.createElement('li'); item.className = event.ok ? 'ae-event' : 'ae-event is-failed';
+            const heading = t('gameDialogs.log.actors.eventHeading', '{{actor}} · {{action}}', { actor: event.actor.name, action: actionLabel(event.action.type, t) });
+            item.append(text(doc, 'strong', heading));
+            if (event.source === 'simulation') item.append(text(doc, 'span', t('gameDialogs.log.actors.sourceSimulation', 'Simulation'), 'cb-badge'));
+            const message = text(doc, 'span', activityMessage(event, t), 'ae-event-message');
+            const messageIds = event.message.match(contentIdPattern);
+            if (messageIds) message.title = messageIds.join(' · ');
+            item.append(message);
+            item.append(text(doc, 'time', formatWhen(event.recordedAt), 'ae-muted'));
+            const meta = doc.createElement('div'); meta.className = 'ae-meta';
+            if (ENTITY_LABELS[event.entity?.type] && event.entity.id) {
+                const entity = { type: event.entity.type, id: string(event.entity.id) };
+                const label = t(`gameDialogs.log.actors.entity.${entity.type}`, `${ENTITY_LABELS[entity.type]} {{id}}`, { id: shortCid(entity.id) });
+                if (typeof openEntity === 'function') {
+                    const button = text(doc, 'button', label, 'cb-link'); button.type = 'button';
+                    button.title = entity.id;
+                    // What the row is about: a host lists it as an object (activity-panel.js).
+                    button.setAttribute('data-entity-type', entity.type); button.setAttribute('data-entity-id', entity.id);
+                    button.addEventListener('click', () => openEntity(entity));
+                    meta.append(button);
+                } else {
+                    meta.append(text(doc, 'span', label));
+                }
+            }
+            const assetUrl = ASSET_LINK[event.asset?.kind] && typeof assetHref === 'function' ? assetHref(event.asset, event.cityId, offerOf(event)) : null;
+            if (assetUrl) { const link = text(doc, 'a', t(...ASSET_LINK[event.asset.kind]), 'cb-link'); link.href = assetUrl; meta.append(link); }
+            if (event.transaction) {
+                const transaction = text(doc, 'a', t('gameDialogs.log.actors.transaction', 'Transaction {{id}}', { id: short(event.transaction) }), 'cb-link cb-link--external ae-wallet');
+                transaction.href = `https://explorer.solana.com/tx/${encodeURIComponent(event.transaction)}?cluster=devnet`;
+                transaction.target = '_blank'; transaction.rel = 'noopener noreferrer';
+                meta.append(transaction);
+            }
+            if (event.runId) {
+                const run = text(doc, 'button', t('gameDialogs.log.actors.openRun', 'Run {{id}}', { id: short(event.runId) }), 'cb-link'); run.type = 'button'; run.addEventListener('click', () => openRun(event.runId)); meta.append(run);
+            }
+            if (event.model) meta.append(text(doc, 'span', t('gameDialogs.log.actors.eventModel', '{{model}}{{cost}}', { model: event.model, cost: event.modelCostUsd !== null ? ` · ${formatUsd(event.modelCostUsd)}` : '' }), 'cb-badge'));
+            // A proposed agreement's outcome so far (executed, expired, …), as the index reads it.
+            const outcome = event.action.type === 'propose' ? outcomeBadge(event.agreementStatus, t) : null;
+            if (outcome) meta.append(text(doc, 'span', outcome.label, `cb-badge cb-badge--${outcome.tone}`));
+            item.append(meta);
+            const evidence = eventDetail(event);
+            const attribution = attributionText(evidence.attribution, t);
+            if (evidence.rationale || evidence.transaction || evidence.provenance || attribution) {
+                const more = doc.createElement('details'); more.append(text(doc, 'summary', t('gameDialogs.log.actors.evidence', 'Evidence')));
+                if (attribution) more.append(text(doc, 'p', attribution, 'ae-provenance'));
+                if (evidence.rationale) more.append(text(doc, 'p', evidence.rationale));
+                if (evidence.transaction) more.append(text(doc, 'p', t('gameDialogs.log.actors.transactionFull', 'Transaction: {{id}}', { id: evidence.transaction }), 'ae-provenance'));
+                if (evidence.provenance) more.append(text(doc, 'pre', JSON.stringify(evidence.provenance, null, 2), 'ae-provenance'));
+                item.append(more);
+            }
+            return item;
         }
         search.addEventListener('input', () => { state.query = search.value; render(); });
         controller.addEventListener('change', () => {
@@ -585,8 +681,9 @@
             openRun,
             onRun: openRun,
             getSelection() { return { actorKey: state.actorKey, actor: selectedActor ? { ...selectedActor } : null, runId: runDetail?.runId || null }; },
-            setEvents(next) {
+            setEvents(next, { totals = null, hasMore = false } = {}) {
                 allEvents = newestFirst(next);
+                actorHistory = { totals: totals && typeof totals === 'object' ? totals : null, hasMore: Boolean(hasMore) };
                 if (state.actorKey && selectedActor) {
                     const selectedIdentities = [state.actorKey, selectedActor.id, selectedActor.wallet, selectedActor.name]
                         .filter(identity => identity !== null && identity !== undefined).map(String);
@@ -630,5 +727,5 @@
         else start();
     }
 
-    return { ACTION_LABELS, actionOptions, activityRowHtml, actorKey, backendBase, buildActorProfiles, eventDetail, eventsInvolvingActor, filterEvents, mount, newestFirst, normalizeEvent, runCostTotal };
+    return { ACTION_LABELS, actionOptions, activityRowHtml, actorKey, attributionText, backendBase, buildActorProfiles, eventDetail, eventsInvolvingActor, filterEvents, groupActorActivity, mount, newestFirst, normalizeEvent, runCostTotal };
 });

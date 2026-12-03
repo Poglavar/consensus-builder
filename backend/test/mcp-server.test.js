@@ -254,7 +254,7 @@ describe('Urban Game Theory MCP server', () => {
         expect(byName.ugt_bet_on_agreement.inputSchema.properties.side.enum).toEqual(['yes', 'no']);
         expect(Object.keys(byName.ugt_propose_agreement.inputSchema.properties)).toEqual(['agreement', 'expectedCid', 'designs', 'confirm']);
         expect(Object.keys(byName.ugt_publish_design.inputSchema.properties)).toEqual(['design', 'expectedCid', 'parcelSourceId', 'confirm']);
-        expect(Object.keys(byName.ugt_list_agreements.inputSchema.properties)).toEqual(['city', 'design', 'parcel', 'limit']);
+        expect(Object.keys(byName.ugt_list_agreements.inputSchema.properties)).toEqual(['city', 'design', 'parcel', 'author', 'limit']);
         expect(Object.keys(byName.ugt_pledge.inputSchema.properties)).toEqual(['agreementAccount', 'amountUsdc', 'confirm']);
         const ownership = byName.ugt_request_ownership.inputSchema;
         expect(Object.keys(ownership.properties)).toEqual(['serviceUrl', 'parcelUid', 'confirm']);
@@ -271,6 +271,13 @@ describe('Urban Game Theory MCP server', () => {
         const bad = await client.callTool({ name: 'ugt_list_agreements', arguments: { design: 'not-a-cid' } });
         expect(bad.isError).toBe(true);
         expect(tools.listAgreements).toHaveBeenCalledTimes(1);
+        // The Lists panel's author filter: the same text, passed to the index as it is.
+        const byAuthor = await client.callTool({ name: 'ugt_list_agreements', arguments: { city: 'london', author: 'affordabot' } });
+        expect(byAuthor.isError).not.toBe(true);
+        expect(tools.listAgreements).toHaveBeenLastCalledWith({ city: 'london', author: 'affordabot', limit: 20 });
+        const tooLong = await client.callTool({ name: 'ugt_list_agreements', arguments: { author: 'a'.repeat(256) } });
+        expect(tooLong.isError).toBe(true);
+        expect(tools.listAgreements).toHaveBeenCalledTimes(2);
     });
 
     it('requires confirm: true, a CID and whole lamports before a chain action reaches the tools', async () => {

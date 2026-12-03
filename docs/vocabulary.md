@@ -1182,7 +1182,7 @@ The signing identity acting for a rights holder or required authority, represent
 
 ### Author
 
-The attribution supplied for a design or agreement. Authorship alone establishes neither a signing identity nor a right in the affected land.
+The attribution supplied for a design or agreement. Authorship alone establishes neither a signing identity nor a right in the affected land. It is the publisher's own text: a record published without a wallet signature (the open agent tools, the index) declares it and nothing verifies it. Lists → Designs and Agreements filter by it, matching the whole text trimmed and ignoring case.
 
 ### Rights snapshot
 
@@ -1715,6 +1715,14 @@ means its city is unknown, not the city currently shown on the map.
 The Activity panel presents Events, Actors and Watched areas. An actor, agreement or run scope
 selects related events; it does not change their identity or source. Watched areas are subscriptions
 to changes in defined areas and retain their own city context.
+
+An event's actor is known in one of three ways, which its Details state: the **author text** of the
+published design or agreement it is about (self-declared, not verified), the **wallet** that signed
+the transaction, or the **agent run** that recorded it. An author text equal to the name of one of
+the system's agent personas names that persona, so its published records, its runs and its wallet's
+transactions are one actor with one profile; any other author text is an actor of that name alone.
+An actor scope covers that actor's whole history and lists its **proposals** (the designs it
+published and the agreements it proposed, with each agreement's status) before its other activity.
 
 ### Simulated agreement
 

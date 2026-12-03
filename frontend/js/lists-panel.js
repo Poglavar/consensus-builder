@@ -29,23 +29,52 @@
         const published = Date.parse(row.publishedAt);
         return Number.isFinite(published) ? published : Date.parse(row.mintedAt ?? row.createdAt);
     }
-    // onMap keeps only the rows applied to this browser's map (row.applied, Designs only).
-    function filterRows(rows, { search = '', publication = 'all', sort = 'newest', onMap = false } = {}) {
+    // A record's author text as the author filter compares it, here and in the index (GET /designs and
+    // GET /agreements ?author=): trimmed, ignoring case.
+    const authorKey = value => (typeof value === 'string' ? value.trim().toLocaleLowerCase() : '');
+    // onMap keeps only the rows applied to this browser's map (row.applied, Designs only); author only
+    // the rows whose author text equals it (Designs and Agreements: a plan has no author).
+    function filterRows(rows, { search = '', publication = 'all', sort = 'newest', onMap = false, author = '' } = {}) {
         const query = search.trim().toLocaleLowerCase();
+        const by = authorKey(author);
         const newest = row => { const at = timestampOf(row); return Number.isFinite(at) ? at : -Infinity; };
         return rows.filter(row => (!query || `${row.title} ${row.author || ''} ${row.cid || ''} ${row.key || ''}`.toLocaleLowerCase().includes(query))
+            && (!by || authorKey(row.author) === by)
             && (publication === 'all' || stageOf(row) === publication)
             && (!onMap || row.applied === true))
             .sort((a, b) => (sort === 'newest' ? newest(b) - newest(a) : 0) || a.title.localeCompare(b.title));
     }
     // One page of the public index. Explore has no city: its designs are those whose site meets the
     // visible area (area = getProposalCountAreaContext()), as the index matches a bbox.
-    function indexQuery(kind, { city, area = null, offset = 0 }) {
+    function indexQuery(kind, { city, area = null, offset = 0, author = '' }) {
         const params = new URLSearchParams({ limit: '50' });
         if (kind === 'designs' && area?.explore && area.bbox) params.set('bbox', area.bbox.join(','));
         else params.set('city', city);
         if (offset || kind !== 'designs') params.set('offset', String(offset));
+        if (kind !== 'plans' && author.trim()) params.set('author', author.trim());
         return params;
+    }
+    // The address of a list: ?lists=<designs|plans|agreements>, with &author=<text> while the Designs or
+    // Agreements list is filtered by author (beside the ?city= the list is of). Opening it opens that list.
+    const LIST_TABS = ['designs', 'plans', 'agreements'];
+    function linkFromSearch(search) {
+        let params;
+        try { params = new URLSearchParams(search || ''); } catch (_) { return null; }
+        const tab = params.get('lists');
+        if (!LIST_TABS.includes(tab)) return null;
+        const author = (params.get('author') || '').trim().slice(0, 255);
+        return { tab, author: tab === 'plans' ? '' : author };
+    }
+    // `href` with the list's address written while an author filter is on, and without it otherwise. The
+    // other parameters keep their spelling (?at= keeps its readable commas: world-entry-model.js).
+    function hrefWithList(href, { tab, author = '', open = true } = {}) {
+        const url = new URL(href);
+        const by = typeof author === 'string' ? author.trim() : '';
+        const kept = url.search.replace(/^\?/, '').split('&')
+            .filter(part => part && !['lists', 'author'].includes(part.split('=')[0]));
+        if (open && by && tab !== 'plans' && LIST_TABS.includes(tab)) kept.push(`lists=${encodeURIComponent(tab)}`, `author=${encodeURIComponent(by)}`);
+        url.search = kept.length ? `?${kept.join('&')}` : '';
+        return url.toString();
     }
     // The chain's plans and designs (ChainReader.catalog) that belong in this list, as the index
     // scopes its own: a plan by the city of its view (one with none everywhere, as stored plans are),
@@ -87,7 +116,8 @@
         const doc = win.document;
         const analysis = win.PlanAnalysisControls || require('./ui/plan-analysis-controls.js');
         // Where the rows are read from is the app-wide choice (chain/read-source.js), not a list filter.
-        const state = { tab: 'designs', search: '', publication: 'all', sort: 'newest', onMap: false,
+        // author: the author text the Designs and Agreements lists keep (authorKey), '' for all.
+        const state = { tab: 'designs', search: '', publication: 'all', sort: 'newest', onMap: false, author: '',
             // selecting: the tab whose rows show checkboxes; purpose: what they are for ('compare', or
             // 'plan': the designs of a plan, ticked here with all of them shown on the map); planBase:
             // the plan whose revision they make, if any.
@@ -128,7 +158,16 @@
             return [win.ReadSource.get(), reads('server') ? win.DesignSync.apiBase() : '', reads('chain') ? win.ChainReader.cluster() : '',
                 view?.explore ? view.key : city(), state.tab].join(':');
         };
-        const cacheKey = () => state.tab === 'designs' ? JSON.stringify([areaKey(), state.search.trim(), state.sort]) : areaKey();
+        // The author filter is the index's (GET /designs and /agreements ?author=); plans have none.
+        const authorFilter = () => (state.tab === 'plans' ? '' : state.author.trim());
+        const cacheKey = () => state.tab === 'designs' ? JSON.stringify([areaKey(), state.search.trim(), state.sort, authorFilter()])
+            : authorFilter() ? JSON.stringify([areaKey(), authorFilter()]) : areaKey();
+        // The address names the list while its author filter is on, so a copied address reopens it.
+        function writeAddress(open = true) {
+            if (!win.location?.href || !win.history?.replaceState) return;
+            const next = hrefWithList(win.location.href, { tab: state.tab, author: state.author, open });
+            if (next !== win.location.href) win.history.replaceState(win.history.state, '', next);
+        }
         const host = () => doc.getElementById({ designs: 'proposal-list-host', plans: 'plan-list-host', agreements: 'agreement-list-host' }[state.tab]);
         const opened = () => win.MapShell?.isOpen('proposals-sheet');
         // Applied to this browser's map, as its "Applied" badge says (proposals/display-state.js).
@@ -193,7 +232,7 @@
             const key = cacheKey(), kind = state.tab, previous = state.remote.get(key);
             if (previous?.pending) return previous.pending;
             if (previous && !more && !force) return Promise.resolve();
-            const location = { city: city(), area: area(), search: state.search.trim(), sort: state.sort };
+            const location = { city: city(), area: area(), search: state.search.trim(), sort: state.sort, author: authorFilter() };
             const base = win.DesignSync.apiBase(), scope = areaKey();
             // One feed per source read (chain/read-source.js): each row is marked with the source that listed it.
             const feeds = [
@@ -535,7 +574,7 @@
             const index = kind === 'designs' && win.DesignSync.localDesignIndex();
             const local = localRows(kind, index);
             // Already-read cards can be filtered immediately while the full search is in flight.
-            const fallback = kind === 'designs' && state.remote.get(JSON.stringify([areaKey(), '', 'newest']));
+            const fallback = kind === 'designs' && state.remote.get(JSON.stringify([areaKey(), '', 'newest', '']));
             const displayed = page && (!page.loading || page.feeds.some(feed => feed.rows.length)) ? page : fallback;
             // Each record once, with the sources that hold it (heldBy; ReadSource.unionRows).
             const union = displayed ? win.ReadSource.unionRows(displayed.feeds, displayed.union) : [];
@@ -545,7 +584,7 @@
             // Rows are marked by the sources that hold them whenever the chain is read: with Chain, its
             // rows say so beside this browser's own.
             const marked = reads('chain');
-            const visible = filterRows(rows, { ...state, onMap: kind === 'designs' && state.onMap }), list = host();
+            const visible = filterRows(rows, { ...state, author: authorFilter(), onMap: kind === 'designs' && state.onMap }), list = host();
             let cards = cardCaches.get(list);
             if (!cards) { cards = new Map(); cardCaches.set(list, cards); }
             const focused = list.contains(doc.activeElement) ? doc.activeElement : null;
@@ -806,10 +845,19 @@
                 select.value = state[key]; select.addEventListener('change', () => { state[key] = select.value; queryChanged(); });
                 wrap.append(select); fields.append(wrap);
             }
+            // Designs and agreements carry the author text their publisher wrote; plans have none.
+            if (state.tab !== 'plans') {
+                const wrap = node('label', '', t('modal.roadWidth.proposalList.filters.author'));
+                // A text field, not a second search box: the list's search stays the sheet's one searchbox.
+                const author = node('input'); author.type = 'text'; author.value = state.author;
+                author.dataset.listFilter = 'author'; author.autocomplete = 'off'; author.maxLength = 255;
+                author.addEventListener('input', () => { state.author = author.value; writeAddress(); queryChanged(); });
+                wrap.append(author); fields.append(wrap);
+            }
             filters.append(fields);
             const actions = node('div', 'cb-actions');
             actions.append(button(t('modal.roadWidth.proposalList.filters.reset'), () => {
-                state.search = ''; state.publication = 'all'; state.sort = 'newest'; state.onMap = false; controls(); queryChanged();
+                state.search = ''; state.publication = 'all'; state.sort = 'newest'; state.onMap = false; state.author = ''; writeAddress(); controls(); queryChanged();
             }, 'btn-quiet'));
             filters.append(actions); box.append(filters);
             // Where every tab reads from: the app-wide choice of Settings (chain/read-source.js), shown
@@ -849,6 +897,7 @@
             // as Open does; a sheet closed for anything else (a dialog, another selection) does not.
             doc.addEventListener('mapshell:sheetclosed', event => {
                 if (event.detail?.id !== 'proposals-sheet') return;
+                writeAddress(false);
                 ++previewSequence;
                 const pending = state.previewing; state.previewing = null;
                 if (state.hovering && !pending) win.clearProposalPreview();
@@ -883,8 +932,32 @@
                 el.setAttribute('aria-selected', String(active)); el.tabIndex = active ? 0 : -1;
                 doc.getElementById(el.getAttribute('aria-controls')).hidden = !active;
             }
-            controls(); renderActions(); renderRows();
+            controls(); renderActions(); renderRows(); writeAddress();
             return load();
+        }
+        // Opens a list from its address (linkFromSearch): that tab, filtered by the author it names,
+        // with the filters shown so the author field says so.
+        async function openLink(link) {
+            if (!link) return null;
+            state.author = link.author || '';
+            if (state.author) state.filtersOpen = true;
+            await win.i18n.translationsReady;
+            if (win.MapShell.isOpen('proposals-sheet')) return select(link.tab);
+            // Opening the sheet opens the list on state.tab (proposals/list-ui.js handleProposalSheetOpened).
+            state.tab = link.tab;
+            win.MapShell.openSheet('proposals-sheet');
+            return null;
+        }
+        // An address that names a list (?lists=…) opens it once the app has booted (map-core.js, which
+        // loads after this file: until it has, its appBooted event is awaited instead).
+        const bootLink = linkFromSearch(win.location?.search);
+        if (bootLink) {
+            const booted = () => (typeof win.whenAppBooted === 'function' ? win.whenAppBooted()
+                : new Promise(resolve => win.addEventListener('appBooted', resolve, { once: true })));
+            const openOnBoot = () => booted().then(() => openLink(bootLink))
+                .catch(error => win.console.error(`[${new Date().toISOString()}] [Lists] the list in the address could not be opened`, error));
+            if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', openOnBoot, { once: true });
+            else openOnBoot();
         }
         function refresh() { localLists.clear(); state.records.clear(); state.known.clear(); if (ready && opened()) { renderActions(); renderRows(); } }
         function drafts() {
@@ -897,7 +970,7 @@
             if (!win.MapShell.isOpen('proposals-sheet')) win.MapShell.openSheet('proposals-sheet');
             doc.querySelector(`[data-list-tab="${state.tab}"]`)?.focus();
         }
-        return { open: async () => { await win.i18n.translationsReady; init(); controls(); return select(state.tab); }, select, refresh, choosePlanDesigns, drafts, reviewDrafts };
+        return { open: async () => { await win.i18n.translationsReady; init(); controls(); return select(state.tab); }, select, refresh, choosePlanDesigns, drafts, reviewDrafts, openLink };
     }
-    return { stageOf, mergeRows, filterRows, indexQuery, chainRowsHere, browser };
+    return { stageOf, mergeRows, filterRows, indexQuery, linkFromSearch, hrefWithList, chainRowsHere, browser };
 });

@@ -5138,6 +5138,9 @@
                 "noActors": "Nenhum interveniente corresponde a este filtro.",
                 "noActivity": "Nenhuma atividade corresponde a este filtro.",
                 "chooseActor": "Escolha um interveniente para ver a respetiva atividade.",
+                "proposalsHeading": "Propostas ({{count}})",
+                "otherHeading": "Outra atividade ({{count}})",
+                "noProposals": "Nenhum projeto ou acordo proposto.",
                 "eventHeading": "{{actor}} · {{action}}",
                 "sourceSimulation": "Simulação",
                 "entity": {
@@ -5183,6 +5186,9 @@
                 "refundDonations": "Reembolsar um donativo",
                 "resultSuccess": "Resultado: sucesso",
                 "resultFailed": "Resultado: falha",
+                "attributionAuthor": "Identificado pelo autor escrito no registo (não verificado): {{author}}",
+                "attributionWallet": "Identificado pela carteira que assinou a transação",
+                "attributionRun": "Identificado pela execução do agente que o registou",
                 "actorFallback": "Interveniente",
                 "actor": "Interveniente:",
                 "model": "Modelo:",
@@ -6953,6 +6959,7 @@
         "showSimulation": "Mostrar atividade da simulação",
         "recentLimit": "Só estão carregados os {{count}} eventos mais recentes.",
         "scanWindow": "Os resultados filtrados pesquisam os {{count}} registos mais recentes de cada fonte.",
+        "actorWindow": "Só são lidos os {{count}} registos mais recentes deste interveniente por fonte.",
         "localSimulation": "O histórico da simulação é guardado neste dispositivo para a cidade atual."
     },
     "activityFeed": {

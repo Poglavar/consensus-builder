@@ -489,8 +489,8 @@ export function createUrbanGameTheoryTools({
             withQuery(apiBase, '/agent/activity', { limit, actor, source, action })
         ),
 
-        listAgreements: async ({ city, design, parcel, limit = 20 } = {}) => {
-            const result = await index().listAgreements({ city, design, parcel, limit });
+        listAgreements: async ({ city, design, parcel, author, limit = 20 } = {}) => {
+            const result = await index().listAgreements({ city, design, parcel, author, limit });
             return { ...result, agreements: result.agreements.map(row => ({ ...row, previewUrl: `${appOrigin}/agreements/${row.cid}` })) };
         },
         async listChainAgreements({ limit = 20 } = {}) {
