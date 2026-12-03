@@ -12,6 +12,8 @@ import { Keypair, PublicKey } from '@solana/web3.js';
 import { deriveLensSchemaPdas, SAS_PROGRAM_ID } from '../oracle/lens-schemas.js';
 import {
     announceLensMember,
+    fetchLensStatus,
+    normalizeServiceUrl,
     registrationMessage,
     signRegistration,
     verifyRegistration
@@ -136,6 +138,45 @@ describe('registration message and verification', () => {
         await expect(verify(signed(), { fetchStatus: async () => liveStatus({ key: Keypair.generate().publicKey.toBase58() }) })).rejects.toMatchObject({ code: 'service_mismatch', message: /key/ });
         await expect(verify(signed(), { fetchStatus: async () => liveStatus({ kind: 'court' }) })).rejects.toMatchObject({ code: 'service_mismatch', message: /kind/ });
         await expect(verify(signed(), { fetchStatus: async () => liveStatus({ dryRun: true }) })).rejects.toMatchObject({ code: 'service_mismatch', message: /dry-run/ });
+    });
+
+    it('blocks private, loopback, metadata, non-443, and DNS-rebound URLs and aborts oversized streams', async () => {
+        for (const bad of [
+            'https://127.0.0.1/lens',
+            'https://169.254.169.254/latest/meta-data',
+            'https://10.0.0.5/lens',
+            'https://[::1]/lens',
+            'https://localhost/lens',
+            'https://sub.localhost/lens',
+            'https://notary.example.test:8443/lens'
+        ]) {
+            expect(() => normalizeServiceUrl(bad), bad).toThrow(/public https/);
+        }
+
+        // DNS resolving to a private address must be blocked before opening a socket.
+        const requestImpl = vi.fn();
+        await expect(fetchLensStatus('https://notary.example.test', {
+            lookupImpl: async () => [{ address: '169.254.169.254', family: 4 }],
+            requestImpl
+        })).rejects.toThrow(/non-public address/);
+        expect(requestImpl).not.toHaveBeenCalled();
+
+        // Streaming response exceeding maxBytes is aborted early without buffering the rest.
+        let cancelled = false;
+        let chunksProduced = 0;
+        const stream = new ReadableStream({
+            pull(controller) {
+                chunksProduced += 1;
+                controller.enqueue(new Uint8Array(1024).fill(65));
+            },
+            cancel() { cancelled = true; }
+        });
+        await expect(fetchLensStatus('https://notary.example.test', {
+            maxBytes: 2048,
+            fetchImpl: async () => new Response(stream, { status: 200, headers: { 'content-type': 'application/json' } })
+        })).rejects.toThrow(/too large/);
+        expect(cancelled).toBe(true);
+        expect(chunksProduced).toBeLessThanOrEqual(4);
     });
 });
 

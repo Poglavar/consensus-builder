@@ -4,7 +4,8 @@
 // GET /area-monitors/:id - Get an area monitor with ownership breakdown
 // HEAD /area-monitors/:id - Check area monitor existence
 
-import { POSTGIS_SRID } from '../utils/helpers.js';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
+import { MAX_CELL_BBOX_KM2, POSTGIS_SRID, wgs84BboxAreaKm2 } from '../utils/helpers.js';
 import { createJsonBodyValidator, isPlainObject, validators } from '../utils/request-validation.js';
 import {
     buildOwnershipDetailBatchQuery,
@@ -18,32 +19,27 @@ const MIN_NAME_LENGTH = 3;
 const MAX_MONITORS_PER_IP = 20;
 const MAX_URL_LENGTH = 2048;
 const MAX_FINGERPRINT_LENGTH = 64;
+const MAX_POLYGON_VERTICES = 2000;
+const MAX_POLYGON_RINGS = 100;
+const MAX_MULTIPOLYGON_PARTS = 50;
+const DEFAULT_LIST_LIMIT = 100;
+const MAX_LIST_LIMIT = 200;
 
-// Lightweight in-memory rate limiter (no external dependency)
+function clientIpBucket(req) {
+    const address = String(req.ip || req.connection?.remoteAddress || '').trim();
+    return address ? ipKeyGenerator(address) : 'unknown';
+}
+
 function createRateLimiter({ windowMs, max, message }) {
-    const hits = new Map();
-    // Periodic cleanup to prevent memory leak
-    setInterval(() => {
-        const now = Date.now();
-        for (const [key, entry] of hits) {
-            if (now - entry.start > windowMs) hits.delete(key);
-        }
-    }, windowMs).unref();
-
-    return (req, res, next) => {
-        const key = req.ip || req.connection?.remoteAddress || 'unknown';
-        const now = Date.now();
-        let entry = hits.get(key);
-        if (!entry || now - entry.start > windowMs) {
-            entry = { start: now, count: 0 };
-            hits.set(key, entry);
-        }
-        entry.count++;
-        if (entry.count > max) {
-            return res.status(429).json(message);
-        }
-        next();
-    };
+    return rateLimit({
+        windowMs,
+        limit: max,
+        standardHeaders: true,
+        legacyHeaders: false,
+        keyGenerator: clientIpBucket,
+        validate: { trustProxy: false },
+        message
+    });
 }
 
 function validateRing(ring) {
@@ -73,6 +69,45 @@ function validateGeoJSONPolygon(polygon) {
         );
     }
     return false;
+}
+
+function validatePolygonBounds(polygon) {
+    if (!validateGeoJSONPolygon(polygon)) {
+        return 'Invalid polygon. Expected a valid GeoJSON Polygon with a closed ring.';
+    }
+    const parts = polygon.type === 'Polygon' ? [polygon.coordinates] : polygon.coordinates;
+    if (parts.length > MAX_MULTIPOLYGON_PARTS) {
+        return `Polygon has too many parts (max ${MAX_MULTIPOLYGON_PARTS}).`;
+    }
+    let ringCount = 0;
+    let vertexCount = 0;
+    let minLng = Infinity;
+    let minLat = Infinity;
+    let maxLng = -Infinity;
+    let maxLat = -Infinity;
+    for (const part of parts) {
+        ringCount += part.length;
+        if (ringCount > MAX_POLYGON_RINGS) {
+            return `Polygon has too many rings (max ${MAX_POLYGON_RINGS}).`;
+        }
+        for (const ring of part) {
+            vertexCount += ring.length;
+            if (vertexCount > MAX_POLYGON_VERTICES) {
+                return `Polygon has too many vertices (max ${MAX_POLYGON_VERTICES}).`;
+            }
+            for (const [lng, lat] of ring) {
+                if (lng < minLng) minLng = lng;
+                if (lng > maxLng) maxLng = lng;
+                if (lat < minLat) minLat = lat;
+                if (lat > maxLat) maxLat = lat;
+            }
+        }
+    }
+    const areaKm2 = wgs84BboxAreaKm2(minLng, minLat, maxLng, maxLat);
+    if (!(areaKm2 <= MAX_CELL_BBOX_KM2)) {
+        return `Polygon extent too large (max ${MAX_CELL_BBOX_KM2} km²).`;
+    }
+    return null;
 }
 
 function normalizeParcelId(parcelId) {
@@ -113,8 +148,9 @@ const areaMonitorCreateBodyValidator = createJsonBodyValidator({
         polygon: {
             required: false,
             validate: validators.optional(validators.custom((value) => {
-                if (!validateGeoJSONPolygon(value)) {
-                    return validators.fail('Invalid polygon. Expected a valid GeoJSON Polygon with a closed ring.');
+                const error = validatePolygonBounds(value);
+                if (error) {
+                    return validators.fail(error);
                 }
                 return validators.ok(value);
             }))
@@ -199,15 +235,22 @@ function buildOverlayGeometryQuery() {
         WITH monitor_geom AS (
             SELECT ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON($1), 4326), ${POSTGIS_SRID}) AS geom
         ),
-        clipped AS (
-            SELECT
-                'HR-' || p.maticni_broj_ko || '-' || p.broj_cestice AS parcel_id,
-                ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_Intersection(p.geom, mg.geom)), 3)) AS clipped_geom
+        candidates AS (
+            SELECT p.maticni_broj_ko, p.broj_cestice, p.geom
             FROM parcel p
             CROSS JOIN monitor_geom mg
             WHERE p.current = true
               AND p.geom && mg.geom
               AND ST_Intersects(p.geom, mg.geom)
+            ORDER BY p.maticni_broj_ko, p.broj_cestice
+            LIMIT ${MAX_PARCELS}
+        ),
+        clipped AS (
+            SELECT
+                'HR-' || c.maticni_broj_ko || '-' || c.broj_cestice AS parcel_id,
+                ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_Intersection(c.geom, mg.geom)), 3)) AS clipped_geom
+            FROM candidates c
+            CROSS JOIN monitor_geom mg
         )
         SELECT
             parcel_id,
@@ -231,6 +274,7 @@ function buildMonitorParcelIdsQuery() {
           AND p.geom && mg.geom
           AND ST_Intersects(p.geom, mg.geom)
         ORDER BY p.maticni_broj_ko, p.broj_cestice
+        LIMIT ${MAX_PARCELS}
     `;
 }
 
@@ -333,8 +377,10 @@ export function setupAreaMonitorsRoute(app, pool) {
             } = req.validatedBody;
             const monitorCityId = areaMonitorCityAt(polygon, cityId);
 
-            // Resolve creator IP (trust proxy is configured in index.js)
-            const creatorIp = req.ip || req.connection?.remoteAddress || null;
+            // Resolve creator IP (trust proxy is configured in index.js) and bucket IPv6 allocations
+            // so host-bit rotation cannot bypass the per-IP monitor cap.
+            const rawIp = String(req.ip || req.connection?.remoteAddress || '').trim();
+            const creatorIp = rawIp ? ipKeyGenerator(rawIp) : null;
 
             // Rate limit: max monitors per IP
             if (creatorIp) {
@@ -380,11 +426,17 @@ export function setupAreaMonitorsRoute(app, pool) {
     // GET /area-monitors
     app.get('/area-monitors', readLimiter, async (req, res) => {
         try {
+            const rawLimit = Number.parseInt(String(req.query?.limit ?? DEFAULT_LIST_LIMIT), 10);
+            const rawOffset = Number.parseInt(String(req.query?.offset ?? 0), 10);
+            const limit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, MAX_LIST_LIMIT) : DEFAULT_LIST_LIMIT;
+            const offset = Number.isFinite(rawOffset) && rawOffset >= 0 ? rawOffset : 0;
+
             const { rows } = await pool.query(`
                 SELECT id, name, parcel_count, created_at, updated_at
                 FROM area_monitor
                 ORDER BY updated_at DESC, id DESC
-            `);
+                LIMIT $1 OFFSET $2
+            `, [limit, offset]);
 
             res.json({
                 monitors: rows.map(row => ({

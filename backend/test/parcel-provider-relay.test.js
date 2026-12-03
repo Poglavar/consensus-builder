@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import express from 'express';
+import request from 'supertest';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
+import { encodeCustomSource } from '../parcels/custom-source-config.js';
 import { parcelSourceCatalog } from '../parcels/sources.js';
 import { createProviderRelayFetch, fetchParcelProviderRelay, validateParcelProviderRelayRequest } from '../parcels/provider-relay.js';
 import { createBrowserProviderFetch } from '../parcels/browser-source-runtime.js';
@@ -404,4 +407,83 @@ it('allows the official RGZ proxy only when its nested URL names the fixed cadas
         const bad=descriptor.proxyEndpoint+'?'+new URLSearchParams({url:target});
         expect(()=>validateParcelProviderRelayRequest(descriptor.id,{url:bad},{sources:[descriptor]})).toThrow();
     }
+});
+
+describe('custom.* parcel relay isolation and rate limiting', () => {
+    const customEndpoint = 'https://public.example/FeatureServer/0';
+    const customId = encodeCustomSource({
+        adapter: 'arcgis',
+        endpoint: customEndpoint,
+        metricSrid: 32633,
+        idField: 'parcelid',
+        objectIdField: 'OBJECTID',
+        idType: 'string',
+        outFields: ['parcelid', 'OBJECTID']
+    });
+
+    it('isolates custom.* concurrency so saturating custom slots cannot starve catalog sources', async () => {
+        process.env.OSS_PUBLIC_ACCESS_TOKEN = 'server-secret';
+        let releaseCustom;
+        const relayFetch = vi.fn(validated => (
+            validated.custom
+                ? new Promise(resolve => { releaseCustom = () => resolve(new Response('custom-ok', { status: 200 })); })
+                : Promise.resolve(new Response('catalog-ok', { status: 200 }))
+        ));
+        const router = createParcelProviderRelayRouter({
+            sources: [dgu],
+            relayFetch,
+            maxConcurrent: 2,
+            maxQueued: 0,
+            customMaxConcurrent: 1,
+            customMaxQueued: 0
+        });
+
+        const firstCustom = invokeRelayHandler(router, customId, { url: `${customEndpoint}/query?where=1%3D1&f=geojson` });
+        await Promise.resolve(); await Promise.resolve();
+
+        const secondCustom = await invokeRelayHandler(router, customId, { url: `${customEndpoint}/query?where=1%3D1&f=geojson` });
+        expect(secondCustom.statusCode).toBe(503);
+
+        // Catalog traffic remains unaffected while the custom pool is full.
+        const catalog = await invokeRelayHandler(router, dgu.id, { url: `${dgu.endpoint}?service=WFS&token=browser-relay` });
+        expect(catalog.statusCode).toBe(200);
+        expect(Buffer.concat(catalog.chunks).toString()).toBe('catalog-ok');
+
+        releaseCustom();
+        expect((await firstCustom).statusCode).toBe(200);
+    });
+
+    it('rate-limits custom.* POST requests per IP without limiting catalog sources', async () => {
+        process.env.OSS_PUBLIC_ACCESS_TOKEN = 'server-secret';
+        const relayFetch = vi.fn(async () => new Response('ok', { status: 200 }));
+        const app = express();
+        app.use('/parcel-provider-relay', createParcelProviderRelayRouter({
+            sources: [dgu],
+            relayFetch,
+            customRateLimitMax: 1,
+            customRateLimitWindowMs: 60000
+        }));
+
+        const first = await request(app)
+            .post(`/parcel-provider-relay/${customId}`)
+            .send({ url: `${customEndpoint}/query?where=1%3D1&f=geojson` });
+        expect(first.status).toBe(200);
+
+        const limited = await request(app)
+            .post(`/parcel-provider-relay/${customId}`)
+            .send({ url: `${customEndpoint}/query?where=1%3D1&f=geojson` });
+        expect(limited.status).toBe(429);
+        expect(limited.headers['cache-control']).toBe('no-store');
+        expect(limited.body.code).toBe('parcel-provider-relay-rate-limited');
+
+        // Catalog POST requests are not affected by the custom.* rate limiter.
+        const catalog1 = await request(app)
+            .post(`/parcel-provider-relay/${dgu.id}`)
+            .send({ url: `${dgu.endpoint}?service=WFS&token=browser-relay` });
+        const catalog2 = await request(app)
+            .post(`/parcel-provider-relay/${dgu.id}`)
+            .send({ url: `${dgu.endpoint}?service=WFS&token=browser-relay` });
+        expect(catalog1.status).toBe(200);
+        expect(catalog2.status).toBe(200);
+    });
 });

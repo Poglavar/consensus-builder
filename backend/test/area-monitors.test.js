@@ -866,4 +866,93 @@ describe('GET /area-monitors/:id/overlay', () => {
         expect(res.status).toBe(500);
         expect(res.body).toEqual({ error: 'Failed to fetch area monitor overlay.' });
     });
+
+    it('bounds overlay spatial intersections with LIMIT 400 before clipping', async () => {
+        pool.setResults([
+            { rows: [{ id: 1, polygon: buildPolygon() }], rowCount: 1 },
+            { rows: [], rowCount: 0 }
+        ]);
+
+        const res = await request(app).get('/area-monitors/1/overlay');
+        expect(res.status).toBe(200);
+        const overlaySql = pool.getCalls()[1].sql;
+        expect(overlaySql).toContain('LIMIT 400');
+    });
+});
+
+describe('area monitor DoS bounds and pagination', () => {
+    it('rejects polygons exceeding the 100 km² bbox limit and vertex cap', async () => {
+        const hugePolygon = {
+            type: 'Polygon',
+            coordinates: [[[15.0, 45.0], [17.0, 45.0], [17.0, 47.0], [15.0, 47.0], [15.0, 45.0]]]
+        };
+        const hugeRes = await request(app)
+            .post('/area-monitors')
+            .send({ name: 'Huge Monitor', polygon: hugePolygon, parcelIds: ['HR-339318-1'] });
+        expect(hugeRes.status).toBe(400);
+        expect(hugeRes.body.error).toContain('100 km²');
+
+        const ring = Array.from({ length: 2001 }, (_, idx) => [
+            15.9 + (idx % 100) * 0.00001,
+            45.79 + Math.floor(idx / 100) * 0.00001
+        ]);
+        ring.push(ring[0]);
+        const denseRes = await request(app)
+            .post('/area-monitors')
+            .send({
+                name: 'Dense Monitor',
+                polygon: { type: 'Polygon', coordinates: [ring] },
+                parcelIds: ['HR-339318-1']
+            });
+        expect(denseRes.status).toBe(400);
+        expect(denseRes.body.error).toContain('too many vertices');
+        expect(pool.getCalls()).toHaveLength(0);
+    });
+
+    it('buckets IPv6 /56 allocations for both the create limiter and per-IP creator count', async () => {
+        app.set('trust proxy', true);
+        const successResults = [];
+        for (let i = 1; i <= 10; i += 1) {
+            successResults.push({ rows: [{ cnt: 0 }], rowCount: 1 });
+            successResults.push({ rows: [{ id: i, name: `IPv6 ${i}`, created_at: '2026-03-28T12:00:00.000Z' }], rowCount: 1 });
+        }
+        pool.setResults(successResults);
+
+        for (let i = 1; i <= 10; i += 1) {
+            const res = await request(app)
+                .post('/area-monitors')
+                .set('X-Forwarded-For', `2001:db8:abcd:0012::${i}`)
+                .send({ name: `IPv6 Monitor ${i}`, polygon: buildPolygon(), parcelIds: [`HR-339318-${i}`] });
+            expect(res.status).toBe(201);
+        }
+
+        // Same /56 allocation with a rotated host suffix must hit the shared limiter and bucketed IP.
+        const limited = await request(app)
+            .post('/area-monitors')
+            .set('X-Forwarded-For', '2001:db8:abcd:0012:ffff::99')
+            .send({ name: 'IPv6 Monitor 11', polygon: buildPolygon(), parcelIds: ['HR-339318-11'] });
+        expect(limited.status).toBe(429);
+        const firstCreatorIp = pool.getCalls()[0].params[0];
+        const secondCreatorIp = pool.getCalls()[2].params[0];
+        expect(firstCreatorIp).toBe(secondCreatorIp);
+        expect(firstCreatorIp).toContain('/56');
+    });
+
+    it('caps parcel expansion query and paginates GET /area-monitors', async () => {
+        pool.setResults([
+            { rows: [buildMonitorRow()], rowCount: 1 },
+            { rows: [{ parcel_id: 'HR-339318-7396' }], rowCount: 1 },
+            { rows: [], rowCount: 0 }
+        ]);
+        const detail = await request(app).get('/area-monitors/1');
+        expect(detail.status).toBe(200);
+        expect(pool.getCalls()[1].sql).toContain('LIMIT 400');
+
+        pool.setResult({ rows: [], rowCount: 0 });
+        const list = await request(app).get('/area-monitors?limit=9999&offset=10');
+        expect(list.status).toBe(200);
+        const listCall = pool.getCalls().at(-1);
+        expect(listCall.sql).toContain('LIMIT $1 OFFSET $2');
+        expect(listCall.params).toEqual([200, 10]);
+    });
 });

@@ -3,7 +3,7 @@
 // SAS schema definitions (GET /lenses/schemas) so clients agree on payload bytes.
 
 import { Connection } from '@solana/web3.js';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { listLensMembers, registerLensMember } from '../oracle/lens-directory.js';
 import { describeLensSchemas, SAS_PROGRAM_ID } from '../oracle/lens-schemas.js';
 import {
@@ -16,13 +16,19 @@ import {
 
 const log = (message) => console.log(`[${new Date().toISOString()}] [lenses] ${message}`);
 
+function clientKey(req) {
+    const address = String(req.ip || '').trim();
+    return address ? ipKeyGenerator(address) : 'unknown';
+}
+
 export function setupLensesRoute(app, pool, {
     readAccounts = null,
-    fetchStatus = fetchLensStatus,
+    fetchStatus = null,
     nowSeconds = () => Math.floor(Date.now() / 1000),
     allowHttp = false,
     registrationLimit = 20
 } = {}) {
+    const probeStatus = fetchStatus || ((serviceUrl) => fetchLensStatus(serviceUrl, { allowHttp }));
     let reader = readAccounts;
     const accounts = addresses => {
         reader ??= connectionAccountReader(new Connection(process.env.SOLANA_RPC_URL || 'https://api.devnet.solana.com', 'confirmed'));
@@ -40,11 +46,17 @@ export function setupLensesRoute(app, pool, {
     };
 
     // Each attempt costs an RPC read and an outbound probe, so attempts are rate limited per client.
-    const limiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: registrationLimit, standardHeaders: 'draft-7', legacyHeaders: false });
+    const limiter = rateLimit({
+        windowMs: 60 * 60 * 1000,
+        limit: registrationLimit,
+        standardHeaders: 'draft-7',
+        legacyHeaders: false,
+        keyGenerator: clientKey
+    });
     const register = async (req, res) => {
         res.set('Cache-Control', 'no-store');
         try {
-            const registration = await verifyRegistration(req.body || {}, { nowSeconds: nowSeconds(), readAccounts: accounts, fetchStatus, allowHttp });
+            const registration = await verifyRegistration(req.body || {}, { nowSeconds: nowSeconds(), readAccounts: accounts, fetchStatus: probeStatus, allowHttp });
             const member = await registerLensMember(pool, registration);
             if (!member) {
                 return res.status(409).json({ error: 'replayed_registration', message: 'a registration signed at the same time or later is already stored; sign a fresh one' });

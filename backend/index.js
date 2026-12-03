@@ -6,7 +6,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { embeddableStatic } from './utils/embeddable-static.js';
 import { uploadStaticHeaders } from './utils/upload-static-headers.js';
-import { privateUploadGuard } from './utils/private-upload-guard.js';
+import { privateUploadGuard, PUBLIC_UPLOAD_DIRS } from './utils/private-upload-guard.js';
 import { setupSharedPlanSessionsRoute } from './routes/shared-plan-sessions.js';
 import rateLimit from 'express-rate-limit';
 import path from 'path';
@@ -434,7 +434,10 @@ export function createApp({
     // same-origin resource policy blocked every cross-origin <img> of them. See utils/embeddable-static.js.
     // uploadStaticHeaders: nosniff everywhere, and non-image/model/JSON files only as downloads.
     const uploadsRoot = path.resolve('uploads');
-    app.use('/uploads', privateUploadGuard, embeddableStatic, uploadStaticHeaders, express.static(uploadsRoot));
+    app.use('/uploads', privateUploadGuard);
+    for (const dir of PUBLIC_UPLOAD_DIRS) {
+        app.use(`/uploads/${dir}`, embeddableStatic, uploadStaticHeaders, express.static(path.join(uploadsRoot, dir)));
+    }
     app.use('/images', embeddableStatic, uploadStaticHeaders, express.static(path.join(uploadsRoot, 'images')));
 
     app.use((req, res, next) => {

@@ -1,4 +1,5 @@
 import express from 'express';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { parcelSourceCatalog } from '../parcels/sources.js';
 import { fetchParcelProviderRelay, validateParcelProviderRelayRequest, validatedManualRedirect, relayError } from '../parcels/provider-relay.js';
 
@@ -80,14 +81,20 @@ async function streamResponse(upstream, res, maxBytes, controller, { manualRedir
     } finally { controller.signal.removeEventListener('abort', abortRead); reader.releaseLock(); }
 }
 
-export function createParcelProviderRelayRouter({ sources = parcelSourceCatalog.sources, relayFetch = fetchParcelProviderRelay,
-    // The relay only forwards to catalog sources and has no per-visitor request limit: one map view
-    // reads dozens of cells. The in-flight cap only bounds open sockets on this host.
-    maxConcurrent = 64, maxQueued = 512, queueTimeoutMs = 30000 } = {}) {
+function createConcurrencyPool({ maxConcurrent, maxQueued, queueTimeoutMs }) {
     if (!Number.isSafeInteger(maxConcurrent) || maxConcurrent < 1 || !Number.isSafeInteger(maxQueued) || maxQueued < 0
-        || !Number.isSafeInteger(queueTimeoutMs) || queueTimeoutMs < 1) throw new TypeError('Invalid parcel provider relay concurrency limits.');
+        || !Number.isSafeInteger(queueTimeoutMs) || queueTimeoutMs < 1) {
+        throw new TypeError('Invalid parcel provider relay concurrency limits.');
+    }
     let active = 0;
     const waiting = [];
+    function releaseSlot() {
+        const entry = waiting.shift();
+        if (!entry) { active--; return; }
+        clearTimeout(entry.timer);
+        entry.signal.removeEventListener('abort', entry.abort);
+        entry.resolve(releaseSlot);
+    }
     function acquire(signal) {
         if (signal.aborted) return Promise.reject(relayError(499, 'Parcel provider request was cancelled.'));
         if (active < maxConcurrent) { active++; return Promise.resolve(releaseSlot); }
@@ -103,15 +110,44 @@ export function createParcelProviderRelayRouter({ sources = parcelSourceCatalog.
             waiting.push(entry);
         });
     }
-    function releaseSlot() {
-        const entry = waiting.shift();
-        if (!entry) { active--; return; }
-        clearTimeout(entry.timer);
-        entry.signal.removeEventListener('abort', entry.abort);
-        entry.resolve(releaseSlot);
-    }
+    return { acquire };
+}
+
+function customClientKey(req) {
+    const address = String(req.ip || '').trim();
+    return address ? ipKeyGenerator(address) : 'unknown';
+}
+
+export function createParcelProviderRelayRouter({ sources = parcelSourceCatalog.sources, relayFetch = fetchParcelProviderRelay,
+    // Catalog sources have no per-visitor request limit: one map view reads dozens of cells.
+    // Visitor-supplied custom.* sources get a separate smaller pool and per-IP rate limit so they
+    // can never starve fixed catalog providers.
+    maxConcurrent = 64, maxQueued = 512, queueTimeoutMs = 30000,
+    customMaxConcurrent = 4, customMaxQueued = 16,
+    customRateLimitWindowMs = 60000, customRateLimitMax = 60, customRateLimiter = null } = {}) {
+    const catalogPool = createConcurrencyPool({ maxConcurrent, maxQueued, queueTimeoutMs });
+    const customPool = createConcurrencyPool({ maxConcurrent: customMaxConcurrent, maxQueued: customMaxQueued, queueTimeoutMs });
+    const customLimiter = customRateLimiter || rateLimit({
+        windowMs: customRateLimitWindowMs,
+        limit: customRateLimitMax,
+        standardHeaders: true,
+        legacyHeaders: false,
+        keyGenerator: customClientKey,
+        handler: (_req, res) => {
+            res.setHeader('cache-control', 'no-store');
+            res.status(429).json({
+                error: 'Too many custom parcel source requests. Try again later.',
+                code: 'parcel-provider-relay-rate-limited'
+            });
+        }
+    });
+    const maybeLimitCustom = (req, res, next) => (
+        typeof req.params?.sourceId === 'string' && req.params.sourceId.startsWith('custom.')
+            ? customLimiter(req, res, next)
+            : next()
+    );
     const router = express.Router();
-    router.post(RELAY_PATH, express.json({ limit: '32kb', strict: true }), async (req, res) => {
+    router.post(RELAY_PATH, maybeLimitCustom, express.json({ limit: '32kb', strict: true }), async (req, res) => {
         let validated;
         const declaredRequestBytes = Number(req.get?.('content-length'));
         if (Number.isFinite(declaredRequestBytes) && declaredRequestBytes > 32 * 1024) return sendError(res, relayError(413));
@@ -147,8 +183,9 @@ export function createParcelProviderRelayRouter({ sources = parcelSourceCatalog.
         req.once('aborted', cancel);
         res.once('close', () => { if (!res.writableEnded) cancel(); });
         let release;
+        const pool = validated.custom ? customPool : catalogPool;
         try {
-            release = await acquire(controller.signal);
+            release = await pool.acquire(controller.signal);
             const upstream = await relayFetch(validated, { signal: controller.signal });
             if (controller.signal.aborted) { await upstream.body?.cancel().catch(() => {}); throw relayError(504, 'Parcel provider request timed out.'); }
             await streamResponse(upstream, res, validated.maxResponseBytes, controller, {

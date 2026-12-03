@@ -7,6 +7,7 @@ import { PublicKey } from '@solana/web3.js';
 import { getBase58Decoder } from '@solana/kit';
 import { verifyWalletSignature } from '../lens/identity/devnet-registry.js';
 import { LENS_MEMBER_KINDS } from '../lens/member.js';
+import { createPublicSourceFetch, validatePublicSourceUrl } from '../parcels/public-source-fetch.js';
 import { deriveLensSchemaPdas, SAS_PROGRAM_ID } from './lens-schemas.js';
 
 export const LENS_REGISTRATION_TITLE = 'Urban Game Theory lens member registration v1';
@@ -48,6 +49,17 @@ export function normalizeServiceUrl(value, { allowHttp = false } = {}) {
     }
     if (url.protocol !== 'https:' && !(allowHttp && url.protocol === 'http:')) refuse(400, 'bad_request', 'serviceUrl must be https');
     if (url.username || url.password || url.search || url.hash) refuse(400, 'bad_request', 'serviceUrl must not carry credentials, a query or a fragment');
+    if (!allowHttp) {
+        const host = url.hostname.toLowerCase();
+        if (host === 'localhost' || host.endsWith('.localhost')) {
+            refuse(400, 'bad_request', 'serviceUrl must be a public https URL');
+        }
+        try {
+            validatePublicSourceUrl(url.toString());
+        } catch {
+            refuse(400, 'bad_request', 'serviceUrl must be a public https URL on port 443');
+        }
+    }
     return url.toString().replace(/\/+$/, '');
 }
 
@@ -145,12 +157,63 @@ export async function verifyRegistration(input, { nowSeconds, readAccounts, fetc
     return { ...registration, credential };
 }
 
-// Server side probe: GET <serviceUrl>/lens/status, no redirects, 5 s, JSON only, small bodies.
-export async function fetchLensStatus(serviceUrl, { fetchImpl = fetch, timeoutMs = 5000, maxBytes = 64 * 1024 } = {}) {
-    const response = await fetchImpl(`${serviceUrl}/lens/status`, { redirect: 'error', signal: AbortSignal.timeout(timeoutMs), headers: { accept: 'application/json' } });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+async function readBoundedText(response, maxBytes) {
+    const declared = response.headers?.get?.('content-length');
+    if (declared !== null && declared !== undefined && /^\d+$/.test(declared) && Number(declared) > maxBytes) {
+        await response.body?.cancel?.().catch(() => {});
+        throw new Error('status response too large');
+    }
+    if (response.body && typeof response.body.getReader === 'function') {
+        const reader = response.body.getReader();
+        const chunks = [];
+        let bytes = 0;
+        try {
+            for (;;) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                const buf = Buffer.from(value);
+                bytes += buf.length;
+                if (bytes > maxBytes) {
+                    await reader.cancel().catch(() => {});
+                    throw new Error('status response too large');
+                }
+                chunks.push(buf);
+            }
+        } finally {
+            reader.releaseLock();
+        }
+        return Buffer.concat(chunks).toString('utf8');
+    }
     const body = await response.text();
-    if (body.length > maxBytes) throw new Error('status response too large');
+    if (Buffer.byteLength(body, 'utf8') > maxBytes) throw new Error('status response too large');
+    return body;
+}
+
+// Server side probe: GET <serviceUrl>/lens/status, no redirects, 5 s, JSON only, small bodies.
+// Production probes route through createPublicSourceFetch to block private IPs, DNS rebinding,
+// redirects, and oversized streaming responses before buffering.
+export async function fetchLensStatus(serviceUrl, {
+    fetchImpl = null,
+    lookupImpl,
+    requestImpl,
+    timeoutMs = 5000,
+    maxBytes = 64 * 1024,
+    allowHttp = false
+} = {}) {
+    const normalized = normalizeServiceUrl(serviceUrl, { allowHttp });
+    const target = `${normalized}/lens/status`;
+    const response = !allowHttp && !fetchImpl
+        ? await createPublicSourceFetch({ lookupImpl, requestImpl, maxBytes, timeoutMs, maxRedirects: 0 })(target, {
+            redirect: 'error',
+            headers: { accept: 'application/json' }
+        })
+        : await (fetchImpl || fetch)(target, {
+            redirect: 'error',
+            signal: AbortSignal.timeout(timeoutMs),
+            headers: { accept: 'application/json' }
+        });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const body = await readBoundedText(response, maxBytes);
     return JSON.parse(body);
 }
 
