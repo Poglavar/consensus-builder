@@ -103,19 +103,24 @@ export function createMapPreviewService({ pool, cacheDir = METADATA_DIR, load = 
         return null;
     }
 
-    async function prepare(value) {
+    // A preview already stored, or one rendered now. With `store: false` (the disk is below the
+    // upload floor) a new render is answered as `{ buffer }` and nothing is written: a preview is a
+    // cache, so a full disk costs a render per request, never a preview.
+    async function prepare(value, { store = true } = {}) {
         const cids = previewCids(value);
         const key = previewKey(cids);
         const manifest = path.join(cacheDir, `${key}.json`);
         const cached = await readCache(manifest);
         if (cached) return cached;
-        if (active.has(key)) return active.get(key);
+        const slot = store ? key : `${key}:unstored`;
+        if (active.has(slot)) return active.get(slot);
         if (active.size >= maxQueued) throw failure(503, 'Preview rendering is busy. Please retry.');
         const pending = limiter.run(async () => {
             const found = await load(pool, cids);
             if (cids.some(cid => !found.has(cid))) throw failure(404, 'A shared design was not found.');
             const buffer = await renderWithRetry(cids.map(cid => found.get(cid)));
-            const { fileName, imagePath } = save(buffer, key);
+            if (!store) return { buffer, cids, width: PREVIEW_WIDTH, height: PREVIEW_HEIGHT };
+            const { fileName, imagePath } = await save(buffer, key);
             const record = { fileName, imagePath, width: PREVIEW_WIDTH, height: PREVIEW_HEIGHT };
             await fs.mkdir(cacheDir, { recursive: true });
             const temporary = `${manifest}.${randomUUID()}.tmp`;
@@ -127,8 +132,8 @@ export function createMapPreviewService({ pool, cacheDir = METADATA_DIR, load = 
             }
             return record;
         });
-        active.set(key, pending);
-        try { return await pending; } finally { active.delete(key); }
+        active.set(slot, pending);
+        try { return await pending; } finally { active.delete(slot); }
     }
     return { prepare };
 }

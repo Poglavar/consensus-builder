@@ -33,6 +33,24 @@ function uploadFilesystem(dir, statfs) {
     }
 }
 
+// Free bytes on the filesystem holding `dir` (throws when it cannot be read).
+function uploadFreeBytes(dir, statfs) {
+    const stats = uploadFilesystem(dir, statfs);
+    return Number(stats.bavail) * Number(stats.bsize);
+}
+
+/**
+ * Whether the filesystem holding `dir` has at least `minFreeBytes` free, for a writer that can do
+ * without writing (a cache): false when it is below the floor or cannot be read.
+ */
+export function uploadDiskHasHeadroom(dir, { minFreeBytes = UPLOAD_MIN_FREE_BYTES, statfs = fs.statfsSync } = {}) {
+    try { return uploadFreeBytes(dir, statfs) >= minFreeBytes; }
+    catch (error) {
+        console.error(`[${new Date().toISOString()}] Upload disk check failed for ${dir}:`, error);
+        return false;
+    }
+}
+
 /**
  * Middleware refusing an upload (507) when the filesystem holding `dir` has less than `minFreeBytes`
  * free. `statfs` is injectable for tests.
@@ -41,8 +59,7 @@ export function requireUploadDiskHeadroom(dir, { minFreeBytes = UPLOAD_MIN_FREE_
     return (req, res, next) => {
         let free;
         try {
-            const stats = uploadFilesystem(dir, statfs);
-            free = Number(stats.bavail) * Number(stats.bsize);
+            free = uploadFreeBytes(dir, statfs);
         } catch (error) {
             console.error(`[${new Date().toISOString()}] Upload disk check failed for ${dir}:`, error);
             return res.status(503).json({ error: 'Uploads are unavailable right now.', code: 'upload-disk-check-failed' });

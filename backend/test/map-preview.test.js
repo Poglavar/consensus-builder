@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createMapPreviewService } from '../thumbnails/map-preview.js';
@@ -137,11 +137,55 @@ describe('map preview service', () => {
         await pending;
     });
 
+    it('renders without storing when told the disk is below its floor, and stores nothing', async () => {
+        const dir = await cacheDir();
+        const { service, save } = fixture({ cacheDir: dir });
+        const record = await service.prepare([CID_B, CID_A], { store: false });
+        expect(record).toEqual({ buffer: Buffer.from('png'), cids: [CID_A, CID_B], width: 1200, height: 630 });
+        expect(save).not.toHaveBeenCalled();
+        expect(await readdir(dir)).toEqual([]);
+        // With room again, the same set is stored as before.
+        const stored = await service.prepare([CID_A, CID_B]);
+        expect(stored.fileName).toMatch(/\.png$/);
+        expect(save).toHaveBeenCalledOnce();
+    });
+
     it('rejects invalid CID lists before loading source designs', async () => {
         const f = fixture({ cacheDir: await cacheDir() });
         for (const value of [[], ['not-a-cid'], [CID_A, null], 'cid']) {
             await expect(f.service.prepare(value)).rejects.toMatchObject({ status: 400 });
         }
         expect(f.load).not.toHaveBeenCalled();
+    });
+
+    it('awaits async save implementations and persists their resolved fileName and imagePath', async () => {
+        const dir = await cacheDir();
+        const files = new Set();
+        const save = vi.fn(async (_buffer, key) => {
+            await Promise.resolve();
+            const fileName = `${key}.png`;
+            files.add(fileName);
+            return { fileName, imagePath: `/uploads/images/${fileName}` };
+        });
+        const f = fixture({ cacheDir: dir, files, save });
+        const record = await f.service.prepare([CID_A]);
+        expect(record.fileName).toMatch(/\.png$/);
+        expect(record.imagePath).toBe(`/uploads/images/${record.fileName}`);
+        const restarted = fixture({ cacheDir: dir, files });
+        await expect(restarted.service.prepare([CID_A])).resolves.toEqual(record);
+        expect(restarted.render).not.toHaveBeenCalled();
+    });
+
+    it('propagates async save failures without writing a corrupt manifest', async () => {
+        const dir = await cacheDir();
+        const save = vi.fn(async () => {
+            await Promise.resolve();
+            throw new Error('disk write failed');
+        });
+        const f = fixture({ cacheDir: dir, save });
+        await expect(f.service.prepare([CID_A])).rejects.toThrow('disk write failed');
+        const retry = fixture({ cacheDir: dir });
+        await expect(retry.service.prepare([CID_A])).resolves.toMatchObject({ width: 1200, height: 630 });
+        expect(retry.render).toHaveBeenCalledOnce();
     });
 });
