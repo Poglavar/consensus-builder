@@ -57,11 +57,6 @@ The six GeoJSON files above are committed in this folder as the canonical recons
 corrections (`cadastral-snap.json`, `street-footprints.json`, `streets-fit.json`) are committed beside
 them, keyed by the design keys of `borovje-designs.mjs`.
 
-The [published building footprints](data/published-fitted-buildings.json) contain the eleven
-fitted rings whose design IDs are recorded in [the captured ground](ground/upu-borovje.json).
-The builder checks the fit to within 1e-12 degrees and writes the recorded coordinates into
-the designs. This preserves their content IDs across CPU architectures.
-
 ## What gets created in the app
 
 The official plan, **UPU Borovje – zona jug**, is 22 designs (all dated 23 June 2026, the plan's public
@@ -81,10 +76,10 @@ draft) and one agreement over them, in this order:
   nothing is generated). Heights = floors × 3.5 m per the plan's provedbena pravila: PP-1 P+3, PP-2 P+4,
   PP-3 P+8 (tower), PP-4 P+5. Each is content on its plot (`goal: buildings`, typology `single` for the
   geometry editor): it never takes ground of its own. The traced envelope (površina za smještaj zgrade)
-  is where a building may stand; its above-ground floor area is capped at kisn × the plot (PP-1 1.5,
-  PP-2 1.7, PP-3 1.6, PP-4 2.1). A slab filling its whole envelope at full height exceeds the cap on
-  every plot, so each is shortened along its length about its centre (`flat-plan.mjs`
-  `fitToFloorAreaLimit`): the eleven hold 64,076 m² against a cap of 64,141 m². The rest of each plot is
+  is where a building may stand, and each slab fills it as sheet 4 draws it. At the plan's etažnost that
+  is 82,103 m² of above-ground floor area, more than the plan's own cap of kisn × the plot (PP-1 1.5,
+  PP-2 1.7, PP-3 1.6, PP-4 2.1; 64,141 m² over the eleven plots); each building's description states
+  both. The rest of each plot is
   green ground (`geometry.surroundings`, treatment `green`), so the old ground and trees on it go.
 - **6 park designs** (5× Z1 + the central R2 recreation zone — modeled as a park until a dedicated
   playground/sports-field structure kind exists), each exactly its plot.

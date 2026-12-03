@@ -11,7 +11,7 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { buildBorovjeTopology, roadDefinitionFor } from './plan-topology.mjs';
-import { fitBuildingsToPlots, fitToFloorAreaLimit } from './flat-plan.mjs';
+import { fitBuildingsToPlots } from './flat-plan.mjs';
 import { buildingFeature, openBlock, streetSideOf, summarize } from '../../backend/scripts/lib/borovje-alternatives.mjs';
 
 const turf = createRequire(new URL('../../backend/package.json', import.meta.url))('@turf/turf');
@@ -240,24 +240,16 @@ function layoutDesign(layout) {
 
 // A building is content on its plot (goal 'buildings'): a freeform 'single' would take ground of its
 // own and cut the plot a second time. The typology stays single for the geometry editor.
-// The plan's envelope (površina za smještaj zgrade) is where a building may stand; its floor area is
-// capped by kisn on the plot. A slab filling its whole envelope at full height exceeds that cap on ten
-// of the eleven plots, so each building is shortened along its length to the cap (flat-plan.mjs
-// fitToFloorAreaLimit). The rest of the plot is green ground: the plan's plots are landscaped around
-// the slabs, and the old ground and trees on them do not stay.
-function buildingDesign(building, plot, publishedRing) {
+// The slab is drawn as sheet 4 draws it: the whole traced envelope (površina za smještaj zgrade) at the
+// plan's etažnost, inside its plot. At full height that is more floor area than kisn × the plot allows
+// on every plot; the description states both. The rest of the plot is green ground: the plan's plots
+// are landscaped around the slabs, and the old ground and trees on them do not stay.
+function buildingDesign(building, plot) {
     const rule = PP_RULES[building.pp] || {};
     const height = Math.round(building.floors * FLOOR_HEIGHT_M * 10) / 10;
-    const fit = fitToFloorAreaLimit({ name: building.name, geometry: building.geometry, plot: plot.geometry, floors: building.floors, kisn: rule.kisn }, turf);
-    const [fittedRing] = fit.geometry.coordinates;
-    const matchesFootprint = fit.geometry.type === 'Polygon' && fit.geometry.coordinates.length === 1
-        && publishedRing?.length === fittedRing.length
-        && fittedRing.every((point, i) => point.length === publishedRing[i].length
-            && point.every((value, axis) => Math.abs(value - publishedRing[i][axis]) <= 1e-12));
-    if (!matchesFootprint) {
-        throw new Error(`${building.name}: fitted geometry differs from its published ring beyond roundoff`);
-    }
-    const footprintM2 = Math.round(fit.footprintM2);
+    if (building.geometry.type !== 'Polygon') throw new Error(`${building.name}: the fitted footprint is not one polygon`);
+    const footprintM2 = Math.round(turf.area(feature(building.geometry)));
+    const limitM2 = rule.kisn ? Math.round(rule.kisn * turf.area(feature(plot.geometry))) : null;
     return {
         key: building.key,
         record: {
@@ -265,11 +257,9 @@ function buildingDesign(building, plot, publishedRing) {
             title: `UPU Borovje – zgrada ${building.name} [${building.pp}]`,
             description: `Kazeta ${building.name}, pravilo provedbe [${building.pp}]: ${rule.etaznost}`
                 + ` (${building.floors} nadzemnih etaža${rule.kisn ? `, kisn ${rule.kisn}` : ''}),`
-                + ` površina za smještaj zgrade ${building.areaM2} m².`
-                + (fit.factor < 1
-                    ? ` Tlocrt ${footprintM2} m² skraćen je uzduž zgrade tako da nadzemna bruto površina`
-                        + ` (${Math.round(fit.floorAreaM2)} m²) ne prelazi kisn × površina čestice (${Math.round(fit.limitM2)} m²).`
-                    : ` Tlocrt ${footprintM2} m², nadzemna bruto površina ${Math.round(fit.floorAreaM2)} m² (najviše ${Math.round(fit.limitM2)} m²).`)
+                + ` Tlocrt je cijela površina za smještaj zgrade (${footprintM2} m²),`
+                + ` nadzemna bruto površina ${footprintM2 * building.floors} m²`
+                + (limitM2 ? ` (kisn × površina čestice dopušta ${limitM2} m²).` : '.')
                 + ' Ostatak građevne čestice je zelena površina.'
                 + ' Izvedeno iz kartografskog prikaza 4. Način i uvjeti gradnje,'
                 + ' UPU Borovje – zona jug (prijedlog plana za javnu raspravu, 2026).',
@@ -280,7 +270,7 @@ function buildingDesign(building, plot, publishedRing) {
                 buildings: [{
                     type: 'Feature',
                     properties: { type: 'proposedBuildingSingle', height, rotation: 0, block: `UPU Borovje ${building.name}` },
-                    geometry: { type: 'Polygon', coordinates: [structuredClone(publishedRing)] }
+                    geometry: structuredClone(building.geometry)
                 }],
                 surroundings: { treatment: 'green', polygon: structuredClone(plot.geometry) }
             },
@@ -361,7 +351,7 @@ function urbanBlockDesigns(state) {
 
 /** The official plan at the current version: two streets, three parcel layouts, eleven buildings, six parks. */
 export async function officialPlan() {
-    const [state, published] = await Promise.all([borovjeState(), data('published-fitted-buildings.json')]);
+    const state = await borovjeState();
     return {
         key: PLAN_KEYS.official,
         title: 'UPU Borovje – zona jug',
@@ -373,7 +363,7 @@ export async function officialPlan() {
         designs: [
             ...state.roads.map(roadDesign),
             ...state.layouts.map(layoutDesign),
-            ...state.buildings.map(building => buildingDesign(building, plotOf(state, building.key), published.buildings[building.name])),
+            ...state.buildings.map(building => buildingDesign(building, plotOf(state, building.key))),
             ...state.parks.map(parkDesign)
         ]
     };

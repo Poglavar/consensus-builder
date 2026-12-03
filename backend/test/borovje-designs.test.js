@@ -169,24 +169,25 @@ describe('officialPlan', () => {
         expect(layout.site).toEqual(state.layouts[1].pool);
         expect(layout.parcelLayout.plots.map(plot => plot.geometry)).toEqual(state.layouts[1].plots.map(plot => plot.geometry));
         expect(layout.description).toContain(state.layouts[1].plots.map(plot => plot.name).join(', '));
-        // A building is content on its plot, its height the floors at 3.5 m, its floor area at most
-        // kisn × its plot (shortened inside the traced envelope where the envelope holds more), and the
-        // rest of its plot green ground.
+        // A building is content on its plot: the whole traced envelope as sheet 4 draws it, its height
+        // the floors at 3.5 m, the rest of its plot green ground. Its description gives its floor area
+        // and the plan's cap (kisn × the plot), which the full envelope at full height exceeds.
         const building = byKey.get('m1-3');
         const traced = state.buildings.find(item => item.key === 'm1-3');
         expect(building.goal).toBe('buildings');
         const plots = new Map(plotsOf(state).map(plot => [plot.key, plot.geometry]));
         const kisn = { 'PP-1': 1.5, 'PP-2': 1.7, 'PP-3': 1.6, 'PP-4': 2.1 };
+        let floorAreaM2 = 0;
         for (const item of state.buildings) {
             const record = byKey.get(item.key);
-            const footprint = record.geometry.buildings[0].geometry;
             expect(record.geometry.surroundings, item.key).toEqual({ treatment: 'green', polygon: plots.get(item.key) });
-            expect(area(footprint) * item.floors, item.key).toBeLessThanOrEqual(kisn[item.pp] * area(plots.get(item.key)));
-            const outside = turf.difference(feature(footprint), feature(item.geometry));
-            expect(outside ? area(outside.geometry) : 0, item.key).toBeLessThan(0.05);
+            expect(record.geometry.buildings[0].geometry, item.key).toEqual(item.geometry);
+            const footprintM2 = Math.round(area(item.geometry));
+            floorAreaM2 += footprintM2 * item.floors;
+            expect(record.description, item.key).toContain(`(${footprintM2} m²), nadzemna bruto površina ${footprintM2 * item.floors} m²`);
+            expect(record.description, item.key).toContain(`dopušta ${Math.round(kisn[item.pp] * area(plots.get(item.key)))} m²`);
         }
-        // Every envelope but M1-3's holds more than its limit; M1-3's is shortened by about 3.4 %.
-        expect(area(building.geometry.buildings[0].geometry) / area(traced.geometry)).toBeGreaterThan(0.96);
+        expect(floorAreaM2).toBe(82103);
         expect(building.buildingProposal.parameters).toMatchObject({ floors: traced.floors, height: Math.round(traced.floors * 3.5 * 10) / 10, typology: 'single' });
         expect(building.title).toBe(`UPU Borovje – zgrada ${traced.name} [${traced.pp}]`);
         expect(byKey.get('r2-1').title).toContain('rekreacija');
@@ -241,11 +242,11 @@ describe('the scripts\' command lines (dry runs and usage only)', () => {
         const plan = await officialPlan();
         const objects = planObjects(plan);
         for (const object of objects) expect(result.stdout).toContain(` ${object.content.goal} ${object.cid} `);
-        // The committed ground file was captured over exactly these designs (published 2026-11-06).
+        // The committed ground file was captured over exactly these designs.
         const ground = JSON.parse(fs.readFileSync(path.join(DIR, 'ground', 'upu-borovje.json'), 'utf8'));
         expect(ground.designCids).toEqual(objects.map(object => object.cid));
         const agreement = planAgreement(plan, objects, ground);
-        expect(result.stdout).toContain(`upu-borovje: agreement ${agreement.cid} "UPU Borovje – zona jug" over 22 designs, 31 input parcels, 56 outputs`);
+        expect(result.stdout).toContain(`upu-borovje: agreement ${agreement.cid} "UPU Borovje – zona jug" over 22 designs, 31 input parcels, 38 outputs`);
         expect(fs.existsSync(path.join(HOME, '.config'))).toBe(false);
     }, 120_000);
 
