@@ -71,11 +71,13 @@ published**.
 | Drafted | The top street as a plan in the app | Open (item 3) |
 | Published | The plan public, with its evidence | Open (item 4) |
 
-What the first two districts show: hardly any house passes outright, and what stands in the way
-is a neighbour. Built to its street's storey cap, 79% of Havering's 31,754 listed houses cross
-the light plane of the plot beside them and 43% that of a plot on another street; both can be
-waived by that plot's owner. 351 are excluded (built before 1918, or listed), and 27 are clear.
-Harrow, as far as it is mapped: 81% and 47% of 5,326 houses, 65 excluded, 96 clear.
+What the first two districts show: what stands in the way is a neighbour. Built to its street's
+storey cap, 80% of Havering's 27,927 listed houses cross the light plane of the plot beside them
+and 42% that of a plot on another street; both can be waived by that plot's owner. 265 are
+excluded (built before 1918, or listed) and 2,246 fail no test (8%). Harrow, as far as it is
+mapped: 81% and 49% of 3,759 houses, 25 excluded, 346 failing none (9%). The league takes the two
+ceiling tests as met, since a design states no ceiling height; the app's own check leaves them
+unknown, so there no building reads "meets" yet.
 
 ## Open items
 
@@ -86,19 +88,21 @@ Harrow, as far as it is mapped: 81% and 47% of 5,326 houses, 65 excluded, 96 cle
    fields. They are the register `energy-certificates` of the shared API, beside Colouring Britain
    (`api/scripts/import-energy-certificates.js` in `cadastre-data`), imported for Havering, Barnet
    and Harrow, so the building facts give these dates with no change here. Of the listed houses
-   66% are dated in Havering and 84% in Harrow. Still open:
+   65% are dated in Havering and 85% in Harrow. The certificates also say what each home is, so a
+   building of flats is not listed as a house. Still open:
    - Dates the certificates do not give. A home with no certificate has none, and the band
      1900–1929 does not say which side of 1918 a house stands on. So the pre-1918 exclusion is
-     undecided for 41% of Havering's listed houses, and the historic limit for nearly all of them,
-     since it asks the date of every building within reach. Payoff of a second source of dates:
-     houses that can read "clear". Effort: not yet looked into.
+     undecided for 41% of Havering's listed houses. (The historic limit, which asks the date of
+     every building within reach, is undecided only on streets whose cap is four storeys or more:
+     a house of three passes it either way.) Payoff of a second source of dates: more houses that
+     can read "clear". Effort: not yet looked into.
    - More districts. Effort per district: the certificate service's download for its local
      authority (signed in with GOV.UK One Login; the link comes by email) and one import run on
      the server from a copy without the address fields; Ordnance Survey's open address points
      (620 MB) are read once for the homes' places. The whole of England and Wales at once (about
      3 GB zipped) needs an import that does not hold the homes in memory.
    - Building outlines. A district is only as complete as its outlines in OpenStreetMap: Harrow
-     has 11,033 where at least 59,000 homes hold a certificate, so 588 of its 808 streets show
+     has 11,033 where at least 59,000 homes hold a certificate, so 603 of its 808 streets show
      fewer than ten houses and are not listed. Payoff of a second source of outlines: the rest of
      such districts. Effort: not yet looked into.
    - Local prices. The league prices every street at London's one sale price (18,729 pounds per
