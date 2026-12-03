@@ -82,7 +82,9 @@ The per-council import below stays the fallback. Any tile-store failure other th
 caller's own cancellation (unreachable, an HTTP error, a hash mismatch, more than 400 tiles
 for one query) answers that query from the council archives and reports a `source-fallback`
 progress event; after a store failure the import serves queries for 5 minutes before the
-store is tried again.
+store is tried again. Each store file (the manifest, an index or ID shard, a tile) is read once
+for every query that needs it, and no query's cancellation ends that read: a cancelled query
+only stops waiting, so a superseded view cannot fail a lookup made at the same moment.
 
 Build, assemble and upload a release from the current routing manifest (about 5 GB in
 165,000 files for England and Wales; the cut is restartable per council and can run as

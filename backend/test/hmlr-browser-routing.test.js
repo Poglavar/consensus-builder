@@ -280,6 +280,42 @@ describe('HMLR tile store', () => {
         } finally { await t.cleanup(); }
     });
 
+    // A view is cancelled whenever the map moves on; a lookup made at the same moment reads the same
+    // manifest and tiles. The cancelled view must not fail that read for the other query: it once did,
+    // and the store was then given up for the council archives (whole districts) for five minutes.
+    it('a cancelled view leaves a query that shares its tile reads on the tiles', async () => {
+        const t = await withTiles();
+        try {
+            // Store responses wait at a gate and fail as fetch does when their request is aborted.
+            let open;
+            const opened = new Promise(resolve => { open = resolve; });
+            const fetchImpl = async (url, options = {}) => {
+                if (!String(url).startsWith('https://tiles.example/')) return t.f.fetchImpl(url, options);
+                await new Promise((resolve, reject) => {
+                    opened.then(resolve);
+                    options.signal?.addEventListener('abort', () => reject(options.signal.reason), { once: true });
+                });
+                return t.tilesFetch(url, options);
+            };
+            const progress = [];
+            const source = t.tiles({ fetchImpl, onProgress: detail => progress.push(detail) });
+            const view = new AbortController();
+            const superseded = source.queryBounds(views()[0], { signal: view.signal });
+            const wanted = ['1001', '1002'].map(id);
+            const lookup = source.queryIds(wanted);
+            await wait();
+            view.abort();
+            await expect(superseded).rejects.toMatchObject({ name: 'AbortError' });
+            open();
+            expect(await lookup).toEqual(await t.tiles().queryIds(wanted));
+            expect(progress.filter(detail => detail.phase === 'source-fallback')).toEqual([]);
+            expect(t.f.archiveCalls.length).toBe(0);
+            // The view's own reads went on to completion: asked again, it is answered from the tiles.
+            expect(await source.queryBounds(views()[0])).toEqual(await t.tiles().queryBounds(views()[0]));
+            expect(t.f.archiveCalls.length).toBe(0);
+        } finally { await t.cleanup(); }
+    });
+
     it('refuses a tile whose bytes do not match the release and falls back', async () => {
         const t = await withTiles();
         try {

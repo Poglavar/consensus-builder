@@ -35,6 +35,17 @@ export function nativeEnvelope([west, south, east, north]) {
     return [Math.min(...xs) - CONTEXT_PAD_M, Math.min(...ys) - CONTEXT_PAD_M, Math.max(...xs) + CONTEXT_PAD_M, Math.max(...ys) + CONTEXT_PAD_M];
 }
 
+// Lets one cancelled query stop waiting without cancelling the shared work it was waiting for.
+export function untilCancelled(promise, signal) {
+    if (!signal) return promise;
+    if (signal.aborted) return Promise.reject(signal.reason);
+    return new Promise((resolve, reject) => {
+        const cancel = () => reject(signal.reason);
+        signal.addEventListener('abort', cancel, { once: true });
+        promise.then(resolve, reject).finally(() => signal.removeEventListener('abort', cancel));
+    });
+}
+
 export function createHmlrTileReader({ manifestUrl, snapshotId, fetchImpl, maxQueryTiles = MAX_QUERY_TILES }) {
     let base;
     try { base = new URL(manifestUrl); } catch { throw new Error('Invalid HMLR tile manifest URL.'); }
@@ -43,11 +54,15 @@ export function createHmlrTileReader({ manifestUrl, snapshotId, fetchImpl, maxQu
     const tiles = new Map(), pending = new Map();
     let manifestPromise;
 
-    async function verifiedBytes(url, expected, signal, limit = MAX_TILE_BYTES) {
+    // Every file of the store is read once for all the queries that need it (the manifest, an index
+    // or ID shard, a tile), so no one query's cancellation may end the read: it runs to its own
+    // timeout, and a cancelled query only stops waiting for it (untilCancelled). A read tied to the
+    // first asker's signal failed the others with that abort, which then counted as a store failure.
+    async function verifiedBytes(url, expected, limit = MAX_TILE_BYTES) {
         const timeout = AbortSignal.timeout(FETCH_TIMEOUT_MS);
         let response;
-        try { response = await fetchImpl(url, { signal: signal ? AbortSignal.any([signal, timeout]) : timeout, redirect: 'follow' }); }
-        catch (error) { if (signal?.aborted) throw signal.reason; throw upstreamError(`HMLR tile store is unavailable (${error.message}).`, timeout.aborted ? 504 : 502); }
+        try { response = await fetchImpl(url, { signal: timeout, redirect: 'follow' }); }
+        catch (error) { throw upstreamError(`HMLR tile store is unavailable (${error.message}).`, timeout.aborted ? 504 : 502); }
         if (!response.ok) { await response.body?.cancel().catch(() => {}); throw upstreamError(`HMLR tile store answered HTTP ${response.status}.`, 502); }
         const bytes = new Uint8Array(await response.arrayBuffer());
         if (bytes.byteLength > limit) throw upstreamError('HMLR tile store file exceeds its byte limit.', 502);
@@ -61,7 +76,7 @@ export function createHmlrTileReader({ manifestUrl, snapshotId, fetchImpl, maxQu
 
     function getManifest(signal) {
         if (!manifestPromise) manifestPromise = (async () => {
-            const manifest = json(await verifiedBytes(base.href, null, signal, MAX_MANIFEST_BYTES));
+            const manifest = json(await verifiedBytes(base.href, null, MAX_MANIFEST_BYTES));
             if (manifest?.schemaVersion !== 1 || manifest.kind !== 'hmlr-tiles' || manifest.format !== HMLR_TILE_FORMAT
                 || manifest.policy !== HMLR_BROWSER_GROUND_POLICY || manifest.tileSizeM !== HMLR_TILE_SIZE_M
                 || manifest.indexShardTiles !== HMLR_INDEX_SHARD_TILES || manifest.partial !== false
@@ -73,36 +88,42 @@ export function createHmlrTileReader({ manifestUrl, snapshotId, fetchImpl, maxQu
             if (snapshotId !== undefined && manifest.sourceRelease !== snapshotId) throw upstreamError('HMLR tile release was cut from a different archive edition.', 502);
             return manifest;
         })().catch(error => { manifestPromise = null; throw error; });
-        return manifestPromise;
+        // Its waiters report a failure; one that every waiter has left fails unobserved.
+        manifestPromise.catch(() => {});
+        return untilCancelled(manifestPromise, signal);
     }
 
-    async function shared(key, load) {
+    // One read per file, shared by every query waiting for it; `signal` only ends this caller's wait.
+    async function shared(key, load, signal) {
         if (tiles.has(key)) { const value = tiles.get(key); tiles.delete(key); tiles.set(key, value); return value; }
-        if (pending.has(key)) return pending.get(key);
-        const task = load().then(value => {
-            tiles.set(key, value);
-            while (tiles.size > TILE_CACHE_SIZE) tiles.delete(tiles.keys().next().value);
-            return value;
-        }).finally(() => pending.delete(key));
-        pending.set(key, task);
-        return task;
+        if (!pending.has(key)) {
+            const task = load().then(value => {
+                tiles.set(key, value);
+                while (tiles.size > TILE_CACHE_SIZE) tiles.delete(tiles.keys().next().value);
+                return value;
+            }).finally(() => pending.delete(key));
+            // Its waiters report a failure; a read every waiter has left fails unobserved.
+            task.catch(() => {});
+            pending.set(key, task);
+        }
+        return untilCancelled(pending.get(key), signal);
     }
     async function indexShard(manifest, e, n, signal) {
         const shard = indexShardKey(e, n), expected = manifest.indexes[shard];
         if (!expected) return {};
-        return shared(`index:${shard}`, async () => gzJson(await verifiedBytes(`${root}index/${shard}.json.gz`, expected, signal)).tiles);
+        return shared(`index:${shard}`, async () => gzJson(await verifiedBytes(`${root}index/${shard}.json.gz`, expected)).tiles, signal);
     }
     // Decoded features of one tile; a tile no parcel touches is simply empty.
     async function tile(manifest, e, n, signal) {
         const key = tileKey(e, n), entry = (await indexShard(manifest, e, n, signal))[key];
         if (!entry) return [];
         return shared(`tile:${key}`, async () => {
-            const content = gzJson(await verifiedBytes(`${root}tiles/${key}.json.gz`, { sha256: entry[0], bytes: entry[1] }, signal));
+            const content = gzJson(await verifiedBytes(`${root}tiles/${key}.json.gz`, { sha256: entry[0], bytes: entry[1] }));
             if (content.format !== HMLR_TILE_FORMAT || content.tile?.[0] !== e || content.tile?.[1] !== n || content.rows.length !== entry[2]) {
                 throw upstreamError('HMLR tile content disagrees with its index.', 502);
             }
             return content.rows.map(decodeTileRow);
-        });
+        }, signal);
     }
     async function tilesInRanges(manifest, ranges, signal) {
         const keys = new Map();
@@ -155,7 +176,7 @@ export function createHmlrTileReader({ manifestUrl, snapshotId, fetchImpl, maxQu
             const shards = new Map(await Promise.all(buckets.map(async bucket => {
                 const expected = manifest.ids[bucket];
                 if (!expected) return [bucket, {}];
-                return [bucket, await shared(`ids:${bucket}`, async () => gzJson(await verifiedBytes(`${root}ids/${bucket}.json.gz`, expected, signal)).ids)];
+                return [bucket, await shared(`ids:${bucket}`, async () => gzJson(await verifiedBytes(`${root}ids/${bucket}.json.gz`, expected)).ids, signal)];
             })));
             const ranges = [], listed = new Set();
             for (const id of nativeIds) {

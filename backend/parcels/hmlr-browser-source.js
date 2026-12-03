@@ -11,7 +11,7 @@ import { parseGmlParcels } from './gml-parcel-reader.js';
 import { createHmlrArchiveScopeBuilder, validateHmlrArchiveScope, hmlrArchiveScopeIntersects, hmlrArchiveScopesShareCell } from './hmlr-archive-scope.js';
 import { HMLR_BROWSER_GROUND_POLICY, HMLR_BROWSER_GROUND_PREFIX, HMLR_BROWSER_GROUND_SOURCE,
     createHmlrBrowserGroundEngine } from './hmlr-browser-ground.js';
-import { createHmlrTileReader } from './hmlr-tile-reader.js';
+import { createHmlrTileReader, untilCancelled } from './hmlr-tile-reader.js';
 
 const MAX_ARCHIVE_BYTES = 128 * 1024 * 1024;
 const MAX_GML_BYTES = 1024 * 1024 * 1024;
@@ -361,17 +361,6 @@ function idleWatchdog(idleMs, message) {
     return Object.freeze({ signal: controller.signal,
         touch() { if (controller.signal.aborted) return; clearTimeout(timer); arm(); },
         clear() { clearTimeout(timer); } });
-}
-
-// Lets one cancelled query stop waiting without cancelling the shared work it was waiting for.
-function untilCancelled(promise, signal) {
-    if (!signal) return promise;
-    if (signal.aborted) return Promise.reject(signal.reason);
-    return new Promise((resolve, reject) => {
-        const cancel = () => reject(signal.reason);
-        signal.addEventListener('abort', cancel, { once: true });
-        promise.then(resolve, reject).finally(() => signal.removeEventListener('abort', cancel));
-    });
 }
 
 async function* withBatchWriteBackpressure(chunks, drainWrites) {
