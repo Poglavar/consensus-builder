@@ -1089,7 +1089,7 @@
         const raw = proposal?.typologyType || proposal?.buildingProposal?.typologyType
             || proposal?.buildingProposal?.parameters?.typology || fallback;
         const typology = normalizeGoal(raw);
-        return ['single', 'row', 'parcelBased', 'block'].includes(typology)
+        return ['single', 'row', 'parcelBased', 'block', 'growth'].includes(typology)
             ? typology
             : (fallback === 'buildings' ? 'block' : fallback);
     }

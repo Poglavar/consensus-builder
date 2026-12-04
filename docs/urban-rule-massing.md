@@ -209,8 +209,8 @@ defined in [vocabulary.md](vocabulary.md#detached-rule)). They keep the model ab
 All three typologies can permit **balconies** that stand out of the envelope by `balconyDepthM`
 (the editors default to 2 m, capped at 5 m) and a roof: a **slanted roof** (`roof: "pitched"`) or a
 **mansard** (`roof: "mansard"`). Both are stored on the normalized rule only when used, so earlier
-rules keep their exact shape. The Block editor's Based on existing buildings mode offers the same
-roofs on the buildings it raises (`properties.roof`).
+rules keep their exact shape. A [Growth rule](vocabulary.md#growth-rule) offers the same roofs on
+the buildings it lets grow (`properties.roof`).
 
 The roof starts where the top floor ends. Its ridge runs along the facade holding the most exterior
 wall length; walls shared with another building of the same design (party walls) do not count, so a

@@ -49,9 +49,23 @@ describe('the ground a building design clears', () => {
 
     it('a rule that raises the existing buildings clears only what it redraws', () => {
         const raise = block();
-        raise.buildingProposal.parameters = { mode: 'existing', rule: 'additional' };
+        raise.buildingProposal = { typologyType: 'growth', parameters: { typology: 'growth', kind: 'max', limit: 'added' } };
         expect(prefetchApi.buildingLandOf(raise)).toEqual({ land: null });
         expect(prefetchApi.buildingDemolitionGeometry(raise).coordinates).toHaveLength(2);
+    });
+
+    it('recognises a Growth design as extending existing buildings, by its typology or its saved parameters', () => {
+        expect(prefetchApi.extendsExisting({ buildingProposal: { typologyType: 'growth' } })).toBe(true);
+        expect(prefetchApi.extendsExisting({ building_proposal: { typologyType: 'growth' } })).toBe(true);
+        expect(prefetchApi.extendsExisting({ buildingProposal: { typologyType: 'block', parameters: { typology: 'growth' } } })).toBe(true);
+        expect(prefetchApi.extendsExisting({ buildingProposal: { parameters: { typology: 'growth' } } })).toBe(true);
+        expect(prefetchApi.extendsExisting(block())).toBe(false);
+        expect(prefetchApi.extendsExisting({ buildingProposal: { typologyType: 'block', parameters: { typology: 'block', mode: 'manual' } } })).toBe(false);
+        // The retired marker no longer makes a design an extension.
+        expect(prefetchApi.extendsExisting({ buildingProposal: { typologyType: 'block', parameters: { mode: 'existing' } } })).toBe(false);
+        expect(prefetchApi.extendsExisting(null)).toBe(false);
+        // A Growth design takes no site as land: only its buildings.
+        expect(prefetchApi.buildingLandOf({ ...block(), buildingProposal: { typologyType: 'growth' } })).toEqual({ land: null });
     });
 
     it('a Freeform building forms its own parcel: its footprint or stepped parts, or its land take', () => {
@@ -90,7 +104,7 @@ describe('collecting the regions', () => {
 
     it('a member that clears only its footprints contributes them', () => {
         const raise = block();
-        raise.buildingProposal.parameters = { mode: 'existing' };
+        raise.buildingProposal.parameters = { typology: 'growth' };
         const regions = prefetchApi.collectDemolitionRegions([raise]);
         expect(regions).toHaveLength(1);
         expect(regions[0].geometry.coordinates).toHaveLength(2);

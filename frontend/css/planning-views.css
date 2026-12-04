@@ -243,6 +243,9 @@ body[data-planning-existing-scope="removed"] .leaflet-observedReferences-pane { 
 .planning-inspector__badges { display: flex; flex-wrap: wrap; gap: var(--cb-space-2); margin: var(--cb-space-4) 0 var(--cb-space-3); }
 .planning-inspector__badges--built { align-items: center; justify-content: space-between; margin-block: var(--cb-space-2) var(--cb-space-3); }
 .planning-building-xray { flex: 0 1 50%; width: 50%; max-width: 50%; }
+/* Growth on a standing building: its label, then +1, +2, +3 and Other in one wrapping row. */
+.growth-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-2); margin-block: var(--cb-space-2) var(--cb-space-3); }
+.growth-actions__label { flex: 1 0 100%; font-size: var(--cb-text-base); color: var(--cb-text-muted); }
 .planning-inspector__description { font-size: var(--cb-text-base); line-height: var(--cb-leading); color: var(--cb-text-muted); margin: 0; }
 .planning-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cb-space-4); padding: var(--cb-space-4) 0; margin: var(--cb-space-3) 0; border-block: 1px solid var(--cb-line); }
 .planning-metrics dt { color: var(--cb-text-muted); font-size: var(--cb-text-sm); margin-bottom: var(--cb-space-1); }

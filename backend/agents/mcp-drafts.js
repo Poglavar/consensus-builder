@@ -29,8 +29,8 @@ const URBAN_RULE_FIELDS = {
     detached: new Set(['setbackM', 'minFootprintAreaM2', 'minFloors', 'frontSetbackM', 'rearSetbackM', 'setbackHeightRatio',
         'maxHeightM', 'minFrontageM', 'coverage', 'minNaturalGround', 'maxFloorAreaRatio', 'maxFootprintAreaM2'])
 };
-// Based on existing buildings takes only its site, the existing rule, the storey height and the
-// roof, as the Block editor's mode shows only those controls.
+// A Growth design takes only its site, its limit, the storey height and the roof, as its editor
+// shows only those controls.
 const EXISTING_UNSUPPORTED_FIELDS = ['floors', 'height', 'use', 'access', 'coverage', 'footprint', 'setbackM', 'depthM', 'lengthM', 'simplifyM', 'chamferM',
     'gapPositions', 'gapWidthM', 'wingPositions', 'wingLengthM', 'offsetEastM', 'offsetNorthM', 'rotationDegrees', 'ruleKind', 'minHeightM', 'minDepthM',
     'minFloors', 'minPlotAreaM2', 'minFootprintAreaM2', 'frontSetbackM', 'rearSetbackM', 'setbackHeightRatio', 'maxHeightM', 'minFrontageM',
@@ -198,7 +198,7 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
                 intent.height = items[0].metrics.heightM;
             }
         }
-        const stock = kind === 'building' && args.existing != null ? await existingStock(args, intent.site) : null;
+        const stock = kind === 'building' && (args.typology === 'growth' || args.growth != null) ? await existingStock(args, intent.site) : null;
         const design = ['building', 'station', 'track'].includes(kind)
             ? buildTypedDesign(intent, { parcels: parcelFeatures, existingBuildings: stock?.buildings ?? null }) : builder.build(intent, { turf });
         const checked = designObject({ ...design, ...(intent.sourceReferences ? { sourceReferences: intent.sourceReferences } : {}), createdAt: design.authoredAt });
@@ -208,7 +208,7 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
         // starts as the editor's 20 x 20 m default inside it, which a caller cannot tell from the result.
         if (kind === 'building' && (args.typology ?? 'freeform') === 'freeform' && !intent.footprint && args.coverage == null)
             drafted.warnings.push('The building is the default 20 x 20 m footprint inside the site; pass footprint (the building outline) or coverage to shape it.');
-        // As the Block editor's banner says before Done: an existing building redrawn whole that reaches
+        // As the editor's banner says before Done: an existing building redrawn whole that reaches
         // beyond the site keeps the design a draft until the land under it is in the site.
         if (stock?.unmeasured) drafted.warnings.push(`The height survey covering this site gave no height for ${stock.unmeasured} of its ${stock.buildings.length} existing buildings `
             + '(not answering, or no building seen there); each keeps its building source\'s height, or none. Draft again to ask the survey once more.');
@@ -218,21 +218,21 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
             + 'add the parcels they reach into to parcelIds, or pass an outline that covers them, and draft again.');
         return drafted;
     }
-    // The existing buildings under a Based on existing buildings site, as the Block editor loads
+    // The existing buildings under a Growth design's site, as its editor loads
     // them (demolition-index.js stockUnder): from the named building sources in order, the first
     // that answers the whole site completely, each as a source footprint (properties.id, .source,
     // .height_m, .floors). An incomplete answer never reads as a site without buildings. Each building's
     // height is a height survey's measurement where one covers it, in place of its source's, as every rule
     // result reads existing heights (docs/vocabulary.md, Height survey): { buildings, unmeasured }.
     async function existingStock(args, site) {
-        const existing = args.existing;
-        if ((args.typology ?? 'freeform') !== 'block') throw fail('existing-needs-block', 'Based on existing buildings is a Block design.', { action: 'Set typology to block.' });
+        const stated = args.growth;
+        if (args.typology !== 'growth') throw fail('growth-needs-typology', 'growth belongs to a Growth design.', { action: 'Set typology to growth.' });
         const extra = EXISTING_UNSUPPORTED_FIELDS.filter(key => args[key] != null);
-        if (extra.length) throw fail('unsupported-existing-parameter', `Based on existing buildings takes no ${extra.join(', ')}.`,
-            { action: 'Use existing.rule with existing.floors or existing.additionalFloors, floorHeightM and roof only.' });
-        const sources = Array.isArray(existing?.buildingSources) ? existing.buildingSources.filter(Boolean) : [];
+        if (extra.length) throw fail('unsupported-growth-parameter', `A Growth design takes no ${extra.join(', ')}.`,
+            { action: 'Use growth.limit with growth.addedStoreys, growth.totalStoreys or growth.totalM, floorHeightM and roof only.' });
+        const sources = Array.isArray(stated?.buildingSources) ? stated.buildingSources.filter(Boolean) : [];
         if (!sources.length) throw fail('building-source-required', 'Name the building sources to read the existing buildings from.',
-            { action: 'Pass existing.buildingSources, the city\'s building sources in order (e.g. ["gdi-3d"] or ["building.…", "osm"]).' });
+            { action: 'Pass growth.buildingSources, the city\'s building sources in order (e.g. ["gdi-3d"] or ["building.…", "osm"]).' });
         for (const source of sources) {
             const answer = await read.request('/buildings/under', {}, { source, regions: [{ key: 'site', geometry: site }] });
             if (answer?.supported !== true || answer.truncated || answer.unavailable || !Array.isArray(answer.regions?.site)) continue;
@@ -240,7 +240,7 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
             return { buildings: measured.records, unmeasured: measured.unmeasured };
         }
         throw fail('building-coverage-incomplete', 'No building source answered this site completely; its existing buildings are unknown.',
-            { action: 'Retry, or name another building source for this place in existing.buildingSources.' });
+            { action: 'Retry, or name another building source for this place in growth.buildingSources.' });
     }
     // A station's named corridor designs, resolved as immutable references.
     async function roadCorridors(inputs = [], plan) {

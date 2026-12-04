@@ -3628,10 +3628,10 @@
             },
             "existing": {
                 "toggle": "Based on existing buildings",
-                "proposedHeight": "Proposed height (storeys):",
-                "additionalFloors": "Additional storeys:",
+                "proposedHeight": "Up to a total height of:",
+                "additionalFloors": "Up to this many storeys more:",
                 "floorHeight": "Storey height (m):",
-                "helper": "Pick a rule: proposed height draws every building at exactly that height; additional storeys adds storeys on top of each building's current height (needs known heights).",
+                "helper": "Pick a limit: a total height lets every building below it grow up to it, stated in storeys or metres; added storeys go on top of each building's current height (needs known heights).",
                 "summaryExact": {
                     "one": "Proposing {{count}} building at {{height}} m.",
                     "other": "Proposing {{count}} buildings at {{height}} m."
@@ -3645,7 +3645,12 @@
                 "buildingCount": {
                     "one": "{{count}} existing building",
                     "other": "{{count}} existing buildings"
-                }
+                },
+                "totalUnit": "Total height is",
+                "totalUnitStoreys": "in storeys",
+                "totalUnitMetres": "in metres",
+                "totalMetres": "Total height (m)",
+                "nothingGrows": "No building here can grow under this limit: each is already this tall, or its height is not known."
             },
             "warnings": {
                 "oversizedBlock": "This block is large — walking around it would take about {{minutes}} minutes. Recommended blocks are between 50×50 m and 200×200 m, so they can be walked around in about 2½ to 10 minutes. Do you want to proceed?",
@@ -11504,6 +11509,29 @@
             "inRound": "Developer round",
             "requested": "Holder asked",
             "numbered": "Building {{number}}"
+        }
+    },
+    "growth": {
+        "title": "Growth",
+        "addStoreys": "Growth: add storeys",
+        "other": "Other…",
+        "heightsUnknown": "No height is known for these buildings, so storeys cannot be added to them. State a total height instead.",
+        "noBuildings": "No existing building stands here that could grow.",
+        "failed": "The buildings here could not be read. Try again.",
+        "commands": {
+            "add1": "Growth +1 storey",
+            "add2": "Growth +2 storeys",
+            "add3": "Growth +3 storeys",
+            "other": "Growth: other limit"
+        },
+        "pick": {
+            "title": "Which buildings grow?",
+            "summary": "Buildings chosen: {{chosen}} of {{total}}",
+            "outbuildings": "Include outbuildings",
+            "single": "Parcels with one building, all included: {{count}}",
+            "main": "Main building",
+            "outbuilding": "Outbuilding",
+            "heightUnknown": "height not known"
         }
     }
 }

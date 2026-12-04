@@ -66,68 +66,87 @@ function station(intent, parcels) {
         attachment: placed.alignment, blockName: null }, {}, turf, parcels.map(p => p.feature));
     return publish(intent, { goal: 'station', site: structureProposal.geometry, geometry: null, structureProposal });
 }
-// The Block editor's Based on existing buildings (raised-existing-buildings.js, the builder the
-// editor uses): the existing buildings at least half inside the site, each redrawn on its own
-// footprint at `existing.floors` storeys ('exact') or its existing height plus
-// `existing.additionalFloors` ('additional'), with the roof. `buildings` are the caller's building
-// source footprints under the site (properties.id, .source, .height_m, .floors), their heights already a
-// height survey's where one measures them; it takes no land
-// and carries no urban rule.
-function raisedExisting(intent, site, buildings) {
-    const raised = runtime.raisedExisting, existing = intent.existing;
-    if (!existing || typeof existing !== 'object' || Array.isArray(existing)) fail('invalid-existing', 'Describe how the existing buildings are redrawn.', 'existing', { required: ['rule'] });
-    const rule = existing.rule ?? raised.DEFAULTS.rule;
-    if (!raised.RULES.includes(rule)) fail('invalid-existing-rule', 'Choose exact (a stated number of storeys) or additional (storeys added to each building).', 'existing.rule', { enum: raised.RULES });
-    const limit = key => raised.LIMITS[key];
+// The Growth rule (raised-existing-buildings.js, the builder the editor uses): the existing buildings
+// at least half inside the site, or of them those named in `growth.buildingIds`, may each grow on
+// their own footprint up to the limit: `growth.addedStoreys` on top of its existing height ('added'),
+// or one total height, `growth.totalM` metres or else `growth.totalStoreys` ('total'), with the roof.
+// `buildings` are the caller's building source footprints under the site (properties.id, .source,
+// .height_m, .floors), their heights already a height survey's where one measures them. Named
+// buildings make the design's site their footprints together. It takes no land.
+function growth(intent, site, buildings) {
+    const raised = runtime.raisedExisting, stated = intent.growth;
+    if (!stated || typeof stated !== 'object' || Array.isArray(stated)) fail('invalid-growth', 'Describe how far the existing buildings may grow.', 'growth', { required: ['limit'] });
+    const limit = stated.limit ?? raised.DEFAULTS.limit;
+    if (!raised.LIMIT_KINDS.includes(limit)) fail('invalid-growth-limit', 'Choose added (storeys on top of each building) or total (one total height for every building).', 'growth.limit', { enum: raised.LIMIT_KINDS });
+    if (stated.totalStoreys != null && stated.totalM != null) fail('growth-total-ambiguous', 'State the total height in storeys or in metres, not both.', 'growth.totalM', { oneOf: ['totalStoreys', 'totalM'] });
+    const range = key => raised.LIMITS[key];
     const settings = {
-        rule,
-        proposedHeightFloors: number(existing.floors, raised.DEFAULTS.proposedHeightFloors, 'existing.floors', ...limit('proposedHeightFloors'), true),
-        additionalFloors: number(existing.additionalFloors, raised.DEFAULTS.additionalFloors, 'existing.additionalFloors', ...limit('additionalFloors'), true),
-        floorHeightM: number(intent.floorHeightM, raised.DEFAULTS.floorHeightM, 'floorHeightM', ...limit('floorHeightM')),
+        limit,
+        totalUnit: stated.totalM != null ? 'metres' : 'storeys',
+        totalStoreys: number(stated.totalStoreys, raised.DEFAULTS.totalStoreys, 'growth.totalStoreys', ...range('totalStoreys'), true),
+        totalM: number(stated.totalM, raised.DEFAULTS.totalM, 'growth.totalM', ...range('totalM')),
+        addedStoreys: number(stated.addedStoreys, raised.DEFAULTS.addedStoreys, 'growth.addedStoreys', ...range('addedStoreys'), true),
+        floorHeightM: number(intent.floorHeightM, raised.DEFAULTS.floorHeightM, 'floorHeightM', ...range('floorHeightM')),
         roof: intent.roof ?? raised.DEFAULTS.roof
     };
     if (!raised.ROOFS.includes(settings.roof)) fail('invalid-roof', 'Choose a flat, pitched, mansard or mansard-low roof.', 'roof', { enum: raised.ROOFS });
-    const footprints = raised.footprintsOnSite(buildings, site, turf);
-    if (!footprints.length) fail('no-existing-buildings', 'The building sources show no existing building at least half inside this site.', 'existing.buildingSources', { minimumShareInsideSite: 0.5 });
-    if (rule === 'additional' && !raised.heightsKnown(footprints)) fail('existing-heights-unknown', 'No height survey measures these buildings and their building sources state no height or storeys, so there is nothing to add storeys to; use the exact rule.', 'existing.rule', { enum: ['exact'] });
+    let footprints = raised.footprintsOnSite(buildings, site, turf);
+    if (!footprints.length) fail('no-existing-buildings', 'The building sources show no existing building at least half inside this site.', 'growth.buildingSources', { minimumShareInsideSite: 0.5 });
+    let designSite = site;
+    if (stated.buildingIds != null) {
+        const wanted = Array.isArray(stated.buildingIds) ? stated.buildingIds.map(String) : [];
+        const named = raised.chosen(footprints, wanted);
+        const missing = wanted.filter(id => !named.some(footprint => String(footprint.id) === id));
+        if (!wanted.length || missing.length) fail('unknown-growth-building', `These are not existing buildings at least half inside the site: ${missing.join(', ') || 'none named'}.`,
+            'growth.buildingIds', { available: footprints.map(footprint => footprint.id) });
+        footprints = named;
+        designSite = raised.siteOf(footprints, features => features.reduce((merged, next) => (merged ? turf.union(merged, next) : next), null));
+    }
+    if (limit === 'added' && !raised.heightsKnown(footprints)) fail('existing-heights-unknown', 'No height survey measures these buildings and their building sources state no height or storeys, so there is nothing to add storeys to; use the total limit.', 'growth.limit', { enum: ['total'] });
     const features = raised.raise(footprints, settings, { blockName: intent.title ?? null });
-    return publish(intent, { goal: 'buildings', site, buildingProposal: { typologyType: 'block', parameters: raised.parameters(settings) }, geometry: { buildings: features } });
+    if (!features.length) fail('nothing-to-grow', 'None of these buildings can grow under this limit: each is already as tall as the total height, or has no known height to add storeys to.',
+        'growth', { leftOut: raised.leftOut(footprints, settings) });
+    return publish(intent, { goal: 'buildings', site: designSite, buildingProposal: { typologyType: raised.TYPOLOGY, parameters: raised.parameters(settings) }, geometry: { buildings: features } });
 }
 
-// The buildings of a Based on existing buildings design that reach beyond its site, by the rule the
-// apply check uses (RaisedExistingBuildings.outsideSite, the editor's red parts and banner): a building
-// at least half inside is redrawn whole, so one straddling its plot boundary leaves ground outside the
-// site, and such a design is not published or put on the map until its site covers them.
+// The buildings of a Growth design that reach beyond its site, by the rule the apply check uses
+// (RaisedExistingBuildings.outsideSite, the editor's red parts and banner): a building at least half
+// inside is redrawn whole, so one straddling its plot boundary leaves ground outside the site, and
+// such a design is not published or put on the map until its site covers them.
 // [{ buildingId, areaM2 }], empty for any other design.
 export function existingOutsideSite(design) {
-    if (design?.buildingProposal?.parameters?.mode !== 'existing' || !design.site) return [];
+    if (!runtime.raisedExisting.isGrowth(design) || !design.site) return [];
     const buildings = design.geometry?.buildings || [];
     return runtime.raisedExisting.outsideSite(buildings, design.site, turf, runtime.tolerances, Number(design.toleranceM) || 0)
         .map(item => ({ buildingId: buildings[item.index]?.properties?.sourceBuildingId ?? null, areaM2: Math.round(item.areaM2 * 100) / 100 }));
 }
 
-// A typed change to a Based on existing buildings design, kept in step with its saved parameters
-// (the editor rebuilds from them on reopen). Its one control that maps cleanly is the storeys of an
-// exact rule: set_floors for the whole design redraws every building through the shared builder,
-// from the building each extends. Anything else would part the buildings from their parameters or
-// from the existing footprints they stand on, so it is refused with the way to redraft.
+// A typed change to a Growth design, kept in step with its saved parameters (the editor rebuilds
+// from them on reopen). The controls that map cleanly are those of a total height: set_floors
+// states it in storeys and set_height in metres, for the whole design, and every building is
+// redrawn through the shared builder from the building it extends. Anything else would part the
+// buildings from their parameters or from the existing footprints they stand on, so it is refused
+// with the way to redraft.
 const EXISTING_BUILDING_CHANGES = ['set_floors', 'set_height', 'set_use', 'set_access', 'rotate', 'move', 'remove_building', 'fit_to_permitted'];
 export function modifyRaisedExisting(design, change) {
     const raised = runtime.raisedExisting, parameters = design?.buildingProposal?.parameters;
-    if (parameters?.mode !== 'existing' || !EXISTING_BUILDING_CHANGES.includes(change?.type)) return null;
-    const redraft = (message, field) => { throw Object.assign(new Error(`${message} Draft it again with ugt_draft_building existing and replaceDesignCid.`), {
-        code: 'existing-buildings-redraft', field, next: { tool: 'ugt_draft_building', action: 'Redraft with typology block, existing { rule, floors | additionalFloors, buildingSources }, floorHeightM and roof, and replaceDesignCid set to this design.' } }); };
-    if (change.type !== 'set_floors') redraft('A design based on existing buildings redraws them on their own footprints by its rule; only set_floors for the whole design (exact rule) edits it in place.', 'changes');
-    if (change.buildingIndex != null) redraft('A design based on existing buildings sets one storey count for all its buildings, as the editor does.', 'buildingIndex');
-    if (parameters.rule !== 'exact') redraft('This design adds storeys to each building (additional rule); a storey count belongs to the exact rule, which may redraw buildings this one leaves out.', 'buildingProposal.parameters.rule');
-    const settings = { rule: 'exact', proposedHeightFloors: number(change.value, null, 'value', ...raised.LIMITS.proposedHeightFloors, true),
-        additionalFloors: parameters.additionalFloors, floorHeightM: number(change.floorHeightM, parameters.floorHeightM, 'floorHeightM', ...raised.LIMITS.floorHeightM),
-        roof: parameters.roof };
+    if (!raised.isGrowth(design) || !EXISTING_BUILDING_CHANGES.includes(change?.type)) return null;
+    const redraft = (message, field) => { throw Object.assign(new Error(`${message} Draft it again with ugt_draft_building growth and replaceDesignCid.`), {
+        code: 'growth-redraft', field, next: { tool: 'ugt_draft_building', action: 'Redraft with typology growth, growth { limit, addedStoreys | totalStoreys | totalM, buildingIds, buildingSources }, floorHeightM and roof, and replaceDesignCid set to this design.' } }); };
+    if (!['set_floors', 'set_height'].includes(change.type)) redraft('A Growth design keeps existing buildings on their own footprints under its limit; only set_floors and set_height for the whole design (total limit) edit it in place.', 'changes');
+    if (change.buildingIndex != null) redraft('A Growth design sets one limit for all its buildings, as the editor does.', 'buildingIndex');
+    const saved = raised.settingsOf(parameters);
+    if (saved.limit !== 'total') redraft('This design adds storeys to each building (added limit); a total height belongs to the total limit, which may draw buildings this one leaves out.', 'buildingProposal.parameters.limit');
+    const floorHeightM = number(change.floorHeightM, saved.floorHeightM, 'floorHeightM', ...raised.LIMITS.floorHeightM);
+    const settings = change.type === 'set_floors'
+        ? { ...saved, floorHeightM, totalUnit: 'storeys', totalStoreys: number(change.value, null, 'value', ...raised.LIMITS.totalStoreys, true) }
+        : { ...saved, floorHeightM, totalUnit: 'metres', totalM: number(change.value, null, 'value', ...raised.LIMITS.totalM) };
     const buildings = design.geometry?.buildings || [];
     const footprints = buildings.map(building => ({ id: building.properties?.sourceBuildingId ?? null, height_m: building.properties?.existingHeight ?? null, geometry: building.geometry }));
     const next = structuredClone(design);
     next.buildingProposal.parameters = { ...parameters, ...raised.parameters(settings) };
     next.geometry.buildings = raised.raise(footprints, settings, { blockName: buildings[0]?.properties?.block ?? null }).map(ProposalAuthoredRecord.cleanFeature);
+    if (!next.geometry.buildings.length) redraft('Every building of this design is already as tall as that total height, so none would be left.', 'value');
     return next;
 }
 
@@ -136,12 +155,12 @@ export function buildTypedDesign(intent, { parcels = [], existingBuildings = nul
     if (intent.kind === 'station') return station(intent, entries);
     if (intent.kind === 'track') return publish(intent, intentDesign.build(intent, { turf }));
     const typology = intent.typology || 'freeform';
-    if (!['freeform', 'block', 'row', 'detached'].includes(typology)) fail('invalid-typology', 'Choose a supported building typology.', 'typology', { enum: ['freeform', 'block', 'row', 'detached'] });
+    if (!['freeform', 'block', 'row', 'detached', 'growth'].includes(typology)) fail('invalid-typology', 'Choose a supported building typology.', 'typology', { enum: ['freeform', 'block', 'row', 'detached', 'growth'] });
     const site = siteOf(intent, entries);
-    if (intent.existing != null) {
-        if (typology !== 'block') fail('existing-needs-block', 'Based on existing buildings is a Block design.', 'typology', { enum: ['block'] });
-        if (!Array.isArray(existingBuildings)) fail('building-source-required', 'Redrawing existing buildings needs the buildings a building source shows under the site.', 'existing.buildingSources', { required: true });
-        return raisedExisting(intent, site, existingBuildings);
+    if (typology === 'growth' || intent.growth != null) {
+        if (typology !== 'growth') fail('growth-needs-typology', 'growth belongs to a Growth design.', 'typology', { enum: ['growth'] });
+        if (!Array.isArray(existingBuildings)) fail('building-source-required', 'A Growth design needs the buildings a building source shows under the site.', 'growth.buildingSources', { required: true });
+        return growth(intent, site, existingBuildings);
     }
     // Without an explicit seed each site gets its own stable variation, as the editor rolls a fresh one;
     // a constant default would give every agent-drafted rule the same example heights.

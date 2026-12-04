@@ -712,10 +712,10 @@ async function createProposal() {
 
             if (!proposal.geometry) proposal.geometry = {};
             proposal.geometry.buildings = buildingFeatures;
-            // "Based on existing buildings" keeps each real footprint whole, and the server returns
-            // any building at least half inside the block — so one can stand partly on a neighbour
-            // or street parcel. That land is genuinely under the proposal: declare it.
-            if (pendingBuildingContext.parameters?.mode === 'existing'
+            // A Growth rule keeps each real footprint whole, and takes any building at least half
+            // inside its site — so one can stand partly on a neighbour or street parcel. That land
+            // is genuinely under the proposal: declare it.
+            if (pendingBuildingContext.parameters?.typology === 'growth'
                 && typeof window.__cadastreAncestry?.declarationCoveringFootprint === 'function') {
                 proposal.cadastreParcelIds = window.__cadastreAncestry.declarationCoveringFootprint(proposal);
             }

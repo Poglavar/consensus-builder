@@ -186,6 +186,22 @@
         }, spec);
     }
 
+    // ---- Growth on the selected parcels (js/growth-entry.js, loaded on first use) ----
+    // The existing buildings on the selection may grow by up to `storeys` storeys, or (no `storeys`)
+    // by a limit chosen in the editor. The button that ran the command spins while the buildings are read.
+    function growthCommand(id, storeys, spec) {
+        const run = ctx => {
+            const win = ctx.global;
+            const control = win.document.querySelector(`[data-command="${id}"]`);
+            if (control && win.BusyControl.isBusy(control)) return false;
+            return win.BusyControl.track(control, () => win.ensureOptionalTool('growth')
+                .then(() => win.GrowthEntry.run(null, () => win.GrowthEntry.fromSelection(storeys ? { addedStoreys: storeys } : null))));
+        };
+        run.calls = 'GrowthEntry.fromSelection';
+        return Object.assign({ id, group: 'selection', surfaces: ['parcel-selection'], modes: ['2d'], when: selectionNonEmpty, run,
+            icon: 'fas fa-arrow-up' }, spec);
+    }
+
     // ---- Ground menu (ui/ground-menu.js) and the site tool (js/site-drawing.js) ----
     // ctx.ground is the ground menu's facts ({ kind, roadToolsEnabled, stationsEnabled }), absent
     // when it is closed — its commands are then unavailable, in the palette too.
@@ -467,6 +483,10 @@
         { id: 'selection.done', group: 'selection', surfaces: ['parcel-selection'], when: selectionActive,
             run: ctx => ctx.global.multiParcelSelection.finish(),
             labelKey: 'selectedParcels.actions.done', fallbackLabel: 'Done selecting', icon: 'fas fa-check' },
+        growthCommand('selection.growth1', 1, { labelKey: 'growth.commands.add1', fallbackLabel: 'Growth +1 storey' }),
+        growthCommand('selection.growth2', 2, { labelKey: 'growth.commands.add2', fallbackLabel: 'Growth +2 storeys' }),
+        growthCommand('selection.growth3', 3, { labelKey: 'growth.commands.add3', fallbackLabel: 'Growth +3 storeys' }),
+        growthCommand('selection.growthOther', null, { labelKey: 'growth.commands.other', fallbackLabel: 'Growth: other limit' }),
 
         // ---- Settings sheet ----
         control('economic-source-settings-button', { id: 'settings.economics', group: 'settings', surfaces: ['settings'], labelKey: 'economicSources.title', fallbackLabel: 'Valuation & costs', icon: 'fas fa-coins' }),

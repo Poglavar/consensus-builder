@@ -320,9 +320,9 @@ describe('approval links', () => {
     });
 });
 
-// Based on existing buildings through ugt_draft_building: the existing buildings come from the named
-// building sources in order, as ugt_compare reads them, and the draft is the editor's design.
-describe('MCP Based on existing buildings draft', () => {
+// The Growth rule through ugt_draft_building: the existing buildings come from the named building
+// sources in order, as ugt_compare reads them, and the draft is the editor's design.
+describe('MCP Growth rule draft', () => {
     const house = (west, properties) => ({ id: properties.id, height_m: properties.height_m ?? null, floors: null, geometry: { type: 'Polygon',
         coordinates: [[[west, 51.5002], [west + 0.0002, 51.5002], [west + 0.0002, 51.5004], [west, 51.5004], [west, 51.5002]]] } });
     // No height survey answers in these tests unless one says so: every building keeps its source's height.
@@ -348,10 +348,11 @@ describe('MCP Based on existing buildings draft', () => {
             partial: { supported: true, truncated: true, regions: { site: [] } },
             osm: { supported: true, truncated: false, regions: { site: [house(-0.0998, { id: 'way/1', height_m: 9 }), house(-0.0994, { id: 'way/2' })] } }
         });
-        const result = await tools.draftBuilding({ city: 'london', outline: site, typology: 'block', floorHeightM: 3, roof: 'mansard',
-            existing: { rule: 'additional', additionalFloors: 0, buildingSources: ['partial', 'osm'] } });
+        const result = await tools.draftBuilding({ city: 'london', outline: site, typology: 'growth', floorHeightM: 3, roof: 'mansard',
+            growth: { limit: 'added', addedStoreys: 0, buildingSources: ['partial', 'osm'] } });
         expect(reads.filter(([path]) => path === '/buildings/under').map(([, source]) => source)).toEqual(['partial', 'osm']);
-        expect(result.design.buildingProposal.parameters).toMatchObject({ mode: 'existing', rule: 'additional', additionalFloors: 0, roof: 'mansard', floorHeightM: 3 });
+        expect(result.design.buildingProposal.typologyType).toBe('growth');
+        expect(result.design.buildingProposal.parameters).toMatchObject({ typology: 'growth', limit: 'added', addedStoreys: 0, roof: 'mansard', floorHeightM: 3 });
         // The house with no stated height has nothing to add to; the other keeps its 9 m under a mansard.
         expect(result.design.geometry.buildings.map(building => building.properties)).toEqual([expect.objectContaining({
             basedOnExisting: true, sourceBuildingId: 'osm:way/1', existingHeight: 9, height: 9, roof: 'mansard', floorHeightM: 3 })]);
@@ -370,33 +371,33 @@ describe('MCP Based on existing buildings draft', () => {
         };
         const answers = { osm: { supported: true, truncated: false,
             regions: { site: [house(-0.0998, { id: 'way/1', height_m: 9 }), house(-0.0994, { id: 'way/2' }), house(-0.0996, { id: 'way/3' })] } } };
-        const added = await drafts(answers, surveyHeights).tools.draftBuilding({ city: 'london', outline: site, typology: 'block', floorHeightM: 3, roof: 'mansard',
-            existing: { rule: 'additional', additionalFloors: 0, buildingSources: ['osm'] } });
+        const added = await drafts(answers, surveyHeights).tools.draftBuilding({ city: 'london', outline: site, typology: 'growth', floorHeightM: 3, roof: 'mansard',
+            growth: { limit: 'added', addedStoreys: 0, buildingSources: ['osm'] } });
         expect(asked).toEqual([['osm:way/1', 'osm:way/2', 'osm:way/3']]);
         // Both measured houses are redrawn from their measured heights; the one nothing measures or states has nothing to add to.
         expect(added.design.geometry.buildings.map(building => [building.properties.sourceBuildingId, building.properties.existingHeight]))
             .toEqual([['osm:way/1', 8.9], ['osm:way/2', 8.4]]);
         expect(added.warnings.filter(text => text.includes('height survey'))).toEqual([expect.stringContaining('gave no height for 1 of its 3 existing buildings')]);
-        // Under the exact rule the unmeasured house is redrawn too, its existing height unknown.
-        const exact = await drafts(answers, surveyHeights).tools.draftBuilding({ city: 'london', outline: site, typology: 'block', floorHeightM: 3,
-            existing: { rule: 'exact', floors: 3, buildingSources: ['osm'] } });
+        // Under the total limit the unmeasured house is drawn too, its existing height unknown.
+        const exact = await drafts(answers, surveyHeights).tools.draftBuilding({ city: 'london', outline: site, typology: 'growth', floorHeightM: 3,
+            growth: { limit: 'total', totalStoreys: 3, buildingSources: ['osm'] } });
         expect(exact.design.geometry.buildings.map(building => building.properties.existingHeight)).toEqual([8.9, 8.4, null]);
         // A site every building of which is measured carries no such warning.
         const all = await drafts({ osm: { supported: true, truncated: false, regions: { site: [house(-0.0998, { id: 'way/1' })] } } }, surveyHeights)
-            .tools.draftBuilding({ city: 'london', outline: site, typology: 'block', existing: { rule: 'exact', floors: 3, buildingSources: ['osm'] } });
+            .tools.draftBuilding({ city: 'london', outline: site, typology: 'growth', growth: { limit: 'total', totalStoreys: 3, buildingSources: ['osm'] } });
         expect(all.warnings.filter(text => text.includes('height survey'))).toEqual([]);
     });
 
     it('never reads an incomplete answer as a site without buildings, and refuses fields the mode has no control for', async () => {
         const incomplete = drafts({ osm: { supported: true, unavailable: true, regions: {} } });
-        await expect(incomplete.tools.draftBuilding({ city: 'london', outline: site, typology: 'block', existing: { rule: 'exact', buildingSources: ['osm'] } }))
+        await expect(incomplete.tools.draftBuilding({ city: 'london', outline: site, typology: 'growth', growth: { limit: 'total', buildingSources: ['osm'] } }))
             .rejects.toMatchObject({ code: 'building-coverage-incomplete' });
-        await expect(incomplete.tools.draftBuilding({ city: 'london', outline: site, typology: 'block', existing: { rule: 'exact', buildingSources: [] } }))
+        await expect(incomplete.tools.draftBuilding({ city: 'london', outline: site, typology: 'growth', growth: { limit: 'total', buildingSources: [] } }))
             .rejects.toMatchObject({ code: 'building-source-required' });
-        await expect(incomplete.tools.draftBuilding({ city: 'london', outline: site, typology: 'block', setbackM: 3, existing: { rule: 'exact', buildingSources: ['osm'] } }))
-            .rejects.toMatchObject({ code: 'unsupported-existing-parameter' });
-        await expect(incomplete.tools.draftBuilding({ city: 'london', outline: site, typology: 'row', existing: { rule: 'exact', buildingSources: ['osm'] } }))
-            .rejects.toMatchObject({ code: 'existing-needs-block' });
+        await expect(incomplete.tools.draftBuilding({ city: 'london', outline: site, typology: 'growth', setbackM: 3, growth: { limit: 'total', buildingSources: ['osm'] } }))
+            .rejects.toMatchObject({ code: 'unsupported-growth-parameter' });
+        await expect(incomplete.tools.draftBuilding({ city: 'london', outline: site, typology: 'row', growth: { limit: 'total', buildingSources: ['osm'] } }))
+            .rejects.toMatchObject({ code: 'growth-needs-typology' });
         expect(incomplete.reads.filter(([path]) => path === '/buildings/under')).toHaveLength(1);
     });
 
@@ -404,22 +405,43 @@ describe('MCP Based on existing buildings draft', () => {
         const tools = new Map();
         registerMcpCompanion({ registerTool: (name, options) => tools.set(name, options.inputSchema), registerResource() {}, registerPrompt() {} },
             { actions: {}, handler: fn => fn, readOnly: {} });
-        const accepts = existing => tools.get('ugt_draft_building').safeParse({ city: 'london', outline: site, typology: 'block', roof: 'mansard', existing }).success;
-        expect(accepts({ rule: 'exact', floors: 4, buildingSources: ['osm'] })).toBe(true);
+        const accepts = growth => tools.get('ugt_draft_building').safeParse({ city: 'london', outline: site, typology: 'growth', roof: 'mansard', growth }).success;
+        expect(accepts({ limit: 'total', totalStoreys: 4, buildingSources: ['osm'] })).toBe(true);
         // Every roof the editor offers, the low mansard among them; no other.
-        const roofs = roof => tools.get('ugt_draft_building').safeParse({ city: 'london', outline: site, typology: 'block', roof, existing: { rule: 'exact', floors: 2, buildingSources: ['osm'] } }).success;
+        const roofs = roof => tools.get('ugt_draft_building').safeParse({ city: 'london', outline: site, typology: 'growth', roof, growth: { limit: 'total', totalStoreys: 2, buildingSources: ['osm'] } }).success;
         expect(['flat', 'pitched', 'mansard', 'mansard-low'].map(roofs)).toEqual([true, true, true, true]);
         expect(roofs('gambrel')).toBe(false);
-        expect(accepts({ rule: 'additional', additionalFloors: 0, buildingSources: ['osm'] })).toBe(true);
-        expect(accepts({ rule: 'exact', floors: 21, buildingSources: ['osm'] })).toBe(false);
-        expect(accepts({ rule: 'exact', buildingSources: [] })).toBe(false);
-        expect(accepts({ rule: 'exact', buildingSources: ['osm'], height: 9 })).toBe(false);
+        expect(accepts({ limit: 'added', addedStoreys: 0, buildingSources: ['osm'] })).toBe(true);
+        expect(accepts({ limit: 'total', totalStoreys: 21, buildingSources: ['osm'] })).toBe(false);
+        expect(accepts({ limit: 'total', buildingSources: [] })).toBe(false);
+        expect(accepts({ limit: 'total', buildingSources: ['osm'], height: 9 })).toBe(false);
+        // A total in metres within the editor's 3–100 m, and named buildings.
+        expect(accepts({ limit: 'total', totalM: 12.5, buildingIds: ['osm:way/1'], buildingSources: ['osm'] })).toBe(true);
+        expect(accepts({ limit: 'total', totalM: 101, buildingSources: ['osm'] })).toBe(false);
+        expect(accepts({ limit: 'total', totalM: 2, buildingSources: ['osm'] })).toBe(false);
+        expect(accepts({ limit: 'total', buildingIds: [], buildingSources: ['osm'] })).toBe(false);
+        expect(accepts({ limit: 'taller', buildingSources: ['osm'] })).toBe(false);
+        // The old Block-with-existing shape is no longer part of the tool.
+        expect(tools.get('ugt_draft_building').safeParse({ city: 'london', outline: site, typology: 'block',
+            existing: { rule: 'exact', floors: 4, buildingSources: ['osm'] } }).success).toBe(false);
+    });
+
+    it('lets only the named buildings grow, on a site of their footprints', async () => {
+        const { tools } = drafts({ osm: { supported: true, truncated: false,
+            regions: { site: [house(-0.0998, { id: 'way/1', height_m: 9 }), house(-0.0994, { id: 'way/2', height_m: 6 })] } } });
+        const result = await tools.draftBuilding({ city: 'london', outline: site, typology: 'growth', floorHeightM: 3,
+            growth: { limit: 'total', totalM: 12, buildingIds: ['osm:way/2'], buildingSources: ['osm'] } });
+        expect(result.design.geometry.buildings.map(building => [building.properties.sourceBuildingId, building.properties.height])).toEqual([['osm:way/2', 12]]);
+        expect(result.design.site).toEqual(house(-0.0994, { id: 'way/2' }).geometry);
+        expect(result.design.buildingProposal.parameters).toMatchObject({ limit: 'total', totalUnit: 'metres', totalM: 12 });
+        await expect(tools.draftBuilding({ city: 'london', outline: site, typology: 'growth',
+            growth: { limit: 'total', buildingIds: ['osm:way/9'], buildingSources: ['osm'] } })).rejects.toMatchObject({ code: 'unknown-growth-building' });
     });
 });
 
-// ugt_modify_design on a Based on existing buildings design keeps its buildings and saved parameters
-// in step, as the editor rebuilds from the parameters on reopen.
-describe('MCP modify of a Based on existing buildings design', () => {
+// ugt_modify_design on a Growth design keeps its buildings and saved parameters in step, as the
+// editor rebuilds from the parameters on reopen.
+describe('MCP modify of a Growth design', () => {
     const house = west => ({ id: 'way/1', height_m: 9, floors: null, geometry: { type: 'Polygon',
         coordinates: [[[west, 51.5002], [west + 0.0002, 51.5002], [west + 0.0002, 51.5004], [west, 51.5004], [west, 51.5002]]] } });
     const read = { siteOfDesign: design => design.site,
@@ -429,14 +451,15 @@ describe('MCP modify of a Based on existing buildings design', () => {
             if (path === '/buildings/under') return { supported: true, truncated: false, regions: { site: [house(-0.0998)] } };
             throw new Error(`Unexpected route ${path}`);
         } };
-    const draft = async existing => createMcpDraftTools({ appOrigin: 'https://app.example', read, surveyHeights: async records => ({ records, unmeasured: 0 }) })
-        .draftBuilding({ city: 'london', outline: site, typology: 'block', floorHeightM: 3.5, roof: 'mansard', existing: { ...existing, buildingSources: ['osm'] } });
+    const draft = async growth => createMcpDraftTools({ appOrigin: 'https://app.example', read, surveyHeights: async records => ({ records, unmeasured: 0 }) })
+        .draftBuilding({ city: 'london', outline: site, typology: 'growth', floorHeightM: 3.5, roof: 'mansard', growth: { ...growth, buildingSources: ['osm'] } });
 
-    it('redraws the storeys of an exact design and its saved parameters together', async () => {
+    it('redraws the storeys of a total-limit design and its saved parameters together', async () => {
         const tools = createMcpDraftTools({ appOrigin: 'https://app.example', read });
-        const { design } = await draft({ rule: 'exact', floors: 4 });
+        const { design } = await draft({ limit: 'total', totalStoreys: 4 });
         const result = await tools.modifyDesign({ design, changes: [{ type: 'set_floors', value: 5 }] });
-        expect(result.design.buildingProposal.parameters).toMatchObject({ mode: 'existing', rule: 'exact', proposedHeightFloors: 5, floorHeightM: 3.5, roof: 'mansard' });
+        expect(result.design.buildingProposal.typologyType).toBe('growth');
+        expect(result.design.buildingProposal.parameters).toMatchObject({ typology: 'growth', limit: 'total', totalUnit: 'storeys', totalStoreys: 5, floorHeightM: 3.5, roof: 'mansard' });
         expect(result.design.geometry.buildings.map(building => building.properties)).toEqual([expect.objectContaining({
             basedOnExisting: true, sourceBuildingId: 'osm:way/1', existingHeight: 9, height: 17.5, floorHeightM: 3.5, roof: 'mansard' })]);
         expect(result.design.geometry.buildings[0].properties).not.toHaveProperty('floors');
@@ -445,14 +468,29 @@ describe('MCP modify of a Based on existing buildings design', () => {
         expect(validateDesignContent(result.design)).toMatchObject({ ok: true });
     });
 
+    it('redraws a total-limit design to a height in metres and saves it so', async () => {
+        const tools = createMcpDraftTools({ appOrigin: 'https://app.example', read });
+        const { design } = await draft({ limit: 'total', totalStoreys: 4 });
+        const result = await tools.modifyDesign({ design, changes: [{ type: 'set_height', value: 20 }] });
+        expect(result.design.buildingProposal.parameters).toMatchObject({ typology: 'growth', limit: 'total', totalUnit: 'metres', totalM: 20, totalStoreys: 4,
+            floorHeightM: 3.5, roof: 'mansard' });
+        expect(result.design.geometry.buildings.map(building => building.properties)).toEqual([expect.objectContaining({
+            basedOnExisting: true, sourceBuildingId: 'osm:way/1', existingHeight: 9, height: 20, floorHeightM: 3.5, roof: 'mansard' })]);
+        expect(result.design.geometry.buildings[0].geometry).toEqual(design.geometry.buildings[0].geometry);
+        expect(validateDesignContent(result.design)).toMatchObject({ ok: true });
+        // A height the existing 9 m house already reaches leaves nothing to draw: refused, not emptied.
+        await expect(tools.modifyDesign({ design, changes: [{ type: 'set_height', value: 9 }] })).rejects.toMatchObject({ code: 'growth-redraft', field: 'value' });
+    });
+
     it('refuses changes that would part the buildings from their parameters or footprints, naming the redraft', async () => {
         const tools = createMcpDraftTools({ appOrigin: 'https://app.example', read });
-        const exact = (await draft({ rule: 'exact', floors: 4 })).design;
-        const additional = (await draft({ rule: 'additional', additionalFloors: 0 })).design;
-        for (const [design, change] of [[exact, { type: 'set_height', value: 20 }], [exact, { type: 'set_floors', value: 5, buildingIndex: 0 }],
-            [exact, { type: 'move', eastM: 2, northM: 0 }], [exact, { type: 'set_floors', value: 21 }], [additional, { type: 'set_floors', value: 5 }]]) {
+        const exact = (await draft({ limit: 'total', totalStoreys: 4 })).design;
+        const additional = (await draft({ limit: 'added', addedStoreys: 0 })).design;
+        for (const [design, change] of [[exact, { type: 'set_height', value: 20, buildingIndex: 0 }], [exact, { type: 'set_floors', value: 5, buildingIndex: 0 }],
+            [exact, { type: 'move', eastM: 2, northM: 0 }], [exact, { type: 'set_floors', value: 21 }], [additional, { type: 'set_floors', value: 5 }],
+            [additional, { type: 'set_height', value: 20 }]]) {
             await expect(tools.modifyDesign({ design, changes: [change] }), change.type).rejects.toMatchObject({
-                code: change.value === 21 ? 'invalid-construction-parameter' : 'existing-buildings-redraft' });
+                code: change.value === 21 ? 'invalid-construction-parameter' : 'growth-redraft' });
         }
         await expect(tools.modifyDesign({ design: exact, changes: [{ type: 'set_floors', value: 21 }] })).rejects.toMatchObject({ field: 'value' });
         await expect(tools.modifyDesign({ design: exact, changes: [{ type: 'move', eastM: 2, northM: 0 }] })).rejects.toThrow(/replaceDesignCid/);

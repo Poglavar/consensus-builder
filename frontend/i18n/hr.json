@@ -3660,10 +3660,10 @@
             },
             "existing": {
                 "toggle": "Na temelju postojećih zgrada",
-                "proposedHeight": "Predložena visina (etaža):",
-                "additionalFloors": "Dodatne etaže:",
+                "proposedHeight": "Do ukupne visine:",
+                "additionalFloors": "Najviše dodatnih etaža:",
                 "floorHeight": "Visina etaže (m):",
-                "helper": "Odaberite pravilo: predložena visina crta svaku zgradu točno na toj visini; dodatne etaže dodaju etaže na trenutnu visinu svake zgrade (zahtijeva poznate visine).",
+                "helper": "Odaberite ograničenje: ukupna visina, zadana u etažama ili metrima, dopušta svakoj nižoj zgradi da naraste do nje; dodane etaže idu povrh trenutne visine svake zgrade (zahtijeva poznate visine).",
                 "summaryExact": {
                     "one": "Predlaže se {{count}} zgrada visine {{height}} m.",
                     "few": "Predlažu se {{count}} zgrade visine {{height}} m.",
@@ -3679,7 +3679,12 @@
                     "one": "{{count}} postojeće zgrade",
                     "few": "{{count}} postojeće zgrade",
                     "other": "{{count}} postojećih zgrada"
-                }
+                },
+                "totalUnit": "Ukupna visina u",
+                "totalUnitStoreys": "etažama",
+                "totalUnitMetres": "metrima",
+                "totalMetres": "Ukupna visina (m)",
+                "nothingGrows": "Nijedna zgrada ovdje ne može rasti uz ovo ograničenje: svaka je već toliko visoka ili joj visina nije poznata."
             },
             "warnings": {
                 "oversizedBlock": "Ovaj blok je velik — obilazak pješice trajao bi oko {{minutes}} minuta. Preporučeni blokovi su između 50×50 m i 200×200 m, tako da se mogu obići za otprilike 2½ do 10 minuta. Želite li nastaviti?",
@@ -11564,6 +11569,29 @@
             "inRound": "Krug investitora",
             "requested": "Zatražena potvrda vlasnika",
             "numbered": "Zgrada {{number}}"
+        }
+    },
+    "growth": {
+        "title": "Nadogradnja",
+        "addStoreys": "Nadogradnja: dodaj etaže",
+        "other": "Drugo…",
+        "heightsUnknown": "Za ove zgrade nije poznata visina pa im se ne mogu dodati etaže. Umjesto toga zadajte ukupnu visinu.",
+        "noBuildings": "Ovdje nema postojeće zgrade koja bi se mogla nadograditi.",
+        "failed": "Zgrade ovdje nije bilo moguće pročitati. Pokušajte ponovno.",
+        "commands": {
+            "add1": "Nadogradnja +1 etaža",
+            "add2": "Nadogradnja +2 etaže",
+            "add3": "Nadogradnja +3 etaže",
+            "other": "Nadogradnja: drugo ograničenje"
+        },
+        "pick": {
+            "title": "Koje se zgrade nadograđuju?",
+            "summary": "Odabrane zgrade: {{chosen}} od {{total}}",
+            "outbuildings": "Uključi pomoćne zgrade",
+            "single": "Čestice s jednom zgradom, sve uključene: {{count}}",
+            "main": "Glavna zgrada",
+            "outbuilding": "Pomoćna zgrada",
+            "heightUnknown": "visina nije poznata"
         }
     }
 }

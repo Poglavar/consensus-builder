@@ -728,10 +728,11 @@ describe('saved single-building geometry edits', () => {
         });
 
         sync('building', {
-            parcelIds: ['source-parcel'], parameters: { mode: 'existing', typology: 'block' },
+            parcelIds: ['source-parcel'], parameters: { typology: 'growth', kind: 'max', limit: 'total' },
             buildings: [footprint], placement: { free: false, site }
         });
-        expect(draft.editorPayload.context.parameters.mode).toBe('existing');
+        expect(draft.editorPayload.context.parameters.typology).toBe('growth');
+        expect(draft.editorPayload.typology).toBe('growth');
         expect(draft.editorPayload.placement).toBeNull();
         expect(draft.fields.site).toEqual(siteApi.toMultiPolygon(site));
         expect(draft.fields.selectedParcelIds).toEqual(['source-parcel']);

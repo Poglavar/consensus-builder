@@ -685,6 +685,34 @@
         recordReads.set(key, read);
         return read;
     }
+    // Growth on a standing building (raised-existing-buildings.js, growth-entry.js): it may grow by up
+    // to 1, 2 or 3 storeys, or by another limit chosen in the editor. The design is drawn on the map,
+    // so in 3D the buttons wait behind a switch to the map.
+    function growthActions(item, mapOnly) {
+        const label = fullT('growth.addStoreys');
+        const group = element('div', 'cb-actions growth-actions');
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', label);
+        group.dataset.mapOnly = String(mapOnly);
+        group.append(element('span', 'growth-actions__label', label));
+        const feature = { type: 'Feature', properties: item.sourceEvidence || {}, geometry: item.site };
+        const add = (text, choice) => {
+            const button = element('button', 'btn', text);
+            button.type = 'button';
+            button.setAttribute('aria-label', `${label} ${text}`);
+            button.disabled = mapOnly;
+            button.addEventListener('click', () => {
+                if ([...group.querySelectorAll('button')].some(other => root.BusyControl.isBusy(other))) return;
+                root.BusyControl.track(button, () => root.ensureOptionalTool('growth')
+                    .then(() => root.GrowthEntry.run(null, () => root.GrowthEntry.fromBuilding(feature, choice))));
+            });
+            group.append(button);
+        };
+        for (const storeys of [1, 2, 3]) add(`+${storeys}`, { addedStoreys: storeys });
+        add(fullT('growth.other'), null);
+        if (mapOnly) group.append(root.MapShell.createModeSwitch('2d', { pillFor: label, onSwitched: () => { if (selected()?.id !== item.id) selectRecord(item); } }));
+        return group;
+    }
     function areaSiteAction(item, areaRef, label, mapOnly) {
         const action = element('div', 'planning-area-site');
         const button = element('button', 'btn btn-primary', label);
@@ -975,6 +1003,9 @@
         const previousSiteAction = inspector.dataset.planningItem === item?.id ? inspector.querySelector('.planning-area-site') : null;
         const siteActionFocused = previousSiteAction?.contains(document.activeElement);
         const xrayActionFocused = inspector.dataset.planningItem === item?.id && document.activeElement?.classList.contains('planning-building-xray');
+        // The Growth buttons are kept through a redraw of the same building, so one that is working keeps its spinner.
+        const previousGrowth = inspector.dataset.planningItem === item?.id ? inspector.querySelector('.growth-actions') : null;
+        const growthFocused = previousGrowth?.contains(document.activeElement) ? document.activeElement : null;
         const formActionFocused = inspector.dataset.planningItem === item?.id && document.activeElement?.classList.contains('planning-change-massing');
         const legendOpen = previousLegend?.open === true;
         const legendFocused = previousLegend && previousLegend.firstElementChild === document.activeElement;
@@ -1058,6 +1089,12 @@
         }
         info.append(badges);
         if (xrayActionFocused && xrayButton) xrayButton.focus({ preventScroll: true });
+        if (hostedBuilt && item.site) {
+            const mapOnly = (root.__mapModeState?.desired || '2d') !== '2d';
+            const growth = previousGrowth?.dataset.mapOnly === String(mapOnly) ? previousGrowth : growthActions(item, mapOnly);
+            info.append(growth);
+            if (growthFocused && growth.contains(growthFocused)) growthFocused.focus({ preventScroll: true });
+        }
         const heightOnly = labels.heightOnlyPlot(item);
         const descriptionText = isParcelTooSmall(item)
             ? t('parcelTooSmallDescription', { candidateArea: area(smallParcelFacts(item).candidateAreaM2 ?? smallParcelFacts(item).areaM2),

@@ -154,22 +154,27 @@ the street it faces, as the site tool does (`proposals/site-plots.js`). Include 
 the chosen typology are refused. These authored rules are proposals, not enacted planning
 restrictions.
 
-`ugt_draft_building` with `typology: "block"` and `existing: { rule, floors | additionalFloors,
-buildingSources }` is the Block editor's Based on existing buildings: the existing buildings at
-least half inside the site (`parcelIds` or `outline`), read from the first of `buildingSources`
-that answers the site completely, are each redrawn on their own footprint at `floors` storeys
-(`rule: "exact"`) or at their existing height plus `additionalFloors` (`rule: "additional"`, 0
-allowed), with `floorHeightM` and `roof` (`flat`, `pitched`, `mansard` or `mansard-low`, the mansard kept to 3 m in all). A building's existing
-height is a height survey's measurement where one covers it (England), else its source's; the result
-warns when the survey gave no height for some of the buildings. The editor and the
-constructor build the buildings and the saved `parameters` with the same module
-(`frontend/js/raised-existing-buildings.js`), so the result is the design the editor saves: no
-land taken, no urban rule, each building extended rather than replaced, and `ugt_compare` counts
-it as Plan stats does. Other massing, use and rule fields are refused. `ugt_modify_design`
-`set_floors` for the whole design of an exact rule redraws every building and its saved
-`proposedHeightFloors` together; every other building change on such a design is refused. To
-change the rule, roof or buildings, draft again with `replaceDesignCid`, as reopening the editor
-regenerates from the parameters.
+`ugt_draft_building` with `typology: "growth"` and `growth: { limit, addedStoreys | totalStoreys |
+totalM, buildingIds, buildingSources }` is the [Growth rule](vocabulary.md#growth-rule), as the
+Growth buttons and the Block editor's Based on existing buildings author it: the existing
+buildings at least half inside the site (`parcelIds` or `outline`), read from the first of
+`buildingSources` that answers the site completely, may each grow on their own footprint by up to
+`addedStoreys` on top of their existing height (`limit: "added"`, 0 allowed), or up to one total
+height, `totalM` metres or else `totalStoreys` storeys (`limit: "total"`), with `floorHeightM` and
+`roof` (`flat`, `pitched`, `mansard` or `mansard-low`, the mansard kept to 3 m in all).
+`buildingIds` names the buildings that grow (`source:id`); the design's site is then their
+footprints together, so nothing else on their parcels is part of it. A building of unknown height
+is left out of an added limit; one already as tall as a total limit is left out of it. A
+building's existing height is a height survey's measurement where one covers it (England), else
+its source's; the result warns when the survey gave no height for some of the buildings. The
+editor and the constructor build the buildings, the site and the saved `parameters` with the same
+module (`frontend/js/raised-existing-buildings.js`), so the result is the design a person saves:
+no land taken, each building extended rather than replaced, and `ugt_compare` counts it as Plan
+stats does. Other massing, use and rule fields are refused. `ugt_modify_design` `set_floors`
+(storeys) and `set_height` (metres) for the whole design of a total limit redraw every building
+and its saved parameters together; every other building change on such a design is refused. To
+change the limit's kind, the roof or the buildings, draft again with `replaceDesignCid`, as
+reopening the editor regenerates from the parameters.
 
 `ugt_inspect_agreement` reports the electorate and binding rule. Owner agreements have allocation
 and cash ledgers. Community polls return `communityPosition` with allocations and cash transfers

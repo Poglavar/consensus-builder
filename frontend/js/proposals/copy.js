@@ -158,7 +158,7 @@ function typologyForCopy(source, goalKey) {
         // one payload, design-record.js), as every other typology reader already allows for.
         const typology = source.typologyType || (source.buildingProposal && source.buildingProposal.typologyType);
         const stored = typology ? String(typology) : '';
-        return ['block', 'row', 'parcelBased'].includes(stored) ? stored : 'block';
+        return ['block', 'row', 'parcelBased', 'growth'].includes(stored) ? stored : 'block';
     }
     return null;
 }

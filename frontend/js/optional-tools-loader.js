@@ -37,6 +37,8 @@
         roadImportOpenDrive: ['js/corridor-import-opendrive.js'],
         roadDrawing: ['js/road-drawing.js'],
         buildingBlockEditor: ['js/building-block-editor.js'],
+        // The Growth buttons on a clicked building and on a parcel selection, and their "which buildings" dialog.
+        growth: ['js/growth-entry.js'],
         rooster: ['js/proposals/grain-score-rules.js', 'js/proposals/grain-score.js'],
         cat: ['js/proposals/critic-tour.js', 'js/proposals/square-enclosure.js', 'js/proposals/square-critic.js'],
         beaver: ['js/proposals/critic-tour.js', 'js/proposals/beaver-buildout.js', 'js/proposals/beaver-critic.js'],

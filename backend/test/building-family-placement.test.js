@@ -311,10 +311,10 @@ describe('building-family rules stay on their parcels', () => {
         const autosave = source.slice(source.indexOf('function autosaveBlockifyDraft('), source.indexOf('// Function to display the building in the modal'));
         const save = source.slice(source.indexOf('async function saveBlockifyDesignForProposal()'));
         // The generated modes state it here; Based on existing buildings saves the shared builder's
-        // parameters, which state it too (raised-existing-buildings.test.js).
+        // parameters, which state their own typology, the Growth rule (raised-existing-buildings.test.js).
         expect(autosave.match(/typology: 'block'/g)).toHaveLength(1);
         expect(save.match(/typology: 'block'/g)).toHaveLength(1);
-        expect(require('../../frontend/js/raised-existing-buildings.js').parameters({}).typology).toBe('block');
+        expect(require('../../frontend/js/raised-existing-buildings.js').parameters({}).typology).toBe('growth');
         [autosave, save].forEach(text => {
             expect(text).toContain('window.RaisedExistingBuildings.parameters(currentExistingSettings())');
             expect(text).toContain('placement: { free: false, site: blockifyClone(blockifyDesignBoundary()) }');

@@ -20,7 +20,7 @@ export function assertContractResult(tool, value, args = {}) {
     const goal = ({ugt_draft_road:'road-track',ugt_draft_track:'road-track',ugt_draft_station:'station',ugt_draft_space:args.spaceKind,ugt_draft_parcel_layout:'parcel-layout',ugt_draft_urban_rule:'urban-rule'})[tool];
     if (goal && artifact?.goal !== goal) throw new Error(`Wrong design goal from ${tool}`);
     if (tool === 'ugt_draft_building') {
-        const expected = ({freeform:'single',block:'buildings',row:'row',detached:'parcelBased'})[args.typology || 'freeform'];
+        const expected = ({freeform:'single',block:'buildings',row:'row',detached:'parcelBased',growth:'buildings'})[args.typology || 'freeform'];
         if (artifact?.goal !== expected || !artifact.geometry?.buildings?.length) throw new Error('Building constructor did not return its actual typology and geometry');
     }
     if (tool === 'ugt_draft_track') {

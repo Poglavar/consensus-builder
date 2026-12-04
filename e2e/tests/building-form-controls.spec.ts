@@ -141,7 +141,7 @@ test.describe('Building editor complete form controls @features', () => {
       && Number(building.properties.wingLength) === wingLength)).toBe(true);
   });
 
-  test('existing-footprint exact rule can be selected and persists on the applied proposal', async ({ mockApi: page }) => {
+  test('existing-footprint total-height limit can be selected and persists on the applied Growth design', async ({ mockApi: page }) => {
     await installLayerDatasets(page);
     await openCity(page);
     await page.evaluate(id => (window as any).CadastralParcelRepository.ensureIds([id]), BLOCK_PARCEL_IDS[3]);
@@ -158,18 +158,20 @@ test.describe('Building editor complete form controls @features', () => {
     const proceed = page.getByRole('button', { name: 'Proceed anyway' });
     if (await proceed.isVisible().catch(() => false)) await proceed.click();
     await expect.poll(() => page.evaluate(() => (window as any).proposalStorage.getAllProposals()
-      .some((proposal: any) => proposal.applied && proposal.buildingProposal?.parameters?.mode === 'existing'))).toBe(true);
+      .some((proposal: any) => proposal.applied && proposal.buildingProposal?.parameters?.typology === 'growth'))).toBe(true);
     const saved = await page.evaluate(() => (window as any).proposalStorage.getAllProposals()
-      .find((proposal: any) => proposal.applied && proposal.buildingProposal?.parameters?.mode === 'existing'));
-    expect(saved.buildingProposal.parameters).toMatchObject({ mode: 'existing', rule: 'exact', proposedHeightFloors: proposedFloors });
+      .find((proposal: any) => proposal.applied && proposal.buildingProposal?.parameters?.typology === 'growth'));
+    expect(saved.typologyType).toBe('growth');
+    expect(saved.buildingProposal.parameters).toMatchObject({ typology: 'growth', kind: 'max', limit: 'total', totalUnit: 'storeys', totalStoreys: proposedFloors });
+    // A building already as tall as the total is left out, so every building drawn stands at it.
     expect(saved.geometry.buildings.length).toBeGreaterThan(0);
     expect(saved.geometry.buildings.every((building: any) => building.properties.height
       === proposedFloors * saved.buildingProposal.parameters.floorHeightM)).toBe(true);
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expect.poll(() => page.evaluate(id => (window as any).proposalStorage.getAllProposals()
       .some((proposal: any) => proposal.proposalId === id && proposal.applied
-        && proposal.buildingProposal?.parameters?.mode === 'existing'
-        && proposal.buildingProposal?.parameters?.rule === 'exact'), saved.proposalId)).toBe(true);
+        && proposal.buildingProposal?.parameters?.typology === 'growth'
+        && proposal.buildingProposal?.parameters?.limit === 'total'), saved.proposalId)).toBe(true);
   });
 
   test('row-house minimum plot and chamfer edits regenerate and persist', async ({ mockApi: page }) => {

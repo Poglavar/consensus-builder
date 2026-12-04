@@ -512,9 +512,9 @@ describe('canonical typed building constructor output', () => {
     );
 });
 
-// The Block editor's Based on existing buildings, drafted by an agent: the same buildings and saved
-// parameters the editor builds (raised-existing-buildings.js), counted by Compare as Plan stats does.
-describe('MCP Based on existing buildings', () => {
+// The Growth rule, drafted by an agent: the same buildings and saved parameters the editor builds
+// (raised-existing-buildings.js), counted by Compare as Plan stats does.
+describe('MCP Growth rule', () => {
     const Raised = require('../../frontend/js/raised-existing-buildings.js');
     const planYield = require('../../frontend/js/proposals/plan-yield.js');
     const demolition = require('../../frontend/js/proposals/demolition-prefetch.js');
@@ -523,13 +523,15 @@ describe('MCP Based on existing buildings', () => {
     // Two houses on the site, one with no stated height, and a neighbour mostly outside it.
     const stock = [box(15.0002, 45.0002, 0.0002, { id: 1, source: 'osm', height_m: 9 }), box(15.0006, 45.0002, 0.0002, { id: 2, source: 'osm', height_m: null, floors: null }),
         box(15.00195, 45.0002, 0.0002, { id: 3, source: 'osm', height_m: 9 })];
-    const intent = { kind: 'building', typology: 'block', site, city: 'london', title: 'Mansards', authoredAt: common.authoredAt };
+    const intent = { kind: 'building', typology: 'growth', site, city: 'london', title: 'Mansards', authoredAt: common.authoredAt };
 
     it('redraws the existing buildings on the site with the editor\'s builder and parameters', () => {
-        const design = buildTypedDesign({ ...intent, existing: { rule: 'exact', floors: 4 }, floorHeightM: 3.5, roof: 'mansard' }, { ...options, existingBuildings: stock });
-        const settings = { rule: 'exact', proposedHeightFloors: 4, additionalFloors: 1, floorHeightM: 3.5, roof: 'mansard' };
+        const design = buildTypedDesign({ ...intent, growth: { limit: 'total', totalStoreys: 4 }, floorHeightM: 3.5, roof: 'mansard' }, { ...options, existingBuildings: stock });
+        const settings = { limit: 'total', totalUnit: 'storeys', totalStoreys: 4, totalM: 21, addedStoreys: 1, floorHeightM: 3.5, roof: 'mansard' };
         expect(design).toMatchObject({ schema: 'design/v1', goal: 'buildings', site,
-            buildingProposal: { typologyType: 'block', parameters: Raised.parameters(settings) } });
+            buildingProposal: { typologyType: 'growth', parameters: Raised.parameters(settings) } });
+        expect(design.buildingProposal.parameters).toEqual({ typology: 'growth', kind: 'max', limit: 'total', totalUnit: 'storeys', totalStoreys: 4, totalM: 21,
+            addedStoreys: 1, floorHeightM: 3.5, roof: 'mansard' });
         // As published: the record drops the editor's runtime buildingIndex, as it does for a saved design.
         const { cleanFeature } = require('../../frontend/js/proposals/authored-record.js');
         expect(design.geometry).toEqual({ buildings: Raised.raise(Raised.footprintsOnSite(stock, site, turf), settings, { blockName: 'Mansards' }).map(cleanFeature) });
@@ -539,15 +541,57 @@ describe('MCP Based on existing buildings', () => {
     });
 
     it('adds storeys only where a height is known, and allows none under a mansard', () => {
-        const design = buildTypedDesign({ ...intent, existing: { rule: 'additional', additionalFloors: 0 }, floorHeightM: 3, roof: 'mansard' }, { ...options, existingBuildings: stock });
+        const design = buildTypedDesign({ ...intent, growth: { limit: 'added', addedStoreys: 0 }, floorHeightM: 3, roof: 'mansard' }, { ...options, existingBuildings: stock });
         expect(design.geometry.buildings.map(building => [building.properties.sourceBuildingId, building.properties.height, building.properties.roof]))
             .toEqual([['osm:1', 9, 'mansard']]);
-        expect(design.buildingProposal.parameters).toMatchObject({ rule: 'additional', additionalFloors: 0, roof: 'mansard' });
+        expect(design.buildingProposal.parameters).toMatchObject({ limit: 'added', addedStoreys: 0, roof: 'mansard' });
+    });
+
+    it('lets only the named buildings grow, the design\'s site their footprints rather than the parcels', () => {
+        const neighbour = box(15.001, 45.001, 0.0002, { id: 5, source: 'osm', height_m: 6 });
+        const buildings = [...stock, neighbour];
+        const design = buildTypedDesign({ ...intent, growth: { limit: 'total', totalStoreys: 4, buildingIds: ['osm:1'] }, floorHeightM: 3.5 }, { ...options, existingBuildings: buildings });
+        expect(design.geometry.buildings.map(building => building.properties.sourceBuildingId)).toEqual(['osm:1']);
+        expect(design.site).toEqual(stock[0].geometry);
+        expect(design.site).not.toEqual(site);
+        // Two named buildings: the site is their footprints together, covering both and nothing between them.
+        const two = buildTypedDesign({ ...intent, growth: { limit: 'total', totalStoreys: 4, buildingIds: ['osm:5', 'osm:1'] }, floorHeightM: 3.5 }, { ...options, existingBuildings: buildings });
+        expect(two.geometry.buildings.map(building => building.properties.sourceBuildingId)).toEqual(['osm:1', 'osm:5']);
+        expect(two.site.type).toBe('MultiPolygon');
+        expect(turf.area(two.site)).toBeCloseTo(turf.area(stock[0]) + turf.area(neighbour), 0);
+        for (const building of two.geometry.buildings) expect(turf.booleanWithin(turf.centroid(building), turf.feature(two.site))).toBe(true);
+        expect(turf.booleanWithin(turf.centroid(stock[1]), turf.feature(two.site))).toBe(false);
+        expect(existingOutsideSite(two)).toEqual([]);
+        expect(DesignRecord.validate(two).valid).toBe(true);
+        // A building not at least half inside the site, or not there at all, is refused by name.
+        for (const ids of [['osm:3'], ['osm:1', 'osm:99']]) {
+            expect(() => buildTypedDesign({ ...intent, growth: { limit: 'total', buildingIds: ids } }, { ...options, existingBuildings: buildings }))
+                .toThrow(expect.objectContaining({ code: 'unknown-growth-building', field: 'growth.buildingIds' }));
+        }
+    });
+
+    it('states the total height in metres and saves it so', () => {
+        const design = buildTypedDesign({ ...intent, growth: { limit: 'total', totalM: 12.5 }, floorHeightM: 3 }, { ...options, existingBuildings: stock });
+        expect(design.geometry.buildings.map(building => [building.properties.sourceBuildingId, building.properties.existingHeight, building.properties.height]))
+            .toEqual([['osm:1', 9, 12.5], ['osm:2', null, 12.5]]);
+        expect(design.buildingProposal.parameters).toMatchObject({ typology: 'growth', limit: 'total', totalUnit: 'metres', totalM: 12.5, floorHeightM: 3 });
+        expect(() => buildTypedDesign({ ...intent, growth: { limit: 'total', totalStoreys: 4, totalM: 12.5 } }, { ...options, existingBuildings: stock }))
+            .toThrow(expect.objectContaining({ code: 'growth-total-ambiguous' }));
+    });
+
+    it('leaves out a building already as tall as the total height, and refuses a design where none can grow', () => {
+        // 9 m is three 3 m storeys: a total of 3 storeys leaves osm:1 out and draws the house of unknown height.
+        const design = buildTypedDesign({ ...intent, growth: { limit: 'total', totalStoreys: 3 }, floorHeightM: 3 }, { ...options, existingBuildings: stock });
+        expect(design.geometry.buildings.map(building => [building.properties.sourceBuildingId, building.properties.height])).toEqual([['osm:2', 9]]);
+        let refused;
+        try { buildTypedDesign({ ...intent, growth: { limit: 'total', totalStoreys: 3 }, floorHeightM: 3 }, { ...options, existingBuildings: [stock[0]] }); }
+        catch (error) { refused = error; }
+        expect(refused).toMatchObject({ code: 'nothing-to-grow', field: 'growth', constraints: { leftOut: [{ id: 'osm:1', reason: 'at-limit' }] } });
     });
 
     it('counts the floor area it keeps and adds the same way in Compare and in Plan stats', async () => {
         const { authoredAreas } = await import('../agents/mcp-compare.js');
-        const design = buildTypedDesign({ ...intent, existing: { rule: 'exact', floors: 5 }, floorHeightM: 3 }, { ...options, existingBuildings: [stock[0]] });
+        const design = buildTypedDesign({ ...intent, growth: { limit: 'total', totalStoreys: 5 }, floorHeightM: 3 }, { ...options, existingBuildings: [stock[0]] });
         const areas = authoredAreas([design]);
         const stats = planYield.planYield([{ ...design, applied: true, proposalId: 'p' }], { appliedOnly: true }).total;
         expect(areas).toMatchObject({ buildingsExtended: 1, floorAreaM2: stats.grossFloorAreaM2, keptFloorAreaM2: stats.keptFloorAreaM2 });
@@ -558,23 +602,25 @@ describe('MCP Based on existing buildings', () => {
     it('names the redrawn buildings that reach beyond the site, as the editor shows them before Done', () => {
         // Three quarters inside, so redrawn whole: its east quarter stands outside the site.
         const straddling = box(15.00185, 45.0002, 0.0002, { id: 4, source: 'osm', height_m: 9 });
-        const design = buildTypedDesign({ ...intent, existing: { rule: 'exact', floors: 3 }, roof: 'mansard' }, { ...options, existingBuildings: [stock[0], straddling] });
+        const design = buildTypedDesign({ ...intent, growth: { limit: 'total', totalStoreys: 3 }, roof: 'mansard' }, { ...options, existingBuildings: [stock[0], straddling] });
         const outside = existingOutsideSite(design);
         expect(outside.map(item => item.buildingId)).toEqual(['osm:4']);
         const quarter = turf.area(box(15.002, 45.0002, 0.00005, {})) * 4;
         expect(outside[0].areaM2).toBeGreaterThan(0.9 * quarter);
         expect(outside[0].areaM2).toBeLessThan(1.1 * quarter);
-        expect(existingOutsideSite(buildTypedDesign({ ...intent, existing: { rule: 'exact', floors: 3 } }, { ...options, existingBuildings: stock }))).toEqual([]);
+        expect(existingOutsideSite(buildTypedDesign({ ...intent, growth: { limit: 'total', totalStoreys: 3 } }, { ...options, existingBuildings: stock }))).toEqual([]);
     });
 
     it('refuses what the editor cannot make', () => {
-        const draft = (overrides, existingBuildings = stock) => () => buildTypedDesign({ ...intent, existing: { rule: 'exact' }, ...overrides }, { ...options, existingBuildings });
-        expect(draft({ typology: 'row' })).toThrow(expect.objectContaining({ code: 'existing-needs-block' }));
+        const draft = (overrides, existingBuildings = stock) => () => buildTypedDesign({ ...intent, growth: { limit: 'total' }, ...overrides }, { ...options, existingBuildings });
+        expect(draft({ typology: 'row' })).toThrow(expect.objectContaining({ code: 'growth-needs-typology' }));
+        expect(draft({ growth: undefined })).toThrow(expect.objectContaining({ code: 'invalid-growth', field: 'growth' }));
         expect(draft({}, null)).toThrow(expect.objectContaining({ code: 'building-source-required' }));
         expect(draft({}, [stock[2]])).toThrow(expect.objectContaining({ code: 'no-existing-buildings' }));
-        expect(draft({ existing: { rule: 'additional' } }, [stock[1]])).toThrow(expect.objectContaining({ code: 'existing-heights-unknown' }));
-        expect(draft({ existing: { rule: 'taller' } })).toThrow(expect.objectContaining({ code: 'invalid-existing-rule' }));
-        expect(draft({ existing: { rule: 'exact', floors: 21 } })).toThrow(expect.objectContaining({ field: 'existing.floors' }));
+        expect(draft({ growth: { limit: 'added' } }, [stock[1]])).toThrow(expect.objectContaining({ code: 'existing-heights-unknown', field: 'growth.limit' }));
+        expect(draft({ growth: { limit: 'taller' } })).toThrow(expect.objectContaining({ code: 'invalid-growth-limit' }));
+        expect(draft({ growth: { limit: 'total', totalStoreys: 21 } })).toThrow(expect.objectContaining({ field: 'growth.totalStoreys' }));
+        expect(draft({ growth: { limit: 'total', totalM: 101 } })).toThrow(expect.objectContaining({ field: 'growth.totalM' }));
         expect(draft({ floorHeightM: 6 })).toThrow(expect.objectContaining({ field: 'floorHeightM' }));
         expect(draft({ roof: 'gabled' })).toThrow(expect.objectContaining({ code: 'invalid-roof' }));
     });

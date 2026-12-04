@@ -3655,10 +3655,10 @@
             },
             "existing": {
                 "toggle": "Basado en edificios existentes",
-                "proposedHeight": "Altura diseño (plantas):",
-                "additionalFloors": "Plantas adicionales:",
+                "proposedHeight": "Hasta una altura total de:",
+                "additionalFloors": "Como máximo, plantas añadidas:",
                 "floorHeight": "Altura de planta (m):",
-                "helper": "Elige una regla: la altura diseño dibuja cada edificio exactamente a esa altura; las plantas adicionales añaden plantas sobre la altura actual de cada edificio (requiere alturas conocidas).",
+                "helper": "Elige un límite: una altura total, en plantas o metros, permite que cada edificio más bajo crezca hasta ella; las plantas añadidas van sobre la altura actual de cada edificio (requiere alturas conocidas).",
                 "summaryExact": {
                     "one": "Se propone {{count}} edificio de {{height}} m.",
                     "other": "Se proponen {{count}} edificios de {{height}} m."
@@ -3672,7 +3672,12 @@
                 "buildingCount": {
                     "one": "{{count}} edificio existente",
                     "other": "{{count}} edificios existentes"
-                }
+                },
+                "totalUnit": "Altura total en",
+                "totalUnitStoreys": "plantas",
+                "totalUnitMetres": "metros",
+                "totalMetres": "Altura total (m)",
+                "nothingGrows": "Ningún edificio puede crecer aquí con este límite: cada uno ya tiene esa altura o no se conoce su altura."
             },
             "warnings": {
                 "oversizedBlock": "Este bloque es grande — dar la vuelta caminando tardaría unos {{minutes}} minutos. Los bloques recomendados miden entre 50×50 m y 200×200 m, de modo que se pueden rodear a pie en unos 2½ a 10 minutos. ¿Quieres continuar?",
@@ -11532,6 +11537,29 @@
             "inRound": "Ronda del promotor",
             "requested": "Titularidad solicitada",
             "numbered": "Edificio {{number}}"
+        }
+    },
+    "growth": {
+        "title": "Ampliación en altura",
+        "addStoreys": "Ampliación en altura: añadir plantas",
+        "other": "Otro…",
+        "heightsUnknown": "No se conoce la altura de estos edificios, así que no se les pueden añadir plantas. Indica una altura total en su lugar.",
+        "noBuildings": "Aquí no hay ningún edificio existente que pueda ampliarse.",
+        "failed": "No se pudieron leer los edificios de aquí. Inténtalo de nuevo.",
+        "commands": {
+            "add1": "Ampliación en altura +1 planta",
+            "add2": "Ampliación en altura +2 plantas",
+            "add3": "Ampliación en altura +3 plantas",
+            "other": "Ampliación en altura: otro límite"
+        },
+        "pick": {
+            "title": "¿Qué edificios se amplían?",
+            "summary": "Edificios elegidos: {{chosen}} de {{total}}",
+            "outbuildings": "Incluir construcciones auxiliares",
+            "single": "Parcelas con un solo edificio, todas incluidas: {{count}}",
+            "main": "Edificio principal",
+            "outbuilding": "Construcción auxiliar",
+            "heightUnknown": "altura desconocida"
         }
     }
 }

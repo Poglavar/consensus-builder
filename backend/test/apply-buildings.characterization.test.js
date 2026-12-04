@@ -244,7 +244,7 @@ describe('_applyBuildingProposal demolition ground', () => {
     it('a rule that raises the existing buildings scans only its footprints', async () => {
         const { mgr, regions } = capture();
         const data = buildingProposalData();
-        data.buildingProposal = { typologyType: 'block', parameters: { mode: 'existing', rule: 'additional' } };
+        data.buildingProposal = { typologyType: 'growth', parameters: { typology: 'growth', kind: 'max', limit: 'added' } };
         data.geometry.buildings.push(JSON.parse(JSON.stringify(data.geometry.buildings[0])));
         expect(await _applyBuildingProposal.call(mgr, 'p-b1', data, mutationOptions())).toBe(true);
         expect(regions[0].coordinates).toHaveLength(2);

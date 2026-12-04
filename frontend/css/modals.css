@@ -2583,6 +2583,54 @@ body.world-view-open .cb-dialog-overlay.site-intro-overlay { z-index: var(--cb-z
     margin: 0 6px 0 0;
     vertical-align: middle;
 }
+/* Growth: what a total height is stated in, and its metres field, under the limit's radio.
+   Named through the editor body, whose own label rule (on-map-editor.css) would otherwise win. */
+.on-map-editor__body .parameter-group > label.blockify-total-unit,
+.on-map-editor__body .parameter-group > label.blockify-total-metres {
+    display: flex;
+    align-items: center;
+    gap: var(--cb-space-2);
+    margin-block: var(--cb-space-1);
+}
+.on-map-editor__body .parameter-group > label.blockify-total-metres[hidden] {
+    display: none;
+}
+.on-map-editor__body .blockify-total-unit select,
+.on-map-editor__body .blockify-total-metres input {
+    width: auto;
+    flex: 0 1 9em;
+}
+/* Growth: "Which buildings grow?" (growth-entry.js), the buildings of each parcel as checkboxes. */
+.growth-pick {
+    display: grid;
+    gap: var(--cb-space-3);
+}
+.growth-pick__summary,
+.growth-pick__note {
+    margin: 0;
+}
+.growth-pick__note {
+    color: var(--cb-text-muted);
+}
+.growth-pick__list {
+    display: grid;
+    gap: var(--cb-space-2);
+    max-height: 45vh;
+    overflow: auto;
+}
+.growth-pick__parcel {
+    display: grid;
+    gap: var(--cb-space-1);
+    margin: 0;
+    padding: var(--cb-space-2);
+    border: 1px solid var(--cb-line);
+}
+.growth-pick__building {
+    display: flex;
+    align-items: center;
+    gap: var(--cb-space-2);
+    cursor: pointer;
+}
 
 /* Kill the browser focus ring on plot paths: on an SVG <path> it is drawn around the element's
    BOUNDING BOX, so clicking a plot flashed a rectangle that looked like a selection but was not

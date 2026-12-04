@@ -88,7 +88,7 @@ describe('MCP comparison measurements', () => {
 
     it('keeps the floor area of buildings a design extends, and prices only what it adds', () => {
         const raise = structuredClone(building);
-        raise.buildingProposal.parameters = { ...(raise.buildingProposal.parameters || {}), mode: 'existing' };
+        raise.buildingProposal = { ...raise.buildingProposal, typologyType: 'growth', parameters: { typology: 'growth', kind: 'max', limit: 'total' } };
         raise.geometry.buildings.forEach(item => { item.properties = { ...item.properties, floors: 4, height: 12, basedOnExisting: true, existingHeight: 9 }; });
         const areas = authoredAreas([raise]);
         expect(areas.buildingsExtended).toBe(raise.geometry.buildings.length);

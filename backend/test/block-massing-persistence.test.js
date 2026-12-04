@@ -82,8 +82,8 @@ function blockBindings({ mode = 'manual', feature, generatedFeatures = [], piece
         blockifySurroundings: null,
         blockifyPlacementTransform: { translationMeters: [0, 0], rotationDegrees: 0 },
         blockifyGenerationSite: site, blockifyDesignBoundary: () => site,
-        existingRule: 'exact', currentProposedHeightFloors: 1, currentAdditionalFloors: 0,
-        currentFloorHeightM: 3, existingRoof: 'flat', turf
+        existingRule: 'total', existingTotalUnit: 'storeys', currentProposedHeightFloors: 1, currentTotalM: 21, currentAdditionalFloors: 0,
+        currentFloorHeightM: 3, existingRoof: 'flat', blockifyGrowthLed: false, turf
     };
 }
 
@@ -239,6 +239,7 @@ describe('block and row massing persistence', () => {
         const second = rect(16.0003, 45, 16.0005, 45.0002, { source: 'survey', height: 6, manual: true });
         const saved = blockAutosave({ mode: 'existing', feature: null, generatedFeatures: [first, second] });
         expect(saved.buildings).toEqual([first, second]);
+        expect(saved.parameters).toMatchObject({ typology: 'growth', kind: 'max', limit: 'total' });
         expect(saved.buildingFeature).toEqual(first);
         expect(saved).not.toHaveProperty('ruleMassing');
         expect(saved.buildingFeature.properties).not.toHaveProperty('massing');
@@ -286,16 +287,17 @@ describe('block and row massing persistence', () => {
         const done = await blockDone({ mode: 'existing', feature: null, generatedFeatures: [first] });
         expect(done.context.buildings).toEqual([first]);
         expect(done.context).not.toHaveProperty('ruleMassing');
-        expect(done.context.parameters).toMatchObject({ mode: 'existing', typology: 'block' });
+        expect(done.context.parameters).toEqual({ typology: 'growth', kind: 'max', limit: 'total', totalUnit: 'storeys', totalStoreys: 1, totalM: 21,
+            addedStoreys: 0, floorHeightM: 3, roof: 'flat' });
+        expect(RaisedExistingBuildings.isGrowth(done.context.parameters)).toBe(true);
     });
 
-    it('draws the same raised buildings and parameters in the Block editor as an agent drafts through MCP', async () => {
+    const editorAndAgent = async (sliders, growth) => {
         const square = (west, properties) => ({ type: 'Feature', properties, geometry: { type: 'Polygon',
             coordinates: [[[west, 45.0002], [west + 0.0002, 45.0002], [west + 0.0002, 45.0004], [west, 45.0004], [west, 45.0002]]] } });
         const site = rect(15.9995, 44.9995, 16.0015, 45.0015).geometry;
         const solid = { type: 'Polygon', coordinates: [site.coordinates[0]] };
         const stock = [square(16, { id: 1, source: 'osm', height_m: 9 }), square(16.0004, { id: 2, source: 'osm', floors: 2 })];
-        const sliders = { existingRule: 'additional', currentProposedHeightFloors: 6, currentAdditionalFloors: 1, currentFloorHeightM: 3.2, existingRoof: 'pitched' };
         const window = { UrbanRuleVariation, RaisedExistingBuildings };
         const editor = {
             ...blockBindings({ mode: 'existing' }, window, { getElementById: () => null }), ...sliders,
@@ -311,11 +313,28 @@ describe('block and row massing persistence', () => {
         vm.runInContext('generateExistingBuildingsInModal()', context);
         await vm.runInContext('saveBlockifyDesignForProposal()', context);
 
-        const agent = buildTypedDesign({ kind: 'building', typology: 'block', site: solid, city: 'london', title: 'Garden row', authoredAt: '2026-11-27T00:00:00.000Z',
-            floorHeightM: 3.2, roof: 'pitched', existing: { rule: 'additional', additionalFloors: 1 } }, { existingBuildings: stock });
+        const agent = buildTypedDesign({ kind: 'building', typology: 'growth', site: solid, city: 'london', title: 'Garden row', authoredAt: '2026-11-27T00:00:00.000Z',
+            floorHeightM: 3.2, roof: 'pitched', growth }, { existingBuildings: stock });
+        return { editor, agent };
+    };
+
+    it('draws the same raised buildings and parameters in the Block editor as an agent drafts through MCP', async () => {
+        const { editor, agent } = await editorAndAgent({ existingRule: 'added', existingTotalUnit: 'storeys', currentProposedHeightFloors: 6, currentTotalM: 21,
+            currentAdditionalFloors: 1, currentFloorHeightM: 3.2, existingRoof: 'pitched' }, { limit: 'added', addedStoreys: 1 });
         const { cleanFeature } = require('../../frontend/js/proposals/authored-record.js');
         expect(agent.geometry.buildings).toEqual(editor.saved.buildings.map(cleanFeature));
         expect(agent.buildingProposal.parameters).toEqual(editor.saved.parameters);
         expect(agent.geometry.buildings.map(building => building.properties.height)).toEqual([12.2, 9.6]);
+    });
+
+    it('draws the same buildings and parameters for a total height in metres in the editor as through MCP', async () => {
+        const { editor, agent } = await editorAndAgent({ existingRule: 'total', existingTotalUnit: 'metres', currentProposedHeightFloors: 6, currentTotalM: 8,
+            currentAdditionalFloors: 1, currentFloorHeightM: 3.2, existingRoof: 'pitched' }, { limit: 'total', totalM: 8 });
+        const { cleanFeature } = require('../../frontend/js/proposals/authored-record.js');
+        expect(agent.geometry.buildings).toEqual(editor.saved.buildings.map(cleanFeature));
+        expect(agent.buildingProposal.parameters).toEqual(editor.saved.parameters);
+        expect(agent.buildingProposal.parameters).toMatchObject({ limit: 'total', totalUnit: 'metres', totalM: 8 });
+        // The 9 m house is already taller than 8 m and is left out; the two-storey one (6.4 m) grows to 8 m.
+        expect(agent.geometry.buildings.map(building => [building.properties.sourceBuildingId, building.properties.height])).toEqual([['osm:2', 8]]);
     });
 });

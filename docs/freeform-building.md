@@ -29,7 +29,7 @@ on-map editor's `modelHandles` option and keeps geometry, history and saving to 
 | --- | --- | --- | --- |
 | Freeform | Height (m) | yes, the active building | yes |
 | Row houses | Max storeys | yes, the whole terrace | yes |
-| Urban rule | Max storeys, or Proposed height when raising existing buildings | yes, the Block (not raised existing buildings) | no |
+| Urban rule | Max storeys, or a Growth rule's total height in storeys | yes, the Block (not a Growth rule's buildings) | no |
 | Detached houses | Max storeys, over the site | yes, all the houses | no |
 
 - The arrow stands on the building's top and sets the editor's own slider, firing the same input and

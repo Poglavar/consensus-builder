@@ -4956,10 +4956,10 @@
             },
             "existing": {
                 "toggle": "À partir des bâtiments existants",
-                "proposedHeight": "Hauteur proposée (niveaux) :",
-                "additionalFloors": "Niveaux supplémentaires :",
+                "proposedHeight": "Jusqu’à une hauteur totale de :",
+                "additionalFloors": "Niveaux ajoutés, au plus :",
                 "floorHeight": "Hauteur d’un niveau (m) :",
-                "helper": "Choisissez une règle : la hauteur proposée représente chaque bâtiment exactement à cette hauteur ; les niveaux supplémentaires s’ajoutent à la hauteur actuelle de chaque bâtiment (les hauteurs doivent être connues).",
+                "helper": "Choisissez une limite : une hauteur totale, en niveaux ou en mètres, permet à chaque bâtiment plus bas de s’élever jusqu’à elle ; les niveaux ajoutés se placent au-dessus de la hauteur actuelle de chaque bâtiment (les hauteurs doivent être connues).",
                 "summaryExact": {
                     "one": "Proposition de {{count}} bâtiment à {{height}} m.",
                     "other": "Proposition de {{count}} bâtiments à {{height}} m."
@@ -4973,7 +4973,12 @@
                 "buildingCount": {
                     "one": "{{count}} bâtiment existant",
                     "other": "{{count}} bâtiments existants"
-                }
+                },
+                "totalUnit": "Hauteur totale en",
+                "totalUnitStoreys": "niveaux",
+                "totalUnitMetres": "mètres",
+                "totalMetres": "Hauteur totale (m)",
+                "nothingGrows": "Aucun bâtiment ne peut grandir ici avec cette limite : chacun atteint déjà cette hauteur ou sa hauteur est inconnue."
             },
             "warnings": {
                 "oversizedBlock": "Cet îlot est grand : en faire le tour à pied prendrait environ {{minutes}} minutes. Les dimensions recommandées sont comprises entre 50×50 m et 200×200 m, pour pouvoir en faire le tour en environ 2½ à 10 minutes. Voulez-vous continuer ?",
@@ -11511,6 +11516,29 @@
             "inRound": "Tour du promoteur",
             "requested": "Détention demandée",
             "numbered": "Bâtiment {{number}}"
+        }
+    },
+    "growth": {
+        "title": "Surélévation",
+        "addStoreys": "Surélévation : ajouter des niveaux",
+        "other": "Autre…",
+        "heightsUnknown": "La hauteur de ces bâtiments n’est pas connue, on ne peut donc pas leur ajouter de niveaux. Indiquez plutôt une hauteur totale.",
+        "noBuildings": "Aucun bâtiment existant ici ne peut être surélevé.",
+        "failed": "Impossible de lire les bâtiments ici. Réessayez.",
+        "commands": {
+            "add1": "Surélévation +1 niveau",
+            "add2": "Surélévation +2 niveaux",
+            "add3": "Surélévation +3 niveaux",
+            "other": "Surélévation : autre limite"
+        },
+        "pick": {
+            "title": "Quels bâtiments surélever ?",
+            "summary": "Bâtiments choisis : {{chosen}} sur {{total}}",
+            "outbuildings": "Inclure les annexes",
+            "single": "Parcelles à un seul bâtiment, toutes incluses : {{count}}",
+            "main": "Bâtiment principal",
+            "outbuilding": "Annexe",
+            "heightUnknown": "hauteur inconnue"
         }
     }
 }

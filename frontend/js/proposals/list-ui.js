@@ -370,6 +370,11 @@ function getProposalDisplayTypeLabel(proposal, fallbackProposal = null) {
             ? t('modal.roadWidth.proposalList.goalLabels.track', 'Track')
             : t('modal.roadWidth.proposalList.goalLabels.road', 'Road');
     }
+    // 'buildings' is the goal of every design drawn in the Block editor; a Growth rule among them
+    // is named as what it is.
+    if (goalKey === 'buildings' && (subject.typologyType || (subject.buildingProposal && subject.buildingProposal.typologyType)) === 'growth') {
+        return getProposalI18nHelper()('growth.title', 'Growth');
+    }
     return formatProposalTypeLabel(goalKey);
 }
 

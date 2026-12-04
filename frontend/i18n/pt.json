@@ -4956,10 +4956,10 @@
             },
             "existing": {
                 "toggle": "Com base nos edifícios existentes",
-                "proposedHeight": "Altura proposta (pisos):",
-                "additionalFloors": "Pisos adicionais:",
+                "proposedHeight": "Até uma altura total de:",
+                "additionalFloors": "No máximo, pisos acrescentados:",
                 "floorHeight": "Altura dos pisos (m):",
-                "helper": "Escolha uma regra: a altura proposta desenha todos os edifícios exatamente com essa altura; os pisos adicionais acrescentam pisos à altura atual de cada edifício (requer alturas conhecidas).",
+                "helper": "Escolha um limite: uma altura total, em pisos ou metros, permite que cada edifício mais baixo cresça até ela; os pisos acrescentados ficam por cima da altura atual de cada edifício (requer alturas conhecidas).",
                 "summaryExact": {
                     "one": "A propor {{count}} edifício com {{height}} m.",
                     "other": "A propor {{count}} edifícios com {{height}} m."
@@ -4973,7 +4973,12 @@
                 "buildingCount": {
                     "one": "{{count}} edifício existente",
                     "other": "{{count}} edifícios existentes"
-                }
+                },
+                "totalUnit": "Altura total em",
+                "totalUnitStoreys": "pisos",
+                "totalUnitMetres": "metros",
+                "totalMetres": "Altura total (m)",
+                "nothingGrows": "Nenhum edifício pode crescer aqui com este limite: cada um já tem essa altura ou a sua altura não é conhecida."
             },
             "warnings": {
                 "oversizedBlock": "Este quarteirão é grande — dar-lhe a volta a pé demoraria cerca de {{minutes}} minutos. Recomenda-se que os quarteirões tenham entre 50×50 m e 200×200 m, para que seja possível dar-lhes a volta a pé em cerca de 2½ a 10 minutos. Pretende continuar?",
@@ -11511,6 +11516,29 @@
             "inRound": "Ronda do promotor",
             "requested": "Titularidade pedida",
             "numbered": "Edifício {{number}}"
+        }
+    },
+    "growth": {
+        "title": "Ampliação em altura",
+        "addStoreys": "Ampliação em altura: acrescentar pisos",
+        "other": "Outro…",
+        "heightsUnknown": "Não se conhece a altura destes edifícios, por isso não lhes podem ser acrescentados pisos. Indique antes uma altura total.",
+        "noBuildings": "Não existe aqui nenhum edifício que possa ser ampliado.",
+        "failed": "Não foi possível ler os edifícios aqui. Tente novamente.",
+        "commands": {
+            "add1": "Ampliação em altura +1 piso",
+            "add2": "Ampliação em altura +2 pisos",
+            "add3": "Ampliação em altura +3 pisos",
+            "other": "Ampliação em altura: outro limite"
+        },
+        "pick": {
+            "title": "Que edifícios são ampliados?",
+            "summary": "Edifícios escolhidos: {{chosen}} de {{total}}",
+            "outbuildings": "Incluir anexos",
+            "single": "Parcelas com um só edifício, todas incluídas: {{count}}",
+            "main": "Edifício principal",
+            "outbuilding": "Anexo",
+            "heightUnknown": "altura desconhecida"
         }
     }
 }

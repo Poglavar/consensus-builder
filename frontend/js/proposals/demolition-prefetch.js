@@ -62,12 +62,12 @@
     }
 
     /**
-     * Whether a design redraws existing buildings on their own footprints (the Block editor's Based
-     * on existing buildings). Such a design extends those buildings: they are kept, not replaced.
+     * Whether a design is a Growth rule: existing buildings redrawn on their own footprints
+     * (raised-existing-buildings.js). Such a design extends those buildings: they are kept, not replaced.
      */
     function extendsExisting(proposal) {
         const sub = (proposal && (proposal.buildingProposal || proposal.building_proposal)) || {};
-        return !!(sub.parameters && sub.parameters.mode === 'existing');
+        return sub.typologyType === 'growth' || !!(sub.parameters && sub.parameters.typology === 'growth');
     }
 
     /**

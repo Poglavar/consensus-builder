@@ -342,10 +342,10 @@ test.describe('Designer controls persist their edits @features', () => {
     await page.locator('#btn-blockify-done').click();
 
     await expect.poll(() => page.evaluate(() => (window as any).proposalStorage.getAllProposals()
-      .some((proposal: any) => proposal.applied && proposal.buildingProposal?.parameters?.mode === 'existing'))).toBe(true);
+      .some((proposal: any) => proposal.applied && proposal.buildingProposal?.parameters?.typology === 'growth'))).toBe(true);
     const saved = await page.evaluate(() => (window as any).proposalStorage.getAllProposals()
-      .find((proposal: any) => proposal.applied && proposal.buildingProposal?.parameters?.mode === 'existing'));
-    expect(saved.buildingProposal.parameters).toMatchObject({ mode: 'existing', rule: 'additional', additionalFloors: original + 1, floorHeightM: floorHeight, roof: 'mansard' });
+      .find((proposal: any) => proposal.applied && proposal.buildingProposal?.parameters?.typology === 'growth'));
+    expect(saved.buildingProposal.parameters).toMatchObject({ typology: 'growth', limit: 'added', addedStoreys: original + 1, floorHeightM: floorHeight, roof: 'mansard' });
     expect(saved.geometry.buildings.every((building: any) => building.properties.roof === 'mansard')).toBe(true);
     // The buildings it redraws are kept: its derived records say extended, never replaced or cut.
     await expect.poll(() => page.evaluate(id => {

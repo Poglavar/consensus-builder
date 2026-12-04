@@ -977,7 +977,8 @@ describe('the all-in cost and profit in Plan stats', () => {
     it('charges a design that extends existing buildings for what it adds: no land, nothing replaced', async () => {
         // The block redrawn from a 10.5 m building: 3 of its 5 storeys stood already.
         const raised = block('d-1');
-        raised.buildingProposal.parameters = { mode: 'existing', rule: 'additional', additionalFloors: 2, floorHeightM: 3.5 };
+        raised.buildingProposal.typologyType = 'growth';
+        raised.buildingProposal.parameters = { typology: 'growth', kind: 'max', limit: 'added', addedStoreys: 2, floorHeightM: 3.5 };
         Object.assign(raised.buildingProposal.buildings[0].properties, { basedOnExisting: true, existingHeight: 10.5, floorHeightM: 3.5 });
         const window = openDialog([raised], { city: { currency: { code: 'EUR' } } });
         await window.showPlanStatsModal({ content: { title: 'Plan' }, cleared: [], landFeature: land, extendedLandFeature: land });

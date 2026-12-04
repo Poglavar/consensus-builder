@@ -4146,11 +4146,25 @@
       "controlType": "checkbox"
     },
     {
-      "id": "control-22fba8cccbce84-1",
+      "id": "control-8eb072eabdc27b-1",
       "source": "js/building-block-editor.js",
-      "markup": "<input type=\"radio\" id=\"blockify-rule-exact\" name=\"blockify-existing-rule\" value=\"exact\" checked>",
+      "markup": "<input type=\"radio\" id=\"blockify-rule-exact\" name=\"blockify-existing-rule\" value=\"total\" checked>",
       "interaction": "change",
       "controlType": "radio"
+    },
+    {
+      "id": "control-d80160b45b8fcb-1",
+      "source": "js/building-block-editor.js",
+      "markup": "<select id=\"blockify-total-unit\">",
+      "interaction": "change",
+      "controlType": "select"
+    },
+    {
+      "id": "control-a31642f8c8106f-1",
+      "source": "js/building-block-editor.js",
+      "markup": "<input type=\"number\" id=\"total-height-m\" min=\"3\" max=\"100\" step=\"0.5\" value=\"${DEFAULT_TOTAL_HEIGHT_M}\" inputmode=\"decimal\">",
+      "interaction": "change",
+      "controlType": "number"
     },
     {
       "id": "control-fffb1d610f429f-1",
@@ -4160,9 +4174,9 @@
       "controlType": "range"
     },
     {
-      "id": "control-af50650eb53210-1",
+      "id": "control-a623b835a06aa7-1",
       "source": "js/building-block-editor.js",
-      "markup": "<input type=\"radio\" id=\"blockify-rule-additional\" name=\"blockify-existing-rule\" value=\"additional\">",
+      "markup": "<input type=\"radio\" id=\"blockify-rule-additional\" name=\"blockify-existing-rule\" value=\"added\">",
       "interaction": "change",
       "controlType": "radio"
     },
@@ -4324,6 +4338,42 @@
       "markup": "document.createElement('button')",
       "interaction": "click",
       "controlType": "button"
+    },
+    {
+      "id": "control-b29ee9312166fc-1",
+      "source": "js/growth-entry.js",
+      "markup": "doc.createElement('input')",
+      "interaction": "auto",
+      "controlType": "dynamic",
+      "variants": [
+        {
+          "name": "Include outbuildings",
+          "label": "Include outbuildings",
+          "attrs": {
+            "role": "switch"
+          },
+          "interaction": "change"
+        }
+      ],
+      "exhaustiveVariants": true
+    },
+    {
+      "id": "control-b29ee9312166fc-2",
+      "source": "js/growth-entry.js",
+      "markup": "doc.createElement('input')",
+      "interaction": "auto",
+      "controlType": "dynamic",
+      "variants": [
+        {
+          "name": "Building that grows",
+          "labelPattern": "^(Main building|Outbuilding) · ",
+          "attrs": {
+            "type": "checkbox"
+          },
+          "interaction": "change"
+        }
+      ],
+      "exhaustiveVariants": true
     },
     {
       "id": "control-94f7d5659dd3f4-1",

@@ -119,20 +119,26 @@ let blockifySeedState = null;
 let blockifySurroundings = null;
 let blockifyInitialGroundTreatment = null;
 let blockifyInitialDecorationDesign = null;
-// "Based on existing buildings" mode: the proposal is derived from the existing building
-// footprints on the selected parcels instead of a freeform slider shape. Two independent rules,
-// picked by radio (moving a slider also activates its rule): "proposed height" extrudes EVERY
-// footprint to exactly that height; "additional floors" adds floors on top of each building's
-// current height (uncapped, so it needs known heights). Footprints (+ per-building heights where
-// the city's data knows them) come from POST /buildings/footprints — an optional per-city backend
-// capability, so cities without a footprint source simply report unsupported and the toggle reverts.
+// "Based on existing buildings" mode, which authors a Growth rule (raised-existing-buildings.js): the
+// design is the existing buildings on its site, each allowed to grow up to a limit, instead of a
+// freeform slider shape. Two limits, picked by radio (moving a control also activates its limit):
+// a total height, in storeys or metres, for every building below it; or storeys added on top of
+// each building's current height (so it needs known heights). Footprints (+ per-building heights
+// where the city's data knows them) come from the city's building sources; a city without one
+// reports unsupported and the toggle reverts.
 const DEFAULT_FLOOR_HEIGHT_M = 3.5;     // one storey, matches DEFAULT_BUILDING_HEIGHT (5 floors x 3.5 m)
 const BLOCK_MAX_FLOORS = 22;            // the height control's ceiling, about 77 m
 const DEFAULT_PROPOSED_HEIGHT_FLOORS = 6;
 const DEFAULT_ADDITIONAL_FLOORS = 1;
-let existingRule = 'exact';             // 'exact' (proposed height) | 'additional' (added floors)
-let currentProposedHeightFloors = DEFAULT_PROPOSED_HEIGHT_FLOORS;
-let currentAdditionalFloors = DEFAULT_ADDITIONAL_FLOORS;
+const DEFAULT_TOTAL_HEIGHT_M = 21;      // the total height in metres a fresh design states (6 storeys)
+let existingRule = 'total';             // the Growth limit: 'total' (one total height) | 'added' (added storeys)
+let existingTotalUnit = 'storeys';      // what a total height is stated in: 'storeys' | 'metres'
+let currentProposedHeightFloors = DEFAULT_PROPOSED_HEIGHT_FLOORS;   // total storeys
+let currentTotalM = DEFAULT_TOTAL_HEIGHT_M;                         // total metres
+let currentAdditionalFloors = DEFAULT_ADDITIONAL_FLOORS;            // added storeys
+// Opened as a Growth design (its buttons, or a saved Growth design): the Block controls and the
+// switch back to them stay hidden, since the site is the chosen buildings' own footprints.
+let blockifyGrowthLed = false;
 let currentFloorHeightM = DEFAULT_FLOOR_HEIGHT_M;
 let existingRoof = 'flat';              // 'flat' | 'pitched' | 'mansard' | 'mansard-low' on the raised buildings
 let existingFootprints = null;          // [{ id, geometry, height_m, floors }] for the current block
@@ -1475,16 +1481,17 @@ function applyBlockifySeedState(seed) {
     if (seed.mode === 'manual' && Array.isArray(seed.manualOuterRing) && seed.manualOuterRing.length >= 3) {
         blockifyMode = 'manual';
         manualOuterRing = seed.manualOuterRing.map(c => [c[0], c[1]]);
-    } else if (seed.mode === 'existing') {
+    } else if (window.RaisedExistingBuildings.isGrowth(seed)) {
+        const saved = window.RaisedExistingBuildings.settingsOf(seed);
         blockifyMode = 'existing';
-        if (seed.rule === 'exact' || seed.rule === 'additional') existingRule = seed.rule;
-        const proposedFloors = num(seed.proposedHeightFloors);
-        if (proposedFloors !== null) currentProposedHeightFloors = proposedFloors;
-        const additionalFloors = num(seed.additionalFloors);
-        if (additionalFloors !== null) currentAdditionalFloors = additionalFloors;
-        const floorHeight = num(seed.floorHeightM);
-        if (floorHeight !== null) currentFloorHeightM = floorHeight;
-        existingRoof = window.UrbanRuleVariation.ROOF_KINDS.includes(seed.roof) ? seed.roof : 'flat';
+        blockifyGrowthLed = true;
+        existingRule = saved.limit;
+        existingTotalUnit = saved.totalUnit;
+        currentProposedHeightFloors = saved.totalStoreys;
+        currentTotalM = saved.totalM;
+        currentAdditionalFloors = saved.addedStoreys;
+        currentFloorHeightM = saved.floorHeightM;
+        existingRoof = saved.roof;
     }
 
     if (seed.algorithm) {
@@ -1518,9 +1525,13 @@ function syncBlockifyControlsFromState() {
 
     const exactRadio = document.getElementById('blockify-rule-exact');
     const additionalRadio = document.getElementById('blockify-rule-additional');
-    if (exactRadio) exactRadio.checked = existingRule === 'exact';
-    if (additionalRadio) additionalRadio.checked = existingRule === 'additional';
+    if (exactRadio) exactRadio.checked = existingRule === 'total';
+    if (additionalRadio) additionalRadio.checked = existingRule === 'added';
     setSlider('proposed-height-slider', 'proposed-height-value', currentProposedHeightFloors, 0);
+    const totalUnitSelect = document.getElementById('blockify-total-unit');
+    if (totalUnitSelect) totalUnitSelect.value = existingTotalUnit;
+    const totalMetresInput = document.getElementById('total-height-m');
+    if (totalMetresInput) totalMetresInput.value = String(currentTotalM);
     setSlider('additional-floors-slider', 'additional-floors-value', currentAdditionalFloors, 0);
     setSlider('floor-height-slider', 'floor-height-value', currentFloorHeightM);
     const existingRoofSelect = document.getElementById('blockify-existing-roof');
@@ -2533,6 +2544,8 @@ function updateBlockifyModeUI() {
     document.querySelectorAll('#blockify-sidebar .blockify-existing-only').forEach(el => {
         el.style.display = existing ? '' : 'none';
     });
+    // A Growth design has no Block form to switch back to.
+    document.querySelectorAll('#blockify-sidebar .blockify-existing-switch').forEach(el => { el.hidden = blockifyGrowthLed; });
     updateAdditionalFloorsAvailability();
     if (existing) {
         // Raised existing buildings are keyed to buildings, not parcels, so there is nothing to
@@ -2556,20 +2569,29 @@ function updateAdditionalFloorsAvailability() {
     const available = blockifyMode === 'existing' && known;
     slider.disabled = !available;
     if (radio) radio.disabled = !available;
-    if (!available && existingRule === 'additional') setExistingRule('exact');
+    // Only buildings that have been read can show that no height is known: while they load, the
+    // limit a design was opened with stands.
+    if (Array.isArray(existingFootprints) && !available && existingRule === 'added') setExistingRule('total');
 }
 
 function setExistingRule(rule) {
-    existingRule = rule === 'additional' ? 'additional' : 'exact';
-    const radio = document.getElementById(existingRule === 'additional' ? 'blockify-rule-additional' : 'blockify-rule-exact');
+    existingRule = rule === 'added' ? 'added' : 'total';
+    const radio = document.getElementById(existingRule === 'added' ? 'blockify-rule-additional' : 'blockify-rule-exact');
     if (radio) radio.checked = true;
 }
 
 function updateExistingValueLabels() {
+    const metres = existingTotalUnit === 'metres';
     const proposedValue = document.getElementById('proposed-height-value');
     if (proposedValue) {
-        proposedValue.textContent = `${currentProposedHeightFloors} (${CbFormat.formatLength(currentProposedHeightFloors * currentFloorHeightM)})`;
+        proposedValue.textContent = metres ? CbFormat.formatLength(currentTotalM)
+            : `${currentProposedHeightFloors} (${CbFormat.formatLength(currentProposedHeightFloors * currentFloorHeightM)})`;
     }
+    // A total height is set by the storeys slider or, in metres, by the number field.
+    const storeysSlider = document.getElementById('proposed-height-slider');
+    if (storeysSlider) storeysSlider.hidden = metres;
+    const metresField = document.getElementById('total-height-m-field');
+    if (metresField) metresField.hidden = !metres;
     const additionalValue = document.getElementById('additional-floors-value');
     if (additionalValue) additionalValue.textContent = String(currentAdditionalFloors);
     const floorHeightValue = document.getElementById('floor-height-value');
@@ -2610,6 +2632,16 @@ async function enterExistingMode() {
 // Back to the freeform sliders. `revertInfo` carries the reason when the mode is being reverted
 // automatically (unsupported city, no footprints, fetch failure) so the user sees why.
 function exitExistingMode(revertInfo = null) {
+    // A Growth design has no Block to fall back to: it stays open, says why nothing can grow here,
+    // and Done waits.
+    if (blockifyGrowthLed) {
+        generatedBuildingFeatures = null;
+        displayBuildingsInModal([]);
+        if (revertInfo && revertInfo.infoKey) setBlockifyInfo(revertInfo.infoKey, revertInfo.infoFallback);
+        const doneButton = document.getElementById('btn-blockify-done');
+        if (doneButton) doneButton.disabled = true;
+        return;
+    }
     blockifyMode = 'parametric';
     generatedBuildingFeatures = null;
     setExistingToggleChecked(false);
@@ -2647,13 +2679,16 @@ function renderExistingFootprintsLayer() {
     }).addTo(blockifyMap);
 }
 
-// The sliders of Based on existing buildings, as the shared builder (raised-existing-buildings.js)
-// reads them: the rule, the storeys, the added storeys, the storey height and the roof.
+// The controls of Based on existing buildings, as the shared Growth builder
+// (raised-existing-buildings.js) reads them: the limit, the total height in storeys or metres, the
+// added storeys, the storey height and the roof.
 function currentExistingSettings() {
     return {
-        rule: existingRule,
-        proposedHeightFloors: currentProposedHeightFloors,
-        additionalFloors: currentAdditionalFloors,
+        limit: existingRule,
+        totalUnit: existingTotalUnit,
+        totalStoreys: currentProposedHeightFloors,
+        totalM: currentTotalM,
+        addedStoreys: currentAdditionalFloors,
         floorHeightM: currentFloorHeightM,
         roof: existingRoof
     };
@@ -2671,7 +2706,10 @@ function generateExistingBuildingsInModal() {
     setBlockifyFitWarning(false);
     displayBuildingsInModal(features);
     showExistingBuildingsOutsideSite(features);
-    if (existingRule === 'additional') {
+    if (!features.length && list.length) {
+        // Done waits with nothing drawn: say why, since the buildings are there on the map.
+        setBlockifyInfo('blockify.modal.existing.nothingGrows', 'No building here can grow under this limit: each is already this tall, or its height is not known.');
+    } else if (existingRule === 'added') {
         setBlockifyInfo('blockify.modal.existing.summary', 'Existing buildings: {{total}} · raising: {{count}}', {
             count: features.length,
             total: list.length,
@@ -2680,7 +2718,7 @@ function generateExistingBuildingsInModal() {
     } else {
         setBlockifyInfo('blockify.modal.existing.summaryExact', 'Proposed buildings: {{count}} · height: {{height}} m', {
             count: features.length,
-            height: CbFormat.formatNumber(currentProposedHeightFloors * currentFloorHeightM, { maxFractionDigits: 1, minFractionDigits: 1 })
+            height: CbFormat.formatNumber(window.RaisedExistingBuildings.totalHeightM(currentExistingSettings()), { maxFractionDigits: 1, minFractionDigits: 1 })
         });
     }
     const doneButton = document.getElementById('btn-blockify-done');

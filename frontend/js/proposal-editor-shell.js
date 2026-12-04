@@ -921,7 +921,8 @@
     const RULE_LABELS = {
         block: ['panel.parcel.build.block', 'Block'],
         row: ['panel.parcel.build.row', 'Row houses'],
-        parcelBased: ['panel.parcel.build.parcelBased', 'Detached']
+        parcelBased: ['panel.parcel.build.parcelBased', 'Detached'],
+        growth: ['growth.title', 'Growth']
     };
 
     function ruleLabel(typology) {
@@ -1209,10 +1210,13 @@
     // selection opens the type's design tool directly (no create dialog); closing the tool with a
     // design commits it as an applied object, exactly like a geometry edit does. Who decides and on
     // what terms is set later, in an agreement over the object (plan-design-agreement.md).
-    async function startInstantProposalDesign(adapterKey, parcelIds) {
+    // `site` and `editorPayload` (optional) open the tool on an authored site with a design already
+    // stated, as the Growth buttons do: the chosen buildings' footprints and the rule's limit.
+    async function startInstantProposalDesign(adapterKey, parcelIds, { site = null, editorPayload = null } = {}) {
         if (global.OnMapEditor?.isActive?.()) return false;
         const ids = (parcelIds || []).map(String).filter(Boolean);
-        if (!ids.length) return false;
+        // A stated site stands without parcels where the ground under it has none.
+        if (!ids.length && !site) return false;
         const draft = global.proposalDraftStore.createDraft({
             cityId: currentCityId(),
             goal: adapterKey,
@@ -1220,8 +1224,8 @@
             adapterKey,
             // The selection's union is the design's site (a block's superparcel): the binding at
             // publish is computed from it, so parcels the rule left without a building stay bound.
-            fields: { name: '', description: '', selectedParcelIds: ids, site: siteOfLiveSelection(ids) },
-            editorPayload: {},
+            fields: { name: '', description: '', selectedParcelIds: ids, site: site || siteOfLiveSelection(ids) },
+            editorPayload: editorPayload || {},
             previewGeometry: null
         });
         if (!draft) return false;
@@ -2242,7 +2246,7 @@
 
     function payloadTypology(draft) {
         const typology = draft.editorPayload?.typology || draft.editorPayload?.context?.parameters?.typology;
-        return ['block', 'row', 'parcelBased'].includes(typology) ? typology : null;
+        return ['block', 'row', 'parcelBased', 'growth'].includes(typology) ? typology : null;
     }
 
     function syncActiveProposalDraftFromEditor(kind, payload, options = {}) {

@@ -51,7 +51,7 @@ function showBlockifyModalEditor() {
                     </div>
                 </div>
                 ${window.BuildingDensityStats.cardMarkup('blockify')}
-                <div class="parameter-group">
+                <div class="parameter-group blockify-existing-switch">
                     <label class="blockify-existing-toggle" for="blockify-existing-toggle">
                         <input type="checkbox" id="blockify-existing-toggle">
                         <span data-i18n-key="blockify.modal.existing.toggle" data-i18n-attr="text">Based on existing buildings</span>
@@ -59,16 +59,27 @@ function showBlockifyModalEditor() {
                 </div>
                 <div class="parameter-group blockify-existing-only" style="display:none">
                     <label class="blockify-rule-label" for="proposed-height-slider">
-                        <input type="radio" id="blockify-rule-exact" name="blockify-existing-rule" value="exact" checked>
-                        <span data-i18n-key="blockify.modal.existing.proposedHeight" data-i18n-attr="text">Proposed height (storeys):</span>
+                        <input type="radio" id="blockify-rule-exact" name="blockify-existing-rule" value="total" checked>
+                        <span data-i18n-key="blockify.modal.existing.proposedHeight" data-i18n-attr="text">Up to a total height of:</span>
                         <span id="proposed-height-value">${DEFAULT_PROPOSED_HEIGHT_FLOORS} (${CbFormat.formatLength(DEFAULT_PROPOSED_HEIGHT_FLOORS * DEFAULT_FLOOR_HEIGHT_M)})</span>
                     </label>
+                    <label class="blockify-total-unit" for="blockify-total-unit">
+                        <span data-i18n-key="blockify.modal.existing.totalUnit" data-i18n-attr="text">Total height is</span>
+                        <select id="blockify-total-unit">
+                            <option value="storeys" data-i18n-key="blockify.modal.existing.totalUnitStoreys" data-i18n-attr="text">in storeys</option>
+                            <option value="metres" data-i18n-key="blockify.modal.existing.totalUnitMetres" data-i18n-attr="text">in metres</option>
+                        </select>
+                    </label>
                     <input type="range" id="proposed-height-slider" min="1" max="20" value="${DEFAULT_PROPOSED_HEIGHT_FLOORS}" step="1">
+                    <label class="blockify-total-metres" id="total-height-m-field" for="total-height-m" hidden>
+                        <span data-i18n-key="blockify.modal.existing.totalMetres" data-i18n-attr="text">Total height (m)</span>
+                        <input type="number" id="total-height-m" min="3" max="100" step="0.5" value="${DEFAULT_TOTAL_HEIGHT_M}" inputmode="decimal">
+                    </label>
                 </div>
                 <div class="parameter-group blockify-existing-only" style="display:none">
                     <label class="blockify-rule-label" for="additional-floors-slider">
-                        <input type="radio" id="blockify-rule-additional" name="blockify-existing-rule" value="additional">
-                        <span data-i18n-key="blockify.modal.existing.additionalFloors" data-i18n-attr="text">Additional storeys:</span>
+                        <input type="radio" id="blockify-rule-additional" name="blockify-existing-rule" value="added">
+                        <span data-i18n-key="blockify.modal.existing.additionalFloors" data-i18n-attr="text">Up to this many storeys more:</span>
                         <span id="additional-floors-value">${DEFAULT_ADDITIONAL_FLOORS}</span>
                     </label>
                     <input type="range" id="additional-floors-slider" min="0" max="20" value="${DEFAULT_ADDITIONAL_FLOORS}" step="1" disabled>
@@ -228,12 +239,13 @@ function showBlockifyModalEditor() {
         const densityStats = content.querySelector('#blockify-density-stats')?.closest('details');
         if (densityStats) content.appendChild(densityStats);
         // The model view's height arrow drives the storeys slider of the rule in use: Max storeys, or
-        // Proposed height when raising existing buildings to one height. Added storeys have no single top.
+        // the total height in storeys when existing buildings grow to one height. Added storeys have
+        // no single top, and a total in metres is typed.
         // A Block drags as it does on the map, and the drop asks what to do there; raised existing
         // buildings stay where they stand.
         function blockifyModelHandles() {
             const existing = blockifyMode === 'existing';
-            if (existing && existingRule !== 'exact') return null;
+            if (existing && (existingRule !== 'total' || existingTotalUnit !== 'storeys')) return null;
             const input = document.getElementById(existing ? 'proposed-height-slider' : 'height-slider');
             const features = (existing ? generatedBuildingFeatures : [generatedBuildingFeature]) || [];
             const largest = features.filter(feature => feature?.geometry)
@@ -248,7 +260,9 @@ function showBlockifyModalEditor() {
         blockifyModal = window.OnMapEditor?.open({
             owner: 'urban-rule',
             id: 'blockify-modal',
-            title: translateBuildingText('blockify.modal.title', 'Urban rule'),
+            // A Growth design (its buttons, or a saved one reopened) is named as what it is.
+            title: window.RaisedExistingBuildings.isGrowth(blockifySeedState)
+                ? translateBuildingText('growth.title', 'Growth') : translateBuildingText('blockify.modal.title', 'Urban rule'),
             content,
             footer,
             modes: ['2d', 'model'],
@@ -482,7 +496,7 @@ function showBlockifyModalEditor() {
         document.querySelectorAll('input[name="blockify-existing-rule"]').forEach(radio => {
             radio.addEventListener('change', function (e) {
                 if (!e.target.checked) return;
-                existingRule = e.target.value === 'additional' ? 'additional' : 'exact';
+                existingRule = e.target.value === 'added' ? 'added' : 'total';
                 generateExistingBuildingsInModal();
             });
         });
@@ -491,7 +505,31 @@ function showBlockifyModalEditor() {
         if (proposedHeightSlider) {
             proposedHeightSlider.addEventListener('input', function (e) {
                 currentProposedHeightFloors = parseInt(e.target.value) || DEFAULT_PROPOSED_HEIGHT_FLOORS;
-                setExistingRule('exact');
+                setExistingRule('total');
+                updateExistingValueLabels();
+                generateExistingBuildingsInModal();
+            });
+        }
+
+        // A total height is stated in storeys (the slider) or in metres (the number field).
+        const totalUnitSelect = document.getElementById('blockify-total-unit');
+        if (totalUnitSelect) {
+            totalUnitSelect.addEventListener('change', function (e) {
+                existingTotalUnit = e.target.value === 'metres' ? 'metres' : 'storeys';
+                setExistingRule('total');
+                updateExistingValueLabels();
+                generateExistingBuildingsInModal();
+            });
+        }
+        const totalMetresInput = document.getElementById('total-height-m');
+        if (totalMetresInput) {
+            totalMetresInput.addEventListener('input', function (e) {
+                const metres = parseFloat(e.target.value);
+                const [min, max] = window.RaisedExistingBuildings.LIMITS.totalM;
+                // An unfinished or out-of-range entry leaves the design as it was.
+                if (!Number.isFinite(metres) || metres < min || metres > max) return;
+                currentTotalM = metres;
+                setExistingRule('total');
                 updateExistingValueLabels();
                 generateExistingBuildingsInModal();
             });
@@ -502,7 +540,7 @@ function showBlockifyModalEditor() {
             additionalFloorsSlider.addEventListener('input', function (e) {
                 const floors = parseInt(e.target.value);
                 currentAdditionalFloors = Number.isFinite(floors) && floors >= 0 ? floors : DEFAULT_ADDITIONAL_FLOORS;
-                setExistingRule('additional');
+                setExistingRule('added');
                 updateExistingValueLabels();
                 generateExistingBuildingsInModal();
             });
@@ -551,7 +589,10 @@ function showBlockifyModalEditor() {
     blockifyMode = 'parametric';
     blockifyPendingVertexActionIndex = null;
     manualOuterRing = [];
-    existingRule = 'exact';
+    existingRule = 'total';
+    existingTotalUnit = 'storeys';
+    currentTotalM = DEFAULT_TOTAL_HEIGHT_M;
+    blockifyGrowthLed = false;
     currentProposedHeightFloors = DEFAULT_PROPOSED_HEIGHT_FLOORS;
     currentAdditionalFloors = DEFAULT_ADDITIONAL_FLOORS;
     currentFloorHeightM = DEFAULT_FLOOR_HEIGHT_M;
@@ -573,7 +614,7 @@ function showBlockifyModalEditor() {
             reportBlockifyGenerationError(initialGeometryError);
             return;
         }
-        if (seed && seed.mode === 'existing') {
+        if (seed && window.RaisedExistingBuildings.isGrowth(seed)) {
             // Existing-buildings mode refetches footprints; entering the mode does the drawing.
             enterExistingMode();
             return;
