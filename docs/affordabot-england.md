@@ -76,10 +76,19 @@ is mapped, checked with the low mansard (3 m in all, the ceiling the code allows
 and ceilings measured from the geometry: of its 3,759 listed houses, built to their street's
 storey cap, 81% cross the light plane of the plot beside them and 48% that of a plot on another
 street; both can be waived by that plot's owner. 25 are excluded (built before 1918, or listed)
-and 360 fail no test (10%). No street of ordinary houses passes entirely: the best is 7 houses of
-12. Havering's first run, under the full mansard: 80% and 42% of 27,927 listed houses, 265
-excluded, 2,246 failing none (8%). Havering and then Barnet are being checked again with the low
-mansard.
+and 360 fail no test (10%). No street passes entirely: the best is 7 houses of 12. Havering and
+Barnet, checked the same way, show the same picture:
+
+| District | Streets | Listed houses | Plot beside | Other street | Excluded | Fail none |
+|---|---|---|---|---|---|---|
+| Harrow | 131 | 3,759 | 81% | 48% | 25 | 360 (10%) |
+| Havering | 746 | 31,754 | 78% | 42% | 351 | 2,883 (9%) |
+| Barnet | 966 | 36,598 | 80% | 48% | 1,149 | 2,801 (8%) |
+
+A few streets pass entirely, nearly all estates of the 2010s (Albyns Close and Passive Close in
+Havering; Dragons Way and Henry Darlot Drive in Barnet). The exceptions are of older houses:
+Mallory Gardens in Barnet (22 of 22, built 1967–75) and Chelmsford Avenue in Havering (31 of
+33, 1950–66).
 
 ## Open items
 
@@ -90,7 +99,7 @@ mansard.
    fields. They are the register `energy-certificates` of the shared API, beside Colouring Britain
    (`api/scripts/import-energy-certificates.js` in `cadastre-data`), imported for Havering, Barnet
    and Harrow, so the building facts give these dates with no change here. Of the listed houses
-   65% are dated in Havering and 85% in Harrow. The certificates also say what each home is, so a
+   66% are dated in Havering, 79% in Barnet and 85% in Harrow. The certificates also say what each home is, so a
    building of flats is not listed as a house. Still open:
    - Dates the certificates do not give. A home with no certificate has none, and the band
      1900–1929 does not say which side of 1918 a house stands on. So the pre-1918 exclusion is
