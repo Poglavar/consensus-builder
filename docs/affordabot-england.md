@@ -133,21 +133,23 @@ Mallory Gardens in Barnet (22 of 22, built 1967–75) and Chelmsford Avenue in H
 3. **Draft the top street.** A plan that raises each changeable house to the storeys its check
    passed, with a mansard, built by the authoring code the Block editor and MCP share, claiming the
    code. No vote is drafted: a vote needs the street's own residents, which a bot must not invent.
-4. **Run and publish.** One street a day replaces the six-city courtyard run: persona, schedule,
-   run record and outcome check. The bot publishes its proposals itself (the owner's decision of
-   3 December 2026); a person's part comes afterwards: choosing which of its proposals to endorse
-   and take to a council by hand. Open within it:
-   - What a proposal holds when no resident is known. A plan and its designs publish today. The
-     house-by-house check is recorded only on a vote, and a vote needs its residents' voting
-     codes, so a plan alone shows a reader its code but not the check. Payoff of a plan that
-     carries its own check: every proposal shows which houses pass and which need a neighbour.
-     Effort: a field on the plan record, its validation, and the panel reading it. Until then
-     the bot can state the check's result in the design's description, which costs nothing.
-   - Endorsing. Nothing on the site marks a published record as endorsed by a person. The nearest
-     existing things are an agreement a person proposes over the bot's plan under their own name,
-     and the signed result report of a consultation's organiser. Payoff of a mark: the proposals
-     a person stands behind can be listed and linked. Effort: a new kind of signed statement on a
-     record, shown on its panel and in Lists.
+4. **Run and publish.** One street a day, from a borough picked at random, replaces the six-city
+   courtyard run: persona, schedule, run record and outcome check. The bot publishes its proposals
+   itself (the owner's decision of 3 December 2026). Endorsing stays outside the site: a person
+   who backs a proposal shares its link (the share buttons) and takes it to a council by email
+   (the owner's decision of 4 December 2026). Open within it:
+   - What a proposal holds when no resident is known. Made-up residents on a real street could be
+     taken as genuine by its real neighbours, so the owner prefers an agreement with no named
+     parties: each party is "the owners and occupiers of" a parcel, voting is off, and anyone can
+     turn it into a real vote by adding its parties and publishing that as a new agreement. It
+     carries the plan, the code, the decision rule and the house-by-house check. Effort: a state
+     of the agreement record and its validation, the panel without voting, a "start a vote from
+     this" action, and the same through MCP.
+   - Where a random borough's facts come from. Build dates come from energy certificates, so far
+     imported for Havering, Harrow and Barnet only; each further borough needs its certificates
+     downloaded and imported first. A borough's street checks take 1–9 hours on valhalla (Harrow,
+     809 streets: 42 min; Havering, 1,554: 4.3 h; Barnet, 2,555: 8.7 h), on top of reading its
+     plots and heights; one chosen street then takes about ten seconds to check.
    - Who may publish under the bot's name. A record's author is text its publisher wrote, so
      anyone can publish as "affordabot" and appear on its page. Payoff of reserving the personas'
      names on the server: the bot's page lists only its own work. Effort: one check where designs
