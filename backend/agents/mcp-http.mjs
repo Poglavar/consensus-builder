@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Stateless public MCP on loopback. This entry deliberately never loads the backend's secret .env.
 import { createServer } from 'node:http';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHash } from 'node:crypto';
-import { MemoryStore } from 'express-rate-limit';
+import { isIP } from 'node:net';
+import { MemoryStore, ipKeyGenerator } from 'express-rate-limit';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import { toNodeHandler, hostHeaderValidation, originValidation } from '@modelcontextprotocol/node';
@@ -23,6 +25,19 @@ async function readJson(req, limit = MCP_MAX_REQUEST_BYTES) {
     catch { throw Object.assign(new Error('Request body must be JSON.'), { code: 'invalid-json', status: 400 }); }
 }
 const bearer = req => /^Bearer ([\w-]{32})$/.exec(String(req.headers.authorization || ''))?.[1] || null;
+const LOOPBACK_RE = /^(?:127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$/;
+
+function clientKey(req) {
+    const remote = String(req.socket?.remoteAddress || '');
+    let candidate = remote;
+    if (LOOPBACK_RE.test(remote)) {
+        const realIp = String(req.headers['x-real-ip'] || '').trim();
+        const forwarded = String(req.headers['x-forwarded-for'] || '').split(',').map(part => part.trim()).filter(Boolean).at(-1) || '';
+        const proxied = realIp || forwarded;
+        if (proxied && isIP(proxied)) candidate = proxied;
+    }
+    return candidate && isIP(candidate) ? ipKeyGenerator(candidate) : (candidate || 'unknown');
+}
 
 export function assertHostedEnvironment(env) {
     const names = Object.keys(env).filter(name => env[name] && /(?:KEYPAIR|PRIVATE_KEY|SECRET|TOKEN|JWT|PASSWORD|API_KEY|DATABASE_URL)/i.test(name));
@@ -39,7 +54,11 @@ export function createMcpHttpService({ env = process.env, fetchImpl, factory,
     const appOrigin = new URL(env.UGT_APP_ORIGIN || 'https://urbangametheory.xyz').origin;
     const allowed = ['localhost', '127.0.0.1', '[::1]', origin.hostname, new URL(previewOrigin).hostname, new URL(appOrigin).hostname];
     const hostGuard = hostHeaderValidation(allowed), originGuard = originValidation(allowed);
-    let active = 0, count = 0, publishes = 0, start = now();
+    let active = 0, totalCount = 0, totalPublishes = 0, start = now();
+    const countsByIp = new Map(), publishesByIp = new Map();
+    const globalMaxPerMinute = Math.max(maxPerMinute * 4, maxPerMinute);
+    const globalMaxPublishPerMinute = Math.max(maxPublishPerMinute * 4, maxPublishPerMinute);
+    const requestContext = new AsyncLocalStorage();
     const streams = new Set();
     const sessionBudgets = new MemoryStore(); sessionBudgets.init({ windowMs: 60_000 });
     const previews = providedPreviews || createPreviewLinks({ origin: previewOrigin, appOrigin, storeDirectory, now, ...(previewTtlMs == null ? {} : { ttlMs: previewTtlMs }) });
@@ -58,12 +77,30 @@ export function createMcpHttpService({ env = process.env, fetchImpl, factory,
         // The shared server applies its write budget through an injected gate, not request headers.
         server.ugtPublishGate = () => {
             resetWindow();
-            if (publishes >= maxPublishPerMinute) throw Object.assign(new Error('Publish budget exhausted; retry in one minute.'), { code: 'publish-rate-limited', next: { action: 'Wait one minute and retry.' } });
-            publishes++;
+            const ip = requestContext.getStore()?.ip || 'unknown';
+            const ipPublishes = publishesByIp.get(ip) || 0;
+            if (ipPublishes >= maxPublishPerMinute || totalPublishes >= globalMaxPublishPerMinute) {
+                throw Object.assign(new Error('Publish budget exhausted; retry in one minute.'), { code: 'publish-rate-limited', next: { action: 'Wait one minute and retry.' } });
+            }
+            publishesByIp.set(ip, ipPublishes + 1);
+            totalPublishes++;
         };
         return server;
     };
-    function resetWindow() { if (now() - start >= 60_000) { start = now(); count = 0; publishes = 0; } }
+    function resetWindow() {
+        if (now() - start >= 60_000) {
+            start = now(); totalCount = 0; totalPublishes = 0;
+            countsByIp.clear(); publishesByIp.clear();
+        }
+    }
+    function allowIpRequest(ip) {
+        resetWindow();
+        const ipCount = countsByIp.get(ip) || 0;
+        if (ipCount >= maxPerMinute || totalCount >= globalMaxPerMinute) return false;
+        countsByIp.set(ip, ipCount + 1);
+        totalCount++;
+        return true;
+    }
     const handler = createMcpHandler(guardedFactory, { legacy: 'stateless', maxRequestBodySize: MCP_MAX_REQUEST_BYTES, maxSubscriptions: 0 });
     const nodeHandler = toNodeHandler(handler, { maxRequestBodySize: MCP_MAX_REQUEST_BYTES });
     const http = createServer(async (req, res) => {
@@ -81,7 +118,7 @@ export function createMcpHttpService({ env = process.env, fetchImpl, factory,
             const capability = bearer(req);
             if (!sessionRoot && !capability) return json(401, { code: 'shared-plan-capability-required', message: 'Use a shared plan capability.' });
             // These requests must not consume the public MCP or another capability's budget.
-            const key = sessionRoot ? `create:${req.socket.remoteAddress}`
+            const key = sessionRoot ? `create:${clientKey(req)}`
                 : `cap:${createHash('sha256').update(capability).digest('hex')}`;
             const { totalHits } = await sessionBudgets.increment(key);
             if (active >= maxConcurrent || totalHits > (sessionRoot ? 10 : maxPerMinute)) return json(429, { code: 'rate-limited', message: 'Shared plan request budget exhausted.' }, { 'Retry-After': '60' });
@@ -107,6 +144,9 @@ export function createMcpHttpService({ env = process.env, fetchImpl, factory,
                     try { unsubscribe = await sharedPlans.subscribe(id, capability, send, close); }
                     catch (error) { streams.delete(stream); res.removeListener('close', close); throw error; }
                     if (closed || closing || res.destroyed) { close(); unsubscribe(); return; }
+                    // Disable Node's per-request HTTP timeout on accepted SSE streams so long-lived sessions stay open.
+                    req.setTimeout?.(0);
+                    res.setTimeout?.(0);
                     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Connection': 'keep-alive', 'Referrer-Policy': 'no-referrer', 'X-Accel-Buffering': 'no' });
                     timer = setInterval(send, 15_000); timer.unref();
                     ready = true; send();
@@ -142,9 +182,7 @@ export function createMcpHttpService({ env = process.env, fetchImpl, factory,
         }
         if (/^\/mcp\/previews\/[\w-]{32}$/.test(req.url)) {
             if (req.method !== 'GET') return json(405, { code: 'method-not-allowed' }, { Allow: 'GET' });
-            resetWindow();
-            if (count >= maxPerMinute) return json(429, { code: 'rate-limited' }, { 'Retry-After': '60' });
-            count++;
+            if (!allowIpRequest(clientKey(req))) return json(429, { code: 'rate-limited' }, { 'Retry-After': '60' });
             if (req.headers.origin === appOrigin) res.setHeader('Access-Control-Allow-Origin', appOrigin);
             res.setHeader('Vary', 'Origin');
             res.setHeader('Referrer-Policy', 'no-referrer');
@@ -161,15 +199,15 @@ export function createMcpHttpService({ env = process.env, fetchImpl, factory,
         });
         if (!['/mcp', '/mcp/'].includes(req.url)) return json(404, { code: 'not-found' });
         if (!['POST', 'GET', 'DELETE'].includes(req.method)) return json(405, { code: 'method-not-allowed' }, { Allow: 'POST, GET, DELETE' });
-        resetWindow();
-        if (active >= maxConcurrent || count >= maxPerMinute) return json(429, { code: 'rate-limited', message: 'MCP request budget exhausted.', next: { action: 'Retry after 60 seconds.' } }, { 'Retry-After': '60' });
+        const ip = clientKey(req);
+        if (active >= maxConcurrent || !allowIpRequest(ip)) return json(429, { code: 'rate-limited', message: 'MCP request budget exhausted.', next: { action: 'Retry after 60 seconds.' } }, { 'Retry-After': '60' });
         if (req.headers['content-length'] && Number(req.headers['content-length']) > MCP_MAX_REQUEST_BYTES) return json(413, {
             code: 'mcp-request-too-large', maxRequestBytes: MCP_MAX_REQUEST_BYTES,
             message: 'This MCP request exceeds the API JSON request limit.',
             next: { action: 'Pass the returned draftRef and expectedCid to publication tools instead of retransmitting geometry.' }
         });
-        count++; active++;
-        try { await nodeHandler(req, res); }
+        active++;
+        try { await requestContext.run({ ip }, () => nodeHandler(req, res)); }
         catch (error) {
             console.error(`[${new Date().toISOString()}] [ugt-mcp] transport failed (${error.code || 'internal'})`);
             if (!res.headersSent) json(500, { code: 'mcp-unavailable', message: 'MCP transport unavailable.', next: { action: 'Retry later.' } });

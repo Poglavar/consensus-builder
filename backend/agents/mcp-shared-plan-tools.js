@@ -24,7 +24,7 @@ export function createSharedPlanMcpTools({ actions, sharedPlans }) {
                 throw error;
             }
         },
-        async editSharedPlan({ sessionId, capability, expectedVersion, expectedCid, operations, title, view, schedule, when, buildout, undoLastAgentChange }) {
+        async editSharedPlan({ sessionId, capability, expectedVersion, expectedCid, operations, title, view, schedule, codes, when, buildout, undoLastAgentChange }) {
             const current = await sharedPlans.assertEditable(sessionId, capability, expectedVersion);
             // Check before the expensive immutable revision work, then check again in replace(). An
             // owner taking control during this calculation safely rejects the late agent result.
@@ -34,12 +34,12 @@ export function createSharedPlanMcpTools({ actions, sharedPlans }) {
                 });
             }
             if (undoLastAgentChange) {
-                if (operations?.length || [title, view, schedule, when, buildout].some(value => value !== undefined)) throw Object.assign(new Error('Undo cannot be combined with content edits.'), { code: 'shared-plan-undo-conflict' });
+                if (operations?.length || [title, view, schedule, codes, when, buildout].some(value => value !== undefined)) throw Object.assign(new Error('Undo cannot be combined with content edits.'), { code: 'shared-plan-undo-conflict' });
                 return sharedPlans.undo(sessionId, capability, { expectedVersion });
             }
             const endActivity = await sharedPlans.beginActivity(sessionId, capability, expectedVersion);
             try {
-                const revised = await actions.editPlan({ plan: current.artifact, expectedCid, operations, title, view, schedule, when, buildout });
+                const revised = await actions.editPlan({ plan: current.artifact, expectedCid, operations, title, view, schedule, codes, when, buildout });
                 const committed = await sharedPlans.replace(sessionId, capability, { expectedVersion, artifact: artifactOf(revised), changes: revised.changes, consequences: revised.consequences });
                 return { ...committed, changes: revised.changes, consequences: revised.consequences };
             } finally { endActivity(); }

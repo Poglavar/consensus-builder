@@ -434,7 +434,7 @@ export function createUrbanGameTheoryMcpServer({ mode = 'local', env = process.e
         inputSchema: z.object({ kind: z.enum(['bug', 'feedback']).default('bug'), message: z.string().trim().min(1).max(8000),
             pageUrl: z.string().url().max(2048).optional(), reportId: z.uuid().optional(), confirm: z.literal(true) }),
         annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true }
-    }, handler(args => actions.submitFeedback(args)));
+    }, handler(args => { server.ugtPublishGate?.(); return actions.submitFeedback(args); }));
     return server;
 }
 

@@ -106,4 +106,62 @@ describe('chat tool results', () => {
         expect(compact.economics).toEqual({ currency: 'KZT', rates: { sale: { amount: 539000, unit: 'm2-floor', basis: 'market', asOf: '2026-10-31',
             source: 'Bureau of National Statistics: housing prices, October 2026', scope: 'Astana new builds' } } });
     });
+
+    it('preserves plan assessments, agreement details without base64 blobs, and parcel restrictions/markets', () => {
+        const inspectedPlan = JSON.parse(compactForModel('ugt_inspect_plan', { structuredContent: {
+            cid: 'private-plan-cid', title: 'District', total: 1, truncated: false, items: [{ ref: 'design:d1' }],
+            schedule: { d1: { start: '2027-01', end: '2027-06' } },
+            codes: [{ id: 'gb-strong-suburbs-street-code', version: '2021' }],
+            openingAssessment: { month: '2027-06', ready: 1 },
+            walkingAssessment: { score: 82 },
+            cyclingAssessment: { score: 74 }
+        } }));
+        expect(inspectedPlan).toMatchObject({
+            schedule: { d1: { start: '2027-01', end: '2027-06' } },
+            codes: [{ id: 'gb-strong-suburbs-street-code', version: '2021' }],
+            openingAssessment: { month: '2027-06', ready: 1 },
+            walkingAssessment: { score: 82 },
+            cyclingAssessment: { score: 74 }
+        });
+        expect(JSON.stringify(inspectedPlan)).not.toContain('private-plan-cid');
+
+        const inspectedAgreement = JSON.parse(compactForModel('ugt_inspect_agreement', { structuredContent: {
+            title: 'Tower round', items: [], rule: { electorate: 'investors', binding: true },
+            affected: [{ parcelId: 'P2', kind: 'compensation' }],
+            neighbourCompensation: { multipleBasisPoints: 15000, method: 'assessed' },
+            consultation: { voting: { rule: { id: 'strong-suburbs', version: '2021' } } },
+            funding: {
+                targetUsdcAtomic: '5000000',
+                contract: { name: 'terms.pdf', mediaType: 'application/pdf', data: 'HUGE_BASE64_BLOB' },
+                apartments: { projectId: 'proj-1', units: [{ unitId: 'u1', label: 'Flat 1', unit: '1::1', priceUsdcAtomic: '1000000', depositUsdcAtomic: '100000', drawing: { name: 'u1.pdf', data: 'UNIT_PDF_BLOB' } }] }
+            },
+            investorReview: { contract: 'terms.pdf', decisionMethod: 'program-checks-funding-target' },
+            apartmentStats: { total: 1, reserved: 0, available: 1 }
+        } }));
+        expect(inspectedAgreement).toMatchObject({
+            affected: [{ parcelId: 'P2', kind: 'compensation' }],
+            neighbourCompensation: { multipleBasisPoints: 15000, method: 'assessed' },
+            consultation: { voting: { rule: { id: 'strong-suburbs', version: '2021' } } },
+            funding: { targetUsdcAtomic: '5000000', contract: { name: 'terms.pdf', mediaType: 'application/pdf' }, apartments: { projectId: 'proj-1', unitCount: 1 } },
+            investorReview: { contract: 'terms.pdf' },
+            apartmentStats: { total: 1, reserved: 0, available: 1 }
+        });
+        expect(JSON.stringify(inspectedAgreement)).not.toContain('HUGE_BASE64_BLOB');
+        expect(JSON.stringify(inspectedAgreement)).not.toContain('UNIT_PDF_BLOB');
+
+        const ctx = JSON.parse(compactForModel('ugt_parcel_context', { structuredContent: {
+            designs: [],
+            restrictions: { partial: false, designations: [{ id: 'heritage', effect: 'restrict' }] },
+            landEstimate: { amount: 250000, currency: 'EUR' },
+            agreements: { count: 2, agreements: [{ cid: 'ag-1', untrusted: { title: 'Block A' }, status: 'active' }] },
+            markets: { markets: [{ address: 'mkt-1', agreement: 'ag-1', resolved: false }] }
+        } }));
+        expect(ctx).toMatchObject({
+            restrictions: { partial: false, designations: [{ id: 'heritage', effect: 'restrict' }] },
+            landEstimate: { amount: 250000, currency: 'EUR' },
+            agreements: [{ cid: 'ag-1', title: 'Block A', status: 'active' }],
+            agreementCount: 2,
+            markets: [{ address: 'mkt-1', agreement: 'ag-1', resolved: false }]
+        });
+    });
 });

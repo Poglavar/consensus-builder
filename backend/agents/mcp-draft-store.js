@@ -56,7 +56,8 @@ export function createDraftStore({ directory, now = Date.now, maxEntries = 4096,
     chmodSync(directory, 0o700);
     const releaseWriter = acquireWriter(directory);
     try {
-        const entries = new Map(), byKey = new Map();
+        const entries = new Map(), byKey = new Map(), entryBytes = new Map();
+        let totalBytes = 0;
         let disposed = false;
         const assertOpen = () => { if (disposed) throw new Error('Private draft storage is disposed'); };
         const fileOf = token => join(directory, `${token}.json`);
@@ -74,15 +75,17 @@ export function createDraftStore({ directory, now = Date.now, maxEntries = 4096,
                 const entry = JSON.parse(readFileSync(path, 'utf8'));
                 if (!valid(entry) || `${entry.token}.json` !== name) continue;
                 chmodSync(path, 0o600);
+                const bytes = canonicalBytes(entry).length;
                 entries.set(entry.token, entry); byKey.set(entry.key, entry.token);
+                entryBytes.set(entry.token, bytes); totalBytes += bytes;
             } catch { /* A damaged object cannot prevent recovery of unrelated drafts. */ }
         }
-        function write(entry) {
+        function write(entry, bytes = canonicalBytes(entry)) {
             const temporary = join(directory, `.${entry.token}.${randomBytes(12).toString('hex')}.tmp`);
             let descriptor;
             try {
                 descriptor = openSync(temporary, 'wx', 0o600);
-                writeFileSync(descriptor, canonicalBytes(entry)); fsyncSync(descriptor);
+                writeFileSync(descriptor, bytes); fsyncSync(descriptor);
                 closeSync(descriptor); descriptor = undefined;
                 renameSync(temporary, fileOf(entry.token));
             } finally {
@@ -99,6 +102,8 @@ export function createDraftStore({ directory, now = Date.now, maxEntries = 4096,
             if (!entry) return;
             try { unlinkSync(fileOf(token)); } catch (error) { if (error.code !== 'ENOENT') throw error; }
             entries.delete(token);
+            totalBytes -= entryBytes.get(token) || 0;
+            entryBytes.delete(token);
             if (byKey.get(entry.key) === token) byKey.delete(entry.key);
         }
         function prune() {
@@ -125,12 +130,18 @@ export function createDraftStore({ directory, now = Date.now, maxEntries = 4096,
                 pending.set(token, entry); return structuredClone(entry);
             }
             const result = build(add);
-            const merged = new Map([...entries, ...pending]);
-            const size = [...merged.values()].reduce((sum, entry) => sum + canonicalBytes(entry).length, 0);
-            if (merged.size > maxEntries || size > maxBytes) throw full();
+            const pendingBuffers = new Map();
+            let deltaEntries = 0, deltaBytes = 0;
+            for (const [token, entry] of pending) {
+                const buf = canonicalBytes(entry);
+                pendingBuffers.set(token, buf);
+                if (!entries.has(token)) deltaEntries += 1;
+                deltaBytes += buf.length - (entryBytes.get(token) || 0);
+            }
+            if (entries.size + deltaEntries > maxEntries || totalBytes + deltaBytes > maxBytes) throw full();
             // Children are written before their manifest. No reference is returned until all writes sync.
             try {
-                for (const entry of pending.values()) write(entry);
+                for (const [token, entry] of pending) write(entry, pendingBuffers.get(token));
                 syncDirectory();
             } catch (error) {
                 // An interrupted admission must not leave unseen new objects consuming capacity.
@@ -139,19 +150,24 @@ export function createDraftStore({ directory, now = Date.now, maxEntries = 4096,
                 }
                 throw error;
             }
-            for (const [token, entry] of pending) { entries.set(token, entry); byKey.set(entry.key, token); }
+            for (const [token, entry] of pending) {
+                const bytes = pendingBuffers.get(token).length;
+                entries.set(token, entry); byKey.set(entry.key, token);
+                entryBytes.set(token, bytes);
+            }
+            totalBytes += deltaBytes;
             return result;
         }
         prune();
         return { get, putBatch,
-            dispose() { if (disposed) return; releaseWriter(); disposed = true; entries.clear(); byKey.clear(); },
+            dispose() { if (disposed) return; releaseWriter(); disposed = true; entries.clear(); byKey.clear(); entryBytes.clear(); totalBytes = 0; },
             clear() {
                 assertOpen();
                 // Explicit erasure also covers damaged object files and interrupted atomic writes.
                 for (const name of readdirSync(directory)) if (/^[\w-]{32}\.json$/.test(name) || /^\.[\w-]{32}\.[a-f0-9]{24}\.tmp$/.test(name)) {
                     try { unlinkSync(join(directory, name)); } catch (error) { if (error.code !== 'ENOENT') throw error; }
                 }
-                entries.clear(); byKey.clear(); syncDirectory();
+                entries.clear(); byKey.clear(); entryBytes.clear(); totalBytes = 0; syncDirectory();
             }
         };
     } catch (error) { releaseWriter(); throw error; }

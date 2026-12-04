@@ -330,4 +330,15 @@ describe('first-class named plans',()=>{
         await expect(tools.editPlan({plan:cleared,expectedCid:cleared.cid,schedule:{[other.cid]:{start:'2030-01',end:'2030-02'}}})).rejects.toMatchObject({code:'schedule-member-not-found'});
         await expect(tools.editPlan({plan:cleared,expectedCid:cleared.cid,schedule:{[park.cid]:{start:'2030-05',end:'2030-01'}}})).rejects.toMatchObject({code:'invalid-plan'});
     });
+    it('supports codes-only edits and exposes claimed street codes in inspectPlan',async()=>{
+        const {tools,tower}=fixture();
+        const plan=await tools.draftPlan({title:'Street plan',designs:[tower],view});
+        const codes=[{id:'gb-strong-suburbs-street-code',version:'2021'}];
+        const claimed=await tools.editPlan({plan,expectedCid:plan.cid,operations:[],codes});
+        expect(claimed.plan.codes).toEqual(codes);
+        const inspected=await tools.inspectPlan({plan:claimed});
+        expect(inspected.codes).toEqual(codes);
+        const cleared=await tools.editPlan({plan:claimed,expectedCid:claimed.cid,operations:[],codes:null});
+        expect(cleared.plan.codes).toBeUndefined();
+    });
 });

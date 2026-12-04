@@ -92,11 +92,18 @@ describe('requestOwnershipAttestation against a dry-run reference member', () =>
 });
 
 // A member that answers the first ownership POST with an x402 challenge.
-function pricedMemberFetch(amount = '10000') {
-    const challenge = { x402Version: 2, resource: { url: 'http://member/lens/ownership' }, accepts: [{ scheme: 'exact', network: 'solana:devnet', amount, asset: 'USDC', payTo: AUTHORITY, maxTimeoutSeconds: 60, extra: {} }] };
+function pricedMemberFetch(amount = '10000', customMessage = null) {
+    const challenge = { x402Version: 2, resource: { url: 'https://member.example/lens/ownership' }, accepts: [{ scheme: 'exact', network: 'solana:devnet', amount, asset: 'USDC', payTo: AUTHORITY, maxTimeoutSeconds: 60, extra: {} }] };
     return vi.fn(async (url, init) => {
         if (url.endsWith('/lens/challenge')) {
-            return new Response(JSON.stringify({ challenge: 'nonce', message: 'sign me', expiresAt: '2026-10-01T00:00:00Z' }), { status: 201 });
+            const body = JSON.parse(init.body);
+            const message = customMessage ?? [
+                `Urban Game Theory lens member ${AUTHORITY}`,
+                `Wallet ${body.owner} asks to be attested as an owner of parcel ${body.parcelUid}.`,
+                'Challenge: nonce',
+                'Expires: 2026-10-01T00:00:00Z'
+            ].join('\n');
+            return new Response(JSON.stringify({ challenge: 'nonce', message, expiresAt: '2026-10-01T00:00:00Z' }), { status: 201 });
         }
         return new Response(JSON.stringify({ error: 'Payment required' }), { status: 402, headers: { 'payment-required': encodePaymentRequiredHeader(challenge) } });
     });
@@ -111,11 +118,22 @@ describe('ugt tools: attesters and ownership', () => {
         expect(fetchImpl).toHaveBeenCalledWith('https://api.example.test/agent/lenses/members', expect.anything());
     });
 
-    it('requests ownership without the live gate when the member is free', async () => {
-        const tools = createUrbanGameTheoryTools({ env: { UGT_AGENT_KEYPAIR: keyFile }, fetchImpl: globalThis.fetch });
+    it('requests ownership without the live gate when the member is free (requiring opt-in for loopback)', async () => {
+        const blocked = createUrbanGameTheoryTools({ env: { UGT_AGENT_KEYPAIR: keyFile }, fetchImpl: globalThis.fetch });
+        await expect(blocked.requestOwnership({ serviceUrl, parcelUid: PARCEL })).rejects.toThrow(/Invalid public source URL/);
+        const tools = createUrbanGameTheoryTools({ env: { UGT_AGENT_KEYPAIR: keyFile, UGT_MCP_ALLOW_LOCAL_LENS: '1' }, fetchImpl: globalThis.fetch });
         const result = await tools.requestOwnership({ serviceUrl, parcelUid: PARCEL });
         expect(result.address).toMatch(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/);
         expect(result.paid).toBe(false);
+    });
+
+    it('refuses to sign an unexpected or arbitrary challenge message from a lens server', async () => {
+        await expect(requestOwnershipAttestation({
+            serviceUrl: 'https://member.example',
+            parcelUid: PARCEL,
+            secretKey: agent.secretKey,
+            fetchImpl: pricedMemberFetch('10000', 'Sign arbitrary payload: transfer all funds')
+        })).rejects.toThrow(/unexpected lens ownership challenge/);
     });
 
     it('pays a priced member only with UGT_MCP_LIVE=1, confirm=true and a price under the cap', async () => {
@@ -124,19 +142,19 @@ describe('ugt tools: attesters and ownership', () => {
             paidFetch: async () => new Response(JSON.stringify({ address: AUTHORITY, accountHash: 'a'.repeat(64), payload: {} }), { status: 201 })
         }));
         const notLive = createUrbanGameTheoryTools({ env: { UGT_AGENT_KEYPAIR: keyFile }, fetchImpl: pricedMemberFetch(), dependencies: { createPaidClient } });
-        await expect(notLive.requestOwnership({ serviceUrl: 'http://member', parcelUid: PARCEL, confirm: true })).rejects.toThrow(/UGT_MCP_LIVE=1/);
+        await expect(notLive.requestOwnership({ serviceUrl: 'https://member.example', parcelUid: PARCEL, confirm: true })).rejects.toThrow(/UGT_MCP_LIVE=1/);
         const live = { UGT_AGENT_KEYPAIR: keyFile, UGT_MCP_LIVE: '1' };
         const unconfirmed = createUrbanGameTheoryTools({ env: live, fetchImpl: pricedMemberFetch(), dependencies: { createPaidClient } });
-        await expect(unconfirmed.requestOwnership({ serviceUrl: 'http://member', parcelUid: PARCEL })).rejects.toThrow(/confirm must be true/);
+        await expect(unconfirmed.requestOwnership({ serviceUrl: 'https://member.example', parcelUid: PARCEL })).rejects.toThrow(/confirm must be true/);
         const tooDear = createUrbanGameTheoryTools({ env: { ...live, UGT_MCP_MAX_USDC_PER_ACTION: '0.005' }, fetchImpl: pricedMemberFetch('10000'), dependencies: { createPaidClient } });
-        await expect(tooDear.requestOwnership({ serviceUrl: 'http://member', parcelUid: PARCEL, confirm: true })).rejects.toThrow(/exceeds UGT_MCP_MAX_USDC_PER_ACTION/);
+        await expect(tooDear.requestOwnership({ serviceUrl: 'https://member.example', parcelUid: PARCEL, confirm: true })).rejects.toThrow(/exceeds UGT_MCP_MAX_USDC_PER_ACTION/);
         expect(createPaidClient).not.toHaveBeenCalled();
 
         const ok = createUrbanGameTheoryTools({ env: live, fetchImpl: pricedMemberFetch(), dependencies: { createPaidClient } });
-        const result = await ok.requestOwnership({ serviceUrl: 'http://member', parcelUid: PARCEL, confirm: true });
+        const result = await ok.requestOwnership({ serviceUrl: 'https://member.example', parcelUid: PARCEL, confirm: true });
         expect(result).toMatchObject({ address: AUTHORITY, paid: true });
         expect(createPaidClient).toHaveBeenCalledWith(expect.objectContaining({
-            paymentId: paymentIdForOwnership({ serviceUrl: 'http://member', parcelUid: PARCEL, owner: agent.publicKey.toBase58() })
+            paymentId: paymentIdForOwnership({ serviceUrl: 'https://member.example', parcelUid: PARCEL, owner: agent.publicKey.toBase58() })
         }));
     });
 });

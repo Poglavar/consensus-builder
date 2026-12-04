@@ -7,6 +7,7 @@ import { ACTIVE_EDITOR_TOOL_ALLOWLIST, CHAT_TOOL_ALLOWLIST, injectPlanArgs, RELA
 
 describe('chat tool catalog', () => {
     it('is a subset of hosted tools and strips internal parameters', () => {
+        expect(CHAT_TOOL_ALLOWLIST).toContain('ugt_planning_areas');
         expect(CHAT_TOOL_ALLOWLIST.every(name => [...MCP_HOSTED_SHARED_TOOLS, ...MCP_DEBUG_TOOLS].includes(name))).toBe(true);
         const tools = toModelTools(CHAT_TOOL_ALLOWLIST.map(name => ({ name, inputSchema: { $schema: 'ignore', type: 'object', properties: Object.fromEntries(STRIPPED_PARAMS.map(key => [key, { type: 'string' }])) , required: [...STRIPPED_PARAMS] } })));
         expect(tools.slice(-RELAY_TOOLS.length).map(x => x.name)).toEqual(RELAY_TOOLS.map(x => x.name));

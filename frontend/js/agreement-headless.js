@@ -104,8 +104,8 @@
         await mutation.prepare(); mutation.publish();
         return { records: rows, fabric, originals };
     }
-    async function derive({ designs, parcels }) {
-        const result = await materialize({ designs, parcels });
+    async function derive({ designs, parcels, signal }) {
+        const result = await materialize({ designs, parcels, signal });
         return root.AgreementGround.derive({ designs: result.records, fabric: result.fabric, originals: result.originals });
     }
     return { derive, materialize };

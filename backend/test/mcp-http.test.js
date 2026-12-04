@@ -210,22 +210,51 @@ describe('hosted MCP HTTP', () => {
         expect((await client.callTool({ name: 'ugt_propose_agreement', arguments: args })).isError).not.toBe(true);
         expect(proposeAgreement).toHaveBeenCalledWith({ ...args, designs: [] });
     });
-    it('bounds global traffic and resets the window', async () => {
+    it('bounds traffic per client IP behind a loopback proxy and resets the window', async () => {
         let now = 0; const base = await host({ maxPerMinute: 1, now: () => now });
-        await fetch(`${base}/mcp`);
-        const limited = await fetch(`${base}/mcp`); expect(limited.status).toBe(429);
+        await fetch(`${base}/mcp`, { headers: { 'x-real-ip': '203.0.113.10' } });
+        const limited = await fetch(`${base}/mcp`, { headers: { 'x-real-ip': '203.0.113.10' } }); expect(limited.status).toBe(429);
         expect(limited.headers.get('retry-after')).toBe('60');
-        now = 60_001; expect((await fetch(`${base}/mcp`)).status).not.toBe(429);
+        // Another client IP is unaffected by the first IP exhausting its per-minute budget.
+        expect((await fetch(`${base}/mcp`, { headers: { 'x-real-ip': '203.0.113.11' } })).status).not.toBe(429);
+        now = 60_001; expect((await fetch(`${base}/mcp`, { headers: { 'x-real-ip': '203.0.113.10' } })).status).not.toBe(429);
     });
-    it('bounds publishing at the tool boundary, including requests without modern routing headers', async () => {
+    it('bounds publishing per client IP and gates community votes and feedback at the tool boundary', async () => {
         const publishDesign = vi.fn(async () => ({ cid: 'example' }));
-        const base = await host({ maxPublishPerMinute: 1, factory: () => createUrbanGameTheoryMcpServer({ mode: 'hosted', env: {}, tools: { publishDesign } }) });
+        const castCommunityVote = vi.fn(async () => ({ ok: true }));
+        const submitFeedback = vi.fn(async () => ({ report: { id: 'r1', status: 'received' } }));
+        const base = await host({ maxPublishPerMinute: 1, factory: () => createUrbanGameTheoryMcpServer({ mode: 'hosted', env: {}, tools: { publishDesign, castCommunityVote, submitFeedback } }) });
         const client = new Client({ name: 'publish-budget', version: '1' }, { versionNegotiation: { mode: 'legacy' } }); clients.push(client);
         await client.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`)));
         const call = () => client.callTool({ name: 'ugt_publish_design', arguments: { design: { schema: 'design/v1' }, confirm: true } });
         expect((await call()).isError).not.toBe(true);
         expect((await call()).structuredContent).toMatchObject({ code: 'publish-rate-limited', next: expect.any(Object) });
+        expect((await client.callTool({ name: 'ugt_submit_feedback', arguments: { kind: 'bug', message: 'hi', confirm: true } })).structuredContent).toMatchObject({ code: 'publish-rate-limited' });
+        expect((await client.callTool({ name: 'ugt_cast_community_vote', arguments: { agreementCid: 'bafkreieyimgcelmg7a3tlylacmtjngd3zefgml3plwxgesgjaj6ijaoqry', code: 'CODE1', choice: 'support', expectedVersion: 0, requestId: '00000000-0000-4000-8000-000000000001', confirm: true } })).structuredContent).toMatchObject({ code: 'publish-rate-limited' });
         expect(publishDesign).toHaveBeenCalledTimes(1);
+        expect(submitFeedback).not.toHaveBeenCalled();
+        expect(castCommunityVote).not.toHaveBeenCalled();
+
+        // A second client IP via loopback x-real-ip gets its own publish budget.
+        const second = new Client({ name: 'publish-budget-ip2', version: '1' }); clients.push(second);
+        await second.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`), { requestInit: { headers: { 'x-real-ip': '198.51.100.77' } } }));
+        expect((await second.callTool({ name: 'ugt_submit_feedback', arguments: { kind: 'bug', message: 'second ip', confirm: true } })).isError).not.toBe(true);
+        expect(submitFeedback).toHaveBeenCalledTimes(1);
+    });
+    it('keeps accepted shared-plan SSE streams open past requestTimeoutMs', async () => {
+        const sharedPlans = createSharedPlanSessions({ repository: createMemorySharedPlanRepository(), validateArtifact: () => {} });
+        const created = await sharedPlans.create({ cid: 'baf-sse', plan: { schema: 'plan/v1' }, designs: [] });
+        const base = await host({ sharedPlans, requestTimeoutMs: 120 });
+        const response = await fetch(`${base}/mcp/plan-sessions/${created.id}/events`, { headers: { authorization: `Bearer ${created.ownerToken}` } });
+        expect(response.status).toBe(200);
+        const reader = response.body.getReader();
+        const first = await reader.read();
+        expect(first.done).toBe(false);
+        await new Promise(resolve => setTimeout(resolve, 220));
+        await sharedPlans.control(created.id, created.ownerToken, { expectedVersion: 0, controller: 'agent' });
+        const update = await reader.read();
+        expect(update.done).toBe(false);
+        await reader.cancel();
     });
     it('bounds concurrent upstream work', async () => {
         let release, entered;

@@ -112,7 +112,7 @@ export function registerMcpCompanion(server, { actions, handler, readOnly, disco
         inputSchema: z.object({ agreementCid: cid, code: z.string().min(1).max(100), choice: z.enum(['support','oppose','abstain']),
             expectedVersion: z.number().int().nonnegative(), requestId: z.uuid(), confirm: z.literal(true) }).strict(),
         annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true }
-    }, handler(args => actions.castCommunityVote(args)));
+    }, handler(args => { server.ugtPublishGate?.(); return actions.castCommunityVote(args); }));
     add('ugt_approval_link', 'Build a wallet approval link. The person reviews and presses the action; links never open a wallet prompt on load. Amount is SOL for fund, USDC for bet, pledge or donate. confirm-funding lets anyone record that a crowdfunding agreement\'s contributions reached its target (no lens involved). confirm-member is for a person whose wallet is one of the agreement\'s lens members (for example a city authority): it records their own decision and, when that completes the lens, executes the agreement and releases a round\'s contributions in the same transaction. Apartment reserve/list links require unitId and never sign automatically.',
         { action: z.enum(['mint', 'fund', 'decide', 'confirm-funding', 'confirm-member', 'execute', 'cancel', 'expire', 'bet', 'pledge', 'donate', 'reserve', 'list-apartment']), target: z.string().max(100), params: z.object({ amount: z.string().optional(), market: z.string().regex(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/).optional().describe('Exact devnet USDC market address from ugt_markets for a bet link.'), side: z.enum(['yes', 'no']).optional(), decision: z.enum(['accept', 'reject']).optional(), city: city.optional(), unitId: permanentId.optional() }).default({}) }, 'approvalLink');
     add('ugt_find_place', 'Find a place, address, street intersection, longitude/latitude, parcel id or design title. Place, address and intersection searches require a WGS84 bbox no larger than 0.5 degrees. Candidates include map links; choose one before drafting.',
@@ -296,7 +296,7 @@ export function registerMcpCompanion(server, { actions, handler, readOnly, disco
             inputSchema: z.object({ sessionId, capability }).strict(), annotations: readOnly }, handler(args => actions.inspectSharedPlan(args)));
         server.registerTool('ugt_edit_shared_plan', { description: 'Edit the private shared plan, or undo the last agent change with undoLastAgentChange. Inspect first and pass the current version and CID. Undo cannot be combined with content edits. The agent must hold the turn.',
             inputSchema: z.object({ sessionId, capability, expectedVersion: z.number().int().nonnegative(), expectedCid: cid, operations: planOperations,
-                title: z.string().trim().min(1).max(160).optional(), view: view.optional(), schedule, when, buildout, undoLastAgentChange: z.boolean().optional() }).strict(),
+                title: z.string().trim().min(1).max(160).optional(), view: view.optional(), schedule, codes, when, buildout, undoLastAgentChange: z.boolean().optional() }).strict(),
             annotations: { ...readOnly, readOnlyHint: false } }, handler(args => actions.editSharedPlan(args)));
     }
     const publicationInput = z.object({ plan: designInput.optional(),

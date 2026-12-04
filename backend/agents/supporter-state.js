@@ -6,6 +6,7 @@ import { accountsPerRequest, getMultipleAccountsBatched } from '../solana/accoun
 import { eligibleSupportAgreements } from './supporter-picker.js';
 import { AGREEMENT_STATUS } from './agreement-minter.js';
 import { readAgreementMarket, readAgreementMarkets } from './bettor.js';
+import { assertNoOperatorOppositeSide, readOperatorOppositeCids } from './operator-positions.js';
 
 const require = createRequire(import.meta.url);
 const web3 = require('@solana/web3.js');
@@ -22,13 +23,14 @@ function decode(info, codec, program) {
     return codec(info.data);
 }
 
-export async function readSupportEligibility({ connection, wallet, persona, agreements, env = process.env }) {
+export async function readSupportEligibility({ connection, wallet, persona, agreements, operatorWallets = [], env = process.env }) {
     const candidates = eligibleSupportAgreements(agreements, { wallet, personaName: persona.name });
     const actions = persona.support?.actions?.length ? persona.support.actions : ['pledge'];
     const wantsMarket = actions.some(action => String(action).toLowerCase() === 'stake');
     const wantsPledges = actions.some(action => String(action).toLowerCase() === 'pledge');
     const owner = wallet ? new PublicKey(wallet) : null;
     const supported = new Set(), closed = new Set(), unopened = new Set();
+    let operatorOpposedMarketCids = [];
     const batchSize = accountsPerRequest(env);
     let connectionReady = connection;
 
@@ -50,6 +52,18 @@ export async function readSupportEligibility({ connection, wallet, persona, agre
                 if (market.readPositionAccount(positionInfos[index], context.address, owner, market.constants.SIDE_YES)) supported.add(agreement.cid);
             });
         }
+        if (operatorWallets.length && openWithMarket.length) {
+            operatorOpposedMarketCids = await readOperatorOppositeCids({
+                connection: connectionReady,
+                agreements: openWithMarket.map(entry => entry.agreement),
+                markets: Object.fromEntries(openWithMarket.map(entry => [entry.agreement.account, entry.context.market])),
+                contexts: new Map(openWithMarket.map(entry => [entry.agreement.account, entry.context])),
+                side: 'yes',
+                selfWallet: wallet,
+                operatorWallets,
+                env
+            });
+        }
     }
 
     if (wantsPledges && owner && candidates.length) {
@@ -67,14 +81,15 @@ export async function readSupportEligibility({ connection, wallet, persona, agre
         agreements: candidates.filter(agreement => !closed.has(agreement.cid)),
         alreadySupportedCids: [...supported],
         closedMarketCids: [...closed],
-        unopenedMarketCids: [...unopened]
+        unopenedMarketCids: [...unopened],
+        operatorOpposedMarketCids
     };
 }
 
 // Recheck the agreement and market immediately before a trade. The transaction's program checks are
 // authoritative, but this avoids signing against a stale terminal agreement or noncanonical account.
 // Optional `onContext` receives the freshly verified market context so a stake can reuse it without re-reading.
-export async function assertSupportEligibility({ connection, decision, onContext = null }) {
+export async function assertSupportEligibility({ connection, decision, selfWallet = null, operatorWallets = [], onContext = null }) {
     const context = await readAgreementMarket(connection, decision.account);
     if (context.agreement.cid !== decision.agreementCid) {
         throw new Error(`Support target ${decision.agreementCid} does not match agreement account ${decision.account}; no action submitted`);
@@ -83,5 +98,14 @@ export async function assertSupportEligibility({ connection, decision, onContext
         throw new Error(`Support target ${decision.agreementCid} is ${context.agreement.status} on-chain; no action submitted`);
     }
     if (context.market?.resolved) throw new Error(`Support target ${decision.agreementCid} market is resolved; no action submitted`);
+    if (decision.type === 'stake' && context.market && context.address && operatorWallets.length) {
+        await assertNoOperatorOppositeSide({
+            connection: context.connection || connection,
+            marketAddress: context.address,
+            side: 'yes',
+            selfWallet,
+            operatorWallets
+        });
+    }
     onContext?.(context);
 }

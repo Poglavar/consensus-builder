@@ -1,6 +1,6 @@
 // This module translates the MCP catalogue to the narrow tool contract exposed to the chat model.
 export const CHAT_TOOL_ALLOWLIST = Object.freeze([
-    'ugt_chat_cost', 'ugt_map_view', 'ugt_select_parcels', 'ugt_find_place', 'ugt_parcel_context', 'ugt_list_designs', 'ugt_get_design', 'ugt_list_sources', 'ugt_explain', 'ugt_help',
+    'ugt_chat_cost', 'ugt_map_view', 'ugt_select_parcels', 'ugt_find_place', 'ugt_parcel_context', 'ugt_planning_areas', 'ugt_list_designs', 'ugt_get_design', 'ugt_list_sources', 'ugt_explain', 'ugt_help',
     'ugt_draft_road', 'ugt_draft_building', 'ugt_draft_track', 'ugt_draft_station', 'ugt_draft_space', 'ugt_draft_parcel_layout', 'ugt_draft_urban_rule',
     'ugt_modify_design', 'ugt_inspect_design', 'ugt_edit_design', 'ugt_compare', 'ugt_draft_plan', 'ugt_get_plan',
     'ugt_validate_plan', 'ugt_inspect_plan', 'ugt_edit_plan',

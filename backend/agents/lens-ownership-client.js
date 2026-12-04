@@ -78,7 +78,15 @@ export async function requestOwnershipAttestation({ serviceUrl, parcelUid, secre
     if (challengeResponse.status !== 201 || !challengeBody?.challenge || !challengeBody?.message) {
         throw refusal(`${base}/lens/challenge`, challengeResponse, challengeBody);
     }
-    const { signature } = signChallengeMessage({ secretKey, message: challengeBody.message });
+    const message = String(challengeBody.message);
+    const challengeNonce = String(challengeBody.challenge);
+    if (message.length > 1024
+        || !message.startsWith('Urban Game Theory lens member ')
+        || !message.includes(`Wallet ${owner} asks to be attested as an owner of parcel ${parcel}.`)
+        || !message.includes(`Challenge: ${challengeNonce}`)) {
+        throw new Error('Refusing to sign an unexpected lens ownership challenge message.');
+    }
+    const { signature } = signChallengeMessage({ secretKey, message });
     const url = `${base}${LENS_OWNERSHIP_PATH}`;
     const init = {
         method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' },

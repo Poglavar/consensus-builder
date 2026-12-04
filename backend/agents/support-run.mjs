@@ -25,9 +25,9 @@ import { createRpcConnection } from '../solana/rpc.js';
 import { createRpcMethodCounter, diffRpcCounts, sumRpcCounts } from '../solana/rpc-method-counts.js';
 import { ensureBotSolFunding, fundBotAction, isFundingSourceShort } from './funding.js';
 import { sendAndConfirmPolling } from './solana-send.js';
-import { sendTelegram } from './telegram.js';
 import { runKeyFor, slotLabel } from './area-plan.js';
 import { isEntrypoint } from './entrypoint.js';
+import { loadOperatorWallets } from './operator-positions.js';
 import { discoverAgreements, readAgreementStatuses } from './discovery.js';
 import { createIndexClient } from './publication-client.js';
 
@@ -95,14 +95,15 @@ async function discoverOpenAgreements(index, persona, connection) {
     return readAgreementStatuses(agreements, connection);
 }
 
-export async function executeSupport({ decision, connection, keypair, runId, pool, persona, adapters = {} }) {
+export async function executeSupport({ decision, connection, keypair, runId, pool, persona, operatorWallets = [], adapters = {} }) {
     const amountAtomic = usdcToAtomic(decision.amount);
     const capAtomic = usdcToAtomic(String(process.env.AGENT_SUPPORT_USDC_CAP || '0.25'));
     if (amountAtomic > capAtomic) {
         throw new Error(`support amount ${decision.amount} USDC exceeds AGENT_SUPPORT_USDC_CAP`);
     }
     let context = null;
-    await (adapters.assertSupportEligibility || assertSupportEligibility)({ connection, decision, pool, onContext: value => { context = value; } });
+    const selfWallet = keypair?.publicKey?.toBase58?.() || persona?.wallet || null;
+    await (adapters.assertSupportEligibility || assertSupportEligibility)({ connection, decision, pool, selfWallet, operatorWallets, onContext: value => { context = value; } });
     await (adapters.fundBotAction || fundBotAction)({ action: decision, connection, pool, persona, runId });
     if (decision.type === 'pledge') {
         return (adapters.ensurePledgeBookAndSet || ensurePledgeBookAndSet)({
@@ -134,6 +135,7 @@ async function main() {
     const apiBase = (args.api || process.env.AGENT_API_BASE || `http://localhost:${process.env.API_PORT || 3000}`).replace(/\/$/, '');
     const rpcUrl = process.env.SOLANA_RPC_URL || 'https://api.devnet.solana.com';
     const personas = loadPersonas(args.persona);
+    const operatorWallets = loadOperatorWallets();
     const index = createIndexClient({ apiBase, log });
     const pool = args.live ? createPool() : null;
     // Reads (existing support) happen in dry-run too; only --live signs anything.
@@ -170,10 +172,11 @@ async function main() {
                     if (funding.status === 'funded') await updateRun(pool, runId, { summaryPatch: { funding } });
                 }
                 const agreements = await discoverOpenAgreements(index, persona, connection);
-                const eligibility = await readSupportEligibility({ connection, wallet, persona, agreements });
+                const eligibility = await readSupportEligibility({ connection, wallet, persona, agreements, operatorWallets });
                 if (eligibility.closedMarketCids.length) log(`${persona.name}: excluded ${eligibility.closedMarketCids.length} resolved market(s)`);
                 const choice = selectSupportAction({ day: runKey, persona, agreements: eligibility.agreements, wallet,
-                    excludeCids: eligibility.alreadySupportedCids, unopenedMarketCids: eligibility.unopenedMarketCids });
+                    excludeCids: eligibility.alreadySupportedCids, unopenedMarketCids: eligibility.unopenedMarketCids,
+                    operatorOpposedMarketCids: eligibility.operatorOpposedMarketCids });
                 log(`${persona.name}: ${choice.reason}`);
                 if (args.dryRun) {
                     if (choice.selected) console.log(JSON.stringify(choice.selected, null, 2));
@@ -209,7 +212,7 @@ async function main() {
                         amount: selected.amount, side: selected.side
                     },
                     execute: async () => ({
-                        ...(await executeSupport({ decision: selected, connection, keypair, runId, pool, persona })),
+                        ...(await executeSupport({ decision: selected, connection, keypair, runId, pool, persona, operatorWallets })),
                         entity: { type: 'agreement', id: selected.agreementCid },
                         message: `${persona.name} ${verb} "${selected.agreementName}".`
                     })
@@ -252,7 +255,6 @@ async function main() {
     console.log(`[${new Date().toISOString()}] ${headline}`);
     if (args.live) {
         console.log(`[${new Date().toISOString()}] AGENT SUPPORT RUN — status=completed day=${day} personas=${personas.length}`);
-        await sendTelegram(headline);
     }
 }
 

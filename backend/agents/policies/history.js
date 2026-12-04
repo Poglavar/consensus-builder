@@ -5,7 +5,7 @@
 // dry-run turns, which wrote nothing anywhere else.
 
 export function emptyHistory() {
-    return { againstCids: [], forCids: [], claimedPositions: [], pledges: {} };
+    return { againstCids: [], forCids: [], operatorAgainstCids: [], operatorForCids: [], claimedPositions: [], pledges: {} };
 }
 
 /** `<agreementCid>:<side>`, the key of one claimed market position in `claimedPositions`. */
@@ -28,7 +28,14 @@ export function applyActs(history, acts = []) {
         if (act.type === 'pledge') pledges[cid] = { status: 'active' };
         if (act.type === 'revokePledge') pledges[cid] = { status: 'revoked' };
     }
-    return { againstCids: Array.from(against), forCids: Array.from(backed), claimedPositions: Array.from(claimed), pledges };
+    return {
+        againstCids: Array.from(against),
+        forCids: Array.from(backed),
+        operatorAgainstCids: Array.from(new Set((history.operatorAgainstCids || []).map(String))),
+        operatorForCids: Array.from(new Set((history.operatorForCids || []).map(String))),
+        claimedPositions: Array.from(claimed),
+        pledges
+    };
 }
 
 /** Acted actions recorded in this persona's run rows, oldest first. */
@@ -48,6 +55,8 @@ export function societyHistory({ runs = [], chain = {}, simulated = [] } = {}) {
     history = {
         againstCids: Array.from(new Set([...history.againstCids, ...(chain.noPositionCids || []).map(String)])),
         forCids: Array.from(new Set([...history.forCids, ...(chain.yesPositionCids || []).map(String)])),
+        operatorAgainstCids: Array.from(new Set([...(history.operatorAgainstCids || []), ...(chain.operatorAgainstCids || []).map(String)])),
+        operatorForCids: Array.from(new Set([...(history.operatorForCids || []), ...(chain.operatorForCids || []).map(String)])),
         claimedPositions: history.claimedPositions,
         pledges: { ...history.pledges, ...(chain.pledges || {}) }
     };

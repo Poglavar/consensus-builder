@@ -172,4 +172,25 @@ createDraftStore({directory:process.argv[1]});process.stdout.write('ready\\n');s
         const empty = open(path); expect(empty.get(tokenOf(preview.draftRef))).toBeNull(); empty.dispose();
         expect(readdirSync(path)).toEqual([]);
     });
+    it('tracks total bytes incrementally across adds, updates, expiry pruning and clear', () => {
+        let time = 1_000;
+        const path = directory();
+        const first = design('A'.repeat(200)), second = design('B'.repeat(200));
+        const store = createDraftStore({ directory: path, now: () => time, maxBytes: 800 });
+        try {
+            const add = (key, record) => store.putBatch(put => put(key, { cid: cidOfObject(record), record }), time + 100);
+            const e1 = add('k1', first);
+            expect(store.get(e1.token)).not.toBeNull();
+            // Second entry exceeds maxBytes while first is live.
+            expect(() => add('k2', second)).toThrow(expect.objectContaining({ code: 'preview-cache-full' }));
+            // Re-adding the same entry updates in place without double-counting bytes.
+            expect(add('k1', first).token).toBe(e1.token);
+            // After expiry prunes first, second fits within maxBytes.
+            time = 1_200;
+            const e2 = add('k2', second);
+            expect(store.get(e2.token)).not.toBeNull();
+            store.clear();
+            expect(add('k1', first).token).toBeTruthy();
+        } finally { store.dispose(); }
+    });
 });

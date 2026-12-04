@@ -34,8 +34,8 @@ import { createRpcConnection } from '../solana/rpc.js';
 import { createRpcMethodCounter, diffRpcCounts, sumRpcCounts } from '../solana/rpc-method-counts.js';
 import { ensureBotSolFunding, fundBotAction, isFundingSourceShort } from './funding.js';
 import { sendAndConfirmPolling } from './solana-send.js';
-import { sendTelegram } from './telegram.js';
 import { isEntrypoint } from './entrypoint.js';
+import { assertNoOperatorOppositeSide, loadOperatorWallets, readOperatorOppositeCids } from './operator-positions.js';
 import { discoverAgreements, isMinted, readAgreementStatuses } from './discovery.js';
 import { createIndexClient } from './publication-client.js';
 import { executeHomeAction, gatherHomes, HOME_ACTIONS, homeActivity, homeActivityMessage } from './homebuyer-chain.js';
@@ -154,7 +154,7 @@ export function readAccounts(connection, addresses, env = process.env) {
 // Everything a policy and the collect step read, gathered fresh for every turn so turn k sees what
 // turn k−1 signed. Every minted agreement's on-chain status, its market and both of the persona's
 // positions are read (any status); every policy input uses the freshly read chain state.
-async function gatherInputs({ index, persona, needs, connection, wallet }) {
+async function gatherInputs({ index, persona, needs, connection, wallet, operatorWallets = [] }) {
     const decodedAgreements = new Map();
     const agreements = await readAgreementStatuses(await discoverAgreements({ index, cities: discoveryCities(persona), log }), connection, { decodedOut: decodedAgreements });
     let minted = agreements.filter(isMinted);
@@ -176,7 +176,7 @@ async function gatherInputs({ index, persona, needs, connection, wallet }) {
     const chainStatuses = Object.fromEntries(minted.map(agreement => [agreement.account, agreement.chainStatus]));
 
     const positions = {};
-    const chain = { noPositionCids: [], yesPositionCids: [], pledges: {} };
+    const chain = { noPositionCids: [], yesPositionCids: [], operatorAgainstCids: [], operatorForCids: [], pledges: {} };
     if (wallet) {
         const owner = new PublicKey(wallet);
         const withMarket = accounts.filter(account => markets[account]);
@@ -204,6 +204,18 @@ async function gatherInputs({ index, persona, needs, connection, wallet }) {
             if (needs.noPositions && held?.no?.amount > 0n) chain.noPositionCids.push(agreement.cid);
             if (needs.yesPositions && held?.yes?.amount > 0n) chain.yesPositionCids.push(agreement.cid);
         });
+        if (operatorWallets.length) {
+            if (needs.yesPositions) {
+                chain.operatorAgainstCids = await readOperatorOppositeCids({
+                    connection, agreements: minted, markets, contexts, side: 'yes', selfWallet: wallet, operatorWallets
+                });
+            }
+            if (needs.noPositions) {
+                chain.operatorForCids = await readOperatorOppositeCids({
+                    connection, agreements: minted, markets, contexts, side: 'no', selfWallet: wallet, operatorWallets
+                });
+            }
+        }
         if (needs.pledges) {
             // One batched read of every open agreement's commitment PDA, checked as readPledgeCommitment checks it.
             const open = minted.filter(agreement => isOpen(agreement));
@@ -248,13 +260,13 @@ async function gatherInputs({ index, persona, needs, connection, wallet }) {
     return { agreements, markets, positions, chainStatuses, chain, recordFailures };
 }
 
-const ADAPTERS = { fundBotAction, buyAgreementShares, sellAgreementShares, readAgreementMarket, readHeldPosition, ensurePledgeBookAndSet, revokePledge, resolveAgreementMarket, claimAgreementMarket };
+const ADAPTERS = { fundBotAction, buyAgreementShares, sellAgreementShares, readAgreementMarket, readHeldPosition, ensurePledgeBookAndSet, revokePledge, resolveAgreementMarket, claimAgreementMarket, assertNoOperatorOppositeSide };
 
 /**
  * Sign one society action. `adapters` replaces the chain calls in tests. `resumed`: the action is the
  * saved selection of a run killed before it recorded completion, so its stake may already have landed.
  */
-export async function execute({ action, connection, keypair, caps, pool, persona, runId, resumed = false, adapters = {}, homes = null }) {
+export async function execute({ action, connection, keypair, caps, pool, persona, runId, resumed = false, adapters = {}, homes = null, operatorWallets = [] }) {
     const act = { ...ADAPTERS, ...adapters };
     if (action.usdc > caps.maxUsdc + 1e-9) throw new Error(`${action.type} of ${action.amount} USDC exceeds AGENT_SOCIETY_USDC_CAP ${caps.maxUsdc}`);
     // A homebuyer's rounds and flat offers (policies/homebuyer.js, homebuyer-chain.js).
@@ -271,6 +283,16 @@ export async function execute({ action, connection, keypair, caps, pool, persona
         if (resumed) {
             const held = await act.readHeldPosition(context, keypair.publicKey, side);
             if (held) return { marketPda: context.address.toBase58(), signature: null, shares: held.amount, replayed: true };
+        }
+        if (operatorWallets.length && context.address) {
+            const selfWallet = typeof keypair.publicKey === 'string' ? keypair.publicKey : keypair.publicKey.toBase58();
+            await act.assertNoOperatorOppositeSide({
+                connection: context.connection || connection,
+                marketAddress: context.address,
+                side: action.side,
+                selfWallet,
+                operatorWallets
+            });
         }
         await act.fundBotAction({ action, connection, pool, persona, runId });
         return act.buyAgreementShares({
@@ -369,7 +391,9 @@ async function main() {
     const rpcCounter = createRpcMethodCounter();
     const connection = createRpcConnection(process.env.SOLANA_RPC_URL || 'https://api.devnet.solana.com', 'confirmed', { onRpcRequest: rpcCounter.onRequest });
     const index = createIndexClient({ apiBase, log });
-    const persona = loadSocietyPersona(args.persona, ...(args.personas ? [path.resolve(args.personas)] : []));
+    const personasFile = args.personas ? path.resolve(args.personas) : path.join(__dirname, 'personas.json');
+    const persona = loadSocietyPersona(args.persona, personasFile);
+    const operatorWallets = loadOperatorWallets(personasFile);
     const policy = await import(/* @vite-ignore */ new URL(`./policies/${persona.role}.js`, import.meta.url).href);
     if (typeof policy.decide !== 'function' || !policy.NEEDS) throw new Error(`agents/policies/${persona.role}.js must export decide() and NEEDS`);
     const turns = societyTurns({ day, personaName: persona.name, turns: args.turns ?? null, slot: args.slot });
@@ -422,8 +446,8 @@ async function main() {
                 let decision = null;
                 if (!action) {
                     const inputs = policy.NEEDS.markets === false
-                        ? { agreements: [], markets: {}, positions: {}, chainStatuses: {}, chain: { noPositionCids: [], yesPositionCids: [], pledges: {} }, recordFailures: 0 }
-                        : await gatherInputs({ index, persona, needs: policy.NEEDS, connection, wallet });
+                        ? { agreements: [], markets: {}, positions: {}, chainStatuses: {}, chain: { noPositionCids: [], yesPositionCids: [], operatorAgainstCids: [], operatorForCids: [], pledges: {} }, recordFailures: 0 }
+                        : await gatherInputs({ index, persona, needs: policy.NEEDS, connection, wallet, operatorWallets });
                     const homes = policy.NEEDS.homes ? await gatherHomes({ index, persona, connection, wallet, apiBase, appOrigin, log }) : null;
                     const runs = live ? await listPersonaRuns(pool, persona.name) : [];
                     const history = societyHistory({ runs, chain: inputs.chain, simulated });
@@ -494,7 +518,7 @@ async function main() {
                     source: 'live',
                     action: { type: action.type, agreementCid: action.agreementCid, account: action.account, amount: action.amount, side: action.side || null },
                     execute: async () => {
-                        const done = await execute({ action, connection, keypair, caps, pool, persona, runId: turn.runId, resumed, homes: { index, apiBase, appOrigin } });
+                        const done = await execute({ action, connection, keypair, caps, pool, persona, runId: turn.runId, resumed, homes: { index, apiBase, appOrigin }, operatorWallets });
                         // A homebuyer's activity also names the plot or flat it trades and, for an offer, its city.
                         return { ...done, ...(HOME_ACTIONS.has(action.type) ? homeActivity(action, done) : { entity: { type: 'agreement', id: action.agreementCid } }), message: activityMessage(persona, action) };
                     }
@@ -536,7 +560,6 @@ async function main() {
     log(headline);
     if (live) {
         log(`AGENT SOCIETY RUN — status=completed day=${day} persona=${persona.name} turns=${turns.length}`);
-        await sendTelegram(headline);
     }
 }
 

@@ -188,6 +188,17 @@ export function setupChatRoute(app, pool, { env = process.env, store: suppliedSt
                 const result = await runTurn({ conversation, text, context: { ...context, language: language || conversation.language },
                     callModel: async (...args) => { modelCalls++; try { return await modelCaller(...args); } catch (error) { if (error.noModelCall) modelCalls--; throw error; } }, callTool, mcpTools,
                     emit, limits, prices, now, signal: controller.signal });
+                // A pre-call error (such as token-count-failed or context-limit before any provider request)
+                // spent nothing and changed nothing; release its reservation instead of burning a turn.
+                if (result.outcome?.type === 'error' && !modelCalls && !result.planChanged && !result.agreementChanged && !result.steps?.length) {
+                    await budget.releaseTurn(pool, reservation.id);
+                    await store.saveTurn(conversation.id, conversation);
+                    persisted = true;
+                    stream.send('error', { code: result.outcome.code, message: result.outcome.message,
+                        turnCostUsd: 0, conversationSpentUsd: conversation.spentUsd, turns: conversation.turns, debugCosts });
+                    console.info(`[${new Date(now()).toISOString()}] [chat] conv=${conversation.id} turn=${conversation.turns} released pre-call error=${result.outcome.code}`);
+                    return;
+                }
                 const charged = result.usageUncertain ? Math.max(estUsd, result.costUsd) : result.costUsd;
                 const patch = { plan: result.plan, planHistory: result.planHistory, agreement: result.agreement,
                     agreementHistory: result.agreementHistory, messages: compactHistory(result.messages, result), notes: [],

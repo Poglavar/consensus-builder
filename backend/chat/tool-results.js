@@ -47,7 +47,7 @@ function bounded(value) {
     };
     const removeOptional = item => {
         if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
-        const priority = ['consequences','metrics','issues','editableRoots','takes','candidates','items','values','designs','planning','urbanRules','goal','title','message','next','ref','afterCid','beforeCid','overlapM2','areaM2','city','parcelSourceId','point','bbox'];
+        const priority = ['consequences','metrics','issues','editableRoots','takes','candidates','items','values','designs','planning','urbanRules','restrictions','agreements','markets','openingAssessment','walkingAssessment','cyclingAssessment','affected','consultation','funding','investorReview','apartmentStats','schedule','codes','landEstimate','goal','title','message','next','ref','afterCid','beforeCid','overlapM2','areaM2','city','parcelSourceId','point','bbox'];
         for (const key of priority) if (Object.hasOwn(item, key)) { delete item[key]; return true; }
         for (const child of Object.values(item)) if (removeOptional(child)) return true;
         return false;
@@ -91,6 +91,34 @@ function withoutPlanCids(value, insidePlan = true) {
         .filter(([key]) => !(key === 'cid' && insidePlan))
         .map(([key, item]) => [key, withoutPlanCids(item, key === 'plan')]));
 }
+function compactFunding(funding) {
+    if (!funding || typeof funding !== 'object') return null;
+    const out = {};
+    if (funding.targetUsdcAtomic != null) out.targetUsdcAtomic = clip(String(funding.targetUsdcAtomic), 40);
+    if (funding.contract && typeof funding.contract === 'object') {
+        out.contract = {
+            ...(funding.contract.name != null ? { name: clip(funding.contract.name, 120) } : {}),
+            ...(funding.contract.mediaType != null ? { mediaType: clip(funding.contract.mediaType, 60) } : {})
+        };
+    }
+    if (funding.apartments && typeof funding.apartments === 'object') {
+        out.apartments = {
+            ...(funding.apartments.projectId != null ? { projectId: clip(funding.apartments.projectId, 120) } : {}),
+            ...(Array.isArray(funding.apartments.units) ? {
+                unitCount: funding.apartments.units.length,
+                units: array(funding.apartments.units, unit => ({
+                    unitId: clip(unit.unitId, 120),
+                    label: clip(unit.label, 120),
+                    unit: clip(unit.unit, 40),
+                    priceUsdcAtomic: clip(String(unit.priceUsdcAtomic ?? ''), 40),
+                    depositUsdcAtomic: clip(String(unit.depositUsdcAtomic ?? ''), 40)
+                }), 12)
+            } : {})
+        };
+    }
+    return out;
+}
+
 function compactObject(name, raw) {
     if (raw?.isError || raw?.ok === false) {
         const error = raw.error || payloadOf(raw);
@@ -111,6 +139,11 @@ function compactObject(name, raw) {
                 ...(Number.isFinite(settlement.rateCentsPerM2) ? { rateCentsPerM2: settlement.rateCentsPerM2 } : {}),
                 ...(Number.isFinite(settlement.contributionBasisPoints) ? { contributionBasisPoints: settlement.contributionBasisPoints } : {}) } : null,
             deadline: agreement.deadline || null, scheme: r.scheme ? refFree(r.scheme) : null,
+            ...(Array.isArray(agreement.affected) && agreement.affected.length ? { affected: array(agreement.affected, refFree, 20) } : {}),
+            ...(agreement.rule?.neighbourCompensation ? { neighbourCompensation: refFree(agreement.rule.neighbourCompensation) } : {}),
+            ...(agreement.consultation ? { consultation: refFree(agreement.consultation) } : {}),
+            ...(agreement.funding ? { funding: compactFunding(agreement.funding) } : {}),
+            ...(r.streetCode ? { streetCode: refFree(r.streetCode) } : {}),
             warnings: array(r.warnings, x => typeof x === 'string' ? clip(x, 200) : refFree(x), 8) };
     }
     if (name === 'ugt_inspect_agreement') return {
@@ -122,7 +155,13 @@ function compactObject(name, raw) {
         communityPosition: r.communityPosition ? refFree(r.communityPosition) : null,
         parties: r.parties === null ? null : array(r.parties, row => refFree(row), 50), persons: r.persons ? refFree(r.persons) : null,
         publicM2: r.publicM2, proposerM2: r.proposerM2, settlement: r.settlement ? refFree(r.settlement) : null,
-        cashSchedule: r.cashSchedule ? refFree(r.cashSchedule) : null, scheme: r.scheme ? refFree(r.scheme) : null
+        cashSchedule: r.cashSchedule ? refFree(r.cashSchedule) : null, scheme: r.scheme ? refFree(r.scheme) : null,
+        ...(r.affected !== undefined ? { affected: r.affected === null ? null : array(r.affected, refFree, 20) } : {}),
+        ...(r.neighbourCompensation !== undefined ? { neighbourCompensation: r.neighbourCompensation ? refFree(r.neighbourCompensation) : null } : {}),
+        ...(r.consultation ? { consultation: refFree(r.consultation) } : {}),
+        ...(r.funding ? { funding: compactFunding(r.funding) } : {}),
+        ...(r.investorReview ? { investorReview: refFree(r.investorReview) } : {}),
+        ...(r.apartmentStats ? { apartmentStats: refFree(r.apartmentStats) } : {})
     };
     if (name === 'ugt_draft_plan') return {
         ok: r.ok !== false, title: prose(r, 'title') || prose(r.plan?.untrusted, 'title'),
@@ -140,7 +179,12 @@ function compactObject(name, raw) {
     };
     }
     if (name === 'ugt_edit_plan') return { ok: r.ok !== false, code: r.code, title: prose(r, 'title') || prose(r.untrusted, 'title'), designCount: r.untrusted?.plan?.designCids?.length ?? r.plan?.designCids?.length, changeCount: r.changes?.length, changes: array(r.changes, refFree, 30), consequences: refFree(r.consequences) };
-    if (name === 'ugt_inspect_plan') return { ok: r.ok !== false, title: prose(r, 'title'), total: r.total, truncated: r.truncated, items: array(r.items, refFree, 50) };
+    if (name === 'ugt_inspect_plan') return { ok: r.ok !== false, title: prose(r, 'title'), total: r.total, truncated: r.truncated, items: array(r.items, refFree, 50),
+        ...(r.schedule ? { schedule: refFree(r.schedule) } : {}),
+        ...(r.codes ? { codes: refFree(r.codes) } : {}),
+        ...(r.openingAssessment ? { openingAssessment: refFree(r.openingAssessment) } : {}),
+        ...(r.walkingAssessment ? { walkingAssessment: refFree(r.walkingAssessment) } : {}),
+        ...(r.cyclingAssessment ? { cyclingAssessment: refFree(r.cyclingAssessment) } : {}) };
     if (name === 'ugt_inspect_design') return { ok: r.ok !== false, values: array(r.values, row => ({ path: row.path, value: inspectValue(row.untrustedValue) }), 50), editableRoots: array(r.editableRoots, x => x, 50) };
     if (name === 'ugt_validate_plan') return { ok: r.ok !== false, valid: r.valid, issues: array(r.issues, refFree, 50), metrics: refFree(r.metrics) };
     if (name === 'ugt_get_plan') {
@@ -153,6 +197,11 @@ function compactObject(name, raw) {
     if (name === 'ugt_parcel_context') return { ok: r.ok !== false, parcelSourceId: r.parcelSourceId, areaM2: r.areaM2,
         designs: array(Array.isArray(r.designs) ? r.designs : r.designs?.designs, x => ({ cid: x.cid, title: prose(x, 'title', 120), goal: prose(x, 'goal', 120) }), 30),
         designTotal: Number.isFinite(r.designs?.total) ? r.designs.total : undefined, buildings: r.buildings && { count: r.buildings.count }, planning: array(r.planning?.sources, refFree, 20), urbanRules: clip(JSON.stringify(r.urbanRules || ''), 1000),
+        ...(r.restrictions ? { restrictions: refFree(r.restrictions) } : {}),
+        ...(r.landEstimate ? { landEstimate: refFree(r.landEstimate) } : {}),
+        ...(r.agreements ? { agreements: array(Array.isArray(r.agreements) ? r.agreements : r.agreements.agreements, x => ({ cid: x.cid, title: prose(x, 'title', 120), status: x.status }), 20),
+            ...(Number.isFinite(r.agreements.count) ? { agreementCount: r.agreements.count } : {}) } : {}),
+        ...(r.markets ? { markets: array(Array.isArray(r.markets) ? r.markets : r.markets.markets, x => ({ address: x.address, agreement: x.agreement, resolved: x.resolved }), 20) } : {}),
         // The city's rates per m², each with what it is and where it is from (mcp-read-tools.js cityEconomics).
         economics: r.economics && { currency: r.economics.currency, unavailable: r.economics.unavailable, rates: Object.fromEntries(Object.entries(r.economics.rates || {})
             .map(([metric, rate]) => [metric, { amount: rate.amount, unit: rate.unit, basis: rate.basis, asOf: rate.asOf, source: clip(rate.sourceName || rate.sourceId || '', 120), scope: clip(rate.scope || '', 160) }])) } };

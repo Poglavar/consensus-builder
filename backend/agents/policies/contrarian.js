@@ -104,9 +104,11 @@ export function decide({ persona, seed, now = Date.now(), wallet = null, agreeme
     if (!seed) throw new Error('seed is required');
     const config = policyConfig(persona);
     const against = new Set((history.againstCids || []).map(String));
+    const operatorBacked = new Set((history.operatorForCids || []).map(String));
     const others = (agreements || []).filter(agreement => isOthersOpen(agreement, { wallet, personaName: persona.name, now }));
     const alreadyAgainst = others.filter(agreement => against.has(agreement.cid)).map(agreement => agreement.cid);
-    const open = others.filter(agreement => !against.has(agreement.cid)
+    const operatorBackedCids = others.filter(agreement => operatorBacked.has(agreement.cid)).map(agreement => agreement.cid);
+    const open = others.filter(agreement => !against.has(agreement.cid) && !operatorBacked.has(agreement.cid)
         && markets?.[agreement.account] && !markets[agreement.account].resolved);
     const scored = open.map(agreement => ({ agreement, evidence: densityEvidence(agreement) }))
         .filter(item => item.evidence.score > 0)
@@ -127,10 +129,12 @@ export function decide({ persona, seed, now = Date.now(), wallet = null, agreeme
     const eligibleCids = options.map(option => option.agreementCid);
     if (!options.length) {
         return {
-            action: null, options, eligibleCids, capped: false, alreadyAgainst,
-            reason: alreadyAgainst.length && !open.length
+            action: null, options, eligibleCids, capped: false, alreadyAgainst, operatorBacked: operatorBackedCids,
+            reason: alreadyAgainst.length && !open.length && !operatorBackedCids.length
                 ? `Every open agreement by another actor is already bet against (${alreadyAgainst.length}).`
-                : others.length ? 'No open agreement by another actor shows a density signal.' : 'No open minted agreement by another actor was available.'
+                : operatorBackedCids.length && !open.length
+                    ? `No open agreement by another actor can be opposed without taking the opposite side of another operator wallet (${operatorBackedCids.length} backed by an operator wallet).`
+                    : others.length ? 'No open agreement by another actor shows a density signal.' : 'No open minted agreement by another actor was available.'
         };
     }
     const { chosen, capped } = firstFitting(options, budget);

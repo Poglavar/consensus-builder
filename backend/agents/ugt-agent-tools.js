@@ -6,7 +6,10 @@
 // runners use, never a second execution path.
 import fs from 'node:fs';
 import { randomUUID } from 'node:crypto';
+import { lookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
 import { createRequire } from 'node:module';
+import { isPublicSourceAddress, validatePublicSourceUrl } from '../parcels/public-source-fetch.js';
 import { createMcpDiscoveryTools } from './mcp-discovery.js';
 import { trustedMetadata } from './mcp-results.js';
 import { createMcpAgreementTools } from './mcp-ground.js';
@@ -147,6 +150,55 @@ function wholeLamports(value, label) {
     return text;
 }
 
+function cappedLamports(value, label, maximum) {
+    const text = wholeLamports(value, label);
+    if (BigInt(text) > BigInt(maximum)) {
+        throw new Error(`${label} (${text} lamports) exceeds UGT_MCP_MAX_LAMPORTS_PER_ACTION (${maximum} lamports)`);
+    }
+    return text;
+}
+
+function assertOfferPriceUnderCap({ currency, price, maxUsdcPerAction, maxLamportsPerAction }) {
+    const atomic = wholeLamports(String(price ?? ''), 'property offer price');
+    if (currency === 'USDC') {
+        if (BigInt(atomic) > usdcToAtomic(maxUsdcPerAction)) {
+            throw new Error(`property offer price (${atomic} atomic USDC) exceeds UGT_MCP_MAX_USDC_PER_ACTION (${maxUsdcPerAction} USDC)`);
+        }
+        return;
+    }
+    if (currency === 'SOL') {
+        if (BigInt(atomic) > BigInt(maxLamportsPerAction)) {
+            throw new Error(`property offer price (${atomic} lamports) exceeds UGT_MCP_MAX_LAMPORTS_PER_ACTION (${maxLamportsPerAction} lamports)`);
+        }
+        return;
+    }
+    throw new Error(`unsupported property offer currency ${JSON.stringify(currency)}`);
+}
+
+const LOCAL_HOST_RE = /^(?:localhost|127\.0\.0\.1|::1)$/i;
+const PRIVATE_HOST_SUFFIX_RE = /\.(?:localhost|local|internal)$/i;
+
+async function assertOwnershipServiceUrl(serviceUrl, { allowLocal = false, checkDns = false } = {}) {
+    let url;
+    try { url = new URL(String(serviceUrl)); } catch { throw new Error(`serviceUrl "${serviceUrl}" is not a valid URL`); }
+    const host = url.hostname.replace(/^\[|\]$/g, '');
+    if (allowLocal && LOCAL_HOST_RE.test(host) && /^https?:$/.test(url.protocol) && !url.username && !url.password && !url.hash) {
+        return url;
+    }
+    validatePublicSourceUrl(url.toString());
+    if (LOCAL_HOST_RE.test(host) || PRIVATE_HOST_SUFFIX_RE.test(host)) {
+        throw Object.assign(new Error('Invalid public source URL.'), { code: 'invalid-source-url' });
+    }
+    if (checkDns && !isIP(host)) {
+        let answers;
+        try { answers = await lookup(host, { all: true, verbatim: true }); } catch { throw new Error('Lens service DNS lookup failed.'); }
+        if (!Array.isArray(answers) || !answers.length || answers.some(a => !isPublicSourceAddress(a.address))) {
+            throw Object.assign(new Error('Lens service DNS resolved to a non-public address.'), { code: 'invalid-source-url' });
+        }
+    }
+    return url;
+}
+
 // A base58 wallet in its one canonical spelling, or null.
 function walletOf(value) {
     if (typeof value !== 'string' || !value) return null;
@@ -243,6 +295,7 @@ export function createUrbanGameTheoryTools({
     const rpcUrl = env.SOLANA_RPC_URL || DEFAULT_RPC_URL;
     const live = enabled(env.UGT_MCP_LIVE);
     const maxUsdcPerAction = String(env.UGT_MCP_MAX_USDC_PER_ACTION || '0.25');
+    const maxLamportsPerAction = wholeLamports(env.UGT_MCP_MAX_LAMPORTS_PER_ACTION ?? '10000000', 'UGT_MCP_MAX_LAMPORTS_PER_ACTION');
     const impl = {
         createPaidClient,
         createOracleFactClient,
@@ -359,9 +412,20 @@ export function createUrbanGameTheoryTools({
     // write the panel makes after each confirmed transaction.
     async function offerStep(operation, cid, extra = {}) {
         const row = await companion.request(`/property-offers/${encodeURIComponent(cid)}`);
+        const escrows = (operation === 'createOfferOnChain' && row?.content?.direction === 'buy')
+            || (operation === 'commitOffer' && row?.content?.direction === 'sell');
+        if (escrows) {
+            assertOfferPriceUnderCap({
+                currency: row.content.currency,
+                price: row.content.price,
+                maxUsdcPerAction,
+                maxLamportsPerAction
+            });
+        }
         const { keypair, connection } = signer();
+        const caps = escrows ? { maxUsdcAtomic: usdcToAtomic(maxUsdcPerAction), maxLamports: BigInt(maxLamportsPerAction) } : {};
         return impl[operation]({ connection, keypair, row: { cid: row.cid, content: row.content, onchain: row.onchain ?? null },
-            recordOnchain: createOnchainRecorder({ apiBase, appOrigin, fetchImpl }), sendAndConfirm: impl.sendAndConfirmPolling, ...extra });
+            recordOnchain: createOnchainRecorder({ apiBase, appOrigin, fetchImpl }), sendAndConfirm: impl.sendAndConfirmPolling, ...caps, ...extra });
     }
 
     // An indexed binding agreement, checked against its CID, with the chain account its sponsor and CID derive.
@@ -479,6 +543,7 @@ export function createUrbanGameTheoryTools({
             liveActionsEnabled: live,
             keypairConfigured: Boolean(env.UGT_AGENT_KEYPAIR),
             maxUsdcPerAction,
+            maxLamportsPerAction,
             usdcMint: USDC_DEVNET
         },
 
@@ -549,6 +614,10 @@ export function createUrbanGameTheoryTools({
         // Challenge → sign with UGT_AGENT_KEYPAIR → POST /lens/ownership on the member's own service.
         // Signing a challenge moves nothing; only the x402 payment of a priced member needs the live gate.
         async requestOwnership({ serviceUrl, parcelUid, confirm } = {}) {
+            await assertOwnershipServiceUrl(serviceUrl, {
+                allowLocal: enabled(env.UGT_MCP_ALLOW_LOCAL_LENS),
+                checkDns: fetchImpl === globalThis.fetch
+            });
             const { secretKey } = signer();
             return impl.requestOwnershipAttestation({
                 serviceUrl, parcelUid, secretKey, fetchImpl,
@@ -664,7 +733,7 @@ export function createUrbanGameTheoryTools({
         // Binding owners and investor crowdfunding agreements use the same agreement account. Polls do not.
         async mintAgreement({ agreementCid, lamports, confirm } = {}) {
             requireLive(confirm);
-            const required = wholeLamports(lamports, 'lamports');
+            const required = cappedLamports(lamports, 'lamports', maxLamportsPerAction);
             const { content } = await indexedAgreement(agreementCid);
             if (cidOfObject(content) !== agreementCid) throw new Error(`indexed agreement ${agreementCid} does not match its content hash; refusing to mint`);
             if (!['owners', 'investors'].includes(content.rule?.electorate) || content.rule?.binding !== true) {
@@ -710,7 +779,7 @@ export function createUrbanGameTheoryTools({
         // Top the escrow up to `targetLamports` as the sponsor; a target already held signs nothing.
         async fundAgreement({ agreementCid, targetLamports, confirm } = {}) {
             requireLive(confirm);
-            const target = wholeLamports(targetLamports, 'targetLamports');
+            const target = cappedLamports(targetLamports, 'targetLamports', maxLamportsPerAction);
             const { keypair, connection } = signer();
             return impl.fundAgreement({
                 connection, sponsorKeypair: keypair, cid: agreementCid, targetLamports: target,

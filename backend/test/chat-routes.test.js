@@ -294,4 +294,23 @@ describe('chat conversation routes', () => {
         expect(settled.result.events.map(event => event.name)).toEqual(['step', 'plan', 'error']);
         expect(settled.result.events[1].data).toMatchObject({ cid: 'new-plan-cid', draftRef: 'https://mcp.example/plan-draft' });
     });
+
+    it('releases reservation without burning a turn when a pre-call error occurs before any provider call', async () => {
+        const runTurn = vi.fn(async () => ({
+            plan: null, planHistory: [], agreement: null, agreementHistory: [],
+            messages: [], steps: [], usage: {}, costUsd: 0, planChanged: false, agreementChanged: false,
+            modelCalls: 0, usageUncertain: false,
+            outcome: { type: 'error', code: 'token-count-failed', message: 'Could not estimate context size.' }
+        }));
+        const { app, store, budget } = makeHarness({ runTurn });
+        const response = await turn(app, 'conv-1', body({ turnKey: '00000000-0000-4000-8000-000000000045' }));
+        expect(response.status).toBe(200);
+        const events = parseSse(response.text);
+        expect(events).toEqual([{
+            name: 'error',
+            data: { code: 'token-count-failed', message: 'Could not estimate context size.', turnCostUsd: 0, conversationSpentUsd: 0, turns: 0, debugCosts: false }
+        }]);
+        expect(budget.rows.size).toBe(0);
+        expect(store.rows.get('conv-1').turns).toBe(0);
+    });
 });

@@ -127,4 +127,18 @@ describe('shared plan asynchronous commit', () => {
         await expect(second).rejects.toMatchObject({ code: 'shared-plan-version-conflict' });
         expect(await store.inspect(session.id, session.inviteToken)).toMatchObject({ cid: 'first-edit', version: 2 });
     });
+
+    it('forwards street codes on editSharedPlan and rejects combining codes with undo', async () => {
+        const { store, created } = setup();
+        const session = await created;
+        await store.control(session.id, session.ownerToken, { expectedVersion: 0, controller: 'agent' });
+        const editPlan = vi.fn(async () => revision('with-codes'));
+        const tools = createSharedPlanMcpTools({ actions: { editPlan }, sharedPlans: store });
+        const codes = [{ id: 'gb-strong-suburbs-street-code', version: '2021' }];
+        await expect(tools.editSharedPlan({ sessionId: session.id, capability: session.inviteToken, expectedVersion: 1, expectedCid: 'initial', codes, undoLastAgentChange: true }))
+            .rejects.toMatchObject({ code: 'shared-plan-undo-conflict' });
+        const committed = await tools.editSharedPlan({ sessionId: session.id, capability: session.inviteToken, expectedVersion: 1, expectedCid: 'initial', operations: [], codes });
+        expect(committed).toMatchObject({ cid: 'with-codes', version: 2 });
+        expect(editPlan).toHaveBeenCalledWith(expect.objectContaining({ codes }));
+    });
 });

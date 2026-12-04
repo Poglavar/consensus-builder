@@ -265,6 +265,7 @@ export function createMcpNamedPlanTools({ read, drafts, appOrigin, resolveDraftR
             }
         }
         return { cid: plan.cid, title: plan.plan.title, view: plan.plan.view, schedule: plan.plan.schedule || null,
+            ...(plan.plan.codes?.length ? { codes: plan.plan.codes } : {}),
             ...(openingScenario && { openingAssessment: BeaverBuildout.evaluate(BeaverBuildout.inventory(plan.plan, plan.designs), openingScenario) }),
             ...(walkingAssessment && { walkingAssessment }),
             ...(cyclingAssessment && { cyclingAssessment }),
@@ -276,7 +277,7 @@ export function createMcpNamedPlanTools({ read, drafts, appOrigin, resolveDraftR
     async function editPlan({ plan: value, expectedCid, operations = [], title, view, schedule, codes, when = null, buildout = null }) {
         const original = await resolvePlan(value);
         checkRevision(value, expectedCid, original.cid);
-        if (!operations.length && title === undefined && view === undefined && schedule === undefined) fail('empty-edit', 'Supply membership/design operations, a title, a saved view or construction windows.');
+        if (!operations.length && title === undefined && view === undefined && schedule === undefined && codes === undefined) fail('empty-edit', 'Supply membership/design operations, a title, a saved view, construction windows or street codes.');
         const byRef = new Map(inventory(original).map(item => [item.ref, item]));
         const working = new Map(original.designs.map(row => [row.cid, structuredClone(row)]));
         const indices = new Map(original.designs.map(row => [row.cid, (row.content.geometry?.buildings || []).map((_, index) => index)]));

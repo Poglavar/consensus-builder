@@ -121,12 +121,23 @@ async function mutate({ sendAndConfirm = web3.sendAndConfirmTransaction, nowSeco
 const beforeDeadline = (chain, nowSeconds, what) => { if (BigInt(nowSeconds) > chain.deadline) refuse(`The offer deadline has passed; it can no longer be ${what}`); };
 const executeIxs = (ctx, chain) => client.buildExecuteIxs({ offer: ctx.address, currency: chain.currency, recipients: chain.payouts.map(p => p.recipient), payer: ctx.signer });
 
+function checkEscrowCap({ currency, price, maxUsdcAtomic, maxLamports }) {
+    const amount = BigInt(price);
+    if (currency === 'USDC' && maxUsdcAtomic != null && amount > BigInt(maxUsdcAtomic)) {
+        refuse(`Offer escrow (${amount} atomic USDC) exceeds cap (${maxUsdcAtomic} atomic USDC)`);
+    }
+    if (currency === 'SOL' && maxLamports != null && amount > BigInt(maxLamports)) {
+        refuse(`Offer escrow (${amount} lamports) exceeds cap (${maxLamports} lamports)`);
+    }
+}
+
 /** The maker creates its published offer on Solana (a buyer pays the price into escrow). An existing account is a replay. */
-export async function createOfferOnChain({ nowSeconds, sendAndConfirm = web3.sendAndConfirmTransaction, ...options } = {}) {
+export async function createOfferOnChain({ nowSeconds, sendAndConfirm = web3.sendAndConfirmTransaction, maxUsdcAtomic = null, maxLamports = null, ...options } = {}) {
     const ctx = await context(options), content = ctx.row.content;
     if (ctx.signer !== content.proposer) refuse('Only the proposer can create this offer on Solana');
     if (await readChain(ctx)) return persist(ctx, null);
     if (deadlineOf(content) <= (nowSeconds ?? await chainNow(ctx.connection))) refuse(`The offer expired at ${content.expiresAt}`);
+    if (content.direction === 'buy') checkEscrowCap({ currency: content.currency, price: content.price, maxUsdcAtomic, maxLamports });
     const { instructions } = client.buildCreateIxs({ maker: ctx.signer, currency: content.currency, cid: ctx.row.cid, side: content.direction, termsHash: termsHashOf(content),
         price: content.price, deadline: deadlineOf(content), payouts: content.payouts || [], lens: content.lens.members, lensThreshold: content.lens.threshold });
     return persist(ctx, await send(ctx, instructions, sendAndConfirm));
@@ -137,7 +148,7 @@ export async function createOfferOnChain({ nowSeconds, sendAndConfirm = web3.sen
  * itself) and its optional lens; the buyer of a sell offer names its lens (required: who states the
  * seller holds the asset) and pays the price into escrow. Committed by this wallet already is a replay.
  */
-export function commitOffer({ lens = { members: [], threshold: 0 }, payouts, ...options } = {}) {
+export function commitOffer({ lens = { members: [], threshold: 0 }, payouts, maxUsdcAtomic = null, maxLamports = null, ...options } = {}) {
     return mutate(options, (ctx, chain, nowSeconds) => {
         if (ctx.signer === chain.maker) refuse('The maker cannot take its own offer');
         const counterparty = chain.side === 'Buy' ? chain.seller : chain.buyer;
@@ -146,6 +157,7 @@ export function commitOffer({ lens = { members: [], threshold: 0 }, payouts, ...
             refuse(`The offer is ${chain.status}; it can no longer be taken`);
         }
         beforeDeadline(chain, nowSeconds, 'taken');
+        if (chain.side === 'Sell') checkEscrowCap({ currency: chain.currency, price: chain.price, maxUsdcAtomic, maxLamports });
         const members = lens?.members || [], threshold = lens?.threshold ?? 0;
         if (chain.side === 'Sell' && !members.length) refuse('A buyer names its lens: the lens members who must confirm the seller holds the asset');
         const schedule = chain.side === 'Buy' ? (payouts || [{ recipient: ctx.signer, amount: String(chain.price) }]) : [];

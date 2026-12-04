@@ -94,8 +94,17 @@ function societyJob(name, persona, cron, caps) {
   };
 }
 
+// PAUSED since 2026-12-02 (agents/AFFORDABOT.md): opt-in only via
+// `pm2 restart agents/ecosystem.config.cjs --only consensus-builder-affordabot --update-env`.
+const affordabotBase = proposerJob('consensus-builder-affordabot', 'affordabot', '20 7 * * *');
+const affordabotJob = {
+  ...affordabotBase,
+  args: '--live --controller algorithm --persona affordabot --candidates 4 --seed-owners --api https://api.urbangametheory.xyz',
+  env: { ...affordabotBase.env, AGENT_DAILY_USDC_CAP: '0.02' }
+};
+
 module.exports = {
-  apps: [{...proposerJob('consensus-builder-affordabot', 'affordabot', '20 7 * * *'), args:'--live --controller algorithm --persona affordabot --candidates 4 --seed-owners --api https://api.urbangametheory.xyz', env:{...proposerJob('', '', '').env, AGENT_DAILY_USDC_CAP:'0.02'}}, {
+  apps: [affordabotJob, {
     name: 'consensus-builder-agents',
     script: 'agents/run.mjs',
     // Every agreement names one lens: the lifecycle-01 member this runner operates, reached at its

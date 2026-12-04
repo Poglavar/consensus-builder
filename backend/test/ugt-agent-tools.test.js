@@ -373,9 +373,49 @@ describe('minting and funding', () => {
         const fundAgreement = vi.fn(async () => ({ replayed: false, signature: 'fund-tx' }));
         const tools = createUrbanGameTheoryTools({ env: LIVE, fetchImpl: vi.fn(), createConnection: () => ({}), dependencies: { fundAgreement } });
         await expect(tools.fundAgreement({ agreementCid: agreementOf().cid, targetLamports: 9000, confirm: true })).rejects.toThrow(/decimal string/);
+        await expect(tools.fundAgreement({ agreementCid: agreementOf().cid, targetLamports: '10000001', confirm: true })).rejects.toThrow(/UGT_MCP_MAX_LAMPORTS_PER_ACTION/);
         expect(await tools.fundAgreement({ agreementCid: agreementOf().cid, targetLamports: '9000', confirm: true })).toMatchObject({ signature: 'fund-tx' });
         expect(fundAgreement).toHaveBeenCalledWith(expect.objectContaining({ cid: agreementOf().cid, targetLamports: '9000' }));
         expect(fundAgreement.mock.calls[0][0].sponsorKeypair.publicKey.toBase58()).toBe(AGENT);
+    });
+
+    it('caps lamports on mintAgreement and enforces SOL/USDC caps on property-offer escrow steps', async () => {
+        const agreement = agreementOf();
+        const mintAgreement = vi.fn();
+        const createOfferOnChain = vi.fn(async () => ({ signature: 'offer-create-tx' }));
+        const commitOffer = vi.fn(async () => ({ signature: 'offer-commit-tx' }));
+        const offers = {
+            'buy-sol-big': { cid: 'buy-sol-big', content: { direction: 'buy', currency: 'SOL', price: '10000001' } },
+            'buy-usdc-big': { cid: 'buy-usdc-big', content: { direction: 'buy', currency: 'USDC', price: '100001' } },
+            'sell-sol-big': { cid: 'sell-sol-big', content: { direction: 'sell', currency: 'SOL', price: '10000001' } },
+            'sell-usdc-ok': { cid: 'sell-usdc-ok', content: { direction: 'sell', currency: 'USDC', price: '50000' } }
+        };
+        const fetchImpl = vi.fn(async url => {
+            const match = new URL(String(url)).pathname.match(/^\/property-offers\/(.+)$/);
+            if (match && offers[match[1]]) return json(offers[match[1]]);
+            return json({ error: 'not found' }, 404);
+        });
+        const tools = createUrbanGameTheoryTools({
+            env: { ...LIVE, UGT_MCP_MAX_LAMPORTS_PER_ACTION: '10000000' },
+            fetchImpl,
+            createConnection: () => ({}),
+            dependencies: { mintAgreement, createOfferOnChain, commitOffer }
+        });
+        expect(tools.config.maxLamportsPerAction).toBe('10000000');
+        await expect(tools.mintAgreement({ agreementCid: agreement.cid, lamports: '10000001', confirm: true })).rejects.toThrow(/UGT_MCP_MAX_LAMPORTS_PER_ACTION/);
+        expect(mintAgreement).not.toHaveBeenCalled();
+
+        await expect(tools.mintPropertyOffer({ cid: 'buy-sol-big', confirm: true })).rejects.toThrow(/UGT_MCP_MAX_LAMPORTS_PER_ACTION/);
+        await expect(tools.mintPropertyOffer({ cid: 'buy-usdc-big', confirm: true })).rejects.toThrow(/UGT_MCP_MAX_USDC_PER_ACTION/);
+        await expect(tools.takePropertyOffer({ cid: 'sell-sol-big', confirm: true })).rejects.toThrow(/UGT_MCP_MAX_LAMPORTS_PER_ACTION/);
+        expect(createOfferOnChain).not.toHaveBeenCalled();
+        expect(commitOffer).not.toHaveBeenCalled();
+
+        // Creating a sell offer escrows nothing; taking a sell offer within the USDC cap succeeds and passes caps.
+        await tools.mintPropertyOffer({ cid: 'sell-sol-big', confirm: true });
+        expect(createOfferOnChain).toHaveBeenCalledTimes(1);
+        await tools.takePropertyOffer({ cid: 'sell-usdc-ok', confirm: true });
+        expect(commitOffer).toHaveBeenCalledWith(expect.objectContaining({ maxUsdcAtomic: 100000n, maxLamports: 10000000n }));
     });
 });
 
@@ -525,18 +565,22 @@ describe('paid reads', () => {
         const challenge = amount => ({ accepts: [{ amount }] });
         const requestOwnershipAttestation = vi.fn(async ({ secretKey, pay }) => {
             expect(Keypair.fromSecretKey(secretKey).publicKey.toBase58()).toBe(AGENT);
-            return pay({ challenge: challenge(requestOwnershipAttestation.amount), paymentId: 'ownership_0123456789abcdef', url: 'http://lens.test/lens/ownership', init: {} });
+            return pay({ challenge: challenge(requestOwnershipAttestation.amount), paymentId: 'ownership_0123456789abcdef', url: 'https://lens.test/lens/ownership', init: {} });
         });
         const dependencies = { createPaidClient, requestOwnershipAttestation };
         const dry = createUrbanGameTheoryTools({ env: { UGT_AGENT_KEYPAIR: KEYPAIR_FILE }, fetchImpl: vi.fn(), dependencies });
         requestOwnershipAttestation.amount = '10000';
-        await expect(dry.requestOwnership({ serviceUrl: 'http://lens.test', parcelUid: PARCEL, confirm: true })).rejects.toThrow('live actions are disabled');
+        for (const bad of ['http://lens.test', 'http://127.0.0.1:3095', 'https://localhost', 'https://169.254.169.254', 'https://10.0.0.1']) {
+            await expect(dry.requestOwnership({ serviceUrl: bad, parcelUid: PARCEL, confirm: true })).rejects.toThrow(/Invalid public source URL/);
+        }
+        expect(requestOwnershipAttestation).not.toHaveBeenCalled();
+        await expect(dry.requestOwnership({ serviceUrl: 'https://lens.test', parcelUid: PARCEL, confirm: true })).rejects.toThrow('live actions are disabled');
         const live = createUrbanGameTheoryTools({ env: LIVE, fetchImpl: vi.fn(), dependencies });
         requestOwnershipAttestation.amount = '100001';
-        await expect(live.requestOwnership({ serviceUrl: 'http://lens.test', parcelUid: PARCEL, confirm: true })).rejects.toThrow('ownership attestation x402 price exceeds');
+        await expect(live.requestOwnership({ serviceUrl: 'https://lens.test', parcelUid: PARCEL, confirm: true })).rejects.toThrow('ownership attestation x402 price exceeds');
         expect(createPaidClient).not.toHaveBeenCalled();
         requestOwnershipAttestation.amount = '10000';
-        await live.requestOwnership({ serviceUrl: 'http://lens.test', parcelUid: PARCEL, confirm: true });
+        await live.requestOwnership({ serviceUrl: 'https://lens.test', parcelUid: PARCEL, confirm: true });
         expect(createPaidClient).toHaveBeenCalledWith(expect.objectContaining({ paymentId: 'ownership_0123456789abcdef' }));
     });
 });

@@ -15,7 +15,11 @@ const scripts = [
 const classic = ['proposal-parcel-identity.js', 'proposal-road-geometry.js', 'proposals/apply/finalize.js', 'proposal-manager.js', 'agreement-headless.js']
     .map(path => ({ path, source: readFileSync(new URL(path, root), 'utf8') }));
 
+const OP_TIMEOUT_MS = 10_000;
+let cachedContext = null;
+
 function groundRuntime() {
+    if (cachedContext) return cachedContext;
     const logger = Object.fromEntries(['log', 'debug', 'info', 'warn', 'error'].map(level => [level, (...args) => console.error(`[${new Date().toISOString()}] [mcp-ground]`, ...args)]));
     // crypto: site-hash.js names an open-ground host by the sha256 of its site (WebCrypto).
     const ctx = createContext({ console: logger, structuredClone, performance, URL, TextEncoder, Uint8Array, Buffer, crypto: globalThis.crypto });
@@ -24,13 +28,52 @@ function groundRuntime() {
     ctx.require = createRequire(new URL('proposal-manager.js', root));
     for (const script of scripts) {
         ctx.__moduleRequire = script.require;
-        runInContext(`(function(require) {\n${script.source}\n})(__moduleRequire);`, ctx, { filename: script.path, timeout: 10_000 });
+        runInContext(`(function(require) {\n${script.source}\n})(__moduleRequire);`, ctx, { filename: script.path, timeout: OP_TIMEOUT_MS });
     }
     for (const script of classic) {
         ctx.require = createRequire(new URL(script.path, root));
-        runInContext(script.source, ctx, { filename: script.path, timeout: 10_000 });
+        runInContext(script.source, ctx, { filename: script.path, timeout: OP_TIMEOUT_MS });
     }
-    return ctx.AgreementHeadless;
+    cachedContext = ctx;
+    return ctx;
 }
-export const deriveWithApp = input => groundRuntime().derive(input);
-export const materializeWithApp = input => groundRuntime().materialize(input);
+
+async function runGround(op, input, { timeoutMs = OP_TIMEOUT_MS } = {}) {
+    const ctx = groundRuntime();
+    const controller = new AbortController();
+    const timeoutError = () => Object.assign(new Error('Ground formation timed out.'), { code: 'ground-timeout' });
+    const timer = setTimeout(() => controller.abort(timeoutError()), timeoutMs);
+    timer.unref?.();
+    const forwardAbort = () => controller.abort(input.signal.reason);
+    input?.signal?.addEventListener?.('abort', forwardAbort, { once: true });
+    if (input?.signal?.aborted) forwardAbort();
+    let promise;
+    try {
+        ctx.__groundInput = { ...input, signal: controller.signal };
+        try {
+            promise = runInContext(`AgreementHeadless.${op}(__groundInput)`, ctx, { timeout: timeoutMs });
+        } finally {
+            ctx.__groundInput = null;
+        }
+        return await Promise.race([
+            promise,
+            new Promise((_, reject) => {
+                const onAbort = () => reject(controller.signal.reason || timeoutError());
+                if (controller.signal.aborted) onAbort();
+                else controller.signal.addEventListener('abort', onAbort, { once: true });
+            })
+        ]);
+    } catch (error) {
+        if (error?.code === 'ERR_SCRIPT_EXECUTION_TIMEOUT' || error?.code === 'ground-timeout') {
+            cachedContext = null;
+            throw Object.assign(new Error('Ground formation timed out.'), { code: 'ground-timeout', cause: error });
+        }
+        throw error;
+    } finally {
+        clearTimeout(timer);
+        input?.signal?.removeEventListener?.('abort', forwardAbort);
+    }
+}
+
+export const deriveWithApp = (input, options) => runGround('derive', input, options);
+export const materializeWithApp = (input, options) => runGround('materialize', input, options);

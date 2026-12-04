@@ -31,15 +31,15 @@ export function eligibleSupportAgreements(agreements, { wallet = null, personaNa
     return (agreements || []).filter(agreement => isOthersOpen(agreement, { wallet, personaName, now }) && !excluded.has(agreement.cid));
 }
 
-export function selectSupportAction({ day, persona, agreements, wallet = null, excludeCids = [], unopenedMarketCids = [], now = Date.now() } = {}) {
+export function selectSupportAction({ day, persona, agreements, wallet = null, excludeCids = [], unopenedMarketCids = [], operatorOpposedMarketCids = [], now = Date.now() } = {}) {
     if (!day) throw new Error('day is required');
     if (!persona?.name) throw new Error('persona.name is required');
     const actions = normalizedActions(persona);
     const stakeOnly = actions.length === 1 && actions[0] === 'stake';
-    const unopened = new Set((unopenedMarketCids || []).map(String));
+    const noStake = new Set([...(unopenedMarketCids || []).map(String), ...(operatorOpposedMarketCids || []).map(String)]);
     const excluded = Array.from(new Set((excludeCids || []).map(String)));
     const rawEligible = eligibleSupportAgreements(agreements, { wallet, personaName: persona.name, excludeCids: excluded, now });
-    const eligible = stakeOnly ? rawEligible.filter(agreement => !unopened.has(agreement.cid)) : rawEligible;
+    const eligible = stakeOnly ? rawEligible.filter(agreement => !noStake.has(agreement.cid)) : rawEligible;
     if (!eligible.length) {
         return {
             selected: null,
@@ -48,7 +48,7 @@ export function selectSupportAction({ day, persona, agreements, wallet = null, e
             reason: excluded.length
                 ? `No open agreement by another actor remains unsupported (${excluded.length} already supported).`
                 : rawEligible.length
-                    ? 'No open agreement by another actor has an open market.'
+                    ? 'No open agreement by another actor has an eligible open market.'
                     : 'No open agreement by another actor was available.'
         };
     }
@@ -60,8 +60,8 @@ export function selectSupportAction({ day, persona, agreements, wallet = null, e
         rank: stableNumber(`${day}:${persona.name}:${agreement.cid}`)
     })).sort((left, right) => left.rank - right.rank);
     const agreement = ranked[0].agreement;
-    // Never pick stake on an agreement whose market has not been opened: fall back to its non-stake actions.
-    const availableActions = unopened.has(agreement.cid) ? actions.filter(action => action !== 'stake') : actions;
+    // Never pick stake on an agreement whose market is unopened or opposed by another operator wallet.
+    const availableActions = noStake.has(agreement.cid) ? actions.filter(action => action !== 'stake') : actions;
     const type = availableActions[stableNumber(`${day}:${persona.name}:action`) % availableActions.length];
     const amount = String(persona.support?.amountUsdc || '0.10');
     const skipped = excluded.length ? `, skipping ${excluded.length} already supported` : '';
