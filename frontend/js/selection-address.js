@@ -62,14 +62,16 @@
         return null;
     }
 
-    // A link that opened a record (/designs/<cid>, /plans/<cid>, /agreements/<cid>, /parcel/<id>)
-    // has done its work once the stack shows a selection: kept, a reload would import and apply
-    // its designs again, so the address becomes the selection.
+    // A link that opened a record (/designs/<cid>, /parcel/<id>) has done its work once the stack
+    // shows a selection: kept, a reload would import and apply its designs again, so the address
+    // becomes the selection.
     const RECORD_PATH = /^\/(designs|plans|agreements|parcel)\/./;
-    // A plan link is the exception: it opens the plan's panel itself, and /plans/<cid> draws the plan
-    // where ?plan= only opens the panel. So it stays while the stack shows that plan or nothing, and
-    // the address goes on reproducing the map; any other selection takes the address as above.
-    const PLAN_PATH = /^\/plans\/([^/]+)\/?$/;
+    // Plan and vote links are the exception: /plans/<cid> and /agreements/<cid> draw the plan (a
+    // reload finds its designs already applied and uses them as they stand), where ?plan= and
+    // ?agreement= only open the panel. So the link stays while the stack shows that plan or vote, or
+    // nothing, and the address goes on reproducing the map; any other selection takes the address
+    // as above.
+    const KEPT_PATH = /^\/(plans|agreements)\/([^/]+)\/?$/;
     // commas are valid in a query: keep the view readable (WorldEntryModel.addressWithView)
     const readable = url => url.toString().replace(/([?&]at=)([^&#]*)/, (match, key, value) => key + value.replace(/%2C/gi, ','));
 
@@ -78,8 +80,8 @@
         const url = new URL(href);
         const wanted = selection ? String(selection.id) : null;
         const current = read(url.search);
-        const planLink = url.pathname.match(PLAN_PATH);
-        if (planLink && (!selection || (selection.kind === 'plans' && wanted === decodeURIComponent(planLink[1])))) {
+        const keptLink = url.pathname.match(KEPT_PATH);
+        if (keptLink && (!selection || (selection.kind === keptLink[1] && wanted === decodeURIComponent(keptLink[2])))) {
             if (!current && !url.searchParams.has(PARCEL_TAB)) return null;
             Object.values(PARAMS).forEach(param => url.searchParams.delete(param));
             url.searchParams.delete(PARCEL_TAB);

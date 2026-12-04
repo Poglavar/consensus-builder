@@ -748,7 +748,8 @@ function latestAuthoredDesignId(proposalIds) {
  * no existing design is unapplied without that choice. A different city asks to switch first.
  * @param cids the link's design CIDs
  * @param options { openDetails = true, frame = true, enter3D = true, summary = true } — the agreement
- *   route (agreement-sync.js) applies its designs and opens the agreement instead. Confirming a
+ *   route (agreement-sync.js) applies its designs and opens the agreement instead, entering a
+ *   requested 3D view itself once its panel is open (enterRequested3DFromUrl). Confirming a
  *   replacement frames the complete incoming plan, superseding a previous URL view.
  * @returns {Promise<{ applied: string[], skipped: string[], omitted: string[], failed: { id, label, reason }[],
  *   blocked: boolean, localIds: Map<string, string> }>} local proposal ids; localIds maps CID → local id
@@ -1080,6 +1081,14 @@ async function handleSharedDesignRoute(cids, options = {}) {
     }
 }
 
+// A record route that opens its own panel (an agreement link) enters the 3D view its link asks for
+// (?3d, ?photo) after the panel is open, so the mode switch carries that selection into 3D.
+function enterRequested3DFromUrl() {
+    if (url3DModeHandled || !is3DModeRequestedFromUrl()) return false;
+    url3DModeHandled = true;
+    return enterUrlDrivenView();
+}
+
 function handleStandalone3DModeFromUrl(attempt = 0) {
     try {
         if (url3DModeHandled) return;
@@ -1112,3 +1121,4 @@ function handleStandalone3DModeFromUrl(attempt = 0) {
 }
 
 if (typeof window !== 'undefined') window.handleSharedDesignRoute = handleSharedDesignRoute;
+if (typeof window !== 'undefined') window.enterRequested3DFromUrl = enterRequested3DFromUrl;

@@ -804,6 +804,25 @@ describe('opening an /agreements link', () => {
         expect(agreements.get(save.mock.results[0].value.id).designs.map(design => design.cid).sort()).toEqual(agreement().plan.content.designCids);
     });
 
+    // Entering 3D first left the panel to open in a 2D view that the switch then closed.
+    it('opens its panel, then enters the 3D view its link asks for, so the switch carries the vote along', async () => {
+        const content = AgreementRecord.published(agreement());
+        const cid = Cid.cidOfObject(content);
+        const row = { cid, content, createdAt: '2026-10-21T12:00:05.000Z', city: content.city, status: 'active', onchain: null };
+        const { win, sync } = fakeWindow({ server: fakeServer({ rows: new Map([[cid, row]]) }) });
+        win.CityConfigManager.foreignGroundContextFor = () => null;
+        win.handleSharedDesignRoute = vi.fn(async cids => ({ blocked: false, failed: [],
+            localIds: new Map(cids.map((designCid, index) => [designCid, ['layout-1', 'road-1'][index]])) }));
+        win.AgreementPanel = { open: vi.fn(async () => {}) };
+        win.enterRequested3DFromUrl = vi.fn(() => true);
+
+        await sync.handleAgreementRoute(cid);
+
+        expect(win.handleSharedDesignRoute).toHaveBeenCalledWith(expect.any(Array), expect.objectContaining({ enter3D: false }));
+        expect(win.enterRequested3DFromUrl).toHaveBeenCalledOnce();
+        expect(win.AgreementPanel.open.mock.invocationCallOrder[0]).toBeLessThan(win.enterRequested3DFromUrl.mock.invocationCallOrder[0]);
+    });
+
     it('reloads at its plan\'s saved view before applying anything when the view adds to the address', async () => {
         const content = AgreementRecord.published(agreement());
         const cid = Cid.cidOfObject(content);

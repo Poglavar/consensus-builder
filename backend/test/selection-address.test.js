@@ -64,7 +64,6 @@ describe('the address with a selection', () => {
         expect(renamed('http://x/?design=bafyd', 'designs', 'bafyd', 'bafyd')).toBeNull();
     });
     it('replaces a link that opened a record, so a reload does not apply its designs again', () => {
-        expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17', { kind: 'agreements', id: 'bafya' })).toBe('http://x/?at=45.8,15.9,17&agreement=bafya');
         expect(withSelection('http://x/designs/bafyd?at=45.8,15.9,17', { kind: 'designs', id: 'bafyd' })).toBe('http://x/?at=45.8,15.9,17&design=bafyd');
         expect(withSelection('http://x/designs/bafyd', null)).toBe('http://x/');
         expect(withSelection('http://x/bets/acct', null)).toBeNull();
@@ -76,6 +75,15 @@ describe('the address with a selection', () => {
         expect(withSelection('http://x/plans/bafyp?at=45.8,15.9,17&parcel=7&parcelTab=designs', { kind: 'plans', id: 'bafyp' })).toBe('http://x/plans/bafyp?at=45.8,15.9,17');
         expect(withSelection('http://x/plans/bafyp?at=45.8,15.9,17', { kind: 'plans', id: 'other' })).toBe('http://x/?at=45.8,15.9,17&plan=other');
         expect(withSelection('http://x/plans/bafyp?at=45.8,15.9,17', { kind: 'parcels', id: '7' })).toBe('http://x/?at=45.8,15.9,17&parcel=7');
+    });
+    // The user asked (4 Dec 2026) that a vote link keep its address as a plan link does.
+    it('keeps a vote link while the stack shows that vote or nothing, and gives it up to any other selection', () => {
+        expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17', { kind: 'agreements', id: 'bafya' })).toBeNull();
+        expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17', null)).toBeNull();
+        expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17&agreement=bafya', { kind: 'agreements', id: 'bafya' })).toBe('http://x/agreements/bafya?at=45.8,15.9,17');
+        expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17', { kind: 'agreements', id: 'other' })).toBe('http://x/?at=45.8,15.9,17&agreement=other');
+        expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17', { kind: 'plans', id: 'bafya' })).toBe('http://x/?at=45.8,15.9,17&plan=bafya');
+        expect(withSelection('http://x/agreements/bafya?at=45.8,15.9,17', { kind: 'parcels', id: '7' })).toBe('http://x/?at=45.8,15.9,17&parcel=7');
     });
 });
 

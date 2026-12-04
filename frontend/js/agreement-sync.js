@@ -556,6 +556,8 @@
                 log(`stored ${cid} as ${saved.id}${saved.outputs.every(output => output.geometry) ? '' : ' (its pieces differ here)'}`);
                 await win.AgreementPanel.open(saved.id);
                 if (intent?.target === cid) win.ApprovalLink.preselect(win.document, intent);
+                // A link asking for 3D (?3d, ?photo) enters it now, so the switch carries the open vote along.
+                win.enterRequested3DFromUrl?.();
             } catch (error) {
                 console.error(`[${new Date().toISOString()}] [AgreementSync] the agreement ${cid} could not be opened`, error);
                 win.showEphemeralMessage((error && error.message) || t('agreement.publish.route.failed', 'The agreement could not be opened.'), 8000, 'error');
