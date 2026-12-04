@@ -62,6 +62,11 @@
 }
 
 .segment-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    color: inherit;
     background-color: var(--cb-surface-2);
     border: 1px solid var(--cb-line);
     border-radius: 4px;
@@ -87,6 +92,7 @@
 }
 
 .segment-metrics {
+    display: block;
     margin-top: 8px;
 }
 

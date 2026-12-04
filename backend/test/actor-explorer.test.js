@@ -196,13 +196,25 @@ describe('actor explorer view model', () => {
         expect(element.all().find(node => node.tagName === 'A' && node.textContent === 'View the flat in X-ray').href).toBe('/?xrayBuilding=a&unit=4::2');
     });
 
-    it('escapes live messages but keeps app-authored simulation markup and its turn', () => {
+    it('escapes live messages, sanitizes simulation markup, and keeps safe agent links and turn', () => {
         const live = activityRowHtml({ source: 'live', message: '<img src=x onerror=alert(1)>', actor: { name: 'X' }, action: { type: 'donate' } });
         expect(live).toContain('&lt;img src=x');
         const simulation = activityRowHtml({ source: 'simulation', turn: 4, occurredAt: '2024-01-02T00:00:00Z', messageHtml: '<a class="agent-link-clickable" data-agent-id="a1">Ana</a> pledged' });
         expect(simulation).toContain('<a class="agent-link-clickable" data-agent-id="a1">Ana</a> pledged');
         expect(simulation).toContain('Turn 4 · ');
         expect(simulation).toContain('<span class="cb-badge">Simulation</span>');
+        const hostile = activityRowHtml({
+            source: 'simulation',
+            turn: 5,
+            occurredAt: '2024-01-02T00:00:00Z',
+            messageHtml: '<img src=x onerror="alert(1)"><script>evil()</script><a href="javascript:alert(2)" onclick="alert(3)" class="agent-link-clickable" data-agent-id="a1">Bo</a>'
+        });
+        expect(hostile).not.toContain('<script>');
+        expect(hostile).not.toContain('<img ');
+        expect(hostile).toContain('&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
+        expect(hostile).not.toContain('onclick=');
+        expect(hostile).not.toContain('javascript:');
+        expect(hostile).toContain('<a class="agent-link-clickable" data-agent-id="a1">Bo</a>');
     });
 
     it('localizes row labels through the host translator and interpolates English fallbacks', () => {

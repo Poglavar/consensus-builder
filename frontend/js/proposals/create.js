@@ -851,8 +851,8 @@ async function createProposal() {
                 ? String(storedProposal.proposalId)
                 : String(proposalId);
             // The links run script (the game log binds the -clickable hooks): cb-link buttons.
-            const proposalLinkHtml = `<button type="button" data-proposal-id="${proposalIdAttr}" class="cb-link proposal-link-clickable">${proposalIdForLog}</button>`;
-            addUserActionToGameLog(`<button type="button" data-agent-id="${userAgent.id}" class="cb-link agent-link-clickable">${userAgent.name}</button> created a ${proposalType} proposal (${proposalLinkHtml}) for ${proposal.cadastreParcelIds.length} parcel(s).`);
+            const proposalLinkHtml = `<button type="button" data-proposal-id="${escapeHtml(proposalIdAttr)}" class="cb-link proposal-link-clickable">${escapeHtml(proposalIdForLog)}</button>`;
+            addUserActionToGameLog(`<button type="button" data-agent-id="${escapeHtml(userAgent.id)}" class="cb-link agent-link-clickable">${escapeHtml(userAgent.name)}</button> created a ${escapeHtml(proposalType)} proposal (${proposalLinkHtml}) for ${proposal.cadastreParcelIds.length} parcel(s).`);
 
             // Update user agent's created proposals
             if (!userAgent.proposalsCreated) {

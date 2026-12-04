@@ -359,7 +359,8 @@ async function drawWFSRoadParcels() {
                 const code = feature?.properties?.SIFRA_VRSTE_UPORABE;
                 const broj = feature?.properties?.BROJ;
                 const ko = feature?.properties?.MATICNI_BROJ_KO;
-                layer.bindTooltip(`KO: ${ko || '-'} | BROJ: ${broj || '-'} | UPORABA: ${code || '-'}`);
+                const esc = typeof escapeHtml === 'function' ? escapeHtml : (v => String(v ?? ''));
+                layer.bindTooltip(`KO: ${esc(ko || '-')} | BROJ: ${esc(broj || '-')} | UPORABA: ${esc(code || '-')}`);
             }
         }).addTo(map);
 
@@ -577,7 +578,8 @@ function displayOSMRoads(osmGeoJSON) {
         onEachFeature: (feature, layer) => {
             const name = feature.properties.name || 'Unnamed';
             const type = feature.properties.railway ? `railway:${feature.properties.railway}` : feature.properties.highway;
-            layer.bindTooltip(`${name} (${type})`);
+            const esc = typeof escapeHtml === 'function' ? escapeHtml : (v => String(v ?? ''));
+            layer.bindTooltip(`${esc(name)} (${esc(type)})`);
         }
     });
     // Only add to map if checkbox is checked
@@ -728,7 +730,8 @@ function displayGUPRoads(geojson) {
         },
         onEachFeature: (feature, layer) => {
             const name = feature?.properties?.name || 'Unnamed GUP Road';
-            layer.bindTooltip(name);
+            const esc = typeof escapeHtml === 'function' ? escapeHtml : (v => String(v ?? ''));
+            layer.bindTooltip(esc(name));
         }
     });
     window.gupRoadLayer = gupRoadLayer;

@@ -170,7 +170,8 @@
             onEachFeature: (feature, lyr) => {
                 const p = feature && feature.properties;
                 const name = (p && (p.name || p.highway_type)) || 'Existing road';
-                lyr.bindTooltip(String(name), { sticky: true });
+                const esc = typeof global.escapeHtml === 'function' ? global.escapeHtml : (v => String(v ?? ''));
+                lyr.bindTooltip(esc(String(name)), { sticky: true });
             }
         });
         layer.addTo(map());

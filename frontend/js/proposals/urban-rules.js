@@ -267,7 +267,8 @@ function applyFacetLockUI(groupId, staticId, name, mode, lock, reason) {
         if (group) group.style.display = 'none';
         if (staticEl) {
             staticEl.style.display = '';
-            staticEl.innerHTML = `<i class="fa-solid fa-lock lock-ico" aria-hidden="true"></i>${facetModeLabel(name, mode)}${reason ? ` · ${reason}` : ''}`;
+            const esc = typeof escapeHtml === 'function' ? escapeHtml : (v => String(v ?? ''));
+            staticEl.innerHTML = `<i class="fa-solid fa-lock lock-ico" aria-hidden="true"></i>${esc(facetModeLabel(name, mode))}${reason ? ` · ${esc(reason)}` : ''}`;
         }
     } else {
         if (group) group.style.display = '';

@@ -273,7 +273,7 @@
             const blockAction = isBuenosAires
                 ? `selectBuenosAiresBlock(${inlineJsArg(parcelId)})`
                 : `highlightAndCenterBlock(${inlineJsArg(blockName)})`;
-            blockHtml = `<button type="button" class="cb-link block-tag" onclick="${blockAction}">${blockName}</button>`;
+            blockHtml = `<button type="button" class="cb-link block-tag" onclick="${blockAction}">${escapeHtml(blockName)}</button>`;
         } else {
             // The detect ACTION lives in the "Select multiple parcels" group at the top of the
             // tab (Detect block button); this row only reports block membership.
@@ -455,7 +455,14 @@
         const listing = parcelAds?.getAdLink?.(parcelId);
         let adLink = null;
         if (listing) {
-            try { adLink = new URL(listing, global.location.href).toString(); } catch (_) { /* invalid listing */ }
+            adLink = typeof global.safeHttpUrl === 'function'
+                ? global.safeHttpUrl(listing, global.location.href)
+                : (() => {
+                    try {
+                        const parsed = new URL(listing, global.location.href);
+                        return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.toString() : null;
+                    } catch (_) { return null; }
+                })();
         }
         adContent.hidden = !adLink;
         adContent.innerHTML = adLink ? `

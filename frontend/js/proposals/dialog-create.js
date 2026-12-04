@@ -794,7 +794,7 @@ function showProposalDialog(overrides = null) {
                     <div id="proposalSimilarList" class="proposal-similar-list"></div>
                 </div>
                 <div class="proposal-options-collapsible collapsible collapsed" id="proposalOptionsSection">
-                    <div class="collapsible-header proposal-collapsible-header" tabindex="0" role="button" aria-expanded="false" aria-controls="proposalOptionsContent" onclick="(function(){
+                    <button type="button" class="collapsible-header proposal-collapsible-header" aria-expanded="false" aria-controls="proposalOptionsContent" onclick="(function(btn){
                         var section = document.getElementById('proposalOptionsSection');
                         var content = document.getElementById('proposalOptionsContent');
                         var icon = document.getElementById('proposalOptionsChevron');
@@ -803,17 +803,17 @@ function showProposalDialog(overrides = null) {
                             content.style.display = 'none';
                             icon.classList.remove('fa-chevron-up');
                             icon.classList.add('fa-chevron-down');
-                            section.setAttribute('aria-expanded', 'false');
+                            btn.setAttribute('aria-expanded', 'false');
                         } else {
                             content.style.display = '';
                             icon.classList.remove('fa-chevron-down');
                             icon.classList.add('fa-chevron-up');
-                            section.setAttribute('aria-expanded', 'true');
+                            btn.setAttribute('aria-expanded', 'true');
                         }
-                    })()">
-                        <h3 class="proposal-collapsible-title">${optionsSectionTitle}</h3>
+                    })(this)">
+                        <span class="proposal-collapsible-title">${optionsSectionTitle}</span>
                         <i id="proposalOptionsChevron" class="fas fa-chevron-down proposal-collapsible-chevron" aria-hidden="true"></i>
-                    </div>
+                    </button>
                     <div id="proposalOptionsContent" style="display:none;">
                         <div class="form-group proposal-options-section">
                             <div class="proposal-tolerance-row" id="proposalToleranceRow">
@@ -823,26 +823,26 @@ function showProposalDialog(overrides = null) {
                             </div>
                         </div>
                         <div class="proposal-summary collapsible collapsed" id="proposalSummarySection">
-                            <div class="collapsible-header proposal-collapsible-header" tabindex="0" role="button" aria-expanded="false" aria-controls="proposalSummaryContent" onclick="(function(e){
+                            <button type="button" class="collapsible-header proposal-collapsible-header" aria-expanded="false" aria-controls="proposalSummaryContent" onclick="(function(btn){
                                 var section = document.getElementById('proposalSummarySection');
                                 var content = document.getElementById('proposalSummaryContent');
                                 var icon = document.getElementById('proposalSummaryChevron');
-                                var expanded = section.classList.toggle('collapsed');
+                                section.classList.toggle('collapsed');
                                 if (section.classList.contains('collapsed')) {
                                     content.style.display = 'none';
                                     icon.classList.remove('fa-chevron-up');
                                     icon.classList.add('fa-chevron-down');
-                                    section.setAttribute('aria-expanded', 'false');
+                                    btn.setAttribute('aria-expanded', 'false');
                                 } else {
                                     content.style.display = '';
                                     icon.classList.remove('fa-chevron-down');
                                     icon.classList.add('fa-chevron-up');
-                                    section.setAttribute('aria-expanded', 'true');
+                                    btn.setAttribute('aria-expanded', 'true');
                                 }
-                            })(event)">
-                                <h3 class="proposal-collapsible-title">${summaryTitle}</h3>
+                            })(this)">
+                                <span class="proposal-collapsible-title">${summaryTitle}</span>
                                 <i id="proposalSummaryChevron" class="fas fa-chevron-down proposal-collapsible-chevron" aria-hidden="true"></i>
-                            </div>
+                            </button>
                             <div id="proposalSummaryContent" style="display:none;">
                                 <div class="summary-stats">
                                     <p><strong>${summaryParcelsLabel}</strong> ${selectedParcels.length}</p>
@@ -1267,11 +1267,11 @@ function showProposalDialog(overrides = null) {
                 const createdDate = p.createdAt ? CbFormat.formatDate(p.createdAt) : '';
                 // A selectable row (cb-option) that opens the similar proposal.
                 return `
-                    <button type="button" class="cb-option proposal-similar-item" data-proposal-id="${proposalId}">
+                    <button type="button" class="cb-option proposal-similar-item" data-proposal-id="${escapeHtml(proposalId)}">
                         <span class="cb-option__text">
                             <span class="cb-option__title">${title}</span>
                             <span class="cb-option__desc">${author}${createdDate ? ` • ${createdDate}` : ''}</span>
-                            <span class="cb-option__desc">${typeLabel}</span>
+                            <span class="cb-option__desc">${escapeHtml(typeLabel)}</span>
                         </span>
                     </button>
                 `;

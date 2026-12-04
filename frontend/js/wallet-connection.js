@@ -546,39 +546,55 @@
             return;
         }
 
+        const safeIconUrl = (value) => {
+            if (typeof value !== 'string') return null;
+            const trimmed = value.trim();
+            if (!trimmed) return null;
+            if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) return trimmed;
+            if (typeof safeHttpUrl === 'function') return safeHttpUrl(trimmed);
+            try {
+                const parsed = new URL(trimmed);
+                return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.toString() : null;
+            } catch (_) { return null; }
+        };
+        const esc = value => (typeof escapeHtml === 'function' ? escapeHtml(value) : String(value ?? ''));
+
         // A wallet is a cb-option row (its icon, name and where it was found); a wallet that speaks
         // both chains is one row with an Ethereum / Solana pair of small buttons.
         const connectorsHtml = connectors.map(connector => {
-            const iconHtml = connector.icon
-                ? `<img src="${connector.icon}" alt="" class="wallet-option-icon">`
+            const safeIcon = safeIconUrl(connector.icon);
+            const iconHtml = safeIcon
+                ? `<img src="${esc(safeIcon)}" alt="" class="wallet-option-icon">`
                 : '<i class="cb-option__icon fa-solid fa-wallet" aria-hidden="true"></i>';
             const originKey = connector.type === 'solana' ? null : (connector.origin ? null : (connector.type === 'eip6963' ? 'wallet.modal.provider.eip6963' : 'wallet.modal.provider.injected'));
             const originLabel = connector.type === 'solana' ? 'Solana' : (connector.origin ? connector.origin : translate(originKey, connector.type === 'eip6963' ? 'EIP-6963 Provider' : 'Injected Provider'));
-            const originAttrs = originKey ? ` data-i18n-key="${originKey}"` : '';
+            const originAttrs = originKey ? ` data-i18n-key="${esc(originKey)}"` : '';
+            const safeId = esc(connector.id);
+            const safeName = esc(connector.name);
 
             if (connector.chains === 'both') {
                 // Dual-chain wallet: show two chain buttons side by side
-                const solanaId = connector.solanaConnectorId;
+                const safeSolanaId = esc(connector.solanaConnectorId);
                 return `
-                <div class="wallet-option-dual" data-wallet-dual="${connector.id}">
+                <div class="wallet-option-dual" data-wallet-dual="${safeId}">
                     ${iconHtml}
                     <span class="cb-option__text">
-                        <span class="cb-option__title">${connector.name}</span>
+                        <span class="cb-option__title">${safeName}</span>
                     </span>
                     <span class="cb-actions">
-                        <button type="button" class="btn btn-sm" data-wallet-connector="${connector.id}" title="Connect as EVM (Ethereum)">Ethereum</button>
-                        <button type="button" class="btn btn-sm" data-wallet-connector="${solanaId}" title="Connect as Solana">Solana</button>
+                        <button type="button" class="btn btn-sm" data-wallet-connector="${safeId}" title="Connect as EVM (Ethereum)">Ethereum</button>
+                        <button type="button" class="btn btn-sm" data-wallet-connector="${safeSolanaId}" title="Connect as Solana">Solana</button>
                     </span>
                 </div>
                 `;
             }
 
             return `
-                <button type="button" class="cb-option" data-wallet-connector="${connector.id}">
+                <button type="button" class="cb-option" data-wallet-connector="${safeId}">
                     ${iconHtml}
                     <span class="cb-option__text">
-                        <span class="cb-option__title">${connector.name}</span>
-                        <span class="cb-option__desc"${originAttrs}>${originLabel}</span>
+                        <span class="cb-option__title">${safeName}</span>
+                        <span class="cb-option__desc"${originAttrs}>${esc(originLabel)}</span>
                     </span>
                 </button>
             `;

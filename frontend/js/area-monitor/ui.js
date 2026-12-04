@@ -419,11 +419,13 @@
         panel.className = 'info-panel right-screen-panel visible';
 
         const externalLinks = [];
-        if (monitor.eojnUrl) {
-            externalLinks.push(`<a class="cb-link cb-link--external" href="${escapeHtml(monitor.eojnUrl)}" target="_blank" rel="noopener noreferrer">EOJN</a>`);
+        const safeEojnUrl = typeof safeHttpUrl === 'function' ? safeHttpUrl(monitor.eojnUrl) : null;
+        if (safeEojnUrl) {
+            externalLinks.push(`<a class="cb-link cb-link--external" href="${escapeHtml(safeEojnUrl)}" target="_blank" rel="noopener noreferrer">EOJN</a>`);
         }
-        if (monitor.skyscraperCityUrl) {
-            externalLinks.push(`<a class="cb-link cb-link--external" href="${escapeHtml(monitor.skyscraperCityUrl)}" target="_blank" rel="noopener noreferrer">SkyscraperCity</a>`);
+        const safeSkyscraperUrl = typeof safeHttpUrl === 'function' ? safeHttpUrl(monitor.skyscraperCityUrl) : null;
+        if (safeSkyscraperUrl) {
+            externalLinks.push(`<a class="cb-link cb-link--external" href="${escapeHtml(safeSkyscraperUrl)}" target="_blank" rel="noopener noreferrer">SkyscraperCity</a>`);
         }
 
         panel.innerHTML = `

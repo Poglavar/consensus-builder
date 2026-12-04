@@ -348,4 +348,64 @@ describe('production static frontend build', () => {
         expect(() => buildStatic(source, output)).toThrow(/escapes frontend source/);
         rmSync(temp, { recursive: true, force: true });
     });
+
+    it('excludes frontend/tmp scratch files and bundles contiguous lazy map-mode scripts', () => {
+        const temp = makeTempRoot('cb-static-lazy-bundles-');
+        const source = path.join(temp, 'source');
+        const output = path.join(temp, 'stage');
+        try {
+            mkdirSync(path.join(source, 'js'), { recursive: true });
+            mkdirSync(path.join(source, 'vendor'), { recursive: true });
+            mkdirSync(path.join(source, 'tmp', 'debug'), { recursive: true });
+            fixtureFrontend(source);
+            writeFileSync(path.join(source, 'tmp', 'scratch.html'), '<html>scratch</html>');
+            writeFileSync(path.join(source, 'tmp', 'debug', 'probe.js'), 'console.log(1);');
+            writeFileSync(path.join(source, 'vendor', 'lib.js'), 'window.__vendorLib = 1;');
+            writeFileSync(path.join(source, 'js', 'fp-a.js'), '(function () { window.trace.push("fp-a"); })();');
+            writeFileSync(path.join(source, 'js', 'fp-b.js'), '(function () { window.trace.push("fp-b"); })();');
+            writeFileSync(path.join(source, 'js', 'm-a.js'), '(function () { window.trace.push("m-a"); })();');
+            writeFileSync(path.join(source, 'js', 'm-b.js'), '(function () { window.trace.push("m-b"); })();');
+            writeFileSync(path.join(source, 'js', 'map-mode-loader.js'), `(function () {
+                const floorPlans = ['vendor/lib.js', 'js/fp-a.js', 'js/fp-b.js'];
+                const groups = {
+                    floorPlans,
+                    model: [...floorPlans, 'js/m-a.js', 'js/m-b.js']
+                };
+                window.__modeGroups = groups;
+            })();`);
+            const indexPath = path.join(source, 'index.html');
+            writeFileSync(indexPath, readFileSync(indexPath, 'utf8').replace('<script>', '<head></head><script>'));
+
+            const built = buildStatic(source, output);
+            expect(existsSync(path.join(output, 'tmp'))).toBe(false);
+            expect(built.lazyModeGroups.floorPlans).toHaveLength(2);
+            expect(built.lazyModeGroups.floorPlans[0]).toBe('vendor/lib.js');
+            expect(built.lazyModeGroups.floorPlans[1]).toMatch(/^js\/bundles\/mode-floorplans-1\.[a-f0-9]{16}\.js$/);
+            expect(built.lazyModeGroups.model).toHaveLength(3);
+            expect(built.lazyModeGroups.model[0]).toBe('vendor/lib.js');
+            expect(built.lazyModeGroups.model[1]).toBe(built.lazyModeGroups.floorPlans[1]);
+            expect(built.lazyModeGroups.model[2]).toMatch(/^js\/bundles\/mode-model-1\.[a-f0-9]{16}\.js$/);
+            const stagedIndex = readFileSync(path.join(output, 'index.html'), 'utf8');
+            expect(stagedIndex).toContain('window.__MAP_MODE_GROUPS=');
+            const sandbox = runScripts(output, built.lazyModeGroups.model);
+            expect(sandbox.__vendorLib).toBe(1);
+            expect(sandbox.trace).toEqual(['fp-a', 'fp-b', 'm-a', 'm-b']);
+        } finally {
+            rmSync(temp, { recursive: true, force: true });
+        }
+    });
+
+    it('collapses the real map-mode-loader lazy groups into hashed bundles while preserving vendor boundaries', () => {
+        const { buildLazyModeBundles } = require('../../frontend/build-static.cjs');
+        const frontendDir = new URL('../../frontend', import.meta.url).pathname;
+        const lazy = buildLazyModeBundles(frontendDir);
+        expect(lazy.groupOverrides).toBeTruthy();
+        expect(lazy.groupOverrides.model.length).toBeLessThanOrEqual(10);
+        expect(lazy.groupOverrides.photo).toHaveLength(1);
+        expect(lazy.groupOverrides.ai).toHaveLength(1);
+        expect(lazy.groupOverrides.xray.length).toBeLessThanOrEqual(4);
+        // Shared floorPlans trailing bundle is reused across floorPlans, xray, and model.
+        expect(lazy.groupOverrides.floorPlans[2]).toBe(lazy.groupOverrides.xray[2]);
+        expect(lazy.groupOverrides.floorPlans[2]).toBe(lazy.groupOverrides.model[2]);
+    });
 });

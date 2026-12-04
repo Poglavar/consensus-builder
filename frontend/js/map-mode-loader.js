@@ -38,6 +38,10 @@
     };
     const scripts = new Map();
     const loading = new Map();
+    const preloaded = new Set();
+    const groupPaths = name => (root.__MAP_MODE_GROUPS && Array.isArray(root.__MAP_MODE_GROUPS[name]))
+        ? root.__MAP_MODE_GROUPS[name]
+        : groups[name];
     function loadScript(path) {
         if (scripts.has(path)) return scripts.get(path);
         const promise = new Promise((resolve, reject) => {
@@ -53,13 +57,16 @@
     }
     function loadGroup(name) {
         if (!loading.has(name)) {
+            const paths = groupPaths(name);
             // Fetch concurrently, evaluate in dependency order, and stop at a failed dependency.
-            for (const path of groups[name]) {
+            for (const path of paths) {
+                if (scripts.has(path) || preloaded.has(path)) continue;
+                preloaded.add(path);
                 const preload = document.createElement('link');
                 preload.rel = 'preload'; preload.as = 'script'; preload.href = root.appendBuildToken(path);
                 document.head.appendChild(preload);
             }
-            const promise = groups[name].reduce((p, path) => p.then(() => loadScript(path)), Promise.resolve(true))
+            const promise = paths.reduce((p, path) => p.then(() => loadScript(path)), Promise.resolve(true))
                 .catch(error => { loading.delete(name); throw error; });
             loading.set(name, promise);
         }
@@ -252,10 +259,22 @@
     launchInMode(document.getElementById('mode-walk-toggle'), 'model', () => !!root.isThreeModeActive?.());
     aiButton?.addEventListener('click', function firstAiClick(event) {
         event.stopImmediatePropagation();
-        loadGroup('ai').then(() => {
-            aiButton.removeEventListener('click', firstAiClick, true);
-            if (controller.getState().desired === 'photo') aiButton.click();
-        }).catch(error => console.error('[map-mode] AI tools failed to load', error));
+        if (root.BusyControl?.isBusy(aiButton)) return;
+        const run = async () => {
+            try {
+                await loadGroup('ai');
+                aiButton.removeEventListener('click', firstAiClick, true);
+                if (controller.getState().desired === 'photo') aiButton.click();
+            } catch (error) {
+                console.error('[map-mode] AI tools failed to load', error);
+                const translated = root.i18n?.t?.('mapShell.viewFailed');
+                const message = translated && translated !== 'mapShell.viewFailed'
+                    ? translated : 'This view could not start. You are back on the 2D map.';
+                root.showEphemeralMessage?.(message, 8000, 'warning');
+            }
+        };
+        if (root.BusyControl) root.BusyControl.track(aiButton, run);
+        else run();
     }, true);
     if (new URLSearchParams(root.location.search).has('scene')) loadScript('js/ai-scene-follow.js');
     paint(controller.getState());

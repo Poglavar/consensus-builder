@@ -222,7 +222,7 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
             const owner = agentStorage.getAgent(ownerId);
             if (owner && typeof getAvatarImagePath === 'function') {
                 const label = getProposalI18nHelper()('panel.proposal.parcels.localModelOwner', 'Local model owner: {{name}}', { name: owner.name });
-                ownerAvatarHtml = `<img src="${getAvatarImagePath(owner.avatarIndex)}" class="parcel-owner-avatar" title="${safeAgentText(label)}">`;
+                ownerAvatarHtml = `<img src="${getAvatarImagePath(owner.avatarIndex)}" alt="" class="parcel-owner-avatar" title="${safeAgentText(label)}">`;
             }
         }
 
@@ -432,7 +432,7 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
             ? `removeProposalFromMap(${inlineJsArg(proposalKey)})`
             : (isDisabled ? null : `applyProposalToMap(${inlineJsArg(proposalKey)})`);
         const disabledAttrs = isDisabled ? 'disabled aria-disabled="true"' : '';
-        const buttonId = `proposal-action-btn-${proposalKey}`;
+        const buttonId = `proposal-action-btn-${escapeHtml(proposalKey)}`;
         mapActionButtonHtml = `
             <button id="${buttonId}" type="button" class="${buttonClass}${defaultActionClass}" ${handler ? `onclick="${handler}"` : ''} ${disabledAttrs} ${defaultActionAttrs}>
                 <i class="fas ${iconClass}"></i> ${buttonLabel}
@@ -832,8 +832,8 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
                 const agent = agents.find(a => a.name === proposal.author);
                 if (agent && typeof getAvatarImagePath === 'function') {
                     return `
-                                        <img src="${getAvatarImagePath(agent.avatarIndex)}" class="author-avatar proposal-author-avatar">
-                                        <button type="button" data-agent-id="${agent.id}" class="cb-link agent-link-clickable">${formatAuthorForDisplay(proposal.author)}</button>
+                                        <img src="${getAvatarImagePath(agent.avatarIndex)}" alt="" class="author-avatar proposal-author-avatar">
+                                        <button type="button" data-agent-id="${escapeHtml(agent.id)}" class="cb-link agent-link-clickable">${formatAuthorForDisplay(proposal.author)}</button>
                                     `;
                 }
             }

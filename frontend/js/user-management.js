@@ -675,7 +675,7 @@ function handleTakeoverYes() {
 
         // Add to game log
         if (typeof gameState !== 'undefined') {
-            gameState.addLogEntry(`${agent.name} logged in and took control of their agent.`);
+            gameState.addLogEntry(`${escapeHtml(agent.name)} logged in and took control of their agent.`);
         }
 
         // Auto-start game
@@ -790,7 +790,7 @@ function submitUsername(event) {
 
         // Add to game log
         if (typeof gameState !== 'undefined') {
-            gameState.addLogEntry(`Guest personalized their profile as ${username}.`);
+            gameState.addLogEntry(`Guest personalized their profile as ${escapeHtml(username)}.`);
         }
 
         initializeWalletIntegration();
@@ -826,7 +826,7 @@ function submitUsername(event) {
 
         // Add to game log
         if (typeof gameState !== 'undefined') {
-            gameState.addLogEntry(`${username} joined the community as a new agent.`);
+            gameState.addLogEntry(`${escapeHtml(username)} joined the community as a new agent.`);
         }
 
         // Auto-start game for new users
@@ -924,7 +924,7 @@ function handleLogout(letAIRun) {
         // Add to game log
         if (typeof gameState !== 'undefined') {
             const action = letAIRun ? 'AI will now control the agent' : 'agent is now inactive';
-            gameState.addLogEntry(`${currentUserAgent.name} logged out - ${action}.`);
+            gameState.addLogEntry(`${escapeHtml(currentUserAgent.name)} logged out - ${escapeHtml(action)}.`);
         }
 
         detachWalletFromUserAgent();

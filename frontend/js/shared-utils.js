@@ -50,6 +50,20 @@ function inlineJsArg(value) {
     return escapeHtml(JSON.stringify(String(value ?? '')));
 }
 
+// Allows only http: or https: URLs (rejecting javascript:, data:, vbscript:, etc.) so external
+// links from remote data or user records cannot execute script when placed in href or window.open.
+function safeHttpUrl(value, base) {
+    if (typeof value !== 'string') return null;
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    try {
+        const parsed = base ? new URL(trimmed, base) : new URL(trimmed);
+        return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.toString() : null;
+    } catch (_) {
+        return null;
+    }
+}
+
 function deepClone(value) {
     try {
         if (value === undefined) return undefined;
@@ -103,6 +117,7 @@ if (typeof module !== 'undefined' && module.exports) {
         MapHighlight,
         escapeHtml,
         inlineJsArg,
+        safeHttpUrl,
         deepClone,
         deepCloneArray,
         ensureArrayOfStrings,

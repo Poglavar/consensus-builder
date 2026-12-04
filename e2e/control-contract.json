@@ -2629,89 +2629,6 @@
       "controlType": "button"
     },
     {
-      "id": "control-4a853482db54a9-1",
-      "source": "js/agents.js",
-      "markup": "<button type=\"button\" class=\"cb-link agent-link-clickable\" data-agent-id=\"${agent.id}\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-4a853482db54a9-2",
-      "source": "js/agents.js",
-      "markup": "<button type=\"button\" class=\"cb-link agent-link-clickable\" data-agent-id=\"${agent.id}\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-4a853482db54a9-3",
-      "source": "js/agents.js",
-      "markup": "<button type=\"button\" class=\"cb-link agent-link-clickable\" data-agent-id=\"${agent.id}\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-4a853482db54a9-4",
-      "source": "js/agents.js",
-      "markup": "<button type=\"button\" class=\"cb-link agent-link-clickable\" data-agent-id=\"${agent.id}\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-4a853482db54a9-5",
-      "source": "js/agents.js",
-      "markup": "<button type=\"button\" class=\"cb-link agent-link-clickable\" data-agent-id=\"${agent.id}\">",
-      "interaction": "click",
-      "controlType": "button",
-      "exempt": "The simulation duplicate-result fallback is unreachable for the proposal object created immediately above it: addProposal returns an ID for object input and returns null only for non-object input.",
-      "mustRemainInactive": true,
-      "guards": [
-        {
-          "source": "js/agents.js",
-          "includes": "const proposalId = proposalStorage.addProposal(proposal, {"
-        },
-        {
-          "source": "js/proposals/data.js",
-          "pattern": "addProposal\\(proposal, options = \\{\\}\\) \\{\\n        if \\(!proposal \\|\\| typeof proposal !== 'object'\\) return null;\\n(?:(?!\\breturn\\b)[\\s\\S])*?return normalized\\.proposalId;\\n    \\},",
-          "occurrences": 1
-        }
-      ]
-    },
-    {
-      "id": "control-4a853482db54a9-6",
-      "source": "js/agents.js",
-      "markup": "<button type=\"button\" class=\"cb-link agent-link-clickable\" data-agent-id=\"${agent.id}\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-4a853482db54a9-7",
-      "source": "js/agents.js",
-      "markup": "<button type=\"button\" class=\"cb-link agent-link-clickable\" data-agent-id=\"${agent.id}\">",
-      "interaction": "click",
-      "controlType": "button",
-      "exempt": "The simulation missing-store fallback is unreachable in the loaded app: proposalStorage is unconditionally declared and loaded before agents.js.",
-      "mustRemainInactive": true,
-      "guards": [
-        {
-          "source": "js/proposals/data.js",
-          "includes": "const proposalStorage = {"
-        },
-        {
-          "source": "index.html",
-          "pattern": "'js/proposals/data\\.js(?:\\?[^']*)?'[\\s\\S]*?'js/agents\\.js(?:\\?[^']*)?'",
-          "occurrences": 1
-        }
-      ]
-    },
-    {
-      "id": "control-4a853482db54a9-8",
-      "source": "js/agents.js",
-      "markup": "<button type=\"button\" class=\"cb-link agent-link-clickable\" data-agent-id=\"${agent.id}\">",
-      "interaction": "click",
-      "controlType": "button",
-      "dispatchEvidence": "Unknown simulation actions retain an actor link and are exercised alongside refused actions; no agreement decision is executed."
-    },
-    {
       "id": "control-21e74b3a503422-1",
       "source": "js/agents.js",
       "markup": "<button class=\"btn btn-sm logout-button\" type=\"button\" onclick=\"showLogoutModal()\" data-i18n-key=\"agentDialog.logoutButton\">",
@@ -5287,20 +5204,6 @@
       "markup": "document.createElement('select')"
     },
     {
-      "id": "control-31b64299080aeb-1",
-      "source": "js/game.js",
-      "markup": "<button type=\"button\" data-agent-id=\"${userAgent.id}\" class=\"cb-link agent-link-clickable\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-307b433811f39f-1",
-      "source": "js/game.js",
-      "markup": "<button type=\"button\" data-agent-id=\"${agent.id}\" class=\"cb-link agent-link-clickable\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
       "id": "control-99cea4d56ed3b8-1",
       "source": "js/geometry-edit/coordinate-controls.js",
       "markup": "doc.createElement(tag)"
@@ -5812,20 +5715,6 @@
       "id": "control-b62fcccfa73d7b-1",
       "source": "js/parcel-blocks.js",
       "markup": "<button type=\"button\" id=\"block-vertices-button\" class=\"btn vertices-button\" aria-pressed=\"false\"${disabledAttr}>",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-8f4130ee830289-1",
-      "source": "js/parcel-blocks.js",
-      "markup": "<button type=\"button\" id=\"proposal-action-btn-${proposalIdOrHash}\" class=\"btn btn-sm proposal-action-btn\" onclick=\"event.stopPropagation(); removeProposalFromMap('${proposalIdOrHash}')\" title=\"${actionTitle}\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-8739afdb141835-1",
-      "source": "js/parcel-blocks.js",
-      "markup": "<button type=\"button\" class=\"btn btn-sm proposal-action-btn\" onclick=\"event.stopPropagation(); applyProposalToMap('${proposalIdOrHash}')\" title=\"${actionTitle}\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -7574,20 +7463,6 @@
       ]
     },
     {
-      "id": "control-18c07f6ff1de12-1",
-      "source": "js/proposals/create.js",
-      "markup": "<button type=\"button\" data-proposal-id=\"${proposalIdAttr}\" class=\"cb-link proposal-link-clickable\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-55a8d6ff8edf7c-1",
-      "source": "js/proposals/create.js",
-      "markup": "<button type=\"button\" data-agent-id=\"${userAgent.id}\" class=\"cb-link agent-link-clickable\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
       "id": "control-177d51a7a080e9-1",
       "source": "js/proposals/critic-tour.js",
       "markup": "doc.createElement('button')"
@@ -7880,13 +7755,6 @@
           "includes": "return window.ClickStack.showDesign(getProposalKey(proposal));"
         }
       ]
-    },
-    {
-      "id": "control-1780954d86d286-1",
-      "source": "js/proposals/details-panel.js",
-      "markup": "<button type=\"button\" data-agent-id=\"${agent.id}\" class=\"cb-link agent-link-clickable\">",
-      "interaction": "click",
-      "controlType": "button"
     },
     {
       "id": "control-cd73c88bd50cc9-1",
@@ -8217,32 +8085,11 @@
       "controlType": "text"
     },
     {
-      "id": "control-4cb840e0606f16-1",
-      "source": "js/proposals/dialog-create.js",
-      "markup": "<div class=\"collapsible-header proposal-collapsible-header\" tabindex=\"0\" role=\"button\" aria-expanded=\"false\" aria-controls=\"proposalOptionsContent\" onclick=\"(function(){ var section = document.getElementById('proposalOptionsSection'); var content = document.getElementById('proposalOptionsContent'); var icon = document.getElementById('proposalOptionsChevron'); section.classList.toggle('collapsed'); if (section.classList.contains('collapsed')) { content.style.display = 'none'; icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down'); section.setAttribute('aria-expanded', 'false'); } else { content.style.display = ''; icon.classList.remove('fa-chevron-down'); icon.classList.add('fa-chevron-up'); section.setAttribute('aria-expanded', 'true'); } })()\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
       "id": "control-7f7f8d7b49ea74-1",
       "source": "js/proposals/dialog-create.js",
       "markup": "<input type=\"number\" id=\"proposalToleranceM\" min=\"0\" max=\"1\" step=\"0.01\" value=\"${toleranceValue}\" inputmode=\"decimal\">",
       "interaction": "change",
       "controlType": "number"
-    },
-    {
-      "id": "control-26a84734801c5e-1",
-      "source": "js/proposals/dialog-create.js",
-      "markup": "<div class=\"collapsible-header proposal-collapsible-header\" tabindex=\"0\" role=\"button\" aria-expanded=\"false\" aria-controls=\"proposalSummaryContent\" onclick=\"(function(e){ var section = document.getElementById('proposalSummarySection'); var content = document.getElementById('proposalSummaryContent'); var icon = document.getElementById('proposalSummaryChevron'); var expanded = section.classList.toggle('collapsed'); if (section.classList.contains('collapsed')) { content.style.display = 'none'; icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down'); section.setAttribute('aria-expanded', 'false'); } else { content.style.display = ''; icon.classList.remove('fa-chevron-down'); icon.classList.add('fa-chevron-up'); section.setAttribute('aria-expanded', 'true'); } })(event)\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-d5e63be6388066-1",
-      "source": "js/proposals/dialog-create.js",
-      "markup": "<button type=\"button\" class=\"cb-option proposal-similar-item\" data-proposal-id=\"${proposalId}\">",
-      "interaction": "click",
-      "controlType": "button"
     },
     {
       "id": "control-e3261ea7078417-1",
@@ -10363,27 +10210,6 @@
           "labelPattern": "Sepolia"
         }
       ],
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-9dc5e456f7430f-1",
-      "source": "js/wallet-connection.js",
-      "markup": "<button type=\"button\" class=\"btn btn-sm\" data-wallet-connector=\"${connector.id}\" title=\"Connect as EVM (Ethereum)\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-afb57c1ccb38d2-1",
-      "source": "js/wallet-connection.js",
-      "markup": "<button type=\"button\" class=\"btn btn-sm\" data-wallet-connector=\"${solanaId}\" title=\"Connect as Solana\">",
-      "interaction": "click",
-      "controlType": "button"
-    },
-    {
-      "id": "control-1bdd30e21bdb23-1",
-      "source": "js/wallet-connection.js",
-      "markup": "<button type=\"button\" class=\"cb-option\" data-wallet-connector=\"${connector.id}\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -12822,20 +12648,6 @@
       "controlType": "link"
     },
     {
-      "id": "control-9a2b297ca00f35-1",
-      "source": "js/area-monitor/ui.js",
-      "markup": "<a class=\"cb-link cb-link--external\" href=\"${escapeHtml(monitor.eojnUrl)}\" target=\"_blank\" rel=\"noopener noreferrer\">",
-      "interaction": "click",
-      "controlType": "link"
-    },
-    {
-      "id": "control-48b9d5dc2773ed-1",
-      "source": "js/area-monitor/ui.js",
-      "markup": "<a class=\"cb-link cb-link--external\" href=\"${escapeHtml(monitor.skyscraperCityUrl)}\" target=\"_blank\" rel=\"noopener noreferrer\">",
-      "interaction": "click",
-      "controlType": "link"
-    },
-    {
       "id": "control-df684fb4e6d7af-1",
       "source": "js/basemap-offer.js",
       "markup": "doc.createElement('button')",
@@ -14965,6 +14777,139 @@
       "id": "control-00c4bcb9ff1020-3",
       "source": "js/ui/plan-analysis-controls.js",
       "markup": "doc.createElement('button')"
+    },
+    {
+      "id": "control-8a65db1aca42a6-1",
+      "source": "js/agents.js",
+      "markup": "<button type=\"button\" class=\"cb-link agent-link-clickable\" data-agent-id=\"${escapeHtml(agent.id)}\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-61c87caa49e26a-1",
+      "source": "js/agents.js",
+      "markup": "<button type=\"button\" class=\"proposal-item parcel-item\" onclick=\"focusOnParcelFromAgent(${inlineJsArg(parcel.id)})\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-783f31ac0f958b-1",
+      "source": "js/area-monitor/ui.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${escapeHtml(safeEojnUrl)}\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-77979ec0da5921-1",
+      "source": "js/area-monitor/ui.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${escapeHtml(safeSkyscraperUrl)}\" target=\"_blank\" rel=\"noopener noreferrer\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-cc96cdb88b0de5-1",
+      "source": "js/game.js",
+      "markup": "<button type=\"button\" data-agent-id=\"${escapeHtml(userAgent.id)}\" class=\"cb-link agent-link-clickable\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-9dece1dc8cf629-1",
+      "source": "js/game.js",
+      "markup": "<button type=\"button\" data-agent-id=\"${escapeHtml(agent.id)}\" class=\"cb-link agent-link-clickable\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-1433ffe5a8e0a8-1",
+      "source": "js/parcel-blocks.js",
+      "markup": "<button type=\"button\" id=\"proposal-action-btn-${safeProposalId}\" class=\"btn btn-sm proposal-action-btn\" onclick=\"event.stopPropagation(); removeProposalFromMap(${inlineJsArg(proposalIdOrHash)})\" title=\"${escapeHtml(actionTitle)}\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-72864c9df5229c-1",
+      "source": "js/parcel-blocks.js",
+      "markup": "<button type=\"button\" class=\"btn btn-sm proposal-action-btn\" onclick=\"event.stopPropagation(); applyProposalToMap(${inlineJsArg(proposalIdOrHash)})\" title=\"${escapeHtml(actionTitle)}\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-abfb54c6f3fa12-1",
+      "source": "js/parcel-blocks.js",
+      "markup": "<button type=\"button\" class=\"cb-link proposal-list-select\" onclick=\"event.stopPropagation(); handleBlockProposalClick(${inlineJsArg(proposal.proposalId)})\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-181e0f076d0b8a-1",
+      "source": "js/proposals/create.js",
+      "markup": "<button type=\"button\" data-proposal-id=\"${escapeHtml(proposalIdAttr)}\" class=\"cb-link proposal-link-clickable\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-e73216663cecaf-1",
+      "source": "js/proposals/create.js",
+      "markup": "<button type=\"button\" data-agent-id=\"${escapeHtml(userAgent.id)}\" class=\"cb-link agent-link-clickable\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-8bcdbe7b6ef351-1",
+      "source": "js/proposals/details-panel.js",
+      "markup": "<button type=\"button\" data-agent-id=\"${escapeHtml(agent.id)}\" class=\"cb-link agent-link-clickable\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-5b7fd3be22c3ef-1",
+      "source": "js/proposals/dialog-create.js",
+      "markup": "<button type=\"button\" class=\"collapsible-header proposal-collapsible-header\" aria-expanded=\"false\" aria-controls=\"proposalOptionsContent\" onclick=\"(function(btn){ var section = document.getElementById('proposalOptionsSection'); var content = document.getElementById('proposalOptionsContent'); var icon = document.getElementById('proposalOptionsChevron'); section.classList.toggle('collapsed'); if (section.classList.contains('collapsed')) { content.style.display = 'none'; icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down'); btn.setAttribute('aria-expanded', 'false'); } else { content.style.display = ''; icon.classList.remove('fa-chevron-down'); icon.classList.add('fa-chevron-up'); btn.setAttribute('aria-expanded', 'true'); } })(this)\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-7f4391f0397573-1",
+      "source": "js/proposals/dialog-create.js",
+      "markup": "<button type=\"button\" class=\"collapsible-header proposal-collapsible-header\" aria-expanded=\"false\" aria-controls=\"proposalSummaryContent\" onclick=\"(function(btn){ var section = document.getElementById('proposalSummarySection'); var content = document.getElementById('proposalSummaryContent'); var icon = document.getElementById('proposalSummaryChevron'); section.classList.toggle('collapsed'); if (section.classList.contains('collapsed')) { content.style.display = 'none'; icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down'); btn.setAttribute('aria-expanded', 'false'); } else { content.style.display = ''; icon.classList.remove('fa-chevron-down'); icon.classList.add('fa-chevron-up'); btn.setAttribute('aria-expanded', 'true'); } })(this)\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-a8885b6cc92e41-1",
+      "source": "js/proposals/dialog-create.js",
+      "markup": "<button type=\"button\" class=\"cb-option proposal-similar-item\" data-proposal-id=\"${escapeHtml(proposalId)}\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-7f7a76fcc922ba-1",
+      "source": "js/road-analysis.js",
+      "markup": "<button type=\"button\" class=\"segment-item\" data-segment-index=\"${index}\" onclick=\"highlightSegment(${index})\" style=\"border-left: 8px solid ${color};\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-695690c8f3c32e-1",
+      "source": "js/wallet-connection.js",
+      "markup": "<button type=\"button\" class=\"btn btn-sm\" data-wallet-connector=\"${safeId}\" title=\"Connect as EVM (Ethereum)\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-f3b77d2f351c88-1",
+      "source": "js/wallet-connection.js",
+      "markup": "<button type=\"button\" class=\"btn btn-sm\" data-wallet-connector=\"${safeSolanaId}\" title=\"Connect as Solana\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-49e5f2cf54060b-1",
+      "source": "js/wallet-connection.js",
+      "markup": "<button type=\"button\" class=\"cb-option\" data-wallet-connector=\"${safeId}\">",
+      "interaction": "click",
+      "controlType": "button"
     }
   ],
   "variantExclusions": [

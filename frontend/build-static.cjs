@@ -71,8 +71,11 @@ function findLoaderScriptPaths(sourceRoot) {
     return [...found];
 }
 
-function collectInPlaceJsPaths(arrays, groups, sourceRoot) {
-    const bundled = new Set(groups.flatMap(group => group.paths.map(entry => entry.split('?')[0])));
+function collectInPlaceJsPaths(arrays, groups, sourceRoot, extraBundled = []) {
+    const bundled = new Set([
+        ...groups.flatMap(group => group.paths.map(entry => entry.split('?')[0])),
+        ...extraBundled
+    ]);
     const targets = new Set();
     for (const array of arrays) {
         for (const item of array.items) {
@@ -84,6 +87,163 @@ function collectInPlaceJsPaths(arrays, groups, sourceRoot) {
         if (!bundled.has(clean) && shouldMinifyInPlace(clean)) targets.add(clean);
     }
     return [...targets];
+}
+
+function extractBalancedBlock(source, openIndex, openChar, closeChar) {
+    let depth = 0;
+    let i = openIndex;
+    while (i < source.length) {
+        const ch = source[i];
+        if (ch === "'" || ch === '"' || ch === '`') {
+            if (ch === '`') {
+                i += 1;
+                while (i < source.length && source[i] !== '`') {
+                    if (source[i] === '\\') i += 2; else i += 1;
+                }
+                i += 1;
+                continue;
+            }
+            i = readString(source, i).end;
+            continue;
+        }
+        if (source.startsWith('//', i)) {
+            const newline = source.indexOf('\n', i + 2);
+            i = newline < 0 ? source.length : newline + 1;
+            continue;
+        }
+        if (source.startsWith('/*', i)) {
+            const end = source.indexOf('*/', i + 2);
+            if (end < 0) throw new Error('Unterminated comment in map-mode-loader.js');
+            i = end + 2;
+            continue;
+        }
+        if (ch === openChar) depth += 1;
+        else if (ch === closeChar) {
+            depth -= 1;
+            if (depth === 0) return i + 1;
+        }
+        i += 1;
+    }
+    throw new Error('Unterminated group block in map-mode-loader.js');
+}
+
+function extractMapModeGroups(sourceRoot) {
+    const loaderFile = path.join(sourceRoot, 'js/map-mode-loader.js');
+    if (!fs.existsSync(loaderFile)) return null;
+    const source = fs.readFileSync(loaderFile, 'utf8');
+    const groupsMatch = /\bconst\s+groups\s*=\s*\{/.exec(source);
+    if (!groupsMatch) return null;
+    const openBrace = groupsMatch.index + groupsMatch[0].length - 1;
+    const endBrace = extractBalancedBlock(source, openBrace, '{', '}');
+    const prefix = source.slice(0, groupsMatch.index);
+    const arrayDecls = [];
+    const declRe = /\bconst\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*=\s*\[/g;
+    let match;
+    while ((match = declRe.exec(prefix))) {
+        const openBracket = match.index + match[0].length - 1;
+        const endBracket = extractBalancedBlock(prefix, openBracket, '[', ']');
+        arrayDecls.push(`${prefix.slice(match.index, endBracket)};`);
+    }
+    const snippet = `${arrayDecls.join('\n')}\n${source.slice(groupsMatch.index, endBrace)};\n({ groups });`;
+    const evaluated = vm.runInNewContext(snippet, {});
+    if (!evaluated || !evaluated.groups || typeof evaluated.groups !== 'object') return null;
+    const result = {};
+    for (const [name, list] of Object.entries(evaluated.groups)) {
+        if (Array.isArray(list) && list.every(item => typeof item === 'string')) result[name] = list;
+    }
+    return Object.keys(result).length ? result : null;
+}
+
+function canBundleLazyScript(pathEntry, sourceRoot) {
+    const clean = pathEntry.split('?')[0];
+    if (!shouldMinifyInPlace(clean)) return false;
+    const sourceFile = path.resolve(sourceRoot, clean);
+    if (!sourceFile.startsWith(`${path.resolve(sourceRoot)}${path.sep}`)) return false;
+    if (!fs.existsSync(sourceFile)) return false;
+    try {
+        assertScopeIsolated(clean, fs.readFileSync(sourceFile, 'utf8'), sourceFile);
+        return true;
+    } catch (_) {
+        return false;
+    }
+}
+
+function buildLazyModeBundles(sourceRoot) {
+    const groups = extractMapModeGroups(sourceRoot);
+    if (!groups) return { bundles: [], groupOverrides: null, bundledPaths: [] };
+    const bundles = [];
+    const runCache = new Map();
+    const emittedRuns = [];
+    const bundledPaths = new Set();
+    const groupOverrides = {};
+    const groupEntries = Object.entries(groups).sort(([, a], [, b]) => a.length - b.length);
+    for (const [groupName, rawPaths] of groupEntries) {
+        const cleanAll = rawPaths.map(entry => entry.split('?')[0]);
+        const rewritten = [];
+        let run = [];
+        let partIndex = 0;
+        const flushRun = () => {
+            if (!run.length) return;
+            if (run.length === 1) {
+                rewritten.push(run[0]);
+                run = [];
+                return;
+            }
+            const cleanPaths = run.map(entry => entry.split('?')[0]);
+            const runKey = cleanPaths.join('\0');
+            let bundlePath = runCache.get(runKey);
+            if (!bundlePath) {
+                partIndex += 1;
+                const bundleName = `mode-${groupName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${partIndex}`;
+                const content = bundleSource({ name: bundleName, paths: cleanPaths }, sourceRoot);
+                const hash = crypto.createHash('sha256')
+                    .update(bundleName).update('\0').update(cleanPaths.join('\0')).update('\0').update(content)
+                    .digest('hex').slice(0, 16);
+                bundlePath = `js/bundles/${bundleName}.${hash}.js`;
+                runCache.set(runKey, bundlePath);
+                emittedRuns.push({ paths: cleanPaths, bundlePath });
+                bundles.push({ path: bundlePath, content });
+                cleanPaths.forEach(p => bundledPaths.add(p));
+            }
+            rewritten.push(bundlePath);
+            run = [];
+        };
+        const matchEmittedAt = (index) => {
+            let best = null;
+            for (const candidate of emittedRuns) {
+                if (index + candidate.paths.length > cleanAll.length) continue;
+                let ok = true;
+                for (let j = 0; j < candidate.paths.length; j += 1) {
+                    if (cleanAll[index + j] !== candidate.paths[j]) { ok = false; break; }
+                }
+                if (ok && (!best || candidate.paths.length > best.paths.length)) best = candidate;
+            }
+            return best;
+        };
+        for (let i = 0; i < rawPaths.length; ) {
+            const shared = matchEmittedAt(i);
+            if (shared) {
+                flushRun();
+                rewritten.push(shared.bundlePath);
+                i += shared.paths.length;
+                continue;
+            }
+            const entry = rawPaths[i];
+            if (canBundleLazyScript(entry, sourceRoot)) run.push(entry);
+            else {
+                flushRun();
+                rewritten.push(entry);
+            }
+            i += 1;
+        }
+        flushRun();
+        groupOverrides[groupName] = rewritten;
+    }
+    return {
+        bundles,
+        groupOverrides: bundles.length ? groupOverrides : null,
+        bundledPaths: [...bundledPaths]
+    };
 }
 
 function readString(source, start) {
@@ -376,18 +536,25 @@ function buildStatic(sourceRoot, outputDir) {
 
     prepareOutputDirectory(outputDir);
     // data/city-configs.js is the source every city file is generated from; the browser never loads it.
+    // tmp/ holds scratch debugging files and must never ship to production.
     const cityConfigsSource = path.join(sourceRoot, 'data', 'city-configs.js');
+    const tmpDir = path.join(sourceRoot, 'tmp');
     fs.cpSync(sourceRoot, outputDir, {
         recursive: true,
-        filter: source => path.basename(source) !== 'build-static.cjs' && path.resolve(source) !== indexPath
-            && path.resolve(source) !== cityConfigsSource
+        filter: source => {
+            const resolved = path.resolve(source);
+            return path.basename(source) !== 'build-static.cjs' && resolved !== indexPath
+                && resolved !== cityConfigsSource && resolved !== tmpDir;
+        }
     });
+    const lazyMode = buildLazyModeBundles(sourceRoot);
+    const allJsBundles = [...outputBundles, ...lazyMode.bundles];
     const bundleDir = path.join(outputDir, 'js/bundles');
     fs.mkdirSync(bundleDir, { recursive: true });
-    for (const bundle of outputBundles) {
+    for (const bundle of allJsBundles) {
         fs.writeFileSync(path.join(outputDir, bundle.path), bundle.content);
     }
-    const inPlaceJs = collectInPlaceJsPaths(arrays, groups, sourceRoot);
+    const inPlaceJs = collectInPlaceJsPaths(arrays, groups, sourceRoot, lazyMode.bundledPaths);
     const minifiedInPlace = [];
     for (const entry of inPlaceJs) {
         const sourceFile = path.resolve(sourceRoot, entry);
@@ -427,7 +594,8 @@ function buildStatic(sourceRoot, outputDir) {
             'id="plan-entry-words">' + JSON.stringify(words).replace(/</g, '\\u003c'));
         fs.writeFileSync(planEntry, page);
     }
-    rewrittenIndex = rewrittenIndex.replace('</head>', `<script>window.__I18N_ASSETS=${JSON.stringify(assets)};window.__CSS_ASSETS=${JSON.stringify(styles)};</script></head>`);
+    const modeGroupsScript = lazyMode.groupOverrides ? `window.__MAP_MODE_GROUPS=${JSON.stringify(lazyMode.groupOverrides)};` : '';
+    rewrittenIndex = rewrittenIndex.replace('</head>', `<script>window.__I18N_ASSETS=${JSON.stringify(assets)};window.__CSS_ASSETS=${JSON.stringify(styles)};${modeGroupsScript}</script></head>`);
     fs.writeFileSync(path.join(outputDir, 'index.html'), rewrittenIndex);
 
     const afterArrays = findScriptArrays(rewrittenIndex);
@@ -437,7 +605,8 @@ function buildStatic(sourceRoot, outputDir) {
         beforeCount,
         afterCount,
         reduction,
-        bundles: [...outputBundles.map(item => item.path), ...(cssBundle ? [cssBundle.path] : [])],
+        bundles: [...allJsBundles.map(item => item.path), ...(cssBundle ? [cssBundle.path] : [])],
+        lazyModeGroups: lazyMode.groupOverrides,
         minifiedInPlace
     };
 }
@@ -455,4 +624,4 @@ if (require.main === module) {
     result.bundles.forEach(bundle => console.log(`  ${bundle}`));
 }
 
-module.exports = { EXCLUDED_PATHS, findScriptArrays, findBundleGroups, findLoaderScriptPaths, collectInPlaceJsPaths, assertScopeIsolated, buildStatic };
+module.exports = { EXCLUDED_PATHS, findScriptArrays, findBundleGroups, findLoaderScriptPaths, collectInPlaceJsPaths, extractMapModeGroups, buildLazyModeBundles, assertScopeIsolated, buildStatic };

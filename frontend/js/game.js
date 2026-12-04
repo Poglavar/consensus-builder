@@ -212,7 +212,7 @@ function initializeGame() {
     const userAgent = getCurrentUserAgent();
     if (userAgent) {
         agents.push(userAgent);
-        gameState.addLogEntry(`User agent joined: <button type="button" data-agent-id="${userAgent.id}" class="cb-link agent-link-clickable">${userAgent.name}</button>`);
+        gameState.addLogEntry(`User agent joined: <button type="button" data-agent-id="${escapeHtml(userAgent.id)}" class="cb-link agent-link-clickable">${escapeHtml(userAgent.name)}</button>`);
     }
 
     // Create AI agents to total 10 agents (including user if present)
@@ -221,7 +221,7 @@ function initializeGame() {
         const agent = createAgent();
         agentStorage.addAgent(agent);
         agents.push(agent);
-        gameState.addLogEntry(`Created agent: <button type="button" data-agent-id="${agent.id}" class="cb-link agent-link-clickable">${agent.name}</button>`);
+        gameState.addLogEntry(`Created agent: <button type="button" data-agent-id="${escapeHtml(agent.id)}" class="cb-link agent-link-clickable">${escapeHtml(agent.name)}</button>`);
     }
 
     // Assign each parcel a random owner

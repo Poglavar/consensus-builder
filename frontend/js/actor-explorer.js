@@ -238,16 +238,58 @@
         })[character]);
     }
 
+    const SAFE_SIMULATION_TAGS = new Set(['button', 'a', 'span']);
+    const SAFE_SIMULATION_ATTRS = new Set([
+        'type', 'class', 'data-agent-id', 'data-proposal-id', 'data-parcel-id', 'data-entity-type', 'data-entity-id'
+    ]);
+    // Simulation rows are persisted in localStorage; keep only app-authored interactive button/link/span
+    // markup with safe non-executable attributes and escape all other tags and event handlers.
+    function sanitizeSimulationHtml(value) {
+        const raw = string(value);
+        if (!raw || !raw.includes('<')) return escapeHtml(raw);
+        let output = '';
+        let cursor = 0;
+        const tagPattern = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:\s+[^<>]*?)?)>/g;
+        let match;
+        while ((match = tagPattern.exec(raw))) {
+            output += escapeHtml(raw.slice(cursor, match.index));
+            cursor = tagPattern.lastIndex;
+            const closing = match[1] === '/';
+            const tag = match[2].toLowerCase();
+            if (!SAFE_SIMULATION_TAGS.has(tag)) {
+                output += escapeHtml(match[0]);
+                continue;
+            }
+            if (closing) {
+                output += `</${tag}>`;
+                continue;
+            }
+            const attrs = [];
+            const attrPattern = /([a-zA-Z0-9:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+            let attrMatch;
+            while ((attrMatch = attrPattern.exec(match[3] || ''))) {
+                const name = attrMatch[1].toLowerCase();
+                if (!SAFE_SIMULATION_ATTRS.has(name)) continue;
+                const val = attrMatch[2] ?? attrMatch[3] ?? '';
+                if (name === 'type' && val.toLowerCase() !== 'button') continue;
+                attrs.push(`${name}="${escapeHtml(val)}"`);
+            }
+            output += `<${tag}${attrs.length ? ' ' + attrs.join(' ') : ''}>`;
+        }
+        output += escapeHtml(raw.slice(cursor));
+        return output;
+    }
+
     // One activity row for every surface. Rows look identical for humans, algorithms and LLMs; who or
     // what acted is provenance and only appears once Details is opened. Simulation `messageHtml` is
-    // app-authored markup (agent/local design/parcel links); every other field is escaped.
+    // sanitized to app-authored markup (agent/local design/parcel links); every other field is escaped.
     // `translate(key, fallback, params)` lets the map localize labels; the standalone page has no i18n.
     // The offer an offer step belongs to, which the asset link marks on the map.
     const offerOf = event => (event.entity?.type === 'property-offer' && event.entity.id ? event.entity.id : null);
     function activityRowHtml(event = {}, { translate = (_key, fallback, params = {}) => fallback.replace(/\{\{(\w+)\}\}/g, (_m, name) => string(params[name])), assetHref = null } = {}) {
         const tr = (key, fallback, params) => translate(`gameDialogs.log.row.${key}`, fallback, params);
         const body = event.source === 'simulation' && event.messageHtml
-            ? event.messageHtml
+            ? sanitizeSimulationHtml(event.messageHtml)
             : escapeHtml(activityMessage(event, translate));
         const messageIds = string(event.message).match(contentIdPattern)?.join(' · ');
         const when = isoTime(event.occurredAt);

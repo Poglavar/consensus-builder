@@ -151,6 +151,9 @@
     min-height: fit-content;
     max-height: none;
     min-width: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
     overflow: visible;
     overflow-wrap: anywhere;
     word-break: break-word;

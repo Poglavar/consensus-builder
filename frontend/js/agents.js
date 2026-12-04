@@ -811,9 +811,10 @@ function buildProposalLogLinkAgent(proposalIdOrHash, proposalOverride = null) {
  * @returns {string} - Log message describing the action
  */
 async function executeAgentAction(agent, action) {
+    const agentLink = `<button type="button" class="cb-link agent-link-clickable" data-agent-id="${escapeHtml(agent.id)}">${escapeHtml(agent.name)}</button>`;
     switch (action.type) {
         case 'nothing':
-            return `<button type="button" class="cb-link agent-link-clickable" data-agent-id="${agent.id}">${agent.name}</button> did nothing this turn.`;
+            return `${agentLink} did nothing this turn.`;
 
         case 'create':
             if (typeof proposalStorage !== 'undefined') {
@@ -825,19 +826,16 @@ async function executeAgentAction(agent, action) {
 
                 const fabric = (typeof window !== 'undefined') ? window.LiveParcelFabric : null;
                 if (!fabric || typeof fabric.cadastreIdsForParcelIds !== 'function') {
-                    return `<button type="button" class="cb-link agent-link-clickable" data-agent-id="${agent.id}">${agent.name}</button>`
-                        + ' failed to create a design because cadastral ground is unavailable.';
+                    return `${agentLink} failed to create a design because cadastral ground is unavailable.`;
                 }
                 let cadastreParcelIds;
                 try {
                     cadastreParcelIds = fabric.cadastreIdsForParcelIds(action.parcelIds);
                 } catch (_) {
-                    return `<button type="button" class="cb-link agent-link-clickable" data-agent-id="${agent.id}">${agent.name}</button>`
-                        + ' failed to create a design because its selected ground is no longer current.';
+                    return `${agentLink} failed to create a design because its selected ground is no longer current.`;
                 }
                 if (!cadastreParcelIds.length || !(action.geometry?.type || action.design?.geometry?.buildings?.length)) {
-                    return `<button type="button" class="cb-link agent-link-clickable" data-agent-id="${agent.id}">${agent.name}</button>`
-                        + ' failed to create a design because its authored geometry is incomplete.';
+                    return `${agentLink} failed to create a design because its authored geometry is incomplete.`;
                 }
 
                 // A building design arrives whole (agent-building-design.js); a park, square or lake is
@@ -867,8 +865,7 @@ async function executeAgentAction(agent, action) {
                 });
                 if (proposalId === null) {
                     // console.log('Attempt failed:This exact proposal already exists');
-                    return `<button type="button" class="cb-link agent-link-clickable" data-agent-id="${agent.id}">${agent.name}</button>`
-                        + ` failed to create a design because it already exists.`;
+                    return `${agentLink} failed to create a design because it already exists.`;
                 }
 
                 // Update agent's created proposals list
@@ -898,12 +895,12 @@ async function executeAgentAction(agent, action) {
                     : null;
                 const proposalLink = buildProposalLogLinkAgent(proposalId, storedProposal);
 
-                return `<button type="button" class="cb-link agent-link-clickable" data-agent-id="${agent.id}">${agent.name}</button> created a ${(action.goal || action.proposalType || 'design')} design (${proposalLink}) for ${action.parcelIds.length} parcel(s).`;
+                return `${agentLink} created a ${escapeHtml(action.goal || action.proposalType || 'design')} design (${proposalLink}) for ${action.parcelIds.length} parcel(s).`;
             }
-            return `<button type="button" class="cb-link agent-link-clickable" data-agent-id="${agent.id}">${agent.name}</button> tried to create a design but failed.`;
+            return `${agentLink} tried to create a design but failed.`;
 
         default:
-            return `<button type="button" class="cb-link agent-link-clickable" data-agent-id="${agent.id}">${agent.name}</button> performed an unknown action.`;
+            return `${agentLink} performed an unknown action.`;
     }
 }
 
@@ -1280,7 +1277,7 @@ function setListLoading(listType, message = 'Loading from chain...') {
         listContainer.innerHTML = `
             <div class="loader-spinner" role="status" aria-live="polite">
                 <div class="spinner-circle" aria-hidden="true"></div>
-                <span class="loader-text">${message}</span>
+                <span class="loader-text">${escapeHtml(message)}</span>
             </div>
         `;
     }
@@ -1289,7 +1286,7 @@ function setListLoading(listType, message = 'Loading from chain...') {
 function setListError(listType, message = 'Could not connect to chain') {
     const listContainer = document.querySelector(`[data-list-type="${listType}"]`);
     if (listContainer) {
-        listContainer.innerHTML = `<div class="loader-spinner is-error">${message}</div>`;
+        listContainer.innerHTML = `<div class="loader-spinner is-error">${escapeHtml(message)}</div>`;
     }
 }
 
@@ -1782,11 +1779,11 @@ function renderParcelItem(parcel) {
     // The i18n plural lookup picks the form per language (Croatian has three), not a one/other guess.
     const countLabel = translateText('agentDialog.proposalCount', parcel.proposalCount === 1 ? '{{count}} design' : '{{count}} designs', { count: parcel.proposalCount });
     const proposalBadge = parcel.proposalCount > 0
-        ? `<span class="cb-badge">${countLabel}</span>`
+        ? `<span class="cb-badge">${escapeHtml(countLabel)}</span>`
         : '';
-    return `<div class="proposal-item parcel-item" onclick="focusOnParcelFromAgent(${inlineJsArg(parcel.id)})">
-        ${parcelLabel} ${proposalBadge}
-    </div>`;
+    return `<button type="button" class="proposal-item parcel-item" onclick="focusOnParcelFromAgent(${inlineJsArg(parcel.id)})">
+        ${escapeHtml(parcelLabel)} ${proposalBadge}
+    </button>`;
 }
 
 /**

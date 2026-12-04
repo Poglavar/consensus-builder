@@ -1653,13 +1653,14 @@ function buildBlockProposalListItem(proposal) {
     // Apply / Unapply is offered as proposals/display-state.js decides for every list: a cancelled
     // proposal is withdrawn and gets neither, whatever this browser's applied flag says.
     const mapAction = window.__proposalDisplayState.of(proposal, { applied: appliedOnMap }).mapAction;
+    const safeProposalId = escapeHtml(proposalIdOrHash);
     let actionButtons = '';
     if (mapAction && typeof ProposalManager !== 'undefined' && (isRoadProposal || isBuildingProposal || isStructureProposal)) {
         actionButtons = mapAction === 'unapply'
-            ? `<button type="button" id="proposal-action-btn-${proposalIdOrHash}" class="btn btn-sm proposal-action-btn" onclick="event.stopPropagation(); removeProposalFromMap('${proposalIdOrHash}')" title="${actionTitle}">
+            ? `<button type="button" id="proposal-action-btn-${safeProposalId}" class="btn btn-sm proposal-action-btn" onclick="event.stopPropagation(); removeProposalFromMap(${inlineJsArg(proposalIdOrHash)})" title="${escapeHtml(actionTitle)}">
                     <i class="fas fa-box-archive" aria-hidden="true"></i> ${tBlock('panel.proposal.actions.remove', {}, 'Unapply')}
                 </button>`
-            : `<button type="button" class="btn btn-sm proposal-action-btn" onclick="event.stopPropagation(); applyProposalToMap('${proposalIdOrHash}')" title="${actionTitle}">
+            : `<button type="button" class="btn btn-sm proposal-action-btn" onclick="event.stopPropagation(); applyProposalToMap(${inlineJsArg(proposalIdOrHash)})" title="${escapeHtml(actionTitle)}">
                     <i class="fas fa-check" aria-hidden="true"></i> ${tBlock('panel.block.proposals.applyButton', {}, 'Apply to map')}
                 </button>`;
     }
@@ -1691,16 +1692,17 @@ function buildBlockProposalListItem(proposal) {
         }
     }
 
-    const metaInfo = metaParts.join(' • ');
+    const metaInfo = escapeHtml(metaParts.join(' • '));
     const typeLabel = isRoadProposal ? 'Road' : isBuildingProposal ? 'Building' : isStructureProposal ? (proposal.structureProposal.kind ? proposal.structureProposal.kind.charAt(0).toUpperCase() + proposal.structureProposal.kind.slice(1) : 'Structure') : '';
+    const safeColor = escapeHtml(color);
 
     // The lifecycle reads as the proposals list does (proposalLadderBadgesHtml, proposals/list-ui.js);
     // "Applied" is the row's map action, so it is not repeated as a badge.
     return `
-        <div class="proposal-list-item" data-proposal-id="${proposal.proposalId}" onclick="handleBlockProposalClick(${inlineJsArg(proposal.proposalId)})" style="border-left: 4px solid ${color};">
+        <div class="proposal-list-item" data-proposal-id="${safeProposalId}" onclick="handleBlockProposalClick(${inlineJsArg(proposal.proposalId)})" style="border-left: 4px solid ${safeColor};">
             <div class="proposal-list-header">
-                <div class="proposal-color-dot" style="background-color: ${color};"></div>
-                <div class="proposal-list-title">${safeTitle}${typeLabel ? ` (${typeLabel})` : ''}</div>
+                <div class="proposal-color-dot" style="background-color: ${safeColor};"></div>
+                <div class="proposal-list-title"><button type="button" class="cb-link proposal-list-select" onclick="event.stopPropagation(); handleBlockProposalClick(${inlineJsArg(proposal.proposalId)})">${safeTitle}${typeLabel ? ` (${escapeHtml(typeLabel)})` : ''}</button></div>
                 <div class="cb-actions proposal-actions">
                     ${actionButtons}
                     ${proposalLadderBadgesHtml(proposal, { applied: false })}

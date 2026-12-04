@@ -1299,19 +1299,19 @@ function updateSegmentsList(segments) {
 
             const avgWidth = formatNumber(segment.avgWidth || 0);
             const widthCount = segment.widths?.length || 0;
-            const color = segment.color || '#3388ff';
-            const name = segment.name || 'Unnamed Road';
+            const color = escapeHtml(segment.color || '#3388ff');
+            const name = escapeHtml(segment.name || 'Unnamed Road');
 
             segmentsHtml += `
-                <div class="segment-item" data-segment-index="${index}" onclick="highlightSegment(${index})" style="border-left: 8px solid ${color};">
-                    <div class="segment-header">
+                <button type="button" class="segment-item" data-segment-index="${index}" onclick="highlightSegment(${index})" style="border-left: 8px solid ${color};">
+                    <span class="segment-header">
                         <strong>Segment ${index + 1} (${name})</strong>
                         <span>${avgWidth} m avg width</span>
-                    </div>
-                    <div class="segment-metrics">
+                    </span>
+                    <span class="segment-metrics">
                         ${widthCount} width measurements
-                    </div>
-                </div>
+                    </span>
+                </button>
             `;
         });
 
