@@ -1256,8 +1256,8 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 }
 
 @keyframes click-stack-focus-pulse {
-    0%, 100% { stroke-opacity: 1; stroke-width: 5; }
-    50% { stroke-opacity: .55; stroke-width: 3; }
+    0%, 100% { stroke-opacity: 1; stroke-width: 3.5; }
+    50% { stroke-opacity: .6; stroke-width: 2.25; }
 }
 
 .click-stack-map-focus {
@@ -1359,7 +1359,7 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 .proposal-road-outline,
 .proposal-road-selected-outline,
 .proposal-hover-outline {
-    filter: drop-shadow(0 0 2px var(--cb-map-highlight-halo));
+    filter: drop-shadow(0 0 1.5px var(--cb-map-highlight-halo));
 }
 
 /* Short cards fit their content. Only the expanded body shrinks and scrolls when content is

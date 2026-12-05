@@ -173,9 +173,10 @@ operation change is required.
 Map-object selection and hover use the model view's yellow (`#ffdd00`) in 2D, model and aerial
 views, in both themes. `MapHighlight` in `shared-utils.js` supplies Leaflet and Three.js colours;
 `--cb-map-highlight` and its halo tokens supply CSS. A dark halo keeps outlines visible over light
-surfaces. Solid versus dashed boundaries and filled versus hollow shapes distinguish the selected
-design from its source parcels. Ownership, planning roles and invalid geometry retain their own
-meaningful colours when they are not selected.
+surfaces; in 3D, direct line-of-sight edges draw solid with that halo while occluded edges recede
+into a thin, faint dashed line behind faces and buildings. Solid versus dashed boundaries and filled
+versus hollow shapes distinguish the selected design from its source parcels. Ownership, planning
+roles and invalid geometry retain their own meaningful colours when they are not selected.
 
 **Object lists** (a list of designs, plans, agreements, parcels or other map objects, in a panel,
 sheet or stack card): hovering or focusing an item outlines its object; clicking the item outlines

@@ -140,7 +140,7 @@
         }
         // Hover uses the common yellow boundary while retaining the parcel's own surface fill.
         layer.setStyle({
-            weight: 5,
+            weight: 3,
             color: global.MapHighlight.color,
             dashArray: '',
             // Do not change fillColor/fillOpacity

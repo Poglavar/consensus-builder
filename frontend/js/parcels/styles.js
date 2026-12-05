@@ -80,7 +80,7 @@
         fillColor: global.MapHighlight.color,
         fillOpacity: 0.4,
         color: global.MapHighlight.color,
-        weight: 4,
+        weight: 3,
         opacity: 1,
         dashArray: ''
     };

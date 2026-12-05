@@ -165,7 +165,7 @@ if (uParcelOn > 0.5) {
                 }
             }
             const lines = projectHighlightLines(highlightFeatures, internals.latLngToXY);
-            for (const [width, color] of [[11, root.MapHighlight.halo], [6, root.MapHighlight.color]]) {
+            for (const [width, color] of [[7, root.MapHighlight.halo], [3.5, root.MapHighlight.color]]) {
                 context.lineWidth = width;
                 context.strokeStyle = color;
                 lines.forEach(line => {

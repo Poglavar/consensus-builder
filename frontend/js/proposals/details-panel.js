@@ -1132,10 +1132,10 @@ function bindProposalDetailsObjectLists(container) {
             const [kind, id] = key.split('\n');
             const features = proposalDetailsObjectFeatures(kind, id, item);
             if (!pinned) {
-                highlightFeaturesForHover(features, { color: window.MapHighlight.color, weight: 6, dashArray: '10 8', showLabels: true });
+                highlightFeaturesForHover(features, { color: window.MapHighlight.color, weight: 3.5, dashArray: '10 8', showLabels: true });
                 return;
             }
-            highlightFeaturesForInspection(features, { weight: 5, className: 'click-stack-map-focus' });
+            highlightFeaturesForInspection(features, { weight: 3, className: 'click-stack-map-focus' });
             proposalDetailsInspecting = true;
             revealProposalDetailsFeatures(features);
         },

@@ -222,16 +222,24 @@ test.describe('3D rendering and controls @features', () => {
       const design = page.locator('#three-click-stack .click-stack__section[data-kind="designs"]');
       await expect(design).toHaveClass(/is-expanded/);
       const focus = () => page.evaluate(() => {
-        const group = (window as any).getThreeModeInternals().scene.getObjectByName('click-stack-focus');
+        const w = window as any;
+        const group = w.getThreeModeInternals().scene.getObjectByName('click-stack-focus');
         if (!group) return null;
-        const geometry = group.children[1].geometry;
+        const yellow = group.children.find((o: any) => o.userData?.selectionStroke === 'yellow');
+        const occluded = group.children.find((o: any) => o.userData?.selectionStroke === 'occluded');
+        const geometry = yellow.geometry;
         const start = geometry.attributes.instanceStart;
         const end = geometry.attributes.instanceEnd;
         const z = [...Array(start.count)].flatMap((_, i) => [start.getZ(i), end.getZ(i)]);
         return { ...group.userData, height: Math.max(...z) - Math.min(...z),
-          color: group.children[1].material.color.getHex(), width: group.children[1].material.linewidth };
+          color: yellow.material.color.getHex(), width: yellow.material.linewidth,
+          depthTest: yellow.material.depthTest, frontDepthFunc: yellow.material.depthFunc === w.THREE.LessEqualDepth,
+          occludedWidth: occluded?.material.linewidth, occludedDashed: occluded?.material.dashed,
+          occludedDepthFunc: occluded?.material.depthFunc === w.THREE.GreaterDepth };
       });
-      await expect.poll(focus).toMatchObject({ kind: 'designs', id, representation: 'volume', pattern: 'outline', color: 0xffdd00, width: 4 });
+      await expect.poll(focus).toMatchObject({ kind: 'designs', id, representation: 'volume', pattern: 'outline',
+        color: 0xffdd00, width: 2.25, depthTest: true, frontDepthFunc: true,
+        occludedWidth: 1.25, occludedDashed: true, occludedDepthFunc: true });
       expect((await focus())!.height).toBeGreaterThan(3);
       expect(await camera()).toEqual(before);
       await expect(page.locator('.three-mode-isolation-banner')).toBeHidden();
@@ -456,9 +464,14 @@ test.describe('3D rendering and controls @features', () => {
     })).toBe(false);
     const selection = await page.evaluate(() => {
       const group = (window as any).getThreeModeInternals().scene.getObjectByName('click-stack-focus');
-      return { ...group.userData, strokes: group.children.map((o: any) => ({ color: o.material.color.getHex(), width: o.material.linewidth })) };
+      return { ...group.userData, strokes: group.children.map((o: any) => ({ stroke: o.userData.selectionStroke,
+        color: o.material.color.getHex(), width: o.material.linewidth, depthTest: o.material.depthTest, dashed: !!o.material.dashed })) };
     });
-    expect(selection).toMatchObject({ kind: 'parcels', representation: 'ground', strokes: [{ color: 0x292000, width: 7 }, { color: 0xffdd00, width: 4 }] });
+    expect(selection).toMatchObject({ kind: 'parcels', representation: 'ground', strokes: [
+      { stroke: 'halo', color: 0x292000, width: 3.75, depthTest: true, dashed: false },
+      { stroke: 'yellow', color: 0xffdd00, width: 2.25, depthTest: true, dashed: false },
+      { stroke: 'occluded', color: 0xffdd00, width: 1.25, depthTest: true, dashed: true }
+    ] });
     const visible = await page.evaluate(() => {
       let count = 0;
       (window as any).getThreeModeInternals().scene.traverse((o: any) => { if (o.userData?.isNearbyBuilding3D && o.visible && o.parent.visible) count++; });

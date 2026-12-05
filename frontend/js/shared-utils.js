@@ -25,7 +25,7 @@ const MapHighlight = Object.freeze({
         return [(hex >> 16 & 255) / 255, (hex >> 8 & 255) / 255, (hex & 255) / 255];
     },
     style(overrides = {}) {
-        return { color: this.color, fillColor: this.color, weight: 4, opacity: 1,
+        return { color: this.color, fillColor: this.color, weight: 3, opacity: 1,
             fillOpacity: 0, dashArray: null, ...overrides };
     }
 });

@@ -404,7 +404,7 @@
     }
 
     function focusStyle(kind) {
-        return global.MapHighlight.style({ weight: 5, className: 'click-stack-map-focus',
+        return global.MapHighlight.style({ weight: 3, className: 'click-stack-map-focus',
             ...(kind === 'selection' ? { fillOpacity: 0.32 } : {}) });
     }
 

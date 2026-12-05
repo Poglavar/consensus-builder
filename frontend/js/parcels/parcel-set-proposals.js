@@ -450,7 +450,7 @@
                 if (three()) { win.inspectThreeModeFeatures(features); return; }
                 if (pinned) {
                     win.clearProposalHoverLayers();
-                    win.highlightFeaturesForInspection(features, { weight: 5, className: 'object-list-map-focus' });
+                    win.highlightFeaturesForInspection(features, { weight: 3, className: 'object-list-map-focus' });
                     frameIfHidden(win, container, features);
                 } else if (handle && handle.pinnedKey() === key) win.clearProposalHoverLayers();
                 else win.highlightFeaturesForHover(features);

@@ -1423,8 +1423,8 @@
         const strength = done ? 1 : (1 + Math.cos((now - stackFocusPulseStart) * Math.PI * 2 / STACK_PULSE_MS)) / 2;
         stackFocusGroup?.traverse(object => {
             if (object.material?.isLineMaterial && object.userData.selectionStroke === 'yellow') {
-                object.material.opacity = 0.75 + 0.25 * strength;
-                object.material.linewidth = 3 + strength;
+                object.material.opacity = 0.72 + 0.28 * strength;
+                object.material.linewidth = 1.75 + 0.5 * strength;
             }
         });
         return !done;
@@ -1570,17 +1570,33 @@
         stackFocusGroup.name = 'click-stack-focus';
         stackFocusGroup.userData = { kind, id: instance.id, representation };
         // Screen-space widths work on phones and at any zoom, unlike WebGL linewidth on
-        // LineBasicMaterial. The dark halo keeps yellow legible over bright roofs and paving.
-        for (const [stroke, color, linewidth] of [['halo', window.MapHighlight.haloHex, 7], ['yellow', window.MapHighlight.colorHex, 4]]) {
+        // LineBasicMaterial. Direct line-of-sight edges carry a crisp yellow line with a light dark
+        // halo; occluded back edges recede into a thin, faint dashed line behind faces and buildings.
+        const dashUnit = 1.4 * lifeMercatorK();
+        const strokes = [
+            { stroke: 'halo', color: window.MapHighlight.haloHex, linewidth: 3.75, opacity: 0.85,
+                depthFunc: THREE.LessEqualDepth, renderOrder: 9998 },
+            { stroke: 'yellow', color: window.MapHighlight.colorHex, linewidth: 2.25, opacity: 1,
+                depthFunc: THREE.LessEqualDepth, renderOrder: 9999 },
+            { stroke: 'occluded', color: window.MapHighlight.colorHex, linewidth: 1.25, opacity: 0.32,
+                depthFunc: THREE.GreaterDepth, dashed: true, dashSize: dashUnit, gapSize: dashUnit, renderOrder: 9997 }
+        ];
+        for (const spec of strokes) {
             const geometry = new THREE.LineSegmentsGeometry();
             geometry.setPositions(segments);
-            const material = new THREE.LineMaterial({ color, linewidth, transparent: true,
-                opacity: 1, depthTest: false, depthWrite: false, toneMapped: false });
+            const material = new THREE.LineMaterial({
+                color: spec.color, linewidth: spec.linewidth, transparent: true, opacity: spec.opacity,
+                depthTest: true, depthFunc: spec.depthFunc, depthWrite: false,
+                polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+                dashed: !!spec.dashed, ...(spec.dashed ? { dashSize: spec.dashSize, gapSize: spec.gapSize } : {}),
+                toneMapped: false
+            });
             const outline = new THREE.LineSegments2(geometry, material);
+            if (spec.dashed) outline.computeLineDistances();
             markOwnedGeometry(outline, geometry);
             markOwnedMaterial(outline, material);
-            outline.userData.selectionStroke = stroke;
-            outline.renderOrder = stroke === 'halo' ? 9998 : 9999;
+            outline.userData.selectionStroke = spec.stroke;
+            outline.renderOrder = spec.renderOrder;
             outline.raycast = () => {};
             stackFocusGroup.add(outline);
         }

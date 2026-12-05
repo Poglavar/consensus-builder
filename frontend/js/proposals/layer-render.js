@@ -397,7 +397,7 @@ function highlightParcelHover(parcelId, options = {}) {
     if (features.length) {
         highlightFeaturesForHover(features, {
             color: window.MapHighlight.color,
-            weight: 6,
+            weight: 3.5,
             dashArray: '10 8',
             // Labels are opt-in per surface: panel-driven hovers pass true (the label answers
             // "which shape lit up"); the map-surface hover deliberately does not.
@@ -571,14 +571,14 @@ function renderAppliedProposalHighlight(proposal, { blink = false } = {}) {
         // proposal that IS on the map gets the solid, filled primary outline.
         const primaryStyle = (isRoadProposal || !standsOnMap) ? {
             color: window.MapHighlight.color,
-            weight: 4,
+            weight: 3,
             opacity: 1,
             dashArray: '10 5',
             fillOpacity: 0,
             className: isRoadProposal ? 'proposal-road-outline' : 'proposal-primary-outline'
         } : {
             color: window.MapHighlight.color,
-            weight: 4,
+            weight: 3,
             opacity: 1,
             dashArray: null,
             fillOpacity: 0.2,
