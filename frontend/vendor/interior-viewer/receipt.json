@@ -1,0 +1,11 @@
+{
+  "package": "@urban-game-theory/interior-viewer",
+  "repository": "https://github.com/Poglavar/interior-viewer",
+  "version": "1.25.0",
+  "commit": "fc336da",
+  "note": "Copied from the interior-viewer repository dist/; never edit these files here.",
+  "files": {
+    "interior-geometry.js": "826cb7c9dcd9361afd489795fadc07b1475a3270591d5e939c27e35a31aad690",
+    "interior-meshes.js": "f1fe14dd9cc672d1c055c08c20250f1d351c89f5b060d8e0c7bf051a01d16ce6"
+  }
+}
