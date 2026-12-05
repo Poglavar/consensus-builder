@@ -110,6 +110,37 @@ describe('street-vote ballot rule on the public summary',()=>{
  });
 });
 
+// Agreement terms: a v2 voting record with its ballot rule and no codes, on which nobody votes.
+describe('agreement terms',()=>{
+ const MEWS={id:'gb-block-vote-create-mews',version:'2026-11-27'},SUBURBS={id:'gb-street-vote-strong-suburbs',version:'2026-11-25'};
+ const terms=extra=>V.configuration({schema:'community-voting/v2',id:ID,codeHashes:[],rule:SUBURBS,...extra});
+ it('are a rule with no codes, never households or long residents, and never a v1 list',()=>{
+  expect(V.isTerms(terms())).toBe(true);expect(V.isTerms(config)).toBe(false);expect(V.isTerms(null)).toBe(false);
+  expect(()=>V.configuration({schema:'community-voting/v2',id:ID,codeHashes:[]})).toThrow(/ballot rule/);
+  expect(()=>terms({households:[]})).toThrow(/no households/);expect(()=>terms({longResidents:[hash]})).toThrow();
+  expect(()=>V.configuration({schema:'community-voting/v1',id:ID,codeHashes:[]})).toThrow(/1–10,000/);
+ });
+ it('ask only for the block of a rule held on a block, not for the voters they do not name yet',()=>{
+  expect(V.ruleIssues(terms({rule:MEWS}))).toEqual([{code:'block-missing'}]);
+  expect(V.ruleIssues(terms({rule:MEWS,block:{parcelSourceId:'s',parcelIds:['1']}}))).toEqual([]);
+  expect(V.ruleIssues({...terms({rule:MEWS,block:{parcelSourceId:'s',parcelIds:['1']}}),codeHashes:[hash]}).map(issue=>issue.code)).toEqual(['households-too-few','long-residents-missing']);
+ });
+ it('take no votes: the summary is disabled and a code is refused before it is derived',async()=>{
+  const f=fixture({voting:terms()});
+  expect((await f.service.summary(f.cid)).body).toMatchObject({enabled:false,eligible:0,votes:0});
+  expect((await f.service.summary(f.cid)).body.rule).toBeUndefined();
+  expect((await f.service.access(f.cid,{code:CODE},'a')).body.code).toBe('voting-disabled');
+  expect((await f.service.access(f.cid,ballot('support',0),'a',true)).body.code).toBe('voting-disabled');
+ });
+ it('are drafted through MCP with an empty code list',async()=>{
+  const {registerMcpCompanion}=await import('../agents/mcp-companion.mjs');
+  const tools=new Map();registerMcpCompanion({registerTool:(name,definition)=>tools.set(name,definition),registerResource(){},registerPrompt(){}},
+    {actions:{},handler:fn=>fn,readOnly:{readOnlyHint:true},discovery:{}});
+  const draft=voting=>tools.get('ugt_draft_agreement').inputSchema.safeParse({plan:fixture().cid,rulePreset:'community-vote',consultation:{organiser:null,participationUrl:null,voting}});
+  expect(draft(terms()).success).toBe(true);
+  expect(draft({schema:'community-voting/v1',id:ID,codeHashes:[]}).success).toBe(false);
+ });
+});
 describe('a street vote names its street on the public summary',()=>{
  it('carries the recorded street reference, and none when the vote names no street',async()=>{
   const street={name:'Hughes Road',osmWayIds:['11'],part:'segment',side:'left',from:{kind:'branch',names:['Cross Road'],point:[-0.1,51.5]},to:{kind:'end',point:[-0.09,51.5]}};

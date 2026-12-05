@@ -8820,7 +8820,8 @@
                 "edit": "Edit",
                 "seePlan": "See plan",
                 "schemes": "Compare with a scheme…",
-                "counter": "Counter-agreement"
+                "counter": "Counter-agreement",
+                "startVote": "Start a vote on these terms"
             },
             "collapse": "Close agreement",
             "removeLocalConfirm": "Remove this agreement from this device? Its designs stay on the map. Any published agreement remains available through its link.",
@@ -9136,6 +9137,10 @@
             "valueReadOnly": "Compensation by land value: each person is entitled to the share of the resulting land’s value that matches the value they put in. Change it in Rules.",
             "valueTotals": "Value in: {{input}} · value out: {{output}}",
             "entitled": "entitled to {{value}}"
+        },
+        "terms": {
+            "badge": "Agreement terms",
+            "note": "Nobody is named to vote on these terms yet. Start a vote on these terms to give the residents their voting codes; the vote is a new agreement with the same plan and rule."
         }
     },
     "neighbourEffects": {
@@ -10476,7 +10481,8 @@
         "waivers": "Neighbours’ waivers needed: {{tests}}.",
         "needsWaiver": "needs a neighbour’s waiver: {{tests}}",
         "excludedBy": "excluded by {{tests}}",
-        "buildings": "How each building fares"
+        "buildings": "How each building fares",
+        "terms": "Agreement terms: nobody holds a voting code yet."
     },
     "voting": {
         "streetCovered": "Street: {{street}}",
@@ -10656,7 +10662,8 @@
         "yearsHint": "An optional Years column gives each resident’s years at the address, for a ballot rule that counts long residents. Years stay local too.",
         "years": "Years at the address (local only)",
         "yearsOf": "Years at the address of {{person}}",
-        "ruleBlock": "Held on a block of at least {{min}} households. Give each resident’s years at the address: the rule counts those there {{years}} years or more."
+        "ruleBlock": "Held on a block of at least {{min}} households. Give each resident’s years at the address: the rule counts those there {{years}} years or more.",
+        "termsHint": "No voting codes yet. Saved like this, the agreement is agreement terms: its rule and checks, with nobody named to vote. Generate the codes to hold the vote."
     },
     "criticTour": {
         "skip": "Skip animation",

@@ -27,7 +27,8 @@ const streetReference = z.unknown();
 // v2 is what new voting lists use; v1 is accepted because published v1 agreements are immutable.
 const voting = z.union([
     z.object({ schema: z.literal('community-voting/v1'), id: z.uuid(), codeHashes: z.array(codeHash).min(1).max(10000) }).strict(),
-    z.object({ schema: z.literal('community-voting/v2'), id: z.uuid(), codeHashes: z.array(codeHash).min(1).max(10000),
+    z.object({ schema: z.literal('community-voting/v2'), id: z.uuid(), codeHashes: z.array(codeHash).max(10000)
+        .describe('Verifiers of the voting codes. Empty makes agreement terms: the rule and its checks with nobody named to vote (needs rule; no households or longResidents); a person starts a vote on them as a new agreement with codes.'),
         households: z.array(z.array(codeHash).min(1)).min(1).max(10000).optional()
             .describe('Partition of codeHashes by household, each code exactly once. Omit when every household has one code.'),
         rule: z.object({ id: z.enum([...new Set(BallotRules.RULES.map(rule => rule.id))]), version: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).strict().optional()

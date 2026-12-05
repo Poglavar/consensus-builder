@@ -520,6 +520,14 @@ describe('panel HTML', () => {
         expect(proposed).not.toContain('data-agreement-action="delete"');
     });
 
+    it('offers agreement terms a vote on them in place of a counter-agreement', () => {
+        const terms = panel.actionsHtml({ published: true, readOnly: true, canCounter: true, terms: true });
+        expect(terms).toContain('Start a vote on these terms');
+        expect(terms).toContain('data-agreement-action="counter"');
+        expect(terms).not.toContain('Counter-agreement');
+        expect(panel.actionsHtml({ published: true, readOnly: true, canCounter: true })).toContain('Counter-agreement');
+    });
+
     it('keeps published inspection read-only while allowing spatial previews', () => {
         const actions = panel.actionsHtml({ published: true, readOnly: true, canBet: true });
         expect(actions).not.toContain('data-agreement-action="compare"');

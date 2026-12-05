@@ -17,8 +17,10 @@ export function createVotingService({store,loadAgreement,now=()=>Date.now()}) {
         if(agreement.content.rule?.electorate!=='community' || agreement.content.rule.binding) return {failure:error(400,'not-community','Code voting belongs to community agreements.')};
         return {agreement};
     }
+    // Agreement terms (V.isTerms) have a rule and no codes: nobody votes on them.
+    const votersOf=agreement=>{const config=V.configuration(agreement.content.consultation?.voting);return config && !V.isTerms(config)?config:null;};
     async function summary(tx,agreement) {
-        const config=V.configuration(agreement.content.consultation?.voting);
+        const config=votersOf(agreement);
         const counts={support:0,oppose:0,abstain:0};
         for(const row of await tx.counts()) counts[row.choice]=row.count;
         const isClosed=closed(agreement,now());
@@ -46,7 +48,7 @@ export function createVotingService({store,loadAgreement,now=()=>Date.now()}) {
             if(!V.exact(body,keys) || typeof body.code!=='string' || body.code.length>100
                 || (cast && (!V.CHOICES.includes(body.choice) || !Number.isSafeInteger(body.expectedVersion) || body.expectedVersion<0 || !V.UUID.test(body.requestId)))) return error(400,'bad-request','Invalid voting request.');
             const {agreement,failure}=await subject(cid);if(failure)return failure;
-            const config=V.configuration(agreement.content.consultation?.voting);
+            const config=votersOf(agreement);
             if(!config) return error(409,'voting-disabled','This agreement has no voting codes.');
             const scope='ip:'+digest(String(ip));
             // Reserve a bounded authentication attempt BEFORE the expensive KDF. Shared database

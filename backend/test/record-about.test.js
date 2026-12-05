@@ -119,6 +119,12 @@ describe('the reader\'s summary', () => {
         expect($('[data-record-about-description]').map((_, p) => $(p).text()).get()).toEqual([description]);
         expect($('[data-record-about-place]').text()).toBe('Street: Calbourne Avenue · Between Coronation Drive and Maylands Avenue · Both sides');
         expect($('[data-record-about-voters]').text()).toBe('5 residents in 3 households hold a voting code.');
+        expect($('[data-record-about-terms]')).toHaveLength(0);
+        // Agreement terms: the same vote with no codes says nobody holds one, in place of the voters.
+        const terms = load(about.aboutHtml(about.aboutOf({ plan, voting: { ...strongSuburbs, codeHashes: [], households: undefined } }), tr));
+        expect(terms('[data-record-about-voters]')).toHaveLength(0);
+        expect(terms('[data-record-about-terms]').text()).toBe('Agreement terms: nobody holds a voting code yet.');
+        expect(terms('[data-record-about-rule]').text()).toBe('Ballot rule: Street vote — Strong Suburbs');
         // The code the plan claims and the code its check was made under are one line.
         expect($('[data-record-about-code]')).toHaveLength(1);
         expect($('[data-record-about-code]').text()).toContain('Rules: Strong Suburbs street code');

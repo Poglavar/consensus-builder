@@ -922,6 +922,9 @@
         const source = from ? (typeof from === 'string' ? root.AgreementStore.get(from) : from) : null;
         if (from && !source) throw new Error(`Agreement ${from} is not on this device.`);
         const base = existing || source;
+        // From agreement terms (a vote's rule with no codes) the new draft is the vote on them: same
+        // title, and the organiser adds the codes (voting-roster.js gives them a list of their own).
+        const startsVote = !existing && !!root.CommunityVoting?.isTerms(source?.consultation?.voting);
         if (session) session.cancel();
         const plans = root.NamedPlans.list();
         const requestedPlan = base?.plan || plan || null;
@@ -950,7 +953,7 @@
             // A new agreement is a non-binding vote: binding the owners takes the author's explicit tick.
             values: { ...termsOf(base), electorate: base?.rule.electorate || electorate,
                 binding: base?.rule.binding === true,
-                title: existing?.title || (source ? t('agreement.dialog.counterTitle', 'Counter to {{title}}', { title: source.title || t('agreement.panel.title', 'Agreement') }) : ''),
+                title: existing?.title || (startsVote ? source.title || '' : source ? t('agreement.dialog.counterTitle', 'Counter to {{title}}', { title: source.title || t('agreement.panel.title', 'Agreement') }) : ''),
                 settlement: { ...(base?.rule.settlement || api.DEFAULT_SETTLEMENT) },
                 affected: JSON.parse(JSON.stringify(base?.affected || [])),
                 neighbourCompensation: base?.rule.neighbourCompensation ? { ...base.rule.neighbourCompensation } : null,
@@ -989,7 +992,8 @@
         modal.setAttribute('aria-labelledby', 'agreement-editor-title');
         modal.appendChild(panel); doc.body.appendChild(modal);
         panel.querySelector('#agreement-editor-title').textContent = existing ? t('agreement.dialog.titleEdit', 'Edit agreement')
-            : source ? t('agreement.dialog.titleCounter', 'Counter-agreement') : t('agreement.dialog.titleCreate', 'Create agreement');
+            : startsVote ? t('agreement.panel.actions.startVote', 'Start a vote on these terms')
+                : source ? t('agreement.dialog.titleCounter', 'Counter-agreement') : t('agreement.dialog.titleCreate', 'Create agreement');
         panel.querySelectorAll('[data-agreement-action="cancel"]').forEach(button => {
             button.setAttribute('aria-label', t('common.cancel', 'Cancel'));
             if (button.closest('.panel-footer')) button.textContent = t('common.cancel', 'Cancel');

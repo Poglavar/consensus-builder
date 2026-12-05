@@ -8847,7 +8847,8 @@
                 "edit": "Editar",
                 "seePlan": "Ver plan",
                 "schemes": "Comparar con un esquema…",
-                "counter": "Contrapropuesta"
+                "counter": "Contrapropuesta",
+                "startVote": "Iniciar una votación sobre estos términos"
             },
             "collapse": "Cerrar acuerdo",
             "removeLocalConfirm": "¿Quitar este acuerdo de este dispositivo? Sus diseños permanecen en el mapa. El acuerdo publicado sigue disponible a través de su enlace.",
@@ -9164,6 +9165,10 @@
             "valueReadOnly": "Compensación por valor del suelo: cada persona tiene derecho a la parte del valor del suelo resultante que corresponde al valor que aporta. Cámbiala en Reglas.",
             "valueTotals": "Valor aportado: {{input}} · valor resultante: {{output}}",
             "entitled": "con derecho a {{value}}"
+        },
+        "terms": {
+            "badge": "Términos del acuerdo",
+            "note": "Todavía no hay nadie designado para votar sobre estos términos. Inicie una votación sobre estos términos para dar a los residentes sus códigos de votación; la votación es un acuerdo nuevo con el mismo plan y la misma regla."
         }
     },
     "neighbourEffects": {
@@ -10504,7 +10509,8 @@
         "waivers": "Renuncias de vecinos necesarias: {{tests}}.",
         "needsWaiver": "necesita la renuncia de un vecino: {{tests}}",
         "excludedBy": "excluido por {{tests}}",
-        "buildings": "Cómo queda cada edificio"
+        "buildings": "Cómo queda cada edificio",
+        "terms": "Términos del acuerdo: nadie tiene todavía un código de votación."
     },
     "voting": {
         "streetCovered": "Calle: {{street}}",
@@ -10684,7 +10690,8 @@
         "yearsHint": "Una columna Years opcional da los años de cada residente en la dirección, para una regla que cuenta a los residentes de larga duración. Los años también quedan en local.",
         "years": "Años en la dirección (solo local)",
         "yearsOf": "Años en la dirección de {{person}}",
-        "ruleBlock": "Se celebra en una manzana de al menos {{min}} hogares. Indique los años de cada residente en la dirección: la regla cuenta a quienes llevan {{years}} años o más."
+        "ruleBlock": "Se celebra en una manzana de al menos {{min}} hogares. Indique los años de cada residente en la dirección: la regla cuenta a quienes llevan {{years}} años o más.",
+        "termsHint": "Todavía no hay códigos de votación. Guardado así, el acuerdo son términos del acuerdo: su regla y sus comprobaciones, sin nadie designado para votar. Genere los códigos para celebrar la votación."
     },
     "criticTour": {
         "skip": "Saltar animación",

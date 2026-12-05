@@ -8866,7 +8866,8 @@
                 "edit": "Uredi",
                 "seePlan": "Pogledaj plan",
                 "schemes": "Uporedi sa modelom…",
-                "counter": "Protivpredlog"
+                "counter": "Protivpredlog",
+                "startVote": "Pokreni glasanje o ovim uslovima"
             },
             "collapse": "Zatvori sporazum",
             "removeLocalConfirm": "Ukloniti ovaj sporazum sa ovog uređaja? Njegovi dizajni ostaju na mapi. Objavljeni sporazum ostaje dostupan putem veze.",
@@ -9187,6 +9188,10 @@
             "valueReadOnly": "Naknada prema vrednosti zemljišta: svaka osoba ima pravo na udeo u vrednosti nastalog zemljišta koji odgovara vrednosti koju je unela. Promenite je u pravilima.",
             "valueTotals": "Ulazna vrednost: {{input}} · izlazna vrednost: {{output}}",
             "entitled": "ima pravo na {{value}}"
+        },
+        "terms": {
+            "badge": "Uslovi sporazuma",
+            "note": "Još niko nije određen da glasa o ovim uslovima. Pokrenite glasanje o ovim uslovima da stanari dobiju svoje glasačke kodove; glasanje je novi sporazum sa istim planom i pravilom."
         }
     },
     "neighbourEffects": {
@@ -10533,7 +10538,8 @@
         "waivers": "Potrebna su odricanja suseda: {{tests}}.",
         "needsWaiver": "potrebno odricanje suseda: {{tests}}",
         "excludedBy": "isključeno zbog {{tests}}",
-        "buildings": "Kako prolazi svaka zgrada"
+        "buildings": "Kako prolazi svaka zgrada",
+        "terms": "Uslovi sporazuma: još niko nema glasački kod."
     },
     "voting": {
         "streetCovered": "Ulica: {{street}}",
@@ -10713,7 +10719,8 @@
         "yearsHint": "Neobavezna kolona Years daje godine stanovanja na adresi, za pravilo glasanja koje broji dugogodišnje stanovnike. I godine ostaju lokalno.",
         "years": "Godine na adresi (samo lokalno)",
         "yearsOf": "Godine na adresi za {{person}}",
-        "ruleBlock": "Održava se u bloku od najmanje {{min}} domaćinstava. Navedite godine svakog stanovnika na adresi: pravilo broji one koji su tamo {{years}} ili više godina."
+        "ruleBlock": "Održava se u bloku od najmanje {{min}} domaćinstava. Navedite godine svakog stanovnika na adresi: pravilo broji one koji su tamo {{years}} ili više godina.",
+        "termsHint": "Još nema glasačkih kodova. Sačuvan ovako, sporazum su uslovi sporazuma: njegovo pravilo i provere, a niko nije određen da glasa. Generišite kodove da biste održali glasanje."
     },
     "criticTour": {
         "skip": "Прескочи анимацију",

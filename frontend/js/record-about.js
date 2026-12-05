@@ -108,6 +108,8 @@
             street: voting.street || null,
             blockPlots: voting.block && Array.isArray(voting.block.parcelIds) ? voting.block.parcelIds.length : null,
             residents: Array.isArray(voting.codeHashes) ? voting.codeHashes.length : 0,
+            // Agreement terms: the vote's rule with no voting codes yet (community/voting.js isTerms).
+            terms: Array.isArray(voting.codeHashes) && voting.codeHashes.length === 0,
             households: Array.isArray(voting.codeHashes) ? R.householdsOf(voting).length : 0,
             rule: voting.rule ? R.get(voting.rule.id, voting.rule.version) : null,
             deadline: deadline || null
@@ -207,7 +209,8 @@
             : vote.street ? line(tr('voting.streetCovered', 'Street: {{street}}', { street: streetsApi().referenceLabel(vote.street) }), 'data-record-about-place')
                 : Number.isInteger(vote.blockPlots) ? line(tr('voting.block.named', 'The vote covers the block of {{count}} plots that holds the plan’s land.', { count: vote.blockPlots }), 'data-record-about-place') : '';
         const voters = vote && vote.residents ? line(tr('recordAbout.voters', '{{residents}} residents in {{households}} households hold a voting code.',
-            { residents: formatApi().formatNumber(vote.residents), households: formatApi().formatNumber(vote.households) }), 'data-record-about-voters') : '';
+            { residents: formatApi().formatNumber(vote.residents), households: formatApi().formatNumber(vote.households) }), 'data-record-about-voters')
+            : vote && vote.terms ? line(tr('recordAbout.terms', 'Agreement terms: nobody holds a voting code yet.'), 'data-record-about-terms') : '';
         const codes = about.codes.map(code => `<p class="agreement-panel-meta" data-record-about-code="${esc(code.id)}">${esc(tr('recordAbout.rules', 'Rules: {{code}}',
             { code: planningText(`set.${code.id}`, code.fallback, tr) }))}`
             + (code.source?.url ? ` <a class="cb-link cb-link--external" href="${esc(code.source.url)}" target="_blank" rel="noopener">${esc(code.source.label)}</a>` : '') + '</p>').join('');

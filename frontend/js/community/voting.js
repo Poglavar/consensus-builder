@@ -55,11 +55,16 @@
         if (!(v1 ? exact(raw, ['schema', 'id', 'codeHashes']) : raw?.schema === SCHEMA
             && ['schema', 'id', 'codeHashes'].every(key => keys.includes(key)) && keys.every(key => ['schema', 'id', 'codeHashes', 'households', 'longResidents', 'rule', 'eligibility', 'streetCode', 'street', 'block'].includes(key)))
             || !UUID.test(raw.id)
-            || !Array.isArray(raw.codeHashes) || !raw.codeHashes.length || raw.codeHashes.length > MAX_ENTRIES
+            || !Array.isArray(raw.codeHashes) || (!raw.codeHashes.length && v1) || raw.codeHashes.length > MAX_ENTRIES
             || raw.codeHashes.some(hash => typeof hash !== 'string' || !HASH.test(hash))
             || new Set(raw.codeHashes).size !== raw.codeHashes.length) fail('A voting list needs its ID and 1–10,000 unique code hashes.');
         const codeHashes = [...raw.codeHashes].sort();
         if (v1) return { schema: raw.schema, id: raw.id, codeHashes };
+        // No codes: agreement terms, the vote's rule and its checks with nobody named to vote yet
+        // (isTerms). They need the rule, and have no households or long residents to group.
+        if (!codeHashes.length && (raw.rule == null || raw.households != null || raw.longResidents != null)) {
+            fail('Agreement terms carry a ballot rule and no households or long residents.');
+        }
         const result = { schema: SCHEMA, id: raw.id, codeHashes };
         if (raw.households != null) {
             // A partition of the eligible codes. Canonical: each household sorted, households by their
@@ -117,15 +122,23 @@
     // record itself can be built up step by step): the rule's minimum of households (`minHouseholds`),
     // the long residents a `long-resident-support` test counts, and the block a rule held on a block
     // (`unit: 'block'`) needs. Returns [{ code, ...params }], empty when nothing is missing.
+    // Agreement terms (isTerms) name no voters yet, so only the block is asked of them.
     function ruleIssues(config) {
         const rule = config?.rule ? rules().get(config.rule.id, config.rule.version) : null;
         if (!rule) return [];
+        if (isTerms(config)) return rule.unit === 'block' && !config.block ? [{ code: 'block-missing' }] : [];
         const issues = [];
         const households = config.households ? config.households.length : config.codeHashes.length;
         if (Number.isInteger(rule.minHouseholds) && households < rule.minHouseholds) issues.push({ code: 'households-too-few', min: rule.minHouseholds, households });
         if (rules().needsLongResidents(rule) && !config.longResidents) issues.push({ code: 'long-residents-missing', years: rule.longResidentYears });
         if (rule.unit === 'block' && !config.block) issues.push({ code: 'block-missing' });
         return issues;
+    }
+    // Agreement terms: a voting record with its ballot rule (and the checks the rule records) but no
+    // voting codes, so nobody can vote on it. A vote is started from it as a new agreement whose
+    // organiser adds the codes (agreement-dialog.js `from`).
+    function isTerms(config) {
+        return !!config && Array.isArray(config.codeHashes) && config.codeHashes.length === 0;
     }
     // What a named street still lacks, checked when the agreement is saved like ruleIssues: the plots
     // along it (`street.parcelIds`), whose owners vote and so are never compensated as neighbours.
@@ -236,5 +249,5 @@
         return `Person,Household,${years ? 'Years,' : ''}Code\r\n` + entries.map(row => `${cell(row.label)},${cell(row.household || '')},${years ? `${Number.isFinite(row.years) ? row.years : ''},` : ''}${cell(row.code)}`).join('\r\n');
     }
     return { ALPHABET, CODE_LENGTH, MAX_ENTRIES, MAX_BATCH, ITERATIONS, CHOICES, HASH, UUID, SCHEMA, exact, normalizeCode, formatCode,
-        generateCode, codeHash, configuration, ruleIssues, streetIssues, normaliseBlock, householdsOf, longResidentsOf, residentsCsv, generateEntries, localFile, importLocalFile, distributionCsv };
+        generateCode, codeHash, configuration, isTerms, ruleIssues, streetIssues, normaliseBlock, householdsOf, longResidentsOf, residentsCsv, generateEntries, localFile, importLocalFile, distributionCsv };
 });

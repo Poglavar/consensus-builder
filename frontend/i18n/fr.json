@@ -2429,7 +2429,8 @@
                 "bet": "Pari",
                 "seePlan": "Voir le plan",
                 "schemes": "Comparer avec un schéma…",
-                "counter": "Contre-proposition"
+                "counter": "Contre-proposition",
+                "startVote": "Lancer un vote sur ces conditions"
             },
             "title": "Accord",
             "untitled": "Accord du {{date}}",
@@ -2646,6 +2647,10 @@
             "valueReadOnly": "Indemnité selon la valeur foncière : chaque personne a droit à la part de la valeur du terrain résultant qui correspond à la valeur qu’elle apporte. Modifiez-la dans Règles.",
             "valueTotals": "Valeur apportée : {{input}} · valeur résultante : {{output}}",
             "entitled": "a droit à {{value}}"
+        },
+        "terms": {
+            "badge": "Conditions de l’accord",
+            "note": "Personne n’est encore désigné pour voter sur ces conditions. Lancez un vote sur ces conditions pour remettre aux résidents leurs codes de vote ; le vote est un nouvel accord avec le même plan et la même règle."
         }
     },
     "workspace": {
@@ -10483,7 +10488,8 @@
         "waivers": "Renonciations de voisins nécessaires : {{tests}}.",
         "needsWaiver": "nécessite la renonciation d’un voisin : {{tests}}",
         "excludedBy": "exclu par {{tests}}",
-        "buildings": "Résultat de chaque bâtiment"
+        "buildings": "Résultat de chaque bâtiment",
+        "terms": "Conditions de l’accord : personne ne détient encore de code de vote."
     },
     "voting": {
         "streetCovered": "Rue : {{street}}",
@@ -10663,7 +10669,8 @@
         "yearsHint": "Une colonne Years facultative donne les années de chaque habitant à l’adresse, pour une règle qui compte les habitants de longue date. Les années restent aussi locales.",
         "years": "Années à l’adresse (local uniquement)",
         "yearsOf": "Années à l’adresse de {{person}}",
-        "ruleBlock": "Tenu sur un îlot d’au moins {{min}} ménages. Indiquez les années de chaque habitant à l’adresse : la règle compte ceux qui y sont depuis {{years}} ans ou plus."
+        "ruleBlock": "Tenu sur un îlot d’au moins {{min}} ménages. Indiquez les années de chaque habitant à l’adresse : la règle compte ceux qui y sont depuis {{years}} ans ou plus.",
+        "termsHint": "Pas encore de codes de vote. Enregistré ainsi, l’accord est un ensemble de conditions : sa règle et ses vérifications, sans personne désigné pour voter. Générez les codes pour tenir le vote."
     },
     "criticTour": {
         "skip": "Passer l’animation",

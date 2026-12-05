@@ -786,6 +786,15 @@ describe('street vote on a plan that complies with its street code', () => {
         expect(record.validate(vote(unknown)).valid).toBe(true);
         expect(record.published(vote(unknown)).consultation.voting.streetCode).toEqual(unknown);
     });
+    // Agreement terms: the same rule and check with no voting codes (community/voting.js isTerms).
+    it('publishes agreement terms with the rule and the recorded check, held back by the check as a vote is', () => {
+        const terms = streetCode => { const raw = vote(streetCode); raw.consultation.voting.codeHashes = []; return raw; };
+        const unknown = check([building('unknown', { unknown: ['ssStoreys'] })]);
+        expect(record.validate(terms(unknown)).valid).toBe(true);
+        expect(record.published(terms(unknown)).consultation.voting).toMatchObject({ codeHashes: [], rule: { id: 'gb-street-vote-strong-suburbs' }, streetCode: unknown });
+        expect(issues(terms(check([building('breaks', { failing: ['ssStoreys'] })])))).toEqual(['voting-street-code-failed']);
+        expect(issues(terms(null))).toEqual(['voting-street-code-missing']);
+    });
     it('refuses a plan that does not claim the code, and leaves the advisory 2026-11-25 rule alone', () => {
         expect(issues(vote(check([building('meets')], PLAN.cid), { plan: PLAN }))).toEqual(['voting-street-code-unclaimed']);
         expect(issues(vote(null, { plan: PLAN, version: '2026-11-25' }))).toEqual([]);

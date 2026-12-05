@@ -9,7 +9,9 @@
     }
     function mount(slot,{value=null,changed}) {
         if(!slot)return {busy:()=>false,destroy(){}};
-        const local={id:value?.id || root.crypto.randomUUID(),entries:[],value,busy:false,labels:'',household:'',count:10,saved:true,error:null,
+        // Agreement terms (no codes) bring their rule and checks; their codes get a list ID of their own.
+        const terms=V().isTerms(value);
+        const local={id:!terms && value?.id || root.crypto.randomUUID(),entries:[],value,busy:false,labels:'',household:'',count:10,saved:true,error:null,
             rule:value?.rule?`${value.rule.id}@${value.rule.version}`:''};
         let alive=true;
         const download=(name,content,type)=>root.FileDownload.save(root,content,name,type);
@@ -33,7 +35,7 @@
                 ...(rule?{rule:{id:rule.id,version:rule.version}}:{})});
         }
         async function generate(rows) {
-            if(local.value && !local.entries.length)throw new Error(t('restoreFirst','Open your saved voter list before adding codes to this draft.'));
+            if(local.value?.codeHashes.length && !local.entries.length)throw new Error(t('restoreFirst','Open your saved voter list before adding codes to this draft.'));
             if(local.entries.length+rows.length>V().MAX_ENTRIES)throw new Error(t('tooMany','A consultation supports up to 10,000 codes.'));
             const added=[];
             for(let start=0;start<rows.length;start+=V().MAX_BATCH)
@@ -47,6 +49,8 @@
             slot.innerHTML=`<h4>${esc(t('prepare','Voting codes'))}</h4><p class="agreement-hint">${esc(t('immutable','Prepare the complete voter list before publishing. Changing eligible codes requires a new agreement with its own votes.'))}</p>`
                 + `<p class="agreement-hint">${esc(t('localOnly','Names and contact details stay in this browser and your downloaded voter list. Only code hashes enter the agreement.'))}</p>`
                 + `<p>${esc(t('prepared','{{count}} eligible codes prepared',{count:local.value?.codeHashes.length || 0}))}</p>`
+                // A rule and no codes yet: saved so, the agreement is agreement terms (CommunityVoting.isTerms).
+                + (V().isTerms(local.value)?`<p class="agreement-hint" data-roster-terms>${esc(t('termsHint','No voting codes yet. Saved like this, the agreement is agreement terms: its rule and checks, with nobody named to vote. Generate the codes to hold the vote.'))}</p>`:'')
                 + (local.error?`<p role="alert">${esc(local.error)}</p>`:'')
                 + ruleHtml()
                 + `<label class="proposal-editor-field"><span>${esc(t('labels','People or contact details — one person per line (optional)'))}</span><textarea data-roster-labels rows="3" autocomplete="off" spellcheck="false">${esc(local.labels)}</textarea></label>`
@@ -88,7 +92,8 @@
             if(event.target.matches('[data-roster-rule]')) {
                 local.rule=event.target.value;
                 // The rule is part of the record; a reopened draft keeps its codes and households.
-                if(local.value)local.value=configure(local.value.codeHashes);
+                // A rule without codes is agreement terms; no rule and no codes is no vote at all.
+                local.value=local.value?.codeHashes.length || local.rule?configure(local.value?.codeHashes || []):null;
                 notify();render();slot.querySelector('[data-roster-rule]')?.focus();
                 return;
             }

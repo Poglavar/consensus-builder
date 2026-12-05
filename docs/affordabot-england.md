@@ -132,22 +132,18 @@ Mallory Gardens in Barnet (22 of 22, built 1967–75) and Chelmsford Avenue in H
    and belong on a server.
 3. **Draft the top street.** A plan that raises each changeable house to the storeys its check
    passed, with a mansard, built by the authoring code the Block editor and MCP share, claiming the
-   code. No vote is drafted: a vote needs the street's own residents, which a bot must not invent.
+   code, and on it [agreement terms](vocabulary.md#agreement-terms): the street vote's rule and the
+   house-by-house check with no voting codes, since a vote needs the street's own residents, which a
+   bot must not invent. Anyone can start the vote on them as a new agreement with codes.
 4. **Run and publish.** One street a day, from a borough picked at random, replaces the six-city
    courtyard run: persona, schedule, run record and outcome check. The bot publishes its proposals
    itself (the owner's decision of 3 December 2026). Endorsing stays outside the site: a person
    who backs a proposal shares its link (the share buttons) and takes it to a council by email
    (the owner's decision of 4 December 2026). Open within it:
-   - What a proposal holds when no resident is known. Made-up residents on a real street could be
-     taken as genuine by its real neighbours, so the owner prefers an agreement with no named
-     parties: each party is "the owners and occupiers of" a parcel, voting is off, and anyone can
-     turn it into a real vote by adding its parties and publishing that as a new agreement. It
-     carries the plan, the code, the decision rule and the house-by-house check. Effort: a state
-     of the agreement record and its validation, the panel without voting, a "start a vote from
-     this" action, and the same through MCP.
-   - Where a random borough's facts come from. Build dates come from energy certificates, so far
-     imported for Havering, Harrow and Barnet only; each further borough needs its certificates
-     downloaded and imported first. A borough's street checks take 1–9 hours on valhalla (Harrow,
+   - Where a random borough's facts come from. Build dates come from energy certificates, read for
+     all of England and Wales from the certificate tiles of the shared API; the borough checks of
+     Havering, Harrow and Barnet read an export of the earlier database rows and move to the tiles
+     before a fourth borough. A borough's street checks take 1–9 hours on valhalla (Harrow,
      809 streets: 42 min; Havering, 1,554: 4.3 h; Barnet, 2,555: 8.7 h), on top of reading its
      plots and heights; one chosen street then takes about ten seconds to check.
    - Who may publish under the bot's name. A record's author is text its publisher wrote, so

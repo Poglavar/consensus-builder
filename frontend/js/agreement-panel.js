@@ -330,7 +330,8 @@
     // immutable, so it has no Edit (a change is a new agreement). Bet appears when the markets offer
     // one on the agreement (window.AgreementBets.available).
     // plan: { cid, title } of the agreement's plan; its button opens the plan's Designs tab.
-    function actionsHtml({ canPropose = false, published = false, canBet = false, canCounter = false, readOnly = false, plan = null, canEffects = false } = {}, tr = t) {
+    // terms: the agreement is agreement terms (no voting codes), so its counter-agreement is the vote on them.
+    function actionsHtml({ canPropose = false, published = false, canBet = false, canCounter = false, readOnly = false, plan = null, canEffects = false, terms = false } = {}, tr = t) {
         canPropose = canPropose && !readOnly;
         return '<div class="agreement-panel-actions">'
             + (plan ? `<button type="button" class="btn" data-agreement-action="plan" title="${esc(recordLabel().label(plan.title, plan.cid))}"><i class="fas cb-icon-plan" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.seePlan', 'See plan'))}</button>` : '')
@@ -340,7 +341,9 @@
             + (published ? `<button type="button" class="btn" data-agreement-action="share"><i class="fas fa-share-alt" aria-hidden="true"></i> ${esc(tr('panel.proposal.actions.share', 'Share'))}</button>` : '')
             + (canBet && !readOnly ? `<button type="button" class="btn" data-agreement-action="bet"><i class="fas fa-chart-line" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.bet', 'Bet'))}</button>` : '')
             + (published || readOnly ? '' : `<button type="button" class="btn" data-agreement-action="edit"><i class="fas fa-pen" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.edit', 'Edit'))}</button>`)
-            + (canCounter ? `<button type="button" class="btn" data-agreement-action="counter"><i class="fas fa-reply" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.counter', 'Counter-agreement'))}</button>` : '')
+            + (canCounter ? (terms
+                ? `<button type="button" class="btn btn-primary" data-agreement-action="counter"><i class="fas fa-check-to-slot" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.startVote', 'Start a vote on these terms'))}</button>`
+                : `<button type="button" class="btn" data-agreement-action="counter"><i class="fas fa-reply" aria-hidden="true"></i> ${esc(tr('agreement.panel.actions.counter', 'Counter-agreement'))}</button>`) : '')
             + `<button type="button" class="btn" data-agreement-action="download"><i class="fas fa-download" aria-hidden="true"></i> ${esc(tr('common.download', 'Download'))}</button>`
             + `<button type="button" class="btn" data-agreement-action="record"><i class="fas fa-file-lines" aria-hidden="true"></i> ${esc(tr('agreement.record.open', 'Agreement record'))}</button>`
             + '</div>';
@@ -1168,6 +1171,8 @@
             const current = !!state.check && state.check.current === true && !state.checking && !state.error;
             const published = !!agreement.published;
             const binding = isBinding(agreement);
+            // Agreement terms: a vote's rule and checks with no voting codes (community/voting.js isTerms).
+            const terms = agreement.rule?.electorate === 'community' && !!win.CommunityVoting?.isTerms(agreement.consultation?.voting);
             // An agreement imported from its link whose pieces did not re-derive here keeps them by hash.
             const byHashOnly = (agreement.outputs || []).some(output => !output.geometry)
                 ? `<p class="agreement-panel-note" data-agreement-rederive>${esc(readOnly
@@ -1180,7 +1185,8 @@
                 + fundingTermsHtml(agreement)
                 + publishedHtml({ published: agreement.published, remote: observedRemote(state.remote, chainView(agreement)?.chain), electorate: agreement.rule && agreement.rule.electorate, readOnly, consultation: community && agreement.consultation })
                 + (community && agreement.rule?.electorate === 'community' ? '<section class="agreement-panel-section" data-community-consultation></section>' : '')
-                + (voting && agreement.rule?.electorate === 'community' && agreement.consultation?.voting && agreement.published ? '<section class="agreement-panel-section" data-community-voting></section>' : '')
+                + (terms ? `<p class="agreement-panel-note" data-agreement-terms><span class="cb-badge">${esc(t('agreement.terms.badge', 'Agreement terms'))}</span> ${esc(t('agreement.terms.note', 'Nobody is named to vote on these terms yet. Start a vote on these terms to give the residents their voting codes; the vote is a new agreement with the same plan and rule.'))}</p>` : '')
+                + (voting && !terms && agreement.rule?.electorate === 'community' && agreement.consultation?.voting && agreement.published ? '<section class="agreement-panel-section" data-community-voting></section>' : '')
                 + (binding ? chainHtml({ ...chainView(agreement), readOnly }) : nonBindingChainHtml(agreement.published))
                 // Lens members decide a binding agreement; a vote is counted without them.
                 + (binding && agreement.published?.cid && win.LensLinks ? `<p><a class="cb-link" target="_blank" rel="noopener" href="${esc(win.LensLinks.pageUrl({ agreement: agreement.published.cid, city: agreement.city }))}">${esc(t('lensWalk.follow', 'Follow the lens decision'))}</a></p>` : '')
@@ -1204,7 +1210,7 @@
             return (win.CommunityConsultation ? win.CommunityConsultation.picturesHtml(state.remote) : '')
                 // Under the picture, above the actions: a reader's summary of the agreement.
                 + aboutHtml(agreement, designOf)
-                + actionsHtml({ canPropose: current && !published, published, canBet: binding && agreement.rule.electorate !== 'investors' && betAvailable(agreement), canCounter: true, readOnly,
+                + actionsHtml({ canPropose: current && !published, published, canBet: binding && agreement.rule.electorate !== 'investors' && betAvailable(agreement), canCounter: true, readOnly, terms,
                 plan: agreement.plan ? { cid: agreement.plan.cid, title: agreement.plan.content?.title } : null, canEffects })
                 + tabbedHtml(panels, state.tab, t, counts);
         }

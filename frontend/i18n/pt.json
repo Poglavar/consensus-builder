@@ -2429,7 +2429,8 @@
                 "bet": "Apostou",
                 "seePlan": "Ver plano",
                 "schemes": "Comparar com um esquema…",
-                "counter": "Contraproposta"
+                "counter": "Contraproposta",
+                "startVote": "Iniciar uma votação sobre estes termos"
             },
             "title": "Acordo",
             "untitled": "Acordo de {{date}}",
@@ -2646,6 +2647,10 @@
             "valueReadOnly": "Compensação pelo valor do terreno: cada pessoa tem direito à parte do valor do terreno resultante que corresponde ao valor com que contribui. Altere-a em Regras.",
             "valueTotals": "Valor de entrada: {{input}} · valor resultante: {{output}}",
             "entitled": "com direito a {{value}}"
+        },
+        "terms": {
+            "badge": "Termos do acordo",
+            "note": "Ainda ninguém está designado para votar estes termos. Inicie uma votação sobre estes termos para dar aos residentes os seus códigos de votação; a votação é um novo acordo com o mesmo plano e a mesma regra."
         }
     },
     "workspace": {
@@ -10483,7 +10488,8 @@
         "waivers": "Renúncias de vizinhos necessárias: {{tests}}.",
         "needsWaiver": "precisa da renúncia de um vizinho: {{tests}}",
         "excludedBy": "excluído por {{tests}}",
-        "buildings": "Como fica cada edifício"
+        "buildings": "Como fica cada edifício",
+        "terms": "Termos do acordo: ninguém tem ainda um código de votação."
     },
     "voting": {
         "streetCovered": "Rua: {{street}}",
@@ -10663,7 +10669,8 @@
         "yearsHint": "Uma coluna Years opcional dá os anos de cada residente na morada, para uma regra que conta os residentes antigos. Os anos também ficam locais.",
         "years": "Anos na morada (apenas local)",
         "yearsOf": "Anos na morada de {{person}}",
-        "ruleBlock": "Realiza-se num quarteirão de pelo menos {{min}} agregados. Indique os anos de cada residente na morada: a regra conta quem lá está há {{years}} anos ou mais."
+        "ruleBlock": "Realiza-se num quarteirão de pelo menos {{min}} agregados. Indique os anos de cada residente na morada: a regra conta quem lá está há {{years}} anos ou mais.",
+        "termsHint": "Ainda não há códigos de votação. Guardado assim, o acordo são termos do acordo: a sua regra e verificações, sem ninguém designado para votar. Gere os códigos para realizar a votação."
     },
     "criticTour": {
         "skip": "Saltar animação",
