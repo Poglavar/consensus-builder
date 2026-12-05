@@ -1,6 +1,6 @@
 // Run the same pure layout planner (the shared interior-viewer planner) in one worker with its bounded generated-result cache.
 const version = self.location.search;
-importScripts(...['../vendor/turf-6.5.0/turf.min.js', 'building-floor-plans.js', '../vendor/interior-viewer/interior-planner.js'].map(path => path + version));
+importScripts(...['../vendor/turf-6.5.0/turf.min.js', '../vendor/interior-viewer/interior-geometry.js', 'building-floor-plans.js', '../vendor/interior-viewer/interior-planner.js'].map(path => path + version));
 const cache = new Map();
 // Generated estimates use reusable layouts and the map expands one open storey at a time.
 const generator = {

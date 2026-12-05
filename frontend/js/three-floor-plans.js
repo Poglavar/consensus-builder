@@ -1,6 +1,8 @@
 // Batch architectural prisms into shared Three.js meshes with floor cutaway and owned disposal.
 (function (global) {
     'use strict';
+    const shared = global.InteriorMeshes || (typeof require === 'function' && require('../vendor/interior-viewer/interior-meshes.js'));
+    const { createLocalUnitGroup, createFloorOverlay } = shared;
     const COLORS = { wall: 0xf2eee5, slab: 0xbfc4c7, door: 0x8b654b, frame: 0x30363b, glass: 0x8cb8c9, stair: 0xb0aaa0, railing: 0x525b61 };
     // A generated default layout is a suggestion, so it reads in a cooler, bluer palette than an
     // evidence-backed interior; the two must never be mistaken for one another in the same scene.
@@ -174,10 +176,6 @@
         return wrapper;
     }
 
-    function createFloorOverlay(THREE, polygons, material) {
-        return new THREE.Mesh(geometryFor(THREE, polygons.map(rings => ({ rings, baseM: .02, heightM: .05 }))), material);
-    }
-
     function setFloorOverlay(floor, create) {
         floor.userData.createOverlay = create;
     }
@@ -335,21 +333,6 @@
             hidden.forEach(child => { child.visible = false; });
             renderer.render(scene, camera);
         } finally { hidden.forEach(child => { child.visible = true; }); }
-    }
-    function createLocalUnitGroup(THREE, architecture, geometryApi) {
-        const parts = (geometryApi || global.__buildingFloorPlans).buildLocalUnitParts(architecture);
-        const group = new THREE.Group(), byKind = new Map();
-        group.userData.cbFloorPlan = true;
-        for (const part of parts) {
-            if (!byKind.has(part.kind)) byKind.set(part.kind, []);
-            byKind.get(part.kind).push(part);
-        }
-        for (const [kind, values] of byKind) {
-            const mesh = new THREE.Mesh(geometryFor(THREE,values),materialFor(THREE,kind));
-            mesh.name = `UnitPart:${kind}`;
-            group.add(mesh);
-        }
-        return group;
     }
     function floorMesh(THREE, kind, geometry, material) {
         const mesh = new THREE.Mesh(geometry, material);

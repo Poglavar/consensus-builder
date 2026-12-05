@@ -1,4 +1,4 @@
-/* InteriorGeometry 1.23.0 — generated from the interior-viewer repository; do not edit. */
+/* InteriorGeometry 1.25.0 — generated from the interior-viewer repository; do not edit. */
 "use strict";
 var InteriorGeometry = (() => {
   var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -226,7 +226,10 @@ var InteriorGeometry = (() => {
               if (item?.kind === "door" && (!uvPoint(item.hinge) || !uvPoint(item.openTip) || length(item.hinge, item.openTip) < 1e-7)) fail(key, "door requires its hinge and swung leaf endpoint");
             } else if (kind === "stairs") {
               if (!bounded(item?.widthM, 0.3, 5) || !Number.isInteger(item?.steps) || !bounded(item.steps, 1, 64) || !bounded(item?.fromM, -12, 12) || !bounded(item?.toM, -12, 12) || item.toM <= item.fromM) fail(key, "invalid stair dimensions");
-            } else if (!bounded(item?.heightM, 0.5, 2)) fail(key, "invalid railing height");
+            } else {
+              if (!bounded(item?.heightM, 0.5, 2)) fail(key, "invalid railing height");
+              if (item?.infill !== void 0 && item.infill !== "glass") fail(key, "unknown railing infill");
+            }
           }
         }
         return errors;
@@ -248,7 +251,7 @@ var InteriorGeometry = (() => {
         const span = (item) => Math.hypot((item.b[0] - item.a[0]) * model.dimensionsM[0], (item.b[1] - item.a[1]) * model.dimensionsM[1]);
         return model.walls.length + model.slabs.length + model.landings.length + (model.platforms || []).length + model.openings.reduce((n, item) => n + 8 + Math.ceil(span(item) / 1.4), 0) + model.stairs.reduce((n, item) => n + item.steps, 0) + model.railings.reduce((n, item) => {
           const { bays, pickets } = railingLayout(span(item));
-          return n + 2 + bays * (1 + pickets);
+          return n + 2 + bays * (item.infill === "glass" ? 2 : 1 + pickets);
         }, 0);
       }
       function buildArchitectureParts(model, projectUv) {
@@ -327,6 +330,17 @@ var InteriorGeometry = (() => {
           for (let bay = 0; bay < bays; bay++) {
             const start = bay * (postWidth + bayWidth);
             upright(start, postWidth);
+            if (rail.infill === "glass") {
+              strip(
+                "glass",
+                lerp(a, b, (start + postWidth) / span),
+                lerp(a, b, (start + postWidth + bayWidth) / span),
+                0.016,
+                0.05,
+                underside - 0.05
+              );
+              continue;
+            }
             for (let picket = 0; picket < pickets; picket++) {
               upright(start + postWidth + gap + picket * (gap + PICKET_WIDTH_M), PICKET_WIDTH_M);
             }

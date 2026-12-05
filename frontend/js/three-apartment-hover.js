@@ -2,18 +2,8 @@
 (function (global) {
     'use strict';
 
-    function inRing(point, ring) {
-        let inside = false;
-        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-            const a = ring[j], b = ring[i];
-            const cross = (point.x-a[0])*(b[1]-a[1])-(point.y-a[1])*(b[0]-a[0]);
-            if (Math.abs(cross) < 1e-7 && point.x >= Math.min(a[0],b[0])-1e-7 && point.x <= Math.max(a[0],b[0])+1e-7
-                && point.y >= Math.min(a[1],b[1])-1e-7 && point.y <= Math.max(a[1],b[1])+1e-7) return true;
-            if ((a[1] > point.y) !== (b[1] > point.y)
-                && point.x < (b[0]-a[0])*(point.y-a[1])/(b[1]-a[1])+a[0]) inside = !inside;
-        }
-        return inside;
-    }
+    const shared = global.InteriorHover || (typeof require === 'function' && require('../vendor/interior-viewer/interior-hover.js'));
+    const { inRing, apartmentAtHit, spaceAtHit } = shared;
 
     function isVisible(object) {
         for (let node = object; node; node = node.parent) if (node.visible === false) return false;
@@ -26,32 +16,6 @@
         return floor && isVisible(floor) ? floor : null;
     }
 
-    function apartmentAtHit(hit) {
-        const floor = floorAtHit(hit);
-        if (!floor) return null;
-        const point = floor.worldToLocal(hit.point.clone());
-        const region = floor.userData.apartmentRegions?.find(region => region.polygons.some(polygon =>
-            inRing(point, polygon[0]) && !polygon.slice(1).some(hole => inRing(point, hole))));
-        return region ? { floor, region } : null;
-    }
-
-    function spaceAtHit(hit) {
-        const apartment = apartmentAtHit(hit);
-        if (apartment) return apartment;
-        const floor = floorAtHit(hit);
-        if (!floor) return null;
-        const point = floor.worldToLocal(hit.point.clone());
-        let nearest = null, distance = Infinity;
-        for (const region of floor.userData.nonApartmentRegions || []) {
-            if (!region.polygons.some(polygon => inRing(point, polygon[0]) && !polygon.slice(1).some(hole => inRing(point, hole)))) continue;
-            const dz = Math.abs(point.z - region.elevationM);
-            if (dz < distance) { nearest = region; distance = dz; }
-        }
-        return nearest ? { floor, region: nearest } : null;
-    }
-
-    // `exclude(hit)` leaves a hit unhighlighted (X-ray's storey drag owns the outer walls); onHover
-    // receives the hit too.
     function attach(THREE, { canvas, camera, floorPlanGroup, occluders = () => [], replacedShells = () => null,
         onPointerChange = () => {}, onHover = () => {}, exclude = () => false }) {
         const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2(), lastCamera = new THREE.Matrix4();

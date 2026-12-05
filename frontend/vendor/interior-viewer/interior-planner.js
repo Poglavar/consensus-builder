@@ -1,4 +1,4 @@
-/* InteriorPlanner 1.23.0 — generated from the interior-viewer repository; do not edit. */
+/* InteriorPlanner 1.25.0 — generated from the interior-viewer repository; do not edit. */
 var InteriorGeometryDependency = typeof module === "object" && module.exports ? require("./interior-geometry.js") : globalThis.InteriorGeometry;
 "use strict";
 var InteriorPlanner = (() => {
@@ -7621,7 +7621,7 @@ var InteriorPlanner = (() => {
   // interior-version:package-version
   var require_package_version = __commonJS({
     "interior-version:package-version"(exports, module) {
-      module.exports = { version: "1.23.0" };
+      module.exports = { version: "1.25.0" };
     }
   });
 
