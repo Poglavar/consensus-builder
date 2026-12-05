@@ -119,6 +119,7 @@
             });
             if (active === 'parcel-measurements-tab' || active === 'measurements') win.ParcelMeasurements?.opened(body);
             if (kind === 'designs' && active === 'stats') win.DesignStats?.opened(body);
+            if (kind === 'designs') win.BuildingOwnership?.syncDesignXray(body);
         }
         function sync() {
             if (!body.isConnected) return;

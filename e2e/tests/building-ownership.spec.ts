@@ -3,13 +3,50 @@
 // while one of them has a live offer, and a link that opens the building in X-ray.
 import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel, clickMapPoint, createBuilding, expandStackSection, stackSection, setExistingBuildings, PARCEL_ID } from '../helpers/runtime';
-import { mockFootprintCells } from '../helpers/mocks/building-data';
+import { mockBuildingScene, mockFootprintCells } from '../helpers/mocks/building-data';
 import { fileDesign, pageIndex } from '../helpers/mocks/shared-server';
 import { selectNativeOption } from '../helpers/controls';
 
 const SELLER = '3KcgcFoHeSD7ev64Wq6G1CgmBaec6MRwzHmmqNL4s9o5';
 const CLAIMANT = '5SyQkBPpcNmZeXBm46nVMR4FRDF7dRYXy8qLF5vKtcEJ';
 const LISTING = 'bafkrei' + 'e'.repeat(52);
+
+for (const hasSecondBuilding of [false, true]) {
+  test(`Flats (0) in the model view ${hasSecondBuilding ? 'opens the building with a layout' : 'explains why the narrow building has no layout'}`, async ({ mockApi: page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await mockBuildingScene(page);
+    await openCity(page);
+    const footprint = (south: number, north: number) => ({
+      type: 'Feature', properties: { type: 'proposedBuildingSingle', floors: 3, height: 9 },
+      geometry: { type: 'Polygon', coordinates: [[[15.982, south], [15.98245, south], [15.98245, north], [15.982, north], [15.982, south]]] }
+    });
+    const buildings = [footprint(45.80004, 45.80006)];
+    if (hasSecondBuilding) buildings.push(footprint(45.80015, 45.80038));
+    const cid = fileDesign(pageIndex(page), { schema: 'design/v1', goal: 'buildings', city: 'zg', title: 'Three-storey alternative',
+      description: null, author: null, site: null, toleranceM: null, origin: null, authoredAt: '2026-10-28T00:00:00.000Z',
+      buildingProposal: { typologyType: 'single', parameters: { floors: 3, height: 9 } }, geometry: { buildings } });
+    await page.evaluate(cid => (window as any).handleSharedDesignRoute([cid], { summary: false, enter3D: false }), cid);
+    await page.locator('#mode-3d-toggle').click();
+    await expect.poll(() => page.evaluate(cid => {
+      const w = window as any;
+      return w.showThreeModeDesign?.(w.DesignSync.localCopyOf(cid)?.proposalId);
+    }, cid)).toBe(true);
+    const design = page.locator('#three-click-stack .click-stack__section[data-kind="designs"]');
+    await design.getByRole('tab', { name: 'Flats (0)' }).press('Enter');
+    const xray = design.getByRole('button', { name: 'X-ray', exact: true });
+    await expect(xray).toBeVisible();
+    if (hasSecondBuilding) {
+      await expect(xray).toBeEnabled();
+      await xray.press('Enter');
+      await expect(page.locator('#three-xray-proposed')).toHaveAttribute('aria-pressed', 'true');
+      await expect.poll(() => new URL(page.url()).searchParams.get('xrayBuilding')).toBe(`design::${cid}::1`);
+      await expect(page.locator('#three-apartment-panel')).toBeVisible();
+    } else {
+      await expect(xray).toHaveAccessibleDescription('Too small for layout');
+      await expect(xray).toBeDisabled();
+    }
+  });
+}
 
 test('a published building design lists indexed flats in its own tab', async ({ mockApi: page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -21,7 +58,14 @@ test('a published building design lists indexed flats in its own tab', async ({ 
   });
   await openCity(page);
   const id = await createBuilding(page);
-  await expect(stackSection(page, 'designs').getByRole('tab', { name: /^Flats/ })).toHaveCount(0);
+  const localDesign = stackSection(page, 'designs');
+  await localDesign.getByRole('tab', { name: 'Flats', exact: true }).press('Enter');
+  const localXray = localDesign.getByRole('button', { name: 'X-ray', exact: true });
+  await expect(localXray).toBeEnabled();
+  await localXray.press('Enter');
+  await expect(page.locator('#three-xray-proposed')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('path.cb-xray-flat').first()).toBeVisible();
+  await page.locator('#three-xray-close').click();
   const content = await page.evaluate(id => {
     const w = window as any;
     const proposal = w.proposalStorage.getProposal(id);

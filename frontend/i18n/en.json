@@ -11502,6 +11502,7 @@
             "noAddress": "This building’s source gives it no id, so its flats have no address.",
             "noFlats": "No flat in this building has had an offer, a developer round or a holding request.",
             "flatsNote": "Listed: flats with an offer, a developer round or a holding request. X-ray shows every flat, with who holds it and its offers.",
+            "applyForXray": "Apply this design to view its floor plans.",
             "openXray": "Open the building in X-ray",
             "noStatement": "No lens member you trust states who holds it.",
             "loading": "Reading the offers and requests for this building…",

@@ -11509,6 +11509,7 @@
             "noAddress": "A fonte deste edifício não lhe dá identificador, por isso os seus apartamentos não têm endereço.",
             "noFlats": "Nenhum apartamento deste edifício teve uma oferta, uma ronda do promotor ou um pedido de titularidade.",
             "flatsNote": "Listados: apartamentos com uma oferta, uma ronda do promotor ou um pedido de titularidade. O raio X mostra todos os apartamentos, com quem os detém e as suas ofertas.",
+            "applyForXray": "Aplique este projeto para ver as plantas dos pisos.",
             "openXray": "Abrir o edifício em raio X",
             "noStatement": "Nenhum membro da sua lente indica quem o detém.",
             "loading": "A ler as ofertas e pedidos deste edifício…",

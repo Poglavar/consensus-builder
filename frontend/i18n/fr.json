@@ -11509,6 +11509,7 @@
             "noAddress": "La source de ce bâtiment ne lui donne pas d’identifiant, ses appartements n’ont donc pas d’adresse.",
             "noFlats": "Aucun appartement de ce bâtiment n’a eu d’offre, de tour du promoteur ni de demande de détention.",
             "flatsNote": "Sont listés les appartements avec une offre, un tour du promoteur ou une demande de détention. Le rayon X montre chaque appartement, avec qui le détient et ses offres.",
+            "applyForXray": "Appliquez ce projet pour voir ses plans d’étage.",
             "openXray": "Ouvrir le bâtiment en rayon X",
             "noStatement": "Aucun membre de votre lentille n’indique qui le détient.",
             "loading": "Lecture des offres et demandes de ce bâtiment…",

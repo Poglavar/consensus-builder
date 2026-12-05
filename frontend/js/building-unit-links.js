@@ -91,6 +91,11 @@
         return designBuilding(cid, props.sourceFeatureId ?? feature?.id ?? props.id ?? props.buildingIndex);
     }
 
+    function localDesignBuilding(feature) {
+        const props = feature.properties || {};
+        return `unpublished:${props.proposalId ?? ''}:${props.sourceFeatureId ?? feature.id ?? props.id ?? props.buildingIndex ?? ''}`;
+    }
+
     // Whether `building` is a published design's (design::<cid>::…) that is not applied on this map:
     // X-ray draws floor plans for applied designs only, and an address never applies one
     // (docs/location-first.md), so an X-ray address copied from another browser shows the design
@@ -161,6 +166,6 @@
             suggested: !!offer.access, access: offer.access || 'auto', center: [lng, lat] });
     }
 
-    return { nativeBuilding, designBuilding, designBuildingOf, unappliedDesign, writeXray, storeyStarts, unitsForStorey, read, link, offerLink,
+    return { nativeBuilding, designBuilding, designBuildingOf, localDesignBuilding, unappliedDesign, writeXray, storeyStarts, unitsForStorey, read, link, offerLink,
         apartmentLocator, apartmentUnitLocator, apartmentLocation, flatKey, flatHash };
 });

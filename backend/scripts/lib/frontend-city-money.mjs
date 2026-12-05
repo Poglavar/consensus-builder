@@ -27,8 +27,8 @@ function cityConfigs() {
 // CityMoney's view of one city (currentCurrency, currentFloorAreaPrices, …). Throws for a city the
 // app does not configure: a bot never guesses which money a place counts in.
 export function cityMoney(cityId) {
-    const config = cityConfigs().getCityConfig(cityId);
-    if (!config || config.id !== cityId) throw new Error(`No city config for "${cityId}"; its currency is unknown.`);
+    const config = frontendCityConfig(cityId);
+    if (!config) throw new Error(`No city config for "${cityId}"; its currency is unknown.`);
     return CityMoney.forCity(() => config);
 }
 
@@ -36,6 +36,11 @@ export function cityMoney(cityId) {
 // CityConfigManager.getDrivingSide reads it: the MCP drafts and imports roads for that city with it.
 export function cityDrivingSide(cityId) {
     return cityConfigs().getDrivingSide(cityId);
+}
+
+export function frontendCityConfig(cityId) {
+    const config = cityConfigs().getCityConfig(cityId);
+    return config?.id === cityId ? config : null;
 }
 
 // The planning rule sets a city's Permitted applies (planning-sources.json `ruleSets`), by id.

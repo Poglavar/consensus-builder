@@ -11562,6 +11562,7 @@
             "noAddress": "Izvor ove zgrade ne daje joj oznaku, pa njeni stanovi nemaju adresu.",
             "noFlats": "Nijedan stan u ovoj zgradi nije imao ponudu, krug investitora ni zahtjev za potvrdu vlasnika.",
             "flatsNote": "Navedeni su stanovi s ponudom, krugom investitora ili zahtjevom za potvrdu vlasnika. Rendgenski prikaz pokazuje svaki stan, s vlasnikom i ponudama.",
+            "applyForXray": "Primenite ovaj dizajn da biste videli osnove spratova.",
             "openXray": "Otvori zgradu u rendgenskom prikazu",
             "noStatement": "Nijedan član leće kojem vjeruješ ne navodi tko ga drži.",
             "loading": "Čitam ponude i zahtjeve za ovu zgradu…",

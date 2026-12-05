@@ -6,6 +6,8 @@ The canonical definitions of concepts in Consensus Builder. Names in backticks i
 
 ### Autonomous proposed-design selection
 
+An autonomous proposer checks each candidate building’s footprint and storeys with the shared floor planner. Every generated wing must admit a floor layout before the bot can select and publish the building.
+
 An explicit persona policy ranking proposed building floor area and the parcel ground outside its footprint. Mapped controls retain their source; missing controls are recorded as design assumptions. Existing-stock measurements, net floor-area uplift and modeled gain remain unknown without a complete named inventory. The separate uplift policy requires that inventory and a mapped urban rule. A retired experimental agreement is a terminal automation skip, not a chain execution or settlement. Sponsor market seed liquidity has an explicit devnet allowance separate from trading budgets; seeding does not buy sponsor shares.
 
 ## Designs, agreements and identity

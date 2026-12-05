@@ -87,6 +87,7 @@ import {
 } from './run-policy.js';
 import { inspectSettlement, executeSettlement } from './lifecycle-actions.js';
 import { buildRecipe } from './record-builder.js';
+import { agentDesignFitsLayout } from './apartment-units.js';
 import {
     agreementObject, deadlineAfterDays, designObject, mapViewFromGeometry, noMoney, ownersRule, parcelOutputs, registryRights, planForDesigns
 } from './agreement-objects.js';
@@ -513,6 +514,7 @@ export async function advancePick({
     }
     if (!designs[key].indexedAt) {
         const design = designs[key];
+        if (!agentDesignFitsLayout(design.content, city)) throw new Error('The floor planner could not fit a layout inside this building. Replan before publication.');
         const published = await run({ type: 'design', designCid: design.cid, pickId: pick.pickId },
             () => index.publishDesign(design.content, { parcelSourceId: candidate.parcelSourceId || null }),
             { entity: { type: 'design', id: design.cid }, message: `${persona.name} published the design "${design.title}".` });

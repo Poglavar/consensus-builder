@@ -7,6 +7,7 @@
 import { buildDesignRecord } from './record-builder.js';
 import { designObject } from './agreement-objects.js';
 import { retryParcelRead } from './parcel-read-retry.js';
+import { agentDesignFitsLayout } from './apartment-units.js';
 
 // Content that does not reach the binding: only the footprint does.
 const PREFLIGHT_PICK = Object.freeze({ name: 'Binding preflight', rationale: null });
@@ -38,6 +39,9 @@ export async function checkCandidateBinding({
 }) {
     if (typeof checkBinding !== 'function') throw new TypeError('checkBinding must be injected');
     const { content } = designObject(buildDesignRecord({ candidate, pick: PREFLIGHT_PICK, persona, city, authoredAt: PREFLIGHT_TIME }));
+    if (!agentDesignFitsLayout(content, city)) {
+        return { ok: false, code: 'agent-layout-does-not-fit', error: 'The floor planner could not fit a layout inside this building.', parcelIds: [] };
+    }
     // The design as the index binds it (routes/designs.js bindingShape): its footprint and nothing else.
     const shape = { geometry: content.geometry, buildingProposal: content.buildingProposal, roadProposal: null, structureProposal: null, parcelLayout: null };
     const result = await retryParcelRead(() => checkBinding(db, shape, [], {

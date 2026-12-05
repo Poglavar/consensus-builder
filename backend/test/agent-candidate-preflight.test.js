@@ -24,6 +24,18 @@ const context = { db: { tag: 'db' }, persona, city: 'cape_town' };
 const binds = (parcelIds, coverage = 'complete') => ({ ok: true, binding: { coverage, parcels: parcelIds.map(parcelId => ({ parcelId, overlapM2: 50, intrusionM: 2 })) } });
 
 describe('candidate binding preflight', () => {
+    it('skips a long strip that cannot fit a layout before checking its parcel, then accepts a drawable building', async () => {
+        const strip = candidate('strip');
+        strip.massing = { ...strip.massing, geometry: { type: 'Polygon', coordinates: [
+            [[15.97, 45.8], [15.972, 45.8], [15.972, 45.800025], [15.97, 45.800025], [15.97, 45.8]]
+        ] } };
+        const good = candidate('good');
+        const checkBinding = vi.fn(async () => binds(['good']));
+        const result = await preflightCandidates({ ...context, rankedCandidates: [strip, good], limit: 1, checkBinding });
+        expect(result.candidates).toEqual([good]);
+        expect(result.rejected).toMatchObject([{ candidateId: strip.candidateId, code: 'agent-layout-does-not-fit' }]);
+        expect(checkBinding).toHaveBeenCalledTimes(1);
+    });
     it('binds the design footprint as the index does: derived, nothing declared, no cadastre ids', async () => {
         const calls = [];
         const result = await checkCandidateBinding({

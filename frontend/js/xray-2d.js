@@ -268,8 +268,7 @@
     // The building's address in its published design, else a key for this page only, which is no
     // address (single colons): it is never written to the page address or offered as a link.
     function buildingKeyOf(feature) {
-        const props = feature.properties || {};
-        return links().designBuildingOf(feature, global) || `unpublished:${props.proposalId ?? ''}:${props.sourceFeatureId ?? feature.id ?? props.id ?? props.buildingIndex ?? ''}`;
+        return links().designBuildingOf(feature, global) || links().localDesignBuilding(feature);
     }
 
     // What this view draws of a layout: its slices, under its building's address (a stepped building's
@@ -318,6 +317,12 @@
         const key = [service.generation, options.accessOverride, options.representation, options.salt].join('|');
         const known = state.plans.get(feature);
         if (known?.key === key) return known;
+        if (feature.properties?.floorPlans) {
+            const entry = modelEntry({ footprint: feature.geometry, floorPlans: feature.properties.floorPlans }, buildingKeyOf(feature));
+            const record = { key, entry: { ...entry, feature }, waiting: false };
+            state.plans.set(feature, record);
+            return record;
+        }
         const record = { key, entry: known?.entry ?? null, waiting: true, unavailable: false };
         state.plans.set(feature, record);
         state.asking++;
@@ -1038,8 +1043,8 @@
         },
         scope: scope => (['proposed', 'built'].includes(scope) ? switchScope(scope) : undefined),
         async open({ scope = 'built', building = null, center = null } = {}) {
-            if (center && global.map && !(global.map.getZoom() >= MIN_ZOOM)) {
-                global.map.setView([center[1], center[0]], ZOOM_IN, { animate: false });
+            if (center && global.map && (scope === 'proposed' || global.map.getZoom() < MIN_ZOOM)) {
+                global.map.setView([center[1], center[0]], Math.max(global.map.getZoom(), ZOOM_IN), { animate: false });
             }
             const work = !state.scope ? turnOn(scope) : scope !== state.scope ? switchScope(scope) : Promise.resolve();
             if (building) { state.address = { building, unit: null, openFloor: false, storey: null }; state.cut = null; state.collapsed = false; }

@@ -100,6 +100,18 @@ beforeEach(() => {
 });
 
 describe('the stages of one pick', () => {
+    it('checks a previously saved design before its first publication', async () => {
+        const state = freshState();
+        await harness({ state, until: 'designed' }).go();
+        const design = state.designs[pick.candidateId];
+        delete design.indexedAt;
+        const geometry = design.content.geometry.buildings[0].geometry;
+        geometry.coordinates = [[[15.97, 45.8], [15.972, 45.8], [15.972, 45.800025], [15.97, 45.800025], [15.97, 45.8]]];
+        design.cid = cidOf(canonicalBytes(design.content));
+        index.publishDesign.mockClear();
+        await expect(harness({ state }).go()).rejects.toThrow('could not fit a layout');
+        expect(index.publishDesign).not.toHaveBeenCalled();
+    });
     it('formats only finite candidate quantities as numbers', () => {
         for (const value of [null, undefined, false, NaN]) expect(formatCandidateQuantity(value)).toBe('unknown');
         expect(formatCandidateQuantity(0)).toBe('0');

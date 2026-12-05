@@ -217,17 +217,18 @@
     }
 
     function draw(state) {
-        const page = state.page;
-        if (!page?.isConnected) return;
+        const tab = state.page;
+        if (!tab?.isConnected) return;
+        const page = state.list || tab;
         const live = state.plots.some(plot => plot.offers.some(o => LIVE.has(o.status))) || state.groups.some(group => group.flats.some(flat => flat.market?.live));
-        page.dataset.liveOffers = String(live);
-        page.classList.add('property-offer-panel', 'building-ownership');
+        tab.dataset.liveOffers = String(live);
+        tab.classList.add('property-offer-panel', 'building-ownership');
         page.replaceChildren();
         if (state.status !== 'ready') { const p = el('p', 'sheet-note', t('building.loading', 'Reading the offers and requests for this building…')); p.setAttribute('role', 'status'); page.append(p); return; }
         if (state.scope.design) {
             const count = state.groups.reduce((total, group) => total + group.flats.length, 0);
             const label = `${t('building.flats', 'Flats')} (${count})`;
-            if (page.dataset.stackPageLabel !== label) page.dataset.stackPageLabel = label;
+            if (tab.dataset.stackPageLabel !== label) tab.dataset.stackPageLabel = label;
         }
         if (state.holders?.status === 'no-lens') page.append(el('p', 'sheet-note', t('noLens', 'You have not chosen whom you trust yet. Choose lens members to see who holds this.')));
         if (state.holders?.status === 'failed') page.append(el('p', 'sheet-note', state.holders.error));
@@ -262,7 +263,7 @@
         page.append(flats);
     }
 
-    function mountScope(page, { id, city, scope, geometries }) {
+    function mountScope(page, { id, city, scope, geometries, list }) {
         let state = states.get(id);
         if (!state) {
             const shapes = polygons(geometries);
@@ -273,6 +274,7 @@
             void load(state);
         }
         state.page = page;
+        state.list = list;
         // A changed lens reads the holders again when the page is next shown.
         if (state.holders && state.holders.status !== 'reading' && state.holders.lens !== lensMembers().join(',')) { state.holders = null; state.visible = false; }
         draw(state);
@@ -302,23 +304,110 @@
         return mountScope(page, { id: item.id, city, geometries: [item.site], scope: { building: buildingAddress(root.BuildingUnitLinks, city, item.sourceEvidence || {}) } });
     }
 
-    /**
-     * A design's page, appended to its click-stack section body: the buildings of a published design
-     * (their flats' addresses name its CID). An unpublished design has no flat addresses, so no page.
-     */
+    const designActions = new WeakMap();
+    const designPage = '.building-ownership__page';
+
+    // Ask only while Flats is open, and stop at the first drawable building of a multi-building rule.
+    async function checkLayout(action, signal) {
+        const buildings = (root.proposedBuildings || []).filter(f => String(f.properties?.proposalId) === String(action.proposalId));
+        if (!buildings.length) {
+            const applied = root.isApplied(root.proposalStorage.getProposal(action.proposalId));
+            return { reason: applied ? tt('threeMode.controls.xrayEmpty', 'No floor plans available for the visible buildings.')
+                : t('building.applyForXray', 'Apply this design to view its floor plans.') };
+        }
+        await root.__ensureFloorPlanModules();
+        const view = root.PlanningViews.getState();
+        const options = { accessOverride: doc.getElementById('three-mode-suggested-access')?.value || 'auto',
+            representation: view.proposedForm, salt: view.proposedVariation, signal };
+        let reason = '';
+        for (const feature of buildings) {
+            signal.throwIfAborted();
+            if (feature.properties?.floorPlans?.storeys?.length) return { feature };
+            const skip = root.EstimatedLayoutInputs.plannedSkipReason(feature, { buildingUse: root.BuildingUse, proposedBuildings: buildings });
+            if (skip) { reason ||= root.EstimatedLayoutInputs.skipReasonLabel(skip, tt); continue; }
+            try {
+                const layout = await root.EstimatedLayouts.page().planned(feature, options);
+                if (layout?.planned.slices.some(slice => slice.result?.floorPlans?.storeys?.length)) return { feature: layout.request.context.owner };
+                reason ||= layout ? root.EstimatedLayoutInputs.skipReasonLabel('too-small', tt)
+                    : tt('threeMode.controls.xrayEmpty', 'No floor plans available for the visible buildings.');
+            } catch (error) {
+                if (error.code !== 'inputs-unavailable') throw error;
+                reason = root.EstimatedLayoutInputs.skipReasonLabel('unavailable', tt);
+            }
+        }
+        return { reason };
+    }
+
+    function syncDesignXray(body, refresh = false) {
+        const page = body?.querySelector(designPage);
+        const action = designActions.get(page);
+        if (!action) return;
+        const hidden = page.closest('[hidden], [data-stack-hidden]');
+        if (hidden || refresh) {
+            action.controller?.abort();
+            action.controller = null;
+        }
+        if (hidden || action.controller) return;
+        const controller = action.controller = new AbortController();
+        action.button.disabled = true;
+        action.note.textContent = tt('common.busy.loading', 'Loading…');
+        root.BusyControl.track(action.button, () => checkLayout(action, controller.signal)).then(result => {
+            if (controller.signal.aborted || !page.isConnected) return;
+            action.feature = result.feature;
+            action.button.disabled = !result.feature;
+            action.note.textContent = result.reason || '';
+        }).catch(error => {
+            if (controller.signal.aborted) return;
+            console.error('[Design X-ray] Could not check the floor plans', error);
+            action.note.textContent = tt('panel.parcel.measurements.unavailable', 'Unavailable');
+        });
+    }
+
+    for (const event of ['proposedBuildingsUpdated', 'parcelFabricCommitted', 'planninggeometrychange']) {
+        root.addEventListener(event, () => queueMicrotask(() => {
+            doc.querySelectorAll(designPage).forEach(page => syncDesignXray(page.parentElement, true));
+        }));
+    }
+
     function mountDesign(body, instance) {
         const proposal = root.proposalStorage?.getProposal?.(instance?.id) || instance?.proposal;
-        if (!proposal?.geometry?.buildings?.length && !proposal?.buildingProposal?.buildings?.length) return null;
+        const previous = body?.querySelector(designPage);
+        designActions.get(previous)?.controller?.abort();
+        previous?.remove();
+        if (!body || !(proposal?.buildingProposal || proposal?.geometry?.buildings?.length || ['buildings', 'urban-rule'].includes(proposal?.goal))) return null;
         const cid = [instance?.serverId, root.DesignSync?.publishedCid?.(proposal, root.getBackendBase?.())].find(value => /^baf[a-z2-7]{56}$/.test(String(value || '')));
-        if (!body || !cid) return null;
-        body.querySelector(`:scope > [data-stack-page-key="${PAGE_KEY}"]`)?.remove();
         const page = el('div', 'building-ownership__page');
         page.dataset.stackPageKey = PAGE_KEY;
         page.dataset.stackPageLabel = t('building.flats', 'Flats');
+        const button = el('button', 'btn', tt('threeMode.controls.xray', 'X-ray'));
+        button.type = 'button';
+        button.disabled = true;
+        const note = el('span', 'sheet-note');
+        note.id = `${body.id || 'design'}-xray-note`;
+        note.setAttribute('role', 'status');
+        button.setAttribute('aria-describedby', note.id);
+        const action = { proposalId: proposal.proposalId ?? instance.id, button, note };
+        designActions.set(page, action);
+        button.addEventListener('click', () => {
+            if (!action.feature || root.BusyControl.isBusy(button)) return;
+            const links = root.BuildingUnitLinks;
+            const building = links.designBuildingOf(action.feature, root) || links.localDesignBuilding(action.feature);
+            const center = root.turf.centroid(action.feature).geometry.coordinates;
+            root.BusyControl.track(button, () => root.XrayControls.open({ scope: 'proposed', building, center })).catch(error => {
+                console.error('[Design X-ray] Could not open the building', error);
+                note.textContent = tt('panel.parcel.measurements.unavailable', 'Unavailable');
+            });
+        });
+        const controls = el('div', 'building-ownership__actions');
+        controls.append(button, note);
+        page.append(controls);
         body.append(page);
+        if (!cid) return;
+        const list = el('div');
+        page.append(list);
         const features = root.ClickStackHits?.featuresFor?.('designs', instance) || [];
-        return mountScope(page, { id: `design:${cid}`, city: canonicalCity(root.CityConfigManager?.getCurrentCityId?.() || root.resolveCurrentCityCode?.()), geometries: features.map(feature => feature.geometry), scope: { design: cid } });
+        return mountScope(page, { id: `design:${cid}`, city: canonicalCity(root.CityConfigManager?.getCurrentCityId?.() || root.resolveCurrentCityCode?.()), geometries: features.map(feature => feature.geometry), scope: { design: cid }, list });
     }
 
-    return Object.freeze({ ...pure, mount, mountDesign });
+    return Object.freeze({ ...pure, mount, mountDesign, syncDesignXray });
 });

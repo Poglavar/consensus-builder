@@ -9660,7 +9660,7 @@
             recordSuggestedSlice(feature, slice, planned.floors);
             if (result.floorPlans) {
                 // Addressed as its building: a stepped building as its first part, in every view.
-                const modelled = { type: 'Feature', geometry: slice.footprint.geometry, properties: {
+                const modelled = { type: 'Feature', id: owner.id, geometry: slice.footprint.geometry, properties: {
                     ...owner.properties, parcelId: slice.parcelId ?? owner.properties?.parcelId ?? null, floorPlans: result.floorPlans
                 } };
                 const group = await appendBuildingFloorPlans(modelled, buildingMaterial, result.summary.heightM);
@@ -9702,14 +9702,15 @@
 
     function registerApartmentBuilding(group, feature, nativeFeature, nativeReference) {
         const building = nativeReference || nativeApartmentBuilding(nativeFeature) || buildingUnitLinks.designBuildingOf(feature, window);
-        Object.assign(group.userData, { apartmentBuilding: building, apartmentModel: feature.properties.floorPlans });
+        Object.assign(group.userData, { apartmentBuilding: building, apartmentModel: feature.properties.floorPlans,
+            localApartmentBuilding: !building && feature.properties.proposalId != null ? buildingUnitLinks.localDesignBuilding(feature) : null });
     }
 
-    // The render key identifies an unpublished building inside this workspace. Only a
+    // The local selection key identifies an unpublished building inside this workspace. Only a
     // source address or published design revision can be shared or referenced by an offer.
     function apartmentSelectionKey(group) {
         const data = group?.userData;
-        return data?.apartmentBuilding || (data?.proposalId && data.floorPlanKey);
+        return data?.apartmentBuilding || data?.localApartmentBuilding || (data?.proposalId && data.floorPlanKey);
     }
 
     function apartmentBuildingForDesign(id) {
@@ -9759,8 +9760,7 @@
             if (apartmentsButton) apartmentsButton.hidden = true;
             return;
         }
-        const groups = floorPlanGroup.children.filter(group => group.visible && (group.userData.apartmentBuilding === apartmentAddress.building
-            || group.userData.floorPlanKey === apartmentAddress.building));
+        const groups = floorPlanGroup.children.filter(group => group.visible && ofChosenBuilding(group));
         const units = groups.flatMap(apartmentCatalog).sort((a, b) => a.level - b.level || a.ordinal - b.ordinal);
         // Keep the apartments panel hidden until the chosen building's floor plans have actually loaded
         // (the X-ray bar's progress indicator shows while layouts are still calculating).
@@ -10739,8 +10739,7 @@
         const view = getGeoCameraView();
         if (!view || !floorPlanGroup || !controls) return;
         const groups = floorPlanGroup.children.filter(group => group.visible && Array.isArray(group.userData.footprintLatLng));
-        const chosen = apartmentAddress && groups.find(group => group.userData.apartmentBuilding === apartmentAddress.building
-            || group.userData.floorPlanKey === apartmentAddress.building);
+        const chosen = groups.find(ofChosenBuilding);
         const nearest = groups.map(group => {
             const [lng, lat] = group.userData.footprintLatLng;
             return { group, distance: Math.hypot((lng - view.targetLng) * Math.cos(view.targetLat * Math.PI / 180), lat - view.targetLat) };
@@ -11040,6 +11039,7 @@
 
     function ofChosenBuilding(group) {
         return !!apartmentAddress && (group.userData.apartmentBuilding === apartmentAddress.building
+            || group.userData.localApartmentBuilding === apartmentAddress.building
             || group.userData.floorPlanKey === apartmentAddress.building);
     }
     // A building's cut: the open storey while it is the chosen building, or while none is chosen.
@@ -11223,9 +11223,16 @@
             window.BusyControl.track(xrayScopeButtons[scope], () => openXrayScope(scope));
         },
         scope: openXrayScope,
-        async open({ scope = 'built', building = null } = {}) {
+        async open({ scope = 'built', building = null, center = null } = {}) {
             if (scope === 'built' && window.__mapModeState?.desired === 'photo' && !await window.requestMapMode('model', { restoreView: getGeoCameraView() })) return;
             if (!isActive) return;
+            if (scope === 'proposed' && center) {
+                const view = getGeoCameraView();
+                if (view) {
+                    stopIntroAutoRotate();
+                    applyGeoCameraView({ ...view, targetLng: center[0], targetLat: center[1], pitchRad: -1.52, range: Math.min(view.range, XRAY_ZOOM_RANGE_M) });
+                }
+            }
             const work = scope !== xrayScope ? setXrayScope(scope) : Promise.resolve();
             if (building) setApartmentAddress({ building, unit: null, openFloor: false, storey: null });
             await work;

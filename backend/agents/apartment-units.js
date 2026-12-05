@@ -9,6 +9,7 @@
 // from X-ray's, in count as well as walls: an open issue (docs/developer-crowdfunding.md).
 import { createRequire } from 'node:module';
 import * as turf from '@turf/turf';
+import { frontendCityConfig } from '../scripts/lib/frontend-city-money.mjs';
 
 const require = createRequire(import.meta.url);
 const { context: plannerContext, generator: plannerGenerator } = require('../../frontend/vendor/interior-viewer/interior-planner.js');
@@ -18,6 +19,27 @@ const planYield = require('../../frontend/js/proposals/plan-yield.js');
 const buildingUse = require('../../frontend/js/building-use.js');
 
 const round6 = value => Math.round(value * 1e6) / 1e6;
+
+function planInterior(feature, measured, use, deps, options = {}) {
+    const rules = use ? buildingUse.layoutRules(use) : null;
+    return (deps.context || plannerContext).planBuilding(feature, {
+        turf: deps.turf || turf, generator: deps.generator || plannerGenerator, parcels: [], neighbours: [], roads: null,
+        heightM: measured.heightM, storeyFallbackM: measured.floorHeightM, owner: feature, ...(rules ? { rules } : {}), ...options
+    });
+}
+
+// Test the footprint and storeys actually going to the index. A long sliver can meet an area
+// threshold and still have no room for a stair core. Check every wing the planner produces.
+export function agentDesignFitsLayout(content, city) {
+    const features = planYield.buildingFeaturesOf(content);
+    const region = plannerContext.regionOf(frontendCityConfig(city));
+    return features.length > 0 && features.every(feature => {
+        const measured = planYield.measureBuilding(feature, content.buildingProposal, {});
+        if (!(measured.heightM > 0)) return false;
+        const planned = planInterior(feature, measured, buildingUse.statedUse(feature.properties), {}, { roads: [], region });
+        return planned.slices.length > 0 && planned.slices.every(slice => slice.result?.floorPlans?.storeys?.length > 0);
+    });
+}
 
 /**
  * Every apartment of one building of a published design, ground floor up.
@@ -37,11 +59,7 @@ export function designApartments({ designCid, content, buildingIndex = 0, deps =
     const use = buildingUse.statedUse(feature.properties || {});
     if (!(measured.heightM > 0)) return { xrayBuilding, at, apartments: [], reason: 'no-height' };
     if (use && !buildingUse.housesPeople(use)) return { xrayBuilding, at, apartments: [], reason: 'not-housing' };
-    const rules = use ? buildingUse.layoutRules(use) : null;
-    const planned = (deps.context || plannerContext).planBuilding(feature, {
-        turf: deps.turf || turf, generator: deps.generator || plannerGenerator, parcels: [], neighbours: [], roads: null,
-        heightM: measured.heightM, storeyFallbackM: measured.floorHeightM, owner: feature, ...(rules ? { rules } : {})
-    });
+    const planned = planInterior(feature, measured, use, deps);
     const apartments = [];
     // A building in wings numbers each storey across its wings in order, as X-ray does (building-unit-links.js storeyStarts).
     const starts = unitLinks.storeyStarts(planned.slices.map(slice => slice.result?.floorPlans || null));
