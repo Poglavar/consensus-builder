@@ -31,10 +31,14 @@
     // Around the buildings of a window: as far as their outlines may be slid, and a little more.
     const PAD_M = 10;
     // Sliding outlines onto roofs (registration): how far each way, what counts as roof, the share of
-    // cells on roofs above which outlines are left where they are, and what a slide has to gain.
+    // cells on roofs above which outlines are left where they are (roofs overhang their walls and
+    // their edge cells are half ground, so outlines 2 m off still stand 85% on them), and what a
+    // slide has to gain.
     const REGISTER_REACH_M = 8;
     const REGISTER_ON_ROOF_M = 2;
-    const REGISTER_KEEP = 0.85;
+    const REGISTER_KEEP = 0.95;
+    // An outline says something of its roof only when this share of it stands on one.
+    const ROOF_SEEN = 0.85;
     const REGISTER_GAIN = 0.05;
     // An outline has a say in the slide only when it already stands partly on a roof, and a slide
     // needs this many such outlines: one drawn where nothing stands must not be slid onto a neighbour.
@@ -44,16 +48,17 @@
     // cells the roof above the step must hold.
     const STEP_M = 1;
     const MAIN_SHARE = 0.35;
-    // Flat or pitched (roofShapes): the rise per metre in from the roofscape's edge that makes a roof
-    // pitched, the rise below which its walls reach its top, how well a line must fit, and where the
-    // reading starts and what it needs.
-    const PITCHED_SLOPE = 0.25;
-    const FLAT_SLOPE = 0.12;
-    const SLOPE_FIT_RMS_M = 0.6;
-    const SLOPE_FROM_M = 1.75;
-    const SLOPE_BIN_M = 0.5;
-    const SLOPE_MIN_BINS = 3;
-    const FLAT_SPREAD_M = 0.6;
+    // A roof's edge and form (roofShapes). A roof is followed from its top across neighbouring cells
+    // that differ by at most ROOF_STEP_M a metre (a slope of about 39°; in a 1 m surface a wall
+    // reads as a steeper ramp), and its edge is where a neighbour stands WALL_DROP_M or more lower.
+    // Its top less its edge is its rise: PITCHED_RISE_M or more is a pitched roof, under FLAT_RISE_M
+    // one whose walls reach its top, and more than MAX_ROOF_RISE_M is no roof's rise (a lower
+    // structure was followed too), so nothing is said.
+    const ROOF_STEP_M = 0.8;
+    const WALL_DROP_M = 1.5;
+    const PITCHED_RISE_M = 1.2;
+    const FLAT_RISE_M = 0.8;
+    const MAX_ROOF_RISE_M = 3.2;
     // A pitched roof's highest cells lie this far in from the edge, as a share of the deepest cell.
     const RIDGE_INSIDE = 0.5;
 
@@ -299,79 +304,80 @@
         return { east: chosen.dc * grid.pixel, north: -chosen.dr * grid.pixel, onRoofBefore: before, onRoofAfter: chosen.value };
     }
 
-    // Whether each roof rises from its edge, and from what height. The buildings of a window are taken
-    // together as one roofscape (each building's roof proper, mainRoof), so the wall between two houses
-    // of a terrace is not an edge. Every roof cell gets its distance in from the roofscape's edge (a
-    // two-pass chamfer over the grid), and for each SLOPE_BIN_M of distance the low quartile of a
-    // building's heights is its roof that far from an eave: cells further along a gable stand higher
-    // and are not what is read. The first ring of cells may be half roof, half ground, and is left
-    // out (SLOPE_FROM_M). A line through those points is the roof's slope from its edge: rising
-    // PITCHED_SLOPE or more per metre, the roof is pitched and the line's height at the edge is its
-    // eaves; FLAT_SLOPE or less (level, or falling inward behind a parapet), its walls reach its top.
-    // In between, where the line fits badly (a stepped building) or with too few cells to tell,
-    // nothing is said: a building too small or narrow for a line is called flat only when its roof
-    // barely varies (FLAT_SPREAD_M). `outlines`: metric polygons per building, where they are measured.
-    // Per building { roof: 'pitched' | 'flat' | null, eaveM (pitched only), slope } or null (too few
-    // cells, or an outline less than REGISTER_KEEP on a roof).
+    // Where each building's walls end, and whether its roof rises above them. A building's roof is
+    // followed from its top quarter of cells across neighbouring cells of its outline that differ by
+    // at most ROOF_STEP_M a metre: a roof slopes, a wall drops, so what is reached is the roof itself,
+    // and a garage, a lean-to or the yard beside it is not. Its edge is its cells with a neighbour
+    // standing WALL_DROP_M or more lower: a wall falls away there. The roof of the next house in a
+    // terrace is no such neighbour, so a party wall is not an edge, whether or not that house was
+    // asked about. The edge's middle height is where the walls end (`eaveM`): the eaves of a pitched
+    // roof, less the half cell its slope rises before the first cell's centre; the parapet of a roof
+    // falling inward behind one; the top of a flat roof. The roof's top less its edge is its rise
+    // (`riseM`): PITCHED_RISE_M or more with its highest cells away from the edge (RIDGE_INSIDE) is
+    // 'pitched'; under FLAT_RISE_M is 'flat'; between, the eaves stand and the form is not said.
+    // Nothing at all is said (null eaves) of a roof that rises more than MAX_ROOF_RISE_M, whose
+    // highest cells stand at its edge (a taller front over a lower back), or that is too small a
+    // part of its outline to be its roof (MAIN_SHARE, MIN_CELLS). `outlines`: metric polygons per
+    // building, where they are measured. Per building { roof: 'pitched' | 'flat' | null, eaveM,
+    // riseM } or null (too few cells, or an outline less than ROOF_SEEN on a roof).
     function roofShapes(outlines, grid) {
-        const { width, height: rows, pixel } = grid, mask = new Uint8Array(width * rows);
-        const members = outlines.map(polygons => {
-            const cells = cellsInside(polygons, grid).filter(([col, row]) => Number.isFinite(grid.values[row * width + col]));
+        const { width, height: rows, pixel, values } = grid;
+        const NEAR = [[1, 0], [-1, 0], [0, 1], [0, -1]], AROUND = [...NEAR, [1, 1], [1, -1], [-1, 1], [-1, -1]];
+        const unsaid = { roof: null, eaveM: null, riseM: null };
+        return outlines.map(polygons => {
+            const cells = cellsInside(polygons, grid).map(([col, row]) => row * width + col).filter(index => Number.isFinite(values[index]));
             if (cells.length < MIN_CELLS) return null;
             // An outline that does not stand on its roof (drawn off it and not slid) says nothing of the roof.
-            if (cells.filter(([col, row]) => grid.values[row * width + col] >= REGISTER_ON_ROOF_M).length < REGISTER_KEEP * cells.length) return null;
-            const { cut } = mainRoof(cells.map(([col, row]) => grid.values[row * width + col]));
-            const roof = cells.filter(([col, row]) => grid.values[row * width + col] >= Math.max(cut, MIN_ROOF_HEIGHT_M));
-            for (const [col, row] of roof) mask[row * width + col] = 1;
-            return roof;
-        });
-        // Distance, in cells, from each roof cell to the nearest cell that is not roof.
-        const distance = new Float32Array(width * rows), FAR = 1e6, DIAGONAL = Math.SQRT2;
-        const at = (col, row) => (col < 0 || row < 0 || col >= width || row >= rows ? 0 : distance[row * width + col]);
-        for (let i = 0; i < distance.length; i++) distance[i] = mask[i] ? FAR : 0;
-        for (let row = 0; row < rows; row++) for (let col = 0; col < width; col++) {
-            if (!mask[row * width + col]) continue;
-            distance[row * width + col] = Math.min(distance[row * width + col], at(col - 1, row) + 1, at(col, row - 1) + 1, at(col - 1, row - 1) + DIAGONAL, at(col + 1, row - 1) + DIAGONAL);
-        }
-        for (let row = rows - 1; row >= 0; row--) for (let col = width - 1; col >= 0; col--) {
-            if (!mask[row * width + col]) continue;
-            distance[row * width + col] = Math.min(distance[row * width + col], at(col + 1, row) + 1, at(col, row + 1) + 1, at(col + 1, row + 1) + DIAGONAL, at(col - 1, row + 1) + DIAGONAL);
-        }
-        return members.map(roof => {
-            if (!roof) return null;
-            const heights = roof.map(([col, row]) => grid.values[row * width + col]);
-            const depths = roof.map(([col, row]) => distance[row * width + col] * pixel);
-            const bins = new Map();
-            roof.forEach((cell, index) => {
-                const d = depths[index];
-                if (d < SLOPE_FROM_M) return;
-                const key = Math.round(d / SLOPE_BIN_M);
-                if (!bins.has(key)) bins.set(key, []);
-                bins.get(key).push([d, heights[index]]);
-            });
-            const points = [...bins.values()].filter(bin => bin.length >= 2).map(bin => [bin.reduce((sum, [d]) => sum + d, 0) / bin.length,
-                bin.length >= 4 ? percentile(bin.map(([, h]) => h), 25) : Math.min(...bin.map(([, h]) => h))]);
-            if (points.length < SLOPE_MIN_BINS) {
-                const spread = percentile(heights, 90) - percentile(heights, 10);
-                return { roof: heights.length && spread < FLAT_SPREAD_M ? 'flat' : null, eaveM: null, slope: null };
+            if (cells.filter(index => values[index] >= REGISTER_ON_ROOF_M).length < ROOF_SEEN * cells.length) return null;
+            const inside = new Set(cells), from = percentile(cells.map(index => values[index]), 75);
+            const body = new Set(cells.filter(index => values[index] >= from)), queue = [...body];
+            while (queue.length) {
+                const index = queue.pop(), col = index % width, row = (index - col) / width;
+                for (const [dc, dr] of AROUND) {
+                    const c = col + dc, r = row + dr, next = r * width + c;
+                    if (c < 0 || r < 0 || c >= width || r >= rows || !inside.has(next) || body.has(next)) continue;
+                    if (values[next] < MIN_ROOF_HEIGHT_M || Math.abs(values[next] - values[index]) > ROOF_STEP_M * pixel * Math.hypot(dc, dr)) continue;
+                    body.add(next);
+                    queue.push(next);
+                }
             }
-            // Least squares: height = level + slope × distance.
-            const n = points.length, meanD = points.reduce((sum, [d]) => sum + d, 0) / n, meanH = points.reduce((sum, [, h]) => sum + h, 0) / n;
-            const varD = points.reduce((sum, [d]) => sum + (d - meanD) ** 2, 0);
-            const slope = varD > 0 ? points.reduce((sum, [d, h]) => sum + (d - meanD) * (h - meanH), 0) / varD : 0;
-            const level = meanH - slope * meanD;
-            const rms = Math.sqrt(points.reduce((sum, [d, h]) => sum + (h - level - slope * d) ** 2, 0) / n);
-            if (rms > SLOPE_FIT_RMS_M) return { roof: null, eaveM: null, slope };
-            if (slope <= FLAT_SLOPE) return { roof: 'flat', eaveM: null, slope };
-            if (slope < PITCHED_SLOPE) return { roof: null, eaveM: null, slope };
+            if (body.size < MIN_CELLS || body.size < MAIN_SHARE * cells.length) return unsaid;
+            const roofCells = [...body];
+            const edge = roofCells.filter(index => {
+                const col = index % width, row = (index - col) / width;
+                return NEAR.some(([dc, dr]) => {
+                    const c = col + dc, r = row + dr;
+                    if (c < 0 || r < 0 || c >= width || r >= rows) return false;
+                    const beside = values[r * width + c];
+                    return Number.isFinite(beside) && values[index] - beside >= WALL_DROP_M;
+                });
+            });
+            if (edge.length < 4) return unsaid;
+            const heights = roofCells.map(index => values[index]);
+            const level = percentile(edge.map(index => values[index]), 50), riseM = percentile(heights, RIDGE_PERCENTILE) - level;
+            if (riseM > MAX_ROOF_RISE_M) return { ...unsaid, riseM };
+            if (riseM < PITCHED_RISE_M) return { roof: riseM < FLAT_RISE_M ? 'flat' : null, eaveM: level, riseM };
+            // How far, in cells, each roof cell lies in from the edge (over the roof, by steps to neighbours).
+            const depth = new Map(edge.map(index => [index, 0]));
+            for (let front = edge, next = []; front.length; front = next, next = []) {
+                for (const index of front) {
+                    const col = index % width, row = (index - col) / width;
+                    for (const [dc, dr] of AROUND) {
+                        const beside = (row + dr) * width + col + dc;
+                        if (!body.has(beside) || depth.has(beside)) continue;
+                        depth.set(beside, depth.get(index) + 1);
+                        next.push(beside);
+                    }
+                }
+            }
             // A roof that rises from its edge has its top away from the edge. One whose highest cells
-            // stand at it (a parapet, a taller front over a lower back) is not read as pitched.
-            const high = percentile(heights, 85), deepest = Math.max(...depths);
-            const ridgeDepth = percentile(depths.filter((d, index) => heights[index] >= high), 50);
-            if (!(ridgeDepth >= RIDGE_INSIDE * deepest)) return { roof: null, eaveM: null, slope };
-            // The edge of the roof lies about half a cell inside the first cell that is not roof.
-            const eaveM = level + slope * 0.5 * pixel;
-            return eaveM >= MIN_ROOF_HEIGHT_M ? { roof: 'pitched', eaveM, slope } : { roof: null, eaveM: null, slope };
+            // stand at it (a taller front over a lower back) is not read at all.
+            const high = percentile(heights, 85), depths = roofCells.map(index => depth.get(index) ?? 0);
+            const ridgeDepth = percentile(depths.filter((value, index) => heights[index] >= high), 50), deepest = Math.max(...depths);
+            if (!(deepest >= 1 && ridgeDepth >= RIDGE_INSIDE * deepest)) return { ...unsaid, riseM };
+            // An edge cell's centre lies about half a cell in from the wall: the roof has risen that far already.
+            const eaveM = level - 0.5 * riseM / Math.max(ridgeDepth, 1);
+            return eaveM >= MIN_ROOF_HEIGHT_M ? { roof: 'pitched', eaveM, riseM } : { ...unsaid, riseM };
         });
     }
 
@@ -487,13 +493,14 @@
     }
     const dayOf = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : null;
 
-    // A building's measurement with what its roof is: `roof` ('pitched' or 'flat') where the survey can
-    // tell, a pitched roof's eaves in place of the percentile's, and `slidM` ([east, north]) when the
-    // window's outlines were measured away from where they are drawn.
+    // A building's measurement with what was read of its roof: where its walls end in place of the
+    // percentile's eave (`eaveM`, then `eaveRead: true`; never above its height), `roof` ('pitched'
+    // or 'flat') where the survey can tell, and `slidM` ([east, north]) when the window's outlines
+    // were measured away from where they are drawn.
     function withRoof(result, shape, slide) {
         if (!finite(result?.heightM)) return result;
-        const pitched = shape?.roof === 'pitched' && finite(shape.eaveM) && shape.eaveM < result.heightM;
-        return { ...result, ...(pitched ? { eaveM: shape.eaveM } : {}), roof: shape?.roof === 'pitched' ? (pitched ? 'pitched' : null) : shape?.roof ?? null,
+        const read = finite(shape?.eaveM);
+        return { ...result, ...(read ? { eaveM: Math.min(shape.eaveM, result.heightM), eaveRead: true } : {}), roof: read ? shape.roof ?? null : null,
             ...(slide && (slide.east || slide.north) ? { slidM: [slide.east, slide.north] } : {}) };
     }
 
@@ -597,13 +604,13 @@
 
     // A building record with a survey's measured height in place of whatever height its own source gave
     // (a tagged height, storeys × 3 m or an estimate): `height_m` (which the footprint pool and rule
-    // terms read as measured) and `height_survey`, the evidence. Where the survey reads the roof, the
-    // record states its eaves as the building facts do (`eave_m`: a pitched roof's from its slope, a
-    // flat roof's at its top). A stated storey count stays as it is.
+    // terms read as measured) and `height_survey`, the evidence. Where the survey read the roof's edge
+    // (`eaveRead`), the record states its eaves as the building facts do (`eave_m`: where its walls
+    // end). A stated storey count stays as it is.
     function withMeasuredHeight(record, result) {
         if (!finite(result?.heightM)) return record;
         const roof = result.roof === 'pitched' || result.roof === 'flat' ? result.roof : null;
-        const eaves = roof === 'pitched' && finite(result.eaveM) ? result.eaveM : roof === 'flat' ? result.heightM : null;
+        const eaves = result.eaveRead === true && finite(result.eaveM) ? result.eaveM : null;
         const evidence = { id: result.survey?.id || null, name: result.survey?.name || null, eaveM: finite(result.eaveM) ? result.eaveM : null,
             confidence: result.confidence, surveyedFrom: result.surveyedFrom || null, surveyedTo: result.surveyedTo || null,
             ...(roof ? { roof } : {}), ...(Array.isArray(result.slidM) ? { slidM: result.slidM } : {}) };

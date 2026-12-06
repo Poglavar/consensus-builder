@@ -86,9 +86,9 @@
                     surveyedFrom: result.surveyedFrom || null, surveyedTo: result.surveyedTo || null, ...(roof ? { roof } : {}),
                     ...(Array.isArray(result.slidM) ? { slidM: result.slidM } : {}) };
                 const row = field => ({ building: key, field, basis: 'measured', asOf: evidence.surveyedTo, detail: { survey: evidence } });
-                // The eaves are stated only where the roof was read: a pitched roof's from its slope, a flat
-                // roof's at its top. The percentile's eave of a roof not read stays evidence.
-                const eaves = roof === 'pitched' ? evidence.eaveM : roof === 'flat' ? result.heightM : null;
+                // The eaves are stated only where the survey read the roof's edge (`eaveRead`): where the
+                // building's walls end. The percentile's eave of a roof not read stays evidence.
+                const eaves = result.eaveRead === true ? evidence.eaveM : null;
                 return [{ ...row('height_m'), value: result.heightM }, ...(eaves !== null ? [{ ...row('eave_m'), value: eaves }] : [])];
             };
             // A survey service that refused for being asked too often clears in about two minutes.

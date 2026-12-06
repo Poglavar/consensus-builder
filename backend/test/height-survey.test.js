@@ -88,35 +88,40 @@ describe('a roof read from the survey', () => {
         expect(survey.registration(middle, grid)).toMatchObject({ east: 0, north: -3, onRoofAfter: 1 });
     });
 
-    it('reads a gabled and a hipped roof as pitched with their eaves, and a flat roof and a butterfly behind its parapet as walls that reach the top', () => {
+    it('reads where the walls end under a gabled, a hipped and a flat roof, and behind the parapet of a butterfly roof', () => {
         const boxes = { gabled: [10, 10, 20, 18], hipped: [30, 10, 40, 20], flat: [50, 10, 60, 20] };
         const grid = scene(70, 30, ...Object.entries(boxes).map(([kind, box]) => roof(kind, box)));
         const [gabled, hipped, flat] = survey.roofShapes(Object.values(boxes).map(box => outline(...box)), grid);
+        // Eaves drawn at 5.3 m: read within half a metre on a 1 m grid, and the roof rises above them.
         expect(gabled.roof).toBe('pitched');
-        expect(gabled.eaveM).toBeGreaterThan(5.3 - 0.4);
-        expect(gabled.eaveM).toBeLessThan(5.3 + 0.4);
-        expect(gabled.slope).toBeCloseTo(0.7, 1);
+        expect(Math.abs(gabled.eaveM - 5.3)).toBeLessThan(0.5);
+        expect(gabled.riseM).toBeGreaterThan(1.2);
         expect(hipped.roof).toBe('pitched');
-        expect(Math.abs(hipped.eaveM - 5.3)).toBeLessThan(0.4);
-        expect(flat).toMatchObject({ roof: 'flat', eaveM: null });
-        // A terrace of four butterfly roofs between party walls: each falls inward from its parapets.
+        expect(Math.abs(hipped.eaveM - 5.3)).toBeLessThan(0.5);
+        // A flat roof's walls end at its top.
+        expect(flat.roof).toBe('flat');
+        expect(flat.eaveM).toBeCloseTo(9, 6);
+        // A terrace of four butterfly roofs between party walls: each falls inward from its parapets, at 12 m.
         const terrace = [0, 1, 2, 3].map(index => [10 + index * 6, 10, 16 + index * 6, 22]);
         const butterflies = survey.roofShapes(terrace.map(box => outline(...box)), scene(50, 32, roof('butterfly', [10, 10, 34, 22], { top: 12 })));
         expect(butterflies.map(shape => shape.roof)).toEqual(['flat', 'flat', 'flat', 'flat']);
+        butterflies.forEach(shape => expect(Math.abs(shape.eaveM - 12)).toBeLessThan(0.5));
     });
 
-    it('reads the houses of a gabled terrace together, and says nothing of one narrow house measured alone', () => {
+    it('does not take the wall between two houses of a terrace for an edge, also when one house is measured alone', () => {
         // Four houses 5 m wide and 10 m deep under one roof, ridge along the row.
         const grid = scene(50, 30, roof('gabled', [10, 10, 30, 20]));
         const houses = [0, 1, 2, 3].map(index => outline(10 + index * 5, 10, 15 + index * 5, 20));
         const together = survey.roofShapes(houses, grid);
         expect(together.map(shape => shape.roof)).toEqual(['pitched', 'pitched', 'pitched', 'pitched']);
-        together.forEach(shape => expect(Math.abs(shape.eaveM - 5.3)).toBeLessThan(0.4));
-        // Alone, its party walls read as edges and it is too narrow for a line: undecided, never a guess.
-        expect(survey.roofShapes([houses[1]], grid)[0]).toMatchObject({ roof: null, eaveM: null });
+        together.forEach(shape => expect(Math.abs(shape.eaveM - 5.3)).toBeLessThan(0.5));
+        // Alone: the next house's roof stands as high, so nothing falls away at the party wall.
+        const [alone] = survey.roofShapes([houses[1]], grid);
+        expect(alone.roof).toBe('pitched');
+        expect(alone.eaveM).toBeCloseTo(together[1].eaveM, 6);
     });
 
-    it('reads a house with its garage in the same outline by the house, and nothing where the outline is off its roof', () => {
+    it('reads a house with its garage in the same outline by the house, and nothing where the outline is off its roof or the roof is too steep to follow', () => {
         // A gabled house with a flat garage, 2.6 m high, against its east wall, drawn as one outline.
         const grid = scene(40, 30, roof('gabled', [10, 10, 20, 18]), roof('flat', [20, 10, 24, 18], { top: 2.6 }));
         const [shape] = survey.roofShapes([outline(10, 10, 24, 18)], grid);
@@ -124,22 +129,64 @@ describe('a roof read from the survey', () => {
         expect(Math.abs(shape.eaveM - 5.3)).toBeLessThan(0.5);
         // The same house drawn 4 m off: a third of the outline is garden, and nothing is said.
         expect(survey.roofShapes([outline(14, 14, 24, 22)], scene(40, 30, roof('gabled', [10, 10, 20, 18])))).toEqual([null]);
+        // A roof rising 1.5 m a metre is not told from a wall on a 1 m grid: its eaves are not read.
+        const [steep] = survey.roofShapes([outline(10, 10, 20, 18)], scene(40, 30, roof('gabled', [10, 10, 20, 18], { slope: 1.5 })));
+        expect(steep).toMatchObject({ roof: null, eaveM: null });
     });
 
-    it('writes the roof into a building\'s measurement: a pitched roof\'s eaves, and how far its outline was slid', () => {
+    // Real roofs: heights above ground from the Environment Agency's 1 m LiDAR over six houses of
+    // Cranbourne Drive, Harrow (hipped semis of the 1930s) and the sixteen of Packington Street 25–40,
+    // Islington (terraces behind parapets), with their OpenStreetMap outlines in the survey's metres.
+    const realRoofs = name => {
+        const saved = JSON.parse(readFileSync(new URL(`./fixtures/height-survey/${name}-roofs.json`, import.meta.url), 'utf8'));
+        return { grid: { ...saved, values: Float32Array.from(saved.values.map(value => value ?? NaN)) }, outlines: saved.outlines.map(({ ring }) => [[ring]]) };
+    };
+
+    it('slides the outlines of Cranbourne Drive 2 m onto their roofs and reads the houses\' eaves there', () => {
+        const { grid, outlines } = realRoofs('cranbourne');
+        const slide = survey.registration(outlines, grid);
+        expect(slide).toMatchObject({ east: -2, north: -1 });
+        expect(slide.onRoofAfter - slide.onRoofBefore).toBeGreaterThan(0.05);
+        const moved = outlines.map(polygons => polygons.map(rings => rings.map(ring => ring.map(([x, y]) => [x + slide.east, y + slide.north]))));
+        const shapes = survey.roofShapes(moved, grid);
+        expect(shapes.map(shape => shape.roof)).toEqual(new Array(6).fill('pitched'));
+        // Two-storey houses with eaves a little over 5 m: five of the six read between 5 and 6.3 m. The
+        // sixth reads lower, a lower roof beside it followed with the house's.
+        expect(shapes.filter(shape => shape.eaveM > 5 && shape.eaveM < 6.3)).toHaveLength(5);
+        // As drawn, two of the outlines stand too little on their roofs to be read at all.
+        expect(survey.roofShapes(outlines, grid).filter(shape => shape === null)).toHaveLength(2);
+    });
+
+    it('leaves the outlines of Packington Street where they are and reads its walls up to their parapets', () => {
+        const { grid, outlines } = realRoofs('packington');
+        expect(survey.registration(outlines, grid)).toMatchObject({ east: 0, north: 0 });
+        const shapes = survey.roofShapes(outlines, grid);
+        const read = shapes.filter(shape => shape.eaveM !== null);
+        expect(read).toHaveLength(15);
+        // Four storeys to the parapet, 12 to 13.6 m; party walls and chimney stacks stand up to 1.8 m above it.
+        for (const shape of read) {
+            expect(shape.eaveM).toBeGreaterThan(11.9);
+            expect(shape.eaveM).toBeLessThan(13.7);
+            expect(shape.riseM).toBeLessThan(1.8);
+        }
+        expect(shapes.filter(shape => shape.roof === 'flat').length).toBeGreaterThanOrEqual(9);
+    });
+
+    it('writes what was read of the roof into a building\'s measurement: where its walls end, and how far its outline was slid', () => {
         const measured = { heightM: 8.8, eaveM: 7.9, confidence: 'high' };
-        expect(survey.withRoof(measured, { roof: 'pitched', eaveM: 5.3, slope: 0.7 }, { east: -4, north: 3 })).toMatchObject({ heightM: 8.8, eaveM: 5.3, roof: 'pitched', slidM: [-4, 3] });
-        expect(survey.withRoof(measured, { roof: 'flat', eaveM: null, slope: 0 }, { east: 0, north: 0 })).toEqual({ ...measured, roof: 'flat' });
+        expect(survey.withRoof(measured, { roof: 'pitched', eaveM: 5.3, riseM: 2.6 }, { east: -4, north: 3 })).toEqual({ ...measured, eaveM: 5.3, eaveRead: true, roof: 'pitched', slidM: [-4, 3] });
+        // A roof whose form is not said still has its walls' end read; one not read keeps the percentile's eave, unmarked.
+        expect(survey.withRoof(measured, { roof: null, eaveM: 8.1, riseM: 1 }, { east: 0, north: 0 })).toEqual({ ...measured, eaveM: 8.1, eaveRead: true, roof: null });
+        expect(survey.withRoof(measured, { roof: null, eaveM: null, riseM: 3.6 }, { east: 0, north: 0 })).toEqual({ ...measured, roof: null });
         expect(survey.withRoof(measured, null, { east: 0, north: 0 })).toEqual({ ...measured, roof: null });
-        // Eaves above the top are no eaves, and a building not measured stays as it is.
-        expect(survey.withRoof(measured, { roof: 'pitched', eaveM: 9.5, slope: 0.7 }, null)).toEqual({ ...measured, roof: null });
-        expect(survey.withRoof({ rejection: 'no-building-seen' }, { roof: 'flat' }, { east: 2, north: 0 })).toEqual({ rejection: 'no-building-seen' });
-        // On a building record: the eaves as the building facts state them, only where the roof was read
-        // (a pitched roof's from its slope, a flat roof's at its top), and the reading as evidence.
-        const record = survey.withMeasuredHeight({ id: 'w1', height_m: null }, { ...measured, eaveM: 5.3, roof: 'pitched', slidM: [-4, 3], survey: { id: 's', name: 'S' } });
+        // Eaves are never above the top, and a building not measured stays as it is.
+        expect(survey.withRoof(measured, { roof: 'flat', eaveM: 9.1, riseM: 0.2 }, null)).toMatchObject({ eaveM: 8.8, eaveRead: true, roof: 'flat' });
+        expect(survey.withRoof({ rejection: 'no-building-seen' }, { roof: 'flat', eaveM: 9 }, { east: 2, north: 0 })).toEqual({ rejection: 'no-building-seen' });
+        // On a building record: the eaves as the building facts state them, only where the roof's edge
+        // was read, and the reading as evidence. The roof's shape is never the survey's to state.
+        const record = survey.withMeasuredHeight({ id: 'w1', height_m: null }, { ...measured, eaveM: 5.3, eaveRead: true, roof: 'pitched', slidM: [-4, 3], survey: { id: 's', name: 'S' } });
         expect(record).toMatchObject({ height_m: 8.8, eave_m: 5.3, height_survey: { roof: 'pitched', slidM: [-4, 3], eaveM: 5.3 } });
         expect(record).not.toHaveProperty('roof_shape');
-        expect(survey.withMeasuredHeight({ id: 'w3' }, { ...measured, roof: 'flat', survey: { id: 's', name: 'S' } })).toMatchObject({ height_m: 8.8, eave_m: 8.8 });
         const unread = survey.withMeasuredHeight({ id: 'w2' }, { ...measured, roof: null, survey: { id: 's', name: 'S' } });
         expect(unread).not.toHaveProperty('eave_m');
         expect(unread.height_survey.eaveM).toBe(7.9);
@@ -164,10 +211,11 @@ describe('height survey', () => {
         const house = results.get('house');
         expect(house.heightM).toBeCloseTo(9.1646, 2);
         expect(house).toMatchObject({ confidence: 'high', survey: { id: EA.id }, surveyedFrom: '2017-12-07', surveyedTo: '2018-01-24' });
-        // The measurer also reads the roof: this one rises a third of a metre a metre from its edge, so
-        // it is pitched and its eaves are where that slope meets the edge, below the percentile's.
+        // The measurer also reads the roof's edge: this roof rises 1.3 m above where its walls end, so
+        // it is pitched, and its eaves are read there, below the percentile's.
         expect(house.roof).toBe('pitched');
-        expect(house.eaveM).toBeCloseTo(7.82, 1);
+        expect(house.eaveRead).toBe(true);
+        expect(house.eaveM).toBeCloseTo(7.75, 1);
         // One outline alone is never slid.
         expect(house).not.toHaveProperty('slidM');
     });

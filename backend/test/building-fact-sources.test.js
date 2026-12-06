@@ -26,14 +26,16 @@ const session = (table, options = {}) => {
 };
 
 describe('a roof the survey reads', () => {
-    it('states the eaves only where it read the roof, and never the roof\'s shape, which stays its source\'s word', async () => {
-        const table = { 'osm:w1': { ...MEASURED, eaveM: 5.3, roof: 'pitched', slidM: [-4, 3] }, 'osm:w2': { ...MEASURED, roof: 'flat' }, 'osm:w3': { ...MEASURED, roof: null } };
+    it('states the eaves only where it read the roof\'s edge, and never the roof\'s shape, which stays its source\'s word', async () => {
+        // The measurer marks eaves it read from the roof's edge (`eaveRead`); without the mark `eaveM` is the percentile's.
+        const table = { 'osm:w1': { ...MEASURED, eaveM: 5.3, eaveRead: true, roof: 'pitched', slidM: [-4, 3] },
+            'osm:w2': { ...MEASURED, eaveM: 8.3, eaveRead: true, roof: 'flat' }, 'osm:w3': { ...MEASURED, roof: null } };
         const { facts } = session(table);
         const answer = await facts.get(['w1', 'w2', 'w3'].map(id => ({ key: `osm:${id}`, geometry: square(-0.39, 51.58), record: feature(id) })), ['eave_m']);
         // A pitched roof's eaves from its slope, with what the survey read and how far it slid the outline as evidence.
         expect(answer.get('osm:w1').eave_m).toMatchObject({ state: 'known', value: 5.3, fact: { basis: 'measured', sourceId: SURVEY.id, detail: { survey: { roof: 'pitched', slidM: [-4, 3] } } } });
-        // A flat roof's eaves are its top. A roof it could not read has no eaves stated: the percentile's 5.9 m stays evidence.
-        expect(answer.get('osm:w2').eave_m).toMatchObject({ state: 'known', value: 8.49 });
+        // A flat roof's walls end at its edge, near its top. A roof it could not read has no eaves stated: the percentile's 5.9 m stays evidence.
+        expect(answer.get('osm:w2').eave_m).toMatchObject({ state: 'known', value: 8.3 });
         expect(answer.get('osm:w3').eave_m.state).toBe('unknown');
         expect(Sources.adapters['wcs-surface-terrain'](SURVEY, { measure: async () => new Map() }).fields).toEqual(['height_m', 'eave_m']);
         const fields = ['height_m', 'storeys', 'eave_m'];
