@@ -18,7 +18,8 @@
         /^\/agreements\/.+$/,     // /agreements/<cid> (js/agreement-sync.js)
         /^\/plans\/[^/]+\/?$/,   // /plans/<cid> (js/named-plans.js)
         /^\/parcel\/.+$/,         // /parcel/<id> (js/parcels/route.js)
-        /^\/bets\/.+$/            // /bets/<account> (js/bets/bets-link.js; nginx proxies it first)
+        /^\/bets\/.+$/,           // /bets/<account> (js/bets/bets-link.js; nginx proxies it first)
+        /^\/monitors\/?$/         // the list of monitored areas (js/area-monitor/routing.js)
     ]);
     // Area-monitor links append /monitors/<n> to any app path (js/area-monitor/routing.js).
     const MONITOR_SUFFIX = /\/monitors\/\d+\/?$/;

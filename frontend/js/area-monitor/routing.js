@@ -2,6 +2,8 @@
     'use strict';
 
     const MONITOR_ROUTE_REGEX = /\/monitors\/(\d+)\/?$/;
+    // /monitors/ on its own: the list of monitored areas (the Activity sheet's Watched tab).
+    const MONITOR_LIST_ROUTE_REGEX = /^\/monitors\/?$/;
 
     function nowMs() {
         return (global.performance && typeof global.performance.now === 'function')
@@ -13,10 +15,24 @@
         return Number(value.toFixed(2));
     }
 
+    // The app path a monitor link is appended to: the list route is the map itself, so a monitor
+    // opened from /monitors/ is /monitors/<n>, not /monitors/monitors/<n>.
     function getBasePath() {
         const path = window.location.pathname.replace(MONITOR_ROUTE_REGEX, '');
-        if (!path) return '/';
+        if (!path || MONITOR_LIST_ROUTE_REGEX.test(path)) return '/';
         return path;
+    }
+
+    function isMonitorListRoute() {
+        return MONITOR_LIST_ROUTE_REGEX.test(window.location.pathname);
+    }
+
+    // Open the list of monitored areas, as its command in the Activity sheet does.
+    function showMonitorList() {
+        const commands = global.UiCommands;
+        if (!commands) throw new Error('AreaMonitorRouting: UiCommands is not loaded; the monitor list cannot open.');
+        console.info(`[${new Date().toISOString()}] [area-monitor] /monitors/ opens the monitor list`);
+        commands.runCommand('areaMonitor.list', commands.createBrowserContext(global));
     }
 
     function buildMonitorUrl(monitorId) {
@@ -162,6 +178,8 @@
             // loadMonitor only needs the booted map (its overlay fetches its own geometries), so
             // wait for app boot rather than a fixed 1.5 s after `load`.
             loadMonitor(monitorId, { fitBounds: true });
+        } else if (isMonitorListRoute()) {
+            showMonitorList();
         }
     }
 
@@ -182,6 +200,7 @@
         } else {
             // Clear monitor display if navigated away
             closeMonitor({ updateUrl: false });
+            if (isMonitorListRoute()) showMonitorList();
         }
     });
 

@@ -111,6 +111,29 @@ test.describe('Area monitor @features', () => {
     await followLink(page, links.getByRole('link', { name: 'SkyscraperCity' }), 'https://example.com/forum/jarun');
   });
 
+  test('/monitors/ opens the monitor list, and a monitor opened from it is /monitors/<n>', async ({ mockApi: page }) => {
+    await installAreaMonitorSpaFallback(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/monitors/?city=zg&reduceMotion=1');
+    await waitForMapReady(page);
+    await expect(page.locator('#activity-sheet')).toBeVisible();
+    await expect(page.locator('#activity-watched-tab')).toHaveAttribute('aria-selected', 'true');
+    const list = page.locator('#activity-watched-areas-list');
+    await expect(list).toContainText('Zapadni Jarunski Most');
+    // A known path: no "no page here" marking.
+    await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(0);
+    await list.getByRole('button', { name: 'Open Zapadni Jarunski Most', exact: true }).click();
+    // A monitor link is the path alone (routing.js buildMonitorUrl), as from any other list.
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/monitors/1');
+    await expect(page.locator('#area-monitor-detail-panel')).toBeVisible();
+    // Back returns to the list.
+    await page.goBack();
+    await expect.poll(() => new URL(page.url()).pathname).toBe('/monitors/');
+    await expect(page.locator('#area-monitor-detail-panel')).toHaveCount(0);
+    await expect(page.locator('#activity-sheet')).toBeVisible();
+    await expect(list).toContainText('Zapadni Jarunski Most');
+  });
+
   test('list opens from Tools and an item\'s open arrow follows the actual monitor route', async ({ mockApi: page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/?city=zg');

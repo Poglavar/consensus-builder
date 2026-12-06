@@ -17,7 +17,9 @@
         { "source": "/plans/**", "destination": "/plan-entry.html" },
         { "source": "/proposal/**", "destination": "/index.html" },
         { "source": "/parcel/**", "destination": "/index.html" },
-        { "source": "/bets/**", "destination": "/index.html" }
+        { "source": "/bets/**", "destination": "/index.html" },
+        { "source": "/monitors", "destination": "/index.html" },
+        { "source": "/monitors/**", "destination": "/index.html" }
     ],
     "headers": [
         {
