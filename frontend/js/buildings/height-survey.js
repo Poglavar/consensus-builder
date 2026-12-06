@@ -61,26 +61,34 @@
     // A roof's edge and form (roofShapes). A roof is followed from its top across neighbouring cells
     // that differ by at most ROOF_STEP_M a metre (a slope of about 39°; in a 1 m surface a wall
     // reads as a steeper ramp), and its edge is where a neighbour stands WALL_DROP_M or more lower.
-    // Its top less its eaves, or less its edge where it has none, is its rise: PITCHED_RISE_M or more
-    // is a pitched roof, under FLAT_RISE_M one whose walls reach its top, and eaves more than
-    // MAX_ROOF_RISE_M under the top are a lower roof's. An edge, and one level of a roof's eaves, is
-    // MIN_EDGE_CELLS cells or more.
+    // Its top less where its walls end is its rise: PITCHED_RISE_M or more is a pitched roof, under
+    // FLAT_RISE_M one whose walls reach its top, and eaves more than MAX_ROOF_RISE_M under the top
+    // are a lower roof's (4 m is a 45° roof over a house 8 m deep). An edge, and one level of a
+    // roof's eaves, is MIN_EDGE_CELLS cells or more.
     const ROOF_STEP_M = 0.8;
     const WALL_DROP_M = 1.5;
     const PITCHED_RISE_M = 1.2;
     const FLAT_RISE_M = 0.8;
-    const MAX_ROOF_RISE_M = 3.2;
+    const MAX_ROOF_RISE_M = 4;
     const MIN_EDGE_CELLS = 4;
     // A pitched roof's eaves (roofShapes): the cells of its edge it rises inward from. How a roof
     // lies at an edge cell is read from the plane through its cells within EAVES_REACH_M of it,
     // PLANE_CELLS of them at least: it rises inward where the way it rises points within about 50°
     // of straight in (EAVES_TOWARDS, a cosine), and runs along the edge, as at a gable end, where
     // that points across. One level of the eaves is the building's where it holds LEVEL_SHARE of
-    // their cells.
+    // their cells. A cell of the edge that reads OFF_ROOF_M lower than the roof's fall puts it lies
+    // partly off the roof (edgeBy). A level's cells pin the roof's edge down where MIN_EDGE_CELLS of
+    // them or more lie wholly on the roof and put the edge at one height: the middle distance
+    // between where they put it and its middle, over the root of their number (about how far off
+    // their middle may be), within EAVES_SURE_M. Real eaves do (England, 2026-12: every house of
+    // Cranbourne Drive, 0.11 at most); the few cells where a parapet steps do not (Packington
+    // Street, 0.2 to 0.3).
     const EAVES_REACH_M = 2;
     const PLANE_CELLS = 6;
     const EAVES_TOWARDS = 0.64;
     const LEVEL_SHARE = 1 / 3;
+    const OFF_ROOF_M = 0.2;
+    const EAVES_SURE_M = 0.12;
 
     // --- GeoTIFF ---------------------------------------------------------------------------
     // The subset a WCS answers with: one band of uncompressed 32- or 64-bit floats in strips or
@@ -338,14 +346,23 @@
     // 1 m surface, and has eaves of its own (Cranbourne Drive, 2026-12: houses with a lean-to read
     // 1 m low). So the eaves are taken level by level from the highest down, a level being the cells
     // within WALL_DROP_M of their own middle, and the building's is the first that holds
-    // MIN_EDGE_CELLS cells and LEVEL_SHARE of the eaves (a few higher cells are a dormer's). Its
-    // middle height, less the half cell the roof rises before its first cell's centre, is where the
-    // walls end (`eaveM`); the top of the roof cells standing no wall's drop under the level, less
-    // the level, is its rise (`riseM`), 'pitched' from PITCHED_RISE_M. Eaves say nothing under a roof that rises
+    // MIN_EDGE_CELLS cells and LEVEL_SHARE of the eaves (a few higher cells are a dormer's). The
+    // walls end (`eaveM`) where the roof's edge stands, and that is lower than the level's cells
+    // read: a cell's height is the mean over the cell, so the cells that read as the roof does lie
+    // wholly on it, a cell or so in from its edge, and the roof falls on past their centres (edgeBy;
+    // York and Eastleigh, 2026-12: taken half a cell in, two-storey houses' eaves stood 0.3 m above
+    // those their planning drawings give). Where the level's cells pin the edge down (EAVES_SURE_M),
+    // the middle of where they put it is `eaveM`, and the top of the roof cells standing no wall's
+    // drop under the level, less `eaveM`, is the roof's rise (`riseM`), 'pitched' from
+    // PITCHED_RISE_M. Where they do not, the roof is no plain slope to its edge: `eaveM` is the
+    // level's middle less half a cell of what the roof's plane rises there, and the rise is counted
+    // from the level's middle. Eaves say nothing under a roof that rises
     // more than MAX_ROOF_RISE_M above them (they are a lower roof's), or whose top stands at a wall:
     // cells of the edge among its highest that are no gable end's, more than two and more than
     // LEVEL_SHARE of the level's cells, as where a roof falls from a high wall to a low one.
-    // A roof without such eaves is read by its whole edge, whose middle height is where the walls
+    // Eaves pinned down that a roof rises FLAT_RISE_M or more from, but less than PITCHED_RISE_M,
+    // are its walls' end all the same: a shallow roof over eaves, its form not said.
+    // Any other roof is read by its whole edge, whose middle height is where the walls
     // end: the parapet of a roof falling inward behind one, the top of a flat roof ('flat' under
     // FLAT_RISE_M; from there to PITCHED_RISE_M the form is not said). Where the top stands
     // PITCHED_RISE_M or more above that middle the edge is no wall's top: the roof is read by eaves
@@ -426,6 +443,29 @@
                 return { eaves: rise > 0 && rise >= EAVES_TOWARDS * slope, rake: Math.abs(rise) < EAVES_TOWARDS * slope, rise };
             };
             const lies = new Map(edge.map(index => [index, lieAt(index)]));
+            // Where the roof's edge stands by a cell of its edge. Past the cell's centre the roof
+            // falls on for half a cell and for the part it covers of the next cell out, the one
+            // standing a wall's drop lower: that cell reads between the roof and what lies beyond it
+            // (the cell after it, or the ground), in the measure the roof covers it. What the roof
+            // falls a cell is read behind the cell, along the same line: between the two cells behind
+            // it where the roof still rises behind those, else between the cell and the one behind it
+            // (a narrow roof, whose next cell holds its ridge). A cell that reads lower than that fall
+            // puts it lies partly off the roof itself (`off`). `at`: the edge's height.
+            const heightAt = (col, row) => (col < 0 || row < 0 || col >= width || row >= rows ? NaN : values[row * width + col]);
+            const roofAt = (col, row) => (col >= 0 && row >= 0 && col < width && row < rows && body.has(row * width + col) ? values[row * width + col] : NaN);
+            const edgeBy = index => {
+                const col = index % width, row = (index - col) / width, own = values[index];
+                let found = { step: -1 };
+                for (const [dc, dr] of NEAR) {
+                    const out = heightAt(col + dc, row + dr);
+                    if (!(own - out >= WALL_DROP_M)) continue;
+                    const [behind, second, third] = [1, 2, 3].map(k => roofAt(col - dc * k, row - dr * k)), step = behind > own ? behind - own : 0;
+                    if (step > found.step) found = { step, out, past: heightAt(col + 2 * dc, row + 2 * dr), fall: third > second && second > behind ? second - behind : step };
+                }
+                const fall = Math.min(found.fall, ROOF_STEP_M * pixel), beyond = Math.max(0, Math.min(found.out, Number.isFinite(found.past) ? found.past : 0));
+                const covered = Math.max(0, Math.min(1, (found.out - beyond) / (own - 0.5 * fall - beyond)));
+                return { at: own - fall * (0.5 + covered), off: found.step > found.fall + OFF_ROOF_M };
+            };
             const eaves = edge.filter(index => lies.get(index).eaves).sort((a, b) => values[b] - values[a]);
             let shallow = null;
             for (let rest = eaves; rest.length >= MIN_EDGE_CELLS;) {
@@ -437,21 +477,24 @@
                 }
                 rest = rest.slice(group.length);
                 if (group.length < MIN_EDGE_CELLS || group.length < LEVEL_SHARE * eaves.length) continue;
-                // This level is the building's, or it has none.
-                const above = roofCells.filter(index => values[index] > level - WALL_DROP_M), riseM = percentile(heightsOf(above), RIDGE_PERCENTILE) - level;
+                // This level is the building's, or it has none. Its walls end where the roof's edge
+                // stands by its cells, those partly off the roof left out where enough others are.
+                const stands = group.map(edgeBy).filter(cell => !cell.off).map(cell => cell.at), stood = percentile(stands, 50);
+                const sure = stands.length >= MIN_EDGE_CELLS && percentile(stands.map(at => Math.abs(at - stood)), 50) / Math.sqrt(stands.length) <= EAVES_SURE_M;
+                const eaveM = sure ? stood : level - 0.5 * percentile(group.map(index => lies.get(index).rise), 50);
+                const above = roofCells.filter(index => values[index] > level - WALL_DROP_M), riseM = percentile(heightsOf(above), RIDGE_PERCENTILE) - (sure ? eaveM : level);
                 if (riseM > MAX_ROOF_RISE_M) break;
                 const high = percentile(heightsOf(above), 85), wallTop = edge.filter(index => values[index] >= high && !lies.get(index).rake).length;
                 if (wallTop > Math.max(2, LEVEL_SHARE * group.length)) break;
-                // An edge cell's centre lies about half a cell in from the wall: the roof has risen that far already.
-                const eaveM = level - 0.5 * percentile(group.map(index => lies.get(index).rise), 50);
                 if (eaveM < MIN_ROOF_HEIGHT_M) break;
                 if (riseM >= PITCHED_RISE_M) return { roof: 'pitched', eaveM, riseM };
-                shallow = { roof: riseM < FLAT_RISE_M ? 'flat' : null, eaveM, riseM };
+                shallow = { reading: { roof: riseM < FLAT_RISE_M ? 'flat' : null, eaveM, riseM }, overEaves: sure && riseM >= FLAT_RISE_M };
                 break;
             }
+            if (shallow?.overEaves) return shallow.reading;
             const level = middle(edge), riseM = percentile(heightsOf(roofCells), RIDGE_PERCENTILE) - level;
             if (riseM < PITCHED_RISE_M) return { roof: riseM < FLAT_RISE_M ? 'flat' : null, eaveM: level, riseM };
-            return shallow || { ...unsaid, riseM };
+            return shallow?.reading || { ...unsaid, riseM };
         });
     }
 
