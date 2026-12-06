@@ -91,6 +91,18 @@ describe('area is measured, not approximated', () => {
     });
 });
 
+describe('an outbuilding holds no floor area', () => {
+    it('measures a garage as no storeys and no floor area, with or without a height, and never as unmeasured', () => {
+        const withHeight = measureBuilding(polygon(SIBENIK, { outbuilding: true, height: 3 }), null, DEFAULTS);
+        const without = measureBuilding(polygon(SIBENIK, { outbuilding: true }), null, DEFAULTS);
+        for (const measured of [withHeight, without]) expect(measured).toMatchObject({ gfaM2: 0, floors: 0, outbuilding: true });
+        expect(without.footprintM2).toBeGreaterThan(0);
+        const { total } = planYield([{ proposalId: 'built:1', applied: true, buildingProposal: { buildings: [polygon(SIBENIK, { outbuilding: true })] } }], DEFAULTS);
+        expect(total).toMatchObject({ buildings: 1, unmeasuredBuildings: 0, grossFloorAreaM2: 0 });
+        expect(total.footprintM2).toBeCloseTo(without.footprintM2, 6);
+    });
+});
+
 describe('a building with no height stays unmeasured', () => {
     it('reports gfaM2 as null, not 0', () => {
         const measured = measureBuilding(polygon(SIBENIK, { type: 'proposedBuilding' }), null, DEFAULTS);

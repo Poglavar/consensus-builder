@@ -2660,7 +2660,7 @@
             "note": "Ainda ninguém está designado para votar estes termos. Inicie uma votação sobre estes termos para dar aos residentes os seus códigos de votação; a votação é um novo acordo com o mesmo plano e a mesma regra."
         },
         "estimate": {
-            "note": "Estimativas do que a nova área do plano valeria, custaria e renderia aos preços abaixo. Não são termos do acordo.",
+            "note": "Estimativas do que a nova área do plano valeria, custaria e renderia aos preços abaixo. Não são termos do acordo. Demolição, honorários, financiamento e imprevistos não são contados.",
             "assumptions": "Alterar pressupostos",
             "perM2": "{{amount}} por m²",
             "assumed": "Preços assumidos",
@@ -11001,10 +11001,10 @@
         "build-out": "O primeiro e o último ano em que terminam os prazos de construção dos projetos, quantos anos distintos há e quantos projetos não têm calendário.",
         "permitted": "Cada edifício que os projetos desenham (ampliados incluídos) verificado face aos limites da camada Permitido onde se situa: quantos os excedem, com a sua área, quantos os cumprem e quantos são incertos. Numa parcela (Medir sobre), apenas a parte de cada edifício nessa parcela.",
         "sales-value": "Área bruta de construção de todos os edifícios depois do plano, incluindo a área existente mantida, × o preço de venda. Não é o valor apenas da nova área, que as duas linhas de lucro usam.",
-        "total-cost": "Construção, taxa de construção, aquisição do terreno e o imposto contido no valor da nova área, menos o imposto recuperado. Nova área são os edifícios novos mais o que as ampliações acrescentam; a área existente mantida não custa nada.",
+        "total-cost": "Construção, taxa de construção, aquisição do terreno e o imposto contido no valor da nova área, menos o imposto recuperado. Nova área são os edifícios novos mais o que as ampliações acrescentam; a área existente mantida não custa nada. Demolição, honorários, financiamento e imprevistos não são contados.",
         "cost-construction": "Nova área (edifícios novos mais o que as ampliações acrescentam) × o custo de construção por m². A área existente mantida não custa nada.",
         "cost-dev-charge": "Nova área (edifícios novos mais o que as ampliações acrescentam) × a taxa de construção por m². A área existente mantida não é taxada.",
-        "cost-acquisition": "A parte de cada parcela no terreno do plano (menos o terreno usado só por projetos que ampliam edifícios), mais o terreno livre, comprada uma vez pelo maior de área do terreno × preço do terreno e área de construção demolida aí × preço de venda.",
+        "cost-acquisition": "A parte de cada parcela no terreno do plano (menos o terreno usado só por projetos que ampliam edifícios), mais o terreno livre, comprada uma vez pelo maior de área do terreno × preço do terreno e área de construção demolida aí × preço de venda. Uma garagem, um barracão ou outro anexo conta sem área de construção.",
         "cost-tax": "O imposto contido no valor de venda da nova área: nova área × preço de venda × imposto ÷ (1 + imposto). Não é o imposto sobre toda a linha Valor de venda.",
         "cost-reclaimed": "O imposto contido num custo de construção que o inclui, recuperado face ao imposto sobre a venda: construção × imposto ÷ (1 + imposto). Só aparece onde o custo de construção da cidade inclui imposto.",
         "profit": "O valor de venda da nova área (edifícios novos mais o que as ampliações acrescentam, × preço de venda) menos o custo total. Não é a linha Valor de venda menos o custo: a área existente mantida não rende nada aqui.",

@@ -203,6 +203,10 @@
      * buildings) is that building, extended: `extended` is true and `keptGfaM2` is the floor area it
      * already has, measured as the new one is (its existing height over the same storey height, never
      * more than the walls now hold), or null when its existing height is not stated.
+     * An existing building its source calls an outbuilding (`outbuilding`: a garage, a shed, a
+     * greenhouse; building-use.js osmOutbuilding) holds no floor area, whatever its height: `gfaM2`
+     * is 0 and `floors` 0, also when its height is unknown. Nobody lives or works in it, so a plan
+     * that clears it removes no floor area and buys its plot as land.
      */
     function measureBuilding(feature, bp, assumptions, siblings) {
         const opts = { ...DEFAULTS, ...(assumptions || {}) };
@@ -219,6 +223,7 @@
             ?? positive(opts.floorHeightM)
             ?? DEFAULTS.floorHeightM;
         if (heightM === null && statedFloors !== null) heightM = statedFloors * floorHeightM;
+        if (props.outbuilding === true) return { footprintM2, heightM, floorHeightM, floors: 0, gfaM2: 0, rule, outbuilding: true };
 
         const extended = props.basedOnExisting === true;
         if (heightM === null) {

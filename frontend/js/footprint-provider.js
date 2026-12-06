@@ -68,7 +68,8 @@
     // Measured height and storeys only, null when the source has none: the same contract the other
     // providers keep for the footprint pool and the urban rule. Estimates are a 3D concern. A source
     // that states the building's use adds `use`: a city model's function code (building-use.js), or
-    // OpenStreetMap's building=* value (Overture's class) when it names one.
+    // OpenStreetMap's building=* value (Overture's class) when it names one. One its source calls a
+    // garage, shed or other outbuilding is marked `outbuilding` (building-use.js osmOutbuilding).
     function footprintEntry(feature) {
         const props = feature.properties || {};
         const use = props.use || buildingUse().fromOsmBuilding(props.building);
@@ -77,7 +78,8 @@
             geometry: feature.geometry,
             height_m: props.measured_height_m ?? null,
             floors: props.levels ?? null,
-            ...(use ? { use } : {})
+            ...(use ? { use } : {}),
+            ...(props.outbuilding === true || buildingUse().osmOutbuilding(props.building) ? { outbuilding: true } : {})
         };
     }
 

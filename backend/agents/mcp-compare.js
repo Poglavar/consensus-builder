@@ -94,12 +94,14 @@ export async function backingOf(planCid, { read, readFunding = null }) {
 
 // The floor area of the part of an existing building a design takes, by plan-yield's rule, as Plan
 // stats counts the buildings a plan clears (present-state.js builtRecords: its height and storeys as
-// the city's building facts resolve them, 3 m storeys otherwise). null when it has neither.
+// the city's building facts resolve them, 3 m storeys otherwise). null when it has neither; 0 for a
+// garage, shed or other outbuilding as its source calls it, whatever its height.
 const positive = value => finite(value) && value > 0;
 export function existingFloorArea(geometry, building) {
     const properties = { type: 'proposedBuilding', floorHeightM: 3 };
     if (positive(building?.height_m)) properties.height = building.height_m;
     if (positive(building?.floors)) properties.floors = building.floors;
+    if (building?.outbuilding === true) properties.outbuilding = true;
     return planYield.measureBuilding({ type: 'Feature', properties, geometry }, null, {}).gfaM2;
 }
 
@@ -312,7 +314,7 @@ export function createMcpComparison({ read, resolveDesign, appOrigin, resolveDra
                         // The removed buildings a source of heights did not answer for (the building facts mark
                         // them): with no height left, the removed floor area and the money are unknown and
                         // said to be so for that reason; with their own source's height, they stand in.
-                        const silent = rows.filter(row => Array.isArray(stated.get(row.key)?.height_unanswered));
+                        const silent = rows.filter(row => Array.isArray(stated.get(row.key)?.height_unanswered) && stated.get(row.key).outbuilding !== true);
                         removedHeights = { unanswered: silent.filter(row => !finite(row.floorAreaM2)).length, standIn: silent.filter(row => finite(row.floorAreaM2)).length,
                             sources: [...new Set(silent.flatMap(row => stated.get(row.key).height_unanswered))] };
                         if (removedHeights.unanswered) measurementErrors.push({ code: 'height-source-unanswered',

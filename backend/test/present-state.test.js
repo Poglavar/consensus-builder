@@ -123,6 +123,10 @@ describe('existing buildings as freeform buildings', () => {
         const officeYield = planYield.planYield(office, { floorHeightM: 3 });
         expect(officeYield.total.housingFloorAreaM2).toBe(0);
         expect(officeYield.total.workFloorAreaM2).toBeCloseTo(officeYield.total.grossFloorAreaM2, 6);
+        // A garage, as its source calls it, with no height at all: an outbuilding, which holds no floor area.
+        const garage = State.builtRecords({ regions: new Map([['A', [{ id: 'g1', geometry: box(15.9001, 45.8001, 0.0002).geometry, height_m: null, floors: null, outbuilding: true }]]]), parcelsById: parcels, ops });
+        expect(garage[0].buildingProposal.buildings[0].properties).toMatchObject({ outbuilding: true });
+        expect(planYield.planYield(garage, { floorHeightM: 3 }).total).toMatchObject({ buildings: 1, unmeasuredBuildings: 0, grossFloorAreaM2: 0 });
         const records = State.builtRecords({ regions: new Map([['A', [wide, unknown]], ['B', [wide]]]), parcelsById: parcels, ops, floorHeightM: 3 });
         expect(records.map(r => r.proposalId)).toEqual(['built:w7', 'built:w8']);
         expect(records[0].buildingProposal.buildings[0].geometry.type).toBe('MultiPolygon');

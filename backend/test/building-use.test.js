@@ -110,6 +110,10 @@ describe("OpenStreetMap's building tag", () => {
         expect(['yes', 'garage', 'shed', 'roof', 'barn', 'outbuilding', '', null, undefined].map(tag => use.fromOsmBuilding(tag)))
             .toEqual([null, null, null, null, null, null, null, null, null]);
     });
+    it('names garages, sheds, carports and greenhouses outbuildings, and nothing people live or work in', () => {
+        expect(['garage', 'garages', 'carport', 'shed', 'greenhouse', 'hut', 'roof', 'outbuilding', ' Garage '].filter(tag => !use.osmOutbuilding(tag))).toEqual([]);
+        expect(['yes', 'house', 'apartments', 'retail', 'barn', 'warehouse', '', null, undefined].filter(tag => use.osmOutbuilding(tag))).toEqual([]);
+    });
 });
 
 describe('the set_use intent', () => {

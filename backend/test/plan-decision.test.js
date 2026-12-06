@@ -108,6 +108,23 @@ describe('demolition totals', () => {
         expect(row.footprintM2).toBeCloseTo(planYield.geometryAreaM2(whole) - planYield.geometryAreaM2(rest), 3);
         expect(row.floorAreaM2).toBeCloseTo(row.footprintM2 * 3, 3);
     });
+
+    it('counts no floor area in a garage or other outbuilding, with or without a height, and never waits for its height', () => {
+        const outline = square(15.885, 43.735, 15.886, 43.736);
+        const garage = design('built:1', [building(outline, { outbuilding: true, heightUnanswered: ['Test LiDAR, 1 m'] })]);
+        const house = design('built:2', [building(outline, { height: 6 })]);
+        const rows = decision.clearedRows([{ before: garage, after: null }, { before: house, after: null }]);
+        expect(rows[0]).toMatchObject({ whole: true, floorAreaM2: 0 });
+        expect(rows[0].footprintM2).toBeCloseTo(planYield.geometryAreaM2(outline), 3);
+        const totals = decision.demolitionTotals(rows);
+        expect(totals).toMatchObject({ buildingsRemoved: 2, unmeasured: 0 });
+        expect(totals.removedFloorAreaM2).toBeCloseTo(planYield.geometryAreaM2(outline) * 2, 3);
+        expect(decision.heightGaps({ cleared: [{ before: garage, after: null }], remaining: [garage] }))
+            .toEqual({ unanswered: 0, clearedUnanswered: 0, standIn: 0, sources: [] });
+        // The same outline not called an outbuilding keeps the floor area unknown.
+        const unnamed = design('built:3', [building(outline, {})]);
+        expect(decision.demolitionTotals(decision.clearedRows([{ before: unnamed, after: null }])).removedFloorAreaM2).toBeNull();
+    });
 });
 
 describe('the plots a plan buys', () => {

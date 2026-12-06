@@ -9178,7 +9178,7 @@
             "note": "Todavía no hay nadie designado para votar sobre estos términos. Inicie una votación sobre estos términos para dar a los residentes sus códigos de votación; la votación es un acuerdo nuevo con el mismo plan y la misma regla."
         },
         "estimate": {
-            "note": "Estimaciones de lo que valdría, costaría y rendiría la nueva superficie del plan a los precios de abajo. No son términos del acuerdo.",
+            "note": "Estimaciones de lo que valdría, costaría y rendiría la nueva superficie del plan a los precios de abajo. No son términos del acuerdo. No se cuentan la demolición, los honorarios, la financiación ni los imprevistos.",
             "assumptions": "Cambiar supuestos",
             "perM2": "{{amount}} por m²",
             "assumed": "Precios supuestos",
@@ -11022,10 +11022,10 @@
         "build-out": "El primer y el último año en que terminan los plazos de construcción de los diseños, cuántos años distintos hay y cuántos diseños no tienen calendario.",
         "permitted": "Cada edificio que dibujan los diseños (ampliados incluidos) comprobado frente a los límites de la capa Permitido donde se sitúa: cuántos los superan, con su superficie, cuántos los cumplen y cuántos son dudosos. En una parcela (Medir sobre), solo la parte de cada edificio en esa parcela.",
         "sales-value": "Superficie construida bruta de todos los edificios que quedan tras el plan, incluida la existente que se conserva, × el precio de venta. No es el valor de la nueva superficie sola, que usan las dos filas de beneficio.",
-        "total-cost": "Construcción, cargo por edificación, adquisición del suelo y el impuesto contenido en el valor de la nueva superficie, menos el impuesto recuperado. Nueva superficie son los edificios nuevos más lo que añaden las ampliaciones; la superficie existente conservada no cuesta nada.",
+        "total-cost": "Construcción, cargo por edificación, adquisición del suelo y el impuesto contenido en el valor de la nueva superficie, menos el impuesto recuperado. Nueva superficie son los edificios nuevos más lo que añaden las ampliaciones; la superficie existente conservada no cuesta nada. No se cuentan la demolición, los honorarios, la financiación ni los imprevistos.",
         "cost-construction": "Nueva superficie (edificios nuevos más lo que añaden las ampliaciones) × el coste de construcción por m². La superficie existente conservada no cuesta nada.",
         "cost-dev-charge": "Nueva superficie (edificios nuevos más lo que añaden las ampliaciones) × el cargo por edificación por m². La superficie existente conservada no paga cargo.",
-        "cost-acquisition": "La parte de cada parcela en el suelo del plan (menos el suelo usado solo por diseños que amplían edificios), más el terreno libre, comprada una vez al mayor de superficie de suelo × precio del suelo y superficie construida derribada allí × precio de venta.",
+        "cost-acquisition": "La parte de cada parcela en el suelo del plan (menos el suelo usado solo por diseños que amplían edificios), más el terreno libre, comprada una vez al mayor de superficie de suelo × precio del suelo y superficie construida derribada allí × precio de venta. Un garaje, un cobertizo u otra construcción auxiliar cuenta sin superficie construida.",
         "cost-tax": "El impuesto contenido en el valor de venta de la nueva superficie: nueva superficie × precio de venta × impuesto ÷ (1 + impuesto). No es el impuesto sobre toda la fila Valor de venta.",
         "cost-reclaimed": "El impuesto contenido en un coste de construcción que lo incluye, recuperado frente al impuesto de venta: construcción × impuesto ÷ (1 + impuesto). Solo aparece donde el precio de construcción de la ciudad incluye impuestos.",
         "profit": "El valor de venta de la nueva superficie (edificios nuevos más lo que añaden las ampliaciones, × precio de venta) menos el coste total. No es la fila Valor de venta menos el coste: la superficie existente conservada no genera nada aquí.",

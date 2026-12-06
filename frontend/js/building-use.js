@@ -140,6 +140,15 @@
         return osmLookup.get(value.trim().toLowerCase()) || null;
     }
 
+    // OpenStreetMap's building=* values (Overture's class, the same words) for an outbuilding: a
+    // garage, a shed, a greenhouse, which nobody lives or works in. An existing building its source
+    // calls one holds no floor area (plan-yield.js measureBuilding): a plan that clears it buys its
+    // plot as land, as a site is valued in its existing use, and needs no height for it.
+    const OSM_OUTBUILDINGS = Object.freeze(['garage', 'garages', 'carport', 'shed', 'greenhouse', 'hut', 'roof', 'outbuilding']);
+    function osmOutbuilding(value) {
+        return typeof value === 'string' && OSM_OUTBUILDINGS.includes(value.trim().toLowerCase());
+    }
+
     // How the suggested layout reaches the flats (default-floor-plans.js): 'point' (stair cores, a few
     // flats each) or 'corridor' (a double-loaded corridor with flats on both sides); 'auto' leaves it
     // to the floor plate's depth. Stored like the use: a Block, Row or Detached design's on its rule
@@ -161,5 +170,5 @@
     }
 
     return { USES, HOUSING_TYPOLOGIES, ACCESS, normalize, normalizeAccess, statedAccess, layoutAccess, statedUse, effectiveUse, storeyUses, storeyUsesOf,
-        autoGroundFloorUse, housingShare, housesPeople, hasSuggestedLayout, layoutRules, fromCityModel, fromOsmBuilding };
+        autoGroundFloorUse, housingShare, housesPeople, hasSuggestedLayout, layoutRules, fromCityModel, fromOsmBuilding, osmOutbuilding, OSM_OUTBUILDINGS };
 });

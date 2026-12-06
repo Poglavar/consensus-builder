@@ -171,6 +171,21 @@ describe('MCP comparison money', () => {
     const standing = { id: 'b-1', geometry: stock.geometry, height_m: 9 };
     const siteM2 = turf.area(site);
 
+    it('counts no floor area for a removed garage, so its plot is bought as land and no height is needed', async () => {
+        const garage = { id: 'b-1', geometry: stock.geometry, outbuilding: true };
+        expect(existingFloorArea(stock.geometry, garage)).toBe(0);
+        const compare = stockBuilding => toolsFor({ stockBuilding }).tools.compare({ buildingSources: ['osm'], targets: [park, { design: building }], parcelSourceId: 'test' });
+        const built = (await compare(garage)).alternatives[1];
+        expect(built).toMatchObject({ buildingsRemoved: 1, removedFloorAreaM2: 0 });
+        expect(built.money.plots[0].replacedFloorAreaM2).toBe(0);
+        expect(built.money.acquisitionCost).toBeCloseTo(siteM2 * 5385);
+        expect(built.money.profit).not.toBeNull();
+        // The same outline with no word for what it is, and no height, leaves the money unknown.
+        const unnamed = (await compare({ id: 'b-1', geometry: stock.geometry })).alternatives[1];
+        expect(unnamed.removedFloorAreaM2).toBeNull();
+        expect(unnamed.money.profit).toBeNull();
+    });
+
     it('charges the new floor area its all-in cost at the city rates: construction, the plot at its land value when higher, sale tax', async () => {
         const { tools } = toolsFor({ stockBuilding: standing });
         const result = await tools.compare({ buildingSources: ['osm'], targets: [park, { design: building }], parcelSourceId: 'test' });

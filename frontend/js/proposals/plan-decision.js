@@ -118,7 +118,8 @@
      * clearedUnanswered, standIn, sources }: `unanswered` have no floor area by plan-yield's rules
      * (neither a height nor storeys; `clearedUnanswered` of them the plan clears, so its profit is
      * unknown); `standIn` are counted by what their own source states; `sources` names who did not
-     * answer. A building the plan cuts is counted once, as it stood.
+     * answer. A building the plan cuts is counted once, as it stood. An outbuilding is never counted:
+     * its height changes nothing.
      */
     function heightGaps({ cleared = [], extended = [], remaining = [] } = {}) {
         const cut = new Set(cleared.map(entry => entry.after).filter(Boolean));
@@ -127,7 +128,8 @@
             let unanswered = 0, standIn = 0;
             for (const record of records) for (const feature of yieldApi().buildingFeaturesOf(record)) {
                 const silent = feature.properties && feature.properties.heightUnanswered;
-                if (!Array.isArray(silent) || !silent.length) continue;
+                // An outbuilding holds no floor area (plan-yield.js), so nothing rests on its height.
+                if (!Array.isArray(silent) || !silent.length || feature.properties.outbuilding === true) continue;
                 silent.forEach(name => sources.add(String(name)));
                 if (yieldApi().measureBuilding(feature, record.buildingProposal).gfaM2 === null) unanswered += 1; else standIn += 1;
             }

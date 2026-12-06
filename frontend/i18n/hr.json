@@ -9201,7 +9201,7 @@
             "note": "Još nitko nije određen da glasa o ovim uvjetima. Pokrenite glasanje o ovim uvjetima da stanari dobiju svoje glasačke kodove; glasanje je novi sporazum s istim planom i pravilom."
         },
         "estimate": {
-            "note": "Procjene vrijednosti, troška i zarade nove bruto površine plana po cijenama ispod. Nisu uvjeti sporazuma.",
+            "note": "Procjene vrijednosti, troška i zarade nove bruto površine plana po cijenama ispod. Nisu uvjeti sporazuma. Rušenje, stručne naknade, financiranje i nepredviđeni troškovi nisu uračunati.",
             "assumptions": "Promijeni pretpostavke",
             "perM2": "{{amount}} po m²",
             "assumed": "Pretpostavljene cijene",
@@ -11051,10 +11051,10 @@
         "build-out": "Prva i posljednja godina u kojoj završavaju rokovi gradnje dizajna, koliko je takvih različitih godina i koliko dizajna nema raspored.",
         "permitted": "Svaka zgrada koju dizajni crtaju (uključujući proširene) provjerena prema ograničenjima sloja Dopušteno na mjestu gdje stoji: koliko ih krši, s njihovom površinom, koliko ih je unutar ograničenja i koliko nije jasno. Na jednoj čestici (Područje mjerenja) samo dio svake zgrade na toj čestici.",
         "sales-value": "Bruto razvijena površina svih zgrada koje stoje nakon plana, uključujući zadržanu postojeću površinu, × prodajna cijena. Nije vrijednost samo nove površine, koju koriste dva retka dobiti.",
-        "total-cost": "Gradnja, doprinos za gradnju, otkup zemljišta i porez sadržan u vrijednosti nove površine, umanjeno za vraćeni porez. Nova površina su nove zgrade plus ono što dodaju proširenja; zadržana postojeća površina ne košta ništa.",
+        "total-cost": "Gradnja, doprinos za gradnju, otkup zemljišta i porez sadržan u vrijednosti nove površine, umanjeno za vraćeni porez. Nova površina su nove zgrade plus ono što dodaju proširenja; zadržana postojeća površina ne košta ništa. Rušenje, stručne naknade, financiranje i nepredviđeni troškovi nisu uračunati.",
         "cost-construction": "Nova površina (nove zgrade plus ono što dodaju proširenja) × trošak gradnje po m². Zadržana postojeća površina ne košta ništa.",
         "cost-dev-charge": "Nova površina (nove zgrade plus ono što dodaju proširenja) × doprinos za gradnju po m². Za zadržanu postojeću površinu doprinos se ne plaća.",
-        "cost-acquisition": "Dio svake čestice na zemljištu plana (bez zemljišta koje koriste samo dizajni koji proširuju zgrade), plus slobodno tlo, otkupljen jednom po većem od: površina zemljišta × cijena zemljišta i tamo uklonjena bruto površina × prodajna cijena.",
+        "cost-acquisition": "Dio svake čestice na zemljištu plana (bez zemljišta koje koriste samo dizajni koji proširuju zgrade), plus slobodno tlo, otkupljen jednom po većem od: površina zemljišta × cijena zemljišta i tamo uklonjena bruto površina × prodajna cijena. Garaža, spremište ili druga pomoćna zgrada računa se bez bruto površine.",
         "cost-tax": "Porez sadržan u prodajnoj vrijednosti nove površine: nova površina × prodajna cijena × porez ÷ (1 + porez). Nije porez na cijeli redak Prodajna vrijednost površine.",
         "cost-reclaimed": "Porez sadržan u trošku gradnje koji ga uključuje, odbijen od poreza na prodaju: gradnja × porez ÷ (1 + porez). Prikazuje se samo gdje gradska cijena gradnje uključuje porez.",
         "profit": "Prodajna vrijednost nove površine (nove zgrade plus ono što dodaju proširenja, × prodajna cijena) umanjena za ukupni trošak. Nije redak Prodajna vrijednost površine umanjen za trošak: zadržana postojeća površina ovdje ne donosi ništa.",

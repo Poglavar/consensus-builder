@@ -962,7 +962,7 @@
     // money: { status: 'measuring' | 'ready' | 'error', result: PlanStatsMoney.planPlots, error };
     // prices: PlanStatsMoney.pricesAt; lossCentsOf(parcelId): the assumed loss of a compensated plot.
     function moneyHtml({ agreement, money, prices = null, newBuildMoney = null, lossCentsOf = () => null }, tr = t) {
-        const note = `<p class="agreement-panel-meta" data-agreement-money-note>${esc(tr('agreement.estimate.note', 'Estimates of what the plan’s new floor area would be worth, cost and earn at the prices below. They are not terms of the agreement.'))}</p>`;
+        const note = `<p class="agreement-panel-meta" data-agreement-money-note>${esc(tr('agreement.estimate.note', 'Estimates of what the plan’s new floor area would be worth, cost and earn at the prices below. They are not terms of the agreement. Demolition, fees, finance and contingency are not counted.'))}</p>`;
         const button = `<p class="agreement-panel-actions"><button type="button" class="btn btn-sm" data-agreement-action="money-assumptions"><i class="fas fa-sliders" aria-hidden="true"></i> ${esc(tr('agreement.estimate.assumptions', 'Change assumptions'))}</button></p>`;
         if (!money || money.status === 'measuring') return note + `<p class="agreement-panel-meta" role="status" data-agreement-money-status="measuring">${esc(tr('planCompare.measuring', 'Measuring…'))}</p>`;
         if (money.status === 'error') return note + `<p class="agreement-panel-meta" role="status" data-agreement-money-status="error">${esc(tr('planCompare.failed', 'Not measured: {{reason}}', { reason: money.error || '' }))}</p>`;

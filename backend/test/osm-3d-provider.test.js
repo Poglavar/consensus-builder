@@ -96,6 +96,17 @@ describe('OSM 3D provider', () => {
         expect(Object.fromEntries(buildings.map(b => [b.object_id, b.use ?? null]))).toEqual({ w1: 'residential', w2: 'office', w3: null });
     });
 
+    it('marks a footprint its building=* tag calls a garage, shed or other outbuilding, and no other', async () => {
+        const provider = createOsmProvider(null, { fetchStaged: noStaged, fetchLive: live([
+            building('w1', 10.001, 10.001, { building: 'garage' }),
+            building('w2', 10.002, 10.002, { building: 'shed' }),
+            building('w3', 10.003, 10.003, { building: 'house' }),
+            building('w4', 10.004, 10.004, { building: 'yes' })
+        ]) });
+        const { footprints } = await provider.footprints(box(10, 10, 0.005));
+        expect(Object.fromEntries(footprints.map(f => [f.id, f.outbuilding ?? null]))).toEqual({ w1: true, w2: true, w3: null, w4: null });
+    });
+
     it('clamps a query box to the Overpass span limit around its centre', () => {
         const [w, s, e, n] = expandBbox([0, 0, 0.2, 0.2], 1000);
         expect(e - w).toBeLessThanOrEqual(0.06);

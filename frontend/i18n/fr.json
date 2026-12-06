@@ -2660,7 +2660,7 @@
             "note": "Personne n’est encore désigné pour voter sur ces conditions. Lancez un vote sur ces conditions pour remettre aux résidents leurs codes de vote ; le vote est un nouvel accord avec le même plan et la même règle."
         },
         "estimate": {
-            "note": "Estimations de ce que la nouvelle surface du plan vaudrait, coûterait et rapporterait aux prix ci-dessous. Ce ne sont pas des termes de l’accord.",
+            "note": "Estimations de ce que la nouvelle surface du plan vaudrait, coûterait et rapporterait aux prix ci-dessous. Ce ne sont pas des termes de l’accord. La démolition, les honoraires, le financement et les aléas ne sont pas comptés.",
             "assumptions": "Modifier les hypothèses",
             "perM2": "{{amount}} par m²",
             "assumed": "Prix retenus",
@@ -11001,10 +11001,10 @@
         "build-out": "La première et la dernière année où s’achèvent les périodes de construction des projets, le nombre d’années distinctes, et le nombre de projets sans calendrier.",
         "permitted": "Chaque bâtiment dessiné par les projets (agrandis compris) confronté aux limites de la couche Autorisé là où il se trouve : combien les dépassent, avec leur surface de plancher, combien les respectent et combien sont incertains. Sur une parcelle (Mesurer sur), seule la partie de chaque bâtiment située sur cette parcelle.",
         "sales-value": "Surface de plancher brute de tous les bâtiments présents après le plan, surface existante conservée comprise, × le prix de vente. Pas la valeur de la seule surface nouvelle, qu’utilisent les deux lignes de bénéfice.",
-        "total-cost": "Construction, taxe de construction, acquisition du terrain et taxe contenue dans la valeur de la nouvelle surface, moins la taxe récupérée. La nouvelle surface, ce sont les nouveaux bâtiments plus ce qu’ajoutent les agrandissements ; la surface existante conservée ne coûte rien.",
+        "total-cost": "Construction, taxe de construction, acquisition du terrain et taxe contenue dans la valeur de la nouvelle surface, moins la taxe récupérée. La nouvelle surface, ce sont les nouveaux bâtiments plus ce qu’ajoutent les agrandissements ; la surface existante conservée ne coûte rien. La démolition, les honoraires, le financement et les aléas ne sont pas comptés.",
         "cost-construction": "Nouvelle surface (nouveaux bâtiments plus ce qu’ajoutent les agrandissements) × le coût de construction par m². La surface existante conservée ne coûte rien.",
         "cost-dev-charge": "Nouvelle surface (nouveaux bâtiments plus ce qu’ajoutent les agrandissements) × la taxe de construction par m². La surface existante conservée n’est pas taxée.",
-        "cost-acquisition": "La part de chaque parcelle dans le terrain du plan (moins le terrain utilisé seulement par des projets qui agrandissent des bâtiments), plus le terrain libre, achetée une fois au plus élevé de surface du terrain × prix du terrain et surface de plancher démolie à cet endroit × prix de vente.",
+        "cost-acquisition": "La part de chaque parcelle dans le terrain du plan (moins le terrain utilisé seulement par des projets qui agrandissent des bâtiments), plus le terrain libre, achetée une fois au plus élevé de surface du terrain × prix du terrain et surface de plancher démolie à cet endroit × prix de vente. Un garage, un abri ou une autre annexe ne compte pour aucune surface de plancher.",
         "cost-tax": "La taxe contenue dans la valeur de vente de la nouvelle surface : nouvelle surface × prix de vente × taxe ÷ (1 + taxe). Pas la taxe sur toute la ligne Valeur de vente.",
         "cost-reclaimed": "La taxe contenue dans un coût de construction qui l’inclut, récupérée sur la taxe de vente : construction × taxe ÷ (1 + taxe). Affichée seulement là où le coût de construction de la ville inclut la taxe.",
         "profit": "La valeur de vente de la nouvelle surface (nouveaux bâtiments plus ce qu’ajoutent les agrandissements, × prix de vente) moins le coût complet. Pas la ligne Valeur de vente moins le coût : la surface existante conservée ne rapporte rien ici.",

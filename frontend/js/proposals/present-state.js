@@ -211,6 +211,9 @@
             // The use the building's source states (a city model's function code), else none: Plan
             // stats splits its floor area by that use instead of the housing share.
             if (building.use) properties.use = building.use;
+            // A garage, shed or other outbuilding, as its source calls it: it holds no floor area
+            // (plan-yield.js measureBuilding), so its height is not needed.
+            if (building.outbuilding === true) properties.outbuilding = true;
             // A source that could have stated its height did not answer (building-fact-sources.js): Plan
             // stats says so instead of "states no height".
             if (Array.isArray(building.height_unanswered) && building.height_unanswered.length) properties.heightUnanswered = [...building.height_unanswered];
