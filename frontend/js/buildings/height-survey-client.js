@@ -1,9 +1,9 @@
 // The browser's height surveys (buildings/height-survey.js): data/height-surveys.json read once at
 // load, one measurer for the session (so a building is measured once), and the uses the app has:
-// filling the heights a relative rule term needs and those of the existing buildings a Block design
-// redraws (Based on existing buildings), measuring the building a card shows, and the 3D model
-// view's buildings, nearest first. Whether heights come from a survey at all is the Built
-// layer's Heights choice (planning/scene.js existingHeights).
+// the surveys as building fact sources (building-fact-sources.js `measure`, through which rule checks,
+// editors and statistics read existing heights), measuring the building a card shows, and the 3D
+// model view's buildings, nearest first. Whether the map and the 3D view show a survey's heights is
+// the Built layer's Heights choice (planning/scene.js existingHeights).
 (function (root) {
     'use strict';
     const log = message => console.warn(`[${new Date().toISOString()}] [height-survey] ${message}`);
@@ -40,20 +40,6 @@
         const point = firstPoint(feature?.geometry);
         return point && surveys ? root.HeightSurvey.surveyAt(surveys, point) : null;
     }
-    // Records (map building features) with a survey's measured height wherever a survey gives one.
-    async function fillHeights(records, { idOf, signal } = {}) {
-        const out = await root.HeightSurvey.withSurveyedHeights(await instance(), records, { idOf, signal });
-        const results = new Map();
-        (out || []).forEach((record, index) => {
-            const props = record?.properties || record;
-            if (props?.height_survey && Number.isFinite(props.height_m)) {
-                const key = String(idOf?.(record) ?? record.id ?? props.id ?? `record-${index}`);
-                results.set(key, { heightM: props.height_m });
-            }
-        });
-        recordResults(results);
-        return out;
-    }
     // The survey covering a [lng, lat] point, or null (also while loading).
     const surveyAtPoint = point => point && surveys ? root.HeightSurvey.surveyAt(surveys, point) : null;
     // Whether the chosen heights (Buildings and massing → Built → Heights) are a survey's.
@@ -73,11 +59,19 @@
         recordResults(results);
         return results;
     }
+    // Buildings ([{ id, geometry }]) measured in as few windows as hold them: the height survey as a
+    // building fact source reads through this (building-fact-sources.js), so what it measures and what
+    // the map measured are one session's readings.
+    async function measure(buildings, { signal } = {}) {
+        const results = await (await instance()).measure(buildings, { signal });
+        recordResults(results);
+        return results;
+    }
     // One building's result ({ heightM, ... } or { rejection }).
     async function measureOne(feature, id) {
         const results = await (await instance()).measure([{ id: String(id), geometry: feature.geometry }]);
         recordResults(results);
         return results.get(String(id));
     }
-    root.HeightSurveyClient = { surveyFor, surveyAtPoint, usesSurvey, peekHeight, fillHeights, measureOne, measureAround, ready: loading };
+    root.HeightSurveyClient = { surveyFor, surveyAtPoint, usesSurvey, peekHeight, measure, measureOne, measureAround, ready: loading };
 })(window);

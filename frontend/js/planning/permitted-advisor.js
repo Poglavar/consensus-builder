@@ -106,16 +106,16 @@
         const [buildings, neighbours] = await measuredHeights(pool.filter(inside), setting.neighbours);
         return root.PlanningRuleTerms.existingContext({ parcel, buildings, street: setting.street, neighbours, geometryOps: turf });
     }
-    // The parcel's buildings and its neighbours with the heights a height survey measures in place of
-    // their source's (buildings/height-survey-client.js), in one request window. Where a survey gives
-    // none, each keeps its source's height. Always the best measure available: Built → Heights changes
-    // only what the map and 3D view show, never a rule result (and agents measure the same way).
+    // The parcel's buildings and its neighbours with the heights the city's building facts give them
+    // (buildings/building-fact-sources.js: the first of the city's sources that states one), all asked
+    // for at once. Where no other source states one, each keeps its own source's height. Built → Heights
+    // changes only what the map and 3D view show, never a rule result (and agents read the same way).
     async function measuredHeights(buildings, neighbours) {
-        const client = root.HeightSurveyClient, idOf = record => root.buildingPoolFeatureKey?.(record) || record.id;
-        if (!client) return [buildings, neighbours];
+        const facts = root.BuildingFactSources, keyOf = record => root.buildingPoolFeatureKey?.(record) || record.id;
+        if (!facts) return [buildings, neighbours];
         const own = buildings.length, all = [...buildings, ...(neighbours || [])];
         try {
-            const filled = await client.fillHeights(all, { idOf });
+            const filled = await facts.withFacts(all, { keyOf });
             return [filled.slice(0, own), neighbours ? filled.slice(own) : neighbours];
         } catch (error) {
             console.error(`[${new Date().toISOString()}] [permitted-check] Building heights could not be measured; they stay unknown`, error);

@@ -1,6 +1,7 @@
-// The Permitted check's existing context (frontend/js/planning/permitted-advisor.js) always stands on
-// the best height measure available: a height survey's measurement replaces the building source's
-// height whatever Built → Heights shows, and the result names the survey it used.
+// The Permitted check's existing context (frontend/js/planning/permitted-advisor.js) stands on the
+// heights the city's building facts give (buildings/building-fact-sources.js; by default a height
+// survey's measurement over the building source's own), whatever Built → Heights shows, and the result
+// names the survey it used. The advisor runs against the real fact sources over a stubbed measurer.
 import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -8,7 +9,8 @@ import * as turf from '@turf/turf';
 
 const require = createRequire(import.meta.url);
 const ruleTerms = require('../../frontend/js/planning/rule-terms.js');
-const survey = require('../../frontend/js/buildings/height-survey.js');
+const Sources = require('../../frontend/js/buildings/building-fact-sources.js');
+Sources.registerSurveys([{ id: 'gb-ea', name: 'EA LiDAR' }]);
 const source = readFileSync(new URL('../../frontend/js/planning/permitted-advisor.js', import.meta.url), 'utf8');
 
 const square = (x, y, d) => ({ type: 'Polygon', coordinates: [[[x, y], [x + d, y], [x + d, y + d], [x, y + d], [x, y]]] });
@@ -23,10 +25,10 @@ const element = tag => ({ tag, className: '', textContent: '', children: [], dat
 const textOf = node => typeof node === 'string' ? node : [node.textContent, ...node.children.map(textOf)].join('');
 
 function advisor(heights) {
-    const client = { usesSurvey: () => heights === 'survey',
-        fillHeights: vi.fn(async records => records.map(record => record.id === 'way/1' ? survey.withMeasuredHeight(record, MEASURED) : record)) };
+    const client = { usesSurvey: () => heights === 'survey' };
+    const measure = vi.fn(async buildings => new Map(buildings.map(building => [building.id, building.id === 'way/1' ? MEASURED : { rejection: 'no-building-seen' }])));
     const window = {
-        turf, PlanningRuleTerms: ruleTerms, HeightSurveyClient: client, buildingFeaturePool: [HOUSE],
+        turf, PlanningRuleTerms: ruleTerms, HeightSurveyClient: client, BuildingFactSources: Sources.createSession({ measure }), buildingFeaturePool: [HOUSE],
         PlanningScene: { createViewportCache: () => ({}) },
         LiveParcelFabric: { peekBounds: () => [{ properties: { parcelId: 'lot-1' }, geometry: LOT }] },
         StreetFrontage: { streetsNear: async () => ({ streets: [] }) },
@@ -37,15 +39,16 @@ function advisor(heights) {
     // Same realm as turf (a vm context would hand turf foreign arrays).
     const document = { createElement: element };
     new Function('window', 'document', source)(window, document);
-    return { api: window.PermittedAdvisor, client };
+    return { api: window.PermittedAdvisor, measure };
 }
 
 describe('Permitted check heights', () => {
     for (const heights of ['survey', 'source']) {
         it(`uses the survey's height for the existing building with Built → Heights on ${heights}`, async () => {
-            const { api, client } = advisor(heights);
+            const { api, measure } = advisor(heights);
             const context = await api.existingContextFor(DESIGN);
-            expect(client.fillHeights).toHaveBeenCalledTimes(1);
+            // The house and nothing else, asked about once.
+            expect(measure.mock.calls.map(([buildings]) => buildings.map(building => building.id))).toEqual([['way/1']]);
             // 2 storeys would be 6 m; the survey measured 9.16 m.
             expect(context.heightM).toBeCloseTo(9.16, 2);
             expect(context.buildings[0]).toMatchObject({ source: 'measured', survey: { name: 'EA LiDAR' } });

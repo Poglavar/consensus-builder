@@ -126,6 +126,21 @@
                 'Returns an in-process Map from building identity to a compact marker (storey levels, unit count) for buildings that have plans; never the plans themselves.', ['identities'], 'Map') }
     };
 
+    // What is known of existing buildings beside their outline (js/buildings/building-fact-store.js; the
+    // field list is its FIELDS). A city lists its sources best first; the first that states a field supplies it.
+    operations['building-facts'] = { read: operation(
+        obj({ buildings: array(obj({ key: string('Building key, <source>:<id>.'), geometry: { oneOf: [geometry, { type: 'null' }], description: 'Its outline, EPSG:4326.' },
+            record: obj({}, [], true) }, ['key'], true), 'The buildings asked about; a reader may be given many at once.') }),
+        array(obj({ building: string('The key of the building the row is about.'),
+            field: { enum: ['height_m', 'eave_m', 'storeys', 'built', 'roof_shape', 'parapet', 'heritage', 'dwellings', 'footprint_m2', 'row_size'] },
+            value: { description: 'The value in the field\'s own unit and form, or null with `reason` when the source cannot state it.' },
+            basis: { enum: ['measured', 'stated', 'estimated'] }, sourceId: string('Who states the value.'), sourceName: string('Its readable name.'),
+            sourceUrl: { oneOf: [string('Evidence URL.', 'uri'), { type: 'null' }] }, key: { oneOf: [string('The source\'s own key.'), { type: 'null' }] },
+            raw: { description: 'The source\'s own text or number behind the value.' }, asOf: { oneOf: [string('The source\'s own date.'), { type: 'null' }] },
+            detail: { oneOf: [obj({}, [], true), { type: 'null' }] }, reason: obj({ code: string('Why the source states nothing.'), message: string('The same in words.') }),
+            unavailable: { description: 'A message: the source could not answer for this building and is asked again later.' } }, ['building'], true)),
+        'read(buildings, { signal }) returns fact rows for every field the source has: a value row per fact, optionally a null row with a reason, or an `unavailable` row for a building it could not answer for. A missing value is never a default; a failed read throws.', ['buildings', 'options?']) };
+
     operations['reality-mesh'] = { authentication: operation(obj({ accessToken: string('Private runtime access token; never persisted in source metadata.') }),
         obj({ apiToken: string('Runtime authentication token.'), assetId: number('Provider asset id.') }),
         'authentication({accessToken}) produces the native Cesium credentials at runtime; catalogue config contains only assetId.', ['options']) };
@@ -175,9 +190,10 @@
         'block-barriers': ['overpass-block-roads'], 'street-register': ['postgis-street-register'], 'street-identity': ['osm-tag-ref', 'postgis-street-register-match'],
         'planned-roads': ['postgis-road-reservations'], 'road-classification': ['postgis-road-classification'],
         trees: ['osm-decor-trees'], water: ['openfreemap-water'], ownership: ['http', 'hr-oss', 'ar-caba', 'rs-bg', 'us-nyc', 'si-gurs', 'hr-oss-public-fallback'],
-        'building-details': ['floor-plan-publication'], 'reality-mesh': ['cesium-ion-3dtiles']
+        'building-details': ['floor-plan-publication'], 'reality-mesh': ['cesium-ion-3dtiles'],
+        'building-facts': ['record', 'wcs-surface-terrain']
     };
-    const nativeOnly = new Set(['cesium-ion-3dtiles','oss-wfs', 'parcel-ba', 'parcel-bg', 'parcel-lj', 'parcel-nyc', 'dgu-live', 'gdi-map', 'dgu-map', 'osm-reference', 'hr-oss-public-fallback','wien-lod2','nl-3dbag','nrw-lod2','nyc-3d','berlin-lod2','hamburg-lod2','bw-lod2','sachsen-lod2','gdi-3d', 'dgu', 'nyc-arcgis', 'nyc-socrata', 'osm', 'gup', 'nyc-pilot', 'bogota-pot', 'alatau-genplan', 'gla-lpvs-2026', 'scenario-assumptions',
+    const nativeOnly = new Set(['record', 'wcs-surface-terrain', 'cesium-ion-3dtiles','oss-wfs', 'parcel-ba', 'parcel-bg', 'parcel-lj', 'parcel-nyc', 'dgu-live', 'gdi-map', 'dgu-map', 'osm-reference', 'hr-oss-public-fallback','wien-lod2','nl-3dbag','nrw-lod2','nyc-3d','berlin-lod2','hamburg-lod2','bw-lod2','sachsen-lod2','gdi-3d', 'dgu', 'nyc-arcgis', 'nyc-socrata', 'osm', 'gup', 'nyc-pilot', 'bogota-pot', 'alatau-genplan', 'gla-lpvs-2026', 'scenario-assumptions',
         'osm-road-network', 'osm-street-frontage', 'postgis-street-register', 'osm-tag-ref', 'postgis-street-register-match', 'postgis-road-reservations', 'postgis-road-classification', 'osm-decor-trees',
         'floor-plan-publication', 'hr-oss', 'ar-caba', 'rs-bg', 'us-nyc', 'si-gurs', 'kz-nsdi-buildings', 'global-building-atlas', 'kz-municipal-zoning']);
     const requiredMethods = {
@@ -185,7 +201,8 @@
         planning: ['query', 'record'], economics: ['rates'], imagery: ['tileUrl', 'basemap'], geocoding: ['search'],
         'transit-alignments': ['load'], 'terrain-profile': ['profile', 'url'], 'road-network': ['readNetwork', 'readLiveNetwork'], 'frontage-streets': ['near'],
         'block-barriers': ['readBarriers'], 'street-register': ['readStreets'], 'street-identity': ['identify'], 'planned-roads': ['readReservations'],
-        'road-classification': ['readIds'], trees: ['near'], water: ['near'], ownership: ['lookup'], 'building-details': ['fetchFloorModels', 'fetchFloorModelMarkers'], 'reality-mesh': ['authentication']
+        'road-classification': ['readIds'], trees: ['near'], water: ['near'], ownership: ['lookup'], 'building-details': ['fetchFloorModels', 'fetchFloorModelMarkers'], 'reality-mesh': ['authentication'],
+        'building-facts': ['read']
     };
 
     const standardOperations = clone(operations);
@@ -329,6 +346,7 @@
                     family === 'imagery' ? 'See frontend/js/imagery-source.js; XYZ and WMS configs are validated and proxied by the imagery gateway.' :
                         family === 'building-details' && id === 'floor-plan-publication' ? 'A city configuration declares it (floorModels.published: baseUrl, city, source, buildingSource, buildingIds); see backend/buildings/floor-plan-publication.js. Custom registrations are disabled.' :
                         family === 'building-details' ? 'Repository-owned versioned evidence store; custom registrations are disabled.' :
+                        family === 'building-facts' ? 'See frontend/js/buildings/building-fact-sources.js and docs/building-facts.md; a height survey is configured in frontend/data/height-surveys.json. Custom registrations are disabled.' :
                             native ? 'Provider-specific configured source; custom registration is disabled unless the runtime explicitly registers it.' :
                                 'Adapter-native public configuration; validate endpoint, coverage and output contract before registration.' };
     }

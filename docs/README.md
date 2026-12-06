@@ -62,6 +62,7 @@ Each document describes a current contract, an open plan or research. Verificati
 - [Permitted massing for plan-made parcels](permitted-plan-parcels.md): how cadastral parcels, government-plan lots and applied design plots receive their permitted massing.
 - [UPU permitted-layer integration](upu-permitted-layer-integration.md): research and proposed source-to-rule model using the Staro Trnje–Savica UPU.
 - [Source loading plan](source-loading-plan.md): open plan for buildings on the parcel cell grid with a view budget, area-limit errors apart from outages, sources that load and fail independently, and 3D panning in steps.
+- [Building facts](building-facts.md): one question for an existing building's height, storeys or build date over a city's ordered list of sources, asked once a session and in batches; an open plan.
 
 **3D views**
 

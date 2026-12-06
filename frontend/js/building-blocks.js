@@ -2513,15 +2513,15 @@ function getBlockQueryGeometry() {
 // (the map's own cells, demolition-index.js stockUnder) at least half inside the block, so neighbours
 // merely touching its boundary are not swept into "raise all existing buildings". Resolves to the
 // (possibly empty) footprint array, each entry { id, geometry, height_m, floors }. A building's height
-// is a height survey's measurement where one covers it (buildings/height-survey-client.js), in place
-// of its source's, as every rule result reads existing heights (docs/vocabulary.md, Height survey).
+// is the one the city's building facts give it (buildings/building-fact-sources.js: the first of the
+// city's sources that states one), as every rule result reads existing heights (docs/building-facts.md).
 function ensureExistingFootprints() {
     if (existingFootprintsPromise) return existingFootprintsPromise;
     const geometry = getBlockQueryGeometry();
     if (!geometry) return Promise.resolve(null);
     existingFootprintsPromise = window.DemolitionIndex.stockUnder([geometry]).then(async features => {
         const footprints = window.RaisedExistingBuildings.footprintsOnSite(features, geometry, turf);
-        existingFootprints = await window.HeightSurveyClient.fillHeights(footprints);
+        existingFootprints = await window.BuildingFactSources.withFacts(footprints);
         return existingFootprints;
     }).catch(err => {
         existingFootprintsPromise = null; // let the next toggle retry

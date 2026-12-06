@@ -16,11 +16,12 @@
         return String(fallback).replace(/\{\{\s*(\w+)\s*\}\}/g, (match, name) => (name in params ? params[name] : match));
     }
 
-    // The existing buildings at least half inside some land, each with its height: a height survey's
-    // measurement where one covers it, else what its source states (as the editor reads them).
+    // The existing buildings at least half inside some land, each with its height as the city's building
+    // facts give it (buildings/building-fact-sources.js: the first of the city's sources that states one),
+    // as the editor reads them.
     async function stock(land) {
         const features = await global.DemolitionIndex.stockUnder([land]);
-        return global.HeightSurveyClient.fillHeights(rule().footprintsOnSite(features, land, global.turf));
+        return global.BuildingFactSources.withFacts(rule().footprintsOnSite(features, land, global.turf));
     }
 
     // The parcels a site stands on, by the rule a design's declared parcels are checked with before

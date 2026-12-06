@@ -8,6 +8,8 @@ import { describe, expect, it } from 'vitest';
 const require = createRequire(import.meta.url);
 const turf = require('@turf/turf');
 const Raised = require('../../frontend/js/raised-existing-buildings.js');
+const FactSources = require('../../frontend/js/buildings/building-fact-sources.js');
+FactSources.registerSurveys([{ id: 'test-survey', name: 'Test survey' }]);
 const planYield = require('../../frontend/js/proposals/plan-yield.js');
 
 const square = (west, south, size, properties = {}) => turf.polygon([[[west, south], [west + size, south], [west + size, south + size],
@@ -70,7 +72,7 @@ describe('Growth rule: raised existing buildings', () => {
         expect(Raised.heightsKnown([{ id: 'b', height_m: null, floors: 0 }])).toBe(false);
     });
 
-    it('gives the editor each existing building with the height survey\'s measurement in place of its source\'s', async () => {
+    it('gives the editor each existing building with the height the building facts give it: a survey\'s measurement in place of its source\'s', async () => {
         // The Block editor's own loader (building-blocks.js ensureExistingFootprints), run with its collaborators stubbed.
         const source = readFileSync(new URL('../../frontend/js/building-blocks.js', import.meta.url), 'utf8');
         const loader = parse(source, { sourceType: 'script' }).program.body.find(node => node.type === 'FunctionDeclaration' && node.id.name === 'ensureExistingFootprints');
@@ -79,11 +81,13 @@ describe('Growth rule: raised existing buildings', () => {
             window: { RaisedExistingBuildings: Raised,
                 DemolitionIndex: { stockUnder: async () => [square(16.0001, 45.0001, 0.0002, { id: 'way/1', source: 'osm', height_m: null, floors: null }),
                     square(16.0005, 45.0005, 0.0002, { id: 'way/2', source: 'osm', height_m: 12, floors: null })] },
-                // The survey measures way/1, which states no height, and gives none for way/2.
-                HeightSurveyClient: { fillHeights: async records => {
-                    asked.push(records.map(record => record.id));
-                    return records.map(record => (record.id === 'osm:way/1' ? { ...record, height_m: 8.4, height_source: 'measured' } : record));
-                } } } });
+                // The survey measures way/1, which states no height, and gives none for way/2. The real
+                // fact sources (buildings/building-fact-sources.js) over a stubbed measurer.
+                BuildingFactSources: FactSources.createSession({ measure: async buildings => {
+                    asked.push(buildings.map(building => building.id));
+                    return new Map(buildings.map(building => [building.id, building.id === 'osm:way/1'
+                        ? { heightM: 8.4, survey: { id: 'test-survey', name: 'Test survey' } } : { rejection: 'no-building-seen' }]));
+                } }) } });
         vm.runInContext(`${source.slice(loader.start, loader.end)}\nthis.__run = ensureExistingFootprints;`, context);
         const footprints = await context.__run();
         expect(asked).toEqual([['osm:way/1', 'osm:way/2']]);

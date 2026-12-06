@@ -330,12 +330,14 @@
         const keyOf = feature => String(feature.properties && (feature.properties.parcelId ?? feature.id));
 
         // Existing buildings on parcels, clipped to them, as freeform building records: the buildings the
-        // city's sources give for that land, through the same cells as the map (demolition-index.js).
+        // city's sources give for that land, through the same cells as the map (demolition-index.js),
+        // each with its height as the city's building facts give it (buildings/building-fact-sources.js),
+        // so a building whose own source states no height is still measured where another source does.
         async function existingOn(parcels, floorHeightM) {
             const parcelsById = new Map(parcels.map(feature => [keyOf(feature), feature]));
-            const stock = (await win.DemolitionIndex.stockUnder(parcels.map(feature => feature.geometry)))
-                .map(feature => ({ ...feature.properties, id: `${feature.properties.source}:${feature.properties.id}`, geometry: feature.geometry,
-                    box: bboxOf([feature]) }));
+            const stock = (await win.BuildingFactSources.withFacts((await win.DemolitionIndex.stockUnder(parcels.map(feature => feature.geometry)))
+                .map(feature => ({ ...feature.properties, id: `${feature.properties.source}:${feature.properties.id}`, geometry: feature.geometry }))))
+                .map(building => ({ ...building, box: bboxOf([building]) }));
             const regions = new Map();
             parcelsById.forEach((feature, key) => {
                 const box = bboxOf([feature]);

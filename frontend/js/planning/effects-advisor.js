@@ -151,8 +151,9 @@
         const pool = (root.buildingFeaturePool || []).filter(feature => feature?.geometry && crosses(turf.bbox(feature), around));
         const idOf = record => root.buildingPoolFeatureKey?.(record) || record.id;
         let measured = pool;
-        try { measured = await root.HeightSurveyClient.fillHeights(pool, { idOf }); }
-        catch (error) { console.error(`[${new Date().toISOString()}] [neighbour-effects] Building heights could not be measured; source heights stand`, error); }
+        // Their heights as the city's building facts give them (buildings/building-fact-sources.js).
+        try { measured = await root.BuildingFactSources.withFacts(pool, { keyOf: idOf }); }
+        catch (error) { console.error(`[${new Date().toISOString()}] [neighbour-effects] Building heights could not be read; source heights stand`, error); }
         // Every building needs an id of its own: readings name the wall's building, and the no-sky line
         // leaves a room's own building out of what obstructs it.
         const existing = measured.map((record, i) => standing(record, String(idOf(record) ?? `building-${i}`)));

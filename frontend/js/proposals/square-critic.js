@@ -105,7 +105,9 @@
         const [lon, lat] = win.turf.center(area).geometry.coordinates;
         const configured = win.CityConfigManager.getBuildingSources(lat, lon);
         if (!win.SourceList.inUse(configured).length) throw new Error('No building source is in use.');
-        const stock = (await win.DemolitionIndex.stockUnder([area])).map((feature, index) => ({ ...feature, key: String(index) }));
+        // Each with its height as the city's building facts give it (buildings/building-fact-sources.js).
+        const stock = (await win.BuildingFactSources.withFacts(await win.DemolitionIndex.stockUnder([area])))
+            .map((feature, index) => ({ ...feature, key: String(index) }));
         const takers = win.__demolitionPrefetch.collectDemolitionRegions(records).map(region => ({
             proposalId: region.key, region: region.geometry
         })).concat(win.DemolitionIndex.takersOf(records, { appliedOnly: false }).filter(taker =>
