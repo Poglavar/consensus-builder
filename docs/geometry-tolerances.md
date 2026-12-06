@@ -35,6 +35,7 @@ The two real overlaps in the source (1,577 and 1,855 m²) are data defects, not 
 | `NOISE_M` = 1 mm and `isGround(feature, toleranceM)` | The noise value, measured (step 3), and the test that uses it: ground is anything wider than max(toleranceM, NOISE_M) (a circle that wide fits inside). Debris is the rest. A shape whose area exceeds the stadiums around its edges (2rP + nπr²) is ground without the buffer. |
 | `uncoveredBy(shape, covers)` | The part of a shape its covers leave, by the shared clip. "Does it stand wholly on these" (a footprint on its parcels or site, a parcel taken whole, a piece on its host) is `!isGround(uncoveredBy(...))`. |
 | `cutTo(shape, hosts)` | A formed piece: the shape minus what `uncoveredBy` leaves, so it lies on its hosts. Buildings, structures and layout plots are minted through it. |
+| `withoutHairlines(geometry)` | A polygon without the parts of its outline that hold no ground: a run of a ring that goes out and comes back along one line (the tip's two edges leave it the same way less than `NOISE_M` apart; a blunt tip is two vertices no farther apart than that), a repeated vertex, and a hole no wider than `NOISE_M` on average. No vertex is added; a geometry with no hairline comes back as the same object. The fabric runs it on every piece a design makes. |
 | `designToleranceM(record)` | A design's own `toleranceM`, normalized as binding normalizes it (`site-binding.js normalizeTolerance`). |
 | Edge model | Straight in WGS84 longitude/latitude, in every stage, because every stage runs the same functions. |
 
@@ -53,6 +54,13 @@ site hash (`site-hash.js`, versioned; changing its rounding is a new version).
   can then lie outside the piece's own parcels, and no two pieces can cover the same ground. A
   structure takes a parcel it covers whole entirely: a strip its own `toleranceM` let the footprint
   stop short of joins the body rather than being lost.
+- **No live parcel a design made keeps a hairline.** Cutting a shape to its parcels also cuts it
+  along the cracks between them, each narrower than the noise value, and what that leaves in the
+  piece is a line into its interior or a hole with nothing in it. The fabric takes these out of every
+  piece it is handed (`live-fabric.js` `normalizeFeature`, with `withoutHairlines`), whichever
+  formation cut it, so the map, the 3D views, a private read and an agreement's output hashes all
+  see the same clean shape. A cadastral parcel is a fact and stays as its register drew it, seeded
+  or handed back whole. A crack that crosses a piece from edge to edge still divides it in two.
 - **Applying on the map checks the result as a private read does.** Every formation (building,
   structure, layout) runs the fabric's partition check (`live-fabric.js` `checkCadastreScope`, the
   same `validateReplacementSteps` a private read and a reset run) over the pieces as they will stand,

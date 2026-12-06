@@ -253,3 +253,34 @@ describe('the partition check of a piece whose vertex crosses its parcel edge', 
         await expect(check(15.00100013)).rejects.toMatchObject({ code: 'live-fabric-replacement-outside', parcelId: 'HR-A#p-1' });
     });
 });
+
+// A cut along a crack between two parcels leaves a run out and back in a piece's outline
+// (geometry-tolerances.js withoutHairlines): no live parcel a design made keeps one.
+describe('hairlines in live parcels', () => {
+    // The feature with a run from the foot on its south edge to the tip inside it, and back.
+    const withRun = (feature, foot, tip) => {
+        const [a, b, c, d, e] = feature.geometry.coordinates[0];
+        return { ...feature, geometry: { type: 'Polygon', coordinates: [[a, foot, tip, foot, b, c, d, e]] } };
+    };
+
+    it('takes the run out of a piece a design made', async () => {
+        const fabric = await oneParcelFabric();
+        await commit(fabric, mutation => mutation.replaceCadastreScope(['HR-A'], [
+            withRun(generated('HR-A#left', 15, 45, 15.0005, 45.001), [15.0002, 45], [15.0002, 45.0005]),
+            generated('HR-A#right', 15.0005, 45, 15.001, 45.001)
+        ]), { kind: 'proposal-apply' });
+        expect(fabric.get('HR-A#left').geometry.coordinates).toEqual([[[15, 45], [15.0002, 45], [15.0005, 45], [15.0005, 45.001], [15, 45.001], [15, 45]]]);
+        expect(fabric.get('HR-A#right').geometry.coordinates[0]).toHaveLength(5);
+    });
+
+    it('keeps a cadastral parcel as its register drew it, seeded or handed back whole', async () => {
+        const fabric = createLiveParcelFabric();
+        const registered = withRun(box('HR-A', 15, 45, 15.001, 45.001), [15.0002, 45], [15.0002, 45.0005]);
+        await commit(fabric, mutation => mutation.seedCadastre([registered]), { kind: 'ground-load' });
+        expect(fabric.get('HR-A').geometry.coordinates).toEqual(registered.geometry.coordinates);
+        await commit(fabric, mutation => mutation.replaceCadastreScope(['HR-A'], [
+            { ...registered, properties: { parcelId: 'HR-A', cadastreParcelIds: ['HR-A'] } }
+        ]), { kind: 'proposal-apply' });
+        expect(fabric.get('HR-A').geometry.coordinates).toEqual(registered.geometry.coordinates);
+    });
+});

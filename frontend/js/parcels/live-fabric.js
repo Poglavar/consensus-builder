@@ -233,6 +233,13 @@
                 }
                 feature.geometry = { type: 'Polygon', coordinates: components[0] };
             }
+            // A piece some cut made keeps no hairline (geometry-tolerances.js withoutHairlines), so
+            // no live parcel shows the cracks between the parcels under it. A cadastral parcel is a
+            // fact: a seed, and a piece that is its parcel as registered, stay as the register drew them.
+            if (!config.cadastreSeed) {
+                const fact = (active ? active.data : committed).cadastreFacts.get(sourceId);
+                if (!(fact && isIdentityOfFact(feature, fact))) feature.geometry = geometryGrid.withoutHairlines(feature.geometry);
+            }
             const props = feature.properties || (feature.properties = {});
             assertNoRetiredProvenance(props, sourceId);
             const cadastreIds = config.cadastreSeed ? [normalizeId(config.cadastreId || sourceId)] : explicitCadastreIds(feature);

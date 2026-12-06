@@ -64,3 +64,62 @@ describe('what counts as ground', () => {
         expect(grid.isGround(turf, grid.uncoveredBy(turf, parcel, [sliver]))).toBe(false);
     });
 });
+
+// A cut along a crack between two parcels leaves hairlines in the piece: withoutHairlines takes them out.
+describe('a shape without its hairlines', () => {
+    const turf = require('@turf/turf');
+    const M = 1 / 78600;                                             // one metre of longitude at 45° N, in degrees
+    const square = [[16, 45], [16.001, 45], [16.001, 45.001], [16, 45.001], [16, 45]];
+    const polygon = (...rings) => ({ type: 'Polygon', coordinates: rings });
+    // The south edge with a run from it into the square and back, `mouthM` wide where it leaves the edge.
+    const notched = mouthM => polygon([[16, 45], [16.0005 - mouthM * M / 2, 45], [16.0005, 45.0005], [16.0005 + mouthM * M / 2, 45],
+        [16.001, 45], [16.001, 45.001], [16, 45.001], [16, 45]]);
+
+    it('takes out a run that goes out and comes back along the same line, and the vertex it then repeats', () => {
+        const cleaned = grid.withoutHairlines(notched(0));
+        expect(cleaned.coordinates).toEqual([[[16, 45], [16.0005, 45], [16.001, 45], [16.001, 45.001], [16, 45.001], [16, 45]]]);
+        expect(grid.withoutHairlines(cleaned)).toBe(cleaned);
+    });
+    it('takes out a notch narrower than the noise and keeps one that is wider', () => {
+        const hairline = notched(0.0004);                              // 0.4 mm: the widest debris a cut leaves
+        const cleaned = grid.withoutHairlines(hairline);
+        expect(cleaned.coordinates[0]).toHaveLength(hairline.coordinates[0].length - 1);
+        expect(cleaned.coordinates[0]).not.toContainEqual([16.0005, 45.0005]);
+        expect(Math.abs(turf.area(cleaned) - turf.area(hairline))).toBeLessThan(0.02);
+        const real = notched(0.005);                                   // 5 mm: ground was cut out of it
+        expect(grid.withoutHairlines(real)).toBe(real);
+    });
+    it('takes out a notch with a blunt end, as a crack leaves where a third parcel closes it', () => {
+        const w = 0.0004 * M / 2;                                      // half of 0.4 mm
+        const blunt = polygon([[16, 45], [16.0005 - w, 45], [16.0005 - w, 45.0005], [16.0005 + w, 45.0005], [16.0005 + w, 45],
+            [16.001, 45], [16.001, 45.001], [16, 45.001], [16, 45]]);
+        expect(grid.withoutHairlines(blunt).coordinates).toEqual([[[16, 45], [16.0005 - w, 45], [16.0005 + w, 45], [16.001, 45], [16.001, 45.001], [16, 45.001], [16, 45]]]);
+        const wide = 0.005 * M / 2;                                    // 5 mm across: a real notch
+        const real = polygon([[16, 45], [16.0005 - wide, 45], [16.0005 - wide, 45.0005], [16.0005 + wide, 45.0005], [16.0005 + wide, 45],
+            [16.001, 45], [16.001, 45.001], [16, 45.001], [16, 45]]);
+        expect(grid.withoutHairlines(real)).toBe(real);
+    });
+    it('drops a hole with nothing in it and keeps a real one', () => {
+        const slit = [[16.0002, 45.0002], [16.0006, 45.0006], [16.0002, 45.0002], [16.0002, 45.0002]];
+        const sliver = [[16.0002, 45.0006], [16.0004, 45.0006 + 0.0002 / 111000], [16.0006, 45.0006], [16.0002, 45.0006]];
+        const courtyard = [[16.0003, 45.0003], [16.0003, 45.0004], [16.0004, 45.0004], [16.0004, 45.0003], [16.0003, 45.0003]];
+        expect(grid.withoutHairlines(polygon(square, slit, courtyard, sliver)).coordinates).toEqual([square, courtyard]);
+        const holed = polygon(square, courtyard);
+        expect(grid.withoutHairlines(holed)).toBe(holed);
+    });
+    it('leaves a shape with no hairline as the object it was, sharp corners and straight runs included', () => {
+        const wedge = polygon([[16, 45], [16.001, 45], [16.001, 45 + 3 / 111000], [16.0005, 45 + 1.5 / 111000], [16, 45]]); // a 2° point
+        expect(grid.withoutHairlines(wedge)).toBe(wedge);
+        const multi = { type: 'MultiPolygon', coordinates: [[square], notched(0).coordinates] };
+        expect(grid.withoutHairlines(multi).coordinates[0]).toEqual([square]);
+        expect(grid.withoutHairlines(multi).coordinates[1][0]).toHaveLength(6);
+        const line = { type: 'LineString', coordinates: [[16, 45], [16.001, 45]] };
+        expect(grid.withoutHairlines(line)).toBe(line);
+        expect(grid.withoutHairlines(null)).toBe(null);
+    });
+    it('does not judge a shape that is nothing but a hairline: that is isGround', () => {
+        const debris = polygon([[16, 45], [16.001, 45], [16, 45 + 0.0002 / 111000], [16, 45]]);
+        expect(grid.withoutHairlines(debris)).toBe(debris);
+        expect(grid.isGround(turf, { type: 'Feature', properties: {}, geometry: debris })).toBe(false);
+    });
+});
