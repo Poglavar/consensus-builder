@@ -37,15 +37,19 @@
     const REGISTER_REACH_M = 8;
     const REGISTER_ON_ROOF_M = 2;
     const REGISTER_KEEP = 0.95;
-    // An outline says something of its roof only when this share of it stands on one.
-    const ROOF_SEEN = 0.85;
+    // An outline says something of its roof only when this share of it stands on one. Outlines drawn
+    // from aerial imagery commonly stand a metre or two off their roofs, 15 to 30% of a house's
+    // outline, also after a slide that suits most of a window (England, 2026-12: at 0.85 one house
+    // in five was not read, and those read from 0.7 up read as their neighbours do).
+    const ROOF_SEEN = 0.7;
     const REGISTER_GAIN = 0.05;
     // An outline has a say in the slide only when it already stands partly on a roof, and a slide
     // needs this many such outlines: one drawn where nothing stands must not be slid onto a neighbour.
     const REGISTER_SEES_ROOF = 0.2;
     const REGISTER_MIN_OUTLINES = 3;
     // So a few buildings measured alone cannot be slid onto their roofs, and one house's outline a
-    // metre or two off its roof is then not read at all. Fewer than NEIGHBOURS_BELOW buildings are
+    // metre or two off its roof is then read by the part of it that stands on the roof, or, further
+    // off, not at all. Fewer than NEIGHBOURS_BELOW buildings are
     // therefore measured with the buildings standing within NEIGHBOUR_REACH_M of them, where the
     // caller can name those (measure's `neighboursOf`).
     const NEIGHBOURS_BELOW = 12;

@@ -235,8 +235,13 @@ describe('a roof read from the survey', () => {
         expect(shapes.filter(shape => shape.eaveM > 5.5 && shape.eaveM < 6.4)).toHaveLength(6);
         // The second has the longer lean-to, with more cells of eaves than the house's own.
         expect(shapes[1].eaveM).toBeGreaterThan(5.9);
-        // As drawn, two of the outlines stand too little on their roofs to be read at all.
-        expect(survey.roofShapes(outlines, grid).filter(shape => shape === null)).toHaveLength(2);
+        // As drawn, 2 m off, three quarters to nine tenths of each outline stands on its roof: each is
+        // read by that part, within 0.3 m of what it reads slid onto the roof.
+        survey.roofShapes(outlines, grid).forEach((shape, index) => expect(Math.abs(shape.eaveM - shapes[index].eaveM)).toBeLessThan(0.3));
+        // Drawn 7 m east of where they are, under three tenths of an outline's cells off any roof would
+        // be too many: none of the six says anything of a roof.
+        const far = outlines.map(polygons => polygons.map(rings => rings.map(ring => ring.map(([x, y]) => [x + 7, y]))));
+        expect(survey.roofShapes(far, grid)).toEqual(new Array(6).fill(null));
     });
 
     it('leaves the outlines of Packington Street where they are and reads its walls up to their parapets', () => {
@@ -519,16 +524,18 @@ describe('a few buildings measured with the buildings around them', () => {
         return url.includes(EA.surface.coverageId) ? answer(ROOFS) : url.includes(EA.terrain.coverageId) ? answer(GROUND) : answer({ features: [] });
     };
     const houses = saved.outlines.map(({ id, ring }) => ({ id, geometry: { type: 'Polygon', coordinates: [ring.map(c => toWgs.forward(c))] } }));
-    // The third is one whose roof is not read as it is drawn: its outline stands 2 m off its roof.
+    // The third is drawn 2 m off its roof, as its neighbours are.
     const first = houses[2], others = houses.filter(house => house !== first);
     // The building source's answer for some regions: the six houses, recording what was asked.
     const around = (asked = []) => async regions => { asked.push(regions); return houses; };
 
-    it('reads the roof of one house that it cannot read alone, its outline slid onto the roofs with its neighbours\'', async () => {
-        // Alone the outline stays as drawn, too far off its roof for the roof to be read.
+    it('reads the roof of one house with its outline slid onto the roofs with its neighbours\', and alone only where it is drawn', async () => {
+        // Alone the outline stays as drawn, 2 m off: the roof is read by the part of it under the
+        // outline, 0.3 m lower than with the outline on it.
         const alone = (await measurer(streetFetch()).measure([first])).get(first.id);
         expect(alone.heightM).toBeCloseTo(8.64, 1);
-        expect(alone.eaveRead).toBeUndefined();
+        expect(alone.eaveRead).toBe(true);
+        expect(alone.eaveM).toBeCloseTo(6.07, 1);
         expect(alone.slidM).toBeUndefined();
         const asked = [], requests = [];
         const results = await measurer(streetFetch(requests)).measure([first], { neighboursOf: around(asked) });
