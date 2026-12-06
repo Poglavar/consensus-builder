@@ -94,8 +94,11 @@ describe('demolition totals', () => {
         const answered = design('built:5', [building(outline, { height: 12 })]);
         expect(decision.heightGaps({ cleared: [{ before: gone, after: null }, { before: cutBefore, after: cutAfter }],
             extended: [{ before: storeysOnly }], remaining: [cutAfter, standsIn, answered] }))
-            .toEqual({ unanswered: 2, clearedUnanswered: 2, standIn: 2, sources: ['Test LiDAR, 1 m', 'Another survey'] });
-        expect(decision.heightGaps({ cleared: [], extended: [], remaining: [answered] })).toEqual({ unanswered: 0, clearedUnanswered: 0, standIn: 0, sources: [] });
+            .toEqual({ unanswered: 2, clearedUnanswered: 2, standIn: 2, clearedStandIn: 0, sources: ['Test LiDAR, 1 m', 'Another survey'], clearedSources: ['Test LiDAR, 1 m'] });
+        expect(decision.heightGaps({ cleared: [], extended: [], remaining: [answered] })).toEqual({ unanswered: 0, clearedUnanswered: 0, standIn: 0, clearedStandIn: 0, sources: [], clearedSources: [] });
+        // A plan's money rests on the buildings it clears: one cleared at its own source's height is told from one left standing.
+        expect(decision.heightGaps({ cleared: [{ before: standsIn, after: null }], extended: [{ before: storeysOnly }], remaining: [] }))
+            .toMatchObject({ standIn: 2, clearedStandIn: 1, clearedSources: ['Test LiDAR, 1 m', 'Another survey'] });
         expect(decision.heightGaps({ remaining: [gone] })).toMatchObject({ unanswered: 1, clearedUnanswered: 0 });
     });
 
@@ -120,7 +123,7 @@ describe('demolition totals', () => {
         expect(totals).toMatchObject({ buildingsRemoved: 2, unmeasured: 0 });
         expect(totals.removedFloorAreaM2).toBeCloseTo(planYield.geometryAreaM2(outline) * 2, 3);
         expect(decision.heightGaps({ cleared: [{ before: garage, after: null }], remaining: [garage] }))
-            .toEqual({ unanswered: 0, clearedUnanswered: 0, standIn: 0, sources: [] });
+            .toEqual({ unanswered: 0, clearedUnanswered: 0, standIn: 0, clearedStandIn: 0, sources: [], clearedSources: [] });
         // The same outline not called an outbuilding keeps the floor area unknown.
         const unnamed = design('built:3', [building(outline, {})]);
         expect(decision.demolitionTotals(decision.clearedRows([{ before: unnamed, after: null }])).removedFloorAreaM2).toBeNull();

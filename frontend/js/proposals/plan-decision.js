@@ -119,13 +119,15 @@
      * (neither a height nor storeys; `clearedUnanswered` of them the plan clears, so its profit is
      * unknown); `standIn` are counted by what their own source states; `sources` names who did not
      * answer. A building the plan cuts is counted once, as it stood. An outbuilding is never counted:
-     * its height changes nothing.
+     * its height changes nothing. A plan's money rests only on the buildings it clears (an extended
+     * building's existing height is the design's own): `clearedStandIn` and `clearedSources` are
+     * theirs alone.
      */
     function heightGaps({ cleared = [], extended = [], remaining = [] } = {}) {
         const cut = new Set(cleared.map(entry => entry.after).filter(Boolean));
-        const sources = new Set();
         const count = records => {
             let unanswered = 0, standIn = 0;
+            const sources = new Set();
             for (const record of records) for (const feature of yieldApi().buildingFeaturesOf(record)) {
                 const silent = feature.properties && feature.properties.heightUnanswered;
                 // An outbuilding holds no floor area (plan-yield.js), so nothing rests on its height.
@@ -133,11 +135,12 @@
                 silent.forEach(name => sources.add(String(name)));
                 if (yieldApi().measureBuilding(feature, record.buildingProposal).gfaM2 === null) unanswered += 1; else standIn += 1;
             }
-            return { unanswered, standIn };
+            return { unanswered, standIn, sources };
         };
         const taken = count(cleared.map(entry => entry.before));
         const kept = count([...extended.map(entry => entry.before), ...remaining.filter(record => !cut.has(record))]);
-        return { unanswered: taken.unanswered + kept.unanswered, clearedUnanswered: taken.unanswered, standIn: taken.standIn + kept.standIn, sources: [...sources] };
+        return { unanswered: taken.unanswered + kept.unanswered, clearedUnanswered: taken.unanswered, standIn: taken.standIn + kept.standIn,
+            clearedStandIn: taken.standIn, sources: [...new Set([...taken.sources, ...kept.sources])], clearedSources: [...taken.sources] };
     }
 
     // The lng/lat box of a feature or geometry, [w, s, e, n], or null.

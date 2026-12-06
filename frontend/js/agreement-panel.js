@@ -991,7 +991,10 @@
             amount(row.value), amount(row.totalCost), amount(row.profit)]), ' data-agreement-money-table');
         // A source of heights that did not answer (plan-decision.js heightGaps) is said as that, with a way
         // to ask again: its pause is over in a few minutes.
-        const gaps = money.result.heights || { unanswered: 0, standIn: 0, sources: [] };
+        // Only the buildings the plan clears: an extended building's existing height is the design's
+        // own, and one the plan leaves standing is not in its money.
+        const all = money.result.heights || {};
+        const gaps = { unanswered: all.clearedUnanswered || 0, standIn: all.clearedStandIn || 0, sources: all.clearedSources || [] };
         const silent = gaps.sources.join(', ');
         const heights = (gaps.unanswered > 0 ? `<p class="agreement-panel-note agreement-panel-note--warning" role="status" data-agreement-money-heights="unanswered">${esc(tr('sidebar.proposals.planStats.noteHeightsUnanswered',
             '{{source}} did not answer for {{n}} existing buildings, so their height is not known here.', { source: silent, n: numberText(gaps.unanswered, 0) }))}</p>` : '')

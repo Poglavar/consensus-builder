@@ -1111,17 +1111,22 @@ describe('agreement Money tab', () => {
         expect($('[data-agreement-money-unknown]').text()).toContain('1 parcels cannot be priced');
     });
 
-    it('says when a source of heights did not answer, and offers to measure again', () => {
-        const silent = { at: result.at, heights: { unanswered: 3, clearedUnanswered: 3, standIn: 2, sources: ['Test LiDAR, 1 m'] },
+    it('says when a source of heights did not answer for buildings the plan clears, and offers to measure again', () => {
+        // Five more buildings went unanswered that the plan extends or leaves standing: its money does not rest on them.
+        const silent = { at: result.at, heights: { unanswered: 6, clearedUnanswered: 3, standIn: 4, clearedStandIn: 2, sources: ['Test LiDAR, 1 m', 'Another survey'], clearedSources: ['Test LiDAR, 1 m'] },
             plots: [...result.plots, { parcelId: 'P3', landAreaM2: 300, replacedFloorAreaM2: null, buildings: [{ gfaM2: 500 }] }] };
         const $ = load(panel.moneyHtml({ agreement: vote(), money: { status: 'ready', result: silent }, prices, newBuildMoney }, tr));
         expect($('[data-agreement-money-heights="unanswered"]').text()).toBe('Test LiDAR, 1 m did not answer for 3 existing buildings, so their height is not known here.');
         expect($('[data-agreement-money-heights="stand-in"]').text()).toBe('Test LiDAR, 1 m did not answer for 2 existing buildings; they are counted at what their own source states.');
         expect($('[data-agreement-action="money-remeasure"]').text().trim()).toBe('Measure again');
-        // Every source answered: nothing is said and nothing is offered.
-        const quiet = load(panel.moneyHtml({ agreement: vote(), money: { status: 'ready', result: { ...result, heights: { unanswered: 0, clearedUnanswered: 0, standIn: 0, sources: [] } } }, prices, newBuildMoney }, tr));
-        expect(quiet('[data-agreement-money-heights]').length).toBe(0);
-        expect(quiet('[data-agreement-action="money-remeasure"]').length).toBe(0);
+        // Every source answered, or went silent only for buildings the plan extends or leaves standing
+        // (a Growth design carries its buildings' existing heights itself): nothing is said or offered.
+        for (const heights of [{ unanswered: 0, clearedUnanswered: 0, standIn: 0, clearedStandIn: 0, sources: [], clearedSources: [] },
+            { unanswered: 29, clearedUnanswered: 0, standIn: 16, clearedStandIn: 0, sources: ['Test LiDAR, 1 m'], clearedSources: [] }]) {
+            const quiet = load(panel.moneyHtml({ agreement: vote(), money: { status: 'ready', result: { ...result, heights } }, prices, newBuildMoney }, tr));
+            expect(quiet('[data-agreement-money-heights]').length).toBe(0);
+            expect(quiet('[data-agreement-action="money-remeasure"]').length).toBe(0);
+        }
     });
 
     it('takes the neighbours’ compensation, at the loss assumed for each plot, off the profit', () => {
