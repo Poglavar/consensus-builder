@@ -204,6 +204,31 @@ describe('_applyParcelLayoutProposal — geometry only', () => {
     });
 });
 
+describe('_applyParcelLayoutProposal — street land', () => {
+    it('forms a street-land plot as road land and every other plot as an ordinary plot', async () => {
+        const manager = makeManager();
+        const data = proposalData();
+        data.parcelLayout.plots[0].use = 'street';
+
+        await expect(manager._applyParcelLayoutProposal('p-layout', data, {})).resolves.toBe(true);
+
+        const [street, plot] = plotsOf(manager);
+        expect(street.properties.isRoad).toBe(true);
+        expect(street.properties.readjustmentPiece.role).toBe('plot');
+        expect(plot.properties).not.toHaveProperty('isRoad');
+    });
+
+    it('refuses a plot with any other use before any change', async () => {
+        const manager = makeManager();
+        const data = proposalData();
+        data.parcelLayout.plots[0].use = 'park';
+
+        await expect(manager._applyParcelLayoutProposal('p-layout', data, {}))
+            .rejects.toMatchObject({ code: 'invalid-parcel-layout' });
+        expect(manager.added).toHaveLength(0);
+    });
+});
+
 describe('_applyParcelLayoutProposal — deterministic derivation', () => {
     it('keeps authored plot references when later corridors remove and split plots', async () => {
         const manager = makeManager();

@@ -37,6 +37,15 @@ describe('parcel-layout validation', () => {
         expect(result.areas).toHaveLength(2);
     });
 
+    it('accepts a street-land plot and refuses any other plot use, by plot number', () => {
+        const [west, east] = plots(box(0, 0, 40, 50), box(40, 0, 100, 50));
+        expect(validate({ pool: POOL, plots: [{ ...west, use: 'street' }, east] }, { turf }).valid).toBe(true);
+        const refused = validate({ pool: POOL, plots: [west, { ...east, use: 'park' }] }, { turf });
+        expect(codes(refused)).toEqual(['invalid-plot-use']);
+        expect(refused.errors[0]).toMatchObject({ plotIndex: 1 });
+        expect(refused.errors[0].message).toMatch(/^Plot 2: /);
+    });
+
     it('needs at least one plot and a pool', () => {
         expect(codes(validate({ pool: POOL, plots: [] }, { turf }))).toEqual(['missing-plots']);
         expect(codes(validate({ plots: plots(POOL) }, { turf }))).toEqual(['missing-pool']);

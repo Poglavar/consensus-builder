@@ -1627,6 +1627,10 @@
             "drawCancel": "Annuler",
             "cancel": "Annuler",
             "colArea": "Superficie",
+            "colStreetLand": "Voirie",
+            "streetLandFor": "Lot {{n}} : voirie",
+            "streetLandSet": "Le lot {{n}} est de la voirie.",
+            "streetLandCleared": "Le lot {{n}} est un lot constructible.",
             "done": "Terminé",
             "discardCancel": "Continuer la modification",
             "algorithms": {

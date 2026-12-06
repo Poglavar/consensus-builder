@@ -108,6 +108,10 @@
                     issue('plot-too-small', `Plot ${index + 1} is smaller than ${MIN_PLOT_AREA_M2} m².`, { plotIndex: index, areaM2: areas[index] });
                 }
             } catch (error) { issue('invalid-plot', `Plot ${index + 1}: ${error.message}`, { plotIndex: index }); }
+            // Street land is the one use a plot may carry (parcel-layout-record.js PLOT_USES).
+            if (plot && plot.use !== undefined && plot.use !== null && plot.use !== 'street') {
+                issue('invalid-plot-use', `Plot ${index + 1}: a plot is either a building plot or street land (use "street"), not ${JSON.stringify(plot.use)}.`, { plotIndex: index });
+            }
         });
         // Coverage needs every plot's shape; a broken plot is reported above and stops it here.
         if (shapes.filter(Boolean).length !== plots.length) return { valid: false, errors, warnings, metrics, areas };

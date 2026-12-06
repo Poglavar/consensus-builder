@@ -162,7 +162,7 @@
         },
         "parcelLayout": {
           "type": "object",
-          "description": "A parcel layout: the pool outline and the output plots, geometry only ({ algorithm, generatedAt, pool, plots: [{ geometry, area, source }], … }). Published only in the designs of POST /agreements."
+          "description": "A parcel layout: the pool outline and the output plots, geometry only ({ algorithm, generatedAt, pool, plots: [{ geometry, area, source, use? }], … }); use 'street' marks a street-land plot, applied as road land. Published only in the designs of POST /agreements."
         }
       },
       "oneOf": [

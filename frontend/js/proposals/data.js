@@ -1024,6 +1024,9 @@ const proposalStorage = {
             parts.push(`layoutAlg:${layout.algorithm || ''}`);
             if (Array.isArray(layout.plots)) {
                 try { parts.push(`layoutPlots:${JSON.stringify(layout.plots.map(plot => plot && plot.geometry))}`); } catch (_) { }
+                // Street land (plot.use) changes what applying the plot forms.
+                const uses = layout.plots.map(plot => (plot && plot.use) || '');
+                if (uses.some(Boolean)) parts.push(`layoutUses:${uses.join(',')}`);
             }
         }
 

@@ -58,6 +58,13 @@ describe('detectPlotCrossings (pure)', () => {
         ]);
     });
 
+    it('does not count a street-land plot (road land) as a plot the street crosses', () => {
+        const road = rect(-1, 1, 19, 2);
+        const pieces = PIECES.map(item => (item.properties.parcelId === 'sub-1' ? { ...item, properties: { ...item.properties, isRoad: true } } : item));
+        const result = plots.detectPlotCrossings(road, { pieces, buildings: [], lookupProposal: lookup, plotRecords: [SUB, LAYOUT], turf });
+        expect(result.plots.map(entry => [entry.proposalId, entry.count])).toEqual([['layout', 1], ['sub', 1]]);
+    });
+
     it('ignores kerf along an edge and plots already agreed to', () => {
         // ~0.45 mm along the shared edge: cutting debris (geometry-tolerances.js). Was a 4.5 mm (0.3 m²)
         // strip under a 1 m² floor; a strip that wide is ground now and would be a crossing.

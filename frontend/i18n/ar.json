@@ -1703,6 +1703,10 @@
             "drawCancel": "إلغاء",
             "cancel": "إلغاء",
             "colArea": "المساحة",
+            "colStreetLand": "أرض شارع",
+            "streetLandFor": "المقسم {{n}}: أرض شارع",
+            "streetLandSet": "المقسم {{n}} أرض شارع.",
+            "streetLandCleared": "المقسم {{n}} مقسم بناء.",
             "done": "تم",
             "discardCancel": "متابعة التحرير",
             "algorithms": {

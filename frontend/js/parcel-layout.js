@@ -358,7 +358,8 @@
                 slices: (state.slices || []).map(s => ({
                     g: s?.geometry || null,
                     s: s?.source || null,
-                    d: s?.derivation || null
+                    d: s?.derivation || null,
+                    u: s?.use || null
                 }))
             });
         } catch (_) { return null; }
@@ -971,6 +972,10 @@
         const ObjectList = window.ObjectList;
         const pick = row => row.querySelector('.reparcel-plot-pick');
         if (state.newPlotsListEl) {
+            state.newPlotsListEl.addEventListener('change', event => {
+                const box = event.target.closest?.('.reparcel-street-land-toggle');
+                if (box) setPlotUse(Number(box.dataset.plotIndex), box.checked ? 'street' : null);
+            });
             state.newPlotsList = ObjectList.bind(state.newPlotsListEl, {
                 item: 'tr.reparcel-newplot-row', keyOf: row => row.dataset.plotIndex ?? null, pressed: pick,
                 show: key => showSlice(Number(key)), restore: () => showSlice(null)
@@ -983,6 +988,26 @@
                 restore: clearInputHighlight
             });
         }
+    }
+
+    // Marks a plot as street land or a building plot again (the New plots table's Street land
+    // column; MCP set_plot_use does the same on a saved layout). An undoable edit like any other.
+    function setPlotUse(index, use) {
+        const slice = state.slices[index];
+        if (!slice) return false;
+        const next = use === 'street' ? 'street' : null;
+        if ((slice.use || null) === next) return false;
+        pushHistory();
+        adoptLayoutForEditing();
+        if (next) slice.use = next;
+        else delete slice.use;
+        updateLegend();
+        drawPreview();
+        setStatus(next
+            ? t('reparcellization.modal.streetLandSet', 'Plot {{n}} is street land.', { n: index + 1 })
+            : t('reparcellization.modal.streetLandCleared', 'Plot {{n}} is a building plot.', { n: index + 1 }), 'info');
+        state.newPlotsListEl?.querySelector(`.reparcel-street-land-toggle[data-plot-index="${index}"]`)?.focus();
+        return true;
     }
 
     // Lights one plot up (an index into slices) and puts the one lit before back; null lets go.
@@ -1008,6 +1033,7 @@
                 thead.innerHTML = `<tr>
                     <th class="reparcel-col--plot">${t('reparcellization.modal.colPlot', 'Plot')}</th>
                     <th class="reparcel-col--figure">${t('reparcellization.modal.colArea', 'Area')}</th>
+                    <th class="reparcel-col--use">${t('reparcellization.modal.colStreetLand', 'Street land')}</th>
                 </tr>`;
                 table.appendChild(thead);
                 const tbody = document.createElement('tbody');
@@ -1017,7 +1043,20 @@
                     tr.dataset.plotIndex = String(idx);
                     tr.innerHTML = `
                         <td class="plot-cell">${plotPickHtml(idx + 1)}</td>
-                        <td class="area-cell">${formatArea(computeGeometryArea(slice.geometry))}</td>`;
+                        <td class="area-cell">${formatArea(computeGeometryArea(slice.geometry))}</td>
+                        <td class="use-cell"></td>`;
+                    // Street land: the strip between building plots and a street's lanes, which
+                    // forms road land (the sidewalks fill it) instead of a building plot.
+                    const label = document.createElement('label');
+                    label.className = 'reparcel-street-land';
+                    const box = document.createElement('input');
+                    box.type = 'checkbox';
+                    box.className = 'reparcel-street-land-toggle';
+                    box.dataset.plotIndex = String(idx);
+                    box.checked = slice.use === 'street';
+                    box.setAttribute('aria-label', t('reparcellization.modal.streetLandFor', 'Plot {{n}}: street land', { n: idx + 1 }));
+                    label.appendChild(box);
+                    tr.querySelector('.use-cell').appendChild(label);
                     tbody.appendChild(tr);
                 });
                 table.appendChild(tbody);
@@ -1283,23 +1322,26 @@
     // plots (drawn or imported) are clipped to the pool and subtracted from any
     // plot they overlap, so the plot set always stays a clean partition.
 
-    // A plot of the layout: its geometry, how it was made (`source`, one of PLOT_SOURCES) and, for a
-    // carved courtyard, what it was derived from. Nothing about who receives it.
-    function makePlot(geometry, source, derivation) {
+    // A plot of the layout: its geometry, how it was made (`source`, one of PLOT_SOURCES), for a
+    // carved courtyard what it was derived from, and `use: 'street'` for street land. Nothing about
+    // who receives it.
+    function makePlot(geometry, source, derivation, use) {
         return {
             geometry,
             source: PLOT_SOURCES.has(source) ? source : 'manual',
-            ...(derivation ? { derivation: JSON.parse(JSON.stringify(derivation)) } : {})
+            ...(derivation ? { derivation: JSON.parse(JSON.stringify(derivation)) } : {}),
+            ...(use === 'street' ? { use } : {})
         };
     }
 
     // Rebuild the editor's plots from a saved layout's plots[] — the inverse of currentPlan(). A
-    // shared layout is untrusted input: only the geometry, a known source and the derivation are read.
+    // shared layout is untrusted input: only the geometry, a known source, the derivation and street
+    // land are read.
     function hydratePlots(plots) {
         if (!Array.isArray(plots)) return [];
         return plots
             .filter(plot => plot && plot.geometry)
-            .map(plot => makePlot(JSON.parse(JSON.stringify(plot.geometry)), plot.source, plot.derivation));
+            .map(plot => makePlot(JSON.parse(JSON.stringify(plot.geometry)), plot.source, plot.derivation, plot.use));
     }
 
     // Carve a polygon into the current layout: clip to the pool, subtract it from every overlapping
@@ -1320,7 +1362,7 @@
             setStatus(refusalText(problem), 'error');
             return 'refused';
         }
-        state.slices = next.map(slice => makePlot(slice.geometry, slice.source, slice.derivation));
+        state.slices = next.map(slice => makePlot(slice.geometry, slice.source, slice.derivation, slice.use));
         return 'carved';
     }
 
@@ -1423,7 +1465,7 @@
         }
         state.slices = next.map(entry => {
             if (entry.slice) { entry.slice.geometry = entry.geometry; return entry.slice; }
-            return makePlot(entry.geometry, entry.parent.source, entry.parent.derivation);
+            return makePlot(entry.geometry, entry.parent.source, entry.parent.derivation, entry.parent.use);
         });
         updateLegend();
         try {
@@ -3019,15 +3061,24 @@
     // A plot's Leaflet style: its own colour (plotColor), with the boundary carrying hover and the
     // highlight of its row in the New plots list. A plot is a shape, not a box: the browser's focus
     // ring is drawn around the path's bounding box and reads as a stray rectangle.
+    // A street-land plot is drawn grey and dashed (the --cb-map-street-land-plot role), not in its
+    // number's colour: it is street, not a plot anyone builds on.
+    function streetLandColor() {
+        const value = typeof getComputedStyle === 'function'
+            ? getComputedStyle(document.documentElement).getPropertyValue('--cb-map-street-land-plot').trim() : '';
+        return value || '#9aa0a6';
+    }
+
     function plotStyle(index, mode = 'idle') {
         const hovered = mode === 'hover';
         const highlighted = mode === 'highlight';
+        const street = state.slices[index]?.use === 'street';
         return {
             color: highlighted ? '#111' : (hovered ? '#2563EB' : '#333'),
             weight: highlighted ? 4 : (hovered ? 3 : 1),
             fillOpacity: highlighted ? 0.8 : (hovered ? 0.65 : 0.55),
-            fillColor: plotColor(index),
-            dashArray: null
+            fillColor: street ? streetLandColor() : plotColor(index),
+            dashArray: street ? '4 4' : null
         };
     }
 
@@ -3289,7 +3340,8 @@
                 geometry: JSON.parse(JSON.stringify(slice.geometry)),
                 area: computeGeometryArea(slice.geometry),
                 source: slice.source || 'manual',
-                ...(slice.derivation ? { derivation: JSON.parse(JSON.stringify(slice.derivation)) } : {})
+                ...(slice.derivation ? { derivation: JSON.parse(JSON.stringify(slice.derivation)) } : {}),
+                ...(slice.use === 'street' ? { use: 'street' } : {})
             }))
         };
     }

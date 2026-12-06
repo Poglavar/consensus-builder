@@ -1627,6 +1627,10 @@
             "drawCancel": "Cancelar",
             "cancel": "Cancelar",
             "colArea": "Área",
+            "colStreetLand": "Terreno viário",
+            "streetLandFor": "Lote {{n}}: terreno viário",
+            "streetLandSet": "O lote {{n}} é terreno viário.",
+            "streetLandCleared": "O lote {{n}} é um lote edificável.",
             "done": "Concluído",
             "discardCancel": "Continuar a editar",
             "algorithms": {

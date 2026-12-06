@@ -582,6 +582,41 @@ describe('editing a saved layout', () => {
         expect(globalThis.syncActiveProposalDraftFromEditor.calls).toHaveLength(1);
     });
 
+    it('keeps a plot\'s street land, and the Street land column marks or clears it as one undoable edit that Done saves', async () => {
+        const layout = savedLayout();
+        layout.plots[0].use = 'street';
+        const w = world({ selection: null, pendingLayout: layout });
+        await reopen(w, layout);
+        expect(w.state.slices.map(slice => slice.use || null)).toEqual(['street', null]);
+        expect(w.editor.isDirty()).toBe(false);
+        const toggles = w.state.newPlotsListEl.querySelectorAll('.reparcel-street-land-toggle');
+        expect(toggles.map(box => box.checked)).toEqual([true, false]);
+        expect(toggles[1].getAttribute('aria-label')).toBe('Plot 2: street land');
+
+        toggles[1].checked = true;
+        toggles[1].dispatchEvent(makeEvent('change', { bubbles: true }));
+        expect(w.state.slices.map(slice => slice.use || null)).toEqual(['street', 'street']);
+        expect(w.editor.isDirty()).toBe(true);
+        expect(w.key('z', { ctrlKey: true }).defaultPrevented).toBe(true);
+        expect(w.state.slices.map(slice => slice.use || null)).toEqual(['street', null]);
+
+        const first = w.state.newPlotsListEl.querySelectorAll('.reparcel-street-land-toggle')[0];
+        first.checked = false;
+        first.dispatchEvent(makeEvent('change', { bubbles: true }));
+        w.$('[data-reparcel-commit]').click();
+        expect(globalThis.pendingParcelLayout.plots.map(plot => plot.use || null)).toEqual([null, null]);
+        expect(globalThis.pendingParcelLayout.plots[0]).not.toHaveProperty('use');
+    });
+
+    it('saves a street-land plot as use street', async () => {
+        const layout = savedLayout();
+        layout.plots[1].use = 'street';
+        const w = world({ selection: null, pendingLayout: layout });
+        await reopen(w, layout);
+        w.$('[data-reparcel-commit]').click();
+        expect(globalThis.pendingParcelLayout.plots.map(plot => plot.use || null)).toEqual([null, 'street']);
+    });
+
     it('a saved layout that leaves part of its pool uncovered holds Done back and says how much', async () => {
         const layout = { ...savedLayout(), plots: [savedLayout().plots[0]] };
         const w = world({ selection: null, pendingLayout: layout });

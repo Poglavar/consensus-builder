@@ -80,7 +80,8 @@
         }
         return {
             id: p.parcelId, geometry: piece.geometry,
-            kind: p.isCorridor ? (p.isTrack ? 'track' : 'road') : p.readjustmentPiece?.role ||
+            // A street-land plot (a layout plot formed as road land, isRoad) is a road like a corridor's.
+            kind: p.isCorridor ? (p.isTrack ? 'track' : 'road') : p.isRoad === true ? 'road' : p.readjustmentPiece?.role ||
                 (p.cutByProposalIds?.length ? 'remainder' : p.cadastralPart ? 'part' : 'formed'),
             cadastreParcelIds: p.cadastreParcelIds || [],
             ...(p.parcelNumber ? { label: String(p.parcelNumber).slice(0, 120) } : {}),
