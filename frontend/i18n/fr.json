@@ -3,7 +3,7 @@
         "noBuildings": "OpenStreetMap, sans bâtiments",
         "vectorUnavailable": "La carte sans bâtiments n’a pas pu être chargée ; OpenStreetMap est affiché.",
         "offerTitle": "Carte sans bâtiments",
-        "offerMessage": "Cette carte dessine ses propres bâtiments, qui apparaissent à côté de ceux de {{source}}. Passer à « OpenStreetMap, sans bâtiments » ?",
+        "offerMessage": "La couche Bâtiments est activée et dessine les bâtiments de {{source}}. La carte en dessous montre déjà les bâtiments d’OpenStreetMap, on voit donc les deux. Passer à une carte sans les bâtiments d’OpenStreetMap ?",
         "offerSwitch": "Changer de carte"
     },
     "streets": {

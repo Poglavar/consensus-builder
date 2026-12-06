@@ -3,7 +3,7 @@
         "noBuildings": "OpenStreetMap, bez zgrada",
         "vectorUnavailable": "Mapa bez zgrada nije mogla da se učita, pa je prikazan OpenStreetMap.",
         "offerTitle": "Mapa bez zgrada",
-        "offerMessage": "Ova mapa crta sopstvene zgrade, koje se vide pored onih iz izvora {{source}}. Preći na „OpenStreetMap, bez zgrada”?",
+        "offerMessage": "Sloj Zgrade je uključen i crta zgrade iz izvora {{source}}. Mapa ispod već ima ucrtane zgrade OpenStreetMapa, pa se vide i jedne i druge. Preći na mapu bez zgrada OpenStreetMapa?",
         "offerSwitch": "Promeni mapu"
     },
     "streets": {

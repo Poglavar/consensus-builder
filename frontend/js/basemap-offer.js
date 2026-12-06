@@ -84,7 +84,7 @@
         banner.querySelector('[data-part="switch"]').textContent = t('offerSwitch', 'Switch map');
         banner.querySelector('[data-part="not-now"]').textContent = notNow && notNow !== 'groundFallback.options.later' ? notNow : 'Not now';
         banner.querySelector('p').textContent = t('offerMessage',
-            'This map draws its own buildings, which show beside those from {{source}}. Switch to “OpenStreetMap, no buildings”?',
+            'The Buildings layer is on and draws buildings from {{source}}. The map underneath already has OpenStreetMap’s buildings drawn on it, so you see both. Switch to a map without OpenStreetMap’s buildings?',
             { source: sourceName });
     }
 

@@ -3,7 +3,7 @@
         "noBuildings": "OpenStreetMap, sem edifícios",
         "vectorUnavailable": "Não foi possível carregar o mapa sem edifícios, por isso é mostrado o OpenStreetMap.",
         "offerTitle": "Mapa sem edifícios",
-        "offerMessage": "Este mapa desenha os seus próprios edifícios, que aparecem ao lado dos de {{source}}. Mudar para «OpenStreetMap, sem edifícios»?",
+        "offerMessage": "A camada Edifícios está ativa e desenha os edifícios de {{source}}. O mapa por baixo já tem desenhados os edifícios do OpenStreetMap, por isso veem-se ambos. Mudar para um mapa sem os edifícios do OpenStreetMap?",
         "offerSwitch": "Mudar de mapa"
     },
     "streets": {

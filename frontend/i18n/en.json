@@ -3,7 +3,7 @@
         "noBuildings": "OpenStreetMap, no buildings",
         "vectorUnavailable": "The map without buildings could not be loaded, so OpenStreetMap is shown.",
         "offerTitle": "Map without buildings",
-        "offerMessage": "This map draws its own buildings, which show beside those from {{source}}. Switch to “OpenStreetMap, no buildings”?",
+        "offerMessage": "The Buildings layer is on and draws buildings from {{source}}. The map underneath already has OpenStreetMap’s buildings drawn on it, so you see both. Switch to a map without OpenStreetMap’s buildings?",
         "offerSwitch": "Switch map"
     },
     "streets": {

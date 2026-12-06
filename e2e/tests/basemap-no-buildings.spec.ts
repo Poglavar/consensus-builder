@@ -85,7 +85,7 @@ test.describe('OpenStreetMap, no buildings @features', () => {
 
     await page.evaluate(() => (window as any).PlanningViews.setBuiltVisible(true));
     await expect(offer).toBeVisible();
-    await expect(offer).toContainText('Switch to “OpenStreetMap, no buildings”?');
+    await expect(offer).toContainText('Switch to a map without OpenStreetMap’s buildings?');
     await offer.getByRole('button', { name: 'Switch map' }).click();
     await expect.poll(() => basemapKey(page)).toBe('openfreemap');
     await expect(offer).toHaveCount(0);
