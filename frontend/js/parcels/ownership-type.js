@@ -24,6 +24,9 @@
     }
 
     const GOVERNMENT_KEYWORDS = createNormalizedKeywordList([
+        // The state's property agency (APN), the state development bank (HBOR) and the City of Zagreb's
+        // housing company (GSKG) hold land in the area monitors under their own names.
+        'AGENCIJA ZA PRAVNI PROMET',
         'AUTOBUSNI KOLODVOR',
         'BOLNICA',
         'ČISTOĆA',
@@ -35,8 +38,10 @@
         'GRAD KAŠTELA',
         'GRAD TROGIR',
         'GRADSKA PLINARA',
+        'GRADSKO STAMBENO KOMUNALNO GOSPODARSTVO',
         'HEP D.D.',
         'HOLDING',
+        'HRVATSKA BANKA ZA OBNOVU',
         'HRVATSKA RADIOTELEVIZIJA',
         'HRVATSKE VODE',
         'HRVATSKI OPERATOR',

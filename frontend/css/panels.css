@@ -1571,6 +1571,42 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
     color: var(--cb-text-muted);
 }
 
+/* The estimated cost to buy the monitor's remaining private land, a card like the summary above it. */
+#area-monitor-detail-panel .area-monitor-detail-cost {
+    margin-bottom: 12px;
+    padding: 14px;
+    background: var(--cb-surface-2);
+    border: 1px solid var(--cb-line);
+    border-radius: var(--cb-radius-md);
+}
+
+#area-monitor-detail-panel .area-monitor-detail-cost__title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: var(--cb-weight-bold);
+    color: var(--cb-text-muted);
+}
+
+#area-monitor-detail-panel .area-monitor-detail-cost__value {
+    margin-top: 4px;
+    font-size: 22px;
+    font-weight: var(--cb-weight-bold);
+    line-height: 1.2;
+}
+
+#area-monitor-detail-panel .area-monitor-detail-cost__notes {
+    margin: 8px 0 0;
+    padding-left: 16px;
+    font-size: 12px;
+    color: var(--cb-text-muted);
+}
+
+#area-monitor-detail-panel .area-monitor-detail-cost__source {
+    margin: 8px 0 0;
+    font-size: 11px;
+    color: var(--cb-text-muted);
+}
+
 /* The links are a cb-link-row and the actions a stacked cb-actions row; only the spacing is here. */
 #area-monitor-detail-panel .area-monitor-detail-links,
 #area-monitor-detail-panel .area-monitor-detail-actions {

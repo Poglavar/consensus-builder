@@ -39,6 +39,14 @@ const sampleAreaMonitorDetail = {
     governmentOwned: 1,
     remaining: 2,
   },
+  acquisition: {
+    area: { totalM2: 6000, cityOwnedM2: 2000 },
+    cost: {
+      currency: 'EUR', totalEur: 1234567, landEur: 234567, buildingsEur: 1000000, parcelsToBuy: 2, buildingsValued: 1,
+      buildingsAtLandValue: 0, parcelsWithoutPrice: 0, parcelsOwnershipUnknown: 0,
+      landPriceYears: [2026, 2026], apartmentPriceYears: [2025, 2025],
+    },
+  },
 };
 
 const sampleAreaMonitorsList = {

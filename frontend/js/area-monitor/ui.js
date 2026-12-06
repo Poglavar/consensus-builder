@@ -396,7 +396,7 @@
         removeDetailPanel();
         removeMonitorListModal();
 
-        const { monitor, parcels, summary } = data;
+        const { monitor, parcels, summary, acquisition } = data;
         const acquiredCount = Number.isFinite(summary.cityOwned) ? summary.cityOwned : (summary.governmentOwned || 0);
         const pct = summary.total > 0 ? Math.round((acquiredCount / summary.total) * 100) : 0;
 
@@ -405,6 +405,9 @@
         const lblMonitoredArea = t('sidebar.areaMonitor.monitoredArea') || 'Monitored area';
         const polygonAreaSqm = computePolygonAreaSqm(monitor.polygon);
         const formattedArea = polygonAreaSqm > 0 ? formatArea(polygonAreaSqm) : '';
+        const areaMeasure = acquisition?.area?.totalM2 > 0
+            ? `<div class="area-monitor-detail-summary__meta">${escapeHtml(lblAcquired)} (${escapeHtml(formatAreaPair(acquisition.area.cityOwnedM2, acquisition.area.totalM2))} ${escapeHtml(t('sidebar.areaMonitor.ofArea') || 'of area')}, ${escapeHtml(CbFormat.formatPercent(acquisition.area.cityOwnedM2 / acquisition.area.totalM2))})</div>`
+            : '';
         const lblCopyLink = t('sidebar.areaMonitor.copyShareLink') || 'Copy share link';
         const lblListOtherMonitors = t('sidebar.areaMonitor.listOtherMonitors') || 'List other monitors';
         const lblMinimize = t('sidebar.areaMonitor.minimize') || 'Minimize';
@@ -442,11 +445,13 @@
                 <div class="area-monitor-detail-summary">
                     <div class="area-monitor-detail-summary__percent">${pct}%</div>
                     <div class="area-monitor-detail-summary__meta">${escapeHtml(lblAcquired)} (${acquiredCount} / ${summary.total} ${escapeHtml(lblParcels)})</div>
+                    ${areaMeasure}
                     <div class="area-monitor-detail-summary__bar">
                         <div class="area-monitor-detail-summary__fill" style="width:${pct}%;"></div>
                     </div>
                     ${formattedArea ? `<div class="area-monitor-detail-summary__area">${escapeHtml(lblMonitoredArea)}: ${escapeHtml(formattedArea)}</div>` : ''}
                 </div>
+                ${acquisitionCostHtml(acquisition?.cost)}
                 ${externalLinks.length ? `<div class="cb-link-row area-monitor-detail-links">${externalLinks.join('')}</div>` : ''}
                 <div class="cb-actions cb-actions--stack area-monitor-detail-actions">
                     <button id="am-share" type="button" class="btn btn-sm">
@@ -657,6 +662,47 @@
             return `${CbFormat.formatNumber(areaSqm / 10_000, { maxFractionDigits: digits, minFractionDigits: digits })}\u202fha`;
         }
         return CbFormat.formatArea(areaSqm);
+    }
+
+    // Two areas in the larger one's unit, so they read as a fraction: "2.6 / 6.4 ha".
+    function formatAreaPair(partSqm, totalSqm) {
+        const units = totalSqm >= 1_000_000 ? [1_000_000, 'km²', 2] : totalSqm >= 10_000 ? [10_000, 'ha', 1] : [1, 'm²', 0];
+        const [divisor, unit, digits] = units;
+        const number = value => CbFormat.formatNumber(value / divisor, { maxFractionDigits: digits, minFractionDigits: digits });
+        return `${number(partSqm)} / ${number(totalSqm)}\u202f${unit}`;
+    }
+
+    // The estimated cost to buy the monitor's remaining private land (backend/routes/area-monitor-acquisition.js),
+    // with what it counts and what it leaves out.
+    function acquisitionCostHtml(cost) {
+        if (!cost) return '';
+        const lines = [];
+        const note = (key, fallback, count) => {
+            if (count > 0) lines.push(t(key, { count }) || fallback.replace('{{count}}', count));
+        };
+        note('sidebar.areaMonitor.costParcels', '{{count}} private parcels to buy', cost.parcelsToBuy);
+        note('sidebar.areaMonitor.costBuildingsWhole', '{{count}} buildings the outline crosses, bought whole at the PPV flat price (land included)', cost.buildingsValued);
+        note('sidebar.areaMonitor.costBuildingsAtLand', '{{count}} buildings with no PPV flat price (sheds, business buildings) counted at land value', cost.buildingsAtLandValue);
+        note('sidebar.areaMonitor.costParcelsUnpriced', '{{count}} parcels with no PPV land price left out', cost.parcelsWithoutPrice);
+        note('sidebar.areaMonitor.costOwnerUnknown', '{{count}} parcels with no owner record counted as private', cost.parcelsOwnershipUnknown);
+        const years = [cost.landPriceYears, cost.apartmentPriceYears].filter(Array.isArray).flat();
+        const yearText = years.length
+            ? (Math.min(...years) === Math.max(...years) ? String(Math.min(...years)) : `${Math.min(...years)}–${Math.max(...years)}`)
+            : '';
+        const source = yearText
+            ? (t('sidebar.areaMonitor.costSource', { years: yearText }) || `City of Zagreb approximate values (PPV), ${yearText}. City, state and public owners excluded.`)
+            : '';
+        const value = Number.isFinite(cost.totalEur)
+            ? CbFormat.formatMoney(cost.totalEur, cost.currency || 'EUR', { maxFractionDigits: 0 })
+            : (t('sidebar.areaMonitor.costUnpriced') || 'No PPV prices here');
+        return `
+            <section class="area-monitor-detail-cost" aria-labelledby="am-cost-title">
+                <h4 id="am-cost-title" class="area-monitor-detail-cost__title">${escapeHtml(t('sidebar.areaMonitor.costTitle') || 'Estimated cost to buy the rest')}</h4>
+                <div class="area-monitor-detail-cost__value">${escapeHtml(value)}</div>
+                ${lines.length ? `<ul class="area-monitor-detail-cost__notes">${lines.map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul>` : ''}
+                ${source ? `<p class="area-monitor-detail-cost__source">${escapeHtml(source)}</p>` : ''}
+            </section>
+        `;
     }
 
     function computePolygonAreaSqm(polygon) {

@@ -354,6 +354,26 @@ export function buildCityOwnershipFlag(payload, options = {}) {
     return ownerLabels.every(label => isCityOwnedOwnerLabel(label, options));
 }
 
+// The share of a parcel a public body would still have to buy: 1 minus what the city, the state and other public
+// bodies hold. A stated share (udio "1/2", "50%") is a share of the whole parcel. When a public owner states none,
+// the public part is the public owners' count over all owners. Null when the payload names no owner.
+export function privateOwnershipShare(payload, options = {}) {
+    if (!payload || typeof payload !== 'object') return null;
+    const records = extractOwnershipRecords(payload);
+    if (!records.length) return null;
+    const owners = records.map(record => ({
+        isPublic: ['city', 'government'].includes(classifyOwnershipLabel(record.ownerLabel, { ...options, preserveCity: true })),
+        percent: parseSharePercent(record.ownershipRaw)
+    }));
+    const publicOwners = owners.filter(owner => owner.isPublic);
+    if (!publicOwners.length) return 1;
+    if (publicOwners.length === owners.length) return 0;
+    const publicShare = publicOwners.every(owner => Number.isFinite(owner.percent))
+        ? publicOwners.reduce((sum, owner) => sum + owner.percent, 0) / 100
+        : publicOwners.length / owners.length;
+    return Math.min(1, Math.max(0, 1 - publicShare));
+}
+
 export function pickOwnershipFields(payload, fallbackParcelId) {
     const numericParcelId = Number(payload?.parcelId ?? fallbackParcelId);
     const base = {

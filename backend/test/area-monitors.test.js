@@ -384,6 +384,13 @@ describe('GET /area-monitors/:id', () => {
                     }
                 }],
                 rowCount: 1
+            },
+            {
+                rows: [
+                    { ko: 339318, broj: '7396', in_m2: 300, need_m2: 300, land_eur_m2: 800, land_year: 2026, buildings: [] },
+                    { ko: 339318, broj: '7398', in_m2: 100, need_m2: 150, land_eur_m2: 800, land_year: 2026, buildings: [] }
+                ],
+                rowCount: 2
             }
         ]);
 
@@ -401,11 +408,31 @@ describe('GET /area-monitors/:id', () => {
             { parcelId: 'HR-339318-7396', ownershipType: 'government', cityOwned: true },
             { parcelId: 'HR-339318-7398', ownershipType: null, cityOwned: false }
         ]);
+        // The City's parcel is not bought; the one with no owner record is priced as private land.
+        expect(res.body.acquisition.area).toEqual({ totalM2: 400, cityOwnedM2: 300 });
+        expect(res.body.acquisition.cost).toMatchObject({ totalEur: 120_000, parcelsToBuy: 1, parcelsOwnershipUnknown: 1 });
 
         const calls = pool.getCalls();
-        expect(calls).toHaveLength(3);
+        expect(calls).toHaveLength(4);
         expect(calls[1].sql).toContain('FROM parcel p');
         expect(calls[2].sql).toContain('FROM parcel_info pi');
+        expect(calls[3].sql).toContain('ppv.land_value');
+        expect(calls[3].params.slice(1)).toEqual([[339318, 339318], ['7396', '7398']]);
+    });
+
+    it('keeps the monitor readable when the acquisition estimate fails', async () => {
+        pool.setResults([
+            { rows: [buildMonitorRow()], rowCount: 1 },
+            { rows: [{ parcel_id: 'HR-339318-7396' }, { parcel_id: 'HR-339318-7398' }], rowCount: 2 },
+            { rows: [], rowCount: 0 }
+        ]);
+        pool.answer(/ppv\.land_value/, () => { throw new Error('relation "ppv.land_value" does not exist'); });
+
+        const res = await request(app).get('/area-monitors/1');
+
+        expect(res.status).toBe(200);
+        expect(res.body.acquisition).toBeNull();
+        expect(res.body.summary.total).toBe(2);
     });
 
     it('parses string ownership payloads and classifies non-government owners', async () => {

@@ -87,7 +87,12 @@ test.describe('Area monitor @features', () => {
     await expect(page.locator('#activity-sheet')).toBeHidden();
     await expect(panel.locator('.panel-header h3')).toHaveText('Zapadni Jarunski Most');
     await expect(panel.locator('.area-monitor-detail-summary__percent')).toHaveText('33%');
-    await expect(panel.locator('.area-monitor-detail-summary__meta')).toContainText('1 / 3');
+    // Two measures of what is acquired: parcels and area inside the outline.
+    await expect(panel.locator('.area-monitor-detail-summary__meta')).toHaveText([/1 \/ 3 parcels/, /2,000 \/ 6,000.m² of area, 33%/]);
+    const cost = panel.locator('.area-monitor-detail-cost');
+    await expect(cost.locator('.area-monitor-detail-cost__value')).toHaveText(/^1,234,567.EUR$/);
+    await expect(cost.locator('.area-monitor-detail-cost__notes li')).toHaveText([/^2 private parcels/, /^1 buildings the outline crosses/]);
+    await expect(cost.locator('.area-monitor-detail-cost__source')).toContainText('2025–2026');
     await expect(panel.locator('.area-monitor-detail-links a')).toHaveCount(2);
     await expect(panel.locator('#am-share')).toBeVisible();
     const minimize = panel.locator('#am-detail-minimize');

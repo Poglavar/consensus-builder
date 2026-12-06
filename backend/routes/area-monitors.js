@@ -1,7 +1,7 @@
 // Area Monitor API endpoints
 // POST /area-monitors - Create a new area monitor
 // GET /area-monitors - List area monitors
-// GET /area-monitors/:id - Get an area monitor with ownership breakdown
+// GET /area-monitors/:id - Get an area monitor with ownership breakdown, area and acquisition cost estimate
 // HEAD /area-monitors/:id - Check area monitor existence
 
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
@@ -10,8 +10,10 @@ import { createJsonBodyValidator, isPlainObject, validators } from '../utils/req
 import {
     buildOwnershipDetailBatchQuery,
     buildOwnershipType,
-    buildCityOwnershipFlag
+    buildCityOwnershipFlag,
+    privateOwnershipShare
 } from './parcels.js';
+import { ACQUISITION_SQL, estimateAcquisition } from './area-monitor-acquisition.js';
 
 const MAX_PARCELS = 400;
 const MAX_NAME_LENGTH = 100;
@@ -344,9 +346,23 @@ async function fetchBatchOwnership(pool, parcelIds) {
         return {
             parcelId,
             ownershipType: ownershipType || null,
-            cityOwned: cityOwned === true
+            cityOwned: cityOwned === true,
+            privateShare: payload ? privateOwnershipShare(payload, { city: 'zagreb' }) : null
         };
     });
+}
+
+// The monitor's area inside its outline and what its private parcels would cost to buy (area-monitor-acquisition.js).
+async function fetchAcquisition(pool, polygon, parcels) {
+    const keyed = parcels.map(parcel => ({ parcel, key: parseParcelId(parcel.parcelId) })).filter(entry => entry.key);
+    if (!keyed.length) return null;
+    const { rows } = await pool.query(ACQUISITION_SQL, [
+        JSON.stringify(polygon),
+        keyed.map(entry => entry.key.maticniBrojKo),
+        keyed.map(entry => entry.key.brojCestice)
+    ]);
+    const owners = new Map(keyed.map(({ parcel, key }) => [`${key.maticniBrojKo}-${key.brojCestice}`, parcel]));
+    return estimateAcquisition(rows, owners);
 }
 
 export function setupAreaMonitorsRoute(app, pool) {
@@ -561,7 +577,7 @@ export function setupAreaMonitorsRoute(app, pool) {
             } catch (ownershipError) {
                 console.warn(`Failed to fetch batch ownership for monitor ${id}:`, ownershipError);
                 // Return monitor without ownership data rather than failing entirely
-                parcels = parcelIds.map(parcelId => ({ parcelId, ownershipType: null, cityOwned: false }));
+                parcels = parcelIds.map(parcelId => ({ parcelId, ownershipType: null, cityOwned: false, privateShare: null }));
             }
 
             // Build a map for quick lookup
@@ -570,8 +586,18 @@ export function setupAreaMonitorsRoute(app, pool) {
             // Ensure all parcel IDs are represented (some may not have ownership data)
             const allParcels = parcelIds.map(parcelId => {
                 const found = ownershipMap.get(parcelId);
-                return found || { parcelId, ownershipType: null, cityOwned: false };
+                return found || { parcelId, ownershipType: null, cityOwned: false, privateShare: null };
             });
+
+            // A failed estimate leaves the monitor readable without it.
+            let acquisition = null;
+            if (validateGeoJSONPolygon(monitor.polygon)) {
+                try {
+                    acquisition = await fetchAcquisition(pool, monitor.polygon, allParcels);
+                } catch (acquisitionError) {
+                    console.warn(`Failed to estimate acquisition for monitor ${id}:`, acquisitionError);
+                }
+            }
 
             const cityOwnedCount = allParcels.filter(p => p.cityOwned === true).length;
             const monitorCityId = resolveAreaMonitorCityId(monitor);
@@ -589,7 +615,8 @@ export function setupAreaMonitorsRoute(app, pool) {
                     createdAt: monitor.created_at,
                     updatedAt: monitor.updated_at
                 },
-                parcels: allParcels,
+                parcels: allParcels.map(({ parcelId, ownershipType, cityOwned }) => ({ parcelId, ownershipType, cityOwned })),
+                acquisition,
                 summary: {
                     total: parcelIds.length,
                     cityOwned: cityOwnedCount,
