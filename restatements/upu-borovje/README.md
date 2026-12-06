@@ -70,8 +70,8 @@ draft) and one agreement over them, in this order:
   shared surface, IS-2 9 m pedestrian. Each street's land is exactly the ground its lanes cut (version 3).
 - **3 parcel layouts** (`parcelacija-1`, `-2`, `-3`) — the road network divides the non-road plan into three
   disconnected blocks, so each block is its own layout with its pool and plots, geometry only. Together they
-  hold the 17 real plots: one per M1 building area, park or recreation zone; the description of each layout
-  names its plots in plot order.
+  hold the 17 real plots, one per M1 building area, park or recreation zone, and the five street-land strips
+  beside the lanes (version 3); the description of each layout names its plots in plot order.
 - **11 building designs** (M1-1…M1-11; M1-12 is the existing housing row, kept as-is by the plan, so
   nothing is generated). Heights = floors × 3.5 m per the plan's provedbena pravila: PP-1 P+3, PP-2 P+4,
   PP-3 P+8 (tower), PP-4 P+5. Each is content on its plot (`goal: buildings`, typology `single` for the
@@ -149,29 +149,40 @@ the street binds 15 parcels instead of 49, and its cross-section leaves the exte
 1,160 m², all of it over land the street takes, apart from the 23 m² where its lanes meet Letovanićka ulica
 (1823/8).
 
-## Version 3: streets take exactly their lanes
+## Version 3: plots as drawn, streets on their bands
 
-A street is one thing: its land is the ground its lanes cut, as when it is drawn in the app. The
-reconstruction had instead prepared each street's land from the plan's road band and drawn the lanes inside
-it, narrower in places and wider in others. `fit-streets.mjs` makes both streets take exactly the footprint
-the app cuts for their lanes (`corridorSurfaceFootprintForDefinition`, captured from the running app in
-Zagreb, since the builder measures in the city's projection). The band the lanes do not use goes to the
-plot beside it, so the plots meet the street; where its only neighbour is the plan's edge (between the
-collector and the gardens south of it) it is not taken and stays with its city parcel.
+Version 2's plots came from cutting the land-use zones of sheet 1 around the streets, which left thin
+spikes and notches the plan does not have. Version 3 traces the plots themselves, as the dark-red plot
+outlines of sheet 4 draw them, and fits the streets between them:
+
+- **Plots and parks as drawn.** `extract-plan.py --step plots` closes the sheet-4 outlines (and the sheet-1
+  zone lines where a park meets a plot) into faces, keeps each face that holds a building or a park, and
+  writes `data/plots.geojson` and `data/parks.geojson`. `fit-streets.mjs --compute` takes each one inside
+  the plan's extent and off the lanes, keeping no part narrower than 1.5 m.
+- **Streets on their bands.** Each IS-1/IS-2 stretch is moved onto the middle of the band between the
+  traced plots and parks beside it (the centred shift at each end is recorded per stretch). IS-2 north
+  ends at the R2 corner, since the R2 tail is park; the north-east IS-1 cell, which lies on the collector's
+  bend, is dropped as before. Each street's land is exactly the ground its lanes cut, as the app draws it
+  (`corridorSurfaceFootprintForDefinition`, captured from the running app), lanes at their standard
+  widths, with the edge fill limited to the parcels (`edgeFill: { limit: 'parcels' }`).
+- **The strips beside the lanes are street land.** Where a plot's drawn edge stops short of the lanes, the
+  strip between them is a plot of its own in that layout (`ul-<layout>-<n>`, "Ulični pojas"), marked as
+  street land (`use: 'street'`, vocabulary "Street-land plot"): road land, not a building plot, that the
+  street's sidewalks pave. A crack between two traced outlines joins the park beside it, or the plot
+  when there is none; a sliver narrower than 1.5 m throughout joins the outline it runs along. A
+  leftover whose only neighbour is the plan's edge (between the collector and the gardens south of it)
+  stays with its cadastral parcel.
 
 ```
-node fit-streets.mjs --capture --app <app url> [--api <api>]   # version 2 streets → data/street-footprints.json (agent-browser)
-node fit-streets.mjs --compute                                 # version 2 + footprints + local cadastre → data/streets-fit.json
+node fit-streets.mjs --export-v2 ../../tmp/borovje-v2.json      # version 2 plots, parks and streets, to seed the trace
+python3 extract-plan.py --step plots --v2 ../../tmp/borovje-v2.json   # → data/plots.geojson, data/parks.geojson
+node fit-streets.mjs --capture --app <app url> [--api <api>]   # version 3 streets → data/street-footprints.json (agent-browser)
+node fit-streets.mjs --compute                                 # plots, parks, footprints + local cadastre → data/streets-fit.json
 ```
 
-Version 3 also drops one extracted stretch that is not a street of its own (`DUPLICATE_STRETCHES` in
-`fit-streets.mjs`): the north-east IS-1 cell lies on the collector's band where it bends north, its axis 8 m
-beside the collector's last stretch and ending on the same vertex, so its lanes covered the collector's own.
-
-Result: street land 16,501 → 13,492 m²; eleven plots change (most by a sliver where lanes crossed them; M1-3,
-M1-5, M1-6, M1-9 and R2 grow by 50–800 m² to meet the street); 1,463 m² stays with its cadastral parcel. The
-collector now also cuts the 23 m² of Letovanićka ulica (1823/8) its lanes run onto. It changes layouts 1
-and 2, both streets and parks R2, Z1-2 and Z1-3.
+Result: lanes 12,946 m²; five street-land plots, 800 m²; 35 cracks and slivers (832 m²) joined to the
+plot or park beside them; 1,467 m² stays with its cadastral parcel, most of it the strip south of the
+collector. All three layouts, both streets and all six parks change; the agreement derives 46 outputs.
 
 A corrected design is a new design object, so a new CID: the corrections are folded into the published
 designs, and the earlier versions exist only as the steps of this builder.

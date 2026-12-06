@@ -1005,9 +1005,206 @@ def step_parcelation(grid):
     draw_overlay(img, grid, feats, os.path.join(DATA, "overlay-parcelation.png"))
 
 
+# ------------------------------------------------------------ plots (v3) ---
+# Version 3 of the reconstruction (README.md, "Version 3: plots as drawn"). The building plots are the faces of
+# sheet 4's red plot outlines (granica građevne čestice), closed on the outside by the version-2 cadastral
+# extent; the parks are the version-2 parks with the label bulbs removed against sheet 1's drawn lines. Both
+# are written for fit-streets.mjs --compute, which assembles them with the streets.
+
+METRES_PER_PX = RES * math.cos(math.radians(45.787))
+
+
+def plot_lines(grid):
+    """Sheet 4's red plot outlines as a mask: red pixels in long or thin components (lines and the dashes of
+    the outer boundary); the red rule labels ([PP-1] …) are short and compact and drop out."""
+    a = np.asarray(stitch(SHEET4, "sheet4", grid)).astype(int)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    red = (r > 120) & (r - g > 70) & (r - b > 70) & (g < 120)
+    lbl, n = ndimage.label(red, np.ones((3, 3), bool))
+    keep = np.zeros(n + 1, bool)
+    for i, s in enumerate(ndimage.find_objects(lbl), 1):
+        h, w = s[0].stop - s[0].start, s[1].stop - s[1].start
+        size = (lbl[s] == i).sum()
+        long_m = max(h, w) * METRES_PER_PX
+        keep[i] = long_m > 6 or (long_m > 1.5 and size < 0.45 * h * w and max(h, w) >= 3 * min(h, w)) \
+            or (long_m > 2.0 and size <= 2.5 * max(h, w))
+    return keep[lbl]
+
+
+def close_outlines(lines, extent_ring, grid, max_gap_m=10, max_to_extent_m=12):
+    """Thin the outlines to a skeleton and close their gaps (labels, dimension arrows and hatching interrupt
+    them): every loose end is extended along its own direction until it meets another line, and an end still
+    open is joined to the nearest point of the cadastral extent."""
+    lines = ndimage.binary_closing(lines, np.ones((3, 3), bool), iterations=2)
+    sk = zhang_suen_thin(lines.copy())
+    out = sk.copy()
+    lbl, _ = ndimage.label(sk, np.ones((3, 3), bool))
+    degree = ndimage.convolve(sk.astype(int), np.ones((3, 3), int), mode="constant") - sk
+    for y, x in np.argwhere(sk & (degree == 1)):
+        path, seen = [(y, x)], {(y, x)}
+        while len(path) < int(4 / METRES_PER_PX):
+            cy, cx = path[-1]
+            nxt = next(((cy + dy, cx + dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1)
+                        if (cy + dy, cx + dx) not in seen and 0 <= cy + dy < sk.shape[0]
+                        and 0 <= cx + dx < sk.shape[1] and sk[cy + dy, cx + dx]), None)
+            if nxt is None:
+                break
+            path.append(nxt)
+            seen.add(nxt)
+        if len(path) < 6:
+            continue
+        d = np.array(path[0], float) - np.array(path[-1], float)
+        d /= np.hypot(*d)
+        for step in range(2, int(max_gap_m / METRES_PER_PX)):
+            py, px = (np.array([y, x]) + d * step).round().astype(int)
+            if not (0 <= py < sk.shape[0] and 0 <= px < sk.shape[1]):
+                break
+            window = (slice(max(py - 1, 0), py + 2), slice(max(px - 1, 0), px + 2))
+            hit = sk[window]
+            if hit.any() and (step > 8 or (lbl[window][hit] != lbl[y, x]).any()):
+                for s in range(step + 1):
+                    qy, qx = (np.array([y, x]) + d * s).round().astype(int)
+                    out[qy, qx] = True
+                break
+    ring = Image.new("L", (grid.w, grid.h), 0)
+    ImageDraw.Draw(ring).line([grid.wgs_to_px(*p) for p in extent_ring], fill=255, width=1)
+    on_ring = np.asarray(ring) > 0
+    _, (iy, ix) = ndimage.distance_transform_edt(~on_ring, return_indices=True)
+    degree = ndimage.convolve(out.astype(int), np.ones((3, 3), int), mode="constant") - out
+    for y, x in np.argwhere(out & (degree == 1)):
+        ty, tx = iy[y, x], ix[y, x]
+        if math.hypot(ty - y, tx - x) * METRES_PER_PX > max_to_extent_m:
+            continue
+        n = int(max(abs(ty - y), abs(tx - x))) + 1
+        for s in range(n + 1):
+            out[int(round(y + (ty - y) * s / n)), int(round(x + (tx - x) * s / n))] = True
+    return out, on_ring
+
+
+def ring_to_wgs(grid, ring):
+    out = [[round(v, 8) for v in grid.px_to_wgs(x - 1, y - 1)] for x, y in ring]
+    return out + [out[0]] if out[0] != out[-1] else out
+
+
+def sheet1_lines(grid):
+    """Sheet 1's drawn lines (dark, not green hatch), without text: components shorter than 6 m drop out."""
+    a = np.asarray(stitch(SHEET1, "sheet1", grid)).astype(int)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    dark = (a.mean(2) < 110) & ~((g > r + 10) & (g > b + 10))
+    lbl, n = ndimage.label(dark, np.ones((3, 3), bool))
+    keep = np.zeros(n + 1, bool)
+    for i, s in enumerate(ndimage.find_objects(lbl), 1):
+        keep[i] = max(s[0].stop - s[0].start, s[1].stop - s[1].start) * METRES_PER_PX > 6
+    return keep[lbl]
+
+
+def debulb_ring(grid, ring_ll, support_m, max_run_m=25.0, step_m=0.3, flank_m=6.0, max_shift_m=8.0):
+    """A park outline without its label bulbs: the outline is densified; a run of points farther than
+    support_m (metres field) from a drawn line, shorter than max_run_m, is replaced by the corner where the
+    straight lines on either side meet, or by a straight segment. Longer runs (curves, undrawn edges) stay."""
+    ring = np.array([grid.wgs_to_px(*p) for p in ring_ll])
+    pts = []
+    for a, b in zip(ring[:-1], ring[1:]):
+        n = max(1, int(math.ceil(np.hypot(*(b - a)) * METRES_PER_PX / step_m)))
+        pts += [a + (b - a) * k / n for k in range(n)]
+    pts = np.array(pts)
+    sup = np.array([support_m[min(max(int(round(p[1])), 0), support_m.shape[0] - 1),
+                              min(max(int(round(p[0])), 0), support_m.shape[1] - 1)] <= 0.8 for p in pts])
+    if sup.all() or not sup.any():
+        return ring_ll, 0
+    n = len(pts)
+    start = int(np.argmax(sup))
+    order = np.r_[start:n, 0:start]
+    P, S = pts[order], sup[order]
+
+    def fit(q):
+        c = q.mean(0)
+        _, s, vt = np.linalg.svd(q - c)
+        return c, vt[0], (s[1] / math.sqrt(len(q)) * METRES_PER_PX if len(s) > 1 else 0)
+    out, i, fixed = [], 0, 0
+    k = int(flank_m / step_m)
+    while i < n:
+        if S[i]:
+            out.append(P[i])
+            i += 1
+            continue
+        j = i
+        while j < n and not S[j]:
+            j += 1
+        if (j - i) * step_m > max_run_m:
+            out += list(P[i:j])
+            i = j
+            continue
+        before, after = P[max(0, i - k):i], (P[j:j + k] if j < n else P[:k])
+        if len(before) >= 5 and len(after) >= 5:
+            (c1, v1, r1), (c2, v2, r2) = fit(before), fit(after)
+            A = np.array([v1, -v2]).T
+            if r1 < 0.25 and r2 < 0.25 and abs(np.linalg.det(A)) > math.sin(math.radians(12)):
+                x = c1 + np.linalg.solve(A, c2 - c1)[0] * v1
+                if np.hypot(*(x - P[(i + j) // 2])) * METRES_PER_PX < max_shift_m:
+                    out.append(x)
+        fixed += 1
+        i = j
+    out = np.array(out)
+    kept = rdp([list(p) for p in list(out) + [out[0]]], 0.25 / METRES_PER_PX)
+    return [[round(v, 8) for v in grid.px_to_wgs(*p)] for p in kept], fixed
+
+
+def step_plots(grid, v2_path):
+    """data/plots.geojson (the eleven building plots) and data/parks.geojson (the six parks) for version 3.
+    v2_path: {extent: Polygon, parks: [{key, name, geometry}]} written by fit-streets.mjs --trace."""
+    v2 = json.load(open(v2_path))
+    extent_ring = v2["extent"]["coordinates"][0]
+    closed, on_ring = close_outlines(plot_lines(grid), extent_ring, grid)
+    canvas = Image.new("1", (grid.w, grid.h), 0)
+    ImageDraw.Draw(canvas).polygon([tuple(grid.wgs_to_px(*p)) for p in extent_ring], fill=1)
+    inside = np.asarray(canvas, bool)
+    barrier = ndimage.binary_dilation(closed, np.ones((3, 3), bool), iterations=1) | ~inside
+    faces, _ = ndimage.label(~barrier)
+    buildings = json.load(open(os.path.join(DATA, "buildings.geojson")))["features"]
+    label = np.zeros(faces.shape, np.int32)
+    names = {}
+    for i, bf in enumerate(sorted(buildings, key=lambda f: int(f["properties"]["name"].split("-")[1])), 1):
+        name = bf["properties"]["name"]
+        if name == "M1-12":
+            continue  # the existing housing row keeps its parcels (PP-5)
+        x, y = grid.wgs_to_px(*bf["properties"]["centroid"])
+        face = faces[int(y), int(x)]
+        mask = faces == face
+        area = ground_area_m2(int(mask.sum()))
+        if not face or not 500 <= area <= 6000:
+            raise SystemExit(f"{name}: its plot outline does not close ({area:.0f} m²)")
+        # to the centre of the outline (its half width), never past the extent
+        mask = ndimage.binary_dilation(mask, np.ones((3, 3), bool), iterations=2) & inside
+        label[mask & (label == 0)] = i
+        names[i] = name
+        print(f"[plots] {name}: {area:.0f} m²")
+    rings = partition_polygons(label, simplify_eps=2.0, straight_snap=2.0)
+    plots = []
+    for i, name in names.items():
+        rs = sorted(rings.get(i, []), key=len, reverse=True)
+        plots.append({"type": "Feature", "properties": {"name": name},
+                      "geometry": {"type": "Polygon", "coordinates": [ring_to_wgs(grid, rs[0])]}})
+    save_geojson(os.path.join(DATA, "plots.geojson"), plots)
+
+    support = ndimage.distance_transform_edt(~(sheet1_lines(grid) | on_ring)) * METRES_PER_PX
+    parks = []
+    for park in v2["parks"]:
+        g = park["geometry"]
+        if g["type"] != "Polygon":
+            raise SystemExit(f"{park['name']}: expected one polygon")
+        ring, fixed = debulb_ring(grid, g["coordinates"][0], support)
+        ring = ring + [ring[0]] if ring[0] != ring[-1] else ring
+        parks.append({"type": "Feature", "properties": {"name": park["name"], "key": park["key"]},
+                      "geometry": {"type": "Polygon", "coordinates": [ring]}})
+        print(f"[plots] park {park['name']}: {fixed} stretch(es) off the drawn lines replaced")
+    save_geojson(os.path.join(DATA, "parks.geojson"), parks)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--step", choices=["all", "parcels", "buildings", "zones", "roads", "parcelation"])
+    ap.add_argument("--step", choices=["all", "parcels", "buildings", "zones", "roads", "parcelation", "plots"])
+    ap.add_argument("--v2", help="for --step plots: the version-2 extent and parks (fit-streets.mjs --trace)")
     args = ap.parse_args()
     if not args.step:
         ap.print_help()
@@ -1024,6 +1221,10 @@ def main():
         step_roads(grid)
     if args.step in ("all", "parcelation"):
         step_parcelation(grid)
+    if args.step == "plots":
+        if not args.v2:
+            ap.error("--step plots needs --v2 <file> (fit-streets.mjs --trace writes it)")
+        step_plots(grid, args.v2)
 
 
 if __name__ == "__main__":

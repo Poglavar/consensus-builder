@@ -122,12 +122,19 @@ function applyCorrection(state, correction, version) {
             named.delete(plot.key);
             return { ...plot, geometry: corrected.geometry };
         });
-        if (named.size) throw new Error(`version ${version}: layout ${layout.key} names plots it does not have: ${[...named].join(', ')}`);
+        // A correction adds only street-land plots (the strip between a plot and the lanes, version 3).
+        for (const key of named) {
+            const added = change.plots[key];
+            if (added.use !== 'street' || !added.name) {
+                throw new Error(`version ${version}: layout ${layout.key} names plot ${key} it does not have, and not as a named street-land plot`);
+            }
+            layout.plots.push({ key, name: added.name, kind: 'street', use: 'street', geometry: added.geometry });
+        }
     }
     for (const road of state.roads) {
         const change = take(road.key);
         if (!change) continue;
-        const definition = { ...road.definition, polygon: change.polygon };
+        const definition = { ...road.definition, polygon: change.polygon, ...(change.edgeFill ? { edgeFill: structuredClone(change.edgeFill) } : {}) };
         if (change.segments) {
             // points and segments are the same polylines (road-drawing.js keeps them so); a stretch the
             // correction adds (the narrowed collector) comes with its id and cross-section.
@@ -142,6 +149,12 @@ function applyCorrection(state, correction, version) {
             // A stretch the correction drops (fit-streets.mjs DUPLICATE_STRETCHES) leaves the named streets too.
             if (change.droppedStretches) {
                 road.streets = road.streets.filter(item => !change.droppedStretches.includes(`upu-${item.properties?.name}`));
+            }
+            // A stretch it shortens (fit-streets.mjs TRIMMED_STRETCHES) keeps its name at its new length.
+            for (const [id, lengthM] of Object.entries(change.trimmedStretches || {})) {
+                const item = road.streets.find(street => `upu-${street.properties?.name}` === id);
+                if (!item) throw new Error(`version ${version}: ${road.key} has no stretch ${id} to shorten`);
+                item.properties = { ...item.properties, length_m: lengthM };
             }
         }
         road.definition = definition;
@@ -232,7 +245,8 @@ function layoutDesign(layout) {
                 generatedAt: PLAN_DATE,
                 pool: structuredClone(layout.pool),
                 totalArea: round1(turf.area(feature(layout.pool))),
-                plots: layout.plots.map(plot => ({ geometry: structuredClone(plot.geometry), area: round1(turf.area(feature(plot.geometry))), source: 'geojson' }))
+                plots: layout.plots.map(plot => ({ geometry: structuredClone(plot.geometry), area: round1(turf.area(feature(plot.geometry))), source: 'geojson',
+                    ...(plot.use ? { use: plot.use } : {}) }))
             }
         }
     };

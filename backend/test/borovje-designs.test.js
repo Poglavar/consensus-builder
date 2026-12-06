@@ -116,20 +116,29 @@ describe('borovjeState', () => {
         expect(snap.corridor.after.outsideM2).toBeLessThan(100);
     });
 
-    it('version 3: every street takes exactly the ground its lanes cut, and every plot stays off it', async () => {
+    it('version 3: plots as drawn, streets on their bands taking the ground their lanes cut, the strips beside them street land', async () => {
         const [v2, v3] = [await stateAt(2), await stateAt(3)];
         expect(v3.version).toBe(3);
         for (const road of v3.roads) {
+            const member = fit.members[road.key];
             expect(road.definition.polygon, road.key).toEqual(footprints[road.key]);
-            expect(road.definition.polygon, road.key).toEqual(fit.members[road.key].polygon);
-            // Besides the land, version 3 only drops the stretch that is not a street of its own: the north-east
-            // IS-1 cell lies on the collector's bend (fit-streets.mjs DUPLICATE_STRETCHES).
+            expect(road.definition.polygon, road.key).toEqual(member.polygon);
+            // The lanes keep their standard widths; the plot edges beside them fill as far as the parcels go.
+            expect(road.definition.edgeFill, road.key).toEqual({ limit: 'parcels' });
+            expect(road.definition.segments, road.key).toEqual(member.segments);
             const before = v2.roads.find(other => other.key === road.key).definition;
-            const kept = before.segmentIds.map(id => id !== 'upu-kolno-pjesacka-sjeveroistok');
-            expect(road.definition.segments).toEqual(before.segments.filter((_, i) => kept[i]));
-            expect(road.definition.segmentIds).toEqual(before.segmentIds.filter((_, i) => kept[i]));
+            expect(road.definition.segmentIds).toEqual(before.segmentIds.filter(id => !(member.droppedStretches || []).includes(id)));
         }
+        // IS-2 north ends at the R2 corner: the R2 tail is park, not street.
+        const mainRoad = v3.roads.find(road => road.key === 'ulice');
+        const main = mainRoad.definition;
+        const is2 = main.segments[main.segmentIds.indexOf('upu-pjesacka-sjever')].map(point => [point.lng, point.lat]);
+        const trimmedTo = fit.members.ulice.trimmedStretches['upu-pjesacka-sjever'];
+        expect(turf.length(turf.lineString(is2), { units: 'meters' })).toBeCloseTo(trimmedTo, 0);
+        expect(mainRoad.streets.find(street => street.properties.name === 'pjesacka-sjever').properties.length_m).toBe(trimmedTo);
+
         const land = v3.roads.map(road => feature(road.definition.polygon));
+        const streetPlots = [];
         for (const layout of v3.layouts) {
             expect(layout.pool.type, `${layout.key} pool`).toBe('Polygon');
             for (const plot of layout.plots) {
@@ -138,14 +147,17 @@ describe('borovjeState', () => {
                     const overlap = turf.intersect(feature(plot.geometry), street);
                     expect(overlap ? turf.area(overlap) : 0, `${plot.key} on a street`).toBeLessThan(0.5);
                 }
+                if (plot.use) streetPlots.push(plot);
             }
         }
-        // Parks moved with their plots (r2-1, z1-2, z1-3 grew to the street).
-        ['r2-1', 'z1-2', 'z1-3'].forEach(key => expect(v3.parks.find(park => park.key === key).geometry).toEqual(fit.members[key].geometry));
-        expect(fit.streetLandM2.after).toBeLessThan(fit.streetLandM2.before);
-        const streetLand = v3.roads.reduce((total, road) => total + area(road.definition.polygon), 0);
-        expect(streetLand).toBeLessThan(v2.roads.reduce((total, road) => total + area(road.definition.polygon), 0));
-        expect(fit.plotsGrew.length).toBeGreaterThan(0);
+        // Each strip between a plot and the lanes is a plot of its own, marked as street land.
+        expect(streetPlots.map(plot => plot.key).sort()).toEqual(fit.streetPlots.map(entry => entry.plot).sort());
+        streetPlots.forEach(plot => {
+            expect(plot.use).toBe('street');
+            const touching = land.some(street => turf.booleanIntersects(feature(plot.geometry), street));
+            expect(touching, `${plot.key} beside the lanes`).toBe(true);
+        });
+        v3.parks.forEach(park => expect(park.geometry, park.key).toEqual(fit.members[park.key].geometry));
     });
 });
 
@@ -246,7 +258,7 @@ describe('the scripts\' command lines (dry runs and usage only)', () => {
         const ground = JSON.parse(fs.readFileSync(path.join(DIR, 'ground', 'upu-borovje.json'), 'utf8'));
         expect(ground.designCids).toEqual(objects.map(object => object.cid));
         const agreement = planAgreement(plan, objects, ground);
-        expect(result.stdout).toContain(`upu-borovje: agreement ${agreement.cid} "UPU Borovje – zona jug" over 22 designs, 31 input parcels, 38 outputs`);
+        expect(result.stdout).toContain(`upu-borovje: agreement ${agreement.cid} "UPU Borovje – zona jug" over 22 designs, 31 input parcels, 46 outputs`);
         expect(fs.existsSync(path.join(HOME, '.config'))).toBe(false);
     }, 120_000);
 
