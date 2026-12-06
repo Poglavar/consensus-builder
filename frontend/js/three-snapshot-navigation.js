@@ -70,18 +70,34 @@
         return options.entryAnchorGeometry || null;
     }
 
-    // Use the frozen data anchor, not the movable camera target. Geographic circles retain their
-    // metre radius after projection, including at latitudes where Mercator stretches the scene.
+    // Use the frozen data anchor, not the movable camera target. The outline lies the radius away
+    // from the anchor's bounds — a circle around a point, a rounded box around a design — in
+    // geographic metres, so it keeps its size at latitudes where Mercator stretches the scene.
+    // Outer and inner rings have the same vertex count, so the border band pairs them index by index.
+    const PREVIEW_STEPS_PER_CORNER = 24;
     function buildLoadRadiusPreview(geometry, radiusMeters, geo) {
         if (!geometry || !Number.isFinite(radiusMeters) || radiusMeters <= 0) return null;
-        const center = geo.center(geo.feature(geometry)).geometry.coordinates;
-        if (!center.every(Number.isFinite)) return null;
-        const circle = radius => geo.circle(center, radius, { units: 'meters', steps: 96 }).geometry.coordinates[0];
+        const box = geometryBox(geometry);
+        if (!box) return null;
+        const [w, s, e, n] = box;
+        // Clockwise from the north-east corner; each corner sweeps a quarter turn of bearings.
+        const corners = [[e, n], [e, s], [w, s], [w, n]];
+        const outline = radius => {
+            const ring = [];
+            corners.forEach((corner, c) => {
+                for (let k = 0; k < PREVIEW_STEPS_PER_CORNER; k++) {
+                    const bearing = c * 90 + (90 * k) / PREVIEW_STEPS_PER_CORNER;
+                    ring.push(geo.destination(corner, radius, bearing > 180 ? bearing - 360 : bearing, { units: 'meters' }).geometry.coordinates);
+                }
+            });
+            ring.push(ring[0].slice());
+            return ring;
+        };
         return {
-            center: { lng: center[0], lat: center[1] },
+            center: { lng: (w + e) / 2, lat: (s + n) / 2 },
             radiusMeters,
-            ring: circle(radiusMeters),
-            innerRing: circle(Math.max(radiusMeters * 0.5, radiusMeters - Math.max(1.5, radiusMeters * 0.0075)))
+            ring: outline(radiusMeters),
+            innerRing: outline(Math.max(radiusMeters * 0.5, radiusMeters - Math.max(1.5, radiusMeters * 0.0075)))
         };
     }
 

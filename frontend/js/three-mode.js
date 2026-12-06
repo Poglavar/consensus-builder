@@ -6753,16 +6753,9 @@
         let geometry, buffer, key;
         if (proposalGeom) {
             geometry = proposalGeom;
-            // The backend buffers the proposal bbox, so `buffer` is measured from the EDGES.
-            // Coverage target: max(edges + 200 m, roughly centre + slider radius) — a small
-            // proposal keeps the slider's radius of context, while a block-spanning one still
-            // gets a 200 m apron instead of the radius vanishing inside its own extent.
-            let halfDiagonalM = 0;
-            try {
-                const ring = proposalGeom.coordinates[0];
-                halfDiagonalM = (turf.distance(ring[0], ring[2], { units: 'kilometers' }) * 1000) / 2;
-            } catch (_) { }
-            buffer = Math.max(200, buildingLoadRadiusM - halfDiagonalM);
+            // The radius is measured from the design's EDGES: every building within that many
+            // metres of its bounds loads, however large the design is.
+            buffer = buildingLoadRadiusM;
             // Key from bbox coords rounded to 6 decimals (~10cm) — essentially exact. Radius is
             // part of the key so moving the slider forces a refetch at the new radius.
             const bb = proposalGeom.coordinates[0];

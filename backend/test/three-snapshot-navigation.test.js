@@ -146,11 +146,28 @@ describe('3D snapshot navigation', () => {
         expect(anchor).toEqual(original);
     });
 
-    it('centers a focused proposal circle on the frozen bounds and rejects absent or invalid radii', () => {
+    it('draws a focused design\'s radius from its edges, not its centre, and rejects absent or invalid radii', () => {
+        // About 790 × 2,220 m: a circle of 300 m around its centre would not even hold the design.
         const geometry = turf.bboxPolygon([12, 45, 12.01, 45.02]).geometry;
-        const center = buildLoadRadiusPreview(geometry, 300, turf).center;
-        expect(center.lng).toBeCloseTo(12.005, 10);
-        expect(center.lat).toBeCloseTo(45.01, 10);
+        const preview = buildLoadRadiusPreview(geometry, 300, turf);
+        expect(preview.center.lng).toBeCloseTo(12.005, 10);
+        expect(preview.center.lat).toBeCloseTo(45.01, 10);
+        expect(preview.ring).toHaveLength(97);
+        expect(preview.ring[0]).toEqual(preview.ring.at(-1));
+        expect(preview.innerRing).toHaveLength(preview.ring.length);
+        const corners = [[12, 45], [12.01, 45], [12.01, 45.02], [12, 45.02]];
+        const outline = turf.polygon([preview.ring]);
+        for (const corner of corners) expect(turf.booleanPointInPolygon(corner, outline)).toBe(true);
+        // Every outline vertex lies on a corner arc, exactly the radius from the nearest corner.
+        for (const point of preview.ring) {
+            const nearest = Math.min(...corners.map(corner => turf.distance(corner, point, { units: 'meters' })));
+            expect(nearest).toBeCloseTo(300, 5);
+        }
+        // The edges run the radius outside the design: due east of its east edge, due south of its south edge.
+        const east = Math.max(...preview.ring.map(p => p[0]));
+        const south = Math.min(...preview.ring.map(p => p[1]));
+        expect(turf.distance([12.01, 45.01], [east, 45.01], { units: 'meters' })).toBeCloseTo(300, 0);
+        expect(turf.distance([12.005, 45], [12.005, south], { units: 'meters' })).toBeCloseTo(300, 0);
         for (const radius of [0, -1, NaN, Infinity]) expect(buildLoadRadiusPreview(geometry, radius, turf)).toBeNull();
         expect(buildLoadRadiusPreview(null, 300, turf)).toBeNull();
     });
