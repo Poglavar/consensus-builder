@@ -348,6 +348,12 @@ describe('light planes in a street code', () => {
         // Its kept volume (6 m) is never judged: a raise that stays under the planes passes.
         const low = await runSs({ ...raised, properties: { ...raised.properties, height: 6.5 }, geometry: box(30, 5, 34, 15) });
         expect(statuses(low.buildings[0].result)).toMatchObject({ ssDetached: 'pass', ssLightPlanes: 'pass' });
+        // A pitched roof replaced (`existingEave`): only the walls up to its eaves, 4 m, are kept, so
+        // new work on Q's boundary is judged although it stays below the old ridge at 6 m.
+        const below = { ...raised, properties: { ...raised.properties, height: 5.5 }, geometry: box(30, 5, 38, 25) };
+        expect(statuses((await runSs(below)).buildings[0].result).ssDetached).toBe('pass');
+        const replaced = { ...below, properties: { ...below.properties, existingEave: 4 } };
+        expect(statuses((await runSs(replaced)).buildings[0].result).ssDetached).toBe('fail');
     });
     // Alone it takes ~165 ms in ~19 slices of at most ~16 ms; the bound is loose so a busy machine (other
     // test files in parallel) does not fail it, while a check that ran a whole street in one go would.

@@ -25,6 +25,28 @@ const session = (table, options = {}) => {
     return { fake, facts: Sources.createSession({ measure: fake.measure, cityConfig: () => options.city || null, ...options }) };
 };
 
+describe('a roof the survey reads', () => {
+    it('states the eaves only where it read the roof, and never the roof\'s shape, which stays its source\'s word', async () => {
+        const table = { 'osm:w1': { ...MEASURED, eaveM: 5.3, roof: 'pitched', slidM: [-4, 3] }, 'osm:w2': { ...MEASURED, roof: 'flat' }, 'osm:w3': { ...MEASURED, roof: null } };
+        const { facts } = session(table);
+        const answer = await facts.get(['w1', 'w2', 'w3'].map(id => ({ key: `osm:${id}`, geometry: square(-0.39, 51.58), record: feature(id) })), ['eave_m']);
+        // A pitched roof's eaves from its slope, with what the survey read and how far it slid the outline as evidence.
+        expect(answer.get('osm:w1').eave_m).toMatchObject({ state: 'known', value: 5.3, fact: { basis: 'measured', sourceId: SURVEY.id, detail: { survey: { roof: 'pitched', slidM: [-4, 3] } } } });
+        // A flat roof's eaves are its top. A roof it could not read has no eaves stated: the percentile's 5.9 m stays evidence.
+        expect(answer.get('osm:w2').eave_m).toMatchObject({ state: 'known', value: 8.49 });
+        expect(answer.get('osm:w3').eave_m.state).toBe('unknown');
+        expect(Sources.adapters['wcs-surface-terrain'](SURVEY, { measure: async () => new Map() }).fields).toEqual(['height_m', 'eave_m']);
+        const fields = ['height_m', 'storeys', 'eave_m'];
+        const [read, unread] = await facts.withFacts([feature('w1', { roof_shape: 'gabled' }), feature('w3', { eave_m: 3 })], { fields, keyOf: record => `osm:${record.properties.id}` });
+        expect(read.properties).toMatchObject({ height_m: 8.49, eave_m: 5.3, roof_shape: 'gabled', height_survey: { roof: 'pitched', slidM: [-4, 3] } });
+        // Eaves no listed source states are cleared.
+        expect(unread.properties).toMatchObject({ height_m: 8.49, eave_m: null });
+        // Asked only for a height and storeys, a record is not given eaves.
+        const [plain] = await facts.withFacts([feature('w1')], { keyOf: record => `osm:${record.properties.id}` });
+        expect(plain.properties).not.toHaveProperty('eave_m');
+    });
+});
+
 describe('the building source\'s own record', () => {
     it('states the height and storeys its entry gives, as numbers or text, under the source\'s own name', async () => {
         const { facts } = session({});
@@ -69,7 +91,8 @@ describe('a height survey as a source', () => {
         expect(answer.get('osm:w1').height_m).toMatchObject({ state: 'known', value: 8.49,
             fact: { via: SURVEY.id, sourceId: SURVEY.id, sourceName: SURVEY.name, basis: 'measured', asOf: '2022-03-04',
                 detail: { survey: { id: SURVEY.id, name: SURVEY.name, eaveM: 5.9, confidence: 'high', surveyedFrom: '2019-01-12', surveyedTo: '2022-03-04' } } } });
-        expect(answer.get('osm:w1').eave_m.value).toBe(5.9);
+        // This roof was not read: the percentile's eave stays in the evidence above and is not stated as the eaves.
+        expect(answer.get('osm:w1').eave_m).toMatchObject({ state: 'unknown', value: null });
         expect(answer.get('osm:w2').height_m.misses).toEqual([{ sourceId: SURVEY.id, sourceName: SURVEY.name, code: 'no-building-seen', message: 'The survey sees no building there.' }]);
         expect(answer.get('osm:w3').height_m.misses[0].code).toBe('outside-surveys');
         expect(answer.get('osm:w4').height_m.misses[0].code).toBe('no-footprint');

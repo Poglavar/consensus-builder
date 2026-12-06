@@ -61,8 +61,8 @@
                 if (storeys !== null) rows.push({ building: key, field: 'storeys', value: storeys, basis: 'stated', sourceId, sourceName, key: storeysKey, raw: props[storeysKey] });
                 return rows;
             }) }),
-        // A height survey (height-survey.js, data/height-surveys.json): the height and eave it measures
-        // under each outline. An area source: `context.measure` reads one window of the survey per 600 m
+        // A height survey (height-survey.js, data/height-surveys.json): the height it measures under each
+        // outline and, where it can read the roof, the eaves: where the building's walls end. An area source: `context.measure` reads one window of the survey per 600 m
         // around the buildings asked about, two windows at a time, so every building goes in one call.
         [SURVEY_ADAPTER]: (survey, context) => {
             if (typeof context.measure !== 'function') throw new Error('A height survey reader needs the session\'s measurer.');
@@ -72,10 +72,18 @@
                 // The measurer answers from the first survey that covers a building; another survey's reading is not this one's.
                 const code = result.rejection || (result.survey && result.survey.id !== survey.id ? 'outside-surveys' : null);
                 if (code) return [miss(key, 'height_m', code, REJECTIONS[code] || code)];
+                // `roof`: what the survey reads the roof as ('pitched' or 'flat'), its own word, kept as evidence
+                // and never stated as the roof's shape. `slidM`: how far ([east, north]) the outline was moved
+                // onto the roof it was measured on.
+                const roof = result.roof === 'pitched' || result.roof === 'flat' ? result.roof : null;
                 const evidence = { id: survey.id, name: survey.name || survey.id, eaveM: stated(result.eaveM), confidence: result.confidence ?? null,
-                    surveyedFrom: result.surveyedFrom || null, surveyedTo: result.surveyedTo || null };
+                    surveyedFrom: result.surveyedFrom || null, surveyedTo: result.surveyedTo || null, ...(roof ? { roof } : {}),
+                    ...(Array.isArray(result.slidM) ? { slidM: result.slidM } : {}) };
                 const row = field => ({ building: key, field, basis: 'measured', asOf: evidence.surveyedTo, detail: { survey: evidence } });
-                return [{ ...row('height_m'), value: result.heightM }, ...(evidence.eaveM !== null ? [{ ...row('eave_m'), value: evidence.eaveM }] : [])];
+                // The eaves are stated only where the roof was read: a pitched roof's from its slope, a flat
+                // roof's at its top. The percentile's eave of a roof not read stays evidence.
+                const eaves = roof === 'pitched' ? evidence.eaveM : roof === 'flat' ? result.heightM : null;
+                return [{ ...row('height_m'), value: result.heightM }, ...(eaves !== null ? [{ ...row('eave_m'), value: eaves }] : [])];
             };
             // A survey service that refused for being asked too often clears in about two minutes.
             return { fields: ['height_m', 'eave_m'], outlines: true, batch: { max: Infinity, concurrency: 1, timeoutMs: 15 * 60000, retryAfterMs: 120000 },
@@ -121,7 +129,13 @@
     // stated but did not answer for says so: `height_unanswered` lists the names of the sources that did
     // not answer, whether the record then has no height at all or the next source's in its place. null:
     // the record already says all of it.
+    // A value written as the record's own property of the field's name, cleared where no listed source states it.
+    const plain = key => (answer, props) => (answer.state === 'known'
+        ? (props[key] !== answer.value ? { set: { [key]: answer.value }, drop: [] } : null)
+        : (props[key] != null ? { set: { [key]: null }, drop: [] } : null));
     const WRITERS = Object.freeze({
+        // Where a building's walls end, for the Growth rule (raised-existing-buildings.js).
+        eave_m: plain('eave_m'),
         height_m(answer, props) {
             const alias = 'measured_height_m' in props;
             const silent = answer.state === 'unavailable' || answer.degraded

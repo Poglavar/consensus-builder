@@ -106,7 +106,7 @@ Each reader declares how it may be asked, and the store asks within that:
 | Source | Adapter | Asked by | One read holds | In flight | State |
 |---|---|---|---|---|---|
 | `building-source`: the outline record's own height and storeys | `record` | nothing (the record is in hand) | – | – | built |
-| A height survey (`gb-ea-lidar-composite-1m`) | `wcs-surface-terrain` | area: one window of the survey per 600 m around the buildings asked about | every building asked about | 2 windows | built |
+| A height survey (`gb-ea-lidar-composite-1m`): the height, and the eaves where it can read the roof (a pitched roof's from its slope, a flat roof's at its top), measured with the window's outlines slid onto the roofs it sees | `wcs-surface-terrain` | area: one window of the survey per 600 m around the buildings asked about | every building asked about | 2 windows | built |
 | The shared API's building facts (OpenStreetMap tags, heritage registers, building registers, energy certificates) | – | ids, 200 a request | 200 buildings | 2 | open, step B |
 | Zagreb's building claims | – | ids | – | – | open, step F |
 | Static tiles on the bucket (precomputed heights) | – | area: fixed tiles | a tile | 6 | open |

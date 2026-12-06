@@ -388,6 +388,24 @@ describe('MCP Growth rule draft', () => {
         expect(all.warnings.filter(text => text.includes('height survey'))).toEqual([]);
     });
 
+    it('draws a mansard from the eaves of a house whose roof the survey reads as pitched, and warns when the outlines sit off the roofs', async () => {
+        // The survey reads way/1 as pitched with eaves at 5.3 m, way/2 as flat, and had to slide the outlines 5 m onto their roofs.
+        const read = { 'way/1': { height_m: 8, eave_m: 5.3 }, 'way/2': { height_m: 12, eave_m: 12 } };
+        const surveyHeights = async records => ({ unmeasured: 0, records: records.map(record => ({ ...record,
+            properties: { ...record.properties, ...read[record.properties.id], height_source: 'measured', height_survey: { id: 'test-survey', slidM: [-4, 3] } } })) });
+        const answers = { osm: { supported: true, truncated: false, regions: { site: [house(-0.0998, { id: 'way/1' }), house(-0.0994, { id: 'way/2' })] } } };
+        const drafted = await drafts(answers, surveyHeights).tools.draftBuilding({ city: 'london', outline: site, typology: 'growth', floorHeightM: 2.7, roof: 'mansard-low',
+            growth: { limit: 'added', addedStoreys: 0, buildingSources: ['osm'] } });
+        // The pitched roof is replaced: its walls end at the eaves. The flat roof gets its mansard on top.
+        expect(drafted.design.geometry.buildings.map(({ properties: p }) => [p.sourceBuildingId, p.height, p.existingHeight, p.existingEave ?? null]))
+            .toEqual([['osm:way/1', 5.3, 8, 5.3], ['osm:way/2', 12, 12, null]]);
+        expect(drafted.warnings.filter(text => text.includes('outlines'))).toEqual([expect.stringContaining('sit about 5 m from the roofs the height survey sees')]);
+        // Outlines measured where they are drawn carry no such warning.
+        const still = async records => ({ unmeasured: 0, records: records.map(record => ({ ...record, properties: { ...record.properties, height_m: 8, height_survey: { id: 'test-survey' } } })) });
+        const plain = await drafts(answers, still).tools.draftBuilding({ city: 'london', outline: site, typology: 'growth', growth: { limit: 'added', addedStoreys: 1, buildingSources: ['osm'] } });
+        expect(plain.warnings.filter(text => text.includes('outlines'))).toEqual([]);
+    });
+
     it('never reads an incomplete answer as a site without buildings, and refuses fields the mode has no control for', async () => {
         const incomplete = drafts({ osm: { supported: true, unavailable: true, regions: {} } });
         await expect(incomplete.tools.draftBuilding({ city: 'london', outline: site, typology: 'growth', growth: { limit: 'total', buildingSources: ['osm'] } }))

@@ -97,6 +97,44 @@ describe('Growth rule: raised existing buildings', () => {
         expect(Raised.raise(footprints, settings({ limit: 'added', addedStoreys: 0 })).map(feature => feature.properties.existingHeight)).toEqual([8.4, 12]);
     });
 
+    it('grows a building with a pitched roof from its eaves, its roof replaced, and one with a flat roof from its top', () => {
+        // The building facts state eaves only where a roof was read: below the top under a pitched
+        // roof, at the top of a flat one, and none where nothing is known.
+        const pitched = { id: 'p', height_m: 7.8, eave_m: 5.3, geometry: site };
+        const flat = { id: 'f', height_m: 12, eave_m: 12, geometry: site };
+        const unsaid = { id: 'u', height_m: 7.8, eave_m: null, geometry: site };
+        const mansard = settings({ limit: 'added', addedStoreys: 0, floorHeightM: 2.7, roof: 'mansard-low' });
+        expect(Raised.raise([pitched, flat, unsaid], mansard).map(({ properties: p }) => [p.sourceBuildingId, p.height, p.existingHeight, p.existingEave ?? null]))
+            .toEqual([['p', 5.3, 7.8, 5.3], ['f', 12, 12, null], ['u', 7.8, 7.8, null]]);
+        // A storey added under a flat roof starts at the eaves too.
+        expect(Raised.raise([pitched], settings({ limit: 'added', addedStoreys: 1, floorHeightM: 3, roof: 'flat' }))[0].properties).toMatchObject({ height: 8.3, existingEave: 5.3 });
+        // Nothing built on it: the building stays as it is, roof and all.
+        const untouched = Raised.raise([pitched], settings({ limit: 'added', addedStoreys: 0, roof: 'flat' }))[0].properties;
+        expect(untouched.height).toBe(7.8);
+        expect(untouched).not.toHaveProperty('existingEave');
+        // Eaves stated as text count; eaves at or above the top, or with no height known, do not.
+        expect(Raised.existingEaveOf({ ...pitched, eave_m: '5.3' }, 3)).toBe(5.3);
+        expect(Raised.existingEaveOf({ ...pitched, eave_m: 7.8 }, 3)).toBeNull();
+        expect(Raised.existingEaveOf({ id: 'x', eave_m: 5.3 }, 3)).toBeNull();
+        // A total height is a height, whatever the roof.
+        const total = Raised.raise([pitched], settings({ limit: 'total', totalUnit: 'metres', totalM: 12 }))[0].properties;
+        expect(total.height).toBe(12);
+        expect(total).not.toHaveProperty('existingEave');
+        expect(Raised.FACTS).toEqual(['height_m', 'storeys', 'eave_m']);
+    });
+
+    it('counts a house whose pitched roof becomes a mansard as the storeys in its walls plus the mansard\'s', () => {
+        // Eaves at 5.3 m with 2.7 m storeys: two storeys before, and in the walls after; the roof storey is what is added.
+        const [house] = Raised.raise([{ id: 'p', height_m: 7.8, eave_m: 5.3, geometry: square(16, 45, 0.0002).geometry }],
+            settings({ limit: 'added', addedStoreys: 0, floorHeightM: 2.7, roof: 'mansard-low' }));
+        const measured = planYield.measureBuilding(house, null, {});
+        expect(measured).toMatchObject({ floors: 3, extended: true });
+        expect(measured.keptGfaM2).toBeCloseTo(measured.footprintM2 * 2, 6);
+        expect(measured.gfaM2 - measured.keptGfaM2).toBeCloseTo(measured.mansardFloorAreaM2, 6);
+        // The mansard, 3 m in all, tops out near where the old ridge was, not 3 m above it.
+        expect(measured.topHeightM).toBeCloseTo(5.3 + 3, 1);
+    });
+
     it('measures the storeys before and after by the design\'s storey height', () => {
         // 3.5 m storeys: 9 m is 3 storeys before, 14 m is 4 after. Without the storey height on the
         // building, Plan stats read 14 m at its 3 m default as 5 storeys.

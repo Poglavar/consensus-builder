@@ -121,8 +121,11 @@
                     sourceBuildingId: existing ? p.sourceBuildingId ?? null : null, buildingId: p.buildingId ?? null,
                     geometry: feature.geometry, storeys: walls, setbacks: mansard ? 1 : 0, roof: p.roof || rule?.roof || null,
                     storeyHeightM, setbackRiseM: mansard ? measured.roofRiseM ?? null : null, heightM: positive(measured.heightM),
-                    // The height the existing building already has: its volume is kept, never judged.
-                    existingHeightM: existing ? positive(p.existingHeight) : null, siblings: features.filter(other => other !== feature) });
+                    // The height the existing building already has, and what of it is kept and never
+                    // judged: all of it, or its walls up to the eaves when its pitched roof is replaced
+                    // (raised-existing-buildings.js `existingEave`), the new roof then judged whole.
+                    existingHeightM: existing ? positive(p.existingHeight) : null,
+                    keptHeightM: existing ? positive(p.existingEave) ?? positive(p.existingHeight) : null, siblings: features.filter(other => other !== feature) });
             });
         });
         return out;
@@ -287,7 +290,7 @@
             const frame = details.roofFrame(ring, { party: details.partyEdges(ring, neighbours, 1), metresPerUnit: 1, kind });
             if (frame) topAt = p => walls + details.roofHeightAt(frame, p[0], p[1]);
         }
-        return { polygons, topAt, exemptBelowM: building.kind === 'existing' ? building.existingHeightM ?? null : 0 };
+        return { polygons, topAt, exemptBelowM: building.kind === 'existing' ? building.keptHeightM ?? null : 0 };
     }
     // One plane against several protected plots: pierced over any of them names it; unknown when one
     // is unknown and none is pierced.

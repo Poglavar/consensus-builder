@@ -21,7 +21,7 @@
     // as the editor reads them.
     async function stock(land) {
         const features = await global.DemolitionIndex.stockUnder([land]);
-        return global.BuildingFactSources.withFacts(rule().footprintsOnSite(features, land, global.turf));
+        return global.BuildingFactSources.withFacts(rule().footprintsOnSite(features, land, global.turf), { fields: rule().FACTS });
     }
 
     // The parcels a site stands on, by the rule a design's declared parcels are checked with before

@@ -1,6 +1,9 @@
 // The Growth rule (`parameters.typology: "growth"`, docs/vocabulary.md): existing buildings that may
 // grow, each on its own footprint, up to a limit: storeys added on top of its existing height
-// ('added'), or one total height stated in storeys or metres ('total'), with the design's roof. The
+// ('added'), or one total height stated in storeys or metres ('total'), with the design's roof. A
+// building grows from where its walls end: one whose eaves are known below its top (a pitched roof)
+// from its eaves, its old roof replaced, and any other (a flat roof, or eaves not known) from its
+// top. The
 // buildings are those at least half inside the design's site, so a site made of chosen buildings'
 // footprints is a choice of buildings. Pure: the editor, the Growth buttons and the MCP constructor
 // all build their buildings, site and saved parameters here, so a design an agent drafts is the
@@ -49,6 +52,19 @@
         return null;
     }
 
+    // What the rule asks the building facts of an existing building (buildings/building-fact-sources.js withFacts).
+    const FACTS = Object.freeze(['height_m', 'storeys', 'eave_m']);
+    // Where the building's walls end below its top, as far as its sources know: its eaves (`eave_m`)
+    // when they are stated below its height, which is a pitched roof; else null: the walls of a flat
+    // roof reach its top, and where no eaves are known the same is taken.
+    function existingEaveOf(footprint, floorHeightM) {
+        const eave = Number(footprint && footprint.eave_m), top = existingHeightOf(footprint, floorHeightM);
+        return positive(eave) && top !== null && eave < top ? eave : null;
+    }
+    // Whether the design builds on the building at all: storeys, or a roof that holds one or is not
+    // the flat top it had. Only then is a pitched roof taken off.
+    const buildsOn = settings => settings.addedStoreys > 0 || (settings.roof && settings.roof !== 'flat');
+
     // Whether 'added' means anything here: some building's current height or storeys is known.
     function heightsKnown(footprints) {
         return (footprints || []).some(footprint => footprint && (positive(Number(footprint.height_m)) || positive(Number(footprint.floors))));
@@ -60,15 +76,17 @@
     }
 
     // Per-building height the rule permits (`proposedH`), or null with why the building is left out.
-    // 'added': current height plus the added storeys; a building whose height is unknown is left out
-    // ('height-unknown'), there is nothing to add to. 'total': the stated total height, also for a
-    // building whose height is unknown; one already that tall is left out ('at-limit'), since the
-    // rule only lets buildings grow.
+    // 'added': the added storeys on top of where its walls end: its eaves when they are known below
+    // its top and the design builds on it (`existingEave`, the old roof replaced), else its current height.
+    // A building whose height is unknown is left out ('height-unknown'), there is nothing to add to.
+    // 'total': the stated total height, also for a building whose height is unknown; one already
+    // that tall is left out ('at-limit'), since the rule only lets buildings grow.
     function proposedHeightOf(footprint, settings) {
         const existingH = existingHeightOf(footprint, settings.floorHeightM);
         if (settings.limit === 'added') {
-            return existingH === null ? { existingH, proposedH: null, leftOut: 'height-unknown' }
-                : { existingH, proposedH: existingH + settings.addedStoreys * settings.floorHeightM, leftOut: null };
+            if (existingH === null) return { existingH, proposedH: null, leftOut: 'height-unknown' };
+            const existingEave = buildsOn(settings) ? existingEaveOf(footprint, settings.floorHeightM) : null;
+            return { existingH, ...(existingEave !== null ? { existingEave } : {}), proposedH: (existingEave ?? existingH) + settings.addedStoreys * settings.floorHeightM, leftOut: null };
         }
         const total = totalHeightM(settings);
         if (existingH !== null && existingH >= total) return { existingH, proposedH: null, leftOut: 'at-limit' };
@@ -87,7 +105,7 @@
     function raise(footprints, settings, { blockName = null } = {}) {
         const features = [];
         (footprints || []).forEach(footprint => {
-            const { existingH, proposedH } = proposedHeightOf(footprint, settings);
+            const { existingH, existingEave, proposedH } = proposedHeightOf(footprint, settings);
             if (proposedH === null) return;
             let geometry;
             try { geometry = JSON.parse(JSON.stringify(footprint.geometry)); } catch (_) { return; }
@@ -99,6 +117,8 @@
                     basedOnExisting: true,
                     sourceBuildingId: footprint.id != null ? footprint.id : null,
                     existingHeight: existingH,
+                    // A pitched roof replaced: the eaves the walls now rise from.
+                    ...(existingEave != null ? { existingEave: Math.round(existingEave * 100) / 100 } : {}),
                     height: Math.round(proposedH * 100) / 100,
                     // The design's storey height: Plan stats counts the storeys before and after by it,
                     // and a slanted roof sets its attic by it (rule-building-details.js detailRuleOf).
@@ -224,6 +244,6 @@
     // Whether a person has anything to choose: some parcel carries more than one building.
     const needsChoice = groups => (groups || []).some(group => group.buildings.length > 1);
 
-    return { TYPOLOGY, LIMIT_KINDS, TOTAL_UNITS, ROOFS, LIMITS, DEFAULTS, footprintsOnSite, existingHeightOf, heightsKnown, totalHeightM,
+    return { TYPOLOGY, LIMIT_KINDS, TOTAL_UNITS, ROOFS, FACTS, LIMITS, DEFAULTS, footprintsOnSite, existingHeightOf, existingEaveOf, heightsKnown, totalHeightM,
         proposedHeightOf, leftOut, raise, outsideSite, parameters, isGrowth, settingsOf, chosen, siteOf, byParcel, mainIds, needsChoice };
 });

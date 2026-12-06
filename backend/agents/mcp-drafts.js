@@ -212,6 +212,10 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
         // beyond the site keeps the design a draft until the land under it is in the site.
         if (stock?.unmeasured) drafted.warnings.push(`The height survey covering this site gave no height for ${stock.unmeasured} of its ${stock.buildings.length} existing buildings `
             + '(not answering, or no building seen there); each keeps its building source\'s height, or none. Draft again to ask the survey once more.');
+        // Outlines the survey had to slide onto their roofs are drawn that far from where the buildings
+        // stand: the design keeps them as their source draws them, and says how far off that is.
+        if (stock?.slidM >= 2) drafted.warnings.push(`The building outlines here sit about ${Math.round(stock.slidM)} m from the roofs the height survey sees. `
+            + 'Heights were measured on the roofs, but the buildings are drawn where their source has them, so their distances to plot boundaries and streets, and any check that rests on them, may be off by that much.');
         const outside = existingOutsideSite(checked.content);
         if (outside.length) drafted.warnings.push(`Buildings reaching beyond the site: ${outside.length}, ${Math.round(outside.reduce((sum, item) => sum + item.areaM2, 0) * 10) / 10} m² outside `
             + `(${outside.map(item => `${item.buildingId ?? 'unnamed'} ${item.areaM2} m²`).join(', ')}). The draft is kept, but it can be published or put on the map only once the land under them is in its site: `
@@ -223,7 +227,8 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
     // that answers the whole site completely, each as a source footprint (properties.id, .source,
     // .height_m, .floors). An incomplete answer never reads as a site without buildings. Each building's
     // height is a height survey's measurement where one covers it, in place of its source's, as every rule
-    // result reads existing heights (docs/vocabulary.md, Height survey): { buildings, unmeasured }.
+    // result reads existing heights (docs/vocabulary.md, Height survey), with its roof's form and eaves
+    // where the survey reads them: { buildings, unmeasured, slidM }.
     async function existingStock(args, site) {
         const stated = args.growth;
         if (args.typology !== 'growth') throw fail('growth-needs-typology', 'growth belongs to a Growth design.', { action: 'Set typology to growth.' });
@@ -237,7 +242,9 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
             const answer = await read.request('/buildings/under', {}, { source, regions: [{ key: 'site', geometry: site }] });
             if (answer?.supported !== true || answer.truncated || answer.unavailable || !Array.isArray(answer.regions?.site)) continue;
             const measured = await surveyHeights(answer.regions.site.map(({ geometry, ...properties }) => ({ type: 'Feature', properties: { ...properties, source }, geometry })));
-            return { buildings: measured.records, unmeasured: measured.unmeasured };
+            // How far the survey slid these outlines onto their roofs, in metres (0: measured as drawn).
+            const slidM = measured.records.reduce((most, record) => Math.max(most, Math.hypot(...(record.properties?.height_survey?.slidM || [0, 0]))), 0);
+            return { buildings: measured.records, unmeasured: measured.unmeasured, slidM };
         }
         throw fail('building-coverage-incomplete', 'No building source answered this site completely; its existing buildings are unknown.',
             { action: 'Retry, or name another building source for this place in growth.buildingSources.' });

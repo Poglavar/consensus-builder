@@ -4,8 +4,12 @@
 // cells inside each footprint and keeps the numbers in memory; nothing is stored. The estimator is
 // cadastre-data's raster tier (buildings/lidar/lib/heights.py estimate_from_rasters), whose
 // percentiles were measured against Zagreb's surveyed 3D buildings. A building without enough clean
-// cells gets no height and a reason, never a number. Pure apart from `fetch`, so the browser and the
-// MCP server share it; `proj4` is passed in.
+// cells gets no height and a reason, never a number. Three readings are this module's own, made after
+// that estimator's: the outlines of a window are slid onto the roofs the survey sees where they were
+// drawn off them (registration), a lower structure in a building's outline (a garage, a lean-to) is
+// left out of its eaves, and a roof is read as pitched, with its eaves, or as one whose walls reach
+// its top (roofShapes). Pure apart from `fetch`, so the browser and the MCP server share it; `proj4`
+// is passed in.
 (function (root, factory) {
     const api = factory();
     if (typeof module === 'object' && module.exports) module.exports = api;
@@ -24,7 +28,34 @@
     const MAX_ROOF_HEIGHT_M = 80;
     // One window per group of buildings at most this wide: a street is one or two requests.
     const MAX_WINDOW_M = 600;
-    const PAD_M = 3;
+    // Around the buildings of a window: as far as their outlines may be slid, and a little more.
+    const PAD_M = 10;
+    // Sliding outlines onto roofs (registration): how far each way, what counts as roof, the share of
+    // cells on roofs above which outlines are left where they are, and what a slide has to gain.
+    const REGISTER_REACH_M = 8;
+    const REGISTER_ON_ROOF_M = 2;
+    const REGISTER_KEEP = 0.85;
+    const REGISTER_GAIN = 0.05;
+    // An outline has a say in the slide only when it already stands partly on a roof, and a slide
+    // needs this many such outlines: one drawn where nothing stands must not be slid onto a neighbour.
+    const REGISTER_SEES_ROOF = 0.2;
+    const REGISTER_MIN_OUTLINES = 3;
+    // A lower structure in an outline (mainRoof): the step up from it, and the least share of the
+    // cells the roof above the step must hold.
+    const STEP_M = 1;
+    const MAIN_SHARE = 0.35;
+    // Flat or pitched (roofShapes): the rise per metre in from the roofscape's edge that makes a roof
+    // pitched, the rise below which its walls reach its top, how well a line must fit, and where the
+    // reading starts and what it needs.
+    const PITCHED_SLOPE = 0.25;
+    const FLAT_SLOPE = 0.12;
+    const SLOPE_FIT_RMS_M = 0.6;
+    const SLOPE_FROM_M = 1.75;
+    const SLOPE_BIN_M = 0.5;
+    const SLOPE_MIN_BINS = 3;
+    const FLAT_SPREAD_M = 0.6;
+    // A pitched roof's highest cells lie this far in from the edge, as a share of the deepest cell.
+    const RIDGE_INSIDE = 0.5;
 
     // --- GeoTIFF ---------------------------------------------------------------------------
     // The subset a WCS answers with: one band of uncompressed 32- or 64-bit floats in strips or
@@ -171,7 +202,8 @@
         if (!heights.length) return { cells: 0, rejection: 'no-survey-data' };
         if (heights.length < MIN_CELLS) return { cells: heights.length, rejection: 'too-few-cells' };
         const ridge = percentile(heights, RIDGE_PERCENTILE);
-        let eave = percentile(heights, EAVE_PERCENTILE);
+        // The eaves of the roof proper: a garage or lean-to in the same outline is not the building's eaves.
+        let eave = percentile(mainRoof(heights).values, EAVE_PERCENTILE);
         const groundZ = percentile(grounds, 50);
         const measuredArea = inset.length ? Math.max(areaOf(polygons) - edgeLength(polygons) * INSET_M, p * p) : areaOf(polygons);
         const coverage = Math.min(heights.length / Math.max(measuredArea / (p * p), 1), 1);
@@ -185,6 +217,164 @@
         if (confidence === 'low') return { ...base, rejection: 'low-confidence' };
         return { ...base, heightM: ridge, eaveM: eave, confidence };
     }
+    // The roof proper among a building's cell heights: where the sorted heights step up by STEP_M or
+    // more with at least MAIN_SHARE of the cells above the step, the cells below are a lower structure
+    // in the same outline (a garage, a lean-to, a yard the outline strays over) and are left out. The
+    // highest such step counts; one with less above it is a chimney stack or roof plant, not the roof.
+    // Without a step every cell is roof. { cut, values }: the height the roof starts above (-Infinity
+    // for every cell) and its cells' heights.
+    function mainRoof(heights) {
+        const sorted = Float64Array.from(heights).sort();
+        for (let i = sorted.length - 2; i >= 0; i--) {
+            if (sorted[i + 1] - sorted[i] < STEP_M || (sorted.length - 1 - i) / sorted.length < MAIN_SHARE) continue;
+            const cut = (sorted[i] + sorted[i + 1]) / 2;
+            return { cut, values: heights.filter(height => height >= cut) };
+        }
+        return { cut: -Infinity, values: heights };
+    }
+
+    // --- Outlines and roofs over a window -----------------------------------------------------
+    // Height above ground over a window, cell by cell: surface minus terrain, NaN where either map has
+    // no value. The two maps answer the same window.
+    function aboveGround(surface, terrain) {
+        const { width, height, pixel, minx, maxy } = surface, values = new Float32Array(width * height);
+        for (let row = 0; row < height; row++) for (let col = 0; col < width; col++) {
+            const x = minx + (col + 0.5) * pixel, y = maxy - (row + 0.5) * pixel;
+            values[row * width + col] = sample(surface, x, y) - sample(terrain, x, y);
+        }
+        return { values, width, height, pixel, minx, maxy };
+    }
+    // The grid cells whose centres lie inside an outline (metric polygons), as [col, row].
+    function cellsInside(polygons, grid) {
+        let minx = Infinity, miny = Infinity, maxx = -Infinity, maxy = -Infinity;
+        for (const [outer] of polygons) for (const [x, y] of outer) { minx = Math.min(minx, x); maxx = Math.max(maxx, x); miny = Math.min(miny, y); maxy = Math.max(maxy, y); }
+        const p = grid.pixel, cells = [];
+        const col0 = Math.max(0, Math.floor((minx - grid.minx) / p)), col1 = Math.min(grid.width - 1, Math.floor((maxx - grid.minx) / p));
+        const row0 = Math.max(0, Math.floor((grid.maxy - maxy) / p)), row1 = Math.min(grid.height - 1, Math.floor((grid.maxy - miny) / p));
+        for (let row = row0; row <= row1; row++) for (let col = col0; col <= col1; col++) {
+            if (contains(polygons, grid.minx + (col + 0.5) * p, grid.maxy - (row + 0.5) * p)) cells.push([col, row]);
+        }
+        return cells;
+    }
+
+    // Outlines drawn from aerial imagery can sit metres from where the survey sees the roofs (a
+    // street in Highbury, London, 2026-12: about 6 m). Measured over such an outline a third of the
+    // cells are garden or street: the top survives, the eaves and the roof's form do not. So the
+    // outlines of a window are slid together, by whole cells and at most REGISTER_REACH_M each way, to
+    // where most of their cells stand on something REGISTER_ON_ROOF_M high. Outlines that already
+    // stand on roofs (REGISTER_KEEP of their cells) are left where they are, a slide has to gain
+    // REGISTER_GAIN, and among slides as good as the best the shortest wins, so a terrace is not slid
+    // along its row. Only outlines that already stand partly on a roof (REGISTER_SEES_ROOF) have a
+    // say, and fewer than REGISTER_MIN_OUTLINES of them slide nothing: an outline drawn where
+    // nothing stands (a building gone, or not yet built) stays where it is and reads as no building,
+    // never as its neighbour. `outlines`: metric polygons per building. { east, north } in metres
+    // (0, 0: left where they are), with the share of the deciding cells on roofs before and after.
+    function registration(outlines, grid) {
+        const onRoof = cells => {
+            const seen = cells.map(([col, row]) => grid.values[row * grid.width + col]).filter(Number.isFinite);
+            return seen.length ? seen.filter(height => height >= REGISTER_ON_ROOF_M).length / seen.length : 0;
+        };
+        const deciding = outlines.map(polygons => cellsInside(polygons, grid)).filter(cells => cells.length >= MIN_CELLS && onRoof(cells) >= REGISTER_SEES_ROOF);
+        const cells = deciding.flat();
+        const share = (dc, dr) => {
+            let roof = 0, seen = 0;
+            for (const [col, row] of cells) {
+                const c = col + dc, r = row + dr;
+                if (c < 0 || r < 0 || c >= grid.width || r >= grid.height) continue;
+                const height = grid.values[r * grid.width + c];
+                if (!Number.isFinite(height)) continue;
+                seen += 1;
+                if (height >= REGISTER_ON_ROOF_M) roof += 1;
+            }
+            return seen ? roof / seen : 0;
+        };
+        const before = share(0, 0), stay = { east: 0, north: 0, onRoofBefore: before, onRoofAfter: before };
+        if (deciding.length < REGISTER_MIN_OUTLINES || before >= REGISTER_KEEP) return stay;
+        const reach = Math.round(REGISTER_REACH_M / grid.pixel), slides = [];
+        for (let dr = -reach; dr <= reach; dr++) for (let dc = -reach; dc <= reach; dc++) slides.push({ dc, dr, value: share(dc, dr) });
+        const best = slides.reduce((most, slide) => Math.max(most, slide.value), before);
+        if (best - before < REGISTER_GAIN) return stay;
+        const chosen = slides.filter(slide => slide.value >= best - 0.01).sort((a, b) => Math.hypot(a.dc, a.dr) - Math.hypot(b.dc, b.dr))[0];
+        // A row up the grid is north.
+        return { east: chosen.dc * grid.pixel, north: -chosen.dr * grid.pixel, onRoofBefore: before, onRoofAfter: chosen.value };
+    }
+
+    // Whether each roof rises from its edge, and from what height. The buildings of a window are taken
+    // together as one roofscape (each building's roof proper, mainRoof), so the wall between two houses
+    // of a terrace is not an edge. Every roof cell gets its distance in from the roofscape's edge (a
+    // two-pass chamfer over the grid), and for each SLOPE_BIN_M of distance the low quartile of a
+    // building's heights is its roof that far from an eave: cells further along a gable stand higher
+    // and are not what is read. The first ring of cells may be half roof, half ground, and is left
+    // out (SLOPE_FROM_M). A line through those points is the roof's slope from its edge: rising
+    // PITCHED_SLOPE or more per metre, the roof is pitched and the line's height at the edge is its
+    // eaves; FLAT_SLOPE or less (level, or falling inward behind a parapet), its walls reach its top.
+    // In between, where the line fits badly (a stepped building) or with too few cells to tell,
+    // nothing is said: a building too small or narrow for a line is called flat only when its roof
+    // barely varies (FLAT_SPREAD_M). `outlines`: metric polygons per building, where they are measured.
+    // Per building { roof: 'pitched' | 'flat' | null, eaveM (pitched only), slope } or null (too few
+    // cells, or an outline less than REGISTER_KEEP on a roof).
+    function roofShapes(outlines, grid) {
+        const { width, height: rows, pixel } = grid, mask = new Uint8Array(width * rows);
+        const members = outlines.map(polygons => {
+            const cells = cellsInside(polygons, grid).filter(([col, row]) => Number.isFinite(grid.values[row * width + col]));
+            if (cells.length < MIN_CELLS) return null;
+            // An outline that does not stand on its roof (drawn off it and not slid) says nothing of the roof.
+            if (cells.filter(([col, row]) => grid.values[row * width + col] >= REGISTER_ON_ROOF_M).length < REGISTER_KEEP * cells.length) return null;
+            const { cut } = mainRoof(cells.map(([col, row]) => grid.values[row * width + col]));
+            const roof = cells.filter(([col, row]) => grid.values[row * width + col] >= Math.max(cut, MIN_ROOF_HEIGHT_M));
+            for (const [col, row] of roof) mask[row * width + col] = 1;
+            return roof;
+        });
+        // Distance, in cells, from each roof cell to the nearest cell that is not roof.
+        const distance = new Float32Array(width * rows), FAR = 1e6, DIAGONAL = Math.SQRT2;
+        const at = (col, row) => (col < 0 || row < 0 || col >= width || row >= rows ? 0 : distance[row * width + col]);
+        for (let i = 0; i < distance.length; i++) distance[i] = mask[i] ? FAR : 0;
+        for (let row = 0; row < rows; row++) for (let col = 0; col < width; col++) {
+            if (!mask[row * width + col]) continue;
+            distance[row * width + col] = Math.min(distance[row * width + col], at(col - 1, row) + 1, at(col, row - 1) + 1, at(col - 1, row - 1) + DIAGONAL, at(col + 1, row - 1) + DIAGONAL);
+        }
+        for (let row = rows - 1; row >= 0; row--) for (let col = width - 1; col >= 0; col--) {
+            if (!mask[row * width + col]) continue;
+            distance[row * width + col] = Math.min(distance[row * width + col], at(col + 1, row) + 1, at(col, row + 1) + 1, at(col + 1, row + 1) + DIAGONAL, at(col - 1, row + 1) + DIAGONAL);
+        }
+        return members.map(roof => {
+            if (!roof) return null;
+            const heights = roof.map(([col, row]) => grid.values[row * width + col]);
+            const depths = roof.map(([col, row]) => distance[row * width + col] * pixel);
+            const bins = new Map();
+            roof.forEach((cell, index) => {
+                const d = depths[index];
+                if (d < SLOPE_FROM_M) return;
+                const key = Math.round(d / SLOPE_BIN_M);
+                if (!bins.has(key)) bins.set(key, []);
+                bins.get(key).push([d, heights[index]]);
+            });
+            const points = [...bins.values()].filter(bin => bin.length >= 2).map(bin => [bin.reduce((sum, [d]) => sum + d, 0) / bin.length,
+                bin.length >= 4 ? percentile(bin.map(([, h]) => h), 25) : Math.min(...bin.map(([, h]) => h))]);
+            if (points.length < SLOPE_MIN_BINS) {
+                const spread = percentile(heights, 90) - percentile(heights, 10);
+                return { roof: heights.length && spread < FLAT_SPREAD_M ? 'flat' : null, eaveM: null, slope: null };
+            }
+            // Least squares: height = level + slope × distance.
+            const n = points.length, meanD = points.reduce((sum, [d]) => sum + d, 0) / n, meanH = points.reduce((sum, [, h]) => sum + h, 0) / n;
+            const varD = points.reduce((sum, [d]) => sum + (d - meanD) ** 2, 0);
+            const slope = varD > 0 ? points.reduce((sum, [d, h]) => sum + (d - meanD) * (h - meanH), 0) / varD : 0;
+            const level = meanH - slope * meanD;
+            const rms = Math.sqrt(points.reduce((sum, [d, h]) => sum + (h - level - slope * d) ** 2, 0) / n);
+            if (rms > SLOPE_FIT_RMS_M) return { roof: null, eaveM: null, slope };
+            if (slope <= FLAT_SLOPE) return { roof: 'flat', eaveM: null, slope };
+            if (slope < PITCHED_SLOPE) return { roof: null, eaveM: null, slope };
+            // A roof that rises from its edge has its top away from the edge. One whose highest cells
+            // stand at it (a parapet, a taller front over a lower back) is not read as pitched.
+            const high = percentile(heights, 85), deepest = Math.max(...depths);
+            const ridgeDepth = percentile(depths.filter((d, index) => heights[index] >= high), 50);
+            if (!(ridgeDepth >= RIDGE_INSIDE * deepest)) return { roof: null, eaveM: null, slope };
+            // The edge of the roof lies about half a cell inside the first cell that is not roof.
+            const eaveM = level + slope * 0.5 * pixel;
+            return eaveM >= MIN_ROOF_HEIGHT_M ? { roof: 'pitched', eaveM, slope } : { roof: null, eaveM: null, slope };
+        });
+    }
+
     // The inset band's area, approximately perimeter × inset (the coverage ratio's denominator).
     function edgeLength(polygons) {
         let total = 0;
@@ -297,6 +487,16 @@
     }
     const dayOf = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : null;
 
+    // A building's measurement with what its roof is: `roof` ('pitched' or 'flat') where the survey can
+    // tell, a pitched roof's eaves in place of the percentile's, and `slidM` ([east, north]) when the
+    // window's outlines were measured away from where they are drawn.
+    function withRoof(result, shape, slide) {
+        if (!finite(result?.heightM)) return result;
+        const pitched = shape?.roof === 'pitched' && finite(shape.eaveM) && shape.eaveM < result.heightM;
+        return { ...result, ...(pitched ? { eaveM: shape.eaveM } : {}), roof: shape?.roof === 'pitched' ? (pitched ? 'pitched' : null) : shape?.roof ?? null,
+            ...(slide && (slide.east || slide.north) ? { slidM: [slide.east, slide.north] } : {}) };
+    }
+
     // A measurer over the configured surveys with an in-memory cache, one entry per survey and
     // building id. `measure(buildings)` takes [{ id, geometry }] (GeoJSON in WGS84) and resolves to
     // a Map id → result: { heightM, eaveM, confidence, survey, surveyedFrom, surveyedTo } when
@@ -321,9 +521,16 @@
             const [surfaceBuffer, terrainBuffer, dates] = await Promise.all([read(survey.surface), read(survey.terrain), datesRead])
                 .finally(() => signal?.removeEventListener('abort', stop));
             const surface = readGeoTiff(surfaceBuffer), terrain = readGeoTiff(terrainBuffer);
+            // The window's outlines where the survey sees their roofs, then each building measured
+            // there, with what its roof is (roofShapes).
+            const grid = aboveGround(surface, terrain);
+            const slide = registration(window.members.map(entry => polygonsOf(entry.metric)), grid);
+            const slid = slide.east || slide.north;
+            const metrics = window.members.map(entry => (slid ? mapCoords(entry.metric, c => [c[0] + slide.east, c[1] + slide.north]) : entry.metric));
+            const shapes = roofShapes(metrics.map(polygonsOf), grid);
             const results = new Map();
-            for (const entry of window.members) {
-                const result = estimate(entry.metric, surface, terrain);
+            for (const [index, entry] of window.members.entries()) {
+                const result = withRoof(estimate(metrics[index], surface, terrain), shapes[index], slide);
                 const point = firstPoint(entry.geometry);
                 const patch = point && dates?.find(feature => contains(polygonsOf(feature.geometry), point[0], point[1]));
                 results.set(entry.id, { ...result, survey: { id: survey.id, name: survey.name },
@@ -390,13 +597,19 @@
 
     // A building record with a survey's measured height in place of whatever height its own source gave
     // (a tagged height, storeys × 3 m or an estimate): `height_m` (which the footprint pool and rule
-    // terms read as measured) and `height_survey`, the evidence. A stated storey count stays as it is.
+    // terms read as measured) and `height_survey`, the evidence. Where the survey reads the roof, the
+    // record states its eaves as the building facts do (`eave_m`: a pitched roof's from its slope, a
+    // flat roof's at its top). A stated storey count stays as it is.
     function withMeasuredHeight(record, result) {
         if (!finite(result?.heightM)) return record;
+        const roof = result.roof === 'pitched' || result.roof === 'flat' ? result.roof : null;
+        const eaves = roof === 'pitched' && finite(result.eaveM) ? result.eaveM : roof === 'flat' ? result.heightM : null;
         const evidence = { id: result.survey?.id || null, name: result.survey?.name || null, eaveM: finite(result.eaveM) ? result.eaveM : null,
-            confidence: result.confidence, surveyedFrom: result.surveyedFrom || null, surveyedTo: result.surveyedTo || null };
-        if (record?.type === 'Feature') return { ...record, properties: { ...record.properties, height_m: result.heightM, height_source: 'measured', height_survey: evidence } };
-        return { ...record, height_m: result.heightM, height_source: 'measured', height_survey: evidence };
+            confidence: result.confidence, surveyedFrom: result.surveyedFrom || null, surveyedTo: result.surveyedTo || null,
+            ...(roof ? { roof } : {}), ...(Array.isArray(result.slidM) ? { slidM: result.slidM } : {}) };
+        const measured = { height_m: result.heightM, height_source: 'measured', height_survey: evidence, ...(eaves !== null ? { eave_m: eaves } : {}) };
+        if (record?.type === 'Feature') return { ...record, properties: { ...record.properties, ...measured } };
+        return { ...record, ...measured };
     }
 
     // `records` with a survey's height on each one a survey measures, in the same order: the best
@@ -411,6 +624,6 @@
         return records.map(record => ids.has(record) ? withMeasuredHeight(record, results.get(ids.get(record))) : record);
     }
 
-    return { readGeoTiff, sample, percentile, estimate, coverageUrl, fetchPatiently, windowsFor, windowsAround, surveyAt, createMeasurer, withMeasuredHeight, withSurveyedHeights,
+    return { readGeoTiff, sample, percentile, estimate, mainRoof, aboveGround, registration, roofShapes, withRoof, coverageUrl, fetchPatiently, windowsFor, windowsAround, surveyAt, createMeasurer, withMeasuredHeight, withSurveyedHeights,
         settings: Object.freeze({ RIDGE_PERCENTILE, EAVE_PERCENTILE, INSET_M, MIN_CELLS, MIN_ROOF_HEIGHT_M, MAX_ROOF_HEIGHT_M, MAX_WINDOW_M }) };
 });

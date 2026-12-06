@@ -2521,7 +2521,7 @@ function ensureExistingFootprints() {
     if (!geometry) return Promise.resolve(null);
     existingFootprintsPromise = window.DemolitionIndex.stockUnder([geometry]).then(async features => {
         const footprints = window.RaisedExistingBuildings.footprintsOnSite(features, geometry, turf);
-        existingFootprints = await window.BuildingFactSources.withFacts(footprints);
+        existingFootprints = await window.BuildingFactSources.withFacts(footprints, { fields: window.RaisedExistingBuildings.FACTS });
         return existingFootprints;
     }).catch(err => {
         existingFootprintsPromise = null; // let the next toggle retry
