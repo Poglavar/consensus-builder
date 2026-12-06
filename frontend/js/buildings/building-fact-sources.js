@@ -291,16 +291,25 @@
             forget: store.forget, subscribe: store.subscribe, stats: store.stats });
     }
 
+    // The buildings around some asked about, for a measurer (height-survey.js measure, `neighboursOf`):
+    // `stockUnder(regions)` gives a building source's records under WGS84 polygons, and each goes in under
+    // the key it would be asked about by, so its reading is the one a later question finds.
+    const neighboursFrom = stockUnder => async regions => (await stockUnder(regions) || [])
+        .map(record => ({ id: keyOfRecord(record), geometry: record && record.geometry })).filter(building => building.id && building.geometry);
+
     // The page's session: the height survey client's measurer (one per page, so the map's own readings
     // and these share what was measured) and the current city's list. The surveys register as soon as
-    // their configuration has loaded.
+    // their configuration has loaded. A few buildings are measured with the buildings around them, as
+    // the map's own cells hold them (demolition-index.js stockUnder): one house alone cannot be placed
+    // on its roof.
     const surveysReady = root && root.HeightSurveyClient ? root.HeightSurveyClient.ready.then(registerSurveys) : null;
+    const pageNeighbours = neighboursFrom(regions => root.DemolitionIndex.stockUnder(regions));
     let page = null;
     function pageSession() {
         if (page) return page;
         if (!root || !root.HeightSurveyClient) throw new Error('Building fact sources need the height survey client.');
         page = createSession({
-            measure: (buildings, options) => root.HeightSurveyClient.measure(buildings, options),
+            measure: (buildings, options) => root.HeightSurveyClient.measure(buildings, { ...options, ...(root.DemolitionIndex ? { neighboursOf: pageNeighbours } : {}) }),
             cityConfig: () => root.CityConfigManager?.getCurrentCityConfig?.() || null,
             ready: surveysReady,
             nameOf: id => root.SourceList?.KNOWN_NAMES?.[id] || null,
@@ -310,7 +319,7 @@
         return page;
     }
 
-    return Object.freeze({ BUILDING_SOURCE, SHARED_API, adapters, registry, registerSurveys, defaultList, keyOfRecord, createSession,
+    return Object.freeze({ BUILDING_SOURCE, SHARED_API, adapters, registry, registerSurveys, defaultList, keyOfRecord, neighboursFrom, createSession,
         withFacts: (...args) => pageSession().withFacts(...args),
         contracts: (...args) => pageSession().contracts(...args),
         refresh: (...args) => pageSession().refresh(...args),

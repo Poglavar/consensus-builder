@@ -115,6 +115,21 @@ describe('a height survey as a source', () => {
     });
 });
 
+describe('the buildings around a few asked about', () => {
+    it('are named to the measurer by the keys they would be asked about by, and only with an outline', async () => {
+        const regions = [square(-0.39, 51.58)], asked = [];
+        const flat = { id: 'osm:w2', geometry: square(-0.391, 51.58) };
+        const neighbours = Sources.neighboursFrom(async given => {
+            asked.push(given);
+            return [feature('w1'), flat, { type: 'Feature', properties: { source: 'osm' }, geometry: square(-0.392, 51.58) }, { ...feature('w4'), geometry: null }];
+        });
+        expect(await neighbours(regions)).toEqual([{ id: 'osm:w1', geometry: feature('w1').geometry }, { id: 'osm:w2', geometry: flat.geometry }]);
+        expect(asked).toEqual([regions]);
+        // A building source with nothing to say names nobody.
+        expect(await Sources.neighboursFrom(async () => null)(regions)).toEqual([]);
+    });
+});
+
 describe('a city\'s list', () => {
     it('is the height surveys, the building source and then the shared API where the city declares none', () => {
         const { facts } = session({});

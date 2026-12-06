@@ -3,7 +3,7 @@
 // raster tier on the same cells, the no-height cases, and the retry that notices a hung request.
 // Fixtures: a 27 m × 27 m window of the EA 1 m surface and terrain maps around one house on
 // Highbury Station Road, London (Open Government Licence, © Environment Agency).
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import * as turf from '@turf/turf';
@@ -380,5 +380,156 @@ describe('height survey', () => {
         expect(records[0].properties.height_m).toBeCloseTo(9.149, 2);
         expect(records[1].properties.height_m).toBeNull();
         expect(unmeasured).toBe(1);
+    });
+});
+
+describe('a few buildings measured with the buildings around them', () => {
+    // Six houses of Cranbourne Drive, Harrow (fixtures/height-survey/cranbourne-roofs.json) as a survey
+    // service answers for them: their heights above ground as the surface over level ground, and their
+    // OpenStreetMap outlines back in WGS84. A grid of heights as the one-band float GeoTIFF a WCS sends.
+    const saved = JSON.parse(readFileSync(new URL('./fixtures/height-survey/cranbourne-roofs.json', import.meta.url), 'utf8'));
+    const tiffOf = ({ values, width, height, pixel, minx, maxy }) => {
+        const entries = [[256, 4, [width]], [257, 4, [height]], [258, 3, [32]], [259, 3, [1]], [273, 4, [0]], [277, 3, [1]], [278, 4, [height]],
+            [279, 4, [width * height * 4]], [339, 3, [3]], [33550, 12, [pixel, pixel, 0]], [33922, 12, [0, 0, 0, minx, maxy, 0]]];
+        const ifdAt = 8, scaleAt = ifdAt + 2 + entries.length * 12 + 4, tieAt = scaleAt + 24, stripAt = tieAt + 48;
+        const view = new DataView(new ArrayBuffer(stripAt + width * height * 4));
+        view.setUint16(0, 0x4949, true); view.setUint16(2, 42, true); view.setUint32(4, ifdAt, true); view.setUint16(ifdAt, entries.length, true);
+        entries.forEach(([tag, type, list], index) => {
+            const at = ifdAt + 2 + index * 12;
+            view.setUint16(at, tag, true); view.setUint16(at + 2, type, true); view.setUint32(at + 4, list.length, true);
+            if (type === 12) { const where = tag === 33550 ? scaleAt : tieAt; view.setUint32(at + 8, where, true); list.forEach((value, k) => view.setFloat64(where + k * 8, value, true)); }
+            else if (type === 3) view.setUint16(at + 8, list[0], true);
+            else view.setUint32(at + 8, tag === 273 ? stripAt : list[0], true);
+        });
+        values.forEach((value, index) => view.setFloat32(stripAt + index * 4, value ?? NaN, true));
+        return new Uint8Array(view.buffer);
+    };
+    const ROOFS = tiffOf(saved), GROUND = tiffOf({ ...saved, values: saved.values.map(() => 0) });
+    const streetFetch = (calls = []) => async url => {
+        calls.push(url);
+        return url.includes(EA.surface.coverageId) ? answer(ROOFS) : url.includes(EA.terrain.coverageId) ? answer(GROUND) : answer({ features: [] });
+    };
+    const houses = saved.outlines.map(({ id, ring }) => ({ id, geometry: { type: 'Polygon', coordinates: [ring.map(c => toWgs.forward(c))] } }));
+    const [first, ...others] = houses;
+    // The building source's answer for some regions: the six houses, recording what was asked.
+    const around = (asked = []) => async regions => { asked.push(regions); return houses; };
+
+    it('reads the roof of one house that it cannot read alone, its outline slid onto the roofs with its neighbours\'', async () => {
+        // Alone the outline stays as drawn, too far off its roof for the roof to be read.
+        const alone = (await measurer(streetFetch()).measure([first])).get(first.id);
+        expect(alone.heightM).toBeCloseTo(8.59, 1);
+        expect(alone.eaveRead).toBeUndefined();
+        expect(alone.slidM).toBeUndefined();
+        const asked = [], requests = [];
+        const results = await measurer(streetFetch(requests)).measure([first], { neighboursOf: around(asked) });
+        // Only the house asked about is answered, read as when the six are measured together.
+        expect([...results.keys()]).toEqual([first.id]);
+        expect(results.get(first.id)).toMatchObject({ eaveRead: true, roof: 'pitched', slidM: [-2, -1] });
+        expect(results.get(first.id).eaveM).toBeCloseTo(5.28, 1);
+        expect(results.get(first.id)).toEqual((await measurer(streetFetch()).measure(houses)).get(first.id));
+        // The building source was asked once, for one region reaching 50 m around the house.
+        expect(asked).toHaveLength(1);
+        expect(asked[0]).toHaveLength(1);
+        const toGrid = proj4('EPSG:4326', EA.proj4);
+        const extent = ring => { const points = ring.map(c => toGrid.forward(c)); return [0, 1].flatMap(axis => [Math.min(...points.map(p => p[axis])), Math.max(...points.map(p => p[axis]))]); };
+        const [west, east, south, north] = extent(asked[0][0].coordinates[0]), [w, e, s, n] = extent(first.geometry.coordinates[0]);
+        for (const reach of [w - west, east - e, s - south, north - n]) { expect(reach).toBeGreaterThan(49); expect(reach).toBeLessThan(53); }
+        // One window held them all: its two coverages and the flight dates.
+        expect(requests).toHaveLength(3);
+    });
+
+    it('takes from a wider answer only the buildings near the one asked about, and keeps their readings for the session', async () => {
+        const requests = [], asked = [];
+        const heights = measurer(streetFetch(requests));
+        // A map's cells answer with every building they hold: here also a house 30 km away and one 200 m
+        // along the street, which would share the window and widen it.
+        const far = { ...HOUSE, id: 'far' }, [x, y] = saved.outlines[0].ring[0];
+        const beyond = { id: 'beyond', geometry: metricRect(x + 200, y, x + 208, y + 8) };
+        await heights.measure([first], { neighboursOf: async regions => { asked.push(regions); return [...houses, far, beyond]; } });
+        expect(requests).toHaveLength(3);
+        const [, west, east] = /subset=E\(([\d.]+),([\d.]+)\)/.exec(decodeURIComponent(requests.find(url => url.includes(EA.surface.coverageId))));
+        expect(east - west).toBeLessThan(150);
+        // The house next door was read with the first: asking about it reads nothing and asks for no neighbours.
+        const next = await heights.measure([others[0]], { neighboursOf: around(asked) });
+        expect(next.get(others[0].id)).toMatchObject({ eaveRead: true, slidM: [-2, -1] });
+        expect(requests).toHaveLength(3);
+        expect(asked).toHaveLength(1);
+        // The far house was not: it is read when asked about.
+        await heights.measure([far]);
+        expect(requests.length).toBeGreaterThan(3);
+    });
+
+    it('places a house among neighbours measured before, whose readings stay as they were', async () => {
+        const heights = measurer(streetFetch());
+        const earlier = await heights.measure(others);
+        const one = (await heights.measure([first], { neighboursOf: around() })).get(first.id);
+        expect(one).toMatchObject({ eaveRead: true, slidM: [-2, -1] });
+        const again = await heights.measure(others);
+        for (const house of others) expect(again.get(house.id)).toBe(earlier.get(house.id));
+    });
+
+    it('reads no window that holds only neighbours', async () => {
+        // Two houses asked about 1.2 km apart are two windows of the 600 m grid; a neighbour of the far
+        // one falls in the cell between them, where nothing was asked.
+        const x0 = Math.min(...saved.outlines.map(({ ring }) => ring[0][0])), y = saved.outlines[0].ring[0][1];
+        const east = { id: 'east', geometry: metricRect(x0 + 1210, y, x0 + 1218, y + 8) };
+        const between = { id: 'between', geometry: metricRect(x0 + 1185, y, x0 + 1193, y + 8) };
+        const requests = [];
+        const results = await measurer(streetFetch(requests)).measure([first, east], { neighboursOf: async () => [...others, between] });
+        expect([...results.keys()]).toEqual([first.id, 'east']);
+        // Two windows of two coverages each, and the flight dates.
+        expect(requests).toHaveLength(5);
+    });
+
+    it('leaves nothing unhandled when a question is withdrawn while its buildings and their neighbours are read', async () => {
+        const stop = new AbortController(), unhandled = [], note = reason => unhandled.push(reason);
+        const started = [];
+        const hanging = (url, { signal }) => new Promise((_, reject) => { started.push(url); signal.addEventListener('abort', () => reject(signal.reason)); });
+        process.on('unhandledRejection', note);
+        try {
+            const reading = measurer(hanging).measure([first, others[0]], { signal: stop.signal, neighboursOf: around() });
+            const failed = expect(reading).rejects.toThrow('withdrawn');
+            // The window's requests are under way before the question is withdrawn.
+            await vi.waitFor(() => expect(started.length).toBeGreaterThanOrEqual(2));
+            stop.abort(new Error('withdrawn'));
+            await failed;
+            await new Promise(resolve => setImmediate(resolve));
+            expect(unhandled).toEqual([]);
+        } finally { process.off('unhandledRejection', note); }
+    });
+
+    it('asks for no neighbours of a dozen buildings, nor of buildings it has measured', async () => {
+        const asked = [], heights = measurer(streetFetch());
+        const dozen = houses.flatMap(house => [house, { ...house, id: `${house.id}-again` }]);
+        await heights.measure(dozen, { neighboursOf: around(asked) });
+        await heights.measure([first], { neighboursOf: around(asked) });
+        expect(asked).toHaveLength(0);
+        // Eleven are few: one region each.
+        await measurer(streetFetch()).measure(dozen.slice(0, 11), { neighboursOf: around(asked) });
+        expect(asked.map(regions => regions.length)).toEqual([11]);
+    });
+
+    it('measures a house alone when the buildings around it cannot be read, and says so', async () => {
+        const said = [];
+        const neighboursOf = async () => { throw new Error('The building data for this land is incomplete.'); };
+        const result = (await measurer(streetFetch(), { log: text => said.push(text) }).measure([first], { neighboursOf })).get(first.id);
+        expect(result.heightM).toBeCloseTo(8.59, 1);
+        expect(result.slidM).toBeUndefined();
+        expect(said).toEqual([expect.stringMatching(/buildings around 1 to measure could not be read \(The building data for this land is incomplete\.\)/)]);
+    });
+
+    it('gives a draft one existing house measured with the houses around it, which a later draft finds measured', async () => {
+        const requests = [], asked = [], fetchImpl = streetFetch(requests);
+        const record = house => ({ type: 'Feature', properties: { id: house.id.slice('osm:'.length), source: 'osm', floors: 2 }, geometry: house.geometry });
+        const idOf = feature => `${feature.properties.source}:${feature.properties.id}`;
+        const one = await surveyedHeights([record(first)], { fetchImpl, idOf, neighboursOf: around(asked) });
+        expect(one.records[0].properties.height_m).toBeCloseTo(8.62, 1);
+        expect(asked.map(regions => regions.length)).toEqual([1]);
+        expect(requests).toHaveLength(3);
+        // The house next door was measured in that window under the key a draft asks by.
+        const next = await surveyedHeights([record(others[0])], { fetchImpl, idOf, neighboursOf: around(asked) });
+        expect(next.records[0].properties.height_survey.id).toBe(EA.id);
+        expect(requests).toHaveLength(3);
+        expect(asked).toHaveLength(1);
     });
 });

@@ -406,6 +406,31 @@ describe('MCP Growth rule draft', () => {
         expect(plain.warnings.filter(text => text.includes('outlines'))).toEqual([]);
     });
 
+    it('names the buildings around a few existing ones to the height survey, from the same source and under the keys it measures by', async () => {
+        const reads = [];
+        const next = house(-0.0994, { id: 'way/2' });
+        const read = { siteOfDesign: design => design.site, parcels: async () => { throw new Error('an outline reads no parcels'); },
+            request: async (path, _query, body) => {
+                if (path === '/designs/binding') return { parcelSourceId: 'test-source', binding: { coverage: 'complete', parcels: [{ parcelId: 'A' }] } };
+                if (path !== '/buildings/under') throw new Error(`Unexpected route ${path}`);
+                reads.push({ source: body.source, keys: body.regions.map(region => region.key) });
+                if (body.regions[0].key === 'site') return { supported: true, truncated: false, regions: { site: [house(-0.0998, { id: 'way/1' })] } };
+                // What an incomplete answer holds still helps place the outlines; a source that cannot answer names nobody.
+                return body.regions.length === 2 ? { supported: true, truncated: true, regions: { 'around-0': [house(-0.0998, { id: 'way/1' }), next], 'around-1': [next] } }
+                    : { supported: false, regions: {} };
+            } };
+        const named = [];
+        const surveyHeights = async (records, { neighboursOf }) => {
+            named.push(await neighboursOf([site, site]), await neighboursOf([site]));
+            return { records, unmeasured: 0 };
+        };
+        await createMcpDraftTools({ appOrigin: 'https://app.example', read, surveyHeights })
+            .draftBuilding({ city: 'london', outline: site, typology: 'growth', growth: { limit: 'total', totalStoreys: 3, buildingSources: ['osm'] } });
+        expect(reads).toEqual([{ source: 'osm', keys: ['site'] }, { source: 'osm', keys: ['around-0', 'around-1'] }, { source: 'osm', keys: ['around-0'] }]);
+        expect(named[0]).toEqual([{ id: 'osm:way/1', geometry: house(-0.0998, { id: 'way/1' }).geometry }, { id: 'osm:way/2', geometry: next.geometry }, { id: 'osm:way/2', geometry: next.geometry }]);
+        expect(named[1]).toEqual([]);
+    });
+
     it('never reads an incomplete answer as a site without buildings, and refuses fields the mode has no control for', async () => {
         const incomplete = drafts({ osm: { supported: true, unavailable: true, regions: {} } });
         await expect(incomplete.tools.draftBuilding({ city: 'london', outline: site, typology: 'growth', growth: { limit: 'total', buildingSources: ['osm'] } }))

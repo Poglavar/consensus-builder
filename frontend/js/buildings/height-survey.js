@@ -44,6 +44,12 @@
     // needs this many such outlines: one drawn where nothing stands must not be slid onto a neighbour.
     const REGISTER_SEES_ROOF = 0.2;
     const REGISTER_MIN_OUTLINES = 3;
+    // So a few buildings measured alone cannot be slid onto their roofs, and one house's outline a
+    // metre or two off its roof is then not read at all. Fewer than NEIGHBOURS_BELOW buildings are
+    // therefore measured with the buildings standing within NEIGHBOUR_REACH_M of them, where the
+    // caller can name those (measure's `neighboursOf`).
+    const NEIGHBOURS_BELOW = 12;
+    const NEIGHBOUR_REACH_M = 50;
     // A lower structure in an outline (mainRoof): the step up from it, and the least share of the
     // cells the roof above the step must hold.
     const STEP_M = 1;
@@ -472,6 +478,19 @@
     const mapCoords = (geometry, fn) => ({ type: geometry.type, coordinates: geometry.type === 'Polygon'
         ? geometry.coordinates.map(ring => ring.map(fn)) : geometry.coordinates.map(poly => poly.map(ring => ring.map(fn))) });
     function firstPoint(geometry) { return polygonsOf(geometry)[0]?.[0]?.[0] || null; }
+    // A WGS84 geometry's [w, s, e, n], and the box `reachM` metres around it as a polygon.
+    function lngLatBox(geometry) {
+        let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+        for (const [outer] of polygonsOf(geometry)) for (const [lng, lat] of outer) {
+            w = Math.min(w, lng); e = Math.max(e, lng); s = Math.min(s, lat); n = Math.max(n, lat);
+        }
+        return [w, s, e, n];
+    }
+    function reachBox(geometry, reachM) {
+        const [w, s, e, n] = lngLatBox(geometry), dLat = reachM / 111320, dLng = dLat / Math.cos(((s + n) / 2) * Math.PI / 180);
+        return { type: 'Polygon', coordinates: [[[w - dLng, s - dLat], [e + dLng, s - dLat], [e + dLng, n + dLat], [w - dLng, n + dLat], [w - dLng, s - dLat]]] };
+    }
+    const boxesMeet = (a, b) => a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3];
     // When the patch holding a building was flown: the survey's date index, read for the window's
     // WGS84 box, matched by the building's first vertex. Unknown dates stay null.
     async function datesFor(survey, members, { log, signal, ...patience }) {
@@ -556,7 +575,15 @@
         // most `concurrency` windows are read at once, and `onWindow(results)` gets each window's Map
         // as it lands (first the buildings already known, in one call). The flight dates are read once
         // per survey for the whole call.
-        async function measure(buildings, { signal, around = null, coreM = null, concurrency = 2, onWindow = null } = {}) {
+        // `neighboursOf(regions, { signal })` → [{ id, geometry }]: the building source's outlines under
+        // WGS84 polygons. Given it, fewer than NEIGHBOURS_BELOW buildings still to measure are measured
+        // with the buildings standing within NEIGHBOUR_REACH_M of them (one region per building; an
+        // answer may hold more, only those reaching into a region are taken): their outlines are slid
+        // onto the roofs together (registration), which one house alone cannot be. A neighbour is
+        // measured too and kept for the session under its id, so asking about it later reads nothing;
+        // one measured before keeps that reading and only helps place the window. Neighbours are not
+        // in the answer. A neighbours read that fails is logged and the buildings are measured alone.
+        async function measure(buildings, { signal, around = null, coreM = null, concurrency = 2, onWindow = null, neighboursOf = null } = {}) {
             const out = new Map(), pending = new Map(), known = [];
             for (const building of buildings || []) {
                 const id = String(building.id), point = building.geometry && firstPoint(building.geometry);
@@ -568,11 +595,34 @@
                 if (!pending.has(survey.id)) pending.set(survey.id, { survey, entries: [] });
                 pending.get(survey.id).entries.push({ id, key, geometry: building.geometry, metric: mapCoords(building.geometry, c => projector.forward([c[0], c[1]])) });
             }
+            const toMeasure = [...pending.values()].flatMap(group => group.entries);
+            if (neighboursOf && toMeasure.length && toMeasure.length < NEIGHBOURS_BELOW) {
+                const regions = toMeasure.map(entry => reachBox(entry.geometry, NEIGHBOUR_REACH_M)), boxes = regions.map(lngLatBox);
+                let nearby = [];
+                try { nearby = await neighboursOf(regions, { signal }) || []; } catch (error) {
+                    if (signal?.aborted) throw error;
+                    log(`the buildings around ${toMeasure.length} to measure could not be read (${error.message}); they are measured alone`);
+                }
+                const taken = new Set(toMeasure.map(entry => entry.id));
+                for (const building of nearby) {
+                    const id = building?.id == null ? '' : String(building.id), point = building?.geometry && firstPoint(building.geometry);
+                    const survey = point && surveyAt(surveys, point);
+                    if (!id || taken.has(id) || !survey || !pending.has(survey.id)) continue;
+                    const box = lngLatBox(building.geometry);
+                    if (!boxes.some(region => boxesMeet(region, box))) continue;
+                    taken.add(id);
+                    const projector = await projectorOf(survey);
+                    pending.get(survey.id).entries.push({ id, key: `${survey.id}:${id}`, geometry: building.geometry, neighbour: true,
+                        metric: mapCoords(building.geometry, c => projector.forward([c[0], c[1]])) });
+                }
+            }
             const windows = [];
             for (const { survey, entries } of pending.values()) {
                 const datesRead = datesFor(survey, entries, { ...patience, signal });
                 const centre = around ? (await projectorOf(survey)).forward(around) : null;
                 for (const window of centre && coreM ? windowsAround(entries, centre, coreM, maxWindowM) : windowsFor(entries, maxWindowM)) {
+                    // A window of neighbours alone measures nothing that was asked.
+                    if (window.members.every(entry => entry.neighbour)) continue;
                     const [minx, miny, maxx, maxy] = window.box;
                     windows.push({ survey, window, datesRead, distance: centre ? Math.hypot((minx + maxx) / 2 - centre[0], (miny + maxy) / 2 - centre[1]) : 0 });
                 }
@@ -588,6 +638,8 @@
             for (const { survey, window, datesRead } of windows) {
                 const read = slot().then(() => measureWindow(survey, window, datesRead, signal)).finally(release);
                 for (const entry of window.members) {
+                    // A neighbour measured before keeps that reading: here it only helps place the window's outlines.
+                    if (entry.neighbour && cache.has(entry.key)) continue;
                     const one = read.then(results => results.get(entry.id), error => {
                         cache.delete(entry.key);
                         if (signal?.aborted) throw error;
@@ -595,10 +647,14 @@
                         return { rejection: 'survey-unavailable', survey: { id: survey.id, name: survey.name } };
                     });
                     cache.set(entry.key, one);
-                    out.set(entry.id, one);
+                    // A read that was stopped rejects every reading of its window, and only the first one
+                    // asked about is waited for (a neighbour's never): none may go unhandled.
+                    one.catch(() => {});
+                    if (!entry.neighbour) out.set(entry.id, one);
                 }
-                if (onWindow) landed.push(Promise.all(window.members.map(entry => out.get(entry.id)))
-                    .then(values => reported.then(() => onWindow(new Map(window.members.map((entry, index) => [entry.id, values[index]]))))));
+                const asked = window.members.filter(entry => !entry.neighbour);
+                if (onWindow) landed.push(Promise.all(asked.map(entry => out.get(entry.id)))
+                    .then(values => reported.then(() => onWindow(new Map(asked.map((entry, index) => [entry.id, values[index]]))))));
             }
             await Promise.all(landed);
             const settled = new Map();
@@ -627,13 +683,14 @@
 
     // `records` with a survey's height on each one a survey measures, in the same order: the best
     // measure available. A record the survey gives no height for (outside it, no building seen, not
-    // answering) keeps its own. `idOf(record)` names a record; one measure() call covers all.
+    // answering) keeps its own. `idOf(record)` names a record; one measure() call covers all, with the
+    // buildings around a few of them where `neighboursOf` names those (measure).
     const surveyed = record => Boolean((record?.properties || record)?.height_survey);
-    async function withSurveyedHeights(measurer, records, { idOf, signal } = {}) {
+    async function withSurveyedHeights(measurer, records, { idOf, signal, neighboursOf = null } = {}) {
         const lacking = (records || []).filter(record => record?.geometry && !surveyed(record));
         if (!lacking.length) return records;
         const ids = new Map(lacking.map((record, index) => [record, String(idOf?.(record) ?? record.id ?? record.properties?.id ?? `record-${index}`)]));
-        const results = await measurer.measure(lacking.map(record => ({ id: ids.get(record), geometry: record.geometry })), { signal });
+        const results = await measurer.measure(lacking.map(record => ({ id: ids.get(record), geometry: record.geometry })), { signal, neighboursOf });
         return records.map(record => ids.has(record) ? withMeasuredHeight(record, results.get(ids.get(record))) : record);
     }
 

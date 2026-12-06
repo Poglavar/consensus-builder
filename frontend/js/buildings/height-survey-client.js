@@ -61,9 +61,10 @@
     }
     // Buildings ([{ id, geometry }]) measured in as few windows as hold them: the height survey as a
     // building fact source reads through this (building-fact-sources.js), so what it measures and what
-    // the map measured are one session's readings.
-    async function measure(buildings, { signal } = {}) {
-        const results = await (await instance()).measure(buildings, { signal });
+    // the map measured are one session's readings. `neighboursOf`: the buildings around a few asked
+    // about, measured with them (height-survey.js measure).
+    async function measure(buildings, { signal, neighboursOf = null } = {}) {
+        const results = await (await instance()).measure(buildings, { signal, neighboursOf });
         recordResults(results);
         return results;
     }

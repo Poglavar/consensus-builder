@@ -48,10 +48,10 @@ function urbanRuleIntent(args) {
     return { ...args, ...parameters, kind: 'building', typology, ...(ruleKind == null ? {} : { ruleKind }), rule: undefined };
 }
 
-// `surveyHeights(records)` → { records, unmeasured }: the existing buildings a draft redraws with a height
-// survey's measured heights (planning/restrictions.js surveyedHeights); tests give their own.
+// `surveyHeights(records, { neighboursOf })` → { records, unmeasured }: the existing buildings a draft redraws
+// with a height survey's measured heights (planning/restrictions.js surveyedHeights); tests give their own.
 export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, resolvePlan, fetchImpl = fetch,
-    surveyHeights = records => surveyedHeights(records, { fetchImpl, idOf: record => `${record.properties.source}:${record.properties.id}` }) }) {
+    surveyHeights = (records, options = {}) => surveyedHeights(records, { fetchImpl, idOf: record => `${record.properties.source}:${record.properties.id}`, ...options }) }) {
     // The Permitted envelope a draft builds on, as the map draws it: the city's prohibited
     // designations (planning/restrictions.js) are cut out of it. Fails when nothing is left.
     async function permittedFootprint(city, envelope, items, box) {
@@ -241,7 +241,14 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
         for (const source of sources) {
             const answer = await read.request('/buildings/under', {}, { source, regions: [{ key: 'site', geometry: site }] });
             if (answer?.supported !== true || answer.truncated || answer.unavailable || !Array.isArray(answer.regions?.site)) continue;
-            const measured = await surveyHeights(answer.regions.site.map(({ geometry, ...properties }) => ({ type: 'Feature', properties: { ...properties, source }, geometry })));
+            // The buildings around a few existing ones, from the same source, are measured with them: one
+            // house alone cannot be placed on its roof (height-survey.js measure). What an incomplete answer
+            // holds still helps, so it is taken.
+            const neighboursOf = async regions => {
+                const around = await read.request('/buildings/under', {}, { source, regions: regions.map((geometry, index) => ({ key: `around-${index}`, geometry })) });
+                return around?.supported === true && around.regions ? Object.values(around.regions).flat().map(({ id, geometry }) => ({ id: `${source}:${id}`, geometry })) : [];
+            };
+            const measured = await surveyHeights(answer.regions.site.map(({ geometry, ...properties }) => ({ type: 'Feature', properties: { ...properties, source }, geometry })), { neighboursOf });
             // How far the survey slid these outlines onto their roofs, in metres (0: measured as drawn).
             const slidM = measured.records.reduce((most, record) => Math.max(most, Math.hypot(...(record.properties?.height_survey?.slidM || [0, 0]))), 0);
             return { buildings: measured.records, unmeasured: measured.unmeasured, slidM };
