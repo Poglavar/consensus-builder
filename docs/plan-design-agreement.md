@@ -285,12 +285,9 @@ build follows; it changes only by a recorded decision.
 - **Record** `parcelLayout = { algorithm: 'equal' | 'schelling' | 'amend' | 'manual', generatedAt,
   pool: Polygon | MultiPolygon, poolSource?: 'site', openGroundM2?, totalArea, plotCount?,
   schelling?: { code }, inputParcels: [{ parcelId, cadastreParcelId?, geometry, label, area }] (amend
-  only), plots: [{ geometry, area, source, derivation?, use? }] }`. Plot `source` is one of `equal`,
-  `schelling`, `schelling-remainder`, `amend`, `manual`, `base`, `geojson`, `form`. A plot's `use` is
-  absent for a building plot or `'street'` for street land, which applying forms as road land
-  (decided 2026-12-06: the strip a street's lanes leave beside a plot is its own plot, filled by the
-  street's sidewalks; it is part of the layout's content identity). Nothing about owners, shares,
-  roles, colours, cash, valuation, approval or agreement modes is stored.
+  only), plots: [{ geometry, area, source, derivation? }] }`. Plot `source` is one of `equal`,
+  `schelling`, `schelling-remainder`, `amend`, `manual`, `base`, `geojson`, `form`. Nothing about
+  owners, shares, roles, colours, cash, valuation, approval or agreement modes is stored.
 - **Layouts offered:** Equal plots (a count, from 2; the sweep handle sets the direction), Schelling
   plots (the plan layer's current settings at the pool; plan plots clipped to the pool, and the pool
   ground they leave uncovered, the street strips, becomes plots too, so the layout always tiles the

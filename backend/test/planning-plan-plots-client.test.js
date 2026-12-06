@@ -18,14 +18,6 @@ describe('plan plot client contract', () => {
         expect(plots.toPlot(fabric, part).kind).toBe('part');
     });
 
-    it('reports a street-land plot (a layout plot formed as road land) as a road, and its ground as public', () => {
-        const strip = feature('plot#2', square(0, 0, .001, .001), { readjustmentPiece: { role: 'plot' }, isRoad: true, producedByProposalId: 'design-1' });
-        const plot = feature('plot#1', square(.001, 0, .002, .001), { readjustmentPiece: { role: 'plot' }, producedByProposalId: 'design-1' });
-        const fabric = { producedBy: () => [strip, plot], peekBounds: () => [strip, plot], entriesForCadastre: () => [] };
-        expect(plots.toPlot(fabric, strip).kind).toBe('road');
-        expect(plots.toPlot(fabric, plot, { area: item => (item === strip ? 40 : 900) }).cessionM2).toBe(40);
-    });
-
     it('derives planning area from the saved design source reference and public cession', () => {
         const piece = feature('plot#1', square(0, 0, .001, .001), { readjustmentPiece: { role: 'plot' }, producedByProposalId: 'design-1', cadastreParcelIds: ['lot-1'] });
         const road = feature('road#1', square(.001, 0, .002, .001), { isCorridor: true, producedByProposalId: 'design-1', cadastreParcelIds: ['lot-1'] });

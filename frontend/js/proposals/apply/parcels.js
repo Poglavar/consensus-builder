@@ -226,16 +226,13 @@
             || primaryNumber || 'parcel';
 
         // A plot is geometry only. Who holds the parcel it forms is carried over from the ground
-        // under it once every piece is final (below), never read from the design. A street-land
-        // plot (use 'street') forms road land, marked as every street parcel is (isRoad): the
-        // sidewalks fill across it and no building or park takes it.
+        // under it once every piece is final (below), never read from the design.
         const childFeatures = layout.plots.map(plot => ({
             type: 'Feature',
             geometry: plot.geometry,
             properties: {
                 producedByProposalId: proposalId,
                 readjustmentPiece: { role: 'plot', plotFingerprint: plotFingerprints.get(plot) },
-                ...(layoutRecord.plotUse(plot, 'A layout plot') === 'street' ? { isRoad: true } : {}),
                 cadastreParcelIds: liveParents.cadastreIds.slice(),
                 rootParcelId,
                 rootParcelNumber,

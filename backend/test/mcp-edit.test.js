@@ -260,14 +260,6 @@ describe('granular authored editing', () => {
         expect(next.parcelLayout.plots).toEqual(shifted);
         expect(()=>edit(design,[{op:'remove',path:'/parcelLayout/plots/0'}])).toThrow(/uncovered|cover|pool/i);
     });
-    it('marks a layout plot as street land and back, as the editor\'s Street land column does, and refuses any other use', () => {
-        const design=make('parcel-layout',{algorithm:'equal',count:2});
-        const street=edit(design,[{op:'add',path:'/parcelLayout/plots/1/use',value:'street'}]);
-        expect(street.parcelLayout.plots.map(p=>p.use||null)).toEqual([null,'street']);
-        const back=edit(street,[{op:'remove',path:'/parcelLayout/plots/1/use'}]);
-        expect(back.parcelLayout.plots[1]).not.toHaveProperty('use');
-        expect(()=>edit(design,[{op:'add',path:'/parcelLayout/plots/0/use',value:'park'}])).toThrow(/building plot or street land/);
-    });
     it('refuses malformed polygons and silently stale coupled geometry', () => {
         const design=make('building',{floors:4});
         expect(()=>edit(design,[{op:'replace',path:'/geometry/buildings/0/geometry/coordinates/0/1',value:[NaN,51]}])).toThrow();

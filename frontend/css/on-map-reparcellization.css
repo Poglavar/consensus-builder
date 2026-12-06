@@ -223,11 +223,6 @@
 
 /* Sized to the widest area ("123,456 m²"); the plot number or parcel label takes what is left. */
 .reparcel-col--figure { width: 7.5em; }
-/* Street land: one checkbox per plot, centred under its header. */
-.reparcel-col--use { width: 6.5em; }
-.reparcel-newplots-table th.reparcel-col--use,
-.reparcel-newplots-table td.use-cell { text-align: center; }
-.reparcel-street-land { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; cursor: pointer; }
 
 /* Figures right-aligned under right-aligned headers: digits line up and a longer number grows leftwards. */
 .reparcel-newplots-table th.reparcel-col--figure,

@@ -96,10 +96,6 @@ choice.
   places a road in them as a separate act and a separate design, by selecting the strip plots of
   the applied layout and choosing "Road in parcel". A road applied after a layout takes its land
   out of the layout's plots (`proposals/apply/parcels.js`), so the strip plots give way to it.
-- **Street land**: a layout plot marked as street land (the New plots table's Street land column,
-  `use: 'street'`) is applied as road land (`isRoad`). It stays the layout's plot, and a street
-  beside it whose edge fill is `parcels` fills its sidewalk out across it, so the strip between the
-  lanes and the building plots is pavement rather than a plot of its own.
 - **MCP**: `ugt_draft_road` with `parcelIds` or `outline` and no points drafts a bounded road
   (preset or lanes as the core for every street, automatic otherwise); `ugt_modify_design` changes
   its lanes with `set_profile` only; OSM edits re-fit and refuse as in the browser

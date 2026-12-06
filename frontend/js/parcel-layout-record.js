@@ -1,6 +1,6 @@
 // Content identity of a parcel-layout design (plan-design-agreement.md, M1 (a)): a fingerprint per
-// plot and the canonical content of the whole layout, both over geometry (and a street-land plot's use),
-// so no owner, share, colour or term can move a layout's identity.
+// plot and the canonical content of the whole layout, both over geometry only, so no owner, share,
+// colour or term can move a layout's identity.
 (function (root, factory) {
     const api = factory(root);
     if (typeof module === 'object' && module.exports) module.exports = api;
@@ -57,19 +57,8 @@
         return PLOT_FINGERPRINT_PREFIX + sha256Hex(stableStringify(canonicalGeometry(plot && plot.geometry, 'A layout plot')));
     }
 
-    // What a plot may be other than an ordinary building plot (no `use`): street land, which forms
-    // road land when applied (docs/vocabulary.md, "Street-land plot").
-    const PLOT_USES = Object.freeze(['street']);
-    function plotUse(plot, what) {
-        const use = plot && plot.use;
-        if (use === undefined || use === null) return null;
-        if (!PLOT_USES.includes(use)) throw new Error(`${what}: a plot's use is one of ${PLOT_USES.join(', ')}, not ${JSON.stringify(use)}.`);
-        return use;
-    }
-
     // The canonical JSON of a whole layout: the pool and, in authored order (the plot numbers),
-    // each plot's geometry, source, derivation and, for street land, its use. Hashing it gives the
-    // layout's content identity.
+    // each plot's geometry, source and derivation. Hashing it gives the layout's content identity.
     function content(plan) {
         if (!plan || typeof plan !== 'object') throw new Error('A parcel layout is required.');
         if (!Array.isArray(plan.plots) || !plan.plots.length) throw new Error('A parcel layout needs at least one plot.');
@@ -78,11 +67,10 @@
             plots: plan.plots.map((plot, index) => ({
                 geometry: canonicalGeometry(plot && plot.geometry, `Plot ${index + 1}`),
                 source: plot.source,
-                derivation: plot.derivation,
-                ...(plotUse(plot, `Plot ${index + 1}`) ? { use: plot.use } : {})
+                derivation: plot.derivation
             }))
         });
     }
 
-    return { PLOT_FINGERPRINT_PREFIX, PLOT_USES, plotUse, stableStringify, plotFingerprint, content };
+    return { PLOT_FINGERPRINT_PREFIX, stableStringify, plotFingerprint, content };
 });

@@ -104,8 +104,6 @@
         (Array.isArray(opts.pieces) ? opts.pieces : []).forEach(piece => {
             const producer = piece && piece.properties ? piece.properties.producedByProposalId : null;
             if (producer === undefined || producer === null || producer === '') return;
-            // A street-land plot is road land already: a street across it crosses no one's plot.
-            if (piece.properties.isRoad === true) return;
             const key = String(producer);
             if (approved.has(key)) return;
             const record = lookup(key);

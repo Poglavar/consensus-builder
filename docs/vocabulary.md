@@ -370,13 +370,9 @@ The part of parent land left after subtracting a design's land take. A remainder
 
 An authored output polygon or multipolygon in a parcel layout or readjustment. It is a proposed land unit with allocation information, not a registered parcel. One record can contain several connected pieces.
 
-### Street-land plot
-
-A plot of a parcel layout marked as street land (`use: 'street'`): ground a street holds that its lanes do not pave, such as the strip between the lanes and the building plots beside them. Applying the layout forms it as road land (`isRoad`), like a street parcel: a street's sidewalks fill across it when the street's edge fill is `parcels`, it counts as public ground, and no building or park takes it. It is still the layout's plot and part of the layout's content identity. Its absence is an ordinary building plot.
-
 ### Vacant layout plot
 
-A current plot produced by an applied parcel layout with no standing building or applied physical design occupying it. A street-land plot is never one. Its default display is uncultivated yellow-green ground with a boundary fence. This scenery is derived from the current composition; it is not an authored park, a recorded existing surface, a legal enclosure or a change of ownership.
+A current plot produced by an applied parcel layout with no standing building or applied physical design occupying it. Its default display is uncultivated yellow-green ground with a boundary fence. This scenery is derived from the current composition; it is not an authored park, a recorded existing surface, a legal enclosure or a change of ownership.
 
 ### Parcel layout
 

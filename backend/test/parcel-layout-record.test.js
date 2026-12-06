@@ -93,19 +93,6 @@ describe('content', () => {
         expect(record.content(reordered)).not.toBe(base);
     });
 
-    it('holds a street-land plot\'s use, so marking one moves the identity, and refuses any other use', () => {
-        const street = plan();
-        street.plots[0].use = 'street';
-        expect(record.content(street)).not.toBe(record.content(plan()));
-        expect(JSON.parse(record.content(street)).plots[0].use).toBe('street');
-        expect(JSON.parse(record.content(plan())).plots[0]).not.toHaveProperty('use');
-        expect(record.plotUse({ use: 'street' }, 'Plot')).toBe('street');
-        expect(record.plotUse({}, 'Plot')).toBe(null);
-        const park = plan();
-        park.plots[1].use = 'park';
-        expect(() => record.content(park)).toThrow(/Plot 2: a plot's use is one of street/);
-    });
-
     it('refuses a layout without a pool or plots', () => {
         expect(() => record.content(null)).toThrow(/parcel layout is required/);
         expect(() => record.content({ ...plan(), plots: [] })).toThrow(/at least one plot/);

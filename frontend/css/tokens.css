@@ -55,7 +55,6 @@
     --cb-photo-parcel-boundary: #fff3a6;
     --cb-photo-parcel-halo: #282418;
     --cb-map-road-track-line: #000000; /* saved Road/track layer: thick black reference lines over light map tiles */
-    --cb-map-street-land-plot: #9aa0a6; /* layout editor: a street-land plot (grey, like pavement), not a numbered colour */
     --cb-map-scale-ink: #000000;
     --cb-map-scale-halo: #ffffff;
     /* "OpenStreetMap, no buildings" basemap (js/basemap-vector-style.js), after OpenStreetMap's default style. */

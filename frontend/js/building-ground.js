@@ -173,12 +173,10 @@
 
     // A vacant plot is a current output of an applied layout with no standing building or
     // applied physical design on it. This is presentation, never authored land or ownership.
-    // Street land (a street-land plot, formed as road land) is never a vacant plot: it is street.
     function vacantPlots(features, proposals, isAppliedFn, turfApi, existingBuildings = []) {
         const applied = proposals.filter(proposal => isAppliedFn(proposal));
         const layouts = new Set(applied.filter(proposal => proposal.parcelLayout).map(proposal => String(proposal.proposalId)));
         const plots = features.filter(feature => feature.properties?.readjustmentPiece?.role === 'plot'
-            && feature.properties?.isRoad !== true
             && layouts.has(String(feature.properties?.producedByProposalId)));
         if (!plots.length) return [];
         const occupied = existingBuildings.map(asFeature).filter(Boolean);

@@ -269,10 +269,6 @@ describe('vacant layout plots', () => {
         expect(vacant([layout, content])).toEqual(['east']);
         expect(vacant([layout, { ...content, applied: false }])).toEqual(['west', 'east']);
     });
-    it('never shows a street-land plot (road land) as a vacant plot', () => {
-        const street = { ...west, properties: { ...west.properties, isRoad: true } };
-        expect(vacant([layout], [], [street, east])).toEqual(['east']);
-    });
     it('keeps adjacent plots empty while excluding a standing building', () => {
         expect(vacant([layout], [west])).toEqual(['east']);
         expect(vacant([layout], [square(15.9698, 45.81, 0.0002)])).toEqual(['west', 'east']);
