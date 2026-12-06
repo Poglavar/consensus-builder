@@ -88,6 +88,10 @@ Publishing the selected draft (Share on a design, Propose on an agreement) renam
 A parcel address can add `parcelTab=actions`, `measurements`, `designs`, `ownership` or `tools` to open
 that tab when it is available in the view. The parcel's copy-link button includes its open tab.
 
+A parcel a design forms (`<cadastral id>#design-<cid>-<n>`) is in no register: its link loads the
+cadastral parcel it stands on and opens the formed parcel when its design is applied in this browser
+(`parcels/route.js`). Where it is not applied the link says so and leaves the map as it is.
+
 A reload reopens the selection without applying anything. What is reopened is the selection in the
 address the page was opened with: the page finishes loading after its map tiles, and a selection
 made before that is written to the address but is not opened a second time. With a view in the address (`?at=`, and

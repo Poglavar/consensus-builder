@@ -384,6 +384,55 @@ it('does not publish or select shared-source ground when its city cannot be reso
     }
 });
 
+// A parcel some design made (`<cadastral id>#design-<cid>-<n>`) is in no register. Its link asked the
+// register for that id, got "Parcel not found" and offered other ground for the whole city.
+describe('a link to a parcel a design made', () => {
+    const CADASTRAL = 'HR-335550-1791/69';
+    const FORMED = `${CADASTRAL}#design-bafkreiexample-3`;
+    const NAMES = ['location', 'CadastralParcelRepository', 'LiveParcelFabric', 'ParcelPresenter', 'selectParcel', 'updateStatus', 'ParcelGroundFallback'];
+
+    async function open({ live }) {
+        const previous = Object.fromEntries(NAMES.map(name => [name, globalThis[name]]));
+        const ensureIds = vi.fn(async () => ({ status: 'ready', features: [{ geometry: { coordinates: [[[16.0113, 45.7862]]] } }] }));
+        const seen = { ensureIds, select: vi.fn(), status: vi.fn(), fallback: vi.fn() };
+        const layer = {};
+        const city = vi.spyOn(CityConfigManager, 'getCurrentCityId').mockReturnValue('zagreb');
+        const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+        const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+        Object.assign(globalThis, {
+            location: { pathname: '', search: '' },
+            CadastralParcelRepository: { ensureIds },
+            LiveParcelFabric: { get: () => null },
+            ParcelPresenter: { getLayer: id => (live && id === FORMED ? layer : null), resolveLiveLayers: () => [], getIdForLayer: () => FORMED },
+            selectParcel: seen.select, updateStatus: seen.status,
+            ParcelGroundFallback: { onGroundUnavailable: seen.fallback }
+        });
+        try {
+            await route.handleParcelRouteFromUrl(FORMED, 'actions');
+        } finally {
+            NAMES.forEach(name => { if (previous[name] === undefined) delete globalThis[name]; else globalThis[name] = previous[name]; });
+            [city, error, log].forEach(spy => spy.mockRestore());
+        }
+        return seen;
+    }
+
+    it('asks the register for the cadastral parcel and opens the live parcel the design made', async () => {
+        const seen = await open({ live: true });
+        expect(seen.ensureIds.mock.calls.length).toBeGreaterThan(0);
+        seen.ensureIds.mock.calls.forEach(call => expect(call[0]).toEqual([CADASTRAL]));
+        expect(seen.select).toHaveBeenCalledWith(FORMED);
+        expect(seen.fallback).not.toHaveBeenCalled();
+        expect(seen.status).not.toHaveBeenCalled();
+    });
+
+    it('says the design is not applied, and offers no other ground, when the parcel is not live', async () => {
+        const seen = await open({ live: false });
+        expect(seen.select).not.toHaveBeenCalled();
+        expect(seen.fallback).not.toHaveBeenCalled();
+        expect(seen.status).toHaveBeenCalledWith(expect.stringContaining('not applied here'));
+    });
+});
+
 // The route runs once the app has booted, after window `load`. By then the selection address may
 // have written the reader's own pick into the live address; only the address the page was opened
 // with names a link arrival.

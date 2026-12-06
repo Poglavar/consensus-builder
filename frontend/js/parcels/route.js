@@ -195,9 +195,12 @@
             return;
         }
 
-        const targetCityId = await resolveCityIdForParcel(parcelId);
+        // A parcel some design made (`<cadastral id>#…`) is in no register: the register is asked for the
+        // cadastral parcel it came from, and the parcel itself is live once its design is applied.
+        const registerId = String(parcelId).split('#')[0];
+        const targetCityId = await resolveCityIdForParcel(registerId);
         const currentCityId = cityManager.getCurrentCityId();
-        if (!targetCityId && citiesForParcelId(parcelId).length > 1) {
+        if (!targetCityId && citiesForParcelId(registerId).length > 1) {
             reportParcelRouteFailure(parcelId, 'could not determine the city from the parcel source.');
             return;
         }
@@ -234,7 +237,7 @@
 
         try {
             console.log('[handleParcelRouteFromUrl] opening parcel', parcelId);
-            const load = signal => ground.ensureIds([parcelId], { signal });
+            const load = signal => ground.ensureIds([registerId], { signal });
             if (global.ParcelSourceHealth?.withDeadline) {
                 await global.ParcelSourceHealth.withDeadline(load, { timeoutMs: cityLookupTimeoutMs() });
             } else await load();
@@ -242,6 +245,7 @@
                 || presenter.resolveLiveLayers([parcelId], { includeCorridors: true })[0]
                 || null;
             const resolvedId = presenter.getIdForLayer?.(layer) || parcelId;
+            if (!layer && registerId !== parcelId) throw Object.assign(new Error('the design that makes it is not applied here.'), { designNotApplied: true });
             if (!layer) throw new Error('Parcel not found');
             // selectParcel centres + zooms (and now bumps zoom up for very large
             // parcels so the grid stays visible — see selection.js). A reload of a selection
@@ -252,7 +256,8 @@
             try { selectParcel(resolvedId); } finally { global.suppressCameraMoves = previous; }
             if (tab) global.ClickStackNavigation?.openParcelTab(tab);
         } catch (error) {
-            global.ParcelGroundFallback?.onGroundUnavailable?.({ error, city: currentCityId });
+            // The register answered: a design's parcel that is not live is no reason to offer other ground.
+            if (!(error && error.designNotApplied)) global.ParcelGroundFallback?.onGroundUnavailable?.({ error, city: currentCityId });
             reportParcelRouteFailure(parcelId, (error && error.message) || String(error));
         }
     }
