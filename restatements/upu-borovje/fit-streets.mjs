@@ -27,6 +27,7 @@ import { borovjeState } from './borovje-designs.mjs';
 
 const require = createRequire(new URL('../../backend/package.json', import.meta.url));
 const turf = require('@turf/turf');
+const { withoutHairlines } = require('../frontend/js/geometry-tolerances.js');
 const log = message => console.log(`[${new Date().toISOString()}] ${message}`);
 const FOOTPRINT_FILE = new URL('./data/street-footprints.json', import.meta.url);
 const FIT_FILE = new URL('./data/streets-fit.json', import.meta.url);
@@ -34,13 +35,18 @@ const PLOTS_FILE = new URL('./data/plots.geojson', import.meta.url);
 const PARKS_FILE = new URL('./data/parks.geojson', import.meta.url);
 const AXIS_FILE = new URL('./data/collector-axis.geojson', import.meta.url);
 export const REPAIR = 'borovje-plots-as-drawn-v1';
-// A strip becomes a plot only if it shares at least MIN_SHARED_EDGE_M of edge with a plot; pieces smaller than
-// MIN_PIECE_M2 (the app's smallest plot, parcel-layout-validation.js) are rounding between two outlines and stay
-// with their parcel. A piece that is not a strip lies between two traced outlines, not beside a street: it joins
-// the park (else the plot) it shares most edge with.
+// A strip becomes a plot only if it shares at least MIN_SHARED_EDGE_M of edge with a plot; a piece smaller than
+// MIN_PIECE_M2 (the app's smallest plot, parcel-layout-validation.js) is rounding between two outlines and joins
+// the one it runs along. A piece that is not a strip lies between two traced outlines, not beside a street: it joins
+// the park (else the plot) it shares most edge with, but only where the plot stays free of slivers: of the
+// piece, the part no narrower than SLIVER_M once it lies against that plot. A ribbon along a plot's edge widens
+// the plot; where it runs on past the plot's corner (round a cell the plan gives no plot, say) it would stick
+// out of it, and is offered to the next plot beside it, or else left with its cadastral parcel.
 // A strip runs along a street: at least MIN_LANE_SHARE of its outline lies on the lanes. A piece that meets
 // the lanes only at a street's end (the R2 park's tail, where IS-1 and IS-2 stop) is not street land.
-const RULE = Object.freeze({ MIN_SHARED_EDGE_M: 1, MIN_PIECE_M2: 1, MIN_LANE_SHARE: 0.25, MIN_WIDTH_M: 1.5 });
+// No plot or park ends up with more than MAX_SLIVER_M2 narrower than SLIVER_M (the tips of its sharpest
+// corners), and none with a slit in it: the fit refuses otherwise. A strip is narrow by nature.
+const RULE = Object.freeze({ MIN_SHARED_EDGE_M: 1, MIN_PIECE_M2: 1, MIN_LANE_SHARE: 0.25, MIN_WIDTH_M: 1.5, SLIVER_M: 3, MAX_SLIVER_M2: 3 });
 // The collector's north-east end and the IS-1 stretch at that corner, laid as sheet 2a draws them
 // (data/collector-axis.geojson, extract-plan.py --step axis). The trace followed the middle of the SP band;
 // where the band widens at the corner it turned north-west into the IS-1 cell and ended there, with the
@@ -389,10 +395,12 @@ async function compute() {
         }
         const lanes = `(SELECT ST_Union(land) FROM street)`;
         const largest = g => `(SELECT d.geom FROM ST_Dump(ST_CollectionExtract(${g}, 3)) d ORDER BY ST_Area(d.geom) DESC LIMIT 1)`;
-        // A plot or park keeps no part narrower than MIN_WIDTH_M: such a sliver along a lane (where a
-        // traced outline overshoots the street's end) is street land, and falls to the strips below.
-        const trimmed = g => `ST_Transform(ST_Intersection(ST_Transform(${g}, 3765), ST_Buffer(ST_Buffer(ST_Transform(${g}, 3765),
-                -${RULE.MIN_WIDTH_M / 2}, 'join=mitre'), ${RULE.MIN_WIDTH_M / 2}, 'join=mitre')), 4326)`;
+        // A plot or park keeps no part narrower than SLIVER_M: such a sliver along a lane (where a
+        // traced outline overshoots the street's end, or follows a rounded corner the lanes cut square)
+        // is street land, and falls to the strips below.
+        const narrowerThan = (g, widthM) => `ST_Transform(ST_Intersection(ST_Transform(${g}, 3765), ST_Buffer(ST_Buffer(ST_Transform(${g}, 3765),
+                -${widthM / 2}, 'join=mitre'), ${widthM / 2}, 'join=mitre')), 4326)`;
+        const trimmed = g => narrowerThan(g, RULE.SLIVER_M);
         // Building plots: the traced faces, inside the extent, off the lanes.
         for (const f of traced.features) {
             const key = f.properties.name.toLowerCase();
@@ -418,27 +426,76 @@ async function compute() {
         const shared = (a, b) => `ST_Length(ST_Transform(ST_Intersection(ST_Boundary(${a}), ST_Buffer(${b}, 1e-7)), 3765))`;
         const rest = (await q(`WITH r AS (SELECT (ST_Dump(ST_CollectionExtract(ST_Difference((SELECT g FROM extent),
                     ST_Union(${lanes}, (SELECT ST_Union(g) FROM piece))), 3))).geom AS g)
-            SELECT ST_AsGeoJSON(g, 15) AS g, ST_Area(ST_Transform(g, 3765)) AS m2, ST_Area(ST_Transform(${trimmed('g')}, 3765)) AS wide_m2,
+            SELECT ST_AsGeoJSON(g, 15) AS g, ST_Area(ST_Transform(g, 3765)) AS m2, ST_Area(ST_Transform(${narrowerThan('g', RULE.MIN_WIDTH_M)}, 3765)) AS wide_m2,
                    ARRAY[round(ST_X(ST_PointOnSurface(g))::numeric, 6), round(ST_Y(ST_PointOnSurface(g))::numeric, 6)]::float8[] AS at,
                    ${shared('r.g', lanes)} AS lane_m, ST_Perimeter(ST_Transform(r.g, 3765)) AS perimeter_m,
-                   (SELECT key FROM piece p ORDER BY (p.kind = 'park' AND ${shared('r.g', 'p.g')} >= $1::float8) DESC, ${shared('r.g', 'p.g')} DESC LIMIT 1) AS gap_owner,
+                   ARRAY(SELECT key FROM piece p WHERE ${shared('r.g', 'p.g')} >= $1::float8
+                         ORDER BY (p.kind = 'park') DESC, ${shared('r.g', 'p.g')} DESC) AS gap_owners,
+                   ARRAY(SELECT key FROM piece p WHERE ${shared('r.g', 'p.g')} >= $1::float8 ORDER BY ${shared('r.g', 'p.g')} DESC) AS besides,
                    (SELECT key FROM piece p ORDER BY ${shared('r.g', 'p.g')} DESC LIMIT 1) AS beside,
                    (SELECT max(${shared('r.g', 'p.g')}) FROM piece p) AS plot_m
             FROM r ORDER BY m2 DESC`, [RULE.MIN_SHARED_EDGE_M])).rows;
-        // Snapped to its owner within a centimetre: a piece measured as sharing an edge may sit a hair off it.
-        const join = gap => q(`UPDATE piece SET g = ST_UnaryUnion(ST_Collect(g, ST_Snap(ST_SetSRID(ST_GeomFromGeoJSON($2), 4326), g, 1e-7))) WHERE key = $1`, [gap.gap_owner, gap.g]);
+        // Snapped to its owner within a centimetre, and the owner to it: a piece measured as sharing an edge may
+        // sit a hair off it, and joined so would leave a slit in the plot. The opening closes such hairs first.
+        // Each owner in turn takes the gap less what would stick out of it: the parts of the gap that do not
+        // survive an opening of owner and gap together by SLIVER_M. Such a part counts when it is at least
+        // MIN_PIECE_M2, or SLIVER_M long and a centimetre wide on average (less is rounding). The opening's
+        // outline lies a hair off the edges it runs along, so it is snapped to their corners before it cuts:
+        // the cut then leaves no step where it meets an outline. What no owner takes comes back.
+        const mitre = `'join=mitre'`;
+        const join = async gap => {
+            const taken = [];
+            let left = gap.g;
+            for (const owner of gap.owners) {
+                if (!left) break;
+                const parts = (await q(`
+                    WITH o AS (SELECT g FROM piece WHERE key = $1),
+                         gap AS (SELECT ST_Snap(ST_SetSRID(ST_GeomFromGeoJSON($2), 4326), o.g, 1e-7) AS g FROM o),
+                         opened AS (SELECT ST_Buffer(ST_Buffer(ST_Buffer(ST_Transform(ST_UnaryUnion(ST_Collect(ST_Snap(o.g, gap.g, 1e-7), gap.g)), 3765),
+                             0.01, ${mitre}), -${RULE.SLIVER_M / 2 + 0.01}, ${mitre}), ${RULE.SLIVER_M / 2}, ${mitre}) AS g FROM o, gap),
+                         cut AS (SELECT ST_Snap(ST_Transform(opened.g, 4326), ST_UnaryUnion(ST_Collect(o.g, gap.g)), 1e-7) AS g FROM o, gap, opened),
+                         stuck AS (SELECT d.geom AS g, ST_Transform(d.geom, 3765) AS m
+                             FROM gap, cut, ST_Dump(ST_CollectionExtract(ST_Difference(gap.g, cut.g), 3)) d),
+                         out AS (SELECT COALESCE(ST_Union(g), 'SRID=4326;POLYGON EMPTY'::geometry) AS g FROM stuck
+                             WHERE ST_Area(m) >= $3::float8 OR (ST_MaxDistance(m, m) >= $4::float8 AND ST_Area(m) >= 0.01 * ST_MaxDistance(m, m))),
+                         part AS (SELECT (ST_Dump(ST_CollectionExtract(ST_Difference(gap.g, out.g), 3))).geom AS g, true AS fits FROM gap, out
+                                  UNION ALL SELECT (ST_Dump(ST_CollectionExtract(ST_Intersection(gap.g, out.g), 3))).geom, false FROM gap, out)
+                    SELECT ST_AsGeoJSON(part.g, 15) AS g, ST_Area(ST_Transform(part.g, 3765)) AS m2,
+                           part.fits AND ${shared('part.g', '(SELECT g FROM o)')} >= $5::float8 AS joins FROM part`,
+                [owner, left, RULE.MIN_PIECE_M2, RULE.SLIVER_M, RULE.MIN_SHARED_EDGE_M])).rows;
+                const joining = parts.filter(part => part.joins);
+                for (const part of joining) {
+                    await q(`UPDATE piece SET g = (SELECT ST_UnaryUnion(ST_Collect(ST_Snap(piece.g, p.g, 1e-7), p.g))
+                        FROM (SELECT ST_Snap(ST_SetSRID(ST_GeomFromGeoJSON($2), 4326), piece.g, 1e-7) AS g) p) WHERE key = $1`, [owner, part.g]);
+                    taken.push({ to: owner, m2: part.m2 });
+                }
+                const rest = parts.filter(part => !part.joins).map(part => part.g);
+                left = rest.length ? (await q(`SELECT ST_AsGeoJSON(ST_Collect(ARRAY(SELECT ST_SetSRID(ST_GeomFromGeoJSON(x), 4326) FROM unnest($1::text[]) x)), 15) AS g`, [rest])).rows[0].g : null;
+            }
+            const leftParts = left ? (await q(`SELECT ST_Area(ST_Transform(d.geom, 3765)) AS m2,
+                    ARRAY[round(ST_X(ST_PointOnSurface(d.geom))::numeric, 6), round(ST_Y(ST_PointOnSurface(d.geom))::numeric, 6)]::float8[] AS at
+                FROM ST_Dump(ST_SetSRID(ST_GeomFromGeoJSON($1), 4326)) d`, [left])).rows : [];
+            return { taken, left: leftParts };
+        };
         const kept = [];
         const gaps = [];
         const strips = [];
         for (const piece of rest) {
-            if (piece.m2 < RULE.MIN_PIECE_M2 || piece.plot_m < RULE.MIN_SHARED_EDGE_M) { kept.push(piece); continue; }
-            // A sliver narrower than MIN_WIDTH_M throughout (a plot's edge drawn just short of the lanes) is no
-            // strip and no crack between a plot and a park: it joins the outline it runs along.
-            if (piece.wide_m2 < RULE.MIN_PIECE_M2) { gaps.push({ ...piece, gap_owner: piece.beside }); continue; }
-            if (piece.lane_m < RULE.MIN_LANE_SHARE * piece.perimeter_m) { gaps.push(piece); continue; }
+            if (piece.plot_m < RULE.MIN_SHARED_EDGE_M) { kept.push(piece); continue; }
+            // A sliver narrower than MIN_WIDTH_M throughout (a plot's edge drawn just short of the lanes), or a
+            // piece too small for a plot, is no strip and no crack between a plot and a park: it joins the
+            // outline it runs along.
+            if (piece.m2 < RULE.MIN_PIECE_M2 || piece.wide_m2 < RULE.MIN_PIECE_M2) { gaps.push({ ...piece, owners: piece.besides }); continue; }
+            if (piece.lane_m < RULE.MIN_LANE_SHARE * piece.perimeter_m) { gaps.push({ ...piece, owners: piece.gap_owners }); continue; }
             strips.push(piece);
         }
-        for (const gap of gaps) await join(gap);
+        const joined = [];
+        for (const gap of gaps) {
+            const { taken, left } = await join(gap);
+            joined.push(...taken.map(part => ({ ...part, at: gap.at, lane_m: gap.lane_m, perimeter_m: gap.perimeter_m })));
+            // What no plot could take without a sliver stays with its cadastral parcel.
+            kept.push(...left.filter(part => part.m2 >= 0.05).map(part => ({ ...part, plot_m: gap.plot_m, sliver: true })));
+        }
         // Strip plots, numbered by layout and size; each joins the layout of the plot it lies beside.
         const memberOf = new Map((await q('SELECT key, member FROM piece')).rows.map(r => [r.key, r.member]));
         const counters = {};
@@ -451,19 +508,45 @@ async function compute() {
                 [strip.key, member, `Ulični pojas ${n}`, strip.g]);
         }
 
-        // Checks: plots are one polygon each and overlap neither a street nor each other; each layout is one
-        // connected pool; every official building stands on its plot.
+        // No plot keeps a hairline (a run out and back along one line, a slit of no area), which the joins
+        // above leave where two outlines run a hair apart: the app's own rule for a live parcel
+        // (geometry-tolerances.js withoutHairlines), applied to what the plan publishes.
+        for (const row of (await q('SELECT key, ST_AsGeoJSON(g, 15) AS g FROM piece')).rows) {
+            const geometry = JSON.parse(row.g);
+            const clean = withoutHairlines(geometry);
+            if (clean !== geometry) await q('UPDATE piece SET g = ST_SetSRID(ST_GeomFromGeoJSON($2), 4326) WHERE key = $1', [row.key, JSON.stringify(clean)]);
+        }
+
+        // Checks: plots are one polygon each, sound in metres as in degrees, free of slivers and slits, and
+        // overlap neither a street nor each other; each layout is one connected pool without slits; every
+        // official building stands on its plot.
+        const unsound = (await q(`SELECT key, ST_IsValidReason(ST_Transform(g, 3765)) AS why FROM piece WHERE NOT ST_IsValid(g) OR NOT ST_IsValid(ST_Transform(g, 3765))`)).rows;
+        if (unsound.length) throw new Error(`plots that touch or cross themselves: ${unsound.map(r => `${r.key} (${r.why})`).join(', ')}`);
         const split = (await q(`SELECT key, ST_NumGeometries(ST_Multi(g)) AS n FROM piece WHERE g IS NULL OR ST_NumGeometries(ST_Multi(g)) > 1`)).rows;
         if (split.length) {
             const parts = (await q(`SELECT key, ST_Area(ST_Transform((d).geom, 3765)) AS m2, ST_AsText(ST_PointOnSurface((d).geom)) AS at FROM (SELECT key, ST_Dump(g) AS d FROM piece WHERE key = ANY($1)) x`, [split.map(r => r.key)])).rows;
             throw new Error(`plots split or lost: ${split.map(r => `${r.key}(${r.n ?? 0})`).join(', ')}; parts: ${parts.map(p => `${p.key} ${Number(p.m2).toFixed(1)} m² at ${p.at}`).join('; ')}`);
         }
+        const slivered = (await q(`SELECT key, sliver_m2, slit_m2 FROM (SELECT key,
+                ST_Area(m) - ST_Area(ST_Buffer(ST_Buffer(m, -${RULE.SLIVER_M / 2}, 'join=mitre'), ${RULE.SLIVER_M / 2}, 'join=mitre')) AS sliver_m2,
+                ST_Area(ST_Buffer(ST_Buffer(m, 0.01, 'join=mitre'), -0.01, 'join=mitre')) - ST_Area(m) AS slit_m2
+            FROM (SELECT key, ST_Transform(g, 3765) AS m FROM piece WHERE kind <> 'street') p) x
+            WHERE sliver_m2 > $1::float8 OR slit_m2 > 0.05`, [RULE.MAX_SLIVER_M2])).rows;
+        if (slivered.length) throw new Error(`plots with slivers or slits: ${slivered.map(r => `${r.key} (${Number(r.sliver_m2).toFixed(1)} m² narrower than ${RULE.SLIVER_M} m, slits ${Number(r.slit_m2).toFixed(2)} m²)`).join(', ')}`);
         const { rows: [overlap] } = await q(`SELECT
               COALESCE((SELECT sum(ST_Area(ST_Transform(ST_Intersection(p.g, s.land), 3765))) FROM piece p, street s), 0) AS on_street,
               (SELECT sum(ST_Area(ST_Transform(g, 3765))) - ST_Area(ST_Transform(ST_Union(g), 3765)) FROM piece) AS between_plots`);
         if (overlap.on_street > 0.5 || overlap.between_plots > 0.5) throw new Error(`overlap: plots on streets ${overlap.on_street} m², between plots ${overlap.between_plots} m²`);
+        const slitPools = (await q(`SELECT member, slit_m2 FROM (SELECT member, ST_Area(ST_Buffer(ST_Buffer(m, 0.01, 'join=mitre'), -0.01, 'join=mitre')) - ST_Area(m) AS slit_m2
+            FROM (SELECT member, ST_Transform(ST_Union(g), 3765) AS m FROM piece GROUP BY member) p) x WHERE slit_m2 > 0.05`)).rows;
+        if (slitPools.length) throw new Error(`layouts with slits between their plots: ${slitPools.map(r => `${r.member} (${Number(r.slit_m2).toFixed(2)} m²)`).join(', ')}`);
         const brokenPools = (await q(`SELECT member FROM piece GROUP BY member HAVING ST_NumGeometries(ST_Multi(ST_Union(g))) > 1`)).rows;
-        if (brokenPools.length) throw new Error(`layouts no longer one connected pool: ${brokenPools.map(r => r.member).join(', ')}`);
+        if (brokenPools.length) {
+            const parts = (await q(`WITH pool AS (SELECT member, (ST_Dump(ST_Union(g))).geom AS g FROM piece WHERE member = ANY($1) GROUP BY member)
+                SELECT pool.member, round(ST_Area(ST_Transform(pool.g, 3765))::numeric) AS m2, string_agg(p.key, ' ' ORDER BY p.key) AS keys
+                FROM pool JOIN piece p ON p.member = pool.member AND ST_Area(ST_Intersection(p.g, pool.g)) > 0 GROUP BY pool.member, pool.g`, [brokenPools.map(r => r.member)])).rows;
+            throw new Error(`layouts no longer one connected pool: ${parts.map(p => `${p.member} ${p.m2} m² [${p.keys}]`).join('; ')}`);
+        }
         for (const building of state.buildings) {
             const { rows: [r] } = await q(`SELECT ST_Area(ST_Transform(ST_Difference(ST_SetSRID(ST_GeomFromGeoJSON($1), 4326), g), 3765)) AS m2 FROM piece WHERE key = $2`,
                 [JSON.stringify(building.geometry), building.key]);
@@ -477,7 +560,7 @@ async function compute() {
             const own = pieces.filter(p => p.member === layout.key);
             const { rows: [u] } = await q('SELECT ST_AsGeoJSON(ST_Union(g), 15) AS g FROM piece WHERE member = $1', [layout.key]);
             members[layout.key] = {
-                pool: JSON.parse(u.g),
+                pool: withoutHairlines(JSON.parse(u.g)),
                 plots: Object.fromEntries(own.map(p => [p.key, {
                     geometry: JSON.parse(p.g), m2: Number(p.m2.toFixed(1)),
                     ...(p.kind === 'street' ? { strip: true, name: p.name } : {})
@@ -503,12 +586,12 @@ async function compute() {
             streetLandM2: { lanes: Math.round(areas.lanes), streetPlots: Math.round(strips.reduce((s, p) => s + p.m2, 0)), leftWithParcel: Math.round(kept.reduce((s, k) => s + k.m2, 0)) },
             plots: pieces.filter(p => p.kind !== 'street').map(p => ({ plot: p.key, fromM2: Math.round(p.before_m2), toM2: Math.round(p.m2) })),
             streetPlots: pieces.filter(p => p.kind === 'street').map(p => ({ plot: p.key, layout: p.member, m2: Number(p.m2.toFixed(1)) })),
-            gapsJoined: gaps.map(g => ({ to: g.gap_owner, m2: Number(g.m2.toFixed(1)), at: g.at, laneM: Number(Number(g.lane_m).toFixed(1)), perimeterM: Number(Number(g.perimeter_m).toFixed(1)) })),
-            leftWithItsParcel: kept.map(k => ({ m2: Number(k.m2.toFixed(1)), sharedWithPlotM: Number(Number(k.plot_m).toFixed(2)), at: k.at })),
+            gapsJoined: joined.map(g => ({ to: g.to, m2: Number(g.m2.toFixed(1)), at: g.at, laneM: Number(Number(g.lane_m).toFixed(1)), perimeterM: Number(Number(g.perimeter_m).toFixed(1)) })),
+            leftWithItsParcel: kept.map(k => ({ m2: Number(k.m2.toFixed(1)), sharedWithPlotM: Number(Number(k.plot_m).toFixed(2)), at: k.at, ...(k.sliver ? { sliver: true } : {}) })),
             members
         };
         await writeFile(FIT_FILE, `${JSON.stringify(result, null, 1)}\n`);
-        log(`lanes ${result.streetLandM2.lanes} m²; ${strips.length} strip plots ${result.streetLandM2.streetPlots} m²; ${gaps.length} gaps joined (${Math.round(gaps.reduce((s, g) => s + g.m2, 0))} m²)`);
+        log(`lanes ${result.streetLandM2.lanes} m²; ${strips.length} strip plots ${result.streetLandM2.streetPlots} m²; ${gaps.length} gaps, ${joined.length} parts joined (${Math.round(joined.reduce((s, g) => s + g.m2, 0))} m²), ${kept.filter(k => k.sliver).length} slivers left with their parcel (${Math.round(kept.filter(k => k.sliver).reduce((s, k) => s + k.m2, 0))} m²)`);
         log(`plots: ${result.plots.map(p => `${p.plot} ${p.fromM2}→${p.toM2}`).join(', ')}`);
         log(`left with its cadastral parcel: ${kept.length} pieces, ${result.streetLandM2.leftWithParcel} m²`);
         log(`members → ${FIT_FILE.pathname}`);

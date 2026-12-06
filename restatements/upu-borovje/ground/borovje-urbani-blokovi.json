@@ -12,10 +12,10 @@
   "bafkreiatalluq4327n7l6vh5yj7rbcuhbusiwqo7cc7fcb2nt5yxtkyuvu",
   "bafkreidlqw5nzcualdetlf4ibfnbszqqzqxmhod7a3ttf7ck6r4egqqnda",
   "bafkreiethuph22edk6ur4t5ducjyquazvfpkn3km6pucryen5wv3d76tca",
-  "bafkreiavs4jgnkcebsr7day223e6nbec3au4t2tkxaweg75v56g6prxeui",
-  "bafkreigymc35sb3i37amstuzhxdnwzmgondlqnyrnjn4olihino4rl5a3m",
+  "bafkreifkilyeagfqrlvbhodj6dyjz5psponqdznjwxdvyrwxmq2a7odx3m",
+  "bafkreic4iiqrq63bpeb4mvyuunu6qblzpykjc3g5cc7iobsacdnbpkivm4",
   "bafkreicpik56bncyk4fftyenqceah2rkmp6dph25f7bsosn4zzi2zedpvy",
-  "bafkreidn2hgzqjznsnys7pyu3f76css667htgdquigv2qqlt2bbm4wm5fq"
+  "bafkreifpurvmhe445zbijclzw3g7tbzm6xfpsfr34rjvmuyonkyxvmltga"
  ],
  "inputs": [
   {
@@ -54,12 +54,12 @@
    "parcelId": "HR-335550-1791/23"
   },
   {
-   "areaM2": 600.691583,
+   "areaM2": 600.691581,
    "parcelAreaM2": 600.692257,
    "parcelId": "HR-335550-1791/24"
   },
   {
-   "areaM2": 1092.403014,
+   "areaM2": 1092.401596,
    "parcelAreaM2": 1092.401615,
    "parcelId": "HR-335550-1791/25"
   },
@@ -69,107 +69,102 @@
    "parcelId": "HR-335550-1791/30"
   },
   {
-   "areaM2": 584.32065,
+   "areaM2": 584.321298,
    "parcelAreaM2": 590.880446,
    "parcelId": "HR-335550-1791/31"
   },
   {
-   "areaM2": 208.525754,
+   "areaM2": 208.526193,
    "parcelAreaM2": 211.240708,
    "parcelId": "HR-335550-1791/32"
   },
   {
-   "areaM2": 205.5763,
+   "areaM2": 205.576299,
    "parcelAreaM2": 208.262721,
    "parcelId": "HR-335550-1791/33"
   },
   {
-   "areaM2": 207.039527,
+   "areaM2": 207.039526,
    "parcelAreaM2": 209.987546,
    "parcelId": "HR-335550-1791/34"
   },
   {
-   "areaM2": 206.852672,
+   "areaM2": 206.852807,
    "parcelAreaM2": 209.830152,
    "parcelId": "HR-335550-1791/35"
   },
   {
-   "areaM2": 207.068372,
+   "areaM2": 207.068722,
    "parcelAreaM2": 210.110316,
    "parcelId": "HR-335550-1791/36"
   },
   {
-   "areaM2": 206.86864,
+   "areaM2": 206.868664,
    "parcelAreaM2": 209.982272,
    "parcelId": "HR-335550-1791/37"
   },
   {
-   "areaM2": 38081.508304,
+   "areaM2": 38081.311409,
    "parcelAreaM2": 58225.926234,
    "parcelId": "HR-335550-1791/69"
   },
   {
-   "areaM2": 338.459655,
+   "areaM2": 338.459728,
    "parcelAreaM2": 338.459683,
    "parcelId": "HR-335550-1804/1"
   },
   {
-   "areaM2": 397.6176,
+   "areaM2": 397.617382,
    "parcelAreaM2": 1339.947302,
    "parcelId": "HR-335550-1804/5"
   },
   {
-   "areaM2": 620.326421,
+   "areaM2": 620.326531,
    "parcelAreaM2": 629.947202,
    "parcelId": "HR-335550-1804/6"
   },
   {
-   "areaM2": 56.693833,
+   "areaM2": 57.648813,
    "parcelAreaM2": 428.608131,
    "parcelId": "HR-335550-1813/1"
   },
   {
-   "areaM2": 514.386183,
+   "areaM2": 514.386185,
    "parcelAreaM2": 515.887468,
    "parcelId": "HR-335550-1813/2"
   },
   {
-   "areaM2": 996.991697,
+   "areaM2": 996.9929,
    "parcelAreaM2": 1654.996112,
    "parcelId": "HR-335550-1813/3"
   },
   {
-   "areaM2": 186.933132,
+   "areaM2": 186.933788,
    "parcelAreaM2": 187.624184,
    "parcelId": "HR-335550-1813/4"
   },
   {
-   "areaM2": 0.020831,
-   "parcelAreaM2": 126.268104,
-   "parcelId": "HR-335550-1813/6"
-  },
-  {
-   "areaM2": 594.892738,
+   "areaM2": 594.89266,
    "parcelAreaM2": 594.89304,
    "parcelId": "HR-335550-1813/8"
   },
   {
-   "areaM2": 416.730931,
+   "areaM2": 416.731296,
    "parcelAreaM2": 416.731356,
    "parcelId": "HR-335550-1813/9"
   },
   {
-   "areaM2": 285.422434,
+   "areaM2": 285.422722,
    "parcelAreaM2": 285.42263,
    "parcelId": "HR-335550-1813/23"
   },
   {
-   "areaM2": 22.759259,
+   "areaM2": 23.661374,
    "parcelAreaM2": 5549.268612,
    "parcelId": "HR-335550-1823/8"
   },
   {
-   "areaM2": 1911.671942,
+   "areaM2": 1911.6732,
    "parcelAreaM2": 4710.698286,
    "parcelId": "HR-335550-1908/1"
   },
@@ -189,12 +184,12 @@
    "parcelId": "HR-335550-1916/2"
   },
   {
-   "areaM2": 11870.657646,
+   "areaM2": 11870.643457,
    "parcelAreaM2": 12326.523586,
    "parcelId": "HR-335550-1967/1"
   },
   {
-   "areaM2": 2423.382287,
+   "areaM2": 2364.026828,
    "parcelAreaM2": 2877.314828,
    "parcelId": "HR-335550-1967/2"
   },
@@ -204,7 +199,7 @@
    "parcelId": "HR-335550-1967/29"
   },
   {
-   "areaM2": 4833.72659,
+   "areaM2": 4833.053005,
    "parcelAreaM2": 5651.863492,
    "parcelId": "HR-335550-4302/4"
   },
@@ -214,7 +209,7 @@
    "parcelId": "HR-335550-4304/1"
   },
   {
-   "areaM2": 205.497319,
+   "areaM2": 205.497323,
    "parcelAreaM2": 205.49755,
    "parcelId": "HR-335550-4307/1"
   },
@@ -224,7 +219,7 @@
    "parcelId": "HR-335550-4308/1"
   },
   {
-   "areaM2": 427.484138,
+   "areaM2": 427.484142,
    "parcelAreaM2": 1922.194625,
    "parcelId": "HR-335550-4374"
   }
@@ -308,24 +303,24 @@
    "role": "plot"
   },
   {
-   "areaM2": 1091.497465,
+   "areaM2": 1091.495861,
    "fromParcelIds": [
     "HR-335550-1791/24",
     "HR-335550-1791/25",
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:9af343cd9eab8d11e6d197d920ed7a36d8c5d4a874c4b3e3dae837db751f656a",
+   "hash": "piece1-sha256:ed1e1fb77da851dc531a2506726c0f3190a1e475c2028497a608c844058f8a5c",
    "producedBy": "bafkreicadqgcktlrvf2e6akoj23fgjbz2odx36jk6rcl6rvgqvm6mmj3ce",
    "role": "plot"
   },
   {
-   "areaM2": 797.280865,
+   "areaM2": 797.280919,
    "fromParcelIds": [
     "HR-335550-1791/24",
     "HR-335550-1791/25",
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:268772f440a6c944e8084f47c93912ec731ee5c5e4dab26514a1afee37a71b81",
+   "hash": "piece1-sha256:c9aff6ebaa0508f7ff5984d7466b8d83a7e53de42a881769ad3580b0a315a84b",
    "producedBy": "bafkreicadqgcktlrvf2e6akoj23fgjbz2odx36jk6rcl6rvgqvm6mmj3ce",
    "role": "plot"
   },
@@ -361,7 +356,7 @@
    "role": "plot"
   },
   {
-   "areaM2": 808.139752,
+   "areaM2": 808.140303,
    "fromParcelIds": [
     "HR-335550-1791/31",
     "HR-335550-1791/32",
@@ -369,12 +364,12 @@
     "HR-335550-1791/34",
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:4e2ad9cd5a6a21f910a5bbc54a56d4bcf95ea6a3032c44aac0e1b28631b28316",
+   "hash": "piece1-sha256:9f1dee3de8e6e0183694cd44e6b6555e216028d93e85ffe58426eb2761d9a0ab",
    "producedBy": "bafkreid3lq246tj4n2gzbnigz34zcc3fxz5sqqkswh4owteeyucj7csloa",
    "role": "plot"
   },
   {
-   "areaM2": 583.189921,
+   "areaM2": 583.19045,
    "fromParcelIds": [
     "HR-335550-1791/31",
     "HR-335550-1791/32",
@@ -382,22 +377,22 @@
     "HR-335550-1791/34",
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:4762d1e5c990c09035999ee3cb80a8a1fa14dde08f5b8cf74f27555490c6e710",
+   "hash": "piece1-sha256:5c40dc8a5d16af94a75252bb42fca17a41a74b269e1134f9fcde08b81ea2dce0",
    "producedBy": "bafkreid3lq246tj4n2gzbnigz34zcc3fxz5sqqkswh4owteeyucj7csloa",
    "role": "plot"
   },
   {
-   "areaM2": 399.997542,
+   "areaM2": 399.997547,
    "fromParcelIds": [
     "HR-335550-1791/31",
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:9d65eadb02801e9461c4b009e356619f05c256efaeb297c194a0f7296330a940",
+   "hash": "piece1-sha256:3a21feca03ab27ccbc8d0c7f8f5865295c86725bd887dbab616eb14eef54853c",
    "producedBy": "bafkreid3lq246tj4n2gzbnigz34zcc3fxz5sqqkswh4owteeyucj7csloa",
    "role": "plot"
   },
   {
-   "areaM2": 583.187095,
+   "areaM2": 583.187547,
    "fromParcelIds": [
     "HR-335550-1791/34",
     "HR-335550-1791/35",
@@ -406,12 +401,12 @@
     "HR-335550-1791/69",
     "HR-335550-1804/6"
    ],
-   "hash": "piece1-sha256:8d775f9aa46ca05453186a80a3a52d15da619bca5c84277d580ca6a96e49ddc0",
+   "hash": "piece1-sha256:16d0393d809caa0800135eae638e9b672cf023ace0c8f2b701c6c95ee113ad13",
    "producedBy": "bafkreid3lq246tj4n2gzbnigz34zcc3fxz5sqqkswh4owteeyucj7csloa",
    "role": "plot"
   },
   {
-   "areaM2": 815.623088,
+   "areaM2": 815.623097,
    "fromParcelIds": [
     "HR-335550-1791/35",
     "HR-335550-1791/36",
@@ -424,16 +419,16 @@
     "HR-335550-4302/4",
     "HR-335550-4307/1"
    ],
-   "hash": "piece1-sha256:ff681d23f947acff2ea09f4b6d03105b7ff51d5c8f8e56366590cb8ffab10b9f",
+   "hash": "piece1-sha256:b3d8347043ac731dbe9c3e6311deddeaad39327a8d46ac473c7d27b9afafe026",
    "producedBy": "bafkreid3lq246tj4n2gzbnigz34zcc3fxz5sqqkswh4owteeyucj7csloa",
    "role": "plot"
   },
   {
-   "areaM2": 6393.338653,
+   "areaM2": 6393.349305,
    "fromParcelIds": [
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:2a3e13ed408b48c825ea3f1d14c3983bb7c7bec5b6ba227e0fe3576eceb92afd",
+   "hash": "piece1-sha256:84e2efde72cd3a1c5e7f49c868947abec076b8e22cfcc0725c019c4b81c80064",
    "producedBy": "bafkreiaifjakzdnf7tlifcp3n3pyqx7xaby6exvs243mepavykfisbkdpy",
    "role": "corridor"
   },
@@ -483,11 +478,11 @@
    "role": "plot"
   },
   {
-   "areaM2": 803.382819,
+   "areaM2": 803.382331,
    "fromParcelIds": [
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:81c3ea5339a91b1dfcd686396a8035b085037797d63aa5805daccb4187d37b49",
+   "hash": "piece1-sha256:4670dcefb15dfa7a494268361d22986fca3fb2c6785cf9ba4720fd57b0d57c9a",
    "producedBy": "bafkreihr63cl5f4v3btg3ub6krdvbujrzjjdxc47xhmdwymgmobxqfjyya",
    "role": "plot"
   },
@@ -546,20 +541,20 @@
    "role": "plot"
   },
   {
-   "areaM2": 625.89157,
+   "areaM2": 625.8911,
    "fromParcelIds": [
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:62515332d3e152aeca51efb7d1611953ba246483eefdad1d94796b752060a9c0",
+   "hash": "piece1-sha256:e812a04950a875dc12d26b05e8a651cf7e8761fd3e8c6c3df17ea5f6b4d0b19d",
    "producedBy": "bafkreiavskzdicpyprgeazsztbf6xwtbbpmoyby3bkqlr32tpk4zklwvse",
    "role": "plot"
   },
   {
-   "areaM2": 610.174231,
+   "areaM2": 610.173521,
    "fromParcelIds": [
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:6a23a8420d5036350df77c5f603495be12b13be4d2f40efc99baabbbdc765bc1",
+   "hash": "piece1-sha256:d0e0f4c9a06c9473fcff5c4ffa11f55031d1b2dd5be63691f7d2bf4a5f52c9f4",
    "producedBy": "bafkreihr63cl5f4v3btg3ub6krdvbujrzjjdxc47xhmdwymgmobxqfjyya",
    "role": "plot"
   },
@@ -591,11 +586,11 @@
    "role": "plot"
   },
   {
-   "areaM2": 462.61586,
+   "areaM2": 462.616675,
    "fromParcelIds": [
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:7859938faea386516a61dfb6af8dac7d3db4ec999951db23037bbd3d8129c5c3",
+   "hash": "piece1-sha256:350ca0f75bfd665fdc2acf0d185ffed2758e976472205f81b01652c7334668f4",
    "producedBy": "bafkreicadqgcktlrvf2e6akoj23fgjbz2odx36jk6rcl6rvgqvm6mmj3ce",
    "role": "plot"
   },
@@ -609,29 +604,29 @@
    "role": "plot"
   },
   {
-   "areaM2": 424.432664,
+   "areaM2": 424.432492,
    "fromParcelIds": [
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:37033260b59fa41661e3991c4a74f09684a4323789cf98764958f526d7693d50",
+   "hash": "piece1-sha256:2e6bd17cbea4d07f6eb202295f36299fa7bfb7f8a572a8f600d78d99cf11d96a",
    "producedBy": "bafkreiavskzdicpyprgeazsztbf6xwtbbpmoyby3bkqlr32tpk4zklwvse",
    "role": "plot"
   },
   {
-   "areaM2": 424.432139,
+   "areaM2": 424.431856,
    "fromParcelIds": [
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:fa419affed13a89bab0946539ea15b9feaa70b40d0641fbada90510dad25f30d",
+   "hash": "piece1-sha256:c912f726a100dffa6322b3bbf6a7288f724b2cab1f6ab9da608b53513ecdcba7",
    "producedBy": "bafkreihr63cl5f4v3btg3ub6krdvbujrzjjdxc47xhmdwymgmobxqfjyya",
    "role": "plot"
   },
   {
-   "areaM2": 424.305081,
+   "areaM2": 424.304331,
    "fromParcelIds": [
     "HR-335550-1791/69"
    ],
-   "hash": "piece1-sha256:415bfc12024861cc45bbc3426ea6145a2690f3c8eb06272ca552c11164c708e3",
+   "hash": "piece1-sha256:a329d3df7402679caa502933fbeb6579c4157a2eb7a3a24b7b47c05616ecfac6",
    "producedBy": "bafkreid3lq246tj4n2gzbnigz34zcc3fxz5sqqkswh4owteeyucj7csloa",
    "role": "plot"
   },
@@ -686,7 +681,7 @@
    "role": "plot"
   },
   {
-   "areaM2": 2198.263985,
+   "areaM2": 2198.249796,
    "fromParcelIds": [
     "HR-335550-1791/69",
     "HR-335550-1908/1",
@@ -695,8 +690,8 @@
     "HR-335550-1967/1",
     "HR-335550-4302/4"
    ],
-   "hash": "piece1-sha256:b7fee80ed9638910234fd15b0cae62785cbcd4ff121fae0c7b5a05b38f1cd71a",
-   "producedBy": "bafkreigymc35sb3i37amstuzhxdnwzmgondlqnyrnjn4olihino4rl5a3m",
+   "hash": "piece1-sha256:533f3ce2c98fd12c3fb6fdfbc86c030858e071ddb700f9ac950c9de530bd6cf2",
+   "producedBy": "bafkreic4iiqrq63bpeb4mvyuunu6qblzpykjc3g5cc7iobsacdnbpkivm4",
    "role": "parcel"
   },
   {
@@ -767,13 +762,13 @@
    "role": "plot"
   },
   {
-   "areaM2": 952.971561,
+   "areaM2": 893.410741,
    "fromParcelIds": [
     "HR-335550-1791/69",
     "HR-335550-1967/2"
    ],
-   "hash": "piece1-sha256:3d8d856554c16ecb2c898a76828e38c7e59256a45a79871e7141c83e3986b5e5",
-   "producedBy": "bafkreidn2hgzqjznsnys7pyu3f76css667htgdquigv2qqlt2bbm4wm5fq",
+   "hash": "piece1-sha256:b8f3eb7b2abe883faea67396eacb84173767a92ddecfd26122443348654dea29",
+   "producedBy": "bafkreifpurvmhe445zbijclzw3g7tbzm6xfpsfr34rjvmuyonkyxvmltga",
    "role": "parcel"
   },
   {
@@ -827,14 +822,13 @@
    "role": "plot"
   },
   {
-   "areaM2": 2119.404935,
+   "areaM2": 2120.568544,
    "fromParcelIds": [
     "HR-335550-1804/5",
     "HR-335550-1813/1",
     "HR-335550-1813/2",
     "HR-335550-1813/3",
     "HR-335550-1813/4",
-    "HR-335550-1813/6",
     "HR-335550-1813/8",
     "HR-335550-1813/9",
     "HR-335550-1813/23",
@@ -843,8 +837,8 @@
     "HR-335550-4302/4",
     "HR-335550-4374"
    ],
-   "hash": "piece1-sha256:750054ac380409cf54be68e87e738cc4bcda9164b05b0f61621b939b57bf8b86",
-   "producedBy": "bafkreiavs4jgnkcebsr7day223e6nbec3au4t2tkxaweg75v56g6prxeui",
+   "hash": "piece1-sha256:e9b5e602a859a5f8574ff29919b6f32cb25876ad5248c035ae2755a2b75b1350",
+   "producedBy": "bafkreifkilyeagfqrlvbhodj6dyjz5psponqdznjwxdvyrwxmq2a7odx3m",
    "role": "parcel"
   },
   {
@@ -857,11 +851,11 @@
    "role": "corridor"
   },
   {
-   "areaM2": 517.40551,
+   "areaM2": 517.406705,
    "fromParcelIds": [
     "HR-335550-1813/3"
    ],
-   "hash": "piece1-sha256:d6e0b8ca9a5df96a3cf28f05d5c4e0c50ea5ad60c06eb9382bed058ba0043560",
+   "hash": "piece1-sha256:57821135dd25b21c5d17ae467ab9f4ee32e4abd39143129153fe14abcb86e741",
    "producedBy": "bafkreiaifjakzdnf7tlifcp3n3pyqx7xaby6exvs243mepavykfisbkdpy",
    "role": "corridor"
   },
@@ -911,11 +905,11 @@
    "role": "corridor"
   },
   {
-   "areaM2": 1332.739728,
+   "areaM2": 1332.741317,
    "fromParcelIds": [
     "HR-335550-1908/1"
    ],
-   "hash": "piece1-sha256:0c86fd90a09eefae592fd8ee738b92bee2da4fe866cc7768583195baf212ae43",
+   "hash": "piece1-sha256:bbb24fee79cee99b67bc90ddf02976db9c9c8390c8b8a05330ebd411a350b429",
    "producedBy": "bafkreiaifjakzdnf7tlifcp3n3pyqx7xaby6exvs243mepavykfisbkdpy",
    "role": "corridor"
   },

@@ -14,6 +14,7 @@ import {
     borovjeState, officialPlan, urbanBlocksPlan
 } from '../../restatements/upu-borovje/borovje-designs.mjs';
 import { planAgreement, planObjects } from '../scripts/lib/restatement-publish.mjs';
+import geometryTolerances from '../../frontend/js/geometry-tolerances.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const DIR = path.join(ROOT, 'restatements', 'upu-borovje');
@@ -22,6 +23,7 @@ const snap = data('cadastral-snap.json');
 const fit = data('streets-fit.json');
 const { footprints } = data('street-footprints.json');
 const feature = geometry => turf.feature(geometry);
+const { withoutHairlines } = geometryTolerances;
 const area = geometry => turf.area(feature(geometry));
 const plotsOf = state => state.layouts.flatMap(layout => layout.plots);
 const BUILDING_KEYS = Array.from({ length: 11 }, (_, index) => `m1-${index + 1}`);
@@ -197,6 +199,28 @@ describe('borovjeState', () => {
             expect(touching, `${plot.key} beside the lanes`).toBe(true);
         });
         v3.parks.forEach(park => expect(park.geometry, park.key).toEqual(fit.members[park.key].geometry));
+    });
+
+    it('version 3: no plot keeps a hairline or touches itself, and a ribbon that would stick out of a plot stays with its parcel', async () => {
+        const v3 = await stateAt(3);
+        const shapes = v3.layouts.flatMap(layout => [[`${layout.key} pool`, layout.pool], ...layout.plots.map(plot => [plot.key, plot.geometry])]);
+        expect(shapes.length).toBeGreaterThan(20);
+        for (const [name, geometry] of shapes) {
+            // The app's own rule for a live parcel: the same object back means nothing was cut away.
+            expect(withoutHairlines(geometry), `${name} keeps a hairline`).toBe(geometry);
+            expect(geometry.coordinates, `${name} has a hole`).toHaveLength(1);
+            expect(turf.kinks(feature(geometry)).features, `${name} crosses itself`).toHaveLength(0);
+        }
+        // The ribbon round the transformer cell at the collector's north-east end: park Z1-4 ends at the road.
+        const ribbons = fit.leftWithItsParcel.filter(piece => piece.sliver && piece.m2 >= 10);
+        expect(ribbons.map(piece => Math.round(piece.m2))).toEqual([61]);
+        const inRibbon = turf.point(ribbons[0].at);
+        for (const plot of plotsOf(v3)) expect(turf.booleanPointInPolygon(inRibbon, feature(plot.geometry)), `${plot.key} takes the ribbon`).toBe(false);
+        const park = plotsOf(v3).find(plot => plot.key === 'z1-4');
+        const eastEnd = turf.point(park.geometry.coordinates[0].reduce((east, point) => (point[0] > east[0] ? point : east)));
+        const lanes = turf.polygonToLine(feature(v3.roads.find(road => road.key === 'ulice').definition.polygon));
+        const toLanes = Math.min(...turf.flatten(lanes).features.map(line => turf.pointToLineDistance(eastEnd, line, { units: 'meters' })));
+        expect(toLanes).toBeLessThan(0.05);
     });
 });
 
@@ -413,13 +437,16 @@ describe('the scripts\' command lines (dry runs and usage only)', () => {
         expect(result.stdout).toContain('plan 1/1 borovje-urbani-blokovi "Borovje – urbani blokovi": 14 designs\n');
         const plan = await urbanBlocksPlan();
         const objects = planObjects(plan);
-        // The committed ground file was captured over exactly these designs: the plan's 33 parcels and the nine on Bionde.
+        // The committed ground file was captured over exactly these designs: the plan's 33 parcels and the
+        // eight house lots on Bionde outside it, and no crumb of a neighbour (a square that kept a ribbon
+        // beside the transformer cell took 0.02 m² of parcel 1813/6).
         const ground = JSON.parse(fs.readFileSync(path.join(DIR, 'ground', 'borovje-urbani-blokovi.json'), 'utf8'));
         expect(ground.designCids).toEqual(objects.map(object => object.cid));
-        expect(ground.inputs).toHaveLength(42);
+        expect(ground.inputs).toHaveLength(41);
+        expect(ground.inputs.map(input => input.parcelId)).not.toContain('HR-335550-1813/6');
         expect(ground.openGroundM2).toBe(0);
         const agreement = planAgreement(plan, objects, ground);
-        expect(result.stdout).toContain(`borovje-urbani-blokovi: agreement ${agreement.cid} "Borovje – urbani blokovi" over 14 designs, 42 input parcels, ${ground.outputs.length} outputs`);
+        expect(result.stdout).toContain(`borovje-urbani-blokovi: agreement ${agreement.cid} "Borovje – urbani blokovi" over 14 designs, 41 input parcels, ${ground.outputs.length} outputs`);
     }, 120_000);
 
     it('snap-to-cadastre.mjs, fit-streets.mjs and urban-blocks.mjs print their usage and touch nothing without a step', () => {

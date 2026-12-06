@@ -58,6 +58,8 @@ const tigroviAt = v => {
     return a[0] + (b[0] - a[0]) * (v - a[1]) / (b[1] - a[1]);
 };
 const STREET_WIDTH = 12;
+// A park or square keeps no part narrower than this (fit-streets.mjs RULE.SLIVER_M, the same measure).
+const SLIVER_M = 3;
 const HALF = STREET_WIDTH / 2;
 const STREET_PROFILE = Object.freeze({ strips: [
     { type: 'sidewalk', width: 3 },
@@ -279,8 +281,9 @@ async function compute() {
         await q(`INSERT INTO geo SELECT 'existing', 'given', ST_Union(ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON(j), 4326), 3765)) FROM unnest($1::text[]) j`, [existing.map(lot => JSON.stringify(lot.geometry))]);
         for (const lot of existing) await q(`INSERT INTO geo SELECT $1, 'existing', ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON($2), 4326), 3765)`, [`p:${lot.number}`, JSON.stringify(lot.geometry)]);
         // The ground: what the official plan takes (its outline, without the hairline slits between its
-        // members) and the existing lots.
-        await q(`INSERT INTO geo SELECT 'site', 'given', ST_Buffer(ST_Buffer(ST_Union(ST_MakePolygon(ST_ExteriorRing(o.g)), (SELECT g FROM geo WHERE k = 'existing')), 1.5, 'join=mitre'), -1.5, 'join=mitre')
+        // members) and the existing lots. A rounded street corner the app gives as a part of its own may
+        // touch the rest only by a hair: every part's outline counts, and the closing joins them.
+        await q(`INSERT INTO geo SELECT 'site', 'given', ST_Buffer(ST_Buffer(ST_Union((SELECT ST_Union(ST_MakePolygon(ST_ExteriorRing(d.geom))) FROM ST_Dump(o.g) d), (SELECT g FROM geo WHERE k = 'existing')), 1.5, 'join=mitre'), -1.5, 'join=mitre')
             FROM (SELECT ST_Transform(ST_UnaryUnion(ST_Collect(ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(j), 4326)))), 3765) AS g FROM unnest($1::text[]) j) o`, [official]);
         // The app gives a rounded street corner as a part of its own, edge to edge with the rest: one shape here.
         const { rows: [lanes] } = await q(`INSERT INTO geo SELECT 'lanes', 'given', ST_Buffer(ST_Buffer(ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON($1), 4326), 3765), 0.02, 'join=mitre'), -0.02, 'join=mitre')
@@ -292,8 +295,10 @@ async function compute() {
         const piece = async (item, kind) => {
             const clip = kind === 'block' ? 'o.g' : `ST_Intersection(o.g, (SELECT g FROM geo WHERE k = 'site'))`;
             // Opened by 5 cm: a hairline left where two cuts meet is not part of the piece. A block with
-            // existing lots then takes them in whole, in their registered lines.
-            const opened = `ST_Buffer(ST_Buffer(ST_Difference(${clip}, (SELECT g FROM geo WHERE k = 'cut')), -0.05, 'join=mitre mitre_limit=10'), 0.05, 'join=mitre mitre_limit=10')`;
+            // existing lots then takes them in whole, in their registered lines. A park or square follows
+            // the plan's edge, which has notches: it keeps nothing narrower than SLIVER_M beside one.
+            const r = kind === 'block' ? 0.05 : SLIVER_M / 2;
+            const opened = `ST_Buffer(ST_Buffer(ST_Difference(${clip}, (SELECT g FROM geo WHERE k = 'cut')), -${r}, 'join=mitre mitre_limit=10'), ${r}, 'join=mitre mitre_limit=10')`;
             const whole = item.fixed ? `ST_Union(ST_Snap(${opened}, (SELECT g FROM geo WHERE k = 'existing'), 0.05), (SELECT g FROM geo WHERE k = 'existing'))` : opened;
             const { rows } = await q(`WITH o AS (SELECT ST_GeomFromText($2, 3765) AS g),
                 parts AS (SELECT ST_RemoveRepeatedPoints((ST_Dump(${whole})).geom, 0.005) AS g FROM o)

@@ -161,7 +161,7 @@ outlines of sheet 4 draw them, and fits the streets between them:
 - **Plots and parks as drawn.** `extract-plan.py --step plots` closes the sheet-4 outlines (and the sheet-1
   zone lines where a park meets a plot) into faces, keeps each face that holds a building or a park, and
   writes `data/plots.geojson` and `data/parks.geojson`. `fit-streets.mjs --compute` takes each one inside
-  the plan's extent and off the lanes, keeping no part narrower than 1.5 m.
+  the plan's extent and off the lanes, keeping no part narrower than 3 m.
 - **Streets on their bands.** Each IS-1/IS-2 stretch is moved onto the middle of the band between the
   traced plots and parks beside it (the centred shift at each end is recorded per stretch). IS-2 north
   ends at the R2 corner, since the R2 tail is park. Each street's land is exactly the ground its lanes
@@ -180,9 +180,15 @@ outlines of sheet 4 draw them, and fits the streets between them:
 - **The strips beside the lanes are plots of their own.** Where a plot's drawn edge stops short of the
   lanes, the strip between them is a plot in that layout (`ul-<layout>-<n>`, "Ulični pojas"), and a
   paving design on it says what it is used for. A crack between two traced outlines joins the park beside it, or the plot
-  when there is none; a sliver narrower than 1.5 m throughout joins the outline it runs along. A
-  leftover whose only neighbour is the plan's edge (between the collector and the gardens south of it)
-  stays with its cadastral parcel.
+  when there is none; a sliver narrower than 1.5 m throughout, or a crumb under 1 m², joins the outline
+  it runs along. A leftover whose only neighbour is the plan's edge (between the collector and the
+  gardens south of it) stays with its cadastral parcel.
+- **No plot or park keeps a sliver.** A crack joins a plot only where the plot stays free of parts
+  narrower than 3 m: the part that would stick out past a corner is offered to the next plot beside it
+  and otherwise stays with its cadastral parcel (the ribbon round the transformer cell at the
+  collector's north-east end, 61 m², so park Z1-4 ends at the road). The fit refuses a plot or park
+  with more than 3 m² narrower than 3 m, with a slit, or with an outline that touches itself, and
+  removes hairlines by the app's own rule (`withoutHairlines`, `docs/geometry-tolerances.md`).
 
 ```
 node fit-streets.mjs --export-v2 ../../tmp/borovje-v2.json      # version 2 plots, parks and streets, to seed the trace
@@ -191,9 +197,9 @@ node fit-streets.mjs --capture --app <app url> [--api <api>]   # version 3 stree
 node fit-streets.mjs --compute                                 # plots, parks, footprints + local cadastre → data/streets-fit.json
 ```
 
-Result: lanes 13,232 m²; six strip plots, 874 m²; 32 cracks and slivers (837 m²) joined to the
-plot or park beside them; 1,043 m² stays with its cadastral parcel, most of it the strip south of the
-collector. All three layouts, both streets and all six parks change; the agreement takes 33 parcels and
+Result: lanes 13,232 m²; six strip plots, 890 m²; 42 cracks, slivers and crumbs (779 m² in 50 parts)
+joined to the plot or park beside them; 1,103 m² stays with its cadastral parcel, most of it the strip
+south of the collector. The parks come to 17,522 m². All three layouts, both streets and all six parks change; the agreement takes 33 parcels and
 derives 47 outputs.
 
 A corrected design is a new design object, so a new CID: the corrections are folded into the published
@@ -231,6 +237,7 @@ node urban-blocks.mjs --compute [--draw <file.geojson>]         # blocks, lots, 
 `capture-footprints.mjs` is the footprint capture both `fit-streets.mjs` and `urban-blocks.mjs` use. The
 geometry is computed once in local PostGIS and committed; `borovje-designs.mjs` builds the designs from it.
 
-Result: lanes 19,080 m², blocks 33,554 m², parks 17,621 m² (the plan: 17,677 m²), square 953 m²; 46 new
+Result: lanes 19,080 m², blocks 33,554 m², parks 17,622 m² (the plan: 17,522 m²), square 893 m²; 46 new
 buildings with 82,632 m² of floor area (the plan: 82,103 m²), and 5,262 m² allowed on the nine existing
-lots. The agreement takes 42 parcels: the plan's 33 and the nine of the row.
+lots. A park or the square keeps no part narrower than 3 m beside a notch in the plan's edge. The
+agreement takes 41 parcels: the plan's 33 and the eight of the row outside it.
