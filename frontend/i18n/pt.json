@@ -2665,7 +2665,7 @@
             "byParcel": "Por lote",
             "byParcelNote": "O que construir em cada lote renderia, aos preços acima.",
             "noParcel": "Fora de lote",
-            "unknown": "Fora dos totais: {{count}} lotes onde a altura de um edifício novo ou existente é desconhecida."
+            "unknown": "Um total que mostra — não é conhecido: {{count}} lotes não podem ser avaliados porque falta um preço ou a altura de um edifício novo ou existente neles é desconhecida."
         }
     },
     "workspace": {

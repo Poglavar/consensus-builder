@@ -32,11 +32,19 @@ describe('plan money by plot', () => {
         expect(rows[2].totalCost).toBe(600 * 3100 + 90 * 7000);
     });
 
-    it('keeps a plot unknown while a building on it states no height, and leaves it out of the totals', () => {
+    it('keeps a plot unknown while a building on it states no height, and the totals that depend on it unknown', () => {
         const { rows, total } = plotMoney({ plots: [plots[0], { parcelId: 'E', landAreaM2: 0, replacedFloorAreaM2: 0, buildings: [{ gfaM2: 200, keptGfaM2: null, extended: true }] }],
             prices, newBuildMoney });
         expect(rows[1]).toMatchObject({ parcelId: 'E', addedFloorAreaM2: null, value: null, profit: null });
-        expect(total).toMatchObject({ profit: 80 * 3900, unknown: 1 });
+        // Never the sum of the plots that could be priced: Plan stats reads the same plan as not known.
+        expect(total).toEqual({ addedFloorAreaM2: null, value: null, totalCost: null, profit: null, unknown: 1 });
+    });
+
+    it('keeps the totals every plot can answer: the value is known where only a cleared building has no height', () => {
+        const cleared = { parcelId: 'F', landAreaM2: 300, replacedFloorAreaM2: null, buildings: [{ gfaM2: 500 }] };
+        const { rows, total } = plotMoney({ plots: [plots[0], cleared], prices, newBuildMoney });
+        expect(rows[1]).toMatchObject({ addedFloorAreaM2: 500, value: 500 * 7000, totalCost: null, profit: null });
+        expect(total).toEqual({ addedFloorAreaM2: 580, value: 580 * 7000, totalCost: null, profit: null, unknown: 1 });
     });
 
     it('leaves the money unknown without a price, never 0', () => {

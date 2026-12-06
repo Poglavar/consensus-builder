@@ -1101,6 +1101,16 @@ describe('agreement Money tab', () => {
         expect(facts['Neighbours’ compensation']).toBeUndefined();
     });
 
+    it('reads the cost and profit of the whole plan as not known while one parcel cannot be priced, never the sum of the rest', () => {
+        const partial = { at: result.at, plots: [...result.plots, { parcelId: 'P3', landAreaM2: 300, replacedFloorAreaM2: null, buildings: [{ gfaM2: 500 }] }] };
+        const $ = load(panel.moneyHtml({ agreement: vote(), money: { status: 'ready', result: partial }, prices, newBuildMoney }, tr));
+        const facts = Object.fromEntries($('.agreement-panel-facts > div').map((_i, div) => [[$(div).find('dt').text(), $(div).find('dd').text()]]).get());
+        expect(facts['Sales value']).toBe(money(720 * 7000));
+        expect(facts['All-in cost']).toBe('—');
+        expect(facts['Profit']).toBe('—');
+        expect($('[data-agreement-money-unknown]').text()).toContain('1 parcels cannot be priced');
+    });
+
     it('takes the neighbours’ compensation, at the loss assumed for each plot, off the profit', () => {
         const affected = [{ parcelId: 'N1', effect: 'compensation', considerationCents: null, rights: [], readings: [] }];
         const html = panel.moneyHtml({ agreement: vote({ affected }), money: { status: 'ready', result }, prices, newBuildMoney, lossCentsOf: id => (id === 'N1' ? 1000000 : null) }, tr);

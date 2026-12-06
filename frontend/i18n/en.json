@@ -9155,7 +9155,7 @@
             "byParcel": "By parcel",
             "byParcelNote": "What building on each parcel would make, at the prices above.",
             "noParcel": "On no parcel",
-            "unknown": "Not in the totals: {{count}} parcels where the height of a new or existing building is not known."
+            "unknown": "A total that reads — is not known: {{count}} parcels cannot be priced, because a price is missing or the height of a new or existing building there is not known."
         }
     },
     "neighbourEffects": {

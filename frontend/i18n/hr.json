@@ -9206,7 +9206,7 @@
             "byParcel": "Po čestici",
             "byParcelNote": "Koliko bi gradnja na svakoj čestici donijela po gornjim cijenama.",
             "noParcel": "Ni na jednoj čestici",
-            "unknown": "Nije u zbroju: {{count}} čestica na kojima nije poznata visina nove ili postojeće zgrade."
+            "unknown": "Zbroj uz koji piše — nije poznat: {{count}} čestica ne može se procijeniti jer nedostaje cijena ili nije poznata visina nove ili postojeće zgrade na njima."
         }
     },
     "neighbourEffects": {

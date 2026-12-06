@@ -989,7 +989,7 @@
             tr('agreement.estimate.value', 'Sales value'), tr('threeMode.parcelPanel.allInCost', 'All-in cost'), tr('threeMode.parcelPanel.profit', 'Profit')],
         rows.map(row => [row.parcelId === null ? tr('agreement.estimate.noParcel', 'On no parcel') : String(row.parcelId), area(row.addedFloorAreaM2),
             amount(row.value), amount(row.totalCost), amount(row.profit)]), ' data-agreement-money-table');
-        const unknown = total.unknown ? `<p class="agreement-panel-meta" data-agreement-money-unknown>${esc(tr('agreement.estimate.unknown', 'Not in the totals: {{count}} parcels where the height of a new or existing building is not known.', { count: total.unknown }))}</p>` : '';
+        const unknown = total.unknown ? `<p class="agreement-panel-meta" data-agreement-money-unknown>${esc(tr('agreement.estimate.unknown', 'A total that reads — is not known: {{count}} parcels cannot be priced, because a price is missing or the height of a new or existing building there is not known.', { count: total.unknown }))}</p>` : '';
         return note + button
             + sectionHtml(tr('agreement.estimate.assumed', 'Prices assumed'), factsHtml(priceFacts))
             + sectionHtml(tr('agreement.estimate.total', 'Whole plan'), factsHtml(facts) + unknown)

@@ -2665,7 +2665,7 @@
             "byParcel": "Par parcelle",
             "byParcelNote": "Ce que rapporterait la construction sur chaque parcelle, aux prix ci-dessus.",
             "noParcel": "Hors parcelle",
-            "unknown": "Hors totaux : {{count}} parcelles où la hauteur d’un bâtiment nouveau ou existant est inconnue."
+            "unknown": "Un total qui affiche — n’est pas connu : {{count}} parcelles ne peuvent pas être chiffrées, faute d’un prix ou de la hauteur d’un bâtiment nouveau ou existant."
         }
     },
     "workspace": {

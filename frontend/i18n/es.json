@@ -9183,7 +9183,7 @@
             "byParcel": "Por parcela",
             "byParcelNote": "Lo que rendiría construir en cada parcela, a los precios de arriba.",
             "noParcel": "Fuera de parcela",
-            "unknown": "Fuera de los totales: {{count}} parcelas donde no se conoce la altura de un edificio nuevo o existente."
+            "unknown": "Un total que muestra — no se conoce: {{count}} parcelas no se pueden valorar porque falta un precio o no se conoce la altura de un edificio nuevo o existente en ellas."
         }
     },
     "neighbourEffects": {

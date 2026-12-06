@@ -31,9 +31,11 @@
     // devCharge } per m² (saleTax a share). newBuildMoney: CityMoney.newBuildMoney.
     // Returns { rows, total }: a row per plot that builds or buys something, { parcelId, buildings,
     // addedFloorAreaM2, value, totalCost, profit } (null where unknown, never 0), and the total of every
-    // plot whose money is known, with `unknown` counting the rows that are not. The money is linear in
-    // floor area and per plot, so the total is what newBuildMoney gives the whole plan; a plot the plan
-    // only grazes counts in it without a row of its own.
+    // plot. A total is known only when every plot's part of it is: one plot of unknown cost leaves the
+    // plan's cost and profit unknown (null), as Plan stats reads the same plan, never a sum of the rest;
+    // `unknown` counts the plots with an unknown amount. The money is linear in floor area and per plot,
+    // so the total is what newBuildMoney gives the whole plan; a plot the plan only grazes counts in it
+    // without a row of its own.
     function plotMoney({ plots = [], prices = {}, newBuildMoney, constructionTaxIncluded = false } = {}) {
         if (typeof newBuildMoney !== 'function') throw new Error('PlanMoney.plotMoney: newBuildMoney is required');
         const rows = [], counted = [];
@@ -50,11 +52,10 @@
             counted.push(row);
             if (!grazed) rows.push(row);
         }
-        const known = counted.filter(row => finite(row.profit) && finite(row.value) && finite(row.totalCost));
-        // Nothing known is no total (null), never 0.
-        const sum = key => (counted.length && !known.length ? null : known.reduce((total, row) => total + (row[key] || 0), 0));
-        return { rows, total: { addedFloorAreaM2: sum('addedFloorAreaM2'), value: sum('value'), totalCost: sum('totalCost'), profit: sum('profit'),
-            unknown: counted.length - known.length } };
+        const AMOUNTS = ['addedFloorAreaM2', 'value', 'totalCost', 'profit'];
+        const sum = key => (counted.every(row => finite(row[key])) ? counted.reduce((total, row) => total + row[key], 0) : null);
+        return { rows, total: { ...Object.fromEntries(AMOUNTS.map(key => [key, sum(key)])),
+            unknown: counted.filter(row => AMOUNTS.some(key => !finite(row[key]))).length } };
     }
 
     // The compensation an agreement's neighbours receive, in cents: a fixed payment as stated, a payment

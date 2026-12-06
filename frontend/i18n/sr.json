@@ -9206,7 +9206,7 @@
             "byParcel": "Po parceli",
             "byParcelNote": "Koliko bi gradnja na svakoj parceli donela po gornjim cenama.",
             "noParcel": "Ni na jednoj parceli",
-            "unknown": "Nije u zbiru: {{count}} parcela na kojima nije poznata visina nove ili postojeće zgrade."
+            "unknown": "Zbir uz koji piše — nije poznat: {{count}} parcela ne može da se proceni jer nedostaje cena ili nije poznata visina nove ili postojeće zgrade na njima."
         }
     },
     "neighbourEffects": {
