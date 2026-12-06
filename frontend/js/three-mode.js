@@ -4800,6 +4800,22 @@
         return corridorLaneMaterials[key];
     }
 
+    // A junction's asphalt: the driving lane's own surface, drawn in front of whatever lies a hair
+    // under it. On terrain a road's footways are ruled along its formation and run on under the
+    // junction's sheet, a centimetre below it; from a few hundred metres that is less than the depth
+    // buffer resolves, and the footway flickers through. The offset decides it for the sheet.
+    function corridorJunctionAsphaltMaterial() {
+        const key = 'driving:junction';
+        if (!corridorLaneMaterials[key]) {
+            const material = corridorLaneMaterial('driving').clone();
+            material.polygonOffset = true;
+            material.polygonOffsetFactor = -4;
+            material.polygonOffsetUnits = -4;
+            corridorLaneMaterials[key] = material;
+        }
+        return corridorLaneMaterials[key];
+    }
+
     // ---------------------------------------------------------------------------
     // Self-crossing strips
     //
@@ -5292,7 +5308,7 @@
     // sheet just above the strips it covers, the footway corners as kerb-high slabs in their own
     // footway's material, then the paint — stop lines and zebras.
     function addCorridorJunctions3D(targetGroup, junctions, terrainHeightAt) {
-        const asphalt = corridorLaneMaterial('driving');
+        const asphalt = corridorJunctionAsphaltMaterial();
         const white = new THREE.MeshBasicMaterial({ color: 0xffffff });
         junctions.forEach(junction => ownedByDesigns([targetGroup], junction.corridorIds, () => {
             const center = latLngToXY(junction.lat, junction.lng);
@@ -5760,7 +5776,13 @@
         const terrainReferences = options.terrainReferences instanceof Map
             ? options.terrainReferences : new Map();
 
-        const renderFlatSurface = function (points, entry) {
+        // `junctions`: the junctions this road meets. A raised strip (footway, verge, median) stops
+        // where a junction paints, as on the 2D map (corridor-junction-paint.js): its top is a
+        // centimetre under the junction's asphalt sheet, closer than the depth buffer tells apart
+        // from a few hundred metres, so a slab left under the sheet flickers through it. Flat lanes
+        // lie well below the sheet and run on under it.
+        const renderFlatSurface = function (points, entry, junctions) {
+            const junctionPaint = (Array.isArray(junctions) && junctions.length && window.__corridorJunctionPaint) || null;
             const flatStrips = (entry.taper && typeof buildCorridorPieceStrips === 'function')
                 ? buildCorridorPieceStrips({ ...entry, points }, entry.frame)
                 : buildCorridorStrips([points], entry.profile, entry.frame);
@@ -5778,8 +5800,14 @@
                             corridorRibbonMaterial(strip.type, strip.paving), strip.type);
                         return;
                     }
+                    let feature = corridorStripToFeature(meshPolygon);
+                    if (kerb > 0 && junctionPaint) {
+                        const left = junctionPaint.clipGeometry(feature.geometry, junctions);
+                        if (!left) return;
+                        feature = { ...feature, geometry: left };
+                    }
                     corridorStripMeshes3D(
-                        corridorStripToFeature(meshPolygon),
+                        feature,
                         corridorLaneMaterial(strip.type, strip.paving),
                         CORRIDOR_STRIP_Z,
                         kerb
@@ -5992,7 +6020,7 @@
                     } else {
                         // NoData is never treated as z=0. If a bounded profile cannot be formed, this
                         // one run retains the established flat rendering instead of diving to datum.
-                        renderFlatSurface(points, entry);
+                        renderFlatSurface(points, entry, corridorJunctions);
                     }
                     const decorations = (!entry.taper && typeof buildCorridorDecorations === 'function')
                         ? buildCorridorDecorations([points], entry.profile, frame) : [];
