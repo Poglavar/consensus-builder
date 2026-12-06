@@ -84,6 +84,9 @@ const SOURCE_DOWN_STREETS = 40;
 // Height survey reads: the gap between requests, the wait after a refusal for asking too often, and the widest
 // window (a 0.01° cell is about 700 m by 1,100 m).
 const HEIGHT_GAP_MS = 3000;
+// --refresh-facts asks the shared API for every kept building again; it allows a client 600 requests an hour (cadastre-data
+// buildings/routes.js factsLimiter), so a request of 200 buildings every FACTS_GAP_MS stays under it.
+const FACTS_GAP_MS = 6500;
 const HEIGHT_COOL_MS = 90000;
 const HEIGHT_WINDOW_M = 1200;
 const fetchOnce = globalThis.fetch;
@@ -202,6 +205,8 @@ async function main() {
             try {
                 const { buildings, changed } = await refreshCellFacts(file);
                 refreshed.cells++; refreshed.buildings += buildings; refreshed.changed += changed;
+                // Paced under the shared API's hourly limit: one gap per request the cell took (200 buildings each).
+                await new Promise(resolve => setTimeout(resolve, FACTS_GAP_MS * Math.ceil(buildings / 200)));
                 if (refreshed.cells % 25 === 0) log(`facts refreshed: ${refreshed.cells} cells, ${refreshed.buildings} buildings, ${refreshed.changed} build dates changed · cell ${index + 1}/${cells.length}`);
             } catch (err) { refreshed.failed++; log(`cell ${cell.key}: its facts could not be read again (${err.message}); left as it was`); }
             continue;

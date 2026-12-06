@@ -141,9 +141,10 @@ Mallory Gardens in Barnet (22 of 22, built 1967–75) and Chelmsford Avenue in H
    who backs a proposal shares its link (the share buttons) and takes it to a council by email
    (the owner's decision of 4 December 2026). Open within it:
    - Where a random borough's facts come from. Build dates come from energy certificates, read for
-     all of England and Wales from the certificate tiles of the shared API; the borough checks of
-     Havering, Harrow and Barnet read an export of the earlier database rows and move to the tiles
-     before a fourth borough. A borough's street checks take 1–9 hours on valhalla (Harrow,
+     all of England and Wales from the certificate tiles of the shared API, through the city's
+     building fact sources. The borough checks of Havering, Harrow and Barnet were dated before the
+     tiles existed and are read again from them with the area estimate's `--refresh-facts`, which
+     checks again the streets whose dates changed. A borough's street checks take 1–9 hours on valhalla (Harrow,
      809 streets: 42 min; Havering, 1,554: 4.3 h; Barnet, 2,555: 8.7 h), on top of reading its
      plots and heights; one chosen street then takes about ten seconds to check.
    - Who may publish under the bot's name. A record's author is text its publisher wrote, so
