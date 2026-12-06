@@ -16,6 +16,9 @@ on:
       - 'docs/planning-usage-and-diagnostics.md'
 permissions:
   contents: read
+concurrency:
+  group: planning-diagnostics-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   diagnostics:
     runs-on: ubuntu-24.04
@@ -40,9 +43,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: |
-            backend/package-lock.json
-            e2e/package-lock.json
+          cache-dependency-path: backend/package-lock.json
       - name: Install locked dependencies
         run: npm ci
         working-directory: backend
@@ -59,12 +60,3 @@ jobs:
           test/share-plan-panel-contract.test.js test/busy-control.test.js
           --pool=threads --maxWorkers=2
         working-directory: backend
-      - name: Install locked browser dependencies
-        run: npm ci
-        working-directory: e2e
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-        working-directory: e2e
-      - name: File and redacted diagnostic download browser flows
-        run: npx playwright test --config=playwright.plan-file.config.ts
-        working-directory: e2e

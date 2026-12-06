@@ -8,10 +8,12 @@ and which parties or systems must be trusted.
 
 | Program | Address | Role | Schema |
 |---|---|---|---|
-| ParcelNFT | [`4zad…kV1`](https://explorer.solana.com/address/4zadC1FgWPQLv6qv66mjEBthBqTvrmxL5oDcHQzNtkV1?cluster=devnet) | v2 deployed 2026-10-01 UTC: ownerless parcel anchors | [`parcel_nft.json`](../blockchain/solana/idl/parcel_nft.json) |
-| ProposalNFT | [`3WsV…xbg`](https://explorer.solana.com/address/3WsVS6LkLo4ySLaLvxKdwuD37fcCjE2Yu9fVh1nMfxbg?cluster=devnet) | v3 deployed 2026-10-01 UTC: attested owner acceptance, verdict settlement, and parcel-optional site proposals | [`proposal_nft.json`](../blockchain/solana/idl/proposal_nft.json) |
-| ProposalMarket | [`79dH…45Bn`](https://explorer.solana.com/address/79dH9KGrbffN37Hv1mbyUWdbHAVcCt6o2Z1VZ3c745Bn?cluster=devnet) | At a new address for the plan-CID agreement layout (2026-11-27): any lens member resolves; every member is an insider | [`proposal_market.json`](../blockchain/solana/idl/proposal_market.json) |
-| ProposalPledge | [`DY4z…mYnK`](https://explorer.solana.com/address/DY4zKtE1hucUHsQGDhQmBaH3ZdAaeusnmj9HzVtpmYnK?cluster=devnet) | Escrowed donations and revocable soft pledges; at a new address with the agreement program (2026-11-27) | [`proposal_pledge.json`](../blockchain/solana/idl/proposal_pledge.json) |
+| ParcelNFT | [`4zad…kV1`](https://explorer.solana.com/address/4zadC1FgWPQLv6qv66mjEBthBqTvrmxL5oDcHQzNtkV1?cluster=devnet) | v3: ownerless parcel anchors seeded by hash | [`parcel_nft.json`](../blockchain/solana/idl/parcel_nft.json) |
+| Agreement | [`6X5i…86Cb`](https://explorer.solana.com/address/6X5ihiKNpsF39eYzWGaw7swgYa6vouZ8gT1LHB5H86Cb?cluster=devnet) | Plan-CID agreement accounts, SOL escrow, and lens-attested execution | [`agreement.json`](../blockchain/solana/idl/agreement.json) |
+| ProposalNFT | [`3WsV…xbg`](https://explorer.solana.com/address/3WsVS6LkLo4ySLaLvxKdwuD37fcCjE2Yu9fVh1nMfxbg?cluster=devnet) | v3 legacy proposal program (retained for historical proofs; current markets and pledges read `Agreement`) | [`proposal_nft.json`](../blockchain/solana/idl/proposal_nft.json) |
+| ProposalMarket | [`79dH…45Bn`](https://explorer.solana.com/address/79dH9KGrbffN37Hv1mbyUWdbHAVcCt6o2Z1VZ3c745Bn?cluster=devnet) | Parimutuel, LMSR and external markets reading `Agreement` (`6X5i…86Cb`) and SAS evidence; any lens member resolves, every member is an insider | [`proposal_market.json`](../blockchain/solana/idl/proposal_market.json) |
+| ProposalPledge | [`DY4z…mYnK`](https://explorer.solana.com/address/DY4zKtE1hucUHsQGDhQmBaH3ZdAaeusnmj9HzVtpmYnK?cluster=devnet) | Escrowed donations and revocable soft pledges reading `Agreement` (`6X5i…86Cb`) | [`proposal_pledge.json`](../blockchain/solana/idl/proposal_pledge.json) |
+| PropertyOffer | [`HrK4…UVyH`](https://explorer.solana.com/address/HrK4gvMqpYNvYSidaMLywy9mknQUatMig2fnWcG2UVyH?cluster=devnet) | v2 single-plot and single-flat purchase/sale offers in SOL or devnet USDC with lens confirmation | [`property_offer.json`](../blockchain/solana/idl/property_offer.json) |
 
 The canonical address book is [`frontend/contracts/addresses.json`](../frontend/contracts/addresses.json),
 mirrored in [`blockchain/solana/Anchor.toml`](../blockchain/solana/Anchor.toml), each program's
@@ -73,13 +75,13 @@ encoding is unchanged.
     "marketAccount": "<base58-or-null>"
   },
   "trustedAttesters": [
-    { "kind": "solana_program", "address": "3WsVS6LkLo4ySLaLvxKdwuD37fcCjE2Yu9fVh1nMfxbg" }
+    { "kind": "solana_program", "address": "6X5ihiKNpsF39eYzWGaw7swgYa6vouZ8gT1LHB5H86Cb" }
   ],
   "outcomes": { "executed": "YES", "cancelled": "NO" },
   "verification": {
     "kind": "program_account_state",
     "marketProgram": "79dH9KGrbffN37Hv1mbyUWdbHAVcCt6o2Z1VZ3c745Bn",
-    "proposalOwnerProgram": "3WsVS6LkLo4ySLaLvxKdwuD37fcCjE2Yu9fVh1nMfxbg",
+    "proposalOwnerProgram": "6X5ihiKNpsF39eYzWGaw7swgYa6vouZ8gT1LHB5H86Cb",
     "statusBytes": { "executed": 1, "cancelled": 2 },
     "permissionless": true
   },

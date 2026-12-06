@@ -16,6 +16,9 @@ on:
       - 'e2e/**'
 permissions:
   contents: read
+concurrency:
+  group: portable-plan-files-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   portable-files:
     runs-on: ubuntu-24.04

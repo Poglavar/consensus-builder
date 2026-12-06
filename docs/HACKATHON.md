@@ -68,7 +68,8 @@ git diff 3ee1855...colosseum-worlds-fair
 7. **Proposal funding** — one devnet Solana program and shared browser/agent codec for two distinct
    commitments: funded donations held until execution (and refundable on cancellation/expiry), plus
    revocable soft pledges that move USDC only when their owner fulfils them after execution.
-   Deployed as [`1jES…6g`](https://explorer.solana.com/address/1jESRS3mJiPUJTtmQ5ncyBhGNmGeXTpUqPyJcTYrp6g?cluster=devnet),
+   Current devnet program [`DY4z…mYnK`](https://explorer.solana.com/address/DY4zKtE1hucUHsQGDhQmBaH3ZdAaeusnmj9HzVtpmYnK?cluster=devnet)
+   (historical proof deployment [`1jES…6g`](https://explorer.solana.com/address/1jESRS3mJiPUJTtmQ5ncyBhGNmGeXTpUqPyJcTYrp6g?cluster=devnet)),
    with live [soft-pledge](https://explorer.solana.com/tx/Fs4neKgYxY5QmV7FwovJg1Ay8X5mecVafZkW4N87NSfC9hGqs1sTm2gYX5ypjdyAvWPhCwF9vUfnquyBiNmdbGT?cluster=devnet)
    and [funded-donation](https://explorer.solana.com/tx/dFJn5idbgQy85NmJ3bpGTPW284nYGifec9TKy98pP4PHUsgY3WpqU5M5HnQ4UNxMTrdeDo5rp6ShdsLZ346fbH3?cluster=devnet)
    proof transactions.
@@ -101,7 +102,7 @@ git diff 3ee1855...colosseum-worlds-fair
 12. **Agreement betting experience** — each eligible minted agreement has a dated YES/NO question.
     The current local flow offers 1,000 points without a wallet and a separate devnet-USDC book,
     exact LMSR buy/sell quotes, public positions and points standings. YES requires execution by the
-    deadline; expiry or missing it settles NO; cancellation pays half per share. Interrupted points
+    deadline; cancellation, expiry or missing the deadline settles NO. Interrupted points
     receipts can be reconciled without a second debit. The sponsor seeds the USDC market. The points
     API and schema are deployed, and the program is upgraded on devnet; a first public trade and full
     devnet trading journey are still pending. User checks so far were simulated, with no outside human
@@ -252,8 +253,8 @@ below rejects that ordering.
 
 ## Before vs. built here
 
-Measured against baseline `3ee1855`: 68 commits, 446 files, +56,486 / −5,090 lines
-(`git diff --shortstat 3ee1855...colosseum-worlds-fair`). The diff also contains platform maintenance
+Initial hackathon milestone snapshot measured against baseline `3ee1855`: 68 commits, 446 files, +56,486 / −5,090 lines
+(`git diff --shortstat 3ee1855...colosseum-worlds-fair` at milestone freeze; subsequent commits continue on `colosseum-worlds-fair`). The diff also contains platform maintenance
 commits that landed on this branch (security hardening, mobile fixes, thumbnail rendering, a
 legacy-data migration, merges from main); they are listed in the commit log rather than in the
 numbered feature list.

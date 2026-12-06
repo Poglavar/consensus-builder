@@ -90,9 +90,10 @@ real money. Devnet should run the mainnet rules now, because the mainnet program
   pass). Still to do before deploy: market seeds include the creator (no squatting), and the
   proposal program records `executed_at` so an agreement after the deadline settles NO, not YES;
   the checked-in IDL and the two backend tests that pin it are refreshed at deploy time.
-- **B2. Cancel with stakes voids.** An author who bets NO and cancels must not win. Cancellation
-  of a proposal with an open market refunds every position. Done when: the localnet test
-  "author-bets-no-then-cancels" shows a refund, not a payout.
+- **B2. Cancel settles NO (supersedes earlier void idea).** Because the sponsor can force NO by
+  letting an agreement expire unexecuted, cancellation also settles NO in both `lmsr_market.rs`
+  (`proposal_outcome`) and `betting-contract.js` (`executionOutcome`) so cancelling never opens a
+  better payout than non-execution; insiders remain barred from betting under B3.
 - **B3. Insiders cannot bet.** The proposal author, the attested owners, the lens members and the
   attesters of a market cannot stake on it. Done when: the program reads those keys and rejects
   them, with tests.

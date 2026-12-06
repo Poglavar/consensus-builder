@@ -124,3 +124,33 @@ jobs:
       - name: cargo test
         run: cargo test --workspace --locked
         working-directory: blockchain/solana
+
+  e2e-and-scripts:
+    name: E2E helpers, control harness and pipeline script unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: E2E helper and control-harness unit tests
+        run: >-
+          node --test
+          helpers/*.test.cjs
+          scripts/control-source.test.mjs
+          scripts/control-report.test.mjs
+          scripts/control-coverage.test.mjs
+        working-directory: e2e
+      - name: Self-contained parcel pipeline JS unit tests
+        run: >-
+          node --test
+          scripts/tests/overnight-city-queue-classification.test.mjs
+          scripts/tests/test_build_africa_city_queue.mjs
+          scripts/tests/test_parcel_alignment.mjs
+          scripts/tests/test_parcel_city_coverage.mjs
+          scripts/tests/test_parcel_city_settings.mjs
+          scripts/tests/test_parcel_qualification_pool.mjs
+          scripts/tests/test_prepare_parcel_qualification.mjs
+          scripts/tests/test_probe_parcel_provider.mjs
+          scripts/tests/test_qualify_parcel_source.mjs

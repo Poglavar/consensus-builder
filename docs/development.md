@@ -23,7 +23,8 @@ Use the same record and editing operations in the browser and MCP. For parcel so
 | Growth rule (existing buildings may grow) | `frontend/js/raised-existing-buildings.js`, `frontend/js/growth-entry.js`, `frontend/js/building-blocks.js` | +1, +2, +3 and Other on a clicked building and on a parcel selection, "Which buildings grow?", the Growth editor | `ugt_draft_building` (`typology: "growth"`, `growth`), `ugt_modify_design` (`set_floors`, `set_height`) | Building `design/v1` JSON, `typologyType: "growth"` | `backend/test/raised-existing-buildings.test.js`, `backend/test/mcp-constructors.test.js`, `backend/test/mcp-drafts.test.js`, `e2e/tests/growth-rule.spec.ts` |
 | Named plans, stats and critics | `frontend/js/plan-workspace.js`, `frontend/js/plan-analysis.js`, `frontend/js/proposals/plan-stats.js`, `frontend/js/proposals/plan-money.js`, `frontend/js/lists-panel.js` | Lists → Plans, Plan stats, Compare and critics, an agreement's Money tab | `ugt_draft_plan`, `ugt_inspect_plan`, `ugt_edit_plan`, `ugt_compare`, `ugt_publish_plan` | `plan/v1` JSON and `consensus.plan` index | `backend/test/mcp-named-plans.test.js`, `backend/test/plan-stats-render.test.js`, `backend/test/plan-money.test.js`, `e2e/tests/plan-stats.spec.ts` |
 | Agreements and voting | `frontend/js/agreement-record.js`, `frontend/js/agreement-dialog.js`, `frontend/js/agreement-panel.js`, `backend/routes/agreements.js` | Agreement composer, details panel and voting | `ugt_draft_agreement`, `ugt_inspect_agreement`, `ugt_edit_agreement`, `ugt_propose_agreement`, `ugt_cast_community_vote` | `agreement/v1` JSON and `consensus.agreement` | `backend/test/agreement-accounting.test.js`, `backend/test/agreement-bridge.test.js`, `e2e/tests/agreement-editor-map.spec.ts` |
-| Prediction markets and points | `frontend/js/bets/bets-model.js`, `frontend/js/bets/bets-dialog.js`, `frontend/js/bets/lmsr.js`, `backend/routes/markets.js`, `backend/routes/bets-points.js` | Bets sheet, market dialog and points ledger | Read-only via `ugt_activity` / public market API | On-chain LMSR markets and points ledger tables | `backend/test/bets-model.test.js`, `backend/test/bets-points.test.js`, `e2e/tests/bets-plan-plot.spec.ts` |
+| Property offers and holdings | `frontend/js/property-offer-record.js`, `frontend/js/solana/property-offer-client.js`, `frontend/js/solana/property-offer-bridge.js`, `backend/routes/property-offers.js`, `backend/routes/holding-requests.js` | Market sheet, plot/building Ownership tabs, Lens requests and X-ray flat actions | `ugt_draft_property_offer`, `ugt_edit_property_offer`, `ugt_list_property_offer`, `ugt_get_property_offer`, `ugt_publish_property_offer`, `ugt_request_holding`, `ugt_list_holding_requests` | `property-offer/v2` JSON, `consensus.property_offer` and `consensus.holding_request` | `backend/test/property-offer-layout.test.js`, `backend/test/property-offers-route.test.js`, `backend/test/mcp-property-offers.test.js` |
+| Prediction markets and points | `frontend/js/bets/bets-model.js`, `frontend/js/bets/bets-dialog.js`, `frontend/js/bets/lmsr.js`, `backend/routes/markets.js`, `backend/routes/bets-points.js` | Bets sheet, market dialog and points ledger | `ugt_markets`, `ugt_activity`, `ugt_approval_link`, and local market tools in `backend/agents/ugt-agent-tools.js` | On-chain LMSR markets and points ledger tables | `backend/test/bets-model.test.js`, `backend/test/bets-points.test.js`, `e2e/tests/bets-plan-plot.spec.ts` |
 | Solana chain clients | `frontend/js/solana/`, `backend/solana/`, `blockchain/solana/programs/` | Wallet actions, funding progress and claims | Local agent scripts (`backend/agents/ugt-agent-tools.js`) | On-chain Solana accounts and transaction mirror | `backend/test/pledge-client.test.js`, `backend/test/funding-progress.test.js` |
 | 3D model and photo views | `frontend/js/map-mode-loader.js`, `frontend/js/three-mode.js`, `frontend/js/photoreal-mode.js`; X-ray on both views: `frontend/js/xray-controls.js`, `frontend/js/xray-2d.js`, `frontend/js/estimated-layouts.js` | 2D / Model / Photo mode switch and X-ray | `ugt_map_view`, `ugt_render_preview` | View state in URL and `plan/v1` saved view | `backend/test/three-mode-lifecycle.test.js`, `backend/test/photoreal-frame.test.js`, `e2e/tests/3d-mode.spec.ts` |
 | In-app chat and MCP runtime | `frontend/js/chat/`, `backend/routes/chat.js`, `backend/agents/mcp-server.mjs`, `backend/agents/mcp-ground-runtime.js` | Hippodamus chat panel and hosted `/mcp` | All public `ugt_*` tools (`backend/agents/mcp-discovery.js`) | Private chat conversations and private MCP drafts | `backend/test/chat-conversations.test.js`, `backend/test/mcp-ground.test.js` |
@@ -282,67 +283,23 @@ turns and publication approval; only revision conflicts direct immediate reinspe
 
 See [Student AI assistance](student-ai.md) for the handover, update and save workflow.
 
-### Space models and GeoJSON corridor import: MCP parity (2026-10-28)
+### Space models, furniture, enclosures and trees: MCP parity
 
-Parks, squares and lakes can carry an uploaded GLB (`/structureProposal/modelUrl`, `modelName`,
-`rotation`, `source: 'upload'`), and roads/tracks import GeoJSON centrelines. MCP parity:
-`ugt_import_model` gained `kind` (`building`, `park`, `square`, `lake`); a space is drafted by
-`ugt_draft_space`'s builder from the model's placed projected footprint, and the model fields are
-set on its structure. `ugt_import_design` now declares the `kind`/`spaceKind`, `description`,
-`author`, `authoredAt` and `toleranceM` fields its implementation already read, so GeoJSON polygons
-can become a park, square or lake; GeoJSON LineString/MultiLineString centrelines go through the
-site's own `parseGeoJson` and the OSM import's `recordsFromImport`, so site and MCP road imports are
-identical by construction (properties such as `name`, `width`, `highway`, `lanes` and `railway` are
-OSM way tags). `ugt_inspect_design` and `ugt_edit_design` read and patch the model
-fields without an allow-list change. Output contract, discovery features and
-[MCP editing](mcp-editing.md) were updated. Verified by headless unit tests
-`backend/test/mcp-assets.test.js` (park model import, inspect and patch; space and corridor GeoJSON
-import, byte-compared with the site's GeoJSON road records; strict schema kinds), with `mcp-discovery`, `mcp-server` and `mcp-agent-boundary` tests passing.
-
-### Furniture models and lamps: MCP parity (2026-10-28)
-
-Parks and squares can assign one uploaded GLB per furniture kind
-(`/structureProposal/decorationDesign/models/<kind>` = `{url, name}`) and carry `lamps`
-(`[{coordinate, bearing}]`). MCP parity: `ugt_import_model` gained `kind: 'furniture'`, which checks
-the asset with the site's `FurnitureModels.validateModelSummary` (triangles from the shared
-visible-triangle walk, texture sizes from embedded PNG/JPEG headers, decoded bytes), uploads it
-through `/models` and returns only the asset; codes are `furniture-triangles`, `furniture-texture`,
-`furniture-bytes` and `furniture-empty`. `ugt_edit_design` (and `ugt_edit_plan` edits, which share
-`editedDesign`) normalize `models`, `lamps` and `stalls` (`{coordinate, bearing, color?}`, on parks
-and squares) with `FurnitureModels.normalizeModels`, `normalizeLamps` and `normalizeStalls` and refuse a kind the structure does not offer (`furniture-kind-not-allowed`).
-`ugt_draft_space` takes no furniture input, so furniture is authored by patch. Input/output schemas,
-discovery (`imports.furnitureKinds`/`furnitureLimits`, `public-spaces.furnitureKinds`) and
-[MCP editing](mcp-editing.md) were updated. Verified by headless unit tests
-`backend/test/mcp-assets.test.js` (upload, limits, upload-then-patch of a drafted park) and
-`backend/test/mcp-edit.test.js` (normalization and refused kinds), each confirmed red with its
-check removed, with `mcp-discovery` and `mcp-agent-boundary` passing.
-
-### Park enclosures and play equipment: MCP parity (2026-10-29)
-
-The park editor's Fenced area, Gate and Fence the whole park tools, the fenced area's card (fence
-style and use) and the Swing, Seesaw and Slide tools write `decorationDesign.enclosures` and
-`swings`/`seesaws`/`slides`, the records an agent patches with `ugt_edit_design`. No MCP tool was
-added. `intentEditing` checks each enclosure with the shared `ParkEnclosures.enclosureIssue` and
-keeps a ring inside the park (`enclosure-outside`); `normalizeSpaceFurniture` normalizes both with
-`ParkEnclosures` and refuses them on squares (`furniture-kind-not-allowed`); swing, seesaw and slide
-joined `FurnitureModels.KINDS_BY_STRUCTURE.park`, so `ugt_import_model` furniture uploads and
-discovery list them. Discovery's `public-spaces` entry names the fences and uses, and
-[MCP editing](mcp-editing.md) documents the records. Verified by headless unit tests
-`backend/test/mcp-edit.test.js` (patching fenced areas and equipment, and each refusal) and
-`backend/test/mcp-discovery.test.js`.
-
-### Tree height steps and pavement trees: MCP parity (2026-10-28)
-
-The park and square editors' tree card (Shorter / Taller in 1 m steps within the kind's range, New
-look) and the square editor's Pavement tree tool write the same tree record an agent patches:
-`heightM`, and on squares `pit` (`grille`, `grass` or `soil`). No MCP tool was added:
-`ugt_edit_design` patches `/structureProposal/decorationDesign/trees/<i>/heightM` and `/pit`; the
-shared `intentEditing` validation refuses an unknown pit and an out-of-range height (`invalid-tree`),
-and a pit on green ground: parks and green building surroundings (paved surroundings open the square
-editor, so they take pavement trees like squares; switching the treatment in the site clears the
-surroundings design). Verified by headless unit tests
-`backend/test/mcp-edit.test.js` (height, pit, refused pit and park pit; each check confirmed red with
-it removed), `backend/test/park-planting.test.js` and `backend/test/frontend-structure-edit-history.test.js`.
+- **Space models and GeoJSON corridors:** Parks, squares and lakes carry uploaded GLBs
+  (`/structureProposal/modelUrl`, `modelName`, `rotation`, `source: 'upload'`), and roads/tracks
+  import GeoJSON centrelines. `ugt_import_model` accepts `kind` (`building`, `park`, `square`,
+  `lake`, `furniture`); `ugt_import_design` accepts GeoJSON polygons for spaces and
+  LineString/MultiLineString centrelines through the site's `parseGeoJson` and `recordsFromImport`.
+- **Furniture models, lamps and stalls:** Parks and squares assign one uploaded GLB per furniture
+  kind (`/structureProposal/decorationDesign/models/<kind>` = `{url, name}`) and carry `lamps` and
+  `stalls`. `ugt_import_model` (`kind: 'furniture'`) validates via `FurnitureModels.validateModelSummary`
+  and `ugt_edit_design` normalizes furniture via `FurnitureModels` (refusing disallowed kinds with
+  `furniture-kind-not-allowed`).
+- **Park enclosures and play equipment:** `decorationDesign.enclosures`, `swings`, `seesaws` and
+  `slides` are validated by `ParkEnclosures` through `ugt_edit_design` and refused on squares.
+- **Tree height steps and pavement trees:** `ugt_edit_design` patches
+  `/structureProposal/decorationDesign/trees/<i>/heightM` and `/pit` (`grille`, `grass` or `soil` on
+  squares and paved surroundings; refused on green ground with `invalid-tree`).
 
 ## Lists and authoring boundaries
 
@@ -487,49 +444,6 @@ published record or authored membership. Lists adds no new authored fields. Targ
 `mcp-named-plans.test.js`, `plan-composition.test.js` and `plan-workspace.test.js` cover independent
 creation, membership edits, old-revision isolation and exact dependency publication.
 
-### Lists verification (2026-10-27)
-
-- Six targeted headless unit files: 102/103 initially passed; the locale failure was an explicit-key
-  requirement. Its 22 checks passed after correction. The Lists file gained a fourth check for command
-  registration and browser-only deletion; all four passed. The plan-workspace file gained a fifth
-  check for retaining confirmed publication on an existing local snapshot. Named-plan MCP operations
-  passed in the initial targeted run.
-- Five targeted headless Playwright scenarios: the three existing plan-sharing scenarios passed.
-  Lists desktop initially used a stale selector; mobile hit a startup timeout. The two-scenario rerun
-  passed desktop; mobile then attempted the intentionally clipped desktop close control. Using keyboard
-  dismissal, its one-scenario rerun passed. Both viewport flows cover creation, inspection and removal.
-- Two additional headless UI files: 49/55 checks passed. The new Agreements command was registered
-  after this check. Remaining failures concern existing track-icon assumptions, the economic-settings
-  command, and agreement-editor style baselines. The global control inventory also has unrelated drift;
-  the Lists factory, changed tab controls and retired list controls have current contract entries.
-- Manual headed browser: desktop and 390px mobile, translated controls, no horizontal overflow,
-  real published plan and parcel reads, and a published plan opened in the click stack and saved locally.
-
-
-### List polish and plan analysis verification (2026-10-27)
-
-- Headless Playwright, `lists.spec.ts` (two viewport scenarios): the first spacing run had one
-  startup timeout and one pass; the next passed both after fixing hidden-tab CSS precedence.
-- Headless unit tests, three stats/render/wiring files: 35 passed. Three analysis/formation files:
-  15 passed and two large fixtures exceeded the default five-second deadline. Rerunning the affected
-  `mcp-ground.test.js` with a 60-second deadline passed all 10 tests.
-- Headless Playwright, Lists, Plan stats and rooster interaction (five scenarios): initially three
-  passed; mobile used a hidden close control and composition used a retired selector. The rerun
-  passed four; the extended plan-isolation scenario exhausted its 30-second setup/test budget.
-  The final run of Plan stats and design-list layout passed all three scenarios. Across these final
-  runs, seven distinct scenarios pass, including unchanged map state while an unapplied saved
-  building is measured beside an unrelated applied park. No run was stopped; no full suite ran.
-- Headless unit tests, six targeted files: 85/88 passed. The three existing command-registry failures
-  concern the custom track icon and unregistered economic-settings control. After removing obsolete
-  timer scaffolding, the Plan stats rendering file passed all 14 checks again.
-- Static control inventory still reports unrelated drift in other screens. The retired map-wide
-  buttons were removed from the command/coverage contracts, and plan-row and import actions were
-  registered. Other browser specs referencing the moved actions now use the shared plan-row helper;
-  those whole specs were not rerun.
-- Manual headed browser: desktop and 390px mobile; real plan binding and source parcel reads;
-  named statistics and completed rooster score; unchanged designs, live parcels and ownership.
-  The dedicated verification browser was closed. Source syntax and whitespace checks passed.
-
 ## Parcel layout handle presentation
 
 On screens with a fine pointer and hover, parcel-layout nodes, midpoint insertion handles and
@@ -537,28 +451,6 @@ the rotation handle appear on hover or while dragging. Their hit areas stay acti
 segments retain their hover highlight. Screens without hover keep visible handles. This is a CSS-only
 presentation change: authored geometry, editing gestures and validation are unchanged, so the
 existing MCP `ugt_edit_design` geometry operations provide parity without a tool or schema change.
-
-### Retest fixes (2026-10-28)
-
-From the proposal creation and editing retest of `5b608d071`:
-- **Refusals keep their reason.** An editor that will not open throws an `editor-refused` error
-  (`parcel-layout.js` `refuseOpen`); the design shell shows its message, and only an editor that
-  gives no reason gets "This design editor is unavailable." A layout over ground a Park holds now
-  names the Park.
-- **1,000-plot imports finish.** `carveLayout` differences only the plots whose box meets the carved
-  piece, and a GeoJSON import checks the tiling once for the whole file instead of after every
-  polygon. Headless: 1,000 grid plots carve in about 1.2 s instead of 6 s, and the import no longer
-  multiplies a 0.1 s check by 1,000.
-- **Drawing a site goes through map shapes.** While the site tool draws, `site-tool.css` turns off
-  pointer events on every interactive map shape outside the tool's own pane, so a selected block's
-  polygon no longer swallows its corners.
-- **Block info takes the dock** from a standalone design details panel, as it does from the parcel
-  panel; a panel the click stack hosts stays.
-- **An untouched station editor closes without asking** (`stationDiffers` in
-  `transit-stations.js`).
-
-MCP parity: no change. These are editor presentation and performance fixes; the authored records
-and their validation are unchanged.
 
 ## Public guides and videos
 
@@ -609,28 +501,19 @@ a real upload returns a retrievable model URL, plus complete building stock for 
 A link without a city retains the browser's saved city. Do not change cities just to conceal a
 source failure, and do not describe a mocked browser check as proof of live source availability.
 
-### Bare-ground menu presentation (2026-10-27)
+### Bare-ground menu presentation
 
 The first action reads **Draw a parcel**; its existing drawing operation is unchanged. It spans
 both columns above three equal-width pairs of transport actions. Bare-ground copy reads
-“Unsurveyed ground or a gap between parcels.” in all seven locales. This is copy/layout only:
-MCP authoring primitives and schemas are unchanged, so no MCP editing change is required.
-Verification: 11 headless unit checks in `frontend-ground-menu.test.js` and one targeted headless
-Playwright scenario in `world-and-ground.spec.ts` passed, including both 1280px and 390px button
-geometry and drawing/cancellation. Manual headed inspection used a bare-ground fixture at desktop
-and mobile widths; the dedicated browser was closed. No full suite ran.
+“Unsurveyed ground or a gap between parcels.” in all nine languages.
 
-### Refreshing and closing the editor (2026-10-27)
+### Refreshing and closing the editor
 
 There is no blanket native leave-page warning for unpublished designs. Publication is separate
 from saving: designs persist automatically in the browser workspace, editor drafts persist as
 edited, and saved plans and agreements remain in that workspace. Existing draft-flush and cleanup
 handlers still run on exit. Unfinished SiteTool drawings and unsubmitted plan/agreement forms are
 transient; removing the publication-based guard does not add autosave to those forms.
-This changes navigation presentation only; authored editing and MCP primitives are unchanged.
-Verification: two targeted headless Playwright scenarios in `proposal-shell-controls.spec.ts`
-passed, covering draft autosave and an unpublished design plus edited draft surviving refresh,
-closing with unload handlers enabled, and reopening without a leave-page prompt. No full suite ran.
 
 ### Station placement and building inspection
 

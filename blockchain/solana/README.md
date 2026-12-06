@@ -7,8 +7,8 @@ Solana equivalents of the EVM ParcelNFT and ProposalNFT contracts.
 - **parcel_nft**: ownerless parcel anchors, the on-chain identity of a cadastral parcel (PDA-based)
 - **proposal_nft**: proposals for parcel development with SOL funding, a lens of trusted SAS
   attesters, attested owner acceptance and verdict settlement
-- **proposal_market**: parimutuel and LMSR markets on an agreement's terminal state (Executed YES;
-  Cancelled or Expired NO, LMSR kind 0 Cancelled VOID), and external markets resolved from SAS
+- **proposal_market**: parimutuel and LMSR markets on an agreement's terminal state (Executed by
+  close YES; Cancelled, Expired or late execution NO), and external markets resolved from SAS
   evidence, optionally bound to an agreement's lens
 - **proposal_pledge**: USDC donations and soft pledges on an agreement; its authority (the sponsor)
   is the beneficiary

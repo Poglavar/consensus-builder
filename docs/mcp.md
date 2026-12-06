@@ -119,7 +119,8 @@ Read the exact list and schemas from `ugt_capabilities` and `ugt_help`. The grou
 - **Sign (local only):** mint, fund, bet, shares, pledge, donate, refund, void, revoke, release,
   fulfil, resolve, claim, external markets, ownership requests, chain reads from Solana, and
   `ugt_buy_verified_fact` (x402; hosted returns the challenge through `ugt_inspect_verified_fact`).
-  They need `UGT_MCP_LIVE=1`, `confirm: true` and the `UGT_MCP_MAX_USDC_PER_ACTION` cap.
+  They need `UGT_MCP_LIVE=1`, `confirm: true`, the `UGT_MCP_MAX_USDC_PER_ACTION` cap for USDC actions,
+  and the `UGT_MCP_MAX_LAMPORTS_PER_ACTION` cap (default `10000000` lamports) for SOL actions.
 
 ### Approval links
 
@@ -131,8 +132,10 @@ action preselected (`frontend/js/approval-link.js`):
 | `mint` | reviews, presses Mint and signs (must be the sponsor wallet) |
 | `fund`, `execute`, `cancel`, `expire` | signs that action |
 | `decide` | signs their owner acceptance (rejection is not a signed decision) |
+| `confirm-funding`, `confirm-member` | records that crowdfunding met its target, or records a lens member's decision (and executes when the lens completes) |
 | `bet` | signs the stake on the agreement's market account |
-| `pledge`, `donate` | refused: the app has no wallet form for them; use the local signing tools |
+| `pledge`, `donate` | signs the USDC soft pledge or escrowed donation on the agreement |
+| `reserve`, `list-apartment` | reserves or lists a crowdfunding apartment unit (`unitId` required) |
 
 The app only preselects; the wallet prompt opens when the person presses the button, never on
 load. Links carry no secret and are safe to forward.
@@ -143,7 +146,7 @@ load. Links carry no secret and are safe to forward.
   `ugt://schemas/plan`, `ugt://decision-rules`, `ugt://cities`, and `ugt://examples/<kind>` worked
   artifacts from `backend/agents/mcp-examples.json`.
 - Prompts: `change-my-street`, `edit-my-plan`, `compare-alternatives`, `propose-to-owners`,
-  `bet-on-an-agreement`. Each ends in a preview or approval link.
+  `crowdfund-a-plan`, `bet-on-an-agreement`. Each ends in a preview or approval link.
 - Clients without resource or prompt support get the same content through `ugt_help`.
 
 ## Contracts every tool keeps
@@ -242,8 +245,8 @@ load. Links carry no secret and are safe to forward.
 3. **Upstream failures:** public source HTTP 502s consumed paid evaluation rounds; harden 5xx
    recovery guidance before the next paid run.
 4. **Local package:** the npm name is provisional and nothing is published (needs the user's yes).
-5. **Registry version:** `server.json` declares 0.3.0 while the server code reports 0.4.0; publish a
-   new registry version once the running server is confirmed at 0.4.
+5. **Registry version:** `server.json` and the server code both declare 0.4.0; publish the 0.4.0
+   manifest to the MCP Registry.
 6. **Server card path:** `/mcp/server-card` is an experimental extension; move it to the well-known
    path once the MCP specification settles one.
 7. **Comparison freshness:** a feedback report of roads marked as changed in a comparison is not yet

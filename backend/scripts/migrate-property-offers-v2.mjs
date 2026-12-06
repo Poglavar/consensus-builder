@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Property offers v2 (docs/property-market-plan.md step 6): replaces the v1 offer index
+// Property offers v2 (docs/property-offers.md): replaces the v1 offer index
 // (consensus.property_offer with parcel_keys/price_lamports, consensus.property_offer_acceptance and
 // consensus.property_offer_transfer) by the v2 tables of backend/db/property-offer-ddl.sql. The deploy
 // re-applies that DDL on every run, so the drop lives here and not in the DDL. v1 offers are

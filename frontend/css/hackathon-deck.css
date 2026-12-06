@@ -28,6 +28,10 @@ button,a { -webkit-tap-highlight-color:transparent; }
 .deck-brand span { display:grid; width:32px; height:32px; place-items:center; border-radius:50%; color:var(--ink); background:var(--mint); font:800 9px/1 var(--sans); }
 .deck-brand strong { font-size:13px; }
 .deck-controls__right { font-size:12px; }
+.deck-controls .variant-switcher { display:flex; align-items:center; gap:6px; font-size:12px; }
+.deck-controls .variant-switcher a { display:flex; align-items:center; gap:6px; min-height:32px; padding:6px 10px; border:1px solid transparent; border-radius:999px; color:var(--white); opacity:.72; text-decoration:none; }
+.deck-controls .variant-switcher a span { font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace; }
+.deck-controls .variant-switcher a[aria-current],.deck-controls .variant-switcher a:hover,.deck-controls .variant-switcher a:focus-visible { border-color:var(--mint); color:var(--mint); opacity:1; }
 .deck-controls button,.deck-controls__right>a { min-height:32px; padding:7px 11px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:var(--white); background:transparent; font:700 12px/1 var(--sans); text-decoration:none; cursor:pointer; }
 .deck-controls button:hover,.deck-controls button:focus-visible,.deck-controls__right>a:hover,.deck-controls__right>a:focus-visible { border-color:var(--mint); color:var(--mint); }
 .deck-progress { min-width:42px; color:#9cb8ad; font-variant-numeric:tabular-nums; }
@@ -243,7 +247,9 @@ button,a { -webkit-tap-highlight-color:transparent; }
     .proof-links span { width:100%; margin-left:0; }
 }
 @media (max-width:640px) {
-    .deck-controls { inset:10px 10px auto; }
+    .deck-controls { inset:10px 10px auto; flex-wrap:wrap; gap:8px; border-radius:20px; }
+    .deck-controls .variant-switcher { gap:4px; }
+    .deck-controls .variant-switcher a { padding:4px 8px; font-size:11px; }
     .deck-brand strong,.deck-progress,#deck-prev,#deck-next { display:none; }
     .pitch-slide { padding:92px 20px 54px; }
     .pitch-heading h2,.pitch-cover h1 { font-size:clamp(2.35rem,13vw,4.3rem); }

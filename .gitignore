@@ -22,6 +22,7 @@ blockchain/solana/.prospective-external-market.private.json
 
 # runtime logs of the backend jobs (PM2 and the agent runner write here)
 backend/logs/
+error.log
 backend/coverage/
 backend/.venv-floor-plans/
 backend/.venv-stanovanje/

@@ -522,7 +522,7 @@ describe('program ids', () => {
     it('come from program-ids.js, which Anchor.toml, declare_id!, the IDLs and addresses.json restate', () => {
         const anchorToml = read('blockchain/solana/Anchor.toml');
         const addresses = JSON.parse(read('frontend/contracts/addresses.json'));
-        const programs = { agreement: [ids.AGREEMENT_PROGRAM_ID, null], proposal_pledge: [ids.PLEDGE_PROGRAM_ID, 'ProposalPledge'], proposal_market: [ids.MARKET_PROGRAM_ID, 'ProposalMarket'] };
+        const programs = { agreement: [ids.AGREEMENT_PROGRAM_ID, 'Agreement'], proposal_pledge: [ids.PLEDGE_PROGRAM_ID, 'ProposalPledge'], proposal_market: [ids.MARKET_PROGRAM_ID, 'ProposalMarket'] };
         for (const [name, [id, book]] of Object.entries(programs)) {
             expect(ids.programs[name].current, name).toBe(id);
             expect(anchorToml.match(new RegExp(`^${name} = "(\\w+)"`, 'gm')), name).toEqual([`${name} = "${id}"`, `${name} = "${id}"`]);
