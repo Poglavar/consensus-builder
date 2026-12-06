@@ -59,7 +59,7 @@ them, keyed by the design keys of `borovje-designs.mjs`.
 
 ## What gets created in the app
 
-The official plan, **UPU Borovje – zona jug**, is 22 designs (all dated 23 June 2026, the plan's public
+The official plan, **UPU Borovje – zona jug**, is 27 designs (all dated 23 June 2026, the plan's public
 draft) and one agreement over them, in this order:
 
 - **2 street designs** (`ulice`, `ulice-zapad`) — 6 named centerlines (5 streets: version 3 drops a duplicate) extracted from **sheet 2a (Prometni i
@@ -70,8 +70,8 @@ draft) and one agreement over them, in this order:
   shared surface, IS-2 9 m pedestrian. Each street's land is exactly the ground its lanes cut (version 3).
 - **3 parcel layouts** (`parcelacija-1`, `-2`, `-3`) — the road network divides the non-road plan into three
   disconnected blocks, so each block is its own layout with its pool and plots, geometry only. Together they
-  hold the 17 real plots, one per M1 building area, park or recreation zone, and the five street-land strips
-  beside the lanes (version 3); the description of each layout names its plots in plot order.
+  hold the 17 real plots, one per M1 building area, park or recreation zone, and the five strips beside
+  the lanes (version 3); the description of each layout names its plots in plot order.
 - **11 building designs** (M1-1…M1-11; M1-12 is the existing housing row, kept as-is by the plan, so
   nothing is generated). Heights = floors × 3.5 m per the plan's provedbena pravila: PP-1 P+3, PP-2 P+4,
   PP-3 P+8 (tower), PP-4 P+5. Each is content on its plot (`goal: buildings`, typology `single` for the
@@ -83,20 +83,20 @@ draft) and one agreement over them, in this order:
   green ground (`geometry.surroundings`, treatment `green`), so the old ground and trees on it go.
 - **6 park designs** (5× Z1 + the central R2 recreation zone — modeled as a park until a dedicated
   playground/sports-field structure kind exists), each exactly its plot.
+- **5 paving designs** (`ul-1-1`…`ul-1-5`), one per strip plot: a paved open space (`goal: square`) with
+  nothing placed on it, exactly its plot. A layout is geometry only, so what a strip is used for is a
+  design on it, like a building on its plot or a park on its own.
 
 The agreement is a community vote with no lens, money, allocations or deadline; its inputs and outputs are
-the land the app derives when it applies the 22 designs (`ground/upu-borovje.json`).
+the land the app derives when it applies the 27 designs (`ground/upu-borovje.json`).
 
 On production the plan is [`/plans/bafkreifdrje7diyrna7evykmaplsijaylafvngy6s3ayyfhldqd4f63roy`](https://urbangametheory.xyz/plans/bafkreifdrje7diyrna7evykmaplsijaylafvngy6s3ayyfhldqd4f63roy)
 and its agreement [`/agreements/bafkreignn4d55ao3l3gnyex5qd2onzwbsg3tc6agpnz5nhstyak7lj4mva`](https://urbangametheory.xyz/agreements/bafkreignn4d55ao3l3gnyex5qd2onzwbsg3tc6agpnz5nhstyak7lj4mva?city=zagreb).
 The designs are bound with the app's Croatian cadastre (`oss-wfs`), as the app binds a Zagreb design.
 
-**Borovje – urbani blokovi** (`build-urban-blocks.mjs`, authored by Urban Game Theory on 10 October 2026) is
-an alternative on the same eleven building plots: the same street, layout and park designs (the same CIDs,
-so they are published once) with an open urban block on each plot instead of the plan's free-standing slab —
-a 12 m deep ring along the plot edge with its park-facing middle left out, so the building holds the street
-and both ends and its yard opens onto the park; six storeys along Tigrovi and Bonde, five inside. It is 22
-designs and its own agreement.
+**Borovje – urbani blokovi** (`build-urban-blocks.mjs`, authored by Urban Game Theory, 6 December 2026)
+is an alternative on the same ground, described [below](#borovje--urbani-blokovi): 14 designs and its own
+agreement.
 
 ## Extraction notes
 
@@ -164,11 +164,10 @@ outlines of sheet 4 draw them, and fits the streets between them:
   ends at the R2 corner, since the R2 tail is park; the north-east IS-1 cell, which lies on the collector's
   bend, is dropped as before. Each street's land is exactly the ground its lanes cut, as the app draws it
   (`corridorSurfaceFootprintForDefinition`, captured from the running app), lanes at their standard
-  widths, with the edge fill limited to the parcels (`edgeFill: { limit: 'parcels' }`).
-- **The strips beside the lanes are street land.** Where a plot's drawn edge stops short of the lanes, the
-  strip between them is a plot of its own in that layout (`ul-<layout>-<n>`, "Ulični pojas"), marked as
-  street land (`use: 'street'`, vocabulary "Street-land plot"): road land, not a building plot, that the
-  street's sidewalks pave. A crack between two traced outlines joins the park beside it, or the plot
+  widths.
+- **The strips beside the lanes are plots of their own.** Where a plot's drawn edge stops short of the
+  lanes, the strip between them is a plot in that layout (`ul-<layout>-<n>`, "Ulični pojas"), and a
+  paving design on it says what it is used for. A crack between two traced outlines joins the park beside it, or the plot
   when there is none; a sliver narrower than 1.5 m throughout joins the outline it runs along. A
   leftover whose only neighbour is the plan's edge (between the collector and the gardens south of it)
   stays with its cadastral parcel.
@@ -180,9 +179,45 @@ node fit-streets.mjs --capture --app <app url> [--api <api>]   # version 3 stree
 node fit-streets.mjs --compute                                 # plots, parks, footprints + local cadastre → data/streets-fit.json
 ```
 
-Result: lanes 12,946 m²; five street-land plots, 800 m²; 35 cracks and slivers (832 m²) joined to the
+Result: lanes 12,946 m²; five strip plots, 800 m²; 35 cracks and slivers (832 m²) joined to the
 plot or park beside them; 1,467 m² stays with its cadastral parcel, most of it the strip south of the
-collector. All three layouts, both streets and all six parks change; the agreement derives 46 outputs.
+collector. All three layouts, both streets and all six parks change; the agreement derives 44 outputs.
 
 A corrected design is a new design object, so a new CID: the corrections are folded into the published
 designs, and the earlier versions exist only as the steps of this builder.
+
+## Borovje – urbani blokovi
+
+The alternative takes the same ground as the official plan (the plan's whole extent, plus the nine
+parcels of the existing row of houses on Ulica Bože i Nikole Bionde, which the plan keeps as they are)
+and lays it out again, to the plan's own totals: the same developed floor area (footprint × floors,
+82,103 m² in the plan) and no less park.
+
+- **Streets.** The plan's collector as drawn, and a grid of five 12 m streets parallel and square to
+  Ulica Bože i Nikole Bionde; the second cross street continues Ulica Zdeslava Turića, where the plan
+  enters too. One street design (`blokovi-ulice`), its land the ground its lanes cut.
+- **Four blocks.** What the grid leaves along the two city streets. Every edge is a street's edge or a
+  straight line, corners are the streets' rounded corners, the corner on the roundabout is chamfered
+  and the line along Ulica I. gardijske brigade Tigrovi bends gently with the street. The spec refuses
+  an outline with a tooth or a notch.
+- **One lot per building.** A block's edge is cut into frontages (corner lots 20 m each way, the sides
+  into lots of about 22 m); a lot is the ground of the block nearest its frontage, so it runs from the
+  street to the middle of the block and the yard is divided among the lots. One parcel layout per block.
+- **Buildings.** Each lot's part of a 13 m deep ring along the block's edge, around a closed yard:
+  P+5 along Tigrovi and the collector, P+4 on Bionde and inside. One buildings design per block.
+- **The existing row of houses** (1791/17…1791/25) is part of block 2: each house keeps its parcel as
+  its lot, and a design of its own lets them build P+3 in the block's ring along the street.
+- **Three parks and a square**: a central park that reaches the collector, two smaller ones, and a
+  paved corner where the collector meets Tigrovi.
+
+```
+node urban-blocks.mjs --capture --app <app url> [--api <api>]   # the streets' footprint → data/urban-blocks-footprint.json (agent-browser)
+node urban-blocks.mjs --compute [--draw <file.geojson>]         # blocks, lots, buildings, parks + local cadastre → data/urban-blocks.json
+```
+
+`capture-footprints.mjs` is the footprint capture both `fit-streets.mjs` and `urban-blocks.mjs` use. The
+geometry is computed once in local PostGIS and committed; `borovje-designs.mjs` builds the designs from it.
+
+Result: lanes 19,106 m², blocks 33,553 m², parks 17,621 m² (the plan: 17,584 m²), square 498 m²; 46 new
+buildings with 82,622 m² of floor area (the plan: 82,103 m²), and 5,262 m² allowed on the nine existing
+lots. The agreement takes 40 parcels: the plan's 31 and the nine of the row.

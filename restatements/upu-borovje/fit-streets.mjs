@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // UPU Borovje version 3: the plots as the plan draws them, every street exactly the ground its lanes cut, and
-// the strip between the two its own street-land plot (README.md, "Version 3: plots as drawn").
+// the strip between the two a plot of its own (README.md, "Version 3: plots as drawn").
 //
 // A street's land in the app is the footprint of its lanes (centre line + cross-section), cut by
 // `corridorSurfaceFootprintForDefinition` in road-drawing.js; the plan's road band is wider in places. The
 // building plots are the faces of sheet 4's plot outlines and the parks version 2's parks without their label
 // bulbs (extract-plan.py --step plots). What lies between a plot and the lanes is street land the lanes do not
-// pave: each such strip becomes a plot of its own in the layout beside it, marked as street land (`use:
-// 'street'`), and the streets fill their sidewalks out across it (`edgeFill.limit: 'parcels'`). A strip with
+// pave: each such strip becomes a plot of its own in the layout beside it (`strip: true`; a layout's plots
+// are geometry only), and borovje-designs.mjs lays a pavement on it, a paved open-space design of its own,
+// as a park stands on its plot. A strip with
 // no plot beside it (between the collector and the gardens south of it) is not taken and stays with its
 // cadastral parcel, which is city land.
 //
@@ -18,11 +19,10 @@
 //   node fit-streets.mjs --capture --app <app url> [--api <api>]   # the app's own footprints → data/street-footprints.json (agent-browser)
 //   node fit-streets.mjs --export-v2 <file>                        # version 2's extent and parks, for extract-plan.py --step plots
 //   node fit-streets.mjs --compute                                 # version 2 + traced plots + footprints → data/streets-fit.json
-import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { createRequire } from 'node:module';
-import { canonicalRoadDefinition } from '../../backend/scripts/lib/restatement-publish.mjs';
+import { captureFootprints } from './capture-footprints.mjs';
 import { borovjeState } from './borovje-designs.mjs';
 
 const require = createRequire(new URL('../../backend/package.json', import.meta.url));
@@ -40,8 +40,6 @@ export const REPAIR = 'borovje-plots-as-drawn-v1';
 // A strip runs along a street: at least MIN_LANE_SHARE of its outline lies on the lanes. A piece that meets
 // the lanes only at a street's end (the R2 park's tail, where IS-1 and IS-2 stop) is not street land.
 const RULE = Object.freeze({ MIN_SHARED_EDGE_M: 1, MIN_PIECE_M2: 1, MIN_LANE_SHARE: 0.25, MIN_WIDTH_M: 1.5 });
-// The sidewalks fill out across the street-land plots (corridor-edge-fill.js).
-const EDGE_FILL = Object.freeze({ limit: 'parcels' });
 // Stretches that are not streets of their own. The IS-1 cell at the north-east corner lies on the collector's
 // band where it bends north: its axis runs 8 m beside the collector's last stretch and ends on the same
 // vertex, so as a street its lanes covered the collector's own (overlapping road surfaces at that junction).
@@ -176,8 +174,6 @@ async function centreOnBands(state) {
     }
 }
 // How long the app may take to load its road builder.
-const APP_READY_MS = 5 * 60 * 1000;
-const WAIT_ERROR_MS = 5 * 1000;
 
 const { values } = parseArgs({ options: {
     capture: { type: 'boolean' }, compute: { type: 'boolean' }, 'export-v2': { type: 'string' },
@@ -198,7 +194,6 @@ validates the result and writes data/streets-fit.json. Version 2 is built from t
     process.exit(0);
 }
 const geometryOf = value => (value?.type === 'Feature' ? value.geometry : value);
-const firstLine = error => String((error && error.message) || error).split('\n')[0];
 
 // ---------------------------------------------------------------------------------------------------------
 // --capture: ask the app itself for each street's footprint (the ground its lanes cut).
@@ -206,51 +201,14 @@ const firstLine = error => String((error && error.message) || error).split('\n')
 async function capture() {
     if (!values.app) throw new Error('--capture needs --app <app url>');
     const state = await version2Streets({ centred: true });
-    const definitions = {};
-    for (const road of state.roads) {
-        // The street as the app holds it; the footprint comes from the lanes alone.
-        const definition = canonicalRoadDefinition(road.definition);
-        delete definition.polygon;
-        definitions[road.key] = definition;
-    }
-    const app = values.app.replace(/\/+$/, '');
-    const session = `fit-streets-${process.pid}`;
-    const browser = (args, options = {}) => execFileSync('agent-browser', ['--session', session, ...args],
-        { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['pipe', 'pipe', 'pipe'], ...options });
-    try {
-        // The builder measures metres in the active city's projection (HTRS96 for Zagreb), so the app must
-        // be opened in Zagreb: without a city every width came out scaled by ~0.72.
-        const backend = values.api ? `&backend=${encodeURIComponent(values.api.replace(/\/+$/, ''))}` : '';
-        browser(['open', `${app}/?city=zagreb&reduceMotion=1${backend}`], { timeout: 180_000 });
-        const deadline = Date.now() + APP_READY_MS;
-        for (;;) {
-            const since = Date.now();
-            try {
-                browser(['wait', '--fn', "typeof window.corridorSurfaceFootprintForDefinition === 'function'"], { timeout: 180_000 });
-                break;
-            } catch (error) {
-                if (Date.now() - since < WAIT_ERROR_MS) throw new Error(`agent-browser wait failed: ${firstLine(error)}`);
-                if (Date.now() > deadline) throw new Error(`the app did not load its road builder within ${APP_READY_MS / 60000} minutes`);
-                log('waiting for the app to load its road builder');
-            }
-        }
-        const script = `(() => {
-            const definitions = ${JSON.stringify(definitions)};
-            return Object.fromEntries(Object.entries(definitions).map(([key, d]) => [key, window.corridorSurfaceFootprintForDefinition(d)]));
-        })()`;
-        const footprints = JSON.parse(browser(['eval', '--stdin'], { input: script, timeout: 120_000 }));
-        for (const road of state.roads) {
-            if (!/Polygon/.test(footprints[road.key]?.type || '')) throw new Error(`the app gave no footprint for ${road.key}`);
-        }
-        await writeFile(FOOTPRINT_FILE, `${JSON.stringify({
-            comment: 'Generated by fit-streets.mjs --capture: each version-2 street\'s footprint as the app cuts it (corridorSurfaceFootprintForDefinition), by design key.',
-            app: '<app>',
-            footprints
-        }, null, 1)}\n`);
-        log(`captured ${state.roads.length} footprints → ${FOOTPRINT_FILE.pathname}`);
-    } finally {
-        try { browser(['close'], { timeout: 120_000 }); } catch (error) { log(`closing session ${session} failed: ${firstLine(error)}`); }
-    }
+    const footprints = captureFootprints(Object.fromEntries(state.roads.map(road => [road.key, road.definition])),
+        { app: values.app, api: values.api, session: `fit-streets-${process.pid}`, log });
+    await writeFile(FOOTPRINT_FILE, `${JSON.stringify({
+        comment: 'Generated by fit-streets.mjs --capture: each version-2 street\'s footprint as the app cuts it (corridorSurfaceFootprintForDefinition), by design key.',
+        app: '<app>',
+        footprints
+    }, null, 1)}\n`);
+    log(`captured ${state.roads.length} footprints → ${FOOTPRINT_FILE.pathname}`);
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -268,7 +226,7 @@ async function exportVersion2(file) {
 }
 
 // ---------------------------------------------------------------------------------------------------------
-// --compute: plots as drawn, streets as their lanes, the strips between them street-land plots.
+// --compute: plots as drawn, streets as their lanes, the strips between them plots of their own.
 // ---------------------------------------------------------------------------------------------------------
 async function compute() {
     const [{ footprints }, traced, tracedParks] = await Promise.all([FOOTPRINT_FILE, PLOTS_FILE, PARKS_FILE]
@@ -346,7 +304,7 @@ async function compute() {
             strips.push(piece);
         }
         for (const gap of gaps) await join(gap);
-        // Street-land plots, numbered by layout and size; each joins the layout of the plot it lies beside.
+        // Strip plots, numbered by layout and size; each joins the layout of the plot it lies beside.
         const memberOf = new Map((await q('SELECT key, member FROM piece')).rows.map(r => [r.key, r.member]));
         const counters = {};
         for (const strip of strips) {
@@ -387,13 +345,13 @@ async function compute() {
                 pool: JSON.parse(u.g),
                 plots: Object.fromEntries(own.map(p => [p.key, {
                     geometry: JSON.parse(p.g), m2: Number(p.m2.toFixed(1)),
-                    ...(p.kind === 'street' ? { use: 'street', name: p.name } : {})
+                    ...(p.kind === 'street' ? { strip: true, name: p.name } : {})
                 }]))
             };
         }
         for (const road of state.roads) {
             const d = road.definition;
-            members[road.key] = { polygon: footprints[road.key], edgeFill: { ...EDGE_FILL }, ...(road.changed ? {
+            members[road.key] = { polygon: footprints[road.key], ...(road.changed ? {
                 segments: d.segments, segmentIds: d.segmentIds, segmentProfiles: d.segmentProfiles,
                 ...(road.droppedStretches ? { droppedStretches: road.droppedStretches, trimmedStretches: road.trimmedStretches } : {}),
                 ...(road.centred ? { centred: road.centred } : {}) } : {}) };
@@ -403,7 +361,7 @@ async function compute() {
         const { rows: [areas] } = await q(`SELECT ST_Area(ST_Transform(ST_Difference((SELECT g FROM extent), (SELECT ST_Union(g) FROM piece WHERE kind <> 'street')), 3765)) AS band,
             (SELECT ST_Area(ST_Transform(ST_Union(land), 3765)) FROM street) AS lanes`);
         const result = {
-            comment: 'Generated by fit-streets.mjs --compute: the UPU Borovje members of version 3 (plots as drawn, streets as their lanes, the strips between them street-land plots), by design key, geometry in EPSG:4326. borovje-designs.mjs replays them onto version 2.',
+            comment: 'Generated by fit-streets.mjs --compute: the UPU Borovje members of version 3 (plots as drawn, streets as their lanes, the strips between them plots of their own), by design key, geometry in EPSG:4326. borovje-designs.mjs replays them onto version 2.',
             repair: REPAIR,
             rule: RULE,
             streetLandM2: { lanes: Math.round(areas.lanes), streetPlots: Math.round(strips.reduce((s, p) => s + p.m2, 0)), leftWithParcel: Math.round(kept.reduce((s, k) => s + k.m2, 0)) },
@@ -414,7 +372,7 @@ async function compute() {
             members
         };
         await writeFile(FIT_FILE, `${JSON.stringify(result, null, 1)}\n`);
-        log(`lanes ${result.streetLandM2.lanes} m²; ${strips.length} street-land plots ${result.streetLandM2.streetPlots} m²; ${gaps.length} gaps joined (${Math.round(gaps.reduce((s, g) => s + g.m2, 0))} m²)`);
+        log(`lanes ${result.streetLandM2.lanes} m²; ${strips.length} strip plots ${result.streetLandM2.streetPlots} m²; ${gaps.length} gaps joined (${Math.round(gaps.reduce((s, g) => s + g.m2, 0))} m²)`);
         log(`plots: ${result.plots.map(p => `${p.plot} ${p.fromM2}→${p.toM2}`).join(', ')}`);
         log(`left with its cadastral parcel: ${kept.length} pieces, ${result.streetLandM2.leftWithParcel} m²`);
         log(`members → ${FIT_FILE.pathname}`);

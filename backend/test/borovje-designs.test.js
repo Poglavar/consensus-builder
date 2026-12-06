@@ -26,6 +26,8 @@ const area = geometry => turf.area(feature(geometry));
 const plotsOf = state => state.layouts.flatMap(layout => layout.plots);
 const BUILDING_KEYS = Array.from({ length: 11 }, (_, index) => `m1-${index + 1}`);
 const PARK_KEYS = ['r2-1', 'z1-1', 'z1-2', 'z1-3', 'z1-4', 'z1-5'];
+const STRIP_KEYS = ['ul-1-1', 'ul-1-2', 'ul-1-3', 'ul-1-4', 'ul-1-5'];
+const blocks = data('urban-blocks.json');
 
 const states = {};
 const stateAt = async version => (states[version] ||= await borovjeState(version));
@@ -116,15 +118,15 @@ describe('borovjeState', () => {
         expect(snap.corridor.after.outsideM2).toBeLessThan(100);
     });
 
-    it('version 3: plots as drawn, streets on their bands taking the ground their lanes cut, the strips beside them street land', async () => {
+    it('version 3: plots as drawn, streets on their bands taking the ground their lanes cut, the strips beside them plots of their own', async () => {
         const [v2, v3] = [await stateAt(2), await stateAt(3)];
         expect(v3.version).toBe(3);
         for (const road of v3.roads) {
             const member = fit.members[road.key];
             expect(road.definition.polygon, road.key).toEqual(footprints[road.key]);
             expect(road.definition.polygon, road.key).toEqual(member.polygon);
-            // The lanes keep their standard widths; the plot edges beside them fill as far as the parcels go.
-            expect(road.definition.edgeFill, road.key).toEqual({ limit: 'parcels' });
+            // A street takes the ground of its lanes and no more.
+            expect(road.definition.edgeFill, road.key).toBeUndefined();
             expect(road.definition.segments, road.key).toEqual(member.segments);
             const before = v2.roads.find(other => other.key === road.key).definition;
             expect(road.definition.segmentIds).toEqual(before.segmentIds.filter(id => !(member.droppedStretches || []).includes(id)));
@@ -147,13 +149,13 @@ describe('borovjeState', () => {
                     const overlap = turf.intersect(feature(plot.geometry), street);
                     expect(overlap ? turf.area(overlap) : 0, `${plot.key} on a street`).toBeLessThan(0.5);
                 }
-                if (plot.use) streetPlots.push(plot);
+                if (plot.kind === 'strip') streetPlots.push(plot);
             }
         }
-        // Each strip between a plot and the lanes is a plot of its own, marked as street land.
+        // Each strip between a plot and the lanes is a plot of its own: geometry only, its use is a design on it.
         expect(streetPlots.map(plot => plot.key).sort()).toEqual(fit.streetPlots.map(entry => entry.plot).sort());
         streetPlots.forEach(plot => {
-            expect(plot.use).toBe('street');
+            expect(plot.use).toBeUndefined();
             const touching = land.some(street => turf.booleanIntersects(feature(plot.geometry), street));
             expect(touching, `${plot.key} beside the lanes`).toBe(true);
         });
@@ -162,12 +164,12 @@ describe('borovjeState', () => {
 });
 
 describe('officialPlan', () => {
-    it('is two streets, three parcel layouts, eleven buildings and six parks at the current version, dated by the plan', async () => {
+    it('is two streets, three parcel layouts, eleven buildings, six parks and the paving of five strips at the current version, dated by the plan', async () => {
         const plan = await officialPlan();
         const state = await stateAt(3);
         expect(plan).toMatchObject({ key: PLAN_KEYS.official, title: 'UPU Borovje – zona jug', author: AUTHOR, city: 'zagreb', parcelSourceId: 'oss-wfs' });
         expect(plan.groundFile).toBe(path.join(DIR, 'ground', 'upu-borovje.json'));
-        expect(plan.designs.map(design => design.key)).toEqual([STREET_KEYS.main, STREET_KEYS.west, ...LAYOUT_KEYS, ...BUILDING_KEYS, ...PARK_KEYS]);
+        expect(plan.designs.map(design => design.key)).toEqual([STREET_KEYS.main, STREET_KEYS.west, ...LAYOUT_KEYS, ...BUILDING_KEYS, ...PARK_KEYS, ...STRIP_KEYS]);
         plan.designs.forEach(design => {
             expect(design.record.createdAt).toBe(PLAN_DATE);
             expect(design.record.author).toBe(AUTHOR);
@@ -205,32 +207,136 @@ describe('officialPlan', () => {
         expect(byKey.get('r2-1').title).toContain('rekreacija');
         expect(byKey.get('z1-4').structureProposal.geometry).toEqual(state.parks.find(park => park.key === 'z1-4').geometry);
 
+        // A strip's use is a design on its plot: paved open ground with nothing placed on it. The layout
+        // itself says nothing about use.
+        const strips = plotsOf(state).filter(plot => plot.kind === 'strip');
+        for (const strip of strips) {
+            const paving = byKey.get(strip.key);
+            expect(paving.goal, strip.key).toBe('square');
+            expect(paving.geometry, strip.key).toEqual(strip.geometry);
+            expect(paving.structureProposal, strip.key).toMatchObject({ kind: 'square', geometry: strip.geometry,
+                decorationDesign: { fountains: [], trees: [], benches: [], stalls: [], statues: [], lamps: [] } });
+        }
+        plan.designs.filter(design => design.record.goal === 'parcel-layout')
+            .forEach(design => design.record.parcelLayout.plots.forEach(plot => expect(Object.keys(plot).sort()).toEqual(['area', 'geometry', 'source'])));
+        plan.designs.filter(design => design.record.goal === 'road-track').forEach(design => expect(design.record.roadProposal.definition.edgeFill).toBeUndefined());
+
         const objects = planObjects(plan);
-        expect(objects).toHaveLength(22);
+        expect(objects).toHaveLength(27);
         expect(objects.filter(object => object.content.goal === 'parcel-layout').map(object => object.key)).toEqual(LAYOUT_KEYS);
         objects.forEach(object => expect(object.content.authoredAt).toBe(PLAN_DATE));
     });
 });
 
 describe('urbanBlocksPlan', () => {
-    it('keeps the official streets, layouts and parks as the same objects and puts an open block on each building plot', async () => {
-        const [official, blocks] = [await officialPlan(), await urbanBlocksPlan()];
-        expect(blocks).toMatchObject({ key: PLAN_KEYS.urbanBlocks, title: 'Borovje – urbani blokovi', author: BLOCKS_AUTHOR, city: 'zagreb' });
-        expect(blocks.blocks.buildings).toBe(11);
-        expect(blocks.designs.map(design => design.key)).toEqual([STREET_KEYS.main, STREET_KEYS.west, ...LAYOUT_KEYS, ...BUILDING_KEYS.map(key => `blok-${key}`), ...PARK_KEYS]);
-        const officialCids = new Map(planObjects(official).map(object => [object.key, object.cid]));
-        const objects = planObjects(blocks);
-        // The shared designs are the very same objects: a counter-plan reuses them, so their CIDs match.
-        objects.filter(object => !object.key.startsWith('blok-')).forEach(object => expect(object.cid, object.key).toBe(officialCids.get(object.key)));
-        const plots = new Map(plotsOf(await stateAt(3)).map(plot => [plot.key, plot.geometry]));
-        blocks.designs.filter(design => design.key.startsWith('blok-')).forEach(design => {
-            const plotKey = design.key.replace('blok-', '');
-            const building = design.record.geometry.buildings[0];
-            expect(design.record.createdAt).toBe(BLOCKS_DATE);
-            expect(turf.booleanWithin(feature(building.geometry), feature(plots.get(plotKey))), plotKey).toBe(true);
-            const floors = ['m1-1', 'm1-2', 'm1-10', 'm1-11'].includes(plotKey) ? 6 : 5;
-            expect(design.record.buildingProposal.parameters.floors, plotKey).toBe(floors);
+    const lots = blocks.blocks.flatMap(block => block.lots);
+    const built = lots.filter(lot => !lot.parcel);
+    const within = (inner, outer, slackM2 = 0.5) => area(inner) - area(turf.intersect(feature(inner), feature(outer)).geometry) < slackM2;
+
+    it('is its own streets, a layout and buildings per block, three parks and a square on the official plan\'s ground', async () => {
+        const [official, plan] = [await officialPlan(), await urbanBlocksPlan()];
+        expect(plan).toMatchObject({ key: PLAN_KEYS.urbanBlocks, title: 'Borovje – urbani blokovi', author: BLOCKS_AUTHOR, city: 'zagreb', parcelSourceId: 'oss-wfs' });
+        const blockKeys = blocks.blocks.map(block => block.key);
+        expect(blockKeys).toEqual(['blok-1', 'blok-2', 'blok-3', 'blok-4']);
+        expect(plan.designs.map(design => design.key)).toEqual(['blokovi-ulice', ...blockKeys.map(key => `${key}-parcelacija`),
+            'blok-1-zgrade', 'blok-2-zgrade', 'blok-2-postojece-cestice', 'blok-3-zgrade', 'blok-4-zgrade', 'park-1', 'park-2', 'park-3', 'trg-1']);
+        plan.designs.forEach(design => {
+            expect(design.record.createdAt, design.key).toBe(BLOCKS_DATE);
+            expect(design.record.author, design.key).toBe(BLOCKS_AUTHOR);
         });
+        // Nothing of the official plan is reused: the streets are its collector with a grid of this plan's own.
+        const officialCids = new Set(planObjects(official).map(object => object.cid));
+        planObjects(plan).forEach(object => expect(officialCids.has(object.cid), object.key).toBe(false));
+        const byKey = new Map(plan.designs.map(design => [design.key, design.record]));
+        const road = byKey.get('blokovi-ulice');
+        expect(road.geometry).toEqual(blocks.road.definition.polygon);
+        expect(road.roadProposal).toEqual({ definition: blocks.road.definition, isCorridor: true });
+        const collector = (await stateAt(3)).roads[0].definition;
+        const names = road.roadProposal.definition.segmentIds;
+        expect(names.filter(id => id.startsWith('upu-sabirna-ulica'))).toEqual(collector.segmentIds.filter(id => id.startsWith('upu-sabirna-ulica')));
+        expect(names.filter(id => id.startsWith('blokovi-'))).toHaveLength(5);
+
+        for (const block of blocks.blocks) {
+            // A layout is its block cut into lots, geometry only, in lot order.
+            const layout = byKey.get(`${block.key}-parcelacija`);
+            expect(layout.site, block.key).toEqual(block.pool);
+            expect(layout.parcelLayout.pool, block.key).toEqual(block.pool);
+            expect(layout.parcelLayout.plots.map(plot => plot.geometry), block.key).toEqual(block.lots.map(lot => lot.geometry));
+            layout.parcelLayout.plots.forEach(plot => expect(Object.keys(plot).sort()).toEqual(['area', 'geometry', 'source']));
+            // One building per lot, at its lot's storeys.
+            const own = block.lots.filter(lot => !lot.parcel);
+            const buildings = byKey.get(`${block.key}-zgrade`).geometry.buildings;
+            expect(buildings.map(building => building.geometry), block.key).toEqual(own.map(lot => lot.building));
+            expect(buildings.map(building => building.properties.levels), block.key).toEqual(own.map(lot => lot.floors));
+            buildings.forEach(building => expect(building.properties.height).toBe(building.properties.levels * 3.5));
+        }
+        for (const space of [...blocks.parks, ...blocks.squares]) expect(byKey.get(space.key).structureProposal.geometry, space.key).toEqual(space.geometry);
+        expect(byKey.get('park-3').goal).toBe('park');
+        expect(byKey.get('trg-1').goal).toBe('square');
+    });
+
+    it('builds the official plan\'s floor area and park area, in closed blocks of one lot per building', async () => {
+        const official = await stateAt(3);
+        const officialFloorM2 = official.buildings.reduce((sum, item) => sum + Math.round(area(item.geometry)) * item.floors, 0);
+        expect(blocks.floorAreaM2.officialPlan).toBe(officialFloorM2);
+        const floorM2 = built.reduce((sum, lot) => sum + area(lot.building) * lot.floors, 0);
+        expect(Math.abs(floorM2 - blocks.floorAreaM2.newBuildings)).toBeLessThan(100);
+        // The same developed floor area as the city's plan, within two per cent, and no less park.
+        expect(Math.abs(floorM2 / officialFloorM2 - 1)).toBeLessThan(0.02);
+        const parkM2 = blocks.parks.reduce((sum, park) => sum + area(park.geometry), 0);
+        const officialParkM2 = official.parks.reduce((sum, park) => sum + area(park.geometry), 0);
+        expect(parkM2).toBeGreaterThan(officialParkM2 * 0.99);
+        expect(parkM2).toBeLessThan(officialParkM2 * 1.03);
+        expect(Math.max(...lots.map(lot => lot.floors))).toBe(6);
+
+        const streets = feature(blocks.road.definition.polygon);
+        for (const block of blocks.blocks) {
+            expect(block.pool.type, block.key).toBe('Polygon');
+            // A closed yard: the block's outline has no hole, and its lots fill it edge to edge.
+            expect(block.pool.coordinates, block.key).toHaveLength(1);
+            const lotsM2 = block.lots.reduce((sum, lot) => sum + area(lot.geometry), 0);
+            expect(Math.abs(lotsM2 - area(block.pool)), block.key).toBeLessThan(1);
+            const overlap = turf.intersect(feature(block.pool), streets);
+            expect(overlap ? turf.area(overlap) : 0, `${block.key} on a street`).toBeLessThan(0.5);
+            for (const lot of block.lots) {
+                expect(lot.geometry.type, lot.key).toBe('Polygon');
+                expect(lot.building.type, lot.key).toBe('Polygon');
+                expect(within(lot.building, lot.geometry), `${lot.key} building on its lot`).toBe(true);
+            }
+        }
+    });
+
+    it('draws each block with straight edges and rounded street corners, without teeth or notches', () => {
+        // A vertex turns the outline by some angle. Rounded corners turn a little at each of many close
+        // vertices; a tooth or a notch needs two sharp turns a short step apart.
+        const metres = ring => { const to = turf.toMercator(turf.lineString(ring)).geometry.coordinates; const k = Math.cos(45.787 * Math.PI / 180); return to.map(([x, y]) => [x * k, y * k]); };
+        for (const block of blocks.blocks) {
+            const ring = metres(block.pool.coordinates[0]).slice(0, -1);
+            const turns = ring.map((point, i) => {
+                const [a, b] = [ring[(i - 1 + ring.length) % ring.length], ring[(i + 1) % ring.length]];
+                const turn = Math.atan2(b[1] - point[1], b[0] - point[0]) - Math.atan2(point[1] - a[1], point[0] - a[0]);
+                return { deg: Math.abs(((turn * 180 / Math.PI + 540) % 360) - 180), stepM: Math.hypot(b[0] - point[0], b[1] - point[1]) };
+            });
+            turns.forEach((turn, i) => {
+                const next = turns[(i + 1) % turns.length];
+                expect(turn.deg > 45 && next.deg > 45 && turn.stepM < 5, `${block.key} vertex ${i}: two sharp turns ${turn.stepM.toFixed(2)} m apart`).toBe(false);
+            });
+        }
+    });
+
+    it('takes the private row of houses into a block, each on its own parcel, with room to build up', async () => {
+        const row = lots.filter(lot => lot.parcel);
+        expect(row.map(lot => lot.parcel)).toEqual(['1791/17', '1791/18', '1791/19', '1791/20', '1791/21', '1791/22', '1791/23', '1791/24', '1791/25']);
+        expect(new Set(row.map(lot => lot.key.split('-').slice(0, 2).join('-')))).toEqual(new Set(['blok-2']));
+        row.forEach(lot => {
+            expect(lot.front, lot.parcel).toBe('existing');
+            expect(lot.floors, lot.parcel).toBe(4);
+            expect(area(lot.building), lot.parcel).toBeGreaterThan(30);
+        });
+        const design = (await urbanBlocksPlan()).designs.find(item => item.key === 'blok-2-postojece-cestice').record;
+        expect(design.geometry.buildings.map(building => building.geometry)).toEqual(row.map(lot => lot.building));
+        expect(design.description).toContain('1791/17, 1791/18');
+        expect(design.description).toContain('smiju se nadograditi');
     });
 });
 
@@ -246,11 +352,11 @@ describe('the scripts\' command lines (dry runs and usage only)', () => {
         env: { ...childEnv, HOME, DATABASE_URL: 'postgres://reader@db.invalid:5432/none' }
     });
 
-    it('build-and-upload.mjs --dry-run prints the official plan\'s 22 designs and the agreement over its captured ground', async () => {
+    it('build-and-upload.mjs --dry-run prints the official plan\'s 27 designs and the agreement over its captured ground', async () => {
         const result = run('build-and-upload.mjs', ['--dry-run']);
         expect(result.stderr).toBe('');
         expect(result.status).toBe(0);
-        expect(result.stdout).toContain('plan 1/1 upu-borovje "UPU Borovje – zona jug": 22 designs\n');
+        expect(result.stdout).toContain('plan 1/1 upu-borovje "UPU Borovje – zona jug": 27 designs\n');
         const plan = await officialPlan();
         const objects = planObjects(plan);
         for (const object of objects) expect(result.stdout).toContain(` ${object.content.goal} ${object.cid} `);
@@ -258,18 +364,28 @@ describe('the scripts\' command lines (dry runs and usage only)', () => {
         const ground = JSON.parse(fs.readFileSync(path.join(DIR, 'ground', 'upu-borovje.json'), 'utf8'));
         expect(ground.designCids).toEqual(objects.map(object => object.cid));
         const agreement = planAgreement(plan, objects, ground);
-        expect(result.stdout).toContain(`upu-borovje: agreement ${agreement.cid} "UPU Borovje – zona jug" over 22 designs, 31 input parcels, 46 outputs`);
+        expect(result.stdout).toContain(`upu-borovje: agreement ${agreement.cid} "UPU Borovje – zona jug" over 27 designs, 31 input parcels, 44 outputs`);
         expect(fs.existsSync(path.join(HOME, '.config'))).toBe(false);
     }, 120_000);
 
-    it('build-urban-blocks.mjs --dry-run reports its blocks and designs', () => {
+    it('build-urban-blocks.mjs --dry-run reports its blocks, its designs and the agreement over its captured ground', async () => {
         const result = run('build-urban-blocks.mjs', ['--dry-run']);
+        expect(result.stderr).toBe('');
         expect(result.status).toBe(0);
-        expect(result.stdout).toMatch(/urban blocks: 11 buildings, footprint \d+ m², floor area \d+ m²/);
-        expect(result.stdout).toContain('plan 1/1 borovje-urbani-blokovi "Borovje – urbani blokovi": 22 designs\n');
+        expect(result.stdout).toMatch(/urban blocks: 55 buildings, footprint \d+ m², floor area \d+ m² \(new \d+ m², official plan 82103 m²\), parks \d+ m²/);
+        expect(result.stdout).toContain('plan 1/1 borovje-urbani-blokovi "Borovje – urbani blokovi": 14 designs\n');
+        const plan = await urbanBlocksPlan();
+        const objects = planObjects(plan);
+        // The committed ground file was captured over exactly these designs: the plan's 31 parcels and the nine on Bionde.
+        const ground = JSON.parse(fs.readFileSync(path.join(DIR, 'ground', 'borovje-urbani-blokovi.json'), 'utf8'));
+        expect(ground.designCids).toEqual(objects.map(object => object.cid));
+        expect(ground.inputs).toHaveLength(40);
+        expect(ground.openGroundM2).toBe(0);
+        const agreement = planAgreement(plan, objects, ground);
+        expect(result.stdout).toContain(`borovje-urbani-blokovi: agreement ${agreement.cid} "Borovje – urbani blokovi" over 14 designs, 40 input parcels, ${ground.outputs.length} outputs`);
     }, 120_000);
 
-    it('snap-to-cadastre.mjs and fit-streets.mjs print their usage and touch nothing without a step', () => {
+    it('snap-to-cadastre.mjs, fit-streets.mjs and urban-blocks.mjs print their usage and touch nothing without a step', () => {
         const snapUsage = run('snap-to-cadastre.mjs', []);
         expect(snapUsage.status).toBe(0);
         expect(snapUsage.stdout).toContain('node snap-to-cadastre.mjs --compute');
@@ -277,5 +393,8 @@ describe('the scripts\' command lines (dry runs and usage only)', () => {
         expect(fitUsage.status).toBe(0);
         expect(fitUsage.stdout).toContain('node fit-streets.mjs --capture --app <app url> [--api <api>]');
         expect(fitUsage.stdout).toContain('node fit-streets.mjs --compute');
+        const blocksUsage = run('urban-blocks.mjs', []);
+        expect(blocksUsage.status).toBe(0);
+        expect(blocksUsage.stdout).toContain('usage: node urban-blocks.mjs --capture --app <app url> [--api <api>] | --compute');
     }, 120_000);
 });

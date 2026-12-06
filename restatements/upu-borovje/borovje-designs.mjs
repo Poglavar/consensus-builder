@@ -3,16 +3,16 @@
 // and flat-plan.mjs (the buildings fitted to their plots) is version 1; the committed corrections are
 // replayed onto it in order: data/cadastral-snap.json (version 2, the plan's boundary on the cadastre)
 // and data/streets-fit.json (version 3, streets take exactly their lanes). No network, no database.
-// build-and-upload.mjs publishes the official plan and build-urban-blocks.mjs the urban-blocks
-// alternative from the current version; snap-to-cadastre.mjs computes version 2 from version 1 and
-// fit-streets.mjs version 3 from version 2.
+// build-and-upload.mjs publishes the official plan from the current version; snap-to-cadastre.mjs
+// computes version 2 from version 1 and fit-streets.mjs version 3 from version 2.
+// build-urban-blocks.mjs publishes the urban-blocks alternative, whose designs are built from
+// data/urban-blocks.json (urban-blocks.mjs computes it on the official plan's ground).
 
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { buildBorovjeTopology, roadDefinitionFor } from './plan-topology.mjs';
 import { fitBuildingsToPlots } from './flat-plan.mjs';
-import { buildingFeature, openBlock, streetSideOf, summarize } from '../../backend/scripts/lib/borovje-alternatives.mjs';
 
 const turf = createRequire(new URL('../../backend/package.json', import.meta.url))('@turf/turf');
 
@@ -21,8 +21,8 @@ export const AUTHOR = 'UPU Borovje – zona jug (Grad Zagreb, prijedlog plana 20
 // The plan's own date: the draft UPU went to public consultation on 23 June 2026.
 export const PLAN_DATE = '2026-06-23T00:00:00.000Z';
 export const BLOCKS_AUTHOR = 'Urban Game Theory – alternativni prijedlog';
-// The urban-blocks alternative was drawn on 10 October 2026.
-export const BLOCKS_DATE = '2026-10-10T00:00:00.000Z';
+// The urban-blocks alternative as redrawn on 6 December 2026 (its own streets and blocks on the plan's ground).
+export const BLOCKS_DATE = '2026-12-06T00:00:00.000Z';
 export const CURRENT_VERSION = 3;
 export const LAYOUT_KEYS = Object.freeze(['parcelacija-1', 'parcelacija-2', 'parcelacija-3']);
 export const STREET_KEYS = Object.freeze({ main: 'ulice', west: 'ulice-zapad' });
@@ -40,8 +40,6 @@ const PP_RULES = Object.freeze({
     'PP-4': { etaznost: 'P+5', kisn: 2.1 },
     'PP-5': { etaznost: 'P+1+Pk', kisn: null }
 });
-// Urban blocks: taller along the two city streets (Tigrovi on the north, Bonde on the west), lower inside.
-const STREET_PLOTS = new Set(['m1-1', 'm1-2', 'm1-10', 'm1-11']);
 
 const plotKey = name => String(name).toLowerCase();
 const feature = geometry => ({ type: 'Feature', properties: {}, geometry });
@@ -122,19 +120,19 @@ function applyCorrection(state, correction, version) {
             named.delete(plot.key);
             return { ...plot, geometry: corrected.geometry };
         });
-        // A correction adds only street-land plots (the strip between a plot and the lanes, version 3).
+        // A correction adds only strip plots (the strip between a plot and the lanes, version 3).
         for (const key of named) {
             const added = change.plots[key];
-            if (added.use !== 'street' || !added.name) {
-                throw new Error(`version ${version}: layout ${layout.key} names plot ${key} it does not have, and not as a named street-land plot`);
+            if (added.strip !== true || !added.name) {
+                throw new Error(`version ${version}: layout ${layout.key} names plot ${key} it does not have, and not as a named strip`);
             }
-            layout.plots.push({ key, name: added.name, kind: 'street', use: 'street', geometry: added.geometry });
+            layout.plots.push({ key, name: added.name, kind: 'strip', geometry: added.geometry });
         }
     }
     for (const road of state.roads) {
         const change = take(road.key);
         if (!change) continue;
-        const definition = { ...road.definition, polygon: change.polygon, ...(change.edgeFill ? { edgeFill: structuredClone(change.edgeFill) } : {}) };
+        const definition = { ...road.definition, polygon: change.polygon };
         if (change.segments) {
             // points and segments are the same polylines (road-drawing.js keeps them so); a stretch the
             // correction adds (the narrowed collector) comes with its id and cross-section.
@@ -245,8 +243,7 @@ function layoutDesign(layout) {
                 generatedAt: PLAN_DATE,
                 pool: structuredClone(layout.pool),
                 totalArea: round1(turf.area(feature(layout.pool))),
-                plots: layout.plots.map(plot => ({ geometry: structuredClone(plot.geometry), area: round1(turf.area(feature(plot.geometry))), source: 'geojson',
-                    ...(plot.use ? { use: plot.use } : {}) }))
+                plots: layout.plots.map(plot => ({ geometry: structuredClone(plot.geometry), area: round1(turf.area(feature(plot.geometry))), source: 'geojson' }))
             }
         }
     };
@@ -315,50 +312,143 @@ function parkDesign(park) {
     };
 }
 
-// "Borovje – urbani blokovi": on each of the same eleven building plots, an open urban block instead of
-// the plan's free-standing slab: a 12 m deep ring along the plot edge with its park-facing middle left
-// out, so the building holds the street and both ends and its yard opens onto the park.
-function urbanBlockDesigns(state) {
-    const plots = state.layouts.flatMap(layout => layout.plots);
-    const sites = plots.filter(plot => /^m1-\d+$/.test(plot.key)).sort((a, b) => numberOf(a.key) - numberOf(b.key));
-    if (sites.length !== 11) throw new Error(`expected 11 building plots M1-1…M1-11, found ${sites.length}`);
-    const green = plots.filter(plot => /^(z1|r2)-/.test(plot.key)).map(plot => feature(plot.geometry))
-        .reduce((union, next) => (union ? turf.union(union, next) : next), null).geometry;
-    const buildings = [];
-    const designs = sites.map(plot => {
-        const block = openBlock(plot.geometry, { streetSide: streetSideOf(plot.geometry, green) });
-        if (!block) throw new Error(`${plot.key}: no block fits`);
-        const floors = STREET_PLOTS.has(plot.key) ? 6 : 5;
-        const building = buildingFeature(plot.key, block.geometry, floors, { kind: block.kind });
-        if (!turf.booleanWithin(building, feature(plot.geometry))) throw new Error(`${plot.key}: the block leaves its plot`);
-        buildings.push(building);
-        const label = plot.key.toUpperCase();
-        const height = building.properties.height;
-        const area = Math.round(turf.area(building));
-        return {
-            key: `blok-${plot.key}`,
-            record: {
-                goal: 'buildings',
-                title: `Borovje – urbani blokovi: blok ${label}`,
-                description: `Alternativa planu UPU Borovje – zona jug na istoj građevnoj čestici ${label}: otvoreni gradski blok `
-                    + 'umjesto samostojeće lamele. Krilo dubine 12 m drži ulicu i oba kraja čestice, a dvorište se otvara prema parku. '
-                    + `P+${floors - 1} (${floors} nadzemnih etaža, ${height} m), tlocrt ${area} m², oko ${area * floors} m² GBP. `
-                    + 'Ulice, parcelacija i parkovi isti su kao u službenom planu.',
-                author: BLOCKS_AUTHOR,
-                city: CITY,
-                createdAt: BLOCKS_DATE,
-                geometry: {
-                    buildings: [{
-                        type: 'Feature',
-                        geometry: building.geometry,
-                        properties: { type: 'proposedBuildingSingle', block: `Borovje urbani blokovi ${label}`, height, levels: floors, rotation: 0 }
-                    }]
-                },
-                buildingProposal: { typologyType: 'single', blockName: 'Borovje', parameters: { floors, height, rotation: 0, typology: 'single' } }
+// The strip between a plot's drawn edge and a street's lanes is a plot of its own (version 3); what it
+// is used for is this design on it, as a park is on its plot: paved open space with no furniture, the
+// pavement beside the street.
+function pavementDesign(strip) {
+    const areaM2 = Math.round(turf.area(feature(strip.geometry)));
+    return {
+        key: strip.key,
+        record: {
+            goal: 'square',
+            title: `UPU Borovje – pločnik, ${strip.name.toLowerCase()}`,
+            description: `${strip.name} (${areaM2} m²): pojas između građevne čestice i kolnika, popločen kao pločnik uz ulicu.`
+                + ' Plan ga crta kao dio ulične površine; ovdje je zasebna čestica nove parcelacije.',
+            author: AUTHOR,
+            city: CITY,
+            createdAt: PLAN_DATE,
+            geometry: structuredClone(strip.geometry),
+            structureProposal: {
+                kind: 'square', geometry: structuredClone(strip.geometry), blockName: `UPU Borovje ${strip.name}`,
+                decorationDesign: { fountains: [], trees: [], benches: [], stalls: [], statues: [], lamps: [], version: 2 }
             }
-        };
-    });
-    return { designs, total: summarize(buildings) };
+        }
+    };
+}
+
+// ---- "Borovje – urbani blokovi" ---------------------------------------------------------------------------
+// The alternative on the same ground (urban-blocks.mjs computes it into data/urban-blocks.json): the
+// plan's collector with a grid of streets, four closed perimeter blocks cut into one lot per building,
+// three parks and a corner square.
+
+const blocksRecord = fields => ({ author: BLOCKS_AUTHOR, city: CITY, createdAt: BLOCKS_DATE, ...fields });
+const SOURCE_NOTE = ' Alternativa planu UPU Borovje – zona jug na istom zemljištu.';
+
+function blocksRoadDesign(road) {
+    return {
+        key: road.key,
+        record: blocksRecord({
+            goal: 'road-track',
+            title: 'Borovje – urbani blokovi: ulice',
+            description: 'Sabirna ulica kako je crta službeni plan i mreža od pet ulica širine 12 m, usporednih i okomitih na Ulicu Bože i Nikole Bionde,'
+                + ' koje zemljište dijele na četiri bloka i tri parka. Druga poprečna ulica nastavlja Ulicu Zdeslava Turića, kojom i plan ulazi u obuhvat.' + SOURCE_NOTE,
+            // A design has a site or a geometry of its own: a street's is its land.
+            geometry: structuredClone(road.definition.polygon),
+            roadProposal: { definition: structuredClone(road.definition), isCorridor: true }
+        })
+    };
+}
+
+// One layout per block: its lots, geometry only. The existing lots on Ulica Bože i Nikole Bionde are their parcels as registered.
+function blockLayoutDesign(block) {
+    const kept = block.lots.filter(lot => lot.parcel);
+    return {
+        key: `${block.key}-parcelacija`,
+        record: blocksRecord({
+            goal: 'parcel-layout',
+            title: `Borovje – urbani blokovi: ${block.name}, čestice`,
+            description: `${block.name}: ${block.lots.length} čestica, jedna po zgradi. Svaka čestica ide od ulice do sredine bloka,`
+                + ' pa je dvorište podijeljeno među česticama.'
+                + (kept.length ? ` Postojeće čestice uz Ulicu Bože i Nikole Bionde (${kept.map(lot => lot.parcel).join(', ')}) ostaju u svojim međama i dio su bloka.` : '')
+                + SOURCE_NOTE,
+            site: structuredClone(block.pool),
+            parcelLayout: {
+                algorithm: 'manual',
+                generatedAt: BLOCKS_DATE,
+                pool: structuredClone(block.pool),
+                totalArea: round1(turf.area(feature(block.pool))),
+                plots: block.lots.map(lot => ({ geometry: structuredClone(lot.geometry), area: round1(turf.area(feature(lot.geometry))), source: 'geojson' }))
+            }
+        })
+    };
+}
+
+// The buildings of a block's lots, one per lot: its part of the ring along the block's edge. Content on
+// the lots (goal 'buildings'), as the official plan's slabs are; the rest of each lot is its yard.
+function blockBuildingsDesign(block, lots, { key, title, lead }) {
+    if (!lots.length) return null;
+    const floorsOf = [...new Set(lots.map(lot => lot.floors))].sort((a, b) => a - b);
+    const footprintM2 = Math.round(lots.reduce((sum, lot) => sum + lot.buildingM2, 0));
+    const floorAreaM2 = Math.round(lots.reduce((sum, lot) => sum + lot.buildingM2 * lot.floors, 0));
+    const tallest = Math.max(...floorsOf);
+    const yard = lots.map(lot => feature(lot.geometry)).reduce((union, next) => (union ? turf.union(union, next) : next), null).geometry;
+    return {
+        key,
+        record: blocksRecord({
+            goal: 'buildings',
+            title,
+            description: `${lead} ${lots.length} zgrada, svaka na svojoj čestici, u nizu dubine 13 m uz rub bloka oko zatvorenog dvorišta. `
+                + `${floorsOf.map(floors => `P+${floors - 1}`).join(' i ')}, tlocrt ${footprintM2} m², oko ${floorAreaM2} m² GBP. Ostatak čestica je dvorište.` + SOURCE_NOTE,
+            geometry: {
+                buildings: lots.map(lot => ({
+                    type: 'Feature',
+                    geometry: structuredClone(lot.building),
+                    properties: { type: 'proposedBuildingSingle', block: `Borovje ${block.name}`, height: lot.floors * FLOOR_HEIGHT_M, levels: lot.floors, rotation: 0 }
+                })),
+                ...(yard.type === 'Polygon' ? { surroundings: { treatment: 'green', polygon: yard } } : {})
+            },
+            buildingProposal: { typologyType: 'single', blockName: `Borovje ${block.name}`,
+                parameters: { floors: tallest, height: tallest * FLOOR_HEIGHT_M, rotation: 0, typology: 'single' } }
+        })
+    };
+}
+
+function blocksSpaceDesign(space, kind) {
+    return {
+        key: space.key,
+        record: blocksRecord({
+            goal: kind,
+            title: `Borovje – urbani blokovi: ${space.name[0].toLowerCase()}${space.name.slice(1)}`,
+            description: (kind === 'park' ? `${space.name} (${Math.round(space.m2)} m²), javna zelena površina.` : `${space.name} (${Math.round(space.m2)} m²), popločeni trg gdje sabirna ulica izlazi na Ulicu I. gardijske brigade Tigrovi.`) + SOURCE_NOTE,
+            geometry: structuredClone(space.geometry),
+            structureProposal: { kind, geometry: structuredClone(space.geometry), blockName: `Borovje ${space.name}` }
+        })
+    };
+}
+
+function urbanBlockDesigns(layout) {
+    const designs = [blocksRoadDesign(layout.road), ...layout.blocks.map(blockLayoutDesign)];
+    for (const block of layout.blocks) {
+        const built = block.lots.filter(lot => !lot.parcel);
+        const kept = block.lots.filter(lot => lot.parcel);
+        designs.push(blockBuildingsDesign(block, built, { key: `${block.key}-zgrade`, title: `Borovje – urbani blokovi: ${block.name}, zgrade`, lead: `${block.name}:` }));
+        // The existing lots are private: what may be built on them is a design of its own.
+        designs.push(blockBuildingsDesign(block, kept, { key: `${block.key}-postojece-cestice`, title: `Borovje – urbani blokovi: ${block.name}, postojeće čestice`,
+            lead: `Postojeće čestice uz Ulicu Bože i Nikole Bionde (${kept.map(lot => lot.parcel).join(', ')}) dio su bloka i smiju se nadograditi:` }));
+    }
+    designs.push(...layout.parks.map(park => blocksSpaceDesign(park, 'park')), ...layout.squares.map(square => blocksSpaceDesign(square, 'square')));
+    const lots = layout.blocks.flatMap(block => block.lots);
+    return {
+        designs: designs.filter(Boolean),
+        total: {
+            buildings: lots.length,
+            footprintM2: Math.round(lots.reduce((sum, lot) => sum + lot.buildingM2, 0)),
+            floorAreaM2: layout.floorAreaM2.newBuildings + layout.floorAreaM2.existingLots,
+            newFloorAreaM2: layout.floorAreaM2.newBuildings,
+            officialFloorAreaM2: layout.floorAreaM2.officialPlan,
+            parkM2: layout.groundM2.parks
+        }
+    };
 }
 
 // ---- plans ----------------------------------------------------------------------------------------------
@@ -378,7 +468,8 @@ export async function officialPlan() {
             ...state.roads.map(roadDesign),
             ...state.layouts.map(layoutDesign),
             ...state.buildings.map(building => buildingDesign(building, plotOf(state, building.key))),
-            ...state.parks.map(parkDesign)
+            ...state.parks.map(parkDesign),
+            ...state.layouts.flatMap(layout => layout.plots).filter(plot => plot.kind === 'strip').map(pavementDesign)
         ]
     };
 }
@@ -389,10 +480,9 @@ function plotOf(state, key) {
     return plot;
 }
 
-/** The urban-blocks alternative: the official streets, layouts and parks, an open block on each building plot. */
+/** The urban-blocks alternative: its own streets, blocks, lots, buildings, parks and square on the same ground. */
 export async function urbanBlocksPlan() {
-    const state = await borovjeState();
-    const blocks = urbanBlockDesigns(state);
+    const blocks = urbanBlockDesigns(await data('urban-blocks.json'));
     return {
         key: PLAN_KEYS.urbanBlocks,
         title: 'Borovje – urbani blokovi',
@@ -402,11 +492,6 @@ export async function urbanBlocksPlan() {
         parcelSourceId: 'oss-wfs',
         groundFile: groundFile(PLAN_KEYS.urbanBlocks),
         blocks: blocks.total,
-        designs: [
-            ...state.roads.map(roadDesign),
-            ...state.layouts.map(layoutDesign),
-            ...blocks.designs,
-            ...state.parks.map(parkDesign)
-        ]
+        designs: blocks.designs
     };
 }
