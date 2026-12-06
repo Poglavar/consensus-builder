@@ -220,6 +220,19 @@ describe('height survey', () => {
         expect(house).not.toHaveProperty('slidM');
     });
 
+    it('takes outlines to the survey\'s grid by the caller\'s own conversion where it has a better one', async () => {
+        // A conversion that puts everything 5 m further east: the house is then measured over other cells.
+        const own = proj4('EPSG:4326', EA.proj4), asked = [];
+        const projectorFor = async surveyAsked => { asked.push(surveyAsked.id); return { forward: point => { const [x, y] = own.forward(point); return [x + 5, y]; } }; };
+        const moved = (await measurer(fixtureFetch(), { projectorFor }).measure([HOUSE])).get('house');
+        const plain = (await measurer(fixtureFetch()).measure([HOUSE])).get('house');
+        expect(asked).toEqual([EA.id]);
+        expect(moved.cells).toBe(plain.cells);
+        expect(Math.abs(moved.heightM - plain.heightM)).toBeGreaterThan(0.01);
+        // No conversion of its own for a survey: the survey's definition, as before.
+        expect((await measurer(fixtureFetch(), { projectorFor: () => null }).measure([HOUSE])).get('house').heightM).toBe(plain.heightM);
+    });
+
     it('gives no height where the survey sees no building, and none outside every survey', async () => {
         const zagreb = { id: 'zagreb', geometry: { type: 'Polygon', coordinates: [[[15.97, 45.81], [15.9701, 45.81], [15.9701, 45.8101], [15.97, 45.81]]] } };
         const results = await measurer(fixtureFetch()).measure([GARDEN, zagreb]);
@@ -353,7 +366,9 @@ describe('height survey', () => {
         };
         const parcel = turf.buffer(turf.feature(HOUSE.geometry), 3, { units: 'meters' });
         const result = await parcelRestrictions({ city: 'london', parcel, buildings: [{ id: 'way/31026824', geometry: HOUSE.geometry, height_m: null, floors: 2 }], fetchImpl });
-        expect(result.existing.heightM).toBeCloseTo(9.16, 2);
+        // The server takes the outline to the survey's grid by the official OSTN15 grid, 1.8 m west of
+        // where the survey's own definition puts it here: a slightly different set of cells, 9.15 m.
+        expect(result.existing.heightM).toBeCloseTo(9.149, 2);
         expect(result.existing.buildings[0]).toMatchObject({ known: true, source: 'measured', survey: { id: EA.id, surveyedFrom: '2017-12-07' } });
     });
     it('gives a draft its existing buildings with measured heights, and counts those a survey covers but does not measure', async () => {
@@ -362,7 +377,7 @@ describe('height survey', () => {
             { fetchImpl: fixtureFetch(), idOf: record => `${record.properties.source}:${record.properties.id}` });
         // The house's tagged 12 m gives way to the measurement; the garden, where the survey sees no building, keeps its own (none).
         expect(records[0].properties).toMatchObject({ height_source: 'measured', height_survey: { id: EA.id } });
-        expect(records[0].properties.height_m).toBeCloseTo(9.16, 2);
+        expect(records[0].properties.height_m).toBeCloseTo(9.149, 2);
         expect(records[1].properties.height_m).toBeNull();
         expect(unmeasured).toBe(1);
     });

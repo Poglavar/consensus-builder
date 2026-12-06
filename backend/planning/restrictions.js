@@ -8,6 +8,8 @@ import config from '../../frontend/data/planning-sources.json' with { type: 'jso
 import heightSurveys from '../../frontend/data/height-surveys.json' with { type: 'json' };
 import proj4 from 'proj4';
 import { cityPlanningRuleSetIds, frontendCityConfig } from '../scripts/lib/frontend-city-money.mjs';
+import { ensureOstn15 } from '../parcels/osgb36-grid-loader.js';
+import { fromWgs84 } from '../parcels/osgb36-projection.js';
 const require = createRequire(import.meta.url);
 const HeightSurvey = require('../../frontend/js/buildings/height-survey.js');
 const FactSources = require('../../frontend/js/buildings/building-fact-sources.js');
@@ -23,10 +25,14 @@ const loaderFor = fetchImpl => {
     return loaders.get(fetchImpl);
 };
 const asFeatures = records => (records || []).map(record => ({ type: 'Feature', id: record.id, properties: { source: 'building-source' }, geometry: record.geometry }));
+// A survey on the British National Grid takes building outlines there by the official OSTN15 grid,
+// as the parcels are taken (parcels/osgb36-projection.js): its own 7-parameter definition puts them
+// 1.5 to 2 m east of their roofs across London.
+const projectorFor = survey => (survey.crs === 'EPSG:27700' ? ensureOstn15().then(() => ({ forward: fromWgs84 })) : null);
 // One height measurer (its per-building cache) per fetch implementation.
 const measurers = new WeakMap();
 const measurerFor = fetchImpl => {
-    if (!measurers.has(fetchImpl)) measurers.set(fetchImpl, HeightSurvey.createMeasurer({ surveys: heightSurveys.surveys, proj4, fetchImpl,
+    if (!measurers.has(fetchImpl)) measurers.set(fetchImpl, HeightSurvey.createMeasurer({ surveys: heightSurveys.surveys, proj4, fetchImpl, projectorFor,
         log: message => console.warn(`[${new Date().toISOString()}] [height-survey] ${message}`) }));
     return measurers.get(fetchImpl);
 };

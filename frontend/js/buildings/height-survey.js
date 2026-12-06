@@ -511,12 +511,18 @@
     // `survey-unavailable` when its service never answered). `maxWindowM`: the widest window read at
     // once (MAX_WINDOW_M unless given); a job that measures a whole district asks for fewer, larger ones,
     // since the service limits how often it may be asked.
-    function createMeasurer({ surveys, proj4, fetchImpl = (...args) => fetch(...args), log = () => {}, attemptMs, attempts, backoffMs, maxWindowM = MAX_WINDOW_M }) {
+    // `projectorFor(survey)`: the caller's own conversion from longitude and latitude to that survey's
+    // grid ({ forward([lng, lat]) → [x, y] }, or a promise of one), where it has a better one than the
+    // survey's proj4 definition; null or absent for that definition. (Great Britain's 7-parameter
+    // definition puts a point 1.5 to 2 m east of where the official OSTN15 grid does across London.)
+    function createMeasurer({ surveys, proj4, projectorFor = null, fetchImpl = (...args) => fetch(...args), log = () => {}, attemptMs, attempts, backoffMs, maxWindowM = MAX_WINDOW_M }) {
         const patience = { fetchImpl, log, ...(attemptMs ? { attemptMs } : {}), ...(attempts ? { attempts } : {}), ...(backoffMs !== undefined ? { backoffMs } : {}) };
         if (!proj4) throw new TypeError('A height measurer needs proj4.');
         const cache = new Map(), projections = new Map();
+        // One conversion per survey, asked for once; one that could not be had is asked for again.
         const projectorOf = survey => {
-            if (!projections.has(survey.id)) projections.set(survey.id, proj4('EPSG:4326', survey.proj4));
+            if (!projections.has(survey.id)) projections.set(survey.id, Promise.resolve(projectorFor ? projectorFor(survey) : null)
+                .then(own => own || proj4('EPSG:4326', survey.proj4)).catch(error => { projections.delete(survey.id); throw error; }));
             return projections.get(survey.id);
         };
         async function measureWindow(survey, window, datesRead, signal) {
@@ -558,14 +564,14 @@
                 if (!survey) { out.set(id, { rejection: 'outside-surveys' }); known.push(id); continue; }
                 const key = `${survey.id}:${id}`;
                 if (cache.has(key)) { out.set(id, cache.get(key)); known.push(id); continue; }
-                const projector = projectorOf(survey);
+                const projector = await projectorOf(survey);
                 if (!pending.has(survey.id)) pending.set(survey.id, { survey, entries: [] });
                 pending.get(survey.id).entries.push({ id, key, geometry: building.geometry, metric: mapCoords(building.geometry, c => projector.forward([c[0], c[1]])) });
             }
             const windows = [];
             for (const { survey, entries } of pending.values()) {
                 const datesRead = datesFor(survey, entries, { ...patience, signal });
-                const centre = around ? projectorOf(survey).forward(around) : null;
+                const centre = around ? (await projectorOf(survey)).forward(around) : null;
                 for (const window of centre && coreM ? windowsAround(entries, centre, coreM, maxWindowM) : windowsFor(entries, maxWindowM)) {
                     const [minx, miny, maxx, maxy] = window.box;
                     windows.push({ survey, window, datesRead, distance: centre ? Math.hypot((minx + maxx) / 2 - centre[0], (miny + maxy) / 2 - centre[1]) : 0 });
