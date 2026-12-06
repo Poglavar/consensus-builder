@@ -148,8 +148,9 @@ const RULE = Object.freeze({
     FLOOR_HEIGHT_M: 3.5,
     // Inside the streets by this much, so a block's street edges are the lanes' own edge.
     INTO_STREET_M: 0.5,
-    // The collector's last stretch hooks north to Tigrovi and ends in a stub; the east block ends on a
-    // straight line west of it, and the corner beyond is a small square.
+    // At the east corner the ground between Tigrovi and the collector narrows towards the plan's edge,
+    // where the collector leaves the plan; the east block ends on a straight line short of it, and the
+    // corner beyond is a square beside the collector.
     EAST_END: [[417.3, 236.6], [394, 280]]
 });
 

@@ -7,6 +7,7 @@
 #
 # Usage:
 #   python3 extract-plan.py --step all|parcels|buildings|zones|roads
+#   python3 extract-plan.py --step axis    # the collector's axis as sheet 2a draws it -> data/collector-axis.geojson
 # Outputs (committed): data/parcels.geojson, data/buildings.geojson,
 #   data/zones.geojson, data/roads.geojson
 # Diagnostics (gitignored): data/overlay-*.png, tile cache in data/tiles/
@@ -701,6 +702,81 @@ def step_roads(grid):
     print(f"wrote overlay-roads.png ({len(feats)} road segments)")
 
 
+def step_axis(grid):
+    """The collector's axis as sheet 2a draws it: a thick red dashed line along the
+    SP band, from the plan's west edge to its north-east edge. The dashes are the
+    only red strokes three pixels thick (the band's hatch is one pixel), so an
+    opening leaves them, and their centres in order along the street are the axis.
+    step_roads takes the centre line from the band's skeleton instead; where the
+    band widens at the north-east corner that path turned into the IS-1 cell, off
+    the drawn axis. fit-streets.mjs re-lays the collector's end on this axis and
+    the IS-1 stretch across its cell, whose outline (the orange cell furthest
+    east, as its hull's corners) is written beside it."""
+    img = stitch(SHEET2A, "sheet2a", grid)
+    a = np.asarray(img).astype(int)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    st = np.ones((3, 3), bool)
+
+    thick = ndimage.binary_opening((r > 200) & (g < 90) & (b < 90), st)
+    lbl, n = ndimage.label(thick, st)
+    index = list(range(1, n + 1))
+    sizes = ndimage.sum(thick, lbl, index)
+    centres = ndimage.center_of_mass(thick, lbl, index)
+    # the collector runs west to east: its dashes are in order of x
+    dashes = sorted((float(c[1]), float(c[0])) for c, size in zip(centres, sizes) if size >= 12)
+    # a stroke off the line of its neighbours is not a dash of the axis
+    off_line_px = 4.0
+    while True:
+        worst = None
+        for i in range(1, len(dashes) - 1):
+            (x0, y0), (x1, y1), (x2, y2) = dashes[i - 1], dashes[i], dashes[i + 1]
+            d = abs((x2 - x0) * (y1 - y0) - (y2 - y0) * (x1 - x0)) / (math.hypot(x2 - x0, y2 - y0) or 1)
+            if d > off_line_px and (worst is None or d > worst[0]):
+                worst = (d, i)
+        if worst is None:
+            break
+        dashes.pop(worst[1])
+    k = math.cos(math.radians(45.775))
+    gaps = [math.hypot(dashes[i + 1][0] - dashes[i][0], dashes[i + 1][1] - dashes[i][1]) * RES * k
+            for i in range(len(dashes) - 1)]
+    if len(dashes) < 60 or max(gaps) > 12:
+        raise SystemExit(f"the drawn axis was not found as one dashed line: {len(dashes)} dashes, "
+                         f"longest gap {max(gaps):.1f} m")
+    axis = [[round(v, 7) for v in grid.px_to_wgs(x, y)] for x, y in dashes]
+
+    orange = (r > 200) & (g > 150) & (g < 225) & (b < 120)
+    cell_mask = ndimage.binary_fill_holes(ndimage.binary_closing(orange, st, iterations=6))
+    lbl2, n2 = ndimage.label(cell_mask)
+    cells = []
+    for i in range(1, n2 + 1):
+        ys, xs = np.nonzero(lbl2 == i)
+        if ground_area_m2(len(xs)) >= 100:
+            cells.append((xs, ys))
+    if len(cells) != 3:
+        raise SystemExit(f"expected 3 IS-1 cells, got {len(cells)}")
+    xs, ys = max(cells, key=lambda c: c[0].mean())
+    hull = convex_hull(zip(xs, ys))
+    # the hull's corners: simplified in two halves, split at its two points furthest apart
+    far = max(range(len(hull)), key=lambda i: math.hypot(hull[i][0] - hull[0][0], hull[i][1] - hull[0][1]))
+    corners = rdp(hull[:far + 1], 4.0)[:-1] + rdp(hull[far:] + hull[:1], 4.0)[:-1]
+
+    save_geojson(os.path.join(DATA, "collector-axis.geojson"), [
+        {"type": "Feature",
+         "properties": {"name": "sabirna-ulica-os", "kind": "SP", "dashes": len(axis),
+                        "length_m": round(sum(gaps), 1)},
+         "geometry": {"type": "LineString", "coordinates": axis}},
+        {"type": "Feature",
+         "properties": {"name": "kolno-pjesacka-sjeveroistok-celija", "kind": "IS-1"},
+         "geometry": {"type": "Polygon", "coordinates": [ring_px_to_wgs(grid, corners)]}},
+    ])
+
+    ov = img.convert("RGB")
+    dr = ImageDraw.Draw(ov)
+    dr.line(dashes, fill=(0, 0, 255), width=2)
+    dr.line(corners + corners[:1], fill=(0, 0, 255), width=2)
+    ov.save(os.path.join(DATA, "overlay-axis.png"))
+
+
 def partition_polygons(label, simplify_eps=3.0, straight_snap=2.2, smooth_iters=4):
     """Polygonize a label image into a PLANAR PARTITION with topologically shared
     borders: boundary lattice edges are chained per label-pair, each chain is
@@ -1203,7 +1279,7 @@ def step_plots(grid, v2_path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--step", choices=["all", "parcels", "buildings", "zones", "roads", "parcelation", "plots"])
+    ap.add_argument("--step", choices=["all", "parcels", "buildings", "zones", "roads", "axis", "parcelation", "plots"])
     ap.add_argument("--v2", help="for --step plots: the version-2 extent and parks (fit-streets.mjs --trace)")
     args = ap.parse_args()
     if not args.step:
@@ -1219,6 +1295,8 @@ def main():
         step_zones(grid)
     if args.step in ("all", "roads"):
         step_roads(grid)
+    if args.step in ("all", "axis"):
+        step_axis(grid)
     if args.step in ("all", "parcelation"):
         step_parcelation(grid)
     if args.step == "plots":

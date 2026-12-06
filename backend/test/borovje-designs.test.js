@@ -26,7 +26,8 @@ const area = geometry => turf.area(feature(geometry));
 const plotsOf = state => state.layouts.flatMap(layout => layout.plots);
 const BUILDING_KEYS = Array.from({ length: 11 }, (_, index) => `m1-${index + 1}`);
 const PARK_KEYS = ['r2-1', 'z1-1', 'z1-2', 'z1-3', 'z1-4', 'z1-5'];
-const STRIP_KEYS = ['ul-1-1', 'ul-1-2', 'ul-1-3', 'ul-1-4', 'ul-1-5'];
+const STRIP_KEYS = ['ul-1-1', 'ul-1-2', 'ul-1-3', 'ul-1-4', 'ul-1-5', 'ul-2-1'];
+const drawnAxis = data('collector-axis.geojson');
 const blocks = data('urban-blocks.json');
 
 const states = {};
@@ -129,15 +130,51 @@ describe('borovjeState', () => {
             expect(road.definition.edgeFill, road.key).toBeUndefined();
             expect(road.definition.segments, road.key).toEqual(member.segments);
             const before = v2.roads.find(other => other.key === road.key).definition;
-            expect(road.definition.segmentIds).toEqual(before.segmentIds.filter(id => !(member.droppedStretches || []).includes(id)));
+            // Version 3 lays stretches anew and shortens one; it drops none.
+            expect(road.definition.segmentIds).toEqual(before.segmentIds);
         }
         // IS-2 north ends at the R2 corner: the R2 tail is park, not street.
         const mainRoad = v3.roads.find(road => road.key === 'ulice');
         const main = mainRoad.definition;
-        const is2 = main.segments[main.segmentIds.indexOf('upu-pjesacka-sjever')].map(point => [point.lng, point.lat]);
-        const trimmedTo = fit.members.ulice.trimmedStretches['upu-pjesacka-sjever'];
-        expect(turf.length(turf.lineString(is2), { units: 'meters' })).toBeCloseTo(trimmedTo, 0);
-        expect(mainRoad.streets.find(street => street.properties.name === 'pjesacka-sjever').properties.length_m).toBe(trimmedTo);
+        const lineOf = id => turf.lineString(main.segments[main.segmentIds.indexOf(id)].map(point => [point.lng, point.lat]));
+        const lengths = fit.members.ulice.stretchLengthsM;
+        const namedLength = name => mainRoad.streets.find(street => street.properties.name === name).properties.length_m;
+        expect(turf.length(lineOf('upu-pjesacka-sjever'), { units: 'meters' })).toBeCloseTo(lengths['upu-pjesacka-sjever'], 0);
+        expect(namedLength('pjesacka-sjever')).toBe(lengths['upu-pjesacka-sjever']);
+
+        // The collector's north-east end follows the axis sheet 2a draws, to the plan's edge: it does not
+        // turn into the IS-1 cell at the corner, as version 2's trace does.
+        const sharpestTurn = line => {
+            const points = line.geometry.coordinates;
+            let sharpest = 0;
+            for (let i = 1; i < points.length - 1; i += 1) {
+                const turn = Math.abs(((turf.bearing(points[i], points[i + 1]) - turf.bearing(points[i - 1], points[i]) + 540) % 360) - 180);
+                sharpest = Math.max(sharpest, turn);
+            }
+            return sharpest;
+        };
+        const before = v2.roads.find(road => road.key === 'ulice').definition;
+        const tracedEnd = turf.lineString(before.segments[before.segmentIds.indexOf('upu-sabirna-ulica-2')].map(point => [point.lng, point.lat]));
+        const end = lineOf('upu-sabirna-ulica-2');
+        expect(sharpestTurn(tracedEnd)).toBeGreaterThan(45);
+        expect(sharpestTurn(end)).toBeLessThan(25);
+        const axis = drawnAxis.features.find(item => item.properties.name === 'sabirna-ulica-os').geometry.coordinates;
+        const lastDashes = axis.slice(-6);
+        for (const dash of lastDashes) {
+            expect(turf.pointToLineDistance(turf.point(dash), end, { units: 'meters' }), `dash ${dash}`).toBeLessThan(0.5);
+        }
+        const ground = [...plotsOf(v2).map(plot => feature(plot.geometry)), ...v2.roads.map(road => feature(road.definition.polygon))]
+            .reduce((sum, item) => turf.union(sum, item));
+        const lastPoint = turf.point(end.geometry.coordinates.at(-1));
+        expect(turf.pointToLineDistance(lastPoint, turf.polygonToLine(ground), { units: 'meters' })).toBeLessThan(0.05);
+        expect(namedLength('sabirna-ulica')).toBe(lengths['upu-sabirna-ulica']);
+        // The IS-1 stretch there crosses its own cell and ends on a vertex of the collector.
+        const stub = lineOf('upu-kolno-pjesacka-sjeveroistok');
+        const cell = drawnAxis.features.find(item => item.properties.name === 'kolno-pjesacka-sjeveroistok-celija');
+        expect(end.geometry.coordinates).toContainEqual(stub.geometry.coordinates.at(-1));
+        expect(turf.booleanPointInPolygon(turf.along(stub, 5, { units: 'meters' }), cell)).toBe(true);
+        expect(turf.lineIntersect(stub, turf.polygonToLine(cell)).features.length).toBeGreaterThanOrEqual(1);
+        expect(namedLength('kolno-pjesacka-sjeveroistok')).toBe(lengths['upu-kolno-pjesacka-sjeveroistok']);
 
         const land = v3.roads.map(road => feature(road.definition.polygon));
         const streetPlots = [];
@@ -164,7 +201,7 @@ describe('borovjeState', () => {
 });
 
 describe('officialPlan', () => {
-    it('is two streets, three parcel layouts, eleven buildings, six parks and the paving of five strips at the current version, dated by the plan', async () => {
+    it('is two streets, three parcel layouts, eleven buildings, six parks and the paving of six strips at the current version, dated by the plan', async () => {
         const plan = await officialPlan();
         const state = await stateAt(3);
         expect(plan).toMatchObject({ key: PLAN_KEYS.official, title: 'UPU Borovje – zona jug', author: AUTHOR, city: 'zagreb', parcelSourceId: 'oss-wfs' });
@@ -222,7 +259,7 @@ describe('officialPlan', () => {
         plan.designs.filter(design => design.record.goal === 'road-track').forEach(design => expect(design.record.roadProposal.definition.edgeFill).toBeUndefined());
 
         const objects = planObjects(plan);
-        expect(objects).toHaveLength(27);
+        expect(objects).toHaveLength(28);
         expect(objects.filter(object => object.content.goal === 'parcel-layout').map(object => object.key)).toEqual(LAYOUT_KEYS);
         objects.forEach(object => expect(object.content.authoredAt).toBe(PLAN_DATE));
     });
@@ -281,7 +318,7 @@ describe('urbanBlocksPlan', () => {
         expect(blocks.floorAreaM2.officialPlan).toBe(officialFloorM2);
         const floorM2 = built.reduce((sum, lot) => sum + area(lot.building) * lot.floors, 0);
         expect(Math.abs(floorM2 - blocks.floorAreaM2.newBuildings)).toBeLessThan(100);
-        // The same developed floor area as the city's plan, within two per cent, and no less park.
+        // The same developed floor area as the city's plan, within two per cent, and the same park (a per cent under at most).
         expect(Math.abs(floorM2 / officialFloorM2 - 1)).toBeLessThan(0.02);
         const parkM2 = blocks.parks.reduce((sum, park) => sum + area(park.geometry), 0);
         const officialParkM2 = official.parks.reduce((sum, park) => sum + area(park.geometry), 0);
@@ -352,11 +389,11 @@ describe('the scripts\' command lines (dry runs and usage only)', () => {
         env: { ...childEnv, HOME, DATABASE_URL: 'postgres://reader@db.invalid:5432/none' }
     });
 
-    it('build-and-upload.mjs --dry-run prints the official plan\'s 27 designs and the agreement over its captured ground', async () => {
+    it('build-and-upload.mjs --dry-run prints the official plan\'s 28 designs and the agreement over its captured ground', async () => {
         const result = run('build-and-upload.mjs', ['--dry-run']);
         expect(result.stderr).toBe('');
         expect(result.status).toBe(0);
-        expect(result.stdout).toContain('plan 1/1 upu-borovje "UPU Borovje – zona jug": 27 designs\n');
+        expect(result.stdout).toContain('plan 1/1 upu-borovje "UPU Borovje – zona jug": 28 designs\n');
         const plan = await officialPlan();
         const objects = planObjects(plan);
         for (const object of objects) expect(result.stdout).toContain(` ${object.content.goal} ${object.cid} `);
@@ -364,7 +401,7 @@ describe('the scripts\' command lines (dry runs and usage only)', () => {
         const ground = JSON.parse(fs.readFileSync(path.join(DIR, 'ground', 'upu-borovje.json'), 'utf8'));
         expect(ground.designCids).toEqual(objects.map(object => object.cid));
         const agreement = planAgreement(plan, objects, ground);
-        expect(result.stdout).toContain(`upu-borovje: agreement ${agreement.cid} "UPU Borovje – zona jug" over 27 designs, 31 input parcels, 44 outputs`);
+        expect(result.stdout).toContain(`upu-borovje: agreement ${agreement.cid} "UPU Borovje – zona jug" over 28 designs, 33 input parcels, 47 outputs`);
         expect(fs.existsSync(path.join(HOME, '.config'))).toBe(false);
     }, 120_000);
 
@@ -376,13 +413,13 @@ describe('the scripts\' command lines (dry runs and usage only)', () => {
         expect(result.stdout).toContain('plan 1/1 borovje-urbani-blokovi "Borovje – urbani blokovi": 14 designs\n');
         const plan = await urbanBlocksPlan();
         const objects = planObjects(plan);
-        // The committed ground file was captured over exactly these designs: the plan's 31 parcels and the nine on Bionde.
+        // The committed ground file was captured over exactly these designs: the plan's 33 parcels and the nine on Bionde.
         const ground = JSON.parse(fs.readFileSync(path.join(DIR, 'ground', 'borovje-urbani-blokovi.json'), 'utf8'));
         expect(ground.designCids).toEqual(objects.map(object => object.cid));
-        expect(ground.inputs).toHaveLength(40);
+        expect(ground.inputs).toHaveLength(42);
         expect(ground.openGroundM2).toBe(0);
         const agreement = planAgreement(plan, objects, ground);
-        expect(result.stdout).toContain(`borovje-urbani-blokovi: agreement ${agreement.cid} "Borovje – urbani blokovi" over 14 designs, 40 input parcels, ${ground.outputs.length} outputs`);
+        expect(result.stdout).toContain(`borovje-urbani-blokovi: agreement ${agreement.cid} "Borovje – urbani blokovi" over 14 designs, 42 input parcels, ${ground.outputs.length} outputs`);
     }, 120_000);
 
     it('snap-to-cadastre.mjs, fit-streets.mjs and urban-blocks.mjs print their usage and touch nothing without a step', () => {

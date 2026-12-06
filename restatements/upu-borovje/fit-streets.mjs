@@ -32,6 +32,7 @@ const FOOTPRINT_FILE = new URL('./data/street-footprints.json', import.meta.url)
 const FIT_FILE = new URL('./data/streets-fit.json', import.meta.url);
 const PLOTS_FILE = new URL('./data/plots.geojson', import.meta.url);
 const PARKS_FILE = new URL('./data/parks.geojson', import.meta.url);
+const AXIS_FILE = new URL('./data/collector-axis.geojson', import.meta.url);
 export const REPAIR = 'borovje-plots-as-drawn-v1';
 // A strip becomes a plot only if it shares at least MIN_SHARED_EDGE_M of edge with a plot; pieces smaller than
 // MIN_PIECE_M2 (the app's smallest plot, parcel-layout-validation.js) are rounding between two outlines and stay
@@ -40,38 +41,180 @@ export const REPAIR = 'borovje-plots-as-drawn-v1';
 // A strip runs along a street: at least MIN_LANE_SHARE of its outline lies on the lanes. A piece that meets
 // the lanes only at a street's end (the R2 park's tail, where IS-1 and IS-2 stop) is not street land.
 const RULE = Object.freeze({ MIN_SHARED_EDGE_M: 1, MIN_PIECE_M2: 1, MIN_LANE_SHARE: 0.25, MIN_WIDTH_M: 1.5 });
-// Stretches that are not streets of their own. The IS-1 cell at the north-east corner lies on the collector's
-// band where it bends north: its axis runs 8 m beside the collector's last stretch and ends on the same
-// vertex, so as a street its lanes covered the collector's own (overlapping road surfaces at that junction).
-// Its ground is the collector's.
-export const DUPLICATE_STRETCHES = Object.freeze(['upu-kolno-pjesacka-sjeveroistok']);
+// The collector's north-east end and the IS-1 stretch at that corner, laid as sheet 2a draws them
+// (data/collector-axis.geojson, extract-plan.py --step axis). The trace followed the middle of the SP band;
+// where the band widens at the corner it turned north-west into the IS-1 cell and ended there, with the
+// IS-1 stretch 8 m beside it on the same vertex. The plan's own axis, a dashed line, runs on north-east and
+// leaves the plan through its north-east edge, towards Ulica I. gardijske brigade Tigrovi. So:
+//  - the collector keeps its line up to the vertex before that turn (its first turn sharper than
+//    HOOK_TURN_DEG) and from there follows the drawn axis to the plan's edge. The distance it had from the
+//    axis there (version 2 centred it between the plots and the corrected edge) tapers to nothing over
+//    RAMP_M, as version 2's own shifts do towards a street's end;
+//  - the IS-1 stretch crosses its cell: from the middle of the cell's side away from the collector, through
+//    the middle of the side towards it, to the collector's line, which gets a vertex there.
+export const RELAID = Object.freeze({ COLLECTOR_END: 'upu-sabirna-ulica-2', STUB: 'upu-kolno-pjesacka-sjeveroistok',
+    HOOK_TURN_DEG: 45, RAMP_M: 25, NORMAL_M: 6, SIMPLIFY_M: 0.4, END_REACH_M: 15, MIN_SIDE_M: 8, STUB_REACH_M: 40 });
 // Stretches traced past their end, by the number of points they keep. The north pedestrian street (IS-2) ends
 // at the north corner of the R2 park (sheet 2a); its trace ran on through the park's tail to IS-1, which
 // sheet 1 draws as park (R2 hatch) and sheet 4 as a footpath in it.
 export const TRIMMED_STRETCHES = Object.freeze({ 'upu-pjesacka-sjever': 2 });
 
-// Version 2 with the street changes of version 3: the duplicate stretch dropped, the overlong one trimmed and,
-// with `centred`, every stretch but the collector's centred on its band (needs data/plots.geojson and
-// data/parks.geojson, so not for --export-v2).
+// A local metric frame for the street geometry (Web Mercator scaled to ground metres at the site).
+const FRAME_K = Math.cos(45.787 * Math.PI / 180);
+const toXY = p => turf.toMercator(turf.point([p.lng, p.lat])).geometry.coordinates.map(v => v * FRAME_K);
+const toLL = ([x, y]) => { const [lng, lat] = turf.toWgs84(turf.point([x / FRAME_K, y / FRAME_K])).geometry.coordinates; return { lat, lng }; };
+const cross = (a, b) => a[0] * b[1] - a[1] * b[0];
+const span = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+const lengthM = line => Math.round(line.slice(1).reduce((sum, p, i) => sum + span(toXY(line[i]), toXY(p)), 0) * 10) / 10;
+// Where the segment a–b crosses c–d, with its place along a–b (0..1), or null.
+function crossing(a, b, c, d) {
+    const u = [b[0] - a[0], b[1] - a[1]];
+    const w = [d[0] - c[0], d[1] - c[1]];
+    const denom = cross(u, w);
+    if (Math.abs(denom) < 1e-12) return null;
+    const t = cross([c[0] - a[0], c[1] - a[1]], w) / denom;
+    const v = cross([c[0] - a[0], c[1] - a[1]], u) / denom;
+    return (t < 0 || t > 1 || v < 0 || v > 1) ? null : { t, v, point: [a[0] + u[0] * t, a[1] + u[1] * t] };
+}
+// Version 2's whole ground: its plots and its street land, one polygon.
+function version2Extent(state) {
+    const pieces = [...state.layouts.flatMap(layout => layout.plots.map(plot => geometryOf(plot.geometry))),
+        ...state.roads.map(road => geometryOf(road.definition.polygon))];
+    const extent = pieces.map(g => turf.feature(g)).reduce((sum, item) => turf.union(sum, item));
+    if (extent.geometry.type !== 'Polygon') throw new Error(`version 2's extent is ${extent.geometry.type}, expected one Polygon`);
+    return extent.geometry;
+}
+
+// Lays the collector's north-east end and the IS-1 stretch there as the sheet draws them (RELAID).
+async function relayNorthEast(state) {
+    const { features } = JSON.parse(await readFile(AXIS_FILE, 'utf8'));
+    const named = name => features.find(f => f.properties.name === name)?.geometry.coordinates;
+    const axis = named('sabirna-ulica-os').map(([lng, lat]) => toXY({ lng, lat }));
+    const cell = named('kolno-pjesacka-sjeveroistok-celija')[0].map(([lng, lat]) => toXY({ lng, lat }));
+    const road = state.roads.find(item => item.definition.segmentIds.includes(RELAID.COLLECTOR_END));
+    const d = road.definition;
+    const [ci, si] = [RELAID.COLLECTOR_END, RELAID.STUB].map(id => d.segmentIds.indexOf(id));
+    if (si < 0) throw new Error(`${road.key} has no stretch ${RELAID.STUB}`);
+    const old = d.segments[ci];
+    const pts = old.map(toXY);
+    const bearing = (a, b) => Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI;
+    const turnAt = i => Math.abs(((bearing(pts[i], pts[i + 1]) - bearing(pts[i - 1], pts[i]) + 540) % 360) - 180);
+    const hook = pts.findIndex((_, i) => i > 0 && i < pts.length - 1 && turnAt(i) > RELAID.HOOK_TURN_DEG);
+    if (hook < 2) throw new Error(`${RELAID.COLLECTOR_END} has no turn sharper than ${RELAID.HOOK_TURN_DEG}°: its end is already laid on the axis`);
+    const kept = old.slice(0, hook);
+    const sameLL = (a, b) => Math.abs(a.lat - b.lat) < 1e-9 && Math.abs(a.lng - b.lng) < 1e-9;
+    const orphan = d.segmentIds.find((id, i) => i !== ci && i !== si && [d.segments[i][0], d.segments[i].at(-1)].some(end => old.slice(hook).some(p => sameLL(p, end))));
+    if (orphan) throw new Error(`${orphan} ends on the stretch of ${RELAID.COLLECTOR_END} that is laid anew`);
+
+    // The axis by station, and where the last kept vertex stands beside it (left of it is positive).
+    const station = [0];
+    for (let i = 1; i < axis.length; i += 1) station.push(station[i - 1] + span(axis[i - 1], axis[i]));
+    const from = pts[hook - 1];
+    let beside = null;
+    for (let i = 0; i < axis.length - 1; i += 1) {
+        const u = [axis[i + 1][0] - axis[i][0], axis[i + 1][1] - axis[i][1]];
+        const len = Math.hypot(...u);
+        const t = Math.max(0, Math.min(1, ((from[0] - axis[i][0]) * u[0] + (from[1] - axis[i][1]) * u[1]) / (len * len)));
+        const foot = [axis[i][0] + u[0] * t, axis[i][1] + u[1] * t];
+        const m = span(foot, from);
+        if (!beside || m < beside.m) beside = { m, station: station[i] + len * t, left: Math.sign(cross(u, [from[0] - foot[0], from[1] - foot[1]])) * m };
+    }
+    // The axis from there on, each dash moved sideways by what is left of that distance. The normal is taken
+    // across NORMAL_M of the axis: neighbouring dashes are 3 m apart and a pixel (0.2 m) uncertain.
+    const shifted = [];
+    axis.forEach((p, i) => {
+        const along = station[i] - beside.station;
+        if (along < RELAID.NORMAL_M / 2) return;
+        const back = axis[Math.max(0, station.findLastIndex(s => s <= station[i] - RELAID.NORMAL_M / 2))];
+        const next = station.findIndex(s => s >= station[i] + RELAID.NORMAL_M / 2);
+        const ahead = axis[next === -1 ? axis.length - 1 : next];
+        const len = span(back, ahead);
+        const normal = [-(ahead[1] - back[1]) / len, (ahead[0] - back[0]) / len];
+        const shift = beside.left * Math.max(0, 1 - along / RELAID.RAMP_M);
+        shifted.push([p[0] + normal[0] * shift, p[1] + normal[1] * shift]);
+    });
+    if (shifted.length < 5) throw new Error('the drawn axis ends before the collector\'s kept line does');
+    // Douglas–Peucker, so the line bends where the axis does and not at every dash.
+    const simplify = line => {
+        if (line.length < 3) return line;
+        const [a, b] = [line[0], line.at(-1)];
+        let worst = { m: 0, i: 0 };
+        line.forEach((p, i) => { const m = Math.abs(cross([b[0] - a[0], b[1] - a[1]], [p[0] - a[0], p[1] - a[1]])) / span(a, b); if (m > worst.m) worst = { m, i }; });
+        return worst.m > RELAID.SIMPLIFY_M ? [...simplify(line.slice(0, worst.i + 1)).slice(0, -1), ...simplify(line.slice(worst.i))] : [a, b];
+    };
+    let tail = simplify([from, ...shifted]).slice(1);
+    // To the plan's edge: the last stretch runs on straight, and the line ends where it leaves version 2's ground.
+    const [p, q] = [tail.at(-2) || from, tail.at(-1)];
+    const reach = [q[0] + (q[0] - p[0]) / span(p, q) * RELAID.END_REACH_M, q[1] + (q[1] - p[1]) / span(p, q) * RELAID.END_REACH_M];
+    const edge = version2Extent(state).coordinates.flatMap(ring => ring.slice(1).map((c, i) => [toXY({ lng: ring[i][0], lat: ring[i][1] }), toXY({ lng: c[0], lat: c[1] })]));
+    const path = [from, ...tail, reach];
+    let end = null;
+    for (let i = 0; i < path.length - 1 && !end; i += 1) {
+        const hits = edge.map(([a, b]) => crossing(path[i], path[i + 1], a, b)).filter(Boolean).sort((a, b) => a.t - b.t);
+        if (hits.length) end = { after: i, point: hits[0].point };
+    }
+    if (!end) throw new Error(`the drawn axis does not leave the plan within ${RELAID.END_REACH_M} m of its last dash`);
+    tail = [...path.slice(1, end.after + 1), end.point];
+
+    // The IS-1 stretch across its cell.
+    let line = [from, ...tail];
+    const toLine = point => Math.min(...line.slice(1).map((b, i) => {
+        const a = line[i];
+        const u = [b[0] - a[0], b[1] - a[1]];
+        const t = Math.max(0, Math.min(1, ((point[0] - a[0]) * u[0] + (point[1] - a[1]) * u[1]) / (u[0] * u[0] + u[1] * u[1])));
+        return span(point, [a[0] + u[0] * t, a[1] + u[1] * t]);
+    }));
+    const sides = cell.slice(1).map((b, i) => ({ m: span(cell[i], b), mid: [(cell[i][0] + b[0]) / 2, (cell[i][1] + b[1]) / 2] }))
+        .filter(side => side.m >= RELAID.MIN_SIDE_M).map(side => ({ ...side, away: toLine(side.mid) })).sort((a, b) => a.away - b.away);
+    if (sides.length < 3) throw new Error(`the IS-1 cell has ${sides.length} sides of ${RELAID.MIN_SIDE_M} m or more, expected its mouth, its far side and the two between`);
+    const [mouth, far] = [sides[0], sides.at(-1)];
+    const dir = [(mouth.mid[0] - far.mid[0]) / span(far.mid, mouth.mid), (mouth.mid[1] - far.mid[1]) / span(far.mid, mouth.mid)];
+    const beyond = [mouth.mid[0] + dir[0] * RELAID.STUB_REACH_M, mouth.mid[1] + dir[1] * RELAID.STUB_REACH_M];
+    const meets = line.slice(1).map((b, i) => ({ i, hit: crossing(mouth.mid, beyond, line[i], b) })).filter(item => item.hit).sort((a, b) => a.hit.t - b.hit.t)[0];
+    if (!meets) throw new Error('the IS-1 stretch does not reach the collector\'s line');
+    const near = [line[meets.i], line[meets.i + 1]].find(v => span(v, meets.hit.point) < 0.05);
+    const junction = near || meets.hit.point;
+    if (!near) line = [...line.slice(0, meets.i + 1), junction, ...line.slice(meets.i + 1)];
+
+    const junctionLL = toLL(junction);
+    const collector = [...kept, ...line.slice(1).map(v => (v === junction ? junctionLL : toLL(v)))];
+    d.segments[ci] = collector;
+    d.segments[si] = [toLL(far.mid), junctionLL];
+    d.points = structuredClone(d.segments);
+    road.changed = true;
+    road.relaid = {
+        [RELAID.COLLECTOR_END]: { keptVertices: kept.length, besideAxisM: Math.round(beside.left * 100) / 100, vertices: collector.length,
+            endsAt: [Number(collector.at(-1).lng.toFixed(7)), Number(collector.at(-1).lat.toFixed(7))] },
+        [RELAID.STUB]: { cellSidesM: sides.map(side => Math.round(side.m * 10) / 10), meetsCollectorAtDeg: Math.round(Math.abs(((bearing(far.mid, mouth.mid) - bearing(line[meets.i], line[meets.i + (near ? 1 : 2)]) + 540) % 360) - 180)) }
+    };
+}
+
+// Version 2 with the street changes of version 3: the collector's north-east end and the IS-1 stretch there
+// laid as the sheet draws them, the overlong stretch trimmed and, with `centred`, every other stretch but the
+// collector's centred on its band (needs data/plots.geojson and data/parks.geojson, so not for --export-v2).
 async function version2Streets({ centred = false } = {}) {
     const state = await borovjeState(2);
     for (const road of state.roads) {
         const d = road.definition;
-        const keep = d.segmentIds.map(id => !DUPLICATE_STRETCHES.includes(id));
+        if (!d.segmentIds.some(id => TRIMMED_STRETCHES[id])) continue;
         const trim = (segment, i) => (TRIMMED_STRETCHES[d.segmentIds[i]] ? segment.slice(0, TRIMMED_STRETCHES[d.segmentIds[i]]) : segment);
-        road.changed = !(keep.every(Boolean) && !d.segmentIds.some(id => TRIMMED_STRETCHES[id]));
-        if (!road.changed) continue;
-        road.definition = { ...d,
-            segments: d.segments.map(trim).filter((_, i) => keep[i]), points: d.points.map(trim).filter((_, i) => keep[i]),
-            segmentIds: d.segmentIds.filter((_, i) => keep[i]),
-            segmentProfiles: Object.fromEntries(Object.entries(d.segmentProfiles).filter(([id]) => !DUPLICATE_STRETCHES.includes(id))) };
-        road.droppedStretches = d.segmentIds.filter((_, i) => !keep[i]);
-        road.trimmedStretches = Object.fromEntries(d.segmentIds.filter(id => TRIMMED_STRETCHES[id]).map(id => {
-            const kept = road.definition.segments[road.definition.segmentIds.indexOf(id)];
-            return [id, Math.round(turf.length(turf.lineString(kept.map(p => [p.lng, p.lat])), { units: 'kilometers' }) * 10000) / 10];
-        }));
+        road.definition = { ...d, segments: d.segments.map(trim), points: d.points.map(trim) };
+        road.changed = true;
     }
+    await relayNorthEast(state);
     if (centred) await centreOnBands(state);
+    // The named streets whose length these changes move: the trimmed and the re-laid stretches, the collector
+    // as the sum of its stretches.
+    for (const road of state.roads) {
+        const d = road.definition;
+        const of = id => lengthM(d.segments[d.segmentIds.indexOf(id)]);
+        const lengths = Object.fromEntries(d.segmentIds.filter(id => TRIMMED_STRETCHES[id] || id === RELAID.STUB).map(id => [id, of(id)]));
+        if (d.segmentIds.includes(RELAID.COLLECTOR_END)) {
+            const base = d.segmentIds.find(id => BAND.COLLECTOR.test(id));
+            lengths[base] = Math.round(d.segmentIds.filter(id => BAND.COLLECTOR.test(id)).reduce((sum, id) => sum + of(id), 0) * 10) / 10;
+        }
+        if (Object.keys(lengths).length) road.stretchLengthsM = lengths;
+    }
     return state;
 }
 
@@ -81,15 +224,12 @@ async function version2Streets({ centred = false } = {}) {
 // points along it, the free distance to the outlines left and right is measured, and the stretch becomes the
 // line fitted through the midpoints. An end on the collector moves to where the new line crosses it (a new
 // vertex of the collector, on its line); a free end is projected onto the new line. The collector
-// keeps its trace: its south side is the plan's edge, not a plot.
+// keeps its trace: its south side is the plan's edge, not a plot. The IS-1 stretch at the north-east corner
+// keeps the line relayNorthEast gave it, which is the middle of its own cell.
 const BAND = Object.freeze({ RAY_M: 15, MIN_SAMPLES: 5, COLLECTOR: /^upu-sabirna-ulica/ });
 async function centreOnBands(state) {
     const [plots, parks] = await Promise.all([PLOTS_FILE, PARKS_FILE].map(async file => JSON.parse(await readFile(file, 'utf8'))));
     const outlines = [...plots.features, ...parks.features].map(f => turf.polygonToLine(f));
-    const lat0 = 45.787;
-    const k = Math.cos(lat0 * Math.PI / 180);
-    const toXY = p => turf.toMercator(turf.point([p.lng, p.lat])).geometry.coordinates.map(v => v * k);
-    const toLL = ([x, y]) => { const [lng, lat] = turf.toWgs84(turf.point([x / k, y / k])).geometry.coordinates; return { lat, lng }; };
     const free = (xy, dir) => {
         const ray = turf.lineString([toLL(xy), toLL([xy[0] + dir[0] * BAND.RAY_M, xy[1] + dir[1] * BAND.RAY_M])].map(p => [p.lng, p.lat]));
         let best = null;
@@ -103,11 +243,10 @@ async function centreOnBands(state) {
         return best;
     };
     const sameLL = (a, b) => Math.abs(a.lat - b.lat) < 1e-9 && Math.abs(a.lng - b.lng) < 1e-9;
-    const cross = (a, b) => a[0] * b[1] - a[1] * b[0];
     for (const road of state.roads) {
         const d = road.definition;
         d.segmentIds.forEach((id, index) => {
-            if (BAND.COLLECTOR.test(id)) return;
+            if (BAND.COLLECTOR.test(id) || id === RELAID.STUB) return;
             const seg = d.segments[index];
             if (seg.length !== 2) throw new Error(`${id}: only a straight stretch can be centred, it has ${seg.length} points`);
             const [a, b] = seg.map(toXY);
@@ -216,12 +355,8 @@ async function capture() {
 // ---------------------------------------------------------------------------------------------------------
 async function exportVersion2(file) {
     const state = await version2Streets();
-    const pieces = [...state.layouts.flatMap(layout => layout.plots.map(plot => geometryOf(plot.geometry))),
-        ...state.roads.map(road => geometryOf(road.definition.polygon))];
-    const extent = pieces.map(g => turf.feature(g)).reduce((sum, item) => turf.union(sum, item));
-    if (extent.geometry.type !== 'Polygon') throw new Error(`version 2's extent is ${extent.geometry.type}, expected one Polygon`);
     const parks = state.parks.map(park => ({ key: park.key, name: park.name, geometry: park.geometry }));
-    await writeFile(file, `${JSON.stringify({ extent: extent.geometry, parks })}\n`);
+    await writeFile(file, `${JSON.stringify({ extent: version2Extent(state), parks })}\n`);
     log(`version 2: extent and ${parks.length} parks → ${file}`);
 }
 
@@ -353,7 +488,8 @@ async function compute() {
             const d = road.definition;
             members[road.key] = { polygon: footprints[road.key], ...(road.changed ? {
                 segments: d.segments, segmentIds: d.segmentIds, segmentProfiles: d.segmentProfiles,
-                ...(road.droppedStretches ? { droppedStretches: road.droppedStretches, trimmedStretches: road.trimmedStretches } : {}),
+                ...(road.stretchLengthsM ? { stretchLengthsM: road.stretchLengthsM } : {}),
+                ...(road.relaid ? { relaid: road.relaid } : {}),
                 ...(road.centred ? { centred: road.centred } : {}) } : {}) };
         }
         for (const park of state.parks) members[park.key] = { geometry: JSON.parse(pieces.find(p => p.key === park.key).g) };

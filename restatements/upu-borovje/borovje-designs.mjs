@@ -144,14 +144,11 @@ function applyCorrection(state, correction, version) {
                 || definition.segmentIds.some(id => !definition.segmentProfiles[id])) {
                 throw new Error(`version ${version}: every stretch of ${road.key} needs an id and a cross-section`);
             }
-            // A stretch the correction drops (fit-streets.mjs DUPLICATE_STRETCHES) leaves the named streets too.
-            if (change.droppedStretches) {
-                road.streets = road.streets.filter(item => !change.droppedStretches.includes(`upu-${item.properties?.name}`));
-            }
-            // A stretch it shortens (fit-streets.mjs TRIMMED_STRETCHES) keeps its name at its new length.
-            for (const [id, lengthM] of Object.entries(change.trimmedStretches || {})) {
+            // A named street the correction shortens or lays anew (fit-streets.mjs TRIMMED_STRETCHES, RELAID)
+            // keeps its name at its new length.
+            for (const [id, lengthM] of Object.entries(change.stretchLengthsM || {})) {
                 const item = road.streets.find(street => `upu-${street.properties?.name}` === id);
-                if (!item) throw new Error(`version ${version}: ${road.key} has no stretch ${id} to shorten`);
+                if (!item) throw new Error(`version ${version}: ${road.key} has no street ${id} to give a new length`);
                 item.properties = { ...item.properties, length_m: lengthM };
             }
         }
