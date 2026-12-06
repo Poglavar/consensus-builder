@@ -715,15 +715,18 @@ ordered list of them (`buildings.facts`, best first; [building-facts.md](buildin
 each field of each existing building the first listed source that states a value supplies it, with
 that source named on the fact; code that needs the field asks for it and never names a source.
 `building-source` is the building source's own record (the height and storeys its entry states); a
-[height survey](#height-survey) is one, under its own id. A city that declares no list takes the
-height surveys and then `building-source`. A source is asked about a building once a session, about
+[height survey](#height-survey) is one, under its own id; `shared-api` is the shared API's
+building-facts contract (OpenStreetMap's tags, heritage and building registers), for OpenStreetMap
+buildings only. A city that declares no list takes the height surveys, then `building-source`, then
+`shared-api`. A source is asked about a building once a session, about
 all the buildings of a question in one read where it can be (a survey reads one window around
 them), and only about the buildings no better source answered. A source that did not answer is
 unavailable, never "nothing": a value found after it stands as degraded until it answers. The
 heights of existing buildings in the Growth and Block editors, the Permitted check, Effects on
 neighbours, Plan stats, Compare plans, an agreement's Money tab, the square critic and `ugt_compare`
-are read this way; the facts of the shared API's contract and the map's and 3D view's heights are
-still read from their sources directly. Where a source of heights did not answer, Plan stats, the
+are read this way, and so are the building card's facts, the street code and eligibility checks (in
+the agreement editor and for agents) and the area estimate's build dates; the map's and 3D view's
+heights are still read from their sources directly. Where a source of heights did not answer, Plan stats, the
 Money tab and `ugt_compare` say so, in place of "states no height".
 
 **A building register** gives a fact OpenStreetMap lacks: when a building has no readable

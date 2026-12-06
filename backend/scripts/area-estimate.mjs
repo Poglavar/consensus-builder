@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Area estimate: what a rule set would add across an area if every building it allows were built, judged
 // building by building — every building in the area, never a sample. Living Tradition (mansards): each house
-// against the building eligibility set, from the shared API's building facts (OSM tags, the heritage register,
-// building registers such as Colouring Britain). Strong Suburbs: each street's buildings, raised to the most the
+// against the building eligibility set, from its building facts as the city's building fact sources resolve them
+// (planning/restrictions.js buildingFactContracts: the shared API's OSM tags, heritage register and building registers
+// such as the energy certificates). Strong Suburbs: each street's buildings, raised to the most the
 // street code allows there, through the same StreetCode.check the agreement editor and ugt_draft_agreement run
 // (density cap, historic limit, designations, facts). Floor area by Plan stats' arithmetic (plan-yield.js), money by
 // the city's prices where each building stands (CityMoney through moneyOf, as ugt_compare).
@@ -21,6 +22,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { createOverpassCellSource, PRIORITY } from '../buildings/osm-reference.js';
 import { moneyOf } from '../agents/mcp-compare.js';
+import { buildingFactContracts } from '../planning/restrictions.js';
 import proj4 from 'proj4';
 import { cellsOf, centreOf, inGeometry, factIdOf, judgeEligibility, existingHeightOf, extendedFeature, streetsOf, streetUnits, streetSlug, checkStands, checkedRead, onceUntilFailure, withSurveyHeight, createPacedFetch, createRetryingFetch, summarize, plotReader, tallestPassing } from '../area-estimate/estimate.js';
 
@@ -53,6 +55,8 @@ const USAGE = `Usage: node scripts/area-estimate.mjs --city <id> (--bbox w,s,e,n
   --max-cells N       only the first N cells (a test run)
   --assume-storeys N  also report Strong Suburbs with buildings of unknown height taken as N storeys (stated in the output)
   --parcel-source ID  the plots for the street code's light planes (default: the city's default parcel source)
+  --refresh-facts     read the building facts of cells already kept again (build dates from the city's building fact
+                      sources); the streets whose houses' dates changed are then checked again
   Reads: Overpass (Tracestrack per backend/.env) for buildings and streets, the shared API for building facts and
   densities, the planning constraint source for designations, the app's parcel source for plots (one 0.01° cell a read).`;
 if (args.includes('--help') || args.includes('-h') || !opt('--city') || !(box(opt('--bbox')) || (opt('--small-areas') && box(opt('--search'))))) {
@@ -62,6 +66,7 @@ if (args.includes('--help') || args.includes('-h') || !opt('--city') || !(box(op
 const city = opt('--city');
 const rules = (opt('--rules') || 'living-tradition,strong-suburbs').split(',');
 const assumeStoreys = opt('--assume-storeys') ? Number(opt('--assume-storeys')) : null;
+const refreshFacts = args.includes('--refresh-facts');
 const SHARED_API = process.env.BUILDING_FACTS_API || Facts.API_ROOT;
 const APP_API = process.env.AREA_ESTIMATE_APP_API || 'https://api.urbangametheory.xyz';
 const CELL_DEG = 0.01;
@@ -134,24 +139,37 @@ async function readArea() {
     return { bbox, geometries, areas: [...found.values()].map(a => ({ code: a.code, name: a.name, densityPerHa: a.densityPerHa })) };
 }
 
-const factsCache = new Map();
+// The buildings' facts as the city's building fact sources resolve them (planning/restrictions.js
+// buildingFactContracts: the session keeps each answer, so a building is read once a run). A read no source
+// answered is tried again, at most three times, after the source's pause.
 async function readFacts(ids) {
-    const missing = ids.filter(id => !factsCache.has(id));
-    for (let i = 0; i < missing.length; i += 200) {
-        const batch = missing.slice(i, i + 200);
-        for (let attempt = 1; ; attempt++) {
-            try {
-                const answers = await Facts.readMany(batch, { base: SHARED_API });
-                for (const id of batch) factsCache.set(id, answers.get(id) || null);
-                break;
-            } catch (err) {
-                if (attempt >= 4) throw err;
-                log(`facts read failed (${err.message}); retry ${attempt}/3 in ${20 * attempt} s`);
-                await new Promise(resolve => setTimeout(resolve, 20000 * attempt)); // backoff before the next request
-            }
+    for (let attempt = 1; ; attempt++) {
+        try {
+            return await buildingFactContracts(ids, { city });
+        } catch (err) {
+            if (attempt >= 4) throw err;
+            log(`facts read failed (${err.message}); retry ${attempt}/3 in ${20 * attempt} s`);
+            await new Promise(resolve => setTimeout(resolve, 20000 * attempt)); // backoff past the source's pause
         }
     }
-    return new Map(ids.map(id => [id, factsCache.get(id)]));
+}
+// A kept cell's facts read again (--refresh-facts): its buildings' facts and build dates as the facts answer now;
+// heights measured by the survey stay, and so do the Living Tradition verdicts (its tests read no build date). A
+// street whose houses' dates changed is then checked again (checkStands). Returns { buildings, changed }.
+async function refreshCellFacts(file) {
+    const kept = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const ids = kept.rows.map(row => row.id).filter(Boolean);
+    const contracts = ids.length ? await readFacts(ids) : new Map();
+    let changed = 0;
+    kept.rows = kept.rows.map(row => {
+        if (!row.id) return row;
+        const contract = contracts.get(row.id) ?? null;
+        const built = contract?.facts?.built?.value ?? null;
+        if (JSON.stringify(built) !== JSON.stringify(row.built ?? null)) changed++;
+        return { ...row, built, builtSource: contract?.facts?.built?.source ?? null, contract };
+    });
+    writeJsonAtomic(file, kept);
+    return { buildings: ids.length, changed };
 }
 
 const moneyAt = (addedM2, at) => {
@@ -174,9 +192,20 @@ async function main() {
 
     // 1. Cells: the buildings whose centre lies in the cell and the area, their facts and the Living Tradition verdicts.
     let skipped = 0;
+    const refreshed = { cells: 0, buildings: 0, changed: 0, failed: 0 };
     for (const [index, cell] of cells.entries()) {
         const file = path.join(out, 'cells', `${cell.key}.json`);
-        if (fs.existsSync(file)) { skipped++; continue; }
+        if (fs.existsSync(file)) {
+            skipped++;
+            if (!refreshFacts) continue;
+            // --refresh-facts: a kept cell's facts are read again. A failed read leaves the cell as it was for a rerun.
+            try {
+                const { buildings, changed } = await refreshCellFacts(file);
+                refreshed.cells++; refreshed.buildings += buildings; refreshed.changed += changed;
+                if (refreshed.cells % 25 === 0) log(`facts refreshed: ${refreshed.cells} cells, ${refreshed.buildings} buildings, ${refreshed.changed} build dates changed · cell ${index + 1}/${cells.length}`);
+            } catch (err) { refreshed.failed++; log(`cell ${cell.key}: its facts could not be read again (${err.message}); left as it was`); }
+            continue;
+        }
         const pad = 0.0006;
         // One cell's failed read never stops the run: the cell is left without a file, counted as missing, and a rerun reads it.
         let fc, buildings, mine, contracts;
@@ -203,6 +232,7 @@ async function main() {
         log(`cell ${index + 1}/${cells.length} ${cell.key}: ${mine.length} buildings · ETA ${Math.round(rate * (cells.length - index - 1) / 1000)} s`);
     }
     if (skipped) log(`${skipped} cells were already done (resumed)`);
+    if (refreshFacts) log(`facts refreshed: ${refreshed.cells} cells, ${refreshed.buildings} buildings, ${refreshed.changed} build dates changed, ${refreshed.failed} cells not read`);
 
     // 1b. Heights: each building's existing height as the app measures it for one plan, from the height survey that
     // covers it (surface less terrain inside its footprint), in place of a height the facts state. A cell at a time,

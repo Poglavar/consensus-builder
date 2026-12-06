@@ -464,9 +464,10 @@ describe('building facts on the card', () => {
             parapet: parapet ? { value: true, source: 'osm', key: 'building:parapet', raw: 'yes' } : null } });
     const record = () => ({ id: 'built:london:w1', source: { recordId: 'w1' } });
     const setup = (reads, shown, extra = {}) => {
-        const renderInspector = vi.fn(), read = vi.fn(async () => reads.shift());
+        // The card asks the page's building fact sources (building-fact-sources.js contracts), here a stub.
+        const renderInspector = vi.fn(), read = vi.fn(async ids => new Map([[ids[0], reads.shift()]]));
         const document = makeDocument();
-        const context = vm.createContext({ root: { BuildingFacts: { ...client, read }, BusyControl: { track: (_button, work) => Promise.resolve(typeof work === 'function' ? work() : work) }, ...extra },
+        const context = vm.createContext({ root: { BuildingFacts: { ...client }, BuildingFactSources: { contracts: read }, BusyControl: { track: (_button, work) => Promise.resolve(typeof work === 'function' ? work() : work) }, ...extra },
             document, selected: () => shown.current, renderInspector, t, console, Map, Date });
         vm.runInContext(`${pieces}\nthis.api = { readFacts, readFactsOf, renderFacts, renderEligibilityChoice };`, context);
         // Check again with the wait between reads stubbed (the real one sleeps 30 s).
@@ -485,7 +486,7 @@ describe('building facts on the card', () => {
         const reading = card.readFacts(first, { id: 'w1', properties: {} });
         expect(first.buildingFacts).toMatchObject({ status: 'reading', id: 'osm:way/1' });
         await reading;
-        expect(card.read).toHaveBeenCalledWith('osm:way/1', {});
+        expect(card.read).toHaveBeenCalledWith(['osm:way/1'], { fresh: false });
         const section = card.renderFacts(first);
         expect(text(section)).toContain('buildingFact.field.storeys()3');
         expect(text(section)).toContain('buildingFact.field.parapet()buildingFactUnknown()');
@@ -495,7 +496,7 @@ describe('building facts on the card', () => {
         section.querySelector('button').listeners.get('click').forEach(fn => fn());
         await new Promise(resolve => setImmediate(resolve));
         expect(card.read).toHaveBeenCalledTimes(2);
-        expect(card.read).toHaveBeenLastCalledWith('osm:way/1', { fresh: true });
+        expect(card.read).toHaveBeenLastCalledWith(['osm:way/1'], { fresh: true });
         expect(text(card.renderFacts(first))).toContain('buildingFact.field.parapet()buildingFact.parapetYes()');
     });
     it('waits on Check again until the source shows the edit, saying so, and says when nothing changed', async () => {

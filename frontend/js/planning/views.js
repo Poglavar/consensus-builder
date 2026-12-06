@@ -298,9 +298,9 @@
         if (record) { selectRecord(record); measureHeight(record, feature); readFacts(record, feature); return true; }
         return false;
     }
-    // Building facts (buildings/building-facts.js, the shared API's contract): read when the card
-    // opens and again on "Check again", so facts just added at the source show at once. Kept per
-    // building (record id) like the height survey.
+    // Building facts (buildings/building-fact-sources.js, in the contract's form of building-facts.js):
+    // read when the card opens and again on "Check again", so facts just added at the source show at
+    // once. Kept per building (record id) like the height survey.
     const factReads = new Map();
     function readFacts(record, feature) {
         const id = root.BuildingFacts?.factIdOf(feature, record.source.recordId);
@@ -320,11 +320,13 @@
     function readFactsOf(record, id, options = {}) {
         const showState = state => showFacts(record, state);
         const before = factReads.get(record.id);
+        // The facts as the city's building fact sources resolve them (building-fact-sources.js contracts).
+        const read = (ids, fresh) => root.BuildingFactSources.contracts(ids, { fresh });
         const waitFor = options.fresh && before?.status === 'read'
-            ? root.BuildingFacts.readUntilChanged([id], new Map([[id, before.building]]), async ids => new Map([[id, await root.BuildingFacts.read(ids[0], options)]]), {
+            ? root.BuildingFacts.readUntilChanged([id], new Map([[id, before.building]]), ids => read(ids, true), {
                 onWaiting: () => showState({ ...before, waiting: pending }), stillWanted: () => selected()?.id === record.id })
                 .then(({ answer, changed }) => ({ status: 'read', id, building: answer.get(id), unchanged: !changed }))
-            : root.BuildingFacts.read(id, options).then(building => ({ status: 'read', id, building }));
+            : read([id], Boolean(options.fresh)).then(answer => ({ status: 'read', id, building: answer.get(id) }));
         const pending = waitFor.catch(error => {
             console.error(`[${new Date().toISOString()}] [planning] Building facts could not be read for ${id}`, error);
             return { status: 'failed', id };

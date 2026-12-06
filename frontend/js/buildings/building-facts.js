@@ -145,5 +145,70 @@
         return CARD_FIELDS.map(field => factRow(building, field, t));
     }
 
-    return { API_ROOT, CARD_FIELDS, factIdOf, apiRoot, read, readMany, remember, readUntilChanged, builtWords, heritageWords, factRow, cardRows };
+    // --- The contract as a building fact source (building-fact-sources.js, adapter `shared-building-facts`).
+    // The fields the contract states of a building, and the reasons it gives for a field it cannot read
+    // because one of its upstreams did not answer (that field is asked again; the others stand).
+    const CONTRACT_FIELDS = Object.freeze(['storeys', 'built', 'roof_shape', 'parapet', 'height_m', 'footprint_m2', 'row_size', 'heritage', 'dwellings']);
+    const UPSTREAM_FAILURES = Object.freeze(['register-unavailable']);
+    // The contract's id for a building fact key: only a key of the OpenStreetMap building source
+    // ('osm:w123', 'osm:way/123'), never a guess from an id of another source that looks like one.
+    const OSM_KEY = /^osm:(?:([wr])([1-9][0-9]{0,15})|(way|relation)\/([1-9][0-9]{0,15}))$/;
+    function contractIdOf(key) {
+        const match = OSM_KEY.exec(String(key ?? ''));
+        if (!match) return null;
+        return match[1] ? `osm:${match[1] === 'w' ? 'way' : 'relation'}/${match[2]}` : `osm:${match[3]}/${match[4]}`;
+    }
+
+    // One building of a contract answer as the fact store's rows (building-fact-store.js): a value per
+    // stated field with its own source (OpenStreetMap, a register), and why a field is not stated. Each
+    // row carries the building's edit page and source version (`detail.building`), and a value the
+    // contract's own form of the fact (`detail.contract`), which `contractOf` gives back to its readers.
+    function rowsOf(key, building) {
+        const meta = { id: building?.id || null, found: !!building?.found, edit: building?.edit || null, version: building?.source_version || null };
+        const titleOf = id => (building?.sources || []).find(source => source.id === id)?.title || null;
+        if (!building?.found) return CONTRACT_FIELDS.map(field => ({ building: key, field, value: null,
+            reason: { code: 'not-found', message: 'OpenStreetMap has no such building.', detail: { building: meta } } }));
+        return CONTRACT_FIELDS.map(field => {
+            const fact = building.facts?.[field];
+            if (fact && fact.value !== null && fact.value !== undefined) {
+                return { building: key, field, value: fact.value, basis: 'stated', sourceId: fact.source || undefined,
+                    sourceName: fact.label || titleOf(fact.source) || undefined, sourceUrl: fact.url ?? null, key: fact.key ?? null, raw: fact.raw ?? null,
+                    detail: { building: meta, contract: fact } };
+            }
+            const reason = building.unknown_reasons?.[field] || null;
+            if (reason && UPSTREAM_FAILURES.includes(reason.code)) return { building: key, field, unavailable: reason.message || reason.code, code: reason.code };
+            return { building: key, field, value: null, reason: { code: reason?.code || 'not-stated', message: reason?.message || '', detail: { building: meta, reason } } };
+        });
+    }
+
+    // The fact store's answers for one building (Map key → { field: answer }, building-fact-store.js get)
+    // in the contract's form, which the building card, the eligibility test and the street code read:
+    // { id, found, facts: { field: { value, source, key, raw, url?, label? } | null }, unknown_reasons,
+    // edit, source_version }. A field the city's sources left unknown is null with the reason the last
+    // source gave; one no source could read says so (`unavailable`, or the source's own code).
+    function contractOf(key, answer, fields = CONTRACT_FIELDS) {
+        const facts = {}, unknown = {};
+        let meta = null;
+        for (const field of fields) {
+            const one = answer?.[field];
+            const misses = one?.misses || [];
+            meta = meta || one?.fact?.detail?.building || misses.find(miss => miss.detail?.building)?.detail.building || null;
+            if (one?.state === 'known') {
+                const fact = one.fact;
+                facts[field] = { ...(fact.detail?.contract || {}), value: one.value, source: fact.sourceId, key: fact.key, raw: fact.raw,
+                    ...(fact.sourceUrl ? { url: fact.sourceUrl } : {}), ...(fact.detail?.contract ? {} : { label: fact.sourceName }) };
+                continue;
+            }
+            facts[field] = null;
+            const failed = misses.find(miss => miss.code === 'unavailable');
+            const last = failed || misses[misses.length - 1];
+            if (failed) unknown[field] = { code: failed.sourceCode || 'unavailable', message: failed.message || '' };
+            else if (last?.detail?.reason) unknown[field] = last.detail.reason;
+        }
+        const found = meta ? meta.found : Object.values(facts).some(Boolean);
+        return { id: meta?.id || key, found, facts, unknown_reasons: unknown, edit: meta?.edit || null, source_version: meta?.version || null };
+    }
+
+    return { API_ROOT, CARD_FIELDS, CONTRACT_FIELDS, factIdOf, contractIdOf, apiRoot, read, readMany, remember, readUntilChanged, rowsOf, contractOf,
+        builtWords, heritageWords, factRow, cardRows };
 });

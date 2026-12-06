@@ -38,7 +38,9 @@ FactSources.registerSurveys(heightSurveys.surveys);
 const factSessions = new WeakMap();
 const factsFor = fetchImpl => {
     if (!factSessions.has(fetchImpl)) factSessions.set(fetchImpl, FactSources.createSession({
-        measure: (buildings, options) => measurerFor(fetchImpl).measure(buildings, options), storeOptions: { maxEntries: 20000 } }));
+        measure: (buildings, options) => measurerFor(fetchImpl).measure(buildings, options), storeOptions: { maxEntries: 20000 },
+        // BUILDING_FACTS_API points the shared API source at another copy of the API (a local one).
+        sharedApi: process.env.BUILDING_FACTS_API || null }));
     return factSessions.get(fetchImpl);
 };
 // Existing building records ({ id: '<source>:<id>', source, geometry, height_m, floors }) stating their
@@ -47,6 +49,12 @@ const factsFor = fetchImpl => {
 // reads them. A record a source of heights did not answer for says so (`height_unanswered`).
 export async function existingWithFacts(records, { city = null, fetchImpl = fetch } = {}) {
     return factsFor(fetchImpl).withFacts(records, { config: city ? frontendCityConfig(city) : null });
+}
+// Buildings (fact keys, or { key, geometry, record }) → Map key → the building in the contract's form
+// (frontend/js/buildings/building-facts.js contractOf), every field as the city's building facts resolve
+// it: what the eligibility test and the street code read, as the browser's agreement editor reads them.
+export async function buildingFactContracts(items, { city = null, fresh = false, fetchImpl = fetch } = {}) {
+    return factsFor(fetchImpl).contracts(items, { fresh, config: city ? frontendCityConfig(city) : null });
 }
 const statesTerms = pairs => pairs.some(({ ruleSet }) => (ruleSet.policies || []).some(policy => (policy.constraints || []).some(constraint => constraint.term || constraint.when)));
 // The parcel's buildings and its neighbours with the heights a height survey measures in place of their

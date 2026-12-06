@@ -64,7 +64,10 @@
     // Save the entries to OSM as the signed-in person, signing in first if needed (call from the
     // click, so the sign-in window is not blocked). Resolves { changeset, buildings: Map id → building }.
     async function save(entries, { comment, account = dep('OsmAccount', './osm-account.js'), edit = dep('OsmEdit', './osm-edit.js'),
-        facts = dep('BuildingFacts', '../buildings/building-facts.js'), now = () => new Date().toISOString() } = {}) {
+        facts = dep('BuildingFacts', '../buildings/building-facts.js'), now = () => new Date().toISOString(),
+        // The page's building fact sources forget the saved buildings, so the next question reads them
+        // again and finds the saved facts (building-fact-sources.js).
+        forget = keys => (typeof window !== 'undefined' && window.BuildingFactSources ? window.BuildingFactSources.forget(keys) : undefined) } = {}) {
         const edits = editsOf(entries);
         if (!edits.length) throw new Error('Choose at least one fact to save.');
         if (!account.token()) await account.signIn();
@@ -84,6 +87,7 @@
             facts.remember(saved);
             buildings.set(building.id, saved);
         }
+        if (buildings.size) forget([...buildings.keys()]);
         return { changeset: result.changeset, buildings };
     }
 

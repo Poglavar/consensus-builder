@@ -19,6 +19,12 @@
     // The source every city has: what a building source's own entry states of its buildings.
     const BUILDING_SOURCE = 'building-source';
     const SURVEY_ADAPTER = 'wcs-surface-terrain';
+    // The shared API's building facts (GET /api/building-facts; its transport and form are building-facts.js):
+    // OpenStreetMap's tags, heritage registers and building registers (energy certificates, Colouring Britain).
+    const SHARED_API = 'shared-api';
+    const SHARED_ADAPTER = 'shared-building-facts';
+    // Loaded on first use: building-facts.js may load after this file in the browser.
+    const contract = () => need('BuildingFacts', './building-facts.js');
 
     // A number a source states as a number or as text; null for absent, empty, zero and negative.
     const stated = value => {
@@ -92,11 +98,42 @@
                     const results = outlined.length ? await context.measure(outlined.map(building => ({ id: building.key, geometry: building.geometry })), { signal }) : new Map();
                     return buildings.flatMap(building => rowsOf(building, results.get(building.key)));
                 } };
+        },
+        // The shared API's building facts, 200 buildings a request, two requests at a time. It answers
+        // buildings of the OpenStreetMap building source only. Partial: a question that wants only the
+        // height and storeys of a building whose OpenStreetMap entry is the record in hand asks nothing,
+        // since that entry states all the contract would of them; the building's other fields are asked
+        // for when a question wants them. `context.sharedApi` points it at another copy of the API (a
+        // local one, or the server's setting); `context.fresh` holds the keys "Check again" asked about.
+        [SHARED_ADAPTER]: (_config, context) => {
+            const RECORD_FIELDS = ['height_m', 'storeys'];
+            return { fields: [...contract().CONTRACT_FIELDS], partial: true, batch: { max: 200, concurrency: 2, timeoutMs: 60000 },
+                async read(buildings, { fields = null } = {}) {
+                    const facts = contract();
+                    const asked = fields && fields.length ? fields : facts.CONTRACT_FIELDS;
+                    const rows = [], ask = new Map();
+                    for (const building of buildings) {
+                        const id = facts.contractIdOf(building.key);
+                        if (!id) rows.push(...asked.map(field => miss(building.key, field, 'not-openstreetmap', 'The shared API answers OpenStreetMap buildings only.')));
+                        else if (building.record && asked.every(field => RECORD_FIELDS.includes(field))) {
+                            rows.push(...asked.map(field => miss(building.key, field, 'stated-by-record', 'Its OpenStreetMap entry, in hand, states all the shared API would.')));
+                        } else ask.set(building.key, id);
+                    }
+                    if (!ask.size) return rows;
+                    const again = [...ask.keys()].filter(key => context.fresh?.has(key));
+                    again.forEach(key => context.fresh.delete(key));
+                    const readMany = context.readShared || facts.readMany;
+                    const answer = await readMany([...new Set(ask.values())], { fresh: again.length > 0, ...(context.sharedApi ? { base: context.sharedApi } : {}) });
+                    for (const [key, id] of ask) rows.push(...facts.rowsOf(key, answer.get(id)));
+                    return rows;
+                } };
         }
     };
     const registry = runtime.createRegistry({ abstraction: 'building-facts', runtime: 'shared', required: ['read'],
-        adapters: { record: { custom: false, create: adapters.record }, [SURVEY_ADAPTER]: { custom: false, create: adapters[SURVEY_ADAPTER] } },
-        sources: [runtime.source('building-facts', 'record', { id: BUILDING_SOURCE, name: 'The building source\'s own record' })] });
+        adapters: { record: { custom: false, create: adapters.record }, [SURVEY_ADAPTER]: { custom: false, create: adapters[SURVEY_ADAPTER] },
+            [SHARED_ADAPTER]: { custom: false, create: adapters[SHARED_ADAPTER] } },
+        sources: [runtime.source('building-facts', 'record', { id: BUILDING_SOURCE, name: 'The building source\'s own record' }),
+            runtime.source('building-facts', SHARED_ADAPTER, { id: SHARED_API, name: 'The shared API\'s building facts' })] });
 
     // The height surveys of data/height-surveys.json become sources of their own ids.
     function registerSurveys(surveys) {
@@ -105,10 +142,11 @@
         }
     }
     // The list of a city that declares none: every height survey (each answers only inside its
-    // coverage, at no cost outside it), then the building source's own record. A measured height over a
-    // stated one, as rule results have read existing heights so far; a city that wants another order
-    // declares `buildings.facts`.
-    const defaultList = () => [...registry.sources().filter(source => source.adapter === SURVEY_ADAPTER).map(source => source.id), BUILDING_SOURCE];
+    // coverage, at no cost outside it), then the building source's own record, then the shared API (its
+    // registers, and OpenStreetMap's tags for a building asked about without its record). A measured
+    // height over a stated one, as rule results have read existing heights so far; a city that wants
+    // another order declares `buildings.facts`.
+    const defaultList = () => [...registry.sources().filter(source => source.adapter === SURVEY_ADAPTER).map(source => source.id), BUILDING_SOURCE, SHARED_API];
 
     // A building record's key, `<source>:<id>`: a map feature's source and id, or a flat entry's id
     // (already `<source>:<id>` where raised-existing-buildings.js and present-state.js make them).
@@ -182,9 +220,11 @@
 
     // One session's facts. `measure(buildings)`: the session's height survey measurer ([{ id, geometry }]
     // → Map id → result); `cityConfig()`: the city whose list applies; `ready`: resolves once the sources
-    // are registered; `nameOf(sourceId)`: a building source's name.
-    function createSession({ measure = null, cityConfig = () => null, ready = null, nameOf = null, storeOptions = {} } = {}) {
-        const context = { measure, nameOf };
+    // are registered; `nameOf(sourceId)`: a building source's name; `sharedApi`: the shared API's root
+    // when not the default (…/api); `readShared(ids, { fresh, base })`: the shared API's read in place of
+    // building-facts.js readMany (tests).
+    function createSession({ measure = null, cityConfig = () => null, ready = null, nameOf = null, sharedApi = null, readShared = null, storeOptions = {} } = {}) {
+        const context = { measure, nameOf, sharedApi, readShared, fresh: new Set() };
         const readers = new Map();
         const readerOf = id => {
             if (readers.has(id)) return readers.get(id);
@@ -222,7 +262,31 @@
             });
         }
 
-        return Object.freeze({ get, withFacts, listFor,
+        // Forgets what the sources said of these buildings, and has the next read of a source that keeps a
+        // copy of its own (the shared API's cache) read afresh: "Check again" after an edit at the source.
+        function refresh(keys) {
+            store.forget(keys);
+            keys.forEach(key => context.fresh.add(key));
+        }
+
+        // The building card's, the eligibility test's and the street code's question: buildings (keys, or
+        // { key, geometry, record }) → Map key → the building in the contract's form (building-facts.js
+        // contractOf), every field as the city's list resolves it. `fresh`: ask the sources again. A
+        // building none of whose fields any source could read is an error, as an unanswered read was.
+        async function contracts(items, { fresh = false, fields = contract().CONTRACT_FIELDS, signal = null, config = cityConfig() } = {}) {
+            const buildings = [...new Map((items || []).map(item => (typeof item === 'string' ? { key: item } : item))
+                .filter(item => item && typeof item.key === 'string' && item.key).map(item => [item.key, item])).values()];
+            if (fresh) refresh(buildings.map(building => building.key));
+            const answers = await get(buildings, fields, { signal, config });
+            const silent = buildings.filter(building => fields.every(field => answers.get(building.key)?.[field]?.state === 'unavailable'));
+            if (silent.length) {
+                const why = answers.get(silent[0].key)[fields[0]].misses.find(miss => miss.code === 'unavailable')?.message || 'no source answered';
+                throw new Error(`Building facts could not be read for ${silent.length} of ${buildings.length} buildings (${why}).`);
+            }
+            return new Map(buildings.map(building => [building.key, contract().contractOf(building.key, answers.get(building.key), fields)]));
+        }
+
+        return Object.freeze({ get, withFacts, contracts, refresh, listFor,
             peek: (key, field, config = cityConfig()) => store.peek(listFor(config), key, field),
             forget: store.forget, subscribe: store.subscribe, stats: store.stats });
     }
@@ -239,13 +303,18 @@
             measure: (buildings, options) => root.HeightSurveyClient.measure(buildings, options),
             cityConfig: () => root.CityConfigManager?.getCurrentCityConfig?.() || null,
             ready: surveysReady,
-            nameOf: id => root.SourceList?.KNOWN_NAMES?.[id] || null
+            nameOf: id => root.SourceList?.KNOWN_NAMES?.[id] || null,
+            // On a local page `?sharedApi=` may point the shared API at a local copy (building-facts.js apiRoot).
+            sharedApi: contract().apiRoot()
         });
         return page;
     }
 
-    return Object.freeze({ BUILDING_SOURCE, adapters, registry, registerSurveys, defaultList, keyOfRecord, createSession,
+    return Object.freeze({ BUILDING_SOURCE, SHARED_API, adapters, registry, registerSurveys, defaultList, keyOfRecord, createSession,
         withFacts: (...args) => pageSession().withFacts(...args),
+        contracts: (...args) => pageSession().contracts(...args),
+        refresh: (...args) => pageSession().refresh(...args),
+        forget: (...args) => pageSession().forget(...args),
         get: (...args) => pageSession().get(...args),
         peek: (...args) => pageSession().peek(...args),
         stats: () => pageSession().stats() });

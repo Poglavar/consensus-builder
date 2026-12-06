@@ -114,12 +114,13 @@ describe('a height survey as a source', () => {
 });
 
 describe('a city\'s list', () => {
-    it('is the height surveys and then the building source where the city declares none', () => {
+    it('is the height surveys, the building source and then the shared API where the city declares none', () => {
         const { facts } = session({});
-        expect(Sources.defaultList()).toEqual([SURVEY.id, 'building-source']);
-        expect(facts.listFor(null).map(entry => entry.id)).toEqual([SURVEY.id, 'building-source']);
+        expect(Sources.defaultList()).toEqual([SURVEY.id, 'building-source', 'shared-api']);
+        expect(facts.listFor(null).map(entry => entry.id)).toEqual([SURVEY.id, 'building-source', 'shared-api']);
         expect(facts.listFor({ buildings: { sources: [{ id: 'osm' }] } }).map(entry => [entry.id, entry.fields])).toEqual(
-            [[SURVEY.id, ['height_m', 'eave_m']], ['building-source', ['height_m', 'storeys']]]);
+            [[SURVEY.id, ['height_m', 'eave_m']], ['building-source', ['height_m', 'storeys']],
+                ['shared-api', ['storeys', 'built', 'roof_shape', 'parapet', 'height_m', 'footprint_m2', 'row_size', 'heritage', 'dwellings']]]);
     });
 
     it('is the city\'s own order where it declares one: the building source first, the survey only for buildings it states no height for', async () => {
@@ -185,13 +186,15 @@ describe('withFacts', () => {
     });
 
     it('hands the survey the signal that stops a read which outlasts its time', async () => {
-        let seen = null, fire = null;
+        // Every read's guard is kept (the shared API's is set too, for the storeys), and the survey's is fired.
+        let seen = null;
+        const fires = [];
         const facts = Sources.createSession({ measure: (_buildings, options) => { seen = options; return new Promise(() => {}); },
-            storeOptions: { timer: fn => { fire = fn; return 1; }, clear: () => {} } });
+            storeOptions: { timer: fn => { fires.push(fn); return fires.length; }, clear: () => {} } });
         const pending = facts.withFacts([feature('w1')]);
         await new Promise(resolve => setImmediate(resolve));
         expect(seen.signal.aborted).toBe(false);
-        fire();
+        fires.forEach(fire => fire());
         expect((await pending)[0]).toMatchObject({ properties: { id: 'w1' } });
         expect(seen.signal.aborted).toBe(true);
     });

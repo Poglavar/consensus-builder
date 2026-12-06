@@ -6,6 +6,7 @@ import { deriveWithApp } from './mcp-ground-runtime.js';
 import { parcelSourceIdOf } from './mcp-read-tools.js';
 import { describeRoadCuts, roadCutWarning } from './mcp-ground-effects.js';
 import { cityMoney, cityPlanningRuleSetIds } from '../scripts/lib/frontend-city-money.mjs';
+import { buildingFactContracts } from '../planning/restrictions.js';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const BallotRules = require('../../frontend/js/community/ballot-rules.js');
@@ -119,10 +120,12 @@ export function serverReaders(read, readFacts, parcelSourceId = null) {
         return answer.features.filter(feature => idOf(feature) != null).map(feature => ({ id: String(idOf(feature)), geometry: feature.geometry }));
     };
     return plan => StreetCode.readers({ fetch: appFetch, backendBase: '', sharedApi: process.env.BUILDING_FACTS_API || BuildingFacts.API_ROOT,
-        config: PLANNING_SOURCES, ruleSetIds: cityPlanningRuleSetIds(plan?.view?.city), readFacts, readPlots: readPlots(plan) });
+        config: PLANNING_SOURCES, ruleSetIds: cityPlanningRuleSetIds(plan?.view?.city), readFacts: ids => readFacts(ids, { city: plan?.view?.city || null }), readPlots: readPlots(plan) });
 }
 
-export function createMcpAgreementTools({ read, drafts, appOrigin, readFacts = ids => BuildingFacts.readMany(ids, { base: process.env.BUILDING_FACTS_API || BuildingFacts.API_ROOT, fresh: true }) }) {
+// `readFacts(ids, { city })`: the buildings' facts in the contract's form, as the city's building fact
+// sources resolve them (planning/restrictions.js buildingFactContracts), read afresh for each check.
+export function createMcpAgreementTools({ read, drafts, appOrigin, readFacts = (ids, { city = null } = {}) => buildingFactContracts(ids, { city, fresh: true }) }) {
     let resolvePlan;
     const setPlanResolver = resolver => { resolvePlan = resolver; };
     async function resolveDesigns(values, parcelSourceId) {
@@ -213,7 +216,8 @@ export function createMcpAgreementTools({ read, drafts, appOrigin, readFacts = i
                 const terms = AgreementRecord.defaultNeighbourCompensation({ voting: consultation?.voting, planContent: selected.plan });
                 if (terms) rule.neighbourCompensation = terms;
             }
-            if (rule.electorate === 'community') consultation = await votingWithEligibility(consultation, designs.map(d => d.content), { readFacts });
+            if (rule.electorate === 'community') consultation = await votingWithEligibility(consultation, designs.map(d => d.content),
+                { readFacts: ids => readFacts(ids, { city: selected.plan?.view?.city || designs[0]?.content?.view?.city || null }) });
             const { recorded: streetCodeRecord, ...streetCode } = rule.electorate === 'community'
                 ? await streetCodeCheck(consultation, selected.plan, designs.map(d => d.content), { readers: serverReaders(read, readFacts, resolved.parcelSourceId), planCid: selected.cid }) || {} : {};
             if (streetCodeRecord) consultation = { ...consultation, voting: { ...consultation.voting, streetCode: streetCodeRecord } };

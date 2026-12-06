@@ -1208,7 +1208,7 @@
                 const city = state.plan?.content?.view?.city || root.CityConfigManager?.getCurrentCityId?.() || null;
                 const read = root.StreetCode.readers({ fetch: (url, init) => root.fetch(url, init), backendBase: String(root.getBackendBase?.() || '').replace(/\/$/, ''),
                     sharedApi: root.BuildingFacts.apiRoot(), config: await root.PlanningRestrictionFeed.config(), ruleSetIds: root.PlanningRestrictionFeed.ruleSetIds(city),
-                    readFacts: ids => root.BuildingFacts.readMany(ids, { fresh: Boolean(control) }), readPlots });
+                    readFacts: ids => root.BuildingFactSources.contracts(ids, { fresh: Boolean(control) }), readPlots });
                 const reference = street.included === true ? street.reference : null;
                 code.outcome = await root.StreetCode.checkPlan(set, { designs, reference, block: state.values.voting?.block || null, read });
                 for (const error of code.outcome.errors) console.warn(`[${new Date().toISOString()}] [AgreementEditor] street code: ${error.read} not read: ${error.message}`);
@@ -1316,9 +1316,10 @@
                 // Check again after an edit keeps reading until OpenStreetMap shows a change (it
                 // publishes edits a minute or two after they are saved), saying it is waiting.
                 const shown = new Map((eligibility.judged || []).filter(house => house.id && house.building).map(house => [house.id, house.building]));
-                const read = !control || !shown.size ? ids => root.BuildingFacts.readMany(ids, { fresh: Boolean(control) })
+                // The facts as the city's building fact sources resolve them (building-fact-sources.js contracts).
+                const read = !control || !shown.size ? ids => root.BuildingFactSources.contracts(ids, { fresh: Boolean(control) })
                     : async ids => {
-                        const { answer, changed } = await root.BuildingFacts.readUntilChanged(ids, shown, more => root.BuildingFacts.readMany(more, { fresh: true }), {
+                        const { answer, changed } = await root.BuildingFacts.readUntilChanged(ids, shown, more => root.BuildingFactSources.contracts(more, { fresh: true }), {
                             onWaiting: () => { eligibility.waiting = true; if (!state.closed) renderEligibility(); }, stillWanted: () => !state.closed });
                         eligibility.unchanged = !changed;
                         return answer;

@@ -191,9 +191,9 @@
         'planned-roads': ['postgis-road-reservations'], 'road-classification': ['postgis-road-classification'],
         trees: ['osm-decor-trees'], water: ['openfreemap-water'], ownership: ['http', 'hr-oss', 'ar-caba', 'rs-bg', 'us-nyc', 'si-gurs', 'hr-oss-public-fallback'],
         'building-details': ['floor-plan-publication'], 'reality-mesh': ['cesium-ion-3dtiles'],
-        'building-facts': ['record', 'wcs-surface-terrain']
+        'building-facts': ['record', 'wcs-surface-terrain', 'shared-building-facts']
     };
-    const nativeOnly = new Set(['record', 'wcs-surface-terrain', 'cesium-ion-3dtiles','oss-wfs', 'parcel-ba', 'parcel-bg', 'parcel-lj', 'parcel-nyc', 'dgu-live', 'gdi-map', 'dgu-map', 'osm-reference', 'hr-oss-public-fallback','wien-lod2','nl-3dbag','nrw-lod2','nyc-3d','berlin-lod2','hamburg-lod2','bw-lod2','sachsen-lod2','gdi-3d', 'dgu', 'nyc-arcgis', 'nyc-socrata', 'osm', 'gup', 'nyc-pilot', 'bogota-pot', 'alatau-genplan', 'gla-lpvs-2026', 'scenario-assumptions',
+    const nativeOnly = new Set(['record', 'wcs-surface-terrain', 'shared-building-facts', 'cesium-ion-3dtiles','oss-wfs', 'parcel-ba', 'parcel-bg', 'parcel-lj', 'parcel-nyc', 'dgu-live', 'gdi-map', 'dgu-map', 'osm-reference', 'hr-oss-public-fallback','wien-lod2','nl-3dbag','nrw-lod2','nyc-3d','berlin-lod2','hamburg-lod2','bw-lod2','sachsen-lod2','gdi-3d', 'dgu', 'nyc-arcgis', 'nyc-socrata', 'osm', 'gup', 'nyc-pilot', 'bogota-pot', 'alatau-genplan', 'gla-lpvs-2026', 'scenario-assumptions',
         'osm-road-network', 'osm-street-frontage', 'postgis-street-register', 'osm-tag-ref', 'postgis-street-register-match', 'postgis-road-reservations', 'postgis-road-classification', 'osm-decor-trees',
         'floor-plan-publication', 'hr-oss', 'ar-caba', 'rs-bg', 'us-nyc', 'si-gurs', 'kz-nsdi-buildings', 'global-building-atlas', 'kz-municipal-zoning']);
     const requiredMethods = {

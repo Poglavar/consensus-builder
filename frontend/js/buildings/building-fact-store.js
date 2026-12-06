@@ -79,12 +79,17 @@
     }
 
     // The session's facts. `readerOf(sourceId)` gives a source's reader: { id, name, fields, sync?,
-    // outlines?, batch?: { max, concurrency, timeoutMs, retryAfterMs }, read(buildings, { signal }) → rows
-    // (a promise unless `sync`) }. A building is { key: '<source>:<id>', geometry?, record? }.
-    // A read answers every field its source has for the buildings given, one row each:
+    // outlines?, partial?, batch?: { max, concurrency, timeoutMs, retryAfterMs },
+    // read(buildings, { signal, fields }) → rows (a promise unless `sync`) }. A building is
+    // { key: '<source>:<id>', geometry?, record? }. `fields` are the fields the question wants of it.
+    // A read answers every field its source has for the buildings given, one row each (a `partial`
+    // reader: at least the fields asked; a field it gave no row for is asked about later):
     //   { building, field, value, basis, ... }                        a value
-    //   { building, field, value: null, reason: { code, message } }   the source states nothing, and why
+    //   { building, field, value: null, reason: { code, message, detail? } }   the source states nothing, and why
     //   { building, unavailable: message }                            it could not answer for that building
+    //   { building, field, unavailable: message, code? }              it could not answer that field of it
+    //                                                                 (one upstream of several); asked again
+    //                                                                 after the pause, the other fields stay
     // A read that throws leaves all its buildings unanswered. What a source answered is kept for the
     // session and never asked again; a building it could not answer for is asked about again after the
     // reader's `retryAfterMs` (else the store's). A source that failed a read, or a building, is left
@@ -111,32 +116,69 @@
         const notify = event => listeners.forEach(listener => { try { listener(event); } catch (error) {
             console.error(`[${new Date().toISOString()}] [building-facts] a listener failed`, error); } });
 
-        // Whether a source is to be asked (again) about a building: never asked, or it did not answer and
-        // its pause is over.
-        const unasked = (entry, sourceId) => !entry || (entry.state === 'failed' && lapsed(entry.at, sourceId));
+        // Whether a source is to be asked (again) about a building, for a field (any field without one):
+        // never asked, it did not answer and its pause is over, or (a partial reader) it has not answered
+        // that field yet, or it could not answer that field and that pause is over.
+        const unasked = (entry, sourceId, field = null) => {
+            if (!entry) return true;
+            if (entry.state === 'failed') return lapsed(entry.at, sourceId);
+            if (entry.state !== 'done' || field === null) return false;
+            const failed = entry.failedFields.get(field);
+            return failed ? lapsed(failed.at, sourceId) : !entry.fields.has(field);
+        };
         const pausedNow = sourceId => { const pause = paused.get(sourceId); return pause && !lapsed(pause.at, sourceId) ? pause : null; };
+        // A building's entry for a field: while a read of it is under way, what an earlier read said stands
+        // for the fields that read is not asking again.
+        const standing = (held, sourceId, field) => (held?.state === 'pending' && held.previous && !unasked(held.previous, sourceId, field) ? held.previous : held);
 
         function answered(reader, building, rows) {
             const own = rows.filter(row => row && row.building === building.key);
-            const unanswered = own.find(row => row.unavailable);
+            const unanswered = own.find(row => row.unavailable && !row.field);
             if (unanswered) return { state: 'failed', error: unanswered.unavailable === true ? 'It did not answer.' : String(unanswered.unavailable), at: now() };
-            const facts = new Map(), reasons = new Map();
+            const facts = new Map(), reasons = new Map(), failedFields = new Map();
             for (const row of own) {
                 if (!Object.hasOwn(FIELDS, row.field)) continue;
+                if (row.unavailable) {
+                    failedFields.set(row.field, { error: row.unavailable === true ? 'It did not answer.' : String(row.unavailable), code: row.code ? String(row.code) : null, at: now() });
+                    continue;
+                }
                 const fact = factOf(row, reader);
                 if (fact) facts.set(fact.field, fact);
-                else if (row.reason) reasons.set(row.field, { code: String(row.reason.code || 'no-value'), message: String(row.reason.message || '') });
+                else if (row.reason) reasons.set(row.field, { code: String(row.reason.code || 'no-value'), message: String(row.reason.message || ''), detail: row.reason.detail ?? null });
             }
-            return { state: 'done', facts, reasons, outlined: !!building.geometry, at: now() };
+            // The fields this read settled: every field of a reader that answers all of them, else those it gave a row for.
+            const fields = new Set(reader.partial ? own.filter(row => Object.hasOwn(FIELDS, row.field)).map(row => row.field) : reader.fields || []);
+            return { state: 'done', facts, reasons, failedFields, fields, outlined: !!building.geometry, at: now() };
+        }
+        // A read's entry over what an earlier read of the same building said: the fields it did not settle
+        // keep the earlier answers, and a read that failed outright leaves the earlier answers standing
+        // (the fields it was asking again stay unanswered, from now).
+        function merged(previous, next, asked) {
+            if (!previous || previous.state !== 'done') return next;
+            if (next.state === 'failed') {
+                const failedFields = new Map(previous.failedFields);
+                for (const field of asked || []) if (!previous.fields.has(field) || previous.failedFields.has(field)) failedFields.set(field, { error: next.error, code: null, at: next.at });
+                return { ...previous, failedFields };
+            }
+            const facts = new Map(previous.facts), reasons = new Map(previous.reasons), failedFields = new Map(previous.failedFields);
+            for (const field of next.fields) { facts.delete(field); reasons.delete(field); failedFields.delete(field); }
+            next.facts.forEach((fact, field) => facts.set(field, fact));
+            next.reasons.forEach((reason, field) => reasons.set(field, reason));
+            next.failedFields.forEach((failed, field) => failedFields.set(field, failed));
+            return { ...next, facts, reasons, failedFields, fields: new Set([...previous.fields, ...next.fields]), outlined: previous.outlined || next.outlined };
         }
         // The answers of one read, kept unless the building was forgotten while it ran.
-        function keep(reader, buildings, stamps, entryFor) {
-            const held = ofSource(reader.id), kept = [];
+        function keep(reader, buildings, stamps, entryFor, asked = null) {
+            const held = ofSource(reader.id), kept = [], said = new Map();
             buildings.forEach((building, index) => {
                 if (epochOf(building.key) !== stamps[index]) return;
+                const before = held.get(building.key);
+                const previous = before?.state === 'pending' ? before.previous : before;
+                const entry = entryFor(building);
+                said.set(building.key, entry);
                 // Set anew, so the order of the map is the order of asking and the oldest can be let go.
                 held.delete(building.key);
-                held.set(building.key, entryFor(building));
+                held.set(building.key, reader.sync ? entry : merged(previous, entry, asked));
                 kept.push(building);
             });
             for (const key of held.keys()) {
@@ -144,11 +186,11 @@
                 if (held.get(key).state !== 'pending') held.delete(key);
             }
             if (reader.sync) return;
-            const state = building => held.get(building.key).state;
-            const unanswered = kept.find(building => state(building) === 'failed');
-            if (unanswered && !pausedNow(reader.id)) paused.set(reader.id, { at: now(), error: held.get(unanswered.key).error });
-            notify({ sourceId: reader.id, buildings: kept.filter(building => state(building) === 'done').map(building => building.key),
-                failed: kept.filter(building => state(building) === 'failed').map(building => building.key) });
+            // The source is paused when it did not answer for a building, whatever an earlier read left standing.
+            const failed = kept.filter(building => said.get(building.key).state === 'failed');
+            if (failed.length && !pausedNow(reader.id)) paused.set(reader.id, { at: now(), error: said.get(failed[0].key).error });
+            notify({ sourceId: reader.id, buildings: kept.filter(building => said.get(building.key).state === 'done').map(building => building.key),
+                failed: failed.map(building => building.key) });
         }
 
         // At most `concurrency` reads of one source in flight, whoever asked.
@@ -164,10 +206,10 @@
             });
         }
 
-        function readChunk(reader, chunk, stamps, timeoutMs) {
+        function readChunk(reader, chunk, stamps, timeoutMs, fields) {
             // The source may have refused while this read waited for its turn: it is not made.
             const pause = pausedNow(reader.id);
-            if (pause) { keep(reader, chunk, stamps, () => ({ state: 'failed', error: pause.error, at: pause.at })); return Promise.resolve(); }
+            if (pause) { keep(reader, chunk, stamps, () => ({ state: 'failed', error: pause.error, at: pause.at }), fields); return Promise.resolve(); }
             const stat = statOf(reader.id);
             stat.reads += 1; stat.buildings += chunk.length;
             // A read that outlasts its time is told to stop, so it does not go on behind a freed slot.
@@ -177,15 +219,15 @@
                     reject(new Error(`${reader.name || reader.id} did not answer within ${Math.round(timeoutMs / 1000)} s`));
                     stop?.abort();
                 }, timeoutMs);
-                Promise.resolve().then(() => reader.read(chunk, { signal: stop ? stop.signal : null })).then(rows => { clear(guard); resolve(rows); }, error => { clear(guard); reject(error); });
+                Promise.resolve().then(() => reader.read(chunk, { signal: stop ? stop.signal : null, fields })).then(rows => { clear(guard); resolve(rows); }, error => { clear(guard); reject(error); });
             }).then(rows => {
                 const list = Array.isArray(rows) ? rows : [];
-                keep(reader, chunk, stamps, building => answered(reader, building, list));
+                keep(reader, chunk, stamps, building => answered(reader, building, list), fields);
             }, error => {
                 stat.failed += 1;
                 const message = error && error.message ? error.message : String(error);
                 console.error(`[${new Date().toISOString()}] [building-facts] ${reader.id} did not answer for ${chunk.length} buildings: ${message}`);
-                keep(reader, chunk, stamps, () => ({ state: 'failed', error: message, at: now() }));
+                keep(reader, chunk, stamps, () => ({ state: 'failed', error: message, at: now() }), fields);
             });
         }
 
@@ -196,19 +238,22 @@
             return new Map(buildings.map(building => [building.key, failure === null ? answered(reader, building, rows) : { state: 'failed', error: failure, at: now() }]));
         }
 
-        // Asks a source about the buildings it has not answered yet, in as few reads as its reader allows,
-        // and resolves once every one of `buildings` is answered or failed. Reads are shared: a building
-        // already being asked about is waited for, never asked twice. Never rejects.
-        function read(sourceId, buildings) {
+        // Asks a source about the buildings it has not answered yet (for `fields`: those of its fields the
+        // question wants; all of them when not given), in as few reads as its reader allows, and resolves
+        // once every one of `buildings` is answered or failed. Reads are shared: a building already being
+        // asked about is waited for, never asked twice. Never rejects.
+        function read(sourceId, buildings, fields = null) {
             const reader = readerOf(sourceId);
             if (!reader) throw new Error(`Unknown building fact source: ${sourceId}`);
+            const asked = (fields || reader.fields || []).filter(field => !reader.fields || reader.fields.includes(field));
             const held = ofSource(sourceId), waits = [], todo = [], seen = new Set();
             for (const building of buildings) {
                 if (!building || typeof building.key !== 'string' || seen.has(building.key)) continue;
                 seen.add(building.key);
                 const entry = held.get(building.key);
                 if (entry?.state === 'pending') waits.push(entry.promise);
-                else if (reader.sync || unasked(entry, sourceId) || (reader.outlines && entry.state === 'done' && !entry.outlined && building.geometry)) todo.push(building);
+                else if (reader.sync || unasked(entry, sourceId) || asked.some(field => unasked(entry, sourceId, field))
+                    || (reader.outlines && entry.state === 'done' && !entry.outlined && building.geometry)) todo.push(building);
             }
             const settledAll = () => Promise.all(waits).then(() => undefined);
             if (!todo.length) return settledAll();
@@ -229,8 +274,11 @@
             const size = Number.isFinite(batch.max) && batch.max > 0 ? Math.floor(batch.max) : todo.length;
             for (let start = 0; start < todo.length; start += size) {
                 const chunk = todo.slice(start, start + size);
-                const promise = gated(sourceId, Math.max(1, batch.concurrency || 1), () => readChunk(reader, chunk, stamps.slice(start, start + size), batch.timeoutMs));
-                chunk.forEach(building => held.set(building.key, { state: 'pending', promise }));
+                const promise = gated(sourceId, Math.max(1, batch.concurrency || 1), () => readChunk(reader, chunk, stamps.slice(start, start + size), batch.timeoutMs, asked));
+                chunk.forEach(building => {
+                    const before = held.get(building.key);
+                    held.set(building.key, { state: 'pending', promise, previous: before?.state === 'done' ? before : null });
+                });
                 waits.push(promise);
             }
             return settledAll();
@@ -249,17 +297,24 @@
             let failed = false;
             for (const entry of list) {
                 if (!entry.fields.includes(field)) continue;
-                const held = own?.get(entry.id)?.get(key) || entryOf(entry.id, key);
-                if (!held || held.state === 'pending' || unasked(held, entry.id)) return { state: 'pending', value: null, fact: null, misses, next: entry.id };
+                const held = standing(own?.get(entry.id)?.get(key) || entryOf(entry.id, key), entry.id, field);
+                if (!held || held.state === 'pending' || unasked(held, entry.id, field)) return { state: 'pending', value: null, fact: null, misses, next: entry.id };
+                const sourceName = readerOf(entry.id)?.name || entry.id;
                 if (held.state === 'failed') {
                     failed = true;
-                    misses.push({ sourceId: entry.id, sourceName: readerOf(entry.id)?.name || entry.id, code: 'unavailable', message: held.error });
+                    misses.push({ sourceId: entry.id, sourceName, code: 'unavailable', message: held.error });
+                    continue;
+                }
+                const fieldFailure = held.failedFields.get(field);
+                if (fieldFailure) {
+                    failed = true;
+                    misses.push({ sourceId: entry.id, sourceName, code: 'unavailable', message: fieldFailure.error, ...(fieldFailure.code ? { sourceCode: fieldFailure.code } : {}) });
                     continue;
                 }
                 const fact = held.facts.get(field);
                 if (fact) return { state: 'known', value: fact.value, fact, misses, degraded: failed };
                 const reason = held.reasons.get(field);
-                misses.push({ sourceId: entry.id, sourceName: readerOf(entry.id)?.name || entry.id, code: reason?.code || 'no-value', message: reason?.message || '' });
+                misses.push({ sourceId: entry.id, sourceName, code: reason?.code || 'no-value', message: reason?.message || '', ...(reason?.detail ? { detail: reason.detail } : {}) });
             }
             return { state: failed ? 'unavailable' : 'unknown', value: null, fact: null, misses };
         }
@@ -308,7 +363,9 @@
                         needs.get(answer.next).push(building);
                     }
                     if (!needs.size) return;
-                    await Promise.all([...needs].map(([sourceId, asked]) => read(sourceId, asked)));
+                    // A source is asked for every field of this question it lists, so one read serves them all.
+                    const fieldsOf = sourceId => wanted.filter(wantedField => list.find(entry => entry.id === sourceId)?.fields.includes(wantedField));
+                    await Promise.all([...needs].map(([sourceId, asked]) => read(sourceId, asked, fieldsOf(sourceId))));
                 }
                 throw new Error(`Building facts did not settle for ${field}.`);
             };
