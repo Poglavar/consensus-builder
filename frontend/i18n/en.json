@@ -9141,6 +9141,21 @@
         "terms": {
             "badge": "Agreement terms",
             "note": "Nobody is named to vote on these terms yet. Start a vote on these terms to give the residents their voting codes; the vote is a new agreement with the same plan and rule."
+        },
+        "estimate": {
+            "note": "Estimates of what the plan’s new floor area would be worth, cost and earn at the prices below. They are not terms of the agreement.",
+            "assumptions": "Change assumptions",
+            "perM2": "{{amount}} per m²",
+            "assumed": "Prices assumed",
+            "total": "Whole plan",
+            "addedFloorArea": "Added floor area",
+            "value": "Sales value",
+            "compensation": "Neighbours’ compensation",
+            "profitAfter": "Profit after compensation",
+            "byParcel": "By parcel",
+            "byParcelNote": "What building on each parcel would make, at the prices above.",
+            "noParcel": "On no parcel",
+            "unknown": "Not in the totals: {{count}} parcels where the height of a new or existing building is not known."
         }
     },
     "neighbourEffects": {

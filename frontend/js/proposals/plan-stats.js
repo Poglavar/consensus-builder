@@ -462,6 +462,8 @@
             const key = input.dataset.assumption;
             if (!PRICE_KEYS.has(key) || typedPrices.has(key)) typedAssumptions[key] = input.value;
         });
+        // An agreement's Money tab (agreement-panel.js) counts at these prices too, and re-counts.
+        if (typeof window.CustomEvent === 'function') window.dispatchEvent(new window.CustomEvent('cb:plan-assumptions'));
     }
     // The prices the reader has not set, and their sliders' ranges, at the rates of the place `at`.
     function placePrices(container, prefix, at) {
@@ -932,8 +934,10 @@
     function handleAssumptionChange() {
         const modal = document.getElementById('plan-stats-modal');
         const api = yieldApi();
-        if (!modal || !latestStats || latestStats.unavailable || !api) return;
+        if (!modal) return;
+        // Remembered while the plan is still being measured too: an agreement's Money tab counts with them.
         rememberAssumptions(modal);
+        if (!latestStats || latestStats.unavailable || !api) return;
         renderPlanStatsModal(rederiveStats(latestStats, readAssumptionsFromModal(modal)));
     }
 
@@ -1828,6 +1832,63 @@
         return dialog;
     }
 
+    // ── Plan money by parcel (an agreement's Money tab, agreement-panel.js) ──────────────────────
+    // The prices Plan stats and Compare plans count with now, at the place `at` ([lng, lat]): those the
+    // reader set, else the place's own. { currency, constructionTaxIncluded, sale, construction, land,
+    // saleTax (a share), rent, devCharge }, as priceIn reads a dialog; an unknown price is null.
+    function pricesAt(at) {
+        const price = salesPrice(at);
+        const value = key => {
+            const spec = ASSUMPTION_INPUTS.find(candidate => inputKey(candidate) === key);
+            const raw = typedPrices.has(key) && typedAssumptions[key] !== undefined ? typedAssumptions[key] : spec.value({}, price);
+            const text = raw === null || raw === undefined ? '' : String(raw).trim();
+            return text === '' ? null : Math.max(0, Number(text) || 0);
+        };
+        const tax = value('sale-tax');
+        return { currency: price.currency, constructionTaxIncluded: price.constructionTaxIncluded === true,
+            sale: value('price'), construction: value('construction'), land: value('land'), saleTax: tax === null ? null : tax / 100,
+            rent: value('rent'), devCharge: value('dev-charge') };
+    }
+
+    // A plan measured as Plan stats measures it, by plot: each parcel the plan stands on (and its land on
+    // no parcel), with its part of the land the plan buys, the existing floor area it clears there and
+    // the designed buildings standing on it, each measured by plan-yield measureBuilding. Buildings and
+    // cleared floor area go to the plot they overlap most (plan-decision.js acquisitionPlots).
+    // { at, plots: [{ parcelId (null: on no parcel), landAreaM2, replacedFloorAreaM2, buildings }] }
+    // for PlanMoney.plotMoney. Throws when the ground (the existing buildings) cannot be read.
+    async function planPlots(plan, { signal = new AbortController().signal } = {}) {
+        const snapshot = await measureGeometry(await window.PlanAnalysis.prepare(plan, { signal }), signal);
+        const assumptions = readAssumptionsFromModal(null);
+        const ground = await withGround(snapshot, assumptions, signal);
+        signal.throwIfAborted();
+        if (ground.groundError) throw new Error(ground.groundError);
+        const ops = window.PresentState.ops;
+        const onLand = (feature, land) => {
+            if (!land) return 0;
+            const piece = ops.intersect(feature, land);
+            return piece ? ops.areaOf(piece) : 0;
+        };
+        const parcels = [];
+        (ground.cadastralFeatures || []).forEach(feature => {
+            const m2 = onLand(feature, ground.landFeature);
+            if (m2 > 0) parcels.push({ feature, parcelId: String(feature.properties?.parcelId ?? feature.id), landM2: Math.max(0, m2 - onLand(feature, ground.extendedLandFeature)) });
+        });
+        const api = yieldApi();
+        // The designs' buildings, of the applied records as Plan stats counts them (appliedOnly).
+        const designed = (ground.records || []).filter(record => record && record.applied === true).flatMap(record => {
+            const features = api.buildingFeaturesOf(record);
+            const bp = record.buildingProposal || record.building_proposal || null;
+            return features.map(feature => ({ footprint: feature, designed: true, measured: api.measureBuilding(feature, bp, assumptions, features) }));
+        });
+        const cleared = (ground.cleared || []).map(entry => ({ footprint: entry.before.buildingProposal.buildings[0], entry }));
+        const plots = decisionApi().acquisitionPlots({ parcels, landM2: ground.parcelFigures?.acquiredLandM2 ?? null, rows: [...designed, ...cleared], ops });
+        return { at: window.EconomicSources.locationOf(ground.landFeature),
+            plots: plots.map((plot, index) => ({ parcelId: index < parcels.length ? parcels[index].parcelId : null, landAreaM2: plot.landM2,
+                replacedFloorAreaM2: clearedFloorArea(plot.rows.filter(row => !row.designed).map(row => row.entry), assumptions).floorAreaM2,
+                buildings: plot.rows.filter(row => row.designed).map(row => row.measured) })) };
+    }
+
     window.showPlanStatsModal = openPlanStats;
     window.comparePlanStats = comparePlans;
+    window.PlanStatsMoney = { pricesAt, planPlots };
 })();

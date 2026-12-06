@@ -9192,6 +9192,21 @@
         "terms": {
             "badge": "Uslovi sporazuma",
             "note": "Još niko nije određen da glasa o ovim uslovima. Pokrenite glasanje o ovim uslovima da stanari dobiju svoje glasačke kodove; glasanje je novi sporazum sa istim planom i pravilom."
+        },
+        "estimate": {
+            "note": "Procene vrednosti, troška i zarade nove bruto površine plana po cenama ispod. Nisu uslovi sporazuma.",
+            "assumptions": "Promeni pretpostavke",
+            "perM2": "{{amount}} po m²",
+            "assumed": "Pretpostavljene cene",
+            "total": "Ceo plan",
+            "addedFloorArea": "Dodata bruto površina",
+            "value": "Prodajna vrednost",
+            "compensation": "Naknada susedima",
+            "profitAfter": "Dobit posle naknade",
+            "byParcel": "Po parceli",
+            "byParcelNote": "Koliko bi gradnja na svakoj parceli donela po gornjim cenama.",
+            "noParcel": "Ni na jednoj parceli",
+            "unknown": "Nije u zbiru: {{count}} parcela na kojima nije poznata visina nove ili postojeće zgrade."
         }
     },
     "neighbourEffects": {

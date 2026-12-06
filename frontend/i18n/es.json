@@ -9169,6 +9169,21 @@
         "terms": {
             "badge": "Términos del acuerdo",
             "note": "Todavía no hay nadie designado para votar sobre estos términos. Inicie una votación sobre estos términos para dar a los residentes sus códigos de votación; la votación es un acuerdo nuevo con el mismo plan y la misma regla."
+        },
+        "estimate": {
+            "note": "Estimaciones de lo que valdría, costaría y rendiría la nueva superficie del plan a los precios de abajo. No son términos del acuerdo.",
+            "assumptions": "Cambiar supuestos",
+            "perM2": "{{amount}} por m²",
+            "assumed": "Precios supuestos",
+            "total": "Todo el plan",
+            "addedFloorArea": "Superficie añadida",
+            "value": "Valor de venta",
+            "compensation": "Compensación a vecinos",
+            "profitAfter": "Beneficio tras la compensación",
+            "byParcel": "Por parcela",
+            "byParcelNote": "Lo que rendiría construir en cada parcela, a los precios de arriba.",
+            "noParcel": "Fuera de parcela",
+            "unknown": "Fuera de los totales: {{count}} parcelas donde no se conoce la altura de un edificio nuevo o existente."
         }
     },
     "neighbourEffects": {

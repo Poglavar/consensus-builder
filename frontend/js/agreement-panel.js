@@ -30,6 +30,7 @@
     const bridgeApi = () => root.AgreementBridge || (typeof require === 'function' ? require('./solana/agreement-bridge.js') : null);
     const recordLabel = () => root.RecordLabel || (typeof require === 'function' ? require('./ui/record-label.js') : null);
     const aboutApi = () => root.RecordAbout || (typeof require === 'function' ? require('./record-about.js') : null);
+    const moneyApi = () => root.PlanMoney || (typeof require === 'function' ? require('./proposals/plan-money.js') : null);
 
     function t(key, fallback, params = {}) {
         let value = null;
@@ -955,11 +956,51 @@
         return [...inputs, ...(agreement.outputs || []).filter(item => hashes.has(item.hash)).flatMap(output)];
     }
 
+    // The Money tab: what the agreement's plan would be worth, cost and earn, parcel by parcel, at the
+    // prices Plan stats counts with (plan-stats.js PlanStatsMoney.pricesAt), and what its neighbours'
+    // compensation comes to at the loss assumed in the compensation estimator. Estimates, never terms.
+    // money: { status: 'measuring' | 'ready' | 'error', result: PlanStatsMoney.planPlots, error };
+    // prices: PlanStatsMoney.pricesAt; lossCentsOf(parcelId): the assumed loss of a compensated plot.
+    function moneyHtml({ agreement, money, prices = null, newBuildMoney = null, lossCentsOf = () => null }, tr = t) {
+        const note = `<p class="agreement-panel-meta" data-agreement-money-note>${esc(tr('agreement.estimate.note', 'Estimates of what the plan’s new floor area would be worth, cost and earn at the prices below. They are not terms of the agreement.'))}</p>`;
+        const button = `<p class="agreement-panel-actions"><button type="button" class="btn btn-sm" data-agreement-action="money-assumptions"><i class="fas fa-sliders" aria-hidden="true"></i> ${esc(tr('agreement.estimate.assumptions', 'Change assumptions'))}</button></p>`;
+        if (!money || money.status === 'measuring') return note + `<p class="agreement-panel-meta" role="status" data-agreement-money-status="measuring">${esc(tr('planCompare.measuring', 'Measuring…'))}</p>`;
+        if (money.status === 'error') return note + `<p class="agreement-panel-meta" role="status" data-agreement-money-status="error">${esc(tr('planCompare.failed', 'Not measured: {{reason}}', { reason: money.error || '' }))}</p>`;
+        const counted = moneyApi().plotMoney({ plots: money.result.plots, prices, newBuildMoney, constructionTaxIncluded: prices.constructionTaxIncluded });
+        const amount = value => (finite(value) ? format().formatMoney(value, prices.currency, { maxFractionDigits: 0 }) : NO_VALUE);
+        const perM2 = value => (finite(value) ? tr('agreement.estimate.perM2', '{{amount}} per m²', { amount: amount(value) }) : NO_VALUE);
+        const area = value => (finite(value) ? format().formatArea(value) : NO_VALUE);
+        const priceFacts = [[tr('economicSources.sale', 'Sale price'), perM2(prices.sale)], [tr('economicSources.construction', 'Construction cost'), perM2(prices.construction)],
+            [tr('economicSources.land', 'Land'), perM2(prices.land)]];
+        const total = counted.total;
+        const facts = [[tr('agreement.estimate.addedFloorArea', 'Added floor area'), area(total.addedFloorAreaM2)], [tr('agreement.estimate.value', 'Sales value'), amount(total.value)],
+            [tr('threeMode.parcelPanel.allInCost', 'All-in cost'), amount(total.totalCost)], [tr('threeMode.parcelPanel.profit', 'Profit'), amount(total.profit)]];
+        // The neighbours' compensation, in the agreement's currency; taken off the profit only when that is the prices' currency.
+        const rule = agreement.rule || {};
+        const currency = agreement.money?.currency || prices.currency;
+        const compensation = moneyApi().compensationCents(affectedRows(agreement, currency), { multipleBasisPoints: recordApi().lossMultipleOf(rule), lossCentsOf });
+        if (compensation.paid + compensation.unknown > 0) {
+            facts.push([tr('agreement.estimate.compensation', 'Neighbours’ compensation'), compensation.unknown ? NO_VALUE : moneyText(compensation.cents, currency)]);
+            if (!compensation.unknown && currency === prices.currency) facts.push([tr('agreement.estimate.profitAfter', 'Profit after compensation'), amount(finite(total.profit) ? total.profit - compensation.cents / 100 : null)]);
+        }
+        const factsHtml = list => `<dl class="agreement-panel-facts">${list.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;
+        const rows = [...counted.rows].sort((a, b) => (finite(b.profit) ? b.profit : -Infinity) - (finite(a.profit) ? a.profit : -Infinity));
+        const table = plainTable([tr('agreement.land.parcel', 'Parcel'), tr('agreement.estimate.addedFloorArea', 'Added floor area'),
+            tr('agreement.estimate.value', 'Sales value'), tr('threeMode.parcelPanel.allInCost', 'All-in cost'), tr('threeMode.parcelPanel.profit', 'Profit')],
+        rows.map(row => [row.parcelId === null ? tr('agreement.estimate.noParcel', 'On no parcel') : String(row.parcelId), area(row.addedFloorAreaM2),
+            amount(row.value), amount(row.totalCost), amount(row.profit)]), ' data-agreement-money-table');
+        const unknown = total.unknown ? `<p class="agreement-panel-meta" data-agreement-money-unknown>${esc(tr('agreement.estimate.unknown', 'Not in the totals: {{count}} parcels where the height of a new or existing building is not known.', { count: total.unknown }))}</p>` : '';
+        return note + button
+            + sectionHtml(tr('agreement.estimate.assumed', 'Prices assumed'), factsHtml(priceFacts))
+            + sectionHtml(tr('agreement.estimate.total', 'Whole plan'), factsHtml(facts) + unknown)
+            + (rows.length ? sectionHtml(tr('agreement.estimate.byParcel', 'By parcel'), `<p class="agreement-panel-meta">${esc(tr('agreement.estimate.byParcelNote', 'What building on each parcel would make, at the prices above.'))}</p>` + table) : '');
+    }
+
     // counts: { inputs, outputs, persons } shown in brackets, since inputs and outputs differ in number.
     function tabbedHtml(panels, selected, tr = t, counts = {}) {
         const labels = { decision: tr('agreement.panel.tabs.decisions', 'Decisions'),
             inputs: tr('agreement.workflow.inputs', 'Input parcels'), outputs: tr('agreement.workflow.outputs', 'Output parcels'),
-            persons: tr('agreement.workflow.persons', 'Persons') };
+            persons: tr('agreement.workflow.persons', 'Persons'), money: tr('agreement.sections.money', 'Money') };
         const label = kind => labels[kind] + (Number.isInteger(counts[kind]) ? ` (${counts[kind]})` : '');
         const kinds = Object.keys(panels);
         return `<div class="cb-tabs cb-tabs--fill agreement-properties-tabs" role="tablist" aria-label="${esc(tr('agreement.panel.title', 'Agreement'))}">`
@@ -1061,7 +1102,11 @@
             chain: null, chainToken: 0, chainBusy: null, readOnlyAgreement: null, readOnlyDesigns: null,
             tab: 'decision', inspected: [], inspectedKey: null,
             // Each parcel table's chosen order and search, kept across redraws of the same agreement.
-            parcelTables: {}
+            parcelTables: {},
+            // The Money tab's measurement of the plan ({ planCid, status, result, error }), made when the
+            // tab is first opened, and the losses assumed in the compensation estimator, in whole units
+            // by parcel ('*': the estimator's own), which its compensation line counts with.
+            money: null, assumedLoss: {}
         };
         const community = win.CommunityConsultation?.createController(win, {
             changed: () => { if (isOpen()) renderPanel(); }
@@ -1113,6 +1158,47 @@
             });
         }
 
+        // The agreement's plan as Plan stats and Effects read it: its content, fetched when only its CID is held.
+        async function planOf(agreement) {
+            return { ...(agreement.plan.content ? agreement.plan : await win.NamedPlans.fetchPlan(agreement.plan.cid)),
+                ...(agreement.published ? { published: true } : {}) };
+        }
+        const hasMoney = agreement => !!(agreement?.plan && win.PlanStatsMoney && win.PlanMoney && win.CityMoney);
+        const planCidOf = agreement => idOf(agreement?.plan?.cid) || agreement?.plan?.content?.title || '';
+        function agreementMoneyHtml() {
+            const money = state.money;
+            const ready = money?.status === 'ready';
+            const lossCentsOf = parcelId => {
+                const units = state.assumedLoss[parcelId] ?? state.assumedLoss['*'] ?? DEFAULT_ESTIMATE_LOSS_UNITS;
+                return finite(units) && units >= 0 ? Math.round(units * 100) : null;
+            };
+            return moneyHtml({ agreement: state.agreement, money, prices: ready ? win.PlanStatsMoney.pricesAt(money.result.at) : null,
+                newBuildMoney: win.CityMoney.newBuildMoney, lossCentsOf }, t);
+        }
+        function refreshMoney() {
+            const node = state.panel?.querySelector('[data-agreement-properties-panel="money"]');
+            if (node && state.agreement) node.innerHTML = agreementMoneyHtml();
+        }
+        // Measures the agreement's plan for the Money tab once per plan; a newer agreement's measurement wins.
+        async function ensureMoney() {
+            const agreement = state.agreement;
+            if (!hasMoney(agreement)) return;
+            const planCid = planCidOf(agreement);
+            if (state.money?.planCid === planCid) return;
+            const money = state.money = { planCid, status: 'measuring' };
+            refreshMoney();
+            try {
+                const result = await win.PlanStatsMoney.planPlots(await planOf(agreement));
+                if (state.money !== money) return;
+                state.money = { planCid, status: 'ready', result };
+            } catch (error) {
+                console.error(`[${new Date().toISOString()}] [AgreementPanel] the plan of ${state.id} could not be measured for its money`, error);
+                if (state.money !== money) return;
+                state.money = { planCid, status: 'error', error: error && error.message ? error.message : String(error) };
+            }
+            refreshMoney();
+        }
+
         function ensurePanel() {
             if (state.panel) return state.panel;
             const panel = doc.createElement('section');
@@ -1130,6 +1216,8 @@
             panel.addEventListener('input', onParcelSearch);
             panel.addEventListener('input', onCompensationEstimate);
             panel.addEventListener('keydown', onTabKeyDown);
+            // Plan stats' prices changed: the Money tab counts again, without measuring again.
+            win.addEventListener?.('cb:plan-assumptions', () => { if (state.money?.status === 'ready') refreshMoney(); });
             panel.addEventListener('pointerover', event => onInspectionHover(event, true));
             panel.addEventListener('pointerout', event => onInspectionHover(event, false));
             panel.addEventListener('focusin', event => onInspectionHover(event, true));
@@ -1201,7 +1289,8 @@
                 ...(hasPeople ? { persons: outcomesHtml(ownerOutcomes(agreement), t)
                     + ((agreement.affected || []).length ? sectionHtml(t('agreement.neighbours.heading', 'Affected neighbours'), affectedTable(agreement, t, { interactive: true })) : '')
                     + ledgerHtml(ledger, t, { title: t('agreement.panel.ledger.byParty', 'By parcel party'), collapsible: true, open: true })
-                    + personsHtml(persons, t, { title: t('agreement.panel.ledger.byPerson', 'By person'), collapsible: true }) } : {}) };
+                    + personsHtml(persons, t, { title: t('agreement.panel.ledger.byPerson', 'By person'), collapsible: true }) } : {}),
+                ...(hasMoney(agreement) ? { money: agreementMoneyHtml() } : {}) };
             if (!(state.tab in panels)) state.tab = 'decision';
             const hasCodeGuides = !!(agreement.plan && win.StreetCode?.claimedCodes(agreement.plan.content)?.some(set => set.neighbourGuides));
             const canEffects = !!(agreement.plan && win.PlanAnalysisControls && win.NeighbourEffectsAdvisor)
@@ -1244,6 +1333,7 @@
             close.title = closeLabel;
             panel.querySelector('[data-agreement-region="body"]').innerHTML = bodyHtml();
             panel.querySelectorAll('[data-agreement-parcels]').forEach(applyParcelTable);
+            if (state.tab === 'money') ensureMoney();
             updateFundingClock(panel);
             if (state.chainBusy?.done) {
                 const control = panel.querySelector(`[data-agreement-action="${state.chainBusy.action}"]`);
@@ -2079,6 +2169,7 @@
         // A design's own details take the right dock, so this panel steps aside.
         function activateTab(kind, focus = false) {
             state.tab = kind;
+            if (kind === 'money') ensureMoney();
             state.panel.querySelectorAll('[data-agreement-properties-tab]').forEach(button => {
                 const selected = button.dataset.agreementPropertiesTab === kind;
                 button.setAttribute('aria-selected', String(selected)); button.tabIndex = selected ? 0 : -1;
@@ -2199,6 +2290,8 @@
                     slider.style.setProperty('--control-value', slider.value);
                     slider.setAttribute('aria-valuetext', Number.isFinite(Number(slider.value)) ? moneyText(Math.round(Number(slider.value) * 100), currency) : '');
                 }
+                state.assumedLoss = { '*': units };
+                refreshMoney();
                 const amount = payoutText(units);
                 const out = box.querySelector('[data-compensation-estimator-output]');
                 if (out) out.textContent = t('agreement.neighbours.estimate.output', 'Estimated compensation ({{multiple}}): {{amount}} per plot', { multiple: multipleText, amount });
@@ -2213,6 +2306,8 @@
                 const raw = target.value.trim();
                 const units = raw === '' ? NaN : Number(raw);
                 const id = target.dataset.compensationRowLoss;
+                state.assumedLoss = { ...state.assumedLoss, [id]: units };
+                refreshMoney();
                 const rowOut = section.querySelector(`[data-compensation-row-payout="${win.CSS ? win.CSS.escape(id) : id}"]`);
                 if (rowOut) rowOut.textContent = t('agreement.neighbours.estimate.rowPayout', 'Est. {{amount}} ({{multiple}})', { amount: payoutText(units), multiple: multipleText });
             }
@@ -2263,14 +2358,17 @@
                 case 'effects': win.BusyControl.track(action, async () => {
                     const agreement = state.agreement;
                     if (!agreement?.plan || !win.PlanAnalysisControls) return;
-                    const getPlan = async () => ({
-                        ...(agreement.plan.content ? agreement.plan : await win.NamedPlans.fetchPlan(agreement.plan.cid)),
-                        ...(agreement.published ? { published: true } : {})
-                    });
+                    const getPlan = () => planOf(agreement);
                     const multipleBasisPoints = agreement.rule?.neighbourCompensation?.multipleBasisPoints ?? null;
                     await win.PlanAnalysisControls.openEffectsPanel(win, doc, {
                         title: titleOf(agreement), getPlan, multipleBasisPoints, returnFocus: action
                     });
+                }).catch(error => win.showStyledAlert(error.message)); break;
+                // The Money tab's prices are Plan stats' sliders: open it on the agreement's plan.
+                case 'money-assumptions': win.BusyControl.track(action, async () => {
+                    const agreement = state.agreement;
+                    if (!agreement?.plan) return;
+                    await win.showPlanStatsModal(await planOf(agreement), { readPlan: () => planOf(agreement), returnFocus: action });
                 }).catch(error => win.showStyledAlert(error.message)); break;
                 case 'propose': win.BusyControl.track(action, () => propose()); break;
                 case 'share': share(); break;
@@ -2342,6 +2440,7 @@
             voting?.reset();
             if (state.id !== agreementId) {
                 state.tab = 'decision'; state.inspected = []; state.inspectedKey = null; state.parcelTables = {};
+                state.money = null; state.assumedLoss = {};
                 state.remote = null;
                 state.chain = null;
                 state.chainBusy = null;
@@ -2440,7 +2539,7 @@
     return {
         titleOf, statusOf, landSummary, ownerOutcomes, allocationLines, ledgerRows, personRows, personsHtml, ruleSummary, ruleShort, designRows, groundIds, partyLabel,
         statusHtml, aboutHtml, actionsHtml, remoteStatusOf, observedRemote, publishedHtml, readFromHtml, designsHtml, landHtml, outputsHtml, outcomesHtml, ledgerHtml, ruleHtml,
-        inputsHtml, parcelTableHtml, sortParcelRows, parcelRowMatches, fundingTermsHtml, fundingAmountView, fundingCountdown, inspectionFeatures, tabbedHtml, compareTerms,
+        inputsHtml, parcelTableHtml, sortParcelRows, moneyHtml, parcelRowMatches, fundingTermsHtml, fundingAmountView, fundingCountdown, inspectionFeatures, tabbedHtml, compareTerms,
         shortKey, chainStatusText, mintReadiness, isBinding, chainHtml, nonBindingChainHtml, identityRows, signingSummaryHtml, recordHtml, browserPanel
     };
 });

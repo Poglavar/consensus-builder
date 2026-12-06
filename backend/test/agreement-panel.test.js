@@ -1066,3 +1066,47 @@ describe('agreement editor lens', () => {
         expect(rule({ members: [], crowdfunding: true })).toBe('No lens: the round settles on its funding target alone.');
     });
 });
+
+// The Money tab (moneyHtml): a vote's plan in money, parcel by parcel, at Plan stats' prices, with the
+// neighbours' compensation at the assumed loss; estimates, never terms.
+describe('agreement Money tab', () => {
+    const { newBuildMoney } = require('../../frontend/js/city-money.js');
+    const prices = { currency: 'GBP', constructionTaxIncluded: false, sale: 7000, construction: 3000, land: 1500, saleTax: 0, rent: 25, devCharge: 0 };
+    const result = { at: [-0.39, 51.59], plots: [
+        { parcelId: 'P1', landAreaM2: 0, replacedFloorAreaM2: 0, buildings: [{ gfaM2: 240, keptGfaM2: 160, extended: true }] },
+        { parcelId: 'P2', landAreaM2: 0, replacedFloorAreaM2: 0, buildings: [{ gfaM2: 300, keptGfaM2: 160, extended: true }] }] };
+    const vote = overrides => agreement({ money: { currency: 'GBP', lines: [] },
+        rule: { electorate: 'community', binding: false, approvalConfig: null, lens: [], neighbourCompensation: { multipleBasisPoints: 15000 } }, ...overrides });
+    const tr = (_key, fallback, params = {}) => String(fallback).replace(/\{\{(\w+)\}\}/g, (_m, k) => params[k]);
+    const money = value => format.formatMoney(value, 'GBP', { maxFractionDigits: 0 });
+
+    it('says it is measuring, or why the plan could not be measured', () => {
+        expect(load(panel.moneyHtml({ agreement: vote(), money: { status: 'measuring' } }, tr))('[data-agreement-money-status="measuring"]').length).toBe(1);
+        const failed = load(panel.moneyHtml({ agreement: vote(), money: { status: 'error', error: 'no ground' } }, tr));
+        expect(failed('[data-agreement-money-status="error"]').text()).toBe('Not measured: no ground');
+    });
+
+    it('lists each parcel by what building there would make, most first, with the whole plan and its prices', () => {
+        const $ = load(panel.moneyHtml({ agreement: vote(), money: { status: 'ready', result }, prices, newBuildMoney }, tr));
+        expect($('[data-agreement-money-note]').text()).toContain('not terms of the agreement');
+        expect($('[data-agreement-action="money-assumptions"]').text().trim()).toBe('Change assumptions');
+        const rows = $('[data-agreement-money-table] tbody tr').map((_i, row) => $(row).find('th, td').map((_j, cell) => $(cell).text()).get()).get();
+        expect($('[data-agreement-money-table] tbody tr').length).toBe(2);
+        expect($('[data-agreement-money-table] tbody tr').first().find('th').text()).toBe('P2');
+        expect(rows).toContain(money(140 * 4000));
+        const facts = Object.fromEntries($('.agreement-panel-facts > div').map((_i, div) => [[$(div).find('dt').text(), $(div).find('dd').text()]]).get());
+        expect(facts['Profit']).toBe(money(220 * 4000));
+        expect(facts['Sale price']).toBe(`${money(7000)} per m²`);
+        // No neighbour is compensated: no compensation line.
+        expect(facts['Neighbours’ compensation']).toBeUndefined();
+    });
+
+    it('takes the neighbours’ compensation, at the loss assumed for each plot, off the profit', () => {
+        const affected = [{ parcelId: 'N1', effect: 'compensation', considerationCents: null, rights: [], readings: [] }];
+        const html = panel.moneyHtml({ agreement: vote({ affected }), money: { status: 'ready', result }, prices, newBuildMoney, lossCentsOf: id => (id === 'N1' ? 1000000 : null) }, tr);
+        const $ = load(html);
+        const facts = Object.fromEntries($('.agreement-panel-facts > div').map((_i, div) => [[$(div).find('dt').text(), $(div).find('dd').text()]]).get());
+        expect(facts['Neighbours’ compensation']).toBe(format.formatMoney(15000, 'GBP', { maxFractionDigits: 0, minFractionDigits: 0 }));
+        expect(facts['Profit after compensation']).toBe(money(220 * 4000 - 15000));
+    });
+});

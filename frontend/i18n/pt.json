@@ -2651,6 +2651,21 @@
         "terms": {
             "badge": "Termos do acordo",
             "note": "Ainda ninguém está designado para votar estes termos. Inicie uma votação sobre estes termos para dar aos residentes os seus códigos de votação; a votação é um novo acordo com o mesmo plano e a mesma regra."
+        },
+        "estimate": {
+            "note": "Estimativas do que a nova área do plano valeria, custaria e renderia aos preços abaixo. Não são termos do acordo.",
+            "assumptions": "Alterar pressupostos",
+            "perM2": "{{amount}} por m²",
+            "assumed": "Preços assumidos",
+            "total": "Plano inteiro",
+            "addedFloorArea": "Área acrescentada",
+            "value": "Valor de venda",
+            "compensation": "Compensação aos vizinhos",
+            "profitAfter": "Lucro após a compensação",
+            "byParcel": "Por lote",
+            "byParcelNote": "O que construir em cada lote renderia, aos preços acima.",
+            "noParcel": "Fora de lote",
+            "unknown": "Fora dos totais: {{count}} lotes onde a altura de um edifício novo ou existente é desconhecida."
         }
     },
     "workspace": {

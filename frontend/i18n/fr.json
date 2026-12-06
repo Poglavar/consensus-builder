@@ -2651,6 +2651,21 @@
         "terms": {
             "badge": "Conditions de l’accord",
             "note": "Personne n’est encore désigné pour voter sur ces conditions. Lancez un vote sur ces conditions pour remettre aux résidents leurs codes de vote ; le vote est un nouvel accord avec le même plan et la même règle."
+        },
+        "estimate": {
+            "note": "Estimations de ce que la nouvelle surface du plan vaudrait, coûterait et rapporterait aux prix ci-dessous. Ce ne sont pas des termes de l’accord.",
+            "assumptions": "Modifier les hypothèses",
+            "perM2": "{{amount}} par m²",
+            "assumed": "Prix retenus",
+            "total": "Plan entier",
+            "addedFloorArea": "Surface ajoutée",
+            "value": "Valeur de vente",
+            "compensation": "Indemnisation des voisins",
+            "profitAfter": "Bénéfice après indemnisation",
+            "byParcel": "Par parcelle",
+            "byParcelNote": "Ce que rapporterait la construction sur chaque parcelle, aux prix ci-dessus.",
+            "noParcel": "Hors parcelle",
+            "unknown": "Hors totaux : {{count}} parcelles où la hauteur d’un bâtiment nouveau ou existant est inconnue."
         }
     },
     "workspace": {
