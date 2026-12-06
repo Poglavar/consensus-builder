@@ -244,6 +244,7 @@
             "costUnpriced": "Aucun prix du PPV ici",
             "costParcels": "{{count}} parcelles privées à acheter",
             "costBuildingsWhole": "{{count}} bâtiments traversés par le contour, achetés entiers au prix du logement du PPV (terrain compris)",
+            "costBuildingsBorrowed": "dont {{count}} dans des îlots sans prix de logement dans le PPV, évalués au prix de l'îlot le plus proche qui en a un",
             "costBuildingsAtLand": "{{count}} bâtiments sans prix de logement dans le PPV (annexes, bâtiments commerciaux) comptés à la valeur du terrain",
             "costParcelsUnpriced": "{{count}} parcelles sans prix du terrain dans le PPV, exclues",
             "costOwnerUnknown": "{{count}} parcelles sans propriétaire inscrit, comptées comme privées",

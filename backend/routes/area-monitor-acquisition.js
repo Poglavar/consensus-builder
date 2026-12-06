@@ -11,9 +11,16 @@
 //   land under it, so the parcel's land is not added on top.
 // - Every other parcel is priced as land: the PPV land price of its value block times the part of it the monitor
 //   needs (the part inside the outline, plus the footprints of the buildings it crosses there). Buildings the
-//   summary does not value (sheds, garages, business buildings, houses in a zone with no apartment price) are
-//   counted at that land value, so the total is a lower bound where such buildings stand.
+//   summary does not value (sheds, garages, business buildings) are counted at that land value, so the total is a
+//   lower bound where such buildings stand.
+// - PPV publishes no flat price for a block with too few sales. A residential building in such a block is priced at
+//   the flat price of the nearest block that has one, and the estimate counts and names those buildings.
 import { POSTGIS_SRID } from '../utils/helpers.js';
+
+// A block's flat price per m² as the shared building summary reads it (cadastre-data apartmentPriceSql): the
+// 55–75 m² band, else the nearest band by size with a price; a band stored as 0 has no price.
+const FLAT_PRICE = ['55_75', '35_55', '75_100', '20_35', '100_plus', 'upto_20']
+    .map(band => `NULLIF(a.price_eur_m2_${band}, 0)`).join(', ');
 
 export const ACQUISITION_SQL = `
     WITH monitor_geom AS (
@@ -41,9 +48,29 @@ export const ACQUISITION_SQL = `
                ST_SetSRID('POLYGON EMPTY'::geometry, ${POSTGIS_SRID}))))) AS need_m2,
            land.value_eur_m2 AS land_eur_m2, land.year AS land_year,
            (SELECT coalesce(json_agg(json_build_object(
-                        'zgradaId', c.zgrada_id, 'valueEur', s.value_eur, 'priceYear', s.apartment_price_year)
+                        'zgradaId', c.zgrada_id,
+                        'valueEur', coalesce(s.value_eur, s.residential_net_m2 * near.price),
+                        'priceYear', coalesce(s.apartment_price_year, near.year),
+                        'borrowedFrom', near.block_name)
                         ORDER BY c.zgrada_id), '[]'::json)
-              FROM crossed c LEFT JOIN buildings.building_summary s ON s.zgrada_id = c.zgrada_id
+              FROM crossed c
+              LEFT JOIN buildings.building_summary s ON s.zgrada_id = c.zgrada_id
+              -- A residential building in a block PPV gives no flat price: the nearest block's latest flat price.
+              LEFT JOIN LATERAL (
+                  SELECT priced.price, priced.year, k.block_name
+                    FROM ppv.block k
+                    JOIN LATERAL (
+                        SELECT COALESCE(${FLAT_PRICE}) AS price, a.year
+                          FROM ppv.apartment_value a
+                         WHERE a.gml_id = k.gml_id AND COALESCE(${FLAT_PRICE}) IS NOT NULL
+                         ORDER BY a.year DESC
+                         LIMIT 1
+                    ) priced ON TRUE
+                   WHERE s.value_eur IS NULL AND s.apartment_price_eur_m2 IS NULL AND s.residential_net_m2 > 0
+                     AND s.gdi_use_class = 'Stambena i mješovita'
+                   ORDER BY k.geom <-> ST_PointOnSurface(c.geom)
+                   LIMIT 1
+              ) near ON TRUE
              WHERE c.ko = pa.ko AND c.broj = pa.broj) AS buildings
       FROM parts pa
       CROSS JOIN monitor_geom mg
@@ -75,6 +102,7 @@ export function estimateAcquisition(rows, owners) {
     let buildingsEur = 0;
     let parcelsToBuy = 0;
     let buildingsValued = 0;
+    let buildingsBorrowedPrice = 0;
     let buildingsAtLandValue = 0;
     let parcelsWithoutPrice = 0;
     let parcelsOwnershipUnknown = 0;
@@ -98,6 +126,7 @@ export function estimateAcquisition(rows, owners) {
         const valued = buildings.filter(building => finite(toNumber(building.valueEur)));
         if (valued.length) {
             buildingsValued += valued.length;
+            buildingsBorrowedPrice += valued.filter(building => building.borrowedFrom).length;
             buildingsEur += buy * valued.reduce((sum, building) => sum + toNumber(building.valueEur), 0);
             valued.forEach(building => apartmentYears.push(toNumber(building.priceYear)));
             continue;
@@ -122,6 +151,7 @@ export function estimateAcquisition(rows, owners) {
             buildingsEur: Math.round(buildingsEur),
             parcelsToBuy,
             buildingsValued,
+            buildingsBorrowedPrice,
             buildingsAtLandValue,
             parcelsWithoutPrice,
             parcelsOwnershipUnknown,

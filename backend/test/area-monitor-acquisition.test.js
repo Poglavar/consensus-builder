@@ -33,6 +33,19 @@ describe('estimateAcquisition', () => {
         });
     });
 
+    it('counts a building priced at the nearest priced block\'s flat price as valued, and says how many were', () => {
+        const result = estimateAcquisition([row('1', {
+            buildings: [{ zgradaId: 7, valueEur: 200_000, priceYear: 2026, borrowedFrom: 'Blok 12' }]
+        })], owners([['335550-1', false, 1]]));
+        expect(result.cost).toMatchObject({ totalEur: 200_000, buildingsValued: 1, buildingsBorrowedPrice: 1, landEur: 0 });
+    });
+
+    it('prices a residential building in a block with no PPV flat price from the nearest block that has one', () => {
+        expect(ACQUISITION_SQL).toContain("s.value_eur IS NULL AND s.apartment_price_eur_m2 IS NULL AND s.residential_net_m2 > 0");
+        expect(ACQUISITION_SQL).toContain('ORDER BY k.geom <-> ST_PointOnSurface(c.geom)');
+        expect(ACQUISITION_SQL).toContain('NULLIF(a.price_eur_m2_55_75, 0), NULLIF(a.price_eur_m2_35_55, 0)');
+    });
+
     it('counts a building with no flat price at the value of its land', () => {
         const result = estimateAcquisition([row('1', { need_m2: 120, buildings: [{ zgradaId: 9, valueEur: null }] })],
             owners([['335550-1', false, 1]]));

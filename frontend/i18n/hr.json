@@ -1803,6 +1803,7 @@
             "costUnpriced": "Ovdje nema cijena iz PPV-a",
             "costParcels": "Privatnih čestica za otkup: {{count}}",
             "costBuildingsWhole": "Zgrada koje obuhvat siječe, otkupljenih cijele po cijeni stana iz PPV-a (sa zemljištem): {{count}}",
+            "costBuildingsBorrowed": "od toga u blokovima bez cijene stana u PPV-u, po cijeni najbližeg bloka s cijenom: {{count}}",
             "costBuildingsAtLand": "Zgrada bez cijene stana u PPV-u (pomoćne, poslovne), računatih po vrijednosti zemljišta: {{count}}",
             "costParcelsUnpriced": "Čestica bez cijene zemljišta u PPV-u, izostavljenih: {{count}}",
             "costOwnerUnknown": "Čestica bez upisanog vlasnika, računatih kao privatne: {{count}}",

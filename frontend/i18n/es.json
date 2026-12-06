@@ -1813,6 +1813,7 @@
             "costUnpriced": "Aquí no hay precios del PPV",
             "costParcels": "{{count}} parcelas privadas por comprar",
             "costBuildingsWhole": "{{count}} edificios que cruza el contorno, comprados enteros al precio de vivienda del PPV (suelo incluido)",
+            "costBuildingsBorrowed": "de ellos, {{count}} en bloques sin precio de vivienda en el PPV, valorados al precio del bloque con precio más cercano",
             "costBuildingsAtLand": "{{count}} edificios sin precio de vivienda en el PPV (anexos, edificios comerciales) contados al valor del suelo",
             "costParcelsUnpriced": "{{count}} parcelas sin precio de suelo en el PPV, excluidas",
             "costOwnerUnknown": "{{count}} parcelas sin propietario registrado, contadas como privadas",

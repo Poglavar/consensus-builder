@@ -248,6 +248,7 @@
             "costUnpriced": "لا توجد أسعار PPV هنا",
             "costParcels": "قطع خاصة للشراء: {{count}}",
             "costBuildingsWhole": "مبانٍ يقطعها المحيط، تُشترى كاملة بسعر الشقة في PPV (مع الأرض): {{count}}",
+            "costBuildingsBorrowed": "منها في مربعات بلا سعر شقة في PPV، مُسعّرة بسعر أقرب مربع له سعر: {{count}}",
             "costBuildingsAtLand": "مبانٍ بلا سعر شقة في PPV (ملحقات، مبانٍ تجارية) محسوبة بقيمة الأرض: {{count}}",
             "costParcelsUnpriced": "قطع بلا سعر أرض في PPV، مستبعدة: {{count}}",
             "costOwnerUnknown": "قطع بلا مالك مسجّل، محسوبة كخاصة: {{count}}",

@@ -91,7 +91,7 @@ test.describe('Area monitor @features', () => {
     await expect(panel.locator('.area-monitor-detail-summary__meta')).toHaveText([/1 \/ 3 parcels/, /2,000 \/ 6,000.m² of area, 33%/]);
     const cost = panel.locator('.area-monitor-detail-cost');
     await expect(cost.locator('.area-monitor-detail-cost__value')).toHaveText(/^1,234,567.EUR$/);
-    await expect(cost.locator('.area-monitor-detail-cost__notes li')).toHaveText([/^2 private parcels/, /^1 buildings the outline crosses/]);
+    await expect(cost.locator('.area-monitor-detail-cost__notes li')).toHaveText([/^2 private parcels/, /^1 buildings the outline crosses/, /^of them 1 in blocks PPV gives no flat price/]);
     await expect(cost.locator('.area-monitor-detail-cost__source')).toContainText('2025–2026');
     await expect(panel.locator('.area-monitor-detail-links a')).toHaveCount(2);
     await expect(panel.locator('#am-share')).toBeVisible();

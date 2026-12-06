@@ -682,6 +682,7 @@
         };
         note('sidebar.areaMonitor.costParcels', '{{count}} private parcels to buy', cost.parcelsToBuy);
         note('sidebar.areaMonitor.costBuildingsWhole', '{{count}} buildings the outline crosses, bought whole at the PPV flat price (land included)', cost.buildingsValued);
+        note('sidebar.areaMonitor.costBuildingsBorrowed', 'of them {{count}} in blocks PPV gives no flat price, priced at the nearest priced block', cost.buildingsBorrowedPrice);
         note('sidebar.areaMonitor.costBuildingsAtLand', '{{count}} buildings with no PPV flat price (sheds, business buildings) counted at land value', cost.buildingsAtLandValue);
         note('sidebar.areaMonitor.costParcelsUnpriced', '{{count}} parcels with no PPV land price left out', cost.parcelsWithoutPrice);
         note('sidebar.areaMonitor.costOwnerUnknown', '{{count}} parcels with no owner record counted as private', cost.parcelsOwnershipUnknown);

@@ -1792,6 +1792,7 @@
             "costUnpriced": "No PPV prices here",
             "costParcels": "{{count}} private parcels to buy",
             "costBuildingsWhole": "{{count}} buildings the outline crosses, bought whole at the PPV flat price (land included)",
+            "costBuildingsBorrowed": "of them {{count}} in blocks PPV gives no flat price, priced at the nearest priced block",
             "costBuildingsAtLand": "{{count}} buildings with no PPV flat price (sheds, business buildings) counted at land value",
             "costParcelsUnpriced": "{{count}} parcels with no PPV land price left out",
             "costOwnerUnknown": "{{count}} parcels with no owner record counted as private",
