@@ -78,6 +78,8 @@ const MAX_REQUEST_BYTES = 16 * 1024;
 const NO_REDIRECT = new Set(['error', 'manual', 'follow']);
 const safeManualRedirects = new WeakMap();
 let mylandRelayFetch;
+let defaultRelayFetch;
+let keepAliveRelayFetch;
 // Cache the bounded directory per immutable catalog descriptor. Exact-ID methods
 // still re-fetch the record and verify its native ID on every call.
 const ugnlisRelaySources = new WeakMap();
@@ -628,9 +630,12 @@ export async function fetchParcelProviderRelay(request, options = {}) {
         transport = (url, init) => fetchNakshaRelay(url, init);
     }
     if (!transport) {
+        const wantsKeepAlive = ['ugnlis-parcel-search', 'geojson-range', 'shapefile-range', 'flatgeobuf-range', 'santos-lotes', 'geopixel', 'tijuana-implan-wms'].includes(descriptor.adapter);
         const providerFetch = options.providerFetch || (isMylandWfsSource(descriptor)
             ? (mylandRelayFetch ||= createProviderRelayFetch({ keepAlive: true }))
-            : createProviderRelayFetch({ keepAlive: ['ugnlis-parcel-search', 'geojson-range', 'shapefile-range', 'flatgeobuf-range', 'santos-lotes', 'geopixel', 'tijuana-implan-wms'].includes(descriptor.adapter) }));
+            : wantsKeepAlive
+                ? (keepAliveRelayFetch ||= createProviderRelayFetch({ keepAlive: true }))
+                : (defaultRelayFetch ||= createProviderRelayFetch({ keepAlive: false })));
         transport = (url, init) => providerFetch(url, { ...init, ...(userAgent ? { userAgent } : {}) }, { timeoutMs });
     }
     if (isMylandWfsSource(descriptor)) {

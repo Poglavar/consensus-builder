@@ -28,6 +28,7 @@ const RECOVERY_STREAK = 20;
 export const REFUSED_MS = 15 * 60 * 1000;
 // Longest a request waits for a free slot before it is given up (our own fetch timeout).
 export const MAX_QUEUE_WAIT_MS = 25000;
+export const MAX_WAITING = 64;
 
 // Seconds or an HTTP date → milliseconds from now, or null.
 export function retryAfterMs(value, now = Date.now()) {
@@ -38,7 +39,7 @@ export function retryAfterMs(value, now = Date.now()) {
     return Number.isFinite(at) ? Math.max(0, at - now) : null;
 }
 
-export function createOverpassGate(kind = 'mirror', { now = () => Date.now(), maxWaitMs = MAX_QUEUE_WAIT_MS } = {}) {
+export function createOverpassGate(kind = 'mirror', { now = () => Date.now(), maxWaitMs = MAX_QUEUE_WAIT_MS, maxWaiting = MAX_WAITING } = {}) {
     const policy = KINDS[kind] || KINDS.mirror;
     let limit = policy.concurrency;
     let active = 0;
@@ -73,6 +74,9 @@ export function createOverpassGate(kind = 'mirror', { now = () => Date.now(), ma
             return Promise.reject(Object.assign(new Error('Overpass endpoint is backing off'), { status: 503, retryAfter: Math.ceil((blockedUntil - now()) / 1000) }));
         }
         if (active < limit && !waiting.length) { active += 1; return Promise.resolve(); }
+        if (waiting.length >= maxWaiting) {
+            return Promise.reject(Object.assign(new Error('Overpass request queue is full'), { status: 503 }));
+        }
         return new Promise((resolve, reject) => {
             const entry = { priority, sequence: sequence++, resolve, reject };
             entry.timer = setTimeout(() => {
@@ -80,6 +84,7 @@ export function createOverpassGate(kind = 'mirror', { now = () => Date.now(), ma
                 if (index >= 0) waiting.splice(index, 1);
                 reject(Object.assign(new Error('No Overpass slot came free in time'), { status: 503 }));
             }, maxWaitMs);
+            entry.timer.unref?.();
             waiting.push(entry);
             admitWaiting();
         });

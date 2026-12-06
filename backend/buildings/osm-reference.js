@@ -33,9 +33,20 @@ const OVERPASS_REFERER = 'https://urbangametheory.xyz/';
 // provider limits per client, not per query, so roads, buildings and the rest take turns at one
 // queue, in that order, and a 429 for one of them backs all of them off. A mirror someone plugged in
 // has its own gate, so the public server throttling us never silences it.
+const MAX_GATES = 32;
 const gates = new Map();
 function gateOf(endpoint, options) {
     if (!gates.has(endpoint)) {
+        if (gates.size >= MAX_GATES) {
+            for (const [key, existing] of gates) {
+                const snapshot = existing.state();
+                if (snapshot.active === 0 && snapshot.waiting === 0) {
+                    gates.delete(key);
+                    break;
+                }
+            }
+            if (gates.size >= MAX_GATES) gates.delete(gates.keys().next().value);
+        }
         const kind = options.overpassUrl ? 'mirror' : /tracestrack\.com\//.test(endpoint) ? 'tracestrack' : 'public';
         gates.set(endpoint, createOverpassGate(kind));
     }

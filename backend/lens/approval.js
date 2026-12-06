@@ -235,6 +235,7 @@ export function createApprovalAttester({ keypair, registry, clock, validitySecon
             }
             const now = clock.nowSeconds();
             prune(now);
+            if (challenges.size >= 4096) challenges.delete(challenges.keys().next().value);
             const challenge = randomBytes(24).toString('base64url');
             const expiresAt = now + ttlSeconds;
             const message = proof.approvalChallengeMessage({ member, wallet, contextHash, challenge, expiresAt: iso(expiresAt) });

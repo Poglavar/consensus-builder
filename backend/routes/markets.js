@@ -159,6 +159,7 @@ export function setupMarketsRoute(app, pool, options = {}) {
     // answer. Key `city:<id>` per city; one key `world` holds every city for all World bets tabs.
     const cache = new Map();
     const building = new Map();
+    const forcing = new Map();
 
     async function readData(key, city) {
         const world = key === WORLD_KEY;
@@ -186,15 +187,21 @@ export function setupMarketsRoute(app, pool, options = {}) {
         };
     }
 
-    // One build per key at a time, unless `force` (fresh=1 must read after the caller's transaction).
+    // One build per key at a time; concurrent fresh=1 callers coalesce onto a single in-flight forced read
+    // so a burst of ?fresh=1 requests cannot multiply Solana RPC scans.
     function refresh(key, city, { force = false } = {}) {
+        if (force && forcing.has(key)) return forcing.get(key);
         if (!force && building.has(key)) return building.get(key);
         const job = readData(key, city).then(data => {
             const entry = { at: now().getTime(), data };
             cache.set(key, entry);
             return entry;
-        }).finally(() => { if (building.get(key) === job) building.delete(key); });
+        }).finally(() => {
+            if (building.get(key) === job) building.delete(key);
+            if (forcing.get(key) === job) forcing.delete(key);
+        });
         building.set(key, job);
+        if (force) forcing.set(key, job);
         return job;
     }
 

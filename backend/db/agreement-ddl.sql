@@ -38,5 +38,7 @@ CREATE INDEX IF NOT EXISTS idx_agreement_created_at ON consensus.agreement (crea
 -- "Which agreements include this design / settle this parcel?" (GET /agreements?design= / ?parcel=)
 CREATE INDEX IF NOT EXISTS idx_agreement_design_cids ON consensus.agreement USING GIN (design_cids);
 CREATE INDEX IF NOT EXISTS idx_agreement_input_parcel_ids ON consensus.agreement USING GIN (input_parcel_ids);
+CREATE INDEX IF NOT EXISTS idx_agreement_plan_cid ON consensus.agreement ((content->>'planCid'));
+CREATE INDEX IF NOT EXISTS idx_agreement_onchain_account ON consensus.agreement ((onchain->>'account')) WHERE onchain IS NOT NULL;
 
 COMMENT ON TABLE consensus.agreement IS 'Index of published agreement/v1 objects by CID: designs, input land and deadline for lookups (plan-design-agreement.md M2).';

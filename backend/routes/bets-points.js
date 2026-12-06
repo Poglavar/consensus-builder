@@ -363,6 +363,18 @@ export function setupBetsPointsRoutes(app, pool, { readAgreement, now = () => Da
             if (body.simulationRun !== account.simulation_run) throw error('token realm mismatch', 403);
             const requestValue = canonical({ kind, ...body });
             const requestJson = JSON.stringify(requestValue);
+            // Fast idempotency check + external RPC read BEFORE acquiring the account FOR UPDATE lock
+            // so a slow Solana RPC never holds a Postgres row lock or connection open.
+            const existingPrior = (await pool.query(
+                `SELECT request = $3::jsonb AS same_request, receipt
+                   FROM consensus.points_transaction
+                  WHERE account_id = $1 AND request_id = $2`, [account.id, body.requestId, requestJson]
+            )).rows[0];
+            if (existingPrior) {
+                if (!existingPrior.same_request) throw error('requestId reused with different content', 409);
+                return res.json({ receipt: existingPrior.receipt });
+            }
+            const source = await sourceFor(body.agreementAccount);
             const receipt = await transaction(pool, async db => {
                 const lockedAccount = (await db.query(
                     'SELECT * FROM consensus.points_account WHERE id = $1 FOR UPDATE', [account.id]
@@ -377,7 +389,6 @@ export function setupBetsPointsRoutes(app, pool, { readAgreement, now = () => Da
                     return prior.receipt;
                 }
 
-                const source = await sourceFor(body.agreementAccount);
                 const nowSeconds = Math.floor(now() / 1000);
                 const registered = (await db.query(
                     `SELECT id FROM consensus.points_market

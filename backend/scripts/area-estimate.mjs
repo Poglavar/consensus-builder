@@ -14,6 +14,7 @@
 //          [--rules living-tradition,strong-suburbs] [--out dir] [--max-cells N] [--assume-storeys N]
 
 import 'dotenv/config';
+import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -33,6 +34,11 @@ const HEIGHT_SURVEYS = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../../f
 const PLANNING_SOURCES = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../../frontend/data/planning-sources.json', import.meta.url)), 'utf8'));
 
 const ts = () => new Date().toISOString();
+function writeJsonAtomic(file, value, space) {
+    const tmp = `${file}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(value, null, space));
+    fs.renameSync(tmp, file);
+}
 const log = msg => console.log(`[${ts()}] [area-estimate] ${msg}`);
 const args = process.argv.slice(2);
 const opt = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
@@ -192,7 +198,7 @@ async function main() {
             return row;
         });
         const streets = fc.features.filter(f => f.properties.kind === 'street').map(f => ({ name: f.properties.name, id: f.id, highway: f.properties.highway, line: f.geometry.coordinates }));
-        fs.writeFileSync(file, JSON.stringify({ cell, rows, streets }));
+        writeJsonAtomic(file, { cell, rows, streets });
         const done = index + 1 - skipped, rate = (Date.now() - started) / Math.max(1, done);
         log(`cell ${index + 1}/${cells.length} ${cell.key}: ${mine.length} buildings · ETA ${Math.round(rate * (cells.length - index - 1) / 1000)} s`);
     }
@@ -224,7 +230,7 @@ async function main() {
         said.clear();
         const results = await measurer.measure(lacking.map(row => ({ id: row.id, geometry: row.footprint })), { concurrency: 1 });
         kept.rows = kept.rows.map(row => (row.heightSurvey === undefined ? withSurveyHeight(row, results.get(row.id)) : row));
-        fs.writeFileSync(file, JSON.stringify(kept));
+        writeJsonAtomic(file, kept);
         measuredCells++;
         unanswered = kept.rows.filter(row => row.heightSurvey === undefined && row.footprint).length;
         const got = kept.rows.filter(row => typeof row.heightSurvey?.heightM === 'number').length;
@@ -341,7 +347,7 @@ async function main() {
                     result = { name, design: SS_DESIGN, walls, checks: stepped.calls, cap: outcome.cap, historic: outcome.historic, errors: outcome.errors,
                         buildings: stepped.buildings.map(b => ({ ...b.result, walls: b.walls })) };
                 }
-                fs.writeFileSync(file, JSON.stringify(result));
+                writeJsonAtomic(file, result);
                 log(`street ${n}/${grouped.size} ${name}: ${list.length} buildings, cap ${walls ?? 'unknown'}${result.checks ? `, ${result.checks} checks` : ''}`);
             }
             // Streets passed over because their kept check stands say nothing of the source's state now.
@@ -367,7 +373,7 @@ async function main() {
             ...summarize(ssRows.map(r => ({ ...r, addedM2: r.addedM2 ?? r.assumedAddedM2, money: r.money ?? r.assumedMoney }))) };
     }
     summary.elapsedS = Math.round((Date.now() - started) / 1000);
-    fs.writeFileSync(path.join(out, 'summary.json'), JSON.stringify(summary, null, 1));
+    writeJsonAtomic(path.join(out, 'summary.json'), summary, 1);
     log(`done: ${rows.length} buildings in ${cellFiles.length}/${cells.length} cells${missingCells ? ` (${missingCells} to rerun)` : ''}${failedReadStreets ? ` · ${failedReadStreets} streets had a failed read (a rerun checks them again)` : ''} · ${summary.elapsedS} s · ${path.join(out, 'summary.json')}`);
     // A run with cells unread or street checks a read failed in is not a clean run: a rerun takes just those.
     if (missingCells || failedReadStreets || streetsNotReached) process.exitCode = 1;

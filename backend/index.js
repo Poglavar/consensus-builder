@@ -297,7 +297,7 @@ export function createApp({
                 if (!origin) return callback(null, true);
 
                 const isLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0|::1)(:\d+)?$/.test(origin);
-                if (isLocalhost) return callback(null, true);
+                if (!isProduction && isLocalhost) return callback(null, true);
 
                 if (explicitAllowlist.length > 0) {
                     return callback(null, explicitAllowlist.includes(origin));
@@ -566,9 +566,11 @@ export function startServer({ env = process.env, pool } = {}) {
     // connections. Keep the database pool alive until existing HTTP requests
     // drain, then release it before the worker exits.
     server.gracefulShutdown = async () => {
+        app.locals.stopPlanningDiagnosticCleanup?.();
         const drained = new Promise((resolve, reject) => {
             server.close((error) => error ? reject(error) : resolve());
         });
+        server.closeIdleConnections?.();
         await app.locals.chat?.close();
         await app.locals.sharedPlanSessions.close();
         await Promise.all([drained, feedbackNotifications.close()]);

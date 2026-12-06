@@ -8,7 +8,10 @@
 import { randomBytes } from 'crypto';
 import { createRequire } from 'node:module';
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
-import { saveImageBuffer, sniffImageType } from '../utils/image-store.js';
+import { IMAGE_DIR, saveImageBuffer, sniffImageType } from '../utils/image-store.js';
+import { requireUploadDiskHeadroom } from '../utils/upload-guards.js';
+
+const MAX_SAVE_VIEW_BYTES = 32 * 1024;
 
 // The canonical prompt template is the SAME pure function the UI uses, required rather than copied
 // so the two can never drift (backend/test/ai-scene-prompt.test.js already loads it this way).
@@ -499,7 +502,7 @@ export function setupAiSceneRoute(app, pool) {
 
     // Persist a generated render as a shareable "scene": store the PNG, then record the image URL
     // plus everything needed to reconstruct the world + camera for a link-follower. Returns a slug.
-    app.post('/ai-scene/save', saveCooldownLimiter, saveQuotaLimiter, async (req, res) => {
+    app.post('/ai-scene/save', saveCooldownLimiter, saveQuotaLimiter, requireUploadDiskHeadroom(IMAGE_DIR), async (req, res) => {
         if (!pool) return res.status(501).json({ error: 'Scene sharing is not configured (no database).' });
         try {
             const { image, focusProposalId, proposalIds, view, city, lang, model, prompt } = req.body || {};
@@ -509,6 +512,16 @@ export function setupAiSceneRoute(app, pool) {
             const decoded = parseImageInput(image);
             if (decoded.error) {
                 return res.status(400).json({ error: `Invalid "image": ${decoded.error}.`, code: 'bad_request' });
+            }
+            let serializedView = null;
+            if (view != null) {
+                if (typeof view !== 'object' || Array.isArray(view)) {
+                    return res.status(400).json({ error: 'Invalid "view": must be a JSON object.', code: 'bad_request' });
+                }
+                serializedView = JSON.stringify(view);
+                if (Buffer.byteLength(serializedView, 'utf8') > MAX_SAVE_VIEW_BYTES) {
+                    return res.status(400).json({ error: `Invalid "view": exceeds ${MAX_SAVE_VIEW_BYTES} byte limit.`, code: 'bad_request' });
+                }
             }
             const ids = Array.isArray(proposalIds)
                 ? proposalIds.map(v => String(v)).filter(Boolean).slice(0, MAX_PROPOSAL_IDS)
@@ -527,7 +540,7 @@ export function setupAiSceneRoute(app, pool) {
                     slug, imagePath,
                     focusProposalId != null ? String(focusProposalId) : null,
                     JSON.stringify(ids),
-                    view != null ? JSON.stringify(view) : null,
+                    serializedView,
                     city != null ? String(city).slice(0, 100) : null,
                     lang != null ? String(lang).slice(0, 10) : null,
                     MODELS[model] ? model : (model != null ? String(model).slice(0, 100) : null),

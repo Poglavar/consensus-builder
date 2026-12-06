@@ -57,7 +57,7 @@ export function verifyWalletSignature({ owner, message, signature }) {
  * @param {{ pool?: import('pg').Pool, rows?: object[], resolveOwnerSets?: (sets: Map) => Promise<Map>, clock: { nowSeconds(): number }, authority: string }} options
  * Exactly one of `pool` (reads consensus.lens_devnet_owner) or `rows` (in-memory) is required.
  */
-export function createDevnetRegistryIdentity({ pool = null, rows = null, resolveOwnerSets = null, clock, authority, ttlSeconds = CHALLENGE_TTL_SECONDS }) {
+export function createDevnetRegistryIdentity({ pool = null, rows = null, resolveOwnerSets = null, clock, authority, ttlSeconds = CHALLENGE_TTL_SECONDS, maxChallenges = 4096 }) {
     if (!pool === !rows) throw new Error('devnet-registry: pass exactly one of pool or rows');
     if (!authority) throw new Error('devnet-registry: authority is required (it is named in the signed challenge)');
     const memory = rows ? rows.map(rowOf) : null;
@@ -107,6 +107,7 @@ export function createDevnetRegistryIdentity({ pool = null, rows = null, resolve
             }
             const now = clock.nowSeconds();
             prune(now);
+            if (challenges.size >= maxChallenges) challenges.delete(challenges.keys().next().value);
             const nonce = randomBytes(24).toString('base64url');
             const expiresAt = now + ttlSeconds;
             const message = challengeMessage({ authority, parcelUid, owner, nonce, expiresAt });

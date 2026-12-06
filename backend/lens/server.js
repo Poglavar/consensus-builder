@@ -7,6 +7,7 @@
 import { timingSafeEqual, createHash } from 'node:crypto';
 import cors from 'cors';
 import express from 'express';
+import helmet from 'helmet';
 import { PublicKey } from '@solana/web3.js';
 import { isCid } from '../cid.js';
 import { LENS_SCHEMA_KINDS } from '../oracle/lens-schemas.js';
@@ -14,7 +15,7 @@ import { countAgreementDecisions, planAgreementDecision } from './agreement-deci
 import { LensError, lensLog } from './errors.js';
 import { systemClock } from './member.js';
 import { planApartmentReservationQualification } from './apartment-reservation-qualification.js';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { LENS_OWNERSHIP_PATH, describePricing } from './pricing.js';
 
 export const OPERATOR_TOKEN_HEADER = 'x-lens-operator-token';
@@ -85,6 +86,10 @@ export function createLensMemberApp({ member, pricing, operatorToken = null, cor
     }
     const identity = member.identity;
     const app = express();
+    app.set('trust proxy', 1);
+    app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+    const keyByIp = req => ipKeyGenerator(req.ip || req.socket?.remoteAddress || '127.0.0.1');
+    const challengeLimiter = rateLimit({ windowMs: 60_000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false, keyGenerator: keyByIp });
     // A lens member is a public service: owners call it from any site's browser and agents from
     // anywhere, so CORS is open by default (no credentials). Response headers are exposed so an
     // x402 402 challenge and the attestation headers reach browser clients.
@@ -108,7 +113,7 @@ export function createLensMemberApp({ member, pricing, operatorToken = null, cor
         });
     }));
 
-    app.post('/lens/challenge', wrap(async (req, res) => {
+    app.post('/lens/challenge', challengeLimiter, wrap(async (req, res) => {
         const parcelUid = requireString(req.body, 'parcelUid');
         const owner = requireString(req.body, 'owner');
         if (!isPubkey(owner)) throw new LensError(400, 'bad_request', 'owner must be a base58 public key');
@@ -182,7 +187,7 @@ export function createLensMemberApp({ member, pricing, operatorToken = null, cor
         return planApartmentReservationQualification({ agreement, unitId, buyer, lensKey: member.authority, nowSeconds: clock.nowSeconds(), chain: fundingChain });
     }
 
-    app.post('/lens/agreements/:cid/apartments/:unitId/qualify', rateLimit({ windowMs: 60000, limit: 10, standardHeaders: 'draft-7', legacyHeaders: false }), wrap(async (req, res) => {
+    app.post('/lens/agreements/:cid/apartments/:unitId/qualify', rateLimit({ windowMs: 60000, limit: 10, standardHeaders: 'draft-7', legacyHeaders: false, keyGenerator: keyByIp }), wrap(async (req, res) => {
         requireOperator(req, operatorToken, 'Only this lens operator can qualify an apartment counterparty.');
         if (!req.body || Object.keys(req.body).length !== 1 || !isPubkey(req.body.buyer)) throw new LensError(400, 'bad_request', 'Supply exactly one buyer wallet.');
         const fields = await apartmentQualification(req.params.cid, req.params.unitId, req.body.buyer);
@@ -191,7 +196,7 @@ export function createLensMemberApp({ member, pricing, operatorToken = null, cor
         res.status(existing || record.reused ? 200 : 201).json({ ...publicRecord(record), reused: Boolean(existing || record.reused) });
     }));
 
-    app.get('/lens/agreements/:cid/apartments/:unitId/qualification', rateLimit({ windowMs: 60000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false }), wrap(async (req, res) => {
+    app.get('/lens/agreements/:cid/apartments/:unitId/qualification', rateLimit({ windowMs: 60000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false, keyGenerator: keyByIp }), wrap(async (req, res) => {
         const fields = await apartmentQualification(req.params.cid, req.params.unitId, req.query.buyer);
         const record = await member.findPropertyOfferQualification(fields);
         if (!record) throw new LensError(409, 'qualification_pending', 'The selected lens has yet to qualify this counterparty for these terms.');
@@ -222,7 +227,7 @@ export function createLensMemberApp({ member, pricing, operatorToken = null, cor
     app.post(`${APPROVAL_PATH_PREFIX}rights`, wrap(async (req, res) => {
         res.status(201).json({ rights: await attester().attestRights(req.body) });
     }));
-    app.post(`${APPROVAL_PATH_PREFIX}challenge`, wrap(async (req, res) => {
+    app.post(`${APPROVAL_PATH_PREFIX}challenge`, challengeLimiter, wrap(async (req, res) => {
         res.status(201).json(await attester().issueChallenge({ wallet: req.body?.wallet, contextHash: req.body?.contextHash }));
     }));
     app.post(`${APPROVAL_PATH_PREFIX}authority`, wrap(async (req, res) => {

@@ -45,4 +45,5 @@ CREATE TABLE IF NOT EXISTS consensus.chat_turn (
     UNIQUE (conversation_id, turn_key)
 );
 CREATE INDEX IF NOT EXISTS chat_turn_created_idx ON consensus.chat_turn(created_at);
+CREATE INDEX IF NOT EXISTS chat_turn_client_ip_created_idx ON consensus.chat_turn(client_ip, created_at);
 COMMENT ON TABLE consensus.chat_turn IS 'UTC daily spend reservations and settled cost. Deleting chat content cannot reset the spend cap.';

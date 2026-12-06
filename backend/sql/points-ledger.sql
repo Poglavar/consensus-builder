@@ -45,3 +45,5 @@ CREATE TABLE IF NOT EXISTS consensus.points_wallet_challenge (
  PRIMARY KEY(account_id, nonce)
 );
 CREATE INDEX IF NOT EXISTS points_account_leaderboard ON consensus.points_account(simulation_run, balance DESC);
+CREATE INDEX IF NOT EXISTS points_transaction_account_created_idx ON consensus.points_transaction(account_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS points_position_market_idx ON consensus.points_position(market_id);
