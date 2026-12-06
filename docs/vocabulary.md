@@ -688,9 +688,12 @@ money and do not create a separate transfer of a source-building record.
 ### Building facts
 
 What is known about a source building beside its shape: storeys, when it was built, roof shape
-and parapet (and height). The shared API's building-facts contract answers them for any city;
-this app reads only that contract, never a source's own format. Each fact names its source, the
-source's key and raw value; an unknown fact is unknown, never a default. "Built" is a span of
+and parapet (and height). Code asks for a fact by its field and never names a source or reads a
+source's own format; which sources state a city's facts, and in what order, is the city's list of
+[building fact sources](#building-fact-source). The shared API's building-facts contract is the
+source of every fact that needs a server (OpenStreetMap read through Overpass, heritage and
+building registers). Each fact names its source, the source's key and raw value; an unknown fact is
+unknown, never a default. "Built" is a span of
 years, so a date known only as "before 1913" still decides a rule about 1918. Footprint area and
 row size (how many buildings are joined to it by shared walls of at least 1.5 m) come from the
 source's geometry. `dwellings` counts the homes a building register describes in the outline by
@@ -714,9 +717,10 @@ all the buildings of a question in one read where it can be (a survey reads one 
 them), and only about the buildings no better source answered. A source that did not answer is
 unavailable, never "nothing": a value found after it stands as degraded until it answers. The
 heights of existing buildings in the Growth and Block editors, the Permitted check, Effects on
-neighbours, Plan stats, Compare plans, an agreement's Money tab and the square critic are read this
-way; the facts of the shared API's contract and the map's and 3D view's heights are still read from
-their sources directly.
+neighbours, Plan stats, Compare plans, an agreement's Money tab, the square critic and `ugt_compare`
+are read this way; the facts of the shared API's contract and the map's and 3D view's heights are
+still read from their sources directly. Where a source of heights did not answer, Plan stats, the
+Money tab and `ugt_compare` say so, in place of "states no height".
 
 **A building register** gives a fact OpenStreetMap lacks: when a building has no readable
 `start_date`, its build date comes from a register's record linked to it (the register's own OSM

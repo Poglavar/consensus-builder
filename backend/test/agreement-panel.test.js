@@ -1111,6 +1111,19 @@ describe('agreement Money tab', () => {
         expect($('[data-agreement-money-unknown]').text()).toContain('1 parcels cannot be priced');
     });
 
+    it('says when a source of heights did not answer, and offers to measure again', () => {
+        const silent = { at: result.at, heights: { unanswered: 3, clearedUnanswered: 3, standIn: 2, sources: ['Test LiDAR, 1 m'] },
+            plots: [...result.plots, { parcelId: 'P3', landAreaM2: 300, replacedFloorAreaM2: null, buildings: [{ gfaM2: 500 }] }] };
+        const $ = load(panel.moneyHtml({ agreement: vote(), money: { status: 'ready', result: silent }, prices, newBuildMoney }, tr));
+        expect($('[data-agreement-money-heights="unanswered"]').text()).toBe('Test LiDAR, 1 m did not answer for 3 existing buildings, so their height is not known here.');
+        expect($('[data-agreement-money-heights="stand-in"]').text()).toBe('Test LiDAR, 1 m did not answer for 2 existing buildings; they are counted at what their own source states.');
+        expect($('[data-agreement-action="money-remeasure"]').text().trim()).toBe('Measure again');
+        // Every source answered: nothing is said and nothing is offered.
+        const quiet = load(panel.moneyHtml({ agreement: vote(), money: { status: 'ready', result: { ...result, heights: { unanswered: 0, clearedUnanswered: 0, standIn: 0, sources: [] } } }, prices, newBuildMoney }, tr));
+        expect(quiet('[data-agreement-money-heights]').length).toBe(0);
+        expect(quiet('[data-agreement-action="money-remeasure"]').length).toBe(0);
+    });
+
     it('takes the neighbours’ compensation, at the loss assumed for each plot, off the profit', () => {
         const affected = [{ parcelId: 'N1', effect: 'compensation', considerationCents: null, rights: [], readings: [] }];
         const html = panel.moneyHtml({ agreement: vote({ affected }), money: { status: 'ready', result }, prices, newBuildMoney, lossCentsOf: id => (id === 'N1' ? 1000000 : null) }, tr);

@@ -123,8 +123,10 @@ resolved under the city's list and nothing else**, in the properties every reade
 buildings already reads (`height_m`, `floors`). A value from another source takes the place of the
 record's own (a height with `height_source: 'measured'`, and `height_survey` where a survey measured
 it). A value no listed source supplies is cleared, so a calculation never reads a height the city's
-list left out. A record the answers leave as it was is returned as it is. `get(buildings, fields)`
-gives the answers themselves.
+list left out. A height a source could have stated but did not answer for says so on the record:
+`height_unanswered` lists those sources' names, whether the record then has no height or the next
+source's in its place. A record the answers leave as it was is returned as it is.
+`get(buildings, fields)` gives the answers themselves.
 
 - **Each field on its own.** A slow source of build dates never delays a height or its next source.
 - **Lazy by field.** Only sources that list an asked field are asked.
@@ -148,6 +150,9 @@ gives the answers themselves.
   30 seconds, or as long as its reader asks (a height survey: two minutes). A refusal for asking too
   often must not be met by asking more: questions in that time find the source unavailable at once,
   reads already waiting for their turn are not made, and the next question after it asks again.
+- A process that lives for weeks (our Node backend) bounds what it keeps per source: past the bound
+  the buildings asked about longest ago are let go and asked about again. It keeps one session per
+  process, so a source's pause holds from one tool call to the next.
 - Nothing is stored between sessions. A published design that rests on a fact carries the value
   itself (a Growth design's `existingHeight`), so a record never changes because a source did.
 - `forget(keys)` drops what was said of some buildings, for "Check again" after an edit at the
@@ -159,9 +164,9 @@ The city's list is resolved in the app: the browser, and our Node backend and sc
 same module. The shared API is one source in that list, and the home of everything that needs a
 server: keyed reads, database joins, registers, Zagreb's ranked claims. Public sources a browser can
 read, and sources a person adds, are read directly, so a city of public sources works without our
-server. A decision of 2026-11-27 put the building abstraction in the shared API; whether this
-replaces it is the user's to confirm. The parts built hold either way: callers ask `withFacts`, and a
-city whose list is one server source is the 2026-11-27 arrangement.
+server. This replaces the earlier arrangement in which the shared API was to combine every source
+(user decision, 2026-12-06): what holds from it is that code never knows how a city stores facts,
+and a city whose list is one server source is that arrangement.
 
 ## Steps
 
@@ -169,10 +174,11 @@ city whose list is one server source is the 2026-11-27 arrangement.
 |---|---|---|
 | A | The store (fields, rows, session cache, batching, order), the `building-source` and height survey readers, the default list, `withFacts` | built: `js/buildings/building-fact-store.js`, `building-fact-sources.js` |
 | A2 | Callers of the height survey client by name read through `withFacts`: Growth, Block's "Based on existing buildings", the Permitted check, Effects on neighbours. Plan stats, Compare plans, an agreement's Money tab and the square critic, which read source heights only, read existing buildings through it too | built |
-| A3 | Plan stats and the Money tab say when a source did not answer (a `degraded` or `unavailable` height), instead of "states no height" | open |
+| A3 | Plan stats and the Money tab say when a source of heights did not answer, instead of "states no height": the profit is not known for that reason, or the buildings stand at what their own source states. The Money tab offers Measure again | built: `plan-decision.js` `heightGaps` |
 | A4 | A survey that fails at once (a refusal the browser cannot read as one) is asked again once, not five times: 24 requests in 15 seconds keep a refusal for asking too often alive | open |
 | B | The shared API's building facts as a source; the building card, the street code, eligibility and vote evidence read through the store; `js/buildings/building-facts.js` keeps the API's transport and the card's wording. The endpoint answers OpenStreetMap ids only: its reader takes a building whose key is an OpenStreetMap one, or one linked to it explicitly, never a guess from an id that looks like one. It bundles slow and fast upstreams in one answer, so it takes a `fields` parameter before a slow one can stay out of a fast question. One of its upstreams can fail while the others answer: a reader then says so for that field alone, the store asks again for that field only, and the building's other fields stay readable throughout, also while the retry runs and when it fails; such a failure never pauses the whole source. Vote evidence keeps the deciding values with their sources beside the verdict | open |
 | C | Display: a map cell's buildings are asked ahead as the cell lands; the 3D view, X-ray and the card's height read the store. A pending answer carries the best value already in hand, so a building draws at its own source's height and grows to a better one as it lands. The Built layer's Heights choice and the height survey client go. Estimated display heights (a 3D record's `height_source`) are decided here: a row's `basis` is known, and a question that must leave estimates out says so when the winner is chosen | open |
-| D | Our Node backend and MCP through the same module and list, first `ugt_compare`, which still reads source heights only and so can differ from Plan stats where a survey answers; then parcel context, drafting, thumbnails, the area estimate. A long-lived process bounds the store (entries, age), keeps a source's pause across calls, paces a survey for one shared address and honours a service's `Retry-After`. `ugt_compare` reports how many heights are degraded or unavailable, as A3 does on screen | open |
+| D1 | `ugt_compare` through the same module and list (`planning/restrictions.js` `existingWithFacts`): the removed buildings' heights as Plan stats reads them, `removedHeights` and a `height-source-unanswered` measurement error when a source did not answer. One bounded session per process, so a source's pause holds across calls | built |
+| D2 | The rest of our Node backend through the same module and list: parcel context and Growth drafting (they call the survey directly today, in the default list's order, under building ids without their source), thumbnails, the area estimate. Pacing a survey for one shared address and honouring a service's `Retry-After` | open |
 | E | Computations that read 3D records' heights only: the 3D value panel (`gain.js`), parcel measurements and design stats; the street code's tallest neighbour | open |
 | F | Zagreb: the GDI record's eave and survey year as facts; the building claims as a source | open |

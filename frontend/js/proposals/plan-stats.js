@@ -241,7 +241,10 @@
             unitsCounting: snapshot.unitsCounting === true, unitsError: units?.error || null,
             groundError: snapshot.groundError || null,
             // The existing floor area the plan clears, and the plots the profit on what it builds buys.
-            cleared: clearedFloorArea(snapshot.cleared, assumptions), plots: acquiredPlots(snapshot, assumptions) };
+            cleared: clearedFloorArea(snapshot.cleared, assumptions), plots: acquiredPlots(snapshot, assumptions),
+            // The existing buildings a source of heights did not answer for (plan-decision.js heightGaps);
+            // null until the ground is read.
+            existingHeights: Array.isArray(snapshot.cleared) ? decisionApi().heightGaps(snapshot) : null };
     }
 
     // Looks live in css/modals.css (.plan-stats-*) and css/primitives.css, never inline.
@@ -871,10 +874,30 @@
             notes.push(tPlanStats('sidebar.proposals.planStats.noteNoLandPrice',
                 'No land price for this place: set one to see the all-in cost and the profit.'));
         }
-        if (stats.cleared && stats.cleared.unmeasured > 0) {
+        // A cleared building without a height leaves the profit unknown: because its source states none,
+        // or because a source that could have (a height survey) did not answer, which is said as that.
+        const gaps = stats.existingHeights || { unanswered: 0, clearedUnanswered: 0, standIn: 0, sources: [] };
+        const silent = gaps.sources.join(', ');
+        const unstated = stats.cleared ? stats.cleared.unmeasured - gaps.clearedUnanswered : 0;
+        if (gaps.clearedUnanswered > 0) {
+            notes.push(tPlanStats('sidebar.proposals.planStats.noteProfitUnanswered',
+                'The profit is not known: {{source}} did not answer for {{n}} of the existing buildings the plan clears. Open Plan stats again in a few minutes.',
+                { source: silent, n: formatNumber(gaps.clearedUnanswered) }));
+        }
+        if (unstated > 0) {
             notes.push(tPlanStats('sidebar.proposals.planStats.noteProfitUnmeasured',
                 'The profit is not known: {{n}} of the existing buildings the plan clears state no height.',
-                { n: formatNumber(stats.cleared.unmeasured) }));
+                { n: formatNumber(unstated) }));
+        }
+        if (gaps.unanswered - gaps.clearedUnanswered > 0) {
+            notes.push(tPlanStats('sidebar.proposals.planStats.noteHeightsUnanswered',
+                '{{source}} did not answer for {{n}} existing buildings, so their height is not known here.',
+                { source: silent, n: formatNumber(gaps.unanswered - gaps.clearedUnanswered) }));
+        }
+        if (gaps.standIn > 0) {
+            notes.push(tPlanStats('sidebar.proposals.planStats.noteHeightsStandIn',
+                '{{source}} did not answer for {{n}} existing buildings; they are counted at what their own source states.',
+                { source: silent, n: formatNumber(gaps.standIn) }));
         }
         if (total.unmeasuredBuildings > 0) {
             notes.push(tPlanStats(
@@ -1854,8 +1877,9 @@
     // no parcel), with its part of the land the plan buys, the existing floor area it clears there and
     // the designed buildings standing on it, each measured by plan-yield measureBuilding. Buildings and
     // cleared floor area go to the plot they overlap most (plan-decision.js acquisitionPlots).
-    // { at, plots: [{ parcelId (null: on no parcel), landAreaM2, replacedFloorAreaM2, buildings }] }
-    // for PlanMoney.plotMoney. Throws when the ground (the existing buildings) cannot be read.
+    // { at, plots: [{ parcelId (null: on no parcel), landAreaM2, replacedFloorAreaM2, buildings }], heights }
+    // for PlanMoney.plotMoney; `heights`: the existing buildings a source of heights did not answer for
+    // (plan-decision.js heightGaps). Throws when the ground (the existing buildings) cannot be read.
     async function planPlots(plan, { signal = new AbortController().signal } = {}) {
         const snapshot = await measureGeometry(await window.PlanAnalysis.prepare(plan, { signal }), signal);
         const assumptions = readAssumptionsFromModal(null);
@@ -1882,7 +1906,7 @@
         });
         const cleared = (ground.cleared || []).map(entry => ({ footprint: entry.before.buildingProposal.buildings[0], entry }));
         const plots = decisionApi().acquisitionPlots({ parcels, landM2: ground.parcelFigures?.acquiredLandM2 ?? null, rows: [...designed, ...cleared], ops });
-        return { at: window.EconomicSources.locationOf(ground.landFeature),
+        return { at: window.EconomicSources.locationOf(ground.landFeature), heights: decisionApi().heightGaps(ground),
             plots: plots.map((plot, index) => ({ parcelId: index < parcels.length ? parcels[index].parcelId : null, landAreaM2: plot.landM2,
                 replacedFloorAreaM2: clearedFloorArea(plot.rows.filter(row => !row.designed).map(row => row.entry), assumptions).floorAreaM2,
                 buildings: plot.rows.filter(row => row.designed).map(row => row.measured) })) };

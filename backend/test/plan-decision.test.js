@@ -83,6 +83,22 @@ describe('demolition totals', () => {
         expect(decision.demolitionTotals([])).toMatchObject({ buildingsRemoved: 0, removedFloorAreaM2: 0 });
     });
 
+    it('counts the existing buildings a source of heights did not answer for, a cut building once', () => {
+        const outline = square(15.885, 43.735, 15.886, 43.736), rest = square(15.885, 43.735, 15.8855, 43.736);
+        // A survey's own name may hold a comma: the names are a list, never one joined text.
+        const silent = (...names) => ({ heightUnanswered: names });
+        const gone = design('built:1', [building(outline, silent('Test LiDAR, 1 m'))]);
+        const cutBefore = design('built:2', [building(outline, silent('Test LiDAR, 1 m'))]), cutAfter = design('built:2', [building(rest, silent('Test LiDAR, 1 m'))]);
+        const standsIn = design('built:3', [building(outline, { ...silent('Test LiDAR, 1 m', 'Another survey'), height: 9 })]);
+        const storeysOnly = design('built:4', [building(outline, { ...silent('Test LiDAR, 1 m'), floors: 2 })]);
+        const answered = design('built:5', [building(outline, { height: 12 })]);
+        expect(decision.heightGaps({ cleared: [{ before: gone, after: null }, { before: cutBefore, after: cutAfter }],
+            extended: [{ before: storeysOnly }], remaining: [cutAfter, standsIn, answered] }))
+            .toEqual({ unanswered: 2, clearedUnanswered: 2, standIn: 2, sources: ['Test LiDAR, 1 m', 'Another survey'] });
+        expect(decision.heightGaps({ cleared: [], extended: [], remaining: [answered] })).toEqual({ unanswered: 0, clearedUnanswered: 0, standIn: 0, sources: [] });
+        expect(decision.heightGaps({ remaining: [gone] })).toMatchObject({ unanswered: 1, clearedUnanswered: 0 });
+    });
+
     it('reads Plan stats\' cleared buildings by plan-yield', () => {
         const whole = square(15.885, 43.735, 15.886, 43.736), rest = square(15.885, 43.735, 15.8855, 43.736);
         const before = design('built:1', [building(whole, { height: 9 })]);

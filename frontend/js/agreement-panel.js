@@ -989,10 +989,19 @@
             tr('agreement.estimate.value', 'Sales value'), tr('threeMode.parcelPanel.allInCost', 'All-in cost'), tr('threeMode.parcelPanel.profit', 'Profit')],
         rows.map(row => [row.parcelId === null ? tr('agreement.estimate.noParcel', 'On no parcel') : String(row.parcelId), area(row.addedFloorAreaM2),
             amount(row.value), amount(row.totalCost), amount(row.profit)]), ' data-agreement-money-table');
+        // A source of heights that did not answer (plan-decision.js heightGaps) is said as that, with a way
+        // to ask again: its pause is over in a few minutes.
+        const gaps = money.result.heights || { unanswered: 0, standIn: 0, sources: [] };
+        const silent = gaps.sources.join(', ');
+        const heights = (gaps.unanswered > 0 ? `<p class="agreement-panel-note agreement-panel-note--warning" role="status" data-agreement-money-heights="unanswered">${esc(tr('sidebar.proposals.planStats.noteHeightsUnanswered',
+            '{{source}} did not answer for {{n}} existing buildings, so their height is not known here.', { source: silent, n: numberText(gaps.unanswered, 0) }))}</p>` : '')
+            + (gaps.standIn > 0 ? `<p class="agreement-panel-meta" data-agreement-money-heights="stand-in">${esc(tr('sidebar.proposals.planStats.noteHeightsStandIn',
+                '{{source}} did not answer for {{n}} existing buildings; they are counted at what their own source states.', { source: silent, n: numberText(gaps.standIn, 0) }))}</p>` : '')
+            + (gaps.unanswered + gaps.standIn > 0 ? `<p class="agreement-panel-actions"><button type="button" class="btn btn-sm" data-agreement-action="money-remeasure"><i class="fas fa-rotate" aria-hidden="true"></i> ${esc(tr('planCompare.retry', 'Measure again'))}</button></p>` : '');
         const unknown = total.unknown ? `<p class="agreement-panel-meta" data-agreement-money-unknown>${esc(tr('agreement.estimate.unknown', 'A total that reads — is not known: {{count}} parcels cannot be priced, because a price is missing or the height of a new or existing building there is not known.', { count: total.unknown }))}</p>` : '';
         return note + button
             + sectionHtml(tr('agreement.estimate.assumed', 'Prices assumed'), factsHtml(priceFacts))
-            + sectionHtml(tr('agreement.estimate.total', 'Whole plan'), factsHtml(facts) + unknown)
+            + sectionHtml(tr('agreement.estimate.total', 'Whole plan'), factsHtml(facts) + unknown + heights)
             + (rows.length ? sectionHtml(tr('agreement.estimate.byParcel', 'By parcel'), `<p class="agreement-panel-meta">${esc(tr('agreement.estimate.byParcelNote', 'What building on each parcel would make, at the prices above.'))}</p>` + table) : '');
     }
 
@@ -2364,6 +2373,8 @@
                         title: titleOf(agreement), getPlan, multipleBasisPoints, returnFocus: action
                     });
                 }).catch(error => win.showStyledAlert(error.message)); break;
+                // The plan is measured again for the Money tab: a source of heights that did not answer may now.
+                case 'money-remeasure': win.BusyControl.track(action, async () => { state.money = null; await ensureMoney(); }).catch(error => win.showStyledAlert(error.message)); break;
                 // The Money tab's prices are Plan stats' sliders: open it on the agreement's plan.
                 case 'money-assumptions': win.BusyControl.track(action, async () => {
                     const agreement = state.agreement;

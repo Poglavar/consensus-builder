@@ -110,6 +110,34 @@
         });
     }
 
+    /**
+     * The existing buildings whose height a source could have stated but did not answer for: the
+     * building facts mark them (building-fact-sources.js `height_unanswered`), and present-state.js
+     * carries the mark as `heightUnanswered`, the names of the sources that did not answer. ground:
+     * PresentState.groundOf's { cleared, extended, remaining }. Returns { unanswered,
+     * clearedUnanswered, standIn, sources }: `unanswered` have no floor area by plan-yield's rules
+     * (neither a height nor storeys; `clearedUnanswered` of them the plan clears, so its profit is
+     * unknown); `standIn` are counted by what their own source states; `sources` names who did not
+     * answer. A building the plan cuts is counted once, as it stood.
+     */
+    function heightGaps({ cleared = [], extended = [], remaining = [] } = {}) {
+        const cut = new Set(cleared.map(entry => entry.after).filter(Boolean));
+        const sources = new Set();
+        const count = records => {
+            let unanswered = 0, standIn = 0;
+            for (const record of records) for (const feature of yieldApi().buildingFeaturesOf(record)) {
+                const silent = feature.properties && feature.properties.heightUnanswered;
+                if (!Array.isArray(silent) || !silent.length) continue;
+                silent.forEach(name => sources.add(String(name)));
+                if (yieldApi().measureBuilding(feature, record.buildingProposal).gfaM2 === null) unanswered += 1; else standIn += 1;
+            }
+            return { unanswered, standIn };
+        };
+        const taken = count(cleared.map(entry => entry.before));
+        const kept = count([...extended.map(entry => entry.before), ...remaining.filter(record => !cut.has(record))]);
+        return { unanswered: taken.unanswered + kept.unanswered, clearedUnanswered: taken.unanswered, standIn: taken.standIn + kept.standIn, sources: [...sources] };
+    }
+
     // The lng/lat box of a feature or geometry, [w, s, e, n], or null.
     function boxOf(value) {
         const box = [Infinity, Infinity, -Infinity, -Infinity];
@@ -245,5 +273,5 @@
         return rows.map(row => row.map(cell).join(',')).join('\r\n') + '\r\n';
     }
 
-    return { roadAndGreen, builtForm, demolitionTotals, clearedRows, acquisitionPlots, periodSummary, permittedBuildings, permittedSummary, backingOf, csvOf };
+    return { roadAndGreen, builtForm, demolitionTotals, clearedRows, heightGaps, acquisitionPlots, periodSummary, permittedBuildings, permittedSummary, backingOf, csvOf };
 });

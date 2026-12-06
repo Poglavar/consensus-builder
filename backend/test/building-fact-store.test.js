@@ -80,7 +80,7 @@ describe('resolution by the city\'s order', () => {
             read: async buildings => buildings.map(b => ({ building: b.key, field: 'height_m', value: null, reason: { code: 'too-few-cells', message: 'Fewer than 9 cells inside the outline.' } })) };
         const answer = await storeOf([survey]).get(listOf(['survey'], fieldsOf([survey])), [building(1)], ['height_m']);
         expect(answer.get('osm:w1').height_m).toEqual({ state: 'unknown', value: null, fact: null,
-            misses: [{ sourceId: 'survey', code: 'too-few-cells', message: 'Fewer than 9 cells inside the outline.' }] });
+            misses: [{ sourceId: 'survey', sourceName: 'Survey', code: 'too-few-cells', message: 'Fewer than 9 cells inside the outline.' }] });
     });
 });
 
@@ -349,6 +349,20 @@ describe('a reader of the record in hand', () => {
             expect((await bare).get('osm:w1').height_m).toMatchObject({ state: 'unavailable', value: null });
             expect(survey.calls).toBe(1);
         });
+});
+
+describe('a store with a bound (a process that lives for weeks)', () => {
+    it('lets go of the buildings asked about longest ago, and simply asks about them again', async () => {
+        const survey = reader('survey', { 'osm:w1': { height_m: [8.4, 'measured'] } }, { fields: ['height_m'] });
+        const store = storeOf([survey], { maxEntries: 2 });
+        const list = listOf(['survey'], fieldsOf([survey]));
+        for (const id of [1, 2, 3]) await store.get(list, [building(id)], ['height_m']);
+        // w2 and w3 are kept; w1 was let go and is asked about again, which in turn lets w2 go.
+        await store.get(list, [building(3)], ['height_m']);
+        expect(survey.asked.length).toBe(3);
+        expect((await store.get(list, [building(1)], ['height_m'])).get('osm:w1').height_m.value).toBe(8.4);
+        expect(survey.asked.map(batch => batch[0])).toEqual(['osm:w1', 'osm:w2', 'osm:w3', 'osm:w1']);
+    });
 });
 
 describe('listeners', () => {

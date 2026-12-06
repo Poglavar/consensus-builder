@@ -11,10 +11,15 @@ const parcel = { type: 'Feature', id: 'A', properties: { parcelId: 'A' }, geomet
 const park = builder.build({ kind: 'space', spaceKind: 'park', site, city: 'london', authoredAt: '2026-10-23T00:00:00.000Z' }, { turf });
 const building = builder.build({ kind: 'building', site, floors: 4, city: 'london', authoredAt: park.authoredAt }, { turf });
 const stock = turf.transformScale(parcel, 0.1); stock.properties = { object_id: 'survey-building' };
-function toolsFor({ supported = true, truncated = false, omitRegion = false, noStock = false, stockBuilding = stock } = {}) {
+// `existingFacts`: the building facts of the removed buildings (planning/restrictions.js existingWithFacts;
+// here no other source than the building source states a height, unless a test gives its own). `survey`:
+// what the height survey's service answers when the real fact sources are used (existingFacts: null).
+function toolsFor({ supported = true, truncated = false, omitRegion = false, noStock = false, stockBuilding = stock,
+    existingFacts = async records => records, survey = null } = {}) {
     const calls = [];
-    const tools = createUrbanGameTheoryTools({ mode: 'hosted', env: {}, fetchImpl: async (url, init) => {
+    const tools = createUrbanGameTheoryTools({ mode: 'hosted', env: {}, ...(existingFacts ? { dependencies: { existingFacts } } : {}), fetchImpl: async (url, init) => {
         const path = new URL(url).pathname; calls.push(path);
+        if (survey && new URL(url).hostname === 'environment.data.gov.uk') return survey(url);
         if (path === '/designs/binding') return Response.json({ binding: { coverage: 'complete', parcels: [{ parcelId: 'A' }], unknownM2: 0, unsurveyedM2: 0 } });
         if (path === '/parcel-sources/test') return Response.json({ complete: true, features: [parcel] });
         if (path === `/designs/${cidOfObject(park)}`) return Response.json({ cid: cidOfObject(park), content: park });
@@ -49,6 +54,51 @@ describe('MCP comparison measurements', () => {
         const { tools } = toolsFor({ noStock: true });
         const result = await tools.compare({ buildingSources:['osm'], targets: [park, building], parcelSourceId: 'test' });
         expect(result.alternatives[0].buildingsRemoved).toBe(0);
+    });
+    it('measures a removed building at the height the city\'s building facts give it, as Plan stats does', async () => {
+        // Its own source states no height; another source of heights (a survey) measures 12 m.
+        const bare = { id: 'b-1', geometry: stock.geometry, height_m: null, floors: null };
+        const asked = [];
+        const { tools } = toolsFor({ stockBuilding: bare, existingFacts: async (records, options) => {
+            asked.push({ ids: records.map(record => record.id), sources: records.map(record => record.source), city: options.city });
+            return records.map(record => ({ ...record, height_m: 12, height_source: 'measured' }));
+        } });
+        const result = await tools.compare({ buildingSources: ['osm'], targets: [park, building], parcelSourceId: 'test' });
+        // Four 3 m storeys of the removed outline; and the building is named by its source and id.
+        expect(result.alternatives[0].removedFloorAreaM2).toBeCloseTo(turf.area(stock) * 4);
+        expect(result.alternatives[0].removedHeights).toEqual({ unanswered: 0, standIn: 0, sources: [] });
+        expect(asked[0]).toEqual({ ids: ['osm:b-1'], sources: ['osm'], city: 'london' });
+    });
+    it('says a source of heights did not answer, with the removed floor area unknown or counted at the building source\'s own height', async () => {
+        const mark = { height_unanswered: ['Test LiDAR, 1 m'] };
+        const silent = toolsFor({ stockBuilding: { id: 'b-1', geometry: stock.geometry, height_m: null, floors: null },
+            existingFacts: async records => records.map(record => ({ ...record, ...mark })) });
+        const unknown = (await silent.tools.compare({ buildingSources: ['osm'], targets: [park, building], parcelSourceId: 'test' })).alternatives[0];
+        expect(unknown.removedFloorAreaM2).toBeNull();
+        expect(unknown.removedHeights).toEqual({ unanswered: 1, standIn: 0, sources: ['Test LiDAR, 1 m'] });
+        expect(unknown.measurementErrors).toContainEqual(expect.objectContaining({ code: 'height-source-unanswered',
+            message: 'Test LiDAR, 1 m did not answer for 1 of the existing buildings removed, so the removed floor area and the money are not known.' }));
+        const standIn = toolsFor({ stockBuilding: { id: 'b-1', geometry: stock.geometry, height_m: 9, floors: null },
+            existingFacts: async records => records.map(record => ({ ...record, ...mark })) });
+        const counted = (await standIn.tools.compare({ buildingSources: ['osm'], targets: [park, building], parcelSourceId: 'test' })).alternatives[0];
+        expect(counted.removedFloorAreaM2).toBeCloseTo(turf.area(stock) * 3);
+        expect(counted.removedHeights).toEqual({ unanswered: 0, standIn: 1, sources: ['Test LiDAR, 1 m'] });
+        expect(counted.measurementErrors.map(error => error.code)).not.toContain('height-source-unanswered');
+    });
+    it('reads heights through the real fact sources, and leaves a survey that refused alone for the next comparison', async () => {
+        // London lies in the height survey's coverage; its service refuses (a definite refusal is not asked again).
+        const surveyCalls = [];
+        const { tools } = toolsFor({ stockBuilding: { id: 'b-1', geometry: stock.geometry, height_m: 9, floors: null }, existingFacts: null,
+            survey: url => { surveyCalls.push(new URL(url).pathname); return new Response('Too many requests', { status: 429 }); } });
+        const first = (await tools.compare({ buildingSources: ['osm'], targets: [park, building], parcelSourceId: 'test' })).alternatives[0];
+        // The building source's own 9 m stands in, and the answer says which source did not answer.
+        expect(first.removedFloorAreaM2).toBeCloseTo(turf.area(stock) * 3);
+        expect(first.removedHeights).toEqual({ unanswered: 0, standIn: 1, sources: ['Environment Agency LiDAR composite, 1 m'] });
+        const asked = surveyCalls.length;
+        expect(asked).toBeGreaterThan(0);
+        const second = (await tools.compare({ buildingSources: ['osm'], targets: [park, building], parcelSourceId: 'test' })).alternatives[0];
+        expect(second.removedHeights).toEqual(first.removedHeights);
+        expect(surveyCalls.length).toBe(asked);
     });
     it('reports a partial building cut separately from a full removal', async () => {
         const narrow = structuredClone(park);

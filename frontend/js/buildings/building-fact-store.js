@@ -93,8 +93,10 @@
     // again about a building it was first asked about without one. A `sync` reader answers from the
     // record it is handed, so it is read afresh for every question and that question resolves with what
     // its own records state: neither an earlier, thinner record of the same building nor another
-    // question's record under way at the same time can change it.
-    function createStore({ readerOf, retryAfterMs = 30000, now = () => Date.now(), timer = (fn, ms) => setTimeout(fn, ms), clear = id => clearTimeout(id) } = {}) {
+    // question's record under way at the same time can change it. `maxEntries` bounds what is kept per
+    // source (a process that lives for weeks): past it, the buildings asked about longest ago are let go
+    // and simply asked about again.
+    function createStore({ readerOf, retryAfterMs = 30000, maxEntries = Infinity, now = () => Date.now(), timer = (fn, ms) => setTimeout(fn, ms), clear = id => clearTimeout(id) } = {}) {
         if (typeof readerOf !== 'function') throw new Error('BuildingFactStore.createStore: readerOf is required');
         const entries = new Map(), gates = new Map(), listeners = new Set(), paused = new Map(), stats = new Map();
         // Bumped for a building each time it is forgotten: a read begun before that must not answer after it.
@@ -132,9 +134,15 @@
             const held = ofSource(reader.id), kept = [];
             buildings.forEach((building, index) => {
                 if (epochOf(building.key) !== stamps[index]) return;
+                // Set anew, so the order of the map is the order of asking and the oldest can be let go.
+                held.delete(building.key);
                 held.set(building.key, entryFor(building));
                 kept.push(building);
             });
+            for (const key of held.keys()) {
+                if (held.size <= maxEntries) break;
+                if (held.get(key).state !== 'pending') held.delete(key);
+            }
             if (reader.sync) return;
             const state = building => held.get(building.key).state;
             const unanswered = kept.find(building => state(building) === 'failed');
@@ -231,7 +239,8 @@
         // What is known now of one field of one building under a city's list, asking nothing. `state`:
         // 'known' (value and its fact); 'pending' (`next` names the source to ask before more can be said);
         // 'unknown' (every listed source answered and none states it); 'unavailable' (none states it and
-        // one did not answer). `misses` says why each source passed over gave nothing. A known value found
+        // one did not answer). `misses` says why each source passed over gave nothing ({ sourceId,
+        // sourceName, code, message }; code 'unavailable': it did not answer). A known value found
         // after a better source failed is `degraded`: it stands for now, and a later question may answer
         // with the better source's. `own`: a question's answers from the readers of its own records (get),
         // which stand for that question whatever another question's records say meanwhile.
@@ -244,13 +253,13 @@
                 if (!held || held.state === 'pending' || unasked(held, entry.id)) return { state: 'pending', value: null, fact: null, misses, next: entry.id };
                 if (held.state === 'failed') {
                     failed = true;
-                    misses.push({ sourceId: entry.id, code: 'unavailable', message: held.error });
+                    misses.push({ sourceId: entry.id, sourceName: readerOf(entry.id)?.name || entry.id, code: 'unavailable', message: held.error });
                     continue;
                 }
                 const fact = held.facts.get(field);
                 if (fact) return { state: 'known', value: fact.value, fact, misses, degraded: failed };
                 const reason = held.reasons.get(field);
-                misses.push({ sourceId: entry.id, code: reason?.code || 'no-value', message: reason?.message || '' });
+                misses.push({ sourceId: entry.id, sourceName: readerOf(entry.id)?.name || entry.id, code: reason?.code || 'no-value', message: reason?.message || '' });
             }
             return { state: failed ? 'unavailable' : 'unknown', value: null, fact: null, misses };
         }

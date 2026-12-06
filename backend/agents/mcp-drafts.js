@@ -10,7 +10,7 @@ import { trustedMetadata } from './mcp-results.js';
 import { cityDrivingSide } from '../scripts/lib/frontend-city-money.mjs';
 import { MAX_SOURCE_BINDING_PARCELS } from '../parcels/source-binding.js';
 import { materializeWithApp } from './mcp-ground-runtime.js';
-import { restrictedEnvelopes, surveyedHeights } from '../planning/restrictions.js';
+import { existingWithFacts, restrictedEnvelopes, surveyedHeights } from '../planning/restrictions.js';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const DesignRecord = require('../../frontend/js/design-record.js');
@@ -357,6 +357,7 @@ export function createMcpDraftTools({ read, appOrigin, resolveDraftReference, re
             validateTrackDesign(modified, original);
             return result(modified, parcelSourceId);
         },
-        compare: createMcpComparison({ read, resolveDesign, appOrigin, resolveDraftReference })
+        compare: createMcpComparison({ read, resolveDesign, appOrigin, resolveDraftReference,
+            existingFacts: (records, options) => existingWithFacts(records, { ...options, fetchImpl }) })
     };
 }

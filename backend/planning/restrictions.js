@@ -7,9 +7,10 @@ import * as turf from '@turf/turf';
 import config from '../../frontend/data/planning-sources.json' with { type: 'json' };
 import heightSurveys from '../../frontend/data/height-surveys.json' with { type: 'json' };
 import proj4 from 'proj4';
-import { cityPlanningRuleSetIds } from '../scripts/lib/frontend-city-money.mjs';
+import { cityPlanningRuleSetIds, frontendCityConfig } from '../scripts/lib/frontend-city-money.mjs';
 const require = createRequire(import.meta.url);
 const HeightSurvey = require('../../frontend/js/buildings/height-survey.js');
+const FactSources = require('../../frontend/js/buildings/building-fact-sources.js');
 const ConstraintSources = require('../../frontend/js/planning/constraint-sources.js');
 const Restrictions = require('../../frontend/js/planning/restrictions.js');
 const RuleTerms = require('../../frontend/js/planning/rule-terms.js');
@@ -29,6 +30,24 @@ const measurerFor = fetchImpl => {
         log: message => console.warn(`[${new Date().toISOString()}] [height-survey] ${message}`) }));
     return measurers.get(fetchImpl);
 };
+// The height surveys are building fact sources here as in the browser (docs/building-facts.md).
+FactSources.registerSurveys(heightSurveys.surveys);
+// One building fact session per fetch implementation, over that implementation's measurer: what the
+// sources said, and a source's pause after it did not answer, hold across calls, so a survey that refuses
+// is not asked again by every tool call. Bounded, since this process lives for weeks.
+const factSessions = new WeakMap();
+const factsFor = fetchImpl => {
+    if (!factSessions.has(fetchImpl)) factSessions.set(fetchImpl, FactSources.createSession({
+        measure: (buildings, options) => measurerFor(fetchImpl).measure(buildings, options), storeOptions: { maxEntries: 20000 } }));
+    return factSessions.get(fetchImpl);
+};
+// Existing building records ({ id: '<source>:<id>', source, geometry, height_m, floors }) stating their
+// height and storeys as the city's building facts resolve them (its `buildings.facts` list, or the
+// default: a height survey's measurement, then the building source's own), as the browser's Plan stats
+// reads them. A record a source of heights did not answer for says so (`height_unanswered`).
+export async function existingWithFacts(records, { city = null, fetchImpl = fetch } = {}) {
+    return factsFor(fetchImpl).withFacts(records, { config: city ? frontendCityConfig(city) : null });
+}
 const statesTerms = pairs => pairs.some(({ ruleSet }) => (ruleSet.policies || []).some(policy => (policy.constraints || []).some(constraint => constraint.term || constraint.when)));
 // The parcel's buildings and its neighbours with the heights a height survey measures in place of their
 // source's (frontend/js/buildings/height-survey.js), as the browser's Permitted check fills them.

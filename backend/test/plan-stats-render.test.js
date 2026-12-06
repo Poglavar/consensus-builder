@@ -1058,4 +1058,25 @@ describe('the all-in cost and profit in Plan stats', () => {
         expect(slot(window, 'cost-construction')).not.toBe('—');
         expect(slot(window, 'notes')).toContain('The profit is not known: 1 of the existing buildings the plan clears state no height.');
     });
+
+    it('says a source of heights did not answer, not that the building states no height, when that is why', async () => {
+        // The building facts mark it (building-fact-sources.js); present-state.js carries the mark.
+        const silent = existing();
+        silent.buildingProposal = { buildings: [{ ...silent.buildingProposal.buildings[0], properties: { type: 'proposedBuilding', heightUnanswered: ['Test LiDAR, 1 m'] } }] };
+        const window = await openOn({ cleared: [{ before: silent, after: null }] });
+        expect(slot(window, 'profit')).toBe('—');
+        expect(slot(window, 'notes')).toContain('The profit is not known: Test LiDAR, 1 m did not answer for 1 of the existing buildings the plan clears. Open Plan stats again in a few minutes.');
+        expect(slot(window, 'notes')).not.toContain('state no height');
+    });
+
+    it('says which existing buildings stand at their own source\'s height because a better source did not answer', async () => {
+        const standIn = existing();
+        standIn.buildingProposal = { buildings: [{ ...standIn.buildingProposal.buildings[0],
+            properties: { ...standIn.buildingProposal.buildings[0].properties, heightUnanswered: ['Test LiDAR, 1 m'] } }] };
+        // Cleared, with the height its own source states: priced, and said to stand in.
+        const window = await openOn({ cleared: [{ before: standIn, after: null }] });
+        expect(slot(window, 'profit')).not.toBe('—');
+        expect(slot(window, 'notes')).toContain('Test LiDAR, 1 m did not answer for 1 existing buildings; they are counted at what their own source states.');
+        expect(slot(window, 'notes')).not.toContain('The profit is not known');
+    });
 });

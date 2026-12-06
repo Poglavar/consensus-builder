@@ -117,23 +117,34 @@
     // nothing else: a value from another source than the record's own takes its place (a height as one a
     // source states, `height_source: 'measured'`, the name building-extrusion.js gives it, with the
     // survey's evidence where a survey measured it), and a value no listed source supplies is cleared,
-    // so a calculation never reads a height the city's list left out. null: the record already says so.
+    // so a calculation never reads a height the city's list left out. A height a better source could have
+    // stated but did not answer for says so: `height_unanswered` lists the names of the sources that did
+    // not answer, whether the record then has no height at all or the next source's in its place. null:
+    // the record already says all of it.
     const WRITERS = Object.freeze({
         height_m(answer, props) {
             const alias = 'measured_height_m' in props;
+            const silent = answer.state === 'unavailable' || answer.degraded
+                ? [...new Set(answer.misses.filter(miss => miss.code === 'unavailable').map(miss => miss.sourceName))] : null;
+            const set = {}, drop = [];
+            if (silent && JSON.stringify(props.height_unanswered) !== JSON.stringify(silent)) set.height_unanswered = silent;
+            if (!silent && props.height_unanswered != null) drop.push('height_unanswered');
             if (answer.state !== 'known') {
-                const states = props.height_m != null || props.measured_height_m != null || props.height_source != null || props.height_survey != null;
-                return states ? { set: { height_m: null, ...(alias ? { measured_height_m: null } : {}) }, drop: ['height_source', 'height_survey'] } : null;
+                if (props.height_m != null || props.measured_height_m != null) Object.assign(set, { height_m: null }, alias ? { measured_height_m: null } : {});
+                for (const key of ['height_source', 'height_survey']) if (props[key] != null) drop.push(key);
+                return Object.keys(set).length || drop.length ? { set, drop } : null;
             }
-            const value = answer.value, set = {};
+            const value = answer.value;
             if (props.height_m !== value) set.height_m = value;
             if (alias && props.measured_height_m !== value) set.measured_height_m = value;
-            // The record's own height: only its form is settled; how its source came by it stays as stated.
-            if (answer.fact.via === BUILDING_SOURCE) return Object.keys(set).length ? { set, drop: [] } : null;
-            const survey = answer.fact.detail?.survey || null;
-            if (props.height_source !== 'measured') set.height_source = 'measured';
-            if (survey && props.height_survey?.id !== survey.id) set.height_survey = survey;
-            const drop = !survey && props.height_survey != null ? ['height_survey'] : [];
+            // Another source's height: one a source states, with the survey's evidence where a survey measured
+            // it. The record's own: only its form is settled; how its source came by it stays as stated.
+            if (answer.fact.via !== BUILDING_SOURCE) {
+                const survey = answer.fact.detail?.survey || null;
+                if (props.height_source !== 'measured') set.height_source = 'measured';
+                if (survey && props.height_survey?.id !== survey.id) set.height_survey = survey;
+                if (!survey && props.height_survey != null) drop.push('height_survey');
+            }
             return Object.keys(set).length || drop.length ? { set, drop } : null;
         },
         storeys(answer, props) {

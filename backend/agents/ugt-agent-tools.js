@@ -20,6 +20,7 @@ import { createMcpReadTools } from './mcp-read-tools.js';
 import { createMcpNavigation } from './mcp-navigation.js';
 import { createMcpAssetTools } from './mcp-assets.js';
 import { createMcpComparison } from './mcp-compare.js';
+import { existingWithFacts } from '../planning/restrictions.js';
 import { createMcpValidationTools } from './mcp-validation.js';
 import { createMcpVotingTools } from './mcp-voting.js';
 import os from 'node:os';
@@ -343,6 +344,8 @@ export function createUrbanGameTheoryTools({
         expireOffer,
         stateHolding,
         pinWithPinata: options => require('../../frontend/js/ipfs-own-key.js').pinWithPinata(options),
+        // Existing buildings with their height and storeys as the city's building facts resolve them (ugt_compare).
+        existingFacts: (records, options) => existingWithFacts(records, { ...options, fetchImpl }),
         ...dependencies
     };
     let connection = null;
@@ -1146,6 +1149,7 @@ export function createUrbanGameTheoryTools({
     const readFunding = agreements => require('../../frontend/js/solana/funding-progress.js').readProgress(agreements, {
         connectionFor: async () => chain(), web3: require('@solana/web3.js'), agreementClient, record: agreementRecord,
         pledgeClient: require('../../frontend/js/solana/pledge-client.js').configure({ web3: require('@solana/web3.js') }) });
-    actions.compare = createMcpComparison({ read: companion, resolveDesign: drafts.resolveDesign, plans: actions, appOrigin, resolveDraftReference, readFunding });
+    actions.compare = createMcpComparison({ read: companion, resolveDesign: drafts.resolveDesign, plans: actions, appOrigin, resolveDraftReference, readFunding,
+        existingFacts: impl.existingFacts });
     return actions;
 }

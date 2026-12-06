@@ -70,7 +70,7 @@ describe('a height survey as a source', () => {
             fact: { via: SURVEY.id, sourceId: SURVEY.id, sourceName: SURVEY.name, basis: 'measured', asOf: '2022-03-04',
                 detail: { survey: { id: SURVEY.id, name: SURVEY.name, eaveM: 5.9, confidence: 'high', surveyedFrom: '2019-01-12', surveyedTo: '2022-03-04' } } } });
         expect(answer.get('osm:w1').eave_m.value).toBe(5.9);
-        expect(answer.get('osm:w2').height_m.misses).toEqual([{ sourceId: SURVEY.id, code: 'no-building-seen', message: 'The survey sees no building there.' }]);
+        expect(answer.get('osm:w2').height_m.misses).toEqual([{ sourceId: SURVEY.id, sourceName: SURVEY.name, code: 'no-building-seen', message: 'The survey sees no building there.' }]);
         expect(answer.get('osm:w3').height_m.misses[0].code).toBe('outside-surveys');
         expect(answer.get('osm:w4').height_m.misses[0].code).toBe('no-footprint');
     });
@@ -171,6 +171,26 @@ describe('withFacts', () => {
         fire();
         expect((await pending)[0]).toMatchObject({ properties: { id: 'w1' } });
         expect(seen.signal.aborted).toBe(true);
+    });
+
+    it('says on the record which source did not answer for its height, with no height or with the next source\'s in its place', async () => {
+        let clock = 0;
+        const table = { 'osm:w1': { rejection: 'survey-unavailable' }, 'osm:w2': { rejection: 'survey-unavailable' }, 'osm:w3': MEASURED };
+        const { facts } = session(table, { storeOptions: { now: () => clock } });
+        const records = [feature('w1', { height_m: null, floors: 2 }), feature('w2', { height_m: 7 }), feature('w3', { height_m: 7 })];
+        const out = await facts.withFacts(records);
+        // No height at all: the survey did not answer, and its own source states none.
+        expect(out[0].properties).toMatchObject({ height_m: null, floors: 2, height_unanswered: ['Test LiDAR, 1 m'] });
+        // Its own source's height stands in for the survey's.
+        expect(out[1].properties).toMatchObject({ height_m: 7, height_unanswered: ['Test LiDAR, 1 m'] });
+        expect('height_source' in out[1].properties).toBe(false);
+        // Measured: nothing to say.
+        expect('height_unanswered' in out[2].properties).toBe(false);
+        // Once the survey answers, a record marked before loses the mark.
+        table['osm:w1'] = MEASURED; clock += 121000;
+        const later = await facts.withFacts([out[0]]);
+        expect(later[0].properties).toMatchObject({ height_m: 8.49, height_source: 'measured' });
+        expect('height_unanswered' in later[0].properties).toBe(false);
     });
 
     it('asks nothing the second time: what a source said of a building holds for the session', async () => {

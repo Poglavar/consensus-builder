@@ -211,6 +211,9 @@
             // The use the building's source states (a city model's function code), else none: Plan
             // stats splits its floor area by that use instead of the housing share.
             if (building.use) properties.use = building.use;
+            // A source that could have stated its height did not answer (building-fact-sources.js): Plan
+            // stats says so instead of "states no height".
+            if (Array.isArray(building.height_unanswered) && building.height_unanswered.length) properties.heightUnanswered = [...building.height_unanswered];
             return {
                 proposalId: `built:${id}`, applied: true, lifecycleStatus: 'active',
                 buildingProposal: { buildings: [{ type: 'Feature', properties,

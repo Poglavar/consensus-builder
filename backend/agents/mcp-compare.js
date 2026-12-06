@@ -8,6 +8,7 @@ import { deriveWithApp } from './mcp-ground-runtime.js';
 import { previewArtifact } from './mcp-preview.js';
 import { parcelSourceIdOf, cityEconomics } from './mcp-read-tools.js';
 import { cityMoney, cityPlanningSourceIds } from '../scripts/lib/frontend-city-money.mjs';
+import { existingWithFacts } from '../planning/restrictions.js';
 const require = createRequire(import.meta.url);
 const records = require('../../frontend/js/agreement-record.js');
 const planYield = require('../../frontend/js/proposals/plan-yield.js');
@@ -92,8 +93,8 @@ export async function backingOf(planCid, { read, readFunding = null }) {
 }
 
 // The floor area of the part of an existing building a design takes, by plan-yield's rule, as Plan
-// stats counts the buildings a plan clears (present-state.js builtRecords: the source's height and
-// storeys, 3 m storeys otherwise). null when the source states neither.
+// stats counts the buildings a plan clears (present-state.js builtRecords: its height and storeys as
+// the city's building facts resolve them, 3 m storeys otherwise). null when it has neither.
 const positive = value => finite(value) && value > 0;
 export function existingFloorArea(geometry, building) {
     const properties = { type: 'proposedBuilding', floorHeightM: 3 };
@@ -151,7 +152,10 @@ export function plotsOf({ designs, siteOf, parcels = [], removed }) {
             : plot.rows.reduce((sum, row) => sum + row.floorAreaM2, 0) }));
 }
 
-export function createMcpComparison({ read, resolveDesign, appOrigin, resolveDraftReference, plans, readFunding = null }) {
+// `existingFacts(records, { city })`: existing building records with their height and storeys as the
+// city's building facts resolve them (planning/restrictions.js existingWithFacts); tests give their own.
+export function createMcpComparison({ read, resolveDesign, appOrigin, resolveDraftReference, plans, readFunding = null,
+    existingFacts = (records, options) => existingWithFacts(records, options) }) {
     return async function compare({ targets, parcelSourceId, buildingSources, plan, prices, planningSource }) {
         const alternatives = [], warnings = [];
         const scope = plan == null ? null : await plans.resolvePlan(plan);
@@ -257,7 +261,7 @@ export function createMcpComparison({ read, resolveDesign, appOrigin, resolveDra
                 measurementErrors.push({ code: error.code || 'ground-unavailable', message: error.message,
                     next: trustedMetadata(error.next || { action: 'Retry when complete parcel ground is available.' }) });
             }
-            let buildingsRemoved = null, buildingsCut = null, removedFootprintM2 = null, removedFloorAreaM2 = null, removedParts = null;
+            let buildingsRemoved = null, buildingsCut = null, removedFootprintM2 = null, removedFloorAreaM2 = null, removedParts = null, removedHeights = null;
             if (ground) {
                 try {
                     // The land each design takes, its road tunnels taking nothing (demolition-derive.js, the
@@ -271,7 +275,7 @@ export function createMcpComparison({ read, resolveDesign, appOrigin, resolveDra
                         const extending = !design.roadProposal && demolition.extendsExisting(design);
                         return region ? { proposalId: row.cid, region, tunnels, ...(extending ? { extending: true } : {}) } : null;
                     }).filter(Boolean);
-                    if (!takers.length) { buildingsRemoved = 0; buildingsCut = 0; removedFootprintM2 = 0; removedFloorAreaM2 = 0; removedParts = []; }
+                    if (!takers.length) { buildingsRemoved = 0; buildingsCut = 0; removedFootprintM2 = 0; removedFloorAreaM2 = 0; removedParts = []; removedHeights = { unanswered: 0, standIn: 0, sources: [] }; }
                     else {
                         // The sources in order: the first that answers the whole land completely is the stock.
                         const sources = Array.isArray(buildingSources) ? buildingSources.filter(Boolean) : [];
@@ -292,15 +296,28 @@ export function createMcpComparison({ read, resolveDesign, appOrigin, resolveDra
                             byKey.set(`${used}:${building.id}`, { key: `${used}:${building.id}`, geometry: building.geometry });
                             stated.set(`${used}:${building.id}`, building);
                         }));
+                        // Each with its height and storeys as the city's building facts resolve them, as Plan stats reads them.
+                        const city = designs.find(design => typeof design?.city === 'string' && design.city)?.city || null;
+                        (await existingFacts([...stated].map(([key, building]) => ({ ...building, id: key, source: used })), { city }))
+                            .forEach(record => stated.set(record.id, record));
                         const { records } = DemolitionDerive.derive({ takers, buildings: [...byKey.values()] }, turf);
                         // Totalled by Compare plans' rule (plan-decision.js demolitionTotals): a removed
                         // building the source gives no height leaves the removed floor area unknown.
                         const rows = [...records].filter(([, record]) => !record.extended).map(([key, record]) => {
                             const part = record.remainder ? record.demolishedPart : record.geometry;
-                            return { whole: !record.remainder, footprint: turf.feature(part), footprintM2: turf.area(turf.feature(part)), floorAreaM2: existingFloorArea(part, stated.get(key)) };
+                            return { key, whole: !record.remainder, footprint: turf.feature(part), footprintM2: turf.area(turf.feature(part)), floorAreaM2: existingFloorArea(part, stated.get(key)) };
                         });
                         ({ buildingsRemoved, buildingsCut, removedFootprintM2, removedFloorAreaM2 } = planDecision.demolitionTotals(rows));
                         removedParts = rows;
+                        // The removed buildings a source of heights did not answer for (the building facts mark
+                        // them): with no height left, the removed floor area and the money are unknown and
+                        // said to be so for that reason; with their own source's height, they stand in.
+                        const silent = rows.filter(row => Array.isArray(stated.get(row.key)?.height_unanswered));
+                        removedHeights = { unanswered: silent.filter(row => !finite(row.floorAreaM2)).length, standIn: silent.filter(row => finite(row.floorAreaM2)).length,
+                            sources: [...new Set(silent.flatMap(row => stated.get(row.key).height_unanswered))] };
+                        if (removedHeights.unanswered) measurementErrors.push({ code: 'height-source-unanswered',
+                            message: `${removedHeights.sources.join(', ')} did not answer for ${removedHeights.unanswered} of the existing buildings removed, so the removed floor area and the money are not known.`,
+                            next: trustedMetadata({ action: 'Compare again in a few minutes.' }) });
                     }
                 } catch (error) {
                     measurementErrors.push({ code: error.code || 'buildings-unavailable', message: error.message,
@@ -340,7 +357,7 @@ export function createMcpComparison({ read, resolveDesign, appOrigin, resolveDra
             }
             alternatives.push({ cid, title: content.title, ...areas, areaBasis: 'authored-geometry',
                 maxHeightM: form.maxHeightM, maxStoreys: form.maxStoreys, buildOut: periods, permitted, backing,
-                parcelsTaken: takes, buildingsRemoved, buildingsCut, removedFootprintM2, removedFloorAreaM2, money, ledger,
+                parcelsTaken: takes, buildingsRemoved, buildingsCut, removedFootprintM2, removedFloorAreaM2, removedHeights, money, ledger,
                 measurementErrors, ...(isPlan ? { designSources } : {}), ...preview });
         }
         warnings.push('Areas describe authored geometry; they are not a prediction of construction. The party ledger is the app’s modeled allocation, not proof of ownership or compensation.');
