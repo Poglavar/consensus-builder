@@ -67,6 +67,9 @@
     const MAX_ROOF_RISE_M = 3.2;
     // A pitched roof's highest cells lie this far in from the edge, as a share of the deepest cell.
     const RIDGE_INSIDE = 0.5;
+    // A roof read without a lower roof followed with it (roofShapes): the share of its highest cells
+    // that may stand at its edge (a chimney stack does; a gable end's do in number).
+    const TOP_AT_EDGE = 0.1;
 
     // --- GeoTIFF ---------------------------------------------------------------------------
     // The subset a WCS answers with: one band of uncompressed 32- or 64-bit floats in strips or
@@ -323,13 +326,56 @@
     // 'pitched'; under FLAT_RISE_M is 'flat'; between, the eaves stand and the form is not said.
     // Nothing at all is said (null eaves) of a roof that rises more than MAX_ROOF_RISE_M, whose
     // highest cells stand at its edge (a taller front over a lower back), or that is too small a
-    // part of its outline to be its roof (MAIN_SHARE, MIN_CELLS). `outlines`: metric polygons per
-    // building, where they are measured. Per building { roof: 'pitched' | 'flat' | null, eaveM,
-    // riseM } or null (too few cells, or an outline less than ROOF_SEEN on a roof).
+    // part of its outline to be its roof (MAIN_SHARE, MIN_CELLS).
+    // A lean-to, a lower wing or a garage joined to a building by a wall of under about 2 m is
+    // followed with the building's own roof, since such a wall reads as a slope in a 1 m surface, and
+    // its edge then pulls the middle of the whole edge down (Cranbourne Drive, 2026-12: houses with a
+    // lean-to read 1 m low, or not at all). So edge cells standing WALL_DROP_M or more below the
+    // middle of the rest are a lower roof's edge (or a cell half on the ground): they are left out,
+    // again until none stands that low, and the building's roof is what was followed above them.
+    // That reading stands only where it proves itself: the cells above are the main part of the
+    // outline (MAIN_SHARE), they read as a pitched roof, and its top stands clear of the edge that is
+    // left (one cell or TOP_AT_EDGE of its highest cells at most: an upper edge with nothing rising
+    // above it may be the high wall of a roof falling to the lower one, and gable ends climb to the
+    // ridge, so an edge of gable ends alone is no eaves line). Otherwise the roof is read as followed.
+    // `outlines`: metric polygons per building, where they are measured. Per building { roof:
+    // 'pitched' | 'flat' | null, eaveM, riseM } or null (too few cells, or an outline less than
+    // ROOF_SEEN on a roof).
     function roofShapes(outlines, grid) {
         const { width, height: rows, pixel, values } = grid;
         const NEAR = [[1, 0], [-1, 0], [0, 1], [0, -1]], AROUND = [...NEAR, [1, 1], [1, -1], [-1, 1], [-1, -1]];
         const unsaid = { roof: null, eaveM: null, riseM: null };
+        const heightsOf = indexes => indexes.map(index => values[index]);
+        // What a roof's cells and the cells of its edge say of it: nothing where they are too small a
+        // part of the outline (of `outlineCells` cells) to be its roof, or the edge too short to be one.
+        const read = (roofCells, edge, outlineCells) => {
+            if (roofCells.length < MIN_CELLS || roofCells.length < MAIN_SHARE * outlineCells || edge.length < 4) return unsaid;
+            const roof = new Set(roofCells), heights = heightsOf(roofCells);
+            const level = percentile(heightsOf(edge), 50), riseM = percentile(heights, RIDGE_PERCENTILE) - level;
+            if (riseM > MAX_ROOF_RISE_M) return { ...unsaid, riseM };
+            if (riseM < PITCHED_RISE_M) return { roof: riseM < FLAT_RISE_M ? 'flat' : null, eaveM: level, riseM };
+            // How far, in cells, each roof cell lies in from the edge (over the roof, by steps to neighbours).
+            const depth = new Map(edge.map(index => [index, 0]));
+            for (let front = edge, next = []; front.length; front = next, next = []) {
+                for (const index of front) {
+                    const col = index % width, row = (index - col) / width;
+                    for (const [dc, dr] of AROUND) {
+                        const beside = (row + dr) * width + col + dc;
+                        if (!roof.has(beside) || depth.has(beside)) continue;
+                        depth.set(beside, depth.get(index) + 1);
+                        next.push(beside);
+                    }
+                }
+            }
+            // A roof that rises from its edge has its top away from the edge. One whose highest cells
+            // stand at it (a taller front over a lower back) is not read at all.
+            const high = percentile(heights, 85), depths = roofCells.map(index => depth.get(index) ?? 0);
+            const ridgeDepth = percentile(depths.filter((value, index) => heights[index] >= high), 50), deepest = Math.max(...depths);
+            if (!(deepest >= 1 && ridgeDepth >= RIDGE_INSIDE * deepest)) return { ...unsaid, riseM };
+            // An edge cell's centre lies about half a cell in from the wall: the roof has risen that far already.
+            const eaveM = level - 0.5 * riseM / Math.max(ridgeDepth, 1);
+            return eaveM >= MIN_ROOF_HEIGHT_M ? { roof: 'pitched', eaveM, riseM } : { ...unsaid, riseM };
+        };
         return outlines.map(polygons => {
             const cells = cellsInside(polygons, grid).map(([col, row]) => row * width + col).filter(index => Number.isFinite(values[index]));
             if (cells.length < MIN_CELLS) return null;
@@ -347,7 +393,6 @@
                     queue.push(next);
                 }
             }
-            if (body.size < MIN_CELLS || body.size < MAIN_SHARE * cells.length) return unsaid;
             const roofCells = [...body];
             const edge = roofCells.filter(index => {
                 const col = index % width, row = (index - col) / width;
@@ -358,32 +403,19 @@
                     return Number.isFinite(beside) && values[index] - beside >= WALL_DROP_M;
                 });
             });
-            if (edge.length < 4) return unsaid;
-            const heights = roofCells.map(index => values[index]);
-            const level = percentile(edge.map(index => values[index]), 50), riseM = percentile(heights, RIDGE_PERCENTILE) - level;
-            if (riseM > MAX_ROOF_RISE_M) return { ...unsaid, riseM };
-            if (riseM < PITCHED_RISE_M) return { roof: riseM < FLAT_RISE_M ? 'flat' : null, eaveM: level, riseM };
-            // How far, in cells, each roof cell lies in from the edge (over the roof, by steps to neighbours).
-            const depth = new Map(edge.map(index => [index, 0]));
-            for (let front = edge, next = []; front.length; front = next, next = []) {
-                for (const index of front) {
-                    const col = index % width, row = (index - col) / width;
-                    for (const [dc, dr] of AROUND) {
-                        const beside = (row + dr) * width + col + dc;
-                        if (!body.has(beside) || depth.has(beside)) continue;
-                        depth.set(beside, depth.get(index) + 1);
-                        next.push(beside);
-                    }
-                }
+            const followed = read(roofCells, edge, cells.length);
+            // The edge without a lower roof's, and the roof above it.
+            let own = edge, floor = -Infinity;
+            for (let kept = own; own.length; own = kept) {
+                floor = percentile(heightsOf(own), 50) - WALL_DROP_M;
+                kept = own.filter(index => values[index] > floor);
+                if (kept.length === own.length) break;
             }
-            // A roof that rises from its edge has its top away from the edge. One whose highest cells
-            // stand at it (a taller front over a lower back) is not read at all.
-            const high = percentile(heights, 85), depths = roofCells.map(index => depth.get(index) ?? 0);
-            const ridgeDepth = percentile(depths.filter((value, index) => heights[index] >= high), 50), deepest = Math.max(...depths);
-            if (!(deepest >= 1 && ridgeDepth >= RIDGE_INSIDE * deepest)) return { ...unsaid, riseM };
-            // An edge cell's centre lies about half a cell in from the wall: the roof has risen that far already.
-            const eaveM = level - 0.5 * riseM / Math.max(ridgeDepth, 1);
-            return eaveM >= MIN_ROOF_HEIGHT_M ? { roof: 'pitched', eaveM, riseM } : { ...unsaid, riseM };
+            if (own.length === edge.length) return followed;
+            const above = roofCells.filter(index => values[index] > floor), upper = read(above, own, cells.length);
+            if (upper.roof !== 'pitched') return followed;
+            const ownEdge = new Set(own), high = percentile(heightsOf(above), 85), highest = above.filter(index => values[index] >= high);
+            return highest.filter(index => ownEdge.has(index)).length <= Math.max(1, TOP_AT_EDGE * highest.length) ? upper : followed;
         });
     }
 
