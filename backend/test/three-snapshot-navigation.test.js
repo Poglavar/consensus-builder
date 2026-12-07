@@ -114,6 +114,25 @@ describe('3D snapshot navigation', () => {
         expect(resolveSceneLoadGeometry({ entryAnchorGeometry: anchor })).toBe(anchor);
     });
 
+    it('widens a focused design to the applied work around it, but not to work elsewhere or too wide', () => {
+        // Blok 2 of the Borovje plan, focused, with the rest of the plan applied around it.
+        const blok = boxAround([16.008, 45.787], 85);
+        const plan = boxAround([16.009, 45.788], 400);
+        const loaded = resolveSceneLoadGeometry({ proposalGeometry: blok, appliedWorkGeometry: plan, radiusMeters: 300 });
+        const box = g => { const xs = g.coordinates[0].map(c => c[0]), ys = g.coordinates[0].map(c => c[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+        expect(box(loaded)).toEqual([box(plan)[0], box(plan)[1], box(plan)[2], box(plan)[3]]);
+        // Applied work only partly beside the design: the box spans both.
+        const east = boxAround([16.008 + 450 / (111195 * Math.cos(45.787 * Math.PI / 180)), 45.787], 100);
+        const both = resolveSceneLoadGeometry({ proposalGeometry: blok, appliedWorkGeometry: east, radiusMeters: 300 });
+        expect(box(both)[0]).toBeCloseTo(box(blok)[0], 9);
+        expect(box(both)[2]).toBeCloseTo(box(east)[2], 9);
+        // The design alone when the applied work is only the design itself.
+        expect(resolveSceneLoadGeometry({ proposalGeometry: blok, appliedWorkGeometry: blok, radiusMeters: 300 })).toBe(blok);
+        // Work across town (the city centre, ~2.4 km west) or a box past the span leaves the design alone.
+        expect(resolveSceneLoadGeometry({ proposalGeometry: blok, appliedWorkGeometry: boxAround([15.977, 45.805], 200), radiusMeters: 300 })).toBe(blok);
+        expect(resolveSceneLoadGeometry({ proposalGeometry: blok, appliedWorkGeometry: boxAround([16.008, 45.787], 700), radiusMeters: 300 })).toBe(blok);
+    });
+
     it('loads where the view is when the applied work lies elsewhere or spans too far to load', () => {
         // The view in the city centre; a plan applied in Borovje, about 3.5 km east.
         const centre = { type: 'Point', coordinates: [15.977, 45.805] };

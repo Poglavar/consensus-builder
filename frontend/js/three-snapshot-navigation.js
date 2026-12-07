@@ -60,9 +60,28 @@
         return metresBetween(anchor, nearest) <= (Number.isFinite(radiusMeters) ? radiusMeters : 0);
     }
 
+    // A focused design takes the rest of the applied work with it when that work lies within the
+    // load radius of the design and the two together still fit the span: a plan's other designs
+    // around the one in the link get their surroundings too. Work elsewhere leaves the design alone.
+    function proposalWithAppliedWork(proposalGeometry, appliedWorkGeometry, radiusMeters, maxSpanMeters) {
+        const p = geometryBox(proposalGeometry);
+        const a = geometryBox(appliedWorkGeometry);
+        if (!p || !a) return proposalGeometry;
+        const gapLng = Math.max(0, a[0] - p[2], p[0] - a[2]);
+        const gapLat = Math.max(0, a[1] - p[3], p[1] - a[3]);
+        const midLat = (Math.max(p[1], a[1]) + Math.min(p[3], a[3])) / 2;
+        if (metresBetween([0, midLat], [gapLng, midLat + gapLat]) > (Number.isFinite(radiusMeters) ? radiusMeters : 0)) return proposalGeometry;
+        const [w, s, e, n] = [Math.min(p[0], a[0]), Math.min(p[1], a[1]), Math.max(p[2], a[2]), Math.max(p[3], a[3])];
+        if (metresBetween([w, s], [e, n]) > maxSpanMeters) return proposalGeometry;
+        if (w === p[0] && s === p[1] && e === p[2] && n === p[3]) return proposalGeometry;
+        return { type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] };
+    }
+
     function resolveSceneLoadGeometry(options = {}) {
-        if (options.proposalGeometry) return options.proposalGeometry;
         const maxSpan = Number.isFinite(options.maxAppliedWorkSpanMeters) ? options.maxAppliedWorkSpanMeters : MAX_APPLIED_WORK_SPAN_M;
+        if (options.proposalGeometry) {
+            return proposalWithAppliedWork(options.proposalGeometry, options.appliedWorkGeometry, options.radiusMeters, maxSpan);
+        }
         if (options.appliedWorkGeometry
             && appliedWorkFramesEntry(options.appliedWorkGeometry, options.entryAnchorGeometry, options.radiusMeters, maxSpan)) {
             return options.appliedWorkGeometry;

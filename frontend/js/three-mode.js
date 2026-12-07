@@ -6508,9 +6508,9 @@
             radiusMeters: buildingLoadRadiusM
         });
         sceneLoadGeometry = snapshotNavigation.captureSceneLoadAnchor(selected);
-        sceneLoadGeometrySource = proposalGeometry
+        sceneLoadGeometrySource = selected === proposalGeometry
             ? 'proposal'
-            : (selected && selected === appliedWorkGeometry ? 'plan' : 'camera');
+            : (proposalGeometry ? 'proposal+plan' : (selected && selected === appliedWorkGeometry ? 'plan' : 'camera'));
         sceneTreeLoadGeometry = snapshotNavigation.captureSceneLoadAnchor(
             proposalGeometry || entryAnchorGeometry
         );
