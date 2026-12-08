@@ -249,7 +249,7 @@ describe('production static frontend build', () => {
 
         const deploy = read('../../frontend/deploy-frontend.sh');
         const stampAt = deploy.indexOf('Cache-bust token');
-        const buildAt = deploy.indexOf('node "$REMOTE_REPO/frontend/build-static.cjs"');
+        const buildAt = deploy.indexOf('node "$SOURCE_DIR/frontend/build-static.cjs"');
         const syncAt = deploy.indexOf('rsync -a --delete');
         expect(stampAt).toBeGreaterThan(-1);
         expect(buildAt).toBeGreaterThan(stampAt);

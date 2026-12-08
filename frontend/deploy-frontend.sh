@@ -3,8 +3,9 @@
 # Frontend deployment script for consensus-builder.
 #
 # Migrated from the old "rsync the local working tree" pattern to a server-side Git sync:
-# the server fetches the selected branch (colosseum-worlds-fair, the production branch, by default),
-# stamps a cache-bust build token, and syncs frontend/ into the nginx docroot. Deploys now ship exactly
+# the server fetches the selected branch (colosseum-worlds-fair, the production branch, by default)
+# into the production checkout, exports that commit's frontend/ to a temporary tree, stamps a cache-bust
+# build token there, and syncs the built tree into the nginx docroot. Deploys now ship exactly
 # what's on that remote branch (so: commit + push before deploying), and do not depend on local
 # working-tree state. The Cloudflare cache purge still runs locally (uses this dir's optional .env),
 # and the deploy ends by reading the public release.json back and comparing its commit.
@@ -15,8 +16,10 @@ set -euo pipefail
 # ---- Configuration ----
 SSH_HOST="${SSH_HOST:-prod-de}"
 BRANCH="${BRANCH:-colosseum-worlds-fair}"                       # production runs this branch, not main
-REPO_URL='https://github.com/Poglavar/consensus-builder.git'   # HTTPS: no server deploy key needed
-REMOTE_REPO='/opt/consensus-builder'                           # server-side clone (deploy-only)
+# The server's one copy of the repo: the production checkout the backend runs from (synced by
+# backend/deploy-backend.sh). This script only fetches into it and never touches its working tree.
+REMOTE_REPO='/root/code/consensus-builder'
+ESBUILD_DIR='/var/cache/cb-frontend-esbuild'                   # locked esbuild for minification, outside any checkout
 DOCROOT='/var/www/urbangametheory.xyz'                         # nginx docroot
 # Laptop-generated runtime config lands here first (same filesystem as the docroot, outside it),
 # so the remote block can rename it into the docroot atomically before the HTML switch.
@@ -75,31 +78,26 @@ echo -e "${GREEN}✅ SSH connection successful${NC}"
 ssh_server "mkdir -p '$CONFIG_INCOMING'"
 scp "$SCRIPT_DIR/carto-config.js" "$SCRIPT_DIR/rpc-config.js" "$SSH_HOST:$CONFIG_INCOMING/"
 
-# ---- Remote deploy: clone-or-update, stamp build token, back up, sync to docroot, reload nginx ----
-ssh_server "BRANCH='$BRANCH' REPO_URL='$REPO_URL' REMOTE_REPO='$REMOTE_REPO' DOCROOT='$DOCROOT' CONFIG_INCOMING='$CONFIG_INCOMING' COUNTER_FILE='$COUNTER_FILE' SEED='$SEED' EXPECTED_SHA='$LOCAL_HEAD' bash -s" <<'REMOTE'
+# ---- Remote deploy: fetch, export the commit, stamp build token, back up, sync to docroot, reload nginx ----
+ssh_server "BRANCH='$BRANCH' REMOTE_REPO='$REMOTE_REPO' ESBUILD_DIR='$ESBUILD_DIR' DOCROOT='$DOCROOT' CONFIG_INCOMING='$CONFIG_INCOMING' COUNTER_FILE='$COUNTER_FILE' SEED='$SEED' EXPECTED_SHA='$LOCAL_HEAD' bash -s" <<'REMOTE'
 set -euo pipefail
 
-# Clone on first run, otherwise hard-sync to origin/BRANCH.
-if [ ! -d "$REMOTE_REPO/.git" ]; then
-    echo "📥 First-time clone -> $REMOTE_REPO"
-    git clone --branch "$BRANCH" "$REPO_URL" "$REMOTE_REPO"
-fi
-cd "$REMOTE_REPO"
-git remote set-url origin "$REPO_URL"
-git fetch --prune origin
-# Discard any local working-tree changes FIRST. Each deploy stamps a cache-bust token into
-# index.html / build-info.js, leaving the tree dirty; if the incoming commit also touches those
-# files, `git checkout -B` would abort with "local changes would be overwritten". Resetting to
-# origin/BRANCH up front drops the stamps and moves HEAD, so the checkout below is a clean no-op.
-git reset --hard "origin/$BRANCH"
-git checkout -B "$BRANCH" "origin/$BRANCH" >/dev/null 2>&1
-git reset --hard "origin/$BRANCH"
-COMMIT=$(git rev-parse HEAD)
-echo "✅ Repo at origin/$BRANCH (${COMMIT:0:7})"
+# Fetch only: the production checkout's working tree and HEAD belong to the backend deploy. The
+# frontend is built from an export of the exact commit, so the checkout is never reset or stamped.
+[ -d "$REMOTE_REPO/.git" ] || { echo "❌ $REMOTE_REPO is not a git checkout" >&2; exit 1; }
+git -C "$REMOTE_REPO" fetch --quiet origin "$BRANCH"
+COMMIT=$(git -C "$REMOTE_REPO" rev-parse "origin/$BRANCH")
+echo "✅ Fetched origin/$BRANCH (${COMMIT:0:7})"
 if [ "$COMMIT" != "$EXPECTED_SHA" ]; then
-    echo "❌ Server HEAD ${COMMIT:0:9} does not match local HEAD ${EXPECTED_SHA:0:9} (a push landed between the local check and the sync?) — aborting before the docroot changes." >&2
+    echo "❌ Server origin/$BRANCH ${COMMIT:0:9} does not match local HEAD ${EXPECTED_SHA:0:9} (a push landed between the local check and the sync?) — aborting before the docroot changes." >&2
     exit 1
 fi
+WORK_DIR=$(mktemp -d "${TMPDIR:-/tmp}/cb-frontend-deploy.XXXXXX")
+trap 'rm -rf "$WORK_DIR"' EXIT
+SOURCE_DIR="$WORK_DIR/source"
+STAGING_DIR="$WORK_DIR/stage"
+mkdir -p "$SOURCE_DIR" "$STAGING_DIR"
+git -C "$REMOTE_REPO" archive "$COMMIT" frontend backend/package-lock.json | tar -x -C "$SOURCE_DIR"
 
 # Build token for cache busting. Counter lives outside the repo so reset --hard never wipes it;
 # seed it from the local counter on first run.
@@ -111,8 +109,8 @@ elif [ "${SEED:-0}" -gt 0 ] 2>/dev/null; then
 fi
 counter=$((current + 1)); echo "$counter" > "$COUNTER_FILE"
 BUILD_ID="deploy-$counter"; TS=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-python3 - "$REMOTE_REPO/frontend/js/build-info.js" "$REMOTE_REPO/frontend/index.html" \
-    "$REMOTE_REPO/frontend/release.json" "$BUILD_ID" "$counter" "$TS" "$COMMIT" <<'PY'
+python3 - "$SOURCE_DIR/frontend/js/build-info.js" "$SOURCE_DIR/frontend/index.html" \
+    "$SOURCE_DIR/frontend/release.json" "$BUILD_ID" "$counter" "$TS" "$COMMIT" <<'PY'
 import sys
 from pathlib import Path
 paths = [Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])]
@@ -130,21 +128,22 @@ PY
 echo "🆕 Cache-bust token: $BUILD_ID"
 
 # build-static.cjs minifies every bundle with esbuild, a backend devDependency it resolves from
-# backend/ upwards, and stops when it is missing. This deploy-only clone has no backend install (a full
-# one is ~600 MB), so install just the version backend/package-lock.json locks into the clone's own
-# node_modules (gitignored, so reset --hard keeps it), and only when the installed one differs.
-ESBUILD_LOCKED=$(node -p "require('$REMOTE_REPO/backend/package-lock.json').packages['node_modules/esbuild'].version")
-ESBUILD_INSTALLED=$(node -p "try { require('$REMOTE_REPO/node_modules/esbuild/package.json').version } catch (error) { '' }")
+# backend/ upwards, and stops when it is missing. The exported tree has no backend install, and the
+# checkout's may lock another version, so install exactly the version this commit's
+# backend/package-lock.json locks into ESBUILD_DIR (only when it differs) and link it in as the
+# exported tree's root node_modules.
+ESBUILD_LOCKED=$(node -p "require('$SOURCE_DIR/backend/package-lock.json').packages['node_modules/esbuild'].version")
+ESBUILD_INSTALLED=$(node -p "try { require('$ESBUILD_DIR/node_modules/esbuild/package.json').version } catch (error) { '' }")
 if [ "$ESBUILD_INSTALLED" != "$ESBUILD_LOCKED" ]; then
     echo "📦 Installing esbuild $ESBUILD_LOCKED for bundle minification (found: ${ESBUILD_INSTALLED:-none})"
-    npm install --prefix "$REMOTE_REPO" --no-save --no-package-lock --no-audit --no-fund "esbuild@$ESBUILD_LOCKED"
+    mkdir -p "$ESBUILD_DIR"
+    npm install --prefix "$ESBUILD_DIR" --no-save --no-package-lock --no-audit --no-fund "esbuild@$ESBUILD_LOCKED"
 fi
+ln -s "$ESBUILD_DIR/node_modules" "$SOURCE_DIR/node_modules"
 
-# Build immutable production-only classic-script bundles from the freshly reset, metadata-stamped
-# source tree. The builder writes a staged copy and never mutates the checked-out frontend.
-STAGING_DIR=$(mktemp -d "${TMPDIR:-/tmp}/cb-frontend-static.XXXXXX")
-trap 'rm -rf "$STAGING_DIR"' EXIT
-node "$REMOTE_REPO/frontend/build-static.cjs" "$STAGING_DIR" "$REMOTE_REPO/frontend"
+# Build immutable production-only classic-script bundles from the exported, metadata-stamped
+# source tree into the staging directory.
+node "$SOURCE_DIR/frontend/build-static.cjs" "$STAGING_DIR" "$SOURCE_DIR/frontend"
 
 # Keep exactly one backup: the deployment that is live right now. Copy it, then delete every
 # older backup. Unbounded backups once filled the disk (222 copies, 4.4 GB by 2026-08-15).
