@@ -242,24 +242,9 @@
         updatePolyline();
     }
 
-    // Find live parcels that intersect the given GeoJSON Polygon.
+    // The live parcels of the painted outline, by the drawing tool's rule (area-monitor/draw.js).
     function findParcelsInPolygon(polygon) {
-        const fabric = global.LiveParcelFabric;
-        if (typeof turf === 'undefined' || !fabric?.queryBounds) return [];
-        const polygonFeature = turf.feature(polygon);
-        const matched = [];
-        fabric.queryBounds(turf.bbox(polygonFeature), { includeCorridors: false }).forEach(feature => {
-            const parcelId = fabric.featureId?.(feature);
-            if (!parcelId) return;
-            try {
-                if (turf.booleanIntersects(polygonFeature, feature)) {
-                    matched.push({ parcelId: String(parcelId), feature });
-                }
-            } catch (error) {
-                console.warn(`Unable to test painted-area intersection for ${parcelId}.`, error);
-            }
-        });
-        return matched;
+        return global.AreaMonitorDraw.findParcelsInPolygon(polygon);
     }
 
     function closePath() {

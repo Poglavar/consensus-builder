@@ -16,6 +16,15 @@ import {
 import { ACQUISITION_SQL, estimateAcquisition } from './area-monitor-acquisition.js';
 
 const MAX_PARCELS = 400;
+
+// A monitor's parcels: those with at least 1 m² inside its outline (alias p for the parcel, mg for the outline).
+// A parcel that only shares an edge with the outline is not one: an outline traced along a parcel's boundary
+// overlaps each neighbour by rounding noise, and counting them showed monitor 700 as 10 parcels where it covers
+// one. The nightly area-monitor job in cadastre-data (parcels/fetch-area-monitor-parcels.js) applies the same rule.
+const MONITOR_PARCEL_SQL = `p.current = true
+              AND p.geom && mg.geom
+              AND ST_Intersects(p.geom, mg.geom)
+              AND ST_Area(ST_Intersection(p.geom, mg.geom)) >= 1`;
 const MAX_NAME_LENGTH = 100;
 const MIN_NAME_LENGTH = 3;
 const MAX_MONITORS_PER_IP = 20;
@@ -241,9 +250,7 @@ function buildOverlayGeometryQuery() {
             SELECT p.maticni_broj_ko, p.broj_cestice, p.geom
             FROM parcel p
             CROSS JOIN monitor_geom mg
-            WHERE p.current = true
-              AND p.geom && mg.geom
-              AND ST_Intersects(p.geom, mg.geom)
+            WHERE ${MONITOR_PARCEL_SQL}
             ORDER BY p.maticni_broj_ko, p.broj_cestice
             LIMIT ${MAX_PARCELS}
         ),
@@ -272,9 +279,7 @@ function buildMonitorParcelIdsQuery() {
             'HR-' || p.maticni_broj_ko || '-' || p.broj_cestice AS parcel_id
         FROM parcel p
         CROSS JOIN monitor_geom mg
-        WHERE p.current = true
-          AND p.geom && mg.geom
-          AND ST_Intersects(p.geom, mg.geom)
+        WHERE ${MONITOR_PARCEL_SQL}
         ORDER BY p.maticni_broj_ko, p.broj_cestice
         LIMIT ${MAX_PARCELS}
     `;
@@ -556,17 +561,15 @@ export function setupAreaMonitorsRoute(app, pool) {
             }
 
             const monitor = rows[0];
-            const storedParcelIds = mergeParcelIds(monitor.parcel_ids || []);
-            let parcelIds = storedParcelIds;
+            // The outline decides the parcels (MONITOR_PARCEL_SQL). The ids stored with the monitor, as the
+            // creator's browser or the last nightly run found them, stand in only when the outline cannot be read.
+            let parcelIds = mergeParcelIds(monitor.parcel_ids || []);
 
             if (validateGeoJSONPolygon(monitor.polygon)) {
                 try {
-                    const polygonParcelIds = await fetchMonitorParcelIds(pool, monitor.polygon);
-                    if (polygonParcelIds.length) {
-                        parcelIds = mergeParcelIds(polygonParcelIds, storedParcelIds);
-                    }
-                } catch (parcelExpansionError) {
-                    console.warn(`Failed to expand area monitor ${id} parcel ids from polygon:`, parcelExpansionError);
+                    parcelIds = await fetchMonitorParcelIds(pool, monitor.polygon);
+                } catch (parcelSelectionError) {
+                    console.warn(`Failed to select area monitor ${id} parcels from its polygon; using its stored parcel ids:`, parcelSelectionError);
                 }
             }
 

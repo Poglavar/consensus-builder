@@ -209,6 +209,10 @@
         }));
     }
 
+    // The live parcels with at least 1 m² inside a drawn or painted outline (Polygon or MultiPolygon). A parcel
+    // that only shares an edge with it is not one: the server's rule (MONITOR_PARCEL_SQL in
+    // backend/routes/area-monitors.js), which decides a monitor's parcels once it is saved.
+    const MIN_PARCEL_OVERLAP_M2 = 1;
     function findParcelsInPolygon(polygon) {
         const fabric = global.LiveParcelFabric;
         if (!fabric || typeof fabric.queryBounds !== 'function') {
@@ -220,7 +224,7 @@
             return [];
         }
 
-        const polygonFeature = turf.polygon(polygon.coordinates);
+        const polygonFeature = turf.feature(polygon);
         const matched = [];
 
         fabric.queryBounds(turf.bbox(polygonFeature), { includeCorridors: false }).forEach(feature => {
@@ -228,8 +232,8 @@
             if (!parcelId) return;
 
             try {
-                // Check if parcel intersects or is contained by the polygon
-                if (turf.booleanIntersects(polygonFeature, feature) || turf.booleanContains(polygonFeature, feature)) {
+                const overlap = turf.booleanIntersects(polygonFeature, feature) ? turf.intersect(polygonFeature, feature) : null;
+                if (overlap && turf.area(overlap) >= MIN_PARCEL_OVERLAP_M2) {
                     matched.push({
                         parcelId: String(parcelId),
                         feature

@@ -536,10 +536,11 @@ describe('GET /area-monitors/:id', () => {
         });
     });
 
-    it('expands stored monitor parcel ids from polygon intersections before computing ownership', async () => {
+    it('takes its parcels from the polygon, not the stored ids, before computing ownership', async () => {
         pool.setResults([
             {
-                rows: [buildMonitorRow({ parcel_ids: ['HR-339318-7398'], parcel_count: 1 })],
+                // HR-339318-1 was stored (found by touch at creation) but the outline holds none of it.
+                rows: [buildMonitorRow({ parcel_ids: ['HR-339318-7398', 'HR-339318-1'], parcel_count: 2 })],
                 rowCount: 1
             },
             {
