@@ -3,7 +3,7 @@
 // the day — a full 24 h every DAY_CYCLE_MS, round and round, from the morning (the sun a few degrees
 // up) each time the view opens — so the shadows move; the light steps every PLAY_STEP_MINUTES, and a view with nothing else
 // moving draws only those frames. The sun button
-// (index.html #sun-button, slot 1 of the mode strip in model view) shows a sun whose colour follows
+// (index.html #sun-button, slot 5 of the mode strip, shown in model view only) shows a sun whose colour follows
 // its height, or a moon at night, and opens #sun-sheet to switch it off, pause, or pick the time and
 // date. Times are the place's wall clock (its IANA zone from tz-lookup), not the viewer's.
 // three-mode.js attaches it to each scene, runs the day from a frame hook and calls beforeRender()

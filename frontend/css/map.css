@@ -20,16 +20,16 @@ body {
        unreachable. That is what the cadastre grid did to the walk button when both sat at 240,
        and what walk did to the AI wand before that when both sat at 192.
 
-       A utility keeps its slot across views. Its sheet or launcher offers a switch if the current
-       mode lacks its controls. Walk is city-dependent and occupies the last slot.
+       A button keeps its slot across views. Sun, AI render and Walk show only in the view they
+       work in (data-map-modes); hidden, never moved. Walk is city-dependent and takes the last slot.
 
          slot 1  #compare-button          Compare         2D and model view [map-shell.css]
          slot 2  #mode-2d-toggle          2D              always
          slot 3  #mode-3d-toggle          model (3D)      always
          slot 4  #mode-realistic-toggle   aerial 3D       always            [photoreal-mode.css]
-         slot 5  #sun-button             Sun
-         slot 6  #mode-ai-toggle         AI render
-         slot 7  #mode-walk-toggle        Walk (configured cities)
+         slot 5  #sun-button             Sun             model view
+         slot 6  #mode-ai-toggle         AI render       photo view
+         slot 7  #mode-walk-toggle        Walk            model view, configured cities
 
        Each slot is a TOP offset counted up from the bottom row the shell keeps clear
        (--map-shell-bottom-clearance, css/map-shell.css: the desktop button row, the phone bar), so
@@ -243,8 +243,8 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
 }
 @keyframes map-mode-spin { to { transform: rotate(360deg); } }
 
-/* Walk is at the end of the mode strip in cities that configure it.
-   In Map the launcher opens in Model before taking a ground pick.
+/* Walk is at the end of the mode strip, in model view of cities that configure it (picking the
+   ground needs the abstract Three.js ground, not the photo mesh).
    It is map chrome (.map-shell-button, css/map-shell.css) like the shell's other floating buttons;
    only its slot is set here. It is the rarest button in the stack, hence the last slot: when it
    is absent the gap is after everything else rather than inside. */
@@ -255,7 +255,7 @@ body.cadastre-view.on-map-editing:has(.on-map-reparcellization) .leaflet-map-pan
     z-index: var(--cb-z-map-chrome);
 }
 
-/* Honour the [hidden] attribute that three-mode.js toggles on enter/exit 3D: the shell button's
+/* Honour the [hidden] attribute that map-shell.js toggles on a view change: the shell button's
    own display would otherwise override the user-agent's display: none. Picking the ground to start
    from is a mode that is on: aria-pressed, the shell button's selected look (css/map-shell.css). */
 #mode-walk-toggle.map-shell-button[hidden] {

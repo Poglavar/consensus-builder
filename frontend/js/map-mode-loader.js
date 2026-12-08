@@ -245,18 +245,6 @@
         document.getElementById(id)?.addEventListener('click', () => root.requestMapMode(mode));
     }
     const aiButton = document.getElementById('mode-ai-toggle');
-    function launchInMode(button, mode, isReady) {
-        button?.addEventListener('click', event => {
-            if (isReady()) return;
-            event.stopImmediatePropagation();
-            if (root.BusyControl.isBusy(button)) return;
-            root.BusyControl.track(button, async () => {
-                if (await root.requestMapMode(mode) && isReady()) button.click();
-            });
-        }, true);
-    }
-    launchInMode(aiButton, 'photo', () => !!root.PhotorealMode?.isActive());
-    launchInMode(document.getElementById('mode-walk-toggle'), 'model', () => !!root.isThreeModeActive?.());
     aiButton?.addEventListener('click', function firstAiClick(event) {
         event.stopImmediatePropagation();
         if (root.BusyControl?.isBusy(aiButton)) return;

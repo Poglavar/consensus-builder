@@ -3,12 +3,6 @@
    context" is toggled on inside 3D mode — there is no second canvas. This file styles the
    aerial-view toggle slot and the small in-container status/streaming indicators. */
 
-/* Walk-through picks points on the abstract Three.js ground; not supported on the
-   photoreal mesh yet. */
-body.realistic-mode-active #mode-walk-toggle {
-    display: none !important;
-}
-
 /* Realistic (real-world) button — slot 4 of the left-edge mode strip, always visible. The slot
    ladder, and the rule that a button is hidden rather than moved, live at the top of map.css. */
 #mode-realistic-toggle.map-mode-tile {

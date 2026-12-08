@@ -634,12 +634,12 @@
         </svg>
 
         <!-- 3D Toggle Button and 3D Container -->
-        <button id="mode-walk-toggle" class="map-shell-button map-mode-walk-btn" data-mode-launch="3d" title="Take a walk through your changes" aria-label="Take a walk through your changes" data-i18n-key="threeMode.toggle.walk" data-i18n-attr="title,aria-label" hidden>
+        <button id="mode-walk-toggle" class="map-shell-button map-mode-walk-btn" data-map-modes="3d" title="Take a walk through your changes" aria-label="Take a walk through your changes" data-i18n-key="threeMode.toggle.walk" data-i18n-attr="title,aria-label" hidden>
             <i class="fas fa-person-walking" aria-hidden="true"></i>
         </button>
         <button type="button" id="compare-button" class="map-shell-button map-utility-button" data-sheet-target="compare-sheet" aria-controls="compare-sheet" aria-expanded="false" title="Compare" aria-label="Compare" data-i18n-key="planningViews.tabs.compare" data-i18n-attr="title,aria-label"><i class="fa-solid fa-left-right" aria-hidden="true"></i></button>
-        <!-- Model lighting controls are reached from the same sheet in every view. -->
-        <button type="button" id="sun-button" class="map-shell-button map-utility-button" data-sheet-target="sun-sheet" aria-controls="sun-sheet" aria-expanded="false" data-sun="day" title="Sun and shadows" aria-label="Sun and shadows" data-i18n-key="threeMode.sun.title" data-i18n-attr="title,aria-label">
+        <!-- Sun, AI render and Walk show only in the view they work in, each in its own fixed slot (css/map.css). -->
+        <button type="button" id="sun-button" class="map-shell-button map-utility-button" data-map-modes="3d" data-sheet-target="sun-sheet" aria-controls="sun-sheet" aria-expanded="false" data-sun="day" title="Sun and shadows" aria-label="Sun and shadows" data-i18n-key="threeMode.sun.title" data-i18n-attr="title,aria-label">
             <i class="fas fa-sun" aria-hidden="true"></i>
             <svg class="sun-dial" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
                 <circle class="sun-dial__night" cx="20" cy="20" r="17" />
@@ -652,7 +652,7 @@
         <button id="mode-realistic-toggle" class="map-mode-realistic-btn map-mode-tile" title="3D aerial imagery (Google)" aria-label="3D aerial imagery (Google)" aria-pressed="false" data-i18n-key="threeMode.toggle.realistic" data-i18n-attr="title,aria-label">
             <span aria-hidden="true">3D</span>
         </button>
-        <button id="mode-ai-toggle" class="map-shell-button map-mode-ai-btn" data-mode-launch="photo" title="AI photorealistic render" aria-label="AI photorealistic render" data-i18n-key="threeMode.toggle.ai" data-i18n-attr="title,aria-label" hidden>
+        <button id="mode-ai-toggle" class="map-shell-button map-mode-ai-btn" data-map-modes="photo" title="AI photorealistic render" aria-label="AI photorealistic render" data-i18n-key="threeMode.toggle.ai" data-i18n-attr="title,aria-label" hidden>
             <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
         </button>
         <div id="three-container" aria-hidden="true"></div>
@@ -1333,7 +1333,7 @@
         </section>
 
         <!-- Sun and shadows: on/off, local time of day and date at the model's place (js/three-sun.js) -->
-        <section id="sun-sheet" class="map-sheet sun-sheet" role="dialog" aria-labelledby="sun-sheet-title" hidden data-map-modes="3d" data-mode-bridge>
+        <section id="sun-sheet" class="map-sheet sun-sheet" role="dialog" aria-labelledby="sun-sheet-title" hidden data-map-modes="3d">
             <div class="map-sheet-header">
                 <h2 id="sun-sheet-title" class="map-sheet-title" data-i18n-key="threeMode.sun.title">Sun and shadows</h2>
                 <button type="button" class="map-sheet-close close-circle-btn close-circle-btn--lg" data-sheet-close aria-label="Close" title="Close" data-i18n-key="common.close" data-i18n-attr="aria-label,title">×</button>

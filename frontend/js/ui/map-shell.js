@@ -452,18 +452,9 @@
                 mountModeBridge(el, supported);
             } else if (!el.classList.contains('map-sheet') || !supported) el.hidden = !supported;
         });
+        // Walk also needs a city that configures it.
         const walk = doc.getElementById('mode-walk-toggle');
-        if (walk) walk.hidden = !win.CityConfigManager?.getWalkConfig?.()?.url;
-        for (const launch of doc.querySelectorAll('[data-mode-launch]')) {
-            if (launch.dataset.modeLaunch === 'photo') launch.hidden = false;
-            const unavailable = launch.dataset.modeLaunch === '3d' ? mode === '2d' : launch.dataset.modeLaunch !== mode;
-            launch.toggleAttribute('data-mode-unavailable', unavailable);
-            if (!unavailable) launch.removeAttribute('aria-description');
-            else {
-                const name = t(...modeNames[launch.dataset.modeLaunch]);
-                launch.setAttribute('aria-description', t('mapShell.modeAvailability.switchToUse', `Switch to ${name} to use this`, { mode: name }));
-            }
-        }
+        if (walk) walk.hidden = !supportsCurrentMode(walk) || !win.CityConfigManager?.getWalkConfig?.()?.url;
         if (state.openSheet?.hidden) closeSheet({ restoreFocus: false });
         if (mode === '2d' && win.roadDrawingMode) doc.getElementById('road-info-panel')?.classList.add('visible');
         paintEditLocks();

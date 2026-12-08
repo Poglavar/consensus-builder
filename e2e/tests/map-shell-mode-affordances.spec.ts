@@ -67,21 +67,25 @@ test('a parcel and its tab carry across Map, Model and Photo', async ({ mockApi:
   await expectHalfWidthTools(mapParcel.locator('.parcel-info-buttons'));
 });
 
-test('Compare, Measure, Sun and Layers show the destination when their controls need another view', async ({ mockApi: page }) => {
+test('Compare, Measure and Layers show the destination when their controls need another view; Sun and AI show only in their view', async ({ mockApi: page }) => {
   test.setTimeout(90_000);
   await mockPhotoTiles(page);
   await openCity(page);
 
-  const sun = page.locator('#sun-sheet');
-  await expect(sun).toBeHidden();
+  await expect(page.locator('#sun-button')).toBeHidden();
+  await expect(page.locator('#mode-ai-toggle')).toBeHidden();
+  await page.locator('#mode-3d-toggle').click();
+  await expect(page.locator('body')).toHaveClass(/three-mode-active/, { timeout: 25_000 });
+  await expect(page.locator('#mode-ai-toggle')).toBeHidden();
   await page.locator('#sun-button').click();
-  await expect(sun.locator('#sun-enabled')).toBeHidden();
-  await sun.getByRole('button', { name: 'Switch to 3D model to use this' }).press('Enter');
-  await expect(sun.locator('#sun-enabled')).toBeVisible({ timeout: 25_000 });
+  const sun = page.locator('#sun-sheet');
+  await expect(sun.locator('#sun-enabled')).toBeVisible();
   await sun.getByRole('button', { name: 'Close' }).click();
 
   await page.locator('#mode-realistic-toggle').click();
   await expect(page.locator('body')).toHaveClass(/realistic-mode-active/, { timeout: 25_000 });
+  await expect(page.locator('#sun-button')).toBeHidden();
+  await expect(page.locator('#mode-ai-toggle')).toBeVisible();
   await page.locator('#compare-button').click();
   const compare = page.locator('#compare-sheet');
   await expect(compare.locator('#planning-compare-enable')).toBeHidden();

@@ -280,9 +280,11 @@ palette is the legend beside each tick.
   Below the three roles sit **Highlight by use**, **Facades** and **Floor plans**.
 - **Layers** groups the surrounding map and scene by subject (Base map, Parcels, Parcel blocks,
   Parks and squares, Roads, Schelling plan, Scenery and sound), with a quiet link to **Buildings and
-  zoning** at its foot. The same layer headings and utility launchers are available in all views.
-  A mode-specific section or sheet opens with a **Switch to [view] to use this** button that opens
-  its controls in the target view. Photo parcel boundaries sit under **Parcels**.
+  zoning** at its foot. The same layer headings are available in all views. A mode-specific
+  section or sheet opens with a **Switch to [view] to use this** button that opens its controls in
+  the target view. Photo parcel boundaries sit under **Parcels**.
+- The view-bound buttons on the mode strip show only where they work, each in its own fixed slot:
+  **Sun** and **Walk** in Model, the **AI render** wand in Photo.
 - A visitor can search for a place or parcel, select a parcel on the 2D map, or click open ground
   and choose **Draw a parcel**. Selecting a parcel opens its tools under **Actions**.
   **Lists → Designs** shows the newest designs first. **Filters** also offers sorting by title.

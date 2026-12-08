@@ -59,14 +59,15 @@ class FakeElement {
     getClientRects() { return this.hidden ? [] : [{}]; }
 }
 
-function bootMapShell({ phone = false, editors = null } = {}) {
+function bootMapShell({ phone = false, editors = null, extraModeControls = [], walkUrl = null } = {}) {
     const documentListeners = new Map();
     const body = new FakeElement();
     body.style = new FakeStyle();
     const modes = [
         new FakeElement({ id: 'two-d', attributes: { 'data-map-modes': '2d' } }),
         new FakeElement({ id: 'three-d', attributes: { 'data-map-modes': '3d' }, hidden: true }),
-        new FakeElement({ id: 'photo', attributes: { 'data-map-modes': 'photo' }, hidden: true })
+        new FakeElement({ id: 'photo', attributes: { 'data-map-modes': 'photo' }, hidden: true }),
+        ...extraModeControls
     ];
     const measureSheet = new FakeElement({ id: 'measurement-sheet', classes: ['map-sheet'], attributes: { 'data-map-modes': '2d' }, hidden: true });
     const activitySheet = new FakeElement({ id: 'activity-sheet', classes: ['map-sheet', 'map-sheet--dock'], hidden: true });
@@ -114,7 +115,8 @@ function bootMapShell({ phone = false, editors = null } = {}) {
         CustomEvent: FakeCustomEvent,
         innerWidth: 1200,
         innerHeight: 800,
-        matchMedia: () => ({ matches: phone }),
+        CityConfigManager: { getWalkConfig: () => (walkUrl ? { url: walkUrl } : null) },
+        matchMedia: () => ({ matches: phone, addEventListener() {} }),
         requestAnimationFrame: callback => callback(),
         addEventListener(type, listener) {
             const listeners = windowListeners.get(type) || [];
@@ -187,6 +189,26 @@ describe('MapShell mode capabilities', () => {
         shell.syncModeAvailability();
         expect(modes.map(control => control.hidden)).toEqual([true, true, false]);
         expect(nav.every(button => button.disabled === false)).toBe(true);
+    });
+
+    it('shows Sun and Walk only in model view and the AI render only in photo view, in every city', () => {
+        const $ = load(fs.readFileSync(path.join(FRONTEND, 'index.html'), 'utf8'));
+        const fromMarkup = id => new FakeElement({ id, attributes: $('#' + id).attr(), hidden: $('#' + id).attr('hidden') !== undefined });
+        const visibleIn = walkUrl => {
+            const controls = ['sun-button', 'mode-ai-toggle', 'mode-walk-toggle'].map(fromMarkup);
+            const { win, body } = bootMapShell({ extraModeControls: controls, walkUrl });
+            const shown = {};
+            for (const [mode, cls] of [['2d', null], ['model', 'three-mode-active'], ['photo', 'realistic-mode-active']]) {
+                body.classList.remove('three-mode-active');
+                body.classList.remove('realistic-mode-active');
+                if (cls) body.classList.add(cls);
+                win.MapShell.syncModeAvailability();
+                shown[mode] = controls.filter(control => !control.hidden).map(control => control.id);
+            }
+            return shown;
+        };
+        expect(visibleIn('/walk/')).toEqual({ '2d': [], model: ['sun-button', 'mode-walk-toggle'], photo: ['mode-ai-toggle'] });
+        expect(visibleIn(null)).toEqual({ '2d': [], model: ['sun-button'], photo: ['mode-ai-toggle'] });
     });
 
     // Coverage follows the sheet's actual top edge: half-height sheets leave map visible, while

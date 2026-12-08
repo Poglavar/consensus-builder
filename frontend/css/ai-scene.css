@@ -1,4 +1,4 @@
-/* AI photorealistic render: the mode-switching launcher and the render dialog.
+/* AI photorealistic render: its photo-view button and the render dialog.
    The button is map chrome (map-shell-button) in slot 6 of the left-edge mode strip — the ladder
    and the rule that a button never changes slot live at the top of map.css. The dialog wears the
    cb-dialog primitive (css/primitives.css: overlay, card, header, close, footer, phone sheet); the

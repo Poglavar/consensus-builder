@@ -758,8 +758,7 @@ details[data-mode-unavailable] > .sheet-section-body,
     display: none;
 }
 
-[data-mode-unavailable][inert],
-[data-mode-launch][data-mode-unavailable] { opacity: .65; }
+[data-mode-unavailable][inert] { opacity: .65; }
 
 #measurement-view-button {
     position: absolute;

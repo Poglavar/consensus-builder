@@ -908,9 +908,9 @@
       "markup": "<input type=\"range\" id=\"agent-city-slider\" class=\"buildout-clock__slider\" min=\"0\" max=\"0\" step=\"1\" value=\"0\" aria-label=\"Execution day\" data-i18n-key=\"agentCity.day\" data-i18n-attr=\"aria-label\">"
     },
     {
-      "id": "control-e050de66df14df-1",
+      "id": "control-890760edd1e213-1",
       "source": "index.html",
-      "markup": "<button id=\"mode-walk-toggle\" class=\"map-shell-button map-mode-walk-btn\" data-mode-launch=\"3d\" title=\"Take a walk through your changes\" aria-label=\"Take a walk through your changes\" data-i18n-key=\"threeMode.toggle.walk\" data-i18n-attr=\"title,aria-label\" hidden>",
+      "markup": "<button id=\"mode-walk-toggle\" class=\"map-shell-button map-mode-walk-btn\" data-map-modes=\"3d\" title=\"Take a walk through your changes\" aria-label=\"Take a walk through your changes\" data-i18n-key=\"threeMode.toggle.walk\" data-i18n-attr=\"title,aria-label\" hidden>",
       "interaction": "click",
       "controlType": "button"
     },
@@ -922,9 +922,9 @@
       "controlType": "button"
     },
     {
-      "id": "control-9aee5573865a5c-1",
+      "id": "control-fd942f3a901d1a-1",
       "source": "index.html",
-      "markup": "<button type=\"button\" id=\"sun-button\" class=\"map-shell-button map-utility-button\" data-sheet-target=\"sun-sheet\" aria-controls=\"sun-sheet\" aria-expanded=\"false\" data-sun=\"day\" title=\"Sun and shadows\" aria-label=\"Sun and shadows\" data-i18n-key=\"threeMode.sun.title\" data-i18n-attr=\"title,aria-label\">",
+      "markup": "<button type=\"button\" id=\"sun-button\" class=\"map-shell-button map-utility-button\" data-map-modes=\"3d\" data-sheet-target=\"sun-sheet\" aria-controls=\"sun-sheet\" aria-expanded=\"false\" data-sun=\"day\" title=\"Sun and shadows\" aria-label=\"Sun and shadows\" data-i18n-key=\"threeMode.sun.title\" data-i18n-attr=\"title,aria-label\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -950,9 +950,9 @@
       "controlType": "button"
     },
     {
-      "id": "control-84a4595c26e783-1",
+      "id": "control-fc2b5098292d23-1",
       "source": "index.html",
-      "markup": "<button id=\"mode-ai-toggle\" class=\"map-shell-button map-mode-ai-btn\" data-mode-launch=\"photo\" title=\"AI photorealistic render\" aria-label=\"AI photorealistic render\" data-i18n-key=\"threeMode.toggle.ai\" data-i18n-attr=\"title,aria-label\" hidden>",
+      "markup": "<button id=\"mode-ai-toggle\" class=\"map-shell-button map-mode-ai-btn\" data-map-modes=\"photo\" title=\"AI photorealistic render\" aria-label=\"AI photorealistic render\" data-i18n-key=\"threeMode.toggle.ai\" data-i18n-attr=\"title,aria-label\" hidden>",
       "interaction": "click",
       "controlType": "button"
     },

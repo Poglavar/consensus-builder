@@ -1,6 +1,6 @@
-// The AI renderer consumes a photoreal scene, but its mode-strip tile is a launcher in every view: outside
-// photo mode a click switches to Photo first (map-mode-loader.js launchInMode, map-shell.js
-// data-mode-launch). Exercise the actual updateModeButtonStates function with small DOM controls.
+// Mode-strip tile state painted by three-mode.js updateModeButtonStates (loading spinners). Which
+// view shows the AI, Sun and Walk buttons is map-shell.js's job (frontend-map-shell-capabilities.test.js).
+// Exercise the actual updateModeButtonStates function with small DOM controls.
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
@@ -39,14 +39,6 @@ function paintStrip(mode, extra = {}, { sceneWork = false } = {}) {
     paint();
     return buttons;
 }
-
-const update = mode => paintStrip(mode).get('mode-ai-toggle');
-
-describe('AI mode-strip visibility', () => {
-    it('leaves the AI launcher visible and enabled in 2D, Model and Photo', () => {
-        for (const mode of ['2d', 'model', 'photo']) expect(update(mode)).toMatchObject({ hidden: false, disabled: false });
-    });
-});
 
 describe('2D tile while cadastral parcels load', () => {
     it('spins the 2D tile in every view while parcels load, and only then', () => {
