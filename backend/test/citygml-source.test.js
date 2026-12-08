@@ -123,30 +123,6 @@ describe('createCityGmlSource', () => {
         expect(result.footprints.map(f => f.height_m).sort()).toEqual([3.78, 4.6]);
     });
 
-    it('reads one sheet at a time across sources, so parallel requests cannot stack their parsing memory', async () => {
-        let active = 0, most = 0;
-        const config = {
-            ...WIEN_LOD2,
-            readSheet: async (sheet, { fetchImpl }) => {
-                active++; most = Math.max(most, active);
-                try { return await WIEN_LOD2.readSheet(sheet, { fetchImpl }); } finally { active--; }
-            }
-        };
-        const a = createCityGmlSource(config, { fetchImpl: fakeFetch({ '096076': gml }), log: quiet });
-        const b = createCityGmlSource(config, { fetchImpl: fakeFetch({ '096076': gml }), log: quiet });
-        const [ra, rb] = await Promise.all([a.near(point, 60), b.near(point, 60)]);
-        expect(most).toBe(1);
-        expect(ra.count).toBe(2);
-        expect(rb.count).toBe(2);
-    });
-
-    it('keeps reading sheets after one fails', async () => {
-        const broken = createCityGmlSource(WIEN_LOD2, { fetchImpl: fakeFetch({ '096076': 500 }), log: quiet });
-        await expect(broken.near(point, 10)).rejects.toThrow(/HTTP 500/);
-        const working = createCityGmlSource(WIEN_LOD2, { fetchImpl: fakeFetch({ '096076': gml }), log: quiet });
-        expect((await working.near(point, 10)).count).toBeGreaterThan(0);
-    });
-
     it('fails when a sheet cannot be read, and marks a box with too many sheets partial', async () => {
         const broken = createCityGmlSource(WIEN_LOD2, { fetchImpl: fakeFetch({ '096076': 500 }), log: quiet });
         await expect(broken.near(point, 10)).rejects.toThrow(/HTTP 500/);

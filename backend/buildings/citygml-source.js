@@ -15,17 +15,6 @@ const { createFootprintProvider } = require('../../frontend/js/footprint-provide
 const MAX_SHEETS = 16;
 const SHEET_CACHE = 64;
 
-// Sheets are read one at a time in this process, across every city source. Reading one unzips and
-// parses 30-40 MB of XML, a transient 300-400 MB; four Berlin sheets read in parallel peaked at
-// 1.07 GB and pm2 killed the API at its 1 GB cap (2026-12-08, 134 such kills in two weeks). Parsing
-// is single-threaded, so reading in parallel saved almost no time. Cached sheets do not wait.
-let sheetReads = Promise.resolve();
-export function oneSheetAtATime(read) {
-    const run = sheetReads.then(read, read);
-    sheetReads = run.catch(() => {});
-    return run;
-}
-
 // The sheets "x_y" (lower-left corner in km) of a grid of `km`-kilometre sheets under a box in metres.
 export function kmSheets([minX, minY, maxX, maxY], km = 1) {
     const ids = [];
@@ -60,7 +49,7 @@ export function createCityGmlSource(config, { fetchImpl = fetch, log = console }
             sheets.delete(sheet); sheets.set(sheet, entry);
             return entry;
         }
-        const entry = oneSheetAtATime(async () => {
+        const entry = (async () => {
             const started = Date.now();
             const records = (await config.readSheet(sheet, { fetchImpl }))
                 .map(building => buildingRecord(building, (x, y) => toLngLat.forward([x, y]),
@@ -68,7 +57,7 @@ export function createCityGmlSource(config, { fetchImpl = fetch, log = console }
                 .filter(Boolean);
             log.log(`[${new Date().toISOString()}] [${config.id}] sheet ${sheet}: ${records.length} buildings in ${Date.now() - started} ms`);
             return records;
-        });
+        })();
         sheets.set(sheet, entry);
         if (sheets.size > (config.sheetCache || SHEET_CACHE)) sheets.delete(sheets.keys().next().value);
         entry.catch(() => sheets.delete(sheet));
