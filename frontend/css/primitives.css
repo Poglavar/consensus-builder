@@ -661,7 +661,8 @@ textarea {
     overflow: hidden;
 }
 
-.cb-banner-stack:empty {
+/* js/ui/banner-stack.js sets [hidden] while no banner in the stack is showing. */
+.cb-banner-stack[hidden] {
     display: none;
 }
 
