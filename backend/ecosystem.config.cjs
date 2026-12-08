@@ -17,6 +17,14 @@ module.exports = {
     kill_timeout: 15000,
     listen_timeout: 10000,
     max_memory_restart: '1G',
+    // V8's own heap limit, kept under max_memory_restart. On this 16 GB host V8 defaults to a ~4.2 GB
+    // heap, so it felt no pressure to collect at 1 GB and pm2 killed the API instead: 134 memory
+    // kills in two weeks to 2026-12-08, one a 20-minute loop. Replaying 11-25's Alatau planning
+    // requests locally peaked at 866-900 MB with the default and 547 MB with a 600 MB heap, the
+    // garbage collected rather than held. RSS runs ~300 MB above the heap here (native memory,
+    // external strings), so 700 MB leaves that headroom under the 1 GB cap. In node_args, not
+    // NODE_OPTIONS, so the API's own child processes keep Node's default.
+    node_args: ['--max-old-space-size=700'],
     env: {
       NODE_ENV: 'production',
       API_PORT: 3000,
