@@ -27,7 +27,8 @@
         return MONITOR_LIST_ROUTE_REGEX.test(window.location.pathname);
     }
 
-    // Open the list of monitored areas, as its command in the Activity sheet does.
+    // Open the list of monitored areas (Watched areas in the Activity sheet), for /monitors/ and a
+    // monitor panel's "List other monitors".
     function showMonitorList() {
         const commands = global.UiCommands;
         if (!commands) throw new Error('AreaMonitorRouting: UiCommands is not loaded; the monitor list cannot open.');
@@ -156,9 +157,6 @@
     function closeMonitor(options = {}) {
         if (global.AreaMonitorUI) {
             global.AreaMonitorUI.removeDetailPanel();
-            if (typeof global.AreaMonitorUI.removeMonitorListModal === 'function') {
-                global.AreaMonitorUI.removeMonitorListModal();
-            }
         }
         if (global.AreaMonitorMap) {
             if (typeof global.AreaMonitorMap.clearActiveMonitor === 'function') {
@@ -218,7 +216,8 @@
         getBasePath,
         openMonitor,
         parseMonitorRoute,
-        loadMonitor
+        loadMonitor,
+        showMonitorList
     };
 
 })(typeof window !== 'undefined' ? window : globalThis);

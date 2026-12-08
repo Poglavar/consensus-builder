@@ -57,7 +57,7 @@ test('Cancel on a completed watched area discards the unsaved monitor', async ({
   await expect(page.locator('body')).not.toHaveClass(/area-monitor-creation-active/);
 });
 
-test('a watched area copies its route and opens and closes the other-area list', async ({ mockApi: page, context }) => {
+test('a watched area copies its route and opens the Watched areas list, where another area opens', async ({ mockApi: page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await installAreaMonitorSpaFallback(page);
   await page.goto('/monitors/1?city=zg', { waitUntil: 'domcontentloaded' });
@@ -66,21 +66,14 @@ test('a watched area copies its route and opens and closes the other-area list',
   await panel.locator('#am-share').click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(new URL('/monitors/1', page.url()).href);
   await panel.locator('#am-list-others').click();
-  const list = page.locator('#area-monitor-list-modal');
+  const list = page.locator('#activity-watched-areas-list');
   await expect(list).toBeVisible();
   await expect(list).toContainText('Vukovarska Corridor');
-  await list.locator('#am-list-close').click();
-  await expect(list).toHaveCount(0);
   await expect(panel).toBeVisible();
 
-  await panel.locator('#am-list-others').click();
-  const other = page.locator('#area-monitor-list-modal .area-monitor-list-item')
-    .filter({ hasText: 'Vukovarska Corridor' });
-  await expect(other).toHaveRole('button');
-  await other.click();
+  await list.getByRole('button', { name: 'Open Vukovarska Corridor', exact: true }).click();
   await expect(page).toHaveURL(/\/monitors\/2$/);
   await expect(page.locator('#area-monitor-detail-panel')).toContainText('Vukovarska Corridor');
-  await expect(page.locator('#area-monitor-list-modal')).toHaveCount(0);
 });
 
 test('the expanded technical status buttons copy the log and follow a proposal entry', async ({ mockApi: page, context }) => {

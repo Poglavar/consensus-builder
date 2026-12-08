@@ -157,7 +157,6 @@ test.describe('Area monitor @features', () => {
     await expect(page).toHaveURL(/\/monitors\/1$/);
     expect(await page.evaluate(() => (window as any).CityConfigManager.getCurrentCityId())).toBe('zagreb');
     await expect(page.locator('#area-monitor-detail-panel')).toBeVisible();
-    await expect(page.locator('#area-monitor-list-modal')).toHaveCount(0);
     // On a phone the sheet folds away so the selected area has the map.
     await expect(page.locator('#activity-sheet')).toBeHidden();
   });
@@ -213,6 +212,5 @@ test.describe('Area monitor @features', () => {
     await prompt.getByRole('button', { name: /cancel/i }).click();
     await expectRoute(page, '/', 'bg');
     await expect(page.locator('#area-monitor-detail-panel')).toHaveCount(0);
-    await expect(page.locator('#area-monitor-list-modal')).toHaveCount(0);
   });
 });

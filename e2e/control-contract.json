@@ -3522,11 +3522,6 @@
       "controlType": "button"
     },
     {
-      "id": "control-1d2549f6062953-1",
-      "source": "js/area-monitor/ui.js",
-      "markup": "document.createElement(besideMap ? 'div' : 'button')"
-    },
-    {
       "id": "control-3b4d6be3e033f3-1",
       "source": "js/area-monitor/ui.js",
       "markup": "document.createElement('input')",
@@ -3575,13 +3570,6 @@
           "includes": "<input type=\"email\" placeholder=\"${escapeAttr(lblSubPlaceholder)}\" disabled\n                        class=\"area-monitor-detail-subscribe__input\" />"
         }
       ]
-    },
-    {
-      "id": "control-3b4d6be3e033f3-2",
-      "source": "js/area-monitor/ui.js",
-      "markup": "document.createElement('input')",
-      "interaction": "change",
-      "controlType": "input"
     },
     {
       "id": "control-10d4b3da5d3c0b-1",

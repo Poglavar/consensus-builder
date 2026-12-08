@@ -162,7 +162,7 @@
         if (!panel.id) panel.id = `mobile-sheet-${++sequence}`;
         const handle = makeHandle(win, panel, Boolean(options.minimize));
         panel.classList.add('mobile-sheet-ready');
-        if (options.expanded || panel.matches?.('.map-sheet--dock, #settings-sheet, .cb-dialog--lg, .cb-dialog--xl, .cb-dialog--fixed, .proposal-modal-content, .lens-modal, .agreement-list-dialog, .area-monitor-list-modal') || panel.querySelector('form')) panel.classList.add('mobile-sheet-expanded');
+        if (options.expanded || panel.matches?.('.map-sheet--dock, #settings-sheet, .cb-dialog--lg, .cb-dialog--xl, .cb-dialog--fixed, .proposal-modal-content, .lens-modal, .agreement-list-dialog') || panel.querySelector('form')) panel.classList.add('mobile-sheet-expanded');
         const close = () => {
             if (options.close) return options.close();
             if (panel.id === 'click-stack') return win.ClickStack?.close();

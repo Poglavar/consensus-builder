@@ -249,18 +249,13 @@
         return monitors;
     }
 
-    // One watched area. In the centred "other monitors" dialog it is a cb-option row
-    // (css/primitives.css) that opens the area. Beside the map (the Activity sheet) it is an
-    // object-list item (docs/design-language.md, "Object lists"): a click on it never opens
-    // anything, its arrow does. The list's summaries carry no outline, so the row shows none.
-    function createMonitorListItem(monitor, { besideMap = false } = {}) {
+    // One watched area in the Activity sheet's list, an object-list item (docs/design-language.md,
+    // "Object lists"): a click on it never opens anything, its arrow does. The list's summaries
+    // carry no outline, so the row shows none.
+    function createMonitorListItem(monitor) {
         const label = monitor.name || `Area ${monitor.id}`;
-        const item = document.createElement(besideMap ? 'div' : 'button');
-        if (besideMap) item.className = 'area-monitor-list-row area-monitor-list-item';
-        else {
-            item.type = 'button';
-            item.className = 'cb-option area-monitor-list-item';
-        }
+        const item = document.createElement('div');
+        item.className = 'area-monitor-list-row area-monitor-list-item';
         const icon = document.createElement('i');
         icon.className = 'cb-option__icon fa-solid fa-draw-polygon';
         icon.setAttribute('aria-hidden', 'true');
@@ -276,11 +271,8 @@
         const createdLabel = formatMonitorDate(monitor.createdAt);
         meta.textContent = [parcelText, createdLabel].filter(Boolean).join(' · ');
         text.append(name, meta);
-        item.append(icon, text);
-        if (besideMap) {
-            item.append(global.ObjectList.openButton(document, label, global, {
-                className: 'area-monitor-list-row__open', onOpen: () => openMonitorFromList(monitor.id) }));
-        } else item.addEventListener('click', () => openMonitorFromList(monitor.id));
+        item.append(icon, text, global.ObjectList.openButton(document, label, global, {
+            className: 'area-monitor-list-row__open', onOpen: () => openMonitorFromList(monitor.id) }));
         return item;
     }
 
@@ -332,7 +324,7 @@
             const list = document.createElement('div');
             list.className = 'area-monitor-list-items';
             const records = monitors.map(monitor => {
-                const item = createMonitorListItem(monitor, { besideMap: true });
+                const item = createMonitorListItem(monitor);
                 item.dataset.monitorName = String(monitor.name || `Area ${monitor.id}`).toLowerCase();
                 list.appendChild(item);
                 return item;
@@ -394,7 +386,6 @@
 
     function showDetailPanel(data) {
         removeDetailPanel();
-        removeMonitorListModal();
 
         const { monitor, parcels, summary, acquisition } = data;
         const acquiredCount = Number.isFinite(summary.cityOwned) ? summary.cityOwned : (summary.governmentOwned || 0);
@@ -500,8 +491,9 @@
 
         setMinimized(false);
 
+        // The same list /monitors/ opens: Watched areas in the Activity sheet.
         document.getElementById('am-list-others').addEventListener('click', () => {
-            showMonitorListModal();
+            global.AreaMonitorRouting.showMonitorList();
         });
 
         document.getElementById('am-share').addEventListener('click', () => {
@@ -525,16 +517,6 @@
         return CbFormat.formatDate(dateValue);
     }
 
-    // The "other monitors" list: the shared dialog (js/ui/dialogs.js). Its card keeps the
-    // area-monitor-list-modal id and its close button am-list-close, which the tests address.
-    let monitorListDialog = null;
-
-    function removeMonitorListModal() {
-        const dialog = monitorListDialog;
-        monitorListDialog = null;
-        if (dialog) dialog.close();
-    }
-
     function isMobileViewport() {
         return typeof window !== 'undefined' && window.innerWidth < 768;
     }
@@ -545,96 +527,8 @@
             return;
         }
 
-        removeMonitorListModal();
-
         // Fold the Activity sheet away on phones so the selected area has the map.
         if (global.MapShell) global.MapShell.closeSheets();
-    }
-
-    async function showMonitorListModal() {
-        removeMonitorListModal();
-
-        const lblTitle = t('sidebar.areaMonitor.listModalTitle') || 'Monitored areas';
-        const lblLoading = t('sidebar.areaMonitor.listLoading') || 'Loading monitored areas...';
-        const lblEmpty = t('sidebar.areaMonitor.listEmpty') || 'No monitored areas yet.';
-        const lblError = t('sidebar.areaMonitor.listError') || 'Failed to load monitored areas.';
-        const lblFilterPlaceholder = t('sidebar.areaMonitor.listFilterPlaceholder') || 'Filter by name';
-        const lblFilterEmpty = t('sidebar.areaMonitor.listFilterEmpty') || 'No monitors match the filter.';
-
-        // The title and filter stay at the top; only the list scrolls. The dialog keeps one height
-        // (css/area-monitor-list.css) so it does not move as the filter shortens the list.
-        const filterInput = document.createElement('input');
-        filterInput.id = 'am-list-filter';
-        filterInput.type = 'search';
-        filterInput.className = 'area-monitor-list-filter';
-        filterInput.autocomplete = 'off';
-        filterInput.placeholder = lblFilterPlaceholder;
-        filterInput.setAttribute('aria-label', lblFilterPlaceholder);
-        filterInput.hidden = true;
-
-        const content = document.createElement('div');
-        content.id = 'am-list-content';
-        content.className = 'area-monitor-list-items';
-        renderInlineMonitorMessage(content, lblLoading);
-
-        const dialogApi = global.CbDialog.open({
-            title: lblTitle,
-            size: 'md',
-            className: 'area-monitor-list-modal',
-            bodyClassName: 'area-monitor-list-modal__body',
-            body: [filterInput, content],
-            onClose: () => { if (monitorListDialog === dialogApi) monitorListDialog = null; }
-        });
-        if (!dialogApi) return;
-        monitorListDialog = dialogApi;
-        dialogApi.dialog.id = 'area-monitor-list-modal';
-        const closeButton = dialogApi.header && dialogApi.header.querySelector('.close-circle-btn');
-        if (closeButton) closeButton.id = 'am-list-close';
-
-        try {
-            const monitors = await fetchAreaMonitorList();
-            if (monitorListDialog !== dialogApi) return;
-
-            if (!monitors.length) {
-                renderInlineMonitorMessage(content, lblEmpty);
-                return;
-            }
-
-            // Show the filter now that there is a list to filter. Filtering hides rows with the
-            // hidden attribute, so the per-item click listeners stay wired across passes.
-            content.replaceChildren();
-            filterInput.hidden = false;
-            filterInput.focus();
-
-            const itemRecords = [];
-            const noMatchEl = document.createElement('div');
-            noMatchEl.id = 'am-list-no-match';
-            noMatchEl.className = 'area-monitor-list-message';
-            noMatchEl.hidden = true;
-            noMatchEl.textContent = lblFilterEmpty;
-
-            monitors.forEach(monitor => {
-                const item = createMonitorListItem(monitor);
-                content.appendChild(item);
-                itemRecords.push({ element: item, name: (monitor.name || `Area ${monitor.id}`).toLowerCase() });
-            });
-            content.appendChild(noMatchEl);
-
-            filterInput.addEventListener('input', () => {
-                const query = filterInput.value.trim().toLowerCase();
-                let matchCount = 0;
-                itemRecords.forEach(({ element, name }) => {
-                    const matches = !query || name.includes(query);
-                    element.hidden = !matches;
-                    if (matches) matchCount += 1;
-                });
-                noMatchEl.hidden = matchCount > 0;
-            });
-        } catch (error) {
-            if (monitorListDialog !== dialogApi) return;
-            renderInlineMonitorMessage(content, lblError, 'error');
-            console.error('Failed to load area monitor list:', error);
-        }
     }
 
     // --- Utils ---
@@ -888,8 +782,6 @@
         removeCreationPanel,
         showDetailPanel,
         removeDetailPanel,
-        showMonitorListModal,
-        removeMonitorListModal,
         fetchAreaMonitor,
         showToast
     };

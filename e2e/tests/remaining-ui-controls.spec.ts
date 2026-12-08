@@ -325,7 +325,7 @@ test.describe('Remaining UI controls @features', () => {
     await expect(activity).toContainText('Choose an actor to see its activity.');
   });
 
-  test('both watched-area name filters narrow their real lists', async ({ mockApi: page }) => {
+  test('the watched-area name filter narrows the list, also when a monitor opens it', async ({ mockApi: page }) => {
     await openCity(page);
     await page.locator('#activity-button').click();
     await page.locator('#activity-watched-tab').click();
@@ -343,15 +343,16 @@ test.describe('Remaining UI controls @features', () => {
     await page.goto('/monitors/1?city=zg', { waitUntil: 'domcontentloaded' });
     const detail = page.locator('#area-monitor-detail-panel');
     await expect(detail).toBeVisible();
+    // A monitor's "List other monitors" opens the same Watched areas list.
     await detail.locator('#am-list-others').click();
-    const modal = page.locator('#area-monitor-list-modal');
-    const modalFilter = modal.locator('#am-list-filter');
-    await expect(modalFilter).toBeVisible();
-    await modalFilter.fill('jarunski');
-    await expect(modal.locator('.area-monitor-list-item:not([hidden])')).toHaveCount(1);
-    await expect(modal.locator('.area-monitor-list-item:not([hidden])')).toContainText('Zapadni Jarunski Most');
-    await modalFilter.fill('unmatched');
-    await expect(modal.locator('#am-list-no-match')).toBeVisible();
+    const sheetList = page.locator('#activity-watched-areas-list');
+    const sheetFilter = sheetList.locator('.area-monitor-list-filter');
+    await expect(sheetFilter).toBeVisible();
+    await sheetFilter.fill('jarunski');
+    await expect(sheetList.locator('.area-monitor-list-item:not([hidden])')).toHaveCount(1);
+    await expect(sheetList.locator('.area-monitor-list-item:not([hidden])')).toContainText('Zapadni Jarunski Most');
+    await sheetFilter.fill('unmatched');
+    await expect(sheetList.locator('.area-monitor-list-message:not([hidden])')).toContainText('No monitors match');
   });
 
   test('anchor dialog checkboxes determine which parcels are submitted', async ({ mockApi: page }) => {
