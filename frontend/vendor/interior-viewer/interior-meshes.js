@@ -1,4 +1,4 @@
-/* InteriorMeshes 1.25.0 — generated from the interior-viewer repository; do not edit. */
+/* InteriorMeshes 1.29.6 — generated from the interior-viewer repository; do not edit. */
 var InteriorGeometryDependency = typeof module === "object" && module.exports ? require("./interior-geometry.js") : globalThis.InteriorGeometry;
 "use strict";
 var InteriorMeshes = (() => {

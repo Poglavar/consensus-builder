@@ -1,4 +1,4 @@
-/* InteriorHover 1.25.0 — generated from the interior-viewer repository; do not edit. */
+/* InteriorHover 1.29.6 — generated from the interior-viewer repository; do not edit. */
 "use strict";
 var InteriorHover = (() => {
   var __getOwnPropNames = Object.getOwnPropertyNames;
