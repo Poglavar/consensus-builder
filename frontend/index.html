@@ -147,8 +147,10 @@
          file cannot be. If this 404s the deploy is broken, and it should fail loudly. -->
     <script src="vendor/proj4-2.21.0/proj4.js"></script>
 
-    <!-- Turf.js for geometric calculations -->
-    <script src="vendor/turf-6.5.0/turf.min.js"></script>
+    <!-- Turf.js for geometric calculations: the one vendored library built here rather than copied from npm's dist
+         (scripts/build-turf-bundle.mjs): only the functions the frontend calls, with the polygon-clipping npm installs
+         and the backend tests run, not the older one inside turf 6.5.0's published turf.min.js. -->
+    <script src="vendor/turf-6.5.0-polygon-clipping-0.15.7/turf.min.js"></script>
 
     <!-- Viewport-safe layout helpers -->
     <script>
