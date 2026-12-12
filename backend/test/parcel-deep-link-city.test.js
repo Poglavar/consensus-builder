@@ -391,7 +391,7 @@ describe('a link to a parcel a design made', () => {
     const FORMED = `${CADASTRAL}#design-bafkreiexample-3`;
     const NAMES = ['location', 'CadastralParcelRepository', 'LiveParcelFabric', 'ParcelPresenter', 'selectParcel', 'updateStatus', 'ParcelGroundFallback'];
 
-    async function open({ live }) {
+    async function open({ live, address = FORMED, origin }) {
         const previous = Object.fromEntries(NAMES.map(name => [name, globalThis[name]]));
         const ensureIds = vi.fn(async () => ({ status: 'ready', features: [{ geometry: { coordinates: [[[16.0113, 45.7862]]] } }] }));
         const seen = { ensureIds, select: vi.fn(), status: vi.fn(), fallback: vi.fn() };
@@ -402,13 +402,13 @@ describe('a link to a parcel a design made', () => {
         Object.assign(globalThis, {
             location: { pathname: '', search: '' },
             CadastralParcelRepository: { ensureIds },
-            LiveParcelFabric: { get: () => null },
-            ParcelPresenter: { getLayer: id => (live && id === FORMED ? layer : null), resolveLiveLayers: () => [], getIdForLayer: () => FORMED },
+            LiveParcelFabric: { get: () => null, cadastreIdsForParcelIds: () => origin ? [origin] : [] },
+            ParcelPresenter: { getLayer: id => (live && id === address ? layer : null), resolveLiveLayers: () => [], getIdForLayer: () => address },
             selectParcel: seen.select, updateStatus: seen.status,
             ParcelGroundFallback: { onGroundUnavailable: seen.fallback }
         });
         try {
-            await route.handleParcelRouteFromUrl(FORMED, 'actions');
+            await route.handleParcelRouteFromUrl(address, 'actions');
         } finally {
             NAMES.forEach(name => { if (previous[name] === undefined) delete globalThis[name]; else globalThis[name] = previous[name]; });
             [city, error, log].forEach(spy => spy.mockRestore());
@@ -423,6 +423,16 @@ describe('a link to a parcel a design made', () => {
         expect(seen.select).toHaveBeenCalledWith(FORMED);
         expect(seen.fallback).not.toHaveBeenCalled();
         expect(seen.status).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        [`${FORMED}#design-next-1`, undefined, CADASTRAL],
+        [`${CADASTRAL}#source`, undefined, `${CADASTRAL}#source`],
+        [FORMED, 'HR-335550-1908/1', 'HR-335550-1908/1']
+    ])('keeps the selection for %s while looking up its explicit source or cold address', async (address, origin, expected) => {
+        const seen = await open({ live: true, address, origin });
+        expect(seen.ensureIds.mock.calls.map(call => call[0])).toContainEqual([expected]);
+        expect(seen.select).toHaveBeenCalledWith(address);
     });
 
     it('says the design is not applied, and offers no other ground, when the parcel is not live', async () => {

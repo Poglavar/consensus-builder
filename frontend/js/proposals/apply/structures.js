@@ -11,6 +11,16 @@
         return kind !== 'station';
     }
 
+    // Footprint readers union both geometry fields. Keep them on the same side of the
+    // road cut for parent lookup, without changing either authored field.
+    function structureGroundRecord(record, geometry) {
+        return {
+            ...record,
+            ...(record.geometry ? { geometry } : {}),
+            structureProposal: { ...record.structureProposal, geometry }
+        };
+    }
+
     function structureGeometryPartCount(geometry) {
         const value = geometry && geometry.type === 'Feature' ? geometry.geometry : geometry;
         if (!value) return 0;
@@ -258,6 +268,7 @@
         }
     },
     structureNeedsGroundFormation,
+    structureGroundRecord,
     structureTakeContext,
     structureGeometryIsContiguous,
     async _applyStructureProposal(proposalId, proposalData, options = {}) {
@@ -372,13 +383,7 @@
             if (structureNeedsGroundFormation(kind)) {
                 // The resolver measures the record's footprint; a carved body is measured as carved
                 // (a view of the record, never written back).
-                const groundRecord = carvedByCorridors
-                    ? {
-                        ...proposalData,
-                        ...(proposalData.geometry ? { geometry } : {}),
-                        structureProposal: { ...(proposalData.structureProposal || {}), geometry }
-                    }
-                    : proposalData;
+                const groundRecord = carvedByCorridors ? structureGroundRecord(proposalData, geometry) : proposalData;
                 const liveParents = this._resolveLiveFormationParents(groundRecord, idLabel, kind, options);
                 if (!liveParents.ok) return false;
                 parentIds = liveParents.ids;

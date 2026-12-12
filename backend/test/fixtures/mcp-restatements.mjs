@@ -9,8 +9,12 @@ const read = createMcpReadTools({ apiBase: 'https://api.example', appOrigin: 'ht
 export async function restatementFixture(key) {
     const isBorovje = key.startsWith('borovje');
     const plan = isBorovje ? await (key === 'borovje-official' ? officialPlan() : urbanBlocksPlan()) : projectPlan('pionir-paron', key);
-    const path = isBorovje ? 'upu-borovje/data/parcels.geojson' : `pionir-paron/${key}/proposal.geojson`;
-    const source = JSON.parse(readFileSync(new URL(`../../../restatements/${path}`, import.meta.url))).features;
+    // The urban blocks extend beyond the official plan's survey. These are the 41
+    // /parcels/parcelIds inputs named by its browser capture, with only IDs and geometry.
+    const path = key === 'borovje-blocks' ? './borovje-blocks-parcels.geojson'
+        : isBorovje ? '../../../restatements/upu-borovje/data/parcels.geojson'
+        : `../../../restatements/pionir-paron/${key}/proposal.geojson`;
+    const source = JSON.parse(readFileSync(new URL(path, import.meta.url))).features;
     const parcels = source.filter(f => f.properties?.parcelId || f.properties?.['consensus:role'] === 'site')
         .map(f => ({ ...f, id: f.properties.parcelId || f.properties.id,
             properties: { ...f.properties, parcelId: f.properties.parcelId || f.properties.id } }));

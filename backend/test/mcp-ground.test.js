@@ -40,7 +40,13 @@ describe('headless app formation host', () => {
         expect(ground.inputs.parcels.length).toBeGreaterThan(0);
         expect(ground.outputs.length).toBeGreaterThan(1);
         expect(ground.outputs.reduce((sum, piece) => sum + piece.areaM2, 0)).toBeCloseTo(ground.inputs.parcels.reduce((sum, piece) => sum + piece.areaM2, 0), 0);
-        if (key.startsWith('borovje')) {
+        if (key === 'borovje-blocks') {
+            // The roadside park carries its polygon in both geometry fields. Re-adding the
+            // original shape after the road cut makes MCP reject the browser's valid park.
+            const captured = require('../../restatements/upu-borovje/ground/borovje-urbani-blokovi.json');
+            expect(ground.inputs.parcels.map(p => p.parcelId).sort()).toEqual(captured.inputs.map(p => p.parcelId).sort());
+            expect(ground.outputs.map(piece => piece.hash).sort()).toEqual(captured.outputs.map(piece => piece.hash).sort());
+        } else if (key === 'borovje-official') {
             const park = fixture.designs.find(d => d.content.title?.includes('park Z1-5'));
             expect(ground.outputs.some(o => o.producedBy === park.cid && o.fromParcelIds.includes('HR-335550-4302/4'))).toBe(true);
         }

@@ -69,7 +69,8 @@
                 if (!root.ProposalApplyStructures.structureNeedsGroundFormation(kind)) continue;
                 const carved = manager._groundAfterLaterCorridors(row, [row.structureProposal.geometry], options, { earlier: true });
                 if (!carved.geometries[0]) throw new Error('The corridors take the entire structure');
-                const record = { ...row, structureProposal: { ...row.structureProposal, geometry: carved.geometries[0] } };
+                const record = carved.corridorIds.length
+                    ? root.ProposalApplyStructures.structureGroundRecord(row, carved.geometries[0]) : row;
                 const parents = manager._resolveLiveFormationParents(record, row.proposalId, kind, formation);
                 if (!parents.ok) throw Object.assign(new Error(parents.message), lastFailure);
                 const formed = await manager._formStructureParcel(row.proposalId, record, record.structureProposal, carved.geometries[0], parents.ids, row.proposalId, parents.features, formation);

@@ -186,6 +186,16 @@
         global.updateStatus?.(`Could not open parcel ${parcelId}: ${message}`);
     }
 
+    // A cold link can arrive before its design has been applied. Only the documented
+    // formed-piece address supplies a register lookup hint. Never use that hint for
+    // selection, ownership or ancestry, and keep source IDs containing '#' intact.
+    function registerIdForLink(parcelId) {
+        const known = global.LiveParcelFabric?.cadastreIdsForParcelIds?.([parcelId], { allowMissing: true });
+        if (known?.length) return known[0];
+        const address = /^([^#]+)(?:#(?:[\w-]+-[1-9]\d*|[pr][a-z0-9]{1,7}))+$/.exec(parcelId);
+        return address ? address[1] : parcelId;
+    }
+
     async function handleParcelRouteFromUrl(parcelId = parseParcelIdFromUrl(), tab = global.SelectionAddress?.parcelTabFromSearch(global.location?.search)) {
         if (!parcelId) return;
 
@@ -195,9 +205,7 @@
             return;
         }
 
-        // A parcel some design made (`<cadastral id>#…`) is in no register: the register is asked for the
-        // cadastral parcel it came from, and the parcel itself is live once its design is applied.
-        const registerId = String(parcelId).split('#')[0];
+        const registerId = registerIdForLink(parcelId);
         const targetCityId = await resolveCityIdForParcel(registerId);
         const currentCityId = cityManager.getCurrentCityId();
         if (!targetCityId && citiesForParcelId(registerId).length > 1) {

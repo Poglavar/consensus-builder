@@ -273,25 +273,17 @@ describe('junctions with other records', () => {
 });
 
 describe('reproduces what the browser built', () => {
-    // The Borovje collector: the app's own footprint of the version-2 street (data/cadastral-snap.json)
-    // without the stretches version 3 drops, captured from the running app by `fit-streets.mjs --capture`
-    // (restatements/upu-borovje/data/street-footprints.json).
+    // The fitted centre lines and profiles are the inputs to the browser capture, including
+    // the realigned north-east junction. Use them independently of the captured polygon.
     const borovje = name => readFileSync(new URL(`../../restatements/upu-borovje/${name}`, import.meta.url), 'utf8');
-    const snap = JSON.parse(borovje('data/cadastral-snap.json'));
+    const fitted = JSON.parse(borovje('data/streets-fit.json'));
     const captured = JSON.parse(borovje('data/street-footprints.json')).footprints;
-    // The dropped stretches are named once, in the script that captures (importing it would run it).
-    const dropped = JSON.parse(`[${borovje('fit-streets.mjs').match(/DUPLICATE_STRETCHES = Object\.freeze\(\[(.*?)\]\)/)[1].replace(/'/g, '"')}]`);
 
     it('rebuilds the Borovje collector within millimetres of the browser\'s footprint', () => {
-        const street = snap.members.ulice;
-        const keep = street.segmentIds.map(id => !dropped.includes(id));
-        // The capture leaves a stretch of this street out; a list that no longer names one is a stale test.
-        expect(keep.filter(kept => !kept)).toHaveLength(1);
-        const segments = street.segments.filter((_, index) => keep[index]);
+        const { segments, segmentIds, segmentProfiles } = fitted.members.ulice;
+        expect(segmentIds).toHaveLength(segments.length);
         const definition = { width: 19, kind: 'road', points: segments, segments,
-            segmentIds: street.segmentIds.filter((_, index) => keep[index]),
-            segmentProfiles: Object.fromEntries(Object.entries(street.segmentProfiles).filter(([id]) => !dropped.includes(id))),
-            tunnels: [] };
+            segmentIds, segmentProfiles, tunnels: [] };
         // The capture is the app's current recipe (corridor-footprint/3: junction corners, bend wedges
         // and the transition zones where the width changes). The module must give the same land: a
         // millimetre along ~2.6 km of boundary is under 3 m², and losing more would re-cut parcels
