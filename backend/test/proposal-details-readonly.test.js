@@ -30,10 +30,10 @@ describe('proposal details authoring contract', () => {
 
     // The one in-place geometry action is a road's cross-section — the same rule as its node
     // handles — and only where proposals/road-actions-model.js says it applies.
-    it('gates the road cross-section button on RoadActionsModel and runs it through RoadActions', () => {
+    it('gates the cross-section with RoadActionsModel and gives RoadActions the button to mark busy', () => {
         expect(detailsSource).toContain("className: 'btn btn-quiet btn-cross-section'");
         expect(detailsSource).toContain("RoadActionsModel.isActionAvailable('crossSection', roadActionFacts)");
-        expect(detailsSource).toContain("onclick: `RoadActions.runAction('crossSection', RoadActions.factsFor(${inlineJsArg(proposalKey)}))`");
+        expect(detailsSource).toContain("onclick: `RoadActions.runAction('crossSection', RoadActions.factsFor(${inlineJsArg(proposalKey)}), this)`");
     });
 
     it.each(['en', 'hr', 'sr', 'es'])('%s describes click-to-place duplication', locale => {

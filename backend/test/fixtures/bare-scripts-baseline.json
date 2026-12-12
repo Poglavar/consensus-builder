@@ -7,7 +7,6 @@
   "js/centerline-animation.js",
   "js/city-config.js",
   "js/corridor-carve.js",
-  "js/corridor-editor.js",
   "js/corridor-profile.js",
   "js/corridor-render.js",
   "js/financials.js",

@@ -1351,6 +1351,26 @@ function getRoadDrawingProfile() {
     return normalized ? { strips: normalized.strips.map(strip => ({ ...strip })) } : null;
 }
 
+let openingRoadCrossSection = null;
+function openRoadDrawingCrossSectionEditor() {
+    if (!roadDrawingMode) return;
+    const drawing = roadSegments;
+    const button = document.getElementById('editRoadCrossSectionButton');
+    const request = window.openOptionalMapTool('corridorEditor', button, () => {
+        // Cancelling and starting again creates a fresh segment list, even for an empty drawing.
+        if (!roadDrawingMode || drawing !== roadSegments) return false;
+        return window.corridorEditorOpenDrawing();
+    });
+    openingRoadCrossSection = request;
+    const release = () => { if (openingRoadCrossSection === request) openingRoadCrossSection = null; };
+    request.then(release, release);
+    return request;
+}
+
+function roadCrossSectionActive() {
+    return !!openingRoadCrossSection || window.isCorridorEditorOpen?.();
+}
+
 function currentCorridorDraftCityId() {
     try {
         return window.CityConfigManager && typeof window.CityConfigManager.getCurrentCityId === 'function'
@@ -2397,6 +2417,7 @@ function afterRoadPlacement(action) {
 // but the first may still be placing — its footprint preload is async — so the finish waits for it.
 function handleRoadDoubleClick(e) {
     if (e) L.DomEvent.stopPropagation(e);
+    if (roadCrossSectionActive()) return false;
     return afterRoadPlacement(() => {
         if (!roadDrawingMode || !hasDrawableCorridor() || roadFinalizationGate.isRunning()) return false;
         return finishRoadDrawing();
@@ -2857,7 +2878,7 @@ async function handleRoadClick(e) {
     }
     // The cross-section editor docks beside a live, pannable map — a click on it must not
     // place a drawing point behind the editor's back.
-    if (typeof isCorridorEditorOpen === 'function' && isCorridorEditorOpen()) return;
+    if (roadCrossSectionActive()) return;
     roadSegmentPlacementInProgress = true;
     let settlePlacement = () => {};
     roadSegmentPlacement = new Promise(resolve => { settlePlacement = resolve; });
@@ -4167,6 +4188,7 @@ async function cancelRoadDrawing() {
 
 // Reset road drawing variables and state
 function resetRoadDrawing(hidePanel = true) {
+    openingRoadCrossSection = null;
     roadSegments = [];
     roadSegmentIds = [];
     roadPoints = [];

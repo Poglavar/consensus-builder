@@ -658,12 +658,8 @@ function renderSelectedCorridorSegmentHighlight() {
     // A plain click selects the ROAD (one crisp footprint outline); the amber segment paint only
     // means something while the cross-section editor is open scoped to that segment — otherwise
     // "hover shows the whole road, click highlights a segment" reads as two different objects.
-    // (try/catch: corridorEditorState is a top-level `let` in a later-loading script — TDZ.)
-    let editor = null;
-    try { editor = corridorEditorState; } catch (_) { editor = null; }
-    if (!editor || editor.scope !== 'segment'
-        || String(editor.proposalKey || '') !== String(clicked.proposalKey)
-        || String(editor.segmentId || '') !== String(clicked.segmentId)) return;
+    // The editor script is absent until the first edit. It owns the active scope.
+    if (!window.corridorEditorEditsSegment?.(clicked)) return;
     const proposal = (typeof getProposalByIdOrHash === 'function') ? getProposalByIdOrHash(clicked.proposalKey) : null;
     const definition = corridorProposalDefinition(proposal);
     if (!definition) return;

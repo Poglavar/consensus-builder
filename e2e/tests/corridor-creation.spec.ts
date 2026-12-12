@@ -40,6 +40,7 @@ test.describe('Corridor drawing @features', () => {
     await expect.poll(async () => (await proposalState(page, id)).applied).toBe(true);
     await expect(details.locator('.btn-cross-section')).toBeEnabled();
     await expect(details.locator('#proposal-cross-section-note')).toHaveCount(0);
+    await expect(page.locator('script[src*="corridor-editor.js"]')).toHaveCount(0);
   });
   test('an applied road cross-section edits the existing corridor and persists after reload', async ({ mockApi: page }) => {
     await openCity(page);
@@ -48,7 +49,8 @@ test.describe('Corridor drawing @features', () => {
     await showProposal(page, id);
     const expand = page.locator('#proposal-details-panel').getByRole('button', { name: 'Expand', exact: true });
     if (await expand.isVisible()) await expand.click();
-    await page.locator('#proposal-details-panel .btn-cross-section').click();
+    await expect(page.locator('script[src*="corridor-editor.js"]')).toHaveCount(0);
+    await page.locator('#proposal-details-panel .btn-cross-section').press('Enter');
     const editor = page.locator('#corridor-editor-overlay');
     await expect(editor.locator('.on-map-editor__panel')).toBeVisible();
     await editor.locator('.cb-lane-dropdown-toggle').click();
@@ -67,6 +69,33 @@ test.describe('Corridor drawing @features', () => {
     await page.waitForFunction(() => !!(window as any).proposalStorage);
     await expect.poll(async () => (await proposalState(page, id))?.roadProposal?.definition?.profile?.strips.length).toBe(edited.roadProposal.definition.profile.strips.length);
     expect((await proposalState(page, id)).roadProposal.definition.polygon).toEqual(edited.roadProposal.definition.polygon);
+  });
+  test('a cancelled drawing cannot open the cross-section editor on the next draft', async ({ mockApi: page }) => {
+    await openCity(page);
+    const start = async () => {
+      await openParcel(page, 'proposals');
+      await page.locator('.parcel-transport-btn--road').click();
+      await expect(page.locator('#road-info-panel')).toBeVisible();
+    };
+    await start();
+    let release!: () => void;
+    const held = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/corridor-editor.js*', async route => { await held; await route.fallback(); });
+    const button = page.locator('#editRoadCrossSectionButton');
+    try {
+      await button.press('Enter');
+      await expect(button).toHaveAttribute('aria-busy', 'true');
+      await page.locator('#road-info-panel .close-button').click();
+      await expect(page.locator('#road-info-panel')).toBeHidden();
+      await start();
+      await clickMapPoint(page, 15.98195, 45.8001);
+      await expect(page.locator('#undoRoadButton')).toBeEnabled();
+    } finally { release(); }
+    await expect(button).not.toHaveAttribute('aria-busy', 'true');
+    await expect(page.locator('#corridor-editor-overlay')).toHaveCount(0);
+    await button.click();
+    await expect(page.locator('#corridor-editor-overlay .on-map-editor__panel')).toBeVisible();
+    await expect(page.locator('script[src*="corridor-editor.js"]')).toHaveCount(1);
   });
   for (const kind of ['road', 'track']) {
     test(`${kind}: draw vertices, undo, edit cross-section and finish into an applied corridor`, async ({ mockApi: page }) => {

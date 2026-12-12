@@ -2654,7 +2654,7 @@ function openCorridorProfileEditor(proposalIdOrHash) {
 // The same editor while the corridor is still geometry-in-progress — a road OR a track, since a track's
 // cross-section is a lane list like any other. Every change is previewed immediately; Cancel restores the
 // opening profile, while Apply keeps the live profile and returns to drawing.
-function openRoadDrawingCrossSectionEditor() {
+function corridorEditorOpenDrawing() {
     if (!window.roadDrawingMode || typeof getRoadDrawingProfile !== 'function') return;
     corridorEditorCancel();
     const profile = getRoadDrawingProfile();
@@ -2673,18 +2673,6 @@ function openRoadDrawingCrossSectionEditor() {
         dirty: false
     };
     corridorEditorOpenOverlay();
-}
-
-// Any placed corridor can be re-sectioned from its details panel. A track is one of them: its lane list
-// is a cross-section like a road's, and the map draws it as one — rails and all — so an edit to it shows.
-//
-// A DESIGNATION is not: it is parcels declared to be road land, with no centerline and therefore no
-// cross-section. corridorProfileOf() returns null for one rather than inventing lanes out of its width,
-// which is exactly what makes this check refuse it — there is nothing to re-section.
-function proposalHasEditableCorridor(proposal) {
-    const definition = (typeof corridorProposalDefinition === 'function') ? corridorProposalDefinition(proposal) : null;
-    if (!definition) return false;
-    return !!corridorProfileOf(definition);
 }
 
 // Which building sources the profiler answers to: the ones currently drawn on the map
@@ -2868,8 +2856,11 @@ function corridorEditorLockMap(locked) {
 
 if (typeof window !== 'undefined') {
     window.openCorridorProfileEditor = openCorridorProfileEditor;
-    window.openRoadDrawingCrossSectionEditor = openRoadDrawingCrossSectionEditor;
-    window.proposalHasEditableCorridor = proposalHasEditableCorridor;
+    window.corridorEditorOpenDrawing = corridorEditorOpenDrawing;
+    window.corridorEditorEditsSegment = ({ proposalKey, segmentId }) =>
+        corridorEditorState?.scope === 'segment'
+        && corridorEditorState.proposalKey === String(proposalKey)
+        && corridorEditorState.segmentId === String(segmentId);
     window.isCorridorEditorOpen = isCorridorEditorOpen;
 }
 

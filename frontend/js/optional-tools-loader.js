@@ -36,6 +36,8 @@
         roadImportOsm: ['js/corridor-import-opendrive.js', 'js/corridor-import-osm.js'],
         roadImportOpenDrive: ['js/corridor-import-opendrive.js'],
         roadDrawing: ['js/road-drawing.js'],
+        corridorEditor: ['js/corridor-editor.js'],
+        urbanBlocksPlayground: ['js/urban-blocks-propose.js', 'js/urban-blocks-playground.js'],
         buildingBlockEditor: ['js/building-block-editor.js'],
         // The Growth buttons on a clicked building and on a parcel selection, and their "which buildings" dialog.
         growth: ['js/growth-entry.js'],
@@ -49,6 +51,7 @@
     };
     const styles = {
         agreementEditor: ['css/agreement-dialog.css'],
+        urbanBlocksPlayground: ['css/urban-blocks-playground.css'],
         rooster: ['css/grain-score.css'],
         cat: ['css/critic-tour.css', 'css/square-critic.css'],
         beaver: ['css/critic-tour.css', 'css/beaver-critic.css'],
@@ -145,6 +148,22 @@
     }
 
     global.ensureOptionalTool = ensure;
+
+    // Only the latest request can take the map. The caller checks its current
+    // selection or drawing before opening, even when the assets are cached.
+    let mapToolRequest = 0;
+    global.openOptionalMapTool = (group, control, open) => {
+        const request = ++mapToolRequest;
+        const mode = global.__mapModeState;
+        const city = global.CityConfigManager?.getCurrentCityId?.();
+        return observeFailure(global.BusyControl.track(control, async () => {
+            await ensure(group);
+            if (request !== mapToolRequest || mode !== global.__mapModeState
+                || city !== global.CityConfigManager?.getCurrentCityId?.()) return false;
+            return open();
+        }));
+    };
+
     function agreementUi(group, name, entry) {
         return observeFailure(ensure(group).then(() => {
             const api = global[name];

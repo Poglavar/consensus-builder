@@ -538,7 +538,7 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
             className: 'btn btn-quiet btn-cross-section',
             iconClass: 'fa-road',
             label: tProposal('panel.road.crossSectionButton', 'Edit cross-section'),
-            onclick: `RoadActions.runAction('crossSection', RoadActions.factsFor(${inlineJsArg(proposalKey)}))`,
+            onclick: `RoadActions.runAction('crossSection', RoadActions.factsFor(${inlineJsArg(proposalKey)}), this)`,
             title: safeAgentText(crossSectionHint)
         })
         : '';

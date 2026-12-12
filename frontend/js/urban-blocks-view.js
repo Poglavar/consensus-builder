@@ -11,6 +11,7 @@
     let panelMode = 'list', rankedBlocks = [], colorBy = 'distinct', walkThresholdMinutes = 10;
     let targetSideM = 100;
     let linkedBlock = win.UrbanBlocksLinks.parse(win.location.href);
+    let pendingLayout = null;
     const el = id => doc.getElementById(id);
     function t(key, fallback, params) {
         const text = win.i18n?.t?.(`urbanBlocks.${key}`, params);
@@ -56,6 +57,7 @@
         if (frame) frameBounds(preview.layer.getBounds(), { onlyHidden: true });
     }
     function clearSelection() {
+        pendingLayout = null;
         previewBlock(null);
         blockList?.reset();
         if (selected) clearBlockUrl();
@@ -189,7 +191,7 @@
                     const incomingUrl = win.location.href;
                     showBlock(feature);
                     if (link.subdivision || link.subdivisionError) {
-                        openSharedPlayground(link);
+                        openPlayground(link);
                         if (link.subdivision) win.history.replaceState(win.history.state, '', incomingUrl);
                     }
                 } else {
@@ -254,17 +256,30 @@
             city: win.CityConfigManager.getCurrentCityId(), blockId: selected.id,
             bbox: win.turf.bbox(selected), targetSideM });
     }
-    function openSharedPlayground(link) {
-        win.UrbanBlocksPlayground.open({ block: selected, roads: selectedRoads, targetSideM: link.targetSideM,
-            subdivision: link.subdivision, shareError: link.subdivisionError, shareBaseUrl: selectedLink() });
+    function openPlayground(link = pendingLayout) {
+        // A refresh can replace the feature for the same selection. Its highlight
+        // survives a refresh, but is replaced if the user picks a block again.
+        const selection = selectionLayer;
+        if (!selection || !selectedRoads) return;
+        // Keep a shared layout available to See how if its first download fails.
+        pendingLayout = link;
+        return win.openOptionalMapTool('urbanBlocksPlayground', el('urban-block-see-how'), () => {
+            if (panelMode !== 'details' || selection !== selectionLayer || link !== pendingLayout) return false;
+            const opened = win.UrbanBlocksPlayground.open({ block: selected, roads: selectedRoads, targetSideM,
+                subdivision: link?.subdivision, shareError: link?.subdivisionError, shareBaseUrl: selectedLink() });
+            if (opened) pendingLayout = null;
+            return opened;
+        });
     }
     function followSharedLayout() {
         const link = win.UrbanBlocksLinks.parse(win.location.href);
+        pendingLayout = null;
         if (!link || (!link.subdivision && !link.subdivisionError)) return;
         if (selected?.id === link.blockId && selectedRoads) {
+            panelMode = 'details';
             targetSideM = link.targetSideM;
             renderInfo();
-            openSharedPlayground(link);
+            openPlayground(link);
         } else {
             const incomingUrl = win.location.href;
             linkedBlock = link;
@@ -381,8 +396,7 @@
         preview.id = 'urban-block-see-how'; preview.type = 'button'; preview.className = 'btn';
         preview.textContent = t('seeHow', 'See how');
         preview.disabled = !selectedRoads;
-        preview.addEventListener('click', () => win.UrbanBlocksPlayground.open({ block: feature, roads: selectedRoads,
-            targetSideM, shareBaseUrl: selectedLink() }));
+        preview.addEventListener('click', () => openPlayground());
         summary.append(result, preview);
         const label = doc.createElement('label'); label.textContent = t('targetSize', 'Target block size');
         const input = doc.createElement('select'); input.id = 'urban-block-target-size';
@@ -399,7 +413,7 @@
                 ? t('targetCount', 'This should be {{count}} blocks instead', { count: format(count) })
                 : t('targetOne', 'This fits within one target block');
         };
-        input.addEventListener('change', () => { update(); updateBlockUrl(); }); update();
+        input.addEventListener('change', () => { pendingLayout = null; update(); updateBlockUrl(); }); update();
         const note = doc.createElement('p'); note.className = 'urban-block-info-note';
         note.textContent = t('targetNote', 'Area ÷ target area, rounded up. A size comparison; new streets and block shape will affect a real subdivision.');
         label.append(input); section.append(summary, label, note);

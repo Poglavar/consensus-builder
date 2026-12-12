@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
 const source = readFileSync(new URL('../../frontend/js/optional-tools-loader.js', import.meta.url), 'utf8');
 const indexSource = readFileSync(new URL('../../frontend/index.html', import.meta.url), 'utf8');
+const BusyControl = createRequire(import.meta.url)('../../frontend/js/ui/busy-control.js');
 const INLINE_OPTIONAL_FUNCTIONS = [
     'toggleOSMRoadLines', 'toggleGUPRoadLines', 'toggleWFSPolygons',
     'detectExistingRoads', 'drawOSMRoads', 'detectRoadsFromOSM', 'drawGUPRoads',
@@ -25,6 +27,7 @@ function harness() {
     const statuses = [];
     const errors = [];
     const sandbox = {
+        BusyControl,
         Promise,
         Set,
         Map,
@@ -55,6 +58,52 @@ function harness() {
 }
 
 describe('optional tools loader', () => {
+    it('keeps map editors off startup and waits for playground styles before installing the UI', async () => {
+        for (const asset of ['js/urban-blocks-propose.js', 'js/urban-blocks-playground.js',
+            'css/urban-blocks-playground.css', 'js/corridor-editor.js']) expect(indexSource).not.toContain(asset);
+        const h = harness();
+        const trigger = { classList: { toggle() {} }, setAttribute() {}, removeAttribute() {} };
+        const opened = [];
+        const show = id => h.window.openOptionalMapTool('urbanBlocksPlayground', trigger, () => opened.push(id));
+        const first = show('first');
+        const last = show('last');
+        expect(BusyControl.isBusy(trigger)).toBe(true);
+        expect(h.scripts.map(s => s.src || s.href)).toEqual([
+            'js/urban-blocks-propose.js?build=test-token', 'css/urban-blocks-playground.css?build=test-token'
+        ]);
+        h.succeed(h.scripts[0]);
+        await flushMicrotasks();
+        expect(h.scripts).toHaveLength(2);
+        h.succeed(h.scripts[1]);
+        await flushMicrotasks();
+        expect(h.scripts[2].src).toBe('js/urban-blocks-playground.js?build=test-token');
+        h.succeed(h.scripts[2]);
+        await Promise.all([first, last]);
+        expect(opened).toEqual(['last']);
+        expect(BusyControl.isBusy(trigger)).toBe(false);
+    });
+
+    it('retries a failed corridor download and ignores a late open after a city or mode change', async () => {
+        const h = harness();
+        let city = 'first';
+        h.window.CityConfigManager = { getCurrentCityId: () => city };
+        const show = () => h.window.openOptionalMapTool('corridorEditor', null, () => true);
+        const failed = show();
+        expect(h.scripts[0].src).toBe('js/corridor-editor.js?build=test-token');
+        h.fail(h.scripts[0]);
+        await expect(failed).rejects.toThrow('js/corridor-editor.js');
+        expect(h.statuses).toEqual(['Localized load failure']);
+        const retry = show();
+        city = 'second';
+        h.succeed(h.scripts[1]);
+        await expect(retry).resolves.toBe(false);
+        const next = show();
+        h.window.__mapModeState = { desired: '3d' };
+        await expect(next).resolves.toBe(false);
+        await expect(show()).resolves.toBe(true);
+        expect(h.scripts).toHaveLength(2);
+    });
+
     it('loads apartment funding and cleans up the map without fetching either agreement UI', async () => {
         const h = harness();
         const panel = h.window.AgreementPanel;

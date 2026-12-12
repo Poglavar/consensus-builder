@@ -82,9 +82,11 @@ test('block-layout ranges, candidate visibility and alternative selection change
   const originalTarget = await targetSummary.innerText();
   await selectNativeOption(page.locator('#urban-block-target-size'), '75');
   await expect(targetSummary).not.toHaveText(originalTarget);
-  await page.locator('#urban-block-see-how').click();
+  await expect(page.locator('script[src*="urban-blocks-playground.js"], script[src*="urban-blocks-propose.js"], link[href*="urban-blocks-playground"]')).toHaveCount(0);
+  await page.locator('#urban-block-see-how').press('Enter');
   const dialog = page.locator('.urban-block-playground .on-map-editor__panel');
   await expect(dialog).toBeVisible();
+  await expect(dialog.locator('[data-action="generate"]')).toBeFocused();
   // Candidate points, pieces and new streets are drawn on the map; the panel holds the controls.
   const candidates = page.locator('path.urban-block-playground__candidate');
   await expect(candidates.first()).toBeVisible();
@@ -137,6 +139,47 @@ test('block-layout ranges, candidate visibility and alternative selection change
   const second = await page.evaluate(url => (window as any).UrbanBlocksLinks.parse(url).subdivision, page.url());
   expect(second.options).toEqual(first.options);
   expect(second.cuts).not.toEqual(first.cuts);
+
+  // The shared layout opens the playground on a fresh page. Its cuts and settings
+  // must survive a failed download followed by a manual retry from the inspector.
+  const pieceCount = await dialog.locator('.urban-block-playground__piece-row').count();
+  await page.route('**/urban-blocks-playground.js*', route => route.abort(), { times: 1 });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expectStatusLogged(page, 'Could not load this tool');
+  await expect(dialog).toBeHidden();
+  const retry = page.locator('#urban-block-see-how');
+  await expect(retry).not.toHaveAttribute('aria-busy', 'true');
+  await retry.press('Enter');
+  await expect(dialog.locator('[data-slot="status"]')).toContainText('Shared splits restored');
+  await expect(dialog.locator('.urban-block-playground__piece-row')).toHaveCount(pieceCount);
+  for (const setting of settings) await expect(dialog.locator(`#${setting.id}`)).toHaveValue(String(setting.value));
+  await expect(page.locator('script[src*="urban-blocks-propose.js"]')).toHaveCount(1);
+
+  await page.setViewportSize({ width: 375, height: 720 });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('[data-slot="status"]')).toContainText('Shared splits restored');
+  await expect(dialog.locator('.urban-block-playground__piece-row')).toHaveCount(pieceCount);
+});
+
+test('returning to the block list during a download keeps the playground closed', async ({ mockApi: page }) => {
+  await openCity(page);
+  await serveClosedBlocks(page);
+  await openLayerUrbanBlocks(page);
+  await page.locator('#showUrbanBlocks').check();
+  await page.locator('#urban-block-list .urban-block-open').first().click();
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/urban-blocks-playground.js*', async route => { await held; await route.fallback(); });
+  const button = page.locator('#urban-block-see-how');
+  try {
+    await button.click();
+    await expect(button).toHaveAttribute('aria-busy', 'true');
+    await page.locator('#urban-block-back').click();
+  } finally { release(); }
+  await expect(button).not.toHaveAttribute('aria-busy', 'true');
+  await expect(page.locator('#urban-block-list')).toBeVisible();
+  await expect(page.locator('.urban-block-playground')).toHaveCount(0);
 });
 
 test('Propose turns the selected layout\'s new streets into applied road proposals', async ({ mockApi: page }) => {
