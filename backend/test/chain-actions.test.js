@@ -14,6 +14,7 @@ const require = createRequire(import.meta.url);
 const agreementClient = require('../../frontend/js/solana/agreement-client.js');
 const pledgeClient = require('../../frontend/js/solana/pledge-client.js');
 const parcelClient = require('../../frontend/js/solana/parcel-client.js');
+const agreementRecord = require('../../frontend/js/agreement-record.js');
 
 const NOW = Math.floor(Date.now() / 1000);
 const disc = (bytes, name, table) => Buffer.from(bytes.subarray(0, 8)).equals(Buffer.from(table[name]));
@@ -134,6 +135,40 @@ describe('refund contributions', () => {
         expect(result).toMatchObject({ replayed: false, refunded: 1, remaining: 0 });
         expect(sent[0].instructions).toHaveLength(1);
         expect(disc(sent[0].instructions[0].data, 'refund_donation', pledgeClient.IX_DISCRIMINATORS)).toBe(true);
+    });
+
+    // homebuyer-01/-02, 2026-12: a round published before flats were addressed storey::flat (its units carry
+    // level::id::proof) could not be refunded, because the refund re-checked the whole unit schedule's terms.
+    it('takes back an apartment deposit and clears its listing in a round with an older flat address format', async () => {
+        const sponsor = Keypair.generate().publicKey.toBase58(), donor = Keypair.generate(), cid = cidOfObject({ refund: 'apartments' });
+        const unit = id => ({ unitId: id, label: `Flat ${id}`, xrayBuilding: 'lisbon::osm::17', unit: `2::${id}::${'ab'.repeat(12)}`, at: '38.72,-9.14,19',
+            priceUsdcAtomic: '1000', depositUsdcAtomic: '10' });
+        const funding = { targetUsdcAtomic: '20', apartments: { projectId: 'p1', units: [unit('a1'), unit('a2')] } };
+        expect(() => agreementRecord.apartmentTermsHash(funding, funding.apartments.units[0])).toThrow(/unique unit ID/);
+        const accounts = new Map();
+        const account = agreementOn(accounts, { sponsor, cid, status: 2 });
+        const escrow = donationEscrowAccount({ agreement: account, beneficiary: sponsor, totalDonated: 10n });
+        accounts.set(escrow.address, escrow);
+        const unitKey = agreementRecord.apartmentUnitKey('p1', 'a1');
+        const position = donationPositionAccount({ agreement: account, owner: donor.publicKey.toBase58(), donationId: Buffer.from(unitKey, 'hex'), amount: 10n });
+        accounts.set(position.address, position);
+        // The developer's listing of a1, reserved by this deposit (proposal_pledge ApartmentUnit layout).
+        const listing = new PublicKey(pledgeClient.getApartmentUnitPda(sponsor, unitKey)[0]).toBase58();
+        const data = Buffer.alloc(pledgeClient.APARTMENT_UNIT_SIZE);
+        Buffer.from(pledgeClient.ACCOUNT_DISCRIMINATORS.ApartmentUnit).copy(data, 0);
+        new PublicKey(sponsor).toBuffer().copy(data, 8); Buffer.from(unitKey, 'hex').copy(data, 40); new PublicKey(account).toBuffer().copy(data, 72);
+        data.writeBigUInt64LE(10n, 136); donor.publicKey.toBuffer().copy(data, 144); new PublicKey(position.address).toBuffer().copy(data, 176);
+        Keypair.generate().publicKey.toBuffer().copy(data, 209);
+        accounts.set(listing, { owner: pledgeClient.constants.PROGRAM_ID, data: new Uint8Array(data) });
+        const agreement = { cid, content: { sponsor, rule: { electorate: 'investors', binding: true }, funding } };
+        const { sent, sendAndConfirm } = recorder();
+        const result = await refundContributions({ connection: chain(accounts), donorKeypair: donor, agreement, sendAndConfirm });
+        expect(result).toMatchObject({ replayed: false, refunded: 1, remaining: 0 });
+        const [refund, clear] = sent[0].instructions;
+        expect(sent[0].instructions).toHaveLength(2);
+        expect(disc(refund.data, 'refund_donation', pledgeClient.IX_DISCRIMINATORS)).toBe(true);
+        expect(disc(clear.data, 'clear_apartment_refund', pledgeClient.IX_DISCRIMINATORS)).toBe(true);
+        expect(clear.keys.map(k => k.pubkey.toBase58())).toEqual([listing, position.address]);
     });
 });
 

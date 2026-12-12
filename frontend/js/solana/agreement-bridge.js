@@ -878,12 +878,12 @@
             if (!open.length) throw codedError(t('agreement.boost.errors.nothingToRefund', 'This wallet has no boost to take back.'), 'nothing-to-refund');
             // Each position adds accounts and instruction data to a Solana transaction.
             const batch = agreement.rule?.electorate === 'investors' ? open.slice(0, MAX_REFUNDS_PER_TX) : open;
-            const inventory = agreement.funding?.apartments ? await apartmentInventory(agreement) : [];
+            const clears = agreement.funding?.apartments ? await pledge().apartmentRefundClears(connection, publishedOf(agreement).sponsor, batch) : [];
             const instructions = [];
             for (const row of batch) {
                 instructions.push(pledge().buildRefundDonationIx({ proposal: ref.account, donor: wallet, donationId: row.donationId }));
-                const unit = inventory.find(item => item.status === 'reserved' && item.position === row.address);
-                if (unit) instructions.push(pledge().buildClearApartmentRefundIx({ unitAccount: unit.account, position: row.address }));
+                const unit = clears.find(item => item.position === row.address);
+                if (unit) instructions.push(pledge().buildClearApartmentRefundIx({ unitAccount: unit.unitAccount, position: row.address }));
             }
             const sent = await send(connection, provider, wallet, ref.cluster, instructions, { onStatus });
             log(`refunded ${batch.length} contribution(s) on ${ref.account}`, { signature: sent.signature });

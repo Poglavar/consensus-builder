@@ -315,6 +315,21 @@
         return rows;
     }
 
+    // The apartment listings that still hold these deposit positions → [{ position, unitAccount }]. Each listing is
+    // found from its deposit's own unit key, not from the round's published unit schedule, so a refund never depends
+    // on that schedule still passing today's checks (homebuyers could not take back deposits from a round published
+    // before the flat address format changed, 2026-12).
+    async function apartmentRefundClears(connection, developer, positions, programId) {
+        if (!positions.length) return [];
+        const units = positions.map(row => getApartmentUnitPda(developer, hexOf(row.donationId), programId)[0]);
+        const infos = await connection.getMultipleAccountsInfo(units, 'confirmed');
+        if (infos.length !== units.length) throw new Error('Apartment listings could not be read.');
+        return positions.flatMap((row, i) => {
+            const listing = readAccountInfo(infos[i], decodeApartmentUnit, { developer }, programId);
+            return listing?.position === row.address ? [{ position: row.address, unitAccount: units[i].toBase58() }] : [];
+        });
+    }
+
     // An inventory round has at most eight deposit IDs, so refunds need no program-wide address scan.
     async function apartmentPositions(connection, proposal, owner, funding, record) {
         const escrow = getDonationEscrowPda(proposal)[0];
@@ -409,7 +424,7 @@
     const api = {
         constants, IX_DISCRIMINATORS, ACCOUNT_DISCRIMINATORS, configure,
         DONATION_ESCROW_SIZE, DONATION_POSITION_SIZE, DONOR_SIZE, PLEDGE_BOOK_SIZE, PLEDGE_COMMITMENT_SIZE,
-        APARTMENT_UNIT_SIZE, getApartmentUnitPda, hashBytes, decodeApartmentUnit, apartmentOffers, apartmentInventoryRows, readApartmentInventory, apartmentPositions,
+        APARTMENT_UNIT_SIZE, getApartmentUnitPda, hashBytes, decodeApartmentUnit, apartmentOffers, apartmentInventoryRows, readApartmentInventory, apartmentPositions, apartmentRefundClears,
         buildListApartmentIx, buildReserveApartmentIx, buildClearApartmentRefundIx,
         getDonationEscrowPda, getDonationPositionPda, getDonorPda, getPledgeBookPda, getPledgeCommitmentPda,
         getAssociatedTokenAddress: associatedTokenAddress,

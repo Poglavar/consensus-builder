@@ -150,12 +150,12 @@ export async function refundContributions({ connection, donorKeypair, agreement,
     const open = positions.filter(row => !row.refunded);
     if (!open.length) return { replayed: true, signature: null, account: value.address, refunded: 0, remaining: 0 };
     const batch = content.rule?.electorate === 'investors' ? open.slice(0, bridgeRules.MAX_REFUNDS_PER_TX) : open;
-    const inventory = apartments ? await pledge.readApartmentInventory(connection, value.address, content.sponsor, content.funding, agreementRecord) : [];
+    const clears = apartments ? await pledge.apartmentRefundClears(connection, content.sponsor, batch) : [];
     const instructions = [];
     for (const row of batch) {
         instructions.push(pledge.buildRefundDonationIx({ proposal: value.address, donor: donorKeypair.publicKey, donationId: row.donationId }));
-        const unit = inventory.find(item => item.status === 'reserved' && item.position === row.address);
-        if (unit) instructions.push(pledge.buildClearApartmentRefundIx({ unitAccount: unit.account, position: row.address }));
+        const unit = clears.find(item => item.position === row.address);
+        if (unit) instructions.push(pledge.buildClearApartmentRefundIx({ unitAccount: unit.unitAccount, position: row.address }));
     }
     const signature = await send(connection, instructions, donorKeypair, sendAndConfirm);
     return { replayed: false, signature, account: value.address, refunded: batch.length, remaining: open.length - batch.length };
