@@ -1997,8 +1997,6 @@
                 "placeholder": "ex. expert indépendant en cas de litige"
             },
             "estimate": {
-                "title": "Estimer l’indemnisation",
-                "loss": "Perte de valeur marchande supposée ({{currency}})",
                 "output": "Indemnisation estimée ({{multiple}}) : {{amount}} par parcelle",
                 "note": "Estimation uniquement selon la perte saisie. Ne fait pas partie de l’accord.",
                 "rowLoss": "Perte supposée ({{currency}})",

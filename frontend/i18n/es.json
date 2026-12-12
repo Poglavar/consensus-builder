@@ -8514,8 +8514,6 @@
                 "placeholder": "p. ej., tasador independiente en caso de disputa"
             },
             "estimate": {
-                "title": "Estimar compensación",
-                "loss": "Pérdida de valor de mercado supuesta ({{currency}})",
                 "output": "Compensación estimada ({{multiple}}): {{amount}} por parcela",
                 "note": "Solo estimación según la pérdida introducida. No forma parte del acuerdo.",
                 "rowLoss": "Pérdida supuesta ({{currency}})",

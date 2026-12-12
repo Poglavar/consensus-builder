@@ -70,7 +70,7 @@ test('agent profiles keep connected-wallet observations out of other agents', as
     return { user: user.id, other: other.id };
   }, PARCEL_ID);
   const dialog = page.locator('.agent-dialog-modal');
-  await expect(dialog.locator('[data-list-type="parcels"] .parcel-item')).toHaveCount(1);
+  await expect(dialog.locator('[data-list-type="parcels"]').getByRole('button')).toHaveCount(1);
   await expect(dialog.locator('[data-agent-parcels-basis]')).toHaveText('Parcels assigned to this agent in the local model.');
   await expect(dialog).toContainText('Linked parcels (1)');
   expect(await page.evaluate(() => (window as any).__profileWalletCalls)).toBe(0);
@@ -86,7 +86,7 @@ test('agent profiles keep connected-wallet observations out of other agents', as
     w.__resolveProfileParcels([{ parcelId: 'viewer-wallet-parcel' }]);
     await Promise.all(pending.map(entry => entry.promise));
   });
-  await expect(dialog.locator('[data-list-type="parcels"] .parcel-item')).toHaveCount(1);
+  await expect(dialog.locator('[data-list-type="parcels"]').getByRole('button')).toHaveCount(1);
   await expect(dialog).not.toContainText('viewer-wallet-parcel');
   expect(await page.evaluate(() => (window as any).__profileWalletCalls)).toBe(1);
 });
@@ -126,7 +126,7 @@ test('wallet profile replaces observations across accounts, networks and disconn
     }, { index, parcelIds });
   };
   const dialog = page.locator('.agent-dialog-modal');
-  const parcelItems = dialog.locator('[data-list-type="parcels"] .parcel-item');
+  const parcelItems = dialog.locator('[data-list-type="parcels"]').getByRole('button');
   await expect.poll(() => page.evaluate(() => (window as any).__walletProfileRequests.length)).toBe(1);
   await resolveRequest(0, ['wallet-a-parcel']);
   await expect(parcelItems).toHaveCount(2);

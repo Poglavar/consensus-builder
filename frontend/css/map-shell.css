@@ -1212,7 +1212,7 @@ body.app-loading .map-shell-cluster {
         z-index: var(--cb-z-open-menu);
     }
 
-    .map-navigation-toggle.map-shell-button {
+    .map-shell-cluster--bottom-right > .map-shell-button {
         display: inline-flex;
         width: var(--map-shell-bar-height);
         height: var(--map-shell-bar-height);
@@ -1244,7 +1244,7 @@ body.app-loading .map-shell-cluster {
         pointer-events: none;
     }
 
-    .map-navigation-toggle[aria-expanded="true"] + .map-navigation-tray {
+    .map-shell-button[aria-expanded="true"] + .map-navigation-tray {
         visibility: inherit;
         opacity: 1;
         transform: translate(-50%, 0);

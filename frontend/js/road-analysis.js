@@ -1269,6 +1269,7 @@ function clearRoadAnalysisVisualization() {
         try { map.removeLayer(window.segmentHighlightLayer); } catch (_) { }
         window.segmentHighlightLayer = null;
     }
+    markRoadSegment(null);
 
     // Remove debug layer used during OSM analysis
     if (window.debugLayer) {
@@ -1303,8 +1304,8 @@ function updateSegmentsList(segments) {
             const name = escapeHtml(segment.name || 'Unnamed Road');
 
             segmentsHtml += `
-                <button type="button" class="segment-item" data-segment-index="${index}" onclick="highlightSegment(${index})" style="border-left: 8px solid ${color};">
-                    <span class="segment-header">
+                <button type="button" class="cb-option segment-item" aria-pressed="false" data-segment-index="${index}" onclick="highlightSegment(${index})">
+                    <span class="segment-header" style="border-inline-start-color: ${color}">
                         <strong>Segment ${index + 1} (${name})</strong>
                         <span>${avgWidth} m avg width</span>
                     </span>
@@ -1326,19 +1327,13 @@ function updateSegmentsList(segments) {
     }
 }
 
-// Highlight a specific segment
-function highlightSegment(segmentIndex) {
-    // Remove highlight from all segments
-    document.querySelectorAll('.segment-item').forEach(item => {
-        item.classList.remove('selected');
+function markRoadSegment(index) {
+    document.querySelectorAll('#segments-list [data-segment-index]').forEach(item => {
+        item.setAttribute('aria-pressed', String(Number(item.dataset.segmentIndex) === index));
     });
+}
 
-    // Add highlight to selected segment
-    const segmentItem = document.querySelector(`.segment-item[data-segment-index="${segmentIndex}"]`);
-    if (segmentItem) {
-        segmentItem.classList.add('selected');
-    }
-
+function highlightSegment(segmentIndex) {
     // Highlight the segment on the map
     if (currentRoadAnalysis && currentRoadAnalysis.segments && currentRoadAnalysis.segments.length > segmentIndex) {
         const segment = currentRoadAnalysis.segments[segmentIndex];
@@ -1353,6 +1348,7 @@ function highlightSegment(segmentIndex) {
             weight: 7,
             opacity: 1
         }).addTo(map);
+        markRoadSegment(segmentIndex);
     }
 }
 

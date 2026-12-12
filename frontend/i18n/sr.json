@@ -8533,8 +8533,6 @@
                 "placeholder": "npr. nezavisni procenitelj u slučaju spora"
             },
             "estimate": {
-                "title": "Procena naknade",
-                "loss": "Pretpostavljeni gubitak tržišne vrednosti ({{currency}})",
                 "output": "Procenjena naknada ({{multiple}}): {{amount}} po parceli",
                 "note": "Samo procena na osnovu unetog gubitka. Nije deo sporazuma.",
                 "rowLoss": "Pretpostavljeni gubitak ({{currency}})",

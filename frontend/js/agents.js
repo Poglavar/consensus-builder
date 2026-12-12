@@ -1781,7 +1781,7 @@ function renderParcelItem(parcel) {
     const proposalBadge = parcel.proposalCount > 0
         ? `<span class="cb-badge">${escapeHtml(countLabel)}</span>`
         : '';
-    return `<button type="button" class="proposal-item parcel-item" onclick="focusOnParcelFromAgent(${inlineJsArg(parcel.id)})">
+    return `<button type="button" class="cb-option" onclick="focusOnParcelFromAgent(${inlineJsArg(parcel.id)})">
         ${escapeHtml(parcelLabel)} ${proposalBadge}
     </button>`;
 }

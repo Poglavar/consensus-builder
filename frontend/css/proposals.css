@@ -48,12 +48,8 @@
     align-items: center;
     width: 100%;
     padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
+    justify-content: flex-start;
     text-align: left;
-    cursor: pointer;
 }
 
 .proposal-collapsible-title {

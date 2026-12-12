@@ -758,9 +758,10 @@
                         return { rejection: 'survey-unavailable', survey: { id: survey.id, name: survey.name } };
                     });
                     cache.set(entry.key, one);
-                    // A read that was stopped rejects every reading of its window, and only the first one
-                    // asked about is waited for (a neighbour's never): none may go unhandled.
-                    one.catch(() => {});
+                    one.catch(() => {
+                        // Aborting rejects the entire window. The caller observes the first failure,
+                        // but cached readings for neighbours may never be awaited.
+                    });
                     if (!entry.neighbour) out.set(entry.id, one);
                 }
                 const asked = window.members.filter(entry => !entry.neighbour);

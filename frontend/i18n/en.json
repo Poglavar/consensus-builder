@@ -8487,8 +8487,6 @@
                 "placeholder": "e.g. RICS-nominated surveyor if disputed"
             },
             "estimate": {
-                "title": "Estimate compensation",
-                "loss": "Assumed market-value loss ({{currency}})",
                 "output": "Estimated compensation ({{multiple}}): {{amount}} per plot",
                 "note": "Estimate only — based on the loss you enter. Not part of the agreement.",
                 "rowLoss": "Assumed loss ({{currency}})",

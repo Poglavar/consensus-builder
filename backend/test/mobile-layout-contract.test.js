@@ -253,7 +253,7 @@ describe('3D and photo view', () => {
         // The phone dock only paints its chevron when folded. The tray has two columns when open.
         const phone = mediaBlock(mapShellCss, '(max-width: 767.98px)', mapShellCss.indexOf('Phones: bottom sheets'));
         expect(ruleBody(phone, '\\.map-shell-cluster--bottom-right')).not.toMatch(/background|border/);
-        expect(ruleBody(phone, '\\.map-navigation-toggle\\.map-shell-button')).toMatch(/border-radius:\s*50%/);
+        expect(ruleBody(phone, '\\.map-shell-cluster--bottom-right > \\.map-shell-button')).toMatch(/border-radius:\s*50%/);
         expect(ruleBody(phone, '\\.map-navigation-tray')).toMatch(/grid-template-columns:\s*repeat\(2,/);
         expect(ruleBody(phone, '\\.map-navigation-tray')).toMatch(/visibility:\s*hidden/);
         expect(ruleBody(mapShellCss, '\\.map-shell-cluster--bottom-right')).not.toMatch(/background/);

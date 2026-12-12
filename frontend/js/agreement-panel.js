@@ -784,11 +784,11 @@
             ? `<p class="agreement-panel-meta" data-agreement-affected-method>${esc(tr('agreement.neighbours.methodTerm', 'Valuation method: {{method}}', { method }))}</p>` : '';
         const estimator = interactive && hasByMethod
             ? `<div class="agreement-compensation-estimator" data-agreement-compensation-estimator data-multiple="${multiple}" data-currency="${esc(currency)}">`
-                + `<p class="agreement-compensation-estimator__title">${esc(tr('agreement.neighbours.estimate.title', 'Estimate compensation'))}</p>`
+                + `<p class="agreement-compensation-estimator__title">${esc(tr('neighbourEffects.estimateTitle', 'Estimate compensation'))}</p>`
                 + `<div class="agreement-compensation-estimator__controls">`
-                + `<label class="agreement-compensation-estimator__field"><span>${esc(tr('agreement.neighbours.estimate.loss', 'Assumed market-value loss ({{currency}})', { currency }))}</span>`
-                + `<input type="range" min="0" max="50000" step="500" value="${DEFAULT_ESTIMATE_LOSS_UNITS}" data-compensation-estimator-slider aria-valuetext="${esc(moneyText(DEFAULT_ESTIMATE_LOSS_UNITS * 100, currency))}" style="--attr-min:0;--attr-max:50000;--control-value:${DEFAULT_ESTIMATE_LOSS_UNITS}">`
-                + `<input type="number" min="0" step="100" value="${DEFAULT_ESTIMATE_LOSS_UNITS}" data-compensation-estimator-input aria-label="${esc(tr('agreement.neighbours.estimate.loss', 'Assumed market-value loss ({{currency}})', { currency }))}"></label>`
+                + `<label class="agreement-compensation-estimator__field"><span>${esc(tr('neighbourEffects.estimateLoss', 'Assumed market-value loss ({{currency}})', { currency }))}</span>`
+                + `<input type="range" min="0" max="50000" step="500" value="${DEFAULT_ESTIMATE_LOSS_UNITS}" data-compensation-estimator-slider aria-valuetext="${esc(moneyText(DEFAULT_ESTIMATE_LOSS_UNITS * 100, currency))}">`
+                + `<input type="number" min="0" step="100" value="${DEFAULT_ESTIMATE_LOSS_UNITS}" data-compensation-estimator-input aria-label="${esc(tr('neighbourEffects.estimateLoss', 'Assumed market-value loss ({{currency}})', { currency }))}"></label>`
                 + `<output class="agreement-compensation-estimator__output" role="status" data-compensation-estimator-output>${esc(tr('agreement.neighbours.estimate.output', 'Estimated compensation ({{multiple}}): {{amount}} per plot', { multiple: multipleText, amount: defaultEstText }))}</output>`
                 + '</div>'
                 + `<p class="agreement-panel-meta">${esc(tr('agreement.neighbours.estimate.note', 'Estimate only — based on the loss you enter. Not part of the agreement.'))}</p></div>`
@@ -2295,11 +2295,10 @@
                 const number = box.querySelector('[data-compensation-estimator-input]');
                 if (target === slider && number) number.value = raw;
                 if (target === number && slider && Number.isFinite(units) && units >= 0) {
-                    if (units > Number(slider.max)) { slider.max = String(Math.ceil(units / 1000) * 1000); slider.style.setProperty('--attr-max', slider.max); }
+                    if (units > Number(slider.max)) slider.max = String(Math.ceil(units / 1000) * 1000);
                     slider.value = String(units);
                 }
                 if (slider) {
-                    slider.style.setProperty('--control-value', slider.value);
                     slider.setAttribute('aria-valuetext', Number.isFinite(Number(slider.value)) ? moneyText(Math.round(Number(slider.value) * 100), currency) : '');
                 }
                 state.assumedLoss = { '*': units };

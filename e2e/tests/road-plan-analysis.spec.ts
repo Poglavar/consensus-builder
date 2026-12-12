@@ -76,6 +76,12 @@ test.describe('Government plan and road analysis controls @features', () => {
     await page.locator('#analyzeRoadButton').click();
     await expect(page.locator('#road-analysis-panel')).toHaveClass(/visible/);
     await expect.poll(() => page.evaluate(() => document.querySelectorAll('#map .leaflet-overlay-pane path').length)).toBeGreaterThan(0);
+    const segment = page.locator('#segments-list').getByRole('button', { name: /Segment 1 / });
+    await expect(segment).toHaveAttribute('aria-pressed', 'false');
+    await segment.press('Enter');
+    await expect(segment).toBeFocused();
+    await expect(segment).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(() => page.evaluate(() => !!(window as any).segmentHighlightLayer?.getLatLngs().length)).toBe(true);
     await page.locator('.tab-btn[onclick="switchTab(this, \'visualization-tab\')"]').click();
 
     const paths = () => page.evaluate(() => document.querySelectorAll('#map .leaflet-overlay-pane path').length);
@@ -104,6 +110,8 @@ test.describe('Government plan and road analysis controls @features', () => {
 
     await page.getByRole('button', { name: 'Clear All' }).click();
     await expect.poll(paths).toBeLessThan(initialPaths);
+    await expect(page.locator('#segments-list [aria-pressed="true"]')).toHaveCount(0);
+    expect(await page.evaluate(() => (window as any).segmentHighlightLayer)).toBeNull();
     await expect(page.locator('#road-analysis-panel')).toHaveClass(/visible/);
     await page.locator('#road-analysis-panel .close-button').click();
     await expect(page.locator('#road-analysis-panel')).not.toHaveClass(/visible/);

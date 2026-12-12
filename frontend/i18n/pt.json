@@ -1997,8 +1997,6 @@
                 "placeholder": "ex.: avaliador independente em caso de disputa"
             },
             "estimate": {
-                "title": "Estimar compensação",
-                "loss": "Perda de valor de mercado assumida ({{currency}})",
                 "output": "Compensação estimada ({{multiple}}): {{amount}} por lote",
                 "note": "Apenas estimativa com base na perda informada. Não faz parte do acordo.",
                 "rowLoss": "Perda assumida ({{currency}})",

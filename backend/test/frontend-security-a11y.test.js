@@ -73,7 +73,7 @@ describe('C13/C15 frontend escaping and native button contracts', () => {
         };
         vm.runInNewContext(match[0], sandbox);
         const html = sandbox.renderParcelItem({ id: 'HR-1', number: '<img src=x onerror=alert(1)>', proposalCount: 2 });
-        expect(html.trim().startsWith('<button type="button" class="proposal-item parcel-item"')).toBe(true);
+        expect(html.trim().startsWith('<button type="button" class="cb-option"')).toBe(true);
         expect(html).not.toContain('<img src=x');
         expect(html).toContain('&lt;img src=x onerror=alert(1)&gt;');
     });
@@ -81,7 +81,7 @@ describe('C13/C15 frontend escaping and native button contracts', () => {
     it('dialog-create collapsible headers are native buttons that toggle aria-expanded on themselves', () => {
         const source = readFrontend('js/proposals/dialog-create.js');
         expect(source).not.toContain('<div class="collapsible-header proposal-collapsible-header"');
-        const buttons = source.match(/<button type="button" class="collapsible-header proposal-collapsible-header"/g) || [];
+        const buttons = source.match(/<button type="button" class="btn btn-quiet collapsible-header proposal-collapsible-header"/g) || [];
         expect(buttons).toHaveLength(2);
         expect(source).toContain("btn.setAttribute('aria-expanded', 'true')");
         expect(source).toContain("btn.setAttribute('aria-expanded', 'false')");
@@ -98,7 +98,7 @@ describe('C13/C15 frontend escaping and native button contracts', () => {
 
     it('road-analysis segments use native buttons and escape segment names', () => {
         const source = readFrontend('js/road-analysis.js');
-        expect(source).toContain('<button type="button" class="segment-item"');
+        expect(source).toContain('<button type="button" class="cb-option segment-item" aria-pressed="false"');
         expect(source).toContain("const name = escapeHtml(segment.name || 'Unnamed Road');");
         expect(source).toContain("const color = escapeHtml(segment.color || '#3388ff');");
     });

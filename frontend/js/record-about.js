@@ -22,7 +22,9 @@
                 value = root.i18n.t(key, params);
                 if (value === key) value = null;
             }
-        } catch (_) { }
+        } catch (error) {
+            console.warn('[record-about] Using the fallback label for', key, error);
+        }
         return String(value || fallback).replace(/\{\{\s*(\w+)\s*\}\}/g, (match, name) => (name in params ? String(params[name]) : match));
     }
     const esc = value => String(value === undefined || value === null ? '' : value)

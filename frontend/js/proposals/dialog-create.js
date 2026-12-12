@@ -794,7 +794,7 @@ function showProposalDialog(overrides = null) {
                     <div id="proposalSimilarList" class="proposal-similar-list"></div>
                 </div>
                 <div class="proposal-options-collapsible collapsible collapsed" id="proposalOptionsSection">
-                    <button type="button" class="collapsible-header proposal-collapsible-header" aria-expanded="false" aria-controls="proposalOptionsContent" onclick="(function(btn){
+                    <button type="button" class="btn btn-quiet collapsible-header proposal-collapsible-header" aria-expanded="false" aria-controls="proposalOptionsContent" onclick="(function(btn){
                         var section = document.getElementById('proposalOptionsSection');
                         var content = document.getElementById('proposalOptionsContent');
                         var icon = document.getElementById('proposalOptionsChevron');
@@ -823,7 +823,7 @@ function showProposalDialog(overrides = null) {
                             </div>
                         </div>
                         <div class="proposal-summary collapsible collapsed" id="proposalSummarySection">
-                            <button type="button" class="collapsible-header proposal-collapsible-header" aria-expanded="false" aria-controls="proposalSummaryContent" onclick="(function(btn){
+                            <button type="button" class="btn btn-quiet collapsible-header proposal-collapsible-header" aria-expanded="false" aria-controls="proposalSummaryContent" onclick="(function(btn){
                                 var section = document.getElementById('proposalSummarySection');
                                 var content = document.getElementById('proposalSummaryContent');
                                 var icon = document.getElementById('proposalSummaryChevron');

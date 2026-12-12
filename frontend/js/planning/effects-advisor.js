@@ -139,7 +139,8 @@
         const reachM = Math.max(effects.MEASURE.minReachM, Math.min(effects.MEASURE.maxReachM, effects.MEASURE.reachFactor * tallest));
         const around = metresBox(bbox, reachM + effects.MEASURE.maxReachM / 2);
         if (typeof root.CadastralParcelRepository?.ensureBounds === 'function' && root.L?.latLngBounds) {
-            await root.CadastralParcelRepository.ensureBounds(root.L.latLngBounds([around[1], around[0]], [around[3], around[2]])).catch(() => {});
+            await root.CadastralParcelRepository.ensureBounds(root.L.latLngBounds([around[1], around[0]], [around[3], around[2]]))
+                .catch(error => console.warn('[neighbour-effects] Using only parcels already loaded', error));
         }
         const pieces = fabric.peekBounds(around, { includeCorridors: false }).filter(piece => ['Polygon', 'MultiPolygon'].includes(piece?.geometry?.type));
         const lots = pieces.map(piece => ({ id: String(piece.properties.parcelId), geometry: piece.geometry }));
@@ -479,9 +480,6 @@
         slider.max = '50000';
         slider.step = '500';
         slider.value = String(defaultLoss);
-        slider.style.setProperty('--attr-min', '0');
-        slider.style.setProperty('--attr-max', '50000');
-        slider.style.setProperty('--control-value', String(defaultLoss));
         slider.setAttribute('aria-valuetext', formatRaw(defaultLoss));
         const input = element('input', 'neighbour-effects__estimate-input');
         input.type = 'number';
@@ -495,7 +493,6 @@
         const note = element('p', 'neighbour-effects__estimate-note', t('neighbourEffects.estimateNote'));
         const update = units => {
             output.textContent = t('neighbourEffects.estimateOutput', { multiple: multipleText, amount: formatMoney(units) });
-            slider.style.setProperty('--control-value', slider.value);
             if (Number.isFinite(Number(slider.value))) slider.setAttribute('aria-valuetext', formatRaw(Number(slider.value)));
         };
         slider.addEventListener('input', () => { input.value = slider.value; update(Number(slider.value)); });
@@ -503,7 +500,7 @@
             const raw = input.value.trim();
             const units = raw === '' ? NaN : Number(raw);
             if (Number.isFinite(units) && units >= 0) {
-                if (units > Number(slider.max)) { slider.max = String(Math.ceil(units / 1000) * 1000); slider.style.setProperty('--attr-max', slider.max); }
+                if (units > Number(slider.max)) slider.max = String(Math.ceil(units / 1000) * 1000);
                 slider.value = String(units);
             }
             update(units);
