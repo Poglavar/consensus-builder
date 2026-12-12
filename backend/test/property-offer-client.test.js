@@ -79,3 +79,25 @@ describe('property offer v2 codec against the program IDL', () => {
         expect(client.readDecisionAttestation(attestation).fields).toMatchObject({ cid, role: 0, assetHash: asset, holding: 'h', observedAt: 5n, seller: keys[0].toBase58() });
     });
 });
+
+// homebuyer-03, 2026-12: expiring a USDC sell offer nobody bought into failed with AccountNotInitialized (0xbc4),
+// because the builder always named the offer's vault, which only exists once USDC is paid in.
+describe('cancel and expire name the USDC vault only when the offer holds USDC', () => {
+    const [maker, buyer, offer] = Array.from({ length: 3 }, (_, i) => Keypair.fromSeed(new Uint8Array(32).fill(100 + i)).publicKey);
+    const program = client.constants.PROPERTY_OFFER_PROGRAM_ID, token = client.constants.TOKEN_PROGRAM_ID;
+    const ata = owner => client.associatedTokenAddress(owner).toBase58();
+    const accounts = ix => ix.keys.map(k => k.pubkey.toBase58());
+    it('expire: absent vault for an empty USDC offer, vault and the buyer’s token account when it holds the price', () => {
+        expect(accounts(client.buildExpireIx({ offer, currency: 'USDC', escrow: 0n, buyer: maker }))).toEqual([offer.toBase58(), maker.toBase58(), program, program]);
+        expect(accounts(client.buildExpireIx({ offer, currency: 'USDC', escrow: 900n, buyer }))).toEqual([offer.toBase58(), ata(buyer), ata(offer), token]);
+        expect(accounts(client.buildExpireIx({ offer, currency: 'SOL', buyer }))).toEqual([offer.toBase58(), buyer.toBase58(), program, program]);
+    });
+    it('cancel: absent token accounts for an empty USDC offer, the vault and the maker’s account when it holds the price', () => {
+        expect(accounts(client.buildCancelIx({ offer, maker, currency: 'USDC', escrow: 0n })).slice(2)).toEqual([program, program, program]);
+        expect(accounts(client.buildCancelIx({ offer, maker, currency: 'USDC', escrow: 900n })).slice(2)).toEqual([ata(offer), ata(maker), token]);
+    });
+    it('refuses a USDC offer without its escrow, rather than guessing whether a vault exists', () => {
+        expect(() => client.buildExpireIx({ offer, currency: 'USDC', buyer })).toThrow(/escrow/);
+        expect(() => client.buildCancelIx({ offer, maker, currency: 'USDC', escrow: 900 })).toThrow(/escrow/);
+    });
+});

@@ -201,9 +201,9 @@
     async function execute(record, options) {
         return mutate(record, (ctx, chain) => api().buildExecuteIxs({ offer: ctx.address, currency: chain.currency, recipients: chain.payouts.map(p => p.recipient), payer: ctx.wallet }), options);
     }
-    async function cancel(record, options) { return mutate(record, (ctx, chain) => [api().buildCancelIx({ offer: ctx.address, maker: ctx.wallet, currency: chain.currency })], options); }
+    async function cancel(record, options) { return mutate(record, (ctx, chain) => [api().buildCancelIx({ offer: ctx.address, maker: ctx.wallet, currency: chain.currency, escrow: chain.escrow })], options); }
     async function expire(record, options) {
-        return mutate(record, (ctx, chain) => [api().buildExpireIx({ offer: ctx.address, currency: chain.currency, buyer: chain.buyer || chain.maker })], options);
+        return mutate(record, (ctx, chain) => [api().buildExpireIx({ offer: ctx.address, currency: chain.currency, escrow: chain.escrow, buyer: chain.buyer || chain.maker })], options);
     }
     async function refresh(record) { const ctx = await context(record); if (!await readWith(record, ctx)) return record; return persist(record, ctx, record.onchain?.signature || null); }
 

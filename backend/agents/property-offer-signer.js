@@ -261,7 +261,7 @@ export function cancelOffer(options = {}) {
         if (ctx.signer !== chain.maker) refuse('Only the maker can cancel this offer');
         if (chain.status === 'Cancelled') return null;
         if (chain.status !== 'Open') refuse(`The offer is ${chain.status}; only an open offer can be cancelled`);
-        return [client.buildCancelIx({ offer: ctx.address, maker: ctx.signer, currency: chain.currency })];
+        return [client.buildCancelIx({ offer: ctx.address, maker: ctx.signer, currency: chain.currency, escrow: chain.escrow })];
     });
 }
 
@@ -271,7 +271,7 @@ export function expireOffer(options = {}) {
         if (chain.status === 'Expired') return null;
         if (chain.status !== 'Open' && chain.status !== 'Committed') refuse(`The offer is ${chain.status}; it cannot expire`);
         if (BigInt(nowSeconds) <= chain.deadline) refuse(`The offer deadline ${new Date(Number(chain.deadline) * 1000).toISOString()} has not passed`);
-        return [client.buildExpireIx({ offer: ctx.address, currency: chain.currency, buyer: chain.buyer || chain.maker })];
+        return [client.buildExpireIx({ offer: ctx.address, currency: chain.currency, escrow: chain.escrow, buyer: chain.buyer || chain.maker })];
     });
 }
 
