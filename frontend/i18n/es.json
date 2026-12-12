@@ -1110,7 +1110,6 @@
             "geometryReady": "Geometría adjuntada desde el borrador"
         },
         "mapTooltip": "Borrador — haz clic para continuar",
-        "noGeometryYet": "Este borrador aún no tiene geometría — empieza a dibujar para dársela.",
         "keptAsDraft": "No se pudo crear el objeto — el dibujo se ha reabierto para que corrijas el problema.",
         "keptUnopened": "La herramienta de diseño no pudo volver a abrir esto. Tu trabajo se conserva como borrador: corrige lo que indicó y ábrelo de nuevo.",
         "reverted": "Se restauró la versión anterior.",
@@ -1245,10 +1244,6 @@
             "closeLabel": "Cerrar",
             "mapAriaLabel": "Mapa de designación",
             "done": "Listo"
-        },
-        "copy": {
-            "wrongCity": "Este diseño se creó en otra ciudad. Cambia a esa ciudad e inténtalo de nuevo.",
-            "parcelsUnavailable": "No se pudo cargar el terreno catastral de este diseño. Inténtalo de nuevo cuando esté en el mapa."
         },
         "recovery": {
             "offer": "Los diseños que hiciste {{when}} no se pudieron guardar porque la aplicación estaba abierta en otra pestaña ({{count}}).\n\n¿Restaurarlas ahora?"

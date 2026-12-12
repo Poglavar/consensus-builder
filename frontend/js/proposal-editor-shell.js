@@ -2358,35 +2358,6 @@
         return updated;
     }
 
-    // Center the map on a draft's geometry; the dashed draft overlay is its map presence.
-    function centerOnDraft(draft) {
-        if (!draft) return false;
-        const raw = draft.previewGeometry
-            || draft.editorPayload?.definition?.polygon
-            || draft.editorPayload?.plan?.plots
-            || draft.editorPayload?.geometry
-            || null;
-        if (!raw || !global.map || !global.L) {
-            if (typeof global.updateStatus === 'function') {
-                global.updateStatus(tDraft('proposalDrafts.noGeometryYet', 'This draft has no geometry yet — start drawing to give it one.'));
-            }
-            return false;
-        }
-        try {
-            const features = (Array.isArray(raw) ? raw : [raw]).map(entry => {
-                const geometry = entry?.type === 'Feature' ? entry.geometry : (entry?.geometry || entry);
-                return { type: 'Feature', properties: {}, geometry };
-            });
-            const layer = global.L.geoJSON({ type: 'FeatureCollection', features });
-            const bounds = layer.getBounds();
-            if (bounds?.isValid?.()) {
-                global.map.fitBounds(bounds, { padding: [60, 60], maxZoom: 18 });
-                return true;
-            }
-        } catch (_) { }
-        return false;
-    }
-
     function handleEditorKeyboard(event) {
         const shell = ensureShell();
         if (!shell?.classList.contains('is-open')) return;

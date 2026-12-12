@@ -1112,7 +1112,6 @@
             "geometryReady": "Geometrija je priložena iz nacrta"
         },
         "mapTooltip": "Nacrt — kliknite za nastavak",
-        "noGeometryYet": "Ovaj nacrt još nema geometriju — počnite da crtate da je dobije.",
         "keptAsDraft": "Objekat nije bilo moguće stvoriti — crtanje je ponovo otvoreno da ispravite problem.",
         "keptUnopened": "Alat za oblikovanje ovo nije mogao ponovo da otvori. Vaš rad je sačuvan kao nacrt — ispravite ono na šta se požalio i otvorite ga ponovo.",
         "reverted": "Vraćena je prethodna verzija.",
@@ -1248,10 +1247,6 @@
             "closeLabel": "Zatvori",
             "mapAriaLabel": "Mapa proglašenja",
             "done": "Gotovo"
-        },
-        "copy": {
-            "wrongCity": "Ovaj dizajn je napravljen u drugom gradu. Prebaci se na taj grad pa pokušaj ponovo.",
-            "parcelsUnavailable": "Katastarsko zemljište ovog dizajna nije moguće učitati. Pokušaj ponovo kad bude na mapi."
         },
         "recovery": {
             "offer": "Predlozi koje si napravio {{when}} nisu sačuvani jer je aplikacija tada bila otvorena u drugoj kartici ({{count}}).\n\nVratiti ih sada?"

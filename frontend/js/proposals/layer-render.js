@@ -200,16 +200,6 @@ function updateProposalDraftMapPreview(detail) {
 
 if (typeof window !== 'undefined') window.updateProposalDraftMapPreview = updateProposalDraftMapPreview;
 
-function clearProposalBackgroundLayers() {
-    const groups = ensureProposalOverlayGroups();
-    if (groups.background) groups.background.clearLayers();
-}
-
-function clearProposalAcceptedLayers() {
-    const groups = ensureProposalOverlayGroups();
-    if (groups.accepted) groups.accepted.clearLayers();
-}
-
 function clearProposalHoverLayers() {
     const groups = ensureProposalOverlayGroups();
     if (groups.hover) groups.hover.clearLayers();

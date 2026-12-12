@@ -15,30 +15,22 @@ A compact plan link verifies its plan and reads the same-origin application shel
 
 ### Cold 2D startup
 
-A fresh Zagreb map requests **108 local JavaScript files** through map readiness, totalling **6,685,964 bytes** in the production build. Compressing each file separately with Node's `gzipSync` gives **2,081,641 bytes**. This includes vendor libraries and city data. It excludes the two mocked configuration scripts, inline code, workers, styles, tiles and API responses. The agreement editor and panel, road drawing and 3D mode stay out of this path. Opening Create from Lists → Agreements loads the editor.
+A fresh Zagreb map requests **108 local JavaScript files** through map readiness, totalling **6,675,691 bytes** in the production build. Compressing each file separately with Node's `gzipSync` gives **2,078,477 bytes**. This includes vendor libraries and city data. It excludes the two mocked configuration scripts, inline code, workers, styles, tiles and API responses. The agreement editor and panel, road drawing and 3D mode stay out of this path. Opening Create from Lists → Agreements loads the editor.
 
 To repeat the measurement, stage the frontend with [build-static.cjs](../frontend/build-static.cjs). Use fresh Chromium at 1280 × 800, English, reduced motion, introduction dismissed, Zagreb at 45.80025, 15.9822 and zoom 17. Stub the basemap and API with the browser test helpers. Collect distinct local script paths and Chromium JavaScript coverage from navigation until `whenAppBooted()` resolves and the Leaflet map is visible. Split bundle coverage at the build's `/* source: … */` markers. Count a function as entered if its outermost range ran at least once. This measures a single startup path. It cannot establish how often people open a tool or how quickly the map loads on a phone.
 
 ### Candidates for loading on demand
 
-The four scripts below account for 236,458 bytes. Removing their sections in memory and recompressing the affected bundles reduces the estimate by **66,305 bytes**, about **3.2%** of startup JavaScript after gzip. Actual savings depend on which shared functions stay and the cost of loading each tool. The city index and boot coverage data alone account for another 699,648 bytes before compression. They participate in choosing the starting location.
+The four scripts below account for 233,124 bytes. Removing their sections in memory and recompressing the affected bundles reduces the estimate by **65,374 bytes**, about **3.1%** of startup JavaScript after gzip. Actual savings depend on which shared functions stay and the cost of loading each tool. The city index and boot coverage data alone account for another 699,648 bytes before compression. They participate in choosing the starting location.
 
 | Candidate, in suggested order | Built bytes | Functions entered | What needs to keep working |
 |---|---:|---:|---|
 | [Urban blocks playground](../frontend/js/urban-blocks-playground.js) | 27,578 | 1 of 42 | Both the preview button and shared links open it from [urban-blocks-view.js](../frontend/js/urban-blocks-view.js). Route both through the same loader and check that the intended block is still selected when it resolves. |
-| [Corridor editor](../frontend/js/corridor-editor.js) | 87,144 | 1 of 94 | Keep shared profile geometry, eligibility checks and open state available. Cover editing an existing road and opening the cross-section during road drawing. |
+| [Corridor editor](../frontend/js/corridor-editor.js) | 83,810 | 1 of 91 | Keep shared profile geometry, eligibility checks and open state available. Cover editing an existing road and opening the cross-section during road drawing. |
 | [Structure geometry editor](../frontend/js/structure-geometry-editor.js) | 52,990 | 1 of 114 | Building surroundings and proposal adapters open it synchronously. Preserve selection and edit locks while loading, keyboard editing and reopening a saved draft. |
 | [Plan stats](../frontend/js/proposals/plan-stats.js) | 68,746 | 3 of 83 | Separate shared pricing first. The agreement panel checks for `PlanStatsMoney` synchronously and would silently hide Money if it were missing. Exercise Lists, Compare, shared stats links and an agreement opened first. |
 
-Start with the playground because it has two entry points in one file. Use the existing [optional tool loader](../frontend/js/optional-tools-loader.js). Check concurrent opens, busy state, focus, retry after a failed download and narrow screens. Measure both cold startup and the first open before taking on another editor.
-
-### Potentially unused functions
-
-The private `centerOnDraft` in [proposal-editor-shell.js](../frontend/js/proposal-editor-shell.js) has no caller in its closure. Check draft framing and reopening first. The following classic-script functions also have no references by name outside their declarations across application code, markup, scripts and tests. They may be reached by computed names. Verify each group independently before removing it.
-
-- [Copying designs](../frontend/js/proposals/copy.js) — `hydrateParcelsForCopy`, `reselectParcelsForCopy` and `seedPendingGeometryFromProposal`. Exercise copying a building and road after reload. Keep the building seed helpers used by editors.
-- [Design lists](../frontend/js/proposals/list-ui.js) and [sharing](../frontend/js/proposals/dialog-share.js) — `applyProposalListFilters`, `fitMapToAppliedProposals`, `scheduleDebouncedProposalListModalRender` and `showProposalWaitingPopupTemporary`. Check search, map framing and rejected transactions.
-- [Layer rendering](../frontend/js/proposals/layer-render.js) and [corridor editing](../frontend/js/corridor-editor.js) — `clearProposalBackgroundLayers`, `clearProposalAcceptedLayers` and `corridorEditorEdgeFillCuts`. Check applying and unapplying designs and editing the road edge.
+Start with the playground because its **See how** button and shared links open it from one file. The estimated gzip reduction is 7,712 bytes for the playground and 22,656 bytes for the corridor editor. Use the existing [optional tool loader](../frontend/js/optional-tools-loader.js). Check concurrent opens, busy state, focus, retry after a failed download and narrow screens. Measure both cold startup and the first open before taking on another editor.
 
 ## Plan stats, Compare and Apply
 

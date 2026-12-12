@@ -3004,7 +3004,6 @@
             "geometryReady": "Géométrie jointe à partir du brouillon"
         },
         "mapTooltip": "Brouillon — cliquez pour continuer",
-        "noGeometryYet": "Ce brouillon n’a pas encore de géométrie ; commencez à dessiner pour lui en donner une.",
         "keptAsDraft": "Impossible de créer l’objet ; le dessin a été rouvert pour que vous puissiez le corriger.",
         "keptUnopened": "L’outil de conception n’a pas pu rouvrir ce projet. Votre travail est conservé sous forme de brouillon ; corrigez les problèmes signalés et ouvrez-le à nouveau.",
         "reverted": "La version précédente a été restaurée.",
@@ -4882,10 +4881,6 @@
             }
         },
         "contiguityDisabledReason": "Désactivé car les parcelles du projet ne sont pas contiguës",
-        "copy": {
-            "wrongCity": "Ce projet a été créé dans une autre ville. Passez à cette ville, puis réessayez.",
-            "parcelsUnavailable": "Impossible de charger le terrain cadastral de ce projet. Réessayez une fois qu’il est affiché sur la carte."
-        },
         "recovery": {
             "offer": "Les projets créés {{when}} n’ont pas pu être enregistrés, car l’application était alors ouverte dans un autre onglet ({{count}}).\n\nLes restaurer maintenant ?"
         },

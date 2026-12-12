@@ -3004,7 +3004,6 @@
             "geometryReady": "Geometria anexada a partir do rascunho"
         },
         "mapTooltip": "Rascunho — clique para continuar",
-        "noGeometryYet": "Este rascunho ainda não tem geometria — comece a desenhar para a criar.",
         "keptAsDraft": "Não foi possível criar o objeto — o desenho foi reaberto para que o possa corrigir.",
         "keptUnopened": "A ferramenta de projeto não conseguiu reabrir este elemento. O seu trabalho está guardado como rascunho — corrija os problemas indicados e abra-o novamente.",
         "reverted": "A versão anterior foi restaurada.",
@@ -4882,10 +4881,6 @@
             }
         },
         "contiguityDisabledReason": "Desativado porque as parcelas do projeto não são contíguas",
-        "copy": {
-            "wrongCity": "Este projeto foi criado noutra cidade. Mude para essa cidade e tente novamente.",
-            "parcelsUnavailable": "Não foi possível carregar o terreno cadastral deste projeto. Tente novamente quando estiver no mapa."
-        },
         "recovery": {
             "offer": "Não foi possível guardar os projetos que criou {{when}}, porque a aplicação estava aberta noutro separador nessa altura ({{count}}).\n\nRestaurá-los agora?"
         },

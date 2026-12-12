@@ -43,8 +43,6 @@ let constrainedCorridorState = null;
 
 let parcelLayoutModulePromise = null;
 
-let _proposalListFilterInputDebounceTimer = null;
-
 let url3DModeHandled = false;
 
 let proposalLoadOverlay = null;

@@ -1110,7 +1110,6 @@
             "geometryReady": "Geometry attached from the draft"
         },
         "mapTooltip": "Draft — click to continue",
-        "noGeometryYet": "This draft has no geometry yet — start drawing to give it one.",
         "keptAsDraft": "Could not create the object — the drawing has been reopened so you can fix it.",
         "keptUnopened": "The design tool could not reopen this. Your work is kept as a draft — fix what it complained about and open it again.",
         "reverted": "Restored the previous version.",
@@ -1245,10 +1244,6 @@
             "closeLabel": "Close",
             "mapAriaLabel": "Designation map",
             "done": "Done"
-        },
-        "copy": {
-            "wrongCity": "This design was created in another city. Switch to that city, then try again.",
-            "parcelsUnavailable": "Could not load this design's cadastral ground. Try again once it is on the map."
         },
         "recovery": {
             "offer": "Designs you made {{when}} could not be saved, because the app was open in another tab at the time ({{count}}).\n\nRestore them now?"

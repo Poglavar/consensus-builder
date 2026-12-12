@@ -397,34 +397,6 @@ function getProposalDisplayDescription(proposal, fallbackProposal = null, curren
     return '';
 }
 
-function applyProposalListFilters(dataset) {
-    const goalFilter = proposalListState.filterType;
-    const searchFilter = proposalListState.searchText.trim().toLowerCase();
-    // Publication is independent of whether the design is applied on this map.
-    const publicationFilter = proposalListState.publicationFilter || 'all';
-
-    return dataset.filter(entry => {
-        const { metrics } = entry;
-        if (goalFilter !== 'all' && metrics.goalKey !== goalFilter) {
-            return false;
-        }
-
-        if (searchFilter) {
-            const haystack = `${metrics.authorLower} ${metrics.titleLower}`;
-            if (!haystack.includes(searchFilter)) {
-                return false;
-            }
-        }
-
-        if (publicationFilter !== 'all') {
-            const published = !!window.DesignSync.publishedCid(entry.proposal);
-            if ((publicationFilter === 'published') !== published) return false;
-        }
-
-        return true;
-    });
-}
-
 function sortProposalDataset(dataset) {
     const sortKey = proposalListState.sortKey || 'created-desc';
 
@@ -603,12 +575,6 @@ function buildProposalListItemsHtml(dataset, options = {}) {
             </div>
         `;
     }).join('');
-}
-
-function clearProposalListFilterInputDebounce() {
-    if (_proposalListFilterInputDebounceTimer == null) return;
-    try { clearTimeout(_proposalListFilterInputDebounceTimer); } catch (_) { }
-    _proposalListFilterInputDebounceTimer = null;
 }
 
 function resetParcelSelectionForProposalListInteraction() {
@@ -905,7 +871,7 @@ function getProposalPanelFreeArea(width, height) {
 // currently covering it: the list sheet while browsing or the details panel
 // once a proposal or agreement is selected (proposalPanelFitPadding decides which side). Returns a plain
 // {paddingTopLeft, paddingBottomRight} for fitBounds — a symmetric margin when no panel is open.
-// Shared by fit-all-on-open, the preview zoom, and proposal selection.
+// Shared by the preview zoom and proposal selection.
 function getProposalPanelFitPadding(margin = 40) {
     let rect = null;
     try {
@@ -919,60 +885,6 @@ function getProposalPanelFitPadding(margin = 40) {
         }
     } catch (_) { rect = null; }
     return proposalPanelFitPadding(rect, { width: window.innerWidth, height: window.innerHeight }, margin);
-}
-
-// Frame every currently-applied proposal in one view — used when the list opens so the user starts
-// from an overview. Bounds come from each proposal's own geometry (resolveStandaloneProposalFocusBounds),
-// with a parcel-layer fallback, combined into one L.latLngBounds. The side the panel covers is padded
-// so nothing is framed behind it (beside the list sheet on desktop; on a phone the list covers the
-// map, so the overview is framed for when it closes).
-function fitMapToAppliedProposals() {
-    if (typeof map === 'undefined' || !map || typeof L === 'undefined') return false;
-    const all = (typeof proposalStorage !== 'undefined' && typeof proposalStorage.getAllProposals === 'function')
-        ? proposalStorage.getAllProposals() : [];
-    const applied = all.filter(p => typeof isProposalCurrentlyApplied === 'function'
-        ? isProposalCurrentlyApplied(p)
-        : !!(p && p.applied));
-    if (!applied.length) return false;
-
-    let combined = null;
-    const extend = (b) => {
-        if (b && typeof b.isValid === 'function' && b.isValid()) {
-            combined = combined ? combined.extend(b) : L.latLngBounds(b.getSouthWest(), b.getNorthEast());
-        }
-    };
-    for (const proposal of applied) {
-        let bounds = null;
-        try {
-            if (typeof resolveStandaloneProposalFocusBounds === 'function') {
-                bounds = resolveStandaloneProposalFocusBounds(proposal);
-            }
-        } catch (_) { }
-        if (bounds) { extend(bounds); continue; }
-        // Last resort: frame the proposal's immutable cadastral anchors.
-        try {
-            const ids = Array.isArray(proposal.cadastreParcelIds) ? proposal.cadastreParcelIds : [];
-            ids.forEach(pid => {
-                const layer = (typeof findParcelLayerById === 'function') ? findParcelLayerById(pid) : null;
-                if (layer && typeof layer.getBounds === 'function') extend(layer.getBounds());
-            });
-        } catch (_) { }
-    }
-
-    if (!combined || !combined.isValid()) return false;
-
-    // Pad the side the open panel covers (proposals list) so proposals
-    // aren't framed underneath it.
-    const { paddingTopLeft, paddingBottomRight } = getProposalPanelFitPadding(40);
-
-    try {
-        // animate:false — an instant overview when the list opens (no distracting pan), and it avoids
-        // relying on requestAnimationFrame, which is throttled when the tab isn't actively rendering.
-        map.fitBounds(combined, { paddingTopLeft, paddingBottomRight, maxZoom: 18, animate: false });
-        return true;
-    } catch (_) {
-        return false;
-    }
 }
 
 function updateProposalList() {

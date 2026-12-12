@@ -23,11 +23,12 @@ const coreSource = read('../../frontend/js/proposals/core.js');
 const listUiSource = read('../../frontend/js/proposals/list-ui.js');
 
 // Lift the real functions out of the classic script and run them with everything they touch stubbed.
-function lift(name) {
-    const start = coreSource.indexOf(`function ${name}(`);
+function lift(name, source = coreSource) {
+    const start = source.indexOf(`function ${name}(`);
     expect(start, `${name} not found`).toBeGreaterThan(-1);
-    const end = coreSource.indexOf('\n}', start);
-    return coreSource.slice(start, end + 2);
+    const end = source.indexOf('\n}', start);
+    expect(end).toBeGreaterThan(start);
+    return source.slice(start, end + 2);
 }
 
 function loadMarker(env) {
@@ -184,10 +185,7 @@ describe('degenerate input', () => {
 });
 
 describe('the renderer shows it in both tabs', () => {
-    const listSection = listUiSource.slice(
-        listUiSource.indexOf('const downloadEligible'),
-        listUiSource.indexOf('function clearProposalListFilterInputDebounce')
-    );
+    const listSection = lift('buildProposalListItemsHtml', listUiSource);
 
     it('decides whether a row is downloaded from storage, not from which tab is open', () => {
         // downloadedLookup asks proposalStorage, so a proposal downloaded from the Published tab and

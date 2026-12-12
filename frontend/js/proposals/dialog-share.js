@@ -35,21 +35,6 @@ function hideProposalWaitingPopup() {
     proposalWaitingDialog = null;
 }
 
-function showProposalWaitingPopupTemporary(message = 'Transaction rejected', duration = 2000) {
-    showProposalWaitingPopup(message);
-    setTimeout(() => {
-        hideProposalWaitingPopup();
-    }, Math.max(500, duration));
-}
-
-function scheduleDebouncedProposalListModalRender() {
-    clearProposalListFilterInputDebounce();
-    _proposalListFilterInputDebounceTimer = setTimeout(() => {
-        _proposalListFilterInputDebounceTimer = null;
-        renderProposalListModal();
-    }, PROPOSAL_LIST_FILTER_INPUT_DEBOUNCE_MS);
-}
-
 function renderProposalListModal() {
     return window.ListsPanel?.refresh();
 }

@@ -1755,9 +1755,6 @@ const LAKE_SHORE_TARGET_RATIO = 0.2;
 
 const proposalListState = {
     source: 'local',
-    filterType: 'all',
-    publicationFilter: 'all', // 'all' | 'draft' | 'published'
-    searchText: '',
     sortKey: 'created-desc',
     selectedId: null
 };
@@ -1847,7 +1844,5 @@ const PROPOSAL_GOAL_LABELS = {
     parcelBased: 'Parcel-based',
     other: 'Other'
 };
-
-const PROPOSAL_LIST_FILTER_INPUT_DEBOUNCE_MS = 280;
 
 const PROPOSAL_HIGHLIGHT_REFRESH_DEBOUNCE_MS = 120;

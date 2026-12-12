@@ -461,7 +461,6 @@ async function corridorEditorShowBuildingFootprints() {
                 const current = corridorEditorState;
                 if (current) {
                     current.clearanceCache = null;
-                    current.fillParcelsCache = null;
                     current.edgeFillCache = null;
                     corridorEditorRender();
                 }
@@ -1024,160 +1023,14 @@ function corridorEditorRenderClearanceOverlays() {
 }
 
 // ---------------------------------------------------------------------------
-// Edge fill preview
-//
-// A road parcel is rarely the shape the road actually is, and a real footway does not stop at a
-// drawn width: it runs from the kerb to whatever bounds the street. So the outermost lane, when it
-// is a footway, keeps its width as a MINIMUM and spreads outward to the limit — the same limit the
-// Corridor tab measures against, buildings alone or buildings and the property lines with them.
-// This draws that shape while the editor is open; nothing is stored yet.
+// The preview and map use the road's stored pavement limit. The clearance tab's
+// measurement mode is independent of that choice.
 // ---------------------------------------------------------------------------
 
 function corridorEditorClearEdgeFillPreview() {
     if (typeof map === 'undefined' || !map || !corridorEditorEdgeFillLayer) return;
     try { map.removeLayer(corridorEditorEdgeFillLayer); } catch (_) { }
     corridorEditorEdgeFillLayer = null;
-}
-
-// One filled region per fillable side per scoped segment. Two steps: the sampled envelope says how
-// far the pavement may reach here (clearance pass shared with the Corridor tab — same cache, same
-// constraint mode — tapered back to the nominal width toward a welded end so it does not spike into
-// a junction), then the flood fill takes the free land inside that envelope as it actually is, so
-// the outer edge is the frontage's own outline rather than a line through the sampled points.
-// Every parcel near the road with the biggest building standing on it — the raw material for both
-// fills. Road-ness is recorded rather than filtered: one limit fills the road parcels themselves,
-// the other fills the frontage of all the parcels that are not road land.
-function corridorEditorFillParcels() {
-    const parcels = [];
-    const state = corridorEditorState;
-    const fabric = window.LiveParcelFabric;
-    if (!fabric || typeof fabric.queryBounds !== 'function') return parcels;
-    const turf = window.turf;
-    if (!turf || !state) return parcels;
-    const bounds = corridorEditorRoadBounds();
-    if (!bounds) return parcels;
-    // Both sides of every segment ask for the same list; only the geometry can change it.
-    const cacheKey = `${corridorEditorFabricScope()}|${state.geometryVersion || 0}|${corridorEditorBuildingSurveyKey()}`;
-    if (state.fillParcelsCache && state.fillParcelsCache.key === cacheKey) return state.fillParcelsCache.value;
-    const padded = bounds.pad ? bounds.pad(0.4) : bounds;
-    const withinReach = feature => {
-        try {
-            const box = turf.bbox(feature);
-            return !(box[0] > padded.getEast() || box[2] < padded.getWest()
-                || box[1] > padded.getNorth() || box[3] < padded.getSouth());
-        } catch (_) { return false; }
-    };
-
-    let layers = 0;
-    let withFeature = 0;
-    const candidates = fabric.queryBounds(padded, { includeCorridors: true });
-    candidates.forEach(feature => {
-        layers += 1;
-        if (feature && feature.geometry) withFeature += 1;
-        if (!feature || !feature.geometry || !withinReach(feature)) return;
-        const props = feature.properties || {};
-        const parcelId = (props.parcelId !== undefined && props.parcelId !== null) ? String(props.parcelId)
-            : (props.id !== undefined && props.id !== null ? String(props.id) : null);
-        const isRoad = props.isRoad === true || props.isRoad === 'true'
-            || (parcelId && typeof isRoadParcel === 'function' && isRoadParcel(parcelId));
-        parcels.push({ id: parcelId, isRoad, feature, mainBuilding: null, mainArea: 0 });
-    });
-    corridorEditorFillDiagnostic.layers = layers;
-    corridorEditorFillDiagnostic.layersWithFeature = withFeature;
-    corridorEditorFillDiagnostic.inReach = parcels.length;
-
-    // Road land is what the ROAD RUNS THROUGH, asked of the geometry rather than of the curated
-    // road-parcel registry. The registry is incomplete — this very street is not in it — and
-    // trusting it broke both limits at once: road-parcels mode filled with other streets' parcels
-    // and gained nothing, while buildings mode treated the street's own parcel as a frontage parcel,
-    // where it is the nearest one at every station and stamped a single huge strip over the road.
-    const centrelines = corridorEditorScopedSegments()
-        .filter(segment => Array.isArray(segment) && segment.length >= 2)
-        .map(segment => turf.lineString(segment.map(point => [point.lng, point.lat])));
-    parcels.forEach(parcel => {
-        parcel.isRoadLand = parcel.isRoad || centrelines.some(centreline => {
-            try { return turf.booleanIntersects(centreline, parcel.feature); } catch (_) { return false; }
-        });
-    });
-    corridorEditorFillDiagnostic.roadLand = parcels.filter(parcel => parcel.isRoadLand).length;
-    if (!parcels.length) return parcels;
-
-    // Which building stands on which parcel, by centroid: a building overlapping two parcels
-    // belongs to the one it mostly sits in, which is what a centroid answers cheaply.
-    if (typeof collectLoadedCorridorBuildings === 'function') {
-        const surveyBuildings = collectLoadedCorridorBuildings({ surveys: corridorEditorBuildingSurveys() });
-        corridorEditorFillDiagnostic.buildings = surveyBuildings.length;
-        surveyBuildings.forEach(building => {
-            if (!building || !building.geometry || !withinReach(building)) return;
-            let centroid = null;
-            let area = 0;
-            try { centroid = turf.centroid(building); area = turf.area(building); } catch (_) { return; }
-            if (!centroid || !(area > 0)) return;
-            const host = parcels.find(parcel => {
-                if (parcel.isRoadLand) return false;
-                try { return turf.booleanPointInPolygon(centroid, parcel.feature); } catch (_) { return false; }
-            });
-            if (!host || area <= host.mainArea) return;
-            host.mainBuilding = building;
-            host.mainArea = area;
-        });
-    }
-    state.fillParcelsCache = { key: cacheKey, value: parcels };
-    return parcels;
-}
-
-// The cuts the fill may take on one side of one segment. Two limits, never both:
-//
-//   road parcels — the cut IS the road parcel, so the pavement takes the road land and stops at
-//                  its edge, whatever stands beyond it;
-//   buildings    — the road land FIRST, and then further: each parcel gives up the slice in front
-//                  of its biggest building. One line per parcel, so the edge steps at every
-//                  property boundary rather than bulging into the gaps between the buildings.
-//
-// The road land is the floor of the buildings limit, not an alternative to it. Without it a stretch
-// with no built frontage — an empty lot, a parcel whose building sits elsewhere — collapsed to the
-// DRAWN width and left road land unpaved beside it, which reads as the fill simply not working.
-function corridorEditorEdgeFillCuts(side, segment, planar, config, maxOffset) {
-    const state = corridorEditorState;
-    const turf = window.turf;
-    if (!state || !turf) return [];
-    const sign = side === 'right' ? -1 : 1;
-    const parcels = corridorEditorFillParcels();
-
-    // The pavement takes whatever of the road parcel the other lanes do not: the cut is the parcel
-    // itself, and the band and the drawn lanes decide the rest. Both limits start here.
-    const roadLand = parcels.filter(parcel => parcel.isRoadLand).map(parcel => parcel.feature);
-    corridorEditorFillDiagnostic.parcels = parcels.length;
-    corridorEditorFillDiagnostic.road = roadLand.length;
-    if (state.clearanceMode === 'parcels') return roadLand;
-
-    corridorEditorFillDiagnostic.withBuilding = parcels.filter(parcel => !parcel.isRoadLand && parcel.mainBuilding).length;
-    const fronting = parcels
-        .filter(parcel => !parcel.isRoadLand && parcel.mainBuilding)
-        .map(parcel => ({
-            parcelRings: corridorEditorGeometryToPlanarRings(parcel.feature.geometry),
-            rings: corridorEditorGeometryToPlanarRings(parcel.mainBuilding.geometry)
-        }));
-    // The cut runs from the kerb out to the parcel's building line, over the stretch of road that
-    // parcel fronts. Clipping it to the parcel polygon instead would start it at the property line
-    // and leave the road land between kerb and boundary out — which cuts it off from the pavement.
-    return roadLand.concat(corridorEdgeFillParcelCuts(planar, fronting, side, {
-        minOffset: config.minOffset,
-        maxOffset
-    }, (lineOffset, sMin, sMax) => {
-        const slice = corridorEdgeFillSlicePolyline(planar, sMin, sMax);
-        if (!slice) return null;
-        const ring = corridorEdgeFillBandRing(slice, config.innerOffset, {
-            side,
-            minOffset: lineOffset,
-            maxOffset: lineOffset
-        });
-        if (!ring) return null;
-        return corridorFeatureFromLatLngRing(ring.map(([xCoord, yCoord]) => {
-            const [lat, lng] = corridorEditorFrame().metricToLatLng(xCoord, yCoord);
-            return { lat, lng };
-        }));
-    }));
 }
 
 // Gathering every other centerline walks all proposals, so it is cached against the geometry it
@@ -1191,23 +1044,13 @@ function corridorEditorHeldEndpointsFor(planar) {
     return corridorHeldEndpoints(planar, state.otherCenterlinesCache.value, 1);
 }
 
-// One filled region per fillable side per scoped segment: the band the fill may reach, and the
-// cuts the chosen limit offers it. No ray casting — the clearance pass measures how wide the road
-// COULD be, which is a different question from where its pavement ends.
-// Why the fill came out empty, when it does. Not verbose logging: a fill that silently collapses to
-// the drawn width is indistinguishable from one that was never asked for, which cost a long hunt.
-const corridorEditorFillDiagnostic = {};
-
 function corridorEditorEdgeFillRegions() {
     const state = corridorEditorState;
-    const regions = [];
-    if (!state || state.mode !== 'proposal' || !window.CorridorEdgeFill) return regions;
+    if (!state || state.mode !== 'proposal' || !window.CorridorEdgeFill) return [];
     // Cutting the band against every parcel is real work, and a render can be triggered by things
     // that do not move the fill at all — a tab switch, an obstacle re-check. Scope, limit, survey
     // and geometry cover the surroundings; the profile covers every cross-section change.
-    // The preview must show what will actually be drawn, so it reads the ROAD's stored fill choice,
-    // not the clearance tab's measurement mode. Keyed on the same value it passes below.
-    const edgeFillLimit = (state.definition && state.definition.edgeFill && state.definition.edgeFill.limit) || 'none';
+    const edgeFillLimit = state.definition?.edgeFill?.limit || 'none';
     const cacheKey = [corridorEditorFabricScope(), state.scope, state.segmentId || '', edgeFillLimit,
         corridorEditorBuildingSurveyKey(), state.geometryVersion || 0, JSON.stringify(state.profile)].join('|');
     if (state.edgeFillCache && state.edgeFillCache.key === cacheKey) return state.edgeFillCache.regions;
@@ -1219,9 +1062,8 @@ function corridorEditorEdgeFillRegions() {
             .filter(xy => Array.isArray(xy) && Number.isFinite(xy[0]) && Number.isFinite(xy[1]));
         return planar.length >= 2 ? corridorEditorHeldEndpointsFor(planar) : { start: false, end: false };
     });
-    // The preview and what the map, the 3D model and photo view will draw are ONE derivation
-    // (corridor-edge-fill-scene.js). Two implementations of this drifted once already.
-    const out = window.CorridorEdgeFill.regionsFor(state.definition, {
+    // Shared with the map, 3D model and photo view in corridor-edge-fill-scene.js.
+    const regions = window.CorridorEdgeFill.regionsFor(state.definition, {
         limit: edgeFillLimit,
         surveys: corridorEditorBuildingSurveys(),
         segments,
@@ -1229,21 +1071,12 @@ function corridorEditorEdgeFillRegions() {
         profile: state.profile,
         frame: corridorEditorFrame()
     }) || [];
-    out.forEach(region => regions.push(region));
     state.edgeFillCache = { key: cacheKey, regions };
-    corridorEditorFillReport(regions);
+    if (edgeFillLimit !== 'none' && !regions.length && state.lastEmptyFillLimit !== edgeFillLimit) {
+        console.warn('[edge-fill] No pavement added for limit', edgeFillLimit);
+    }
+    state.lastEmptyFillLimit = regions.length ? null : edgeFillLimit;
     return regions;
-}
-
-// One line when the pavement gains nothing over its drawn width, once per distinct picture so a
-// repeated render cannot spam. Silence otherwise.
-let corridorEditorFillLastReport = '';
-function corridorEditorFillReport(regions) {
-    if (regions.length && corridorEditorFillDiagnostic.gain > 0) return;
-    const summary = JSON.stringify({ regions: regions.length, ...corridorEditorFillDiagnostic });
-    if (summary === corridorEditorFillLastReport) return;
-    corridorEditorFillLastReport = summary;
-    console.warn('[edge-fill] the pavement gained nothing here:', summary);
 }
 
 function corridorEditorRenderEdgeFillPreview() {
@@ -2980,7 +2813,6 @@ function corridorEditorOnBuildingLayersChanged() {
     const state = corridorEditorState;
     if (!state) return;
     state.clearanceCache = null;
-    state.fillParcelsCache = null;
     state.edgeFillCache = null;
     corridorEditorRender();
     corridorEditorScheduleObstacleCheck();
