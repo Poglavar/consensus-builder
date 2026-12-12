@@ -57,10 +57,25 @@ function processPacer(minIntervalMs) {
 
 const REFUSAL_PAUSE_MS = 10 * 60 * 1000;
 
-export function createRetryingRpcFetch({ fetchImpl = globalThis.fetch, onRpcRequest = null, attempts = 4,
-    firstDelayMs = 1000, maxDelayMs = 10000, timeoutMs = 15000, wait,
+// How long a refused call keeps trying. A process answering requests (the API) gives up after ~7 s of waits. A
+// scheduled job (paced by SOLANA_RPC_MIN_INTERVAL_MS) is not in a hurry and waits out a longer refusal: public
+// devnet's "Connection rate limits exceeded" 429 counts every process on the host's IP, and on 2026-12-05..12 it
+// outlasted the old 30 s of waits 7 times (gentle-01, backer-01, builder-02, preservationist-01 runs failed) while
+// most refusals cleared after one or two retries. Six attempts at 10, 10, 20, 40 and 60 s span ~2.3 min.
+export function rpcRetryPatience(minIntervalMs) {
+    return minIntervalMs > 0
+        ? { attempts: 6, firstDelayMs: 5000, maxDelayMs: 60000 }
+        : { attempts: 4, firstDelayMs: 1000, maxDelayMs: 10000 };
+}
+
+export function createRetryingRpcFetch({ fetchImpl = globalThis.fetch, onRpcRequest = null, attempts,
+    firstDelayMs, maxDelayMs, timeoutMs = 15000, wait,
     programAccountsEndpoint = null, primaryEndpoint = null, minIntervalMs = rpcMinIntervalMs(), pacer = null, now = Date.now,
     log = message => console.warn(`[${new Date().toISOString()}] [solana-rpc] ${message}`) } = {}) {
+    const patience = rpcRetryPatience(minIntervalMs);
+    attempts ??= patience.attempts;
+    firstDelayMs ??= patience.firstDelayMs;
+    maxDelayMs ??= patience.maxDelayMs;
     if (!Number.isInteger(attempts) || attempts < 1 || attempts > 6) throw new Error('RPC attempts must be between 1 and 6');
     const pace = pacer || (minIntervalMs > 0 ? processPacer(minIntervalMs) : null);
     const retryFetch = createRetryingFetch({ fetchImpl, attempts, firstDelayMs, maxDelayMs, timeoutMs, wait, log,

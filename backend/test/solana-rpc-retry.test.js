@@ -336,6 +336,33 @@ describe('RPC request pacing for scheduled agents', () => {
         expect(log).not.toHaveBeenCalled();
     });
 
+    it('waits out a refusal longer than 30 s in a scheduled job, while the API still gives up after four attempts', async () => {
+        // Public devnet's per-IP refusal: 429 with Retry-After 10, five times in a row, then an answer.
+        const refusedFiveTimes = () => {
+            const fetchImpl = vi.fn(async () => response({ jsonrpc: '2.0', id: 7, result: 5 }));
+            for (let i = 0; i < 5; i += 1) {
+                fetchImpl.mockResolvedValueOnce(new Response('{"jsonrpc":"2.0","error":{"code":429,"message":"Connection rate limits exceeded"}}',
+                    { status: 429, headers: { 'retry-after': '10' } }));
+            }
+            return fetchImpl;
+        };
+        const jobFetch = refusedFiveTimes();
+        const jobWait = vi.fn(async () => {});
+        const job = createRetryingRpcFetch({ fetchImpl: jobFetch, minIntervalMs: 1250, pacer: async () => {}, wait: jobWait, log: vi.fn() });
+        const answered = await job(rpcUrl, { method: 'POST', body: rpcRequest('getBalance') });
+        expect(answered.status).toBe(200);
+        expect(jobFetch).toHaveBeenCalledTimes(6);
+        expect(jobWait.mock.calls.map(([duration]) => duration)).toEqual([10000, 10000, 20000, 40000, 60000]);
+
+        const apiFetch = refusedFiveTimes();
+        const apiWait = vi.fn(async () => {});
+        const api = createRetryingRpcFetch({ fetchImpl: apiFetch, minIntervalMs: 0, wait: apiWait, log: vi.fn() });
+        const refused = await api(rpcUrl, { method: 'POST', body: rpcRequest('getBalance') });
+        expect(refused.status).toBe(429);
+        expect(apiFetch).toHaveBeenCalledTimes(4);
+        expect(apiWait.mock.calls.map(([duration]) => duration)).toEqual([10000, 10000, 10000]);
+    });
+
     it('reads the interval from SOLANA_RPC_MIN_INTERVAL_MS, unpaced when unset, and refuses nonsense', () => {
         expect(rpcMinIntervalMs({})).toBe(0);
         expect(rpcMinIntervalMs({ SOLANA_RPC_MIN_INTERVAL_MS: '1000' })).toBe(1000);
