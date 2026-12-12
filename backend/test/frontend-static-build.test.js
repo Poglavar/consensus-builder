@@ -400,12 +400,16 @@ describe('production static frontend build', () => {
         const frontendDir = new URL('../../frontend', import.meta.url).pathname;
         const lazy = buildLazyModeBundles(frontendDir);
         expect(lazy.groupOverrides).toBeTruthy();
-        expect(lazy.groupOverrides.model.length).toBeLessThanOrEqual(10);
-        expect(lazy.groupOverrides.photo).toHaveLength(1);
-        expect(lazy.groupOverrides.ai).toHaveLength(1);
-        expect(lazy.groupOverrides.xray.length).toBeLessThanOrEqual(4);
-        // Shared floorPlans trailing bundle is reused across floorPlans, xray, and model.
-        expect(lazy.groupOverrides.floorPlans[2]).toBe(lazy.groupOverrides.xray[2]);
-        expect(lazy.groupOverrides.floorPlans[2]).toBe(lazy.groupOverrides.model[2]);
+        const { floorPlans, xray, model, photo, ai } = lazy.groupOverrides;
+        const bundle = name => expect.stringMatching(new RegExp(`^js/bundles/mode-${name}-[0-9]+[.][a-f0-9]{16}[.]js$`));
+        expect(photo).toEqual([bundle('photo')]);
+        expect(ai).toEqual([bundle('ai')]);
+        // Check the whole shared prefix, including the hashes used to reuse earlier downloads.
+        expect(floorPlans).toEqual(['vendor/interior-viewer/interior-geometry.js', 'js/building-floor-plans.js',
+            'vendor/interior-viewer/interior-planner.js', bundle('floorplans')]);
+        expect(xray).toEqual([...floorPlans, bundle('xray')]);
+        expect(model).toEqual([...xray, bundle('model'), 'vendor/interior-viewer/interior-meshes.js',
+            'vendor/interior-viewer/interior-hover.js', bundle('model'), 'vendor/suncalc-1.9.0/suncalc.js',
+            'vendor/tz-lookup-11.7.0/tz.js', bundle('model')]);
     });
 });

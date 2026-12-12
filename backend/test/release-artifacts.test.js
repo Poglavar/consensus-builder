@@ -18,6 +18,11 @@ describe('frontend release identity', () => {
         const deploy = read('../../frontend/deploy-frontend.sh');
         expect(deploy).toContain('frontend/release.json');
         expect(deploy).toContain("'__RELEASE_COMMIT__': sys.argv[7]");
-        expect(deploy).toContain('COMMIT=$(git rev-parse HEAD)');
+        // Frontend deploy exports the exact fetched production-branch commit without moving the
+        // backend checkout; release.json must carry that same identity.
+        expect(deploy).toContain('COMMIT=$(git -C "$REMOTE_REPO" rev-parse "origin/$BRANCH")');
+        expect(deploy).toContain('if [ "$COMMIT" != "$EXPECTED_SHA" ]; then');
+        expect(deploy).toContain('archive "$COMMIT" frontend backend/package-lock.json');
+        expect(deploy).toContain('"$SOURCE_DIR/frontend/release.json" "$BUILD_ID" "$counter" "$TS" "$COMMIT"');
     });
 });

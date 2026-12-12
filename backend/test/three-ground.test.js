@@ -232,14 +232,26 @@ describe('three-ground', () => {
         expect(at(0)).toBe(at(1));
     });
 
-    it('leaves no ground surface pulled toward the camera, where it would cover the foot of walls', () => {
-        // A negative polygon offset puts a surface in front of building faces too. What is left:
-        // planning envelope tiers (volumes), the draft and surroundings previews shown while
-        // drawing, and the green cover whose claim (parcelSurface) replaces the offset it is built with.
+    it('limits negative depth offsets to overlays, previews and the junction sheet above its footways', () => {
+        // A pulled surface can cover the foot of a wall. Identify each exception by its owner
+        // so removing one cannot hide a new offset in a different ground material.
         const files = ['three-mode.js', 'three-site-ground.js', 'three-buildout.js', 'three-life.js', 'three-ground.js', 'three-fountains.js'];
-        const pulled = files.flatMap(file => readFileSync(new URL(`../../frontend/js/${file}`, import.meta.url), 'utf8')
-            .split('\n').filter(line => /polygonOffsetFactor\s*[:=]\s*-/.test(line)).map(line => `${file}: ${line.trim()}`));
-        expect(pulled).toHaveLength(4);
-        expect(pulled.every(line => line.startsWith('three-mode.js'))).toBe(true);
+        const pulled = [];
+        for (const file of files) {
+            let owner;
+            for (const line of readFileSync(new URL(`../../frontend/js/${file}`, import.meta.url), 'utf8').split('\n')) {
+                owner = /^    (?:async )?function (\w+)/.exec(line)?.[1] || owner;
+                const offset = /polygonOffsetFactor\s*[:=]\s*(-[\d.]+)/.exec(line);
+                if (offset) pulled.push([file, owner, Number(offset[1])]);
+            }
+        }
+        expect(pulled).toEqual([
+            ['three-mode.js', 'rebuildPlanningSources3D', -1],
+            ['three-mode.js', 'highlightStackObject', -2],
+            ['three-mode.js', 'addDraftPreviewFeature3D', -5],
+            ['three-mode.js', 'addOnMapEditorContextPreview3D', -4],
+            ['three-mode.js', 'corridorJunctionAsphaltMaterial', -4],
+            ['three-mode.js', 'rebuildGreenOnly', -1] // parcelSurface replaces this initial offset.
+        ]);
     });
 });

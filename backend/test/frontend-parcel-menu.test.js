@@ -255,9 +255,9 @@ describe('parcel menu and parcel selection commands', () => {
         expect(UiCommands.commandsFor('parcel-selection', { ...selectionContext, selection: { active: true, count: 0 } }).map(c => c.id))
             .toEqual(['selection.done']);
         expect(UiCommands.commandsFor('parcel-selection', { ...selectionContext, selection: { active: true, count: 2 } }).map(c => c.id))
-            .toEqual(['selection.clear', 'selection.done']);
+            .toEqual(['selection.clear', 'selection.done', 'selection.growth1', 'selection.growth2', 'selection.growth3', 'selection.growthOther']);
         expect(UiCommands.commandsFor('parcel-selection', { ...selectionContext, selection: { active: false, count: 2 } }).map(c => c.id))
-            .toEqual(['selection.clear']);
+            .toEqual(['selection.clear', 'selection.growth1', 'selection.growth2', 'selection.growth3', 'selection.growthOther']);
         expect(UiCommands.commandsFor('parcel-selection', { ...selectionContext, selection: { active: false, count: 0 } }).map(c => c.id))
             .toEqual([]);
         expect(UiCommands.commandsFor('layers', { ...selectionContext, selection: { active: true, count: 2 } }).map(c => c.id))
