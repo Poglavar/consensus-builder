@@ -264,6 +264,8 @@ The ordered sources of one abstraction for a city (buildings so far): the city's
 
 A land unit represented by a particular cadastral, tax or other parcel provider. Its identifier and meaning belong to that source; a displayed polygon alone does not establish registered title or equivalence with another provider's unit.
 
+In the imported Croatian cadastre, `cestica_id` identifies a source record across versions. The row marked `current` supplies its present geometry. A record with no current version is absent from current parcel searches. Different source records can share a municipality and parcel number.
+
 ### Free state plot
 
 Land a cadastre lists as formed by the state for allocation and not yet registered, such as the EGKN

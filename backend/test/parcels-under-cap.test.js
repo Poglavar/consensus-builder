@@ -8,36 +8,39 @@
 // The count is the same index scan without any of that, so the refusal now costs ~0.3 s.
 
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { under } from '../parcels/oss-database-source.js';
+import { createMockPool } from './helpers/mock-pool.js';
 
-const route = readFileSync(fileURLToPath(new URL('../parcels/oss-database-source.js', import.meta.url)), 'utf8');
+const body = { geometry: {
+    type: 'Polygon',
+    coordinates: [[[15.90, 43.73], [15.91, 43.73], [15.91, 43.74], [15.90, 43.73]]]
+} };
 
 describe('POST /parcels/under refuses cheaply', () => {
-    const handler = route.slice(
-        route.indexOf("export async function under("),
-        route.indexOf("console.error('Error in POST /parcels/under:'")
-    );
-
-    it('counts before it builds', () => {
-        expect(handler).toContain('const countSql = `');
-        expect(handler.indexOf('const counted =')).toBeLessThan(handler.indexOf('await pool.query(sql,'));
-        expect(handler.indexOf('databaseSourceError(413')).toBeLessThan(handler.indexOf('await pool.query(sql,'));
+    it('reports the count and refuses without building geometry or querying ownership', async () => {
+        const pool = createMockPool();
+        pool.setResult({ rows: [{ parcels: '5001' }] });
+        await expect(under(pool, { body })).rejects.toMatchObject({ status: 413, payload: { count: 5001 } });
+        expect(pool.getCalls()).toHaveLength(1);
+        const [{ sql }] = pool.getCalls();
+        expect(sql).toMatch(/count\(\*\) AS parcels/i);
+        expect(sql).not.toMatch(/ST_AsGeoJSON|ST_Area|parcel_info/i);
     });
 
-    it('counts the same parcels the candidate query returns', () => {
-        // Same subdivision, same index predicate, same current filter — a count that disagreed with
-        // the query would refuse requests it could serve, or serve ones it should refuse.
-        const countSql = handler.slice(handler.indexOf('const countSql = `'), handler.indexOf('const counted ='));
-        expect(countSql).toContain('ST_Subdivide(g, ${FOOTPRINT_SUBDIVIDE_VERTICES})');
-        expect(countSql).toContain('p.current = true');
-        expect(countSql).toContain('p.geom && parts.part');
-        expect(countSql).toContain('ST_Intersects(p.geom, parts.part)');
-        expect(countSql).toContain('SELECT DISTINCT p.cestica_id');
-    });
-
-    it('still reports how many it found, so the caller can decide how to split', () => {
-        expect(handler).toContain('over the ${MAX_PARCELS_UNDER} limit.`');
-        expect(handler).toContain('count: counted');
+    it('counts and fetches the same current parcel keys at the limit', async () => {
+        const pool = createMockPool();
+        pool.setResult({ rows: [{ parcels: '5000' }] });
+        await under(pool, { body });
+        expect(pool.getCalls()).toHaveLength(2);
+        const [count, data] = pool.getCalls();
+        expect(data.params).toEqual(count.params);
+        for (const { sql } of [count, data]) {
+            expect(sql).toContain('ST_Subdivide(');
+            expect(sql).toContain('p.current = true');
+            expect(sql).toContain('p.geom && parts.part');
+            expect(sql).toContain('ST_Intersects(p.geom, parts.part)');
+            expect(sql).toContain('GROUP BY p.cestica_id');
+        }
+        expect(data.sql).toContain('(p.cestica_id, p.version) IN');
     });
 });

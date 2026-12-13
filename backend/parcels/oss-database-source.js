@@ -440,6 +440,22 @@ function buildParcelSelectQuery({
     `;
 }
 
+// The footprint and batch ID routes share the native cadastral feature shape.
+function parcelFeature(row) {
+    return {
+        type: 'Feature',
+        geometry: row.geometry,
+        properties: {
+            CESTICA_ID: row.cestica_id,
+            BROJ_CESTICE: row.broj_cestice,
+            MATICNI_BROJ_KO: row.maticni_broj_ko,
+            parcelId: row.parcelid,
+            calculated_area: row.calculated_area,
+            ...extractOwnershipPropsFromRow(row)
+        }
+    };
+}
+
 async function resolveParcelIdToCesticaId(pool, parcelId) {
     if (!parcelId) return null;
 
@@ -617,19 +633,26 @@ export function checkUnderFootprint(geometry, srid) {
 }
 
 
-// POST /parcels/under  { geometry: <GeoJSON Polygon|MultiPolygon>, srid?: 4326 }
-    //
-    // The candidate parcels under a footprint: every current parcel the index finds that meets it
-    // (ST_Intersects, so a parcel sharing only an edge is a candidate too). Everything else here
-    // answers "what is near this point / in this box / at these ids"; nothing answered "what could
-    // be under this shape", and its absence is why the client used to approximate a footprint by
-    // its bounding box and drown in the difference.
-    //
-    // Which candidates the footprint actually takes, and whether it stands wholly on them, is not
-    // answered here: that is the shared rule (frontend/js/geometry-tolerances.js reachesInto,
-    // uncoveredBy + isGround; docs/geometry-tolerances.md), which the browser, the server's binding
-    // and MCP run over these candidates. No second implementation in SQL. A replay also batches ~20
-    // unrelated footprints into one MultiPolygon, so a per-request take would describe strangers.
+// Keep the full row key through the spatial search. Joining on cestica_id alone
+// would bring every historical outline back. A parcel can meet several pieces of
+// the footprint. If several versions are marked current, keep the newest hit.
+const FOOTPRINT_HITS_SQL = `
+    WITH input AS (
+        SELECT ST_MakeValid(ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON($1::text), $2::int), 3765)) AS g
+    ), parts AS (
+        SELECT ST_Subdivide(g, ${FOOTPRINT_SUBDIVIDE_VERTICES}) AS part FROM input
+    )
+    SELECT p.cestica_id, MAX(p.version) AS version
+    FROM parcel p, parts
+    WHERE p.current = true
+      AND p.geom && parts.part
+      AND ST_Intersects(p.geom, parts.part)
+    GROUP BY p.cestica_id
+`;
+
+// POST /parcels/under returns candidates, including parcels touching only an edge.
+// The browser, site binding and MCP use geometry-tolerances.js to decide land take
+// and coverage for each footprint, including when a replay batches several together.
 export async function under(pool, { query = {}, body: bodyInput, params: pathParams = {} } = {}) {
         try {
             const body = bodyInput || {};
@@ -648,28 +671,11 @@ export async function under(pool, { query = {}, body: bodyInput, params: pathPar
 
             const started = Date.now();
 
-            // COUNT FIRST. The refusal below used to come after the answer had already built every
-            // parcel's GeoJSON and its ownership — so an over-cap ask cost the full price and then
-            // threw all of it away: measured at 17.2 s for a
-            // 59,311-parcel box before answering 413. The count is the same index scan without any
-            // of that (~2 ms on the same box), so a request that cannot be served is refused
-            // immediately, and the caller can split and retry while it still means something.
-            const countSql = `
-                WITH input AS (
-                    SELECT ST_MakeValid(ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON($1::text), $2::int), 3765)) AS g
-                ),
-                parts AS (
-                    SELECT ST_Subdivide(g, ${FOOTPRINT_SUBDIVIDE_VERTICES}) AS part FROM input
-                )
-                SELECT count(*) AS parcels FROM (
-                    SELECT DISTINCT p.cestica_id
-                    FROM parcel p, parts
-                    WHERE p.current = true
-                      AND p.geom && parts.part
-                      AND ST_Intersects(p.geom, parts.part)
-                ) hit
-            `;
-            const counted = Number((await pool.query(countSql, [JSON.stringify(geometry), srid])).rows[0]?.parcels || 0);
+            // Count before building GeoJSON or looking up owners. A caller can split an
+            // over-limit footprint without paying for the full result on each attempt.
+            const params = [JSON.stringify(geometry), srid];
+            const countSql = `SELECT count(*) AS parcels FROM (${FOOTPRINT_HITS_SQL}) hit`;
+            const counted = Number((await pool.query(countSql, params)).rows[0]?.parcels || 0);
             if (counted > MAX_PARCELS_UNDER) {
                 throw databaseSourceError(413, {
                     error: `The geometry covers ${counted} parcels, over the ${MAX_PARCELS_UNDER} limit.`,
@@ -677,56 +683,11 @@ export async function under(pool, { query = {}, body: bodyInput, params: pathPar
                 });
             }
 
-            // The same hit-test as the count, then plain rows. ST_MakeValid because an authored
-            // footprint is not guaranteed to be OGC-valid, and an invalid geometry makes
-            // ST_Subdivide throw rather than return fewer parcels.
-            const sql = `
-                WITH input AS (
-                    SELECT ST_MakeValid(ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON($1::text), $2::int), 3765)) AS g
-                ),
-                parts AS (
-                    SELECT ST_Subdivide(g, ${FOOTPRINT_SUBDIVIDE_VERTICES}) AS part FROM input
-                ),
-                hit AS (
-                    SELECT DISTINCT p.cestica_id
-                    FROM parcel p, parts
-                    WHERE p.current = true
-                      AND p.geom && parts.part
-                      AND ST_Intersects(p.geom, parts.part)
-                )
-                SELECT
-                    p.cestica_id,
-                    p.broj_cestice,
-                    p.maticni_broj_ko,
-                    'HR-' || p.maticni_broj_ko || '-' || p.broj_cestice AS parcelid,
-                    ST_AsGeoJSON(ST_Transform(p.geom, 4326))::json AS geometry,
-                    ST_Area(ST_Transform(p.geom, 4326)::geography) AS calculated_area,
-                    pd.details AS ownership_details
-                FROM parcel p
-                JOIN hit ON hit.cestica_id = p.cestica_id
-                LEFT JOIN LATERAL (
-                    SELECT pi.details
-                    FROM parcel_info pi
-                    WHERE pi.maticni_broj_ko = p.maticni_broj_ko
-                      AND pi.broj_cestice = p.broj_cestice
-                      AND pi.details IS NOT NULL
-                    ORDER BY pi.version DESC
-                    LIMIT 1
-                ) pd ON TRUE
-            `;
-            const result = await pool.query(sql, [JSON.stringify(geometry), srid]);
-            const features = result.rows.map(r => ({
-                type: 'Feature',
-                geometry: r.geometry,
-                properties: {
-                    CESTICA_ID: r.cestica_id,
-                    BROJ_CESTICE: r.broj_cestice,
-                    MATICNI_BROJ_KO: r.maticni_broj_ko,
-                    parcelId: r.parcelid,
-                    calculated_area: r.calculated_area,
-                    ...extractOwnershipPropsFromRow({ ownership_details: r.ownership_details })
-                }
-            }));
+            const sql = buildParcelSelectQuery({
+                whereClause: `AND (p.cestica_id, p.version) IN (${FOOTPRINT_HITS_SQL})`
+            });
+            const result = await pool.query(sql, params);
+            const features = result.rows.map(parcelFeature);
             return {
                 type: 'FeatureCollection',
                 features,
@@ -773,43 +734,11 @@ export async function parcelIds(pool, { query = {}, body: bodyInput, params: pat
             const valuesSql = parsed.map((_, idx) => `($${idx * 2 + 1}, $${idx * 2 + 2})`).join(',');
             const params = parsed.flatMap(p => [p.maticni, p.broj]);
 
-            const sql = `
-                SELECT
-                    p.CESTICA_ID,
-                    p.BROJ_CESTICE,
-                    p.MATICNI_BROJ_KO,
-                    'HR-' || p.MATICNI_BROJ_KO || '-' || p.BROJ_CESTICE AS parcelId,
-                    ST_AsGeoJSON(ST_Transform(p.geom, 4326))::json AS geometry,
-                    ST_Area(ST_Transform(p.geom, 4326)::geography) AS calculated_area,
-                    pd.details AS ownership_details
-                FROM parcel p
-                LEFT JOIN LATERAL (
-                    SELECT pi.details
-                    FROM parcel_info pi
-                    WHERE pi.maticni_broj_ko = p.maticni_broj_ko
-                      AND pi.broj_cestice = p.broj_cestice
-                      AND pi.details IS NOT NULL
-                    ORDER BY pi.version DESC
-                    LIMIT 1
-                ) pd ON TRUE
-                WHERE p.current = true
-                AND (p.MATICNI_BROJ_KO, p.BROJ_CESTICE) IN (${valuesSql})
-            `;
-
+            const sql = buildParcelSelectQuery({
+                whereClause: `AND (p.MATICNI_BROJ_KO, p.BROJ_CESTICE) IN (${valuesSql})`
+            });
             const result = await pool.query(sql, params);
-            const features = result.rows.map(row => ({
-                type: 'Feature',
-                geometry: row.geometry,
-                properties: {
-                    CESTICA_ID: row.cestica_id,
-                    BROJ_CESTICE: row.broj_cestice,
-                    MATICNI_BROJ_KO: row.maticni_broj_ko,
-                    parcelId: row.parcelid,
-                    calculated_area: row.calculated_area,
-                    ...extractOwnershipPropsFromRow(row)
-                }
-            }));
-
+            const features = result.rows.map(parcelFeature);
             return { type: 'FeatureCollection', features };
         } catch (error) {
             if (isDatabaseSourceError(error)) throw error;
