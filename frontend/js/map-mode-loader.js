@@ -42,6 +42,16 @@
     const groupPaths = name => (root.__MAP_MODE_GROUPS && Array.isArray(root.__MAP_MODE_GROUPS[name]))
         ? root.__MAP_MODE_GROUPS[name]
         : groups[name];
+    function preloadGroup(name) {
+        const paths = groupPaths(name);
+        for (const path of paths) {
+            if (scripts.has(path) || preloaded.has(path)) continue;
+            preloaded.add(path);
+            const preload = document.createElement('link');
+            preload.rel = 'preload'; preload.as = 'script'; preload.href = root.appendBuildToken(path);
+            document.head.appendChild(preload);
+        }
+    }
     function loadScript(path) {
         if (scripts.has(path)) return scripts.get(path);
         const promise = new Promise((resolve, reject) => {
@@ -59,13 +69,7 @@
         if (!loading.has(name)) {
             const paths = groupPaths(name);
             // Fetch concurrently, evaluate in dependency order, and stop at a failed dependency.
-            for (const path of paths) {
-                if (scripts.has(path) || preloaded.has(path)) continue;
-                preloaded.add(path);
-                const preload = document.createElement('link');
-                preload.rel = 'preload'; preload.as = 'script'; preload.href = root.appendBuildToken(path);
-                document.head.appendChild(preload);
-            }
+            preloadGroup(name);
             const promise = paths.reduce((p, path) => p.then(() => loadScript(path)), Promise.resolve(true))
                 .catch(error => { loading.delete(name); throw error; });
             loading.set(name, promise);
@@ -73,12 +77,15 @@
         return loading.get(name);
     }
     root.__ensure3DModeStack = async () => {
-        if (!await root.whenThreeReady()) return false;
-        const [lines, geometry, material] = await Promise.all([
+        // Start all independent network work together; classic scripts still evaluate in order below.
+        preloadGroup('model');
+        const [threeReady, lines, geometry, material] = await Promise.all([
+            root.whenThreeReady(),
             import('three/addons/lines/LineSegments2.js'),
             import('three/addons/lines/LineSegmentsGeometry.js'),
             import('three/addons/lines/LineMaterial.js')
         ]);
+        if (!threeReady) return false;
         Object.assign(root.THREE, { LineSegments2: lines.LineSegments2,
             LineSegmentsGeometry: geometry.LineSegmentsGeometry, LineMaterial: material.LineMaterial });
         await loadGroup('model');
@@ -174,8 +181,9 @@
     const addressSync = root.MapShare.createAddressSync(root);
     root.addEventListener('threecamerachange', addressSync.schedule);
     const controller = root.__mapModeTransition.createController({
-        loadModel: async () => {
+        loadModel: async mode => {
             if (!webglAvailable()) throw Object.assign(new Error('This browser cannot create a WebGL context.'), { code: 'webgl-unavailable' });
+            if (mode === 'photo') preloadGroup('photo');
             // whenThreeReady answers false when three.js could not load: a failure to report, not a quiet 2D.
             if (!await root.__ensure3DModeStack()) throw new Error('The 3D library could not load.');
             return true;

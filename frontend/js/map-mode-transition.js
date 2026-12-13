@@ -37,7 +37,7 @@
             entry.promise = (async () => {
                 let failure = null;
                 try {
-                    if (!await deps.loadModel() || !live()) return false;
+                    if (!await deps.loadModel(mode) || !live()) return false;
                     if (!await deps.enterModel(options) || !live()) return false;
                     if (mode === 'photo') {
                         if (!await deps.loadPhoto() || !live()) return false;

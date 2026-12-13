@@ -24,6 +24,7 @@ async function flushMicrotasks() {
 
 function harness() {
     const scripts = [];
+    const preloads = [];
     const statuses = [];
     const errors = [];
     const sandbox = {
@@ -38,7 +39,7 @@ function harness() {
         i18n: { t: key => key === 'optionalTools.loadFailed' ? 'Localized load failure' : key },
         updateStatus: message => statuses.push(message),
         document: {
-            head: { appendChild: script => scripts.push(script) },
+            head: { appendChild: asset => (asset.rel === 'preload' ? preloads : scripts).push(asset) },
             createElement: () => ({})
         }
     };
@@ -47,6 +48,7 @@ function harness() {
     return {
         window: sandbox,
         scripts,
+        preloads,
         statuses,
         errors,
         succeed(script, install = () => {}) {
@@ -66,6 +68,10 @@ describe('optional tools loader', () => {
         const money = h.window.ensureOptionalTool('agreementMoney');
         const stats = h.window.showPlanStatsModal({ title: 'Garden' });
         const compare = h.window.comparePlanStats(['A', 'B']);
+        expect(h.preloads).toEqual([
+            { rel: 'preload', as: 'script', href: 'js/proposals/plan-money.js?build=test-token' },
+            { rel: 'preload', as: 'script', href: 'js/proposals/plan-stats.js?build=test-token' }
+        ]);
         expect(h.scripts.map(s => s.src)).toEqual(['js/proposals/plan-measurements.js?build=test-token']);
         h.succeed(h.scripts[0]);
         await flushMicrotasks();
@@ -80,6 +86,7 @@ describe('optional tools loader', () => {
         const retry = h.window.comparePlanStats(['A', 'B'], { subject: 'designs' });
         await flushMicrotasks();
         expect(h.scripts[3].src).toBe('js/proposals/plan-stats.js?build=test-token');
+        expect(h.preloads).toHaveLength(2);
         h.succeed(h.scripts[3], win => { win.comparePlanStats = (items, opts) => [items, opts.subject]; });
         await expect(retry).resolves.toEqual([['A', 'B'], 'designs']);
         expect(h.scripts).toHaveLength(4);

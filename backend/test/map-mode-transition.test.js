@@ -26,6 +26,7 @@ it('cancels photo during scene construction and library loading', async () => {
         const wait = deferred();
         const { deps, controller } = fixture({ [waitAt]: () => wait.promise });
         const entering = controller.request('photo');
+        expect(deps.loadModel).toHaveBeenCalledWith('photo');
         await Promise.resolve(); await Promise.resolve();
         await controller.request('2d'); wait.resolve(true);
         expect(await entering).toBe(false);

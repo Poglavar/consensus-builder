@@ -65,6 +65,7 @@
     const loaded = new Set();
     const inFlight = new Map();
     const pending = new Map();
+    const preloaded = new Set();
     const reportedErrors = new WeakSet();
 
     function observeFailure(promise) {
@@ -89,6 +90,10 @@
         return promise;
     }
 
+    function assetUrl(path) {
+        return global.__CSS_ASSETS?.[path] || (global.appendBuildToken ? global.appendBuildToken(path) : path);
+    }
+
     function loadAsset(path) {
         if (loaded.has(path)) return Promise.resolve();
         if (inFlight.has(path)) return inFlight.get(path);
@@ -97,7 +102,7 @@
         const promise = new Promise((resolve, reject) => { resolveLoad = resolve; rejectLoad = reject; });
         inFlight.set(path, promise);
         const css = path.endsWith('.css');
-        const src = global.__CSS_ASSETS?.[path] || (global.appendBuildToken ? global.appendBuildToken(path) : path);
+        const src = assetUrl(path);
         const asset = doc.createElement(css ? 'link' : 'script');
         if (css) { asset.rel = 'stylesheet'; asset.href = src; }
         else { asset.src = src; asset.async = false; }
@@ -115,6 +120,16 @@
         return promise;
     }
 
+    function preloadScript(path) {
+        if (loaded.has(path) || inFlight.has(path) || preloaded.has(path)) return;
+        preloaded.add(path);
+        const preload = doc.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'script';
+        preload.href = assetUrl(path);
+        doc.head.appendChild(preload);
+    }
+
     function ensure(group) {
         const paths = groups[group];
         if (!paths) return Promise.reject(new Error(`Unknown optional tool group: ${group}`));
@@ -122,7 +137,10 @@
         // Load the first dependency alongside the CSS. Install the UI only once its styles
         // are ready, so a second caller cannot bypass a failed or pending stylesheet.
         const ready = Promise.all([loadAsset(paths[0]), ...(styles[group] || []).map(loadAsset)]);
-        const promise = paths.slice(1).reduce((chain, path) => chain.then(() => loadAsset(path)), ready)
+        // Start later downloads now without running any code before its dependencies.
+        const remaining = paths.slice(1);
+        remaining.forEach(preloadScript);
+        const promise = remaining.reduce((chain, path) => chain.then(() => loadAsset(path)), ready)
             .catch(error => {
                 // Keep successfully loaded files marked. A retry resumes at the failed file and
                 // never re-evaluates a classic script with top-level lexical declarations.
