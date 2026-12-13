@@ -330,7 +330,7 @@
             startDecorations: clone(state.decorations),
             startPathPoints: clone(state.pathPoints),
             from: { lng: Number(latlng.lng), lat: Number(latlng.lat) },
-            recorded: false,
+            panes: [state.session.pane, state.session.handlePane].map(name => global.map.getPane(name)),
             mapDraggingWasEnabled: global.map?.dragging?.enabled?.() === true
         };
         try { global.map?.dragging?.disable?.(); } catch (_) { }
@@ -355,7 +355,11 @@
             target = placement?.moveTarget?.(drag.startBoundary.geometry, drag.from, rawTo, event.originalEvent) || rawTo;
         } catch (_) { return; }
         if (!target || !Number.isFinite(target.lng) || !Number.isFinite(target.lat)) return;
-        if (Math.abs(target.lng - drag.from.lng) < 1e-12 && Math.abs(target.lat - drag.from.lat) < 1e-12) return;
+        if (Math.abs(target.lng - drag.from.lng) < 1e-12 && Math.abs(target.lat - drag.from.lat) < 1e-12) {
+            drag.target = null;
+            drag.panes.forEach(pane => { pane.style.translate = ''; });
+            return;
+        }
         const moveCoordinates = global.SingleBuildingGeometry?.moveCoordinateCollection;
         if (typeof moveCoordinates !== 'function' || typeof global.SingleBuildingGeometry?.moveGeometry !== 'function') {
             if (!drag.missingHelperReported) {
@@ -364,35 +368,22 @@
             }
             return;
         }
-        let feature;
-        let decorations;
-        let pathPoints;
         try {
             const geometry = global.SingleBuildingGeometry.moveGeometry(drag.startBoundary.geometry, drag.from, target);
-            feature = { ...clone(drag.startBoundary), geometry };
+            const feature = { ...drag.startBoundary, geometry };
             if (placement?.accepts && !placement.accepts(feature)) return;
-            decorations = drag.startDecorations
-                ? moveDecorations(drag.startDecorations, drag.from, target)
-                : drag.startDecorations;
-            pathPoints = moveCoordinates(drag.startPathPoints || [], drag.from, target);
+            // These two panes belong to this editor session. Move the shape, all its
+            // decorations and the handles together, leaving snapping guides in place.
+            const offset = global.map.latLngToLayerPoint(target).subtract(global.map.latLngToLayerPoint(drag.from));
+            drag.panes.forEach(pane => { pane.style.translate = `${offset.x}px ${offset.y}px`; });
+            drag.target = target;
+            drag.feature = feature;
         } catch (_) {
             if (!drag.missingHelperReported) {
                 drag.missingHelperReported = true;
                 global.updateStatus?.(t('moveUnavailable', 'Could not move this design. Try again.'));
             }
-            return;
         }
-        if (!drag.recorded) {
-            recordHistory();
-            drag.recorded = true;
-        }
-        state.boundary = feature;
-        state.decorations = decorations;
-        state.pathPoints = pathPoints;
-        state.pathCursor = null;
-        placement?.update?.(feature);
-        render();
-        state.polygonEditor?.render?.({ refreshRing: true });
     }
 
     function endBoundaryDrag() {
@@ -412,10 +403,24 @@
         global.document?.removeEventListener('mouseup', endBoundaryDrag);
         global.document?.removeEventListener('touchend', endBoundaryDrag);
         global.document?.removeEventListener('touchcancel', endBoundaryDrag);
-        const changed = JSON.stringify(state.boundary?.geometry) !== JSON.stringify(drag.startBoundary.geometry);
-        if (drag.recorded && !changed) historyCtl?.discardLast?.();
+        drag.panes.forEach(pane => { pane.style.translate = ''; });
+        if (!drag.target) return;
+        // Compute exact metre-preserving coordinates once, from the gesture origin.
+        try {
+            const decorations = moveDecorations(drag.startDecorations, drag.from, drag.target);
+            const pathPoints = global.SingleBuildingGeometry.moveCoordinateCollection(drag.startPathPoints || [], drag.from, drag.target);
+            recordHistory();
+            state.boundary = drag.feature;
+            state.decorations = decorations;
+            state.pathPoints = pathPoints;
+            state.pathCursor = null;
+        } catch (_) {
+            global.updateStatus?.(t('moveUnavailable', 'Could not move this design. Try again.'));
+            return;
+        }
         state.session?.placement?.update?.(state.boundary);
         render();
+        state.polygonEditor?.render?.({ refreshRing: true });
     }
 
     function moveGeometryDrag(event) {

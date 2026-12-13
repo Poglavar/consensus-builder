@@ -325,6 +325,44 @@ test.describe('Whole-site placement editing @features', () => {
     }
   });
 
+  test('park drag moves the same tree, outline and handles together until release', async ({ mockApi: page }) => {
+    await openCity(page);
+    await addEditableStructure(page, 'park', 'retained-drag');
+    const editor = page.locator('#structure-geometry-editor');
+    const tree = page.locator('.structure-geometry-icon.is-tree').first();
+    const vertex = page.locator('.polygon-geometry-editor__vertex').first();
+    await expect(tree).toBeVisible();
+    await expect(vertex).toBeVisible();
+    const before = await readRenderedStructure(page);
+    const treeHandle = await tree.evaluateHandle(element => element);
+    const vertexHandle = await vertex.evaluateHandle(element => element);
+    const boundary = page.locator('path.structure-geometry-boundary');
+    const boundaryHandle = await boundary.evaluateHandle(element => element);
+    const treeBox = await tree.boundingBox();
+    if (!treeBox) throw new Error('Park tree is not measurable');
+    const vertexBox = await vertex.boundingBox();
+    if (!vertexBox) throw new Error('Park vertex is not measurable');
+    const start = await screenPoint(page, 15.9824, 45.8004);
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await page.mouse.move(start.x + 30, start.y + 24, { steps: 4 });
+    expect(await tree.evaluate((element, expected) => element === expected, treeHandle)).toBe(true);
+    expect(await vertex.evaluate((element, expected) => element === expected, vertexHandle)).toBe(true);
+    expect(await boundary.evaluate((element, expected) => element === expected, boundaryHandle)).toBe(true);
+    const movedTreeBox = await tree.boundingBox();
+    const movedVertexBox = await vertex.boundingBox();
+    if (!movedTreeBox || !movedVertexBox) throw new Error('Park drag handles disappeared');
+    expect(movedTreeBox.x).not.toBe(treeBox.x);
+    expect(movedVertexBox.x - vertexBox.x).toBeCloseTo(movedTreeBox.x - treeBox.x, 1);
+    expect(movedVertexBox.y - vertexBox.y).toBeCloseTo(movedTreeBox.y - treeBox.y, 1);
+    await page.mouse.up();
+    expect((await readRenderedStructure(page)).decorations.trees[0]).not.toEqual(before.decorations.trees[0]);
+    expect(Math.abs((await tree.boundingBox())!.x - movedTreeBox.x)).toBeLessThan(2);
+    await expect(editor.locator('[data-action="undo"]')).toBeEnabled();
+    await editor.locator('[data-action="undo"]').click();
+    await expect.poll(async () => readRenderedStructure(page)).toEqual(before);
+  });
+
   test('lake Move permits free relocation, vertex editing, and saves the relocated outline', async ({ mockApi: page }) => {
     await openCity(page);
     const source = await addEditableStructure(page, 'lake', 'lake-free');
