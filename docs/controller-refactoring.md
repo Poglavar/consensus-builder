@@ -1,22 +1,9 @@
-# Controller refactoring candidates
+# Proposal manager refactoring candidates
 
-Extract one operation when a feature change next touches it. The 3D scenery calculation is the
-smallest first step. The proposal operations affect the parcels a saved plan produces.
+Both operations affect the parcels a saved plan produces. Extract one operation when a feature
+change next touches it and compare results in both runtimes.
 
-## 1. Calculate the area to load for 3D scenery
-
-`sceneryQuery()` decides which ground cover and green areas to request. Its test currently extracts
-the private function from the controller's source. Give the calculation a direct export and pass it
-the loaded buildings' bounds, the previous area, the current view, the scene origin and the fallback
-geometry and radius. Let the controller retain the previous area and issue requests. Load the
-calculation with the 3D view. [3D controller](../frontend/js/three-mode.js) · [Map mode loader](../frontend/js/map-mode-loader.js)
-
-Test that zooming in retains the requested area, the camera contributes at most 2.5 km on each side
-of the scene origin, and entering another scene clears the previous extent. With no usable bounds,
-the query uses the anchor and its radius. Keep the check that a view expansion during a request
-gets another read. [3D lifecycle tests](../backend/test/three-mode-lifecycle.test.js)
-
-## 2. Assign identities to newly formed parcels
+## Assign identities to newly formed parcels
 
 Building, structure and parcel-layout edits call `_assignSyntheticChildIdentities`. When changing
 how a split numbers its pieces, extract the assignment using the proposal ID, the child features
@@ -28,7 +15,7 @@ Shuffle the input and compare IDs **by geometry**. A carried ID can go to only o
 New siblings get distinct IDs. A piece spanning cadastral and open ground keeps both references.
 [Parcel identity tests](../backend/test/proposal-manager-ids.test.js) · [Open-ground application tests](../backend/test/open-ground-apply.test.js)
 
-## 3. Choose which proposals a local edit must replay
+## Choose which proposals a local edit must replay
 
 When changing which neighbours an apply or unapply affects, extract `_localFormationClosure`.
 It returns the records and cadastral parcels that need to be replayed. Its caller,

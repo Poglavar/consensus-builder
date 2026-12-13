@@ -37,6 +37,10 @@
         return Number.isFinite(minLng) ? [minLng, minLat, maxLng, maxLat] : null;
     }
 
+    function boxGeometry([w, s, e, n]) {
+        return { type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] };
+    }
+
     // Metres between two [lng, lat] points (equirectangular; ample for a city-scale box).
     function metresBetween(a, b) {
         const k = Math.PI / 180;
@@ -74,7 +78,7 @@
         const [w, s, e, n] = [Math.min(p[0], a[0]), Math.min(p[1], a[1]), Math.max(p[2], a[2]), Math.max(p[3], a[3])];
         if (metresBetween([w, s], [e, n]) > maxSpanMeters) return proposalGeometry;
         if (w === p[0] && s === p[1] && e === p[2] && n === p[3]) return proposalGeometry;
-        return { type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] };
+        return boxGeometry([w, s, e, n]);
     }
 
     function resolveSceneLoadGeometry(options = {}) {
@@ -87,6 +91,27 @@
             return options.appliedWorkGeometry;
         }
         return options.entryAnchorGeometry || null;
+    }
+
+    // Detailed ground and greenery keep the area already read in this scene. Only the
+    // camera contribution is clipped, so a distant pan cannot extend the read across a region.
+    const MAX_SCENERY_HALF_SIDE_M = 2500;
+    function resolveSceneryQuery({ buildingBounds, previousBounds, camera, anchorGeometry, radiusMeters }) {
+        const boxes = [buildingBounds, previousBounds].filter(Boolean);
+        if (camera) {
+            const { lat, lng } = camera.origin;
+            const dLat = MAX_SCENERY_HALF_SIDE_M / 110570;
+            const dLng = MAX_SCENERY_HALF_SIDE_M / (111320 * Math.cos(lat * Math.PI / 180));
+            const [w, s, e, n] = camera.bounds;
+            const local = [Math.max(w, lng - dLng), Math.max(s, lat - dLat), Math.min(e, lng + dLng), Math.min(n, lat + dLat)];
+            if (local[0] < local[2] && local[1] < local[3]) boxes.push(local);
+        }
+        if (!boxes.length) return { bounds: null, queryGeometry: anchorGeometry, buffer: radiusMeters };
+        const bounds = [
+            Math.min(...boxes.map(box => box[0])), Math.min(...boxes.map(box => box[1])),
+            Math.max(...boxes.map(box => box[2])), Math.max(...boxes.map(box => box[3]))
+        ];
+        return { bounds, queryGeometry: boxGeometry(bounds), buffer: 0 };
     }
 
     // Use the frozen data anchor, not the movable camera target. The outline lies the radius away
@@ -221,6 +246,7 @@
         MAX_APPLIED_WORK_SPAN_M,
         captureSceneLoadAnchor,
         resolveSceneLoadGeometry,
+        resolveSceneryQuery,
         buildLoadRadiusPreview,
         configurePannableOrbitControls,
         resolveExitMapCenter,

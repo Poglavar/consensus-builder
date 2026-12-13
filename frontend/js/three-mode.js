@@ -8021,25 +8021,19 @@
         return Number.isFinite(w) && e > w && n > s ? [w, s, e, n] : null;
     }
 
-    // Detailed green areas and ground cover stay around the snapshot's buildings and the
-    // nearby visible ground. A pan to another region must never join the two into one large read.
-    const MAX_SCENERY_HALF_SIDE_M = 2500;
+    // Retain the requested bounds only until initScene captures the next anchor.
     let sceneryReach = null;
     function sceneryQuery() {
-        const boxes = [loadedBuildingsExtent(), sceneryReach];
         const view = window.LoadView?.current();
-        if (view?.mode === '3d') {
-            const { lat, lng } = xyToLatLng(0, 0);
-            const dLat = MAX_SCENERY_HALF_SIDE_M / 110570, dLng = MAX_SCENERY_HALF_SIDE_M / (111320 * Math.cos(lat * Math.PI / 180));
-            const [w, s, e, n] = view.bbox;
-            const local = [Math.max(w, lng - dLng), Math.max(s, lat - dLat), Math.min(e, lng + dLng), Math.min(n, lat + dLat)];
-            if (local[0] < local[2] && local[1] < local[3]) boxes.push(local);
-        }
-        const known = boxes.filter(Boolean);
-        if (!known.length) return { queryGeometry: sceneTreeLoadGeometry, buffer: buildingLoadRadiusM };
-        const [w, s, e, n] = sceneryReach = [Math.min(...known.map(box => box[0])), Math.min(...known.map(box => box[1])),
-            Math.max(...known.map(box => box[2])), Math.max(...known.map(box => box[3]))];
-        return { queryGeometry: { type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] }, buffer: 0 };
+        const query = snapshotNavigation.resolveSceneryQuery({
+            buildingBounds: loadedBuildingsExtent(),
+            previousBounds: sceneryReach,
+            camera: view?.mode === '3d' ? { bounds: view.bbox, origin: xyToLatLng(0, 0) } : null,
+            anchorGeometry: sceneTreeLoadGeometry,
+            radiusMeters: buildingLoadRadiusM
+        });
+        sceneryReach = query.bounds;
+        return query;
     }
 
     // A scenery read (GET /decor/near, /decor/water, /decor/green): the query area as its WGS84 box

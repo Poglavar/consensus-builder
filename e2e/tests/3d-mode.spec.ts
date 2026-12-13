@@ -487,6 +487,36 @@ test.describe('3D rendering and controls @features', () => {
     expect(await sceneBuildings(page)).toEqual(originalBuildings);
     await page.screenshot({ path: '/private/tmp/colosseum-3d-parcel-emphasis.png' });
   });
+  test('ground and greenery start a fresh area after moving the map between model visits', async ({ mockApi: page }) => {
+    // The empty building cells leave the camera as the only extent in either scene.
+    const reads: { layer: string; west: number; east: number }[] = [];
+    await page.route(/\/decor\/(ground|green)\?/, route => {
+      const url = new URL(route.request().url());
+      const [west, , east] = url.searchParams.get('bbox')!.split(',').map(Number);
+      const layer = url.pathname.endsWith('/green') ? 'green' : 'ground';
+      reads.push({ layer, west, east });
+      return route.fulfill({ json: layer === 'green' ? { areas: [] } : {} });
+    });
+    await openCity(page);
+    const checkScene = async (lng: number) => {
+      reads.length = 0;
+      await enter3D(page);
+      for (const layer of ['green', 'ground']) {
+        await expect.poll(() => reads.some(r => r.layer === layer && r.west < lng && r.east > lng)).toBe(true);
+      }
+      // The 2.5 km camera limit on either side is less than 0.033° here.
+      for (const read of reads) {
+        expect(read.west).toBeGreaterThan(lng - 0.033);
+        expect(read.east).toBeLessThan(lng + 0.033);
+      }
+    };
+    await checkScene(15.9822);
+    await page.locator('#mode-2d-toggle').click();
+    await expect(page.locator('#three-container')).toBeHidden();
+    await page.evaluate(() => (window as any).map.setView([45.80025, 16.06], 18, { animate: false }));
+    await checkScene(16.06);
+  });
+
   test('3D enters with real building meshes, orbit and zoom work, and 2D returns', async ({ mockApi: page }) => {
     await mockBuildingScene(page);
     await openCity(page);

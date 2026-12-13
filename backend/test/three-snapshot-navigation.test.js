@@ -12,12 +12,50 @@ const {
     MAX_APPLIED_WORK_SPAN_M,
     captureSceneLoadAnchor,
     resolveSceneLoadGeometry,
+    resolveSceneryQuery,
     buildLoadRadiusPreview,
     configurePannableOrbitControls,
     resolveExitMapCenter,
     groundFootprint
 } = require('../../frontend/js/three-snapshot-navigation.js');
 const threeModeSource = readFileSync(new URL('../../frontend/js/three-mode.js', import.meta.url), 'utf8');
+
+describe('3D ground and greenery queries', () => {
+    const origin = { lat: 30.264, lng: -97.746 };
+    const buildingBounds = [-97.748, 30.262, -97.744, 30.266];
+
+    it('keeps the previous camera area when zooming in and expands it for arriving buildings', () => {
+        const bounds = [-97.759, 30.2525, -97.733, 30.2755];
+        const first = resolveSceneryQuery({ buildingBounds, camera: { origin, bounds } });
+        expect(first.bounds).toEqual(bounds);
+        expect(turf.bbox(first.queryGeometry)).toEqual(bounds);
+        expect(first.buffer).toBe(0);
+        const closer = { origin, bounds: [-97.747, 30.263, -97.745, 30.265] };
+        expect(resolveSceneryQuery({ buildingBounds, previousBounds: first.bounds, camera: closer })).toEqual(first);
+        const wider = resolveSceneryQuery({ buildingBounds: [-97.8, 30.26, -97.74, 30.28], previousBounds: first.bounds });
+        expect(turf.bbox(wider.queryGeometry)).toEqual([-97.8, 30.2525, -97.733, 30.28]);
+        expect(first.bounds).toEqual(bounds);
+    });
+
+    it('limits the camera contribution to 2.5 km on every side of the scene origin', () => {
+        const camera = { origin, bounds: [-97.9, 30.1, -97.6, 30.4] };
+        const [w, s, e, n] = resolveSceneryQuery({ buildingBounds, camera }).bounds;
+        const metresPerDegree = 111320 * Math.cos(origin.lat * Math.PI / 180);
+        expect((origin.lng - w) * metresPerDegree).toBeCloseTo(2500);
+        expect((e - origin.lng) * metresPerDegree).toBeCloseTo(2500);
+        expect((origin.lat - s) * 110570).toBeCloseTo(2500);
+        expect((n - origin.lat) * 110570).toBeCloseTo(2500);
+    });
+
+    it('ignores a distant camera and falls back to the anchor and radius only without local bounds', () => {
+        const camera = { origin, bounds: [-98.2, 30.1, -98.1, 30.2] };
+        const anchorGeometry = { type: 'Point', coordinates: [origin.lng, origin.lat] };
+        const fallback = { anchorGeometry, radiusMeters: 300 };
+        expect(resolveSceneryQuery({ ...fallback, buildingBounds }).bounds).toEqual(buildingBounds);
+        expect(resolveSceneryQuery({ ...fallback, previousBounds: buildingBounds, camera }).bounds).toEqual(buildingBounds);
+        expect(resolveSceneryQuery({ ...fallback, camera })).toEqual({ bounds: null, queryGeometry: anchorGeometry, buffer: 300 });
+    });
+});
 
 describe('3D snapshot navigation', () => {
     it('caps zooming out per view: 250 km in model view, 25 km in photo view, in scene units', () => {
