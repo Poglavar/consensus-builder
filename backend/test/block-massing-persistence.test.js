@@ -2,7 +2,7 @@
 // the shared massing stamp so a preview can never lose its rule or seed at either boundary. A Block
 // saves its per-parcel pieces (each with its own seed, so every view realizes the street the editor
 // drew) beside the complete authored massing, and a Row saves its terrace the same way.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
@@ -13,6 +13,7 @@ import { buildTypedDesign } from '../agents/mcp-constructors.js';
 
 const require = createRequire(import.meta.url);
 const turf = require('@turf/turf');
+const editorControls = readFileSync(new URL('../../frontend/js/building-block-editor.js', import.meta.url), 'utf8');
 
 function functionSources(path) {
     const source = readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -120,6 +121,7 @@ async function blockDone({ mode = 'manual', feature, generatedFeatures = [], pie
     // Existing-buildings mode reads its sliders through currentExistingSettings.
     const source = `${functions.get('currentExistingSettings')}\n${functions.get('saveBlockifyDesignForProposal')}`;
     const context = vm.createContext(bindings);
+    vm.runInContext(editorControls, context);
     vm.runInContext(`${source}\nthis.__run = saveBlockifyDesignForProposal;`, context);
     await context.__run();
     return { context: contexts[0] || null, infos };
@@ -301,6 +303,7 @@ describe('block and row massing persistence', () => {
         const window = { UrbanRuleVariation, RaisedExistingBuildings };
         const editor = {
             ...blockBindings({ mode: 'existing' }, window, { getElementById: () => null }), ...sliders,
+            requestAnimationFrame: vi.fn(() => 17), cancelAnimationFrame: vi.fn(),
             existingFootprints: RaisedExistingBuildings.footprintsOnSite(stock, solid, turf), generatedBuildingFeatures: null,
             getBlockifyDisplayName: () => 'Garden row', displayBuildingsInModal() {}, setBlockifyInfo() {},
             setBlockifyFitWarning() {}, showExistingBuildingsOutsideSite() {},
@@ -309,9 +312,14 @@ describe('block and row massing persistence', () => {
         };
         const functions = functionSources('../../frontend/js/building-blocks.js');
         const context = vm.createContext(editor);
+        vm.runInContext(editorControls, context);
         vm.runInContext(['currentExistingSettings', 'generateExistingBuildingsInModal', 'saveBlockifyDesignForProposal'].map(name => functions.get(name)).join('\n'), context);
-        vm.runInContext('generateExistingBuildingsInModal()', context);
+        // Done can arrive before the browser paints the latest slider changes.
+        vm.runInContext('scheduleExistingBuildingsPreview(); scheduleExistingBuildingsPreview()', context);
+        expect(editor.requestAnimationFrame).toHaveBeenCalledOnce();
+        expect(editor.generatedBuildingFeatures).toBeNull();
         await vm.runInContext('saveBlockifyDesignForProposal()', context);
+        expect(editor.cancelAnimationFrame).toHaveBeenCalledWith(17);
 
         const agent = buildTypedDesign({ kind: 'building', typology: 'growth', site: solid, city: 'london', title: 'Garden row', authoredAt: '2026-11-27T00:00:00.000Z',
             floorHeightM: 3.2, roof: 'pitched', growth }, { existingBuildings: stock });

@@ -141,9 +141,21 @@ function makeEditorHarness(decorations, options = {}) {
         fireKey(event) { (documentHandlers.get('keydown') || []).forEach(handler => handler(event)); }
     };
 
+    const panes = new Map();
     const map = {
         handlers: mapHandlers,
-        getPane() { return null; }, createPane() { return { style: {} }; },
+        getPane(name) { return panes.get(name); },
+        createPane(name) {
+            const pane = { style: {} };
+            panes.set(name, pane);
+            return pane;
+        },
+        latLngToLayerPoint({ lng, lat }) {
+            return {
+                x: Math.round(lng * 1e5), y: Math.round(-lat * 1e5),
+                subtract(point) { return { x: this.x - point.x, y: this.y - point.y }; }
+            };
+        },
         on(type, handler) {
             const handlers = mapHandlers.get(type) || [];
             handlers.push(handler); mapHandlers.set(type, handlers);
@@ -387,6 +399,9 @@ function makeEditorHarness(decorations, options = {}) {
                     fitFeature(feature) { fitFeatures.push(feature); },
                     close() { panel.classList.remove('is-open'); }
                 };
+                for (const name of [session.pane, session.handlePane]) {
+                    if (!map.getPane(name)) map.createPane(name);
+                }
                 mapEditorSessions.push(session);
                 return session;
             }
@@ -602,9 +617,15 @@ describe('structure geometry editor history wiring', () => {
         expect(harness.open()).toBe(true);
         harness.boundaryLayer().fire('mousedown', { latlng: from, originalEvent: {} });
         expect(harness.isMapDraggingEnabled()).toBe(false);
+        const panes = ['onMapEditorPane', 'onMapEditorHandles'].map(name => harness.context.map.getPane(name));
+        const markerCount = harness.markers.length;
         harness.fireMap('mousemove', { latlng: intermediate });
+        for (const pane of panes) expect(pane.style.translate).toBe('10px -5px');
         harness.fireMap('mousemove', { latlng: to });
+        for (const pane of panes) expect(pane.style.translate).toBe('20px -10px');
+        expect(harness.markers).toHaveLength(markerCount);
         harness.fireMap('mouseup');
+        for (const pane of panes) expect(pane.style.translate).toBe('');
         expect(harness.boundaryLayer().feature.geometry).toEqual(expectedGeometry);
         if (kind === 'park') {
             const shapes = harness.groups.at(-1).items.filter(item => item.options?.className === 'structure-geometry-draggable');

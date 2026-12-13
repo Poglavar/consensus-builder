@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { parse } from '@babel/parser';
 
-const source = readFileSync(new URL('../../frontend/js/building-blocks.js', import.meta.url), 'utf8')
-    + '\n' + readFileSync(new URL('../../frontend/js/building-block-editor.js', import.meta.url), 'utf8');
+const editorControls = readFileSync(new URL('../../frontend/js/building-block-editor.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../../frontend/js/building-blocks.js', import.meta.url), 'utf8') + '\n' + editorControls;
 
 function extracted(name) {
     const ast = parse(source, { sourceType: 'script' });
@@ -74,6 +74,7 @@ function closeHarness() {
         let blockifyDesignChangeTracker=this.tracker, generatedBuildingFeature={ feature: true };
         let generatedBuildingFeatures=[{ feature: true }], existingFootprints=[{ feature: true }];
         let existingFootprintsPromise=Promise.resolve([]), blockifyBlock={ parcels: [] };
+        let existingPreview={ geometries: [] };
         let blockifyBlockNameOverride='block', blockifyAuthoredSite={ geometry: {} };
         let blockifyGenerationSite={ geometry: {} }, blockifyHistoryKeydown=null, blockifyHistory=null, blockifyUndoButton=null;
         let blockifyDragState=null, blockifyShapeHistoryRecorded=false, blockifyPlacementTransform={ translationMeters: [0, 0], rotationDegrees: 0 };
@@ -85,15 +86,19 @@ function closeHarness() {
     `;
     const context = {
         map, layers, modal, polygonEditor, tracker, document, window,
+        requestAnimationFrame: () => 21, cancelAnimationFrame: vi.fn(),
         CustomEvent: class { constructor(type) { this.type = type; } },
         setPendingBuildingProposalContext: vi.fn(value => { context.pendingContext = value; })
     };
     vm.runInNewContext(`
         ${prefix}
+        ${editorControls}
         ${extracted('clearGapWingHandles')}
         ${extracted('closeBlockifyModal')}
+        scheduleExistingBuildingsPreview();
         this.close=closeBlockifyModal;
         this.getState=()=>({
+            preview:existingPreview, frame:existingPreviewFrame,
             modal:blockifyModal, map:blockifyMap, parcel:blockifyParcelLayer, boundary:blockifyBoundaryLayer,
             building:blockifyBuildingLayer, footprint:blockifyFootprintLayer, debug:blockifyDebugLayer,
             pieces:blockifyPieceLayers, excluded:blockifyExcludedLayers, handle:blockifyHandleLayer,
@@ -154,7 +159,9 @@ describe('Urban rule shared-map editor behavior', () => {
         ]);
         expect(h.polygonEditor.destroy).toHaveBeenCalledOnce();
         expect(h.tracker.stop).toHaveBeenCalledOnce();
+        expect(h.cancelAnimationFrame).toHaveBeenCalledWith(21);
         expect(h.getState()).toMatchObject({
+            preview: null, frame: null,
             modal: null, map: null, parcel: null, boundary: null, building: null, footprint: null, debug: null,
             pieces: [], excluded: [], handle: null, polygonEditor: null, generated: null,
             generatedFeatures: null, existing: null, existingPromise: null, block: null, blockName: null,

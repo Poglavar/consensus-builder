@@ -129,6 +129,7 @@ describe('floating building-family editors', () => {
         expect(rowHouse).toContain('if (rowHouseBlock?.syntheticSite || !fitsParcelUnion)');
 
         const blockEditor = readFileSync(new URL('../../frontend/js/building-blocks.js', import.meta.url), 'utf8');
+        const editorControls = readFileSync(new URL('../../frontend/js/building-block-editor.js', import.meta.url), 'utf8');
         const saveStart = blockEditor.indexOf('async function saveBlockifyDesignForProposal()');
         const saveEnd = blockEditor.indexOf('// DEPRECATED: createProposalWithBuilding', saveStart);
         expect(saveStart).toBeGreaterThanOrEqual(0);
@@ -180,7 +181,7 @@ describe('floating building-family editors', () => {
             console
         };
         const saveFunction = blockEditor.slice(saveStart, saveEnd);
-        runInNewContext(`${saveFunction}\nthis.save = saveBlockifyDesignForProposal;`, sandbox);
+        runInNewContext(`${editorControls}\n${saveFunction}\nthis.save = saveBlockifyDesignForProposal;`, sandbox);
 
         return sandbox.save().then(() => {
             expect(savedContext.buildings).toHaveLength(1);
