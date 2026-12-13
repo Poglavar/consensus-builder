@@ -37,6 +37,42 @@ function bootPage(city, fetch, parcels = { source: 'parcel-bg' }, BrowserParcelS
 const bootTransport = (...args) => bootPage(...args).__cadastralGroundTransport;
 
 describe('cadastral parcel fetch transport', () => {
+    function croatianCells(fetch) {
+        return bootTransport('split', fetch, { source: 'oss-wfs', gridSize: 500 }, {}, {
+            datasetToWgs84: (e, n) => [e / 1e5, n / 1e5],
+            buildParcelRequestParams: (bbox, { startIndex }) => ({
+                source: 'oss-wfs', url: '/parcels?bbox=' + bbox + '&offset=' + startIndex, returnsWGS84: true
+            })
+        });
+    }
+
+    it('continues a full Croatian cell at the next offset and stops at a full final page', async () => {
+        const fetch = vi.fn(async url => {
+            const offset = Number(url.split('offset=')[1]);
+            const features = Array.from({ length: 2000 }, (_, i) => ({
+                type: 'Feature', properties: { parcelId: 'HR-335649-' + (offset + i + 1) }
+            }));
+            return { ok: true, status: 200, json: async () => ({ features, hasMore: offset < 2000 }) };
+        });
+        const { features } = await croatianCells(fetch).fetchBounds(null, { city: 'split', keys: ['0,0'] });
+        expect(fetch).toHaveBeenCalledTimes(2);
+        expect(fetch.mock.calls[1][0]).toMatch(/&offset=2000$/);
+        expect(features).toHaveLength(4000);
+        expect(features.at(-1).properties.parcelId).toBe('HR-335649-4000');
+    });
+
+    it('passes cancellation through the cell request without retrying or switching to DGU', async () => {
+        const controller = new AbortController();
+        const fetch = vi.fn(async (_url, options) => {
+            controller.abort();
+            options.signal.throwIfAborted();
+        });
+        const read = croatianCells(fetch).fetchBounds(null, { city: 'split', keys: ['0,0'], signal: controller.signal });
+        await expect(read).rejects.toMatchObject({ name: 'AbortError' });
+        expect(fetch.mock.calls[0][1].signal).toBe(controller.signal);
+        expect(fetch).toHaveBeenCalledTimes(1);
+    });
+
     it('reads Croatian parcels straight from DGU when our server is down, and says so once', async () => {
         const dguParcel = (ko, number) => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] },
             properties: { CESTICA_ID: 7, MATICNI_BROJ_KO: ko, BROJ_CESTICE: number } });

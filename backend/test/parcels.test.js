@@ -335,10 +335,33 @@ describe('GET /parcels', () => {
         const res = await request(app).get('/parcels?bbox=458500,5073000,459000,5073500');
 
         expect(res.status).toBe(200);
-        expect(res.body).toEqual({ type: 'FeatureCollection', features: [] });
+        expect(res.body).toEqual({ type: 'FeatureCollection', features: [], hasMore: false });
         expect(pool.getCalls()[0].sql).toContain('LEFT JOIN LATERAL');
         expect(pool.getCalls()[0].sql).toContain('pi.maticni_broj_ko = p.maticni_broj_ko');
         expect(pool.getCalls()[0].sql).not.toContain('WITH parcel_detail_with_keys');
+    });
+
+    it('pages a dense bbox in stable order without dropping the lookahead row or requesting an empty final page', async () => {
+        const url = '/parcels?bbox=458500,5073000,459000,5073500';
+        const rows = Array.from({ length: 4000 }, (_, i) => ({ cestica_id: i + 1 }));
+        pool.setResult({ rows: rows.slice(0, 2001) });
+        const first = await request(app).get(url).expect(200);
+        expect(first.body.hasMore).toBe(true);
+        expect(first.body.features).toHaveLength(2000);
+        expect(first.body.features[1999].properties.CESTICA_ID).toBe('2000');
+        expect(pool.getCalls()[0].sql).toMatch(/ORDER BY p\.cestica_id\s+LIMIT 2001 OFFSET \$5/i);
+        expect(pool.getCalls()[0].params[4]).toBe(0);
+        pool.setResult({ rows: rows.slice(2000) });
+        const last = await request(app).get(url + '&offset=2000').expect(200);
+        expect(last.body.hasMore).toBe(false);
+        expect(last.body.features).toHaveLength(2000);
+        expect(last.body.features[0].properties.CESTICA_ID).toBe('2001');
+        expect(pool.getCalls()[1].params[4]).toBe(2000);
+    });
+
+    it.each(['-1', '1.5', '9007199254740992'])('rejects invalid bbox offset %s before querying', async offset => {
+        await request(app).get('/parcels?bbox=1,2,3,4&offset=' + offset).expect(400);
+        expect(pool.getCalls()).toHaveLength(0);
     });
 
     it('rejects invalid coordinate ranges', async () => {

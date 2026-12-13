@@ -118,6 +118,21 @@ describe('parcel source health requester', () => {
         expect(fetchImpl).toHaveBeenCalledTimes(131);
     });
 
+    it('leaves the provider available after a caller cancels an active request', async () => {
+        const controller = new AbortController();
+        const fetchImpl = vi.fn(async () => response(200, {})).mockImplementationOnce(async (_url, { signal }) => {
+            controller.abort();
+            signal.throwIfAborted();
+        });
+        const sleep = vi.fn();
+        const request = health.createRequester({ fetchImpl, sleep });
+        const url = 'https://api.example/parcel-sources/one';
+        await expect(request(url, { signal: controller.signal })).rejects.toMatchObject({ name: 'AbortError' });
+        expect(sleep).not.toHaveBeenCalled();
+        expect(fetchImpl).toHaveBeenCalledTimes(1);
+        await expect(request(url)).resolves.toMatchObject({ status: 200 });
+    });
+
     it('retries 5xx with fresh timeout signals, then cools down and recovers on success', async () => {
         let now = 0;
         const signals = [];

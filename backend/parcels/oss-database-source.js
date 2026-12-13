@@ -819,6 +819,8 @@ export async function parcelIds(pool, { query = {}, body: bodyInput, params: pat
 
 }
 
+const BBOX_PAGE_SIZE = 2000;
+
 export async function lookup(pool, { query = {}, body: bodyInput, params: pathParams = {} } = {}) {
         try {
             const bbox = String(query.bbox || '').trim();
@@ -847,13 +849,18 @@ export async function lookup(pool, { query = {}, body: bodyInput, params: pathPa
                     throw databaseSourceError(400, { error: 'Invalid bbox. Expected minX,minY,maxX,maxY in EPSG:3765.' });
                 }
                 const [minX, minY, maxX, maxY] = parts;
-
+                const offset = String(query.offset ?? '0');
+                if (!/^\d+$/.test(offset) || !Number.isSafeInteger(Number(offset))) {
+                    throw databaseSourceError(400, { error: 'Invalid parcel page offset.' });
+                }
+                // One extra row distinguishes a full last page without counting the entire cell.
                 sql = buildParcelSelectQuery({
                     whereClause: `AND p.geom && ST_MakeEnvelope($1,$2,$3,$4, 3765)
         AND ST_Intersects(p.geom, ST_MakeEnvelope($1,$2,$3,$4, 3765))`,
-                    limitClause: 'LIMIT 2000'
+                    orderByClause: 'ORDER BY p.cestica_id',
+                    limitClause: `LIMIT ${BBOX_PAGE_SIZE + 1} OFFSET $5`
                 });
-                params = [minX, minY, maxX, maxY];
+                params = [minX, minY, maxX, maxY, Number(offset)];
             } else if (coordinates) {
                 // Handle coordinates parameter
                 const parts = coordinates.split(',').map(n => Number(n));
@@ -982,7 +989,8 @@ export async function lookup(pool, { query = {}, body: bodyInput, params: pathPa
             const { rows } = await pool.query(sql, params);
 
             // Build GeoJSON FeatureCollection with expected property names
-            const features = rows.map(r => ({
+            const hasMore = !!bbox && rows.length > BBOX_PAGE_SIZE;
+            const features = (hasMore ? rows.slice(0, BBOX_PAGE_SIZE) : rows).map(r => ({
                 type: 'Feature',
                 properties: {
                     CESTICA_ID: String((r.cestica_id ?? r.cesticaid ?? r.cestica) || ''),
@@ -1004,7 +1012,7 @@ export async function lookup(pool, { query = {}, body: bodyInput, params: pathPa
                 geometry: r.geometry
             }));
 
-            return { type: 'FeatureCollection', features };
+            return { type: 'FeatureCollection', features, ...(bbox ? { hasMore } : {}) };
         } catch (err) {
             if (isDatabaseSourceError(err)) throw err;
             console.error('Error in /parcels:', err);

@@ -89,14 +89,15 @@
         return !Number.isFinite(status) || status === 0 || status >= 500;
     }
 
-    // requestJson(url) → parsed JSON or throws; toWgs84(fc) → the collection in WGS84;
+    // requestJson(url, signal) → parsed JSON or throws; toWgs84(fc) → the collection in WGS84;
     // toDatasetBox([w,s,e,n] WGS84) → "minE,minN,maxE,maxN" in EPSG:3765; turf for the footprint test.
     function createDguLiveReader({ requestJson, toWgs84, toDatasetBox, turf }) {
-        async function pagedBbox(bbox) {
+        async function pagedBbox(bbox, signal) {
             const features = [];
             let startIndex = 0;
             for (;;) {
-                const payload = await requestJson(bboxUrl(bbox, { startIndex }));
+                signal?.throwIfAborted();
+                const payload = await requestJson(bboxUrl(bbox, { startIndex }), signal);
                 const page = Array.isArray(payload && payload.features) ? payload.features : [];
                 features.push(...page);
                 const matched = Number(payload && (payload.numberMatched ?? payload.totalFeatures));
@@ -116,8 +117,8 @@
         }
 
         // The parcels in an EPSG:3765 box, in WGS84.
-        async function fetchBbox(bbox) {
-            return shaped(await pagedBbox(bbox));
+        async function fetchBbox(bbox, signal) {
+            return shaped(await pagedBbox(bbox, signal));
         }
 
         async function fetchIds(ids) {

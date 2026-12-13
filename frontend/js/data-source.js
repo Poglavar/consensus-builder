@@ -83,8 +83,8 @@
         // parcel request to port 3000 no matter which port ./dev.sh had actually started the
         // backend on, so a worktree loaded zero parcels while every OTHER city source — which all
         // call getBackendBase() — worked fine.
-        const url = `${getBackendBase()}/parcels?bbox=${encodeURIComponent(bbox)}`;
-        return { url, isOSS: false, returnsWGS84: true };
+        const url = `${getBackendBase()}/parcels?bbox=${encodeURIComponent(bbox)}` + (startIndex ? `&offset=${startIndex}` : '');
+        return { url, source: 'oss-wfs', isOSS: false, returnsWGS84: true };
     }
 
     function buildPlannedRoadRequestParams(bbox) {

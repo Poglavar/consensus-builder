@@ -163,6 +163,8 @@ describe('data source backend override', () => {
         const { url, isOSS } = window.buildParcelRequestParams('450000,4843500,450500,4844000');
         expect(isOSS).toBe(false);
         expect(url).toBe('http://localhost:4179/parcels?bbox=450000%2C4843500%2C450500%2C4844000');
+        expect(window.buildParcelRequestParams('450000,4843500,450500,4844000', { startIndex: 2000 }))
+            .toMatchObject({ url: url + '&offset=2000', source: 'oss-wfs' });
         expect(url).not.toContain(':3000');
     });
 

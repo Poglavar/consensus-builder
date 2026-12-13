@@ -200,6 +200,7 @@
             let lastFailure;
 
             for (let attempt = 0; attempt < totalAttempts; attempt += 1) {
+                options.signal?.throwIfAborted();
                 pruneExpiredCooldowns();
                 const cooldownAtStart = cooldowns.get(key) || null;
                 if (cooldownAtStart) throw cooldownFailure(cooldownAtStart);
@@ -229,6 +230,7 @@
                     }
                     if (!(response.status >= 500 && response.status <= 599)) throw failure;
                 } catch (caught) {
+                    options.signal?.throwIfAborted();
                     const timeout = caught?.name === 'AbortError' || caught?.name === 'TimeoutError';
                     const failure = caught?.status ? copyFailure(caught) : Object.assign(
                         new Error(timeout ? 'Parcel source request timed out.' : 'Parcel source is unavailable.'),

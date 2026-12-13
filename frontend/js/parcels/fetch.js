@@ -12,6 +12,7 @@
         global.fetchWithRetry = async function fetchWithRetry(url, options = {}, retries = 3, delay = 1000) {
             let failure = null;
             for (let attempt = 0; attempt < retries; attempt += 1) {
+                options.signal?.throwIfAborted();
                 try {
                     const response = await fetch(url, options);
                     if (response.ok || response.status === 404) return response;
@@ -19,6 +20,7 @@
                     failure.status = response.status;
                     if (response.status >= 400 && response.status < 500) break;
                 } catch (error) {
+                    options.signal?.throwIfAborted();
                     failure = error;
                 }
                 if (attempt + 1 < retries) await new Promise(resolve => setTimeout(resolve, delay));
@@ -220,7 +222,7 @@
         }
         const toDataset = (lon, lat) => global.proj4('EPSG:4326', 'EPSG:3765', [lon, lat]);
         dguLiveReader = api.createDguLive({
-            requestJson: url => responseJson(url, { headers: { Accept: 'application/json' } }),
+            requestJson: (url, signal) => responseJson(url, { headers: { Accept: 'application/json' }, signal }),
             toWgs84: collection => global.convertGeoJSON(collection, { sourceSrid: 'EPSG:3765' }),
             // The corners of a WGS84 box, padded 2 m: a TM grid bends meridians by far less over a footprint.
             toDatasetBox: ([w, s, e, n]) => {
@@ -252,6 +254,7 @@
                 }
                 return answer;
             } catch (dguError) {
+                signal?.throwIfAborted();
                 console.error(`[${new Date().toISOString()}] [ParcelFetch] DGU failed ${what} too: ${dguError && dguError.message}`);
                 throw error;
             }
@@ -432,7 +435,7 @@
             let fromDgu = false;
             const answer = await serverOrDgu(context.city || currentCity(), `for cell ${cell}`,
                 () => fetchCellPages(cell, bbox, latLonBbox, context),
-                async () => { fromDgu = true; return { features: await dguLive().fetchBbox(bbox), returnsWGS84: true, sourceSrid: 'EPSG:4326' }; },
+                async () => { fromDgu = true; return { features: await dguLive().fetchBbox(bbox, context.signal), returnsWGS84: true, sourceSrid: 'EPSG:4326' }; },
                 context.signal);
             if (!fromDgu) noteSourceInView(context.city || currentCity());
             return answer;
@@ -453,6 +456,7 @@
         let sourceSrid = null;
         const features = [];
         while (more) {
+            context.signal?.throwIfAborted();
             const request = builder ? builder(bbox, { count, startIndex, latLonBbox, city: context.city }) : null;
             if (builder && !request) throw new Error('Parcel source is unavailable for this city.');
             const pageReturnsWGS84 = request ? request.returnsWGS84 === true : false;
@@ -475,7 +479,8 @@
                 count: String(count),
                 startIndex: String(startIndex)
             })}`;
-            const payload = await responseJson(url, {}, { notFoundIsEmpty: request?.source !== 'parcel-source' });
+            const payload = await responseJson(url, { signal: context.signal }, { notFoundIsEmpty: request?.source !== 'parcel-source' });
+            context.signal?.throwIfAborted();
             if (request?.completeResponse && (payload.complete !== true || !Array.isArray(payload.features))) {
                 throw new Error('Parcel source returned an incomplete viewport response.');
             }
@@ -484,6 +489,12 @@
             const returned = Number(payload.numberReturned ?? page.length);
             const matched = Number(payload.numberMatched);
             if (request?.disablePagination || request?.source === 'parcel-bg' || payload.__absent) more = false;
+            else if (request?.source === 'oss-wfs') {
+                if ((page.length === count && typeof payload.hasMore !== 'boolean') || (payload.hasMore && !page.length)) {
+                    throw new Error('Parcel source returned an incomplete viewport page.');
+                }
+                more = payload.hasMore === true;
+            }
             else if (Number.isFinite(matched) && matched >= 0) more = returned > 0 && startIndex + returned < matched;
             else more = returned === count && returned > 0;
             startIndex += returned;
