@@ -54,6 +54,9 @@ describe('Growth rule: raised existing buildings', () => {
         ]);
         expect(exact[0].geometry).toEqual(footprints[0].geometry);
         expect(exact[0].geometry).not.toBe(footprints[0].geometry);
+        const preview = Raised.raise(footprints, settings({ totalStoreys: 8 }), { reuseGeometry: true });
+        expect(preview[0].geometry).toBe(footprints[0].geometry);
+        expect(preview[0].properties.height).toBeGreaterThan(exact[0].properties.height);
         // A flat roof is no roof property, as the editor has always saved it.
         expect(Raised.raise(footprints, settings({ roof: 'flat' }))[0].properties).not.toHaveProperty('roof');
     });

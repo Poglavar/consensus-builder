@@ -102,13 +102,18 @@
     // One proposed building per footprint the rule lets grow, on its own footprint at the height the
     // rule permits, carrying the building it extends (sourceBuildingId, existingHeight), the storey
     // height and the roof.
-    function raise(footprints, settings, { blockName = null } = {}) {
+    function raise(footprints, settings, { blockName = null, reuseGeometry = false } = {}) {
         const features = [];
         (footprints || []).forEach(footprint => {
             const { existingH, existingEave, proposedH } = proposedHeightOf(footprint, settings);
             if (proposedH === null) return;
-            let geometry;
-            try { geometry = JSON.parse(JSON.stringify(footprint.geometry)); } catch (_) { return; }
+            // The editor treats the source coordinates as immutable until it copies
+            // the design for saving. Other callers receive independent geometries.
+            let geometry = footprint.geometry;
+            if (!reuseGeometry) {
+                try { geometry = JSON.parse(JSON.stringify(geometry)); } catch (_) { return; }
+            }
+            if (!geometry) return;
             features.push({
                 type: 'Feature',
                 properties: {

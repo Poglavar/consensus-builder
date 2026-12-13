@@ -144,6 +144,7 @@ let existingRoof = 'flat';              // 'flat' | 'pitched' | 'mansard' | 'man
 let existingFootprints = null;          // [{ id, geometry, height_m, floors }] for the current block
 let existingFootprintsPromise = null;   // in-flight/settled fetch; one per modal open
 let generatedBuildingFeatures = null;   // existing-mode result: one Feature per raised building
+let existingPreview = null; // site and immutable footprint references used by the drawn layers
 let blockifyFootprintLayer = null;      // Leaflet layer outlining the fetched footprints
 let livePreviewEnabled = false;
 let blockifyBlock = null;
@@ -474,6 +475,7 @@ function blockifyRuleAtOutline(outline) {
 // "Convert to Freeform building" in the Block editor: the block as the rule produces it now becomes
 // one Freeform building where it stands, and the editor closes as Done does, which saves it.
 async function convertBlockifyToFreeform() {
+    flushExistingBuildingsPreview();
     if (!generatedBuildingFeature?.geometry && !generatedBuildingFeatures?.length) return;
     const features = blockifyMode === 'existing'
         ? blockifyClone(generatedBuildingFeatures || [])
@@ -1568,6 +1570,7 @@ function blockifyHasGeneratedDesign() {
 // the editor is running a commit-on-confirm session (a geometry edit, or a Build-palette creation)
 // the design would be lost, so ask first; declining keeps the editor open.
 async function requestCloseBlockifyModal() {
+    flushExistingBuildingsPreview();
     if (typeof window !== 'undefined' && typeof window.confirmDiscardProposalDesignSession === 'function') {
         const proceed = await window.confirmDiscardProposalDesignSession({
             hasDesign: blockifyHasGeneratedDesign() && blockifyDesignChanges().changed()
@@ -1582,6 +1585,8 @@ async function requestCloseBlockifyModal() {
 function closeBlockifyModal(options = {}) {
     const { preservePending = false, continueDesignSession = false } = options;
     const hadModal = !!blockifyModal;
+    cancelExistingBuildingsPreview();
+    existingPreview = null;
     blockifySurroundings?.destroy();
     blockifySurroundings = null;
     blockifyInitialGroundTreatment = null;
@@ -2057,7 +2062,7 @@ function reportBlockifyGenerationError(error) {
     }
 }
 
-function autosaveBlockifyDraft(featuresOverride = null) {
+function autosaveBlockifyDraft(featuresOverride = null, surroundings = undefined) {
     const activeDraft = typeof window !== 'undefined' ? window.getActiveProposalDesignDraft?.() : null;
     const block = getActiveBlockifyBlock();
     // Same shape as Done (saveBlockifyDesignForProposal): the block cut into one building per
@@ -2110,7 +2115,7 @@ function autosaveBlockifyDraft(featuresOverride = null) {
         buildingFeature: buildings[0] || null,
         buildings,
         ...(ruleMassing ? { ruleMassing } : {}),
-        surroundings: blockifySurroundings?.surface() || null,
+        surroundings: surroundings === undefined ? blockifySurroundings?.surface() || null : surroundings,
         // A Block stays on its parcels (proposals/freeform-conversion.js): never a free placement.
         placement: { free: false, site: blockifyClone(blockifyDesignBoundary()) }
     }, { coalesceKey: 'blockify-live' });
@@ -2175,10 +2180,10 @@ function refreshBlockPieceHeights() {
     refreshBlockifyDensityStats(blockMassingPieces);
 }
 
-function publishBlockifyPreview({ exampleBuildings = [], envelopes = [], excluded = [] } = {}) {
+function publishBlockifyPreview({ exampleBuildings = [], envelopes = [], excluded = [], keepSurroundings = false } = {}) {
     if (!blockifyModal) return;
     blockifyModal.setPreview({
-        surroundings: blockifySurroundings?.refresh() || null,
+        surroundings: keepSurroundings ? blockifyModal.preview.surroundings : blockifySurroundings?.refresh() || null,
         draftPreview: {
             kind: 'buildings',
             features: (Array.isArray(exampleBuildings) ? exampleBuildings : []).filter(feature => feature?.geometry)
@@ -2190,6 +2195,7 @@ function publishBlockifyPreview({ exampleBuildings = [], envelopes = [], exclude
 }
 
 function displayBuildingInModal(buildingFeature) {
+    existingPreview = null;
     [blockifyBuildingLayer, blockifyPieceLayers, blockifyExcludedLayers].forEach(entry => {
         (Array.isArray(entry) ? entry : [entry]).forEach(layer => {
             if (layer && blockifyMap) { try { blockifyMap.removeLayer(layer); } catch (_) { } }
@@ -2632,6 +2638,7 @@ async function enterExistingMode() {
 // Back to the freeform sliders. `revertInfo` carries the reason when the mode is being reverted
 // automatically (unsupported city, no footprints, fetch failure) so the user sees why.
 function exitExistingMode(revertInfo = null) {
+    cancelExistingBuildingsPreview();
     // A Growth design has no Block to fall back to: it stays open, says why nothing can grow here,
     // and Done waits.
     if (blockifyGrowthLed) {
@@ -2695,17 +2702,19 @@ function currentExistingSettings() {
 }
 
 function generateExistingBuildingsInModal() {
+    cancelExistingBuildingsPreview();
     if (blockifyMode !== 'existing') return;
     const list = Array.isArray(existingFootprints) ? existingFootprints : [];
     // Each footprint redrawn by the shared builder the MCP Block constructor uses too.
-    const features = window.RaisedExistingBuildings.raise(list, currentExistingSettings(), { blockName: getBlockifyDisplayName() });
+    const features = window.RaisedExistingBuildings.raise(list, currentExistingSettings(), {
+        blockName: getBlockifyDisplayName(), reuseGeometry: true
+    });
 
     generatedBuildingFeatures = features;
     generatedBuildingFeature = null;
     // A warning from the parametric sliders says nothing about these buildings.
     setBlockifyFitWarning(false);
     displayBuildingsInModal(features);
-    showExistingBuildingsOutsideSite(features);
     if (!features.length && list.length) {
         // Done waits with nothing drawn: say why, since the buildings are there on the map.
         setBlockifyInfo('blockify.modal.existing.nothingGrows', 'No building here can grow under this limit: each is already this tall, or its height is not known.');
@@ -2725,6 +2734,7 @@ function generateExistingBuildingsInModal() {
     if (doneButton) doneButton.disabled = features.length === 0;
 }
 
+
 // The parts of raised buildings outside the design's land, by the rule the apply check uses, in red
 // over the preview and counted in the banner above the summary.
 function showExistingBuildingsOutsideSite(features) {
@@ -2743,31 +2753,33 @@ function showExistingBuildingsOutsideSite(features) {
         }).addTo(blockifyMap)];
     }
     setBlockifyOutsideWarning(outside);
+    return outside;
 }
 
 // Array flavour of displayBuildingInModal: draw all proposed buildings at once (existing mode).
 function displayBuildingsInModal(features) {
-    if (blockifyBuildingLayer) {
-        blockifyMap.removeLayer(blockifyBuildingLayer);
-        blockifyBuildingLayer = null;
+    // A height limit can also change WHICH buildings grow. Reuse the drawing and
+    // site intersections only for the same site and ordered set of footprints.
+    const site = blockifyDesignBoundary()?.geometry;
+    const same = existingPreview && existingPreview.site === site && blockifyModal?.preview
+        && features.length === existingPreview.geometries.length
+        && features.every((feature, i) => feature.geometry === existingPreview.geometries[i]);
+    if (same) {
+        const layers = blockifyBuildingLayer?.getLayers() || [];
+        layers.forEach((layer, i) => { layer.feature = features[i]; });
+        setBlockifyOutsideWarning(existingPreview.outside);
+    } else {
+        if (blockifyBuildingLayer) blockifyMap.removeLayer(blockifyBuildingLayer);
+        blockifyBuildingLayer = features.length ? L.geoJSON({ type: 'FeatureCollection', features }, {
+            pane: blockifyModal?.pane,
+            style: { color: '#007bff', weight: 4, opacity: 1, fillOpacity: 0.2 }
+        }).addTo(blockifyMap) : null;
+        existingPreview = { site, geometries: features.map(feature => feature.geometry),
+            outside: showExistingBuildingsOutsideSite(features) };
     }
-    if (!Array.isArray(features) || !features.length) {
-        refreshBlockifyDensityStats([]);
-        publishBlockifyPreview({ exampleBuildings: [], envelopes: [], excluded: [] });
-        return;
-    }
-    blockifyBuildingLayer = L.geoJSON({ type: 'FeatureCollection', features }, {
-        pane: blockifyModal?.pane,
-        style: {
-            color: '#007bff',
-            weight: 4,
-            opacity: 1,
-            fillOpacity: 0.2
-        }
-    }).addTo(blockifyMap);
-    publishBlockifyPreview({ exampleBuildings: features, envelopes: [], excluded: [] });
+    publishBlockifyPreview({ exampleBuildings: features, keepSurroundings: same });
     refreshBlockifyDensityStats(features);
-    autosaveBlockifyDraft(features);
+    if (features.length) autosaveBlockifyDraft(features, blockifyModal?.preview?.surroundings);
 }
 
 // Build the block from the user-edited outer ring: re-inset by the current building width so it
@@ -3010,6 +3022,7 @@ async function saveBlockifyDesignForProposal() {
     // the authored block-wide shape (including courtyard holes) as design geometry. Conflating those
     // two shapes is what made both selected edge plots and the common courtyard disappear after
     // apply/reload.
+    flushExistingBuildingsPreview();
     const existingModeFeatures = blockifyMode === 'existing'
         ? ((Array.isArray(generatedBuildingFeatures) && generatedBuildingFeatures.length) ? generatedBuildingFeatures : null)
         : null;

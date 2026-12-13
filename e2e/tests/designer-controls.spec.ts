@@ -358,6 +358,54 @@ test.describe('Designer controls persist their edits @features', () => {
       .some((feature: any) => feature.properties?.proposalId === id), saved.proposalId)).toBe(true);
   });
 
+  test('coalesces synchronous Growth height inputs, preserves footprints, and flushes before Done', async ({ mockApi: page }) => {
+    await installLayerDatasets(page);
+    await openCity(page);
+    await page.evaluate(id => (window as any).CadastralParcelRepository.ensureIds([id]), BLOCK_PARCEL_IDS[3]);
+    await openParcel(page, 'proposals', BLOCK_PARCEL_IDS[3]);
+    await page.locator('.parcel-build-btn--buildings').click();
+    await resolveParcelScopePrompt(page, page.locator('#btn-blockify-done'), false);
+    await page.locator('#blockify-existing-toggle').check();
+    await expect(page.locator('#btn-blockify-done')).toBeEnabled({ timeout: 20_000 });
+
+    await expect(page.locator('#additional-floors-slider')).toBeEnabled();
+    const result = await page.evaluate(async () => {
+      const w = window as any;
+      const raised = w.RaisedExistingBuildings;
+      let raises = 0, checks = 0;
+      w.RaisedExistingBuildings = {
+        ...raised,
+        raise: (...args: any[]) => { raises++; return raised.raise(...args); },
+        outsideSite: (...args: any[]) => { checks++; return raised.outsideSite(...args); }
+      };
+      const slider = document.querySelector('#proposed-height-slider') as HTMLInputElement;
+      const input = (value: string) => {
+        slider.value = value;
+        slider.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      const paths = () => eval('blockifyBuildingLayer').getLayers().map((layer: any) => layer.getElement());
+      const initial = paths();
+      ['7', '8', '9', '10', '11'].forEach(input);
+      const immediate = raises;
+      await new Promise(requestAnimationFrame);
+      const afterFrame = raises;
+      const retained = initial.length > 0 && paths().length === initial.length
+        && paths().every((path: SVGElement, i: number) => path === initial[i] && path.isConnected);
+      const geometry = eval('generatedBuildingFeatures').map((feature: any) => feature.geometry);
+      input('12');
+      (document.querySelector('#btn-blockify-done') as HTMLButtonElement).click();
+      return { immediate, afterFrame, retained, raises, checks, geometry };
+    });
+    expect(result).toMatchObject({ immediate: 0, afterFrame: 1, retained: true, raises: 2, checks: 0 });
+    const savedGrowth = () => page.evaluate(() => (window as any).proposalStorage.getAllProposals()
+      .find((proposal: any) => proposal.applied && proposal.buildingProposal?.parameters?.typology === 'growth'));
+    await expect.poll(savedGrowth).toBeTruthy();
+    const saved = await savedGrowth();
+    expect(saved.geometry.buildings.map((feature: any) => feature.geometry)).toEqual(result.geometry);
+    expect(saved.buildingProposal.parameters.totalStoreys).toBe(12);
+    expect(saved.geometry.buildings[0].properties.height).toBe(12 * saved.buildingProposal.parameters.floorHeightM);
+  });
+
   test('single-building palette controls save height, surroundings, and parcel treatment', async ({ mockApi: page }) => {
     await openCity(page);
     await openParcel(page, 'proposals');

@@ -1,3 +1,24 @@
+let existingPreviewFrame = null;
+
+// Height controls can emit many input events while a pointer is dragged. Keep the latest
+// settings, render once per frame, and let confirmation flush that frame synchronously.
+function scheduleExistingBuildingsPreview() {
+    if (existingPreviewFrame !== null) return;
+    existingPreviewFrame = requestAnimationFrame(() => {
+        existingPreviewFrame = null;
+        generateExistingBuildingsInModal();
+    });
+}
+
+function cancelExistingBuildingsPreview() {
+    if (existingPreviewFrame !== null) cancelAnimationFrame(existingPreviewFrame);
+    existingPreviewFrame = null;
+}
+
+function flushExistingBuildingsPreview() {
+    if (existingPreviewFrame !== null) generateExistingBuildingsInModal();
+}
+
 function showBlockifyModalEditor() {
     const block = getActiveBlockifyBlock();
     if (!block || !Array.isArray(block.parcels) || block.parcels.length === 0) {
@@ -497,7 +518,7 @@ function showBlockifyModalEditor() {
             radio.addEventListener('change', function (e) {
                 if (!e.target.checked) return;
                 existingRule = e.target.value === 'added' ? 'added' : 'total';
-                generateExistingBuildingsInModal();
+                scheduleExistingBuildingsPreview();
             });
         });
 
@@ -507,7 +528,7 @@ function showBlockifyModalEditor() {
                 currentProposedHeightFloors = parseInt(e.target.value) || DEFAULT_PROPOSED_HEIGHT_FLOORS;
                 setExistingRule('total');
                 updateExistingValueLabels();
-                generateExistingBuildingsInModal();
+                scheduleExistingBuildingsPreview();
             });
         }
 
@@ -518,7 +539,7 @@ function showBlockifyModalEditor() {
                 existingTotalUnit = e.target.value === 'metres' ? 'metres' : 'storeys';
                 setExistingRule('total');
                 updateExistingValueLabels();
-                generateExistingBuildingsInModal();
+                scheduleExistingBuildingsPreview();
             });
         }
         const totalMetresInput = document.getElementById('total-height-m');
@@ -531,7 +552,7 @@ function showBlockifyModalEditor() {
                 currentTotalM = metres;
                 setExistingRule('total');
                 updateExistingValueLabels();
-                generateExistingBuildingsInModal();
+                scheduleExistingBuildingsPreview();
             });
         }
 
@@ -542,7 +563,7 @@ function showBlockifyModalEditor() {
                 currentAdditionalFloors = Number.isFinite(floors) && floors >= 0 ? floors : DEFAULT_ADDITIONAL_FLOORS;
                 setExistingRule('added');
                 updateExistingValueLabels();
-                generateExistingBuildingsInModal();
+                scheduleExistingBuildingsPreview();
             });
         }
 
@@ -550,7 +571,7 @@ function showBlockifyModalEditor() {
         if (existingRoofSelect) {
             existingRoofSelect.addEventListener('change', function (e) {
                 existingRoof = window.UrbanRuleVariation.ROOF_KINDS.includes(e.target.value) ? e.target.value : 'flat';
-                generateExistingBuildingsInModal();
+                scheduleExistingBuildingsPreview();
             });
         }
 
@@ -559,7 +580,7 @@ function showBlockifyModalEditor() {
             floorHeightSlider.addEventListener('input', function (e) {
                 currentFloorHeightM = parseFloat(e.target.value) || DEFAULT_FLOOR_HEIGHT_M;
                 updateExistingValueLabels();
-                generateExistingBuildingsInModal();
+                scheduleExistingBuildingsPreview();
             });
         }
 
