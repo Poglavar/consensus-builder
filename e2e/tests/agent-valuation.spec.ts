@@ -35,6 +35,11 @@ test('modeled totals require known land value and keep their ETH denomination', 
   await expect(dialog.locator('[data-agent-portfolio-value]')).toContainText('ETH');
   await expect(dialog.locator('[data-agent-total-wealth]')).toContainText('117');
   await expect(dialog.locator('[data-agent-total-wealth]')).toContainText('ETH');
+
+  await dialog.locator('[data-list-type="parcels"]').getByRole('button').press('Enter');
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('#click-stack #parcel-info-panel')).toBeVisible();
+  expect(await page.evaluate(() => (window as any).selectedParcelId)).toBe(PARCEL_ID);
 });
 
 test('agent profiles keep connected-wallet observations out of other agents', async ({ mockApi: page }) => {

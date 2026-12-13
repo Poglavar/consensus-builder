@@ -24,6 +24,13 @@
       "controlType": "button"
     },
     {
+      "id": "control-eabe20c1901b3f-1",
+      "source": "deck2.html",
+      "markup": "<a href=\"/deck2.html\" aria-current=\"page\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
       "id": "control-91972c4814e58f-1",
       "source": "deck2.html",
       "markup": "<button type=\"button\" id=\"deck-prev\" aria-label=\"Previous slide\">",
@@ -43,6 +50,20 @@
       "markup": "<button type=\"button\" id=\"deck-fullscreen\">",
       "interaction": "click",
       "controlType": "button"
+    },
+    {
+      "id": "control-5d30f55e57b3d2-2",
+      "source": "deck2.html",
+      "markup": "<a href=\"/deck.html\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-96a636900e2f72-2",
+      "source": "deck2.html",
+      "markup": "<a href=\"/deck3.html\">",
+      "interaction": "click",
+      "controlType": "link"
     },
     {
       "id": "control-c87d2c7f76c6c9-1",
@@ -3118,6 +3139,13 @@
       "id": "control-b0cd763a3a6218-1",
       "source": "js/agreement-panel.js",
       "markup": "<button type=\"button\" class=\"btn\" data-agreement-action=\"edit\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-ae2220f3e11098-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<button type=\"button\" class=\"btn btn-primary\" data-agreement-action=\"counter\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -14792,14 +14820,32 @@
       "markup": "<a class=\"cb-link cb-link--external\" href=\"${esc(preset.source.url)}\" target=\"_blank\" rel=\"noopener\">"
     },
     {
-      "id": "control-fb9260833f04cf-1",
+      "id": "control-abd6ab8722385f-1",
       "source": "js/agreement-panel.js",
-      "markup": "<input type=\"range\" min=\"0\" max=\"50000\" step=\"500\" value=\"${DEFAULT_ESTIMATE_LOSS_UNITS}\" data-compensation-estimator-slider aria-valuetext=\"${esc(moneyText(DEFAULT_ESTIMATE_LOSS_UNITS * 100, currency))}\" style=\"--attr-min:0;--attr-max:50000;--control-value:${DEFAULT_ESTIMATE_LOSS_UNITS}\">"
+      "markup": "<input type=\"range\" min=\"0\" max=\"50000\" step=\"500\" value=\"${DEFAULT_ESTIMATE_LOSS_UNITS}\" data-compensation-estimator-slider aria-valuetext=\"${esc(moneyText(DEFAULT_ESTIMATE_LOSS_UNITS * 100, currency))}\">",
+      "interaction": "change",
+      "controlType": "range"
     },
     {
-      "id": "control-d7dfdd9aee9329-1",
+      "id": "control-15ee92984811c5-1",
       "source": "js/agreement-panel.js",
-      "markup": "<input type=\"number\" min=\"0\" step=\"100\" value=\"${DEFAULT_ESTIMATE_LOSS_UNITS}\" data-compensation-estimator-input aria-label=\"${esc(tr('agreement.neighbours.estimate.loss', 'Assumed market-value loss ({{currency}})', { currency }))}\">"
+      "markup": "<input type=\"number\" min=\"0\" step=\"100\" value=\"${DEFAULT_ESTIMATE_LOSS_UNITS}\" data-compensation-estimator-input aria-label=\"${esc(tr('neighbourEffects.estimateLoss', 'Assumed market-value loss ({{currency}})', { currency }))}\">",
+      "interaction": "change",
+      "controlType": "number"
+    },
+    {
+      "id": "control-b88c89dbeb33d8-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<button type=\"button\" class=\"btn btn-sm\" data-agreement-action=\"money-assumptions\">",
+      "interaction": "click",
+      "controlType": "button"
+    },
+    {
+      "id": "control-663f0cf242b8a8-1",
+      "source": "js/agreement-panel.js",
+      "markup": "<button type=\"button\" class=\"btn btn-sm\" data-agreement-action=\"money-remeasure\">",
+      "interaction": "click",
+      "controlType": "button"
     },
     {
       "id": "control-5f4d0feeef4f38-1",
@@ -14824,9 +14870,9 @@
       "controlType": "button"
     },
     {
-      "id": "control-61c87caa49e26a-1",
+      "id": "control-76f899c4c35268-1",
       "source": "js/agents.js",
-      "markup": "<button type=\"button\" class=\"proposal-item parcel-item\" onclick=\"focusOnParcelFromAgent(${inlineJsArg(parcel.id)})\">",
+      "markup": "<button type=\"button\" class=\"cb-option\" onclick=\"focusOnParcelFromAgent(${inlineJsArg(parcel.id)})\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -14901,16 +14947,16 @@
       "controlType": "button"
     },
     {
-      "id": "control-5b7fd3be22c3ef-1",
+      "id": "control-308ad163f4012f-1",
       "source": "js/proposals/dialog-create.js",
-      "markup": "<button type=\"button\" class=\"collapsible-header proposal-collapsible-header\" aria-expanded=\"false\" aria-controls=\"proposalOptionsContent\" onclick=\"(function(btn){ var section = document.getElementById('proposalOptionsSection'); var content = document.getElementById('proposalOptionsContent'); var icon = document.getElementById('proposalOptionsChevron'); section.classList.toggle('collapsed'); if (section.classList.contains('collapsed')) { content.style.display = 'none'; icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down'); btn.setAttribute('aria-expanded', 'false'); } else { content.style.display = ''; icon.classList.remove('fa-chevron-down'); icon.classList.add('fa-chevron-up'); btn.setAttribute('aria-expanded', 'true'); } })(this)\">",
+      "markup": "<button type=\"button\" class=\"btn btn-quiet collapsible-header proposal-collapsible-header\" aria-expanded=\"false\" aria-controls=\"proposalOptionsContent\" onclick=\"(function(btn){ var section = document.getElementById('proposalOptionsSection'); var content = document.getElementById('proposalOptionsContent'); var icon = document.getElementById('proposalOptionsChevron'); section.classList.toggle('collapsed'); if (section.classList.contains('collapsed')) { content.style.display = 'none'; icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down'); btn.setAttribute('aria-expanded', 'false'); } else { content.style.display = ''; icon.classList.remove('fa-chevron-down'); icon.classList.add('fa-chevron-up'); btn.setAttribute('aria-expanded', 'true'); } })(this)\">",
       "interaction": "click",
       "controlType": "button"
     },
     {
-      "id": "control-7f4391f0397573-1",
+      "id": "control-02747839a2ccb7-1",
       "source": "js/proposals/dialog-create.js",
-      "markup": "<button type=\"button\" class=\"collapsible-header proposal-collapsible-header\" aria-expanded=\"false\" aria-controls=\"proposalSummaryContent\" onclick=\"(function(btn){ var section = document.getElementById('proposalSummarySection'); var content = document.getElementById('proposalSummaryContent'); var icon = document.getElementById('proposalSummaryChevron'); section.classList.toggle('collapsed'); if (section.classList.contains('collapsed')) { content.style.display = 'none'; icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down'); btn.setAttribute('aria-expanded', 'false'); } else { content.style.display = ''; icon.classList.remove('fa-chevron-down'); icon.classList.add('fa-chevron-up'); btn.setAttribute('aria-expanded', 'true'); } })(this)\">",
+      "markup": "<button type=\"button\" class=\"btn btn-quiet collapsible-header proposal-collapsible-header\" aria-expanded=\"false\" aria-controls=\"proposalSummaryContent\" onclick=\"(function(btn){ var section = document.getElementById('proposalSummarySection'); var content = document.getElementById('proposalSummaryContent'); var icon = document.getElementById('proposalSummaryChevron'); section.classList.toggle('collapsed'); if (section.classList.contains('collapsed')) { content.style.display = 'none'; icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down'); btn.setAttribute('aria-expanded', 'false'); } else { content.style.display = ''; icon.classList.remove('fa-chevron-down'); icon.classList.add('fa-chevron-up'); btn.setAttribute('aria-expanded', 'true'); } })(this)\">",
       "interaction": "click",
       "controlType": "button"
     },
@@ -14922,9 +14968,23 @@
       "controlType": "button"
     },
     {
-      "id": "control-7f7a76fcc922ba-1",
+      "id": "control-1bd79411df7975-1",
+      "source": "js/record-about.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${esc(code.source.url)}\" target=\"_blank\" rel=\"noopener\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-9497d52546c401-1",
+      "source": "js/record-about.js",
+      "markup": "<a class=\"cb-link cb-link--external\" href=\"${esc(source.url)}\" target=\"_blank\" rel=\"noopener\">",
+      "interaction": "click",
+      "controlType": "link"
+    },
+    {
+      "id": "control-1987e29528c9d5-1",
       "source": "js/road-analysis.js",
-      "markup": "<button type=\"button\" class=\"segment-item\" data-segment-index=\"${index}\" onclick=\"highlightSegment(${index})\" style=\"border-left: 8px solid ${color};\">",
+      "markup": "<button type=\"button\" class=\"cb-option segment-item\" aria-pressed=\"false\" data-segment-index=\"${index}\" onclick=\"highlightSegment(${index})\">",
       "interaction": "click",
       "controlType": "button"
     },

@@ -1,5 +1,6 @@
 // UI boundaries: identities remain local; shared ballots expose revision and private history.
 import fs from 'node:fs';
+import type { Page } from '@playwright/test';
 import { test, expect } from '../helpers/fixtures';
 import { openCity, stubBasemapTiles, PARCEL_ID, runParcelCommand } from '../helpers/runtime';
 import { installLayerDatasets, FIXTURE_ROAD_PARCEL_ID } from '../helpers/mocks/layer-datasets';
@@ -79,8 +80,7 @@ test('organiser generates and restores local assignments while the agreement sto
   expect(traffic.join('\n')).not.toContain(local.entries[0].code);
 });
 
-test('organiser can remove code voting from a draft before saving the agreement', async ({ mockApi: page }) => {
-  test.setTimeout(180_000);
+async function openCommunityPlanWithoutCodes(page: Page) {
   await stubBasemapTiles(page);
   const { layoutId } = await applyLayout(page);
   await page.evaluate(id => {
@@ -93,6 +93,35 @@ test('organiser can remove code voting from a draft before saving the agreement'
   await editor.getByRole('tab', { name: 'Rules', exact: true }).click();
   await editor.locator('[data-agreement-electorate][value="community"]').check();
   await editor.locator('[data-agreement-title]').fill('Residents vote without codes');
+  return { editor, roster };
+}
+
+test('starting a vote from saved terms keeps the plan and ballot rule in a new draft', async ({ mockApi: page }) => {
+  const { editor, roster } = await openCommunityPlanWithoutCodes(page);
+  const rule = 'gb-street-vote-consultation-2023@2026-11-25';
+  await selectNativeOption(roster.locator('[data-roster-rule]'), rule);
+  await expect(roster.locator('[data-roster-terms]')).toBeVisible();
+  await editorSave(editor).click();
+  await editorClosed(page);
+  const [terms] = await storedAgreements(page);
+  expect(terms.consultation.voting.codeHashes).toEqual([]);
+  await page.evaluate(id => (window as any).AgreementPanel.open(id), terms.id);
+  const start = 'Start a vote on these terms';
+  await agreementPanel(page).getByRole('button', { name: start }).press('Enter');
+  await expect(editor.locator('#agreement-editor-title')).toHaveText(start);
+  await expect(editor.locator('[data-agreement-title]')).toHaveValue(terms.title);
+  await expect(editor.locator('select[data-agreement-plan]')).toHaveValue(terms.plan.cid);
+  await editor.getByRole('tab', { name: 'Rules', exact: true }).click();
+  await expect(roster.locator('[data-roster-rule]')).toHaveValue(rule);
+  await roster.locator('[data-roster-count]').fill('2');
+  await roster.locator('[data-roster-action="generate"]').click();
+  await expect(roster).toContainText('2 eligible codes prepared');
+  expect(await storedAgreements(page)).toEqual([terms]);
+});
+
+test('organiser can remove code voting from a draft before saving the agreement', async ({ mockApi: page }) => {
+  test.setTimeout(180_000);
+  const { editor, roster } = await openCommunityPlanWithoutCodes(page);
   await roster.locator('[data-roster-count]').fill('1');
   await roster.locator('[data-roster-action="generate"]').click();
   await expect(roster).toContainText('1 eligible codes prepared');
@@ -760,6 +789,11 @@ test('a street vote compensates a neighbour on another street at the Strong Subu
   await lossInput.fill('10000');
   await expect(estimator.locator('[data-compensation-estimator-output]')).toContainText('15');
   await expect(agreementPanel(page).locator('[data-compensation-row-payout="n-42"]')).toContainText('15');
+  const slider = estimator.locator('[data-compensation-estimator-slider]');
+  await expect(slider).toHaveValue('10000');
+  await slider.press('ArrowRight');
+  await expect(lossInput).toHaveValue('10500');
+  await expect(agreementPanel(page).locator('[data-compensation-row-payout="n-42"]')).toContainText('15,750');
   // Adjusting a single plot's assumed loss updates only that plot's estimated payout.
   await agreementPanel(page).locator('[data-compensation-row-loss="n-42"]').fill('4000');
   await expect(agreementPanel(page).locator('[data-compensation-row-payout="n-42"]')).toContainText('6');
@@ -836,6 +870,9 @@ test('a published block vote tells its reader what is proposed, who votes, under
   await expect(about.locator('[data-record-about-waivers]')).toHaveText('Neighbours’ waivers needed: 26e Under the 70° planes from the other plots (1).');
   await expect(about.locator('[data-record-about-rule]')).toHaveText('Ballot rule: Block vote — Create Mews');
   await expect(about.locator('[data-record-about-rule-source]')).toContainText('at least two-thirds of eligible voters vote in favour');
+  const mews = 'https://www.createstreets.com/wp-content/uploads/2022/02/Create-Mews.pdf';
+  await followLink(page, about.locator('[data-record-about-code]').getByRole('link'), mews);
+  await followLink(page, about.locator('[data-record-about-rule-source]').getByRole('link'), mews);
   await expect(about.locator('[data-record-about-deadline]')).toHaveText(`Deadline: ${await pageDate(page, '2027-01-31T12:00:00.000Z')}`);
   // Each building of the check, under its verdict, with the tests it fails and those not known.
   const buildings = about.locator('[data-record-about-buildings]');
