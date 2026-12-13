@@ -7,6 +7,8 @@ The map badge and Designs list share the first page of the public index. The bad
 
 The list reuses cards through search, sorting and selection. A selected row stays busy while its map preview is being read. Only the current selection may draw or open an inspector. Agreements and property offers load independently under the same tab. [Lists](../frontend/js/lists-panel.js) · [Design index](../frontend/js/proposals/design-sync.js) · [Design API](../backend/routes/designs.js)
 
+An open parcel keeps its active tab and offers when a background design lookup adds choices. The point and neighbour lookups share a single publication listener for the spot. A new visit reads offers again.
+
 ## Opening the map
 
 The production stage combines the map's styles in declaration order. The bundle, optional styles and locale dictionaries use content-derived URLs. Road drawing, the building-block dialog and individual critics load from their controls. The globe starts its coverage and Three.js core reads together. Model mode requests its additional loaders when needed. [Static build](../frontend/build-static.cjs) · [Optional tools](../frontend/js/optional-tools-loader.js) · [Globe](../frontend/js/world/globe.js)
@@ -19,9 +21,13 @@ Editing a park, square, lake or building's surroundings loads the [structure geo
 
 A compact plan link verifies its plan and reads the same-origin application shell in parallel. Its saved city, language, layers and camera are restored before the application opens its workspace. Explicit URL settings take precedence. The app consumes the same verified plan for that backend and content identifier. [Compact entry](../frontend/js/plan-entry.js) · [View restoration](../frontend/js/named-plans.js)
 
+When a tool opens, its scripts download together and run in dependency order. A failure stops execution before any dependent script runs. A retry reuses dependencies that already ran. [Optional tools](../frontend/js/optional-tools-loader.js)
+
+The [model loader](../frontend/js/map-mode-loader.js) starts Three.js, its line modules and the model scripts together. A photo request also starts downloading the photo scripts at this point. Only the current request can enter a view. Ground cover and greenery take their first extent from the positioned camera and loaded buildings. A wider view can extend it. The model and rail station placement share the city's rail and tram data. Opening a 2D map, changing cities and placing a bus stop leave those files unloaded.
+
 ### Cold 2D startup
 
-The reference map requests **107 local JavaScript files** through map readiness, totalling **6,436,122 bytes** in the production build. Compressing each file separately with Node's `gzipSync` gives **2,010,907 bytes**. This includes vendor libraries and city data. The city index and coverage data used to choose the starting location account for 699,648 bytes before compression. The count excludes the two mocked configuration scripts, inline code, workers, styles, tiles and API responses.
+The reference map requests **107 local JavaScript files** through map readiness, totalling **6,437,186 bytes** in the production build. Compressing each file separately with Node's `gzipSync` gives **2,011,271 bytes**. This includes vendor libraries and city data. The city index and coverage data used to choose the starting location account for 699,648 bytes before compression. The count excludes the two mocked configuration scripts, inline code, workers, styles, tiles and API responses.
 
 The agreement editor and panel, road drawing, 3D mode and the tools below stay out of this path. Opening Create from Lists → Agreements loads the agreement editor. Each row assumes a first open from the fresh map. Plan stats and Money share one script (2,153 bytes after gzip), downloaded once even if they open together.
 
@@ -29,7 +35,7 @@ The agreement editor and panel, road drawing, 3D mode and the tools below stay o
 |---|---:|---:|
 | Cross-section editor | 1 | 22,641 |
 | Subdivision playground | 2 | 9,030 |
-| Structure geometry editor | 3 | 17,311 |
+| Structure geometry editor | 3 | 17,393 |
 | Plan stats or Compare | 2 | 21,542 |
 | Agreement Money, from an open agreement | 2 | 3,071 |
 
@@ -44,6 +50,12 @@ Plan stats opens with the plan title and exact member count when known. Compare 
 Analysis, private Apply and draft links share the same member binding. Browser providers receive members grouped by city, source and snapshot. Server-backed binding uses at most six concurrent member reads. Responses retain member order. Private Apply reports completed designs in a notice that stays visible when the plan panel closes. Cancel stops binding before any map changes. Once binding finishes, the existing progress dialog takes over while the ordered parcel mutation runs. [Plan analysis](../frontend/js/plan-analysis.js) · [Plan figures](../frontend/js/proposals/plan-stats.js) · [Apply](../frontend/js/plan-workspace.js)
 
 ## Map movement and editing
+
+Parcel cells and drafts resolve the requested city directly. The [parcel reader](../frontend/js/parcels/fetch.js) follows the Croatian register's [page contract](source-adapters.md) through the last page. When the last consumer leaves a pending cell, its cancellation reaches the network request, including direct fallback reads. A cancelled read never counts as a provider outage.
+
+Title and description changes save immediately and keep the preview mounted. Dragging an entire park, square or lake moves its editor panes together while placement checks the boundary. Release commits the exact coordinates from the starting geometry as one undoable edit.
+
+Growth controls update their labels immediately and draw at most once per animation frame. A change to the set of raised buildings or the site triggers fresh footprint, surroundings and boundary checks. A height-only update keeps those layers and publishes the new heights and density. Done and conversion to Freeform use the latest input even before the next frame.
 
 Building cell arrivals and removals publish changed footprint IDs. The 2D building layer processes them in animation-frame slices with an eight-millisecond work target. Global presentation changes can still reconcile the whole layer. Dog, Hare and Beaver take their panels' visible extent into account when framing an assessment. An explicit route or location control can still move the camera.
 
