@@ -62,7 +62,7 @@ for (const width of [1280, 390]) {
     }, layoutId);
     const panel = page.locator('#click-stack #agreement-panel');
     const contentTabs = page.locator('#click-stack .click-stack__content-tabs');
-    await expect(contentTabs.getByRole('tab')).toHaveText(['Actions', DECISIONS_TAB, /^Input parcels \(\d+\)$/, /^Output parcels \(\d+\)$/, /^Persons \(\d+\)$/]);
+    await expect(contentTabs.getByRole('tab')).toHaveText(['Actions', DECISIONS_TAB, /^Input parcels \(\d+\)$/, /^Output parcels \(\d+\)$/, /^Persons \(\d+\)$/, 'Money']);
     const tabBounds = await contentTabs.evaluate(el => {
       const rect = el.getBoundingClientRect();
       return { left: rect.left, right: rect.right, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
@@ -70,10 +70,14 @@ for (const width of [1280, 390]) {
     expect(tabBounds.right - tabBounds.left).toBeGreaterThan(0);
     expect(tabBounds.scrollWidth).toBeGreaterThanOrEqual(tabBounds.clientWidth);
     const tab = (name: string | RegExp) => contentTabs.getByRole('tab', { name, exact: typeof name === 'string' });
+    await tab('Money').press('Enter');
+    await expect(panel.locator('[data-agreement-action="money-assumptions"]')).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('script[src*="plan-stats.js"]')).toHaveCount(0);
+    await tab('Actions').press('Enter');
     const actions = panel.locator(':scope > .panel-body > .agreement-panel-actions');
     await expect(actions.getByRole('button')).toHaveText(['See plan', 'Propose', 'Edit', 'Counter-agreement', 'Download', 'Agreement record']);
     await expect(actions.getByRole('button', { name: 'See plan' }).locator('.cb-icon-plan')).toHaveCount(1);
-    const boxes = await actions.locator('button').evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().toJSON()));
+    const boxes = await actions.getByRole('button').evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().toJSON()));
     expect(Math.max(...boxes.map(b => b.width)) - Math.min(...boxes.map(b => b.width))).toBeLessThan(1);
     const row = await actions.boundingBox();
     expect(Math.max(...boxes.map(b => b.right)) - Math.min(...boxes.map(b => b.x))).toBeLessThanOrEqual(row!.width + 1);

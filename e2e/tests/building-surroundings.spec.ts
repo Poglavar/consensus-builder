@@ -151,7 +151,8 @@ for (const [tool, typology, root, prefix, done, treatment] of [
     await selectNativeOption(page.locator(`#${prefix}-ground-treatment`), treatment);
     await expect(edit).toBeEnabled();
     const surfaceForPoints = await page.evaluate(() => (window as any).OnMapEditor.getPreview().surroundings);
-    await edit.click();
+    await expect(page.locator('script[src*="structure-geometry-editor.js"]')).toHaveCount(0);
+    await edit.press('Enter');
     const child = page.locator('#structure-geometry-editor');
     await expect(child.locator('.on-map-editor__panel')).toBeVisible();
     await expect(parent.locator('.on-map-editor__panel')).toBeHidden();

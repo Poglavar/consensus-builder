@@ -6,9 +6,23 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { plotMoney, compensationCents } = require('../../frontend/js/proposals/plan-money.js');
+const createPlanMeasurements = require('../../frontend/js/proposals/plan-measurements.js');
 const { newBuildMoney } = require('../../frontend/js/city-money.js');
 
 const prices = { sale: 7000, construction: 3000, land: 1500, saleTax: 0, rent: 25, devCharge: 100 };
+
+it('uses local prices until an explicit choice, keeping blank, zero and tax percentages distinct', () => {
+    const CityMoney = { currentAssumptions: ([lng]) => ({
+        currency: 'EUR', salesPerSqm: lng * 100, landPerSqm: lng * 10, rentPerSqmMonth: 20, saleTaxShare: 0.125
+    }) };
+    const { pricesAt, rememberInput } = createPlanMeasurements({ CityMoney });
+    expect(pricesAt([15, 45])).toMatchObject({ sale: 1500, land: 150, rent: 20, saleTax: 0.125 });
+    rememberInput('price', '5432');
+    rememberInput('rent', '');
+    rememberInput('sale-tax', '0');
+    expect(pricesAt([16, 45])).toMatchObject({ sale: 5432, land: 160, rent: null, saleTax: 0 });
+    expect(createPlanMeasurements({ CityMoney }).pricesAt([16, 45]).sale).toBe(1600);
+});
 
 describe('plan money by plot', () => {
     // Two mansard houses (extended: 240 m² after, 160 m² kept) and a new building on a bought plot.

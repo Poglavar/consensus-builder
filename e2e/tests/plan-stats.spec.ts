@@ -16,6 +16,36 @@ async function openSavedPlanStats(page: Page, title: string, ids: string[]) {
 }
 
 test.describe('Plan arithmetic @features', () => {
+  test('agreement Money can load first, retry a failed download and reuse changed Plan stats prices', async ({ mockApi: page }) => {
+    test.setTimeout(90_000);
+    await openCity(page);
+    const { id } = await proposeOverPark(page, { title: 'Garden agreement' });
+    await page.evaluate(id => (window as any).AgreementPanel.open(id), id);
+    await panelStatus(page, 'current');
+    const measurements = page.locator('script[src*="plan-measurements.js"]');
+    const dialogScript = page.locator('script[src*="plan-stats.js"]');
+    await expect(measurements).toHaveCount(0);
+    await expect(dialogScript).toHaveCount(0);
+    await page.route('**/plan-money.js*', route => route.abort(), { times: 1 });
+    await openAgreementContentTab(page, 'Money');
+    const money = agreementPanel(page).locator('[data-agreement-properties-panel="money"]');
+    await expect(money.locator('[data-agreement-money-status="error"]')).toBeVisible();
+    await money.getByRole('button', { name: 'Measure again' }).press('Enter');
+    const assumptions = money.getByRole('button', { name: 'Change assumptions' });
+    await expect(assumptions).toBeVisible({ timeout: 20_000 });
+    await expect(dialogScript).toHaveCount(0);
+    await assumptions.press('Enter');
+    const modal = page.locator('#plan-stats-modal');
+    await expect(modal).toBeVisible();
+    await expect(modal.locator('[data-plan-stat="scope"]')).toContainText('Garden agreement');
+    await modal.locator('#plan-stats-price').fill('5432');
+    await modal.locator('[data-plan-stats-close]').first().click();
+    await expect(money).toContainText('5,432 EUR per m²');
+    await expect(assumptions).toBeFocused();
+    await expect(measurements).toHaveCount(1);
+    await expect(dialogScript).toHaveCount(1);
+  });
+
   test('a saved plan counts its unapplied building independently of an unrelated applied park', async ({ mockApi: page }) => {
     test.setTimeout(120_000);
     await openCity(page);
@@ -31,7 +61,8 @@ test.describe('Plan arithmetic @features', () => {
     const before = await mapState();
     await page.locator('#proposals-button').click();
     await page.locator('[data-list-tab="plans"]').click();
-    await row.getByRole('button', { name: 'Plan stats', exact: true }).click();
+    await expect(page.locator('script[src*="plan-stats.js"], script[src*="plan-measurements.js"]')).toHaveCount(0);
+    await row.getByRole('button', { name: 'Plan stats', exact: true }).press('Enter');
     const modal = page.locator('#plan-stats-modal');
     await expect(modal).toBeVisible();
     expect(await mapState()).toBe(before);
@@ -158,6 +189,12 @@ test.describe('Plan arithmetic @features', () => {
     await compareCopy.click();
     await expect.poll(async () => (await copied()).length).toBe(2);
     expect(new URL((await copied())[1]).searchParams.get('comparePlans')).toBe(planCid);
+    const [statsUrl, compareUrl] = await copied();
+    await page.goto(statsUrl, { waitUntil: 'domcontentloaded' });
+    await expect(modal).toBeVisible({ timeout: 20_000 });
+    await expect(modal.locator('[data-plan-stat="scope"]')).toContainText('Park agreement');
+    await page.goto(compareUrl, { waitUntil: 'domcontentloaded' });
+    await expect(comparison.locator('th.plan-compare__plan')).toHaveText(['Present state', 'Park agreement'], { timeout: 20_000 });
   });
 
   // A column a passing failure left unmeasured, and agreements that could not be read, can be asked
@@ -322,6 +359,7 @@ test.describe('Plan arithmetic @features', () => {
       await page.getByRole('checkbox', { name: new RegExp(title) }).check();
     }
     await expect(compare).toBeEnabled();
+    await expect(page.locator('script[src*="plan-stats.js"]')).toHaveCount(0);
     await compare.click();
     const dialog = page.locator('.plan-compare-dialog');
     await expect(dialog.getByRole('heading', { name: 'Compare plans' })).toBeVisible();

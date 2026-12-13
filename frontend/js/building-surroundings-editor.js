@@ -2,7 +2,15 @@
 (function (global) {
     'use strict';
 
-    function edit({ session, surface, onSave, onOpen, onClose }) {
+    function edit({ session, trigger, getSurface, onSave, onOpen, onClose }) {
+        return global.openOptionalMapTool('structureGeometry', trigger, () => {
+            // The parent may have closed, or the building may have moved during loading.
+            if (!session.active || !trigger.isConnected) return false;
+            return openSurroundings(session, getSurface(), onSave, onOpen, onClose);
+        });
+    }
+
+    function openSurroundings(session, surface, onSave, onOpen, onClose) {
         if (!surface) return false;
         const kind = surface.treatment === 'green' ? 'park' : 'square';
         const opened = global.openStructureGeometryEditor({
@@ -77,7 +85,7 @@
             return value;
         }
         editButton.disabled = true;
-        editButton.addEventListener('click', () => edit({ session, surface: surface(), onOpen: clear, onClose: refresh, onSave: design => {
+        editButton.addEventListener('click', () => edit({ session, trigger: editButton, getSurface: surface, onOpen: clear, onClose: refresh, onSave: design => {
             decorationDesign = design;
             session.setPreview({ ...(session.preview || {}), surroundings: refresh() });
             onChange();

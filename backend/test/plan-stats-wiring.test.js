@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const read = rel => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');
-const source = read('../../frontend/js/proposals/plan-stats.js');
+const source = read('../../frontend/js/proposals/plan-measurements.js') + '\n' + read('../../frontend/js/proposals/plan-stats.js');
 
 const LOCALES = ['en', 'hr', 'sr', 'es'];
 const dictionaries = Object.fromEntries(

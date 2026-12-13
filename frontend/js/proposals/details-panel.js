@@ -562,7 +562,7 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
             className: 'btn btn-edit-geometry',
             iconClass: 'fa-draw-polygon',
             label: tProposal('panel.proposal.actions.editGeometry', 'Edit geometry'),
-            onclick: `editProposalGeometry(${inlineJsArg(proposalKey)})`
+            onclick: `editProposalGeometry(${inlineJsArg(proposalKey)}, this)`
         })
         : '';
 

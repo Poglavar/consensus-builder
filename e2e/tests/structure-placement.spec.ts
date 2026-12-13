@@ -9,7 +9,7 @@ const SITE = {
   coordinates: [[[15.9819, 45.8000], [15.9825, 45.8000], [15.9825, 45.8005], [15.9819, 45.8005], [15.9819, 45.8000]]]
 };
 
-async function addEditableStructure(page: Page, kind: 'park' | 'square' | 'lake', suffix: string): Promise<{ proposalId: string; draftId: string }> {
+async function showEditableStructure(page: Page, kind: 'park' | 'square' | 'lake', suffix: string) {
   await page.waitForFunction(() => !!(window as any).proposalStorage && !!(window as any).CadastralParcelRepository);
   const id = `placement-e2e-${kind}-${suffix}`;
   await page.evaluate(async ({ id, kind, geometry }) => {
@@ -43,6 +43,11 @@ async function addEditableStructure(page: Page, kind: 'park' | 'square' | 'lake'
     });
   }, { id, kind, geometry: SITE });
   await showProposal(page, id);
+  return id;
+}
+
+async function addEditableStructure(page: Page, kind: 'park' | 'square' | 'lake', suffix: string): Promise<{ proposalId: string; draftId: string }> {
+  const id = await showEditableStructure(page, kind, suffix);
   await page.locator('#proposal-details-footer .btn-edit-geometry').click();
   await expect(page.locator('#structure-geometry-editor').locator('.on-map-editor__panel')).toBeVisible();
   const draftId = await page.evaluate(() => (window as any).getActiveProposalDesignDraft?.()?.id || null);
@@ -171,6 +176,54 @@ function savedStructureForTranslation(structure: any, kind: 'park' | 'square'): 
 }
 
 test.describe('Whole-site placement editing @features', () => {
+  test('changing the selection during a download leaves the map free to edit the new selection', async ({ mockApi: page }) => {
+    await openCity(page);
+    await showEditableStructure(page, 'park', 'slow');
+    let release!: () => void;
+    const loading = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/structure-geometry-editor.js*', async route => { await loading; await route.fallback(); });
+    const edit = page.locator('#proposal-details-footer .btn-edit-geometry');
+    const requested = page.waitForRequest('**/structure-geometry-editor.js*');
+    let square: string;
+    try {
+      await edit.press('Enter');
+      await requested;
+      await expect(edit).toHaveAttribute('aria-busy', 'true');
+      square = await showEditableStructure(page, 'square', 'next');
+    } finally { release(); }
+    await page.waitForFunction(() => typeof (window as any).openStructureGeometryEditor === 'function');
+    await expect(page.locator('#structure-geometry-editor')).toHaveCount(0);
+    expect(await page.evaluate(() => (window as any).__mapEditLock.isHeld())).toBe(false);
+    expect(await page.evaluate(() => (window as any).proposalDraftStore.listDrafts())).toHaveLength(0);
+    await edit.press('Enter');
+    await expect(page.locator('#structure-geometry-editor .on-map-editor__panel')).toBeVisible();
+    expect(await page.evaluate(() => (window as any).getActiveProposalDesignDraft().sourceLocalProposalId)).toBe(square);
+  });
+
+  test('a failed park editor download keeps the selection and allows keyboard retry without an orphan draft', async ({ mockApi: page }) => {
+    await openCity(page);
+    const id = await showEditableStructure(page, 'park', 'retry');
+    const state = () => page.evaluate(() => {
+      const w = window as any;
+      return { selected: w.ProposalSelection.getKey(), active: w.getActiveProposalDesignDraft()?.id || null,
+        locked: w.__mapEditLock.isHeld(), drafts: w.proposalDraftStore.listDrafts().map((draft: any) => draft.id) };
+    });
+    const initial = await state();
+    await expect(page.locator('script[src*="structure-geometry-editor.js"], script[src*="structure-editor-objects.js"], script[src*="structure-object-controls.js"]')).toHaveCount(0);
+    await page.route('**/structure-geometry-editor.js*', route => route.abort(), { times: 1 });
+    const button = page.locator('#proposal-details-footer .btn-edit-geometry');
+    await button.press('Enter');
+    await expect(page.locator('script[src*="structure-object-controls.js"]')).toHaveCount(1);
+    await expect(button).not.toHaveAttribute('aria-busy', 'true');
+    await expect(button).toBeVisible();
+    expect(await state()).toEqual(initial);
+    await button.press('Enter');
+    await expect(page.locator('#structure-geometry-editor .on-map-editor__panel')).toBeVisible();
+    await expect(page.locator('script[src*="structure-object-controls.js"]')).toHaveCount(1);
+    expect((await state()).locked).toBe(true);
+    expect(await page.evaluate(() => (window as any).getActiveProposalDesignDraft().sourceLocalProposalId)).toBe(id);
+  });
+
   test('tree selection and New look resize the 2D glyph with the stored height and keep the size after saving', async ({ mockApi: page }) => {
     await openCity(page);
     const { proposalId } = await addEditableStructure(page, 'park', 'tree-size');

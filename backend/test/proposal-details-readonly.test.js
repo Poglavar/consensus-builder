@@ -25,7 +25,7 @@ describe('proposal details authoring contract', () => {
         // The edit action is a secondary `btn` (docs/design-language.md) with its hook class.
         expect(detailsSource).toMatch(/className: 'btn[^']*btn-edit-geometry'/);
         expect(detailsSource).toMatch(/const additionalActionsHtml = [^;]*\bcrossSectionButtonHtml\b[^;]*\beditGeometryButtonHtml\b/);
-        expect(detailsSource).toContain('onclick: `editProposalGeometry(${inlineJsArg(proposalKey)})`');
+        expect(detailsSource).toContain('onclick: `editProposalGeometry(${inlineJsArg(proposalKey)}, this)`');
     });
 
     // The one in-place geometry action is a road's cross-section — the same rule as its node

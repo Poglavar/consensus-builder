@@ -23,7 +23,8 @@ const CbFormat = require('../../frontend/js/format.js');
 const CityMoney = require('../../frontend/js/city-money.js');
 const planScope = require('../../frontend/js/proposals/plan-scope.js');
 const turf = require('@turf/turf');
-const source = readFileSync(fileURLToPath(new URL('../../frontend/js/proposals/plan-stats.js', import.meta.url)), 'utf8');
+const source = ['plan-measurements', 'plan-stats'].map(name =>
+    readFileSync(fileURLToPath(new URL(`../../frontend/js/proposals/${name}.js`, import.meta.url)), 'utf8')).join('\n');
 
 function makeNode(tag) {
     const node = {
@@ -971,6 +972,12 @@ describe('the all-in cost and profit in Plan stats', () => {
         expect(replaced).toBeGreaterThan(eastM2 * 133);
         // West at its land value, east at the building's; not the whole land plus the building.
         expect(slot(window, 'cost-acquisition')).toBe(eur(westM2 * 133 + replaced));
+        const { plots } = await window.PlanMeasurements.planPlots({ parcels: [west, east], landFeature: land,
+            cleared: [{ before: small, after: null }] });
+        expect(plots.slice(0, 2).map(p => p.parcelId)).toEqual(['W', 'E']);
+        expect(plots[0].replacedFloorAreaM2).toBe(0);
+        expect(plots[1].replacedFloorAreaM2).toBeCloseTo(replaced / 4000);
+        expect(plots.flatMap(p => p.buildings)).toHaveLength(1);
         expect(westM2 * 133 + replaced).toBeLessThan(landM2 * 133 + replaced - 1);
     });
 

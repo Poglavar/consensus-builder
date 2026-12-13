@@ -1665,8 +1665,8 @@
                     autosaveSingleBuildingDraft();
                 });
             }
-            document.getElementById('single-ground-treatment-edit').addEventListener('click', () => {
-                window.BuildingSurroundingsEditor.edit({ session: singleSession, surface: currentSurroundings(),
+            document.getElementById('single-ground-treatment-edit').addEventListener('click', event => {
+                window.BuildingSurroundingsEditor.edit({ session: singleSession, trigger: event.currentTarget, getSurface: currentSurroundings,
                     onOpen: () => {
                         singleGroundPreviewSuspended = true;
                         updateGroundPreview();

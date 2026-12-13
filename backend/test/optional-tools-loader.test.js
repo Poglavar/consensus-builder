@@ -58,6 +58,33 @@ function harness() {
 }
 
 describe('optional tools loader', () => {
+    it('shares measurements between Money, Stats and Compare, even when the dialog needs a retry', async () => {
+        const h = harness();
+        for (const asset of ['plan-measurements', 'plan-stats', 'plan-money']) {
+            expect(indexSource).not.toContain(`js/proposals/${asset}.js`);
+        }
+        const money = h.window.ensureOptionalTool('agreementMoney');
+        const stats = h.window.showPlanStatsModal({ title: 'Garden' });
+        const compare = h.window.comparePlanStats(['A', 'B']);
+        expect(h.scripts.map(s => s.src)).toEqual(['js/proposals/plan-measurements.js?build=test-token']);
+        h.succeed(h.scripts[0]);
+        await flushMicrotasks();
+        expect(h.scripts.slice(1).map(s => s.src)).toEqual([
+            'js/proposals/plan-money.js?build=test-token', 'js/proposals/plan-stats.js?build=test-token'
+        ]);
+        h.succeed(h.scripts[1]); h.fail(h.scripts[2]);
+        await money;
+        await expect(stats).rejects.toThrow('plan-stats.js');
+        await expect(compare).rejects.toThrow('plan-stats.js');
+        expect(h.statuses).toEqual(['Localized load failure']);
+        const retry = h.window.comparePlanStats(['A', 'B'], { subject: 'designs' });
+        await flushMicrotasks();
+        expect(h.scripts[3].src).toBe('js/proposals/plan-stats.js?build=test-token');
+        h.succeed(h.scripts[3], win => { win.comparePlanStats = (items, opts) => [items, opts.subject]; });
+        await expect(retry).resolves.toEqual([['A', 'B'], 'designs']);
+        expect(h.scripts).toHaveLength(4);
+    });
+
     it('keeps map editors off startup and waits for playground styles before installing the UI', async () => {
         for (const asset of ['js/urban-blocks-propose.js', 'js/urban-blocks-playground.js',
             'css/urban-blocks-playground.css', 'js/corridor-editor.js']) expect(indexSource).not.toContain(asset);

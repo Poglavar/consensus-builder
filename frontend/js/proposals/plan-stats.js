@@ -16,21 +16,8 @@
         return (typeof window !== 'undefined' && window.__planYield) ? window.__planYield : null;
     }
 
-    // Site/binding figures (proposals/site-stats.js). Optional: without it the dialog still counts
-    // parcels, it just cannot say how much of the plan stands on open ground.
-    function siteStatsApi() {
-        return (typeof window !== 'undefined' && window.__siteStats) ? window.__siteStats : null;
-    }
-
-    // A resulting parcel smaller than this on the plan's land is a sliver along its edge, not a parcel.
-    const MIN_RESULTING_PARCEL_M2 = 1;
-
-    // The area of a feature on the plan's land (the shared clip, parcel-arrangement.js clipWith).
-    function landAreaOf(feature, land) {
-        if (!land) return 0;
-        const piece = window.__parcelArrangement.clipWith(window.turf, 'intersect', feature, land, { site: 'plan-stats' });
-        return piece ? yieldApi().geometryAreaM2(piece) : 0;
-    }
+    const { measureGeometry, withGround, clearedFloorArea, acquiredPlots,
+        rememberInput, rememberedInput, priceInputs, readPrices } = window.PlanMeasurements;
 
     function finiteNumber(value) {
         return typeof value === 'number' && Number.isFinite(value);
@@ -85,43 +72,6 @@
         return (typeof window !== 'undefined' && window.__planDecision) ? window.__planDecision : null;
     }
 
-    // The floor area of the existing buildings a plan clears, by the same plan-yield rules as the
-    // floor area it adds: each cleared building's floor area as it stands, less what is left of it
-    // (PresentState.groundOf cleared). { floorAreaM2, unmeasured, totals }: floorAreaM2 is null until
-    // the ground is read, and when a cleared building states no height (unmeasured counts those);
-    // totals are what Compare plans lists as demolished (plan-decision.js demolitionTotals).
-    function clearedFloorArea(cleared, assumptions) {
-        if (!Array.isArray(cleared)) return { floorAreaM2: null, unmeasured: 0, totals: null };
-        const api = decisionApi();
-        const totals = api.demolitionTotals(api.clearedRows(cleared, assumptions));
-        return { floorAreaM2: totals.removedFloorAreaM2, unmeasured: totals.unmeasured, totals };
-    }
-
-    // The plots the plan's money buys (plan-decision.js acquisitionPlots), as CityMoney.newBuildMoney
-    // takes them: each parcel the plan stands on, with its part of the plan's land less the land of the
-    // designs that only extend (acquiredLandM2), and the plan's land on no parcel; each with the floor
-    // area the plan clears there (null while a cleared building states no height). null until the
-    // ground is read.
-    function acquiredPlots(snapshot, assumptions) {
-        if (!Array.isArray(snapshot.cleared)) return null;
-        const ops = window.PresentState.ops;
-        const { landFeature, extendedLandFeature } = snapshot;
-        const onLand = (feature, land) => {
-            if (!land) return 0;
-            const piece = ops.intersect(feature, land);
-            return piece ? ops.areaOf(piece) : 0;
-        };
-        const parcels = [];
-        (snapshot.cadastralFeatures || []).forEach(feature => {
-            const m2 = onLand(feature, landFeature);
-            if (m2 > 0) parcels.push({ feature, landM2: Math.max(0, m2 - onLand(feature, extendedLandFeature)) });
-        });
-        const rows = snapshot.cleared.map(entry => ({ footprint: entry.before.buildingProposal.buildings[0], entry }));
-        return decisionApi().acquisitionPlots({ parcels, landM2: snapshot.parcelFigures?.acquiredLandM2 ?? null, rows, ops })
-            .map(plot => ({ landAreaM2: plot.landM2,
-                replacedFloorAreaM2: clearedFloorArea(plot.rows.map(row => row.entry), assumptions).floorAreaM2 }));
-    }
-
     // The assumption inputs of Plan stats (ids plan-stats-*) or Compare plans (prefix plan-compare).
     function readAssumptionsFromModal(modal, { normalizeInput = null, prefix = 'plan-stats' } = {}) {
         const api = yieldApi();
@@ -145,73 +95,6 @@
             m2PerJob: defaults.m2PerJob ?? 30,
             floorHeightM: defaults.floorHeightM ?? 3
         };
-    }
-
-    // These measurements depend only on the replayed ground and the chosen scope. Keep them
-    // through the land and apartment updates and through changes to financial assumptions.
-    const geometryByRecords = new WeakMap();
-    async function measureGeometry(snapshot, signal) {
-        signal.throwIfAborted();
-        const { records, materializedFeatures, cadastralFeatures, landFeature, extendedLandFeature = null } = snapshot;
-        const previous = geometryByRecords.get(records);
-        if (previous && previous.materializedFeatures === materializedFeatures
-            && previous.cadastralFeatures === cadastralFeatures && previous.landFeature === landFeature
-            && previous.extendedLandFeature === extendedLandFeature) {
-            return { ...snapshot, ...previous.measurements };
-        }
-        const api = yieldApi();
-        const areas = new Map();
-        for (const feature of materializedFeatures) {
-            const { producedByProposalId: id, structureType: kind } = feature.properties || {};
-            if (!id || !kind) continue;
-            if (!areas.has(id)) areas.set(id, new Map());
-            const kinds = areas.get(id);
-            kinds.set(kind, (kinds.get(kind) || 0) + api.geometryAreaM2(feature));
-        }
-        const parcels = api.resultingParcels(records, { materializedFeatures });
-        const byId = new Map([...cadastralFeatures, ...materializedFeatures].map(f => [String(f.properties?.parcelId ?? f.id), f]));
-        // The resulting parcels on the plan's land, each measured by its part there: the rest of a
-        // large parcel a design cut is the owner's land the plan does not touch, and is not one of
-        // them. A resulting parcel this browser holds no shape for counts, unmeasured.
-        let measuredArea = 0, measuredCount = 0, resultingCount = 0;
-        let slice = Date.now();
-        for (const id of parcels.resulting) {
-            signal.throwIfAborted();
-            if (window.requestAnimationFrame && Date.now() - slice >= 8) {
-                await new Promise(resolve => setTimeout(resolve, 0));
-                signal.throwIfAborted();
-                slice = Date.now();
-            }
-            const feature = byId.get(id);
-            if (!feature) { resultingCount += 1; continue; }
-            const area = landAreaOf(feature, landFeature);
-            if (area < MIN_RESULTING_PARCEL_M2) continue;
-            resultingCount += 1;
-            measuredArea += area;
-            measuredCount += 1;
-        }
-        const noParcels = parcels.bound === false;
-        const ground = siteStatsApi()?.planGround(records);
-        // The land the plan covers: the ground its designs take (PlanAnalysis.prepare landFeature),
-        // open ground included, never the untouched rest of the parcels they stand on.
-        const landM2 = landFeature ? api.geometryAreaM2(landFeature) : null;
-        const planAreaM2 = finiteNumber(landM2) ? landM2 : null;
-        // The land the new floor area pays for: the plan's land less the land of the designs that
-        // extend existing buildings (PlanAnalysis.prepare extendedLandFeature), which nobody buys.
-        const acquiredLandM2 = planAreaM2 === null ? null
-            : Math.max(0, planAreaM2 - (extendedLandFeature ? api.geometryAreaM2(extendedLandFeature) : 0));
-        const parcelFigures = {
-            parcelCount: noParcels ? null : resultingCount,
-            parcelProduced: noParcels ? null : parcels.produced.length,
-            parcelConsumed: noParcels ? null : parcels.consumed.length,
-            parcelMeasuredCount: noParcels ? null : measuredCount,
-            parcelMeasuredArea: noParcels ? null : measuredArea,
-            openGroundM2: ground && finiteNumber(ground.openGroundM2) ? ground.openGroundM2 : null, planAreaM2, acquiredLandM2
-        };
-        const measurements = { parcelFigures, openSpaceAreaOf: proposal =>
-            areas.get(proposal.proposalId)?.get(proposal.structureProposal?.kind) ?? null };
-        geometryByRecords.set(records, { materializedFeatures, cadastralFeatures, landFeature, extendedLandFeature, measurements });
-        return { ...snapshot, ...measurements };
     }
 
     function computePlanStatsSync(snapshot, assumptions) {
@@ -241,7 +124,8 @@
             unitsCounting: snapshot.unitsCounting === true, unitsError: units?.error || null,
             groundError: snapshot.groundError || null,
             // The existing floor area the plan clears, and the plots the profit on what it builds buys.
-            cleared: clearedFloorArea(snapshot.cleared, assumptions), plots: acquiredPlots(snapshot, assumptions),
+            cleared: clearedFloorArea(snapshot.cleared, assumptions),
+            plots: Array.isArray(snapshot.cleared) ? acquiredPlots(snapshot, assumptions) : null,
             // The existing buildings a source of heights did not answer for (plan-decision.js heightGaps);
             // null until the ground is read.
             existingHeights: Array.isArray(snapshot.cleared) ? decisionApi().heightGaps(snapshot) : null };
@@ -369,12 +253,12 @@
     const ASSUMPTION_INPUTS = [
         // The prices, each with a slider over the city's range (CityMoney.currentFloorAreaPrices, slider)
         // as well as the exact number; the sale tax is typed as a percentage of the sale price.
-        { id: 'plan-stats-price', slider: 'sale', i18nKey: 'sidebar.proposals.planStats.salesSuffix', label: '{{currency}} per m² sale price', min: 0, step: 100, value: (d, price = salesPrice()) => price.salesPerSqm, params: () => ({ currency: salesPrice().currency }) },
-        { id: 'plan-stats-construction', slider: 'construction', i18nKey: 'sidebar.proposals.planStats.constructionSuffix', label: '{{currency}} per m² construction cost', min: 0, step: 100, value: (d, price = salesPrice()) => price.constructionPerSqm, params: () => ({ currency: salesPrice().currency }) },
-        { id: 'plan-stats-dev-charge', slider: 'devCharge', i18nKey: 'sidebar.proposals.planStats.devChargeSuffix', label: '{{currency}} per m² development charge', min: 0, step: 1, value: (d, price = salesPrice()) => price.devChargePerSqm, params: () => ({ currency: salesPrice().currency }) },
-        { id: 'plan-stats-land', slider: 'land', i18nKey: 'sidebar.proposals.planStats.landSuffix', label: '{{currency}} per m² of land', min: 0, step: 10, value: (d, price = salesPrice()) => price.landPerSqm, params: () => ({ currency: salesPrice().currency }) },
-        { id: 'plan-stats-sale-tax', slider: 'saleTax', percent: true, i18nKey: 'sidebar.proposals.planStats.saleTaxSuffix', label: '% sale tax in the price', min: 0, max: 99, step: 0.5, value: (d, price = salesPrice()) => (finiteNumber(price.saleTaxShare) ? Math.round(price.saleTaxShare * 1000) / 10 : null) },
-        { id: 'plan-stats-rent', slider: 'rent', i18nKey: 'sidebar.proposals.planStats.rentSuffix', label: '{{currency}} per m² rent a month', min: 0, step: 1, value: (d, price = salesPrice()) => price.rentPerSqmMonth, params: () => ({ currency: salesPrice().currency }) },
+        { id: 'plan-stats-price', slider: 'sale', i18nKey: 'sidebar.proposals.planStats.salesSuffix', label: '{{currency}} per m² sale price', min: 0, step: 100, params: () => ({ currency: salesPrice().currency }) },
+        { id: 'plan-stats-construction', slider: 'construction', i18nKey: 'sidebar.proposals.planStats.constructionSuffix', label: '{{currency}} per m² construction cost', min: 0, step: 100, params: () => ({ currency: salesPrice().currency }) },
+        { id: 'plan-stats-dev-charge', slider: 'devCharge', i18nKey: 'sidebar.proposals.planStats.devChargeSuffix', label: '{{currency}} per m² development charge', min: 0, step: 1, params: () => ({ currency: salesPrice().currency }) },
+        { id: 'plan-stats-land', slider: 'land', i18nKey: 'sidebar.proposals.planStats.landSuffix', label: '{{currency}} per m² of land', min: 0, step: 10, params: () => ({ currency: salesPrice().currency }) },
+        { id: 'plan-stats-sale-tax', slider: 'saleTax', percent: true, i18nKey: 'sidebar.proposals.planStats.saleTaxSuffix', label: '% sale tax in the price', min: 0, max: 99, step: 0.5 },
+        { id: 'plan-stats-rent', slider: 'rent', i18nKey: 'sidebar.proposals.planStats.rentSuffix', label: '{{currency}} per m² rent a month', min: 0, step: 1, params: () => ({ currency: salesPrice().currency }) },
         { id: 'plan-stats-housing-share', i18nKey: 'sidebar.proposals.planStats.housingShareSuffix', label: '% housing share', min: 0, max: 100, step: 5, value: d => Math.round((d.housingShare ?? 0.75) * 100) },
         { id: 'plan-stats-efficiency', i18nKey: 'sidebar.proposals.planStats.efficiencySuffix', label: '% net of gross', min: 1, max: 100, step: 5, value: d => Math.round((d.efficiency ?? 0.8) * 100) },
         { id: 'plan-stats-apartment-size', i18nKey: 'sidebar.proposals.planStats.apartmentSizeSuffix', label: 'm² per apartment', min: 1, step: 5, value: d => d.avgApartmentM2 ?? 65 },
@@ -389,9 +273,6 @@
         { i18nKey: 'sidebar.proposals.planStats.colPeople', label: 'people', get: b => formatNumber(b.people) }
     ];
 
-    // What the reader typed into either dialog's assumptions, by input key (price, housing-share, ...):
-    // Plan stats and Compare plans start from it and write to it, so one change holds in both.
-    const typedAssumptions = {};
     const inputKey = spec => spec.id.replace(/^plan-stats-/, '');
     // The assumption inputs and their labels for one dialog; ids are `${prefix}-${key}`. The prices
     // come first, each a label, a slider and the exact number, kept in step; moving a slider calls
@@ -403,6 +284,7 @@
         const prices = el('div', 'plan-stats-prices');
         const grid = el('div', 'plan-stats-assumptions');
         const defaults = (yieldApi() || {}).DEFAULTS || {};
+        const localPrices = priceInputs(salesPrice());
         const ranges = window.CityMoney && typeof window.CityMoney.currentFloorAreaPrices === 'function'
             ? window.CityMoney.currentFloorAreaPrices() : null;
         ASSUMPTION_INPUTS.forEach(spec => {
@@ -413,8 +295,8 @@
             if (spec.min !== undefined) input.min = String(spec.min);
             if (spec.max !== undefined) input.max = String(spec.max);
             if (spec.step !== undefined) input.step = String(spec.step);
-            const start = typeof spec.value === 'function' ? spec.value(defaults) : spec.value;
-            input.value = typedAssumptions[inputKey(spec)] ?? (start === null || start === undefined ? '' : String(start));
+            const start = spec.slider ? localPrices[inputKey(spec)] : spec.value(defaults);
+            input.value = rememberedInput(inputKey(spec)) ?? (start === null || start === undefined ? '' : String(start));
             const params = typeof spec.params === 'function' ? spec.params() : {};
             const labelText = tPlanStats(spec.i18nKey, spec.label, params);
             const suffix = el('label', 'plan-stats-suffix', labelText);
@@ -463,7 +345,7 @@
     function rememberAssumptions(container) {
         container.querySelectorAll('[data-assumption]').forEach(input => {
             const key = input.dataset.assumption;
-            if (!PRICE_KEYS.has(key) || typedPrices.has(key)) typedAssumptions[key] = input.value;
+            if (!PRICE_KEYS.has(key) || typedPrices.has(key)) rememberInput(key, input.value);
         });
         // An agreement's Money tab (agreement-panel.js) counts at these prices too, and re-counts.
         if (typeof window.CustomEvent === 'function') window.dispatchEvent(new window.CustomEvent('cb:plan-assumptions'));
@@ -472,6 +354,7 @@
     function placePrices(container, prefix, at) {
         const ranges = window.CityMoney.currentFloorAreaPrices(at);
         const price = salesPrice(at);
+        const localPrices = priceInputs(price);
         ASSUMPTION_INPUTS.forEach(spec => {
             const key = inputKey(spec);
             const input = container.querySelector(`#${prefix}-${key}`);
@@ -479,7 +362,7 @@
             if (!spec.slider || !input || typedPrices.has(key)) return;
             const note = container.querySelector(`#${prefix}-${key}-source`);
             if (note) renderPriceSource(note, price.sources, false);
-            const start = spec.value({}, price);
+            const start = localPrices[key];
             input.value = start === null || start === undefined ? '' : String(start);
             if (!slider) return;
             const scale = spec.percent ? 100 : 1, range = ranges[spec.slider];
@@ -491,21 +374,12 @@
     }
     function restoreAssumptions(container) {
         container.querySelectorAll('[data-assumption]').forEach(input => {
-            if (typedAssumptions[input.dataset.assumption] !== undefined) input.value = typedAssumptions[input.dataset.assumption];
+            const value = rememberedInput(input.dataset.assumption);
+            if (value !== undefined) input.value = value;
         });
     }
-    // The sale, construction and monthly rent prices per m² typed into a dialog, { sale, construction,
-    // rent }, never below zero; an empty input is no price (null), so what depends on it reads "—"
-    // rather than 0.
     function priceIn(container, prefix) {
-        const read = key => {
-            const input = container.querySelector(`#${prefix}-${key}`);
-            const text = input && typeof input.value === 'string' ? input.value.trim() : '';
-            return text === '' ? null : Math.max(0, Number(text) || 0);
-        };
-        const tax = read('sale-tax');
-        return { sale: read('price'), construction: read('construction'), land: read('land'),
-            saleTax: tax === null ? null : tax / 100, rent: read('rent'), devCharge: read('dev-charge') };
+        return readPrices(key => container.querySelector(`#${prefix}-${key}`)?.value);
     }
     // The price inputs, by input key; leaving one keeps it at zero or above, and an empty one empty.
     const PRICE_KEYS = new Set(['price', 'construction', 'dev-charge', 'land', 'sale-tax', 'rent']);
@@ -947,7 +821,11 @@
         const trigger = planStatsTrigger;
         planStatsTrigger = null;
         // The modal's visibility observer releases background inertness after this event.
-        if (trigger) window.requestAnimationFrame(() => trigger.focus({ preventScroll: true }));
+        // A price change redraws the agreement's Money tab, replacing its button.
+        if (trigger) window.requestAnimationFrame(() => {
+            const control = typeof trigger === 'function' ? trigger() : trigger;
+            control?.focus({ preventScroll: true });
+        });
     }
 
     // Changing an assumption re-derives EVERY figure, not just the one beside the input: apartments
@@ -978,17 +856,6 @@
                 handleAssumptionChange();
             });
         });
-    }
-
-    // The plan's ground read with its roads, parks, squares and existing buildings:
-    // { land, remaining } or { groundError }.
-    async function withGround(snapshot, assumptions, signal) {
-        try { return { ...snapshot, ...(await window.PresentState.groundOf(snapshot, { ...assumptions, signal })) }; }
-        catch (error) {
-            if (signal?.aborted) throw error;
-            console.error(`[${new Date().toISOString()}] [PlanStats] the land of ${snapshot.plan?.content?.title || 'a plan'} could not be split`, error);
-            return { ...snapshot, groundError: error && error.message ? error.message : String(error) };
-        }
     }
 
     // Every building laid out and its apartments counted (plan-units.js): the designs' and the
@@ -1855,64 +1722,6 @@
         return dialog;
     }
 
-    // ── Plan money by parcel (an agreement's Money tab, agreement-panel.js) ──────────────────────
-    // The prices Plan stats and Compare plans count with now, at the place `at` ([lng, lat]): those the
-    // reader set, else the place's own. { currency, constructionTaxIncluded, sale, construction, land,
-    // saleTax (a share), rent, devCharge }, as priceIn reads a dialog; an unknown price is null.
-    function pricesAt(at) {
-        const price = salesPrice(at);
-        const value = key => {
-            const spec = ASSUMPTION_INPUTS.find(candidate => inputKey(candidate) === key);
-            const raw = typedPrices.has(key) && typedAssumptions[key] !== undefined ? typedAssumptions[key] : spec.value({}, price);
-            const text = raw === null || raw === undefined ? '' : String(raw).trim();
-            return text === '' ? null : Math.max(0, Number(text) || 0);
-        };
-        const tax = value('sale-tax');
-        return { currency: price.currency, constructionTaxIncluded: price.constructionTaxIncluded === true,
-            sale: value('price'), construction: value('construction'), land: value('land'), saleTax: tax === null ? null : tax / 100,
-            rent: value('rent'), devCharge: value('dev-charge') };
-    }
-
-    // A plan measured as Plan stats measures it, by plot: each parcel the plan stands on (and its land on
-    // no parcel), with its part of the land the plan buys, the existing floor area it clears there and
-    // the designed buildings standing on it, each measured by plan-yield measureBuilding. Buildings and
-    // cleared floor area go to the plot they overlap most (plan-decision.js acquisitionPlots).
-    // { at, plots: [{ parcelId (null: on no parcel), landAreaM2, replacedFloorAreaM2, buildings }], heights }
-    // for PlanMoney.plotMoney; `heights`: the existing buildings a source of heights did not answer for
-    // (plan-decision.js heightGaps). Throws when the ground (the existing buildings) cannot be read.
-    async function planPlots(plan, { signal = new AbortController().signal } = {}) {
-        const snapshot = await measureGeometry(await window.PlanAnalysis.prepare(plan, { signal }), signal);
-        const assumptions = readAssumptionsFromModal(null);
-        const ground = await withGround(snapshot, assumptions, signal);
-        signal.throwIfAborted();
-        if (ground.groundError) throw new Error(ground.groundError);
-        const ops = window.PresentState.ops;
-        const onLand = (feature, land) => {
-            if (!land) return 0;
-            const piece = ops.intersect(feature, land);
-            return piece ? ops.areaOf(piece) : 0;
-        };
-        const parcels = [];
-        (ground.cadastralFeatures || []).forEach(feature => {
-            const m2 = onLand(feature, ground.landFeature);
-            if (m2 > 0) parcels.push({ feature, parcelId: String(feature.properties?.parcelId ?? feature.id), landM2: Math.max(0, m2 - onLand(feature, ground.extendedLandFeature)) });
-        });
-        const api = yieldApi();
-        // The designs' buildings, of the applied records as Plan stats counts them (appliedOnly).
-        const designed = (ground.records || []).filter(record => record && record.applied === true).flatMap(record => {
-            const features = api.buildingFeaturesOf(record);
-            const bp = record.buildingProposal || record.building_proposal || null;
-            return features.map(feature => ({ footprint: feature, designed: true, measured: api.measureBuilding(feature, bp, assumptions, features) }));
-        });
-        const cleared = (ground.cleared || []).map(entry => ({ footprint: entry.before.buildingProposal.buildings[0], entry }));
-        const plots = decisionApi().acquisitionPlots({ parcels, landM2: ground.parcelFigures?.acquiredLandM2 ?? null, rows: [...designed, ...cleared], ops });
-        return { at: window.EconomicSources.locationOf(ground.landFeature), heights: decisionApi().heightGaps(ground),
-            plots: plots.map((plot, index) => ({ parcelId: index < parcels.length ? parcels[index].parcelId : null, landAreaM2: plot.landM2,
-                replacedFloorAreaM2: clearedFloorArea(plot.rows.filter(row => !row.designed).map(row => row.entry), assumptions).floorAreaM2,
-                buildings: plot.rows.filter(row => row.designed).map(row => row.measured) })) };
-    }
-
     window.showPlanStatsModal = openPlanStats;
     window.comparePlanStats = comparePlans;
-    window.PlanStatsMoney = { pricesAt, planPlots };
 })();

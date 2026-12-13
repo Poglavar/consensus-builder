@@ -43,7 +43,7 @@ describe('map geometry is read at full precision', () => {
     // Plan stats measure a saved plan off the map (09fbbd2aa): PlanAnalysis reads the parcels from
     // the parcel sources, so neither file may fall back to reading geometry out of Leaflet.
     it('plan stats read source parcels through PlanAnalysis, never Leaflet', () => {
-        const stats = read('frontend/js/proposals/plan-stats.js');
+        const stats = read('frontend/js/proposals/plan-stats.js') + read('frontend/js/proposals/plan-measurements.js');
         const analysis = read('frontend/js/plan-analysis.js');
         expect(stats).not.toContain('.toGeoJSON(');
         expect(analysis).not.toContain('.toGeoJSON(');

@@ -871,10 +871,19 @@
                 decorations: clone(structureProposal.decorationDesign || structureProposal.decorations || null)
             };
         };
-        adapter.openDesignEditor = function openStructureDesignEditor(draft) {
-            if (typeof global.openStructureGeometryEditor !== 'function') return false;
-            return global.openStructureGeometryEditor(draft);
+        // Wait before creating a draft or starting its design session. Finishing
+        // an already started session can commit it, even if the download failed.
+        adapter.whenDesignEditorReady = function (trigger, open) {
+            if (global.openStructureGeometryEditor) return open();
+            const selected = global.ProposalSelection?.getKey();
+            return global.openOptionalMapTool('structureGeometry', trigger, () => {
+                if (selected !== global.ProposalSelection?.getKey() || global.OnMapEditor?.isActive()
+                    || global.__mapEditLock?.isHeld() || global.roadDrawingMode
+                    || (trigger && !trigger.getClientRects().length)) return false;
+                return open();
+            });
         };
+        adapter.openDesignEditor = draft => global.openStructureGeometryEditor(draft);
         adapter.serializeProposal = function serializeStructure(draft) {
             const output = commonProposalFromDraft(draft);
             const structureProposal = clone(draft?.editorPayload?.structureProposal || {});
@@ -1492,7 +1501,7 @@
         return adapter.summarizeChanges(draft.sourceSnapshot || {}, draft);
     }
 
-    async function openProposalDraftDesign(draftOrId) {
+    async function openProposalDraftDesign(draftOrId, trigger) {
         if (global.OnMapEditor?.isActive?.()) return false;
         const draft = typeof draftOrId === 'string'
             ? global.proposalDraftStore?.getDraft(draftOrId)
@@ -1500,6 +1509,15 @@
         if (!draft) return false;
         const adapter = registry.get(draft.adapterKey || draft.goal);
         if (!adapter || typeof adapter.openDesignEditor !== 'function') return false;
+        const start = () => {
+            const current = typeof draftOrId === 'string' ? global.proposalDraftStore.getDraft(draftOrId) : draft;
+            if (!current || registry.get(current.adapterKey || current.goal) !== adapter) return false;
+            return startDesignSession(adapter, current);
+        };
+        return adapter.whenDesignEditorReady ? adapter.whenDesignEditorReady(trigger, start) : startDesignSession(adapter, draft);
+    }
+
+    async function startDesignSession(adapter, draft) {
         if (typeof global.beginProposalDraftDesignSession === 'function') {
             global.beginProposalDraftDesignSession(draft.id);
         }

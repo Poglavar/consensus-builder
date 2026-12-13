@@ -1084,6 +1084,7 @@ describe('agreement Money tab', () => {
         expect(load(panel.moneyHtml({ agreement: vote(), money: { status: 'measuring' } }, tr))('[data-agreement-money-status="measuring"]').length).toBe(1);
         const failed = load(panel.moneyHtml({ agreement: vote(), money: { status: 'error', error: 'no ground' } }, tr));
         expect(failed('[data-agreement-money-status="error"]').text()).toBe('Not measured: no ground');
+        expect(failed('[data-agreement-action="money-remeasure"]').text().trim()).toBe('Measure again');
     });
 
     it('lists each parcel by what building there would make, most first, with the whole plan and its prices', () => {

@@ -5,6 +5,7 @@
 
     const travel = ['js/proposals/critic-tour.js', 'js/proposals/active-travel-network.js', 'js/proposals/active-travel-panel.js'];
     const agreementPresentation = 'js/agreement-presentation.js';
+    const planMeasurements = 'js/proposals/plan-measurements.js';
     const groups = {
         roadAnalysis: ['js/road-analysis.js'],
         roadDetection: ['js/osm-roads-source.js', 'js/osm-road-coverage.js', 'js/road-detection.js'],
@@ -13,6 +14,8 @@
         designMemberships: ['js/design-memberships.js?v=20261203-about'],
         agreementEditor: [agreementPresentation, 'js/agreement-dialog.js'],
         agreementPanel: [agreementPresentation, 'js/agreement-panel.js'],
+        agreementMoney: [planMeasurements, 'js/proposals/plan-money.js'],
+        planStats: [planMeasurements, 'js/proposals/plan-stats.js'],
         agreementFunding: ['js/solana/pledge-client.js', 'js/apartment-round.js', 'js/agreement-boost.js'],
         // Crowdfunding progress read from Solana (Compare plans, Compare agreements, Lists → Agreements).
         fundingProgress: ['js/solana/pledge-client.js', 'js/solana/funding-progress.js'],
@@ -37,6 +40,7 @@
         roadImportOpenDrive: ['js/corridor-import-opendrive.js'],
         roadDrawing: ['js/road-drawing.js'],
         corridorEditor: ['js/corridor-editor.js'],
+        structureGeometry: ['js/structure-editor-objects.js', 'js/structure-object-controls.js', 'js/structure-geometry-editor.js'],
         urbanBlocksPlayground: ['js/urban-blocks-propose.js', 'js/urban-blocks-playground.js'],
         buildingBlockEditor: ['js/building-block-editor.js'],
         // The Growth buttons on a clicked building and on a parcel selection, and their "which buildings" dialog.
@@ -197,6 +201,8 @@
         isOpen: () => false, current: () => null, release() {}, close() { panelNavigation++; }
     };
     global.AgreementPanel = panelEntry;
+    forward('planStats', 'showPlanStatsModal');
+    forward('planStats', 'comparePlanStats');
     forward('rooster', 'summonUrbanistRooster');
     for (const [name, group] of Object.entries({ SquareCritic: 'cat', BeaverCritic: 'beaver', DogCritic: 'dog', HareCritic: 'hare' })) {
         const facade = { async open(...args) {

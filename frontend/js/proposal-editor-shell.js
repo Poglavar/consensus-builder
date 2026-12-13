@@ -612,7 +612,7 @@
             await stageProposalDraftForPublishing(draftId);
         } else if (action === 'open-design') {
             try {
-                const opened = await global.openProposalDraftDesign?.(draftId);
+                const opened = await global.openProposalDraftDesign?.(draftId, button);
                 if (opened === false && typeof global.updateStatus === 'function') {
                     global.updateStatus(tDraft('proposalDrafts.design.unavailable', 'This design editor is unavailable.'));
                 }
@@ -862,7 +862,14 @@
         return null;
     }
 
-    async function editProposalGeometry(proposalIdOrHash) {
+    function editProposalGeometry(proposalIdOrHash, trigger) {
+        const proposal = proposalById(proposalIdOrHash);
+        const adapter = proposal && global.proposalEditorAdapterRegistry?.get(proposal);
+        const open = () => startGeometryEdit(proposalIdOrHash);
+        return adapter?.whenDesignEditorReady ? adapter.whenDesignEditorReady(trigger, open) : open();
+    }
+
+    async function startGeometryEdit(proposalIdOrHash) {
         if (global.OnMapEditor?.isActive?.()) return false;
         const proposal = proposalById(proposalIdOrHash);
         if (proposal && global.SharedPlanSession?.editBlocked?.(proposal)) {

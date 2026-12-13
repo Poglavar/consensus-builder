@@ -13,26 +13,29 @@ The production stage combines the map's styles in declaration order. The bundle,
 
 The [block inspector](../frontend/js/urban-blocks-view.js) loads the subdivision playground, its styles and street proposal code on **See how** or when a link contains a layout. A failed download leaves the layout available for retry. [Road actions](../frontend/js/proposals/road-actions.js) use the map's shared profile geometry to decide whether editing is available. The details panel, command palette and [drawing panel](../frontend/js/road-drawing.js) load the same cross-section editor on first use. Its stylesheet also serves the building layers dialog and stays in the map bundle. Keyboard shortcuts and progress indicators remain available throughout.
 
+Editing a park, square, lake or building's surroundings loads the [structure geometry editor](../frontend/js/structure-geometry-editor.js) and its two control scripts. A new draft and its edit lock wait until the scripts are ready and the selection is still current. The parent building editor stays available during the download. The map uses the same icons as the editor, so their styles stay in the map bundle.
+
+[Plan stats and Compare](../frontend/js/proposals/plan-stats.js) load from their controls or a shared stats link. An agreement's Money tab loads [parcel pricing](../frontend/js/proposals/plan-money.js) separately. Both paths use the same [measurements and price assumptions](../frontend/js/proposals/plan-measurements.js). Choosing **Change assumptions** in Money opens Plan stats and editing a price updates the figures in both places.
+
 A compact plan link verifies its plan and reads the same-origin application shell in parallel. Its saved city, language, layers and camera are restored before the application opens its workspace. Explicit URL settings take precedence. The app consumes the same verified plan for that backend and content identifier. [Compact entry](../frontend/js/plan-entry.js) · [View restoration](../frontend/js/named-plans.js)
 
 ### Cold 2D startup
 
-A fresh Zagreb map requests **107 local JavaScript files** through map readiness, totalling **6,563,131 bytes** in the production build. Compressing each file separately with Node's `gzipSync` gives **2,047,777 bytes**. This includes vendor libraries and city data. It excludes the two mocked configuration scripts, inline code, workers, styles, tiles and API responses. The agreement editor and panel, subdivision playground, road drawing, cross-section editor and 3D mode stay out of this path. Opening Create from Lists → Agreements loads the agreement editor.
+The reference map requests **107 local JavaScript files** through map readiness, totalling **6,436,122 bytes** in the production build. Compressing each file separately with Node's `gzipSync` gives **2,010,907 bytes**. This includes vendor libraries and city data. The city index and coverage data used to choose the starting location account for 699,648 bytes before compression. The count excludes the two mocked configuration scripts, inline code, workers, styles, tiles and API responses.
 
-On first use, the cross-section editor requests one script (22,641 bytes after gzip). The subdivision playground requests two scripts (9,030 bytes after gzip) and a stylesheet (2,225 bytes after gzip). Its preview and layout workers run separately.
+The agreement editor and panel, road drawing, 3D mode and the tools below stay out of this path. Opening Create from Lists → Agreements loads the agreement editor. Each row assumes a first open from the fresh map. Plan stats and Money share one script (2,153 bytes after gzip), downloaded once even if they open together.
 
-To repeat the measurement, stage the frontend with [build-static.cjs](../frontend/build-static.cjs). Use fresh Chromium at 1280 × 800, English, reduced motion, introduction dismissed, Zagreb at 45.80025, 15.9822 and zoom 17. Stub the basemap and API with the browser test helpers. Collect distinct local script paths and Chromium JavaScript coverage from navigation until `whenAppBooted()` resolves and the Leaflet map is visible. Split bundle coverage at the build's `/* source: … */` markers. Count a function as entered if its outermost range ran at least once. This measures a single startup path. It cannot establish how often people open a tool or how quickly the map loads on a phone.
+| Tool | Scripts | JavaScript bytes after gzip |
+|---|---:|---:|
+| Cross-section editor | 1 | 22,641 |
+| Subdivision playground | 2 | 9,030 |
+| Structure geometry editor | 3 | 17,311 |
+| Plan stats or Compare | 2 | 21,542 |
+| Agreement Money, from an open agreement | 2 | 3,071 |
 
-### Candidates for loading on demand
+The subdivision playground also requests a stylesheet (2,225 bytes after gzip). Its preview and layout workers run separately.
 
-The two scripts below account for 121,736 bytes. Removing their sections in memory and recompressing the affected bundles reduces the estimate by **35,006 bytes**, about **1.7%** of startup JavaScript after gzip. Actual savings depend on which shared functions stay and the cost of loading each tool. The city index and boot coverage data alone account for another 699,648 bytes before compression. They participate in choosing the starting location.
-
-| Candidate, in suggested order | Built bytes | Functions entered | What needs to keep working |
-|---|---:|---:|---|
-| [Structure geometry editor](../frontend/js/structure-geometry-editor.js) | 52,990 | 1 of 114 | Building surroundings and proposal adapters open it synchronously. Preserve selection and edit locks while loading, keyboard editing and reopening a saved draft. |
-| [Plan stats](../frontend/js/proposals/plan-stats.js) | 68,746 | 3 of 83 | Separate shared pricing first. The agreement panel checks for `PlanStatsMoney` synchronously and would silently hide Money if it were missing. Exercise Lists, Compare, shared stats links and an agreement opened first. |
-
-Use the existing [optional tool loader](../frontend/js/optional-tools-loader.js). Check concurrent opens, busy state, focus, retry after a failed download and narrow screens. Measure both cold startup and the first open before taking on another editor.
+To repeat the measurement, stage the frontend with [build-static.cjs](../frontend/build-static.cjs). Use a fresh Chromium profile at 1280 × 800 with English, reduced motion and the introduction dismissed. Select the city containing 45.80025° N, 15.9822° E and center the map there at zoom 17. Stub the basemap and API with the browser test helpers. Collect distinct local script paths and Chromium JavaScript coverage from navigation until `whenAppBooted()` resolves and the Leaflet map is visible. Split bundle coverage at the build's `/* source: … */` markers. Count a function as entered if its outermost range ran at least once. This measures a single startup path. It cannot establish how often people open a tool or how quickly the map loads on a phone.
 
 ## Plan stats, Compare and Apply
 
