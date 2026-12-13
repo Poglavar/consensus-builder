@@ -28,6 +28,30 @@ async function openDetails(page: any) {
 // In the click stack the parcel panel promotes its native tabs. A single parcel has no selected-
 // parcels page, and the stack controls folding and closing instead of the panel's − and ×.
 test.describe('Parcel info panel tabs @core', () => {
+  test('a late design lookup preserves the open parcel tab and reads offers once per visit', async ({ mockApi: page }) => {
+    let offers = 0;
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/property-offers?**', route => {
+      offers++;
+      return route.fulfill({ json: { propertyOffers: [], hasMore: false } });
+    });
+    await page.route('**/designs?parcel=**', async route => {
+      await gate;
+      await route.fulfill({ json: { designs: [], total: 0, hasMore: false, goals: {} } });
+    });
+    await openCity(page);
+    await openParcel(page);
+    await expect.poll(() => offers).toBe(1);
+    const oldSection = await stackSection(page, 'parcels').elementHandle();
+    release();
+    await oldSection!.waitForElementState('hidden');
+    await expect(page.locator('#measurements-tab')).toBeVisible();
+    expect(offers).toBe(1);
+    await openParcel(page);
+    await expect.poll(() => offers).toBe(2);
+  });
+
   for (const width of [1280, 350]) {
     test(`parcel Ownership pairs its actions and Measurements copies the full ID in both views at ${width}px`, async ({ mockApi: page }) => {
       await page.setViewportSize({ width, height: 900 });

@@ -511,11 +511,15 @@ describe('click stack panel: a click opens, the same click closes', () => {
         h.click(SPOT_B);
         expect(h.api.current().expanded).toBe('parcels');
         const { onPublished } = h.context.ClickStackHits.hitsAt.mock.calls[0][1];
+        expect(h.context.ClickStackHits.withNeighbours.mock.calls[0][3].onPublished).toBe(onPublished);
+        const originalBody = h.parcelPanel.parentNode;
         h.context.ClickStackHits.hitsAt.mockImplementation(() => ({ ...HITS_B,
             designs: [{ id: 'bafy-park', label: 'Park', serverId: 'bafy-park', onParcel: true, proposal: { cid: 'bafy-park' } }] }));
         onPublished();
         expect(h.kinds()).toEqual(['designs', 'parcels']);
         expect(h.api.current().expanded).toBe('parcels');
+        expect(h.context.ParcelsUISelection.selectParcelFromStack).toHaveBeenCalledTimes(1);
+        expect(h.parcelPanel.parentNode).toBe(originalBody);
         expect(h.parcelPanel.parentNode).toBe(h.section('parcels').querySelector('.click-stack__body'));
         expect(h.context.selectAndHighlightProposal).not.toHaveBeenCalled();
         // A later answer for a spot no longer shown changes nothing.

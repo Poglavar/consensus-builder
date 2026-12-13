@@ -596,6 +596,15 @@
         }
     }
 
+    // Both the point hit and its neighbours subscribe to the same parcel. Give the
+    // publication listener Set one callback per spot, still ignoring a late answer.
+    const spotListeners = new WeakMap();
+    function publicationListener(latlng) {
+        if (!latlng) return publishedArrived;
+        if (!spotListeners.has(latlng)) spotListeners.set(latlng, () => refreshSpot(latlng));
+        return spotListeners.get(latlng);
+    }
+
     // The published proposals of the clicked parcel arrived after the stack opened: the same spot is
     // shown again with them, keeping the chosen instances and the expanded section.
     function refreshSpot(latlng) {
@@ -623,8 +632,14 @@
         state.stack = expanded && next.sections.some(section => section.kind === expanded) ? model.expand(next, expanded)
             : { ...next, expanded: null, selectedKind: next.sections.some(section => section.kind === selectedKind) ? selectedKind : next.selectedKind };
         if (state.stack.selectedKind) absorbNeighbours(state.stack.selectedKind);
-        render();
-        if (state.stack.expanded) activate(state.stack.expanded);
+        // Updating the available designs need not select the same parcel again. Keep
+        // its active tab, outstanding offers request and keyboard focus together.
+        const parcel = (expanded === 'parcels' || expanded === 'formed') && state.stack.expanded === expanded
+            && model.selectedInstance(state.stack, expanded);
+        const keepBody = parcel && selectedKind === expanded && parcel.id === focused?.id
+            && parcel.live === focused.live && state.hosted?.el.id === 'parcel-info-panel' ? bodyOf(expanded) : null;
+        render({ keepBody });
+        if (!keepBody && state.stack.expanded) activate(state.stack.expanded);
     }
 
     function selectParcel(instance) {
@@ -699,7 +714,7 @@
             delete state.derived[kind];
             hits = global.ClickStackNeighbours.withoutInstances(hits, previous.added, protectedInstances());
         }
-        const result = global.ClickStackHits.withNeighbours(hits, kind, instance, { onPublished: publishedArrived });
+        const result = global.ClickStackHits.withNeighbours(hits, kind, instance, { onPublished: publicationListener(state.latlng) });
         state.derived[kind] = { id: instance.id, added: result.added };
         if (result.hits === state.hits) return;
         state.hits = result.hits;
@@ -724,8 +739,7 @@
 
     // A parcel's published proposals arrived after its neighbours were read.
     function publishedArrived() {
-        if (!isOpen()) return;
-        if (state.latlng) { refreshSpot(state.latlng); return; }
+        if (!isOpen() || state.latlng) return;
         const before = state.stack;
         absorbNeighbours(state.stack.selectedKind, { force: true });
         if (state.stack !== before) render({ keepBody: bodyOf(state.stack.expanded) });
@@ -951,7 +965,7 @@
         const footprint = global.__planOrder?.footprintOf?.(proposal);
         const coordinates = footprint ? global.turf.pointOnFeature(footprint).geometry.coordinates : null;
         const latlng = coordinates ? global.L.latLng(coordinates[1], coordinates[0]) : null;
-        const hits = latlng ? global.ClickStackHits.hitsAt(latlng, { onPublished: () => refreshSpot(latlng) }) : { designs: [] };
+        const hits = latlng ? global.ClickStackHits.hitsAt(latlng, { onPublished: publicationListener(latlng) }) : { designs: [] };
         // The new design is the one shown, also where something else stands above it at that point.
         if (!hits.designs.some(design => String(design.id) === designKey)) {
             hits.designs.unshift({ id: designKey, label: String(proposal.title || proposal.name || designKey),
@@ -1046,7 +1060,7 @@
             const latlng = point || (coordinates ? global.L.latLng(coordinates[1], coordinates[0]) : global.map.getCenter());
             const hits = kind === 'plans' || kind === 'agreements'
                 ? { plans: [plan || instance], planContext: plan || instance, designs: (plan || instance).members || [] }
-                : global.ClickStackHits.hitsAt(latlng, { onPublished: () => refreshSpot(latlng) });
+                : global.ClickStackHits.hitsAt(latlng, { onPublished: publicationListener(latlng) });
             const restored = { ...instance, fromModeSwitch: true };
             hits[kind] = [restored, ...(hits[kind] || []).filter(item => item.id !== instance.id)];
             if (kind === 'agreements') hits.agreementContext = restored;
@@ -1066,7 +1080,7 @@
     // at its point with that object selected, whatever lies above it.
     function resume(latlng, { selected, selectedKind, expanded, allowUrbanBlocks = false }) {
         if (!latlng || blocked({ allowUrbanBlocks })) return false;
-        const hits = global.ClickStackHits.hitsAt(latlng, { onPublished: () => refreshSpot(latlng) });
+        const hits = global.ClickStackHits.hitsAt(latlng, { onPublished: publicationListener(latlng) });
         let stack = buildStack(hits, { selected });
         if (!Object.entries(selected).every(([kind, id]) => model.selectedInstance(stack, kind)?.id === id)) return false;
         stack = expanded ? model.expand(stack, expanded) : { ...stack, expanded: null, selectedKind: selectedKind || stack.selectedKind };
@@ -1108,7 +1122,7 @@
         }
         // An ordinary map click replaces the retained selection with the new point context.
         if (global.multiParcelSelection?.selectedParcels?.size) global.multiParcelSelection.clearSelection();
-        const hits = global.ClickStackHits.hitsAt(latlng, { onPublished: () => refreshSpot(latlng) });
+        const hits = global.ClickStackHits.hitsAt(latlng, { onPublished: publicationListener(latlng) });
         const stack = buildStack(hits);
         const previous = isOpen() ? model.selectedInstance(state.stack, state.stack.selectedKind)?.ref : null;
         const next = model.selectedInstance(stack, stack.selectedKind)?.ref;
