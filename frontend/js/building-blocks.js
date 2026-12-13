@@ -2765,17 +2765,16 @@ function displayBuildingsInModal(features) {
         && features.length === existingPreview.geometries.length
         && features.every((feature, i) => feature.geometry === existingPreview.geometries[i]);
     if (same) {
-        const layers = blockifyBuildingLayer?.getLayers() || [];
-        layers.forEach((layer, i) => { layer.feature = features[i]; });
         setBlockifyOutsideWarning(existingPreview.outside);
     } else {
         if (blockifyBuildingLayer) blockifyMap.removeLayer(blockifyBuildingLayer);
-        blockifyBuildingLayer = features.length ? L.geoJSON({ type: 'FeatureCollection', features }, {
+        // Leaflet draws only outlines. The editor preview below owns the live heights.
+        const geometries = features.map(feature => feature.geometry);
+        blockifyBuildingLayer = geometries.length ? L.geoJSON(geometries, {
             pane: blockifyModal?.pane,
             style: { color: '#007bff', weight: 4, opacity: 1, fillOpacity: 0.2 }
         }).addTo(blockifyMap) : null;
-        existingPreview = { site, geometries: features.map(feature => feature.geometry),
-            outside: showExistingBuildingsOutsideSite(features) };
+        existingPreview = { site, geometries, outside: showExistingBuildingsOutsideSite(features) };
     }
     publishBlockifyPreview({ exampleBuildings: features, keepSurroundings: same });
     refreshBlockifyDensityStats(features);
