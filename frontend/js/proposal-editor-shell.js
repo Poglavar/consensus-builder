@@ -462,17 +462,20 @@
         const value = valueFromInput(input);
         const patch = patchForPath(path, value);
         if (path === 'fields.name') patch.fields.titleOrigin = 'user';
-        global.proposalDraftStore.updateDraft(
-            editorState.draftId,
-            patch,
-            { coalesceKey: `field:${path}`, validate: false }
-        );
-        let draft = validate
-            ? global.proposalDraftStore.validateDraft(editorState.draftId)
-            : global.proposalDraftStore.getDraft(editorState.draftId);
-        editorState.localMutation = false;
+        let draft;
+        try {
+            draft = global.proposalDraftStore.updateDraft(
+                editorState.draftId, patch, { coalesceKey: `field:${path}`, validate: false }
+            );
+            if (validate) draft = global.proposalDraftStore.validateDraft(editorState.draftId);
+        } finally {
+            editorState.localMutation = false;
+        }
         updateShellStatusOnly(draft);
-        renderProposalDraftComparison(editorState.draftId, editorState.comparison);
+        // A text edit still saves immediately and participates in undo, but leaves both map layers intact.
+        if (path !== 'fields.name' && path !== 'fields.description') {
+            renderProposalDraftComparison(editorState.draftId, editorState.comparison);
+        }
     }
 
     function handleShellInput(event) {

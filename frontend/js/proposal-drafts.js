@@ -120,18 +120,7 @@
     function normalizeDraftCityId(rawCityId) {
         if (rawCityId === undefined || rawCityId === null || !String(rawCityId).trim()) return null;
         const value = String(rawCityId).trim();
-        const normalized = value.toLowerCase();
-        try {
-            const manager = global.CityConfigManager;
-            const cities = typeof manager?.getAvailableCities === 'function' ? manager.getAvailableCities() : [];
-            const exact = cities.find(city => String(city?.id || '').toLowerCase() === normalized);
-            if (exact?.id) return String(exact.id);
-            if (typeof manager?.getCityCodeForCityId === 'function') {
-                const alias = cities.find(city => String(manager.getCityCodeForCityId(city?.id) || '').toLowerCase() === normalized);
-                if (alias?.id) return String(alias.id);
-            }
-        } catch (_) { }
-        return value;
+        return global.CityConfigManager?.resolveCityId?.(value) || value;
     }
 
     function normalizeGoalKey(rawGoal) {

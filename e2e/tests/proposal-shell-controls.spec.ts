@@ -45,6 +45,22 @@ async function editSource(
 }
 
 test.describe('Shared proposal editor shell controls @core', () => {
+  test('typing in the details saves the draft without replacing the map preview', async ({ mockApi: page }) => {
+    await openCity(page);
+    const id = await editSource(page, await addParkSource(page, 'typing'));
+    const preview = page.locator('.proposal-draft-preview-geometry').first();
+    await expect(preview).toBeAttached();
+    const original = await preview.elementHandle();
+    const name = page.locator('[data-draft-path="fields.name"]');
+    await name.fill('');
+    await name.pressSequentially('New garden');
+    await name.press('Tab');
+    await page.locator('[data-draft-path="fields.description"]').fill('A park');
+    expect(await page.evaluate(id => (window as any).proposalDraftStore.getDraft(id).fields, id))
+      .toMatchObject({ name: 'New garden', description: 'A park' });
+    expect(await original!.evaluate(el => el.isConnected)).toBe(true);
+  });
+
   test('refresh and close preserve an unpublished design and editor draft without a leave warning', async ({ mockApi: page }) => {
     test.setTimeout(90_000);
     await openCity(page);

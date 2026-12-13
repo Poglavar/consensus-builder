@@ -83,6 +83,14 @@ function bootWithOverride(cityConfig, options = {}) {
 }
 
 describe('data source backend override', () => {
+    it('resolves just the requested city, even when it differs from the current map', () => {
+        const { window } = bootWithOverride({ parcels: { source: 'none' } });
+        window.CityConfigManager.getAvailableCities = () => { throw new Error('Unnecessary catalog scan'); };
+        window.CityConfigManager.getCityConfig = id => id === 'new_york' ? { parcels: { source: 'parcel-nyc' } } : null;
+        expect(window.buildParcelRequestParams('', { city: 'new_york' }).source).toBe('parcel-nyc');
+        expect(window.buildParcelRequestParams('', { city: 'unknown' })).toBeNull();
+    });
+
     it('persists and restores the backend override inside the tab workspace', () => {
         const values = new Map([['cb_dev_backend_base', 'https://tab-api.example']]);
         const workspaceStorage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };

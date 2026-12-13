@@ -50,9 +50,7 @@
             ? String(Number(options.startIndex))
             : undefined;
         const requestedCity = options.city ? String(options.city) : null;
-        const requestedConfig = requestedCity && CityConfigManager
-            ? (CityConfigManager.getAvailableCities?.() || []).find(config => String(config?.id || '') === requestedCity)
-            : null;
+        const requestedConfig = requestedCity ? CityConfigManager?.getCityConfig(requestedCity) : null;
         const cityParcelsConfig = requestedConfig?.parcels
             || (CityConfigManager ? CityConfigManager.getCurrentCityConfig()?.parcels : null);
 

@@ -38,6 +38,21 @@ function harness(options = {}) {
 }
 
 describe('ProposalDraftStore', () => {
+    it('resolves city aliases without loading every city’s parcel preferences on edit or restore', () => {
+        const getAvailableCities = vi.fn();
+        vi.stubGlobal('CityConfigManager', { getAvailableCities,
+            resolveCityId: value => ['st', 'split'].includes(value.toLowerCase()) ? 'split' : null });
+        try {
+            const { store, storage } = harness();
+            const draft = store.createDraft({ cityId: ' ST ', goal: 'park' });
+            store.updateDraft(draft.id, { fields: { name: 'Garden' } });
+            const restored = harness({ storage }).store.listDrafts({ cityId: 'st' });
+            expect(restored[0]).toMatchObject({ cityId: 'split', fields: { name: 'Garden' } });
+            expect(store.createDraft({ cityId: 'unlisted', goal: 'park' }).cityId).toBe('unlisted');
+            expect(getAvailableCities).not.toHaveBeenCalled();
+        } finally { vi.unstubAllGlobals(); }
+    });
+
     it('creates source-linked drafts without exposing mutable source snapshots', () => {
         const { store } = harness();
         const source = {
