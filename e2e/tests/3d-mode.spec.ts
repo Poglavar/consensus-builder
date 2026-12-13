@@ -487,6 +487,27 @@ test.describe('3D rendering and controls @features', () => {
     expect(await sceneBuildings(page)).toEqual(originalBuildings);
     await page.screenshot({ path: '/private/tmp/colosseum-3d-parcel-emphasis.png' });
   });
+  test('model scripts and line modules start while Three loads, and transit waits for model entry', async ({ mockApi: page }) => {
+    const paths: string[] = [];
+    page.on('request', request => paths.push(new URL(request.url()).pathname));
+    let release!: () => void;
+    const core = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/build/three.module.js', async route => { await core; await route.fallback(); });
+    const transit = () => paths.filter(path => /_(tram|rail)_tracks/.test(path));
+    await openCity(page);
+    expect(transit()).toEqual([]);
+    await page.locator('#mode-3d-toggle').click();
+    try {
+      await expect.poll(() => paths.some(path => path.endsWith('/build/three.module.js'))).toBe(true);
+      await expect.poll(() => paths.some(path => path.endsWith('/lines/LineMaterial.js'))).toBe(true);
+      await expect.poll(() => paths.some(path => path.endsWith('/three-mode.js') || path.includes('mode-model'))).toBe(true);
+      expect(await page.evaluate(() => !!(window as any).__threeModeDriver)).toBe(false);
+    } finally { release(); }
+    await expect.poll(() => page.evaluate(() => !!(window as any).getThreeModeInternals?.()), { timeout: 15000 }).toBe(true);
+    await expect.poll(() => transit().length).toBe(2);
+    expect(new Set(transit()).size).toBe(2);
+  });
+
   test('ground and greenery start a fresh area after moving the map between model visits', async ({ mockApi: page }) => {
     // The empty building cells leave the camera as the only extent in either scene.
     const reads: { layer: string; west: number; east: number }[] = [];
@@ -501,8 +522,14 @@ test.describe('3D rendering and controls @features', () => {
     const checkScene = async (lng: number) => {
       reads.length = 0;
       await enter3D(page);
+        await expect.poll(() => page.evaluate(() => (window as any).__mapModeState?.pending)).toBe(false);
+        const [left, , right] = await page.evaluate(() => (window as any).LoadView.current().bbox);
       for (const layer of ['green', 'ground']) {
         await expect.poll(() => reads.some(r => r.layer === layer && r.west < lng && r.east > lng)).toBe(true);
+          const matching = reads.filter(r => r.layer === layer);
+          expect(matching).toHaveLength(1);
+          expect(matching[0].west).toBeLessThanOrEqual(left + 1e-6);
+          expect(matching[0].east).toBeGreaterThanOrEqual(right - 1e-6);
       }
       // The 2.5 km camera limit on either side is less than 0.033° here.
       for (const read of reads) {

@@ -32,6 +32,8 @@ test.describe('Proposal creation and map lifecycle @features', () => {
       // Stops are transport tools in the parcel palette since the Tools sheet went (fbe3758d). The
       // corridor split parcel 1234, so open the palette from its northern remainder.
       await openParcelTabAt(page, 15.9822, 45.80045, 'propose-tab');
+      const tracks = () => page.evaluate(() => (window as any).TransitAlignments.getStatus().status);
+      expect(await tracks()).toBe('idle');
       await page.locator(`#parcel-info-panel .parcel-transport-btn--${type === 'bus' ? 'roadStation' : 'trackStation'}`).click();
       if(type !== 'bus') await page.getByRole('dialog',{name:'Track station',exact:true}).locator(`[data-station-level="${type}"]`).click();
       await clickMapPoint(page, 15.9822, 45.80025);
@@ -42,6 +44,7 @@ test.describe('Proposal creation and map lifecycle @features', () => {
       const station = await page.evaluate(type => (window as any).proposalStorage.getAllProposals().find((p: any) => p.structureProposal?.stationType === type), type);
       expect(station.applied).toBe(true);
       expect(station.title).toBeTruthy();
+      await expect.poll(tracks).toBe(type === 'bus' ? 'idle' : 'ready');
     });
   }
 

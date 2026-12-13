@@ -4458,7 +4458,7 @@
         if (!registry || typeof registry.ensureLoaded !== 'function') return;
 
         const attach = loadedSources => {
-            if (!isActive || !scene || scene !== targetScene) return; // scene changed mid-fetch
+            if (!isActive || !scene || scene !== targetScene || existingTransitAlignmentGroup) return;
             const content = computeContentBoundsXY();
             const diagonal = Math.max(1, Math.hypot(content.width || 0, content.height || 0));
             const maxRadius = Math.min(7000, Math.max(2000, diagonal * 1.5));
@@ -4486,8 +4486,9 @@
             if (!root.children.length) return;
             existingTransitAlignmentGroup = root;
             const builtPolicy = buildingDisplayPolicy.resolveBuiltDisplayPolicy(builtDisplay, window.PlanningViews?.getState()?.existingScope);
-            existingTransitAlignmentGroup.visible = builtPolicy.showExistingRail;
+            existingTransitAlignmentGroup.visible = builtPolicy.showExistingRail && !realisticLayerActive;
             targetScene.add(existingTransitAlignmentGroup);
+            invalidateThreeView();
         };
 
         registry.ensureLoaded()
@@ -8024,6 +8025,9 @@
     // Retain the requested bounds only until initScene captures the next anchor.
     let sceneryReach = null;
     function sceneryQuery() {
+        // The initial building pass precedes camera placement. Asking now would
+        // fetch the anchor rectangle and immediately fetch the camera extent too.
+        if (!sceneReady) return { queryGeometry: null };
         const view = window.LoadView?.current();
         const query = snapshotNavigation.resolveSceneryQuery({
             buildingBounds: loadedBuildingsExtent(),
@@ -12479,6 +12483,8 @@
         loopRunning = true;
         lastInputAt = performance.now();
         sceneReady = true;
+        ensureNearbyGreen();
+        ensureNearbyGround();
         resolveSceneReady?.(true);
         resolveSceneReady = null;
         window.ThreeCompare?.attach?.({ container: threeContainer, invalidate: invalidateThreeView, compareChanged: refreshCompareUnapplied3D });
@@ -12892,14 +12898,14 @@
                 if (!applyRetainedBuildingDisplay()) await rebuild3DBuildingsOnly();
             }
             if (!isActive || signal.aborted) return false;
+            // A first rail read may have finished while this warm scene was hidden.
+            if (!existingTransitAlignmentGroup && window.TransitAlignments) buildExistingTransitAlignments3D(scene);
             startLoop();
             ensureNearbyProposalBuildings();
             ensureNearbyTrees();
             ensureNearbyFurniture();
             ensureNearbyWater();
             ensureRegionalWater();
-            ensureNearbyGreen();
-            ensureNearbyGround();
         } else if (!await initScene()) return false;
         // initScene/reuse already applied the building policy. A late context refresh may still
         // be pending here; re-syncing it would enqueue another full proposal rebuild.

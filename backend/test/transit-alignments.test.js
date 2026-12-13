@@ -1,6 +1,8 @@
 // Tests the immutable OSM alignment registry independently of map, DOM, and Three.js rendering.
 import { afterEach, describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 
 const require = createRequire(import.meta.url);
 const alignments = require('../../frontend/js/transit-alignments.js');
@@ -62,6 +64,33 @@ describe('transit reference alignment normalization', () => {
         const index = alignments.buildSpatialIndex(records);
 
         expect(alignments.querySpatialIndex(index, [15.98, 45.81005], 24).map(record => record.featureId)).toEqual(['1']);
+    });
+
+    it('does no work on startup or city change and shares the first station and 3D reads', async () => {
+        const reads = [];
+        const listeners = {};
+        let city = 'first';
+        const window = {
+            addEventListener: (type, handler) => { listeners[type] = handler; },
+            CityConfigManager: { getTransitAlignmentConfig: () => ({ sources: [{ id: city, url: city + '.geojson' }] }) },
+            fetch: async url => {
+                reads.push(url);
+                return { ok: true, json: async () => ({ type: 'FeatureCollection', features: [] }) };
+            },
+            BrowserSources: require('../../frontend/js/browser-source-readers.js')
+        };
+        vm.runInNewContext(readFileSync(new URL('../../frontend/js/transit-alignments.js', import.meta.url), 'utf8'), { window });
+        const registry = window.TransitAlignments;
+        expect(registry.getStatus().status).toBe('idle');
+        expect(reads).toEqual([]);
+        await Promise.all([registry.ensureLoaded(), registry.ensureLoaded()]);
+        expect(reads).toEqual(['first.geojson']);
+        city = 'second';
+        listeners.cityChanged();
+        expect(registry.getLoadedSources()).toHaveLength(0);
+        expect(reads).toEqual(['first.geojson']);
+        await registry.ensureLoaded();
+        expect(reads).toEqual(['first.geojson', 'second.geojson']);
     });
 
     it('loads each configured asset once and exposes both flattened and source-preserving views', async () => {

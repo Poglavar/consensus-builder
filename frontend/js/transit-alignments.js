@@ -271,15 +271,9 @@
         return !!(corridor && corridor.isTrack === true);
     }
 
-    if (typeof global.addEventListener === 'function') {
-        global.addEventListener('cityChanged', () => {
-            reset();
-            ensureLoaded().catch(error => console.error('[transit-alignments] reload failed', error));
-        });
-    }
-    if (global.CityConfigManager) {
-        ensureLoaded().catch(error => console.error('[transit-alignments] initial load failed', error));
-    }
+    // Rail placement and the model request these files on demand. Switching
+    // cities invalidates the old index without making ordinary 2D visits pay for it.
+    global.addEventListener?.('cityChanged', reset);
 
     return Object.freeze({
         normalizeSource,

@@ -400,6 +400,9 @@ function warmEnterFixture() {
         handleResize() {},
         syncParcelGroundVisibility() {},
         restoreModelParcelGround() {},
+        existingTransitAlignmentGroup: null,
+        TransitAlignments: {},
+        buildExistingTransitAlignments3D(scene) { calls.transitScene = scene; },
         startLoop() { calls.startLoop += 1; },
         ensureNearbyProposalBuildings() {},
         ensureNearbyTrees() {},
@@ -430,6 +433,16 @@ function warmEnterFixture() {
     vm.runInContext('this.warmSceneKey = currentSceneKey();', context);
     return { context, center, calls };
 }
+
+it('resumes rail work missed while the model was hidden without duplicating an attached group', async () => {
+    const pending = warmEnterFixture();
+    await pending.context.enter3D();
+    expect(pending.calls.transitScene).toBe(pending.context.scene);
+    const attached = warmEnterFixture();
+    attached.context.existingTransitAlignmentGroup = {};
+    await attached.context.enter3D();
+    expect(attached.calls.transitScene).toBeUndefined();
+});
 
 it('reuses a warm renderer and camera only when the retained scene key still matches', async () => {
     const same = warmEnterFixture();
