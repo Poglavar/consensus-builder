@@ -50,8 +50,11 @@ export async function recordControlCoverage(observeContexts: ObserveContexts, te
         !['data-ui-native-select-boundary', 'data-ui-native-datetime-boundary'].includes(attr.name)
           && (['id', 'class', 'onclick', 'aria-label', 'title', 'name', 'type', 'value', 'role', 'href'].includes(attr.name) || attr.name.startsWith('data-'))
       ).map(attr => [attr.name, attr.value]));
+      // An Activity log button reaches us through the app's HTML sanitizer.
+      const source = button.getAttribute('data-ui-control')
+        || attrs.class?.match(/(?:^|\s)ui-(control-[a-f0-9]{14}-\d+)(?:\s|$)/)?.[1];
       return {
-        sourceIds: (button.getAttribute('data-ui-control') || '').split(' ').filter(Boolean),
+        sourceIds: (source || '').split(' ').filter(Boolean),
         tag: button.tagName.toLowerCase(),
         label: (button.getAttribute('aria-label') || button.textContent
           || (field as HTMLInputElement | null)?.labels?.[0]?.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 160),

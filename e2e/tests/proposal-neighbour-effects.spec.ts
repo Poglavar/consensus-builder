@@ -3,6 +3,7 @@
 // design's new building against the neighbouring plots and lists the outcome under the actions.
 import { test, expect } from '../helpers/fixtures';
 import { createBuilding, openCity, showProposal, stackSection } from '../helpers/runtime';
+import { agreementPanel, openAgreementActions, proposeOverPark } from '../helpers/agreements';
 
 test('a building design measures its effects on neighbours where the city has neighbour guides', async ({ mockApi: page }) => {
   test.setTimeout(120_000);
@@ -32,6 +33,31 @@ test('a building design measures its effects on neighbours where the city has ne
   await expect(section).toHaveAttribute('data-status', /^(clear|affected|fail)$/);
   await expect(section.locator('.neighbour-effects__headline')).toBeVisible();
   await expect(section.locator('.neighbour-effects__basis').first()).toBeVisible();
+  await panel.locator('[data-neighbour-effects-action="close"]').click();
+  await expect(panel).toBeHidden();
+});
+
+test('agreement effects measure the linked plan and Refresh replaces the cached assessment', async ({ mockApi: page }) => {
+  await openCity(page);
+  const title = 'Neighbourhood park';
+  // The city's guides are cached on the first design inspection, including the park's.
+  await page.evaluate(async () => {
+    const w = window as any, city = w.CityConfigManager.getCityConfig(w.CityConfigManager.getCurrentCityId());
+    city.planning = { ...city.planning, ruleSetIds: ['gb-eng-planning'] };
+    await w.NeighbourEffectsAdvisor.guidesFor();
+  });
+  const { id } = await proposeOverPark(page, { title });
+  await page.evaluate(id => (window as any).AgreementPanel.open(id), id);
+  await openAgreementActions(page);
+  await agreementPanel(page).locator('[data-agreement-action="effects"]').click();
+  const panel = page.locator('#neighbour-effects-panel');
+  await expect(panel.locator('.neighbour-effects-panel__subtitle')).toHaveText(title);
+  const result = panel.locator('[data-neighbour-effects-body] .neighbour-effects__headline');
+  await expect(result).toHaveText('This adds no new buildings to measure.');
+  const previous = await result.elementHandle();
+  await panel.locator('[data-neighbour-effects-action="refresh"]').click();
+  await expect.poll(() => previous!.evaluate(node => node.isConnected)).toBe(false);
+  await expect(result).toHaveText('This adds no new buildings to measure.');
   await panel.locator('[data-neighbour-effects-action="close"]').click();
   await expect(panel).toBeHidden();
 });

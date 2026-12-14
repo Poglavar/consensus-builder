@@ -109,6 +109,8 @@ for (const kind of ['road', 'building', 'park'] as const) {
     // Record removal belongs only to Lists (01268caee, docs/development.md "Lists and authoring
     // boundaries"); the block inspector row has no delete of its own.
     await expect(row.locator('.proposal-delete-btn')).toHaveCount(0);
+    await row.locator('.proposal-list-select').click();
+    await expect.poll(() => page.evaluate(() => (window as any).ProposalSelection.getKey())).toBe(id);
     await page.locator('#proposals-button').click();
     await page.locator(`#proposals-sheet .lists-item[data-list-id="${id}"]`).getByRole('button', { name: 'Delete draft', exact: true }).click();
     await page.locator('.cb-dialog').getByRole('button', { name: 'Delete draft', exact: true }).click();

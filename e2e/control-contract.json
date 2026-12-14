@@ -4529,6 +4529,34 @@
           }
         },
         {
+          "name": "selection.growth1",
+          "attrs": {
+            "data-command": "selection.growth1"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "selection.growth2",
+          "attrs": {
+            "data-command": "selection.growth2"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "selection.growth3",
+          "attrs": {
+            "data-command": "selection.growth3"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "selection.growthOther",
+          "attrs": {
+            "data-command": "selection.growthOther"
+          },
+          "interaction": "click"
+        },
+        {
           "name": "selection.clear",
           "attrs": {
             "data-command": "selection.clear"
@@ -5426,6 +5454,13 @@
           "name": "Select a design",
           "attrs": {
             "type": "checkbox"
+          },
+          "interaction": "change"
+        },
+        {
+          "name": "Filter author",
+          "attrs": {
+            "data-list-filter": "author"
           },
           "interaction": "change"
         },
@@ -6869,6 +6904,46 @@
             "btn-primary"
           ],
           "labelPattern": "^Use (?:this|the government-plan) area as a design site$",
+          "interaction": "click"
+        },
+        {
+          "name": "Growth: add storeys +1",
+          "classes": [
+            "btn"
+          ],
+          "attrs": {
+            "aria-label": "Growth: add storeys +1"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Growth: add storeys +2",
+          "classes": [
+            "btn"
+          ],
+          "attrs": {
+            "aria-label": "Growth: add storeys +2"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Growth: add storeys +3",
+          "classes": [
+            "btn"
+          ],
+          "attrs": {
+            "aria-label": "Growth: add storeys +3"
+          },
+          "interaction": "click"
+        },
+        {
+          "name": "Growth: add storeys Other",
+          "classes": [
+            "btn"
+          ],
+          "attrs": {
+            "aria-label": "Growth: add storeys Other…"
+          },
           "interaction": "click"
         }
       ],

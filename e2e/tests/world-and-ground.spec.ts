@@ -320,10 +320,9 @@ test.describe('World navigation and open ground @features', () => {
       await expect(panel).toBeVisible({ timeout: 30_000 });
       await expect(page.locator('#agreement-panel-title')).toHaveText(title);
       await expect(panel).toHaveAttribute('data-agreement-cid', cid);
-      // The record link has done its work once the agreement is selected: the address names the
-      // selection instead (SelectionAddress), so a reload does not import and apply it again.
+      // The record link stays so reloading draws the agreement's plan as well as opening its panel.
       await expect.poll(() => page.evaluate(() => ({ path: location.pathname, named: !!new URLSearchParams(location.search).get('agreement') })))
-        .toEqual({ path: '/', named: true });
+        .toEqual({ path: `/agreements/${cid}`, named: false });
       // Its design stands on the map, and the agreement matches what it shapes there.
       await expect.poll(isApplied, { timeout: 30_000 }).toBe(true);
       await expect(panel).toHaveAttribute('data-agreement-check', 'current', { timeout: 30_000 });

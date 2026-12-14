@@ -1,6 +1,7 @@
 import { Browser, BrowserContext, Page, expect } from '@playwright/test';
 import { sampleParcels } from './mocks/parcel-data';
-import { mockAllApiRoutes } from './mocks/api-routes';
+import { mockAllApiRoutes, stubBasemapTiles } from './mocks/api-routes';
+export { stubBasemapTiles };
 import { attachSharedIndex, ensurePageIndex, fileDesign, SharedIndex } from './mocks/shared-server';
 import { waitForMapReady } from './app';
 import { selectNativeOption } from './controls';
@@ -23,14 +24,6 @@ export async function expectStatusLogged(page: Page, text: string): Promise<void
   await expect.poll(() => page.evaluate(t => (window as any).statusLogEntries().some((entry: any) => String(entry.message).includes(t)), text)).toBe(true);
 }
 
-// Basemap tiles answered locally, so a spec never waits on the tile network.
-export async function stubBasemapTiles(page: Page): Promise<void> {
-  await page.route(/https:\/\/[^/]*tile\.openstreetmap\.org\//, route => route.fulfill({
-    contentType: 'image/svg+xml',
-    body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#eee"/></svg>',
-  }));
-}
-
 // Another device opening `url`: its own browser context and storage, answered by the same index
 // (mocks/shared-server.ts) as the device that published.
 export async function openOnAnotherDevice(browser: Browser, url: string, index: SharedIndex, baseURL: string | undefined): Promise<{ context: BrowserContext; page: Page }> {
@@ -44,7 +37,6 @@ export async function openOnAnotherDevice(browser: Browser, url: string, index: 
   const page = await context.newPage();
   await mockAllApiRoutes(page);
   await attachSharedIndex(page, index);
-  await stubBasemapTiles(page);
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await waitForMapReady(page);
   return { context, page };

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { stripTypeScriptTypes } from 'node:module';
+import { instrumentControls } from '../helpers/control-source.mjs';
 
 class FakeElement {
   constructor(tagName, attrs = {}, textContent = '') {
@@ -147,6 +148,19 @@ test('pointerdown alone, drags, cancelled taps, mismatched pointers, and synthet
   recorder.dispatch('click', recorder.button, click(recorder.button, 6, 10, 10, false));
 
   assert.equal(recorder.events.filter(event => event.kind === 'clicked').length, 0);
+});
+
+test('activity links retain distinct source identities through class-only markup', async () => {
+  const html = '<button class="cb-link agent-link-clickable" data-agent-id="a">Alice</button>';
+  const { sites, code } = instrumentControls(html + html, 'index.html');
+  const buttons = Array.from(code.matchAll(/class="([^"]+)"/g), match => new FakeElement('button', { class: match[1] }, 'Alice'));
+  const recorder = await instrumentedRecorder(buttons);
+  assert.equal(buttons.length, 2);
+  recorder.dispatch('click', buttons[1], click(buttons[1], -1, 0, 0));
+  const clicks = recorder.events.filter(event => event.kind === 'clicked');
+  assert.equal(clicks.length, 1);
+  assert.deepEqual(Array.from(clicks[0].sourceIds), [sites[1].id]);
+  assert.notEqual(sites[0].id, sites[1].id);
 });
 
 test('ordinary trusted pointer click on the button is not double-counted', async () => {

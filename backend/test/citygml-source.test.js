@@ -64,8 +64,11 @@ describe('parseCityGml memory', () => {
             /(a)/.exec('a'); // V8 keeps the last regex match's input (a slice of the text) until the next match
             global.gc(); global.gc();
             console.log(JSON.stringify({ buildings: kept.length, externalMB: process.memoryUsage().external / 1048576 }));`;
+        // The runner may set both colour flags. Node warns on stderr before the probe runs.
+        const env = { ...process.env };
+        delete env.FORCE_COLOR;
         const run = spawnSync(process.execPath, ['--expose-gc', '--input-type=module', '-e', script],
-            { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8' });
+            { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', env });
         expect(run.stderr).toBe('');
         const { buildings, externalMB } = JSON.parse(run.stdout);
         expect(buildings).toBe(2);

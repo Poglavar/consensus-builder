@@ -494,6 +494,30 @@
       ]
     },
     {
+      "id": "selection.growth1",
+      "specs": [
+        "tests/growth-rule.spec.ts"
+      ]
+    },
+    {
+      "id": "selection.growth2",
+      "specs": [
+        "tests/growth-rule.spec.ts"
+      ]
+    },
+    {
+      "id": "selection.growth3",
+      "specs": [
+        "tests/growth-rule.spec.ts"
+      ]
+    },
+    {
+      "id": "selection.growthOther",
+      "specs": [
+        "tests/growth-rule.spec.ts"
+      ]
+    },
+    {
       "id": "settings.city",
       "specs": [
         "tests/world-and-ground.spec.ts"

@@ -24,6 +24,39 @@ async function openWithBuildings(page: any) {
 }
 
 test.describe('Growth rule entry points @features', () => {
+  // The other two cases below cover +2 on a building and +1 on a parcel with a shed.
+  for (const [target, choice] of [
+    ['building', 1], ['building', 3], ['building', 'Other'],
+    ['selection', 2], ['selection', 3], ['selection', 'Other'],
+  ] as const) {
+    test(`${target} growth ${choice} opens at the stated limit and saves the chosen height`, async ({ mockApi: page }) => {
+      await openWithBuildings(page);
+      if (target === 'selection') {
+        await openParcel(page, 'proposals', PARCEL_ID);
+        await page.locator('#parcel-manual-selection').click();
+        await runSelectionCommand(page, `selection.growth${choice}`);
+      } else {
+        await page.keyboard.press('Escape');
+        await clickMapPoint(page, BUILDING_POINT.lng, BUILDING_POINT.lat);
+        const label = choice === 'Other' ? 'Other…' : `+${choice}`;
+        await stackSection(page, 'built').getByRole('button', { name: `Growth: add storeys ${label}`, exact: true }).click();
+      }
+      const slider = page.locator('#additional-floors-slider');
+      await expect(page.getByRole('heading', { name: 'Growth', exact: true })).toBeFocused();
+      await expect(page.locator('#btn-blockify-done')).toBeEnabled();
+      await expect(page.locator('#blockify-rule-additional')).toBeChecked();
+      await expect(slider).toHaveValue(choice === 'Other' ? '1' : String(choice));
+      if (choice === 'Other') await slider.press('ArrowRight');
+      const addedStoreys = choice === 'Other' ? 2 : choice;
+      await expect(slider).toHaveValue(String(addedStoreys));
+      await page.locator('#btn-blockify-done').click();
+      await expect.poll(async () => (await growthDesigns(page)).filter((design: any) => design.applied).length).toBe(1);
+      const [saved] = await growthDesigns(page);
+      expect(saved.buildingProposal.parameters).toMatchObject({ limit: 'added', addedStoreys });
+      expect(saved.geometry.buildings[0].properties.height).toBe(12 + 3.5 * addedStoreys);
+    });
+  }
+
   test('a clicked building grows by the storeys its button states, or up to a total height in metres', async ({ mockApi: page }) => {
     await openWithBuildings(page);
     await page.keyboard.press('Escape');

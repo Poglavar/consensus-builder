@@ -6,11 +6,10 @@ test.describe('Map navigation @core', () => {
     await page.goto('/');
     await waitForMapReady(page);
 
-    // At least some tile images should be loaded
-    const tileCount = await page.evaluate(() => {
-      return document.querySelectorAll('.leaflet-tile-pane img').length;
-    });
-    expect(tileCount).toBeGreaterThan(0);
+    // Exercise the real Leaflet tile layer and verify the fixture image decoded.
+    const tile = page.locator('.leaflet-tile-pane img.leaflet-tile-loaded').first();
+    await expect(tile).toBeVisible();
+    await expect(tile).toHaveJSProperty('naturalWidth', 256);
   });
 
   test('zoom in programmatically increases zoom level', async ({ mockApi: page }) => {

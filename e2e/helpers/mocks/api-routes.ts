@@ -68,11 +68,24 @@ const sampleAreaMonitorsList = {
   ],
 };
 
+// One stalled raster tile can hold window.load open after the app has booted.
+// Specs with their own tile scenario can override this default with a later page.route.
+const basemapPages = new WeakSet<Page>();
+export async function stubBasemapTiles(page: Page): Promise<void> {
+  if (basemapPages.has(page)) return;
+  await page.route(/^https:\/\/(?:[abc]\.)?tile\.openstreetmap\.org\//, route => route.fulfill({
+    contentType: 'image/svg+xml',
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#eee"/></svg>',
+  }));
+  basemapPages.add(page);
+}
+
 /**
  * Install mock route handlers for all backend API endpoints.
  * Call this before navigating to the page.
  */
 export async function mockAllApiRoutes(page: Page): Promise<void> {
+  await stubBasemapTiles(page);
   await mockHealthRoute(page);
   await mockAreaMonitorsRoute(page);
   await mockParcelsRoute(page);

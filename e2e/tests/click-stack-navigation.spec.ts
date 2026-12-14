@@ -120,9 +120,9 @@ test('mobile agreement content tabs retain controls and exact plan references', 
   const stack = page.locator('#click-stack');
   const tabs = stack.locator('.click-stack__content-tabs');
   await expect(tabs.locator('[data-page="actions"]')).toHaveAttribute('aria-selected', 'true');
-  // Actions, Decisions, Input parcels, Output parcels: the plan is an action, the rule a decision term.
+  // Actions, Decisions, Input parcels, Output parcels and Money are exposed for an agreement.
   expect(await tabs.locator('[role="tab"]').evaluateAll(tabs => tabs.map(tab => (tab as HTMLElement).dataset.page).filter(page => page === 'actions' || page!.startsWith('agreement-'))))
-    .toEqual(['actions', 'agreement-decision', 'agreement-inputs', 'agreement-outputs']);
+    .toEqual(['actions', 'agreement-decision', 'agreement-inputs', 'agreement-outputs', 'agreement-money']);
   await expect(stack.locator('[data-agreement-action="plan"]')).toBeVisible();
   await tabs.locator('[data-page="agreement-inputs"]').click();
   await expect(stack.locator('[data-agreement-inspect="input"]')).toBeVisible();

@@ -35,6 +35,14 @@ export function instrumentControls(source, filename) {
     const id = `control-${hash}-${count}`;
     sites.push({ id, source: filename, line: source.slice(0, offset).split('\n').length, kind, markup: signature, interaction, controlType });
     if (kind === 'element') {
+      // The Activity log sanitizes stored HTML and retains classes, but strips
+      // instrumentation attributes. Carry the exact origin through that same filter.
+      const logClass = /\bclass=["']cb-link (?:agent|proposal)-link-clickable(?=["'])/.exec(snippet);
+      if (logClass) {
+        const at = offset + logClass.index + logClass[0].length;
+        edits.push({ start: at, end: at, value: ` ui-${id}` });
+        return;
+      }
       // The unquoted attribute contains only ASCII letters, digits and hyphens. It is safe inside
       // HTML, single/double-quoted JavaScript strings and template literals alike.
       edits.push({ start: insertion, end: insertion, value: ` data-ui-control=${id}` });

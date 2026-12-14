@@ -149,12 +149,9 @@ test.describe('Worldwide publication and city routing @core', () => {
       await device.page.goto(`/agreements/${cid}?city=new_york&reduceMotion=1`);
       await followToCity(device.page, 'zagreb', 'Zagreb');
       await expect(device.page.locator('section#agreement-panel')).toBeVisible({ timeout: 60_000 });
-      await expect.poll(() => new URL(device.page.url()).searchParams.get('agreement')).toBeTruthy();
       const arrivedUrl = new URL(device.page.url());
-      expect(arrivedUrl.pathname).toBe('/');
-      // The address names the proposed agreement by its CID, so it opens on any device; this device
-      // keeps its local copy of it.
-      expect(arrivedUrl.searchParams.get('agreement')).toBe(cid);
+      expect(arrivedUrl.pathname).toBe(`/agreements/${cid}`);
+      expect(arrivedUrl.searchParams.has('agreement')).toBe(false);
       expect(await device.page.evaluate(cid => (window as any).AgreementSync.localCopyOf(cid)?.published?.cid === cid, cid)).toBe(true);
       const panel = device.page.locator('section#agreement-panel');
       await expect(panel).toBeVisible({ timeout: 60_000 });

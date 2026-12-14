@@ -89,7 +89,13 @@ for (const key of ['borovje-official', 'borovje-blocks', 'folnegoviceva-rapska']
   expect(actual).toEqual(expected);
   expect(actual.outputs.length).toBeGreaterThan(1);
   if (key.startsWith('borovje')) {
-    const parkCid = fixture.designs.find((d: any) => d.content.title?.includes('park Z1-5')).cid;
-    expect(actual.outputs.filter((o: any) => o.producedBy === parkCid).some((o: any) => o.fromParcelIds.includes('HR-335550-4302/4'))).toBe(true);
+    // Both plans have three parks over this source parcel. The fixture derives the
+    // intersections from their geometry independently of either formation runtime.
+    const source = 'HR-335550-4302/4';
+    const parkCids = new Set(fixture.designs.filter((d: any) => d.content.goal === 'park' && d.parcelIds.includes(source)).map((d: any) => d.cid));
+    expect(parkCids.size).toBe(3);
+    for (const parkCid of parkCids) {
+      expect(actual.outputs.some((o: any) => o.producedBy === parkCid && o.fromParcelIds.includes(source))).toBe(true);
+    }
   }
 });
