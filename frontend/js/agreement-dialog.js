@@ -1133,7 +1133,14 @@
         const withEligibility = value => withCode(withStreet(withBlock(value && requiredSet(value) && eligibility.evidence ? { ...value, eligibility: eligibility.evidence } : value)));
         function renderStreet() {
             streetNode.hidden = !street.reference || !state.values.voting;
-            if (streetNode.hidden) { streetNode.replaceChildren(); return; }
+            // The street pick belongs to this editor session. Keep its checkbox and
+            // status through roster updates, even if the ballot rule is briefly unset.
+            if (streetNode.hidden) return;
+            const existing = streetNode.querySelector('[data-voting-street]');
+            if (existing) {
+                existing.checked = street.included === true;
+                return;
+            }
             const label = root.StreetPicker ? root.StreetPicker.referenceLabel(street.reference) : street.reference.name;
             streetNode.innerHTML = `<h4>${esc(t('voting.street.title', 'Street'))}</h4>`
                 + `<label class="voting-street__choice"><input type="checkbox" data-voting-street${street.included === true ? ' checked' : ''}>`

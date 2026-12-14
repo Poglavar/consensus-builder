@@ -526,8 +526,6 @@ test('a street vote names the street segment picked with Street here', async ({ 
   const editor = agreementEditor(page), roster = editor.locator('[data-voting-roster]'), named = editor.locator('.voting-street');
   await editor.getByRole('tab', { name: 'Rules', exact: true }).click();
   await editor.locator('[data-agreement-electorate][value="community"]').check();
-  await roster.locator('[data-roster-count]').fill('2');
-  await roster.locator('[data-roster-action="generate"]').click();
   // The plan claims no street code, so the rule is one held on any plan (Strong Suburbs needs its code).
   await roster.getByLabel('Ballot rule').selectOption({ label: 'Street vote — 2023 government consultation' });
   const box = named.getByRole('checkbox', { name: /Acacia Avenue · Between Mill Lane and its end · North side/ });
@@ -536,7 +534,17 @@ test('a street vote names the street segment picked with Street here', async ({ 
   const streetStatus = named.locator('[data-voting-street-status]');
   await box.uncheck();
   await expect(streetStatus).toHaveText('The vote names no street.');
-  await box.check();
+  // Changing the ballot rule refreshes the form, but must keep the street choice and announcement.
+  await roster.getByLabel('Ballot rule').selectOption({ index: 0 });
+  await expect(named).toBeHidden();
+  await roster.getByLabel('Ballot rule').selectOption({ label: 'Street vote — 2023 government consultation' });
+  await expect(streetStatus).toHaveText('The vote names no street.');
+  await roster.locator('[data-roster-count]').fill('2');
+  await roster.locator('[data-roster-action="generate"]').click();
+  await expect(roster).toContainText('2 eligible codes prepared');
+  await expect(box).not.toBeChecked();
+  await expect(streetStatus).toHaveText('The vote names no street.');
+  await box.press('Space');
   await expect(streetStatus).toHaveText(/^The vote names Acacia Avenue · Between Mill Lane and its end · North side\.$/);
   const downloaded = page.waitForEvent('download');
   await roster.locator('[data-roster-action="save"]').click();
@@ -824,7 +832,8 @@ test('a published street vote lists each compensated neighbour with its readings
   await expect(row).toContainText('Angle from the plot boundary: 19° → 48° (guide 30°), beyond a guide');
   await expect(agreementPanel(page).locator('[data-agreement-affected-multiple]')).toContainText('Compensation is 1.5× the market-value loss.');
   await expect(agreementPanel(page).locator('[data-agreement-affected-method]')).toContainText('RICS-nominated surveyor');
-  await expect(agreementPanel(page).locator('[data-agreement-affected-multiple] a')).toHaveAttribute('href', 'https://policyexchange.org.uk/wp-content/uploads/2022/10/Strong-Suburbs.pdf');
+  await followLink(page, agreementPanel(page).locator('[data-agreement-affected-multiple] a'),
+    'https://policyexchange.org.uk/wp-content/uploads/2022/10/Strong-Suburbs.pdf');
   await expect(agreementPanel(page).locator('[data-agreement-compensation-estimator]')).toBeVisible();
 });
 
