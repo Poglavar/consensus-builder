@@ -85,10 +85,21 @@ test('unknown coverage blocks initial site Park application and keeps a retryabl
   const draft = await page.evaluate(() => (window as any).proposalDraftStore.getActiveDraft());
   expect(draft.fields.site).toEqual(site);
   expect(draft.editorPayload.placement.bindingStatus).toBe('pending');
+  await page.setViewportSize({ width: 390, height: 844 });
+  const save = page.locator('#structure-geometry-editor [data-action="save"]');
+  await expect(save).toBeVisible();
+  await save.focus();
+  await expect(save).toBeFocused();
   unknown = false;
-  await page.locator('#structure-geometry-editor [data-action="save"]').click();
+  await page.keyboard.press('Enter');
   await expect.poll(() => page.evaluate(() => (window as any).proposalStorage.getAllProposals().filter((p: any) => p.applied && p.goal === 'park').length)).toBe(1);
   const saved = await page.evaluate(() => (window as any).proposalStorage.getAllProposals()[0]);
   expect(saved.site).toEqual(site);
   expect(saved.binding.coverage).toBe('partial');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await waitForMapReady(page);
+  await expect.poll(() => page.evaluate(id => {
+    const park = (window as any).proposalStorage?.getProposal(id);
+    return park?.applied && park.site;
+  }, saved.proposalId)).toEqual(site);
 });

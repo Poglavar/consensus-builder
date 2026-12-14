@@ -164,6 +164,27 @@ describe('one-click structure creation focus', () => {
         expect(paint).not.toHaveBeenCalledWith(null);
     });
 
+    it('waits for the lazy drawing editor before the site tool can reclaim the map', async () => {
+        loadInstantCreate({ lands: true });
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        globalThis.proposalDraftStore.buildProposalFromDraft.mockReturnValue(null);
+        const editor = Promise.withResolvers();
+        const opened = vi.fn();
+        install('openProposalDraftDesign', async () => {
+            await editor.promise;
+            opened();
+            return true;
+        });
+        const restoreSite = vi.fn();
+        const creation = globalThis.instantCreateProposalFromDraft('draft-park').then(restoreSite);
+        await new Promise(resolve => setImmediate(resolve));
+        expect(restoreSite).not.toHaveBeenCalled();
+        editor.resolve();
+        await creation;
+        expect(opened).toHaveBeenCalledBefore(restoreSite);
+        expect(restoreSite).toHaveBeenCalledWith(null);
+    });
+
     it('shows the serializer rejection and reopens the retained drawing without creating a record', async () => {
         const { showEphemeralMessage } = loadInstantCreate({ lands: true });
         const openProposalDraftDesign = vi.fn(async () => true);

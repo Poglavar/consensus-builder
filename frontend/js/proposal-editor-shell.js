@@ -1416,7 +1416,9 @@
             if (typeof options.onReopenFailure === 'function') options.onReopenFailure();
             else reportProposalDesignSaveFailure('proposalDrafts.errors.designEditorReopenFailed');
         };
-        Promise.resolve().then(() => global.openProposalDraftDesign(draftId)).then(opened => {
+        // The site tool restores its drawing on failure if the map is still free.
+        // Let the editor finish loading and claim the map before creation settles.
+        return Promise.resolve().then(() => global.openProposalDraftDesign(draftId)).then(opened => {
             if (!opened) {
                 reportReopenFailure();
                 return;
@@ -1432,7 +1434,6 @@
             if (refusal) reportGeometryEditFailure(refusal, error);
             else reportReopenFailure();
         }).finally(() => failedDraftReopenInFlight.delete(id));
-        return true;
     }
 
     // A building typology on a site: the design tool opens on the site's design parcels (the live
@@ -1964,7 +1965,7 @@
         try { draft = store?.getDraft?.(draftId) || null; }
         catch (error) {
             reportProposalDesignSaveFailure(error);
-            reopenFailedProposalDraftOnce(draftId, store, { commitOnFinish: true });
+            await reopenFailedProposalDraftOnce(draftId, store, { commitOnFinish: true });
             return null;
         }
         if (!draft) return null;
@@ -1985,7 +1986,7 @@
         } catch (error) {
             console.warn('[ProposalEditor] Unexpected instant-create failure; checking for a retained draft', error);
             reportProposalDesignSaveFailure(error);
-            reopenFailedProposalDraftOnce(draftId, store, { commitOnFinish: true });
+            await reopenFailedProposalDraftOnce(draftId, store, { commitOnFinish: true });
             return null;
         } finally {
             if (draft.sourceLocalProposalId) savingProposalSources.delete(String(draft.sourceLocalProposalId));
@@ -2017,7 +2018,7 @@
         if (Object.keys(autoFields).length) {
             store.updateDraft(draftId, { fields: autoFields }, { recordHistory: false });
         }
-        const keepAsDraft = (reason = '') => {
+        const keepAsDraft = async (reason = '') => {
             // There are no drafts: a drawing that cannot become an object is reopened in the
             // drawing tool so the user can fix it, with a loud message saying WHY it failed.
             const base = tDraft('proposalDrafts.keptAsDraft', 'Could not create the object — the drawing has been reopened so you can fix it.');
@@ -2025,7 +2026,7 @@
             console.error('[ProposalEditor] instantCreate failed:', reason || '(no reason)');
             if (typeof global.showEphemeralMessage === 'function') global.showEphemeralMessage(message, 7000, 'error');
             if (typeof global.updateStatus === 'function') global.updateStatus(message);
-            reopenFailedProposalDraftOnce(draftId, store, {
+            await reopenFailedProposalDraftOnce(draftId, store, {
                 commitOnFinish: true,
                 onReopenFailure: () => {
                     // Refusing to reopen is not a reason to destroy the retained drawing. Say so
@@ -2080,9 +2081,9 @@
         const editSource = draft.sourceLocalProposalId ? (global.proposalStorage?.getProposal?.(draft.sourceLocalProposalId) || null) : null;
         const inPlaceSource = !proposal.roadProposal?.definition
             && global.ProposalLineage?.editsInPlace?.(editSource) === true ? editSource : null;
-        const keepEditing = message => {
+        const keepEditing = async message => {
             if (typeof global.updateStatus === 'function') global.updateStatus(message);
-            reopenFailedProposalDraftOnce(draftId, store, { commitOnFinish: true });
+            await reopenFailedProposalDraftOnce(draftId, store, { commitOnFinish: true });
             return null;
         };
         // A single-building design is one building on one connected piece of ground
