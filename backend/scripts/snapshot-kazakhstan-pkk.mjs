@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHttpsJsonFetch } from '../parcels/https-json-fetch.js';
 import { snapshotFileName } from '../parcels/kazakhstan-pkk-snapshot.js';
 import { kazakhstanPkkLayerEndpoint } from '../parcels/kazakhstan-pkk-source.js';
@@ -59,7 +59,7 @@ async function readPage(fetchJson, districtId, startIndex) {
     }
 }
 
-async function snapshotDistrict(fetchJson, districtId, { outDir, gapMs }) {
+export async function snapshotDistrict(fetchJson, districtId, { outDir, gapMs }) {
     const work = path.join(outDir, 'work', `district-${districtId}`);
     fs.mkdirSync(work, { recursive: true });
     const pageFile = index => path.join(work, `page-${String(index).padStart(4, '0')}.json`);
@@ -121,4 +121,5 @@ async function main() {
     process.exit(failed.length ? 1 : 0);
 }
 
-main();
+// Runs only as a command; tests import the functions above.
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main();

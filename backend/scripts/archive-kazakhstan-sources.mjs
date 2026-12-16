@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHttpsJsonFetch } from '../parcels/https-json-fetch.js';
 import { kazakhstanPkkLayerEndpoint } from '../parcels/kazakhstan-pkk-source.js';
 
@@ -69,7 +69,7 @@ async function readText(fetchJson, url, headers, label) {
 }
 
 // A cadastre district view, paged by gid. Its capture time is the provider's own timeStamp.
-function pkkItem(layer, districtId) {
+export function pkkItem(layer, districtId) {
     const headers = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://map.gov4c.kz/egkn/', Accept: 'application/json' };
     return {
         name: `${layer} district ${districtId}`,
@@ -93,7 +93,7 @@ function pkkItem(layer, districtId) {
 // A catalogued ArcGIS layer, paged by objectid in WGS84, without personal fields, kept as the Esri JSON
 // features it serves (not every server offers GeoJSON). It reports no capture time, so the archive
 // records when it was fetched (fetchedAt), named as such.
-async function arcgisItem(fetchJson, sourceId) {
+export async function arcgisItem(fetchJson, sourceId) {
     const descriptor = JSON.parse(fs.readFileSync(CATALOG, 'utf8')).sources.find(source => source.id === sourceId);
     if (descriptor?.adapter !== 'arcgis') throw new Error(`${sourceId} is not an ArcGIS source in the catalog`);
     const headers = { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' };
@@ -118,7 +118,7 @@ async function arcgisItem(fetchJson, sourceId) {
     };
 }
 
-async function archive(fetchJson, item, { outDir, gapMs }) {
+export async function archive(fetchJson, item, { outDir, gapMs }) {
     const work = path.join(outDir, 'work', item.work);
     fs.mkdirSync(work, { recursive: true });
     const pageFile = index => path.join(work, `page-${String(index).padStart(4, '0')}.json`);
@@ -180,4 +180,5 @@ async function main() {
     process.exit(failed.length ? 1 : 0);
 }
 
-main();
+// Runs only as a command; tests import the functions above.
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main();
