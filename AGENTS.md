@@ -68,3 +68,9 @@ backend changes or uploads; a verified production API may serve read-only source
 Copy the complete tested URL into the final response. Do not shorten it by dropping `backend`,
 `city`, or other required query parameters. Check the final link itself, not just the browser URL
 used during testing. See [docs/development.md](docs/development.md#verified-local-preview-links).
+
+## Project rules
+
+- The frontend works off a single data interface. A new data source adapts to it through an adapter in the data-source layer; the frontend never adapts to a source's idiosyncrasies.
+- GeoJSON sent to the UI is WGS84 `[lng, lat]`; HTRS96 geometries stay in caches only (`convertGeoJSON`, `htrs96ToWGS84`, `wgs84ToHTRS96`).
+- Cross-module signals are `CustomEvent`s (`parcelDataLoaded`, `buildingsLayerUpdated`, …), not direct coupling.
