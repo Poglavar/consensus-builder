@@ -249,20 +249,39 @@ adapter, and the agreement can check anchors and records it owns without cross-p
 
 **EVM** (`blockchain/contracts/`, Foundry):
 
-- **`ParcelAnchor`** (new) replaces `ParcelNFT.sol`: `anchor(parcelId, metadataURI)` and
-  `anchorBatch(...)`, a mapping from `keccak256(parcelId)` to `{ metadataURI, anchoredAt, anchoredBy }`,
-  no owner, no transfer, `count()` / `at(i)` for readers. The ENS offchain resolver keeps resolving
-  parcel names (`contracts/ens/`), reading this contract instead.
-- **`RecordRegistry`** (new): a non-transferable ERC-721 (`_update` reverts on transfer) with
-  `tokenId = uint256(sha256(cid))`, `mint(kind, cid, tokenURI)` to the minter so wallets show it,
-  `ERC721Enumerable` for readers. (Open question 1 decides whether it is a token at all.)
-- **`Agreement`** (new): the Solana program's lifecycle in Solidity: `create(cid, lens, payout,
-  deadline, required)` keyed by `keccak256(sponsor, cid)`, `fund` by the sponsor, `attest(uid)`
-  checking an EAS `AgreementDecision` attestation by the named lens (the `IEAS` interface and
-  `MockEAS` that `ProposalNFT.sol` used already exist), `execute`, `cancel`, `expire`; escrow in the
-  native token. `ProposalNFT.sol` is retired.
-- Deployments: Base Sepolia (84532) and Sepolia (11155111) as `frontend/contracts/addresses.json`
-  lists today; the local Hardhat chain (31337) for tests. Mainnet choice is open.
+User decisions of 2026-12-17 for EVM (the port of the archived `archive/blockchains-update` work onto
+the current agreement model):
+
+1. **Chains:** Base Sepolia (84532) only, plus a local anvil chain (31337) for tests. Base is the EVM
+   mainnet, after the legal review. Sepolia is dropped.
+2. **Contributions** are held inside the `Agreement` contract (`contribute`, refunds pulled after a
+   cancel or expiry); no separate pledge contract and no soft pledges on EVM.
+3. **A lens member confirms from its own wallet in one transaction:** an EAS attestation whose schema
+   resolver is the `Agreement` contract records the confirmation and executes when it can.
+4. **The plan's CID hash** is stored on each agreement, as on Solana.
+5. **Markets:** only "executed by the deadline" markets on EVM.
+6. **Apartment rounds, property offers, homebuyer and society agents** stay Solana-only.
+7. **EAS** stays the attestation service on EVM.
+8. **No design or plan records** on EVM, as on Solana.
+
+- **`Agreement`** (`blockchain/contracts/Agreement.sol`, Forge tests in `forge-test/Agreement.t.sol`
+  against the real EAS): the Solana program's lifecycle in Solidity, keyed by
+  `keccak256(abi.encode(sponsor, cid))`. `create(cid, planCid, lenses, lensThreshold, deadline,
+  openGround, requiredWei, payout, fundingToken, requiredFunding)` with the same validation as Solana
+  (0-8 distinct lens members, threshold 1..members or no lens only with a target, mandatory future
+  deadline); `fund` by the sponsor (native token); `contribute` by anyone (the ERC-20 named at
+  create), the target confirmed by the contribution that reaches it; `execute` (permissionless: escrow
+  to `payout`, contributions to the sponsor, as `release_donations` does on Solana); `cancel` (the
+  sponsor, no decision recorded); `expire` (anyone, after the deadline); `refundContribution`.
+  `agreementsForPlan(sha256(planCid))` lists a plan's agreements without a server.
+- **AgreementDecision-v1 on EAS**: `string agreementCid, address sponsor, string decision, string
+  evidenceRef, uint64 sourceObservedAt`, registered not revocable with the `Agreement` contract as
+  resolver, so its uid is `keccak256(abi.encodePacked(schema, agreement, false))` and a redeployed
+  contract needs a new registration. Each lens member's attestation counts once; the one that completes
+  the threshold (with any target met) is the decision's evidence and executes the agreement when the
+  escrow suffices. A payout that cannot receive leaves the agreement Satisfied for a later `execute`.
+- `ParcelNFT.sol`, `ProposalNFT.sol` and their Sepolia/Base Sepolia deployments are retired when the
+  EVM agreement panel lands (port step 4).
 
 Programs and contracts that reach a mainnet are immutable and open source (decision of 2026-10-09),
 so every account layout above is final at that deploy; devnet and testnet carry the iteration.
@@ -297,35 +316,31 @@ mock API and a local validator), then docs and the vocabulary entries it changes
    order and gate; the mint checklist for designs, plans and agreements including parcel anchoring;
    Flow 4 in the Share dialog; the MCP tools. Done when a design drawn in
    a browser with no `backend` is minted and later listed by the index.
-3. **R3, EVM anchors, registry and reader.** `ParcelAnchor`, `RecordRegistry`, the EVM adapter and
-   the Chain read source on Base Sepolia; the ENS resolver repointed. Done when R1 and R2's checks pass with an
-   EVM wallet for designs and plans.
-4. **R4, EVM agreements.** The `Agreement` contract, EAS attestation by the lens, escrow, the
-   agreement panel's actions on EVM. Done when an agreement proposed with an EVM wallet executes on
-   Base Sepolia from a lens attestation.
-
-Sizes, as estimates to be revised when each starts: R1 about two days, R2 about a week, R3 three to
-four days, R4 about a week; R4 is the only new money-holding contract.
+3. **EVM port** (branch `evm-port`; the archived branch's code is reused where it still fits), one
+   commit per step:
+   1. `Agreement` contract with lens sets, contributions and the EAS resolver. Built.
+   2. Chain-qualified addresses (`eip155:<chainId>:<address>`) in the agreement, lens and index validators.
+   3. Lens members on EVM: one identity with an address per chain, the EVM address proven by an
+      EIP-191 signature; the lens-member process attests through EAS.
+   4. The agreement panel on EVM (create, fund, contribute, confirm as lens member, execute, cancel,
+      expire); `ParcelNFT`/`ProposalNFT` retired.
+   5. Index, lifecycle job and land events for EVM agreements.
+   6. Parcel anchors on EVM (`ParcelAnchor`), so every input parcel is anchored before a mint.
+   7. Agent and MCP tools (`ugt_mint_agreement` with a chain id).
+   8. Market contracts on Gnosis Conditional Tokens and its LMSR market maker, "executed by the
+      deadline" only.
+   9. Markets in the Bets sheet and for agents.
+   10. Base Sepolia deploy and one live cycle (needs the user's yes: a public deploy and prod
+       process settings).
 
 ## Open questions
 
-1. **Wallet-visible NFTs or plain records?** A design or plan record as a plain program account /
-   registry entry is cheapest and simplest; as a token (Metaplex Core on Solana, the soulbound
-   ERC-721 above on EVM) it shows in wallets with its image, for a little more rent and gas and a
-   metadata object per mint. The record's meaning is the same either way.
-2. **Which EVM mainnet**, when the time comes; Base is the working assumption because the testnet
-   deployments are there.
-3. **The lens on EVM.** Lens members attest with Solana keys today (SAS). R4 needs each member to
-   hold an EVM key and attest through EAS, or a cross-chain attestation; this is a lens-model change.
-4. **Plan records at all?** A plan is addressable by CID without a record. The record adds a
-   timestamp and a place to find plans on chain; if that is not wanted, plans are read through the
-   agreements that name them and R2 shrinks.
-5. **Anchors checked by the program?** Freedom to rewrite makes it possible: the agreement commits a
+1. **Anchors checked by the program?** Freedom to rewrite makes it possible: the agreement commits a
    Merkle root of its input parcel ids, `bind_parcels` takes a batch of anchor accounts with proofs,
    and `fund` / `execute` refuse until every input is bound. It makes "every party has an inbox" a
    chain fact instead of a browser check, at the cost of more transactions per agreement and a
    Merkle codec in both clients. The plan above keeps the browser guard until this is decided.
-6. **Anchors for input parcels of a non-binding agreement.** A community vote names parcels but
+2. **Anchors for input parcels of a non-binding agreement.** A community vote names parcels but
    moves nothing and is never minted today; it stays off chain unless a reason to mint it appears.
 
 ## Vocabulary entries this changes when implemented
