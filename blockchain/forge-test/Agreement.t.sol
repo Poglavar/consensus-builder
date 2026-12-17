@@ -262,17 +262,19 @@ contract AgreementTest {
         }));
     }
 
-    function test_aPayoutThatCannotReceiveLeavesTheAgreementSatisfied() public {
+    function test_aPayoutThatCannotReceiveRefusesTheFinalConfirmation() public {
         RefusesEther refuser = new RefusesEther();
         vm.prank(sponsor);
         bytes32 key = agreement.create{ value: 1 ether }(CID, PLAN, _lenses1(), 1, uint64(block.timestamp + 1 days), false, 0, payable(address(refuser)), address(0), 0);
+        vm.expectRevert(Agreement.PayoutFailed.selector);
         _confirm(lensA);
         Agreement.Record memory a = agreement.get(key);
-        assertEq(a.decision, agreement.DECISION_SATISFIED());
-        assertEq(a.status, agreement.STATUS_ACTIVE());
-        assertEq(a.escrowWei, 1 ether);
-        vm.expectRevert(Agreement.PayoutFailed.selector);
-        agreement.execute(key);
+        assertEq(a.decision, agreement.DECISION_PENDING());
+        assertEq(a.lensConfirmed, 0);
+        uint256 before = sponsor.balance;
+        vm.prank(sponsor);
+        agreement.cancel(key);
+        assertEq(sponsor.balance, before + 1 ether);
     }
 
     function test_createValidation() public {

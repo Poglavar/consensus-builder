@@ -196,6 +196,11 @@ contract Agreement is SchemaResolver {
         Record storage a = _active(key);
         if (a.decision != DECISION_SATISFIED) revert DecisionPending();
         if (a.escrowWei < a.requiredWei) revert EscrowShort(a.escrowWei, a.requiredWei);
+        _execute(key, a);
+    }
+
+    /// The payout of a satisfied agreement whose escrow suffices.
+    function _execute(bytes32 key, Record storage a) private {
         uint256 amount = a.escrowWei;
         uint256 released = a.contributed;
         a.escrowWei = 0;
@@ -354,12 +359,15 @@ contract Agreement is SchemaResolver {
         return true;
     }
 
-    /// Executes when it can; a payout that cannot receive leaves the agreement Satisfied for a later
-    /// `execute`, never refusing the confirmation or contribution that satisfied it.
+    /// Executes in the transaction that satisfied the agreement when the escrow already suffices;
+    /// otherwise it waits for `fund` and `execute`. Not wrapped in try/catch: a wallet's gas estimate
+    /// would then pick a limit at which the inner payout runs out of gas and is silently skipped. A
+    /// payout that cannot receive therefore refuses the final confirmation (or contribution), and the
+    /// agreement stays pending until the sponsor cancels it or it expires, as the Solana program's
+    /// bundled attest+execute does.
     function _tryExecute(bytes32 key) private {
         Record storage a = _agreements[key];
-        if (a.escrowWei < a.requiredWei) return;
-        try this.execute(key) {} catch {}
+        if (a.escrowWei >= a.requiredWei) _execute(key, a);
     }
 
     function _memberBit(Record storage a, address member) private view returns (uint8) {

@@ -279,7 +279,9 @@ the current agreement model):
   resolver, so its uid is `keccak256(abi.encodePacked(schema, agreement, false))` and a redeployed
   contract needs a new registration. Each lens member's attestation counts once; the one that completes
   the threshold (with any target met) is the decision's evidence and executes the agreement when the
-  escrow suffices. A payout that cannot receive leaves the agreement Satisfied for a later `execute`.
+  escrow suffices. There is no try/catch around that execution (a wallet's gas estimate would let it
+  fail silently), so a payout that cannot receive refuses the final confirmation and the agreement
+  stays pending until it is cancelled or expires.
 - `ParcelNFT.sol`, `ProposalNFT.sol` and their Sepolia/Base Sepolia deployments are retired when the
   EVM agreement panel lands (port step 4).
 
@@ -318,7 +320,8 @@ mock API and a local validator), then docs and the vocabulary entries it changes
    a browser with no `backend` is minted and later listed by the index.
 3. **EVM port** (branch `evm-port`; the archived branch's code is reused where it still fits), one
    commit per step:
-   1. `Agreement` contract with lens sets, contributions and the EAS resolver. Built.
+   1. `Agreement` contract with lens sets, contributions and the EAS resolver
+      (`blockchain/scripts/deploy-agreement.sh`). Built; deployed and settled on a local anvil chain.
    2. Chain-qualified addresses (`eip155:<chainId>:<address>`) in the agreement, lens and index validators.
    3. Lens members on EVM: one identity with an address per chain, the EVM address proven by an
       EIP-191 signature; the lens-member process attests through EAS.
@@ -328,7 +331,8 @@ mock API and a local validator), then docs and the vocabulary entries it changes
    6. Parcel anchors on EVM (`ParcelAnchor`), so every input parcel is anchored before a mint.
    7. Agent and MCP tools (`ugt_mint_agreement` with a chain id).
    8. Market contracts on Gnosis Conditional Tokens and its LMSR market maker, "executed by the
-      deadline" only.
+      deadline" only (`AgreementMarkets`, `AgreementOutcomeReporter`,
+      [README](../blockchain/contracts/README-agreement-markets.md)). Built; tested on the local chain.
    9. Markets in the Bets sheet and for agents.
    10. Base Sepolia deploy and one live cycle (needs the user's yes: a public deploy and prod
        process settings).
