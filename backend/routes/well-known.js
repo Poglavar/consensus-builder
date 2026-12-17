@@ -199,16 +199,31 @@ const INDEX_AGREEMENT_BODY = {
     }
 };
 
+// An agreement is minted on its sponsor's chain: a Solana sponsor's on devnet, an EVM sponsor's at the
+// Agreement contract of a chain listed in contracts/addresses.json.
 const ONCHAIN_BODY = {
-    type: 'object',
-    required: ['chain', 'cluster', 'account'],
-    additionalProperties: false,
-    properties: {
-        chain: { type: 'string', enum: ['solana'] },
-        cluster: { type: 'string', enum: ['devnet'] },
-        account: { type: 'string', description: 'The agreement account: PDA ["agreement", sponsor, sha256(cid)] under the agreement program.' },
-        signature: { type: ['string', 'null'], description: 'The create transaction\'s signature.' }
-    }
+    oneOf: [{
+        type: 'object',
+        required: ['chain', 'cluster', 'account'],
+        additionalProperties: false,
+        properties: {
+            chain: { type: 'string', enum: ['solana'] },
+            cluster: { type: 'string', enum: ['devnet'] },
+            account: { type: 'string', description: 'The agreement account: PDA ["agreement", sponsor, sha256(cid)] under the agreement program.' },
+            signature: { type: ['string', 'null'], description: 'The create transaction\'s signature.' }
+        }
+    }, {
+        type: 'object',
+        required: ['chain', 'chainId', 'contract', 'account'],
+        additionalProperties: false,
+        properties: {
+            chain: { type: 'string', enum: ['evm'] },
+            chainId: { type: 'string', description: 'The EVM chain id in decimal, e.g. 84532 for Base Sepolia.' },
+            contract: { type: 'string', description: 'The chain\'s Agreement contract.' },
+            account: { type: 'string', description: 'The agreement key: keccak256(abi.encode(sponsor, cid)), Agreement.keyOf.' },
+            signature: { type: ['string', 'null'], description: 'The create transaction\'s hash.' }
+        }
+    }]
 };
 
 export function buildOpenApi(base, env) {
@@ -468,16 +483,16 @@ export function buildOpenApi(base, env) {
             },
             '/agreements/{cid}/onchain': {
                 post: {
-                    summary: 'Record the chain account an agreement was minted as: the server reads the account (it must be the PDA of the agreement\'s sponsor and CID) and the signature on its own RPC. Needs an Origin header of the app',
+                    summary: 'Record the chain account an agreement was minted as, on its sponsor\'s chain: the server reads the account (on Solana the PDA of the agreement\'s sponsor and CID, on EVM the Agreement key of both) and the signature on its own RPC. Needs an Origin header of the app',
                     operationId: 'recordAgreementOnchain',
                     parameters: [{ name: 'cid', in: 'path', required: true, schema: { type: 'string' } }],
                     requestBody: { required: true, content: { 'application/json': { schema: ONCHAIN_BODY } } },
                     responses: {
                         201: { description: 'The agreement row with onchain, first record.' },
                         200: { description: 'The agreement row with onchain refreshed.' },
-                        400: { description: 'onchain-account-mismatch, onchain-signature-mismatch, unsupported-chain or unsupported-cluster.' },
+                        400: { description: 'onchain-account-mismatch, onchain-contract-mismatch, onchain-signature-mismatch, unsupported-chain (an EVM chain without an Agreement contract) or unsupported-cluster.' },
                         404: { description: 'agreement-not-found, or onchain-account-missing (not visible yet: ask again).' },
-                        409: { description: 'onchain-signature-not-found (not visible yet), onchain-recorded-elsewhere, onchain-cid-mismatch, onchain-sponsor-mismatch or onchain-not-agreement.' },
+                        409: { description: 'onchain-signature-not-found (not visible yet), onchain-recorded-elsewhere, onchain-chain-mismatch (the sponsor is a wallet of the other chain), onchain-cid-mismatch, onchain-sponsor-mismatch, onchain-not-agreement, or a crowdfunding term the account does not carry.' },
                         422: { description: 'not-binding: only a binding owners\' agreement is minted; no-sponsor: the agreement names no sponsor wallet.' }
                     }
                 }

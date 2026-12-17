@@ -1322,7 +1322,7 @@ The provenance of a lifecycle claim: an observed matching chain state or event, 
 
 ### Chain agreement account
 
-The agreement program account identified by network, program, sponsor and agreement CID. On Solana its address is derived from the sponsor and the hash of the CID; the account is separate from the published agreement content. It also holds the hash of the plan CID its sponsor named at minting, by which every account naming a plan can be listed from the chain alone; that hash is the sponsor's claim, which a reader confirms against the agreement content's `planCid`. An account under a retired agreement program reads as unminted.
+The agreement's account on its sponsor's chain, identified by network, program or contract, sponsor and agreement CID. On Solana its address is derived from the sponsor and the hash of the CID; on an EVM chain it is the record of that chain's Agreement contract at the key `keccak256(abi.encode(sponsor, CID))`. The index names it the same way on both (`onchain.account`), and the account is separate from the published agreement content. It also holds the hash of the plan CID its sponsor named at minting, by which every account naming a plan can be listed from the chain alone; that hash is the sponsor's claim, which a reader confirms against the agreement content's `planCid`. An account under a retired agreement program reads as unminted.
 
 ### Minting
 

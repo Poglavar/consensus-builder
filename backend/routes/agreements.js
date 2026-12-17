@@ -32,6 +32,9 @@ import { setupVotingRoutes } from '../agreements/voting.js';
 import {
     AGREEMENT_CLUSTERS, AGREEMENT_STATUS_SQL, agreementAccountOf, createAgreementChain, isSignature, onchainFromAccount, refreshOnchain, writeOnchain
 } from '../agreements/onchain.js';
+import {
+    createEvmAgreementChain, evmAgreementKeyOf, isEvmTransactionHash, onchainFromEvmRecord, refreshEvmOnchain
+} from '../agreements/onchain-evm.js';
 
 const require = createRequire(import.meta.url);
 const approval = require('../../frontend/js/proposals/approval.js');
@@ -40,6 +43,7 @@ const apartmentClient = require('../../frontend/js/solana/pledge-client.js').con
 const communityDidWeb = require('../../frontend/js/community/did-web.js');
 const communityVoting = require('../../frontend/js/community/voting.js');
 const cityMoney = require('../../frontend/js/city-money.js');
+const lensCore = require('../../frontend/js/lens-core.js');
 
 export const AGREEMENT_TABLE = 'consensus.agreement';
 export const AGREEMENT_SCHEMA = agreementRecord.PUBLISHED_SCHEMA;
@@ -373,12 +377,36 @@ const send = (res, status, body) => {
     return res.status(status).json(body);
 };
 
+// The immutable terms an investor-funding agreement's chain account must carry, read alike on both
+// chains: payout to the sponsor, the rule's lens and threshold, the published contribution target in
+// the chain's USDC (the chain checks the target itself, so it must be the agreement's), the published
+// deadline (decoded deadlines are safe-integer Unix seconds), and, investor funding being USDC-only and
+// land-free, no native execution escrow (a BigInt) and no open ground. null when it carries them, else
+// { code, error }, the error continuing "Account <key> …".
+function investorTermsRefusal(content, account, { usdc, fundingToken, requiredNative }) {
+    if (!lensCore.sameKey(account.payout, content.sponsor)) return { code: 'onchain-payout-mismatch', error: `pays ${account.payout}, not the agreement sponsor.` };
+    const lenses = content.rule.lens;
+    const threshold = agreementRecord.lensThresholdOf(content.rule);
+    if (account.lenses.length !== lenses.length || account.lenses.some((key, index) => !lensCore.sameKey(key, lenses[index])) || account.lensThreshold !== threshold) {
+        return { code: 'onchain-lens-mismatch', error: `names lens ${account.lenses.join(', ') || '(none)'} with threshold ${account.lensThreshold}, not the agreement lens ${lenses.join(', ') || '(none)'} with threshold ${threshold}.` };
+    }
+    if (!usdc || !lensCore.sameKey(fundingToken, usdc) || account.requiredFunding !== BigInt(content.funding.targetUsdcAtomic)) {
+        return { code: 'onchain-funding-target-mismatch', error: 'has a different funding target from the agreement.' };
+    }
+    if (account.deadline !== Math.floor(Date.parse(content.deadline) / 1000)) return { code: 'onchain-deadline-mismatch', error: 'has a different deadline from the agreement.' };
+    if (requiredNative !== 0n) return { code: 'onchain-native-escrow-mismatch', error: 'requires a native execution escrow, but investor funding requires none.' };
+    if (account.openGround !== false) return { code: 'onchain-open-ground-mismatch', error: 'records open ground, but investor funding is land-free.' };
+    return null;
+}
+
 /**
  * POST /agreements, GET /agreements/:cid, GET /agreements, the decision relay under
  * /agreements/:cid/decisions and the chain account at POST /agreements/:cid/onchain.
  * @param deps { pool, thumbnailQueue?, baseUrl?, pinBytes?, decisionStore?, now?, uploadRateLimiter?,
- *   agreementChain?, reportStore?, reportPinBytes? } (routes/content-routes.js); agreementChain(cluster) gives the account reader of a
- *   cluster (agreements/onchain.js createAgreementChain by default)
+ *   agreementChain?, evmAgreementChain?, reportStore?, reportPinBytes? } (routes/content-routes.js); agreementChain(cluster)
+ *   gives the account reader of a cluster (agreements/onchain.js createAgreementChain by default),
+ *   evmAgreementChain(chainId) the Agreement reader of an EVM chain (agreements/onchain-evm.js
+ *   createEvmAgreementChain by default; it throws code 'unsupported-chain' for a chain without one)
  */
 export function setupAgreementsRoute(app, deps) {
     const { pool } = deps;
@@ -388,6 +416,11 @@ export function setupAgreementsRoute(app, deps) {
     const agreementChain = deps.agreementChain || (cluster => {
         if (!chains.has(cluster)) chains.set(cluster, createAgreementChain({ cluster }));
         return chains.get(cluster);
+    });
+    const evmChains = new Map();
+    const evmAgreementChain = deps.evmAgreementChain || (chainId => {
+        if (!evmChains.has(chainId)) evmChains.set(chainId, createEvmAgreementChain({ chainId }));
+        return evmChains.get(chainId);
     });
 
     const readPlan = async cid => (await pool.query(`SELECT cid, content FROM ${PLAN_TABLE} WHERE cid = $1`, [cid])).rows[0] || null;
@@ -614,30 +647,47 @@ export function setupAgreementsRoute(app, deps) {
         }
     });
 
-    // The index learns the chain: { chain: 'solana', cluster, account, signature? } after the sponsor
-    // minted the agreement, which must be a binding owners' agreement (rule.binding: only those are
-    // minted). The account must be the one the agreement's sponsor and CID derive; it is
-    // read and decoded, its CID and authority checked, and `onchain` written. Once written only what the
-    // chain moves (status, decision, escrow, executedAt, the observation) changes; the signature, a
-    // transaction that succeeded and names the account, is kept once it verifies.
+    // The index learns the chain after the sponsor minted the agreement, which must be a binding owners'
+    // or investor-funding agreement (only those are minted), on its sponsor's chain: { chain: 'solana',
+    // cluster, account, signature? } for a Solana sponsor, { chain: 'evm', chainId, contract, account
+    // (the Agreement key), signature? (a transaction hash) } for an EVM one. The account must be the one
+    // the agreement's sponsor and CID derive (on EVM, at the chain's Agreement contract); it is read and
+    // decoded, its CID and sponsor checked (and an investor round's immutable terms), and `onchain`
+    // written. Once written only what the chain moves (status, decision, escrow, contributions,
+    // executedAt, the observation) changes; the signature, a transaction that succeeded and names the
+    // account, is kept once it verifies.
     // → 201 the row (first record), 200 the row (refreshed).
     app.post('/agreements/:cid/onchain', async (req, res) => {
         const cid = String(req.params.cid || '');
         if (!isCid(cid)) return send(res, 400, { error: 'Not an agreement CID.', code: 'invalid-cid' });
         const body = req.body;
-        if (!isPlainObject(body) || Object.keys(body).some(key => !['chain', 'cluster', 'account', 'signature'].includes(key))
-            || typeof body.account !== 'string') {
-            return send(res, 400, { error: 'Body must be { chain, cluster, account, signature? }.', code: 'bad-request' });
+        const evm = isPlainObject(body) && body.chain === 'evm';
+        const fields = evm ? ['chain', 'chainId', 'contract', 'account', 'signature'] : ['chain', 'cluster', 'account', 'signature'];
+        if (!isPlainObject(body) || Object.keys(body).some(key => !fields.includes(key)) || typeof body.account !== 'string') {
+            return send(res, 400, { error: 'Body must be { chain: \'solana\', cluster, account, signature? } or { chain: \'evm\', chainId, contract, account, signature? }.', code: 'bad-request' });
         }
-        if (body.chain !== 'solana') return send(res, 400, { error: 'chain must be solana.', code: 'unsupported-chain' });
-        if (!Object.hasOwn(AGREEMENT_CLUSTERS, body.cluster)) {
+        if (!evm && body.chain !== 'solana') return send(res, 400, { error: 'chain must be solana or evm.', code: 'unsupported-chain' });
+        let chain;
+        if (evm) {
+            try {
+                chain = evmAgreementChain(String(body.chainId ?? ''));
+            } catch (error) {
+                if (error?.code === 'unsupported-chain' || error?.code === 'no-rpc') return send(res, 400, { error: error.message, code: 'unsupported-chain' });
+                console.error(`[${new Date().toISOString()}] Error in POST /agreements/${cid}/onchain:`, error);
+                return res.status(500).json({ error: 'Internal server error' });
+            }
+            if (!lensCore.sameKey(body.contract, chain.contract)) {
+                return send(res, 400, { error: `The Agreement contract on ${chain.name} is ${chain.contract}, not ${body.contract}.`, code: 'onchain-contract-mismatch', expected: chain.contract });
+            }
+        } else if (!Object.hasOwn(AGREEMENT_CLUSTERS, body.cluster)) {
             return send(res, 400, { error: `cluster must be one of ${Object.keys(AGREEMENT_CLUSTERS).join(', ')}.`, code: 'unsupported-cluster' });
         }
         // null and absent alike: no transaction reported.
         const signature = body.signature ?? null;
-        if (signature !== null && !isSignature(signature)) {
-            return send(res, 400, { error: 'signature must be a base58 transaction signature, or null.', code: 'bad-request' });
+        if (signature !== null && !(evm ? isEvmTransactionHash(signature) : isSignature(signature))) {
+            return send(res, 400, { error: `signature must be ${evm ? 'a transaction hash' : 'a base58 transaction signature'}, or null.`, code: 'bad-request' });
         }
+        const where = evm ? chain.name : body.cluster;
         try {
             const row = await loadAgreement(pool, cid);
             if (!row) return send(res, 404, { error: 'Agreement not found', code: 'agreement-not-found' });
@@ -646,91 +696,76 @@ export function setupAgreementsRoute(app, deps) {
                 return send(res, 422, { error: 'Only a binding owners or investor-funding agreement is minted; this one does not bind.', code: 'not-binding' });
             }
             const sponsor = row.content?.sponsor ?? null;
-            const expected = agreementAccountOf(cid, sponsor);
-            if (!expected) {
+            const family = lensCore.keyFamily(sponsor);
+            if (!family) {
                 return send(res, 422, { error: 'The agreement names no sponsor wallet, so it has no chain account.', code: 'no-sponsor' });
             }
-            if (body.account !== expected) {
+            if (family !== body.chain) {
+                return send(res, 409, { error: `The agreement's sponsor is ${family === 'evm' ? 'an EVM' : 'a Solana'} wallet, so it is minted on that chain.`, code: 'onchain-chain-mismatch' });
+            }
+            const expected = evm ? evmAgreementKeyOf(cid, sponsor) : agreementAccountOf(cid, sponsor);
+            if (evm ? body.account.toLowerCase() !== expected : body.account !== expected) {
                 return send(res, 400, {
                     error: `The agreement's account is ${expected} (its sponsor and CID), not ${body.account}.`,
                     code: 'onchain-account-mismatch', expected
                 });
             }
-            if (row.onchain && (row.onchain.cluster !== body.cluster || row.onchain.account !== expected)) {
-                return send(res, 409, { error: `The agreement is recorded on ${row.onchain.cluster} as ${row.onchain.account}.`, code: 'onchain-recorded-elsewhere' });
+            const stored = row.onchain;
+            if (stored && (stored.chain !== body.chain || stored.account !== expected
+                || (evm ? stored.chainId !== chain.chainId || !lensCore.sameKey(stored.contract, chain.contract) : stored.cluster !== body.cluster))) {
+                return send(res, 409, { error: `The agreement is recorded on ${stored.cluster || `EVM chain ${stored.chainId}`} as ${stored.account}.`, code: 'onchain-recorded-elsewhere' });
             }
 
-            const chain = agreementChain(body.cluster);
+            chain ??= agreementChain(body.cluster);
             let read;
             let touch = null;
             try {
                 read = await chain.readAccount(expected);
-                if (!read.problem && signature !== null && !row.onchain?.signature) {
+                if (!read.problem && signature !== null && !stored?.signature) {
                     touch = await chain.transactionTouches(signature, expected);
                 }
             } catch (error) {
-                console.error(`[${new Date().toISOString()}] POST /agreements/${cid}/onchain could not read ${body.cluster}:`, error);
-                return send(res, error?.code === 'rpc-wrong-cluster' ? 503 : 502, { error: `The ${body.cluster} RPC could not be read.`, code: 'chain-unavailable' });
+                console.error(`[${new Date().toISOString()}] POST /agreements/${cid}/onchain could not read ${where}:`, error);
+                return send(res, ['rpc-wrong-cluster', 'rpc-wrong-chain'].includes(error?.code) ? 503 : 502, { error: `The ${where} RPC could not be read.`, code: 'chain-unavailable' });
             }
             if (read.problem === 'missing') {
-                return send(res, 404, { error: `There is no account ${expected} on ${body.cluster} (yet).`, code: 'onchain-account-missing' });
+                return send(res, 404, { error: `There is no account ${expected} on ${where} (yet).`, code: 'onchain-account-missing' });
             }
             if (read.problem) {
                 return send(res, 409, { error: `Account ${expected} is not an agreement account (${read.problem}).`, code: 'onchain-not-agreement' });
             }
-            if (read.account.cid !== cid) {
-                return send(res, 409, { error: `Account ${expected} stores CID ${read.account.cid}.`, code: 'onchain-cid-mismatch', storedCid: read.account.cid });
+            const account = read.account;
+            if (account.cid !== cid) {
+                return send(res, 409, { error: `Account ${expected} stores CID ${account.cid}.`, code: 'onchain-cid-mismatch', storedCid: account.cid });
             }
-            if (read.account.authority !== sponsor) {
-                return send(res, 409, { error: `Account ${expected} belongs to ${read.account.authority}, not the sponsor.`, code: 'onchain-sponsor-mismatch' });
+            if (!lensCore.sameKey(account.authority, sponsor)) {
+                return send(res, 409, { error: `Account ${expected} belongs to ${account.authority}, not the sponsor.`, code: 'onchain-sponsor-mismatch' });
             }
             if (row.content.rule?.electorate === 'investors') {
-                if (read.account.payout !== sponsor) {
-                    return send(res, 409, { error: `Account ${expected} pays ${read.account.payout}, not the agreement sponsor.`, code: 'onchain-payout-mismatch' });
-                }
-                const lenses = row.content.rule.lens;
-                const threshold = agreementRecord.lensThresholdOf(row.content.rule);
-                if (read.account.lenses.join() !== lenses.join() || read.account.lensThreshold !== threshold) {
-                    return send(res, 409, { error: `Account ${expected} names lens ${read.account.lenses.join(', ') || '(none)'} with threshold ${read.account.lensThreshold}, not the agreement lens ${lenses.join(', ') || '(none)'} with threshold ${threshold}.`, code: 'onchain-lens-mismatch' });
-                }
-                // The program checks the contribution target itself (confirm_funding): it must be the
-                // agreement's, in devnet USDC.
-                if (read.account.fundingMint !== apartmentClient.constants.USDC_DEVNET_MINT || read.account.requiredFunding !== BigInt(row.content.funding.targetUsdcAtomic)) {
-                    return send(res, 409, { error: `Account ${expected} has a different funding target from the agreement.`, code: 'onchain-funding-target-mismatch' });
-                }
-                // Decoded agreement deadlines are safe-integer Unix seconds and requiredLamports is a
-                // u64 BigInt. Investor funding is USDC-only: no native execution escrow or open ground.
-                const expectedDeadline = Math.floor(Date.parse(row.content.deadline) / 1000);
-                if (read.account.deadline !== expectedDeadline) {
-                    return send(res, 409, { error: `Account ${expected} has a different deadline from the agreement.`, code: 'onchain-deadline-mismatch' });
-                }
-                if (read.account.requiredLamports !== 0n) {
-                    return send(res, 409, { error: `Account ${expected} requires native execution lamports, but investor funding requires zero.`, code: 'onchain-native-escrow-mismatch' });
-                }
-                if (read.account.openGround !== false) {
-                    return send(res, 409, { error: `Account ${expected} records open ground, but investor funding is land-free.`, code: 'onchain-open-ground-mismatch' });
-                }
+                const refusal = investorTermsRefusal(row.content, account, {
+                    usdc: evm ? chain.usdc : apartmentClient.constants.USDC_DEVNET_MINT,
+                    fundingToken: evm ? account.fundingToken : account.fundingMint,
+                    requiredNative: evm ? account.requiredWei : account.requiredLamports
+                });
+                if (refusal) return send(res, 409, { error: `Account ${expected} ${refusal.error}`, code: refusal.code });
             }
             if (touch === 'not-found') {
-                return send(res, 409, { error: `Transaction ${signature} is not visible on ${body.cluster} yet; send it again once confirmed, or leave it out.`, code: 'onchain-signature-not-found' });
+                return send(res, 409, { error: `Transaction ${signature} is not visible on ${where} yet; send it again once confirmed, or leave it out.`, code: 'onchain-signature-not-found' });
             }
             if (touch && touch !== 'ok') {
                 return send(res, 400, { error: `Transaction ${signature} ${touch === 'failed' ? 'failed' : 'does not name the agreement account'}.`, code: 'onchain-signature-mismatch' });
             }
 
-            const fresh = onchainFromAccount(read.account, {
-                cluster: body.cluster,
-                programId: chain.programId,
-                observedAt: new Date(now()).toISOString(),
-                observedSlot: read.slot,
-                signature: touch === 'ok' ? signature : null
-            });
-            const next = row.onchain
-                ? { ...refreshOnchain(row.onchain, fresh), ...(touch === 'ok' ? { signature } : {}) }
+            const observation = { observedAt: new Date(now()).toISOString(), observedSlot: read.slot, signature: touch === 'ok' ? signature : null };
+            const fresh = evm
+                ? onchainFromEvmRecord(account, { chainId: chain.chainId, contract: chain.contract, ...observation })
+                : onchainFromAccount(account, { cluster: body.cluster, programId: chain.programId, ...observation });
+            const next = stored
+                ? { ...(evm ? refreshEvmOnchain : refreshOnchain)(stored, fresh), ...(touch === 'ok' ? { signature } : {}) }
                 : fresh;
             const wrote = await writeOnchain(pool, cid, next);
-            log(`${row.onchain ? 'refreshed' : 'recorded'} ${cid} on ${body.cluster} as ${expected}: ${next.status}, ${next.decision}${wrote ? '' : ' (a later observation was already stored)'}`);
-            return res.status(row.onchain ? 200 : 201).json(await loadAgreement(pool, cid));
+            log(`${stored ? 'refreshed' : 'recorded'} ${cid} on ${where} as ${expected}: ${next.status}, ${next.decision}${wrote ? '' : ' (a later observation was already stored)'}`);
+            return res.status(stored ? 200 : 201).json(await loadAgreement(pool, cid));
         } catch (error) {
             if (error?.code === 'retired-agreement-format') return res.status(410).json({ error: error.message, code: error.code });
             console.error(`[${new Date().toISOString()}] Error in POST /agreements/${cid}/onchain:`, error);

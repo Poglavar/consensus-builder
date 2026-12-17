@@ -723,15 +723,15 @@ describe('recordOnchain', () => {
         expect(agreements.get('ag-1').onchain).toEqual(MINT);
     });
 
-    it('mirrors an EVM mint as its chain id, contract and record key', async () => {
-        const evmMint = { chain: 'evm', chainId: '84532', contract: '0x52908400098527886E0F7030069857D2E4169EE7', key: `0x${'ab'.repeat(32)}`, signature: `0x${'12'.repeat(32)}` };
+    it('mirrors an EVM mint as its chain id, contract and Agreement key (its account)', async () => {
+        const evmMint = { chain: 'evm', chainId: '84532', contract: '0x52908400098527886E0F7030069857D2E4169EE7', account: `0x${'ab'.repeat(32)}`, signature: `0x${'12'.repeat(32)}` };
         const server = fakeServer({ onchain: (body, cid) => ({ status: 200, body: { cid, onchain: body } }) });
         const { sync, agreements } = fakeWindow({ saved: [proposed()], server });
         await sync.recordOnchain('ag-1', evmMint);
         expect(server.calls.map(call => call.body)).toEqual([evmMint]);
         expect(agreements.get('ag-1').onchain).toEqual(evmMint);
         const minted = fakeWindow({ saved: [proposed()], server: fakeServer({ onchain: () => ({ status: 200, body: {} }) }) });
-        for (const bad of [{ ...evmMint, key: '' }, { chain: 'evm', chainId: '84532', contract: evmMint.contract }, { ...evmMint, chain: 'solana' }]) {
+        for (const bad of [{ ...evmMint, account: '' }, { chain: 'evm', chainId: '84532', contract: evmMint.contract }, { ...evmMint, chain: 'solana' }]) {
             expect(await thrown(() => minted.sync.recordOnchain('ag-1', bad)), JSON.stringify(bad)).toBeInstanceOf(TypeError);
         }
         expect(minted.server.calls).toEqual([]);

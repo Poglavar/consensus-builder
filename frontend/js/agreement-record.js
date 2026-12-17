@@ -642,7 +642,8 @@
     }
 
     // Where the agreement is minted (M3): the chain account the index mirrors, kept as given
-    // ({ chain: 'solana', cluster, account, signature? }, agreement-sync.js recordOnchain). Absent
+    // ({ chain: 'solana', cluster, account, signature? } or { chain: 'evm', chainId, contract, account,
+    // signature? }, agreement-sync.js recordOnchain). Absent
     // until minted; the chain is the truth, so the panel reads the account itself for its state.
     function onchainOf(raw) {
         if (raw === undefined || raw === null) return null;

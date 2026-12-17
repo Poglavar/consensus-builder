@@ -145,13 +145,14 @@
     // The escrow held and the escrow execution needs, in wei.
     const amountsOf = value => ({ escrow: value ? value.escrowWei : 0n, required: value ? value.requiredWei : 0n });
 
-    // The chain record a minted agreement names ({ chain: 'evm', chainId, contract, key, signature }),
-    // as { chainId, contract, account (the key), tx }, or null.
+    // The chain record a minted agreement names ({ chain: 'evm', chainId, contract, account (the
+    // Agreement key), signature }, the index's `onchain` or the mint's own pointer), as { chainId,
+    // contract, account, tx }, or null.
     function onchainRef(agreement) {
         const onchain = agreement && agreement.onchain;
         if (!onchain || onchain.chain !== 'evm') return null;
         const chainId = normalizeChainId(onchain.chainId);
-        const key = idOf(onchain.key);
+        const key = idOf(onchain.account);
         if (!chainId || !isEvmAddress(onchain.contract) || !KEY.test(key)) return null;
         return { chainId, contract: idOf(onchain.contract), account: key.toLowerCase(), tx: idOf(onchain.signature) || null };
     }
@@ -166,7 +167,7 @@
     const networkName = ref => chainName(ref && ref.chainId);
 
     // The chain record a mint (or a ref) is mirrored into the index as (AgreementSync.recordOnchain).
-    const pointerOf = (ref, signature = null) => ({ chain: 'evm', chainId: normalizeChainId(ref.chainId), contract: ref.contract, key: ref.account, signature: signature || null });
+    const pointerOf = (ref, signature = null) => ({ chain: 'evm', chainId: normalizeChainId(ref.chainId), contract: ref.contract, account: ref.account, signature: signature || null });
 
     // The lens a mint names (AgreementBridge.mintLenses, with EVM addresses).
     const mintLenses = (agreement, configured = []) => solanaBridge().mintLenses(agreement, configured, isEvmAddress);

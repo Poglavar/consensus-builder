@@ -338,15 +338,23 @@ mock API and a local validator), then docs and the vocabulary entries it changes
          same panel (`frontend/js/chain/evm-agreement.js` beside the Solana bridge, picked by
          `chain/agreement-chains.js` from the sponsor's chain; the sponsor is the one connected
          wallet, or the one chosen when both are). Built; settled end to end on a local anvil
-         chain (`backend/test/evm-agreement-anvil.test.js`). Until step 5 the index refuses an EVM
-         mint (`unsupported-chain`), so the mint is kept on the device only, with that warning.
+         chain (`backend/test/evm-agreement-anvil.test.js`).
       2. Contributions in USDC to a crowdfunding agreement on Base: approve and contribute in one
          wallet approval where the wallet batches calls (EIP-5792 `wallet_sendCalls`), else two;
          refunds after a cancel or expiry; execution releases them. Base has no boosts. Built;
          settled on anvil with a batching and a non-batching wallet. Agents contribute in step 7.
       3. `ParcelNFT`/`ProposalNFT` retired: contracts, Forge and Hardhat tests, deploy and mint
          scripts, addresses and the browser's EVM parcel reader (`chain-data-loader.js`). Built.
-   5. Index, lifecycle job and land events for EVM agreements.
+   5. The server for EVM agreements, in three commits:
+      1. The index records an EVM mint: `POST /agreements/:cid/onchain` takes { chain: 'evm', chainId,
+         contract, account (the Agreement key), signature? } on a chain whose Agreement contract
+         `contracts/addresses.json` lists, reads the record over `EVM_RPC_URL_<chainId>`
+         (`backend/agreements/onchain-evm.js`) and checks it as on Solana, an investor round's USDC
+         terms included. Built; read from the contract on anvil (`backend/test/agreements-onchain-evm.test.js`).
+         Until step 10 lists the Base Sepolia contract, the index refuses a Base mint (`unsupported-chain`):
+         the panel keeps the mint on the device and says the server did not record it.
+      2. The lifecycle job and land events for EVM agreements, and their parcel history.
+      3. The server's lens member issues its EAS decision attestations on EVM.
    6. Parcel anchors on EVM (`ParcelAnchor`), so every input parcel is anchored before a mint.
    7. Agent and MCP tools (`ugt_mint_agreement` with a chain id).
    8. Market contracts on Gnosis Conditional Tokens and its LMSR market maker, "executed by the

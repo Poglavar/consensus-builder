@@ -121,9 +121,12 @@ describe('GET /openapi.json', () => {
             expect(body.paths[path]?.[method], `${method} ${path}`).toBeDefined();
         }
         const onchain = body.paths['/agreements/{cid}/onchain'].post;
+        // A Solana sponsor's agreement on devnet, an EVM sponsor's at its chain's Agreement contract.
         expect(onchain.requestBody.content['application/json'].schema).toMatchObject({
-            required: ['chain', 'cluster', 'account'],
-            properties: { chain: { enum: ['solana'] }, cluster: { enum: ['devnet'] } }
+            oneOf: [
+                { required: ['chain', 'cluster', 'account'], properties: { chain: { enum: ['solana'] }, cluster: { enum: ['devnet'] } } },
+                { required: ['chain', 'chainId', 'contract', 'account'], properties: { chain: { enum: ['evm'] } } }
+            ]
         });
         expect(Object.keys(onchain.responses).sort()).toEqual(['200', '201', '400', '404', '409', '422']);
         expect(onchain.responses[422].description).toMatch(/not-binding/);

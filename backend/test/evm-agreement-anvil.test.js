@@ -6,45 +6,32 @@
 // records the decision and executes the agreement, paying the escrow out; another agreement is
 // cancelled. A crowdfunding round takes USDC (TestUSDC) contributions, approved and contributed in one
 // EIP-5792 batch or, from a wallet that cannot batch, in two transactions; its lens member's
-// confirmation releases them to the sponsor, and a cancelled round refunds them. Needs `anvil` and the forge build (blockchain/forge-out, `forge build` in blockchain/);
-// without them the suite is skipped and says why.
+// confirmation releases them to the sponsor, and a cancelled round refunds them. Needs `anvil` and the
+// forge build (helpers/evm-anvil.js); without them the suite is skipped and says why.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
-import { spawn, spawnSync } from 'node:child_process';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { anvilSkipReason as skipReason, startAgreementChain } from './helpers/evm-anvil.js';
 
 const require = createRequire(import.meta.url);
 const { ethers } = require('ethers');
 const Evm = require('../../frontend/js/chain/evm-agreement.js');
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.join(here, '../../blockchain/forge-out');
-const artifact = (file, name) => JSON.parse(fs.readFileSync(path.join(OUT, file, `${name}.json`), 'utf8'));
-const hasAnvil = spawnSync('anvil', ['--version'], { stdio: 'ignore' }).status === 0;
-const hasArtifacts = ['Agreement.sol/Agreement.json', 'EAS.sol/EAS.json', 'SchemaRegistry.sol/SchemaRegistry.json', 'TestUSDC.sol/TestUSDC.json'].every(file => fs.existsSync(path.join(OUT, file)));
-const skipReason = !hasAnvil ? 'anvil is not installed' : (!hasArtifacts ? 'blockchain/forge-out is missing: run forge build in blockchain/' : null);
 if (skipReason) console.warn(`[${new Date().toISOString()}] evm-agreement-anvil: skipped, ${skipReason}`);
 
-const PORT = 18545 + (process.pid % 1000);
-const RPC = `http://127.0.0.1:${PORT}`;
 const CID = 'bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku';
 const OTHER_CID = 'bafkreigh2akiscaildcqabsyg3dfr6chu3fgpregiymsck7e7aqa4s52zy';
 const PLAN_CID = 'bafkreibm6jg3ux5qumhcn2b3flc3tyu6dmlb4xa7u5bf44yegnrjhc4yeq';
 const ROUND_CID = 'bafkreiaxnnnb7qz2focittuqq3ya25q7rcv3bqynnczfzako47346wosmu';
 const CANCELLED_ROUND_CID = 'bafkreidgvpkjawlxz6sffxzwgooowe5yt7i6wsyg236mfoks77nywkptdq';
 
-let anvil;
+let chain;
+let RPC;
 let provider;
 let accounts;
 let addresses;
 
 async function rpc(method, params = []) {
-    const response = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
-    const body = await response.json();
-    if (body.error) throw Object.assign(new Error(body.error.message), { code: body.error.code, data: body.error.data });
-    return body.result;
+    return chain.rpc(method, params);
 }
 
 // An EIP-1193 wallet over anvil's unlocked accounts. With `batching`, wallet_sendCalls sends each call
@@ -117,39 +104,13 @@ function roundOf({ cid, sponsor, lens, target }) {
     };
 }
 
-async function deploy(signer, file, name, ...args) {
-    const { abi, bytecode } = artifact(file, name);
-    const contract = await new ethers.ContractFactory(abi, bytecode.object, signer).deploy(...args);
-    await contract.waitForDeployment();
-    return contract.getAddress();
-}
-
 describe.skipIf(skipReason)('the EVM agreement bridge on anvil', () => {
     beforeAll(async () => {
-        anvil = spawn('anvil', ['--port', String(PORT)], { stdio: ['ignore', 'pipe', 'pipe'] });
-        await new Promise((resolve, reject) => {
-            let seen = '';
-            anvil.stdout.on('data', chunk => { seen += chunk; if (seen.includes('Listening on')) resolve(); });
-            anvil.once('exit', code => reject(new Error(`anvil exited with ${code}: ${seen}`)));
-        });
-        provider = new ethers.JsonRpcProvider(RPC, 31337, { staticNetwork: true });
-        accounts = await provider.send('eth_accounts', []);
-        const deployer = await provider.getSigner(accounts[0]);
-        const registry = await deploy(deployer, 'SchemaRegistry.sol', 'SchemaRegistry');
-        const eas = await deploy(deployer, 'EAS.sol', 'EAS', registry);
-        const agreement = await deploy(deployer, 'Agreement.sol', 'Agreement', eas);
-        const contract = new ethers.Contract(agreement, artifact('Agreement.sol', 'Agreement').abi, provider);
-        const schema = await contract.DECISION_SCHEMA();
-        const uid = await contract.decisionSchema();
-        const registryContract = new ethers.Contract(registry, ['function register(string schema, address resolver, bool revocable) returns (bytes32)'], deployer);
-        await (await registryContract.register(schema, agreement, false)).wait();
-        const usdc = await deploy(deployer, 'TestUSDC.sol', 'TestUSDC');
-        addresses = { Agreement: agreement, EAS: eas, AgreementDecisionSchema: uid, USDC: usdc };
-        const token = new ethers.Contract(usdc, ['function mint(address to, uint256 amount)'], deployer);
-        for (const investor of accounts.slice(6, 9)) await (await token.mint(investor, 1_000_000_000n)).wait();
+        chain = await startAgreementChain({ fundedAccounts: all => all.slice(6, 9) });
+        ({ rpcUrl: RPC, provider, accounts, addresses } = chain);
     }, 60_000);
 
-    afterAll(() => { anvil?.kill(); });
+    afterAll(() => { chain?.stop(); });
 
     it('mints, funds, refuses an early execute by name, and executes on the lens member\'s one attestation', async () => {
         const [, sponsor, member, payout] = accounts.map(account => ethers.getAddress(account));

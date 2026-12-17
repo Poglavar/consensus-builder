@@ -125,16 +125,16 @@ describe('amounts, refs and the lens set', () => {
     });
 
     it('reads a minted record\'s ref, links it on Base Sepolia, and mirrors it to the index as it was', () => {
-        const onchain = { chain: 'evm', chainId: '84532', contract: LENS_A, key: KEY.toUpperCase().replace('0X', '0x'), signature: `0x${'12'.repeat(32)}` };
+        const onchain = { chain: 'evm', chainId: '84532', contract: LENS_A, account: KEY.toUpperCase().replace('0X', '0x'), signature: `0x${'12'.repeat(32)}` };
         const ref = Evm.onchainRef({ onchain });
         expect(ref).toEqual({ chainId: '84532', contract: LENS_A, account: KEY, tx: onchain.signature });
         expect(Evm.explorerUrl(ref)).toBe(`https://sepolia.basescan.org/tx/${onchain.signature}`);
         expect(Evm.explorerUrl({ ...ref, tx: null })).toBe(`https://sepolia.basescan.org/address/${LENS_A}`);
         expect(Evm.explorerUrl({ ...ref, chainId: '31337' })).toBe(null);
         expect(Evm.networkName(ref)).toBe('Base Sepolia');
-        expect(Evm.pointerOf(ref, onchain.signature)).toEqual({ chain: 'evm', chainId: '84532', contract: LENS_A, key: KEY, signature: onchain.signature });
+        expect(Evm.pointerOf(ref, onchain.signature)).toEqual({ chain: 'evm', chainId: '84532', contract: LENS_A, account: KEY, signature: onchain.signature });
         expect(Evm.onchainRef({ onchain: { chain: 'solana', cluster: 'devnet', account: SOLANA_KEY } })).toBe(null);
-        expect(Evm.onchainRef({ onchain: { ...onchain, key: '0x12' } })).toBe(null);
+        expect(Evm.onchainRef({ onchain: { ...onchain, account: '0x12' } })).toBe(null);
         expect(Evm.normalizeChainId('0x14a34')).toBe('84532');
     });
 

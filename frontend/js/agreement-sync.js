@@ -372,14 +372,14 @@
 
         /**
          * Mirrors a minted agreement's chain record into the index: POST /agreements/<cid>/onchain with
-         * { chain: 'solana', cluster, account, signature? } or { chain: 'evm', chainId, contract, key,
+         * { chain: 'solana', cluster, account, signature? } or { chain: 'evm', chainId, contract, account,
          * signature? }; the index answers the agreement row with `onchain`.
          * The local record keeps the index's `onchain` (ours when the index refused or could not be
          * reached), then a refusal throws with `code` ('onchain-account-mismatch',
          * 'onchain-cid-mismatch', …), a translated `message` and `kept: true`.
          * @returns {Promise<{ onchain, row }>}
          */
-        async function recordOnchain(subject, { chain, cluster, account, chainId, contract, key, signature = null } = {}) {
+        async function recordOnchain(subject, { chain, cluster, account, chainId, contract, signature = null } = {}) {
             // A sponsor following an MCP mint link may be inspecting the published plan on a new
             // device. Keep its observed account in that view without importing the plan's designs.
             const shared = isObject(subject);
@@ -387,11 +387,11 @@
             if (!agreement) throw failure('agreement-missing', t('agreement.publish.errors.missing', 'The agreement is no longer on this device.'));
             if (!agreement.published) throw failure('not-proposed', t('agreement.chain.errors.notProposed', 'Propose the agreement before minting it.'));
             const where = chain === 'solana' && idOf(cluster) && idOf(account) ? { chain, cluster, account }
-                : chain === 'evm' && idOf(chainId) && idOf(contract) && idOf(key) ? { chain, chainId: idOf(chainId), contract, key } : null;
-            if (!where) throw new TypeError('recordOnchain needs { chain: \'solana\', cluster, account } or { chain: \'evm\', chainId, contract, key }.');
+                : chain === 'evm' && idOf(chainId) && idOf(contract) && idOf(account) ? { chain, chainId: idOf(chainId), contract, account } : null;
+            if (!where) throw new TypeError('recordOnchain needs { chain: \'solana\', cluster, account } or { chain: \'evm\', chainId, contract, account }.');
             const cid = agreement.published.cid;
             const pointer = signature ? { ...where, signature } : where;
-            const at = where.account || where.key;
+            const at = where.account;
             const post = async body => {
                 const response = await request('POST', `/agreements/${encodeURIComponent(cid)}/onchain`, body);
                 if (response.ok && response.body && isObject(response.body.onchain)) return { row: response.body, refusal: null };
