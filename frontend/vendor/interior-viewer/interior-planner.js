@@ -1,4 +1,4 @@
-/* InteriorPlanner 1.29.6 — generated from the interior-viewer repository; do not edit. */
+/* InteriorPlanner 1.37.0 — generated from the interior-viewer repository; do not edit. */
 var InteriorGeometryDependency = typeof module === "object" && module.exports ? require("./interior-geometry.js") : globalThis.InteriorGeometry;
 "use strict";
 var InteriorPlanner = (() => {
@@ -361,6 +361,33 @@ var InteriorPlanner = (() => {
         }
         return false;
       }
+      function bedClearOfDoors(rings, openings) {
+        const sectors = [];
+        for (const o of openings) {
+          if (o.kind !== "door" || !o.hinge || !o.openTip) continue;
+          const h = o.hinge;
+          const shut = [o.a, o.b].sort((a, b) => Math.hypot(b[0] - h[0], b[1] - h[1]) - Math.hypot(a[0] - h[0], a[1] - h[1]))[0];
+          const radius = Math.hypot(shut[0] - h[0], shut[1] - h[1]);
+          const start = Math.atan2(shut[1] - h[1], shut[0] - h[0]);
+          const delta = Math.atan2(o.openTip[1] - h[1], o.openTip[0] - h[0]) - start;
+          const turn = Math.atan2(Math.sin(delta), Math.cos(delta));
+          const arc = Array.from({ length: 9 }, (_, i) => {
+            const angle = start + i * turn / 8;
+            return [h[0] + radius * Math.cos(angle), h[1] + radius * Math.sin(angle)];
+          });
+          if (arc.some((p) => inside(p, rings)) || inside([(arc[4][0] + h[0]) / 2, (arc[4][1] + h[1]) / 2], rings)) sectors.push([h, ...arc]);
+        }
+        if (!sectors.length) return true;
+        const clear = [...rings, ...sectors], outer = rings[0];
+        const angles = /* @__PURE__ */ new Set([0]);
+        for (let i = 0; i < outer.length; i++) {
+          const a = outer[i], b = outer[(i + 1) % outer.length];
+          if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1.5) continue;
+          const angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
+          if (Math.abs(Math.sin(angle * 2)) > 0.02) angles.add(angle);
+        }
+        return [...angles].some((angle) => fitsAlong(clear, 1.55, 2.45, angle) || fitsAlong(clear, 2.45, 1.55, angle));
+      }
       function ownsGlazing(rings, opening) {
         if (!["window", "glazedDoor"].includes(opening.kind) || ["entrance", "passage", "apartment", "stair", "lift"].includes(opening.room)) return false;
         const dx = opening.b[0] - opening.a[0], dy = opening.b[1] - opening.a[1], width = Math.hypot(dx, dy);
@@ -379,7 +406,7 @@ var InteriorPlanner = (() => {
         const longSide = Math.max(shape.widthM, shape.depthM);
         return shortSide < 1.5 && longSide / Math.max(0.01, shortSide) > 3.5;
       }
-      module.exports = { limits, usableRoom, ownsGlazing, shapeOf, elongatedStorage, SQUEEZE_M, MIN_FILL };
+      module.exports = { limits, usableRoom, bedClearOfDoors, ownsGlazing, shapeOf, elongatedStorage, SQUEEZE_M, MIN_FILL };
     }
   });
 
@@ -590,6 +617,7 @@ var InteriorPlanner = (() => {
             a: line(s0),
             b: line(s1),
             depthM: env.wallM,
+            ...kind === "stair_window" ? { room: "stair" } : {},
             sillM,
             heightM: Math.min(height * env.storeyHeightM, env.wallHeightM - sillM),
             observation
@@ -1003,6 +1031,13 @@ var InteriorPlanner = (() => {
         }
         const SQUEEZE_M = roomFit.SQUEEZE_M;
         const SERVICE_MAX_M2 = Object.freeze({ bathroom: 8, wc: 3, storage: 9 });
+        const likelyBedrooms = (m2, era) => (era === "prewar" ? [48, 75, 100] : [40, 60, 80]).filter((limit) => m2 >= limit).length;
+        function windowGroups(runs) {
+          return runs.reduce((n, run) => {
+            const lights = run.windows.slice().sort((a, b) => a[0] - b[0]);
+            return n + lights.filter(([start], i) => !i || start - lights[i - 1][1] > 0.42).length;
+          }, 0);
+        }
         const HALL_SHARE = 0.18;
         const HALL_NO_LAYOUT = 0.45;
         const DOOR_RUN_M = INTERIOR_DOOR_M + 0.3;
@@ -1229,12 +1264,13 @@ var InteriorPlanner = (() => {
               const corners = polygonsOf(floor).flatMap((rings) => rings.flatMap((ring) => ring.map((p) => (p[0] - f.a[0]) * f.d[0] + (p[1] - f.a[1]) * f.d[1])));
               for (const [r0, r1] of freeRuns(f, run, 1.2)) for (const { t0, t1, avail, cut0, cut1 } of evenDepths(r0, r1, (s) => depthBehind(f, s), corners)) {
                 if (avail < 1.5) continue;
-                const service = t1 - t0 >= LONG_RUN_M ? HALL_ONLY_M : SERVICE_MIN_M;
+                const service = t1 - t0 >= LONG_RUN_M ? HALL_ONLY_M : env.serviceDepthM ?? SERVICE_MIN_M;
                 const depthM = avail < ROOM_MIN_DEPTH_M + HALL_ONLY_M ? avail : avail < ROOM_MIN_DEPTH_M + service ? avail - HALL_ONLY_M : avail <= ROOM_DEPTH_M + service ? avail - service : Math.min(ROOM_DEEP_M, Math.max(ROOM_DEPTH_M, (avail - service) / 2));
                 const seen = (env.observedFacades || []).filter((o) => o.facadeIndex === f.index && o.centre >= t0 && o.centre <= t1);
-                const windows = seen.filter((o) => o.kind === "window" || o.kind === "balcony_door").map((o) => o.run || [o.centre, o.centre]);
-                if (env.reconstruct && seen.length && !windows.length && seen.every((o) => ["blank", "stair_window"].includes(o.kind))) continue;
-                runs.push({ f, t0, t1, cut0, cut1, depthM, windows, distance: env.door ? len(vec(at(f, (t0 + t1) / 2, 0), env.door)) : 0 });
+                const windows = seen.filter((o) => !o.service && (o.kind === "window" || o.kind === "balcony_door")).map((o) => o.run || [o.centre, o.centre]);
+                const reviewed = env.observedFacades?.some((o) => o.kind === "window_coverage" && o.facadeIndex === f.index && o.run?.[0] <= t0 + 0.1 && o.run[1] >= t1 - 0.1);
+                if (env.reconstruct && !windows.length && (reviewed || seen.length && seen.every((o) => o.service || ["blank", "stair_window"].includes(o.kind)))) continue;
+                runs.push({ f, t0, t1, cut0, cut1, depthM, windows, reviewed, distance: env.door ? len(vec(at(f, (t0 + t1) / 2, 0), env.door)) : 0 });
               }
             }
             runs.sort((a, b) => (env.reconstruct ? Number(!!b.windows.length) - Number(!!a.windows.length) : 0) || a.distance - b.distance);
@@ -1324,7 +1360,8 @@ var InteriorPlanner = (() => {
               if (j <= i || run.f === other.f) return;
               if (ends[i].some((p) => ends[j].some((q) => len(vec(p, q)) < 0.8))) frontage -= Math.min(run.depthM, other.depthM) + P;
             }));
-            let beds = known ? Math.max(0, env.bedrooms) : flatM2 < 40 ? 0 : flatM2 < 60 ? 1 : flatM2 < 80 ? 2 : 3;
+            let beds = known ? Math.max(0, env.bedrooms) : likelyBedrooms(flatM2, env.reconstruct ? env.era : null);
+            if (env.reconstruct && !known && runs.every((run) => run.reviewed)) beds = Math.min(beds, Math.max(0, windowGroups(runs) - 1));
             while (beds > 0 && LIVING_MIN_M + beds * (BEDROOM_MIN_M + P) > frontage) beds--;
             const bayW = env.bayWidthM >= 2.8 && env.bayWidthM <= 4.5 ? env.bayWidthM : BEDROOM_WIDTH_M;
             const queue = [
@@ -1976,6 +2013,31 @@ var InteriorPlanner = (() => {
             railings: found.railings.slice()
           };
         }
+        function shallowLandingFlat(flat, env) {
+          const { t, door } = env;
+          if (!door || env.landingPart == null || env.observedFacades?.length) return null;
+          const [u0, v0, u1, v1] = t.bbox(flat), width = u1 - u0, depth = v1 - v0;
+          if (depth < 4.9 || depth > 7.6 || width < 6.4 || width > 11.5 || area(flat) < width * depth * 0.78) return null;
+          const x = (s) => env.side === "right" ? u0 + s : u1 - s;
+          const y = (s) => env.landingPart === 0 ? v0 + s : v1 - s;
+          const hall = depth - Math.min(2.15, depth - 3.15);
+          const wet = width - Math.min(2.6, width * 0.31);
+          if (Math.abs(door[1] - y(0)) < hall || Math.abs(door[0] - x(0)) > wet - 0.5) return null;
+          const tiles = [];
+          const tile = (kind, a, b, low, high) => {
+            const polygon = intersect(t, flat, rect(t, Math.min(x(a), x(b)), Math.max(x(a), x(b)), Math.min(y(low), y(high)), Math.max(y(low), y(high))));
+            if (!polygon || polygon.geometry.type !== "Polygon") return false;
+            tiles.push({ kind, polygon });
+            return true;
+          };
+          if (!tile("hall", 0, wet, hall, depth) || !tile("bathroom", wet, width, hall, depth)) return null;
+          const split = env.bedrooms === 0 ? width : Math.max(4.1, width * 0.55);
+          if (!tile("living", 0, split, 0, hall) || split < width && !tile("bedroom", split, width, 0, hall)) return null;
+          const out = { rooms: [], partitions: [], openings: [], cuts: [], balconySlabs: [], railings: [] };
+          settleTiles(t, flat, tiles, out, env);
+          glaze(out, env);
+          return out;
+        }
         function reconstructionOf(flat, env, customary) {
           const daylitRoomCount = (scheme) => {
             const glazing = scheme.openings.filter((o) => o.kind === "window" || o.kind === "glazedDoor");
@@ -2000,10 +2062,34 @@ var InteriorPlanner = (() => {
             const hallShare = sum("hall") / flatM2;
             if (flatM2 >= 40 && hallShare > HALL_NO_LAYOUT) return false;
             const misses = known ? Math.abs(bedrooms - env.bedrooms) : 0;
-            const expected = known ? 0 : flatM2 < 40 ? 0 : flatM2 < 60 ? 1 : flatM2 < 80 ? 2 : 3;
+            const expected = known ? 0 : likelyBedrooms(flatM2, env.era);
+            const separateKitchen = count("kitchen") > 0;
+            const kitchenCost = env.era === "prewar" && !separateKitchen && flatM2 >= 48 ? 1.5 : env.era === "contemporary" && separateKitchen && flatM2 < 75 ? 0.8 : 0;
+            let daylightCost = 0;
+            for (const room of scheme.rooms.filter((r) => ["living", "bedroom", "kitchen"].includes(r.kind))) {
+              const rings = polygonsOf(room.polygon)[0];
+              const lights = scheme.openings.filter((o) => o.observation && roomFit.ownsGlazing(rings, o));
+              if (room.kind === "bedroom") {
+                if (!roomFit.bedClearOfDoors(rings, scheme.openings)) return false;
+                const byFacade = /* @__PURE__ */ new Map();
+                for (const { observation: o } of lights) {
+                  if (!byFacade.has(o.facadeIndex)) byFacade.set(o.facadeIndex, { windows: [] });
+                  byFacade.get(o.facadeIndex).windows.push(o.run || [o.centre, o.centre]);
+                }
+                daylightCost += Math.max(0, windowGroups([...byFacade.values()]) - 1) * (env.era === "prewar" ? 0.4 : 0.85);
+              }
+              if (lights.length && lights.every((o) => o.observation.service)) daylightCost += 5;
+            }
             const oversize = scheme.rooms.reduce((total, room) => total + (room.kind === "bathroom" ? Math.max(0, room.areaM2 - 8) / 2 : room.kind === "storage" ? Math.max(0, room.areaM2 - 6) / 3 : 0), 0);
             const skinnyStore = scheme.rooms.filter((room) => room.kind === "storage" && roomFit.elongatedStorage(polygonsOf(room.polygon)[0])).length;
-            const rank = 4 * misses + 12 * (scheme.unreached || 0) + (count("bathroom") ? 0 : 6) + 30 * Math.max(0, hallShare - HALL_SHARE) + 2 * Math.max(0, expected - count("bedroom") - count("room")) + oversize + 4 * skinnyStore + 3 * (scheme.through || 0);
+            const wet = scheme.rooms.filter((r) => ["bathroom", "wc"].includes(r.kind));
+            const kitchen = scheme.rooms.find((r) => r.kind === "kitchen");
+            const gap = (a, b) => {
+              const [x0, y0, x1, y1] = env.t.bbox(a.polygon), [u0, v0, u1, v1] = env.t.bbox(b.polygon);
+              return Math.hypot(Math.max(0, x0 - u1, u0 - x1), Math.max(0, y0 - v1, v0 - y1));
+            };
+            const pipes = kitchen && wet.length ? Math.min(2, ...wet.map((w) => gap(kitchen, w))) : 0;
+            const rank = pipes + 4 * misses + 12 * (scheme.unreached || 0) + (count("bathroom") ? 0 : 6) + 30 * Math.max(0, hallShare - HALL_SHARE) + 2 * Math.max(0, expected - count("bedroom") - count("room")) + oversize + 4 * skinnyStore + (env.era === "prewar" ? 1.5 : 3) * (scheme.through || 0) + kitchenCost + daylightCost;
             if (rank < error) {
               best = scheme;
               error = rank;
@@ -2013,8 +2099,13 @@ var InteriorPlanner = (() => {
           const first = customary(flat, env);
           if (tryLayout(first)) return first;
           if (customary !== furnishByDaylight && tryLayout(furnishByDaylight(flat, env))) return best;
+          if (env.landingFlat && (!best || best.rooms.some((r) => r.kind === "hall" && r.areaM2 > Math.max(10, flatM2 * HALL_SHARE)))) {
+            const shallow = shallowLandingFlat(flat, env);
+            if (shallow && tryLayout(shallow)) return best;
+            if (tryLayout(furnishByDaylight(flat, { ...env, serviceDepthM: 1.85, openKitchen: env.era !== "prewar" }))) return best;
+          }
           if (best && (best.through || best.unreached || best.merged) && tryLayout(furnishByDaylight(flat, { ...env, corridor: true }))) return best;
-          if (best && error < 4) return best;
+          if (best && error < 4 && !(env.era === "contemporary" && flatM2 < 75 && best.rooms.some((r) => r.kind === "kitchen"))) return best;
           if (tryLayout(furnishByDaylight(flat, { ...env, openKitchen: true }))) return best;
           if ((!best || best.unreached) && env.bedrooms !== 0) tryLayout(furnishByDaylight(flat, { ...env, bedrooms: 0, openKitchen: true }));
           if (best) return best;
@@ -3526,6 +3617,7 @@ var InteriorPlanner = (() => {
           const [lo, hi] = Array.isArray(wanted) ? [Math.min(...wanted), Math.max(...wanted)] : [wanted, wanted];
           const miss = (value) => Math.max(0, lo - value, value - hi);
           const total = list.reduce((sum, target) => sum + target.weight, 0);
+          if (list.length < 2) return { err: miss(1), first: list.slice(), second: [] };
           let best = null;
           if (list.length <= 12 && !inOrder) {
             for (let mask = 1; mask < (1 << list.length) - 1; mask++) {
@@ -5053,6 +5145,26 @@ var InteriorPlanner = (() => {
             runM: (first - 1) * rules.minTreadM
           };
         }
+        function doorSlots(nominal, observed) {
+          const slots = nominal.map(() => null);
+          const sorted = observed.slice().sort((a, b) => a - b).slice(0, slots.length);
+          let first = 0;
+          sorted.forEach((value, i) => {
+            let best = first;
+            for (let k = first + 1; k <= slots.length - sorted.length + i; k++) {
+              if (Math.abs(nominal[k] - value) < Math.abs(nominal[best] - value)) best = k;
+            }
+            slots[best] = value;
+            first = best + 1;
+          });
+          return slots;
+        }
+        function pierCut(openings, axis, centre, width, lo, hi, side = 0) {
+          const spans = openings.filter((o) => o.axis === axis && (!side || side === o.side)).map((o) => [o.lo - width / 2 - 0.06, o.hi + width / 2 + 0.06]);
+          const clear = (x) => spans.every(([a, b]) => x <= a || x >= b);
+          if (clear(centre)) return centre;
+          return spans.flat().filter((x) => x >= lo && x <= hi && Math.abs(x - centre) <= 1.25 && clear(x)).sort((a, b) => Math.abs(a - centre) - Math.abs(b - centre))[0] ?? centre;
+        }
         function wantsLift(rules, floors, cores, highRise = false, perFloor = 2 * cores) {
           if (highRise) return true;
           if (rules.liftPolicy === "always") return true;
@@ -5105,6 +5217,8 @@ var InteriorPlanner = (() => {
               areaM2: area,
               bedrooms: beds,
               side: target && typeof target.side === "string" && target.side ? target.side.toLowerCase() : null,
+              // at: a point ([lng, lat]) the flat stands over, its part on the floor below (a duplex's upper part)
+              ...target && Array.isArray(target.at) && target.at.length === 2 && target.at.every(finite) ? { at: target.at.slice() } : {},
               kind: target && TARGET_KINDS.includes(target.kind) ? target.kind : "apartment"
             };
           });
@@ -5378,7 +5492,8 @@ var InteriorPlanner = (() => {
         function planCorridorParts(c) {
           const { t, rules, inner, edgesUV, front, frameUV, sunSign, ext, storeyHeightM, floors, highRise, facadeRun, runInside } = c;
           const failWith = (code, message) => ({ error: { code, message } });
-          const spineD = c.fixed ? vec(c.fixed.spine[0], c.fixed.spine[1]) : null;
+          const spine = c.drawing?.corridor || c.fixed?.spine;
+          const spineD = spine ? vec(spine[0], spine[1]) : null;
           const alongU = spineD ? Math.abs(spineD[0]) >= Math.abs(spineD[1]) : ext.u1 - ext.u0 >= ext.v1 - ext.v0;
           const P = (s, r) => alongU ? [s, r] : [r, s];
           const sAxis = alongU ? [1, 0] : [0, 1], rAxis = alongU ? [0, 1] : [1, 0];
@@ -5395,11 +5510,17 @@ var InteriorPlanner = (() => {
             const [a, b] = c.fixed.spine, sOf2 = (p) => alongU ? p[0] : p[1], rOf2 = (p) => alongU ? p[1] : p[0];
             return { rMid: (rOf2(a) + rOf2(b)) / 2, centres: c.fixed.centres.map(sOf2).sort((x, y) => x - y) };
           })();
-          const offCentre = finite(c.loDepthM) || !!fixed;
-          const c0 = fixed ? fixed.rMid - cw / 2 : offCentre ? R0 + wc + c.loDepthM : (R0 + R1) / 2 - cw / 2, c1 = c0 + cw, rMid = (c0 + c1) / 2;
+          const anchors = c.drawing && [...c.drawing.stairCores, ...c.drawing.apartmentDividers, ...c.drawing.corridor || []];
+          if (anchors?.some((p) => !t.booleanPointInPolygon(p, inner)))
+            return failWith("anchor-outside", "A drawing anchor is outside the usable floor.");
+          const measured = c.drawing?.corridor?.map((p) => alongU ? p[1] : p[0]);
+          if (measured && Math.abs(measured[0] - measured[1]) > 0.25)
+            return failWith("corridor-axis", "The supplied corridor does not follow a building axis.");
+          const offCentre = finite(c.loDepthM) || !!fixed || !!measured;
+          const c0 = measured ? (measured[0] + measured[1] - cw) / 2 : fixed ? fixed.rMid - cw / 2 : offCentre ? R0 + wc + c.loDepthM : (R0 + R1) / 2 - cw / 2, c1 = c0 + cw, rMid = (c0 + c1) / 2;
           const rowDepthM = c0 - wc - R0;
           const depthOfSide = (side2) => offCentre ? side2.rowR[1] - side2.rowR[0] : rowDepthM;
-          if ((offCentre ? Math.min(rowDepthM, R1 - c1 - wc) : rowDepthM) < rules.minCorridorRowDepthM) {
+          if ((offCentre ? Math.min(rowDepthM, R1 - c1 - wc) : rowDepthM) < rules.minCorridorRowDepthM - 1e-3) {
             return failWith("corridor-too-shallow", `The floor plate is too shallow for a corridor: each side keeps ${rowDepthM.toFixed(1)} m, under ${rules.minCorridorRowDepthM} m.`);
           }
           const cos30 = Math.cos(30 * Math.PI / 180);
@@ -5434,6 +5555,15 @@ var InteriorPlanner = (() => {
           const onGable = (p) => Math.abs(facadeOf(p).d[0] * sAxis[0] + facadeOf(p).d[1] * sAxis[1]) < 0.5;
           const doorsOn = (side2) => (fixed ? [] : c.doors || []).filter((p) => !onGable(p) && rOf(p) < rMid === side2.sign < 0).map(sOf).sort((a, b) => a - b);
           let coreSide = fixed && c.fixed.corePoint ? open.find((side2) => rOf(c.fixed.corePoint) < rMid === side2.sign < 0) || null : null, coreBasis = "fixed";
+          const cores = c.drawing?.stairCores;
+          if (cores?.length) {
+            coreSide = open.find((side2) => cores.every((p) => rOf(p) >= side2.rowR[0] && rOf(p) <= side2.rowR[1]));
+            if (!coreSide) return failWith("core-side", "Stair anchors must fit one side of the corridor.");
+          }
+          if (!coreSide && ["street", "yard"].includes(rules.coreSide) && c.reconstruct) {
+            coreSide = open.find((side2) => !!side2.front === (rules.coreSide === "street"));
+            coreBasis = "observed";
+          }
           if (!coreSide) {
             coreSide = open.filter((side2) => doorsOn(side2).length).sort((a, b) => doorsOn(b).length - doorsOn(a).length)[0] || null;
             coreBasis = "entrances";
@@ -5457,6 +5587,7 @@ var InteriorPlanner = (() => {
           const sWorld = alongU ? frameUV.u : frameUV.v;
           const slotDirs = [["lo", [-rWorld[0], -rWorld[1]]], ["hi", rWorld], ["g0", [-sWorld[0], -sWorld[1]]], ["g1", sWorld]];
           const slots = targets ? targets.map((target) => {
+            if (target.atUV) return (alongU ? target.atUV[1] : target.atUV[0]) < rMid ? "lo" : "hi";
             const dir = sideVector(target.side, front);
             if (!dir) return null;
             const best = slotDirs.reduce((b, [slot, v]) => {
@@ -5489,7 +5620,7 @@ var InteriorPlanner = (() => {
             const room = S1 - S0 - gableTargets.reduce((sum, target, i) => sum + (target && ends[i] ? gWs[i] + wc : 0), 0) >= bayW + 2 * minW;
             gables = [!!(gableTargets[0] && ends[0] && room), !!(gableTargets[1] && ends[1] && room)];
           }
-          if (fixed) gables = [false, false];
+          if (fixed || c.drawing) gables = [false, false];
           const endDoor = fixed ? [0, 1].map((end) => !!(c.fixed.endDoors && c.fixed.endDoors[end])) : [0, 1].map((end) => (c.doors || []).some((p) => onGable(p) && sOf(p) - sLo < sHi - sOf(p) === (end === 0) && Math.abs(rOf(p) - rMid) < END_DOOR_OFF_M));
           gables = gables.map((gable, end) => gable && !endDoor[end]);
           const Sa = S0 + (gables[0] ? gWs[0] + wc : 0), Sb = S1 - (gables[1] ? gWs[1] + wc : 0), Lc = Sb - Sa;
@@ -5500,16 +5631,18 @@ var InteriorPlanner = (() => {
           stairs = Math.min(stairs, rules.maxCores);
           if (c.stairCount) stairs = c.stairCount;
           if (fixed) stairs = fixed.centres.length;
+          if (cores?.length) stairs = cores.length;
           const endGap = stairs === 1 ? Lc / 2 : Math.min(D, Lc / (2 * stairs));
           const known = doorsOn(coreSide), beside = (core.widthM + rules.lobbyWidthM - wc) / 2, mid = Sa + Lc / 2;
           const even = stairs === 1 ? [mid] : Array.from({ length: stairs }, (_, i) => Sa + endGap + i * (Lc - 2 * endGap) / (stairs - 1));
-          const byDoor = known.length === stairs ? known.map((s, k) => {
+          const byDoor = !c.evenSpacing && known.length ? doorSlots(even, known).map((s, k) => {
+            if (s === null) return even[k];
             const lobby = Math.min(s + KNOWN_DOOR_WITHIN_M, Math.max(s - KNOWN_DOOR_WITHIN_M, even[k] + (even[k] <= mid ? beside : -beside)));
             return lobby - beside <= mid ? lobby - beside : lobby + beside;
           }) : null;
-          const evenCentres = fixed ? fixed.centres : byDoor || even;
+          const evenCentres = cores?.length ? cores.map(sOf).sort((a, b) => a - b) : fixed ? fixed.centres : byDoor || even;
           const bayClear = (q) => !c.inPassage || !c.inPassage(box(q - bayW / 2, q + bayW / 2, R0, R1));
-          const centres = fixed || !c.inPassage ? evenCentres : evenCentres.map((q) => {
+          const centres = fixed || cores?.length || !c.inPassage ? evenCentres : evenCentres.map((q) => {
             if (bayClear(q)) return q;
             for (let d = 0.25; d <= Lc; d += 0.25) {
               for (const r of [q + d, q - d]) if (r - bayW / 2 >= Sa && r + bayW / 2 <= Sb && bayClear(r)) return r;
@@ -5531,8 +5664,13 @@ var InteriorPlanner = (() => {
             const cs0 = lobbyHigh ? q0 : q1 - core.widthM;
             return { q0, q1, cs0, cs1: cs0 + core.widthM, uc: cs0 + core.widthM / 2, lobbyHigh };
           });
+          if (cores?.length && bays.some((bay, i) => Math.abs(bay.uc - centres[i]) > 0.01 || !bayClear(bay.uc)))
+            return failWith("core-position", "A stair anchor conflicts with the envelope or passage.");
           for (let i = 1; i < bays.length; i++) {
-            if (bays[i].q0 < bays[i - 1].q1 + minW) return failWith("corridor-cores-crowded", "The stair cores the corridor needs leave no room for flats between them.");
+            if (bays[i].q0 < bays[i - 1].q1 + minW) {
+              if (byDoor && known.length < stairs) return planCorridorParts({ ...c, evenSpacing: true });
+              return failWith("corridor-cores-crowded", "The stair cores the corridor needs leave no room for flats between them.");
+            }
           }
           const gapLimit = 0.6 * minW;
           if (bays[0].q0 - Sa > 1e-6 && bays[0].q0 - Sa < gapLimit) bays[0].q0 = Sa;
@@ -5659,6 +5797,16 @@ var InteriorPlanner = (() => {
             ...coreSegments.map((seg) => ({ ...seg, rowSide: coreSide, prefer: northCore && studio ? studio.type : null })),
             { from: Sa, to: Sb, rowSide: otherSide, prefer: null }
           ];
+          for (const point of c.drawing?.apartmentDividers || []) {
+            const s = sOf(point), r = rOf(point);
+            const index = rows.findIndex((row2) => r >= row2.rowSide.rowR[0] && r <= row2.rowSide.rowR[1] && s - row2.from >= minW + wc / 2 && row2.to - s >= minW + wc / 2);
+            if (index < 0) return failWith("divider-position", "A measured divider would leave no usable row.");
+            const row = rows[index];
+            const wall2 = clip(rowBox(row.rowSide, s - wc / 2, s + wc / 2));
+            if (!wall2) return failWith("divider-outside", "A measured divider misses the floor.");
+            parts.dividerWalls.push(wall2);
+            rows.splice(index, 1, { ...row, to: s - wc / 2 }, { ...row, from: s + wc / 2 });
+          }
           let filled, balance = null;
           if (targets) {
             const sideTargets = { lo: [], hi: [] };
@@ -5739,9 +5887,14 @@ var InteriorPlanner = (() => {
           };
           const addFlat = (entry, polygon, env, door, into) => {
             if (!polygon || polygonsArea(polygon) < (entry.target ? 4 : rules.minApartmentM2 * 0.5)) return null;
+            let type = entry.type;
+            if (!entry.target && Number.isInteger(env.bedrooms) && env.bedrooms > bedroomsForArea(polygonsArea(polygon))) {
+              env.bedrooms = bedroomsForArea(polygonsArea(polygon));
+              type = typeForBedrooms(env.bedrooms);
+            }
             const apartment = {
               unitId: `flat-${apartments.length + 1}`,
-              type: entry.type,
+              type,
               polygon,
               areaM2: polygonsArea(polygon),
               env,
@@ -5798,6 +5951,22 @@ var InteriorPlanner = (() => {
           rows.forEach((row, index) => {
             const rowSide = row.rowSide, rDoor = rowSide.edgeR + rowSide.sign * wc / 2;
             const placedSpans = [];
+            if (c.openings.length) for (const wall2 of filled[index].walls) {
+              const before = filled[index].flats.find((f) => Math.abs(f.s1 - wall2[0]) < 0.01);
+              const after = filled[index].flats.find((f) => Math.abs(f.s0 - wall2[1]) < 0.01);
+              if (!before || !after) continue;
+              const cut = pierCut(
+                c.openings,
+                alongU ? 0 : 1,
+                (wall2[0] + wall2[1]) / 2,
+                wc,
+                before.s0 + rules.minApartmentWidthM + wc / 2,
+                after.s1 - rules.minApartmentWidthM - wc / 2,
+                rowSide.sign
+              );
+              before.s1 = wall2[0] = cut - wc / 2;
+              after.s0 = wall2[1] = cut + wc / 2;
+            }
             for (const flat of filled[index].flats) {
               const polygon = clip(rowBox(rowSide, flat.s0, flat.s1));
               const reach = polygon ? corridorReach(rowSide, polygon, flat.s0, flat.s1) : null;
@@ -5967,9 +6136,9 @@ var InteriorPlanner = (() => {
           let targets = normaliseTargets(input.unitTargets);
           if (targets && yardCore) targets = targets.slice().reverse();
           const emitRooms = options.emitRooms === true;
-          const central = coreModule(options);
+          const central = input.drawing ? null : coreModule(options);
           if (central && central.wantsCentralCore(input, rules)) return central.planCoreFloorPlans(input, options);
-          const house = houseModule(options);
+          const house = input.drawing ? null : houseModule(options);
           if (!yardCore && house && house.wantsHouseLayout(input, rules)) return house.planHouseFloorPlans(input, options);
           const well = central && typeof central.stairWellOf === "function" && !yardCore && !(Array.isArray(input.passages) && input.passages.length) && !(input.stairs && (input.stairs.fixed || input.stairs.count > 1)) ? central.stairWellOf(input.footprint, { ...central.CORE_RULES, ...rules }) : null;
           if (well) {
@@ -6110,6 +6279,13 @@ var InteriorPlanner = (() => {
           });
           const footprintUmin = Math.min(...us), footprintUmax = Math.max(...us), footprintVmin = Math.min(...vs), footprintVmax = Math.max(...vs);
           const usableM2 = polygonsArea(inner);
+          if (input.reconstruct && targets?.some((t2) => t2.areaM2 != null)) {
+            const unknown = targets.filter((t2) => t2.areaM2 == null && t2.kind === "apartment");
+            if (unknown.length) {
+              const remaining2 = usableM2 * 0.85 - targets.reduce((sum, t2) => sum + (t2.areaM2 || 0), 0);
+              for (const t2 of unknown) t2.weight = Math.max(25, remaining2 / unknown.length);
+            }
+          }
           const exteriorWalls = differenceOrNull(t, fp, inner);
           const facades = edgesUV.map((edge) => ({
             index: edge.index,
@@ -6124,6 +6300,19 @@ var InteriorPlanner = (() => {
             isFront: edge.isFront,
             sun: edge.sun
           }));
+          const observationFrame = (point) => toUV(frame.toMeters(point));
+          const groundEvidence = projectFacadeRows(input.observedFacades?.ground, facades, observationFrame);
+          const upperEvidence = projectFacadeRows(input.observedFacades?.typical, facades, observationFrame);
+          const openings = (input.reconstruct ? upperEvidence.length ? upperEvidence : groundEvidence : []).flatMap((o) => {
+            if (o.kind === "window_coverage" || o.confidence < 0.65 || !o.run && !["window", "stair_window", "balcony_door"].includes(o.kind)) return [];
+            const f = facades.find((edge) => edge.index === o.facadeIndex);
+            const axis2 = Math.abs(f.d[0]) > 0.85 ? 0 : Math.abs(f.d[1]) > 0.85 ? 1 : null;
+            if (axis2 === null) return [];
+            const ends = (o.run || [o.centre - 0.45, o.centre + 0.45]).map((s) => add(f.a, f.d, s)[axis2]);
+            return [{ axis: axis2, side: -Math.sign(f.inward[1 - axis2]), lo: Math.min(...ends), hi: Math.max(...ends), kind: o.kind }];
+          });
+          const stairWalls = new Set(upperEvidence.filter((o) => o.kind === "stair_window" && o.confidence >= 0.75).map((o) => facades.find((edge) => edge.index === o.facadeIndex)).filter((f) => Math.abs(f.inward[1]) > 0.85).map((f) => f.isFront || f.inward[1] > 0 ? "street" : "yard"));
+          const stairWall = input.reconstruct && !yardCore && !input.stairs?.fixed && stairWalls.size === 1 ? [...stairWalls][0] : null;
           const passageBandsUV = passageBands(input.passages, (p) => toUV(frame.toMeters(p)));
           const passageBlock = passageBandsUV.length ? unionAll(t, passageBandsUV.map((band) => bandArea(t, band, band.widthM))) : null;
           const inPassage = (feature) => {
@@ -6131,12 +6320,19 @@ var InteriorPlanner = (() => {
             return !!hit && polygonsArea(hit) > 0.1;
           };
           if (passageBandsUV.length) summary.passages = passageBandsUV.length;
-          const decision = yardCore ? { ...yardCore.decision } : decideAccess(rules, Math.min(footprintUmax - footprintUmin, footprintVmax - footprintVmin) - 2 * rules.exteriorWallM);
+          const decision = yardCore ? { ...yardCore.decision } : decideAccess(
+            input.drawing ? { ...rules, access: input.drawing.access } : rules,
+            Math.min(footprintUmax - footprintUmin, footprintVmax - footprintVmin) - 2 * rules.exteriorWallM
+          );
           let coreSide = null, yardMode = false;
           if (decision.access === "corridor" && !yardCore) {
+            if (targets) {
+              for (const target of targets) if (target.at) target.atUV = toUV(frame.toMeters(target.at));
+            }
             const corridorInput = {
               t,
-              rules,
+              rules: stairWall ? { ...rules, coreSide: stairWall } : rules,
+              openings,
               inner,
               edgesUV,
               facades,
@@ -6164,9 +6360,17 @@ var InteriorPlanner = (() => {
                 corePoint: input.stairs.corridor.corePoint ? toUV(frame.toMeters(input.stairs.corridor.corePoint)) : null
               } : null
             };
+            if (input.drawing) {
+              const uv = (p) => toUV(frame.toMeters(p));
+              corridorInput.drawing = {
+                stairCores: input.drawing.stairCores.map(uv),
+                corridor: input.drawing.corridor?.map(uv),
+                apartmentDividers: input.drawing.apartmentDividers.map(uv)
+              };
+            }
             let corridorParts = planCorridorParts(corridorInput);
             const b = corridorParts.balance;
-            if (!corridorInput.fixed && b && b.lo > 0 && b.hi > 0 && Math.abs(b.lo / b.hi - 1) > 0.05) {
+            if (!input.drawing && !corridorInput.fixed && b && b.lo > 0 && b.hi > 0 && Math.abs(b.lo / b.hi - 1) > 0.05) {
               const loDepthM = Math.min(b.spanM - b.minHiM, Math.max(b.minLoM, b.spanM * b.lo / (b.lo + b.hi)));
               const shifted = planCorridorParts({ ...corridorInput, loDepthM });
               if (!shifted.error) corridorParts = shifted;
@@ -6176,12 +6380,22 @@ var InteriorPlanner = (() => {
               if (rowM > rules.deepCorridorRowM) warn(warnings, "deep-corridor-rows", "notice", `Each corridor row is ${Math.round(rowM)} m deep; rooms far from the facade get little daylight.`);
               return finish(corridorParts);
             }
+            if (input.drawing) {
+              warn(warnings, corridorParts.error.code, "error", corridorParts.error.message);
+              return fail();
+            }
             warn(warnings, corridorParts.error.code, "notice", `${corridorParts.error.message} The layout uses point access instead.`);
             decision.fallback = corridorParts.error.code;
           }
+          const capacity = input.stairs?.landingCapacity ?? rules.landingCapacity;
+          const compact = input.reconstruct && (capacity === 3 || capacity === 4);
+          const reserve = compact && (input.stairs?.reserveDepthM ?? rules.reserveDepthM);
+          if (compact && !input.stairs?.fixed && footprintVmax - footprintVmin < 11.99) return fail();
           if (yardCore) coreSide = { ...yardCore.coreSide };
           else {
             coreSide = decideCoreSide(rules, [-front.inward[0], -front.inward[1]], sunSign, frontBasis);
+            if (stairWall) coreSide = { ...coreSide, side: stairWall, basis: "observed" };
+            else if (compact && rules.coreSide === "auto") coreSide = { side: "yard", basis: "inward-landing" };
             if (coreSide.side === "yard") {
               const yard = exterior.filter((edge) => !edge.blind && edge.lengthM >= 3 && edge.inward[0] * front.inward[0] + edge.inward[1] * front.inward[1] < -Math.cos(30 * Math.PI / 180)).reduce((best, edge) => !best || edge.lengthM > best.lengthM ? edge : best, null);
               if (yard) {
@@ -6204,10 +6418,19 @@ var InteriorPlanner = (() => {
           summary.coreSide = coreSide.side;
           summary.coreSideBasis = coreSide.basis;
           let cores = Math.max(1, Math.min(rules.maxCores, Math.ceil(usableM2 / (2 * rules.maxApartmentM2))));
-          if (targets) cores = Math.ceil(targets.length / 2);
+          if (targets) cores = Math.ceil(targets.length / (compact ? capacity : 2));
+          else if (compact) cores = Math.max(1, Math.round(usableM2 / (capacity * 76 + 35)));
           if (knownStairs) cores = knownStairs;
-          const lift = fixedLift !== null ? fixedLift : wantsLift(rules, floors, cores, highRise, targets ? targets.length : 2 * cores);
+          const lift = fixedLift !== null ? fixedLift : wantsLift(rules, floors, cores, highRise, targets ? targets.length : (compact ? capacity : 2) * cores);
           const core = coreDimensions(storeyHeightM, rules, lift, highRise);
+          if (compact) {
+            const minimum = 2 * (rules.apartmentDoorM + 0.55) + (reserve || 0);
+            if (reserve) summary.reserveDepthM = reserve;
+            const extra = Math.max(0, minimum - core.landingM);
+            core.depthM += extra;
+            core.landingM += extra;
+            summary.landingCapacity = capacity;
+          }
           summary.lift = lift;
           summary.coreM = [round2(core.widthM), round2(core.depthM)];
           if (highRise) warn(warnings, "high-rise", "notice", `The top floor lies ${Math.round(topFloorM)} m up, above ${rules.highRiseAboveM} m: a protected stair with a fire lobby and a firefighting lift are assumed.`);
@@ -6243,8 +6466,15 @@ var InteriorPlanner = (() => {
           let groups = null, bounds = null, desiredU = null;
           if (targets) {
             groups = [];
-            if (Math.ceil(targets.length / 2) >= cores) for (let i = 0; i < targets.length && groups.length < cores; i += 2) groups.push(targets.slice(i, i + 2));
+            if (!compact && Math.ceil(targets.length / 2) >= cores) for (let i = 0; i < targets.length && groups.length < cores; i += 2) groups.push(targets.slice(i, i + 2));
             else for (let k = 0; k < cores; k++) groups.push(targets.slice(Math.floor(targets.length * k / cores), Math.floor(targets.length * (k + 1) / cores)));
+            if (compact && yardMode) for (const group of groups) {
+              for (const i of group.length === 4 ? [0, 2] : group.length === 3 ? [0] : []) {
+                if (!group[i].side && !group[i + 1].side && group[i].weight > group[i + 1].weight) {
+                  [group[i], group[i + 1]] = [group[i + 1], group[i]];
+                }
+              }
+            }
             const coreA = core.widthM * core.depthM;
             const innerStrip = stripArea(inner, 0);
             const areaLeftOf = (u) => innerStrip(umin - 1, u);
@@ -6264,11 +6494,12 @@ var InteriorPlanner = (() => {
             bounds = cum.map((area, i) => i === 0 ? footprintUmin : i === groups.length ? footprintUmax : uAtArea(area));
             desiredU = groups.map((group, k) => {
               const segA = cum[k + 1] - cum[k];
-              const share = group.length === 2 ? group[0].weight / (group[0].weight + group[1].weight) : 0.5;
+              const weight = (list) => list.reduce((sum, target) => sum + target.weight, 0);
+              const share = group.length >= 2 ? weight(group.slice(0, Math.ceil(group.length / 2))) / weight(group) : 0.5;
               return uAtArea(cum[k] + share * Math.max(0, segA - coreA) + coreA / 2);
             });
           }
-          if (knownStairs && knownDoorsUV.length === cores) {
+          if (knownStairs && knownDoorsUV.length) {
             const cos30 = Math.cos(30 * Math.PI / 180);
             const nearLongFacade = (p) => edgesUV.some((edge) => Math.abs(edge.d[0]) > cos30 && (() => {
               const ab = vec(edge.a, edge.b), l2 = ab[0] * ab[0] + ab[1] * ab[1];
@@ -6276,17 +6507,38 @@ var InteriorPlanner = (() => {
               return Math.hypot(p[0] - edge.a[0] - s * ab[0], p[1] - edge.a[1] - s * ab[1]) < 3;
             })());
             const along = input.stairs.fixed ? knownDoorsUV : knownDoorsUV.filter(nearLongFacade);
-            if (along.length === cores) {
-              const doorsU = along.map((p) => p[0]).sort((a, b) => a - b);
-              desiredU = doorsU.map((u, k) => desiredU && !input.stairs.fixed && !(groups && groups[k]?.length <= 1) ? Math.min(u + KNOWN_DOOR_WITHIN_M, Math.max(u - KNOWN_DOOR_WITHIN_M, desiredU[k])) : u);
+            if (along.length) {
+              const nominal = desiredU || Array.from({ length: cores }, (_, i) => footprintUmin + (i + 0.5) * (footprintUmax - footprintUmin) / cores);
+              const doorsU = doorSlots(nominal, along.map((p) => p[0]));
+              const measured = knownDoorsUV.slice(0, input.stairs.photographed || 0).map((p) => p[0]);
+              desiredU = doorsU.map((u, k) => u === null ? nominal[k] : desiredU && !input.stairs.fixed && !input.stairs.verified && !measured.includes(u) && !(groups && groups[k]?.length <= 1) ? Math.min(u + KNOWN_DOOR_WITHIN_M, Math.max(u - KNOWN_DOOR_WITHIN_M, desiredU[k])) : u);
             } else summary.stairsBasis = "house-numbers";
+          }
+          if (input.reconstruct && !knownDoorsUV.length && !input.stairs?.fixed) {
+            const columns = upperEvidence.flatMap((o) => {
+              const f = facades.find((edge) => edge.index === o.facadeIndex);
+              return o.kind === "stair_window" && o.confidence >= 0.75 && f.inward[1] > 0.85 ? [add(f.a, f.d, o.centre)[0]] : [];
+            });
+            if (columns.length && columns.length <= cores) {
+              const nominal = desiredU || Array.from({ length: cores }, (_, i) => footprintUmin + (i + 0.5) * (footprintUmax - footprintUmin) / cores);
+              desiredU = doorSlots(nominal, columns).map((u, k) => u ?? nominal[k]);
+            }
           }
           const coreDepthM = core.depthM + (yardMode ? rules.coreWallM : 0);
           const coreOuter = (uc, vFront) => rect(t, uc - core.widthM / 2, uc + core.widthM / 2, vFront, vFront + coreDepthM);
           let avoidPassage = !!passageBlock;
+          const plateKey = options.stairFits && JSON.stringify(polygonsOf(inner));
+          if (plateKey && !options.stairFits.has(plateKey)) options.stairFits.set(plateKey, /* @__PURE__ */ new Map());
+          const fitsOnPlate = options.stairFits?.get(plateKey);
           const fits = (feature) => {
-            const clip = intersectOrNull(t, inner, feature);
-            return clip && polygonsArea(clip) >= 0.995 * polygonsArea(feature) && !(avoidPassage && inPassage(feature));
+            const key = fitsOnPlate && JSON.stringify(polygonsOf(feature));
+            let inside = fitsOnPlate?.get(key);
+            if (inside === void 0) {
+              const clip = intersectOrNull(t, inner, feature);
+              inside = !!clip && polygonsArea(clip) >= 0.995 * polygonsArea(feature);
+              fitsOnPlate?.set(key, inside);
+            }
+            return inside && !(avoidPassage && inPassage(feature));
           };
           const placed = [];
           const fixedCoresUV = knownStairs && input.stairs.fixed && knownDoorsUV.length === cores ? knownDoorsUV.slice().sort((a, b) => a[0] - b[0]) : null;
@@ -6313,11 +6565,12 @@ var InteriorPlanner = (() => {
             let found = null;
             if (fixedCoresUV && fixedCoresUV[k] && fixedCoresUV[k][0] >= minU - 1e-9) {
               const [u, v] = fixedCoresUV[k];
-              for (let step = 0; step <= 20 && !found; step++) {
-                const vFront = v + (step % 2 ? 1 : -1) * Math.ceil(step / 2) * 0.1;
+              for (let step = 0; step <= (input.drawing ? 0 : 20) && !found; step++) {
+                const vFront = input.drawing ? v - core.depthM / 2 : v + (step % 2 ? 1 : -1) * Math.ceil(step / 2) * 0.1;
                 if (fits(coreOuter(u, vFront))) found = { k, uc: u, vFront, edgeIndex: home.index };
               }
             }
+            if (input.drawing && !found) return noCoreFits({ segment: k, frontLengthM });
             const stepM = desiredU ? 0.1 : 0.5;
             const deadGapLimit = groups && groups[k]?.length <= 1 ? 2.2 : 1.5;
             const hasDeadEndGap = (u) => {
@@ -6350,6 +6603,14 @@ var InteriorPlanner = (() => {
               continue;
             }
             if (!found) return noCoreFits({ segment: k, frontLengthM });
+            if (compact && yardMode && !fixedCoresUV && !openings.some((o) => o.kind === "stair_window" && o.side < 0)) {
+              const group = groups?.[k];
+              const near = group?.length === 4 ? group[0].weight + group[2].weight : 1;
+              const far = group?.length === 4 ? group[1].weight + group[3].weight : 1;
+              const balance = Math.max(-1.3, Math.min(1.3, (near / (near + far) - 0.5) * (footprintVmax - footprintVmin - (reserve || 0)) + 0.6));
+              const inset = (footprintVmin + footprintVmax) / 2 + balance - core.depthM + core.landingM / 2;
+              if (inset > found.vFront + 0.5 && fits(coreOuter(found.uc, inset))) found.vFront = inset;
+            }
             placed.push(found);
           }
           placed.forEach((block, i) => {
@@ -6362,6 +6623,10 @@ var InteriorPlanner = (() => {
               if (i > 0) block.s0 = cut(i);
               if (i < placed.length - 1) block.s1 = cut(i + 1);
             });
+          }
+          for (let i = 1; i < placed.length && openings.length; i++) {
+            const a = placed[i - 1], b = placed[i], margin2 = core.widthM / 2 + rules.minApartmentWidthM;
+            a.s1 = b.s0 = pierCut(openings, 0, b.s0, rules.dilatationWallM, a.uc + margin2, b.uc - margin2);
           }
           summary.coreCentres = placed.map((block) => frame.toDegrees(fromUV([block.uc, block.vFront])));
           const coreWalls = [], coreOpenings = [], coreCuts = [], entranceOpenings = [], entranceCuts = [];
@@ -6417,11 +6682,13 @@ var InteriorPlanner = (() => {
           for (const wall of dilatations) remaining = differenceOrNull(t, remaining, wall);
           const apartments = [], dividerWalls = [], apartmentDoors = [], apartmentDoorCuts = [];
           for (const block of blocks) {
-            const divider = intersectOrNull(t, inner, rect(t, block.uc - rules.apartmentWallM / 2, block.uc + rules.apartmentWallM / 2, block.backY, vmax + 1));
+            const half = rules.apartmentWallM / 2;
+            const split = block.split = pierCut(openings, 0, block.uc, 2 * half, block.x0 + half, block.x1 - half);
+            const divider = intersectOrNull(t, inner, rect(t, split - half, split + half, block.backY, vmax + 1));
             const segment = rect(t, block.s0, block.s1, vmin - 1, vmax + 1);
             const inSegment = intersectOrNull(t, remaining, segment);
-            const left = intersectOrNull(t, inSegment, rect(t, block.s0, block.uc - rules.apartmentWallM / 2, vmin - 1, vmax + 1));
-            const right = intersectOrNull(t, inSegment, rect(t, block.uc + rules.apartmentWallM / 2, block.s1, vmin - 1, vmax + 1));
+            const left = intersectOrNull(t, inSegment, rect(t, block.s0, split - half, vmin - 1, vmax + 1));
+            const right = intersectOrNull(t, inSegment, rect(t, split + half, block.s1, vmin - 1, vmax + 1));
             const areaL = left ? polygonsArea(left) : 0, areaR = right ? polygonsArea(right) : 0;
             const besideCore = (side) => {
               const clip = intersectOrNull(t, side, rect(t, block.s0, block.s1, block.hallY0, block.backY));
@@ -6435,7 +6702,67 @@ var InteriorPlanner = (() => {
             const minA = group ? 8 : rules.minApartmentM2;
             const two = (!group || group.length === 2) && left && right && areaL >= minA && areaR >= minA && wideEnough(left) && wideEnough(right);
             const withTarget = (apartment, target) => target ? { ...apartment, target } : apartment;
-            if (two) {
+            const doors = group ? group.length : capacity;
+            if (compact && (doors >= 3 || two)) {
+              if (!left || !right || doors > 4) return fail();
+              const behind = intersectOrNull(t, inner, rect(t, split - half, split + half, vmin - 1, block.hallY0));
+              if (behind) dividerWalls.push(behind);
+              if (divider) dividerWalls.push(divider);
+              let index = 0;
+              for (const [side, polygon, pair] of [["left", left, doors >= 3], ["right", right, doors === 4]]) {
+                const pieces = [];
+                if (pair && reserve && yardMode && group?.[index]?.areaM2 && group[index + 1]?.areaM2) {
+                  const near = block.doorY0 + rules.apartmentDoorM + 0.35;
+                  const far = block.doorY1 - rules.apartmentDoorM - 0.35;
+                  const clip = (a, b) => intersectOrNull(t, polygon, rect(t, block.s0, block.s1, a, b));
+                  const bay = clip(near + 2 * half, far - 2 * half);
+                  if (!bay || bay.geometry.type !== "Polygon") return fail();
+                  dividerWalls.push(clip(near, near + 2 * half), clip(far - 2 * half, far));
+                  apartments.push({
+                    block,
+                    side,
+                    part: 2,
+                    polygon: bay,
+                    areaM2: polygonsArea(bay),
+                    target: { kind: "void", id: "reserve-" + block.k + "-" + side }
+                  });
+                  pieces.push(clip(vmin - 1, near), clip(far, vmax + 1));
+                } else if (pair) {
+                  const centre = (block.doorY0 + block.doorY1) / 2;
+                  const sign = side === "left" ? -1 : 1;
+                  const cheek = sign < 0 ? block.x0 - rules.coreWallM : block.x1 + rules.coreWallM;
+                  const x = cheek + sign * (1.45 + half);
+                  const start = footprintVmin + rules.exteriorWallM, end = footprintVmax - rules.exteriorWallM;
+                  const fraction = group ? group[index].weight / (group[index].weight + group[index + 1].weight) : 0.5;
+                  const nominal = start + (end - start) * Math.max(0.35, Math.min(0.65, fraction));
+                  const aim = yardMode ? centre : Math.min(block.backY - 0.25, nominal + 0.6);
+                  const y = pierCut(openings, 1, aim, 2 * half, start + 3.5, end - 3.5, sign);
+                  const turn = Math.abs(y - centre) > 0.22;
+                  const cut = (shift) => {
+                    const low = Math.min(centre, y) + shift, high = Math.max(centre, y) + shift;
+                    if (!turn) return rect(t, block.s0, block.s1, vmin - 1, centre + shift);
+                    const left2 = y > centre === sign < 0;
+                    const joint = x + (left2 ? shift : -shift);
+                    if (joint <= block.s0 || joint >= block.s1) return null;
+                    return unionAll(t, [
+                      rect(t, block.s0, block.s1, vmin - 1, low),
+                      rect(t, left2 ? block.s0 : joint, left2 ? joint : block.s1, low - 0.1, high)
+                    ]);
+                  };
+                  const near = cut(-half), far = cut(half);
+                  if (!near || !far) return fail();
+                  const before = intersectOrNull(t, polygon, near), after = differenceOrNull(t, polygon, far);
+                  const wall = intersectOrNull(t, polygon, differenceOrNull(t, far, near));
+                  if (!wall) return fail();
+                  dividerWalls.push(wall);
+                  pieces.push(before, after);
+                } else pieces.push(polygon);
+                for (const [part, piece] of pieces.entries()) {
+                  if (!piece || piece.geometry.type !== "Polygon" || polygonsArea(piece) < minA) return fail();
+                  apartments.push(withTarget({ block, side, part, polygon: piece, areaM2: polygonsArea(piece) }, group?.[index++]));
+                }
+              }
+            } else if (two) {
               if (divider) {
                 dividerWalls.push(divider);
                 remaining = differenceOrNull(t, remaining, divider);
@@ -6456,7 +6783,7 @@ var InteriorPlanner = (() => {
             for (const apartment of apartments.filter((apartment2) => apartment2.block === block)) {
               const onLeft = apartment.side !== "right";
               const wallX = onLeft ? block.x0 - rules.coreWallM / 2 : block.x1 + rules.coreWallM / 2;
-              let y0 = block.doorY0 + 0.35, y1 = y0 + rules.apartmentDoorM;
+              let y0 = apartment.part === 2 ? (block.doorY0 + block.doorY1 - rules.apartmentDoorM) / 2 : apartment.part === 1 ? block.doorY1 - rules.apartmentDoorM - 0.15 : block.doorY0 + (compact ? 0.15 : 0.35), y1 = y0 + rules.apartmentDoorM;
               if (y1 > block.doorY1 - 0.05 + 1e-6) continue;
               const besideX = wallX + (onLeft ? -1 : 1) * (rules.coreWallM / 2 + 0.05);
               const run = rooms ? rooms.runInside(apartment.polygon, [besideX, block.doorY0], [besideX, block.doorY1]) : [0, block.doorY1 - block.doorY0];
@@ -6476,23 +6803,26 @@ var InteriorPlanner = (() => {
                 heightM: rules.doorHeightM,
                 hinge: [wallX, y1],
                 openTip: add([wallX, y1], into, rules.apartmentDoorM),
-                room: "apartment"
+                room: apartment.part === 2 ? "storage" : "apartment"
               };
               apartmentDoors.push(door);
               apartment.entryPoint = [besideX, (y0 + y1) / 2];
               apartmentDoorCuts.push(strip(t, door.a, door.b, rules.coreWallM + 0.06));
             }
           }
+          if (compact && apartments.some((a) => !a.entryPoint)) return fail();
           const depthM = footprintVmax - blocks[0].hallY0;
           if (depthM > rules.deepFloorPlateM) warn(warnings, "deep-floor-plate", "notice", `The floor plate is ${Math.round(depthM)} m deep; rooms in the middle get little daylight.`);
           for (const apartment of apartments) {
             const block = apartment.block, right = apartment.side === "right";
             apartment.unitId = `core-${block.k + 1}-${apartment.side}`;
+            if (apartment.part != null) apartment.unitId += "-" + (apartment.part + 1);
             apartment.env = {
+              ...compact ? { layout: "wrapped", landingFlat: true, landingPart: apartment.part } : {},
               side: apartment.side,
               door: apartment.entryPoint,
               coreSideU: right ? block.x1 + rules.coreWallM : block.x0 - rules.coreWallM,
-              dividerU: right ? block.uc + rules.apartmentWallM / 2 : block.uc - rules.apartmentWallM / 2,
+              dividerU: right ? block.split + rules.apartmentWallM / 2 : block.split - rules.apartmentWallM / 2,
               farU: right ? block.s1 : block.s0,
               vFront: block.hallY0,
               backY: block.backY,
@@ -6549,7 +6879,8 @@ var InteriorPlanner = (() => {
             ground,
             garageVRange: [blocks[0].hallY0, footprintVmax - rules.exteriorWallM]
           });
-          function finish(parts) {
+          function finish(parts, outlines = options.deferRooms === true, omitRooms = false) {
+            const before = warnings.length;
             const {
               cores: cores2,
               lift: lift2,
@@ -6614,12 +6945,11 @@ var InteriorPlanner = (() => {
             }
             summary.garageLevels = garage ? garageLevels : 0;
             const wallHeightM = storeyHeightM - rules.slabThicknessM;
-            const observationFrame = (point) => toUV(frame.toMeters(point));
-            const groundEvidence = projectFacadeRows(input.observedFacades?.ground, facades, observationFrame);
             const passage = knownPassage({ t, bands: passageBandsUV, inner, facades, wallM: rules.exteriorWallM, wallHeightM }) || observedPassage({ turf: t, facades, evidence: groundEvidence, inner, footprint: fp, coreRects: coreRects2, wallM: rules.exteriorWallM, wallHeightM });
             const groundCut = unionAll(t, [parts.ground?.cut, passage?.cut].filter(Boolean));
             function furnish(isGround) {
-              const observedFacades = isGround ? groundEvidence : projectFacadeRows(input.observedFacades?.typical, facades, observationFrame);
+              const skip = outlines || omitRooms || options.detailGround != null && isGround !== options.detailGround;
+              const observedFacades = isGround ? groundEvidence : upperEvidence;
               const result = { partitions: [], openings: [], cuts: [], balconySlabs: [], railings: [], units: [], rooms: 0 };
               if (!rooms) return result;
               for (const apartment of apartments2) {
@@ -6633,6 +6963,7 @@ var InteriorPlanner = (() => {
                   t,
                   facades,
                   observedFacades,
+                  era: rules.era,
                   reconstruct: input.reconstruct,
                   wallM: rules.exteriorWallM,
                   wallHeightM,
@@ -6646,7 +6977,7 @@ var InteriorPlanner = (() => {
                 const targetKind = apartment.target ? apartment.target.kind : null;
                 const kind = targetKind && targetKind !== "apartment" ? targetKind : isGround && groundFloorUse === "commercial" ? "shop" : "apartment";
                 const customary = apartment.env.layout === "wrapped" ? rooms.furnishByDaylight : apartment.env.layout ? rooms.furnishCorridorFlat : rooms.furnishApartment;
-                const furnished = kind === "void" ? { rooms: [], partitions: [], openings: [], cuts: [], balconySlabs: [], railings: [] } : kind === "shop" ? rooms.furnishShop(polygon, env) : kind === "office" ? rooms.furnishOffice(polygon, env) : env.reconstruct ? rooms.furnishReconstruction(polygon, env, customary) : customary(polygon, env);
+                const furnished = skip || kind === "void" ? { rooms: [], partitions: [], openings: [], cuts: [], balconySlabs: [], railings: [] } : kind === "shop" ? rooms.furnishShop(polygon, env) : kind === "office" ? rooms.furnishOffice(polygon, env) : env.reconstruct ? rooms.furnishReconstruction(polygon, env, customary) : customary(polygon, env);
                 result.partitions.push(...furnished.partitions);
                 result.openings.push(...furnished.openings);
                 result.cuts.push(...furnished.cuts);
@@ -6662,7 +6993,7 @@ var InteriorPlanner = (() => {
                   ...passageCut ? { polygon, areaM2: polygonsArea(polygon) } : {}
                 });
               }
-              rooms.completeObservedWindows(result, { t, facades, observedFacades, wallM: rules.exteriorWallM, wallHeightM, storeyHeightM });
+              if (!skip) rooms.completeObservedWindows(result, { t, facades, observedFacades, wallM: rules.exteriorWallM, wallHeightM, storeyHeightM });
               return result;
             }
             const typical = furnish(false);
@@ -6684,7 +7015,7 @@ var InteriorPlanner = (() => {
             const stairData = stairs2.map((s) => ({ ...s, a: uv(s.a), b: uv(s.b) }));
             const railData = (list) => list.map((r) => ({ ...r, a: uv(r.a), b: uv(r.b) }));
             const structural = [exteriorWalls, ...coreWalls2, ...dilatations2];
-            const wallsOf = (extraWalls, cuts) => wallsLessCuts(t, [...structural, ...extraWalls], cuts);
+            const wallsOf = (extraWalls, cuts) => outlines ? null : wallsLessCuts(t, [...structural, ...extraWalls], cuts);
             const typicalWalls = wallsOf([...dividerWalls2, ...typical.partitions], [...coreCuts2, ...apartmentDoorCuts2, ...typical.cuts]);
             const groundDividers = parts.ground ? [...parts.ground.dividerWalls, ...parts.ground.walls] : dividerWalls2;
             const throughDoors = passage?.doors || [];
@@ -6836,7 +7167,7 @@ var InteriorPlanner = (() => {
               layouts,
               storeys: storeyList,
               notes: [
-                corridor ? `A suggested default layout, not part of the proposal: a double-loaded corridor ${corridor.lengthM} m long with ${cores2} stair core(s) and ${apartments2.length} flats per storey (${Object.entries(corridor.mix).map(([type, n]) => `${n} ${type}`).join(", ")}).` : yardMode ? "A suggested default layout, not part of the proposal: a point-access core on the yard facade, reached from the street door by a ground-floor passage, with two apartments per core." : "A suggested default layout, not part of the proposal: a point-access core entered from the long side with two apartments per core.",
+                corridor ? `A suggested default layout, not part of the proposal: a double-loaded corridor ${corridor.lengthM} m long with ${cores2} stair core(s) and ${apartments2.length} flats per storey (${Object.entries(corridor.mix).map(([type, n]) => `${n} ${type}`).join(", ")}).` : summary.landingCapacity ? "Flats share a landing with up to " + summary.landingCapacity + " apartment doors." : yardMode ? "A suggested default layout, not part of the proposal: a point-access core on the yard facade, reached from the street door by a ground-floor passage, with two apartments per core." : "A suggested default layout, not part of the proposal: a point-access core entered from the long side with two apartments per core.",
                 accessReason(),
                 coreSide && coreSide.basis === "orientation" ? `The street facade faces ${coreSide.streetBearing}\xB0 (0\xB0 north): ${yardMode ? "sunny, so it is left to the rooms and the stair stands on the yard" : "north or east, so the stair stands on it"}.` : null,
                 corridor ? `Egress: the corridor's dead end runs ${corridor.deadEndM} m to a stair (at most ${rules.maxDeadEndM} m)${cores2 > 1 ? `, stairs stand at most ${corridor.maxStairGapM} m apart (at most ${rules.maxStairSpacingM} m)` : ""}.` : null,
@@ -6850,7 +7181,7 @@ var InteriorPlanner = (() => {
               ].filter(Boolean)
             };
             const validate = typeof options.validate === "function" ? options.validate : global.__buildingFloorPlans && global.__buildingFloorPlans.validateFloorPlans;
-            if (validate) {
+            if (validate && !outlines) {
               const errors = validate(floorPlans);
               if (errors.length) throw new Error(`default-floor-plans produced an invalid model: ${errors.join("; ")}`);
             }
@@ -6870,6 +7201,16 @@ var InteriorPlanner = (() => {
               ...apartment.target ? { targetId: apartment.target.id } : {}
             }));
             if (corridor) summary.corridor = { ...corridor, spine: corridor.spine.map(toLngLat), stairCentres: corridor.stairCentres.map(toLngLat), corePoint: toLngLat(corridor.corePoint) };
+            if (outlines) return { floorPlans, warnings, summary, finishRooms() {
+              warnings.length = before;
+              try {
+                return finish(parts, false);
+              } catch (error) {
+                warnings.length = before;
+                warn(warnings, "room-layout-unresolved", "warning", error.message);
+                return finish(parts, false, true);
+              }
+            } };
             return { floorPlans, warnings, summary };
           }
         }
@@ -6891,7 +7232,7 @@ var InteriorPlanner = (() => {
                 match = { facadeIndex: facade2.index, centre, distance };
               }
               if (!match) continue;
-              const { kind, confidence, span, sill, height } = observation;
+              const { kind, confidence, span, sill, height, landing, service } = observation;
               if (!span) {
                 evidence.push({ ...match, kind, confidence });
                 continue;
@@ -6901,7 +7242,7 @@ var InteriorPlanner = (() => {
                 const offset = vec(facade.a, add(a, vec(a, b), position));
                 return offset[0] * facade.d[0] + offset[1] * facade.d[1];
               }).sort((x, y) => x - y);
-              evidence.push({ ...match, kind, confidence, run, sill, height });
+              evidence.push({ ...match, kind, confidence, run, sill, height, ...service ? { service } : {}, ...landing ? { landing } : {} });
             }
           }
           return evidence;
@@ -7100,6 +7441,11 @@ var InteriorPlanner = (() => {
         const WING_CORNER_MIN_EDGE_M = 4;
         const WING_MIN_DEPTH_M = 5;
         const COURTYARD_MIN_M2 = 25;
+        const BEND_MIN_DEG = 6;
+        const BEND_RUN_MIN_M = 8;
+        const BEND_REACH_M = 2;
+        const BEND_MITRE_MAX_DEG = 60;
+        const BEND_ARM_MIN_M2 = 120;
         const CACHE_MAX = 64, CACHE_BYTES = 16 * 1024 * 1024, CACHE_ENTRY_BYTES = 4 * 1024 * 1024;
         const cachedSizes = /* @__PURE__ */ new WeakMap();
         function resultBytes(result) {
@@ -7252,7 +7598,100 @@ var InteriorPlanner = (() => {
           }
           return best;
         }
-        function decomposeIntoWings(footprint, turf2) {
+        function bendsOf(outer) {
+          const walls = [];
+          for (let i = 0; i < outer.length; i++) {
+            const a = outer[i], b = outer[(i + 1) % outer.length], l = len(vec(a, b));
+            if (l >= WING_CORNER_MIN_EDGE_M) walls.push({ a, b, l, d: unit(vec(a, b)) });
+          }
+          if (walls.length < 3) return [];
+          const folded = (d) => (Math.atan2(d[1], d[0]) * 180 / Math.PI % 90 + 90) % 90;
+          const apart = (x, y) => {
+            const diff = Math.abs(x - y) % 90;
+            return Math.min(diff, 90 - diff);
+          };
+          const start = walls.findIndex((w, i) => apart(folded(w.d), folded(walls[(i + walls.length - 1) % walls.length].d)) >= BEND_MIN_DEG);
+          if (start < 0) return [];
+          const runs = [];
+          for (let k = 0; k < walls.length; k++) {
+            const w = walls[(start + k) % walls.length], run = runs[runs.length - 1];
+            if (run && apart(folded(w.d), run.deg) < BEND_MIN_DEG) {
+              run.walls.push(w);
+              run.l += w.l;
+            } else runs.push({ deg: folded(w.d), walls: [w], l: w.l });
+          }
+          if (runs.length < 2) return [];
+          const bends = [];
+          runs.forEach((from, i) => {
+            const to = runs[(i + 1) % runs.length], wa = from.walls[from.walls.length - 1], wb = to.walls[0];
+            if (from.l < BEND_RUN_MIN_M || to.l < BEND_RUN_MIN_M || apart(folded(wa.d), folded(wb.d)) < BEND_MIN_DEG) return;
+            const turn = cross(wa.d, wb.d);
+            if (turn >= -1e-9) return;
+            const n = add([-wa.d[1], wa.d[0]], [-wb.d[1], wb.d[0]]);
+            if (len(n) < 1e-6) return;
+            const sharp = Math.acos(Math.max(-1, Math.min(1, wa.d[0] * wb.d[0] + wa.d[1] * wb.d[1]))) * 180 / Math.PI >= BEND_MITRE_MAX_DEG;
+            const s = cross(vec(wa.b, wb.a), wb.d) / turn, meet = add(wa.b, wa.d, s);
+            const p = Math.min(len(vec(meet, wa.b)), len(vec(meet, wb.a))) <= 3 ? meet : [(wa.b[0] + wb.a[0]) / 2, (wa.b[1] + wb.a[1]) / 2];
+            bends.push({ p, dirs: sharp ? [wa.d, [-wb.d[0], -wb.d[1]]] : [unit(n)] });
+          });
+          return bends;
+        }
+        function cutAtBends(outer, metricPolygon, turf2) {
+          const bends = bendsOf(outer);
+          if (!bends.length) return null;
+          const { mainAxis } = generatorGeometry();
+          const along = (ring, d) => {
+            const t = ring.map((q) => q[0] * d[0] + q[1] * d[1]);
+            return Math.max(...t) - Math.min(...t);
+          };
+          const wingLike = (rings) => {
+            const axis = mainAxis(rings[0].slice(0, -1));
+            return !!axis && Math.abs(ringArea(rings[0])) >= BEND_ARM_MIN_M2 && Math.min(along(rings[0], axis), along(rings[0], [-axis[1], axis[0]])) >= WING_MIN_DEPTH_M;
+          };
+          const reach = 2 * Math.sqrt(Math.abs(ringArea(outer)));
+          let remainder = metricPolygon, cuts = 0;
+          const spanFrom = (p, n) => {
+            let hits;
+            try {
+              hits = turf2.lineIntersect(turf2.lineString([add(p, n, -reach), add(p, n, reach)]), remainder).features;
+            } catch (_) {
+              return null;
+            }
+            const ts = hits.map((hit) => {
+              const q = hit.geometry.coordinates;
+              return (q[0] - p[0]) * n[0] + (q[1] - p[1]) * n[1];
+            }).sort((a, b) => a - b).filter((t, k, all) => k === 0 || t - all[k - 1] > 1e-3);
+            let span = null;
+            for (let k = 0; k + 1 < ts.length; k++) {
+              const [t0, t1] = [ts[k], ts[k + 1]];
+              const holds = t0 <= 0 && t1 >= 0;
+              if (t1 <= 0.1 || !holds && Math.abs(t0) > BEND_REACH_M || !turf2.booleanPointInPolygon(add(p, n, (t0 + t1) / 2), remainder)) continue;
+              if (!span || holds || Math.abs(t0) < Math.abs(span[0])) span = [t0, t1];
+              if (holds) break;
+            }
+            return span;
+          };
+          for (const { p, dirs } of bends) {
+            const tries = dirs.map((n) => ({ n, span: spanFrom(p, n) })).filter((o) => o.span).sort((x, y) => x.span[1] - x.span[0] - (y.span[1] - y.span[0]));
+            for (const { n, span } of tries) {
+              const a = add(p, n, span[0] - 0.05), b = add(p, n, span[1] + 0.05), side = [-n[1], n[0]];
+              const cut = turf2.polygon([[add(a, side, 0.02), add(b, side, 0.02), add(b, side, -0.02), add(a, side, -0.02), add(a, side, 0.02)]]);
+              let next = null;
+              try {
+                next = turf2.difference(remainder, cut);
+              } catch (error) {
+                reportClip("difference", error, "default-floor-plan-context.cutAtBends", [remainder, cut]);
+                break;
+              }
+              if (!next || !next.geometry || polygonsOf(next).length <= polygonsOf(remainder).length || !polygonsOf(next).every(wingLike)) continue;
+              remainder = next;
+              cuts++;
+              break;
+            }
+          }
+          return cuts ? polygonsOf(remainder) : null;
+        }
+        function decomposeIntoWings(footprint, turf2, { bends = true } = {}) {
           const polygons = polygonsOf(footprint);
           if (polygons.length !== 1) return { wings: [asFeature(footprint.geometry)], dropped: 0 };
           const ringLngLat = polygons[0][0];
@@ -7263,9 +7702,19 @@ var InteriorPlanner = (() => {
           const holes = polygons[0].slice(1).map((ring) => cleanRing(ring.map(frame.toMeters), 0.02)).filter((ring) => ring.length >= 3);
           const courtyards = holes.filter((ring) => Math.abs(ringArea(ring)) >= COURTYARD_MIN_M2);
           const area = Math.abs(ringArea(outer)) - courtyards.reduce((sum, ring) => sum + Math.abs(ringArea(ring)), 0);
+          const metricPolygon = turf2.polygon([[...outer, outer[0]], ...holes.map((ring) => [...ring, ring[0]])]);
+          const bent = bends ? cutAtBends(outer, metricPolygon, turf2) : null;
+          if (bent) {
+            let dropped2 = 0;
+            const wings2 = bent.flatMap((piece) => {
+              const split = decomposeIntoWings(asFeature({ type: "Polygon", coordinates: piece.map((ring) => ring.map(frame.toDegrees)) }), turf2, { bends: false });
+              dropped2 += split.dropped;
+              return split.wings;
+            });
+            return { wings: wings2, dropped: dropped2, bent: true };
+          }
           const box = longAxisOf(outer);
           if (!box || !courtyards.length && area / box.area >= WING_FILL_MAX) return { wings: [asFeature(footprint.geometry)], dropped: 0 };
-          const metricPolygon = turf2.polygon([[...outer, outer[0]], ...holes.map((ring) => [...ring, ring[0]])]);
           const reach = 2 * Math.sqrt(box.area);
           const { mainAxis, squareTo } = generatorGeometry();
           const axis = mainAxis(outer);
@@ -7829,7 +8278,7 @@ var InteriorPlanner = (() => {
   // interior-version:package-version
   var require_package_version = __commonJS({
     "interior-version:package-version"(exports, module) {
-      module.exports = { version: "1.29.6" };
+      module.exports = { version: "1.37.0" };
     }
   });
 

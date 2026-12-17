@@ -1,13 +1,13 @@
 {
   "package": "@urban-game-theory/interior-viewer",
   "repository": "https://github.com/Poglavar/interior-viewer",
-  "version": "1.29.6",
-  "commit": "8f01096",
+  "version": "1.37.0",
+  "commit": "74008b0",
   "note": "Copied from the interior-viewer repository dist/; never edit these files here.",
   "files": {
-    "interior-geometry.js": "be94a683b2682919902d46f97192050465d441045403f3b1976c239db6e1c07a",
-    "interior-planner.js": "1224ba8c76687a397365399b767781398a3aeaf27315f7032b2e0c540b0caec2",
-    "interior-meshes.js": "53c8a4016e3236034cda83800d8c5de586af9b1d7b7e535b198203c1ca659987",
-    "interior-hover.js": "ef78e90106fdfea5664a22d766a83f85d0ef96a4d7c72a77c5c27d36c3d98be4"
+    "interior-geometry.js": "b7d9ef95a8046a5aa0ddce8cf6e031a07e3c6a29710f3a00375792a3e5c87ed7",
+    "interior-planner.js": "40784e75a5299f1aaba519c3d2fa1c81f846d0c593506eb84bba7a29c2110d75",
+    "interior-meshes.js": "b787aec1f47d7806ffd705435e83fbf32dcfbd27db5e463b63f3220f33c1ddc2",
+    "interior-hover.js": "dcfeaf1c1f2f419a072f112e38eddb67ee575bff96837c1efe8fe0b8f84d18ad"
   }
 }
