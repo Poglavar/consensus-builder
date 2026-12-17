@@ -25,6 +25,9 @@
     const CONTEXT_SCHEMA = 'proposal-approval-context/v1';
     // The statement a party signs for one decision on one agreement (plan-design-agreement.md, M2).
     const DECISION_SCHEMA = 'agreement-decision/v1';
+    // A lens member's fact counts when it names a lens member's wallet: EVM addresses in any letter case.
+    const lensCore = () => root.LensCore || (typeof require === 'function' ? require('../lens-core.js') : null);
+    const sameLensKey = (a, b) => lensCore().sameKey(a, b);
     const MAX_RECORDS = 10000;
     const MAX_TESTS = 8;
     const MAX_AUTHORITIES = 4;
@@ -430,7 +433,7 @@
         const expected = contextHash(proposal);
         return ['rights', 'authority'].every(kind => {
             const fact = evidence[kind];
-            return fact && fact.contextHash === expected && state.context.lens.includes(fact.member)
+            return fact && fact.contextHash === expected && state.context.lens.some(member => sameLensKey(member, fact.member))
                 && typeof fact.evidenceRef === 'string' && !!fact.evidenceRef
                 && (kind === 'rights' || (fact.ownerId === owner && fact.actorId === actorId));
         });

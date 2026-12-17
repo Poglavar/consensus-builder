@@ -2112,7 +2112,8 @@
             "mismatch": "Les conditions de financement diffèrent de celles de l’accord publié.",
             "devnet": "Passez sur Solana devnet pour cette collecte.",
             "usdcOnly": "Choisissez Contribuer pour financer cet accord en USDC sur devnet.",
-            "refundBatch": "Récupérer {{batch}} contributions sur {{count}}"
+            "refundBatch": "Récupérer {{batch}} contributions sur {{count}}",
+            "apartmentsSolana": "Les tours d’appartements se font sur Solana : connectez un portefeuille Solana du promoteur."
         },
         "boost": {
             "title": "Soutenir",
@@ -2174,12 +2175,13 @@
             "thresholdLabel": "Confirmations nécessaires",
             "errors": {
                 "list": "L’instance de vérification est une liste de 8 adresses au plus.",
-                "key": "Chaque membre de l’instance de vérification doit être une clé Solana.",
+                "key": "Chaque membre de la lentille doit être une clé Solana ou une adresse EVM.",
                 "entry": "Chaque membre de l’instance de vérification doit être une adresse.",
                 "duplicate": "Chaque membre de l’instance de vérification ne peut figurer qu’une fois.",
                 "noLensThreshold": "Un accord sans instance de vérification n’a pas de seuil de confirmation.",
                 "apartmentsNeedLens": "Une levée de fonds avec appartements nécessite au moins un membre de l’instance de vérification pour qualifier les acheteurs.",
-                "threshold": "Choisissez combien de membres du prisme doivent confirmer : de 1 au nombre de membres du prisme."
+                "threshold": "Choisissez combien de membres du prisme doivent confirmer : de 1 au nombre de membres du prisme.",
+                "chain": "Tous les membres de la lentille doivent être sur la même chaîne que le portefeuille du promoteur : toutes des clés Solana ou toutes des adresses EVM."
             }
         },
         "record": {

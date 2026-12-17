@@ -8597,7 +8597,8 @@
             "mismatch": "The funding terms differ from the published agreement.",
             "devnet": "Switch to Solana devnet for this funding round.",
             "usdcOnly": "Use Contribute to fund this agreement with devnet USDC.",
-            "refundBatch": "Reclaim {{batch}} of {{count}} contributions"
+            "refundBatch": "Reclaim {{batch}} of {{count}} contributions",
+            "apartmentsSolana": "Apartment rounds run on Solana: connect a Solana developer wallet."
         },
         "boost": {
             "title": "Boost",
@@ -8908,12 +8909,13 @@
             "thresholdLabel": "Confirmations needed",
             "errors": {
                 "list": "The lens is a list of up to 8 addresses.",
-                "key": "Each lens member must be a Solana key.",
+                "key": "Each lens member must be a Solana key or an EVM address.",
                 "entry": "Each lens member must be an address.",
                 "duplicate": "Each lens member can be listed once.",
                 "noLensThreshold": "An agreement without a lens has no confirmation threshold.",
                 "apartmentsNeedLens": "An apartment round needs at least one lens member to qualify buyers.",
-                "threshold": "Choose how many lens members must confirm: from 1 to the number of lens members."
+                "threshold": "Choose how many lens members must confirm: from 1 to the number of lens members.",
+                "chain": "All lens members must be on the same chain as the developer wallet: all Solana keys or all EVM addresses."
             }
         },
         "record": {

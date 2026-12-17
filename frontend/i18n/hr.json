@@ -8643,7 +8643,8 @@
             "mismatch": "Uvjeti financiranja razlikuju se od objavljenog sporazuma.",
             "devnet": "Za ovo financiranje odaberi Solana devnet.",
             "usdcOnly": "Odaberi Uplati za financiranje sporazuma USDC-om na devnetu.",
-            "refundBatch": "Preuzmi povrat za {{batch}} od {{count}} uplata"
+            "refundBatch": "Preuzmi povrat za {{batch}} od {{count}} uplata",
+            "apartmentsSolana": "Krugovi za stanove odvijaju se na Solani: poveži Solana novčanik nositelja projekta."
         },
         "boost": {
             "title": "Podrži",
@@ -8959,12 +8960,13 @@
             "thresholdLabel": "Potrebne potvrde",
             "errors": {
                 "list": "Leća je popis od najviše 8 adresa.",
-                "key": "Svaki član leće mora biti Solana ključ.",
+                "key": "Svaki član leće mora biti Solana ključ ili EVM adresa.",
                 "entry": "Svaki član leće mora biti adresa.",
                 "duplicate": "Svaki član leće može se navesti samo jednom.",
                 "noLensThreshold": "Sporazum bez leće nema prag potvrda.",
                 "apartmentsNeedLens": "Krug sa stanovima treba barem jednog člana leće koji odobrava kupce.",
-                "threshold": "Odaberite koliko članova leće mora potvrditi: od 1 do broja članova leće."
+                "threshold": "Odaberite koliko članova leće mora potvrditi: od 1 do broja članova leće.",
+                "chain": "Svi članovi leće moraju biti na istom lancu kao novčanik nositelja projekta: svi Solana ključevi ili sve EVM adrese."
             }
         },
         "record": {

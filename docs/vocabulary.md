@@ -98,7 +98,7 @@ An agreement whose owners' decision rule is binding. It is eligible for a chain 
 
 ### Developer crowdfunding agreement
 
-A binding agreement to raise devnet USDC for one exact plan revision. The sponsor is the developer and payout recipient. The agreement commits a minimum funding target, a deadline, a lens of zero to eight members with its threshold, and the investor contract. The agreement program confirms the target itself from the recorded USDC deposits (see Contribution target); the lens, when named, checks investor eligibility and any other conditions. Execution permits release to the developer. Cancellation or expiry permits each contributor to reclaim their deposits.
+A binding agreement to raise test USDC (Solana devnet, or Base Sepolia when the developer wallet is an EVM one) for one exact plan revision. The sponsor is the developer and payout recipient; apartment rounds are Solana-only. The agreement commits a minimum funding target, a deadline, a lens of zero to eight members with its threshold, and the investor contract. The agreement program (on EVM the `Agreement` contract, which holds the contributions itself) confirms the target from the recorded USDC deposits (see Contribution target); the lens, when named, checks investor eligibility and any other conditions. Execution permits release to the developer. Cancellation or expiry permits each contributor to reclaim their deposits.
 
 ### Contribution target
 
@@ -1262,7 +1262,7 @@ The area-weighted support defined by an approval rule and rights shares. A parce
 
 ### Lens
 
-The selected verification trust set for an agreement or assertion. A lens identifies whose attestations the relevant rule accepts, independently of the owners' own decisions. An agreement's lens (`rule.lens`) is a list of zero to eight distinct Solana keys, frozen at mint. Any key may be a member, the sponsor's own included: the people who enter an agreement judge its lens. Only an agreement with a contribution target may name no lens.
+The selected verification trust set for an agreement or assertion. A lens identifies whose attestations the relevant rule accepts, independently of the owners' own decisions. An agreement's lens (`rule.lens`) is a list of zero to eight distinct addresses on the sponsor's chain, all Solana keys or all EVM addresses (an EVM address in any letter case is one member), frozen at mint. Any key may be a member, the sponsor's own included: the people who enter an agreement judge its lens. Only an agreement with a contribution target may name no lens.
 
 ### Lens threshold
 

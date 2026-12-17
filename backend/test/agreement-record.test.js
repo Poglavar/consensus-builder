@@ -453,11 +453,15 @@ describe('the lens of an owners rule', () => {
         expect(record.lensThresholdOf({ lens: [] })).toBe(0);
         expect(record.normalize({ ...fixture(), rule: { ...fixture().rule, lensThreshold: 1 } }).rule.lensThreshold).toBe(1);
         expect(record.normalize(fixture()).rule).not.toHaveProperty('lensThreshold');
-        // Members are any addresses: the default lens holds Ethereum ones. Only crowdfunding needs Solana keys.
-        expect(lensErrors({ lens: ['0xfCF94DD41B2B5d6C887a30273F995d01bacA1A45', MEMBER] })).toEqual([]);
-        expect(record.lensRuleError({ electorate: 'investors', lens: ['0xfCF94DD41B2B5d6C887a30273F995d01bacA1A45'] })).toMatch(/must be a Solana key/);
-        expect(record.lensRuleError({ electorate: 'investors', lens: ['11111111111111111111111111111111'] })).toMatch(/must be a Solana key/);
+        // Members are any addresses the reader trusts. Only crowdfunding needs wallets, of one chain family.
+        const EVM = '0xfCF94DD41B2B5d6C887a30273F995d01bacA1A45';
+        expect(lensErrors({ lens: [EVM, MEMBER] })).toEqual([]);
+        expect(record.lensRuleError({ electorate: 'investors', lens: [EVM] })).toBeNull();
+        expect(record.lensRuleError({ electorate: 'investors', lens: ['0xdead'] })).toMatch(/Solana key or an EVM address/);
+        expect(record.lensRuleError({ electorate: 'investors', lens: ['11111111111111111111111111111111'] })).toMatch(/Solana key or an EVM address/);
+        expect(record.lensRuleError({ electorate: 'investors', lens: [EVM, MEMBER] })).toMatch(/same chain/);
         expect(record.lensRuleError({ electorate: 'investors', lens: [MEMBER] })).toBeNull();
+        expect(record.lensRuleError({ lens: [EVM, EVM.toLowerCase()] })).toMatch(/listed once/);
         for (const [rule, message] of [
             [{ lens: [''] }, /must be an address/],
             [{ lens: [' lens-member-1'] }, /must be an address/],

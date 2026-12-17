@@ -52,7 +52,7 @@
     }
 
     function setEntries(next) {
-        const check = root.LensCore.validateSolanaLens(next);
+        const check = root.LensCore.validateLens(next, 'solana');
         const names = new Map((next || []).map(entry => [entry && entry.address, entry && entry.name]));
         entries = check.keys.map(address => ({ address, name: names.get(address) || '' }));
         try {
@@ -276,7 +276,7 @@
         if (pickerDialog) pickerDialog.close();
         const initial = Array.isArray(options.entries) ? options.entries : getEntries();
         const single = options.single === true;
-        const validated = root.LensCore.validateSolanaLens(initial).keys;
+        const validated = root.LensCore.validateLens(initial, 'solana').keys;
         const keys = single ? validated.slice(0, 1) : validated;
         let workingEntries = keys.map(address => ({ address, name: initial.find(entry => entry.address === address)?.name || '' }));
         const selection = { single, getEntries: () => workingEntries.map(entry => ({ ...entry })), setEntries: next => {
@@ -352,7 +352,7 @@
 
     function hydrate() {
         const stored = readStored();
-        entries = root.LensCore.validateSolanaLens(stored).keys.map(address => {
+        entries = root.LensCore.validateLens(stored, 'solana').keys.map(address => {
             const match = stored.find(entry => entry && entry.address === address);
             return { address, name: (match && match.name) || '' };
         });

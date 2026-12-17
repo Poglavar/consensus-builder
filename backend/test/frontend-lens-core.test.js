@@ -127,12 +127,36 @@ describe('lens selection', () => {
     });
 
     it('treats a lens without a single Solana key as an error instead of substituting one', () => {
-        expect(core.validateSolanaLens([])).toMatchObject({ ok: false, error: 'empty', keys: [] });
-        // the old EVM defaults do not count as a Solana lens
-        expect(core.validateSolanaLens([{ address: '0xfCF94DD41B2B5d6C887a30273F995d01bacA1A45', name: 'University of Leaston' }]))
+        expect(core.validateLens([], 'solana')).toMatchObject({ ok: false, error: 'empty', keys: [] });
+        // EVM addresses do not count as a Solana lens
+        expect(core.validateLens([{ address: '0xfCF94DD41B2B5d6C887a30273F995d01bacA1A45', name: 'University of Leaston' }], 'solana'))
             .toMatchObject({ ok: false, error: 'empty', invalid: ['0xfCF94DD41B2B5d6C887a30273F995d01bacA1A45'] });
-        expect(core.validateSolanaLens([{ address: NOTARY }, NOTARY, { address: ' ' }, COURT]))
+        expect(core.validateLens([{ address: NOTARY }, NOTARY, { address: ' ' }, COURT], 'solana'))
             .toEqual({ ok: true, error: null, keys: [NOTARY, COURT], invalid: [] });
+    });
+
+    it('keeps an EVM lens to EVM addresses, one per wallet in any letter case', () => {
+        const evm = '0xfCF94DD41B2B5d6C887a30273F995d01bacA1A45';
+        expect(core.validateLens([{ address: evm }, evm.toLowerCase(), NOTARY], 'evm'))
+            .toEqual({ ok: true, error: null, keys: [evm], invalid: [NOTARY] });
+        expect(core.parsePastedKeys(`${evm} ${evm.toLowerCase()} ${NOTARY} 0xdead`, 'evm')).toEqual({ keys: [evm], invalid: [NOTARY, '0xdead'] });
+    });
+});
+
+describe('chain families', () => {
+    const evm = '0xfCF94DD41B2B5d6C887a30273F995d01bacA1A45';
+    it('tells a Solana key from an EVM address and nothing else', () => {
+        expect(core.keyFamily(NOTARY)).toBe('solana');
+        expect(core.keyFamily(evm)).toBe('evm');
+        expect(core.keyFamily('0xdead')).toBeNull();
+        expect(core.keyFamily(`${evm}00`)).toBeNull();
+        expect(core.isChainKey(evm)).toBe(true);
+        expect(core.isChainKey('nope')).toBe(false);
+    });
+    it('compares EVM addresses without letter case and Solana keys exactly', () => {
+        expect(core.sameKey(evm, evm.toLowerCase())).toBe(true);
+        expect(core.sameKey(NOTARY, NOTARY.toLowerCase())).toBe(false);
+        expect(core.sameKey(NOTARY, NOTARY)).toBe(true);
     });
 });
 

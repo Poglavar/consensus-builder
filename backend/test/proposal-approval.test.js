@@ -250,6 +250,13 @@ describe('parcel approval model', () => {
         expect(approval.validOwnerIds({ ...item, agreementCid: undefined }, verify)).toEqual([]);
         expect(approval.evidenceAllows(item, 'owner-a', 'actor-b', validEvidence)).toBe(false);
         expect(validEvidence.authority.contextHash).toBe(contextHash);
+
+        // An EVM lens member signs as its address in whatever letter case its wallet reports.
+        const evmMember = '0xfCF94DD41B2B5d6C887a30273F995d01bacA1A45';
+        const evmItem = { ...agreement([parcel('parcel-a', 100, [owner('owner-a')])]), lens: [evmMember] };
+        const lower = { rights: { member: evmMember.toLowerCase() }, authority: { member: evmMember.toLowerCase() } };
+        expect(approval.evidenceAllows(evmItem, 'owner-a', 'actor-a', evidenceFor(evmItem, 'owner-a', 'actor-a', lower))).toBe(true);
+        expect(approval.evidenceAllows(evmItem, 'owner-a', 'actor-a', evidenceFor(evmItem, 'owner-a', 'actor-a', { rights: { member: '0xfCF94DD41B2B5d6C887a30273F995d01bacA1A46' } }))).toBe(false);
     });
 
     it('signs the agreement-decision/v1 statement naming the agreement’s CID, and no terms hash', () => {

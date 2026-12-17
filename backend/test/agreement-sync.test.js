@@ -405,6 +405,19 @@ describe('publishAgreement', () => {
         expect(() => AgreementRecord.published(draft)).toThrow(/developer/);
     });
 
+    it('takes an EVM developer wallet with an EVM lens, never a mixed lens, and keeps apartment rounds on Solana', () => {
+        const draft = round();
+        const EVM_SPONSOR = '0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed';
+        const EVM_LENS = '0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359';
+        const evm = { ...draft, sponsor: EVM_SPONSOR, rule: { ...draft.rule, lens: [EVM_LENS] } };
+        expect(AgreementRecord.crowdfundingError(evm, { requireSponsor: true })).toBeNull();
+        expect(AgreementRecord.validate(evm).valid).toBe(true);
+        expect(AgreementRecord.crowdfundingError({ ...evm, rule: { ...evm.rule, lens: [ACCOUNT] } })).toMatch(/same chain/);
+        expect(AgreementRecord.crowdfundingError({ ...draft, sponsor: SPONSOR, rule: { ...draft.rule, lens: [EVM_LENS] } })).toMatch(/same chain/);
+        expect(AgreementRecord.crowdfundingError({ ...evm, funding: { ...evm.funding, apartments: { projectId: 'p', units: [] } } }))
+            .toMatch(/Apartment rounds run on Solana/);
+    });
+
     it('publishes every design, the layout included, then indexes the agreement with its plan and marks it proposed', async () => {
         const { sync, server, proposals, agreements } = fakeWindow();
         const result = await sync.publishAgreement('ag-1');

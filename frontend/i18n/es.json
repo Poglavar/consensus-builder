@@ -8624,7 +8624,8 @@
             "mismatch": "Las condiciones difieren de las del acuerdo publicado.",
             "devnet": "Cambia a Solana devnet para esta ronda.",
             "usdcOnly": "Pulsa Aportar para financiar este acuerdo con USDC de devnet.",
-            "refundBatch": "Recuperar {{batch}} de {{count}} aportaciones"
+            "refundBatch": "Recuperar {{batch}} de {{count}} aportaciones",
+            "apartmentsSolana": "Las rondas de apartamentos funcionan en Solana: conecta una cartera de Solana del promotor."
         },
         "boost": {
             "title": "Impulsar",
@@ -8936,12 +8937,13 @@
             "thresholdLabel": "Confirmaciones necesarias",
             "errors": {
                 "list": "La lente es una lista de hasta 8 direcciones.",
-                "key": "Cada miembro de la lente debe ser una clave de Solana.",
+                "key": "Cada miembro de la lente debe ser una clave de Solana o una dirección EVM.",
                 "entry": "Cada miembro de la lente debe ser una dirección.",
                 "duplicate": "Cada miembro de la lente solo puede figurar una vez.",
                 "noLensThreshold": "Un acuerdo sin lente no tiene umbral de confirmación.",
                 "apartmentsNeedLens": "Una ronda de apartamentos necesita al menos un miembro de la lente para calificar a los compradores.",
-                "threshold": "Elige cuántos miembros de la lente deben confirmar: de 1 al número de miembros de la lente."
+                "threshold": "Elige cuántos miembros de la lente deben confirmar: de 1 al número de miembros de la lente.",
+                "chain": "Todos los miembros de la lente deben estar en la misma cadena que la cartera del promotor: todas claves de Solana o todas direcciones EVM."
             }
         },
         "record": {

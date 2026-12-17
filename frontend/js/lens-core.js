@@ -68,6 +68,28 @@
         return !!bytes && bytes.length === 32 && base58Encode(bytes) === text;
     }
 
+    // An EVM address: 0x and 40 hex digits, in any letter case (the checksum is not judged here).
+    function isEvmAddress(value) {
+        return typeof value === 'string' && /^0x[0-9a-fA-F]{40}$/.test(value.trim());
+    }
+
+    // 'solana', 'evm' or null: the chain family an address belongs to. An agreement lives on its
+    // sponsor's chain, and its sponsor and lens members are addresses of that one family.
+    function keyFamily(value) {
+        return isBase58Pubkey(value) ? 'solana' : isEvmAddress(value) ? 'evm' : null;
+    }
+
+    // A wallet an agreement may name: a Solana key or an EVM address.
+    function isChainKey(value) {
+        return keyFamily(value) !== null;
+    }
+
+    // Two addresses name one wallet: EVM addresses in any letter case, Solana keys exactly.
+    function sameKey(a, b) {
+        if (typeof a !== 'string' || typeof b !== 'string') return false;
+        return isEvmAddress(a) && isEvmAddress(b) ? a.trim().toLowerCase() === b.trim().toLowerCase() : a.trim() === b.trim();
+    }
+
     function shortKey(key) {
         const text = String(key || '');
         return text.length > 12 ? `${text.slice(0, 4)}…${text.slice(-4)}` : text;
@@ -186,14 +208,14 @@
             || String(a.name || a.key).localeCompare(String(b.name || b.key)));
     }
 
-    // Splits pasted text on whitespace/commas/semicolons into valid keys and rejected tokens.
-    function parsePastedKeys(text) {
+    // Splits pasted text on whitespace/commas/semicolons into keys of `family` and rejected tokens.
+    function parsePastedKeys(text, family = 'solana') {
         const tokens = String(text || '').split(/[\s,;]+/).map(token => token.trim()).filter(Boolean);
         const keys = [];
         const invalid = [];
         for (const token of tokens) {
-            if (isBase58Pubkey(token)) {
-                if (!keys.includes(token)) keys.push(token);
+            if (keyFamily(token) === family) {
+                if (!keys.some(key => sameKey(key, token))) keys.push(token);
             } else {
                 invalid.push(token);
             }
@@ -201,17 +223,17 @@
         return { keys, invalid };
     }
 
-    // The keys a Solana mint will send, from stored lens entries ({address,name} or strings).
-    // EVM 0x entries and anything else that is not a pubkey are reported, never silently replaced.
-    function validateSolanaLens(entries) {
+    // The keys a mint on `family` ('solana' | 'evm') will send, from stored lens entries ({address,name}
+    // or strings). Addresses of the other family and anything else are reported, never silently replaced.
+    function validateLens(entries, family = 'solana') {
         const keys = [];
         const invalid = [];
         for (const entry of Array.isArray(entries) ? entries : []) {
             const address = typeof entry === 'string' ? entry : (entry && entry.address);
             const text = typeof address === 'string' ? address.trim() : '';
             if (!text) continue;
-            if (isBase58Pubkey(text)) {
-                if (!keys.includes(text)) keys.push(text);
+            if (keyFamily(text) === family) {
+                if (!keys.some(key => sameKey(key, text))) keys.push(text);
             } else {
                 invalid.push(text);
             }
@@ -347,6 +369,10 @@
         base58Encode,
         base58Decode,
         isBase58Pubkey,
+        isEvmAddress,
+        keyFamily,
+        isChainKey,
+        sameKey,
         shortKey,
         normalizeServiceUrl,
         normalizeMember,
@@ -357,7 +383,7 @@
         filterParcelsByLens,
         sortMembersByCoverage,
         parsePastedKeys,
-        validateSolanaLens,
+        validateLens,
         checkChallenge,
         encodeMessage,
         signatureToBase58,

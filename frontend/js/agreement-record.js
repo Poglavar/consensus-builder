@@ -401,9 +401,10 @@
         return members ? (rule.lensThreshold ?? 1) : 0;
     }
 
-    // Members are any addresses the reader trusts (the default lens holds Ethereum ones). Only a
-    // crowdfunding round is always minted, so only its members must be Solana keys here; minting an
-    // owners' agreement refuses other keys itself (agreement-client.js requireLensSet).
+    // Members are any addresses the reader trusts. Only a crowdfunding round is always minted, so only
+    // its members must be wallets here (Solana keys or EVM addresses, one family: crowdfundingError
+    // ties it to the sponsor's chain); minting an owners' agreement refuses other keys itself
+    // (agreement-client.js requireLensSet on Solana, the EVM agreement client on EVM).
     function lensRuleError(rule, translate = originalMessage) {
         const lensCore = root.LensCore || (typeof require === 'function' ? require('./lens-core.js') : null);
         const lens = rule?.lens;
@@ -411,10 +412,17 @@
         if (lens.some(value => typeof value !== 'string' || !value || value !== value.trim())) {
             return translate('agreement.lens.errors.entry', 'Each lens member must be an address.');
         }
-        if (rule.electorate === 'investors' && lens.some(value => value === DEFAULT_KEY || !lensCore?.isBase58Pubkey(value))) {
-            return translate('agreement.lens.errors.key', 'Each lens member must be a Solana key.');
+        if (rule.electorate === 'investors' && lens.some(value => value === DEFAULT_KEY || !lensCore?.isChainKey(value))) {
+            return translate('agreement.lens.errors.key', 'Each lens member must be a Solana key or an EVM address.');
         }
-        if (new Set(lens).size !== lens.length) return translate('agreement.lens.errors.duplicate', 'Each lens member can be listed once.');
+        if (rule.electorate === 'investors' && new Set(lens.map(value => lensCore.keyFamily(value))).size > 1) {
+            return translate('agreement.lens.errors.chain', 'All lens members must be on the same chain as the developer wallet: all Solana keys or all EVM addresses.');
+        }
+        // One wallet once: an EVM address in another letter case is the same member.
+        const sameKey = lensCore?.sameKey || ((a, b) => a === b);
+        if (lens.some((value, index) => lens.findIndex(other => sameKey(other, value)) !== index)) {
+            return translate('agreement.lens.errors.duplicate', 'Each lens member can be listed once.');
+        }
         const threshold = rule.lensThreshold;
         if (!lens.length) {
             if (threshold != null && threshold !== 0) return translate('agreement.lens.errors.noLensThreshold', 'An agreement without a lens has no confirmation threshold.');
@@ -533,7 +541,7 @@
         if (rule?.electorate !== 'investors') return content.funding == null ? null : 'Only a crowdfunding agreement has investment terms.';
         const lensCore = root.LensCore || (typeof require === 'function' ? require('./lens-core.js') : null);
         const key = value => typeof value === 'string' && value === value.trim() && value !== '11111111111111111111111111111111'
-            && lensCore?.isBase58Pubkey(value);
+            && lensCore?.isChainKey(value);
         if (rule.binding !== true || rule.approvalConfig != null || rule.settlement != null) return 'Crowdfunding uses a binding funding target.';
         const lensIssue = lensRuleError(rule, translate);
         if (lensIssue) return lensIssue;
@@ -541,7 +549,17 @@
         if (content.funding?.apartments != null && !rule.lens.length) {
             return translate('agreement.lens.errors.apartmentsNeedLens', 'An apartment round needs at least one lens member to qualify buyers.');
         }
-        if ((requireSponsor || content.sponsor != null) && !key(content.sponsor)) return translate('agreement.funding.wallet', 'A crowdfunding agreement needs the developer’s Solana wallet.');
+        if ((requireSponsor || content.sponsor != null) && !key(content.sponsor)) return translate('agreement.funding.wallet', 'A crowdfunding agreement needs the developer’s wallet.');
+        // The round lives on the sponsor's chain, so its lens does too; apartment rounds stay on Solana.
+        if (content.sponsor != null) {
+            const family = lensCore.keyFamily(content.sponsor);
+            if (rule.lens.some(value => lensCore.keyFamily(value) !== family)) {
+                return translate('agreement.lens.errors.chain', 'All lens members must be on the same chain as the developer wallet: all Solana keys or all EVM addresses.');
+            }
+            if (content.funding?.apartments != null && family !== 'solana') {
+                return translate('agreement.funding.apartmentsSolana', 'Apartment rounds run on Solana: connect a Solana developer wallet.');
+            }
+        }
         if (typeof content.deadline !== 'string' || !Number.isFinite(Date.parse(content.deadline)) || Date.parse(content.deadline) % 1000 !== 0) return translate('agreement.errors.deadlineInvalid', 'Set a funding deadline to the nearest second.');
         if (!Array.isArray(content.inputs?.parcels) || content.inputs.parcels.length || content.inputs.openGroundM2 !== 0
             || !Array.isArray(content.outputs) || content.outputs.length || !Array.isArray(content.allocations) || content.allocations.length
