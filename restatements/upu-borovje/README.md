@@ -222,6 +222,9 @@ and lays it out again, to the plan's own totals: the same developed floor area (
 - **One lot per building.** A block's edge is cut into frontages (corner lots 20 m each way, the sides
   into lots of about 22 m); a lot is the ground of the block nearest its frontage, so it runs from the
   street to the middle of the block and the yard is divided among the lots. One parcel layout per block.
+  A corner is where the edge turns by more than 30° within 10 m, so a rounded street corner is one
+  corner however finely it is drawn; the cut depends on the edge's shape only, not on where its
+  outline starts or on millimetres (`urban-blocks-lots.test.js`).
 - **Buildings.** Each lot's part of a 13 m deep ring along the block's edge, around a closed yard:
   P+5 along Tigrovi and the collector, P+4 on Bionde and inside. One buildings design per block.
 - **The existing row of houses** (1791/17…1791/25) is part of block 2: each house keeps its parcel as

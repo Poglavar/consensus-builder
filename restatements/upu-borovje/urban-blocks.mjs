@@ -139,10 +139,14 @@ export async function urbanBlocksRoad() {
 // one lot per building. A lot is the ground nearer to its own stretch of the block's edge (its frontage)
 // than to any other, so it runs from the street to the middle of the block and the lots share the courtyard
 // out between them. A corner lot fronts CORNER_FRONT_M of both streets; the rest of a side is cut into
-// frontages of about LOT_FRONT_M, and a remainder under MIN_FRONT_M joins the lots beside it.
+// frontages of about LOT_FRONT_M, and a remainder under MIN_FRONT_M joins the lots beside it. A corner is
+// where the edge turns by more than CORNER_TURN_DEG within CORNER_SPAN_M of its length (cornersOf).
 const RULE = Object.freeze({
     RING_DEPTH_M: 13, CORNER_FRONT_M: 20, LOT_FRONT_M: 22, MIN_FRONT_M: 12,
-    CORNER_TURN_DEG: 30, CORNER_CLUSTER_M: 25, OUTLINE_TOLERANCE_M: 0.3, SAMPLE_M: 0.25, SAMPLE_END_M: 0.1,
+    CORNER_TURN_DEG: 30, CORNER_SPAN_M: 10, CORNER_CHORD_M: 2, CORNER_CLUSTER_M: 25,
+    // The blocks are laid out in whole metres, so a length often falls exactly on a cut-off (a side of 121 m is
+    // 5.5 lots of 22 m). A length within TIE_M of one counts as reaching it, so millimetres never decide.
+    TIE_M: 0.05, SAMPLE_M: 0.25, SAMPLE_END_M: 0.1,
     // Storeys by the street a lot fronts (a corner lot takes the taller): P+5 on Tigrovi and the collector,
     // P+4 on Bionde and inside, P+3 on the existing lots. With the ring's depth this gives the floor area
     // the official plan builds in its eleven slabs (82,103 m²).
@@ -197,10 +201,62 @@ function outlines(crossWest, houseLine) {
     };
 }
 
+// The corners of a block's edge: arc lengths along `ring` (metres, counter-clockwise, not closed). The edge's
+// turn at a point is the angle between its direction CORNER_CHORD_M before the window of CORNER_SPAN_M around
+// the point and CORNER_CHORD_M after it, each read as a chord, so millimetre pieces of edge add no noise. A
+// corner is a stretch where that turn exceeds CORNER_TURN_DEG, placed at the stretch's middle: a rounded
+// street corner is one corner however many steps the app draws it in, a gentle bend is none, and the answer
+// does not depend on where the ring starts or on millimetres of movement.
+export function cornersOf(ring) {
+    const n = ring.length;
+    const cum = [0];
+    ring.forEach((p, i) => { const q = ring[(i + 1) % n]; cum.push(cum[i] + Math.hypot(q[0] - p[0], q[1] - p[1])); });
+    const length = cum[n];
+    const pointAt = s => {
+        const t = ((s % length) + length) % length;
+        let lo = 0, hi = n - 1;
+        while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (cum[mid] <= t) lo = mid; else hi = mid - 1; }
+        const [a, b] = [ring[lo], ring[(lo + 1) % n]];
+        const f = cum[lo + 1] > cum[lo] ? (t - cum[lo]) / (cum[lo + 1] - cum[lo]) : 0;
+        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+    };
+    const heading = (from, to) => { const [a, b] = [pointAt(from), pointAt(to)]; return Math.atan2(b[1] - a[1], b[0] - a[0]); };
+    const half = RULE.CORNER_SPAN_M / 2;
+    const chord = RULE.CORNER_CHORD_M;
+    const turnAt = s => {
+        const turn = (heading(s + half, s + half + chord) - heading(s - half - chord, s - half)) * 180 / Math.PI;
+        return ((turn % 360) + 540) % 360 - 180;
+    };
+    const inCorner = s => Math.abs(turnAt(s)) > RULE.CORNER_TURN_DEG;
+    // Walk the edge in steps, then find each stretch's ends by halving the step.
+    const steps = Math.ceil(length / 0.25);
+    const at = Array.from({ length: steps }, (_, k) => inCorner(length * k / steps));
+    const first = at.indexOf(false);
+    if (first < 0) return [];
+    const edge = (outside, inside) => {
+        let [a, b] = [outside, inside];
+        while (Math.abs(b - a) > 1e-4) { const mid = (a + b) / 2; if (inCorner(mid)) b = mid; else a = mid; }
+        return b;
+    };
+    const corners = [];
+    let from = null;
+    for (let j = 1; j <= steps; j += 1) {
+        const k = (first + j) % steps;
+        const [s, previous] = [length * (first + j) / steps, length * (first + j - 1) / steps];
+        if (at[k] && from === null) from = edge(previous, s);
+        else if (!at[k] && from !== null) {
+            const to = edge(s, previous);
+            corners.push((((from + to) / 2) % length + length) % length);
+            from = null;
+        }
+    }
+    return corners;
+}
+
 // The frontages of a block's edge. `ring` is the outline (closed, metres), `blocked` the stretch of it that
 // existing lots front (arc lengths, or null). Returns [{ from, to, corner }] in arc length from the ring's start,
 // which is rotated to the end of the blocked stretch, or to the middle of the longest side.
-function frontagesOf(ring, corners, length, blocked) {
+export function frontagesOf(ring, corners, length, blocked) {
     const R = RULE;
     const mod = s => ((s % length) + length) % length;
     // Corners closer than CORNER_CLUSTER_M are one corner (a chamfer, a fillet).
@@ -219,7 +275,7 @@ function frontagesOf(ring, corners, length, blocked) {
     const clusters = [];
     for (const s of at) {
         const last = clusters[clusters.length - 1];
-        if (last && s - last.to < R.CORNER_CLUSTER_M) last.to = s;
+        if (last && s - last.to < R.CORNER_CLUSTER_M - R.TIE_M) last.to = s;
         else clusters.push({ from: s, to: s });
     }
     const lots = clusters.map(c => ({ from: Math.max(0, c.from - R.CORNER_FRONT_M), to: Math.min(chain, c.to + R.CORNER_FRONT_M), corner: true }));
@@ -231,12 +287,12 @@ function frontagesOf(ring, corners, length, blocked) {
     const fill = (from, to, before, after) => {
         const gap = to - from;
         if (gap <= 1e-6) return;
-        if (gap < R.MIN_FRONT_M) {
+        if (gap < R.MIN_FRONT_M - R.TIE_M) {
             // Too short for a lot: the lots beside it share it (an end of the chain gives it all to its one neighbour).
             if (before && after) { before.to = from + gap / 2; after.from = from + gap / 2; } else if (before) before.to = to; else if (after) after.from = from;
             return;
         }
-        const n = Math.max(1, Math.round(gap / R.LOT_FRONT_M));
+        const n = Math.max(1, Math.floor((gap + R.TIE_M) / R.LOT_FRONT_M + 0.5));
         for (let i = 0; i < n; i += 1) out.push({ from: from + gap * i / n, to: from + gap * (i + 1) / n, corner: false });
     };
     if (!lots.length) fill(0, chain, null, null);
@@ -326,14 +382,13 @@ async function compute() {
         await q('CREATE TEMP TABLE lot (block text, lot int, parcel text, corner boolean, front text, g geometry, building geometry)');
         const collectorLine = wktLine(road.definition.segmentIds.flatMap((id, i) => (COLLECTOR.test(id) ? road.definition.segments[i].map(fromLngLat) : [])));
         for (const block of plan.blocks) {
-            const { rows: [shape] } = await q(`SELECT ST_AsGeoJSON(ST_ExteriorRing(ST_ForcePolygonCCW(g)), 4) AS ring, ST_NumInteriorRings(g) AS holes,
-                ST_AsGeoJSON(ST_ExteriorRing(ST_ForcePolygonCCW(ST_SimplifyPreserveTopology(g, $2))), 4) AS outline FROM geo WHERE k = $1`, [block.key, RULE.OUTLINE_TOLERANCE_M]);
+            const { rows: [shape] } = await q(`SELECT ST_AsGeoJSON(ST_ExteriorRing(ST_ForcePolygonCCW(g)), 4) AS ring, ST_NumInteriorRings(g) AS holes
+                FROM geo WHERE k = $1`, [block.key]);
             if (shape.holes) {
                 const { rows } = await q(`SELECT ST_Area(ST_MakePolygon(ST_InteriorRingN(g, n))) AS m2, ST_AsText(ST_Centroid(ST_InteriorRingN(g, n)), 1) AS at FROM geo, generate_series(1, ST_NumInteriorRings(g)) n WHERE k = $1`, [block.key]);
                 throw new Error(`${block.key} has holes: ${rows.map(r => `${Number(r.m2).toFixed(3)} m² at ${r.at}`).join('; ')}`);
             }
             const ring = JSON.parse(shape.ring).coordinates.slice(0, -1);
-            const outline = JSON.parse(shape.outline).coordinates.slice(0, -1);
             // Arc lengths along the ring.
             const cum = [0];
             ring.forEach((p, i) => { const n = ring[(i + 1) % ring.length]; cum.push(cum[i] + Math.hypot(n[0] - p[0], n[1] - p[1])); });
@@ -357,14 +412,7 @@ async function compute() {
                 });
                 return best.s;
             };
-            // Corners are read on the simplified outline, so a fillet is one corner.
-            const corners = outline.filter((p, i) => {
-                const a = outline[(i - 1 + outline.length) % outline.length];
-                const b = outline[(i + 1) % outline.length];
-                const turn = Math.atan2(b[1] - p[1], b[0] - p[0]) - Math.atan2(p[1] - a[1], p[0] - a[0]);
-                const deg = Math.abs(((turn * 180 / Math.PI + 540) % 360) - 180);
-                return deg > RULE.CORNER_TURN_DEG;
-            }).map(locate);
+            const corners = cornersOf(ring);
             let blocked = null;
             if (block.fixed) {
                 const { rows: [b] } = await q(`SELECT ST_AsGeoJSON(ST_LineMerge(ST_Intersection(ST_ExteriorRing(ST_ForcePolygonCCW(b.g)), ST_Buffer(e.g, 0.02))), 4) AS line
@@ -495,7 +543,9 @@ async function compute() {
                 geometry: row.parcel ? existing.find(lot => lot.number === row.parcel).geometry : JSON.parse(row.j),
                 building: JSON.parse(built[i].j)
             }));
-            const { rows: [poolOut] } = await q(`SELECT ST_AsGeoJSON(ST_Union(ST_SetSRID(ST_GeomFromGeoJSON(j), 4326)), 15) AS g FROM unnest($1::text[]) j`, [lotsOut.map(lot => JSON.stringify(lot.geometry))]);
+            // Where one lot's corner lies on its neighbour's edge, the union keeps it twice, a rounding apart
+            // (1e-15°): vertices within 1e-12° (a ten-thousandth of a millimetre) are one.
+            const { rows: [poolOut] } = await q(`SELECT ST_AsGeoJSON(ST_RemoveRepeatedPoints(ST_Union(ST_SetSRID(ST_GeomFromGeoJSON(j), 4326)), 1e-12), 15) AS g FROM unnest($1::text[]) j`, [lotsOut.map(lot => JSON.stringify(lot.geometry))]);
             const poolGeometry = JSON.parse(poolOut.g);
             if (poolGeometry.type !== 'Polygon') throw new Error(`${block.key}: its lots make ${poolGeometry.type}, expected one ground`);
             if (poolGeometry.coordinates.length > 1) {
