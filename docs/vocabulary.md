@@ -1342,7 +1342,7 @@ A source-attributed observation concerning land or an agreement, with a subject,
 
 ### Parcel history
 
-The sequence of recorded events associated with a source-qualified parcel, such as agreement publication, ownership evidence and agreement execution. Events retain their respective sources and meanings. An execution attested by a retired agreement program stays in the history, labelled retired; its agreement still reads as unminted (see Agreement program).
+The sequence of recorded events associated with a source-qualified parcel, such as agreement publication, ownership evidence and agreement execution. Events retain their respective sources and meanings. An execution is attested by the agreement program on Solana or by the chain's Agreement contract on an EVM chain. An execution attested by a retired agreement program stays in the history, labelled retired; its agreement still reads as unminted (see Agreement program).
 
 ### Agreement program
 

@@ -27,8 +27,11 @@ function limitOf(value) {
     return Number.isInteger(parsed) && parsed > 0 ? Math.min(parsed, 100) : 25;
 }
 
+// An agreement subject: a Solana account, or an EVM Agreement key (0x and 64 hex digits, as stored: lower case).
 function validAddress(value) {
-    try { return new PublicKey(String(value)).toBase58(); } catch { return null; }
+    const text = String(value);
+    if (/^0x[0-9a-fA-F]{64}$/.test(text)) return text.toLowerCase();
+    try { return new PublicKey(text).toBase58(); } catch { return null; }
 }
 
 function eventFromRow(row) {
@@ -39,8 +42,8 @@ function eventFromRow(row) {
         outcome: row.outcome,
         observedAt: row.source_observed_at,
         recordedAt: row.created_at,
-        // agreementProgram ('current' | 'retired'): when the attester is an agreement program, which one.
-        attester: { kind: 'solana_program', address: row.attester,
+        // agreementProgram ('current' | 'retired'): when the attester is an agreement program or contract, which one.
+        attester: { kind: /^0x[0-9a-fA-F]{40}$/.test(row.attester) ? 'evm_contract' : 'solana_program', address: row.attester,
             ...(attestingAgreementProgram(row.attester) ? { agreementProgram: attestingAgreementProgram(row.attester).status } : {}) },
         source: {
             url: row.source_url,
@@ -113,14 +116,14 @@ export function setupLandEventsRoute(app, pool) {
         }
     });
 
-    // ?type= (agreement_lifecycle by default, or agreement_executed), ?subject=<agreement account> (the
-    // subject of agreement_lifecycle events), ?agreement=<cid>, ?parcelUid= (agreement_executed: the
+    // ?type= (agreement_lifecycle by default, or agreement_executed), ?subject=<agreement account or EVM
+    // agreement key> (the subject of agreement_lifecycle events), ?agreement=<cid>, ?parcelUid= (agreement_executed: the
     // parcel's own; agreement_lifecycle: agreements whose inputs list it), ?limit=.
     app.get('/oracle/events', async (req, res) => {
         try {
             const limit = limitOf(req.query.limit);
             const subject = req.query.subject ? validAddress(req.query.subject) : null;
-            if (req.query.subject && !subject) return res.status(400).json({ error: 'subject must be a Solana address' });
+            if (req.query.subject && !subject) return res.status(400).json({ error: 'subject must be a Solana address or an EVM agreement key' });
             const eventType = req.query.type ? String(req.query.type) : AGREEMENT_LIFECYCLE_EVENT_TYPE;
             if (!EVENT_TYPES.includes(eventType)) return res.status(400).json({ error: `type must be one of ${EVENT_TYPES.join(', ')}` });
             const params = [eventType];

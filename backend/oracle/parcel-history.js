@@ -3,14 +3,15 @@
 // by each event's own time. Sources: the published agreements that take the parcel as an input
 // (consensus.agreement), lens members' ownership attestations (consensus.lens_attestation) and the
 // parcel's `agreement_executed` land events (consensus.land_event, written by agreement-lifecycle.js:
-// one per input parcel of an executed agreement, pointing at it; attested by the current agreement program
-// or a retired one, each event labelled with which). Every `at` is the source's own time;
+// one per input parcel of an executed agreement, pointing at it; attested by the current Solana agreement
+// program, a retired one, or an EVM chain's Agreement contract, each event labelled with which). Every `at` is the source's own time;
 // an event whose source carries no time keeps `at: null` and sorts last, it is never given the time of
 // this read.
 
 import { PublicKey } from '@solana/web3.js';
 import { createHash } from 'node:crypto';
 import { AGREEMENT_PROGRAMS, agreementProgramOf } from '../agreements/onchain.js';
+import { evmAgreementContracts } from '../agreements/onchain-evm.js';
 import { AGREEMENT_EXECUTED_EVENT_TYPE, explorer } from './agreement-lifecycle.js';
 
 export const PARCEL_PROGRAM_ID = '4zadC1FgWPQLv6qv66mjEBthBqTvrmxL5oDcHQzNtkV1';
@@ -63,14 +64,17 @@ export function parcelAnchorAccountMatches(info, parcelUid) {
 /**
  * SQL condition selecting consensus.land_event rows about parcel `$n`, attested by an agreement program,
  * the current one or a retired one (agreements/onchain.js AGREEMENT_PROGRAMS: what a retired program
- * attested stays the parcel's history): an `agreement_executed` event is the parcel's own (its subject);
- * an `agreement_lifecycle` event names an agreement, so it matches when the agreement's input parcels
- * list the parcel. Shared by GET /oracle/events?parcelUid= (routes/land-events.js).
+ * attested stays the parcel's history), or by an EVM chain's Agreement contract (`evmContracts`,
+ * agreements/onchain-evm.js evmAgreementContracts): an `agreement_executed` event is the parcel's own
+ * (its subject); an `agreement_lifecycle` event names an agreement, so it matches when the agreement's
+ * input parcels list the parcel. Shared by GET /oracle/events?parcelUid= (routes/land-events.js).
  */
-export function landEventParcelCondition(paramIndex) {
+export function landEventParcelCondition(paramIndex, { evmContracts = evmAgreementContracts() } = {}) {
     const p = `$${paramIndex}`;
-    // Program ids are base58 constants, never request input, so they are safe to inline.
-    const attesters = AGREEMENT_PROGRAMS.map(program => `'${program.programId}'`).join(', ');
+    // Program ids and contract addresses are constants, never request input; checked before inlining.
+    const addresses = [...AGREEMENT_PROGRAMS.map(program => program.programId), ...evmContracts.map(entry => entry.contract)];
+    if (addresses.some(address => !/^(0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/.test(address))) throw new Error('an agreement attester is not an address');
+    const attesters = addresses.map(address => `'${address}'`).join(', ');
     return `(attester IN (${attesters})
         AND CASE WHEN event_type = '${AGREEMENT_EXECUTED_EVENT_TYPE}'
             THEN subject_type = 'parcel' AND subject_id = ${p}::text
@@ -119,23 +123,26 @@ export function ownershipEvent(row) {
 }
 
 /**
- * Which agreement program attested a land event: { programId, status: 'current' | 'retired' }, or
- * undefined for an attester that is not an agreement program. A retired program's events stay history;
- * the label says that its agreement reads as unminted today.
+ * Which agreement program attested a land event: { programId, status: 'current' | 'retired' }, or for
+ * an EVM chain's Agreement contract { chain: 'eip155:<chainId>', contract, status: 'current' }, or
+ * undefined for any other attester. A retired program's events stay history; the label says that its
+ * agreement reads as unminted today.
  */
-export function attestingAgreementProgram(attester) {
+export function attestingAgreementProgram(attester, { evmContracts = evmAgreementContracts() } = {}) {
     const program = agreementProgramOf(attester);
-    return program ? { programId: program.programId, status: program.status } : undefined;
+    if (program) return { programId: program.programId, status: program.status };
+    const contract = evmContracts.find(entry => entry.contract === attester);
+    return contract ? { chain: contract.chain, contract: contract.contract, status: 'current' } : undefined;
 }
 
-export function landEventHistoryEvent(row) {
+export function landEventHistoryEvent(row, { evmContracts } = {}) {
     const evidence = row.evidence || {};
     const source = evidence.source || {};
     return compact({
         type: row.event_type,
         at: isoOrNull(row.source_observed_at),
         outcome: row.outcome,
-        agreementProgram: attestingAgreementProgram(row.attester),
+        agreementProgram: attestingAgreementProgram(row.attester, evmContracts ? { evmContracts } : {}),
         agreementCid: evidence.agreementCid,
         account: evidence.account,
         lens: evidence.lens,
@@ -181,7 +188,7 @@ async function loadAnchor(parcelUid, readAnchorAccount) {
     return { account, exists: null, source: 'unavailable' };
 }
 
-export async function loadParcelHistory(pool, parcelUid, { readAnchorAccount = null } = {}) {
+export async function loadParcelHistory(pool, parcelUid, { readAnchorAccount = null, evmContracts = evmAgreementContracts() } = {}) {
     const uid = validParcelUid(parcelUid);
     if (!uid) throw new Error('parcelUid is required');
     const [agreements, attestations, landEvents, anchor] = await Promise.all([
@@ -204,7 +211,7 @@ export async function loadParcelHistory(pool, parcelUid, { readAnchorAccount = n
             SELECT event_id, event_type, subject_id, outcome, source_url, source_hash,
                    source_observed_at, attester, transaction_signature, evidence
             FROM consensus.land_event
-            WHERE event_type = $2 AND ${landEventParcelCondition(1)}
+            WHERE event_type = $2 AND ${landEventParcelCondition(1, { evmContracts })}
             ORDER BY source_observed_at, event_id
             LIMIT ${ROW_LIMIT}
         `, [uid, AGREEMENT_EXECUTED_EVENT_TYPE]),
@@ -213,7 +220,7 @@ export async function loadParcelHistory(pool, parcelUid, { readAnchorAccount = n
     const events = sortHistory([
         ...agreements.rows.map(agreementEvent),
         ...attestations.rows.map(ownershipEvent),
-        ...landEvents.rows.map(landEventHistoryEvent)
+        ...landEvents.rows.map(row => landEventHistoryEvent(row, { evmContracts }))
     ]);
     return { parcelUid: uid, anchor, events };
 }

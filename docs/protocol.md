@@ -136,7 +136,7 @@ Materialized evidence follows the matching event envelope:
   "outcome": "executed",
   "observedAt": "<source time, never ingestion time>",
   "recordedAt": "<database insertion time>",
-  "attester": { "kind": "solana_program", "address": "<program id>" },
+  "attester": { "kind": "solana_program | evm_contract", "address": "<program id or contract address>" },
   "source": {
     "url": "<verifiable source>",
     "hash": "sha256:<source bytes>",

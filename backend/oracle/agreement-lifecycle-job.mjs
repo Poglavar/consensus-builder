@@ -2,7 +2,8 @@
 // CLI of the agreement lifecycle oracle (agreement-lifecycle.js through land-event-job.js): reads the
 // chain account of every minted agreement in the index, refreshes its `onchain` record and writes the
 // land events of terminal agreements (`agreement_lifecycle`, and one `agreement_executed` per input
-// parcel). Dry run unless --apply. --once runs one pass and exits; without it a pass runs every
+// parcel). A pass covers the Solana cluster, then every EVM chain whose Agreement contract
+// frontend/contracts/addresses.json lists, one after the other; a chain that fails does not stop the next. Dry run unless --apply. --once runs one pass and exits; without it a pass runs every
 // --interval seconds. Restartable and idempotent: every pass re-derives everything from the chain and
 // the index, and nothing is written twice. Applied passes write the run-stats artifact
 // (LAND_ORACLE_RUN_STATS) the operations page and the monitor read.
@@ -13,10 +14,11 @@ import { parseArgs } from 'node:util';
 import dotenv from 'dotenv';
 import { createPool } from '../db/connection.cjs';
 import { AGREEMENT_CLUSTERS, createAgreementChain } from '../agreements/onchain.js';
+import { createEvmAgreementChain, evmAgreementChainIds } from '../agreements/onchain-evm.js';
 import { createRpcConnection } from '../solana/rpc.js';
 import { createRpcMethodCounter, diffRpcCounts, sumRpcCounts } from '../solana/rpc-method-counts.js';
 import { buildLandOracleRunStats, landOracleStatsPath, writeRunStatsAtomic } from '../operations/run-stats.js';
-import { runLandEventJob, timestampedLog } from './land-event-job.js';
+import { runLandEventJobs, timestampedLog } from './land-event-job.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_INTERVAL_SECONDS = 600;
@@ -37,6 +39,7 @@ function usage(code = 0) {
         '  node oracle/agreement-lifecycle-job.mjs --once --apply    # one written pass (the PM2 cron job)',
         '',
         'Env (backend/.env): DATABASE_URL, SOLANA_RPC_URL (the cluster\'s RPC), SOLANA_RPC_MAX_ACCOUNTS,',
+        'EVM_RPC_URL_<chainId> (an EVM chain\'s RPC; the public one when unset),',
         'LAND_ORACLE_RUN_STATS (run-stats file, default logs/land-oracle-stats.json; written by --apply passes).'
     ].join('\n'));
     process.exit(code);
@@ -78,15 +81,23 @@ async function main() {
     const rpcCounter = createRpcMethodCounter();
     const rpcUrl = AGREEMENT_CLUSTERS[opts.cluster].rpcUrl(process.env);
     const connection = createRpcConnection(rpcUrl, 'confirmed', { onRpcRequest: rpcCounter.onRequest });
-    const chain = createAgreementChain({ cluster: opts.cluster, connection });
-    timestampedLog(`${opts.apply ? 'APPLY' : 'DRY RUN'} on ${opts.cluster}${opts.once ? ', one pass' : `, a pass every ${opts.interval}s`}`);
+    // A chain whose reader cannot be built (no RPC) fails its own network check, so the others still run.
+    const evmChains = evmAgreementChainIds().map(chainId => {
+        try {
+            return createEvmAgreementChain({ chainId });
+        } catch (error) {
+            return { family: 'evm', name: `EVM chain ${chainId}`, connection: async () => { throw error; } };
+        }
+    });
+    const chains = [createAgreementChain({ cluster: opts.cluster, connection }), ...evmChains];
+    timestampedLog(`${opts.apply ? 'APPLY' : 'DRY RUN'} on ${[opts.cluster, ...evmChains.map(chain => chain.name)].join(', ')}${opts.once ? ', one pass' : `, a pass every ${opts.interval}s`}`);
 
     async function pass() {
         const startedAt = new Date().toISOString();
         const rpcBefore = rpcCounter.snapshot();
-        const job = await runLandEventJob({ pool, chain, apply: opts.apply });
+        const job = await runLandEventJobs({ pool, chains, apply: opts.apply });
         const rpcCounts = diffRpcCounts(rpcBefore, rpcCounter.snapshot());
-        timestampedLog(`RPC methods: ${JSON.stringify(rpcCounts)} (total ${sumRpcCounts(rpcCounts)})`);
+        timestampedLog(`Solana RPC methods: ${JSON.stringify(rpcCounts)} (total ${sumRpcCounts(rpcCounts)})`);
         if (job.error) timestampedLog(`pass FAILED: ${job.error.message}`);
         if (opts.apply) {
             const stats = buildLandOracleRunStats({ startedAt, endedAt: new Date().toISOString(), result: job.result, error: job.error, dryRun: false, rpcCounts });

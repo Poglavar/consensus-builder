@@ -327,7 +327,7 @@ export function buildOpenApi(base, env) {
                     operationId: 'getOracleEvents',
                     parameters: [
                         { name: 'type', in: 'query', required: false, schema: { type: 'string', enum: ['agreement_lifecycle', 'agreement_executed'] } },
-                        { name: 'subject', in: 'query', required: false, schema: { type: 'string' }, description: 'Agreement account (the subject of agreement_lifecycle events).' },
+                        { name: 'subject', in: 'query', required: false, schema: { type: 'string' }, description: 'Agreement account, or an EVM agreement key (the subject of agreement_lifecycle events).' },
                         { name: 'agreement', in: 'query', required: false, schema: { type: 'string' }, description: 'Agreement CID.' },
                         { name: 'parcelUid', in: 'query', required: false, schema: { type: 'string' }, description: 'Only events about this parcel: its own agreement_executed events, and agreement_lifecycle events of agreements that take it.' },
                         { name: 'limit', in: 'query', required: false, schema: { type: 'integer', minimum: 1, maximum: 100 } }

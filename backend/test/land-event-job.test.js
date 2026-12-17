@@ -2,11 +2,13 @@
 // checked to be the cluster before the agreement lifecycle pass runs, a failed check or pass fails the run
 // without a result, and the per-agreement problems a finished pass reports (accounts that are not the
 // agreement's, terminal accounts without their transaction, agreements whose step threw) poison the
-// verdict. The pass is a stub here except where the real chain reader proves the ordering.
+// verdict. runLandEventJobs runs one such job per chain (the Solana cluster, then each EVM chain) and
+// one chain's failure does not stop the next. The pass is a stub here except where the real chain
+// reader proves the ordering.
 import { describe, expect, it } from 'vitest';
 import { createMockPool } from './helpers/mock-pool.js';
 import { createAgreementChain } from '../agreements/onchain.js';
-import { landEventProblem, runLandEventJob } from '../oracle/land-event-job.js';
+import { landEventProblem, mergeLandEventResults, runLandEventJob, runLandEventJobs } from '../oracle/land-event-job.js';
 
 const CLEAN = Object.freeze({
     scanned: 3, reconciled: 3, moved: 1, terminal: 1, events: [{ id: 'e1' }, { id: 'e2' }], inserted: 2,
@@ -92,5 +94,37 @@ describe('landEventProblem', () => {
         expect(landEventProblem({ ...CLEAN, invalidAccounts: [{}] })).toBe('1 agreement account(s) missing or not the agreement\'s');
         expect(landEventProblem({ ...CLEAN, missingEvidence: ['a'] })).toBe('1 terminal agreement(s) lack their transaction');
         expect(landEventProblem({ ...CLEAN, failed: [{ cid: 'c', error: 'e' }] })).toBe('1 agreement(s) failed: c (e)');
+    });
+});
+
+describe('runLandEventJobs', () => {
+    const chainOf = (label, { family = 'solana', fails = null } = {}) => ({
+        family, ...(family === 'evm' ? { name: label } : { cluster: label }),
+        connection: async () => { if (fails) throw new Error(fails); return {}; }
+    });
+
+    it('runs every chain in order, prefixing its lines, and goes on past a chain that fails', async () => {
+        const passed = [];
+        const lines = [];
+        const sync = async ({ chain }) => {
+            passed.push(chain.cluster || chain.name);
+            return { ...CLEAN, missingEvidence: chain.name === 'Base Sepolia' ? ['0xkey'] : [] };
+        };
+        const chains = [chainOf('devnet'), chainOf('Local chain', { family: 'evm', fails: 'connect ECONNREFUSED' }), chainOf('Base Sepolia', { family: 'evm' })];
+        const job = await runLandEventJobs({ pool: { query: async () => ({ rows: [] }) }, chains, sync, apply: true, log: line => lines.push(line) });
+        expect(passed).toEqual(['devnet', 'Base Sepolia']);
+        expect(job.exitCode).toBe(1);
+        expect(job.error.message).toBe('Local chain: connect ECONNREFUSED; Base Sepolia: 1 terminal agreement(s) lack their transaction');
+        expect(job.result).toMatchObject({ scanned: 6, inserted: 4, missingEvidence: ['0xkey'], dryRun: false });
+        expect(job.result.events).toHaveLength(4);
+        expect(lines).toContain('[Local chain] network check failed: connect ECONNREFUSED');
+        expect(lines.filter(line => line.startsWith('[devnet] pass done'))).toHaveLength(1);
+    });
+
+    it('is clean when every chain is, and has no result when none finished', async () => {
+        const sync = async () => ({ ...CLEAN });
+        expect(await runLandEventJobs({ chains: [chainOf('devnet')], sync, log: () => {} })).toMatchObject({ exitCode: 0, error: null, result: { scanned: 3 } });
+        expect(await runLandEventJobs({ chains: [chainOf('devnet', { fails: 'down' })], sync, log: () => {} })).toMatchObject({ exitCode: 1, result: null });
+        expect(mergeLandEventResults([{ ...CLEAN, dryRun: true }, { ...CLEAN, dryRun: false }])).toMatchObject({ scanned: 6, moved: 2, dryRun: false });
     });
 });

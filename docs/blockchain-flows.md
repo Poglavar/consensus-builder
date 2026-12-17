@@ -353,7 +353,12 @@ mock API and a local validator), then docs and the vocabulary entries it changes
          terms included. Built; read from the contract on anvil (`backend/test/agreements-onchain-evm.test.js`).
          Until step 10 lists the Base Sepolia contract, the index refuses a Base mint (`unsupported-chain`):
          the panel keeps the mint on the device and says the server did not record it.
-      2. The lifecycle job and land events for EVM agreements, and their parcel history.
+      2. The lifecycle job and land events for EVM agreements, and their parcel history: each pass of
+         `oracle/agreement-lifecycle-job.mjs` reads the Solana cluster, then every EVM chain whose
+         Agreement contract `contracts/addresses.json` lists, one chain's failure not stopping the next.
+         An EVM agreement's terminal event is the contract's AgreementExecuted, AgreementCancelled or
+         AgreementExpired log of its key, found by block time and dated by its block; the attester is the
+         contract. Built; one pass settled against the contract on anvil (`backend/test/agreement-lifecycle-evm.test.js`).
       3. The server's lens member issues its EAS decision attestations on EVM.
    6. Parcel anchors on EVM (`ParcelAnchor`), so every input parcel is anchored before a mint.
    7. Agent and MCP tools (`ugt_mint_agreement` with a chain id).

@@ -179,6 +179,16 @@ describe('GET /oracle/events', () => {
         expect(res.body.events[0].attester).toEqual({ kind: 'solana_program', address: OLD_AGREEMENT_PROGRAM_ID, agreementProgram: 'retired' });
     });
 
+    it('names an EVM contract\'s event as such, and takes an EVM agreement key as the subject in lower case', async () => {
+        const contract = `0x${'E5'.repeat(20)}`;
+        const key = `0x${'Ab'.repeat(32)}`;
+        const pool = recording([{ ...lifecycleRow, attester: contract, subject_id: key.toLowerCase() }]);
+        const res = await request(appFor(pool)).get(`/oracle/events?subject=${key}`);
+        expect(res.body.events[0].attester).toEqual({ kind: 'evm_contract', address: contract });
+        expect(pool.query.mock.calls[0][1]).toEqual(['agreement_lifecycle', key.toLowerCase(), 25]);
+        expect((await request(appFor(recording([]))).get(`/oracle/events?subject=${key.slice(0, 40)}`)).status).toBe(400);
+    });
+
     it('filters to a parcel through the agreement programs\' events only (the current and the retired one), numbering every parameter', async () => {
         const pool = recording([]);
         const res = await request(appFor(pool)).get(`/oracle/events?type=agreement_executed&subject=${ACCOUNT}&agreement=${CID}&parcelUid=${encodeURIComponent('HR-1/1')}&limit=7`);

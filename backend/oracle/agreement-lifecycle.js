@@ -13,8 +13,11 @@
 // and an `onchain` write never replaces a later observation. A terminal agreement whose stored events
 // are complete (and whose `onchain` already records that end) is final: it is neither read nor
 // rewritten again. A terminal transaction that is not found is searched again only after a growing
-// wait, recorded on the row (`onchain.evidenceSearch`). Driven by land-event-job.js behind the CLI
-// agreement-lifecycle-job.mjs.
+// wait, recorded on the row (`onchain.evidenceSearch`). An agreement on an EVM chain (the Agreement
+// contract, read through agreements/onchain-evm.js) gets the same events: the transaction is the one
+// whose AgreementExecuted, AgreementCancelled or AgreementExpired log names its key, the time that log's
+// block's, and the attester the contract. Driven by land-event-job.js behind the CLI
+// agreement-lifecycle-job.mjs, one pass per chain.
 
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -27,9 +30,19 @@ import {
     refreshOnchain,
     writeOnchain
 } from '../agreements/onchain.js';
+import {
+    EVM_TERMINAL_EVENTS,
+    EvmAgreement,
+    evmChainLabel,
+    evmOnchainMoved,
+    onchainFromEvmRecord,
+    refreshEvmOnchain
+} from '../agreements/onchain-evm.js';
 
 const require = createRequire(import.meta.url);
 const web3 = require('@solana/web3.js');
+const { ethers } = require('ethers');
+const { sameKey } = require('../../frontend/js/lens-core.js');
 
 export const AGREEMENT_LIFECYCLE_EVENT_TYPE = 'agreement_lifecycle';
 export const AGREEMENT_EXECUTED_EVENT_TYPE = 'agreement_executed';
@@ -258,6 +271,168 @@ export function buildAgreementEvents({ agreement, account, accountData, cluster,
     }))];
 }
 
+// ---- EVM agreements ----------------------------------------------------------------------------------
+
+// Blocks per eth_getLogs request when searching an EVM agreement's terminal log; a range the RPC
+// refuses is halved (down to one block) for the rest of the pass.
+export const EVM_LOG_PAGE_BLOCKS = 10_000;
+
+/**
+ * The first block in lo..hi whose timestamp is at least `seconds` (binary search over `timeOf(block)`),
+ * or hi + 1 when none is.
+ */
+export async function firstBlockAtOrAfter(timeOf, seconds, lo, hi) {
+    let low = lo;
+    let high = hi + 1;
+    while (low < high) {
+        const middle = Math.floor((low + high) / 2);
+        if (await timeOf(middle) >= seconds) high = middle;
+        else low = middle + 1;
+    }
+    return low;
+}
+
+/**
+ * The log that left EVM agreement `account` (a decoded Record) in `outcome`, found with the chain's
+ * terminalLogs (agreements/onchain-evm.js) between the first block its end could be in and `toBlock`,
+ * the block it was read at: from the block of createdAt (cancelled), of the later of createdAt and the
+ * deadline (expired), or only the blocks timed executed_at (executed). Pages newest first,
+ * `paging.blocks` blocks a request; a refused range is halved and retried, and only a refused single
+ * block throws. The log (evmTerminalLogOf) with `blockTime`, its block's timestamp, or null when no
+ * such log is in range.
+ */
+export async function findEvmTerminalLog(chain, { account, outcome, toBlock, paging = { blocks: EVM_LOG_PAGE_BLOCKS }, log = () => {} }) {
+    const times = new Map();
+    const timeOf = async block => {
+        if (!times.has(block)) {
+            const seconds = await chain.blockTime(block);
+            if (!Number.isSafeInteger(seconds) || seconds < 0) throw new Error(`block ${block} has no timestamp`);
+            times.set(block, seconds);
+        }
+        return times.get(block);
+    };
+    const since = outcome === 'executed' ? account.executedAt
+        : outcome === 'expired' ? Math.max(account.createdAt, account.deadline) : account.createdAt;
+    if (!Number.isSafeInteger(since) || since <= 0 || !Number.isSafeInteger(toBlock) || toBlock < 0) return null;
+    const fromBlock = await firstBlockAtOrAfter(timeOf, since, 0, toBlock);
+    const lastBlock = outcome === 'executed' ? await firstBlockAtOrAfter(timeOf, since + 1, fromBlock, toBlock) - 1 : toBlock;
+    let high = lastBlock;
+    while (high >= fromBlock) {
+        const low = Math.max(fromBlock, high - paging.blocks + 1);
+        let logs;
+        try {
+            logs = await chain.terminalLogs({ key: account.key, outcome, fromBlock: low, toBlock: high });
+        } catch (error) {
+            const span = high - low + 1;
+            if (span <= 1) throw error;
+            paging.blocks = Math.floor(span / 2);
+            log(`the RPC refused the logs of blocks ${low}-${high} (${error.shortMessage || error.message}); asking ${paging.blocks} block(s) at a time`);
+            continue;
+        }
+        const match = logs.filter(entry => !entry.removed && entry.outcome === outcome && entry.key === account.key && entry.cid === account.cid).at(-1);
+        if (match) return { ...match, blockTime: await timeOf(match.block) };
+        high = low - 1;
+    }
+    return null;
+}
+
+// sha256 of a log's topics and data bytes, in that order: what an EVM land event's source hash covers.
+function evmLogHash({ topics, data }) {
+    return sha256Hex(Buffer.concat([...topics, data].map(hex => Buffer.from(ethers.getBytes(hex)))));
+}
+
+/**
+ * The land events of one terminal EVM agreement, as buildAgreementEvents writes a Solana one:
+ * `agreement` the index row's { cid, inputParcelIds, parcelSourceId }, `account` the Record as read
+ * (EvmAgreement.decodeRecord, its address the agreement key), `source` findEvmTerminalLog's answer. The
+ * time is the log's block timestamp; the event's own time, and on execution the record's executed_at,
+ * must equal it.
+ */
+export function buildEvmAgreementEvents({ agreement, account, chainId, contract, source }) {
+    const outcome = ONCHAIN_STATUSES[account.statusCode];
+    if (!TERMINAL_STATUSES.includes(outcome)) throw new Error(`agreement ${account.key} is ${outcome}, not terminal`);
+    const contractAddress = ethers.getAddress(contract);
+    const name = EVM_TERMINAL_EVENTS[outcome];
+    if (source.outcome !== outcome || source.key !== account.key || source.cid !== account.cid || source.address !== contractAddress) {
+        throw new Error(`log ${source.transaction}#${source.logIndex} does not record ${outcome} for ${account.key}`);
+    }
+    if (source.at !== source.blockTime) {
+        throw new Error(`${name} of ${account.key} says ${source.at} but its block ${source.block} is timed ${source.blockTime}`);
+    }
+    if (outcome === 'executed' && source.at !== account.executedAt) {
+        throw new Error(`AgreementExecuted says ${source.at} but agreement ${account.key} stores executed_at ${account.executedAt}`);
+    }
+    const observedAt = chainTime(source.blockTime, `${name} of ${account.key}`);
+    const chain = evmChainLabel(chainId);
+    const prefix = `${chain}:${contractAddress}`;
+    const attester = { kind: 'evm_contract', address: contractAddress };
+    const transactionUrl = EvmAgreement.explorerUrl({ chainId, contract: contractAddress, tx: source.transaction });
+    const sourceRef = {
+        chain,
+        contract: contractAddress,
+        // The land_event source_url: the explorer's transaction page, or the CAIP-style name of the
+        // transaction on a chain without an explorer (a local node).
+        url: transactionUrl ?? `${chain}:tx:${source.transaction}`,
+        contractUrl: EvmAgreement.explorerUrl({ chainId, contract: contractAddress, tx: null }),
+        transactionUrl,
+        transaction: source.transaction,
+        block: source.block,
+        logIndex: source.logIndex,
+        hash: `sha256:${evmLogHash(source)}`
+    };
+    // The decision attestation (the EAS uid of the confirmation that completed the lens) only when the
+    // decision is satisfied by lens members; one satisfied by its funding target alone carries none.
+    const satisfied = account.decisionCode === EvmAgreement.constants.DECISION_SATISFIED && account.lenses.length > 0;
+    const decision = {
+        lens: account.lenses,
+        lensThreshold: account.lensThreshold,
+        decision: account.decisionCode === EvmAgreement.constants.DECISION_SATISFIED ? 'satisfied' : 'pending',
+        attestation: satisfied ? account.decisionAttestation : null,
+        attestationHash: null
+    };
+    const lifecycle = {
+        id: `${prefix}:${AGREEMENT_LIFECYCLE_EVENT_TYPE}:${account.key}:${outcome}`,
+        eventType: AGREEMENT_LIFECYCLE_EVENT_TYPE,
+        subjectType: 'agreement',
+        subjectId: account.key,
+        outcome,
+        observedAt,
+        attester,
+        source: sourceRef,
+        evidence: {
+            agreementCid: account.cid,
+            account: account.key,
+            sponsor: account.authority,
+            ...decision,
+            statusCode: account.statusCode,
+            ...(outcome === 'executed'
+                ? { payout: source.payout, paidWei: source.paidWei, contributionsReleased: source.contributionsReleased }
+                : { refundedWei: source.refundedWei }),
+            inputParcelIds: agreement.inputParcelIds,
+            parcelSourceId: agreement.parcelSourceId ?? null,
+            // The hashed log itself, so a reader re-checks the source hash and decodes the event.
+            log: { topics: source.topics, data: source.data }
+        }
+    };
+    if (outcome !== 'executed') return [lifecycle];
+    return [lifecycle, ...agreement.inputParcelIds.map(parcelId => ({
+        id: `${prefix}:${AGREEMENT_EXECUTED_EVENT_TYPE}:${account.key}:${parcelId}`,
+        eventType: AGREEMENT_EXECUTED_EVENT_TYPE,
+        subjectType: 'parcel',
+        subjectId: parcelId,
+        outcome,
+        observedAt,
+        attester,
+        source: sourceRef,
+        evidence: {
+            agreementCid: account.cid,
+            account: account.key,
+            ...decision,
+            parcelSourceId: agreement.parcelSourceId ?? null
+        }
+    }))];
+}
+
 // consensus.land_event column values of one event, in insert order ($1..$11), written the one
 // idempotent way (ON CONFLICT (event_id) DO NOTHING).
 export const LAND_EVENT_COLUMNS = `(event_id, event_type, subject_type, subject_id, outcome, source_url, source_hash,
@@ -266,7 +441,7 @@ export const LAND_EVENT_COLUMNS = `(event_id, event_type, subject_type, subject_
 export function landEventParams(event) {
     return [
         event.id, event.eventType, event.subjectType, event.subjectId, event.outcome,
-        event.source.accountUrl ?? event.source.transactionUrl, event.source.hash, event.observedAt, event.attester.address,
+        event.source.url ?? event.source.accountUrl ?? event.source.transactionUrl, event.source.hash, event.observedAt, event.attester.address,
         event.source.transaction, JSON.stringify({ source: event.source, ...event.evidence })
     ];
 }
@@ -341,9 +516,10 @@ export function nextTerminalSearchAt(onchain) {
 }
 
 /**
- * One pass over the minted agreements of `chain.cluster` and `chain.programId` (agreements/onchain.js
- * createAgreementChain). Agreements minted under a superseded agreement program (the 2026-11-25
- * redeploy) read as unminted and are not scanned.
+ * One pass over the minted agreements of one chain: `chain` is either a Solana cluster's agreement
+ * program (agreements/onchain.js createAgreementChain; agreements minted under a superseded program,
+ * the 2026-11-25 redeploy, read as unminted and are not scanned) or an EVM chain's Agreement contract
+ * (agreements/onchain-evm.js createEvmAgreementChain, family 'evm').
  * Dry run unless `apply`: then nothing is written, and the result says what would be. One agreement's
  * failure (an RPC or database error) is recorded and the pass goes on with the next.
  * @returns {Promise<{ scanned: number, complete: number, reconciled: number, moved: number, terminal: number, events: object[],
@@ -356,13 +532,48 @@ export function nextTerminalSearchAt(onchain) {
  */
 export async function syncAgreementLifecycle({ pool, chain, apply = false, now = () => Date.now(), log = () => {} } = {}) {
     if (!pool || !chain) throw new Error('pool and chain are required');
+    const evm = chain.family === 'evm';
+    // What differs between the two chains; the pass itself is one.
+    const family = evm ? {
+        where: chain.name,
+        select: [`onchain->>'chain' = 'evm' AND onchain->>'chainId' = $1 AND onchain->>'contract' = $2`, [chain.chainId, chain.contract]],
+        fresh: (account, observation) => onchainFromEvmRecord(account, { chainId: chain.chainId, contract: chain.contract, ...observation }),
+        moved: evmOnchainMoved,
+        refresh: refreshEvmOnchain,
+        escrow: fresh => `${fresh.escrowWei} wei`,
+        // The paging of log searches carries over between agreements, so a narrowed range stays narrow.
+        paging: { blocks: EVM_LOG_PAGE_BLOCKS },
+        async source(account, outcome, read, step) {
+            return findEvmTerminalLog(chain, { account, outcome, toBlock: read.slot, paging: this.paging, log: line => log(`${step}: ${line}`) });
+        },
+        notFound: (outcome, read) => `${outcome}, but no ${EVM_TERMINAL_EVENTS[outcome]} log of this key up to block ${read.slot}`,
+        events: (agreement, account, read, source) => buildEvmAgreementEvents({ agreement, account, chainId: chain.chainId, contract: chain.contract, source }),
+        sourceName: source => `${source.transaction} (block ${source.block})`
+    } : {
+        where: chain.cluster,
+        select: [`onchain->>'chain' = 'solana' AND onchain->>'cluster' = $1 AND onchain->>'programId' = $2`, [chain.cluster, chain.programId]],
+        fresh: (account, observation) => onchainFromAccount(account, { cluster: chain.cluster, programId: chain.programId, ...observation }),
+        moved: onchainMoved,
+        refresh: refreshOnchain,
+        escrow: fresh => `${fresh.escrowLamports} lamports`,
+        async source(account, outcome) {
+            return await findStoredTerminalTransaction(pool, { cluster: chain.cluster, account: account.address, outcome, programId: chain.programId })
+                || findTerminalTransaction(await chain.connection(), { account: account.address, outcome, programId: chain.programId });
+        },
+        notFound: outcome => `${outcome}, but no ${TERMINAL_EVENTS[outcome].name} among the account's newest ${TERMINAL_SEARCH_LIMIT} transactions`,
+        events: (agreement, account, read, source) => buildAgreementEvents({
+            agreement, account, accountData: read.data, cluster: chain.cluster, programId: chain.programId, source
+        }),
+        sourceName: source => source.signature
+    };
+    const [condition, params] = family.select;
     const { rows } = await pool.query(`
         SELECT cid, content->>'sponsor' AS sponsor, input_parcel_ids, parcel_source_id, onchain
         FROM consensus.agreement
-        WHERE onchain->>'chain' = 'solana' AND onchain->>'cluster' = $1 AND onchain->>'programId' = $2
-        ORDER BY created_at, cid`, [chain.cluster, chain.programId]);
+        WHERE ${condition}
+        ORDER BY created_at, cid`, params);
     const total = rows.length;
-    log(`${total} minted agreement(s) on ${chain.cluster}${apply ? '' : ' (dry run: nothing is written)'}`);
+    log(`${total} minted agreement(s) on ${family.where}${apply ? '' : ' (dry run: nothing is written)'}`);
     const result = { scanned: total, complete: 0, reconciled: 0, moved: 0, terminal: 0, events: [], inserted: 0, invalidAccounts: [], missingEvidence: [], failed: [], dryRun: !apply };
     if (!total) return result;
 
@@ -398,19 +609,19 @@ export async function syncAgreementLifecycle({ pool, chain, apply = false, now =
         if (read.problem) return invalid(read.problem);
         const account = read.account;
         if (account.cid !== row.cid) return invalid(`stores CID ${account.cid}`);
-        if (account.authority !== row.sponsor) return invalid(`belongs to ${account.authority}, not the sponsor`);
+        if (evm ? !sameKey(account.authority, row.sponsor) : account.authority !== row.sponsor) return invalid(`belongs to ${account.authority}, not the sponsor`);
 
-        const fresh = onchainFromAccount(account, { cluster: chain.cluster, programId: chain.programId, observedAt, observedSlot: read.slot });
-        const moved = onchainMoved(row.onchain, fresh);
+        const fresh = family.fresh(account, { observedAt, observedSlot: read.slot });
+        const moved = family.moved(row.onchain, fresh);
         if (moved) {
             result.moved += 1;
-            log(`${step}: ${row.onchain.status} → ${fresh.status}, decision ${row.onchain.decision} → ${fresh.decision}, escrow ${fresh.escrowLamports} lamports`);
+            log(`${step}: ${row.onchain.status} → ${fresh.status}, decision ${row.onchain.decision} → ${fresh.decision}, escrow ${family.escrow(fresh)}`);
         }
         const terminal = TERMINAL_STATUSES.includes(fresh.status);
         // When it ended, the chain's own time: its stored lifecycle event's, else executed_at. A first
         // pass over a cancelled or expired account learns it from the terminal event below.
         const endedAt = terminal ? (stored.endedAt ?? (fresh.status === 'executed' ? fresh.executedAt : null)) : null;
-        const next = { ...refreshOnchain(row.onchain, fresh), ...(endedAt ? { endedAt } : {}) };
+        const next = { ...family.refresh(row.onchain, fresh), ...(endedAt ? { endedAt } : {}) };
         if (apply && await writeOnchain(pool, row.cid, next)) result.reconciled += 1;
 
         if (!terminal) return;
@@ -419,29 +630,22 @@ export async function syncAgreementLifecycle({ pool, chain, apply = false, now =
         if (stored.lifecycle > 0 && (fresh.status !== 'executed' || stored.parcels >= parcelIds.length)) return;
         const retryAt = nextTerminalSearchAt(row.onchain);
         if (retryAt > now()) {
-            result.missingEvidence.push(account.address);
+            result.missingEvidence.push(fresh.account);
             log(`${step}: ${fresh.status}, terminal transaction missed ${row.onchain.evidenceSearch.misses} time(s); next search after ${new Date(retryAt).toISOString()}`);
             return;
         }
         // A miss is recorded on the row, so the next search waits longer (nextTerminalSearchAt).
         const missed = async reason => {
-            result.missingEvidence.push(account.address);
+            result.missingEvidence.push(fresh.account);
             const misses = (Number(row.onchain.evidenceSearch?.misses) || 0) + 1;
             log(`${step}: ${reason} (miss ${misses})`);
             if (apply) await writeOnchain(pool, row.cid, { ...next, evidenceSearch: { misses, lastAt: new Date(now()).toISOString() } });
         };
-        const source = await findStoredTerminalTransaction(pool, {
-            cluster: chain.cluster, account: account.address, outcome: fresh.status, programId: chain.programId
-        }) || await findTerminalTransaction(await chain.connection(), {
-            account: account.address, outcome: fresh.status, programId: chain.programId
-        });
-        if (!source) return missed(`${fresh.status}, but no ${TERMINAL_EVENTS[fresh.status].name} among the account's newest ${TERMINAL_SEARCH_LIMIT} transactions`);
+        const source = await family.source(account, fresh.status, read, step);
+        if (!source) return missed(family.notFound(fresh.status, read));
         let events;
         try {
-            events = buildAgreementEvents({
-                agreement: { cid: row.cid, inputParcelIds: parcelIds, parcelSourceId: row.parcel_source_id },
-                account, accountData: read.data, cluster: chain.cluster, programId: chain.programId, source
-            });
+            events = family.events({ cid: row.cid, inputParcelIds: parcelIds, parcelSourceId: row.parcel_source_id }, account, read, source);
         } catch (error) {
             return missed(error.message);
         }
@@ -453,6 +657,6 @@ export async function syncAgreementLifecycle({ pool, chain, apply = false, now =
         result.events.push(...events);
         const inserted = apply ? await insertEvents(pool, events) : 0;
         result.inserted += inserted;
-        log(`${step}: ${fresh.status} in ${source.signature}; ${events.length} event(s)${apply ? `, ${inserted} new` : ''}`);
+        log(`${step}: ${fresh.status} in ${family.sourceName(source)}; ${events.length} event(s)${apply ? `, ${inserted} new` : ''}`);
     }
 }
