@@ -6,6 +6,7 @@
 
 import { createHash } from 'node:crypto';
 import { Keypair, PublicKey } from '@solana/web3.js';
+import { ethers } from 'ethers';
 import {
     LENS_SCHEMAS,
     SAS_PROGRAM_ID,
@@ -99,27 +100,43 @@ export function createLensMember({
     identity,
     clock = systemClock,
     expirySeconds = DEFAULT_EXPIRY_SECONDS,
-    dryRun = false
+    dryRun = false,
+    evmAddress: evmAddressInput = null,
+    evmOnly = false
 }) {
-    if (!issuer || typeof issuer.createAttestation !== 'function') throw new Error('createLensMember: issuer.createAttestation is required');
+    // The member's EVM address (one identity, an address per chain family; lens-registration.js), checksummed;
+    // null when it holds no EVM key. Its approval facts on EVM agreements are signed by that key (approval.js).
+    if (evmAddressInput !== null && !/^0x[0-9a-fA-F]{40}$/.test(evmAddressInput)) throw new Error('createLensMember: evmAddress must be an EVM address');
+    const evmAddress = evmAddressInput ? ethers.getAddress(evmAddressInput) : null;
+    // A member with only an EVM key has no Solana key, credential or SAS issuer: it signs EVM agreements'
+    // approval facts (approval.js) and attests nothing on Solana.
+    if (evmOnly && (keypair || authorityOverride || issuer)) throw new Error('createLensMember: an EVM-only member has no Solana keypair, authority or SAS issuer');
+    if (evmOnly && !evmAddress) throw new Error('createLensMember: an EVM-only member needs an evmAddress');
+    if (!evmOnly && (!issuer || typeof issuer.createAttestation !== 'function')) throw new Error('createLensMember: issuer.createAttestation is required');
     if (!store) throw new Error('createLensMember: store is required');
     if (!identity) throw new Error('createLensMember: identity adapter is required');
     if (!LENS_MEMBER_KINDS.includes(kind)) throw new Error(`createLensMember: unknown kind "${kind}" (one of ${LENS_MEMBER_KINDS.join(', ')})`);
     // No key file (dry run): the authority is an ephemeral or borrowed public key that signs nothing,
     // reported as such by status().
-    const ephemeral = !keypair;
-    const authority = keypair ? keypair.publicKey.toBase58()
+    const ephemeral = !keypair && !evmOnly;
+    const authority = evmOnly ? null : keypair ? keypair.publicKey.toBase58()
         : authorityOverride ? new PublicKey(authorityOverride).toBase58()
             : Keypair.generate().publicKey.toBase58();
-    if (issuer.authority && issuer.authority !== authority) {
+    if (issuer?.authority && issuer.authority !== authority) {
         throw new Error(`issuer signs as ${issuer.authority} but the member key is ${authority}`);
     }
-    const credential = deriveCredentialPda({ authority, name: credentialName });
-    const schemas = schemaAddresses(credential);
+    const credential = evmOnly ? null : deriveCredentialPda({ authority, name: credentialName });
+    const schemas = evmOnly ? null : schemaAddresses(credential);
+    // The key its own records are filed under: its Solana key, else its EVM address.
+    const storeKey = authority ?? evmAddress;
+    function requireSolana() {
+        if (evmOnly) throw new LensError(503, 'solana_not_configured', 'this lens member has no Solana key; it signs only EVM agreements\' approval facts');
+    }
 
     // Issue, then verify the artifact the issuer returned: address, authority, credential, schema and
     // payload bytes must be the ones we asked for before anything is recorded.
     async function issue(schemaKind, fields, nonce, extra) {
+        requireSolana();
         const schema = schemas[schemaKind];
         const address = deriveAttestationPda({ credential, schema, nonce });
         const existing = await store.get(address, { authority });
@@ -163,6 +180,7 @@ export function createLensMember({
     // evidenceRef and sourceObservedAt are optional cross-checks: the source time must equal the
     // identity adapter's, and a caller evidenceRef replaces the default opaque owner-set hash.
     async function planOwnership({ parcelUid, owner, evidenceRef, sourceObservedAt }) {
+        requireSolana();
         const rows = await identity.ownerSet(parcelUid);
         const derived = ownershipFromOwnerSet(rows, { parcelUid, owner });
         if (sourceObservedAt !== undefined && sourceObservedAt !== derived.sourceObservedAt) {
@@ -191,6 +209,7 @@ export function createLensMember({
     // stored attestation. A recipe has one subject: the same key stated for another subject is a
     // conflicting request, not a retry.
     async function planMarketEvidence({ recipe, fact } = {}) {
+        requireSolana();
         const fields = {
             recipeHash: recipe?.recipeHash,
             subject: recipe?.subject,
@@ -216,28 +235,31 @@ export function createLensMember({
 
     return {
         authority,
+        evmAddress,
         credential,
         schemas,
         kind,
         identity,
         async status() {
+            // An EVM-only member's key (its directory id) is its EVM address.
             return {
-                key: authority,
+                key: storeKey,
+                ...(evmAddress ? { evmAddress } : {}),
                 kind,
                 credential,
-                credentialName,
-                schemas: { ...schemas },
+                credentialName: evmOnly ? null : credentialName,
+                schemas: schemas ? { ...schemas } : null,
                 identity: identity.kind,
                 dryRun,
                 ephemeralKey: ephemeral,
-                counts: await store.counts({ authority })
+                counts: await store.counts({ authority: storeKey })
             };
         },
 
         planOwnership,
 
         listAttestations(filter = {}) {
-            return store.list({ ...filter, authority });
+            return store.list({ ...filter, authority: storeKey });
         },
 
         async attestOwnership({ payment = null, ...request }) {
@@ -249,6 +271,7 @@ export function createLensMember({
         // whatever its decision and source time, or null. The program records only the first decision
         // an account receives, so the member issues at most one per agreement.
         async findDecision({ agreementCid, sponsor }) {
+            if (evmOnly) return null;
             const records = await store.list({ authority, kind: 'decision', agreementCid, limit: 50 });
             return records.find(record => record.payload?.sponsor === sponsor) ?? null;
         },
@@ -262,17 +285,20 @@ export function createLensMember({
             } catch (error) {
                 throw new LensError(422, 'invalid_decision', error.message);
             }
+            requireSolana();
             const nonce = factNonce([LENS_SCHEMAS.decision.id, agreementCid, sponsor, decision, sourceObservedAt]);
             return issue('decision', fields, nonce, {});
         },
 
         async findPropertyOfferQualification({ cid, offer, termsHash, payoutsHash, buyer, seller }) {
+            requireSolana();
             return store.qualification({ authority, credential, schema: schemas.propertyOffer, now: clock.nowSeconds(),
                 terms: { cid, offer, termsHash, payoutsHash, buyer, seller, counterpartyQualified: 1 } });
         },
 
         async attestPropertyOfferDecision(fields, { beforeIssue } = {}) {
             const required = ['cid', 'offer', 'termsHash', 'payoutsHash', 'buyer', 'seller', 'sourceObservedAt'];
+            requireSolana();
             if (required.some(name => fields?.[name] == null) || fields.counterpartyQualified !== 1) throw new LensError(422, 'invalid_property_offer_decision', 'Property offer decision is incomplete.');
             const nonce = factNonce([LENS_SCHEMAS.propertyOffer.id, fields.cid, fields.offer, fields.termsHash, fields.payoutsHash,
                 ...(fields.ownershipHash ? [fields.ownershipHash] : []), fields.buyer, fields.seller, fields.sourceObservedAt]);

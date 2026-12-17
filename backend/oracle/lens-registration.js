@@ -1,18 +1,28 @@
 // Lens member self-registration for the attester directory: a member signs a canonical message
 // with its own key, and the directory lists it once the signature, its SAS credential and schemas on
 // chain, and its own /lens/status all agree. Nobody approves a member; they only have to be real.
+// A member is one identity with an address per chain family: `key`, its Solana address, signs the
+// registration, and an EVM address it also publishes signs its own statement (EIP-191). A member with
+// only an EVM key registers with that checksummed address as `key` (no base58 key starts with 0x, so
+// the two id spaces cannot meet) and signs the same message with it (EIP-191); it has no SAS
+// credential, and agreements can name it only on EVM.
 
 import { createPrivateKey, sign } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { PublicKey } from '@solana/web3.js';
 import { getBase58Decoder } from '@solana/kit';
+import { ethers } from 'ethers';
 import { verifyWalletSignature } from '../lens/identity/devnet-registry.js';
 import { LENS_MEMBER_KINDS } from '../lens/member.js';
 import { createPublicSourceFetch, validatePublicSourceUrl } from '../parcels/public-source-fetch.js';
 import { deriveLensSchemaPdas, SAS_PROGRAM_ID } from './lens-schemas.js';
 
-export const LENS_REGISTRATION_TITLE = 'Urban Game Theory lens member registration v1';
+const { isEvmAddress } = createRequire(import.meta.url)('../../frontend/js/lens-core.js');
+
+export const LENS_REGISTRATION_TITLE = 'Urban Game Theory lens member registration v2';
+export const LENS_EVM_ADDRESS_TITLE = 'Urban Game Theory lens member EVM address v1';
 export const REGISTRATION_MAX_SKEW_SECONDS = 600;
-const FIELDS = ['key', 'credentialName', 'kind', 'name', 'description', 'serviceUrl', 'signedAt'];
+const FIELDS = ['key', 'credentialName', 'kind', 'name', 'description', 'serviceUrl', 'evmAddress', 'signedAt'];
 const CREDENTIAL_DISCRIMINATOR = 0;
 const SCHEMA_DISCRIMINATOR = 1;
 const ED25519_PKCS8_PREFIX = Buffer.from('302e020100300506032b657004220420', 'hex');
@@ -63,24 +73,43 @@ export function normalizeServiceUrl(value, { allowHttp = false } = {}) {
     return url.toString().replace(/\/+$/, '');
 }
 
+// Whether a registration is an EVM-only member's: its key is an EVM address.
+export const isEvmOnlyRegistration = registration => isEvmAddress(registration?.key);
+
 export function normalizeRegistration(input = {}, options = {}) {
     let key;
-    try {
-        key = new PublicKey(input.key).toBase58();
-    } catch {
-        refuse(400, 'bad_request', 'key must be a base58 public key');
+    if (isEvmAddress(input.key)) {
+        // An EVM-only member: its checksummed address is its key, and its only address.
+        key = ethers.getAddress(input.key);
+        if (key !== input.key) refuse(400, 'bad_request', 'an EVM key must be checksummed (EIP-55)');
+        if (input.evmAddress && input.evmAddress !== key) refuse(400, 'bad_request', 'an EVM-only member\'s evmAddress is its key');
+        input = { ...input, evmAddress: key };
+    } else {
+        try {
+            key = new PublicKey(input.key).toBase58();
+        } catch {
+            refuse(400, 'bad_request', 'key must be a base58 public key or a checksummed EVM address');
+        }
+        if (key !== input.key) refuse(400, 'bad_request', 'key must be a base58 public key or a checksummed EVM address');
     }
-    if (key !== input.key) refuse(400, 'bad_request', 'key must be a base58 public key');
     const kind = text(input.kind, 'kind', { max: 32 });
     if (!LENS_MEMBER_KINDS.includes(kind)) refuse(400, 'bad_request', `kind must be one of ${LENS_MEMBER_KINDS.join(', ')}`);
     if (!Number.isSafeInteger(input.signedAt) || input.signedAt <= 0) refuse(400, 'bad_request', 'signedAt must be Unix seconds');
+    const evmAddress = input.evmAddress === undefined || input.evmAddress === null || input.evmAddress === '' ? '' : input.evmAddress;
+    if (evmAddress && !isEvmAddress(evmAddress)) refuse(400, 'bad_request', 'evmAddress must be an EVM address');
+    let credentialName = '';
+    if (!isEvmAddress(key)) credentialName = text(input.credentialName, 'credentialName', { max: 32 });
+    else if (input.credentialName) refuse(400, 'bad_request', 'an EVM-only member has no SAS credential; leave credentialName empty');
     return {
         key,
-        credentialName: text(input.credentialName, 'credentialName', { max: 32 }),
+        // A SAS credential exists only on Solana: an EVM-only member names none.
+        credentialName,
         kind,
         name: text(input.name, 'name', { max: 64 }),
         description: text(input.description, 'description', { max: 280, required: false }),
         serviceUrl: normalizeServiceUrl(input.serviceUrl, options),
+        // Checksummed, so the signed text and the stored address are one spelling.
+        evmAddress: evmAddress ? ethers.getAddress(evmAddress) : '',
         signedAt: input.signedAt
     };
 }
@@ -90,12 +119,37 @@ export function registrationMessage(registration) {
     return [LENS_REGISTRATION_TITLE, ...FIELDS.map(field => `${field}: ${registration[field] ?? ''}`)].join('\n');
 }
 
-// The member side: sign a registration with a web3.js Keypair (base58 signature).
-export function signRegistration(fields, keypair) {
-    const registration = normalizeRegistration({ ...fields, key: keypair.publicKey.toBase58() }, { allowHttp: true });
+// The exact text the member's EVM key signs (EIP-191 personal_sign) to publish that address: it names
+// the member's Solana key and the registration's signed time, so it proves this address for this
+// member in this registration and nothing else.
+export function evmAddressStatement({ key, evmAddress, signedAt }) {
+    return [LENS_EVM_ADDRESS_TITLE, `member: ${key}`, `evmAddress: ${evmAddress}`, `signedAt: ${signedAt}`].join('\n');
+}
+
+// The member side: sign a registration with a web3.js Keypair (base58 signature) and, when the member
+// holds an EVM key, its EVM address statement with that ethers wallet (`evmSignature`). Without a
+// keypair, an EVM-only member signs the registration itself with the wallet (EIP-191, 0x hex).
+export async function signRegistration(fields, keypair, { evmWallet = null } = {}) {
+    if (!keypair) {
+        if (!evmWallet) throw new Error('signRegistration: a Solana keypair or an EVM wallet is required');
+        const registration = normalizeRegistration({ ...fields, credentialName: '', key: ethers.getAddress(evmWallet.address), evmAddress: '' }, { allowHttp: true });
+        return { ...registration, signature: await evmWallet.signMessage(registrationMessage(registration)) };
+    }
+    const registration = normalizeRegistration({ ...fields, key: keypair.publicKey.toBase58(), evmAddress: evmWallet ? evmWallet.address : '' }, { allowHttp: true });
     const privateKey = createPrivateKey({ key: Buffer.concat([ED25519_PKCS8_PREFIX, Buffer.from(keypair.secretKey.slice(0, 32))]), format: 'der', type: 'pkcs8' });
     const signature = getBase58Decoder().decode(sign(null, Buffer.from(registrationMessage(registration), 'utf8'), privateKey));
-    return { ...registration, signature };
+    if (!evmWallet) return { ...registration, signature };
+    return { ...registration, signature, evmSignature: await evmWallet.signMessage(evmAddressStatement(registration)) };
+}
+
+// The signer of an EIP-191 message, checksummed, or null; never throws.
+function evmMessageSigner(message, signature) {
+    if (typeof signature !== 'string' || !signature) return null;
+    try {
+        return ethers.verifyMessage(message, signature);
+    } catch {
+        return null;
+    }
 }
 
 function credentialAuthority(data) {
@@ -122,8 +176,17 @@ export async function verifyRegistration(input, { nowSeconds, readAccounts, fetc
     if (Math.abs(nowSeconds - registration.signedAt) > REGISTRATION_MAX_SKEW_SECONDS) {
         refuse(400, 'stale_registration', `signedAt must be within ${REGISTRATION_MAX_SKEW_SECONDS} s of now; sign a fresh registration`);
     }
-    if (!verifyWalletSignature({ owner: registration.key, message: registrationMessage(registration), signature: input.signature })) {
-        refuse(401, 'bad_signature', 'signature does not verify for this key and registration');
+    const evmOnly = isEvmOnlyRegistration(registration);
+    const signed = evmOnly
+        ? evmMessageSigner(registrationMessage(registration), input.signature) === registration.key
+        : verifyWalletSignature({ owner: registration.key, message: registrationMessage(registration), signature: input.signature });
+    if (!signed) refuse(401, 'bad_signature', 'signature does not verify for this key and registration');
+    if (evmOnly) {
+        await probeStatus(registration, { credential: null, fetchStatus });
+        return { ...registration, credential: null };
+    }
+    if (registration.evmAddress && evmMessageSigner(evmAddressStatement(registration), input.evmSignature) !== registration.evmAddress) {
+        refuse(401, 'bad_evm_signature', 'evmSignature is not the EVM address\'s EIP-191 signature of its statement (member, evmAddress, signedAt)');
     }
 
     const { credential, schemas } = deriveLensSchemaPdas({ authority: registration.key, credentialName: registration.credentialName });
@@ -140,6 +203,12 @@ export async function verifyRegistration(input, { nowSeconds, readAccounts, fetc
         }
     });
 
+    await probeStatus(registration, { credential, fetchStatus });
+    return { ...registration, credential };
+}
+
+// The member's own /lens/status must name the same key, credential, kind and EVM address, and be live.
+async function probeStatus(registration, { credential, fetchStatus }) {
     let status;
     try {
         status = await fetchStatus(registration.serviceUrl);
@@ -148,13 +217,13 @@ export async function verifyRegistration(input, { nowSeconds, readAccounts, fetc
     }
     const mismatch = [
         ['key', status?.key, registration.key],
-        ['credential', status?.credential, credential],
-        ['kind', status?.kind, registration.kind]
+        ['credential', status?.credential ?? null, credential],
+        ['kind', status?.kind, registration.kind],
+        // An EVM address is the same address in any letter case.
+        ['evmAddress', String(status?.evmAddress || '').toLowerCase(), String(registration.evmAddress || '').toLowerCase()]
     ].find(([, actual, expected]) => actual !== expected);
-    if (mismatch) refuse(422, 'service_mismatch', `${registration.serviceUrl}/lens/status reports ${mismatch[0]} ${mismatch[1] ?? 'nothing'}, expected ${mismatch[2]}`);
+    if (mismatch) refuse(422, 'service_mismatch', `${registration.serviceUrl}/lens/status reports ${mismatch[0]} ${mismatch[1] || 'nothing'}, expected ${mismatch[2] || 'nothing'}`);
     if (status.dryRun || status.ephemeralKey) refuse(422, 'service_mismatch', `${registration.serviceUrl} is a dry-run member; only live members are listed`);
-
-    return { ...registration, credential };
 }
 
 async function readBoundedText(response, maxBytes) {
@@ -226,15 +295,15 @@ export function connectionAccountReader(connection) {
 
 // The member side: sign a registration for this running member and POST it to a directory's
 // headless path. Returns the listed member; throws with the directory's refusal otherwise.
-export async function announceLensMember({ directoryUrl, publicUrl, keypair, status, name, description = '', nowSeconds, fetchImpl = fetch }) {
-    const signed = signRegistration({
+export async function announceLensMember({ directoryUrl, publicUrl, keypair, evmWallet = null, status, name, description = '', nowSeconds, fetchImpl = fetch }) {
+    const signed = await signRegistration({
         credentialName: status.credentialName,
         kind: status.kind,
         name,
         description,
         serviceUrl: publicUrl,
         signedAt: nowSeconds
-    }, keypair);
+    }, keypair, { evmWallet });
     const response = await fetchImpl(`${directoryUrl.replace(/\/+$/, '')}/agent/lenses/members`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json' },

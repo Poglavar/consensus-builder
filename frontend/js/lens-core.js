@@ -121,10 +121,15 @@
     function normalizeMember(raw) {
         if (!raw || typeof raw !== 'object') return null;
         const key = cleanText(raw.key);
-        if (!key || !isBase58Pubkey(key)) return null;
+        // The member's id: its Solana key, or the EVM address of a member that has only that.
+        if (!key || !isChainKey(key)) return null;
         const coverage = raw.coverage && typeof raw.coverage === 'object' ? raw.coverage : {};
+        const evm = isEvmAddress(key) ? key : cleanText(raw.addresses && typeof raw.addresses === 'object' ? raw.addresses.evm : null);
         return {
             key,
+            // One identity, an address per chain family: its Solana key, and an EVM address only when the
+            // member published (and proved) one. A member is available only where it has an address.
+            addresses: { solana: isBase58Pubkey(key) ? key : null, evm: isEvmAddress(evm) ? evm : null },
             kind: cleanText(raw.kind),
             name: cleanText(raw.name),
             description: cleanText(raw.description),
@@ -147,8 +152,20 @@
         return members;
     }
 
+    // The member's address on a chain family ('solana' | 'evm'), or null when it has none there.
+    function memberAddress(member, family) {
+        const address = member && member.addresses ? member.addresses[family] : null;
+        return address && keyFamily(address) === family ? address : null;
+    }
+
+    // The directory member that published `address` on any chain (or whose key it is), or null.
+    function findMember(members, address) {
+        return (members || []).find(member => member && (sameKey(member.key, address)
+            || (member.addresses && Object.values(member.addresses).some(value => sameKey(value, address))))) || null;
+    }
+
     function memberLabel(key, members) {
-        const member = (members || []).find(entry => entry && entry.key === key);
+        const member = findMember(members, key);
         return (member && member.name) || shortKey(key);
     }
 
@@ -376,6 +393,8 @@
         shortKey,
         normalizeServiceUrl,
         normalizeMember,
+        memberAddress,
+        findMember,
         normalizeDirectory,
         memberLabel,
         computeParcelCoverage,

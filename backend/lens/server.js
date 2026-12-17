@@ -80,9 +80,9 @@ const wrap = handler => (req, res, next) => Promise.resolve(handler(req, res, ne
 export function createLensMemberApp({ member, pricing, operatorToken = null, corsOrigin = '*', approvalAttester = null, agreements = null, fundingChain = null, clock = systemClock }) {
     if (!member) throw new Error('createLensMemberApp: member is required');
     if (!pricing) throw new Error('createLensMemberApp: pricing is required');
-    // One member, one key: approval facts must be signed by the key agreements list in their lens.
-    if (approvalAttester && approvalAttester.member !== member.authority) {
-        throw new Error(`createLensMemberApp: approval attester signs as ${approvalAttester.member} but the member key is ${member.authority}`);
+    // One member, one key per chain: approval facts must be signed by the keys agreements list in their lens.
+    if (approvalAttester && (approvalAttester.addresses.solana !== (member.authority ?? null) || approvalAttester.addresses.evm !== (member.evmAddress ?? null))) {
+        throw new Error(`createLensMemberApp: approval attester signs as ${JSON.stringify(approvalAttester.addresses)} but the member's keys are ${JSON.stringify({ solana: member.authority ?? null, evm: member.evmAddress ?? null })}`);
     }
     const identity = member.identity;
     const app = express();
@@ -167,6 +167,8 @@ export function createLensMemberApp({ member, pricing, operatorToken = null, cor
         if (!agreements) throw new LensError(503, 'agreements_not_configured', 'this lens member has no agreement index (it reads it through DATABASE_URL)');
         const cid = String(req.params.cid || '');
         if (!isCid(cid)) throw new LensError(400, 'bad_request', 'cid must be an agreement CID (bafkrei…)');
+        // Decisions are attested on Solana only until EVM issuance lands (blockchain-flows.md, EVM port step 5).
+        if (!member.authority) throw new LensError(503, 'solana_not_configured', 'this lens member has no Solana key; it signs only EVM agreements\' approval facts');
         const agreement = await agreements.load(cid);
         if (!agreement) throw new LensError(404, 'agreement_not_found', `agreement ${cid} is not in the index`);
         const count = agreement.content?.rule?.electorate === 'investors' ? null
@@ -181,6 +183,7 @@ export function createLensMemberApp({ member, pricing, operatorToken = null, cor
 
     async function apartmentQualification(cid, unitId, buyer) {
         if (!agreements || !fundingChain) throw new LensError(503, 'agreements_not_configured', 'This lens has no agreement funding reader.');
+        if (!member.authority) throw new LensError(503, 'solana_not_configured', 'apartment rounds are Solana-only and this lens member has no Solana key');
         if (!isCid(cid) || typeof unitId !== 'string' || !unitId || !isPubkey(buyer)) throw new LensError(400, 'bad_request', 'cid, unitId and buyer are required.');
         const agreement = await agreements.load(cid);
         if (!agreement) throw new LensError(404, 'agreement_not_found', `agreement ${cid} is not in the index`);
@@ -228,7 +231,7 @@ export function createLensMemberApp({ member, pricing, operatorToken = null, cor
         res.status(201).json({ rights: await attester().attestRights(req.body) });
     }));
     app.post(`${APPROVAL_PATH_PREFIX}challenge`, challengeLimiter, wrap(async (req, res) => {
-        res.status(201).json(await attester().issueChallenge({ wallet: req.body?.wallet, contextHash: req.body?.contextHash }));
+        res.status(201).json(await attester().issueChallenge({ wallet: req.body?.wallet, contextHash: req.body?.contextHash, member: req.body?.member ?? null }));
     }));
     app.post(`${APPROVAL_PATH_PREFIX}authority`, wrap(async (req, res) => {
         res.status(201).json(await attester().attestAuthority(req.body || {}));

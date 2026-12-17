@@ -322,9 +322,13 @@ mock API and a local validator), then docs and the vocabulary entries it changes
    commit per step:
    1. `Agreement` contract with lens sets, contributions and the EAS resolver
       (`blockchain/scripts/deploy-agreement.sh`). Built; deployed and settled on a local anvil chain.
-   2. Chain-qualified addresses (`eip155:<chainId>:<address>`) in the agreement, lens and index validators.
+   2. Addresses stay bare (a Solana key or an EVM address, the family read from the format; the EVM
+      chain is the agreement's on-chain record): an EVM sponsor and a lens of one family in the
+      agreement and lens validators; apartment rounds stay on Solana. Built.
    3. Lens members on EVM: one identity with an address per chain, the EVM address proven by an
-      EIP-191 signature; the lens-member process attests through EAS.
+      EIP-191 signature (`LENS_EVM_PRIVATE_KEY`), unique in the directory; members with only an EVM
+      address; approval facts signed EIP-191 for EVM lenses and verified in the browser. Built. The
+      member's EAS decision attestations move to step 5, which brings the EVM agreement reader.
    4. The agreement panel on EVM (create, fund, contribute, confirm as lens member, execute, cancel,
       expire); `ParcelNFT`/`ProposalNFT` retired.
    5. Index, lifecycle job and land events for EVM agreements.

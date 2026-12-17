@@ -296,7 +296,7 @@
     async function readReceipts(s) {
         if (Model.kindOf(s.record) !== 'owners') return;
         try {
-            const [body] = await Promise.all([json('/agreements/' + s.record.cid + '/decisions'), library('vendor/noble-curves-1.2.0/ed25519.js')]);
+            const [body] = await Promise.all([json('/agreements/' + s.record.cid + '/decisions'), library('vendor/noble-curves-1.2.0/ed25519.js'), library('vendor/noble-curves-1.2.0/eip191.js')]);
             if (body.agreementCid !== s.record.cid || !Array.isArray(body.decisions)) throw new Error('Unexpected approval response');
             const subject = { ...win.AgreementRecord.approvalSubject(s.record.content), agreementCid: s.record.cid };
             s.receipts = body.decisions.map(receipt => ({ receipt, verified: win.ProposalApprovalRelay.verifyLensReceipt(subject, receipt) }));

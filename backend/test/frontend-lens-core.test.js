@@ -13,6 +13,8 @@ const core = require('../../frontend/js/lens-core.js');
 const keyOf = byte => new PublicKey(Uint8Array.from({ length: 32 }, () => byte)).toBase58();
 const NOTARY = keyOf(7);
 const COURT = keyOf(9);
+const NOTARY_EVM = '0x2F4cE2B5ed2a1C1aF7D0eb0B33e3Fc5EC5a1FbD0';
+const NOTARY_EVM_ONLY = '0x52908400098527886E0F7030069857D2E4169EE7';
 const REGISTER = keyOf(11);
 
 describe('base58 and key validation', () => {
@@ -49,12 +51,14 @@ describe('directory normalisation', () => {
                 { key: NOTARY, kind: 'notary', name: ' Notary 01 ', description: '', coverage: { ownership: 3, parcels: '2', executed: -1 }, serviceUrl: 'http://localhost:3095/' },
                 { key: NOTARY, name: 'duplicate' },
                 { key: '0xabc', name: 'EVM leftover' },
-                { key: COURT, name: null, coverage: null, serviceUrl: 'javascript:alert(1)' }
+                { key: COURT, name: null, coverage: null, serviceUrl: 'javascript:alert(1)', addresses: { evm: 'not-an-address' } },
+                { key: NOTARY_EVM_ONLY, name: 'EVM only' }
             ]
         });
         expect(members).toEqual([
-            { key: NOTARY, kind: 'notary', name: 'Notary 01', description: null, coverage: { ownership: 3, parcels: 2, executed: 0 }, serviceUrl: 'http://localhost:3095' },
-            { key: COURT, kind: null, name: null, description: null, coverage: { ownership: 0, parcels: 0, executed: 0 }, serviceUrl: null }
+            { key: NOTARY, addresses: { solana: NOTARY, evm: null }, kind: 'notary', name: 'Notary 01', description: null, coverage: { ownership: 3, parcels: 2, executed: 0 }, serviceUrl: 'http://localhost:3095' },
+            { key: COURT, addresses: { solana: COURT, evm: null }, kind: null, name: null, description: null, coverage: { ownership: 0, parcels: 0, executed: 0 }, serviceUrl: null },
+            { key: NOTARY_EVM_ONLY, addresses: { solana: null, evm: NOTARY_EVM_ONLY }, kind: null, name: 'EVM only', description: null, coverage: { ownership: 0, parcels: 0, executed: 0 }, serviceUrl: null }
         ]);
         expect(core.normalizeDirectory({ members: [] })).toEqual([]);
         expect(core.normalizeDirectory(null)).toEqual([]);
@@ -64,6 +68,17 @@ describe('directory normalisation', () => {
         const members = core.normalizeDirectory({ members: [{ key: NOTARY, name: 'Notary 01' }] });
         expect(core.memberLabel(NOTARY, members)).toBe('Notary 01');
         expect(core.memberLabel(COURT, members)).toBe(`${COURT.slice(0, 4)}…${COURT.slice(-4)}`);
+    });
+
+    it('finds a member by any address it published, EVM in any letter case, and gives its address per chain', () => {
+        const members = core.normalizeDirectory({ members: [{ key: NOTARY, name: 'Notary 01', addresses: { evm: NOTARY_EVM } }] });
+        expect(core.findMember(members, NOTARY_EVM.toLowerCase())?.key).toBe(NOTARY);
+        expect(core.findMember(members, NOTARY)?.key).toBe(NOTARY);
+        expect(core.findMember(members, COURT)).toBe(null);
+        expect(core.memberLabel(NOTARY_EVM.toLowerCase(), members)).toBe('Notary 01');
+        expect(core.memberAddress(members[0], 'evm')).toBe(NOTARY_EVM);
+        expect(core.memberAddress(members[0], 'solana')).toBe(NOTARY);
+        expect(core.memberAddress({ addresses: { solana: null, evm: NOTARY } }, 'evm')).toBe(null);
     });
 });
 

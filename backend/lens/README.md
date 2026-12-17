@@ -188,6 +188,19 @@ same key, credential and kind; then the proposal picker lists you. The public UR
 the process behind any TLS proxy). A refusal is printed with its reason and the member keeps serving,
 so proposers can still paste your key by hand. Re-announcing with new text replaces your entry.
 
+## An EVM address
+
+Agreements on an EVM chain name their lens by EVM address. Set `LENS_EVM_PRIVATE_KEY` in the
+member's environment (a secret: keep it in the host's `.env`, never on the command line) and the
+member publishes that address with its registration (`evmAddress`, proven by an EIP-191 signature of
+the same registration), reports it on `/lens/status`, and signs the approval facts of an EVM agreement
+whose lens names it with that key (EIP-191, where a Solana agreement gets Ed25519 from the Solana key).
+An address belongs to one member only; the directory answers 409 `evm_address_taken` otherwise.
+`--live` without `--keypair` runs a member with only the EVM address: it has no SAS credential, signs
+EVM agreements' approval facts and answers 503 `solana_not_configured` to everything on Solana. Its
+EAS decision attestations arrive with the EVM agreement index (blockchain-flows.md, EVM port step 5).
+A dry run uses an ephemeral EVM key alongside its ephemeral Solana key.
+
 ## Agreement approval facts
 
 An agreement with an owners' rule pins a parcel-rights snapshot (abstract owner IDs with exact

@@ -68,6 +68,11 @@ export function setupLensesRoute(app, pool, {
                 log(`refused registration for ${req.body?.key ?? 'unknown key'}: ${error.code} ${error.message}`);
                 return res.status(error.status).json({ error: error.code, message: error.message });
             }
+            // lens_member_evm_address_key: another member already published this EVM address.
+            if (error?.code === '23505') {
+                log(`refused registration for ${req.body?.key ?? 'unknown key'}: evm_address_taken`);
+                return res.status(409).json({ error: 'evm_address_taken', message: 'another lens member already publishes this EVM address' });
+            }
             console.error(`[${new Date().toISOString()}] POST lens members failed:`, error);
             res.status(500).json({ error: 'Failed to register lens member' });
         }
