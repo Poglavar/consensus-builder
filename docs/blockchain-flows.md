@@ -21,7 +21,7 @@ are proposed; [vocabulary.md](vocabulary.md) changes when a milestone lands, not
 
 | Object | Identity | On chain | Needs first | Who mints | Chains |
 |---|---|---|---|---|---|
-| **Parcel anchor** | cadastral parcel id | an ownerless account per parcel: id, fixed metadata URI. Created once, never transferred, never closed. The parcel's public address and inbox. | nothing | anyone (pays rent only) | Solana (`parcel_nft` v2 today; moves into the one program, see Chain contracts); EVM (to build: `ParcelNFT.sol` is a transferable ERC-721 minted to an address, which contradicts this row) |
+| **Parcel anchor** | cadastral parcel id | an ownerless account per parcel: id, fixed metadata URI. Created once, never transferred, never closed. The parcel's public address and inbox. | nothing | anyone (pays rent only) | Solana (`parcel_nft` v2 today; moves into the one program, see Chain contracts); EVM (to build: `ParcelAnchor`, port step 6; until then an EVM network has no parcel registry) |
 | **Design record** | design CID | the CID, the minter, the chain time | the content retrievable from IPFS | anyone | both, to build |
 | **Plan record** | plan CID | the CID, the minter, the chain time | the plan and every member design retrievable from IPFS. Member designs need no record of their own: the plan's CID commits to their CIDs. | anyone | both, to build |
 | **Agreement** | agreement CID + sponsor | the account the agreement program keeps: escrow, lens, deadline, decision, status, the sha256 of the plan CID it names ([program README](../blockchain/solana/programs/agreement/README.md)) | the content retrievable; **every input parcel anchored**; the plan it names retrievable | the sponsor's wallet | Solana (built, devnet); EVM (to build) |
@@ -284,8 +284,10 @@ the current agreement model):
   escrow suffices. There is no try/catch around that execution (a wallet's gas estimate would let it
   fail silently), so a payout that cannot receive refuses the final confirmation and the agreement
   stays pending until it is cancelled or expires.
-- `ParcelNFT.sol`, `ProposalNFT.sol` and their Sepolia/Base Sepolia deployments are retired when the
-  EVM agreement panel lands (port step 4).
+- There is no EVM parcel or proposal NFT: `ParcelNFT.sol` and `ProposalNFT.sol` are retired with
+  their Sepolia and Base Sepolia addresses. Until `ParcelAnchor` (port step 6) a parcel's anchor is
+  read and minted on Solana whichever wallet is connected, the minted-anchors layer reports no parcel
+  registry on an EVM network, and an EVM wallet lists no parcels in its agent profile.
 
 Programs and contracts that reach a mainnet are immutable and open source (decision of 2026-10-09),
 so every account layout above is final at that deploy; devnet and testnet carry the iteration.
@@ -294,7 +296,7 @@ so every account layout above is final at that deploy; devnet and testnet carry 
 
 - `frontend/js/chain/` (new): the adapter interface, `solana-adapter.js` over `AgreementClient`,
   `AgreementBridge` and `SolanaParcelClient` (rewritten as one codec for the one program); `evm-adapter.js` over
-  `ChainDataLoader`'s provider and `contracts-loader.js`. UMD, so the agents use the same code in
+  `evm-agreement.js`'s read provider and `contracts/addresses.json`. UMD, so the agents use the same code in
   node (the pattern of `agreement-client.js`).
 - The mint checklist dialog on the shared dialog chrome (`js/ui/dialogs.js`), with busy controls on
   every step that signs or waits.
@@ -342,7 +344,8 @@ mock API and a local validator), then docs and the vocabulary entries it changes
          wallet approval where the wallet batches calls (EIP-5792 `wallet_sendCalls`), else two;
          refunds after a cancel or expiry; execution releases them. Base has no boosts. Built;
          settled on anvil with a batching and a non-batching wallet. Agents contribute in step 7.
-      3. `ParcelNFT`/`ProposalNFT` retired.
+      3. `ParcelNFT`/`ProposalNFT` retired: contracts, Forge and Hardhat tests, deploy and mint
+         scripts, addresses and the browser's EVM parcel reader (`chain-data-loader.js`). Built.
    5. Index, lifecycle job and land events for EVM agreements.
    6. Parcel anchors on EVM (`ParcelAnchor`), so every input parcel is anchored before a mint.
    7. Agent and MCP tools (`ugt_mint_agreement` with a chain id).

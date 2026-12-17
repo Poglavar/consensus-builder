@@ -2044,7 +2044,6 @@
             "nft": {
                 "statusUnknown": "Anchor not checked yet.",
                 "statusMinted": "Anchor minted on Solana",
-                "statusMintedOn": "Anchor minted on {{chain}}",
                 "statusNotMinted": "No anchor minted yet",
                 "statusPrompt": "Select a parcel to check its anchor.",
                 "retryTooltip": "Click to check again",
@@ -2088,7 +2087,7 @@
                 "skipped": "No anchor minted, because the parcel id is longer than an anchor allows: {{parcels}}",
                 "someAnchored": "Some of the selected parcels already have a minted anchor. Deselect them to continue.",
                 "noProgram": "The parcel anchor program is not configured for this chain.",
-                "connectWallet": "Connect a wallet to mint anchors.",
+                "connectWallet": "Connect a Solana wallet to mint anchors.",
                 "successTitle": "Anchors minted",
                 "anchoredOne": "The parcel’s anchor is minted.",
                 "anchoredMany": "{{count}} anchors are minted.",

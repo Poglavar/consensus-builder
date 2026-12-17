@@ -12,8 +12,6 @@ The first use being built is rewarding people who bet correctly on agreements.
   A citizen calls `registerAsCitizen()` and accrues 1 token per hour from registration, which they
   `withdraw()`. The owner can also `mint`. Tests: `blockchain/forge-test/CityMemeToken.t.sol`;
   deploy: `blockchain/deploy/03-deploy-city-meme-token.ts`. Last address `0x3F7FF9fC46F32b462f4Cc2d02D07Ac3b6c0c2AeE`.
-- `ProposalNFT.sol` takes `cityToken` as a second budget asset. A proposal can be funded or boosted
-  in the city token, and that balance is paid out to parcel owners on execution.
 - Frontend: the City token dialog in `frontend/js/user-management.js` (`cityToken*`: register,
   claim, balance), plus the `cityToken.*` i18n strings.
 - It was never ported to Solana or Canton (`feature-daml.md` in the main checkout maps it to an SPL
@@ -238,8 +236,8 @@ From `TODO-blockchain.txt`:
 
 > - We should integrate attestations for city token ownership (only authorized address can take ownershp of the treasury?)
 
-Already in place (`TODO-blockchain.txt`, the Boost item): donating city token to proposals, which
-`ProposalNFT` holds and distributes on execution.
+The Boost item of `TODO-blockchain.txt` (donating city token to proposals, held and distributed on
+execution) went with the retired EVM `ProposalNFT`; nothing holds city token for an agreement now.
 
 From the betting work (2026-11-13):
 

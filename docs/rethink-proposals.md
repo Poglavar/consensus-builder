@@ -1019,9 +1019,9 @@ bookkeeping, per-parcel acceptance rows, the vote flow and share fingerprinting 
    any execute decision — so a proposal can never execute on consent given to a different effect.
    Records are never deleted (consent history immutable; an edit back to the accepted effect
    revalidates). Pre-mechanism records carry no hash and stay valid. *Out of scope for now:* the
-   on-chain accept/vote path still keys on raw `parentParcelIds` strings
-   (`ProposalNFT.sol:_requireParcelInProposal`) — moving the chain to base ids + effect hashes is
-   a contract change, deliberately deferred.
+   on-chain accept/vote path keyed on raw `parentParcelIds` strings (the EVM `ProposalNFT.sol`,
+   since retired) — moving the chain to base ids + effect hashes is a contract change, deliberately
+   deferred.
 5. **One formation engine — only when it hurts.** Unify roads/structures/reparcellization behind
    `formationPlan` with characterization tests, per typology, opportunistically. Roads already do
    cut-then-merge; conceptual clarity does not require immediate code unification.

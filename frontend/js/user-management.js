@@ -1243,14 +1243,7 @@ async function resolveCityTokenContract(options = {}) {
     const signer = requireSigner ? await browserProvider.getSigner() : null;
 
     let contractAddress = null;
-    try {
-        if (window.ChainDataLoader && typeof window.ChainDataLoader.resolveContractAddress === 'function') {
-            contractAddress = await window.ChainDataLoader.resolveContractAddress(chainId, 'CityMemeToken');
-        }
-    } catch (err) {
-        console.warn('City token address lookup via ChainDataLoader failed', err);
-    }
-    if (!contractAddress && window.ContractsLoader && typeof window.ContractsLoader.getContractAddress === 'function') {
+    if (window.ContractsLoader && typeof window.ContractsLoader.getContractAddress === 'function') {
         try {
             contractAddress = await window.ContractsLoader.getContractAddress(chainId, 'CityMemeToken');
         } catch (err) {

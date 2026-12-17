@@ -1,39 +1,30 @@
-// The parcel panel's Tools tab reads the parcel's anchor from the connected wallet's chain and links
-// the minted token or anchor on its explorer; "Mint anchor" is off once it exists. There is no Claim:
-// parcel anchors are ownerless, so nothing is claimed.
+// The parcel panel's Tools tab reads the parcel's anchor on Solana (the connected Solana wallet's
+// cluster, else devnet; the EVM ParcelNFT is retired) and links the anchor on the explorer; "Mint
+// anchor" is off once it exists. There is no Claim: parcel anchors are ownerless, so nothing is claimed.
 import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel } from '../helpers/runtime';
 import { followLink } from '../helpers/links';
 import { connectWalletByConnectorId, injectMockEvmWallet, injectMockSolanaWallet, stubSolanaParcelMint, waitForBlockchainRuntime } from '../helpers/blockchain';
 
-const CONTRACT = '0x1234567890abcdef1234567890abcdef12345678';
-
-test('with an EVM wallet, the anchor status links the minted parcel token and anchoring is off', async ({ mockApi: page }) => {
-  await page.route('**/contracts/addresses.json', route => route.fulfill({
-    status: 200,
-    contentType: 'application/json',
-    body: JSON.stringify({ '84532': { ParcelNFT: CONTRACT } }),
-  }));
+test('with only an EVM wallet, the anchor status reads the Solana anchor on devnet', async ({ mockApi: page }) => {
+  const ANCHOR = '9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin';
   await injectMockEvmWallet(page, { chainIdHex: '0x14a34', walletKind: 'metamask' });
-  // Mock the wallet RPC result for the read-only tokenIdForParcelId call; keep Ethers, the
-  // production contract wrapper and the chain-context resolver active.
-  await page.addInitScript(() => {
-    const provider = (window as any).ethereum;
-    const request = provider.request.bind(provider);
-    provider.request = async (args: any) => args?.method === 'eth_call'
-      ? `0x${'0'.repeat(63)}7`
-      : request(args);
-  });
-
   await openCity(page);
   await connectWalletByConnectorId(page, 'metamask');
+  // Only the read is stubbed: the anchor is looked up on Solana devnet with no Solana wallet.
+  await page.evaluate(anchor => {
+    const w = window as any;
+    w.__anchorReads = [];
+    w.SolanaChainDataLoader.getParcelMintStatus = async (parcelId: string, programId: string, cluster: string) => {
+      w.__anchorReads.push({ parcelId, programId, cluster });
+      return { minted: true, tokenId: anchor };
+    };
+  }, ANCHOR);
   await openParcel(page, 'tools');
   const status = page.locator('#parcelMintStatus');
-  const link = status.getByRole('link', { name: 'Anchor minted on base-sepolia' });
-  await expect(link).toHaveAttribute('href', new RegExp(`^https://sepolia\\.basescan\\.org/nft/${CONTRACT}/7$`, 'i'), { timeout: 15000 });
+  await followLink(page, status.getByRole('link', { name: 'Anchor minted on Solana' }), `https://explorer.solana.com/address/${ANCHOR}?cluster=devnet`);
+  expect(await page.evaluate(() => (window as any).__anchorReads.map((read: any) => read.cluster))).toContain('devnet');
   await expect(page.locator('#mintAndClaimButton')).toBeDisabled();
-  expect(await page.evaluate(() => typeof (window as any).solanaWeb3)).toBe('undefined');
-  await expect(page.locator('#tools-tab').getByRole('button', { name: /claim/i })).toHaveCount(0);
 });
 
 // A Solana wallet reads the parcel's ownerless parcel_nft anchor instead of an ERC-721 token.

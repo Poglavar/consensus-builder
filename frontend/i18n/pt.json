@@ -3714,7 +3714,6 @@
             "nft": {
                 "statusUnknown": "Âncora ainda não verificada.",
                 "statusMinted": "Âncora emitida na Solana",
-                "statusMintedOn": "Âncora emitida em {{chain}}",
                 "statusNotMinted": "Âncora ainda não emitida",
                 "statusPrompt": "Selecione uma parcela para verificar a sua âncora.",
                 "retryTooltip": "Clique para verificar novamente",
@@ -3800,7 +3799,7 @@
                 "skipped": "Âncora não emitida, porque o identificador da parcela é mais longo do que uma âncora permite: {{parcels}}",
                 "someAnchored": "Algumas das parcelas selecionadas já têm uma âncora emitida. Desmarque-as para continuar.",
                 "noProgram": "O programa de âncoras de parcelas não está configurado para esta cadeia.",
-                "connectWallet": "Ligue uma carteira para emitir âncoras.",
+                "connectWallet": "Ligue uma carteira Solana para emitir âncoras.",
                 "successTitle": "Âncoras emitidas",
                 "anchoredOne": "A âncora da parcela foi emitida.",
                 "anchoredMany": "{{count}} âncoras foram emitidas.",

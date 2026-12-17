@@ -3714,7 +3714,6 @@
             "nft": {
                 "statusUnknown": "Ancrage pas encore vérifié.",
                 "statusMinted": "Ancrage créé sur Solana",
-                "statusMintedOn": "Ancrage créé sur {{chain}}",
                 "statusNotMinted": "Ancrage pas encore créé",
                 "statusPrompt": "Sélectionnez une parcelle pour vérifier son ancrage.",
                 "retryTooltip": "Cliquez pour vérifier à nouveau",
@@ -3800,7 +3799,7 @@
                 "skipped": "Ancrage non créé, car l’identifiant de la parcelle dépasse la longueur qu’un ancrage accepte : {{parcels}}",
                 "someAnchored": "Certaines parcelles sélectionnées ont déjà un ancrage créé. Désélectionnez-les pour continuer.",
                 "noProgram": "Le programme d’ancrage des parcelles n’est pas configuré pour cette chaîne.",
-                "connectWallet": "Connectez un portefeuille pour créer des ancrages.",
+                "connectWallet": "Connectez un portefeuille Solana pour créer des ancrages.",
                 "successTitle": "Ancrages créés",
                 "anchoredOne": "L’ancrage de la parcelle est créé.",
                 "anchoredMany": "{{count}} ancrages sont créés.",

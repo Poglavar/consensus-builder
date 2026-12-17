@@ -280,7 +280,7 @@ in commits.
 - 2026-09-20: Hackathon markets use a hashed `proposal-lifecycle-v1` oracle recipe; the on-chain market is the final verifier.
 - 2026-09-16: Paid agent writes are new `/agent/*` routes (x402 upfront flow, devnet USDC, prices in config); free `/proposals` routes untouched. Mint precedes the paid post.
 - 2026-07-14: `PUBLIC_API_BASE_URL` is pinned; stored file URLs never come from the request Host (otherwise store paths resolved by the client).
-- 2026-06-13: EVM ParcelNFT is soulbound (a registry custodian; ownership is attested); current addresses live in frontend `contracts/*.json`.
+- 2026-06-13: EVM ParcelNFT is soulbound (a registry custodian; ownership is attested); current addresses live in frontend `contracts/*.json`. Superseded 2026-12-17: the EVM ParcelNFT and ProposalNFT are retired (EVM port step 4.3); parcel anchors are Solana-only until ParcelAnchor.
 
 ## MCP and chat agent
 

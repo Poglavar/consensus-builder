@@ -17,10 +17,6 @@
         return fallback || key || '';
     };
 
-    const PARCEL_NFT_ABI_FRAGMENT = [
-        'function tokenIdForParcelId(string parcelId) view returns (uint256)'
-    ];
-
     const resolveParcelId = (featureOrProps) => {
         if (!featureOrProps) return null;
         const feature = featureOrProps.properties ? featureOrProps : { properties: featureOrProps };
@@ -55,59 +51,24 @@
         return text.toLowerCase() === 'hardhat' ? 'localhost' : text;
     }
 
+    // Parcel anchors live on Solana only (parcels/blockchain.js resolveParcelClaimContext).
     function getParcelExplorerBaseUrl(chainId, chainSlug) {
         const normalizedId = chainId !== undefined && chainId !== null ? chainId.toString() : '';
         const slug = chainSlug ? chainSlug.toString().toLowerCase() : '';
-        if (normalizedId === 'solana' || normalizedId.startsWith('solana-') || slug.startsWith('solana-')) {
-            return 'https://explorer.solana.com';
-        }
-        switch (normalizedId) {
-            case '1':
-                return 'https://etherscan.io';
-            case '11155111':
-                return 'https://sepolia.etherscan.io';
-            case '8453':
-                return 'https://basescan.org';
-            case '84532':
-            case '0x14a34':
-                return 'https://sepolia.basescan.org';
-            default:
-                break;
-        }
-        if (slug) {
-            switch (slug) {
-                case 'ethereum':
-                    return 'https://etherscan.io';
-                case 'sepolia':
-                    return 'https://sepolia.etherscan.io';
-                case 'base':
-                    return 'https://basescan.org';
-                case 'base-sepolia':
-                    return 'https://sepolia.basescan.org';
-                default:
-                    break;
-            }
-        }
-        return null;
+        return normalizedId === 'solana' || normalizedId.startsWith('solana-') || slug.startsWith('solana-')
+            ? 'https://explorer.solana.com'
+            : null;
     }
 
-    function buildParcelNftExplorerUrl({ chainId, chainSlug, contractAddress, tokenId } = {}) {
-        if (!contractAddress || tokenId === undefined || tokenId === null) return null;
+    // The anchor account of a minted parcel on the Solana explorer.
+    function buildParcelNftExplorerUrl({ chainId, chainSlug, tokenId } = {}) {
+        if (tokenId === undefined || tokenId === null) return null;
         const base = getParcelExplorerBaseUrl(chainId, chainSlug);
-        if (!base) return null;
-        const address = contractAddress.toString().trim();
-        if (!address) return null;
         const tokenValue = toStringSafe(tokenId);
-        if (!tokenValue) return null;
-        const slug = (chainSlug || chainId || '').toString();
-        if (slug.startsWith('solana-') || chainId === 'solana') {
-            const cluster = slug.replace(/^solana-?/, '') || 'devnet';
-            const suffix = cluster !== 'mainnet-beta' ? `?cluster=${cluster}` : '';
-            return `${base}/address/${encodeURIComponent(tokenValue)}${suffix}`;
-        }
-        const encodedAddress = encodeURIComponent(address);
-        const encodedToken = encodeURIComponent(tokenValue);
-        return `${base}/nft/${encodedAddress}/${encodedToken}`;
+        if (!base || !tokenValue) return null;
+        const cluster = (chainSlug || '').toString().replace(/^solana-?/, '') || 'devnet';
+        const suffix = cluster !== 'mainnet-beta' ? `?cluster=${cluster}` : '';
+        return `${base}/address/${encodeURIComponent(tokenValue)}${suffix}`;
     }
 
     function setButtonEnabledState(button, enabled) {
@@ -126,8 +87,9 @@
         });
     }
 
+    // Anchors are minted from a Solana wallet.
     function isWalletConnected() {
-        const walletManager = global.walletManager;
+        const walletManager = global.solanaWalletManager;
         const walletState = walletManager && typeof walletManager.getState === 'function' ? walletManager.getState() : null;
         const accounts = walletState && Array.isArray(walletState.accounts) ? walletState.accounts : [];
         return Boolean(walletState && walletState.status === 'connected' && accounts.length > 0);
@@ -325,14 +287,10 @@
         const displayChain = formatChainLabel(result.chainSlug);
 
         if (result.minted) {
-            const onSolana = String(result.chainSlug || result.chainId || '').startsWith('solana');
-            const messageText = onSolana || !displayChain
-                ? tParcel('panel.parcel.nft.statusMinted', {}, 'Anchor minted on Solana')
-                : tParcel('panel.parcel.nft.statusMintedOn', { chain: displayChain }, `Anchored on ${displayChain}`);
+            const messageText = tParcel('panel.parcel.nft.statusMinted', {}, 'Anchor minted on Solana');
             const explorerUrl = buildParcelNftExplorerUrl({
                 chainId: result.chainId,
                 chainSlug: result.chainSlug,
-                contractAddress: result.contractAddress,
                 tokenId: result.tokenId
             });
             let messageContent = messageText;
@@ -363,60 +321,14 @@
         }
     }
 
-    async function fetchParcelMintStatus(parcelId) {
-        const claimContext = await resolveParcelClaimContext();
-
-        if (claimContext.chainType === 'solana') {
-            const loader = global.SolanaChainDataLoader;
-            if (!loader) throw new Error('Solana chain data loader not available.');
-            const cluster = (claimContext.chainSlug || '').replace(/^solana-/, '') || 'devnet';
-            const result = await loader.getParcelMintStatus(parcelId, claimContext.contractAddress, cluster, { forceRefresh: true });
-            if (result.minted) {
-                return {
-                    minted: true,
-                    tokenId: result.tokenId,
-                    chainId: claimContext.chainId,
-                    chainSlug: claimContext.chainSlug,
-                    contractAddress: claimContext.contractAddress
-                };
-            }
-            return {
-                minted: false,
-                chainId: claimContext.chainId,
-                chainSlug: claimContext.chainSlug,
-                contractAddress: claimContext.contractAddress
-            };
-        }
-
-        const ethersLib = global.ethers;
-        if (!ethersLib) {
-            throw new Error('Blockchain library is not available.');
-        }
-        const contract = new ethersLib.Contract(
-            claimContext.contractAddress,
-            PARCEL_NFT_ABI_FRAGMENT,
-            claimContext.provider
-        );
-        try {
-            const tokenIdRaw = await fetchParcelTokenId(contract, parcelId);
-            return {
-                minted: true,
-                tokenId: toStringSafe(tokenIdRaw),
-                chainId: claimContext.chainId,
-                chainSlug: claimContext.chainSlug,
-                contractAddress: claimContext.contractAddress
-            };
-        } catch (error) {
-            if (error && error.message === 'TOKEN_NOT_MINTED') {
-                return {
-                    minted: false,
-                    chainId: claimContext.chainId,
-                    chainSlug: claimContext.chainSlug,
-                    contractAddress: claimContext.contractAddress
-                };
-            }
-            throw error;
-        }
+    async function fetchParcelMintStatus(parcelId, claimContext = null) {
+        const context = claimContext || await resolveParcelClaimContext();
+        const loader = global.SolanaChainDataLoader;
+        if (!context.contractAddress) throw new Error(tParcel('panel.parcel.anchorDialog.noProgram', {}, 'The parcel anchor program is not configured for this chain.'));
+        if (!loader) throw new Error('Solana chain data loader not available.');
+        const result = await loader.getParcelMintStatus(parcelId, context.contractAddress, context.cluster, { forceRefresh: true });
+        const where = { chainId: context.chainId, chainSlug: context.chainSlug, contractAddress: context.contractAddress };
+        return result.minted ? { minted: true, tokenId: result.tokenId, ...where } : { minted: false, ...where };
     }
 
     async function triggerParcelToolsTabActivated(forceRecheck = false) {
@@ -482,45 +394,10 @@
 
         const requestPromise = (async () => {
             let claimContextChainSlug = null;
-            let attemptedChainId = null;
             try {
-                // Capture chain from claim context before attempting fetch
-                try {
-                    const claimContext = await resolveParcelClaimContext();
-                    claimContextChainSlug = claimContext?.chainSlug || null;
-                    attemptedChainId = claimContext?.chainId || null;
-                } catch (contextError) {
-                    // If we can't resolve context, determine which chain was attempted
-                    // This uses the same logic as resolveParcelClaimContext to find the attempted chain
-                    const globalScope = typeof global !== 'undefined' ? global : (typeof self !== 'undefined' ? self : null);
-                    if (globalScope) {
-                        const walletManager = globalScope.walletManager;
-                        const walletState = walletManager && typeof walletManager.getState === 'function' ? walletManager.getState() : null;
-
-                        // Try to get chain ID from wallet first
-                        if (walletState && walletState.chainId !== undefined && walletState.chainId !== null) {
-                            attemptedChainId = normalizeChainIdValue ? normalizeChainIdValue(walletState.chainId) : null;
-                        }
-
-                        // Try priority chains
-                        if (!attemptedChainId && Array.isArray(globalScope.CLAIM_CHAIN_ID_PRIORITY) && globalScope.CLAIM_CHAIN_ID_PRIORITY.length > 0) {
-                            attemptedChainId = normalizeChainIdValue ? normalizeChainIdValue(globalScope.CLAIM_CHAIN_ID_PRIORITY[0]) : null;
-                        }
-
-                        // Try default chain
-                        if (!attemptedChainId) {
-                            const defaultChainIdRaw = globalScope.DEFAULT_CHAIN_ID !== undefined && globalScope.DEFAULT_CHAIN_ID !== null
-                                ? globalScope.DEFAULT_CHAIN_ID
-                                : (globalScope.current_environment === 'development' ? '31337' : '84532');
-                            attemptedChainId = normalizeChainIdValue ? normalizeChainIdValue(defaultChainIdRaw) : null;
-                        }
-
-                        if (attemptedChainId && resolveChainSlug) {
-                            claimContextChainSlug = resolveChainSlug(attemptedChainId);
-                        }
-                    }
-                }
-                const result = await fetchParcelMintStatus(parcelId);
+                const claimContext = await resolveParcelClaimContext();
+                claimContextChainSlug = claimContext.chainSlug;
+                const result = await fetchParcelMintStatus(parcelId, claimContext);
                 if (currentParcelMintStatusParcelId === parcelId) {
                     currentParcelMintStatusCache = { parcelId, result };
                     applyParcelMintStatusResult(result);
@@ -531,46 +408,10 @@
                     if (typeof console !== 'undefined' && typeof console.warn === 'function') {
                         console.warn('Parcel anchor status check failed:', error);
                     }
-                    // Use chain from cache, or from claim context we captured, or from attempted chain ID
-                    let chainSlug = currentParcelMintStatusCache?.result?.chainSlug || claimContextChainSlug || null;
-                    if (!chainSlug) {
-                        // Try to resolve from attempted chain ID
-                        if (attemptedChainId && resolveChainSlug) {
-                            chainSlug = resolveChainSlug(attemptedChainId);
-                        }
-                        // Last resort: try to resolve context again
-                        if (!chainSlug) {
-                            try {
-                                const claimContext = await resolveParcelClaimContext();
-                                chainSlug = claimContext?.chainSlug || null;
-                            } catch (_) {
-                                // If we still can't resolve, determine chain from same logic
-                                const globalScope = typeof global !== 'undefined' ? global : (typeof self !== 'undefined' ? self : null);
-                                if (globalScope && resolveChainSlug && normalizeChainIdValue) {
-                                    const walletManager = globalScope.walletManager;
-                                    const walletState = walletManager && typeof walletManager.getState === 'function' ? walletManager.getState() : null;
-                                    let fallbackChainId = null;
-                                    if (walletState && walletState.chainId !== undefined && walletState.chainId !== null) {
-                                        fallbackChainId = normalizeChainIdValue(walletState.chainId);
-                                    } else if (Array.isArray(globalScope.CLAIM_CHAIN_ID_PRIORITY) && globalScope.CLAIM_CHAIN_ID_PRIORITY.length > 0) {
-                                        fallbackChainId = normalizeChainIdValue(globalScope.CLAIM_CHAIN_ID_PRIORITY[0]);
-                                    } else {
-                                        const defaultChainIdRaw = globalScope.DEFAULT_CHAIN_ID !== undefined && globalScope.DEFAULT_CHAIN_ID !== null
-                                            ? globalScope.DEFAULT_CHAIN_ID
-                                            : (globalScope.current_environment === 'development' ? '31337' : '84532');
-                                        fallbackChainId = normalizeChainIdValue(defaultChainIdRaw);
-                                    }
-                                    if (fallbackChainId) {
-                                        chainSlug = resolveChainSlug(fallbackChainId);
-                                    }
-                                }
-                            }
-                        }
-                    }
                     setParcelMintStatusIndicator(
                         null,
                         'error',
-                        chainSlug
+                        currentParcelMintStatusCache?.result?.chainSlug || claimContextChainSlug || 'solana-devnet'
                     );
                     currentParcelMintStatusCache = null;
                 }
@@ -731,23 +572,6 @@
         if (typeof value === 'bigint') return value.toString();
         if (typeof value === 'object' && typeof value.toString === 'function') return value.toString();
         return String(value);
-    }
-
-    async function fetchParcelTokenId(contract, parcelId) {
-        try {
-            return await contract.tokenIdForParcelId(parcelId);
-        } catch (error) {
-            const isExpectedMissing = isParcelTokenMissingError(error)
-                || (error && typeof error.message === 'string' && /ParcelNFT:\s*Parcel does not exist/i.test(error.message));
-            // Only the contract's own "Parcel does not exist" revert proves absence. A network error,
-            // timeout or unrelated revert means the check did not run — surface it as an error.
-            if (!isExpectedMissing) {
-                throw error;
-            }
-            const sentinel = new Error('TOKEN_NOT_MINTED');
-            sentinel.cause = error;
-            throw sentinel;
-        }
     }
 
     function buildParcelBuilderUrl() {
@@ -1366,25 +1190,6 @@
         }
     }
 
-    async function executeParcelBatchMint({ parcels, signer, ownerAddress, contractAddress, chainSlug, statusEl }) {
-        const ethersLib = global.ethers;
-        if (!ethersLib) {
-            throw new Error('Blockchain library is not available.');
-        }
-        const abi = [
-            'function mintBatch(address to, string[] parcelIds, string[] metadataURIs) public returns (uint256[])'
-        ];
-        const contract = new ethersLib.Contract(contractAddress, abi, signer);
-        const parcelIds = parcels.map(p => p.parcelId);
-        // The same URI as a Solana anchor: the parcel's page on the public site (ParcelAnchor.anchorUri).
-        const metadataUris = parcelIds.map(parcelId => (global.ParcelAnchor || require('../parcel-anchor.js')).anchorUri(parcelId));
-        if (statusEl) statusEl.textContent = tParcel('panel.parcel.anchorDialog.submitting', {}, 'Submitting the transaction…');
-        const tx = await contract.mintBatch(ownerAddress, parcelIds, metadataUris);
-        if (statusEl) statusEl.textContent = tParcel('panel.parcel.anchorDialog.confirming', { chain: chainSlug || 'chain' }, `Waiting for confirmation on ${chainSlug || 'chain'}…`);
-        const receipt = typeof tx.wait === 'function' ? await tx.wait() : null;
-        return { txHash: tx.hash, receipt };
-    }
-
     async function openParcelMintModal(options = {}) {
         try {
             const providedParcels = Array.isArray(options.parcels) ? options.parcels.filter(Boolean) : null;
@@ -1399,124 +1204,43 @@
                 return;
             }
 
+            // Anchors are minted on Solana only (the EVM ParcelNFT is retired; EVM anchors return with
+            // ParcelAnchor, port step 6).
             const solanaWalletManager = global.solanaWalletManager;
             const solanaState = solanaWalletManager && typeof solanaWalletManager.getState === 'function' ? solanaWalletManager.getState() : null;
             const isSolanaConnected = solanaState && solanaState.status === 'connected' && Array.isArray(solanaState.accounts) && solanaState.accounts.length > 0;
-
-            if (isSolanaConnected && global.SolanaParcelAnchors) {
-                const cluster = solanaState.cluster || 'devnet';
-                const contractAddress = await resolveParcelNftAddressSolana(cluster);
-                if (!contractAddress) {
-                    throw new Error(tParcel('panel.parcel.anchorDialog.noProgram', {}, 'The parcel anchor program is not configured for this chain.'));
-                }
-                const ownerAddress = solanaState.accounts[0];
-                const chainSlug = `solana-${cluster}`;
-                await buildParcelMintModal({
-                    parcels,
-                    chainSlug,
-                    chainId: 'solana',
-                    contractAddress,
-                    ownerAddress,
-                    onExit: typeof options.onExit === 'function' ? options.onExit : null,
-                    // Anchors already on chain cost nothing; the rest go several to a transaction, signed
-                    // with one wallet approval where the wallet can (solana/parcel-mint.js).
-                    onConfirm: async ({ parcels: selectedParcels, setBusy, statusEl }) => {
-                        const progress = ({ done, total }) => {
-                            if (statusEl) statusEl.textContent = tParcel('panel.parcel.anchorDialog.progress', { done, total }, `Minting anchors: ${done} of ${total}…`);
-                        };
-                        try {
-                            const result = await global.SolanaParcelAnchors.anchorParcels(selectedParcels.map(p => p.parcelId), { programId: contractAddress, cluster, onProgress: progress });
-                            setBusy(false);
-                            return { mintedParcelIds: result.anchoredParcelIds, transactions: result.transactions, chainId: `solana-${cluster}`, skipped: result.skipped };
-                        } catch (err) {
-                            console.error(`[${new Date().toISOString()}] Solana parcel anchoring failed`, err);
-                            setBusy(false, err?.message || tParcel('panel.parcel.anchorDialog.failed', {}, 'Minting failed. Please try again.'));
-                            return { mintedParcelIds: err?.anchoredParcelIds || [], statusMessage: err?.message };
-                        }
-                    }
-                });
-                return;
+            if (!isSolanaConnected || !global.SolanaParcelAnchors) {
+                throw new Error(tParcel('panel.parcel.anchorDialog.connectWallet', {}, 'Connect a Solana wallet to mint anchors.'));
             }
-
-            const walletManager = global.walletManager;
-            const walletProvider = walletManager && typeof walletManager.getProvider === 'function' ? walletManager.getProvider() : null;
-            if (!walletProvider) {
-                throw new Error(tParcel('panel.parcel.anchorDialog.connectWallet', {}, 'Connect a wallet to anchor parcels.'));
-            }
-            await global.ensureWalletVendors?.('evm');
-            const ethersLib = global.ethers;
-            if (!ethersLib) {
-                throw new Error('Blockchain library is not available.');
-            }
-            const browserProvider = new ethersLib.BrowserProvider(walletProvider);
-            const signer = await browserProvider.getSigner();
-            const ownerAddress = await signer.getAddress();
-            const network = await browserProvider.getNetwork();
-            const chainId = normalizeChainIdValue(network?.chainId);
-            const chainSlug = resolveChainSlug(chainId);
-            const contractAddress = await resolveParcelNftAddress(chainId);
+            const cluster = solanaState.cluster || 'devnet';
+            const contractAddress = await resolveParcelNftAddressSolana(cluster);
             if (!contractAddress) {
                 throw new Error(tParcel('panel.parcel.anchorDialog.noProgram', {}, 'The parcel anchor program is not configured for this chain.'));
             }
-
-            if (isMultiActive) {
-                const ethersLib = global.ethers;
-                const contract = new ethersLib.Contract(
-                    contractAddress,
-                    PARCEL_NFT_ABI_FRAGMENT,
-                    browserProvider
-                );
-
-                const mintedParcels = [];
-                for (const parcel of parcels) {
-                    try {
-                        await fetchParcelTokenId(contract, parcel.parcelId);
-                        mintedParcels.push(parcel.parcelId);
-                    } catch (error) {
-                        if (!(error && error.message === 'TOKEN_NOT_MINTED')) {
-                            console.warn('Unable to confirm parcel mint status, treating as already minted', parcel.parcelId, error);
-                            mintedParcels.push(parcel.parcelId);
-                        }
-                    }
-                }
-
-                if (mintedParcels.length > 0) {
-                    setParcelMintStatusIndicator(
-                        tParcel('panel.parcel.anchorDialog.someAnchored', {}, 'Some of the selected parcels are already anchored. Deselect them to continue.'),
-                        'error',
-                        chainSlug
-                    );
-                    const mintButton = global.document ? global.document.getElementById('mintAndClaimButton') : null;
-                    if (mintButton) {
-                        mintButton.disabled = false; // keep enabled per requirement; checks happen on press
-                    }
-                    return;
-                }
-
-                setParcelMintStatusIndicator(tParcel('panel.parcel.nft.multiReady', {}, 'Ready to mint anchors for the selected parcels.'), 'not-minted', chainSlug);
-            }
-
+            const ownerAddress = solanaState.accounts[0];
+            const chainSlug = `solana-${cluster}`;
             await buildParcelMintModal({
                 parcels,
                 chainSlug,
-                chainId,
+                chainId: 'solana',
                 contractAddress,
                 ownerAddress,
                 onExit: typeof options.onExit === 'function' ? options.onExit : null,
+                // Anchors already on chain cost nothing; the rest go several to a transaction, signed
+                // with one wallet approval where the wallet can (solana/parcel-mint.js).
                 onConfirm: async ({ parcels: selectedParcels, setBusy, statusEl }) => {
-                    const result = await executeParcelBatchMint({ parcels: selectedParcels, signer, ownerAddress, contractAddress, chainSlug, statusEl });
-                    const mintedParcelIds = selectedParcels.map(p => p.parcelId).filter(Boolean);
-                    const txHash = result?.txHash || null;
-                    const transactions = txHash ? [{ txHash }] : [];
-                    setBusy(false);
-                    if (typeof triggerParcelToolsTabActivated === 'function') {
-                        triggerParcelToolsTabActivated(true);
-                    }
-                    return {
-                        mintedParcelIds,
-                        transactions,
-                        chainId: chainId
+                    const progress = ({ done, total }) => {
+                        if (statusEl) statusEl.textContent = tParcel('panel.parcel.anchorDialog.progress', { done, total }, `Minting anchors: ${done} of ${total}…`);
                     };
+                    try {
+                        const result = await global.SolanaParcelAnchors.anchorParcels(selectedParcels.map(p => p.parcelId), { programId: contractAddress, cluster, onProgress: progress });
+                        setBusy(false);
+                        return { mintedParcelIds: result.anchoredParcelIds, transactions: result.transactions, chainId: `solana-${cluster}`, skipped: result.skipped };
+                    } catch (err) {
+                        console.error(`[${new Date().toISOString()}] Solana parcel anchoring failed`, err);
+                        setBusy(false, err?.message || tParcel('panel.parcel.anchorDialog.failed', {}, 'Minting failed. Please try again.'));
+                        return { mintedParcelIds: err?.anchoredParcelIds || [], statusMessage: err?.message };
+                    }
                 }
             });
         } catch (error) {
@@ -1529,10 +1253,6 @@
 
     const deriveParcelIdentifier = global.Parcels?.blockchain?.deriveParcelIdentifier || global.deriveParcelIdentifier;
     const resolveParcelClaimContext = global.Parcels?.blockchain?.resolveParcelClaimContext || global.resolveParcelClaimContext;
-    const isParcelTokenMissingError = global.Parcels?.blockchain?.isParcelTokenMissingError || global.isParcelTokenMissingError || (() => false);
-    const resolveChainSlug = global.Parcels?.blockchain?.resolveChainSlug || global.resolveChainSlug;
-    const normalizeChainIdValue = global.Parcels?.blockchain?.normalizeChainIdValue || global.normalizeChainIdValue;
-    const resolveParcelNftAddress = global.Parcels?.blockchain?.resolveParcelNftAddress || global.resolveParcelNftAddress;
 
     // index.html's Tools-tab buttons translate their text through data-i18n-key, but their tooltips
     // are plain title attributes; set those here, and re-render the status line (its text is set from
@@ -1592,8 +1312,7 @@
         isParcelBuilderAvailable,
         buildParcelBuilderUrl,
         openParcelMintModal,
-        toStringSafe,
-        fetchParcelTokenId
+        toStringSafe
     };
 
     global.openParcelBuilder = openParcelBuilder;

@@ -74,16 +74,10 @@
             selectBuenosAiresBlock: global.selectBuenosAiresBlock
         },
         blockchain: {
-            normalizeChainIdValue: global.normalizeChainIdValue,
-            chainKeyVariants: global.chainKeyVariants,
-            resolveChainSlug: global.resolveChainSlug,
-            resolveRpcUrlForChain: global.resolveRpcUrlForChain,
-            normalizeContractAddress: global.normalizeContractAddress,
             deriveParcelIdentifier: global.deriveParcelIdentifier,
             deriveParcelDisplayName: global.deriveParcelDisplayName,
-            resolveParcelNftAddress: global.resolveParcelNftAddress,
-            resolveParcelClaimContext: global.resolveParcelClaimContext,
-            isParcelTokenMissingError: global.isParcelTokenMissingError
+            resolveParcelNftAddressSolana: global.resolveParcelNftAddressSolana,
+            resolveParcelClaimContext: global.resolveParcelClaimContext
         },
         ownership: {
             parseFraction: global.parseFraction,

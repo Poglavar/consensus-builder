@@ -63,8 +63,8 @@ const validate = ajv.compile(schema);
 
 ## Blockchain Integration
 
-- **ParcelNFT**: ERC721 NFT for land parcels
-- **ProposalNFT**: ERC721 NFT for urban proposals
+- **Parcel anchors**: ownerless Solana accounts, one per cadastral parcel
+- **Agreements**: the Solana agreement program and the EVM `Agreement` contract
 - **City Token**: ERC20 token for governance
 - **Ownership Tracking**: Blockchain-based ownership verification
 

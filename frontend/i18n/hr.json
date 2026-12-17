@@ -2059,7 +2059,6 @@
             "nft": {
                 "statusUnknown": "Sidro još nije provjereno.",
                 "statusMinted": "Sidro iskovano na Solani",
-                "statusMintedOn": "Sidro iskovano na {{chain}}",
                 "statusNotMinted": "Sidro još nije iskovano",
                 "statusPrompt": "Odaberi česticu da provjeriš njezino sidro.",
                 "retryTooltip": "Klikni za ponovnu provjeru",
@@ -2103,7 +2102,7 @@
                 "skipped": "Sidro nije iskovano jer je oznaka čestice dulja nego što sidro dopušta: {{parcels}}",
                 "someAnchored": "Neke odabrane čestice već imaju iskovano sidro. Poništi njihov odabir za nastavak.",
                 "noProgram": "Program sidara čestica nije postavljen za ovu mrežu.",
-                "connectWallet": "Poveži novčanik za kovanje sidara.",
+                "connectWallet": "Poveži Solana novčanik za kovanje sidara.",
                 "successTitle": "Sidra iskovana",
                 "anchoredOne": "Sidro čestice je iskovano.",
                 "anchoredMany": "Iskovanih sidara: {{count}}.",

@@ -24,8 +24,8 @@ flowchart LR
     root["urbangametheory.eth<br/>(owned on mainnet)"]:::root
     root --> P["parcels.urbangametheory.eth<br/>wildcard → gateway"]:::wild
     root --> Q["proposals.urbangametheory.eth<br/>wildcard → gateway"]:::wild
-    root --> PN["parcels-nft.urbangametheory.eth<br/>on-chain → ParcelNFT"]:::onchain
-    root --> QN["proposals-nft.urbangametheory.eth<br/>on-chain → ProposalNFT"]:::onchain
+    root --> PN["parcels-nft.urbangametheory.eth<br/>on-chain → retired ParcelNFT"]:::onchain
+    root --> QN["proposals-nft.urbangametheory.eth<br/>on-chain → retired ProposalNFT"]:::onchain
     P --> p1["us-ny-1234.parcels…<br/>→ /parcel/US-NY-1234"]:::leaf
     Q --> q1["bafkrei….proposals…<br/>→ /agreements/… or /designs/…"]:::leaf
 
@@ -41,10 +41,14 @@ flowchart LR
 |---|---|---|
 | `<slug>.parcels.urbangametheory.eth` | `/parcel/<parcelId>`, which opens and zooms the parcel | wildcard gateway |
 | `<cid>.proposals.urbangametheory.eth` | `/agreements/<cid>` for a published agreement, else `/designs/<cid>` | wildcard gateway |
-| `parcels.urbangametheory.eth` | the ParcelNFT contract address and a description | on-chain apex record |
-| `proposals.urbangametheory.eth` | the ProposalNFT contract address and a description | on-chain apex record |
-| `parcels-nft.urbangametheory.eth` | the ParcelNFT contract address | ENS public resolver |
-| `proposals-nft.urbangametheory.eth` | the ProposalNFT contract address | ENS public resolver |
+| `parcels.urbangametheory.eth` | the retired ParcelNFT contract address and a description | on-chain apex record |
+| `proposals.urbangametheory.eth` | the retired ProposalNFT contract address and a description | on-chain apex record |
+| `parcels-nft.urbangametheory.eth` | the retired ParcelNFT contract address | ENS public resolver |
+| `proposals-nft.urbangametheory.eth` | the retired ProposalNFT contract address | ENS public resolver |
+
+The EVM `ParcelNFT` and `ProposalNFT` are retired (`docs/blockchain-flows.md`), but these four
+on-chain records still name them until they are cleared with a mainnet transaction. No gateway name
+has an `addr` record: parcels have no owning token and records are not NFTs.
 
 A parcel name also carries `text` records `url` (the deep link), `description` (for example
 "Parcel US-NY-1234 in New York") and, where available, `geo` and `avatar`. A CID name carries
@@ -166,8 +170,8 @@ the ETH coinType (60) and the ENSIP-11 coinType for Base Sepolia (`0x80014A34`),
 live. Children with no on-chain record fall through to the gateway.
 
 `parcels-nft.urbangametheory.eth` and `proposals-nft.urbangametheory.eth` are plain names on the
-ENS public resolver (`blockchain/scripts/ens-set-contract-names.mjs`, coinType 60 only); the apex
-records make them redundant. The superseded gateway-only resolver `0x874a520C…572F` is unused.
+ENS public resolver (coinType 60 only; the script that set them is retired with the contracts); the
+apex records make them redundant. The superseded gateway-only resolver `0x874a520C…572F` is unused.
 
 The resolver is deployed with `npm run deploy -- --network mainnet --tags OffchainResolver` from
 `blockchain/` (`deploy/05-deploy-offchain-resolver.ts`). hardhat-deploy's ethers v5 internals fail
@@ -185,9 +189,6 @@ ENS_PARENT_NAME=parcels.urbangametheory.eth            # default
 ENS_PROPOSALS_PARENT_NAME=proposals.urbangametheory.eth # default
 ENS_PUBLIC_BASE_URL=https://urbangametheory.xyz        # default; http://localhost:8080 in local dev. Builds the url records.
 # ENS_TTL_SECONDS=300
-# Optional parcel addr (ownerOf); leave unset until the ParcelNFT chain is confirmed:
-# ENS_ADDR_RPC_URL=...
-# ENS_PARCEL_NFT_ADDRESS=0x...
 ```
 
 The resolver deploy reads `ENS_GATEWAY_URL` and `ENS_SIGNER_ADDRESS` from `blockchain/.env`; the
@@ -217,8 +218,8 @@ reachable, and `ENS_PARENT_NAME` must match the on-chain parent.
 
 ## Open work
 
-- `addr` (ownerOf) records on parcel names: set `ENS_ADDR_RPC_URL` and `ENS_PARCEL_NFT_ADDRESS` once
-  the ParcelNFT chain is confirmed. Records have no token, so CID names never get one.
+- Clear or repoint the four on-chain records that name the retired NFT contracts (mainnet
+  transactions by the resolver owner and the name owner).
 - `parcel_ens` for cities other than New York: add an entry to `CITY_SOURCES` in
   `backend/ens/populate-parcel-ens.js` (Zagreb and the other prefixes are listed there as to do).
 - Optional Durin L2 subname NFTs, only if claimable or tradeable parcel names become a product goal.

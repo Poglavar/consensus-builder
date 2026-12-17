@@ -112,4 +112,8 @@ describe('minted parcels per network', () => {
         expect(await readMintedParcelIds('0x14a34', { readers, kindOf })).toEqual({ status: 'no-registry' });
         expect(await readMintedParcelIds('none', { readers, kindOf })).toEqual({ status: 'no-network' });
     });
+
+    it('finds no parcel registry on an EVM network: the ParcelNFT is retired', async () => {
+        expect(await readMintedParcelIds('0x14a34', { kindOf })).toEqual({ status: 'no-registry' });
+    });
 });

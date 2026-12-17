@@ -2067,7 +2067,6 @@
             "nft": {
                 "statusUnknown": "Ancla aún no comprobada.",
                 "statusMinted": "Ancla acuñada en Solana",
-                "statusMintedOn": "Ancla acuñada en {{chain}}",
                 "statusNotMinted": "Aún no se ha acuñado el ancla",
                 "statusPrompt": "Selecciona una parcela para comprobar su ancla.",
                 "retryTooltip": "Haz clic para comprobar de nuevo",
@@ -2111,7 +2110,7 @@
                 "skipped": "No se acuñó el ancla porque el identificador de la parcela es más largo de lo que admite un ancla: {{parcels}}",
                 "someAnchored": "Algunas de las parcelas seleccionadas ya tienen un ancla acuñada. Deselecciónalas para continuar.",
                 "noProgram": "El programa de anclas de parcelas no está configurado para esta cadena.",
-                "connectWallet": "Conecta una billetera para acuñar anclas.",
+                "connectWallet": "Conecta una billetera de Solana para acuñar anclas.",
                 "successTitle": "Anclas acuñadas",
                 "anchoredOne": "El ancla de la parcela está acuñada.",
                 "anchoredMany": "{{count}} anclas están acuñadas.",

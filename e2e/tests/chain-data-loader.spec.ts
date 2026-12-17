@@ -1,12 +1,11 @@
-// The chain loaders' reads of parcel NFTs: the Solana program address per cluster and the parcels a
-// wallet holds on EVM and on Solana. Designs are not minted (plan-design-agreement.md, M3).
+// The Solana chain loader's reads of parcel anchors: the program address per cluster and the parcels
+// a wallet holds. EVM has no parcel registry (the ParcelNFT is retired); designs are not minted
+// (plan-design-agreement.md, M3).
 import { test, expect } from '../helpers/fixtures';
 import { waitForMapReady } from '../helpers/app';
 import {
   connectWalletByConnectorId,
-  injectMockEvmWallet,
   injectMockSolanaWallet,
-  stubEvmChainDataReads,
   waitForBlockchainRuntime,
 } from '../helpers/blockchain';
 
@@ -54,49 +53,6 @@ test.describe('Chain data loaders @features', () => {
     expect(addresses.devnetParcel).toBe('4zadC1FgWPQLv6qv66mjEBthBqTvrmxL5oDcHQzNtkV1');
     expect(addresses.mainnetParcel).toBeNull();
     expect(addresses.mainnetAliasParcel).toBeNull();
-  });
-
-  test('ChainDataLoader.getParcelsFromChain returns parcel data and fallback parcel ids', async ({ mockApi: page }) => {
-    await injectMockEvmWallet(page, {
-      account: '0x1234567890abcdef1234567890abcdef12345678',
-      chainIdHex: '0x7a69',
-      walletKind: 'metamask',
-    });
-
-    await page.goto('/');
-    await waitForMapReady(page);
-    await connectWalletByConnectorId(page, 'metamask');
-    await waitForBlockchainRuntime(page, ['ChainDataLoader', 'ethers']);
-    await stubEvmChainDataReads(page);
-
-    const parcels = await page.evaluate(async () => {
-      const loader = (window as typeof window & {
-        ChainDataLoader?: { getParcelsFromChain?: (walletAddress: string, chainId: string, contractAddress: string) => Promise<unknown> };
-      }).ChainDataLoader;
-
-      if (!loader || typeof loader.getParcelsFromChain !== 'function') {
-        throw new Error('ChainDataLoader.getParcelsFromChain is not available');
-      }
-
-      return loader.getParcelsFromChain(
-        '0x1234567890abcdef1234567890abcdef12345678',
-        '31337',
-        '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512'
-      );
-    });
-
-    expect(parcels).toEqual([
-      {
-        tokenId: '1',
-        parcelId: 'HR-335754-1234',
-        metadataURI: 'ipfs://parcel-1234',
-      },
-      {
-        tokenId: '2',
-        parcelId: 'HR-335754-1235',
-        metadataURI: null,
-      },
-    ]);
   });
 
   test('SolanaChainDataLoader.getParcelsFromChain parses owned parcel accounts', async ({ mockApi: page }) => {

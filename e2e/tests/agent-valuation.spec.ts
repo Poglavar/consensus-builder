@@ -48,16 +48,13 @@ test('agent profiles keep connected-wallet observations out of other agents', as
     const w = window as any;
     await w.i18n.setLanguage('en');
     w.__profileWalletCalls = 0;
-    w.walletManager = { getState: () => ({ status: 'connected', accounts: ['0x1111111111111111111111111111111111111111'], chainId: '0x1' }), getProvider: () => ({}) };
-    w.solanaWalletManager = { getState: () => ({ status: 'disconnected', accounts: [] }) };
-    w.ContractsLoader = {};
-    w.ethers ||= {};
-    w.ChainDataLoader = {
-      resolveContractAddress: async (_chain: string, name: string) => name === 'ParcelNFT' ? 'parcel-contract' : null,
-      getParcelsFromChain: () => {
-        w.__profileWalletCalls += 1;
-        return new Promise(resolve => { w.__resolveProfileParcels = resolve; });
-      }
+    // Wallet parcels are Solana anchors: an EVM wallet has none (the EVM ParcelNFT is retired).
+    w.walletManager = { getState: () => ({ status: 'disconnected', accounts: [] }), getProvider: () => null };
+    w.solanaWalletManager = { getState: () => ({ status: 'connected', accounts: ['Cp886ML2Ja4FF3SMmyUeW16rRGsLrBcRW8kfWS1VfN7W'], cluster: 'devnet' }), getCluster: () => 'devnet' };
+    w.SolanaChainDataLoader.resolveProgramAddress = async (_chain: string, name: string) => name === 'ParcelNFT' ? 'parcel-program' : null;
+    w.SolanaChainDataLoader.getParcelsFromChain = () => {
+      w.__profileWalletCalls += 1;
+      return new Promise(resolve => { w.__resolveProfileParcels = resolve; });
     };
     w.refreshUserEthBalanceDisplay = () => {};
     w.calculatePortfolioValue = async () => 3;
@@ -66,7 +63,7 @@ test('agent profiles keep connected-wallet observations out of other agents', as
     w.agentStorage.addAgent(other);
     w.PersistentStorage.setItem(`parcel_${parcelId}_owner`, other.id);
     // A prior user-controlled role must not make this other agent inherit transient wallet data.
-    w.agentWalletObservations[other.id] = { scope: { chainId: '0x1', walletAddress: '0x1111111111111111111111111111111111111111' }, contractAddress: 'parcel-contract', parcelIds: ['old-wallet-parcel'] };
+    w.agentWalletObservations[other.id] = { scope: { chainId: 'solana-devnet', walletAddress: 'Cp886ML2Ja4FF3SMmyUeW16rRGsLrBcRW8kfWS1VfN7W' }, contractAddress: 'parcel-program', parcelIds: ['old-wallet-parcel'] };
     const user = w.createAgent();
     user.name = 'Wallet profile';
     user.userControlled = true;
@@ -101,19 +98,16 @@ test('wallet profile replaces observations across accounts, networks and disconn
   const id = await page.evaluate(async parcelId => {
     const w = window as any;
     await w.i18n.setLanguage('en');
-    w.__walletProfileState = { status: 'connected', accounts: ['0x1111111111111111111111111111111111111111'], chainId: '0x1' };
+    w.__walletProfileState = { status: 'connected', accounts: ['Cp886ML2Ja4FF3SMmyUeW16rRGsLrBcRW8kfWS1VfN7W'], cluster: 'devnet' };
     w.__walletProfileListeners = new Set();
     w.__walletProfileRequests = [];
-    w.walletManager = {
-      getState: () => w.__walletProfileState, getProvider: () => ({}),
+    w.walletManager = { getState: () => ({ status: 'disconnected', accounts: [] }), getProvider: () => null };
+    w.solanaWalletManager = {
+      getState: () => w.__walletProfileState, getCluster: () => w.__walletProfileState.cluster,
       on: (event: string, fn: () => void) => { if (event === 'stateChanged') w.__walletProfileListeners.add(fn); return () => w.__walletProfileListeners.delete(fn); }
     };
-    w.solanaWalletManager = { getState: () => ({ status: 'disconnected', accounts: [] }) };
-    w.ContractsLoader = {}; w.ethers ||= {};
-    w.ChainDataLoader = {
-      resolveContractAddress: async (_chain: string, name: string) => name === 'ParcelNFT' ? 'parcel-contract' : null,
-      getParcelsFromChain: (wallet: string, chain: string) => new Promise(resolve => w.__walletProfileRequests.push({ wallet, chain, resolve }))
-    };
+    w.SolanaChainDataLoader.resolveProgramAddress = async (_chain: string, name: string) => name === 'ParcelNFT' ? 'parcel-program' : null;
+    w.SolanaChainDataLoader.getParcelsFromChain = (wallet: string, chain: string) => new Promise(resolve => w.__walletProfileRequests.push({ wallet, chain, resolve }));
     w.refreshUserEthBalanceDisplay = () => {};
     w.calculatePortfolioValue = async () => 3;
     const user = w.createAgent(); user.name = 'Scoped wallet profile'; user.userControlled = true;
@@ -149,7 +143,7 @@ test('wallet profile replaces observations across accounts, networks and disconn
   await dialog.locator('.agent-dialog-modal-close').click();
   await page.evaluate(async id => {
     const w = window as any;
-    w.__walletProfileState.accounts = ['0x2222222222222222222222222222222222222222'];
+    w.__walletProfileState.accounts = ['9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin'];
     await w.showAgentDialog(id);
   }, id);
   await expect.poll(() => page.evaluate(() => (window as any).__walletProfileRequests.length)).toBe(2);
@@ -163,13 +157,13 @@ test('wallet profile replaces observations across accounts, networks and disconn
   // A network change in the open dialog starts a new observation; a subsequent disconnect invalidates it.
   await page.evaluate(() => {
     const w = window as any;
-    w.__walletProfileState.chainId = '0x2';
+    w.__walletProfileState.cluster = 'testnet';
     w.__walletProfileListeners.forEach((fn: () => void) => fn());
   });
   await expect.poll(() => page.evaluate(() => (window as any).__walletProfileRequests.length)).toBe(3);
   await page.evaluate(() => {
     const w = window as any;
-    w.__walletProfileState = { status: 'disconnected', accounts: [], chainId: '0x2' };
+    w.__walletProfileState = { status: 'disconnected', accounts: [], cluster: 'testnet' };
     w.__walletProfileListeners.forEach((fn: () => void) => fn());
   });
   await resolveRequest(2, ['late-network-parcel']);

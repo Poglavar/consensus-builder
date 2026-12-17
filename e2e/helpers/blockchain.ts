@@ -1,5 +1,5 @@
 // Wallet and chain boundaries for the specs: injected EVM and Solana wallets, the connector modal,
-// the wallet vendors, Solana RPC reads, the Solana parcel-anchor mint and the EVM ParcelNFT reads.
+// the wallet vendors, Solana RPC reads and the Solana parcel-anchor mint (anchors are Solana-only).
 // Designs are not minted (plan-design-agreement.md, M3), so nothing here stubs a proposal contract.
 import { expect, Page, Route } from '@playwright/test';
 import { selectors } from './selectors';
@@ -36,11 +36,6 @@ type MockSolanaParcelMintOptions = {
   /** The token id an already-minted anchor reports. */
   tokenId?: string;
   alreadyMinted?: boolean;
-};
-
-type MockEvmLoaderOptions = {
-  chainIdDec?: string;
-  parcelContractAddress?: string;
 };
 
 /** Wait for the app's versioned local scripts and on-demand wallet vendors to finish loading. */
@@ -281,76 +276,6 @@ export async function stubSolanaParcelMint(page: Page, options: MockSolanaParcel
       tokenId: stubOptions.alreadyMinted ? (stubOptions.tokenId || parcelProgramId) : undefined,
     });
     globalWindow.SolanaChainDataLoader.setParcelMintStatusCache = (...args: unknown[]) => args;
-  }, options);
-}
-
-/** The EVM ParcelNFT reads (ChainDataLoader.getParcelsFromChain): token 1 reads whole, token 2 only by its parcel id. */
-export async function stubEvmChainDataReads(page: Page, options: MockEvmLoaderOptions = {}): Promise<void> {
-  await walletVendorsLoaded(page, 'evm');
-  await page.evaluate((stubOptions: MockEvmLoaderOptions) => {
-    const globalWindow = window as typeof window & {
-      ethers?: {
-        BrowserProvider?: unknown;
-        Contract?: unknown;
-        JsonRpcProvider?: unknown;
-        getAddress?: (value: string) => string;
-      };
-    };
-
-    if (!globalWindow.ethers) {
-      throw new Error('window.ethers is not available');
-    }
-
-    const chainIdDec = stubOptions.chainIdDec || '31337';
-    const parcelContractAddress = stubOptions.parcelContractAddress || '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512';
-
-    class MockProvider {
-      async getNetwork() {
-        return { chainId: BigInt(chainIdDec) };
-      }
-    }
-
-    class MockContract {
-      address: string;
-
-      constructor(address: string) {
-        this.address = address;
-      }
-
-      async getTokensByOwner() {
-        return this.address.toLowerCase() === parcelContractAddress.toLowerCase() ? [1n, 2n] : [];
-      }
-
-      async getParcelByToken(tokenId: bigint) {
-        if (tokenId === 2n) {
-          throw new Error('missing parcel details');
-        }
-        return {
-          parcelId: 'HR-335754-1234',
-          metadataURI: 'ipfs://parcel-1234',
-        };
-      }
-
-      async parcelIdForTokenId(tokenId: bigint) {
-        return tokenId === 2n ? 'HR-335754-1235' : 'HR-335754-1234';
-      }
-    }
-
-    Object.defineProperty(globalWindow.ethers, 'BrowserProvider', {
-      configurable: true,
-      writable: true,
-      value: MockProvider,
-    });
-    Object.defineProperty(globalWindow.ethers, 'JsonRpcProvider', {
-      configurable: true,
-      writable: true,
-      value: MockProvider,
-    });
-    Object.defineProperty(globalWindow.ethers, 'Contract', {
-      configurable: true,
-      writable: true,
-      value: MockContract,
-    });
   }, options);
 }
 

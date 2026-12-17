@@ -1,6 +1,6 @@
 // Characterize the connected-wallet loader's profile boundary and asynchronous result ownership. The
-// wallet fills only the profile's parcels: designs are not minted, so it names no chain proposals
-// (plan-design-agreement.md, M3).
+// Solana wallet fills only the profile's parcels: designs are not minted, so it names no chain
+// proposals (plan-design-agreement.md, M3), and an EVM wallet names no parcels (the ParcelNFT is retired).
 import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parse } from '@babel/parser';
@@ -17,7 +17,8 @@ const deferred = () => {
     return { promise, resolve, reject };
 };
 function harness() {
-    let walletState = { status: 'connected', accounts: ['wallet-a'], chainId: '0x1' };
+    let walletState = { status: 'connected', accounts: ['wallet-a'], cluster: 'devnet' };
+    let evmState = null;
     let localParcels = [];
     const requested = deferred();
     const response = deferred();
@@ -30,17 +31,16 @@ function harness() {
     const context = vm.createContext({
         window: {
             AgentWalletScope: walletScope,
-            walletManager: { getState: () => walletState, getProvider: () => ({}) },
-            ChainDataLoader: {
-                resolveContractAddress: async (_chain, name) => name === 'ParcelNFT' ? 'parcel-contract' : null,
+            SolanaChainDataLoader: {
+                resolveProgramAddress: async (_chain, name) => name === 'ParcelNFT' ? 'parcel-program' : null,
                 getParcelsFromChain: fetchParcels
             },
-            ethers: {}
+            solanaWeb3: {}
         },
         document: { querySelector: () => modal },
         console: { log() {}, debug() {}, warn() {} },
         getAgentDialogCache: () => null,
-        getCurrentAgentWalletScope: () => walletScope.connected({ evm: walletState }),
+        getCurrentAgentWalletScope: () => walletScope.connected({ evm: evmState, solana: walletState, solanaCluster: walletState.cluster }),
         getAgentParcelDetails: () => localParcels,
         agentDialogListData: lists(), agentWalletObservations: {}, agentDialogFetchPromises: new Map(), AGENT_DIALOG_CACHE_TTL_MS: 60000,
         setListLoading() {}, replaceAgentDialogListData: merge, renderFirstPageForList() {}, setSectionCount() {},
@@ -53,7 +53,7 @@ function harness() {
         modal = { dataset: { agentId: id }, isConnected: true };
         context.agentDialogListData = lists();
     };
-    return { context, load, requested, response, fetchParcels, merge, cache, errors, switchProfile, setWallet: state => { walletState = state; }, setLocal: ids => { localParcels = ids.map(id => ({ id })); } };
+    return { context, load, requested, response, fetchParcels, merge, cache, errors, switchProfile, setWallet: state => { walletState = state; }, setEvm: state => { evmState = state; }, setLocal: ids => { localParcels = ids.map(id => ({ id })); } };
 }
 
 describe('connected-wallet profile scope', () => {
@@ -70,10 +70,19 @@ describe('connected-wallet profile scope', () => {
         await h.requested.promise;
         h.response.resolve([{ parcelId: 'wallet-parcel' }]);
         await loading;
-        expect(h.fetchParcels).toHaveBeenCalledWith('wallet-a', '0x1', 'parcel-contract');
+        expect(h.fetchParcels).toHaveBeenCalledWith('wallet-a', 'devnet', 'parcel-program');
         expect(h.merge.mock.calls).toEqual([['parcels', ['wallet-parcel']]]);
-        expect(h.context.agentWalletObservations.user).toMatchObject({ scope: { walletAddress: 'wallet-a', chainId: '0x1' }, contractAddress: 'parcel-contract', parcelIds: ['wallet-parcel'] });
-        expect(h.cache).toHaveBeenCalledWith('user', expect.objectContaining({ scope: { walletAddress: 'wallet-a', chainId: '0x1' } }));
+        expect(h.context.agentWalletObservations.user).toMatchObject({ scope: { walletAddress: 'wallet-a', chainId: 'solana-devnet' }, contractAddress: 'parcel-program', parcelIds: ['wallet-parcel'] });
+        expect(h.cache).toHaveBeenCalledWith('user', expect.objectContaining({ scope: { walletAddress: 'wallet-a', chainId: 'solana-devnet' } }));
+    });
+    it('reads no parcels for an EVM wallet: no EVM network has a parcel registry', async () => {
+        const h = harness();
+        h.setWallet({ status: 'disconnected', accounts: [] });
+        h.setEvm({ status: 'connected', accounts: ['0x1111111111111111111111111111111111111111'], chainId: '0x14a34' });
+        await h.load();
+        expect(h.fetchParcels).not.toHaveBeenCalled();
+        expect(h.merge).not.toHaveBeenCalled();
+        expect(h.context.agentWalletObservations).toEqual({});
     });
     it.each(['other', 'user'])('discards late observations after replacing the dialog with %s', async id => {
         const h = harness();
@@ -112,9 +121,9 @@ describe('connected-wallet profile scope', () => {
         expect(h.merge).not.toHaveBeenCalledWith('parcels', ['old-observation']);
     });
     it.each([
-        { status: 'connected', accounts: ['wallet-b'], chainId: '0x1' },
-        { status: 'connected', accounts: ['wallet-a'], chainId: '0x2' },
-        { status: 'disconnected', accounts: [], chainId: '0x1' }
+        { status: 'connected', accounts: ['wallet-b'], cluster: 'devnet' },
+        { status: 'connected', accounts: ['wallet-a'], cluster: 'testnet' },
+        { status: 'disconnected', accounts: [], cluster: 'devnet' }
     ])('discards a late observation after wallet scope changes to %j', async state => {
         const h = harness();
         const loading = h.load();
@@ -129,7 +138,7 @@ describe('connected-wallet profile scope', () => {
     it('replaces an old observation with an empty result without claiming local assignments as chain evidence', async () => {
         const h = harness();
         h.setLocal(['model-parcel']);
-        h.context.agentWalletObservations.user = { scope: { chainId: '0x1', walletAddress: 'wallet-a' }, contractAddress: 'parcel-contract', parcelIds: ['old-parcel'] };
+        h.context.agentWalletObservations.user = { scope: { chainId: 'solana-devnet', walletAddress: 'wallet-a' }, contractAddress: 'parcel-program', parcelIds: ['old-parcel'] };
         const loading = h.load();
         await h.requested.promise;
         h.response.resolve([]);

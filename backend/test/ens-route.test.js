@@ -167,8 +167,8 @@ describe('GET /ens/:sender/:data', () => {
         expect(pool.getCalls()).toEqual([]);
     });
 
-    it('gives the proposals namespace no apex address, while the parcels apex keeps its contract', async () => {
-        // A stale NFT address in the environment no longer names the apex: agreements and designs are not NFTs.
+    it('gives neither apex an address: the EVM ParcelNFT is retired and records are not NFTs', async () => {
+        // Stale NFT addresses in the environment no longer name either apex.
         process.env.ENS_PROPOSAL_NFT_ADDRESS = '0x2222222222222222222222222222222222222222';
         process.env.ENS_PARCEL_NFT_ADDRESS = '0x3333333333333333333333333333333333333333';
         const configured = createRouteApp(setupEnsRoute, pool);
@@ -176,7 +176,7 @@ describe('GET /ens/:sender/:data', () => {
         expect(proposalsApex.status).toBe(200);
         expect(addrOf(proposalsApex)).toBe('0x0000000000000000000000000000000000000000');
         const parcelsApex = await request(configured).get(`/ens/${SENDER}/${addrCallData('parcels.urbangametheory.eth')}.json`);
-        expect(addrOf(parcelsApex)).toBe('0x3333333333333333333333333333333333333333');
+        expect(addrOf(parcelsApex)).toBe('0x0000000000000000000000000000000000000000');
         // A named agreement has no owner address either.
         pool.setResult({ rows: [{ cid: AGREEMENT_CID, title: 'Riverside deal', screenshot_url: null }] });
         const agreement = await request(configured).get(`/ens/${SENDER}/${addrCallData(`${AGREEMENT_CID}.proposals.urbangametheory.eth`)}.json`);

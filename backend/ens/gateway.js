@@ -96,8 +96,8 @@ function buildTextValue(key, { record, config, isApex }) {
 }
 
 // Compute the ABI-encoded answer for the inner resolver query.
-// `owner` is the address the addr() records resolve to (parcel owner, the
-// ParcelNFT contract for the apex, or the zero address when unknown).
+// `owner` is the address the addr() records resolve to (a namespace's resolveOwner or apexAddress,
+// else the zero address).
 function buildResult(innerData, { record, label, owner, config, isApex, buildText = buildTextValue }) {
     const selector = innerData.slice(0, 10).toLowerCase();
     const body = '0x' + innerData.slice(10);

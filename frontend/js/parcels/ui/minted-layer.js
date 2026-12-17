@@ -210,14 +210,10 @@
             onTotal(ids.length);
             return ids;
         },
-        async evm(network, { onTotal, onProgress }) {
-            await global.ensureWalletVendors?.('evm');
-            const loader = global.ChainDataLoader;
-            const chainId = global.ReadingNetwork.chainIdDecimal(network);
-            const address = await loader.resolveContractAddress(chainId, 'ParcelNFT');
-            if (!address) return null;
-            onTotal(await loader.getTotalMintedParcels(chainId, address));
-            return loader.getAllMintedParcelIds(chainId, address, { batchSize: 20, onProgress });
+        // No EVM network has a parcel registry: the ParcelNFT is retired and ParcelAnchor comes with
+        // port step 6 (docs/blockchain-flows.md).
+        async evm() {
+            return null;
         }
     };
 
