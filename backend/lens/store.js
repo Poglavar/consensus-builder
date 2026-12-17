@@ -10,10 +10,14 @@ function emptyCounts() {
     return { ownership: 0, decision: 0, propertyOffer: 0, evidence: 0, parcels: 0, agreements: 0 };
 }
 
+// `authority` is one signing key or several (a member's Solana key and its EVM address).
+const authoritiesOf = authority => (authority == null ? null : [].concat(authority));
+const signedBy = (record, authority) => !authority || authoritiesOf(authority).includes(record.authority);
+
 // recipeHash selects MarketEvidence-v1 records by the recipe they answer and agreementCid
 // AgreementDecision-v1 records by their agreement (both live in the payload).
 function matches(record, { authority, address, parcelUid, agreementCid, owner, recipeHash, kind }) {
-    return (!authority || record.authority === authority)
+    return signedBy(record, authority)
         && (!address || record.address === address)
         && (!parcelUid || record.parcelUid === parcelUid)
         && (!agreementCid || record.payload?.agreementCid === agreementCid)
@@ -48,7 +52,7 @@ export function createMemoryStore({ initial = [], onRecord = null } = {}) {
             const parcels = new Set();
             const agreements = new Set();
             for (const record of records.values()) {
-                if (authority && record.authority !== authority) continue;
+                if (!signedBy(record, authority)) continue;
                 counts[record.kind] += 1;
                 if (record.parcelUid) parcels.add(record.parcelUid);
                 if (record.kind === 'decision') agreements.add(record.payload?.agreementCid);
@@ -125,7 +129,7 @@ export function createPgStore(pool) {
         async list({ authority = null, address = null, parcelUid = null, agreementCid = null, owner = null, recipeHash = null, kind = null, limit = 200 } = {}) {
             const { rows } = await pool.query(`
                 SELECT ${COLUMNS} FROM consensus.lens_attestation
-                WHERE ($1::text IS NULL OR authority = $1)
+                WHERE ($1::text[] IS NULL OR authority = ANY($1))
                   AND ($2::text IS NULL OR address = $2)
                   AND ($3::text IS NULL OR parcel_uid = $3)
                   AND ($4::text IS NULL OR payload->>'agreementCid' = $4)
@@ -134,7 +138,7 @@ export function createPgStore(pool) {
                   AND ($7::text IS NULL OR payload->>'recipeHash' = $7)
                 ORDER BY issued_at DESC NULLS LAST, address
                 LIMIT $8
-            `, [authority, address, parcelUid, agreementCid, owner, kind, recipeHash, limit]);
+            `, [authoritiesOf(authority), address, parcelUid, agreementCid, owner, kind, recipeHash, limit]);
             return rows.map(recordOf);
         },
         async counts({ authority = null } = {}) {
@@ -146,8 +150,8 @@ export function createPgStore(pool) {
                        count(DISTINCT parcel_uid)::int AS parcels,
                        count(DISTINCT payload->>'agreementCid') FILTER (WHERE kind = 'decision')::int AS agreements
                 FROM consensus.lens_attestation
-                WHERE ($1::text IS NULL OR authority = $1)
-            `, [authority]);
+                WHERE ($1::text[] IS NULL OR authority = ANY($1))
+            `, [authoritiesOf(authority)]);
             return { ...emptyCounts(), ...rows[0] };
         }
     };

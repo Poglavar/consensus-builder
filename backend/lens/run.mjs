@@ -20,6 +20,7 @@ import { createLensMember, DEFAULT_CREDENTIAL_NAME, LENS_MEMBER_KINDS, systemClo
 import { createDevnetRegistryIdentity } from './identity/devnet-registry.js';
 import { createCertiliaIdentity } from './identity/certilia.js';
 import { createFakeIssuer, loadSasIssuer } from './issuers.js';
+import { createEvmIssuer, createFakeEvmIssuer } from './evm-issuer.js';
 import { createFileStore, createMemoryStore, createPgStore } from './store.js';
 import { ethers } from 'ethers';
 import { announceLensMember } from '../oracle/lens-registration.js';
@@ -76,7 +77,9 @@ function usage(code = 0) {
         'Env: DATABASE_URL (Postgres: the owner registry, the attestation store and the agreement index),',
         '     X402_NETWORK, X402_FACILITATOR_URL, X402_PAY_TO, LENS_OWNERSHIP_PRICE_USDC (0.01),',
         '     LENS_OPERATOR_TOKEN (enables POST /lens/agreements/:cid/decision and POST /lens/market-evidence),',
-        '     LENS_EVM_PRIVATE_KEY (the member\'s EVM key: it publishes that address and signs EVM agreements with it).'
+        '     LENS_EVM_PRIVATE_KEY (the member\'s EVM key: it publishes that address, signs EVM agreements\' approval facts',
+        '     and confirms EVM agreements through EAS; its address needs ETH on that chain for gas),',
+        '     EVM_RPC_URL_<chainId> (an EVM chain\'s RPC; the chain\'s public RPC otherwise).'
     ].join('\n'));
     process.exit(code);
 }
@@ -191,7 +194,10 @@ async function main() {
         expirySeconds: Math.round(expiryDays * 86400),
         dryRun,
         evmAddress: evmWallet ? evmWallet.address : null,
-        evmOnly
+        evmOnly,
+        // With an EVM key the member confirms EVM agreements through EAS (signing on the chain the agreement
+        // is minted on, over EVM_RPC_URL_<chainId>); a dry run makes the attestations up.
+        evmIssuer: !evmWallet ? null : dryRun ? createFakeEvmIssuer({ clock, address: evmWallet.address }) : createEvmIssuer({ wallet: evmWallet })
     });
     const pricing = createLensPricing({ dryRun, env: process.env });
     const operatorToken = process.env.LENS_OPERATOR_TOKEN?.trim() || null;
@@ -218,9 +224,9 @@ async function main() {
     const status = await retryWithBackoff('reading the member status failed', () => member.status(), STARTUP_RETRY);
     lensLog(`${dryRun ? 'DRY RUN' : 'LIVE'} lens member ${status.key}${status.ephemeralKey ? ' (ephemeral key)' : ''}, kind ${status.kind}`);
     lensLog(`EVM address ${status.evmAddress ?? 'none (LENS_EVM_PRIVATE_KEY unset)'}${dryRun ? ' (ephemeral)' : ''}`);
-    lensLog(evmOnly ? 'EVM-only member: no Solana key, SAS credential or schemas; it signs EVM agreements\' approval facts only'
+    lensLog(evmOnly ? 'EVM-only member: no Solana key, SAS credential or schemas; it signs EVM agreements\' approval facts and confirms them through EAS'
         : `credential ${status.credential} (${status.credentialName}); schemas ownership ${status.schemas.ownership}, decision ${status.schemas.decision}`);
-    lensLog(`identity ${identity.kind}${values.owners ? ` from ${values.owners}` : ''}; issuer ${issuer?.kind ?? 'none'}; store ${dryRun ? 'memory' : values.store ? `file ${values.store}` : 'postgres'}`);
+    lensLog(`identity ${identity.kind}${values.owners ? ` from ${values.owners}` : ''}; issuer ${issuer?.kind ?? 'none'}; EVM issuer ${member.evmIssuerKind ?? 'none'}; store ${dryRun ? 'memory' : values.store ? `file ${values.store}` : 'postgres'}`);
     lensLog(`ownership pricing: ${JSON.stringify(describePricing(pricing))}`);
     lensLog(`agreement decisions: ${!operatorToken ? 'disabled (LENS_OPERATOR_TOKEN unset)'
         : agreements ? 'enabled (operator token set; agreement index over DATABASE_URL)' : 'disabled (no database for the agreement index)'}`);

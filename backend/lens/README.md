@@ -98,6 +98,19 @@ this member could count. With no lens the round settles on its target alone; whe
 names lens members and a threshold, their confirmations are conditions they attest by hand, outside
 this reference member.
 
+An agreement sponsored by an EVM wallet is decided on its chain, by the same rule. The member's
+`AgreementDecision-v1` is an EAS attestation signed with its EVM key on the chain's
+`AgreementDecisionSchema` (recipient the sponsor, no expiry, not revocable), whose resolver is the
+Agreement contract: that one transaction records the member's confirmation and executes the agreement
+once every condition holds. So the agreement must be minted (409 `agreement_not_minted`), and the
+member judges it on the record it reads from the chain at that moment, at the chain's time, which the
+contract checks again: 409 `member_confirmed` when its address has confirmed already,
+`agreement_contract_retired` when the agreement is recorded at another contract, `unsupported_chain`
+when `contracts/addresses.json` lists no Agreement for the chain; 409 `attestation_refused` names the
+contract's reason when the transaction would revert (nothing is sent then), and 503
+`evm_wallet_unfunded` asks for gas on the member's address. The record is filed under the EVM address,
+with the EAS uid as its address and `eip155:<chainId>:<EAS>` as its credential.
+
 The member's crowdfunding role is investor eligibility: it qualifies apartment buyers
 (`/lens/agreements/:cid/apartments/:unitId/qualify` and `/qualification`). For that it reads the
 agreement account derived from its sponsor and CID, the donation escrow, its devnet USDC vault and the
@@ -197,8 +210,9 @@ the same registration), reports it on `/lens/status`, and signs the approval fac
 whose lens names it with that key (EIP-191, where a Solana agreement gets Ed25519 from the Solana key).
 An address belongs to one member only; the directory answers 409 `evm_address_taken` otherwise.
 `--live` without `--keypair` runs a member with only the EVM address: it has no SAS credential, signs
-EVM agreements' approval facts and answers 503 `solana_not_configured` to everything on Solana. Its
-EAS decision attestations arrive with the EVM agreement index (blockchain-flows.md, EVM port step 5).
+EVM agreements' approval facts, confirms EVM agreements through EAS (see "Agreement decision rules";
+`EVM_RPC_URL_<chainId>` names a chain's RPC, its public one otherwise) and answers 503
+`solana_not_configured` to everything on Solana.
 A dry run uses an ephemeral EVM key alongside its ephemeral Solana key.
 
 ## Agreement approval facts

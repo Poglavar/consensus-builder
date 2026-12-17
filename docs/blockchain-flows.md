@@ -359,7 +359,12 @@ mock API and a local validator), then docs and the vocabulary entries it changes
          An EVM agreement's terminal event is the contract's AgreementExecuted, AgreementCancelled or
          AgreementExpired log of its key, found by block time and dated by its block; the attester is the
          contract. Built; one pass settled against the contract on anvil (`backend/test/agreement-lifecycle-evm.test.js`).
-      3. The server's lens member issues its EAS decision attestations on EVM.
+      3. The server's lens member issues its EAS decision attestations on EVM: the operator's
+         `POST /lens/agreements/:cid/decision` for an EVM-sponsored agreement counts the owner decisions
+         as on Solana, judges them on the record read from the chain at the chain's time, and attests
+         with the member's EVM key, which confirms (and executes) the agreement in that transaction.
+         Built; confirmed and executed against EAS and the contract on anvil
+         (`backend/test/lens-agreement-decision-evm.test.js`).
    6. Parcel anchors on EVM (`ParcelAnchor`), so every input parcel is anchored before a mint.
    7. Agent and MCP tools (`ugt_mint_agreement` with a chain id).
    8. Market contracts on Gnosis Conditional Tokens and its LMSR market maker, "executed by the

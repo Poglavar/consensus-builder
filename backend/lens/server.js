@@ -1,5 +1,5 @@
 // HTTP face of the reference lens member: status, challenge, x402-priced ownership attestation,
-// operator-only agreement decisions and market evidence, the list of issued attestations and, with a
+// operator-only agreement decisions (on Solana through SAS, on an EVM chain through EAS) and market evidence, the list of issued attestations and, with a
 // rights registry, the signed rights/authority facts for abstract agreement approval. Every refusal the
 // member can make (unknown parcel, wrong signature, missing source time, a rule not met) happens before
 // anything is paid for or issued.
@@ -9,14 +9,19 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import { PublicKey } from '@solana/web3.js';
+import { createRequire } from 'node:module';
+import { ethers } from 'ethers';
+import { createEvmAgreementChain, onchainFromEvmRecord } from '../agreements/onchain-evm.js';
 import { isCid } from '../cid.js';
 import { LENS_SCHEMA_KINDS } from '../oracle/lens-schemas.js';
-import { countAgreementDecisions, planAgreementDecision } from './agreement-decision.js';
+import { countAgreementDecisions, planAgreementDecision, refuseCrowdfunding } from './agreement-decision.js';
 import { LensError, lensLog } from './errors.js';
 import { systemClock } from './member.js';
 import { planApartmentReservationQualification } from './apartment-reservation-qualification.js';
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { LENS_OWNERSHIP_PATH, describePricing } from './pricing.js';
+
+const LensCore = createRequire(import.meta.url)('../../frontend/js/lens-core.js');
 
 export const OPERATOR_TOKEN_HEADER = 'x-lens-operator-token';
 export const APPROVAL_PATH_PREFIX = '/lens/approval/';
@@ -68,16 +73,28 @@ function publicRecord(record) {
 
 const wrap = handler => (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
 
+// One Agreement-contract reader per EVM chain, made when a chain's agreement is first decided.
+function cachedEvmAgreementChain() {
+    const chains = new Map();
+    return chainId => {
+        if (!chains.has(chainId)) chains.set(chainId, createEvmAgreementChain({ chainId }));
+        return chains.get(chainId);
+    };
+}
+
 /**
  * @param {{ member: ReturnType<import('./member.js').createLensMember>, pricing: object, operatorToken?: string|null,
  *   approvalAttester?: ReturnType<import('./approval.js').createApprovalAttester>|null,
  *   agreements?: { load(cid: string): Promise<object|null>, decisions(cid: string): Promise<object[]> }|null,
+ *   evmAgreementChain?: (chainId: string) => ReturnType<import('../agreements/onchain-evm.js').createEvmAgreementChain>,
  *   clock?: { nowSeconds(): number } }} options
  *   agreements reads the agreement index: an agreement as GET /agreements/:cid serves it, and the owner
  *   decisions its relay admitted (lens/run.mjs builds it over DATABASE_URL); without it agreement
- *   decisions answer 503.
+ *   decisions answer 503. evmAgreementChain reads an EVM chain's Agreement contract (one reader per chain
+ *   over EVM_RPC_URL_<chainId> by default).
  */
-export function createLensMemberApp({ member, pricing, operatorToken = null, corsOrigin = '*', approvalAttester = null, agreements = null, fundingChain = null, clock = systemClock }) {
+export function createLensMemberApp({ member, pricing, operatorToken = null, corsOrigin = '*', approvalAttester = null, agreements = null, fundingChain = null,
+    evmAgreementChain = cachedEvmAgreementChain(), clock = systemClock }) {
     if (!member) throw new Error('createLensMemberApp: member is required');
     if (!pricing) throw new Error('createLensMemberApp: pricing is required');
     // One member, one key per chain: approval facts must be signed by the keys agreements list in their lens.
@@ -160,17 +177,18 @@ export function createLensMemberApp({ member, pricing, operatorToken = null, cor
     // Operator-only, and the operator supplies nothing but the CID: whether the rule is met comes from
     // the published rule and its owner receipts. A decision already issued for the agreement is final
     // here as on chain: asked again it is answered as stored. A crowdfunding agreement is refused
-    // (409 funding_checked_on_chain): the program confirms its target with confirm_funding.
+    // (409 funding_checked_on_chain): the program confirms its target itself. An agreement sponsored by
+    // an EVM wallet is decided on its chain (decideOnEvm).
     // → 201 issued, 200 already issued (`reused`), each with the tally.
     app.post('/lens/agreements/:cid/decision', wrap(async (req, res) => {
         requireOperator(req, operatorToken, 'agreement decisions require the operator token');
         if (!agreements) throw new LensError(503, 'agreements_not_configured', 'this lens member has no agreement index (it reads it through DATABASE_URL)');
         const cid = String(req.params.cid || '');
         if (!isCid(cid)) throw new LensError(400, 'bad_request', 'cid must be an agreement CID (bafkrei…)');
-        // Decisions are attested on Solana only until EVM issuance lands (blockchain-flows.md, EVM port step 5).
-        if (!member.authority) throw new LensError(503, 'solana_not_configured', 'this lens member has no Solana key; it signs only EVM agreements\' approval facts');
         const agreement = await agreements.load(cid);
         if (!agreement) throw new LensError(404, 'agreement_not_found', `agreement ${cid} is not in the index`);
+        if (LensCore.keyFamily(agreement.content?.sponsor) === 'evm') return decideOnEvm(agreement, res);
+        if (!member.authority) throw new LensError(503, 'solana_not_configured', 'this lens member has no Solana key, so it cannot decide agreements on Solana');
         const count = agreement.content?.rule?.electorate === 'investors' ? null
             : countAgreementDecisions(agreement, await agreements.decisions(cid));
         const sponsor = agreement.content?.sponsor;
@@ -180,6 +198,43 @@ export function createLensMemberApp({ member, pricing, operatorToken = null, cor
         const record = await member.attestDecision(plan.fields);
         res.status(record.reused ? 200 : 201).json({ ...publicRecord(record), reused: record.reused, tally: plan.tally, counted: plan.counted });
     }));
+
+    // An EVM agreement is decided on its chain: the member's EAS attestation is its confirmation on the
+    // Agreement contract, so the agreement must be minted, and the rule is judged against the record read
+    // from the chain now (not the index's copy) at the chain's own time, which the contract checks too.
+    async function decideOnEvm(agreement, res) {
+        const { cid } = agreement;
+        if (!member.evmAddress) throw new LensError(503, 'evm_not_configured', 'this lens member has no EVM key (LENS_EVM_PRIVATE_KEY), so it cannot decide agreements on an EVM chain');
+        const onchain = agreement.onchain;
+        if (onchain?.chain !== 'evm') throw new LensError(409, 'agreement_not_minted', 'an agreement sponsored by an EVM wallet is decided on its chain: the member confirms it on the Agreement contract once it is minted');
+        refuseCrowdfunding(agreement.content);
+        const sponsor = ethers.getAddress(agreement.content.sponsor);
+        const count = countAgreementDecisions(agreement, await agreements.decisions(cid));
+        const existing = await member.findDecision({ agreementCid: cid, sponsor });
+        if (existing) return res.status(200).json({ ...publicRecord(existing), reused: true, tally: count.tally, counted: count.counted.length });
+        let chain;
+        try {
+            chain = evmAgreementChain(onchain.chainId);
+        } catch (error) {
+            if (error?.code === 'unsupported-chain' || error?.code === 'no-rpc') throw new LensError(409, 'unsupported_chain', error.message);
+            throw error;
+        }
+        if (chain.contract !== onchain.contract) throw new LensError(409, 'agreement_contract_retired', `the agreement is recorded at ${onchain.contract}; ${chain.name}'s Agreement contract is ${chain.contract}`);
+        const read = await chain.readAccount(onchain.account);
+        const account = read.account;
+        if (!account || account.cid !== cid || !LensCore.sameKey(account.authority, sponsor)) {
+            throw new LensError(422, 'invalid_agreement_account', `${chain.name} holds no agreement ${onchain.account} of ${cid} sponsored by ${sponsor}`);
+        }
+        if (account.lensConfirmed.some(key => LensCore.sameKey(key, member.evmAddress))) {
+            throw new LensError(409, 'member_confirmed', `this member's address ${member.evmAddress} has already confirmed the agreement on ${chain.name}`);
+        }
+        const chainNow = await chain.blockTime(read.slot);
+        if (!Number.isSafeInteger(chainNow)) throw new LensError(503, 'chain_time_unavailable', `${chain.name} did not report the time of block ${read.slot}`);
+        const fresh = onchainFromEvmRecord(account, { chainId: chain.chainId, contract: chain.contract, observedAt: null, observedSlot: read.slot });
+        const plan = planAgreementDecision({ agreement: { ...agreement, status: fresh.status, onchain: fresh }, count, lensKey: member.evmAddress, nowSeconds: chainNow });
+        const record = await member.attestEvmDecision({ chainId: chain.chainId, fields: { ...plan.fields, sponsor } });
+        res.status(201).json({ ...publicRecord(record), reused: false, tally: plan.tally, counted: plan.counted });
+    }
 
     async function apartmentQualification(cid, unitId, buyer) {
         if (!agreements || !fundingChain) throw new LensError(503, 'agreements_not_configured', 'This lens has no agreement funding reader.');

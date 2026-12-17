@@ -22,9 +22,12 @@ CREATE TABLE IF NOT EXISTS consensus.lens_devnet_owner (
 
 -- Attestations this member has issued. issued_at is the chain time of the issuing transaction
 -- (NULL when the RPC did not report a block time), never the insert time. An AgreementDecision
--- (kind 'decision') names its agreement in the payload (agreementCid, sponsor).
+-- (kind 'decision') names its agreement in the payload (agreementCid, sponsor). One issued on an EVM
+-- chain through EAS (lens/evm-issuer.js) has the EAS uid as address, 'eip155:<chainId>:<EAS address>'
+-- as credential, the schema uid as schema, the member's EVM address as authority, expiry 0 and the
+-- account hash over the ABI-encoded attestation.
 CREATE TABLE IF NOT EXISTS consensus.lens_attestation (
-    address            text PRIMARY KEY,         -- SAS attestation PDA
+    address            text PRIMARY KEY,         -- SAS attestation PDA, or EAS attestation uid
     kind               text        NOT NULL CHECK (kind IN ('ownership', 'decision', 'propertyOffer', 'evidence', 'verdict')),
     credential         text        NOT NULL,
     schema             text        NOT NULL,

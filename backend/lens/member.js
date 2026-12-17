@@ -1,10 +1,12 @@
 // The reference lens member (lens-model.md, "Reference lens member") as a library: one key, one SAS
-// credential, issuing ParcelOwnership-v1, AgreementDecision-v1 and MarketEvidence-v1 attestations.
-// Identity proof, the SAS issuer, the attestation store and the clock are injected, so every rule here
+// credential, issuing ParcelOwnership-v1, AgreementDecision-v1 and MarketEvidence-v1 attestations, and
+// with an EVM key AgreementDecision-v1 on an EVM chain through EAS (evm-issuer.js).
+// Identity proof, the SAS and EAS issuers, the attestation store and the clock are injected, so every rule here
 // runs headless. Which decision an agreement gets is decided before this (agreement-decision.js); the
 // member only issues it, at most one decision per agreement.
 
 import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { Keypair, PublicKey } from '@solana/web3.js';
 import { ethers } from 'ethers';
 import {
@@ -22,6 +24,8 @@ import {
     LENS_SCHEMA_KINDS
 } from '../oracle/lens-schemas.js';
 import { LensError, lensLog } from './errors.js';
+
+const { sameKey } = createRequire(import.meta.url)('../../frontend/js/lens-core.js');
 
 export const DEFAULT_CREDENTIAL_NAME = 'LensMember';
 export const DEFAULT_EXPIRY_SECONDS = 365 * 24 * 3600;
@@ -102,7 +106,8 @@ export function createLensMember({
     expirySeconds = DEFAULT_EXPIRY_SECONDS,
     dryRun = false,
     evmAddress: evmAddressInput = null,
-    evmOnly = false
+    evmOnly = false,
+    evmIssuer = null
 }) {
     // The member's EVM address (one identity, an address per chain family; lens-registration.js), checksummed;
     // null when it holds no EVM key. Its approval facts on EVM agreements are signed by that key (approval.js).
@@ -113,6 +118,10 @@ export function createLensMember({
     if (evmOnly && (keypair || authorityOverride || issuer)) throw new Error('createLensMember: an EVM-only member has no Solana keypair, authority or SAS issuer');
     if (evmOnly && !evmAddress) throw new Error('createLensMember: an EVM-only member needs an evmAddress');
     if (!evmOnly && (!issuer || typeof issuer.createAttestation !== 'function')) throw new Error('createLensMember: issuer.createAttestation is required');
+    // The EAS issuer signs with the member's EVM key, so it attests as the member's EVM address.
+    if (evmIssuer && (typeof evmIssuer.attestDecision !== 'function' || !evmAddress || evmIssuer.address !== evmAddress)) {
+        throw new Error('createLensMember: evmIssuer must attest as the member\'s evmAddress');
+    }
     if (!store) throw new Error('createLensMember: store is required');
     if (!identity) throw new Error('createLensMember: identity adapter is required');
     if (!LENS_MEMBER_KINDS.includes(kind)) throw new Error(`createLensMember: unknown kind "${kind}" (one of ${LENS_MEMBER_KINDS.join(', ')})`);
@@ -127,8 +136,10 @@ export function createLensMember({
     }
     const credential = evmOnly ? null : deriveCredentialPda({ authority, name: credentialName });
     const schemas = evmOnly ? null : schemaAddresses(credential);
-    // The key its own records are filed under: its Solana key, else its EVM address.
+    // The key it is known by: its Solana key, else its EVM address. Its records are filed under the key
+    // that signed them, so it lists those of both.
     const storeKey = authority ?? evmAddress;
+    const ownKeys = [authority, evmAddress].filter(Boolean);
     function requireSolana() {
         if (evmOnly) throw new LensError(503, 'solana_not_configured', 'this lens member has no Solana key; it signs only EVM agreements\' approval facts');
     }
@@ -236,6 +247,7 @@ export function createLensMember({
     return {
         authority,
         evmAddress,
+        evmIssuerKind: evmIssuer?.kind ?? null,
         credential,
         schemas,
         kind,
@@ -252,14 +264,14 @@ export function createLensMember({
                 identity: identity.kind,
                 dryRun,
                 ephemeralKey: ephemeral,
-                counts: await store.counts({ authority: storeKey })
+                counts: await store.counts({ authority: ownKeys })
             };
         },
 
         planOwnership,
 
         listAttestations(filter = {}) {
-            return store.list({ ...filter, authority: storeKey });
+            return store.list({ ...filter, authority: ownKeys });
         },
 
         async attestOwnership({ payment = null, ...request }) {
@@ -269,11 +281,51 @@ export function createLensMember({
 
         // The AgreementDecision this member already issued for the agreement (agreementCid, sponsor),
         // whatever its decision and source time, or null. The program records only the first decision
-        // an account receives, so the member issues at most one per agreement.
+        // an account receives, and the Agreement contract one confirmation per member, so the member
+        // issues at most one per agreement. An EVM sponsor matches in any letter case.
         async findDecision({ agreementCid, sponsor }) {
-            if (evmOnly) return null;
-            const records = await store.list({ authority, kind: 'decision', agreementCid, limit: 50 });
-            return records.find(record => record.payload?.sponsor === sponsor) ?? null;
+            const records = await store.list({ authority: ownKeys, kind: 'decision', agreementCid, limit: 50 });
+            return records.find(record => typeof record.payload?.sponsor === 'string' && sameKey(record.payload.sponsor, sponsor)) ?? null;
+        },
+
+        // Issues AgreementDecision-v1 on EVM chain `chainId` through EAS: the member's confirmation of the
+        // agreement on its Agreement contract. The uid is EAS's, known only once issued, so a retry is
+        // found by findDecision before this, and the contract refuses a second confirmation.
+        async attestEvmDecision({ chainId, fields: input }) {
+            if (!evmIssuer) throw new LensError(503, 'evm_not_configured', 'this lens member has no EVM key (LENS_EVM_PRIVATE_KEY), so it cannot confirm agreements on an EVM chain');
+            const fields = { agreementCid: input?.agreementCid, sponsor: input?.sponsor, decision: input?.decision, evidenceRef: input?.evidenceRef, sourceObservedAt: input?.sourceObservedAt };
+            try {
+                validateDecision(fields, { nowSeconds: clock.nowSeconds(), chain: 'evm' });
+            } catch (error) {
+                throw new LensError(422, 'invalid_decision', error.message);
+            }
+            let issued;
+            try {
+                issued = await evmIssuer.attestDecision({ chainId, fields });
+            } catch (error) {
+                if (error?.code === 'attestation-refused') throw new LensError(409, 'attestation_refused', error.message, { revert: error.revert });
+                if (error?.code === 'insufficient-funds') throw new LensError(503, 'evm_wallet_unfunded', error.message);
+                throw error;
+            }
+            const record = {
+                address: issued.uid,
+                kind: 'decision',
+                credential: issued.credential,
+                schema: issued.schema,
+                authority: evmAddress,
+                parcelUid: null,
+                owner: null,
+                payload: fields,
+                accountHash: issued.attestationHash,
+                // EAS decisions do not expire.
+                expiry: 0,
+                transactionSignature: issued.transaction,
+                payment: null,
+                issuedAt: Number.isSafeInteger(issued.issuedAt) ? new Date(issued.issuedAt * 1000).toISOString() : null
+            };
+            await store.record(record);
+            lensLog(`issued decision ${issued.uid} on ${issued.credential} (${describeFact('decision', fields)}): ${issued.transaction}`);
+            return { ...record, reused: false };
         },
 
         // Issues AgreementDecision-v1 (programs/agreement/README.md). The nonce is deterministic per

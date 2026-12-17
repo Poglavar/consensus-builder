@@ -6,6 +6,7 @@
 
 import { createHash } from 'node:crypto';
 import { PublicKey } from '@solana/web3.js';
+import { ethers } from 'ethers';
 import { isCid } from '../cid.js';
 import { SAS_PROGRAM_ID } from './court-parcel-operation.js';
 
@@ -230,10 +231,15 @@ export function validateOwnership(fields, { nowSeconds } = {}) {
 export const LENS_DECISIONS = Object.freeze(['satisfied']);
 
 // The program compares agreementCid byte for byte with the account's CID and sponsor with its
-// authority, so both are checked in their one canonical spelling here.
-export function validateDecision(fields, { nowSeconds } = {}) {
+// authority, so both are checked in their one canonical spelling here. On an EVM chain (`chain: 'evm'`,
+// the same fields attested through EAS) the sponsor is the checksummed address the contract keys on.
+export function validateDecision(fields, { nowSeconds, chain = 'solana' } = {}) {
     if (!isCid(fields?.agreementCid)) throw new Error('agreementCid must be an agreement CID (CIDv1 UnixFS sha2-256)');
-    if (!isBase58Pubkey(fields.sponsor)) throw new Error('sponsor must be a base58 public key');
+    if (chain === 'evm') {
+        if (typeof fields.sponsor !== 'string' || !/^0x[0-9a-fA-F]{40}$/.test(fields.sponsor) || ethers.getAddress(fields.sponsor) !== fields.sponsor) {
+            throw new Error('sponsor must be a checksummed EVM address');
+        }
+    } else if (!isBase58Pubkey(fields.sponsor)) throw new Error('sponsor must be a base58 public key');
     if (!LENS_DECISIONS.includes(fields.decision)) throw new Error('decision must be "satisfied"');
     requireText(fields.evidenceRef, 'evidenceRef');
     requireTime(fields.sourceObservedAt, 'sourceObservedAt', nowSeconds);

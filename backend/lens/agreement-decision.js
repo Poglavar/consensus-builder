@@ -20,6 +20,7 @@ const decisionPlan = require('../../frontend/js/agreement-decision-plan.js');
 const pledgeClient = require('../../frontend/js/solana/pledge-client.js');
 const agreementRecord = require('../../frontend/js/agreement-record.js');
 const cidApi = require('../../frontend/js/cid.js');
+const lensCore = require('../../frontend/js/lens-core.js');
 
 const seconds = instant => Math.floor(Date.parse(instant) / 1000);
 
@@ -97,6 +98,18 @@ export async function observeInvestorFunding({ agreement, lensKey, nowSeconds, c
 }
 
 /**
+ * The program confirms a crowdfunding target itself (confirm_funding, permissionless; on an EVM chain the
+ * contribution that reaches it), and the rule names no other condition this member could count, so the
+ * member issues no automatic decision for one: a LensError 409 funding_checked_on_chain.
+ */
+export function refuseCrowdfunding(content) {
+    if (content?.rule?.electorate !== 'investors') return;
+    const confirmed = lensCore.keyFamily(content.sponsor) === 'evm' ? 'the Agreement contract confirms it in the contribution that reaches it'
+        : 'anyone confirms it on chain with confirm_funding once contributions reach it';
+    throw new LensError(409, 'funding_checked_on_chain', `the program checks this agreement's funding target: ${confirmed}; this lens service issues no automatic decision for a crowdfunding agreement (a lens member whose key is in a wallet confirms in the agreement panel)`);
+}
+
+/**
  * The AgreementDecision fields this member may issue now, or a LensError (with the tally) saying why not.
  * @param {{ agreement: object, count: ReturnType<typeof countAgreementDecisions>, lensKey: string,
  *   nowSeconds: number }} input
@@ -105,12 +118,8 @@ export async function observeInvestorFunding({ agreement, lensKey, nowSeconds, c
  */
 export function planAgreementDecision({ agreement, count, lensKey, nowSeconds }) {
     const content = agreement.content || {};
-    // The program confirms a crowdfunding target itself (confirm_funding, permissionless), and the rule
-    // names no other condition this member could count, so it issues no automatic decision here.
-    if (content.rule?.electorate === 'investors') {
-        throw new LensError(409, 'funding_checked_on_chain', 'the program checks this agreement\'s funding target: anyone confirms it on chain with confirm_funding once contributions reach it; this lens service issues no automatic decision for a crowdfunding agreement (a lens member whose key is in a wallet confirms in the agreement panel)');
-    }
-    if (!isPublicKey(content.sponsor)) {
+    refuseCrowdfunding(content);
+    if (!lensCore.isChainKey(content.sponsor)) {
         throw new LensError(422, 'no_sponsor', 'the agreement names no sponsor wallet, so no chain account can carry its decision', { tally: count.tally });
     }
     try {
