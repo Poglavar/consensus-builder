@@ -175,16 +175,14 @@
             }
         }
 
-        // The name the agreement is proposed under, and the Solana wallet that sponsors it (M3 makes
-        // it part of the agreement's chain address); null when no wallet is connected.
+        // The name the agreement is proposed under. Its sponsor is the connected wallet
+        // (AgreementChains.chooseSponsor): a Solana key or an EVM address, which puts the agreement on
+        // that chain and is part of its chain address.
         function authorName() {
             const agent = typeof win.getCurrentUserAgent === 'function' ? win.getCurrentUserAgent() : null;
             return agent && typeof agent.name === 'string' && agent.name.trim() ? agent.name.trim() : null;
         }
-        function sponsorKey() {
-            const state = win.solanaWalletManager && typeof win.solanaWalletManager.getState === 'function' ? win.solanaWalletManager.getState() : null;
-            return state && state.status === 'connected' && Array.isArray(state.accounts) && state.accounts.length ? String(state.accounts[0]) : null;
-        }
+        const chooseSponsor = () => win.AgreementChains.chooseSponsor({ win, t });
 
         // The link a published agreement opens at, in its city and the current language.
         function agreementLink(cid, { city = null } = {}) {
@@ -225,7 +223,7 @@
          * `cancelled: true`.
          * @returns {Promise<{ cid, row, link }>}
          */
-        async function publishAgreement(agreementId) {
+        async function publishAgreement(agreementId, { sponsor: chosen } = {}) {
             let agreement = store().get(agreementId);
             if (!agreement) throw failure('agreement-missing', t('agreement.publish.errors.missing', 'The agreement is no longer on this device.'));
             if (agreement.published) {
@@ -236,8 +234,10 @@
             const nameNeeded = win.guestPolicyBlocks('publish');
             if (nameNeeded) throw failure('name-needed', nameNeeded, { cancelled: true });
             const crowdfunding = agreement.rule.electorate === 'investors';
-            const sponsor = sponsorKey();
+            const sponsor = chosen === undefined ? await chooseSponsor() : chosen;
             if (crowdfunding && !sponsor) throw failure('wallet-required', t('agreement.funding.wallet', 'Connect the developer wallet to publish this agreement.'));
+            const chainIssue = win.AgreementRecord.sponsorChainError({ ...agreement, sponsor }, { translate: t });
+            if (chainIssue) throw failure('invalid-agreement', chainIssue);
 
             // Device-only models in the agreement's unpublished designs are uploaded or kept first, once
             // for all of them (DesignSync.settleDeviceModels). An upload changes a design, so a crowdfunded
@@ -319,7 +319,7 @@
         }
 
         /**
-         * Proposes the agreement again as a new one sponsored by the connected Solana wallet: a copy of
+         * Proposes the agreement again as a new one sponsored by the connected wallet: a copy of
          * the local record without its publication (a new local id and creation time), proposed as
          * Propose does. The sponsor is part of the published object, so this is a new CID; decisions
          * signed on the old one do not carry over, and the old record stays as it was.
@@ -328,7 +328,8 @@
         async function proposeAgain(agreementId) {
             const agreement = store().get(agreementId);
             if (!agreement) throw failure('agreement-missing', t('agreement.publish.errors.missing', 'The agreement is no longer on this device.'));
-            if (!sponsorKey()) throw failure('wallet-required', t('agreement.chain.errors.walletRequired', 'Connect a Solana wallet first.'));
+            const sponsor = await chooseSponsor();
+            if (!sponsor) throw failure('wallet-required', t('agreement.chain.errors.anyWalletRequired', 'Connect a Solana or an Ethereum wallet first.'));
             const copy = store().save({
                 ...agreement,
                 id: win.AgreementRecord.newId(),
@@ -336,8 +337,8 @@
                 published: null,
                 onchain: null
             });
-            log(`proposing ${agreementId} again as ${copy.id} with sponsor ${sponsorKey()}`);
-            const { cid, link } = await publishAgreement(copy.id);
+            log(`proposing ${agreementId} again as ${copy.id} with sponsor ${sponsor}`);
+            const { cid, link } = await publishAgreement(copy.id, { sponsor });
             return { id: copy.id, cid, link };
         }
 
@@ -370,23 +371,27 @@
         }
 
         /**
-         * Mirrors a minted agreement's chain account into the index: POST /agreements/<cid>/onchain with
-         * { chain, cluster, account, signature? }; the index answers the agreement row with `onchain`.
+         * Mirrors a minted agreement's chain record into the index: POST /agreements/<cid>/onchain with
+         * { chain: 'solana', cluster, account, signature? } or { chain: 'evm', chainId, contract, key,
+         * signature? }; the index answers the agreement row with `onchain`.
          * The local record keeps the index's `onchain` (ours when the index refused or could not be
          * reached), then a refusal throws with `code` ('onchain-account-mismatch',
          * 'onchain-cid-mismatch', …), a translated `message` and `kept: true`.
          * @returns {Promise<{ onchain, row }>}
          */
-        async function recordOnchain(subject, { chain, cluster, account, signature = null } = {}) {
+        async function recordOnchain(subject, { chain, cluster, account, chainId, contract, key, signature = null } = {}) {
             // A sponsor following an MCP mint link may be inspecting the published plan on a new
             // device. Keep its observed account in that view without importing the plan's designs.
             const shared = isObject(subject);
             const agreement = shared ? subject : store().get(subject);
             if (!agreement) throw failure('agreement-missing', t('agreement.publish.errors.missing', 'The agreement is no longer on this device.'));
             if (!agreement.published) throw failure('not-proposed', t('agreement.chain.errors.notProposed', 'Propose the agreement before minting it.'));
-            if (chain !== 'solana' || !idOf(cluster) || !idOf(account)) throw new TypeError('recordOnchain needs { chain: \'solana\', cluster, account }.');
+            const where = chain === 'solana' && idOf(cluster) && idOf(account) ? { chain, cluster, account }
+                : chain === 'evm' && idOf(chainId) && idOf(contract) && idOf(key) ? { chain, chainId: idOf(chainId), contract, key } : null;
+            if (!where) throw new TypeError('recordOnchain needs { chain: \'solana\', cluster, account } or { chain: \'evm\', chainId, contract, key }.');
             const cid = agreement.published.cid;
-            const pointer = signature ? { chain, cluster, account, signature } : { chain, cluster, account };
+            const pointer = signature ? { ...where, signature } : where;
+            const at = where.account || where.key;
             const post = async body => {
                 const response = await request('POST', `/agreements/${encodeURIComponent(cid)}/onchain`, body);
                 if (response.ok && response.body && isObject(response.body.onchain)) return { row: response.body, refusal: null };
@@ -399,8 +404,8 @@
                 ({ row, refusal } = await post(pointer));
                 // The server's RPC may not see a just-confirmed transaction yet; the account alone is enough.
                 if (refusal && refusal.code === 'onchain-signature-not-found') {
-                    log(`the index does not see ${signature} yet; recording ${account} without it`);
-                    ({ row, refusal } = await post({ chain, cluster, account }));
+                    log(`the index does not see ${signature} yet; recording ${at} without it`);
+                    ({ row, refusal } = await post(where));
                 }
             } catch (error) {
                 refusal = error;
@@ -409,10 +414,10 @@
             if (shared) agreement.onchain = onchain;
             else adoptOnchain(subject, onchain);
             if (refusal) {
-                console.warn(`[${new Date().toISOString()}] [AgreementSync] the index did not record the mint of ${cid} at ${account}`, refusal);
+                console.warn(`[${new Date().toISOString()}] [AgreementSync] the index did not record the mint of ${cid} at ${at}`, refusal);
                 throw Object.assign(refusal, { kept: true });
             }
-            log(`recorded the mint of ${cid} at ${account} (${cluster}) in the index`);
+            log(`recorded the mint of ${cid} at ${at} (${where.cluster || `chain ${where.chainId}`}) in the index`);
             return { onchain, row };
         }
 

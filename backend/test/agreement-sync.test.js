@@ -289,6 +289,7 @@ function fakeWindow({ blocked = null, applied = true, records = [layout(), road(
         stampCurrentAuthor: record => { record.author = record.author || 'Ana'; return record; },
         getCurrentUserAgent: () => ({ id: 'agent-ana', name: ' Ana ' }),
         solanaWalletManager: { getState: () => (wallet ? { status: 'connected', accounts: [wallet] } : { status: 'disconnected', accounts: [] }) },
+        AgreementChains: require('../../frontend/js/chain/agreement-chains.js'),
         isApplied: record => applied && record.applied === true,
         isProposalCurrentlyApplied: record => record.applied === true,
         PlanRecord,
@@ -471,6 +472,33 @@ describe('publishAgreement', () => {
         await sync.publishAgreement('ag-1');
         expect(server.calls.at(-1).body.content.sponsor).toBeNull();
         expect(agreements.get('ag-1').published.sponsor).toBeNull();
+    });
+
+    it('proposes with the Ethereum wallet when it is the one connected, asks when both are, and refuses a lens of the other chain', async () => {
+        const EVM_SPONSOR = '0x2F4cE2B5ed2a1C1aF7D0eb0B33e3Fc5EC5a1FbD0';
+        const EVM_LENS = '0x52908400098527886E0F7030069857D2E4169EE7';
+        const evmLens = agreement();
+        evmLens.rule = { ...evmLens.rule, lens: [EVM_LENS] };
+        const evmOnly = fakeWindow({ wallet: null, saved: [evmLens] });
+        evmOnly.win.walletManager = { getState: () => ({ status: 'connected', accounts: [EVM_SPONSOR] }) };
+        await evmOnly.sync.publishAgreement('ag-1');
+        expect(evmOnly.agreements.get('ag-1').published.sponsor).toBe(EVM_SPONSOR);
+
+        const mixed = fakeWindow({ wallet: null });
+        mixed.win.walletManager = evmOnly.win.walletManager;
+        expect(await thrown(() => mixed.sync.publishAgreement('ag-1'))).toMatchObject({ message: expect.stringMatching(/lens names Solana keys, but the sponsor is an Ethereum wallet/) });
+        expect(mixed.server.calls).toEqual([]);
+
+        const both = fakeWindow({ saved: [evmLens] });
+        both.win.walletManager = evmOnly.win.walletManager;
+        const asked = [];
+        both.win.CbDialog = { choice: async (message, choices) => { asked.push(choices.map(choice => choice.value)); return 'evm'; } };
+        await both.sync.publishAgreement('ag-1');
+        expect(asked).toEqual([['solana', 'evm', 'cancel']]);
+        expect(both.agreements.get('ag-1').published.sponsor).toBe(EVM_SPONSOR);
+        both.win.CbDialog.choice = async () => null;
+        const again = await thrown(() => both.sync.proposeAgain('ag-1'));
+        expect(again).toMatchObject({ cancelled: true });
     });
 
     it('refuses an invalid agreement and a guest without a name before anything leaves the device', async () => {
@@ -693,6 +721,20 @@ describe('recordOnchain', () => {
         const { sync, agreements } = fakeWindow({ saved: [proposed()], server: offline });
         expect(await thrown(() => sync.recordOnchain('ag-1', MINT))).toMatchObject({ code: 'network-failed', kept: true });
         expect(agreements.get('ag-1').onchain).toEqual(MINT);
+    });
+
+    it('mirrors an EVM mint as its chain id, contract and record key', async () => {
+        const evmMint = { chain: 'evm', chainId: '84532', contract: '0x52908400098527886E0F7030069857D2E4169EE7', key: `0x${'ab'.repeat(32)}`, signature: `0x${'12'.repeat(32)}` };
+        const server = fakeServer({ onchain: (body, cid) => ({ status: 200, body: { cid, onchain: body } }) });
+        const { sync, agreements } = fakeWindow({ saved: [proposed()], server });
+        await sync.recordOnchain('ag-1', evmMint);
+        expect(server.calls.map(call => call.body)).toEqual([evmMint]);
+        expect(agreements.get('ag-1').onchain).toEqual(evmMint);
+        const minted = fakeWindow({ saved: [proposed()], server: fakeServer({ onchain: () => ({ status: 200, body: {} }) }) });
+        for (const bad of [{ ...evmMint, key: '' }, { chain: 'evm', chainId: '84532', contract: evmMint.contract }, { ...evmMint, chain: 'solana' }]) {
+            expect(await thrown(() => minted.sync.recordOnchain('ag-1', bad)), JSON.stringify(bad)).toBeInstanceOf(TypeError);
+        }
+        expect(minted.server.calls).toEqual([]);
     });
 
     it('refuses an agreement not proposed or not here, and a pointer that names no Solana account, sending nothing', async () => {

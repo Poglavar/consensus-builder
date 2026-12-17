@@ -536,6 +536,18 @@
         return sha256().sha256Hex(stableStringify({ schema: SCHEMA, projectId, targetUsdcAtomic: funding.targetUsdcAtomic, contract: funding.contract, unit }));
     }
 
+    // An agreement is minted on its sponsor's chain, so the wallets its lens names are that chain's.
+    // Checked when publishing, and by AgreementSync before any part of the agreement leaves the device.
+    function sponsorChainError(content, { translate = originalMessage } = {}) {
+        const lensCore = root.LensCore || (typeof require === 'function' ? require('./lens-core.js') : null);
+        const sponsorFamily = lensCore.keyFamily(textOf(content.sponsor));
+        const lens = Array.isArray(content.rule?.lens) ? content.rule.lens : [];
+        if (!sponsorFamily || !lens.some(value => { const family = lensCore.keyFamily(value); return family && family !== sponsorFamily; })) return null;
+        return sponsorFamily === 'evm'
+            ? translate('agreement.lens.errors.solanaLensEvmSponsor', 'The lens names Solana keys, but the sponsor is an Ethereum wallet: an agreement on Base names EVM addresses.')
+            : translate('agreement.lens.errors.evmLensSolanaSponsor', 'The lens names EVM addresses, but the sponsor is a Solana wallet: an agreement on Solana names Solana keys.');
+    }
+
     function crowdfundingError(content, { requireSponsor = false, translate = originalMessage } = {}) {
         const rule = content.rule;
         if (rule?.electorate !== 'investors') return content.funding == null ? null : 'Only a crowdfunding agreement has investment terms.';
@@ -1284,6 +1296,8 @@
     function published(raw, designCidOf = null, { requireSponsor = true } = {}) {
         const fundingIssue = crowdfundingError(raw, { requireSponsor });
         if (fundingIssue) fail(fundingIssue);
+        const chainIssue = sponsorChainError(raw);
+        if (chainIssue) fail(chainIssue);
         const agreement = normalize(raw);
         if (agreement.rule.electorate === 'community' && ((raw.allocations && raw.allocations.length) || (raw.money && raw.money.lines && raw.money.lines.length))) {
             fail('A nonbinding agreement cannot allocate land or include cash payments.');
@@ -1354,6 +1368,6 @@
         AFFECTED_EFFECTS, AFFECTED_RIGHTS, MAX_COMPENSATION_METHOD, READING_KINDS, READING_GRADES, NEIGHBOUR_PRESETS, neighbourPreset, defaultNeighbourCompensation,
         affectedIssues, lossMultipleOf, compensationMethodOf, considerationOf, waiverParcelIds,
         MAX_LENSES, lensThresholdOf, lensRuleError,
-        MAX_CONTRACT_BYTES, parseUsdc, formatUsdc, fundingError, crowdfundingError, apartmentUnitKey, apartmentTermsHash, apartmentLocator, apartmentUnitLocator
+        MAX_CONTRACT_BYTES, parseUsdc, formatUsdc, fundingError, crowdfundingError, sponsorChainError, apartmentUnitKey, apartmentTermsHash, apartmentLocator, apartmentUnitLocator
     };
 });

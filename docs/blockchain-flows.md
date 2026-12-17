@@ -329,8 +329,16 @@ mock API and a local validator), then docs and the vocabulary entries it changes
       EIP-191 signature (`LENS_EVM_PRIVATE_KEY`), unique in the directory; members with only an EVM
       address; approval facts signed EIP-191 for EVM lenses and verified in the browser. Built. The
       member's EAS decision attestations move to step 5, which brings the EVM agreement reader.
-   4. The agreement panel on EVM (create, fund, contribute, confirm as lens member, execute, cancel,
-      expire); `ParcelNFT`/`ProposalNFT` retired.
+   4. The agreement panel on EVM, in three commits:
+      1. Propose, mint, fund, confirm as lens member, execute, cancel and expire on Base from the
+         same panel (`frontend/js/chain/evm-agreement.js` beside the Solana bridge, picked by
+         `chain/agreement-chains.js` from the sponsor's chain; the sponsor is the one connected
+         wallet, or the one chosen when both are). Built; settled end to end on a local anvil
+         chain (`backend/test/evm-agreement-anvil.test.js`). Until step 5 the index refuses an EVM
+         mint (`unsupported-chain`), so the mint is kept on the device only, with that warning.
+      2. Contributions in USDC: approve and contribute in one wallet approval where the wallet
+         batches calls (EIP-5792 `wallet_sendCalls`), else two; refunds; the contribution list.
+      3. `ParcelNFT`/`ProposalNFT` retired.
    5. Index, lifecycle job and land events for EVM agreements.
    6. Parcel anchors on EVM (`ParcelAnchor`), so every input parcel is anchored before a mint.
    7. Agent and MCP tools (`ugt_mint_agreement` with a chain id).

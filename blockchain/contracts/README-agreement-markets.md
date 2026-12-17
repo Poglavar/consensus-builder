@@ -159,7 +159,7 @@ Local MCP identifies the market by `chainId` and the agreement's bytes32 `agreem
 
 The existing Solana tools retain their Solana arguments when `chainId` is omitted. Hosted MCP
 never exposes these local signing tools. Testnet deployment requires `Agreement`, `AgreementMarkets`,
-`ConditionalTokens`, `AgreementOutcomeReporter` and `MarketCollateral` in the chain's
+`ConditionalTokens`, `AgreementOutcomeReporter` and `USDC` in the chain's
 `frontend/contracts/addresses.json` entry. Missing deployments fail explicitly; there is no fallback
 to another chain or the old Solana market.
 

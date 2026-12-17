@@ -843,7 +843,33 @@ describe('On chain: a minted agreement', () => {
         expect(failed).toContain('The chain account could not be read: rpc down');
         const missing = panel.chainHtml(minted(null));
         expect(missing).toContain('data-agreement-chain="missing"');
-        expect(missing).toContain('The account is not on Solana devnet.');
+        expect(missing).toContain('The agreement is not recorded on Solana devnet.');
+    });
+
+    it('names Base, ETH and the EVM explorer for an agreement whose sponsor is an Ethereum wallet', () => {
+        const Evm = require('../../frontend/js/chain/evm-agreement.js');
+        const EVM_SPONSOR = '0x2F4cE2B5ed2a1C1aF7D0eb0B33e3Fc5EC5a1FbD0';
+        const EVM_LENS = '0x52908400098527886E0F7030069857D2E4169EE7';
+        const KEY = `0x${'ab'.repeat(32)}`;
+        const ETH = 10n ** 18n;
+        const value = Evm.decodeRecord({
+            sponsor: EVM_SPONSOR, payout: EVM_SPONSOR, deadline: BigInt(NOW + 1000), createdAt: BigInt(NOW - 100), requiredWei: ETH, escrowWei: ETH / 2n,
+            status: 0n, decision: 0n, openGround: false, lensThreshold: 1n, lensConfirmed: 0n, decisionAttestedAt: 0n, decisionObservedAt: 0n,
+            decisionAttestation: `0x${'0'.repeat(64)}`, executedAt: 0n, fundingToken: `0x${'0'.repeat(40)}`, requiredFunding: 0n, contributed: 0n,
+            fundingMet: false, fundingMetAt: 0n, planCidHash: `0x${'cd'.repeat(32)}`, cid: CID, lenses: [EVM_LENS]
+        }, KEY);
+        const ref = { chainId: '84532', contract: EVM_LENS, account: KEY, tx: null };
+        const evmView = extra => view({ family: 'evm', published: { ...PUBLISHED, sponsor: EVM_SPONSOR }, sponsor: EVM_SPONSOR, wallet: EVM_SPONSOR, lenses: [EVM_LENS], ...extra });
+        const html = panel.chainHtml(evmView({ ref, chain: { loading: false, value, error: null }, actions: Evm.chainActions(value, { wallet: EVM_SPONSOR, nowSeconds: NOW }) }));
+        expect(html).toContain('Base Sepolia');
+        expect(html).toContain(`href="https://sepolia.basescan.org/address/${EVM_LENS}"`);
+        expect(html).toMatch(/0[.,]5\s*ETH of 1\s*ETH/);
+        expect(html).not.toMatch(/Solana|SOL\b/);
+        expect(panel.chainHtml(evmView({ ref: { ...ref, chainId: '31337' }, chain: { loading: true } }))).toContain(`<code class="agreement-chain-account" title="${KEY}">`);
+        expect(panel.chainHtml(evmView({ ref: null }))).toContain('Minting commits this agreement to Base at its sponsor’s address');
+        expect(panel.mintReadiness({ sponsor: EVM_SPONSOR, wallet: null, lenses: [EVM_LENS], family: 'evm' }).hints[0]).toMatch(/^Connect the sponsor’s Ethereum wallet/);
+        // An EVM address in another letter case is the same wallet.
+        expect(panel.mintReadiness({ sponsor: EVM_SPONSOR, wallet: EVM_SPONSOR.toLowerCase(), lenses: [EVM_LENS], family: 'evm' }).canMint).toBe(true);
     });
 
     it('shows the status, decision, escrow, lens and payout the account holds', () => {

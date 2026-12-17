@@ -1001,8 +1001,12 @@
         saveButton.textContent = t(existing ? 'agreement.dialog.save' : 'agreement.dialog.titleCreate', existing ? 'Save agreement' : 'Create agreement');
         body.innerHTML = bodyHtml({ ...state, today: dateFromDeadline(new Date().toISOString()) });
         const part = selector => body.querySelector(selector);
-        // The wallet that will sponsor the agreement: the record's, else the connected one it is proposed with.
-        const sponsorKey = () => existing?.sponsor || root.AgreementBridge?.connectedWallet?.() || null;
+        // The wallet that will sponsor the agreement: the record's, else a connected one it may be proposed with.
+        const sponsorKey = () => {
+            if (existing?.sponsor) return existing.sponsor;
+            const candidates = root.AgreementChains?.sponsorCandidates?.() || {};
+            return candidates.solana || candidates.evm || null;
+        };
         const listeners = new AbortController(), { signal } = listeners;
         let resolveClosed, auxiliary = null, unregisterEscape = null;
         const closed = new Promise(resolve => { resolveClosed = resolve; });

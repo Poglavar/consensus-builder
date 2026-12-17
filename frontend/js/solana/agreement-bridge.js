@@ -43,6 +43,14 @@
     // Lamports as a SOL number, for display only (CbFormat formats it).
     const solOf = lamports => Number(typeof lamports === 'bigint' ? lamports : BigInt(lamports || 0)) / 1e9;
 
+    // The chain-neutral money surface the agreement panel uses with either bridge (chain/evm-agreement.js):
+    // the native currency, its amounts both ways, and an account's escrow held and required.
+    const native = Object.freeze({ symbol: 'SOL', decimals: 9 });
+    const amountsOf = value => ({ escrow: value ? value.escrowLamports : 0n, required: value ? value.requiredLamports : 0n });
+    const networkName = ref => `Solana ${ref && ref.cluster}`;
+    // The chain record a mint (or a ref) is mirrored into the index as (AgreementSync.recordOnchain).
+    const pointerOf = (ref, signature = null) => ({ chain: 'solana', cluster: ref.cluster, account: ref.account, signature: signature || null });
+
     // The Solana explorer page of an account or a transaction on a cluster.
     function explorerUrl({ account = null, signature = null, cluster = 'devnet' } = {}) {
         const path = signature ? `tx/${encodeURIComponent(signature)}` : `address/${encodeURIComponent(account)}`;
@@ -408,7 +416,7 @@
          * deadline and devnet-USDC funding target, paying out to its sponsor.
          * `deadline` defaults to the agreement's own (ISO or null); with neither, the agreement gets
          * now + DEFAULT_DEADLINE_SECONDS (90 days). A deadline that is not in the future is refused, as
-         * the program refuses it. `requiredLamports` is the escrow
+         * the program refuses it. `required` is the escrow in lamports
          * execution needs (0: none); `payout` receives the whole escrow at execution. An account
          * already at the address is this agreement minted before and is returned with signature null.
          * Before the create, every input parcel without an anchor is anchored (inputAnchors), in the same
@@ -435,7 +443,7 @@
             return { before, report };
         }
 
-        async function mint({ agreement, lenses, lensThreshold, deadline, requiredLamports = 0n, payout, onStatus } = {}) {
+        async function mint({ agreement, lenses, lensThreshold, deadline, required: requiredLamports = 0n, payout, onStatus } = {}) {
             const api = await dependencies();
             const { cid, sponsor, planCid } = publishedOf(agreement);
             if (onchainRef(agreement)) throw codedError(t('agreement.chain.errors.alreadyMinted', 'This agreement is already minted.'), 'already-minted');
@@ -502,8 +510,8 @@
             return { ...result(sent, ref), inputAnchors: anchors.report };
         }
 
-        // The sponsor adds `lamports` (BigInt) to the escrow.
-        async function fund({ agreement, lamports, onStatus } = {}) {
+        // The sponsor adds `amount` lamports (BigInt) to the escrow.
+        async function fund({ agreement, amount: lamports, onStatus } = {}) {
             if (agreement?.rule?.electorate === 'investors') throw codedError(t('agreement.funding.usdcOnly', 'Use Contribute to fund this agreement with devnet USDC.'), 'usdc-only');
             const api = await dependencies();
             const { provider, wallet } = walletContext();
@@ -909,5 +917,5 @@
             listApartment: options => apartmentAction(options, true), reserveApartment: options => apartmentAction(options, false) };
     }
 
-    return { LAMPORTS_PER_SOL, MAX_REFUNDS_PER_TX, lamportsFromSol, solOf, explorerUrl, onchainRef, mintLenses, fundingCredited, chainActions, decisionAttestationOf, anchorError, browser };
+    return { LAMPORTS_PER_SOL, MAX_REFUNDS_PER_TX, lamportsFromSol, solOf, native, fromNative: lamportsFromSol, toNative: solOf, amountsOf, networkName, pointerOf, explorerUrl, onchainRef, mintLenses, fundingCredited, chainActions, decisionAttestationOf, anchorError, browser };
 });

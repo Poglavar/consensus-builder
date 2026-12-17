@@ -22,8 +22,10 @@
 
     const approvalApi = () => (root && root.ProposalApproval) || require('./proposals/approval.js');
     const relayApi = () => (root && root.ProposalApprovalRelay) || require('./proposals/approval-relay.js');
+    const lensCore = () => (root && root.LensCore) || require('./lens-core.js');
     const seconds = instant => Math.floor(Date.parse(instant) / 1000);
-    const BASE58_KEY = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+    // A lens key and an EVM address match in any letter case (LensCore.sameKey).
+    const named = (keys, key) => (keys || []).some(entry => lensCore().sameKey(entry, key));
 
     function refusal(status, code, message, details = {}) {
         return Object.assign(new Error(message), { status, code, details });
@@ -48,14 +50,14 @@
     // the chain once minted); the browser builds the same from the published record and the account.
     function commonChecks({ agreement, lensKey, nowSeconds, details }) {
         const content = agreement.content || {};
-        if (typeof content.sponsor !== 'string' || !BASE58_KEY.test(content.sponsor)) {
+        if (!lensCore().isChainKey(content.sponsor)) {
             throw refusal(422, 'no_sponsor', 'the agreement names no sponsor wallet, so no chain account can carry its decision', details);
         }
-        if (!approvalApi().lensKeys({ lens: content.rule?.lens }).includes(lensKey)) {
+        if (!named(approvalApi().lensKeys({ lens: content.rule?.lens }), lensKey)) {
             throw refusal(409, 'not_in_lens', 'this lens member is not in the agreement\'s lens', details);
         }
         const onchain = agreement.onchain;
-        if (onchain && !onchain.lenses.includes(lensKey)) {
+        if (onchain && !named(onchain.lenses, lensKey)) {
             throw refusal(409, 'not_agreement_lens', `the agreement's account names lens members ${onchain.lenses.join(', ') || '(none)'}; only their attestations settle it`, details);
         }
         if (agreement.status === 'executed' || agreement.status === 'cancelled') {
@@ -79,7 +81,7 @@
      */
     function countedDecision({ agreement, count, lensKey, nowSeconds, asAuthority = false }) {
         const authorityIds = count.tally.authorities?.map(row => row.authorityId) || [];
-        const decidesAsAuthority = asAuthority && authorityIds.includes(lensKey) && !(count.approvedIds || []).includes(lensKey);
+        const decidesAsAuthority = asAuthority && named(authorityIds, lensKey) && !named(count.approvedIds, lensKey);
         const tally = decidesAsAuthority ? approvalApi().tally(count.subject, [...count.approvedIds, lensKey]) : count.tally;
         const sponsor = commonChecks({ agreement, lensKey, nowSeconds, details: { tally } });
         if (!tally.passed) {

@@ -257,7 +257,7 @@ describe('minting', () => {
         const { agreement, address, cid, deadline } = crowdfunding();
         const { win, bridge, connection } = fakeWindow();
         win.AgreementRecord = records;
-        await bridge.mint({ agreement, lenses: [STRANGER], lensThreshold: 1, payout: PAYOUT, requiredLamports: 999n });
+        await bridge.mint({ agreement, lenses: [STRANGER], lensThreshold: 1, payout: PAYOUT, required: 999n });
         expect(sentInstruction(connection).data).toEqual(client.buildCreateIx({ authority: SPONSOR, cid, planCid: agreement.plan.cid, lenses: [LENS], lensThreshold: 1, deadline, openGround: false,
             requiredLamports: 0n, payout: SPONSOR, fundingMint: C.USDC_DEVNET_MINT, requiredFunding: 20_000_000n }).instruction.data);
         const accounts = new Map([[address, { data: agreementData({ cid, ...CROWD_TERMS, deadline }) }]]);
@@ -461,7 +461,7 @@ describe('minting', () => {
         const { bridge, provider, connection } = fakeWindow();
         const states = [];
         const result = await bridge.mint({ agreement: proposed({ deadline, inputs: { parcels: [], openGroundM2: 12 } }), lenses: [LENS],
-            requiredLamports: 2_000_000_000n, payout: PAYOUT, onStatus: status => states.push(status.state) });
+            required: 2_000_000_000n, payout: PAYOUT, onStatus: status => states.push(status.state) });
         // No input parcels: nothing to anchor before the create.
         expect(result).toEqual({ signature: 'sig-1', account: ACCOUNT, cluster: 'devnet', explorerUrl: 'https://explorer.solana.com/tx/sig-1?cluster=devnet',
             inputAnchors: { anchored: [], alreadyAnchored: [], skipped: [] } });
@@ -578,12 +578,12 @@ describe('after the mint', () => {
 
     it('lets only the sponsor fund and cancel', async () => {
         const fund = fakeWindow({ connection: mintedOn(agreementData()) });
-        await expect(fund.bridge.fund({ agreement: minted(), lamports: 500_000_000n })).resolves.toMatchObject({ signature: 'sig-1', account: ACCOUNT });
+        await expect(fund.bridge.fund({ agreement: minted(), amount: 500_000_000n })).resolves.toMatchObject({ signature: 'sig-1', account: ACCOUNT });
         expect(Buffer.from(sentInstruction(fund.connection).data))
             .toEqual(Buffer.from(client.buildFundIx({ agreement: ACCOUNT, authority: SPONSOR, lamports: 500_000_000n }).data));
         for (const action of ['fund', 'cancel']) {
             const stranger = fakeWindow({ wallet: STRANGER, connection: mintedOn(agreementData()) });
-            expect(await thrown(() => stranger.bridge[action]({ agreement: minted(), lamports: 1n })), action).toMatchObject({ code: 'not-authority' });
+            expect(await thrown(() => stranger.bridge[action]({ agreement: minted(), amount: 1n })), action).toMatchObject({ code: 'not-authority' });
             expect(stranger.provider.signTransaction).not.toHaveBeenCalled();
         }
         const cancel = fakeWindow({ connection: mintedOn(agreementData()) });

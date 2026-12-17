@@ -27,7 +27,17 @@
     const groundApi = () => root.AgreementGround || (typeof require === 'function' ? require('./agreement-ground.js') : null);
     const recordApi = () => root.AgreementRecord || (typeof require === 'function' ? require('./agreement-record.js') : null);
     const personsApi = () => root.AgreementPersons || (typeof require === 'function' ? require('./agreement-persons.js') : null);
-    const bridgeApi = () => root.AgreementBridge || (typeof require === 'function' ? require('./solana/agreement-bridge.js') : null);
+    // The bridge of a chain family, picked by the agreement's sponsor (chain/agreement-chains.js): the
+    // pure helpers in node, the wallet bridge on the page. Both have the same surface.
+    const bridgeFor = family => (family === 'evm'
+        ? root.EvmAgreementBridge || (typeof require === 'function' ? require('./chain/evm-agreement.js') : null)
+        : root.AgreementBridge || (typeof require === 'function' ? require('./solana/agreement-bridge.js') : null));
+    const chainsApi = () => root.AgreementChains || (typeof require === 'function' ? require('./chain/agreement-chains.js') : null);
+    const familyOf = agreement => chainsApi().familyOf(agreement) || 'solana';
+    const lensCoreApi = () => root.LensCore || (typeof require === 'function' ? require('./lens-core.js') : null);
+    // What a chain family's wallets are called, and the chain its agreements are minted on.
+    const WALLET_NAME = Object.freeze({ solana: 'Solana', evm: 'Ethereum' });
+    const CHAIN_NAME = Object.freeze({ solana: 'Solana', evm: 'Base' });
     const recordLabel = () => root.RecordLabel || (typeof require === 'function' ? require('./ui/record-label.js') : null);
     const aboutApi = () => root.RecordAbout || (typeof require === 'function' ? require('./record-about.js') : null);
     const moneyApi = () => root.PlanMoney || (typeof require === 'function' ? require('./proposals/plan-money.js') : null);
@@ -352,7 +362,11 @@
 
     // ---- the chain (M3) --------------------------------------------------------------------------
 
-    const solText = lamports => format().formatMoney(bridgeApi().solOf(lamports), 'SOL', { maxFractionDigits: 9, minFractionDigits: 0 });
+    // An amount of a chain's native currency (lamports, wei) in its unit, SOL or ETH.
+    const nativeText = (family, atomic) => {
+        const bridge = bridgeFor(family);
+        return format().formatMoney(bridge.toNative(atomic), bridge.native.symbol, { maxFractionDigits: 9, minFractionDigits: 0 });
+    };
 
     // A lens attests only "satisfied": a decision is Pending until then (there are no refusals).
     const CHAIN_DECISION = {
@@ -384,21 +398,21 @@
 
     /**
      * Whether a proposed, unminted agreement can be minted from here and, when not, why. `sponsor` is
-     * the wallet it was proposed with (published.sponsor), `wallet` the connected Solana wallet, `lenses`
-     * the members its mint would name (AgreementBridge.mintLenses). A crowdfunding round may name none:
+     * the wallet it was proposed with (published.sponsor), `family` its chain ('solana' | 'evm'),
+     * `wallet` the connected wallet of that chain, `lenses` the members its mint would name (mintLenses). A crowdfunding round may name none:
      * the program checks its funding target. An agreement proposed without a
      * sponsor can only be proposed again (`repropose`), which needs a connected wallet.
      */
-    function mintReadiness({ sponsor = null, wallet = null, lenses = [], electorate = 'owners', deadlinePassed = false } = {}, tr = t) {
+    function mintReadiness({ sponsor = null, wallet = null, lenses = [], electorate = 'owners', deadlinePassed = false, family = 'solana' } = {}, tr = t) {
         if (!sponsor) {
             return {
                 canMint: false, repropose: true, canRepropose: !!wallet,
-                hints: [tr('agreement.chain.hints.noSponsor', 'It was proposed without a sponsor wallet, so it cannot be minted. Propose it again with a Solana wallet connected: that is a new agreement, with its own link and decisions.')]
+                hints: [tr('agreement.chain.hints.noSponsor', 'It was proposed without a sponsor wallet, so it cannot be minted. Propose it again with a wallet connected: that is a new agreement, with its own link and decisions.')]
             };
         }
         const hints = [];
-        if (!wallet) hints.push(tr('agreement.chain.hints.connectSponsor', 'Connect the sponsor’s Solana wallet ({{sponsor}}) to mint it.', { sponsor: shortKey(sponsor) }));
-        else if (wallet !== sponsor) hints.push(tr('agreement.chain.hints.notSponsor', 'Only the sponsor’s wallet ({{sponsor}}) can mint it; the connected wallet is {{wallet}}.', { sponsor: shortKey(sponsor), wallet: shortKey(wallet) }));
+        if (!wallet) hints.push(tr('agreement.chain.hints.connectSponsor', 'Connect the sponsor’s {{wallet}} wallet ({{sponsor}}) to mint it.', { sponsor: shortKey(sponsor), wallet: WALLET_NAME[family] }));
+        else if (!lensCoreApi().sameKey(wallet, sponsor)) hints.push(tr('agreement.chain.hints.notSponsor', 'Only the sponsor’s wallet ({{sponsor}}) can mint it; the connected wallet is {{wallet}}.', { sponsor: shortKey(sponsor), wallet: shortKey(wallet) }));
         if (!(lenses || []).length && electorate !== 'investors') {
             hints.push(electorate !== 'community'
                 ? tr('agreement.chain.hints.noRuleLens', 'Its decision rule names no lens member, so no lens can attest its decision.')
@@ -420,14 +434,17 @@
     }
 
     /**
-     * The "On chain" section of a proposed agreement. view: { published, ref ({ cluster, account } or
-     * null), wallet, lenses, electorate, deadlinePassed, chain ({ loading, error, value, lensError } of
-     * the account read back), actions (AgreementBridge.chainActions), attestation (the address of a
+     * The "On chain" section of a proposed agreement. view: { published, family ('solana' | 'evm'), ref
+     * (the bridge's onchainRef, or null), wallet, lenses, electorate, deadlinePassed, chain ({ loading,
+     * error, value, lensError } of the record read back), actions (the bridge's chainActions), attestation (the address of a
      * lens member's decision the account can still record, or null), busy ({ action, phase } of a
      * running action, or null) }.
      */
     function chainHtml(view, tr = t) {
         if (!view || !view.published) return '';
+        const family = view.family || 'solana';
+        const bridge = bridgeFor(family);
+        const money = atomic => nativeText(family, atomic);
         const busy = view.busy ? `<p class="agreement-panel-hint" role="status" data-agreement-chain-busy="${esc(view.busy.action)}">${esc((CHAIN_PHASE[view.busy.phase] || CHAIN_PHASE.preparing)(tr, view.busy.detail))}</p>` : '';
         const locked = !!view.busy;
         const crowdfunding = view.electorate === 'investors';
@@ -443,14 +460,16 @@
                 : chainButton('mint', 'fas fa-cube', tr('agreement.chain.actions.mint', 'Mint'), { tone: 'primary', disabled: locked || !ready.canMint });
             return sectionHtml(title, '<div class="agreement-chain" data-agreement-chain="unminted">'
                 + executionNote
-                + `<p class="agreement-panel-meta">${esc(tr('agreement.chain.notMinted', 'Not minted. Minting commits this agreement to Solana at its sponsor’s address; its lens then attests the decision, and executing it releases the escrow.'))}</p>`
+                + `<p class="agreement-panel-meta">${esc(tr('agreement.chain.notMinted', 'Not minted. Minting commits this agreement to {{chain}} at its sponsor’s address; its lens then attests the decision, and executing it releases the escrow.', { chain: CHAIN_NAME[family] }))}</p>`
                 + (button ? `<div class="agreement-panel-actions">${button}</div>` : '') + `${showMint ? hintsHtml(ready.hints) : ''}${busy}</div>`);
         }
         const ref = view.ref;
-        const link = bridgeApi().explorerUrl({ account: ref.account, cluster: ref.cluster });
+        const link = bridge.explorerUrl(ref);
+        const network = bridge.networkName(ref);
         const head = '<div class="agreement-chain-head">'
-            + `<a class="cb-link cb-link--external agreement-chain-account" href="${esc(link)}" target="_blank" rel="noopener noreferrer" title="${esc(ref.account)}">${esc(shortKey(ref.account))}</a>`
-            + `<span class="agreement-panel-meta">${esc(tr('agreement.chain.cluster', 'Solana {{cluster}}', { cluster: ref.cluster }))}</span></div>`;
+            + (link ? `<a class="cb-link cb-link--external agreement-chain-account" href="${esc(link)}" target="_blank" rel="noopener noreferrer" title="${esc(ref.account)}">${esc(shortKey(ref.account))}</a>`
+                : `<code class="agreement-chain-account" title="${esc(ref.account)}">${esc(shortKey(ref.account))}</code>`)
+            + `<span class="agreement-panel-meta">${esc(network)}</span></div>`;
         const chain = view.chain || { loading: true };
         if (chain.loading) return sectionHtml(title, `<div class="agreement-chain" data-agreement-chain="loading">${head}${executionNote}<p class="agreement-panel-hint" role="status">${esc(tr('agreement.chain.reading', 'Reading the chain…'))}</p>${busy}</div>`);
         if (chain.error) {
@@ -460,16 +479,17 @@
         const value = chain.value;
         if (!value) {
             return sectionHtml(title, `<div class="agreement-chain" data-agreement-chain="missing">${head}${executionNote}`
-                + `<p class="agreement-panel-note agreement-panel-note--danger" role="alert">${esc(tr('agreement.chain.missing', 'The account is not on Solana {{cluster}}.', { cluster: ref.cluster }))}</p>${busy}</div>`);
+                + `<p class="agreement-panel-note agreement-panel-note--danger" role="alert">${esc(tr('agreement.chain.missing', 'The agreement is not recorded on {{network}}.', { network }))}</p>${busy}</div>`);
         }
         const status = CHAIN_STATUS[value.status];
         const decision = CHAIN_DECISION[value.decision];
-        const required = value.requiredLamports > 0n;
+        const amounts = bridge.amountsOf(value);
+        const required = amounts.required > 0n;
         const fundingTarget = typeof value.requiredFunding === 'bigint' && value.requiredFunding > 0n;
         const lensOpen = (value.lensConfirmed || []).length < (value.lensThreshold || 0);
         const escrow = required
-            ? tr('agreement.chain.escrowOf', '{{escrow}} of {{required}}', { escrow: solText(value.escrowLamports), required: solText(value.requiredLamports) })
-            : tr('agreement.chain.escrowNoneRequired', '{{escrow}} (none required)', { escrow: solText(value.escrowLamports) });
+            ? tr('agreement.chain.escrowOf', '{{escrow}} of {{required}}', { escrow: money(amounts.escrow), required: money(amounts.required) })
+            : tr('agreement.chain.escrowNoneRequired', '{{escrow}} (none required)', { escrow: money(amounts.escrow) });
         const facts = [
             [tr('agreement.chain.facts.status', 'Status'), badgeHtml(status, status ? status.text(tr) : value.status, `data-agreement-chain-status="${esc(value.status)}"`)],
             [tr('agreement.chain.facts.decision', 'Decision'), badgeHtml(decision, decision ? decision.text(tr) : value.decision, `data-agreement-chain-decision="${esc(value.decision)}"`)],
@@ -493,7 +513,7 @@
         // from a shared link too: it needs no local copy of the designs.
         if (active && actions.confirmAsMember) {
             buttons.push(chainButton('confirm-member', 'fas fa-signature', tr('agreement.chain.actions.confirmMember', 'Confirm as lens member'), { tone: 'primary', disabled: locked }));
-            hints.push(tr('agreement.chain.hints.youAreMember', 'Your wallet is one of this agreement’s lens members. Confirming records your decision on Solana; when it is the last confirmation needed, the same transaction executes the agreement.'));
+            hints.push(tr('agreement.chain.hints.youAreMember', 'Your wallet is one of this agreement’s lens members. Confirming records your decision on {{chain}}; when it is the last confirmation needed, the same transaction executes the agreement.', { chain: CHAIN_NAME[family] }));
         }
         if (active && (!view.readOnly || crowdfunding)) {
             if (fundingTarget && !value.fundingMet && value.decision === 'Pending') {
@@ -508,7 +528,7 @@
                 buttons.push(chainButton('cancel', 'fas fa-ban', tr('agreement.chain.actions.cancel', 'Cancel'), { tone: 'danger', disabled: locked || !actions.cancel }));
             }
             if (actions.deadlinePassed) buttons.push(chainButton('expire', 'fas fa-hourglass-end', tr('agreement.chain.actions.expire', 'Expire'), { disabled: locked || !actions.expire }));
-            if (!view.wallet) hints.push(tr('agreement.chain.hints.connectWallet', 'Connect a Solana wallet to act on it.'));
+            if (!view.wallet) hints.push(tr('agreement.chain.hints.connectWallet', 'Connect a {{wallet}} wallet to act on it.', { wallet: WALLET_NAME[family] }));
             if (value.decision === 'Pending' && lensOpen) {
                 hints.push(tr('agreement.chain.hints.lensProgress', '{{done}} of {{needed}} lens confirmations recorded.', { done: (value.lensConfirmed || []).length, needed: value.lensThreshold }));
                 if (chain.lensError) hints.push(chain.lensError);
@@ -518,7 +538,7 @@
             if (value.decision === 'Pending' && fundingTarget && !value.fundingMet && !actions.confirmFunding && !actions.deadlinePassed) {
                 hints.push(tr('agreement.chain.errors.fundingShort', 'Contributions have not reached the funding target yet.'));
             }
-            if (value.decision === 'Satisfied' && !actions.funded) hints.push(tr('agreement.chain.hints.awaitingFunds', 'Execution waits until the escrow holds {{required}}.', { required: solText(value.requiredLamports) }));
+            if (value.decision === 'Satisfied' && !actions.funded) hints.push(tr('agreement.chain.hints.awaitingFunds', 'Execution waits until the escrow holds {{required}}.', { required: money(amounts.required) }));
             if (actions.deadlinePassed) hints.push(crowdfunding ? tr('agreement.funding.expire', 'The deadline has passed. Expire the agreement to enable refunds.')
                 : tr('agreement.chain.hints.expired', 'Its deadline has passed: anyone can expire it, which returns the escrow to the sponsor.'));
         }
@@ -838,7 +858,7 @@
             [tr('agreement.chain.facts.status', 'Status'), chainStatusText(chain.status, tr)],
             [tr('agreement.chain.facts.decision', 'Decision'), CHAIN_DECISION[chain.decision] ? CHAIN_DECISION[chain.decision].text(tr) : chain.decision || NO_VALUE],
             [tr('agreement.record.confirmations', 'Lens confirmations'), `${(chain.lensConfirmed || []).length} / ${chain.lensThreshold ?? 0}${(chain.lensConfirmed || []).length ? ` (${chain.lensConfirmed.join(', ')})` : ''}`],
-            [tr('agreement.record.account', 'Solana account'), chain.address || NO_VALUE],
+            [tr('agreement.record.account', 'Chain record'), chain.address || NO_VALUE],
             ...(chain.executedAt ? [[tr('agreement.chain.facts.executedAt', 'Executed'), date(chain.executedAt)]] : [])
         ] : null;
         const decisionRows = decisions.map(row => [row.party, row.signer, row.decision, date(row.decidedAt)]);
@@ -919,7 +939,9 @@
             + '</div>';
         function walletRow(role, label, address) {
             if (!address) return '';
-            const url = bridgeApi().explorerUrl({ account: address, cluster: agreement.onchain?.cluster });
+            // A Solana wallet links to the Solana explorer; an EVM wallet is shown as it is.
+            if (lensCoreApi().keyFamily(address) !== 'solana') return `<div><dt>${esc(label)}</dt><dd><code dir="ltr" data-agreement-funding-wallet="${role}">${esc(address)}</code></dd></div>`;
+            const url = bridgeFor('solana').explorerUrl({ account: address, cluster: agreement.onchain?.cluster });
             return `<div><dt>${esc(label)}</dt><dd><code dir="ltr"><a class="cb-link cb-link--external" data-agreement-funding-wallet="${role}"`
                 + ` href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)} · ${esc(address)} · Solana Explorer">${esc(address)}</a></code></dd></div>`;
         }
@@ -1106,6 +1128,8 @@
     // ---- the browser panel -----------------------------------------------------------------------
 
     function browserPanel(win) {
+        // The page's wallet bridge of the agreement's chain (AgreementChains), or null before it loads.
+        const bridgeOn = agreement => (familyOf(agreement) === 'evm' ? win.EvmAgreementBridge : win.AgreementBridge) || null;
         const doc = win.document;
         // remote: the index's row of a proposed agreement ({ cid, loading, status, error, onchain }), read
         // once per open and after each chain action. chain: the minted account as read back ({ account,
@@ -1456,14 +1480,15 @@
         // threshold, or for a community rule the first member configured in the lens settings (LensPicker).
         function mintLensesOf(agreement) {
             const configured = win.LensPicker && typeof win.LensPicker.getEntries === 'function' ? win.LensPicker.getEntries() : [];
-            return win.AgreementBridge.mintLenses(agreement, configured);
+            return bridgeOn(agreement).mintLenses(agreement, configured);
         }
 
         // Everything the "On chain" section shows (chainHtml), from the record, the connected wallet,
         // the account read back and the index's row.
         function chainView(agreement) {
-            if (!agreement || !agreement.published || !win.AgreementBridge) return null;
-            const bridge = win.AgreementBridge;
+            const family = familyOf(agreement);
+            const bridge = bridgeOn(agreement);
+            if (!agreement || !agreement.published || !bridge) return null;
             const wallet = bridge.connectedWallet();
             const ref = bridge.onchainRef(agreement);
             const deadlineMs = agreement.deadline ? Date.parse(agreement.deadline) : NaN;
@@ -1479,6 +1504,7 @@
             }
             return {
                 published: agreement.published,
+                family,
                 sponsor: agreement.published.sponsor || null,
                 ref,
                 wallet,
@@ -1496,7 +1522,8 @@
         // reads the contribution escrow (an unconfirmed funding target) and asks the lens members that
         // have not confirmed yet for their decision (AgreementBridge.findAttestation); a newer read wins.
         async function readChain(agreement) {
-            const ref = agreement && win.AgreementBridge ? win.AgreementBridge.onchainRef(agreement) : null;
+            const bridge = agreement ? bridgeOn(agreement) : null;
+            const ref = bridge ? bridge.onchainRef(agreement) : null;
             if (!ref) {
                 state.chain = null;
                 return;
@@ -1510,11 +1537,12 @@
             if (isOpen() && state.id === id) renderPanel();
             let value = null;
             try {
-                value = await win.AgreementBridge.read(agreement);
+                value = await bridge.read(agreement);
                 if (!current()) return;
                 if (terminal) value = terminal;
                 state.chain = { account: ref.account, loading: false, value, error: null, attestation: null, lensError: null };
-                log(`${id}: ${ref.account} on ${ref.cluster} is ${value ? `${value.status}, decision ${value.decision}, escrow ${value.escrowLamports}/${value.requiredLamports} lamports` : 'not on chain'}`);
+                const amounts = value ? bridge.amountsOf(value) : null;
+                log(`${id}: ${ref.account} on ${bridge.networkName(ref)} is ${value ? `${value.status}, decision ${value.decision}, escrow ${amounts.escrow}/${amounts.required} ${bridge.native.symbol} base units` : 'not on chain'}`);
             } catch (error) {
                 if (!current()) return;
                 console.warn(`[${new Date().toISOString()}] [AgreementPanel] ${ref.account} could not be read`, error);
@@ -1525,7 +1553,7 @@
             if (value.requiredFunding > 0n && !value.fundingMet) {
                 try {
                     await ensureBoostScripts();
-                    const { escrow } = await win.AgreementBridge.donations(agreement);
+                    const { escrow } = await bridge.donations(agreement);
                     if (!current()) return;
                     state.chain = { ...state.chain, escrow };
                 } catch (error) {
@@ -1538,7 +1566,7 @@
                 return;
             }
             try {
-                const found = await win.AgreementBridge.findAttestation(agreement, value);
+                const found = await bridge.findAttestation(agreement, value);
                 if (!current()) return;
                 state.chain = { ...state.chain, attestation: found ? found.address : null };
             } catch (error) {
@@ -1552,7 +1580,8 @@
         // Reads the account when it is not the one read already: on open, after a mint, after the
         // index's record of a mint made elsewhere is adopted. A non-binding agreement has none.
         function syncChain(agreement) {
-            const ref = isBinding(agreement) && win.AgreementBridge ? win.AgreementBridge.onchainRef(agreement) : null;
+            const bridge = isBinding(agreement) ? bridgeOn(agreement) : null;
+            const ref = bridge ? bridge.onchainRef(agreement) : null;
             if (!ref) {
                 state.chain = null;
                 return;
@@ -1565,16 +1594,17 @@
         // know is kept here, and a mint made here that it lacks is sent to it again.
         function reconcileOnchain(id, indexed) {
             const agreement = store().get(id);
-            if (!agreement || !agreement.published || !isBinding(agreement) || !win.AgreementBridge) return;
-            const local = win.AgreementBridge.onchainRef(agreement);
-            const remote = indexed ? win.AgreementBridge.onchainRef({ onchain: indexed }) : null;
+            const bridge = agreement ? bridgeOn(agreement) : null;
+            if (!agreement || !agreement.published || !isBinding(agreement) || !bridge) return;
+            const local = bridge.onchainRef(agreement);
+            const remote = indexed ? bridge.onchainRef({ onchain: indexed }) : null;
             try {
                 if (remote && !local) {
-                    log(`${id}: the index records its mint at ${remote.account} (${remote.cluster}); keeping it here`);
+                    log(`${id}: the index records its mint at ${remote.account} (${bridge.networkName(remote)}); keeping it here`);
                     win.AgreementSync.adoptOnchain(id, indexed);
                 } else if (local && !remote) {
                     log(`${id}: the index lacks its mint at ${local.account}; sending it again`);
-                    win.AgreementSync.recordOnchain(id, { chain: 'solana', cluster: local.cluster, account: local.account, signature: agreement.onchain.signature || null })
+                    win.AgreementSync.recordOnchain(id, bridge.pointerOf(local, agreement.onchain.signature || null))
                         .catch(error => console.warn(`[${new Date().toISOString()}] [AgreementPanel] the index still lacks the mint of ${id}`, error));
                 }
             } catch (error) {
@@ -1814,20 +1844,23 @@
         }
 
         // What the program fixes at create beyond the agreement itself: the escrow execution needs and
-        // the account the escrow is released to (the sponsor's wallet unless another is given).
-        // Resolves { requiredLamports, payout } or null when cancelled.
+        // the account the escrow is released to (the sponsor's wallet unless another is given), in the
+        // native currency and addresses of the agreement's chain.
+        // Resolves { required (lamports or wei), payout } or null when cancelled.
         function askMintTerms(agreement, lens) {
             const members = lens.lenses;
+            const family = familyOf(agreement);
+            const bridge = bridgeOn(agreement);
             return new Promise(resolve => {
                 const sponsor = agreement.published.sponsor;
                 const body = doc.createElement('div');
                 body.className = 'agreement-mint';
-                body.innerHTML = `<p class="agreement-panel-meta">${esc(t('agreement.chain.mint.intro', 'Minting commits this agreement’s CID to Solana at its sponsor’s address. Its lens attests the decision; executing it then releases the escrow to the payout account.'))}</p>`
+                body.innerHTML = `<p class="agreement-panel-meta">${esc(t('agreement.chain.mint.intro', 'Minting commits this agreement’s CID to {{chain}} at its sponsor’s address. Its lens attests the decision; executing it then releases the escrow to the payout account.', { chain: CHAIN_NAME[family] }))}</p>`
                     + '<dl class="agreement-panel-facts">'
                     + `<div><dt>${esc(t('agreement.chain.facts.lens', 'Lens'))}</dt><dd>${lensSummaryHtml({ members, threshold: lens.lensThreshold, sponsor })}</dd></div>`
                     + `<div><dt>${esc(t('agreement.chain.facts.deadline', 'Deadline'))}</dt><dd>${esc(agreement.deadline ? format().formatDateTime(agreement.deadline) : t('agreement.chain.noDeadline', 'None'))}</dd></div>`
                     + '</dl>'
-                    + `<label class="agreement-mint__field"><span>${esc(t('agreement.chain.mint.required', 'Escrow needed to execute (SOL)'))}</span>`
+                    + `<label class="agreement-mint__field"><span>${esc(t('agreement.chain.mint.required', 'Escrow needed to execute ({{unit}})', { unit: bridge.native.symbol }))}</span>`
                     + '<input type="text" inputmode="decimal" autocomplete="off" data-agreement-mint-required value="0"></label>'
                     + `<p class="agreement-panel-hint">${esc(t('agreement.chain.mint.requiredHint', 'Execution waits until the escrow holds this much; 0 needs none. The sponsor funds the escrow after minting.'))}</p>`
                     + `<label class="agreement-mint__field"><span>${esc(t('agreement.chain.mint.payout', 'Payout account'))}</span>`
@@ -1853,17 +1886,17 @@
                             onClick: api => {
                                 const error = body.querySelector('[data-agreement-mint-error]');
                                 const typed = format().parseDecimal(body.querySelector('[data-agreement-mint-required]').value);
-                                const requiredLamports = typed === null ? 0n : bridgeApi().lamportsFromSol(typed, { allowZero: true });
+                                const required = typed === null ? 0n : bridge.fromNative(typed, { allowZero: true });
                                 const payout = body.querySelector('[data-agreement-mint-payout]').value.trim();
-                                const problem = requiredLamports === null
-                                    ? t('agreement.chain.errors.amount', 'Enter an amount of SOL, such as 0.5.')
-                                    : (!win.LensCore.isBase58Pubkey(payout) ? t('agreement.chain.errors.payout', 'The payout account must be a Solana address.') : null);
+                                const problem = required === null
+                                    ? t('agreement.chain.errors.amount', 'Enter an amount of {{unit}}, such as 0.5.', { unit: bridge.native.symbol })
+                                    : (win.LensCore.keyFamily(payout) !== family ? t('agreement.chain.errors.payout', 'The payout account must be a {{chain}} address.', { chain: CHAIN_NAME[family] }) : null);
                                 if (problem) {
                                     error.textContent = problem;
                                     error.hidden = false;
                                     return;
                                 }
-                                finish({ requiredLamports, payout });
+                                finish({ required, payout });
                                 api.close('mint');
                             }
                         }
@@ -1929,7 +1962,8 @@
             const agreement = state.agreement;
             if (!agreement || !agreement.published) return;
             const lens = mintLensesOf(agreement);
-            const terms = agreement.rule?.electorate === 'investors' ? { requiredLamports: 0n, payout: agreement.published.sponsor } : await askMintTerms(agreement, lens);
+            const terms = agreement.rule?.electorate === 'investors' ? { required: 0n, payout: agreement.published.sponsor } : await askMintTerms(agreement, lens);
+            const bridge = bridgeOn(agreement);
             if (!terms || state.id !== id) return;
             const subject = state.readOnlyAgreement || id;
             await runChain('mint', async (onStatus, phase) => {
@@ -1945,10 +1979,10 @@
                     await win.AgreementSync.pinWithOwnKey(subject, key.jwt, { onProgress: progress => phase('pinningOwnKey', progress) });
                 }
                 phase('preparing');
-                const minted = await win.AgreementBridge.mint({ agreement, lenses: lens.lenses, lensThreshold: lens.lensThreshold, requiredLamports: terms.requiredLamports, payout: terms.payout, onStatus });
+                const minted = await bridge.mint({ agreement, lenses: lens.lenses, lensThreshold: lens.lensThreshold, required: terms.required, payout: terms.payout, onStatus });
                 phase('indexing');
                 try {
-                    await win.AgreementSync.recordOnchain(subject, { chain: 'solana', cluster: minted.cluster, account: minted.account, signature: minted.signature });
+                    await win.AgreementSync.recordOnchain(subject, bridge.pointerOf(minted, minted.signature));
                     // Input parcels whose id cannot seed an anchor are named; the mint itself went through.
                     const skipped = (minted.inputAnchors?.skipped || []).map(row => row.parcelId);
                     if (skipped.length) notice(t('agreement.chain.anchorsSkipped', 'Agreement minted. No anchor could be minted for these input parcels, because their ids are longer than an anchor allows: {{parcels}}', { parcels: skipped.join(', ') }), 'warning', 9000);
@@ -1983,23 +2017,26 @@
             if (!agreement || !value) return;
             const intent = win.ApprovalLink?.parse(win.location);
             const requestedAmount = intent?.target === agreement.published?.cid ? intent.params.amount : null;
-            const lacking = value.requiredLamports > value.escrowLamports ? value.requiredLamports - value.escrowLamports : 0n;
-            const readLamports = text => {
+            const family = familyOf(agreement);
+            const bridge = bridgeOn(agreement);
+            const { escrow, required } = bridge.amountsOf(value);
+            const lacking = required > escrow ? required - escrow : 0n;
+            const readAmount = text => {
                 const typed = format().parseDecimal(text);
-                return typed === null ? null : bridgeApi().lamportsFromSol(typed);
+                return typed === null ? null : bridge.fromNative(typed);
             };
-            const answer = await win.CbDialog.prompt(t('agreement.chain.fundPrompt', 'How much SOL should the escrow receive from the sponsor’s wallet?'), {
+            const answer = await win.CbDialog.prompt(t('agreement.chain.fundPrompt', 'How much {{unit}} should the escrow receive from the sponsor’s wallet?', { unit: bridge.native.symbol }), {
                 title: t('agreement.chain.actions.fund', 'Fund'),
-                defaultValue: requestedAmount || (lacking > 0n ? format().formatNumber(bridgeApi().solOf(lacking), { maxFractionDigits: 9 }) : ''),
+                defaultValue: requestedAmount || (lacking > 0n ? format().formatNumber(bridge.toNative(lacking), { maxFractionDigits: 9 }) : ''),
                 placeholder: format().formatNumber(0.5, { maxFractionDigits: 1 }),
                 okText: t('agreement.chain.actions.fund', 'Fund'),
-                validate: text => readLamports(text) !== null
+                validate: text => readAmount(text) !== null
             });
             if (answer === null || state.id !== id) return;
-            const lamports = readLamports(answer);
+            const amount = readAmount(answer);
             await runChain('fund', async onStatus => {
-                await win.AgreementBridge.fund({ agreement, lamports, onStatus });
-                notice(t('agreement.chain.funded', 'The escrow received {{amount}}.', { amount: solText(lamports) }));
+                await bridge.fund({ agreement, amount, onStatus });
+                notice(t('agreement.chain.funded', 'The escrow received {{amount}}.', { amount: nativeText(family, amount) }));
             });
         }
 
@@ -2009,7 +2046,7 @@
             if (!agreement) return;
             await runChain('confirm-funding', async onStatus => {
                 await ensureBoostScripts();
-                await win.AgreementBridge.confirmFunding({ agreement, onStatus });
+                await bridgeOn(agreement).confirmFunding({ agreement, onStatus });
                 notice(t('agreement.chain.fundingConfirmed', 'Funding target confirmed on chain.'));
             });
         }
@@ -2020,7 +2057,7 @@
             const attestation = state.chain && state.chain.attestation;
             if (!agreement || !attestation) return;
             await runChain('attest', async onStatus => {
-                await win.AgreementBridge.attest({ agreement, attestation, onStatus });
+                await bridgeOn(agreement).attest({ agreement, attestation, onStatus });
                 notice(t('agreement.chain.attested', 'Decision recorded: the rule is satisfied.'));
             });
         }
@@ -2030,7 +2067,7 @@
             const agreement = state.agreement;
             if (!agreement) return;
             await runChain('execute', async onStatus => {
-                await win.AgreementBridge.execute({ agreement, onStatus });
+                await bridgeOn(agreement).execute({ agreement, onStatus });
                 notice(agreement.rule?.electorate === 'investors' ? t('agreement.funding.executed', 'Agreement executed. Contributions can be released to the developer.')
                     : t('agreement.chain.executed', 'Agreement executed: the escrow went to its payout account.'));
             });
@@ -2073,11 +2110,12 @@
         // Agreement record: everything about this agreement on one page, to read, print or save as PDF.
         async function openAgreementRecord(agreement = state.readOnlyAgreement || state.agreement, value = state.chain?.value || null) {
             if (!agreement) return;
-            const minted = !!win.AgreementBridge?.onchainRef(agreement);
+            const bridge = bridgeOn(agreement);
+            const minted = !!bridge?.onchainRef(agreement);
             // A minted agreement's account, read now when the panel has not read it yet.
             const readValue = async () => {
                 if (value || !minted) return value;
-                try { return await win.AgreementBridge.read(agreement); } catch (error) {
+                try { return await bridge.read(agreement); } catch (error) {
                     console.warn(`[${new Date().toISOString()}] [AgreementPanel] the record could not read the chain account`, error);
                     return null;
                 }
@@ -2128,21 +2166,24 @@
             if (!agreement || !value) return;
             const crowdfunding = agreement.rule?.electorate === 'investors';
             const completes = (value.lensConfirmed || []).length + 1 >= value.lensThreshold;
-            const parts = [t('agreement.chain.confirmMember.intro', 'Confirm “{{title}}” as a lens member? Your wallet signs one Solana transaction that records your decision for agreement {{cid}}.',
-                { title: agreement.title || shortKey(agreement.published?.cid || ''), cid: shortKey(agreement.published?.cid || '') })];
+            const family = familyOf(agreement);
+            const parts = [t('agreement.chain.confirmMember.intro', 'Confirm “{{title}}” as a lens member? Your wallet signs one {{chain}} transaction that records your decision for agreement {{cid}}.',
+                { title: agreement.title || shortKey(agreement.published?.cid || ''), cid: shortKey(agreement.published?.cid || ''), chain: CHAIN_NAME[family] })];
             parts.push(completes
                 ? (crowdfunding
                     ? t('agreement.chain.confirmMember.completesRound', 'Yours is the last confirmation needed: once the funding target is confirmed, the same transaction executes the round and releases the contributions to the developer’s payout wallet.')
                     : t('agreement.chain.confirmMember.completes', 'Yours is the last confirmation needed: the same transaction executes the agreement when its escrow is funded.'))
                 : t('agreement.chain.confirmMember.partial', '{{more}} more lens confirmation(s) are needed after yours before it can execute.', { more: value.lensThreshold - (value.lensConfirmed || []).length - 1 }));
-            parts.push(t('agreement.chain.confirmMember.cost', 'The first decision of a wallet also registers its decision record on Solana; the wallet pays a small devnet SOL fee and rent.'));
+            parts.push(family === 'evm'
+                ? t('agreement.chain.confirmMember.costEvm', 'The wallet pays a small {{chain}} transaction fee in ETH.', { chain: bridgeOn(agreement).networkName(bridgeOn(agreement).onchainRef(agreement)) })
+                : t('agreement.chain.confirmMember.cost', 'The first decision of a wallet also registers its decision record on Solana; the wallet pays a small devnet SOL fee and rent.'));
             const confirmed = await win.CbDialog.confirm(parts.join('\n\n'), {
                 okText: t('agreement.chain.actions.confirmMember', 'Confirm as lens member'),
                 cancelText: t('agreement.chain.keep', 'Keep it')
             });
             if (!confirmed || state.id !== id) return;
             await runChain('confirm-member', async onStatus => {
-                const done = await win.AgreementBridge.confirmAsMember({ agreement, onStatus });
+                const done = await bridgeOn(agreement).confirmAsMember({ agreement, onStatus });
                 notice(done.released ? t('agreement.chain.memberReleased', 'Confirmed: the round executed and its contributions went to the developer.')
                     : done.executed ? t('agreement.chain.memberExecuted', 'Confirmed: the agreement executed.')
                         : t('agreement.chain.memberConfirmed', 'Your confirmation is recorded on chain.'));
@@ -2163,7 +2204,7 @@
             });
             if (!confirmed || state.id !== id) return;
             await runChain('cancel', async onStatus => {
-                await win.AgreementBridge.cancel({ agreement, onStatus });
+                await bridgeOn(agreement).cancel({ agreement, onStatus });
                 notice(crowdfunding ? t('agreement.funding.refundsOpen', 'Investors can now reclaim their USDC.')
                     : t('agreement.chain.cancelled', 'Agreement cancelled; the escrow returned to the sponsor.'));
             });
@@ -2174,7 +2215,7 @@
             const agreement = state.agreement;
             if (!agreement) return;
             await runChain('expire', async onStatus => {
-                await win.AgreementBridge.expire({ agreement, onStatus });
+                await bridgeOn(agreement).expire({ agreement, onStatus });
                 notice(agreement.rule?.electorate === 'investors' ? t('agreement.funding.refundsOpen', 'Investors can now reclaim their USDC.')
                     : t('agreement.chain.expired', 'Agreement expired; the escrow returned to the sponsor.'));
             });
@@ -2441,7 +2482,7 @@
             refresh();
         }
 
-        // Connecting, switching or disconnecting the Solana wallet changes who may act on chain.
+        // Connecting, switching or disconnecting a Solana or an Ethereum wallet changes who may act on chain.
         function onWalletChange() {
             if (!isOpen() || !state.agreement || !state.agreement.published) return;
             renderPanel();
@@ -2453,6 +2494,10 @@
             store().subscribe(onStoreChange);
             if (win.LiveParcelFabric && typeof win.LiveParcelFabric.subscribe === 'function') win.LiveParcelFabric.subscribe(onFabricChange);
             if (win.solanaWalletManager && typeof win.solanaWalletManager.on === 'function') win.solanaWalletManager.on('stateChanged', onWalletChange);
+            if (win.walletManager && typeof win.walletManager.on === 'function') {
+                win.walletManager.on('stateChanged', onWalletChange);
+                win.walletManager.on('chainChanged', onWalletChange);
+            }
             state.wired = true;
         }
 

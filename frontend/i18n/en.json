@@ -8596,7 +8596,7 @@
             "release": "Release USDC to the developer",
             "mismatch": "The funding terms differ from the published agreement.",
             "devnet": "Switch to Solana devnet for this funding round.",
-            "usdcOnly": "Use Contribute to fund this agreement with devnet USDC.",
+            "usdcOnly": "Use Contribute to fund this agreement with USDC.",
             "refundBatch": "Reclaim {{batch}} of {{count}} contributions",
             "apartmentsSolana": "Apartment rounds run on Solana: connect a Solana developer wallet."
         },
@@ -8915,7 +8915,9 @@
                 "noLensThreshold": "An agreement without a lens has no confirmation threshold.",
                 "apartmentsNeedLens": "An apartment round needs at least one lens member to qualify buyers.",
                 "threshold": "Choose how many lens members must confirm: from 1 to the number of lens members.",
-                "chain": "All lens members must be on the same chain as the developer wallet: all Solana keys or all EVM addresses."
+                "chain": "All lens members must be on the same chain as the developer wallet: all Solana keys or all EVM addresses.",
+                "solanaLensEvmSponsor": "The lens names Solana keys, but the sponsor is an Ethereum wallet: an agreement on Base names EVM addresses.",
+                "evmLensSolanaSponsor": "The lens names EVM addresses, but the sponsor is a Solana wallet: an agreement on Solana names Solana keys."
             }
         },
         "record": {
@@ -8934,7 +8936,7 @@
             "parcel": "Parcel",
             "to": "To",
             "confirmations": "Lens confirmations",
-            "account": "Solana account",
+            "account": "Chain record",
             "contract": "Investor contract",
             "apartments": "Apartments offered",
             "notMinted": "Not minted.",
@@ -8948,11 +8950,12 @@
         "chain": {
             "heading": "On chain",
             "confirmMember": {
-                "intro": "Confirm “{{title}}” as a lens member? Your wallet signs one Solana transaction that records your decision for agreement {{cid}}.",
+                "intro": "Confirm “{{title}}” as a lens member? Your wallet signs one {{chain}} transaction that records your decision for agreement {{cid}}.",
                 "completesRound": "Yours is the last confirmation needed: once the funding target is confirmed, the same transaction executes the round and releases the contributions to the developer’s payout wallet.",
                 "completes": "Yours is the last confirmation needed: the same transaction executes the agreement when its escrow is funded.",
                 "partial": "{{more}} more lens confirmation(s) are needed after yours before it can execute.",
-                "cost": "The first decision of a wallet also registers its decision record on Solana; the wallet pays a small devnet SOL fee and rent."
+                "cost": "The first decision of a wallet also registers its decision record on Solana; the wallet pays a small devnet SOL fee and rent.",
+                "costEvm": "The wallet pays a small {{chain}} transaction fee in ETH."
             },
             "memberReleased": "Confirmed: the round executed and its contributions went to the developer.",
             "memberExecuted": "Confirmed: the agreement executed.",
@@ -8960,13 +8963,12 @@
             "fundingConfirmed": "Funding target confirmed on chain.",
             "fundingTargetMet": "{{target}} USDC, confirmed on chain",
             "fundingTargetOpen": "{{target}} USDC, not yet confirmed",
-            "cluster": "Solana {{cluster}}",
-            "notMinted": "Not minted. Minting commits this agreement to Solana at its sponsor’s address; its lens then attests the decision, and executing it releases the escrow.",
+            "notMinted": "Not minted. Minting commits this agreement to {{chain}} at its sponsor’s address; its lens then attests the decision, and executing it releases the escrow.",
             "bindingExecutionNote": "On-chain execution records settlement and pays the configured escrow. Legal registration and construction are separate.",
             "nonBinding": "A vote is not minted; its decisions are counted off-chain.",
             "reading": "Reading the chain…",
             "readFailed": "The chain account could not be read: {{reason}}",
-            "missing": "The account is not on Solana {{cluster}}.",
+            "missing": "The agreement is not recorded on {{network}}.",
             "escrowOf": "{{escrow}} of {{required}}",
             "escrowNoneRequired": "{{escrow}} (none required)",
             "noDeadline": "None",
@@ -9020,14 +9022,14 @@
                 "expire": "Expire"
             },
             "hints": {
-                "youAreMember": "Your wallet is one of this agreement’s lens members. Confirming records your decision on Solana; when it is the last confirmation needed, the same transaction executes the agreement.",
-                "noSponsor": "It was proposed without a sponsor wallet, so it cannot be minted. Propose it again with a Solana wallet connected: that is a new agreement, with its own link and decisions.",
-                "connectSponsor": "Connect the sponsor’s Solana wallet ({{sponsor}}) to mint it.",
+                "youAreMember": "Your wallet is one of this agreement’s lens members. Confirming records your decision on {{chain}}; when it is the last confirmation needed, the same transaction executes the agreement.",
+                "noSponsor": "It was proposed without a sponsor wallet, so it cannot be minted. Propose it again with a wallet connected: that is a new agreement, with its own link and decisions.",
+                "connectSponsor": "Connect the sponsor’s {{wallet}} wallet ({{sponsor}}) to mint it.",
                 "notSponsor": "Only the sponsor’s wallet ({{sponsor}}) can mint it; the connected wallet is {{wallet}}.",
                 "noRuleLens": "Its decision rule names no lens member, so no lens can attest its decision.",
                 "noConfiguredLens": "Choose a lens member in the lens settings: it attests the vote count.",
                 "deadlinePassed": "Its deadline has passed.",
-                "connectWallet": "Connect a Solana wallet to act on it.",
+                "connectWallet": "Connect a {{wallet}} wallet to act on it.",
                 "awaitingLens": "Waiting for its lens to attest the decision.",
                 "attested": "A lens member has attested the decision: record it on chain.",
                 "lensProgress": "{{done}} of {{needed}} lens confirmations recorded.",
@@ -9036,8 +9038,8 @@
             },
             "mint": {
                 "title": "Mint the agreement",
-                "intro": "Minting commits this agreement’s CID to Solana at its sponsor’s address. Its lens attests the decision; executing it then releases the escrow to the payout account.",
-                "required": "Escrow needed to execute (SOL)",
+                "intro": "Minting commits this agreement’s CID to {{chain}} at its sponsor’s address. Its lens attests the decision; executing it then releases the escrow to the payout account.",
+                "required": "Escrow needed to execute ({{unit}})",
                 "requiredHint": "Execution waits until the escrow holds this much; 0 needs none. The sponsor funds the escrow after minting.",
                 "payout": "Payout account",
                 "payoutHint": "Receives the whole escrow when the agreement executes."
@@ -9046,7 +9048,7 @@
             "mintedNotIndexed": "Agreement minted, but the server did not record it: {{reason}}",
             "anchorsSkipped": "Agreement minted. No anchor could be minted for these input parcels, because their ids are longer than an anchor allows: {{parcels}}",
             "reproposed": "Proposed again as a new agreement. Its link is copied.",
-            "fundPrompt": "How much SOL should the escrow receive from the sponsor’s wallet?",
+            "fundPrompt": "How much {{unit}} should the escrow receive from the sponsor’s wallet?",
             "funded": "The escrow received {{amount}}.",
             "attested": "Decision recorded: the rule is satisfied.",
             "executed": "Agreement executed: the escrow went to its payout account.",
@@ -9060,8 +9062,8 @@
                 "chainTime": "The chain’s time could not be read; try again.",
                 "decisionsUnavailable": "The signed decisions could not be read; try again.",
                 "memberRefused": "You cannot confirm this agreement yet: {{reason}}",
-                "amount": "Enter an amount of SOL, such as 0.5.",
-                "payout": "The payout account must be a Solana address.",
+                "amount": "Enter an amount of {{unit}}, such as 0.5.",
+                "payout": "The payout account must be a {{chain}} address.",
                 "web3Unavailable": "The Solana library could not be loaded.",
                 "walletRequired": "Connect a Solana wallet first.",
                 "walletChanged": "Connect the wallet shown in the reservation.",
@@ -9091,7 +9093,25 @@
                 "cidMismatch": "The chain account holds a different agreement, so the server did not record the mint.",
                 "accountNotSeen": "The server does not see the agreement’s account on chain yet. Open the agreement again later to send it.",
                 "clusterUnsupported": "The server records agreements minted on Solana devnet only.",
-                "indexRefused": "The server did not record the mint: {{reason}}"
+                "indexRefused": "The server did not record the mint: {{reason}}",
+                "anyWalletRequired": "Connect a Solana or an Ethereum wallet first.",
+                "ethersUnavailable": "The Ethereum library could not be loaded.",
+                "noEvmContract": "The agreement contract is not deployed on {{chain}}.",
+                "noRpc": "No RPC is configured for {{chain}}.",
+                "evmWalletRequired": "Connect an Ethereum wallet first.",
+                "wrongChain": "Switch the wallet to {{chain}}.",
+                "rejected": "The wallet declined the transaction.",
+                "reverted": "The transaction failed on chain.",
+                "recordMismatch": "The chain record at {{key}} is another agreement’s.",
+                "evmRecordMissing": "The agreement is not recorded on {{chain}}.",
+                "noUsdc": "No USDC is configured on {{chain}}.",
+                "payoutInvalid": "The payout must be an EVM address."
+            },
+            "sponsorChoice": {
+                "title": "Which chain?",
+                "message": "A Solana and an Ethereum wallet are both connected. The wallet that sponsors this agreement puts it on its chain.",
+                "solana": "Solana ({{key}})",
+                "evm": "Base ({{key}})"
             }
         },
         "minted": {

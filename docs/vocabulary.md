@@ -178,7 +178,7 @@ The agreement recipient role `{kind: 'proposer'}`, independent of input-land own
 
 ### Sponsor
 
-The wallet named in a published agreement that creates its chain account and controls sponsor-only funding and cancellation actions. The sponsor is not automatically the owner of its input land or the recipient of every output.
+The wallet named in a published agreement that creates its chain account and controls sponsor-only funding and cancellation actions. The sponsor's chain is the agreement's chain: a Solana key mints on Solana, an EVM address on Base, and the lens names wallets of that chain. Proposing takes the one connected wallet as sponsor and asks which when a Solana and an Ethereum wallet are both connected. The sponsor is not automatically the owner of its input land or the recipient of every output.
 
 ### Agreement currentness
 

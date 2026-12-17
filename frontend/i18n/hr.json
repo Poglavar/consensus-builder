@@ -8642,7 +8642,7 @@
             "release": "Prenesi USDC nositelju projekta",
             "mismatch": "Uvjeti financiranja razlikuju se od objavljenog sporazuma.",
             "devnet": "Za ovo financiranje odaberi Solana devnet.",
-            "usdcOnly": "Odaberi Uplati za financiranje sporazuma USDC-om na devnetu.",
+            "usdcOnly": "Odaberi Uplati za financiranje sporazuma USDC-om.",
             "refundBatch": "Preuzmi povrat za {{batch}} od {{count}} uplata",
             "apartmentsSolana": "Krugovi za stanove odvijaju se na Solani: poveži Solana novčanik nositelja projekta."
         },
@@ -8966,7 +8966,9 @@
                 "noLensThreshold": "Sporazum bez leće nema prag potvrda.",
                 "apartmentsNeedLens": "Krug sa stanovima treba barem jednog člana leće koji odobrava kupce.",
                 "threshold": "Odaberite koliko članova leće mora potvrditi: od 1 do broja članova leće.",
-                "chain": "Svi članovi leće moraju biti na istom lancu kao novčanik nositelja projekta: svi Solana ključevi ili sve EVM adrese."
+                "chain": "Svi članovi leće moraju biti na istom lancu kao novčanik nositelja projekta: svi Solana ključevi ili sve EVM adrese.",
+                "solanaLensEvmSponsor": "Leća navodi Solana ključeve, a investitor je Ethereum novčanik: sporazum na mreži Base navodi EVM adrese.",
+                "evmLensSolanaSponsor": "Leća navodi EVM adrese, a investitor je Solana novčanik: sporazum na mreži Solana navodi Solana ključeve."
             }
         },
         "record": {
@@ -8985,7 +8987,7 @@
             "parcel": "Čestica",
             "to": "Kome",
             "confirmations": "Potvrde leće",
-            "account": "Solana račun",
+            "account": "Zapis na lancu",
             "contract": "Ugovor za ulagače",
             "apartments": "Ponuđeni stanovi",
             "notMinted": "Nije kovan.",
@@ -8999,11 +9001,12 @@
         "chain": {
             "heading": "Na lancu",
             "confirmMember": {
-                "intro": "Potvrditi „{{title}}” kao član leće? Vaš novčanik potpisuje jednu Solana transakciju koja bilježi vašu odluku o sporazumu {{cid}}.",
+                "intro": "Potvrditi „{{title}}” kao član leće? Vaš novčanik potpisuje jednu transakciju na mreži {{chain}} koja bilježi vašu odluku o sporazumu {{cid}}.",
                 "completesRound": "Vaša je posljednja potrebna potvrda: kad je cilj financiranja potvrđen, ista transakcija izvršava krug i isplaćuje uplate na novčanik investitora.",
                 "completes": "Vaša je posljednja potrebna potvrda: ista transakcija izvršava sporazum kad je njegov depozit uplaćen.",
                 "partial": "Nakon vaše potrebno je još {{more}} potvrda leće prije izvršenja.",
-                "cost": "Prva odluka novčanika ujedno registrira njegov zapis odluka na Solani; novčanik plaća malu naknadu i najam u devnet SOL-u."
+                "cost": "Prva odluka novčanika ujedno registrira njegov zapis odluka na Solani; novčanik plaća malu naknadu i najam u devnet SOL-u.",
+                "costEvm": "Novčanik plaća malu naknadu za transakciju na mreži {{chain}} u ETH-u."
             },
             "memberReleased": "Potvrđeno: krug je izvršen i uplate su otišle investitoru.",
             "memberExecuted": "Potvrđeno: sporazum je izvršen.",
@@ -9011,13 +9014,12 @@
             "fundingConfirmed": "Cilj financiranja potvrđen je na lancu.",
             "fundingTargetMet": "{{target}} USDC, potvrđeno na lancu",
             "fundingTargetOpen": "{{target}} USDC, još nije potvrđeno",
-            "cluster": "Solana {{cluster}}",
-            "notMinted": "Nije iskovan. Kovanjem se ovaj sporazum upisuje na Solanu na adresi njegova investitora; njegova leća zatim potvrđuje odluku, a izvršenjem se oslobađa polog.",
+            "notMinted": "Nije iskovan. Kovanjem se ovaj sporazum upisuje na mrežu {{chain}} na adresi njegova investitora; njegova leća zatim potvrđuje odluku, a izvršenjem se oslobađa polog.",
             "bindingExecutionNote": "Izvršenje na lancu bilježi namirenje i isplaćuje ugovoreni polog. Pravni upis i gradnja zasebni su postupci.",
             "nonBinding": "Glasanje se ne kuje; njegove se odluke broje izvan lanca.",
             "reading": "Čitanje lanca…",
             "readFailed": "Račun na lancu nije bilo moguće pročitati: {{reason}}",
-            "missing": "Račun ne postoji na mreži Solana {{cluster}}.",
+            "missing": "Sporazum nije zabilježen na mreži {{network}}.",
             "escrowOf": "{{escrow}} od {{required}}",
             "escrowNoneRequired": "{{escrow}} (nije potreban)",
             "noDeadline": "Nema",
@@ -9071,14 +9073,14 @@
                 "expire": "Označi kao istekao"
             },
             "hints": {
-                "youAreMember": "Vaš novčanik je jedan od članova leće ovog sporazuma. Potvrda bilježi vašu odluku na Solani; ako je to posljednja potrebna potvrda, ista transakcija izvršava sporazum.",
-                "noSponsor": "Predložen je bez novčanika investitora pa se ne može iskovati. Predložite ga ponovno s povezanim Solana novčanikom: to je novi sporazum, s vlastitim linkom i odlukama.",
-                "connectSponsor": "Povežite Solana novčanik investitora ({{sponsor}}) da biste ga iskovali.",
+                "youAreMember": "Vaš novčanik je jedan od članova leće ovog sporazuma. Potvrda bilježi vašu odluku na mreži {{chain}}; ako je to posljednja potrebna potvrda, ista transakcija izvršava sporazum.",
+                "noSponsor": "Predložen je bez novčanika investitora pa se ne može iskovati. Predložite ga ponovno s povezanim novčanikom: to je novi sporazum, s vlastitim linkom i odlukama.",
+                "connectSponsor": "Povežite {{wallet}} novčanik investitora ({{sponsor}}) da biste ga iskovali.",
                 "notSponsor": "Iskovati ga može samo novčanik investitora ({{sponsor}}); povezan je novčanik {{wallet}}.",
                 "noRuleLens": "Njegovo pravilo odlučivanja ne navodi nijednog člana leće pa nijedna leća ne može potvrditi njegovu odluku.",
                 "noConfiguredLens": "Odaberite člana leće u postavkama leće: on potvrđuje broj glasova.",
                 "deadlinePassed": "Njegov rok je istekao.",
-                "connectWallet": "Za radnje na ovom sporazumu povežite Solana novčanik.",
+                "connectWallet": "Za radnje na ovom sporazumu povežite {{wallet}} novčanik.",
                 "awaitingLens": "Čeka se da njegova leća potvrdi odluku.",
                 "attested": "Član leće potvrdio je odluku: zabilježite je na lancu.",
                 "lensProgress": "Zabilježeno je {{done}} od {{needed}} potvrda leće.",
@@ -9087,8 +9089,8 @@
             },
             "mint": {
                 "title": "Iskuj sporazum",
-                "intro": "Kovanjem se CID ovog sporazuma upisuje na Solanu na adresi njegova investitora. Njegova leća potvrđuje odluku; izvršenjem se zatim polog isplaćuje na račun za isplatu.",
-                "required": "Polog potreban za izvršenje (SOL)",
+                "intro": "Kovanjem se CID ovog sporazuma upisuje na mrežu {{chain}} na adresi njegova investitora. Njegova leća potvrđuje odluku; izvršenjem se zatim polog isplaćuje na račun za isplatu.",
+                "required": "Polog potreban za izvršenje ({{unit}})",
                 "requiredHint": "Izvršenje čeka dok polog ne dosegne ovaj iznos; 0 znači da polog nije potreban. Investitor uplaćuje polog nakon kovanja.",
                 "payout": "Račun za isplatu",
                 "payoutHint": "Prima cijeli polog kad se sporazum izvrši."
@@ -9097,7 +9099,7 @@
             "mintedNotIndexed": "Sporazum je iskovan, ali ga poslužitelj nije zabilježio: {{reason}}",
             "anchorsSkipped": "Sporazum je iskovan. Za ove ulazne čestice sidro se nije moglo iskovati jer su im oznake dulje nego što sidro dopušta: {{parcels}}",
             "reproposed": "Ponovno predložen kao novi sporazum. Njegov link je kopiran.",
-            "fundPrompt": "Koliko SOL-a treba uplatiti na polog iz novčanika investitora?",
+            "fundPrompt": "Koliko {{unit}} treba uplatiti na polog iz novčanika investitora?",
             "funded": "Na polog je uplaćeno {{amount}}.",
             "attested": "Odluka je zabilježena: pravilo je zadovoljeno.",
             "executed": "Sporazum je izvršen: polog je isplaćen na njegov račun za isplatu.",
@@ -9111,8 +9113,8 @@
                 "chainTime": "Vrijeme lanca nije se moglo pročitati; pokušajte ponovno.",
                 "decisionsUnavailable": "Potpisane odluke nisu se mogle pročitati; pokušajte ponovno.",
                 "memberRefused": "Ovaj sporazum još ne možete potvrditi: {{reason}}",
-                "amount": "Unesite iznos u SOL-u, npr. 0,5.",
-                "payout": "Račun za isplatu mora biti Solana adresa.",
+                "amount": "Unesite iznos u {{unit}}, npr. 0,5.",
+                "payout": "Račun za isplatu mora biti adresa na mreži {{chain}}.",
                 "web3Unavailable": "Solana biblioteku nije bilo moguće učitati.",
                 "walletRequired": "Najprije povežite Solana novčanik.",
                 "walletChanged": "Povežite novčanik naveden u rezervaciji.",
@@ -9142,7 +9144,25 @@
                 "cidMismatch": "Račun na lancu sadrži drugi sporazum pa poslužitelj nije zabilježio kovanje.",
                 "accountNotSeen": "Poslužitelj još ne vidi račun sporazuma na lancu. Kasnije ponovno otvorite sporazum da biste ga poslali.",
                 "clusterUnsupported": "Poslužitelj bilježi samo sporazume iskovane na Solana devnetu.",
-                "indexRefused": "Poslužitelj nije zabilježio kovanje: {{reason}}"
+                "indexRefused": "Poslužitelj nije zabilježio kovanje: {{reason}}",
+                "anyWalletRequired": "Najprije povežite Solana ili Ethereum novčanik.",
+                "ethersUnavailable": "Ethereum biblioteka nije se mogla učitati.",
+                "noEvmContract": "Ugovor za sporazume nije postavljen na mreži {{chain}}.",
+                "noRpc": "Za mrežu {{chain}} nije postavljen RPC.",
+                "evmWalletRequired": "Najprije povežite Ethereum novčanik.",
+                "wrongChain": "Prebacite novčanik na mrežu {{chain}}.",
+                "rejected": "Novčanik je odbio transakciju.",
+                "reverted": "Transakcija nije uspjela na lancu.",
+                "recordMismatch": "Zapis na lancu {{key}} pripada drugom sporazumu.",
+                "evmRecordMissing": "Sporazum nije zabilježen na mreži {{chain}}.",
+                "noUsdc": "Na mreži {{chain}} nije postavljen USDC.",
+                "payoutInvalid": "Isplata mora ići na EVM adresu."
+            },
+            "sponsorChoice": {
+                "title": "Koji lanac?",
+                "message": "Povezani su i Solana i Ethereum novčanik. Novčanik koji sponzorira ovaj sporazum upisuje ga na svoj lanac.",
+                "solana": "Solana ({{key}})",
+                "evm": "Base ({{key}})"
             }
         },
         "minted": {

@@ -7,7 +7,8 @@
 # LMSR_FACTORY, AGREEMENT_REPORTER, AGREEMENT_MARKETS) or, on localhost, listed in
 # frontend/contracts/addresses.json, and still has code and points at the same contracts.
 # Usage: scripts/deploy-agreement-markets.sh <localhost|baseSepolia>
-# Collateral: Circle's USDC on Base Sepolia; on localhost contracts/test/TestUSDC.sol.
+# Collateral: the chain's USDC (Circle's on Base Sepolia; on localhost the contracts/test/TestUSDC.sol that
+# scripts/deploy-agreement.sh records as USDC, deployed here when it is not there).
 # Only localhost addresses are written to frontend/contracts/addresses.json; a public deployment prints
 # its addresses, to be recorded deliberately once a frontend reads them.
 # The deployer key is DEPLOYER_PRIVATE_KEY in blockchain/.env (localhost uses anvil's first account);
@@ -98,7 +99,7 @@ has_code "$AGREEMENT" || { echo "no Agreement contract on chain $CHAIN_ID; run s
 echo "[$(stamp)] Agreement $AGREEMENT on chain $CHAIN_ID" >&2
 
 if [ -z "$COLLATERAL" ]; then
-    COLLATERAL=$(recorded COLLATERAL MarketCollateral)
+    COLLATERAL=$(recorded COLLATERAL USDC)
     if has_code "$COLLATERAL" && [ "$(cast call "$COLLATERAL" 'decimals()(uint8)' --rpc-url "$DEPLOY_RPC_URL")" = 6 ]; then
         echo "[$(stamp)] reusing TestUSDC $COLLATERAL" >&2
     else
@@ -140,7 +141,7 @@ fi
 
 SUMMARY=$(node -e '
 const [ct, factory, reporter, markets, collateral] = process.argv.slice(1);
-process.stdout.write(JSON.stringify({ ConditionalTokens: ct, LMSRMarketMakerFactory: factory, AgreementOutcomeReporter: reporter, AgreementMarkets: markets, MarketCollateral: collateral }));
+process.stdout.write(JSON.stringify({ ConditionalTokens: ct, LMSRMarketMakerFactory: factory, AgreementOutcomeReporter: reporter, AgreementMarkets: markets, USDC: collateral }));
 ' "$CONDITIONAL_TOKENS" "$LMSR_FACTORY" "$REPORTER" "$MARKETS" "$COLLATERAL")
 if [ "$NETWORK" = localhost ]; then
     # Merge, never overwrite: other chains' and the Solana entries stay as they are.

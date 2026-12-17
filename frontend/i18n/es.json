@@ -8623,7 +8623,7 @@
             "release": "Transferir los USDC al promotor",
             "mismatch": "Las condiciones difieren de las del acuerdo publicado.",
             "devnet": "Cambia a Solana devnet para esta ronda.",
-            "usdcOnly": "Pulsa Aportar para financiar este acuerdo con USDC de devnet.",
+            "usdcOnly": "Pulsa Aportar para financiar este acuerdo con USDC.",
             "refundBatch": "Recuperar {{batch}} de {{count}} aportaciones",
             "apartmentsSolana": "Las rondas de apartamentos funcionan en Solana: conecta una cartera de Solana del promotor."
         },
@@ -8943,7 +8943,9 @@
                 "noLensThreshold": "Un acuerdo sin lente no tiene umbral de confirmación.",
                 "apartmentsNeedLens": "Una ronda de apartamentos necesita al menos un miembro de la lente para calificar a los compradores.",
                 "threshold": "Elige cuántos miembros de la lente deben confirmar: de 1 al número de miembros de la lente.",
-                "chain": "Todos los miembros de la lente deben estar en la misma cadena que la cartera del promotor: todas claves de Solana o todas direcciones EVM."
+                "chain": "Todos los miembros de la lente deben estar en la misma cadena que la cartera del promotor: todas claves de Solana o todas direcciones EVM.",
+                "solanaLensEvmSponsor": "La lente nombra claves de Solana, pero el promotor es una billetera Ethereum: un acuerdo en Base nombra direcciones EVM.",
+                "evmLensSolanaSponsor": "La lente nombra direcciones EVM, pero el promotor es una billetera Solana: un acuerdo en Solana nombra claves de Solana."
             }
         },
         "record": {
@@ -8962,7 +8964,7 @@
             "parcel": "Parcela",
             "to": "Para",
             "confirmations": "Confirmaciones de la lente",
-            "account": "Cuenta de Solana",
+            "account": "Registro en la cadena",
             "contract": "Contrato del inversor",
             "apartments": "Apartamentos ofrecidos",
             "notMinted": "No acuñado.",
@@ -8976,11 +8978,12 @@
         "chain": {
             "heading": "En la cadena",
             "confirmMember": {
-                "intro": "¿Confirmar «{{title}}» como miembro de la lente? Su billetera firma una transacción de Solana que registra su decisión sobre el acuerdo {{cid}}.",
+                "intro": "¿Confirmar «{{title}}» como miembro de la lente? Su billetera firma una transacción de {{chain}} que registra su decisión sobre el acuerdo {{cid}}.",
                 "completesRound": "La suya es la última confirmación necesaria: una vez confirmado el objetivo de financiación, la misma transacción ejecuta la ronda y libera las aportaciones a la billetera de cobro del promotor.",
                 "completes": "La suya es la última confirmación necesaria: la misma transacción ejecuta el acuerdo cuando su depósito está financiado.",
                 "partial": "Después de la suya se necesitan {{more}} confirmación(es) más de la lente para poder ejecutarlo.",
-                "cost": "La primera decisión de una billetera también registra su registro de decisiones en Solana; la billetera paga una pequeña comisión y renta en SOL de devnet."
+                "cost": "La primera decisión de una billetera también registra su registro de decisiones en Solana; la billetera paga una pequeña comisión y renta en SOL de devnet.",
+                "costEvm": "La billetera paga una pequeña comisión de transacción de {{chain}} en ETH."
             },
             "memberReleased": "Confirmado: la ronda se ejecutó y sus aportaciones pasaron al promotor.",
             "memberExecuted": "Confirmado: el acuerdo se ejecutó.",
@@ -8988,13 +8991,12 @@
             "fundingConfirmed": "Objetivo de financiación confirmado en la cadena.",
             "fundingTargetMet": "{{target}} USDC, confirmado en la cadena",
             "fundingTargetOpen": "{{target}} USDC, aún sin confirmar",
-            "cluster": "Solana {{cluster}}",
-            "notMinted": "Sin acuñar. Acuñarlo registra este acuerdo en Solana en la dirección de su promotor; después su lente atestigua la decisión y, al ejecutarlo, se libera el depósito.",
+            "notMinted": "Sin acuñar. Acuñarlo registra este acuerdo en {{chain}} en la dirección de su promotor; después su lente atestigua la decisión y, al ejecutarlo, se libera el depósito.",
             "bindingExecutionNote": "La ejecución en la cadena registra la liquidación y paga el depósito configurado. La inscripción legal y la construcción son trámites distintos.",
             "nonBinding": "Una votación no se acuña; sus decisiones se cuentan fuera de la cadena.",
             "reading": "Leyendo la cadena…",
             "readFailed": "No se pudo leer la cuenta en la cadena: {{reason}}",
-            "missing": "La cuenta no está en Solana {{cluster}}.",
+            "missing": "El acuerdo no está registrado en {{network}}.",
             "escrowOf": "{{escrow}} de {{required}}",
             "escrowNoneRequired": "{{escrow}} (no se requiere)",
             "noDeadline": "Ninguno",
@@ -9048,14 +9050,14 @@
                 "expire": "Marcar como expirado"
             },
             "hints": {
-                "youAreMember": "Su billetera es uno de los miembros de la lente de este acuerdo. Al confirmar se registra su decisión en Solana; si es la última confirmación necesaria, la misma transacción ejecuta el acuerdo.",
-                "noSponsor": "Se propuso sin billetera del promotor, así que no se puede acuñar. Vuelve a proponerlo con una billetera Solana conectada: será un acuerdo nuevo, con su propio enlace y sus propias decisiones.",
-                "connectSponsor": "Conecta la billetera Solana del promotor ({{sponsor}}) para acuñarlo.",
+                "youAreMember": "Su billetera es uno de los miembros de la lente de este acuerdo. Al confirmar se registra su decisión en {{chain}}; si es la última confirmación necesaria, la misma transacción ejecuta el acuerdo.",
+                "noSponsor": "Se propuso sin billetera del promotor, así que no se puede acuñar. Vuelve a proponerlo con una billetera conectada: será un acuerdo nuevo, con su propio enlace y sus propias decisiones.",
+                "connectSponsor": "Conecta la billetera {{wallet}} del promotor ({{sponsor}}) para acuñarlo.",
                 "notSponsor": "Solo la billetera del promotor ({{sponsor}}) puede acuñarlo; la billetera conectada es {{wallet}}.",
                 "noRuleLens": "Su regla de decisión no nombra a ningún miembro de la lente, así que ninguna lente puede atestiguar su decisión.",
                 "noConfiguredLens": "Elige un miembro de la lente en los ajustes de la lente: atestigua el recuento de votos.",
                 "deadlinePassed": "Su plazo ya ha pasado.",
-                "connectWallet": "Conecta una billetera Solana para operar con este acuerdo.",
+                "connectWallet": "Conecta una billetera {{wallet}} para operar con este acuerdo.",
                 "awaitingLens": "Esperando a que su lente atestigüe la decisión.",
                 "attested": "Un miembro de la lente ha atestiguado la decisión: regístrala en la cadena.",
                 "lensProgress": "{{done}} de {{needed}} confirmaciones de la lente registradas.",
@@ -9064,8 +9066,8 @@
             },
             "mint": {
                 "title": "Acuñar el acuerdo",
-                "intro": "Acuñar registra el CID de este acuerdo en Solana en la dirección de su promotor. Su lente atestigua la decisión; al ejecutarlo, el depósito se libera a la cuenta beneficiaria.",
-                "required": "Depósito necesario para ejecutar (SOL)",
+                "intro": "Acuñar registra el CID de este acuerdo en {{chain}} en la dirección de su promotor. Su lente atestigua la decisión; al ejecutarlo, el depósito se libera a la cuenta beneficiaria.",
+                "required": "Depósito necesario para ejecutar ({{unit}})",
                 "requiredHint": "La ejecución espera hasta que el depósito tenga esta cantidad; 0 significa que no hace falta. El promotor aporta el depósito después de acuñar.",
                 "payout": "Cuenta beneficiaria",
                 "payoutHint": "Recibe todo el depósito cuando se ejecuta el acuerdo."
@@ -9074,7 +9076,7 @@
             "mintedNotIndexed": "Acuerdo acuñado, pero el servidor no lo registró: {{reason}}",
             "anchorsSkipped": "Acuerdo acuñado. No se pudo acuñar el ancla de estas parcelas de entrada porque sus identificadores son más largos de lo que admite un ancla: {{parcels}}",
             "reproposed": "Propuesto de nuevo como un acuerdo nuevo. Se ha copiado su enlace.",
-            "fundPrompt": "¿Cuánto SOL debe recibir el depósito desde la billetera del promotor?",
+            "fundPrompt": "¿Cuánto {{unit}} debe recibir el depósito desde la billetera del promotor?",
             "funded": "El depósito recibió {{amount}}.",
             "attested": "Decisión registrada: la regla se cumple.",
             "executed": "Acuerdo ejecutado: el depósito fue a su cuenta beneficiaria.",
@@ -9088,8 +9090,8 @@
                 "chainTime": "No se pudo leer la hora de la cadena; inténtelo de nuevo.",
                 "decisionsUnavailable": "No se pudieron leer las decisiones firmadas; inténtelo de nuevo.",
                 "memberRefused": "Todavía no puede confirmar este acuerdo: {{reason}}",
-                "amount": "Introduce una cantidad de SOL, por ejemplo 0,5.",
-                "payout": "La cuenta beneficiaria debe ser una dirección de Solana.",
+                "amount": "Introduce una cantidad de {{unit}}, por ejemplo 0,5.",
+                "payout": "La cuenta beneficiaria debe ser una dirección de {{chain}}.",
                 "web3Unavailable": "No se pudo cargar la biblioteca de Solana.",
                 "walletRequired": "Conecta primero una billetera Solana.",
                 "walletChanged": "Conecta la billetera indicada en la reserva.",
@@ -9119,7 +9121,25 @@
                 "cidMismatch": "La cuenta en la cadena contiene otro acuerdo, así que el servidor no registró la acuñación.",
                 "accountNotSeen": "El servidor aún no ve la cuenta del acuerdo en la cadena. Vuelve a abrir el acuerdo más tarde para enviarla.",
                 "clusterUnsupported": "El servidor solo registra acuerdos acuñados en Solana devnet.",
-                "indexRefused": "El servidor no registró la acuñación: {{reason}}"
+                "indexRefused": "El servidor no registró la acuñación: {{reason}}",
+                "anyWalletRequired": "Conecta primero una billetera Solana o Ethereum.",
+                "ethersUnavailable": "No se pudo cargar la biblioteca de Ethereum.",
+                "noEvmContract": "El contrato de acuerdos no está desplegado en {{chain}}.",
+                "noRpc": "No hay RPC configurado para {{chain}}.",
+                "evmWalletRequired": "Conecta primero una billetera Ethereum.",
+                "wrongChain": "Cambia la billetera a {{chain}}.",
+                "rejected": "La billetera rechazó la transacción.",
+                "reverted": "La transacción falló en la cadena.",
+                "recordMismatch": "El registro en la cadena {{key}} es de otro acuerdo.",
+                "evmRecordMissing": "El acuerdo no está registrado en {{chain}}.",
+                "noUsdc": "No hay USDC configurado en {{chain}}.",
+                "payoutInvalid": "El beneficiario debe ser una dirección EVM."
+            },
+            "sponsorChoice": {
+                "title": "¿Qué cadena?",
+                "message": "Hay conectadas una billetera Solana y una Ethereum. La billetera que patrocina este acuerdo lo registra en su cadena.",
+                "solana": "Solana ({{key}})",
+                "evm": "Base ({{key}})"
             }
         },
         "minted": {

@@ -2111,7 +2111,7 @@
             "release": "Transferir USDC para o promotor",
             "mismatch": "As condições de financiamento diferem das do acordo publicado.",
             "devnet": "Mude para a devnet da Solana para esta ronda.",
-            "usdcOnly": "Escolha Contribuir para financiar este acordo com USDC da devnet.",
+            "usdcOnly": "Escolha Contribuir para financiar este acordo com USDC.",
             "refundBatch": "Recuperar {{batch}} de {{count}} contribuições",
             "apartmentsSolana": "As rondas de apartamentos funcionam na Solana: ligue uma carteira Solana do promotor."
         },
@@ -2181,7 +2181,9 @@
                 "noLensThreshold": "Um acordo sem lente não tem limiar de confirmação.",
                 "apartmentsNeedLens": "Uma ronda de apartamentos precisa de pelo menos um membro da lente para qualificar os compradores.",
                 "threshold": "Escolha quantos membros da lente têm de confirmar: de 1 ao número de membros da lente.",
-                "chain": "Todos os membros da lente têm de estar na mesma cadeia que a carteira do promotor: todos chaves Solana ou todos endereços EVM."
+                "chain": "Todos os membros da lente têm de estar na mesma cadeia que a carteira do promotor: todos chaves Solana ou todos endereços EVM.",
+                "solanaLensEvmSponsor": "A lente indica chaves Solana, mas o promotor é uma carteira Ethereum: um acordo na rede Base indica endereços EVM.",
+                "evmLensSolanaSponsor": "A lente indica endereços EVM, mas o promotor é uma carteira Solana: um acordo na rede Solana indica chaves Solana."
             }
         },
         "record": {
@@ -2200,7 +2202,7 @@
             "parcel": "Parcela",
             "to": "Para",
             "confirmations": "Confirmações da lente",
-            "account": "Conta Solana",
+            "account": "Registo na cadeia",
             "contract": "Contrato do investidor",
             "apartments": "Apartamentos oferecidos",
             "notMinted": "Não cunhado.",
@@ -2246,11 +2248,12 @@
             },
             "heading": "Na blockchain",
             "confirmMember": {
-                "intro": "Confirmar «{{title}}» como membro da lente? A sua carteira assina uma transação Solana que regista a sua decisão sobre o acordo {{cid}}.",
+                "intro": "Confirmar «{{title}}» como membro da lente? A sua carteira assina uma transação na rede {{chain}} que regista a sua decisão sobre o acordo {{cid}}.",
                 "completesRound": "A sua é a última confirmação necessária: depois de confirmado o objetivo de financiamento, a mesma transação executa a ronda e liberta as contribuições para a carteira do promotor.",
                 "completes": "A sua é a última confirmação necessária: a mesma transação executa o acordo quando o depósito estiver financiado.",
                 "partial": "São necessárias mais {{more}} confirmação(ões) da lente depois da sua antes de poder ser executado.",
-                "cost": "A primeira decisão de uma carteira também regista o seu registo de decisões na Solana; a carteira paga uma pequena taxa e renda em SOL de devnet."
+                "cost": "A primeira decisão de uma carteira também regista o seu registo de decisões na Solana; a carteira paga uma pequena taxa e renda em SOL de devnet.",
+                "costEvm": "A carteira paga uma pequena taxa de transação na rede {{chain}} em ETH."
             },
             "memberReleased": "Confirmado: a ronda foi executada e as contribuições foram para o promotor.",
             "memberExecuted": "Confirmado: o acordo foi executado.",
@@ -2258,13 +2261,12 @@
             "fundingConfirmed": "Objetivo de financiamento confirmado na blockchain.",
             "fundingTargetMet": "{{target}} USDC, confirmado na blockchain",
             "fundingTargetOpen": "{{target}} USDC, ainda não confirmado",
-            "cluster": "Solana {{cluster}}",
-            "notMinted": "Ainda não registado na blockchain. O registo fixa este acordo na Solana no endereço do promotor; a sua lente atesta depois a decisão e a execução liberta os fundos em garantia.",
+            "notMinted": "Ainda não registado na blockchain. O registo fixa este acordo na rede {{chain}} no endereço do promotor; a sua lente atesta depois a decisão e a execução liberta os fundos em garantia.",
             "bindingExecutionNote": "A execução na blockchain regista a liquidação e paga os fundos em garantia configurados. O registo legal e a construção são processos separados.",
             "nonBinding": "Uma votação não é registada na blockchain; as decisões são contadas fora da blockchain.",
             "reading": "A ler a blockchain…",
             "readFailed": "Não foi possível ler a conta na blockchain: {{reason}}",
-            "missing": "A conta não está na Solana {{cluster}}.",
+            "missing": "O acordo não está registado na rede {{network}}.",
             "escrowOf": "{{escrow}} de {{required}}",
             "escrowNoneRequired": "{{escrow}} (não é necessário qualquer montante)",
             "phase": {
@@ -2286,14 +2288,14 @@
                 "missing": "Cole um JWT da Pinata."
             },
             "hints": {
-                "youAreMember": "A sua carteira é um dos membros da lente deste acordo. Confirmar regista a sua decisão na Solana; se for a última confirmação necessária, a mesma transação executa o acordo.",
-                "noSponsor": "Foi proposto sem uma carteira do promotor, pelo que não pode ser registado na blockchain. Volte a propô-lo com uma carteira Solana ligada: será um novo acordo, com ligação e decisões próprias.",
-                "connectSponsor": "Ligue a carteira Solana do promotor ({{sponsor}}) para o registar na blockchain.",
+                "youAreMember": "A sua carteira é um dos membros da lente deste acordo. Confirmar regista a sua decisão na rede {{chain}}; se for a última confirmação necessária, a mesma transação executa o acordo.",
+                "noSponsor": "Foi proposto sem uma carteira do promotor, pelo que não pode ser registado na blockchain. Volte a propô-lo com uma carteira ligada: será um novo acordo, com ligação e decisões próprias.",
+                "connectSponsor": "Ligue a carteira {{wallet}} do promotor ({{sponsor}}) para o registar na blockchain.",
                 "notSponsor": "Só a carteira do promotor ({{sponsor}}) o pode registar na blockchain; a carteira ligada é {{wallet}}.",
                 "noRuleLens": "A sua regra de decisão não indica nenhum membro da lente, pelo que nenhuma lente pode atestar a decisão.",
                 "noConfiguredLens": "Escolha um membro da lente nas definições da lente: este atesta a contagem dos votos.",
                 "deadlinePassed": "O seu prazo terminou.",
-                "connectWallet": "Ligue uma carteira Solana para atuar sobre este acordo.",
+                "connectWallet": "Ligue uma carteira {{wallet}} para atuar sobre este acordo.",
                 "awaitingLens": "A aguardar que a sua lente ateste a decisão.",
                 "attested": "Um membro da lente atestou a decisão: registe-a na blockchain.",
                 "lensProgress": "{{done}} de {{needed}} confirmações da lente registadas.",
@@ -2302,8 +2304,8 @@
             },
             "mint": {
                 "title": "Registar o acordo na blockchain",
-                "intro": "O registo fixa o CID deste acordo na Solana no endereço do promotor. A sua lente atesta a decisão; a execução liberta depois os fundos em garantia para a conta de pagamento.",
-                "required": "Fundos em garantia necessários para executar (SOL)",
+                "intro": "O registo fixa o CID deste acordo na rede {{chain}} no endereço do promotor. A sua lente atesta a decisão; a execução liberta depois os fundos em garantia para a conta de pagamento.",
+                "required": "Fundos em garantia necessários para executar ({{unit}})",
                 "requiredHint": "A execução aguarda que os fundos em garantia atinjam este montante; 0 dispensa fundos. O promotor deposita os fundos em garantia após o registo na blockchain.",
                 "payout": "Conta de pagamento",
                 "payoutHint": "Recebe a totalidade dos fundos em garantia quando o acordo é executado."
@@ -2312,7 +2314,7 @@
             "mintedNotIndexed": "Acordo registado na blockchain, mas o servidor não o registou: {{reason}}",
             "anchorsSkipped": "Acordo emitido. Não foi possível emitir âncoras para estas parcelas de entrada, porque os seus identificadores são mais longos do que uma âncora permite: {{parcels}}",
             "reproposed": "Proposto novamente como um novo acordo. A ligação foi copiada.",
-            "fundPrompt": "Quanto SOL deve a conta de garantia receber da carteira do promotor?",
+            "fundPrompt": "Quanto {{unit}} deve a conta de garantia receber da carteira do promotor?",
             "funded": "A conta de garantia recebeu {{amount}}.",
             "attested": "Decisão registada: a regra está satisfeita.",
             "executed": "Acordo executado: os fundos em garantia foram transferidos para a conta de pagamento.",
@@ -2326,8 +2328,8 @@
                 "chainTime": "Não foi possível ler a hora da cadeia; tente novamente.",
                 "decisionsUnavailable": "Não foi possível ler as decisões assinadas; tente novamente.",
                 "memberRefused": "Ainda não pode confirmar este acordo: {{reason}}",
-                "amount": "Introduza um montante de SOL, como 0.5.",
-                "payout": "A conta de pagamento tem de ser um endereço Solana.",
+                "amount": "Introduza um montante de {{unit}}, como 0.5.",
+                "payout": "A conta de pagamento tem de ser um endereço da rede {{chain}}.",
                 "web3Unavailable": "Não foi possível carregar a biblioteca Solana.",
                 "walletRequired": "Ligue primeiro uma carteira Solana.",
                 "walletChanged": "Ligue a carteira indicada na reserva.",
@@ -2357,7 +2359,25 @@
                 "cidMismatch": "A conta na blockchain contém um acordo diferente, pelo que o servidor não registou a emissão.",
                 "accountNotSeen": "O servidor ainda não deteta a conta do acordo na blockchain. Volte a abrir o acordo mais tarde para a enviar.",
                 "clusterUnsupported": "O servidor apenas regista acordos emitidos na devnet da Solana.",
-                "indexRefused": "O servidor não registou a emissão: {{reason}}"
+                "indexRefused": "O servidor não registou a emissão: {{reason}}",
+                "anyWalletRequired": "Ligue primeiro uma carteira Solana ou Ethereum.",
+                "ethersUnavailable": "Não foi possível carregar a biblioteca Ethereum.",
+                "noEvmContract": "O contrato de acordos não está implementado na rede {{chain}}.",
+                "noRpc": "Não há RPC configurado para a rede {{chain}}.",
+                "evmWalletRequired": "Ligue primeiro uma carteira Ethereum.",
+                "wrongChain": "Mude a carteira para a rede {{chain}}.",
+                "rejected": "A carteira recusou a transação.",
+                "reverted": "A transação falhou na cadeia.",
+                "recordMismatch": "O registo na cadeia {{key}} pertence a outro acordo.",
+                "evmRecordMissing": "O acordo não está registado na rede {{chain}}.",
+                "noUsdc": "Não há USDC configurado na rede {{chain}}.",
+                "payoutInvalid": "O pagamento tem de ir para um endereço EVM."
+            },
+            "sponsorChoice": {
+                "title": "Que cadeia?",
+                "message": "Estão ligadas uma carteira Solana e uma Ethereum. A carteira que promove este acordo regista-o na sua cadeia.",
+                "solana": "Solana ({{key}})",
+                "evm": "Base ({{key}})"
             }
         },
         "land": {

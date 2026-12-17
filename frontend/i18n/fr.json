@@ -2111,7 +2111,7 @@
             "release": "Verser les USDC au promoteur",
             "mismatch": "Les conditions de financement diffèrent de celles de l’accord publié.",
             "devnet": "Passez sur Solana devnet pour cette collecte.",
-            "usdcOnly": "Choisissez Contribuer pour financer cet accord en USDC sur devnet.",
+            "usdcOnly": "Choisissez Contribuer pour financer cet accord en USDC.",
             "refundBatch": "Récupérer {{batch}} contributions sur {{count}}",
             "apartmentsSolana": "Les tours d’appartements se font sur Solana : connectez un portefeuille Solana du promoteur."
         },
@@ -2181,7 +2181,9 @@
                 "noLensThreshold": "Un accord sans instance de vérification n’a pas de seuil de confirmation.",
                 "apartmentsNeedLens": "Une levée de fonds avec appartements nécessite au moins un membre de l’instance de vérification pour qualifier les acheteurs.",
                 "threshold": "Choisissez combien de membres du prisme doivent confirmer : de 1 au nombre de membres du prisme.",
-                "chain": "Tous les membres de la lentille doivent être sur la même chaîne que le portefeuille du promoteur : toutes des clés Solana ou toutes des adresses EVM."
+                "chain": "Tous les membres de la lentille doivent être sur la même chaîne que le portefeuille du promoteur : toutes des clés Solana ou toutes des adresses EVM.",
+                "solanaLensEvmSponsor": "L’instance de vérification nomme des clés Solana, mais le porteur est un portefeuille Ethereum : un accord sur Base nomme des adresses EVM.",
+                "evmLensSolanaSponsor": "L’instance de vérification nomme des adresses EVM, mais le porteur est un portefeuille Solana : un accord sur Solana nomme des clés Solana."
             }
         },
         "record": {
@@ -2200,7 +2202,7 @@
             "parcel": "Parcelle",
             "to": "À",
             "confirmations": "Confirmations de l’instance de vérification",
-            "account": "Compte Solana",
+            "account": "Enregistrement sur la chaîne",
             "contract": "Contrat des investisseurs",
             "apartments": "Logements proposés",
             "notMinted": "Non frappé.",
@@ -2246,11 +2248,12 @@
             },
             "heading": "Sur la blockchain",
             "confirmMember": {
-                "intro": "Confirmer « {{title}} » en tant que membre de l’instance de vérification ? Votre portefeuille signe une transaction Solana qui enregistre votre décision sur l’accord {{cid}}.",
+                "intro": "Confirmer « {{title}} » en tant que membre de l’instance de vérification ? Votre portefeuille signe une transaction {{chain}} qui enregistre votre décision sur l’accord {{cid}}.",
                 "completesRound": "La vôtre est la dernière confirmation nécessaire : une fois l’objectif de financement confirmé, la même transaction exécute la levée et verse les contributions au portefeuille du promoteur.",
                 "completes": "La vôtre est la dernière confirmation nécessaire : la même transaction exécute l’accord lorsque son séquestre est alimenté.",
                 "partial": "Il faut encore {{more}} confirmation(s) après la vôtre avant de pouvoir l’exécuter.",
-                "cost": "La première décision d’un portefeuille enregistre aussi son registre de décisions sur Solana ; le portefeuille paie de petits frais et un loyer en SOL devnet."
+                "cost": "La première décision d’un portefeuille enregistre aussi son registre de décisions sur Solana ; le portefeuille paie de petits frais et un loyer en SOL devnet.",
+                "costEvm": "Le portefeuille paie de faibles frais de transaction {{chain}} en ETH."
             },
             "memberReleased": "Confirmé : la levée a été exécutée et les contributions ont été versées au promoteur.",
             "memberExecuted": "Confirmé : l’accord a été exécuté.",
@@ -2258,13 +2261,12 @@
             "fundingConfirmed": "Objectif de financement confirmé sur la blockchain.",
             "fundingTargetMet": "{{target}} USDC, confirmé sur la blockchain",
             "fundingTargetOpen": "{{target}} USDC, pas encore confirmé",
-            "cluster": "Solana {{cluster}}",
-            "notMinted": "Pas encore inscrit sur la blockchain. L’inscription engage cet accord sur Solana à l’adresse de son porteur ; son instance de vérification atteste ensuite la décision et son exécution libère les fonds séquestrés.",
+            "notMinted": "Pas encore inscrit sur la blockchain. L’inscription engage cet accord sur {{chain}} à l’adresse de son porteur ; son instance de vérification atteste ensuite la décision et son exécution libère les fonds séquestrés.",
             "bindingExecutionNote": "L’exécution sur la blockchain enregistre le règlement et verse les fonds séquestrés prévus. L’enregistrement juridique et la construction sont des démarches distinctes.",
             "nonBinding": "Un vote n’est pas inscrit sur la blockchain ; ses décisions sont comptabilisées hors chaîne.",
             "reading": "Lecture de la blockchain…",
             "readFailed": "Le compte sur la blockchain n’a pas pu être lu : {{reason}}",
-            "missing": "Le compte ne se trouve pas sur Solana {{cluster}}.",
+            "missing": "L’accord n’est pas enregistré sur {{network}}.",
             "escrowOf": "{{escrow}} sur {{required}}",
             "escrowNoneRequired": "{{escrow}} (aucun montant requis)",
             "phase": {
@@ -2286,14 +2288,14 @@
                 "missing": "Collez un JWT Pinata."
             },
             "hints": {
-                "youAreMember": "Votre portefeuille fait partie de l’instance de vérification de cet accord. La confirmation enregistre votre décision sur Solana ; si c’est la dernière confirmation nécessaire, la même transaction exécute l’accord.",
-                "noSponsor": "Cet accord a été proposé sans portefeuille de porteur ; il ne peut donc pas être inscrit sur la blockchain. Proposez-le à nouveau avec un portefeuille Solana connecté : ce sera un nouvel accord, avec son propre lien et ses propres décisions.",
-                "connectSponsor": "Connectez le portefeuille Solana du porteur ({{sponsor}}) pour l’inscrire sur la blockchain.",
+                "youAreMember": "Votre portefeuille fait partie de l’instance de vérification de cet accord. La confirmation enregistre votre décision sur {{chain}} ; si c’est la dernière confirmation nécessaire, la même transaction exécute l’accord.",
+                "noSponsor": "Cet accord a été proposé sans portefeuille de porteur ; il ne peut donc pas être inscrit sur la blockchain. Proposez-le à nouveau avec un portefeuille connecté : ce sera un nouvel accord, avec son propre lien et ses propres décisions.",
+                "connectSponsor": "Connectez le portefeuille {{wallet}} du porteur ({{sponsor}}) pour l’inscrire sur la blockchain.",
                 "notSponsor": "Seul le portefeuille du porteur ({{sponsor}}) peut l’inscrire sur la blockchain ; le portefeuille connecté est {{wallet}}.",
                 "noRuleLens": "Sa règle de décision ne désigne aucun membre d’une instance de vérification ; aucune instance ne peut donc attester sa décision.",
                 "noConfiguredLens": "Choisissez un membre dans les paramètres de l’instance de vérification : il atteste le décompte des votes.",
                 "deadlinePassed": "Sa date limite est dépassée.",
-                "connectWallet": "Connectez un portefeuille Solana pour agir sur cet accord.",
+                "connectWallet": "Connectez un portefeuille {{wallet}} pour agir sur cet accord.",
                 "awaitingLens": "En attente de l’attestation de la décision par son instance de vérification.",
                 "attested": "Un membre de l’instance de vérification a attesté la décision : enregistrez-la sur la blockchain.",
                 "lensProgress": "{{done}} confirmation(s) sur {{needed}} enregistrée(s).",
@@ -2302,8 +2304,8 @@
             },
             "mint": {
                 "title": "Inscrire l’accord sur la blockchain",
-                "intro": "L’inscription engage le CID de cet accord sur Solana à l’adresse de son porteur. Son instance de vérification atteste la décision ; son exécution libère ensuite les fonds séquestrés vers le compte de versement.",
-                "required": "Montant séquestré requis pour l’exécution (SOL)",
+                "intro": "L’inscription engage le CID de cet accord sur {{chain}} à l’adresse de son porteur. Son instance de vérification atteste la décision ; son exécution libère ensuite les fonds séquestrés vers le compte de versement.",
+                "required": "Montant séquestré requis pour l’exécution ({{unit}})",
                 "requiredHint": "L’exécution attend que le séquestre contienne ce montant ; 0 signifie qu’aucun montant n’est requis. Le porteur approvisionne le séquestre après l’inscription sur la blockchain.",
                 "payout": "Compte de versement",
                 "payoutHint": "Reçoit la totalité des fonds séquestrés lors de l’exécution de l’accord."
@@ -2312,7 +2314,7 @@
             "mintedNotIndexed": "Accord inscrit sur la blockchain, mais non enregistré par le serveur : {{reason}}",
             "anchorsSkipped": "Accord créé sur la blockchain. Aucun ancrage n’a pu être créé pour ces parcelles d’entrée, car leurs identifiants dépassent la longueur qu’un ancrage accepte : {{parcels}}",
             "reproposed": "Proposé à nouveau comme nouvel accord. Son lien a été copié.",
-            "fundPrompt": "Quel montant en SOL le séquestre doit-il recevoir du portefeuille du porteur ?",
+            "fundPrompt": "Quel montant en {{unit}} le séquestre doit-il recevoir du portefeuille du porteur ?",
             "funded": "Le séquestre a reçu {{amount}}.",
             "attested": "Décision enregistrée : la règle est satisfaite.",
             "executed": "Accord exécuté : les fonds séquestrés ont été transférés à son compte de versement.",
@@ -2326,8 +2328,8 @@
                 "chainTime": "L’heure de la chaîne n’a pas pu être lue ; réessayez.",
                 "decisionsUnavailable": "Les décisions signées n’ont pas pu être lues ; réessayez.",
                 "memberRefused": "Vous ne pouvez pas encore confirmer cet accord : {{reason}}",
-                "amount": "Saisissez un montant en SOL, par exemple 0.5.",
-                "payout": "Le compte de versement doit être une adresse Solana.",
+                "amount": "Saisissez un montant en {{unit}}, par exemple 0.5.",
+                "payout": "Le compte de versement doit être une adresse {{chain}}.",
                 "web3Unavailable": "La bibliothèque Solana n’a pas pu être chargée.",
                 "walletRequired": "Connectez d’abord un portefeuille Solana.",
                 "walletChanged": "Connectez le portefeuille indiqué dans la réservation.",
@@ -2357,7 +2359,25 @@
                 "cidMismatch": "Le compte blockchain contient un autre accord ; le serveur n’a donc pas enregistré l’inscription.",
                 "accountNotSeen": "Le serveur ne détecte pas encore le compte de l’accord sur la blockchain. Rouvrez l’accord plus tard pour l’envoyer.",
                 "clusterUnsupported": "Le serveur enregistre uniquement les accords inscrits sur Solana devnet.",
-                "indexRefused": "Le serveur n’a pas enregistré l’inscription sur la blockchain : {{reason}}"
+                "indexRefused": "Le serveur n’a pas enregistré l’inscription sur la blockchain : {{reason}}",
+                "anyWalletRequired": "Connectez d’abord un portefeuille Solana ou Ethereum.",
+                "ethersUnavailable": "La bibliothèque Ethereum n’a pas pu être chargée.",
+                "noEvmContract": "Le contrat des accords n’est pas déployé sur {{chain}}.",
+                "noRpc": "Aucun RPC n’est configuré pour {{chain}}.",
+                "evmWalletRequired": "Connectez d’abord un portefeuille Ethereum.",
+                "wrongChain": "Basculez le portefeuille sur {{chain}}.",
+                "rejected": "Le portefeuille a refusé la transaction.",
+                "reverted": "La transaction a échoué sur la chaîne.",
+                "recordMismatch": "L’enregistrement {{key}} sur la chaîne appartient à un autre accord.",
+                "evmRecordMissing": "L’accord n’est pas enregistré sur {{chain}}.",
+                "noUsdc": "Aucun USDC n’est configuré sur {{chain}}.",
+                "payoutInvalid": "Le versement doit aller à une adresse EVM."
+            },
+            "sponsorChoice": {
+                "title": "Quelle chaîne ?",
+                "message": "Un portefeuille Solana et un portefeuille Ethereum sont connectés. Le portefeuille qui porte cet accord l’inscrit sur sa chaîne.",
+                "solana": "Solana ({{key}})",
+                "evm": "Base ({{key}})"
             }
         },
         "land": {
