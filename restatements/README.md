@@ -41,5 +41,6 @@ To recreate all demo content on an API, run the four steps for each of:
 4. `backend/scripts/publish-restatement-archives.mjs` (the twelve Pionir/Paron projects and the three Nova naselja neighbourhoods).
 5. `restatements/upu-podbrezje/build-and-upload.mjs` (UPU Podbrežje, whole and remainder).
 6. `restatements/dup-travno/build-and-upload.mjs` (DUP Travno, 1971: a historical plan read off the City's scanned PUP/DUP sheets; [README](dup-travno/README.md)).
+7. `restatements/gredelj-3lhd/build-and-upload.mjs` (the Gredelj urban revitalization study by 3LHD and partners, 2018–2020: masses read off two renders of the study's 3D model; [README](gredelj-3lhd/README.md)).
 
 The stored GeoJSON archive schemas keep their existing names. Source-derived geometry, dates and provenance stay attached to each restatement.

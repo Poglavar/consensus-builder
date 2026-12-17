@@ -1,0 +1,4293 @@
+{
+ "type": "FeatureCollection",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::3765"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z001",
+    "zone": "uz Branimirovu",
+    "heightM": 27,
+    "storeys": 8,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459804.88,
+       5074052.0
+      ],
+      [
+       459768.38,
+       5074050.0
+      ],
+      [
+       459769.44,
+       5074026.0
+      ],
+      [
+       459805.94,
+       5074028.0
+      ],
+      [
+       459804.88,
+       5074052.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z002",
+    "zone": "uz Branimirovu",
+    "heightM": 28,
+    "storeys": 8,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459855.38,
+       5074049.5
+      ],
+      [
+       459839.62,
+       5074048.5
+      ],
+      [
+       459840.12,
+       5074037.5
+      ],
+      [
+       459855.88,
+       5074038.5
+      ],
+      [
+       459855.38,
+       5074049.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z003",
+    "zone": "uz Branimirovu",
+    "heightM": 22,
+    "storeys": 7,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459895.84,
+       5074053.5
+      ],
+      [
+       459887.03,
+       5074053.5
+      ],
+      [
+       459887.47,
+       5074043.5
+      ],
+      [
+       459896.28,
+       5074043.5
+      ],
+      [
+       459895.84,
+       5074053.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z004",
+    "zone": "uz Branimirovu",
+    "heightM": 16,
+    "storeys": 5,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459902.5,
+       5074052.0
+      ],
+      [
+       459891.0,
+       5074051.0
+      ],
+      [
+       459891.69,
+       5074035.0
+      ],
+      [
+       459903.19,
+       5074036.0
+      ],
+      [
+       459902.5,
+       5074052.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z005",
+    "zone": "uz Branimirovu",
+    "heightM": 17,
+    "storeys": 5,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459937.59,
+       5074063.0
+      ],
+      [
+       459923.28,
+       5074062.0
+      ],
+      [
+       459924.34,
+       5074037.0
+      ],
+      [
+       459938.66,
+       5074038.0
+      ],
+      [
+       459937.59,
+       5074063.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z006",
+    "zone": "uz Branimirovu",
+    "heightM": 17,
+    "storeys": 5,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459959.84,
+       5074069.5
+      ],
+      [
+       459940.66,
+       5074068.5
+      ],
+      [
+       459941.03,
+       5074059.5
+      ],
+      [
+       459960.22,
+       5074060.5
+      ],
+      [
+       459959.84,
+       5074069.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z007",
+    "zone": "uz Branimirovu",
+    "heightM": 20,
+    "storeys": 6,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459990.94,
+       5074067.0
+      ],
+      [
+       459973.25,
+       5074066.0
+      ],
+      [
+       459974.31,
+       5074041.0
+      ],
+      [
+       459992.0,
+       5074042.0
+      ],
+      [
+       459990.94,
+       5074067.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z008",
+    "zone": "uz Branimirovu",
+    "heightM": 6,
+    "storeys": 2,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460025.94,
+       5074034.0
+      ],
+      [
+       459993.75,
+       5074033.0
+      ],
+      [
+       459994.5,
+       5074016.0
+      ],
+      [
+       460026.69,
+       5074017.0
+      ],
+      [
+       460025.94,
+       5074034.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z009",
+    "zone": "uz Branimirovu",
+    "heightM": 23,
+    "storeys": 7,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460029.44,
+       5074069.0
+      ],
+      [
+       460010.75,
+       5074068.0
+      ],
+      [
+       460011.81,
+       5074043.0
+      ],
+      [
+       460030.5,
+       5074044.0
+      ],
+      [
+       460029.44,
+       5074069.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z010",
+    "zone": "uz Branimirovu",
+    "heightM": 12,
+    "storeys": 4,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460048.66,
+       5074033.5
+      ],
+      [
+       460029.09,
+       5074032.5
+      ],
+      [
+       460029.41,
+       5074026.5
+      ],
+      [
+       460048.97,
+       5074027.5
+      ],
+      [
+       460048.66,
+       5074033.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z011",
+    "zone": "uz Branimirovu",
+    "heightM": 14,
+    "storeys": 4,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460096.75,
+       5074074.5
+      ],
+      [
+       460089.94,
+       5074074.5
+      ],
+      [
+       460091.0,
+       5074049.5
+      ],
+      [
+       460097.81,
+       5074049.5
+      ],
+      [
+       460096.75,
+       5074074.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z012",
+    "zone": "uz Branimirovu",
+    "heightM": 14,
+    "storeys": 4,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460144.14,
+       5074081.99
+      ],
+      [
+       460111.55,
+       5074080.2
+      ],
+      [
+       460110.27,
+       5074071.86
+      ],
+      [
+       460138.49,
+       5074073.17
+      ],
+      [
+       460144.14,
+       5074081.99
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z013",
+    "zone": "uz Branimirovu",
+    "heightM": 14,
+    "storeys": 4,
+    "roof": "mauve",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460183.04,
+       5074049.8
+      ],
+      [
+       460182.76,
+       5074070.91
+      ],
+      [
+       460169.25,
+       5074070.74
+      ],
+      [
+       460171.02,
+       5074049.11
+      ],
+      [
+       460183.04,
+       5074049.8
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z014",
+    "zone": "uz Branimirovu",
+    "heightM": 14,
+    "storeys": 4,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460209.15,
+       5074052.08
+      ],
+      [
+       460205.92,
+       5074060.62
+      ],
+      [
+       460192.04,
+       5074060.54
+      ],
+      [
+       460192.16,
+       5074051.1
+      ],
+      [
+       460209.15,
+       5074052.08
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z015",
+    "zone": "uz Branimirovu",
+    "heightM": 28,
+    "storeys": 8,
+    "roof": "mauve",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460223.84,
+       5074053.18
+      ],
+      [
+       460223.58,
+       5074073.05
+      ],
+      [
+       460210.88,
+       5074072.17
+      ],
+      [
+       460212.72,
+       5074052.54
+      ],
+      [
+       460223.84,
+       5074053.18
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z016",
+    "zone": "uz Branimirovu",
+    "heightM": 28,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460284.57,
+       5074097.07
+      ],
+      [
+       460234.66,
+       5074087.44
+      ],
+      [
+       460234.76,
+       5074079.44
+      ],
+      [
+       460284.69,
+       5074088.01
+      ],
+      [
+       460284.57,
+       5074097.07
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z017",
+    "zone": "uz Branimirovu",
+    "heightM": 12,
+    "storeys": 4,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460288.1,
+       5074053.09
+      ],
+      [
+       460259.28,
+       5074053.26
+      ],
+      [
+       460261.41,
+       5074046.82
+      ],
+      [
+       460288.1,
+       5074053.09
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z018",
+    "zone": "uz Branimirovu",
+    "heightM": 28,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460290.06,
+       5074071.89
+      ],
+      [
+       460257.93,
+       5074066.51
+      ],
+      [
+       460258.03,
+       5074058.41
+      ],
+      [
+       460290.16,
+       5074064.46
+      ],
+      [
+       460290.06,
+       5074071.89
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z019",
+    "zone": "uz Branimirovu",
+    "heightM": 28,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460302.27,
+       5074068.54
+      ],
+      [
+       460311.02,
+       5074071.6
+      ],
+      [
+       460305.45,
+       5074093.75
+      ],
+      [
+       460294.9,
+       5074098.73
+      ],
+      [
+       460302.27,
+       5074068.54
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z020",
+    "zone": "uz Branimirovu",
+    "heightM": 19,
+    "storeys": 6,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460355.59,
+       5074083.53
+      ],
+      [
+       460391.15,
+       5074097.42
+      ],
+      [
+       460385.21,
+       5074113.58
+      ],
+      [
+       460347.94,
+       5074106.99
+      ],
+      [
+       460355.59,
+       5074083.53
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z021",
+    "zone": "uz Branimirovu",
+    "heightM": 28,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460410.25,
+       5074033.12
+      ],
+      [
+       460385.17,
+       5074023.38
+      ],
+      [
+       460412.32,
+       5074024.39
+      ],
+      [
+       460410.25,
+       5074033.12
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z022",
+    "zone": "uz Branimirovu",
+    "heightM": 28,
+    "storeys": 8,
+    "roof": "mauve",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460425.06,
+       5074114.61
+      ],
+      [
+       460401.42,
+       5074111.75
+      ],
+      [
+       460401.52,
+       5074103.86
+      ],
+      [
+       460425.1,
+       5074111.06
+      ],
+      [
+       460425.06,
+       5074114.61
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z023",
+    "zone": "uz Branimirovu",
+    "heightM": 28,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460454.68,
+       5074016.04
+      ],
+      [
+       460438.41,
+       5074012.84
+      ],
+      [
+       460442.61,
+       5074001.32
+      ],
+      [
+       460456.82,
+       5074009.79
+      ],
+      [
+       460454.68,
+       5074016.04
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z024",
+    "zone": "uz Branimirovu",
+    "heightM": 28,
+    "storeys": 8,
+    "roof": "mauve",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460513.87,
+       5074028.15
+      ],
+      [
+       460520.39,
+       5074032.12
+      ],
+      [
+       460513.59,
+       5074050.44
+      ],
+      [
+       460507.1,
+       5074047.35
+      ],
+      [
+       460513.87,
+       5074028.15
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z025",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 34,
+    "storeys": 10,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459486.38,
+       5073872.5
+      ],
+      [
+       459462.25,
+       5073871.5
+      ],
+      [
+       459462.88,
+       5073857.5
+      ],
+      [
+       459487.0,
+       5073858.5
+      ],
+      [
+       459486.38,
+       5073872.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z026",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 48,
+    "storeys": 15,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459717.59,
+       5073913.5
+      ],
+      [
+       459680.28,
+       5073906.5
+      ],
+      [
+       459681.41,
+       5073900.5
+      ],
+      [
+       459718.72,
+       5073907.5
+      ],
+      [
+       459717.59,
+       5073913.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z027",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 30,
+    "storeys": 9,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459717.84,
+       5073902.5
+      ],
+      [
+       459682.16,
+       5073894.5
+      ],
+      [
+       459683.28,
+       5073889.5
+      ],
+      [
+       459718.97,
+       5073897.5
+      ],
+      [
+       459717.84,
+       5073902.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z028",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 26,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459752.75,
+       5073878.0
+      ],
+      [
+       459738.75,
+       5073877.0
+      ],
+      [
+       459739.25,
+       5073866.0
+      ],
+      [
+       459753.25,
+       5073867.0
+      ],
+      [
+       459752.75,
+       5073878.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z029",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 25,
+    "storeys": 8,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459757.91,
+       5073911.5
+      ],
+      [
+       459748.59,
+       5073911.5
+      ],
+      [
+       459749.97,
+       5073880.5
+      ],
+      [
+       459759.28,
+       5073880.5
+      ],
+      [
+       459757.91,
+       5073911.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z030",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 24,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459808.22,
+       5073884.0
+      ],
+      [
+       459779.28,
+       5073883.0
+      ],
+      [
+       459779.84,
+       5073870.0
+      ],
+      [
+       459808.78,
+       5073871.0
+      ],
+      [
+       459808.22,
+       5073884.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z031",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 90,
+    "storeys": 27,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459816.06,
+       5073922.0
+      ],
+      [
+       459792.0,
+       5073921.0
+      ],
+      [
+       459793.12,
+       5073895.0
+      ],
+      [
+       459817.19,
+       5073896.0
+      ],
+      [
+       459816.06,
+       5073922.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z032",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 48,
+    "storeys": 15,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459839.12,
+       5073943.0
+      ],
+      [
+       459810.06,
+       5073942.0
+      ],
+      [
+       459810.69,
+       5073928.0
+      ],
+      [
+       459839.75,
+       5073929.0
+      ],
+      [
+       459839.12,
+       5073943.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z033",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 72,
+    "storeys": 22,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459843.94,
+       5073924.57
+      ],
+      [
+       459833.79,
+       5073922.17
+      ],
+      [
+       459824.8,
+       5073909.4
+      ],
+      [
+       459845.03,
+       5073914.16
+      ],
+      [
+       459843.94,
+       5073924.57
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z034",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 20,
+    "storeys": 6,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459882.03,
+       5073937.46
+      ],
+      [
+       459840.64,
+       5073929.68
+      ],
+      [
+       459836.04,
+       5073922.31
+      ],
+      [
+       459862.63,
+       5073927.54
+      ],
+      [
+       459882.03,
+       5073937.46
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z035",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 18,
+    "storeys": 5,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459886.32,
+       5073880.51
+      ],
+      [
+       459838.62,
+       5073886.11
+      ],
+      [
+       459838.81,
+       5073872.48
+      ],
+      [
+       459886.39,
+       5073875.38
+      ],
+      [
+       459886.32,
+       5073880.51
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z036",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 32,
+    "storeys": 10,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459903.63,
+       5073950.89
+      ],
+      [
+       459890.53,
+       5073948.72
+      ],
+      [
+       459882.18,
+       5073938.58
+      ],
+      [
+       459896.96,
+       5073941.11
+      ],
+      [
+       459903.63,
+       5073950.89
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z037",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 15,
+    "storeys": 5,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459917.47,
+       5073983.0
+      ],
+      [
+       459900.16,
+       5073982.0
+      ],
+      [
+       459900.66,
+       5073970.0
+      ],
+      [
+       459917.97,
+       5073971.0
+      ],
+      [
+       459917.47,
+       5073983.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z038",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 44,
+    "storeys": 13,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459931.56,
+       5073933.5
+      ],
+      [
+       459896.19,
+       5073931.5
+      ],
+      [
+       459897.5,
+       5073901.5
+      ],
+      [
+       459932.88,
+       5073903.5
+      ],
+      [
+       459931.56,
+       5073933.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z039",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 13,
+    "storeys": 4,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459934.0,
+       5073953.5
+      ],
+      [
+       459913.88,
+       5073945.5
+      ],
+      [
+       459919.38,
+       5073931.5
+      ],
+      [
+       459939.5,
+       5073939.5
+      ],
+      [
+       459934.0,
+       5073953.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z040",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 69,
+    "storeys": 21,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459940.09,
+       5073930.5
+      ],
+      [
+       459929.03,
+       5073930.5
+      ],
+      [
+       459930.09,
+       5073906.5
+      ],
+      [
+       459941.16,
+       5073906.5
+      ],
+      [
+       459940.09,
+       5073930.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z041",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 90,
+    "storeys": 27,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459969.47,
+       5073955.5
+      ],
+      [
+       459936.84,
+       5073954.5
+      ],
+      [
+       459937.72,
+       5073934.5
+      ],
+      [
+       459970.34,
+       5073935.5
+      ],
+      [
+       459969.47,
+       5073955.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z042",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 22,
+    "storeys": 7,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460008.12,
+       5073937.5
+      ],
+      [
+       459997.56,
+       5073937.5
+      ],
+      [
+       459998.56,
+       5073915.5
+      ],
+      [
+       460009.12,
+       5073915.5
+      ],
+      [
+       460008.12,
+       5073937.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z043",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 11,
+    "storeys": 3,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460014.69,
+       5073896.5
+      ],
+      [
+       460003.75,
+       5073896.5
+      ],
+      [
+       460004.38,
+       5073882.5
+      ],
+      [
+       460015.31,
+       5073882.5
+      ],
+      [
+       460014.69,
+       5073896.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z044",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 25,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460081.66,
+       5073903.5
+      ],
+      [
+       460018.03,
+       5073900.5
+      ],
+      [
+       460018.59,
+       5073887.5
+      ],
+      [
+       460082.22,
+       5073890.5
+      ],
+      [
+       460081.66,
+       5073903.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z045",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 47,
+    "storeys": 14,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460078.72,
+       5073965.0
+      ],
+      [
+       460057.34,
+       5073964.0
+      ],
+      [
+       460057.78,
+       5073954.0
+      ],
+      [
+       460079.16,
+       5073955.0
+      ],
+      [
+       460078.72,
+       5073965.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z046",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 26,
+    "storeys": 8,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460087.91,
+       5073934.5
+      ],
+      [
+       460082.47,
+       5073934.5
+      ],
+      [
+       460083.59,
+       5073909.5
+      ],
+      [
+       460089.03,
+       5073909.5
+      ],
+      [
+       460087.91,
+       5073934.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z047",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 46,
+    "storeys": 14,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460138.31,
+       5073969.0
+      ],
+      [
+       460117.88,
+       5073968.0
+      ],
+      [
+       460118.25,
+       5073959.0
+      ],
+      [
+       460138.69,
+       5073960.0
+      ],
+      [
+       460138.31,
+       5073969.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z048",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 21,
+    "storeys": 6,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460139.22,
+       5073938.5
+      ],
+      [
+       460127.72,
+       5073937.5
+      ],
+      [
+       460128.91,
+       5073910.5
+      ],
+      [
+       460140.41,
+       5073911.5
+      ],
+      [
+       460139.22,
+       5073938.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z049",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 8,
+    "storeys": 2,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460146.81,
+       5073905.5
+      ],
+      [
+       460136.69,
+       5073905.5
+      ],
+      [
+       460137.31,
+       5073890.5
+      ],
+      [
+       460147.44,
+       5073890.5
+      ],
+      [
+       460146.81,
+       5073905.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z050",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 23,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460174.16,
+       5073909.0
+      ],
+      [
+       460147.03,
+       5073908.0
+      ],
+      [
+       460147.59,
+       5073895.0
+      ],
+      [
+       460174.72,
+       5073896.0
+      ],
+      [
+       460174.16,
+       5073909.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z051",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 88,
+    "storeys": 27,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460189.81,
+       5073972.0
+      ],
+      [
+       460175.56,
+       5073971.0
+      ],
+      [
+       460177.06,
+       5073936.0
+      ],
+      [
+       460191.31,
+       5073937.0
+      ],
+      [
+       460189.81,
+       5073972.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z052",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 21,
+    "storeys": 6,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460248.19,
+       5073913.5
+      ],
+      [
+       460202.88,
+       5073911.5
+      ],
+      [
+       460203.44,
+       5073899.5
+      ],
+      [
+       460248.75,
+       5073901.5
+      ],
+      [
+       460248.19,
+       5073913.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z053",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 46,
+    "storeys": 14,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460283.69,
+       5073980.5
+      ],
+      [
+       460261.0,
+       5073971.5
+      ],
+      [
+       460264.44,
+       5073962.5
+      ],
+      [
+       460287.12,
+       5073971.5
+      ],
+      [
+       460283.69,
+       5073980.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z054",
+    "zone": "sjeverno od zelenog poteza",
+    "heightM": 28,
+    "storeys": 8,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460336.56,
+       5073991.5
+      ],
+      [
+       460308.62,
+       5073980.5
+      ],
+      [
+       460313.06,
+       5073969.5
+      ],
+      [
+       460341.0,
+       5073980.5
+      ],
+      [
+       460336.56,
+       5073991.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z055",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 29,
+    "storeys": 9,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459669.36,
+       5073692.4
+      ],
+      [
+       459669.27,
+       5073698.83
+      ],
+      [
+       459659.03,
+       5073707.94
+      ],
+      [
+       459658.23,
+       5073713.93
+      ],
+      [
+       459651.84,
+       5073713.68
+      ],
+      [
+       459652.15,
+       5073692.06
+      ],
+      [
+       459669.36,
+       5073692.4
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z056",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 30,
+    "storeys": 9,
+    "roof": "mauve",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459675.89,
+       5073682.03
+      ],
+      [
+       459663.52,
+       5073681.19
+      ],
+      [
+       459664.37,
+       5073671.97
+      ],
+      [
+       459676.02,
+       5073673.43
+      ],
+      [
+       459675.89,
+       5073682.03
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z057",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 24,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459678.31,
+       5073605.0
+      ],
+      [
+       459661.56,
+       5073604.0
+      ],
+      [
+       459663.12,
+       5073569.0
+      ],
+      [
+       459679.88,
+       5073570.0
+      ],
+      [
+       459678.31,
+       5073605.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z058",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 30,
+    "storeys": 9,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459652.47,
+       5073657.0
+      ],
+      [
+       459653.09,
+       5073643.0
+      ],
+      [
+       459709.03,
+       5073645.0
+      ],
+      [
+       459708.41,
+       5073659.0
+      ],
+      [
+       459652.47,
+       5073657.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z059",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 40,
+    "storeys": 12,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459710.78,
+       5073709.0
+      ],
+      [
+       459680.22,
+       5073708.0
+      ],
+      [
+       459680.66,
+       5073698.0
+      ],
+      [
+       459711.22,
+       5073699.0
+      ],
+      [
+       459710.78,
+       5073709.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z060",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 30,
+    "storeys": 9,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459711.06,
+       5073700.0
+      ],
+      [
+       459684.81,
+       5073699.0
+      ],
+      [
+       459685.06,
+       5073693.0
+      ],
+      [
+       459711.31,
+       5073694.0
+      ],
+      [
+       459711.06,
+       5073700.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z061",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 25,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459726.41,
+       5073608.0
+      ],
+      [
+       459682.03,
+       5073606.0
+      ],
+      [
+       459682.47,
+       5073596.0
+      ],
+      [
+       459726.84,
+       5073598.0
+      ],
+      [
+       459726.41,
+       5073608.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z062",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 24,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459728.62,
+       5073582.5
+      ],
+      [
+       459684.88,
+       5073580.5
+      ],
+      [
+       459685.31,
+       5073571.5
+      ],
+      [
+       459729.06,
+       5073573.5
+      ],
+      [
+       459728.62,
+       5073582.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z063",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 9,
+    "storeys": 3,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459741.83,
+       5073575.85
+      ],
+      [
+       459699.95,
+       5073573.02
+      ],
+      [
+       459691.57,
+       5073567.84
+      ],
+      [
+       459723.34,
+       5073569.82
+      ],
+      [
+       459741.83,
+       5073575.85
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z064",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 27,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459732.03,
+       5073652.5
+      ],
+      [
+       459732.66,
+       5073637.5
+      ],
+      [
+       459768.22,
+       5073639.5
+      ],
+      [
+       459767.59,
+       5073654.5
+      ],
+      [
+       459732.03,
+       5073652.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z065",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 26,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459770.34,
+       5073612.5
+      ],
+      [
+       459731.03,
+       5073610.5
+      ],
+      [
+       459731.47,
+       5073600.5
+      ],
+      [
+       459770.78,
+       5073602.5
+      ],
+      [
+       459770.34,
+       5073612.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z066",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 25,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459773.28,
+       5073586.5
+      ],
+      [
+       459733.53,
+       5073584.5
+      ],
+      [
+       459733.97,
+       5073574.5
+      ],
+      [
+       459773.72,
+       5073576.5
+      ],
+      [
+       459773.28,
+       5073586.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z067",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 85,
+    "storeys": 26,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459776.41,
+       5073708.5
+      ],
+      [
+       459756.41,
+       5073707.5
+      ],
+      [
+       459757.97,
+       5073671.5
+      ],
+      [
+       459777.97,
+       5073672.5
+      ],
+      [
+       459776.41,
+       5073708.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z068",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 45,
+    "storeys": 14,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459798.26,
+       5073648.7
+      ],
+      [
+       459770.75,
+       5073660.99
+      ],
+      [
+       459770.95,
+       5073647.19
+      ],
+      [
+       459798.26,
+       5073648.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z069",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 55,
+    "storeys": 17,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459793.88,
+       5073730.0
+      ],
+      [
+       459770.88,
+       5073729.0
+      ],
+      [
+       459771.5,
+       5073715.0
+      ],
+      [
+       459794.5,
+       5073716.0
+      ],
+      [
+       459793.88,
+       5073730.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z070",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 53,
+    "storeys": 16,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459798.56,
+       5073755.5
+      ],
+      [
+       459777.94,
+       5073754.5
+      ],
+      [
+       459779.44,
+       5073719.5
+      ],
+      [
+       459800.06,
+       5073720.5
+      ],
+      [
+       459798.56,
+       5073755.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z071",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 45,
+    "storeys": 14,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459811.56,
+       5073685.0
+      ],
+      [
+       459804.44,
+       5073685.0
+      ],
+      [
+       459805.19,
+       5073668.0
+      ],
+      [
+       459812.31,
+       5073668.0
+      ],
+      [
+       459811.56,
+       5073685.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z072",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 23,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459873.16,
+       5073616.5
+      ],
+      [
+       459798.03,
+       5073613.5
+      ],
+      [
+       459799.53,
+       5073579.5
+      ],
+      [
+       459874.66,
+       5073582.5
+      ],
+      [
+       459873.16,
+       5073616.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z073",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 45,
+    "storeys": 14,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459868.88,
+       5073717.5
+      ],
+      [
+       459848.44,
+       5073716.5
+      ],
+      [
+       459848.88,
+       5073706.5
+      ],
+      [
+       459869.31,
+       5073707.5
+      ],
+      [
+       459868.88,
+       5073717.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z074",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 11,
+    "storeys": 3,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459885.38,
+       5073646.5
+      ],
+      [
+       459873.25,
+       5073645.5
+      ],
+      [
+       459873.75,
+       5073634.5
+      ],
+      [
+       459885.88,
+       5073635.5
+      ],
+      [
+       459885.38,
+       5073646.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z075",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 11,
+    "storeys": 3,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459892.16,
+       5073682.5
+      ],
+      [
+       459878.91,
+       5073681.5
+      ],
+      [
+       459880.22,
+       5073650.5
+      ],
+      [
+       459893.47,
+       5073651.5
+      ],
+      [
+       459892.16,
+       5073682.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z076",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 15,
+    "storeys": 5,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459944.22,
+       5073677.04
+      ],
+      [
+       459902.04,
+       5073690.89
+      ],
+      [
+       459902.25,
+       5073675.33
+      ],
+      [
+       459944.22,
+       5073677.04
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z077",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 24,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459947.91,
+       5073623.5
+      ],
+      [
+       459894.09,
+       5073621.5
+      ],
+      [
+       459894.72,
+       5073607.5
+      ],
+      [
+       459948.53,
+       5073609.5
+      ],
+      [
+       459947.91,
+       5073623.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z078",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 84,
+    "storeys": 25,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459936.56,
+       5073719.0
+      ],
+      [
+       459913.31,
+       5073718.0
+      ],
+      [
+       459914.44,
+       5073692.0
+      ],
+      [
+       459937.69,
+       5073693.0
+      ],
+      [
+       459936.56,
+       5073719.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z079",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 26,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459952.91,
+       5073663.5
+      ],
+      [
+       459910.59,
+       5073661.5
+      ],
+      [
+       459911.09,
+       5073649.5
+      ],
+      [
+       459953.41,
+       5073651.5
+      ],
+      [
+       459952.91,
+       5073663.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z080",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 93,
+    "storeys": 28,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459942.06,
+       5073750.0
+      ],
+      [
+       459931.81,
+       5073750.0
+      ],
+      [
+       459932.75,
+       5073728.0
+      ],
+      [
+       459943.0,
+       5073728.0
+      ],
+      [
+       459942.06,
+       5073750.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z081",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 55,
+    "storeys": 17,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459956.59,
+       5073737.5
+      ],
+      [
+       459927.47,
+       5073736.5
+      ],
+      [
+       459927.84,
+       5073727.5
+      ],
+      [
+       459956.97,
+       5073728.5
+      ],
+      [
+       459956.59,
+       5073737.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z082",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 44,
+    "storeys": 13,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459967.34,
+       5073772.5
+      ],
+      [
+       459945.47,
+       5073768.5
+      ],
+      [
+       459950.72,
+       5073742.5
+      ],
+      [
+       459972.59,
+       5073746.5
+      ],
+      [
+       459967.34,
+       5073772.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z083",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 26,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       459985.26,
+       5073663.73
+      ],
+      [
+       459960.96,
+       5073663.8
+      ],
+      [
+       459964.57,
+       5073649.67
+      ],
+      [
+       459987.79,
+       5073651.66
+      ],
+      [
+       459985.26,
+       5073663.73
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z084",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 68,
+    "storeys": 21,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460021.66,
+       5073721.0
+      ],
+      [
+       460010.41,
+       5073721.0
+      ],
+      [
+       460011.59,
+       5073693.0
+      ],
+      [
+       460022.84,
+       5073693.0
+      ],
+      [
+       460021.66,
+       5073721.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z085",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 26,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460059.56,
+       5073670.5
+      ],
+      [
+       460009.81,
+       5073668.5
+      ],
+      [
+       460010.44,
+       5073654.5
+      ],
+      [
+       460060.19,
+       5073656.5
+      ],
+      [
+       460059.56,
+       5073670.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z086",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 12,
+    "storeys": 4,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460047.03,
+       5073714.0
+      ],
+      [
+       460035.53,
+       5073713.0
+      ],
+      [
+       460036.09,
+       5073700.0
+      ],
+      [
+       460047.59,
+       5073701.0
+      ],
+      [
+       460047.03,
+       5073714.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z087",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 8,
+    "storeys": 2,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460087.19,
+       5073661.5
+      ],
+      [
+       460034.75,
+       5073659.5
+      ],
+      [
+       460034.94,
+       5073655.5
+      ],
+      [
+       460087.38,
+       5073657.5
+      ],
+      [
+       460087.19,
+       5073661.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z088",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 29,
+    "storeys": 9,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460074.5,
+       5073673.0
+      ],
+      [
+       460062.88,
+       5073672.0
+      ],
+      [
+       460063.44,
+       5073659.0
+      ],
+      [
+       460075.06,
+       5073660.0
+      ],
+      [
+       460074.5,
+       5073673.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z089",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 43,
+    "storeys": 13,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460092.66,
+       5073732.5
+      ],
+      [
+       460071.09,
+       5073731.5
+      ],
+      [
+       460071.47,
+       5073722.5
+      ],
+      [
+       460093.03,
+       5073723.5
+      ],
+      [
+       460092.66,
+       5073732.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z090",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 24,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460137.22,
+       5073673.5
+      ],
+      [
+       460105.03,
+       5073672.5
+      ],
+      [
+       460105.59,
+       5073658.5
+      ],
+      [
+       460137.78,
+       5073659.5
+      ],
+      [
+       460137.22,
+       5073673.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z091",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 19,
+    "storeys": 6,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460157.97,
+       5073680.5
+      ],
+      [
+       460126.78,
+       5073679.5
+      ],
+      [
+       460127.34,
+       5073666.5
+      ],
+      [
+       460158.53,
+       5073667.5
+      ],
+      [
+       460157.97,
+       5073680.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z092",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 10,
+    "storeys": 3,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460158.94,
+       5073735.5
+      ],
+      [
+       460153.06,
+       5073735.5
+      ],
+      [
+       460154.69,
+       5073697.5
+      ],
+      [
+       460160.56,
+       5073697.5
+      ],
+      [
+       460158.94,
+       5073735.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z093",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 12,
+    "storeys": 4,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460160.47,
+       5073712.0
+      ],
+      [
+       460154.66,
+       5073712.0
+      ],
+      [
+       460156.41,
+       5073672.0
+      ],
+      [
+       460162.22,
+       5073672.0
+      ],
+      [
+       460160.47,
+       5073712.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z094",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 23,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460179.69,
+       5073627.0
+      ],
+      [
+       460169.12,
+       5073627.0
+      ],
+      [
+       460170.56,
+       5073593.0
+      ],
+      [
+       460181.12,
+       5073593.0
+      ],
+      [
+       460179.69,
+       5073627.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z095",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 19,
+    "storeys": 6,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460184.96,
+       5073717.22
+      ],
+      [
+       460168.44,
+       5073721.07
+      ],
+      [
+       460168.53,
+       5073714.14
+      ],
+      [
+       460185.01,
+       5073714.11
+      ],
+      [
+       460184.96,
+       5073717.22
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z096",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 22,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460195.47,
+       5073675.5
+      ],
+      [
+       460166.66,
+       5073674.5
+      ],
+      [
+       460167.22,
+       5073662.5
+      ],
+      [
+       460196.03,
+       5073663.5
+      ],
+      [
+       460195.47,
+       5073675.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z097",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 39,
+    "storeys": 12,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460204.06,
+       5073745.5
+      ],
+      [
+       460161.19,
+       5073743.5
+      ],
+      [
+       460161.81,
+       5073729.5
+      ],
+      [
+       460204.69,
+       5073731.5
+      ],
+      [
+       460204.06,
+       5073745.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z098",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 22,
+    "storeys": 7,
+    "roof": "mauve",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460183.35,
+       5073679.16
+      ],
+      [
+       460193.98,
+       5073679.77
+      ],
+      [
+       460192.14,
+       5073703.4
+      ],
+      [
+       460181.53,
+       5073702.65
+      ],
+      [
+       460183.35,
+       5073679.16
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z099",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 26,
+    "storeys": 8,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460206.75,
+       5073680.0
+      ],
+      [
+       460197.5,
+       5073680.0
+      ],
+      [
+       460198.19,
+       5073665.0
+      ],
+      [
+       460207.44,
+       5073665.0
+      ],
+      [
+       460206.75,
+       5073680.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z100",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 24,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460225.4,
+       5073630.67
+      ],
+      [
+       460188.15,
+       5073628.35
+      ],
+      [
+       460186.72,
+       5073621.66
+      ],
+      [
+       460225.51,
+       5073622.73
+      ],
+      [
+       460225.4,
+       5073630.67
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z101",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 24,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460227.5,
+       5073605.5
+      ],
+      [
+       460188.06,
+       5073603.5
+      ],
+      [
+       460188.44,
+       5073595.5
+      ],
+      [
+       460227.88,
+       5073597.5
+      ],
+      [
+       460227.5,
+       5073605.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z102",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 24,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460277.71,
+       5073634.74
+      ],
+      [
+       460236.58,
+       5073631.76
+      ],
+      [
+       460236.68,
+       5073623.77
+      ],
+      [
+       460274.46,
+       5073625.55
+      ],
+      [
+       460277.71,
+       5073634.74
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z103",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 23,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460276.34,
+       5073683.5
+      ],
+      [
+       460236.41,
+       5073681.5
+      ],
+      [
+       460237.28,
+       5073661.5
+      ],
+      [
+       460277.22,
+       5073663.5
+      ],
+      [
+       460276.34,
+       5073683.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z104",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 23,
+    "storeys": 7,
+    "roof": "green",
+    "heightSource": "neighbours",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460281.6,
+       5073609.34
+      ],
+      [
+       460241.94,
+       5073606.61
+      ],
+      [
+       460240.44,
+       5073597.33
+      ],
+      [
+       460278.34,
+       5073600.18
+      ],
+      [
+       460281.6,
+       5073609.34
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z105",
+    "zone": "ju\u017eno od zelenog poteza",
+    "heightM": 89,
+    "storeys": 27,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460282.94,
+       5073746.5
+      ],
+      [
+       460267.12,
+       5073745.5
+      ],
+      [
+       460268.62,
+       5073710.5
+      ],
+      [
+       460284.44,
+       5073711.5
+      ],
+      [
+       460282.94,
+       5073746.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z106",
+    "zone": "uz Autobusni kolodvor",
+    "heightM": 19,
+    "storeys": 6,
+    "roof": "green",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460370.47,
+       5073966.0
+      ],
+      [
+       460330.22,
+       5073950.0
+      ],
+      [
+       460334.84,
+       5073938.0
+      ],
+      [
+       460375.09,
+       5073954.0
+      ],
+      [
+       460370.47,
+       5073966.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z107",
+    "zone": "uz Autobusni kolodvor",
+    "heightM": 88,
+    "storeys": 27,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460436.5,
+       5073944.5
+      ],
+      [
+       460407.62,
+       5073933.5
+      ],
+      [
+       460410.06,
+       5073927.5
+      ],
+      [
+       460438.94,
+       5073938.5
+      ],
+      [
+       460436.5,
+       5073944.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z108",
+    "zone": "uz Autobusni kolodvor",
+    "heightM": 78,
+    "storeys": 24,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "top"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460473.84,
+       5073834.0
+      ],
+      [
+       460448.09,
+       5073833.0
+      ],
+      [
+       460448.59,
+       5073821.0
+      ],
+      [
+       460474.34,
+       5073822.0
+      ],
+      [
+       460473.84,
+       5073834.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z109",
+    "zone": "uz Autobusni kolodvor",
+    "heightM": 39,
+    "storeys": 12,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "sw"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460505.28,
+       5073800.0
+      ],
+      [
+       460479.09,
+       5073799.0
+      ],
+      [
+       460479.53,
+       5073789.0
+      ],
+      [
+       460505.72,
+       5073790.0
+      ],
+      [
+       460505.28,
+       5073800.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "key": "z110",
+    "zone": "uz Autobusni kolodvor",
+    "heightM": 15,
+    "storeys": 5,
+    "roof": "mauve",
+    "heightSource": "two-view",
+    "seenIn": "both"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       460568.56,
+       5073817.5
+      ],
+      [
+       460539.38,
+       5073816.5
+      ],
+      [
+       460540.0,
+       5073802.5
+      ],
+      [
+       460569.19,
+       5073803.5
+      ],
+      [
+       460568.56,
+       5073817.5
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
