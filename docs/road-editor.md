@@ -35,7 +35,8 @@ Update the status column as pieces land.
    straight land edges), stop lines across inbound lanes, zebras beyond the stop line, and per-arm
    cut distances so markings stop at the stop line and 3D strips end where the junction begins.
    Degree-2 nodes between different stretches are bends (outer bevel), not junctions.
-2. **The land take includes the junction's land corners** (`corridor-footprint/3`). The algorithm
+2. **The land take includes the junction's land corners** (`corridor-footprint/3`; `/4` also
+   removes the hairline spikes the union leaves where a corner meets a straight edge). The algorithm
    name is bumped, so records built with `/2` stay authoritative and are never re-derived with the
    new recipe (`backend/proposals/prepare.js` only re-derives when the algorithm matches).
 3. **A width change is a transition zone on the wider stretch**: at every degree-2 boundary where
