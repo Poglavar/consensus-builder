@@ -3,7 +3,9 @@
 // solana/agreement-bridge.js so the agreement panel drives either chain the same way
 // (AgreementChains.bridgeOf picks the bridge by the sponsor's address). An agreement proposed with an
 // EVM wallet is created by that sponsor at keyOf(sponsor, cid) = keccak256(abi.encode(sponsor, cid)) on
-// one chain; the sponsor funds its escrow (wei) and may cancel it until its decision is satisfied; a
+// one chain; the sponsor funds its escrow (wei) and may cancel it until its decision is satisfied;
+// anyone contributes USDC to a crowdfunding record (approve and contribute in one wallet approval where
+// the wallet batches calls, EIP-5792) and takes it back after a cancel or expiry; a
 // lens member confirms with its own EAS AgreementDecision-v1 attestation, which the contract (the
 // schema's resolver) records and, when it completes the lens, executes in the same transaction; anyone
 // executes a satisfied and funded agreement or expires one past its deadline. Every send is simulated
@@ -63,6 +65,7 @@
         'function keyOf(address sponsor, string cid) pure returns (bytes32)',
         'function decisionSchema() view returns (bytes32)',
         'function contributionOf(bytes32 key, address contributor) view returns (uint256)',
+        'function contributorCount(bytes32 key) view returns (uint256)',
         'error InvalidCid()', 'error InvalidLens()', 'error NoLens()', 'error InvalidFundingTarget()', 'error InvalidPayout()',
         'error InvalidDeadline()', 'error AgreementExists()', 'error NoSuchAgreement()', 'error NotSponsor()', 'error NotActive()',
         'error DeadlinePassed()', 'error DeadlineNotPassed()', 'error ZeroAmount()', 'error NoFundingTarget()', 'error DecisionRecorded()',
@@ -81,6 +84,37 @@
     const DECISION_TYPES = Object.freeze(['string', 'address', 'string', 'string', 'uint64']);
 
     const failure = (message, code, extra = {}) => Object.assign(new Error(message), { code }, extra);
+
+    // The funding token's calls a contribution needs (Circle's USDC on Base Sepolia, TestUSDC locally).
+    const ERC20_ABI = Object.freeze([
+        'function allowance(address owner, address spender) view returns (uint256)',
+        'function approve(address spender, uint256 amount) returns (bool)',
+        'function balanceOf(address owner) view returns (uint256)'
+    ]);
+    // One refundContribution call returns a wallet's whole contribution.
+    const MAX_REFUNDS_PER_TX = 1;
+
+    // A wallet that cannot send an atomic batch (EIP-5792 wallet_sendCalls): unknown method (4200,
+    // -32601), an unsupported capability or chain (5700, 5710), or no atomic execution (5760). Such a
+    // contribution is sent as two transactions instead. A rejection (4001) is not one of these.
+    const BATCH_UNSUPPORTED = new Set([4200, -32601, 5700, 5710, 5760]);
+    function batchUnsupported(error) {
+        const code = Number(error?.code ?? error?.error?.code);
+        return BATCH_UNSUPPORTED.has(code) || /wallet_sendCalls.*(not supported|does not exist|not found)|method not (found|supported)/i.test(String(error?.message || ''));
+    }
+
+    // wallet_getCallsStatus across EIP-5792's versions: 'pending', 'confirmed' or 'failed', with the
+    // receipts' transaction hashes.
+    function callsStatus(answer) {
+        const code = answer?.status;
+        const hashes = (Array.isArray(answer?.receipts) ? answer.receipts : []).map(receipt => receipt?.transactionHash).filter(Boolean);
+        if (code === 200 || code === 'CONFIRMED') {
+            const reverted = (answer.receipts || []).some(receipt => receipt && (receipt.status === '0x0' || receipt.status === 0 || receipt.status === 'reverted'));
+            return { state: reverted ? 'failed' : 'confirmed', hashes };
+        }
+        if ((typeof code === 'number' && code >= 400) || code === 'FAILED') return { state: 'failed', hashes };
+        return { state: 'pending', hashes };
+    }
 
     // ---- pure ------------------------------------------------------------------------------------
 
@@ -562,11 +596,147 @@
             return result(sent, ref);
         }
 
-        return { mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet };
+        // The contributions a crowdfunding record holds, in the shape of the Solana donation escrow the
+        // contribution card reads: { escrow: { totalDonated, totalRefunded, donorCount, released } or
+        // null without a target, mine: [{ amount, refunded }] }. After execution `totalDonated` is what
+        // was released to the sponsor; refunds lower it, so nothing is counted as refunded twice.
+        async function donations(agreement, { mine: listMine = false } = {}) {
+            const ethers = await ethersLib();
+            const ref = mintedRef(agreement);
+            const value = await readAt(ethers, ref, publishedOf(agreement));
+            if (!value || value.requiredFunding === 0n) return { escrow: null, mine: [] };
+            const contract = new ethers.Contract(ref.contract, AGREEMENT_ABI, readProvider(ethers, ref.chainId));
+            const wallet = connectedWallet();
+            const [count, own] = await Promise.all([
+                contract.contributorCount(ref.account),
+                listMine && wallet ? contract.contributionOf(ref.account, wallet) : 0n
+            ]);
+            return {
+                escrow: { totalDonated: value.contributed, totalRefunded: 0n, donorCount: Number(count), released: value.status === 'Executed' },
+                mine: own > 0n ? [{ amount: own, refunded: false }] : []
+            };
+        }
+
+        // Sends `calls` as one atomic batch the wallet approves once (EIP-5792), and waits for it on
+        // each new block. Resolves the last transaction's hash, or null when the wallet cannot batch.
+        async function sendBatch(ethers, chainId, wallet, calls, options) {
+            const provider = win.walletManager.getProvider();
+            emitStatus(options, 'awaiting_signature');
+            let id;
+            try {
+                const answer = await provider.request({ method: 'wallet_sendCalls', params: [{ version: '2.0.0', chainId: ethers.toQuantity(BigInt(chainId)), from: wallet, atomicRequired: true, calls }] });
+                id = typeof answer === 'string' ? answer : answer?.id;
+            } catch (error) {
+                if (batchUnsupported(error)) {
+                    log(`the wallet cannot batch calls (${error?.code ?? 'no code'}: ${error?.message || error}); sending them one by one`);
+                    return null;
+                }
+                if (error?.code === 4001 || error?.code === 'ACTION_REJECTED') throw failure(t('agreement.chain.errors.rejected', 'The wallet declined the transaction.'), 'rejected', { cancelled: true, cause: error });
+                throw error;
+            }
+            if (!id) throw failure(t('agreement.chain.errors.reverted', 'The transaction failed on chain.'), 'reverted');
+            emitStatus(options, 'submitted', { batch: id });
+            const reader = readProvider(ethers, chainId);
+            const settled = await new Promise((resolve, reject) => {
+                let checking = false;
+                const check = async () => {
+                    if (checking) return;
+                    checking = true;
+                    try {
+                        const status = callsStatus(await provider.request({ method: 'wallet_getCallsStatus', params: [id] }));
+                        if (status.state !== 'pending') { reader.off('block', check); resolve(status); }
+                    } catch (error) {
+                        reader.off('block', check);
+                        reject(error);
+                    } finally {
+                        checking = false;
+                    }
+                };
+                reader.on('block', check);
+                check();
+            });
+            const signature = settled.hashes.at(-1) || null;
+            if (settled.state !== 'confirmed') throw failure(t('agreement.chain.errors.reverted', 'The transaction failed on chain.'), 'reverted', { signature });
+            emitStatus(options, 'confirmed', { signature });
+            return signature;
+        }
+
+        /**
+         * A contribution of `amountAtomic` USDC to a crowdfunding agreement from the connected wallet:
+         * contribute(key, amount) after the token's approve, in one wallet approval where the wallet
+         * batches calls (EIP-5792), else as two transactions; no approve when the allowance suffices.
+         * Checked against the record afterwards: the wallet's contribution grew by the amount.
+         */
+        async function donate({ agreement, amountAtomic, onStatus } = {}) {
+            if (agreement?.rule?.electorate !== 'investors') throw failure(t('agreement.boost.errors.crowdfundingOnly', 'On {{chain}} only a crowdfunding agreement takes contributions.', { chain: 'Base' }), 'not-crowdfunding');
+            const amount = BigInt(amountAtomic);
+            const ethers = await ethersLib();
+            const { ref, value } = await current(ethers, agreement);
+            if (value.status !== 'Active') throw failure(t('agreement.boost.errors.notActive', 'Only an active agreement can be boosted.'), 'not-active');
+            if (Math.floor(Date.now() / 1000) >= value.deadline) throw failure(t('agreement.chain.errors.deadlinePassed', 'The agreement’s deadline has passed.'), 'deadline-passed');
+            if (!isEvmAddress(value.fundingToken) || amount <= 0n) throw failure(t('agreement.funding.mismatch', 'The funding terms differ from the published agreement.'), 'funding-mismatch');
+            const { wallet, signer } = await signerOn(ethers, ref.chainId);
+            const reader = readProvider(ethers, ref.chainId);
+            const token = new ethers.Contract(value.fundingToken, ERC20_ABI, signer);
+            const contract = new ethers.Contract(ref.contract, AGREEMENT_ABI, signer);
+            const [usdc, allowance, eth, before] = await Promise.all([
+                token.balanceOf(wallet), token.allowance(wallet, ref.contract), reader.getBalance(wallet), contract.contributionOf(ref.account, wallet)
+            ]);
+            const missingUsdc = usdc < amount;
+            const missingEth = eth === 0n;
+            if (missingUsdc || missingEth) {
+                const chain = chainName(ref.chainId);
+                const messages = [];
+                if (missingEth) messages.push(t('agreement.funding.needsEth', 'This wallet needs ETH on {{chain}} for transaction fees.', { chain }));
+                if (missingUsdc) messages.push(t('agreement.funding.needsUsdc', 'This wallet needs USDC on {{chain}} for the contribution.', { chain }));
+                throw failure(messages.join(' '), 'insufficient-balance', { missingEth, missingUsdc });
+            }
+            let signature = null;
+            if (allowance >= amount) {
+                signature = (await send(ethers, contract, 'contribute', [ref.account, amount], { onStatus })).signature;
+            } else {
+                const calls = [
+                    { to: value.fundingToken, data: token.interface.encodeFunctionData('approve', [ref.contract, amount]), value: '0x0' },
+                    { to: ref.contract, data: contract.interface.encodeFunctionData('contribute', [ref.account, amount]), value: '0x0' }
+                ];
+                signature = await sendBatch(ethers, ref.chainId, wallet, calls, { onStatus });
+                if (signature === null) {
+                    await send(ethers, token, 'approve', [ref.contract, amount], { onStatus });
+                    signature = (await send(ethers, contract, 'contribute', [ref.account, amount], { onStatus })).signature;
+                }
+            }
+            const after = await new ethers.Contract(ref.contract, AGREEMENT_ABI, reader).contributionOf(ref.account, wallet);
+            if (after - before !== amount) {
+                throw failure(t('agreement.chain.errors.reverted', 'The transaction failed on chain.'), 'contribution-missing', { signature, before, after });
+            }
+            log(`contributed ${String(amount)} USDC base units to ${ref.account}`, { signature });
+            return { signature, account: ref.account, chainId: ref.chainId, contract: ref.contract, explorerUrl: explorerUrl({ ...ref, tx: signature }) };
+        }
+
+        // A contributor takes its whole contribution back after a cancel or expiry.
+        async function refundDonations({ agreement, onStatus } = {}) {
+            const ethers = await ethersLib();
+            const { ref } = await current(ethers, agreement);
+            const { wallet, signer } = await signerOn(ethers, ref.chainId);
+            const contract = new ethers.Contract(ref.contract, AGREEMENT_ABI, signer);
+            if ((await contract.contributionOf(ref.account, wallet)) === 0n) {
+                throw failure(t('agreement.boost.errors.nothingToRefund', 'This wallet has no boost to take back.'), 'nothing-to-refund');
+            }
+            const sent = await send(ethers, contract, 'refundContribution', [ref.account], { onStatus });
+            log(`refunded the contribution of ${wallet} to ${ref.account}`, { signature: sent.signature });
+            return result(sent, ref);
+        }
+
+        // Execution itself releases the contributions to the sponsor, so there is never a release to send.
+        async function releaseDonations() {
+            throw failure(t('agreement.boost.errors.nothingToRelease', 'There are no boosts to release.'), 'nothing-to-release');
+        }
+
+        return { mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet, donations, donate, refundDonations, releaseDonations };
     }
 
     return {
-        CHAINS, DEFAULT_CHAIN_ID, constants, native, AGREEMENT_ABI, EAS_ABI, DECISION_TYPES,
+        CHAINS, DEFAULT_CHAIN_ID, constants, native, AGREEMENT_ABI, EAS_ABI, ERC20_ABI, DECISION_TYPES, MAX_REFUNDS_PER_TX, batchUnsupported, callsStatus,
         normalizeChainId, chainName, fromNative, toNative, amountsOf, onchainRef, explorerUrl, networkName, pointerOf, mintLenses,
         decodeRecord, chainActions, lensProblem, deadlineSeconds, decisionData, revertOf, browser
     };

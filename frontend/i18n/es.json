@@ -8587,12 +8587,12 @@
                 "overviewNoFloor": "Planta desconocida"
             },
             "title": "Financiación colectiva del promotor",
-            "target": "Objetivo de financiación (USDC de devnet)",
+            "target": "Objetivo de financiación (USDC de prueba)",
             "contract": "Contrato para inversores (PDF o texto UTF-8, hasta 256 KiB)",
             "fileInvalid": "Elige un PDF o un archivo de texto UTF-8 de hasta 256 KiB.",
             "fileReading": "Leyendo el contrato para inversores…",
             "fileReadFailed": "No se pudo leer el contrato para inversores.",
-            "invalidTarget": "Introduce un objetivo de financiación positivo en USDC de devnet.",
+            "invalidTarget": "Introduce un objetivo de financiación positivo en USDC de prueba.",
             "missingContract": "Adjunta el contrato que establece qué recibirán los inversores.",
             "wallet": "Conecta la cartera del promotor para publicar este acuerdo.",
             "planChanged": "El plan ha cambiado. Elige la versión que quieres financiar.",
@@ -8601,7 +8601,7 @@
             "executed": "Acuerdo ejecutado. Las aportaciones ya pueden transferirse al promotor.",
             "cancelConfirm": "¿Cancelar la ronda y permitir los reembolsos a los inversores?",
             "refundsOpen": "Los inversores ya pueden recuperar sus USDC.",
-            "goal": "Objetivo de {{amount}} USDC de devnet",
+            "goal": "Objetivo de {{amount}} USDC de prueba",
             "download": "Descargar contrato para inversores ({{name}})",
             "payoutWallet": "Billetera de pago del promotor",
             "contributorEligibility": "Elegibilidad del contribuyente",
@@ -8610,8 +8610,8 @@
             "contractLabel": "Contrato para inversores",
             "unminted": "Las aportaciones se abren cuando el promotor registra el acuerdo en Solana.",
             "contribute": "Aportar",
-            "amount": "¿Cuántos USDC de devnet aportarás según el contrato {{name}}?",
-            "contributed": "Se han aportado {{amount}} USDC de devnet.",
+            "amount": "¿Cuántos USDC de prueba aportarás según el contrato {{name}}?",
+            "contributed": "Se han aportado {{amount}} USDC de prueba.",
             "walletRequirements": "Tu cartera necesita USDC de devnet para la aportación y SOL de devnet para las comisiones y la creación de cuentas.",
             "timeRemaining": "Tiempo restante",
             "finalTenDays": "Últimos 10 días",
@@ -8619,13 +8619,17 @@
             "confirmed": "Aportación confirmada",
             "deposits": "Aportaciones",
             "reading": "Cargando aportaciones…",
-            "progress": "{{raised}} de {{target}} USDC de devnet",
+            "progress": "{{raised}} de {{target}} USDC de prueba",
             "release": "Transferir los USDC al promotor",
             "mismatch": "Las condiciones difieren de las del acuerdo publicado.",
             "devnet": "Cambia a Solana devnet para esta ronda.",
             "usdcOnly": "Pulsa Aportar para financiar este acuerdo con USDC.",
             "refundBatch": "Recuperar {{batch}} de {{count}} aportaciones",
-            "apartmentsSolana": "Las rondas de apartamentos funcionan en Solana: conecta una cartera de Solana del promotor."
+            "apartmentsSolana": "Las rondas de apartamentos funcionan en Solana: conecta una cartera de Solana del promotor.",
+            "walletRequirementsEvm": "Tu cartera necesita USDC de prueba en {{network}} para la aportación y ETH en {{network}} para las comisiones.",
+            "testUsdcFaucet": "Obtener USDC de prueba",
+            "needsEth": "Esta billetera necesita ETH en {{chain}} para las comisiones.",
+            "needsUsdc": "Esta billetera necesita USDC en {{chain}} para la aportación."
         },
         "boost": {
             "title": "Impulsar",
@@ -8648,7 +8652,8 @@
                 "unavailable": "No se pudo cargar el cliente del programa de impulsos.",
                 "notActive": "Solo se puede impulsar un acuerdo activo.",
                 "nothingToRefund": "Esta billetera no tiene impulsos que recuperar.",
-                "nothingToRelease": "No hay impulsos que entregar."
+                "nothingToRelease": "No hay impulsos que entregar.",
+                "crowdfundingOnly": "En {{chain}} solo un acuerdo de financiación colectiva recibe aportaciones."
             }
         },
         "compare": {

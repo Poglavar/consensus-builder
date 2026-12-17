@@ -2,6 +2,8 @@
 // to the sponsor when it executes, taken back by each donor when it is cancelled or expires) or with
 // the city token / UGT (off-chain ledger: 30% sponsor, 70% parcel owners on execution, refunded
 // otherwise). The agreement panel mounts it into its "On chain" section. docs/citymemetoken.md.
+// On Base only a crowdfunding agreement takes contributions, held in the Agreement contract
+// (chain/evm-agreement.js); each call goes to the bridge of the agreement's chain (AgreementChains).
 (function (root, factory) {
     const api = factory(root);
     if (typeof module === 'object' && module.exports) module.exports = api;
@@ -10,6 +12,10 @@
     'use strict';
 
     const records = () => root.AgreementRecord || (typeof require === 'function' ? require('./agreement-record.js') : null);
+    // The wallet bridge of the agreement's chain, and its family ('solana' | 'evm').
+    const familyOf = agreement => root.AgreementChains?.familyOf(agreement) || 'solana';
+    const bridgeOf = agreement => (familyOf(agreement) === 'evm' ? root.EvmAgreementBridge : root.AgreementBridge);
+    const sameWallet = (a, b) => !!a && !!b && (root.LensCore?.sameKey ? root.LensCore.sameKey(a, b) : a === b);
 
     // ---- pure model --------------------------------------------------------------------------------
 
@@ -70,7 +76,7 @@
         return node;
     }
     const slotOf = account => doc.querySelector(`[data-agreement-boost="${CSS.escape(account)}"]`);
-    const contributionText = amount => t('agreement.funding.contributed', 'Contributed {{amount}} devnet USDC.', { amount: formatAmount(amount) });
+    const contributionText = amount => t('agreement.funding.contributed', 'Contributed {{amount}} test USDC.', { amount: formatAmount(amount) });
 
     // A refund is possible only once the agreement is cancelled or expired: only then are this
     // wallet's own donations listed (a getProgramAccounts read the primary RPC does not serve).
@@ -221,7 +227,7 @@
         cache.set(account, entry);
         try {
             const [chain, boosts, balances, inventory] = await Promise.all([
-                root.AgreementBridge.donations(agreement, { mine: refundable(chainStatus) }),
+                bridgeOf(agreement).donations(agreement, { mine: refundable(chainStatus) }),
                 !crowdfunding && root.BetsTrading ? root.BetsTrading.agreementBoosts(account) : [],
                 !crowdfunding && root.BetsTrading ? root.BetsTrading.asset() === 'points' ? root.BetsTrading.cityTokens().catch(() => null)
                     : null : null,
@@ -294,7 +300,7 @@
         if (answer === null) return;
         const amount = parseAmount(answer);
         await run(slot, button, async onStatus => {
-            if (currency === 'usdc') await root.AgreementBridge.donate({ agreement, amountAtomic: amount, onStatus });
+            if (currency === 'usdc') await bridgeOf(agreement).donate({ agreement, amountAtomic: amount, onStatus });
             else await root.BetsTrading.boostCityToken({ agreementAccount: account, token: currency, amount, onStatus });
             log(`boosted ${account} with ${formatAmount(amount)} ${unit}`);
         });
@@ -305,7 +311,7 @@
     async function contribute(slot, unit = null) {
         const { agreement, account } = slot.__boostContext;
         const label = unit ? apartmentText('reserve', 'Reserve apartment') : t('agreement.funding.contribute', 'Contribute');
-        const text = t('agreement.funding.amount', 'How much devnet USDC will you contribute under {{name}}?', { name: agreement.funding.contract.name });
+        const text = t('agreement.funding.amount', 'How much test USDC will you contribute under {{name}}?', { name: agreement.funding.contract.name });
         const intent = root.ApprovalLink?.parse(root.location);
         const field = el('label', null, text);
         const input = el('input', 'cb-dialog__prompt');
@@ -315,10 +321,14 @@
 
         const walletLine = el('p', 'agreement-panel-hint');
         walletLine.setAttribute('role', 'status');
-        const requirements = el('p', 'agreement-panel-hint', t('agreement.funding.walletRequirements',
-            'Your wallet needs devnet USDC for the contribution and devnet SOL for fees and account creation.'));
+        const evm = familyOf(agreement) === 'evm';
+        const network = bridgeOf(agreement).networkName(bridgeOf(agreement).onchainRef(agreement));
+        const requirements = el('p', 'agreement-panel-hint', evm
+            ? t('agreement.funding.walletRequirementsEvm', 'Your wallet needs test USDC on {{network}} for the contribution and ETH on {{network}} for fees.', { network })
+            : t('agreement.funding.walletRequirements', 'Your wallet needs devnet USDC for the contribution and devnet SOL for fees and account creation.'));
         const faucets = el('p', 'cb-link-row');
-        for (const [href, key, fallback] of [
+        // Circle's faucet serves USDC on Solana devnet and Base Sepolia alike.
+        for (const [href, key, fallback] of evm ? [['https://faucet.circle.com/', 'agreement.funding.testUsdcFaucet', 'Get test USDC']] : [
             ['https://faucet.solana.com/', 'bets.trade.solFaucet', 'Get devnet SOL'],
             ['https://faucet.circle.com/', 'bets.trade.usdcFaucet', 'Get devnet USDC']
         ]) {
@@ -364,7 +374,7 @@
             if (doc.activeElement === doc.body) slotOf(account)?.querySelector(selector)?.focus({ preventScroll: true });
         }
         function update() {
-            const address = root.AgreementBridge.connectedWallet();
+            const address = bridgeOf(agreement).connectedWallet();
             primary.disabled = root.BusyControl.isBusy(primary) || (!!address && amount() === null);
             if (address !== displayedAddress) {
                 displayedAddress = address;
@@ -378,11 +388,11 @@
             if (root.BusyControl.isBusy(primary)) return;
             if (!slotOf(account)) { dialog.close(); return; }
             // If the provider changed accounts in its extension, show the new payer for review.
-            if (root.AgreementBridge.connectedWallet() !== displayedAddress) { update(); return; }
+            if (bridgeOf(agreement).connectedWallet() !== displayedAddress) { update(); return; }
             feedback('');
             if (!displayedAddress) {
                 try {
-                    await root.BusyControl.track(primary, () => root.walletManager.openConnectorModal({ chain: 'solana' })?.dialog.closed);
+                    await root.BusyControl.track(primary, () => root.walletManager.openConnectorModal({ chain: familyOf(agreement) })?.dialog.closed);
                 } catch (error) { feedback(error.message, 'danger'); }
                 update();
                 if (dialog.overlay.isConnected && doc.activeElement === doc.body) (primary.disabled ? input : primary).focus({ preventScroll: true });
@@ -401,13 +411,13 @@
                     report(item);
                 };
                 return unit ? root.AgreementBridge.reserveApartment({ agreement, unitId: unit.unitId, expectedBuyer: payer, signal, onStatus })
-                    : root.AgreementBridge.donate({ agreement, amountAtomic, signal, onStatus });
+                    : bridgeOf(agreement).donate({ agreement, amountAtomic, signal, onStatus });
             }, {
                 feedback, signal,
                 confirmed(receipt) {
                     if (unit) apartmentConfirmations.set(confirmationKey(account, unit.unitId), { payer, signature: receipt.signature });
                     else contributionConfirmations.set(account, { wallet: payer, amount: amountAtomic });
-                    const current = root.AgreementBridge.connectedWallet() === payer && slotOf(account);
+                    const current = sameWallet(bridgeOf(agreement).connectedWallet(), payer) && slotOf(account);
                     dialog.close();
                     if (!current) return;
                     const message = unit ? reservedText(unit) : contributionText(amountAtomic);
@@ -489,13 +499,13 @@
                 add('boost', 'fas fa-coins', t('agreement.funding.contribute', 'Contribute'), s => contribute(s), true);
             } else if (!crowdfunding && state.canBoost) add('boost', 'fas fa-rocket', t('agreement.boost.title', 'Boost'), boost, true);
             if (state.canRelease) add('release', 'fas fa-hand-holding-dollar', crowdfunding ? t('agreement.funding.release', 'Release USDC to the developer') : t('agreement.boost.release', 'Release USDC boosts to the sponsor'),
-                (s, b) => run(s, b, onStatus => root.AgreementBridge.releaseDonations({ agreement: context.agreement, onStatus })));
+                (s, b) => run(s, b, onStatus => bridgeOf(context.agreement).releaseDonations({ agreement: context.agreement, onStatus })));
             if (state.canRefund) {
-                const batchSize = root.AgreementBridge.MAX_REFUNDS_PER_TX;
+                const batchSize = bridgeOf(context.agreement).MAX_REFUNDS_PER_TX;
                 const count = entry.mine.filter(item => !item.refunded).length;
                 const label = crowdfunding && count > batchSize ? t('agreement.funding.refundBatch', 'Reclaim {{batch}} of {{count}} contributions', { batch: batchSize, count })
                     : t('agreement.boost.refund', 'Take back my {{amount}} USDC', { amount: formatAmount(state.refundable) });
-                add('refund', 'fas fa-rotate-left', label, (s, b) => run(s, b, onStatus => root.AgreementBridge.refundDonations({ agreement: context.agreement, onStatus })));
+                add('refund', 'fas fa-rotate-left', label, (s, b) => run(s, b, onStatus => bridgeOf(context.agreement).refundDonations({ agreement: context.agreement, onStatus })));
             }
             if (actions.childElementCount) section.append(actions);
             if (state.canBoost) section.append(el('p', 'agreement-panel-hint', crowdfunding ? t('agreement.funding.settlement', 'Execution unlocks contributions for the developer. Cancellation or expiry lets each investor reclaim their USDC.')
@@ -521,13 +531,16 @@
 
     /** Draw into the panel's slot from the cache, reading the boosts when there are none yet. */
     function mount(slot, { agreement, chainStatus, onFundingTotal }) {
-        const account = root.AgreementBridge.onchainRef(agreement)?.account;
-        if (!slot || !account) return;
+        const bridge = bridgeOf(agreement);
+        const account = bridge?.onchainRef(agreement)?.account;
+        const crowdfunding = agreement.rule?.electorate === 'investors';
+        // Base has no boosts: only a crowdfunding agreement takes contributions there.
+        if (!slot || !account || (familyOf(agreement) === 'evm' && !crowdfunding)) return;
         slot.dataset.agreementBoost = account;
-        const wallet = root.AgreementBridge.connectedWallet?.() || null;
+        const wallet = bridge.connectedWallet?.() || null;
         const sponsor = agreement.published?.sponsor || agreement.sponsor;
-        const context = { agreement, account, chainStatus, wallet, crowdfunding: agreement.rule?.electorate === 'investors', city: agreement.city || null,
-            isSponsor: !!wallet && !!sponsor && wallet === sponsor, onFundingTotal };
+        const context = { agreement, account, chainStatus, wallet, crowdfunding, city: agreement.city || null,
+            isSponsor: sameWallet(wallet, sponsor), onFundingTotal };
         const previous = cache.get(account);
         if (!previous || previous.wallet !== wallet || previous.chainStatus !== chainStatus) load(context);
         draw(slot, context);

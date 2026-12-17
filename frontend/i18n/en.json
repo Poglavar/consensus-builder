@@ -8560,12 +8560,12 @@
                 "overviewNoFloor": "Floor unknown"
             },
             "title": "Developer crowdfunding",
-            "target": "Funding target (devnet USDC)",
+            "target": "Funding target (test USDC)",
             "contract": "Investor contract (PDF or UTF-8 text, up to 256 KiB)",
             "fileInvalid": "Choose one PDF or UTF-8 text file no larger than 256 KiB.",
             "fileReading": "Reading the investor contract…",
             "fileReadFailed": "The investor contract could not be read.",
-            "invalidTarget": "Enter a positive funding target in devnet USDC.",
+            "invalidTarget": "Enter a positive funding target in test USDC.",
             "missingContract": "Attach the contract that sets out what investors receive.",
             "wallet": "Connect the developer wallet to publish this agreement.",
             "planChanged": "The selected plan has changed. Select the revision you want to fund.",
@@ -8574,7 +8574,7 @@
             "executed": "Agreement executed. Contributions can be released to the developer.",
             "cancelConfirm": "Cancel the funding round and enable investor refunds?",
             "refundsOpen": "Investors can now reclaim their USDC.",
-            "goal": "Target of {{amount}} devnet USDC",
+            "goal": "Target of {{amount}} test USDC",
             "download": "Download investor contract ({{name}})",
             "payoutWallet": "Developer payout wallet",
             "contributorEligibility": "Contributor eligibility",
@@ -8583,8 +8583,8 @@
             "contractLabel": "Investor contract",
             "unminted": "Contributions open when the developer mints this agreement.",
             "contribute": "Contribute",
-            "amount": "How much devnet USDC will you contribute under {{name}}?",
-            "contributed": "Contributed {{amount}} devnet USDC.",
+            "amount": "How much test USDC will you contribute under {{name}}?",
+            "contributed": "Contributed {{amount}} test USDC.",
             "walletRequirements": "Your wallet needs devnet USDC for the contribution and devnet SOL for fees and account creation.",
             "timeRemaining": "Time remaining",
             "finalTenDays": "Final 10 days",
@@ -8592,13 +8592,17 @@
             "confirmed": "Contribution confirmed",
             "deposits": "Contributions",
             "reading": "Reading contributions…",
-            "progress": "{{raised}} of {{target}} devnet USDC",
+            "progress": "{{raised}} of {{target}} test USDC",
             "release": "Release USDC to the developer",
             "mismatch": "The funding terms differ from the published agreement.",
             "devnet": "Switch to Solana devnet for this funding round.",
             "usdcOnly": "Use Contribute to fund this agreement with USDC.",
             "refundBatch": "Reclaim {{batch}} of {{count}} contributions",
-            "apartmentsSolana": "Apartment rounds run on Solana: connect a Solana developer wallet."
+            "apartmentsSolana": "Apartment rounds run on Solana: connect a Solana developer wallet.",
+            "walletRequirementsEvm": "Your wallet needs test USDC on {{network}} for the contribution and ETH on {{network}} for fees.",
+            "testUsdcFaucet": "Get test USDC",
+            "needsEth": "This wallet needs ETH on {{chain}} for transaction fees.",
+            "needsUsdc": "This wallet needs USDC on {{chain}} for the contribution."
         },
         "boost": {
             "title": "Boost",
@@ -8621,7 +8625,8 @@
                 "unavailable": "The boost program client could not be loaded.",
                 "notActive": "Only an active agreement can be boosted.",
                 "nothingToRefund": "This wallet has no boost to take back.",
-                "nothingToRelease": "There are no boosts to release."
+                "nothingToRelease": "There are no boosts to release.",
+                "crowdfundingOnly": "On {{chain}} only a crowdfunding agreement takes contributions."
             }
         },
         "compare": {

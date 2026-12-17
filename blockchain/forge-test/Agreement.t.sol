@@ -166,14 +166,25 @@ contract AgreementTest {
         token.approve(address(agreement), 60e6);
         agreement.contribute(key, 60e6);
         vm.stopPrank();
+        vm.startPrank(alice);
+        token.approve(address(agreement), 10e6);
+        agreement.contribute(key, 10e6);
+        vm.stopPrank();
+        assertEq(agreement.contributorCount(key), 1);
         vm.startPrank(bob);
         token.approve(address(agreement), 50e6);
         agreement.contribute(key, 50e6);
         vm.stopPrank();
+        assertEq(agreement.contributorCount(key), 2);
         Agreement.Record memory a = agreement.get(key);
         assertTrue(a.fundingMet);
         assertEq(a.status, agreement.STATUS_EXECUTED());
-        assertEq(token.balanceOf(sponsor), 110e6);
+        assertEq(token.balanceOf(sponsor), 120e6);
+        assertEq(a.contributed, 120e6);
+        assertEq(token.balanceOf(address(agreement)), 0);
+        vm.prank(alice);
+        vm.expectRevert(Agreement.NotActive.selector);
+        agreement.refundContribution(key);
         assertEq(payout.balance, 1 ether);
     }
 

@@ -499,7 +499,7 @@
         const fileError = message => translate('agreement.funding.fileInvalid', message);
         if (!isObject(funding) || Object.keys(funding).some(key => !['targetUsdcAtomic', 'contract', 'apartments'].includes(key))
             || typeof funding.targetUsdcAtomic !== 'string' || !/^[1-9]\d{0,19}$/.test(funding.targetUsdcAtomic)
-            || BigInt(funding.targetUsdcAtomic) > MAX_U64) return translate('agreement.funding.invalidTarget', 'Enter a positive funding target in devnet USDC.');
+            || BigInt(funding.targetUsdcAtomic) > MAX_U64) return translate('agreement.funding.invalidTarget', 'Enter a positive funding target in test USDC.');
         const file = funding.contract;
         if (!isObject(file) || Object.keys(file).some(key => !['name', 'mediaType', 'data'].includes(key))
             || typeof file.name !== 'string' || !file.name.trim() || file.name !== file.name.trim()

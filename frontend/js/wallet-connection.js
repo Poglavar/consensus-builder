@@ -427,6 +427,7 @@
             const provider = solana?.getProvider?.();
             return !!provider?.publicKey && typeof provider.signTransaction === 'function';
         }
+        if (chain === 'evm') return connected(walletManager.getState());
         return connected(walletManager.getState()) || connected(solana?.getState?.());
     }
 
@@ -514,7 +515,7 @@
         if (!list) return;
 
         const evmConnectors = connectorModal.chain === 'solana' ? [] : walletManager.getConnectors();
-        const solanaConnectors = (globalScope.solanaWalletManager && typeof globalScope.solanaWalletManager.getConnectors === 'function')
+        const solanaConnectors = (connectorModal.chain !== 'evm' && globalScope.solanaWalletManager && typeof globalScope.solanaWalletManager.getConnectors === 'function')
             ? globalScope.solanaWalletManager.getConnectors()
             : [];
 
@@ -855,7 +856,8 @@
                 globalScope.dispatchEvent(new Event('eip6963:requestProvider'));
             } catch (_) { /* ignore detection refresh failures */ }
 
-            const chain = options.chain === 'solana' ? 'solana' : null;
+            // { chain: 'solana' | 'evm' } offers that chain's wallets only; without it, both.
+            const chain = options.chain === 'solana' || options.chain === 'evm' ? options.chain : null;
             if (connectorModal) return connectorModal;
             if (hasConnectedWallet(chain)) return null;
             openConnectorDialog(chain);

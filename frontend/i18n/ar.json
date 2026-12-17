@@ -2167,12 +2167,12 @@
                 "overviewNoFloor": "الطابق غير معروف"
             },
             "title": "التمويل الجماعي لمشروع المطوّر",
-            "target": "المبلغ المستهدف (USDC على devnet)",
+            "target": "المبلغ المستهدف (USDC تجريبي)",
             "contract": "عقد المستثمرين (PDF أو نص UTF-8 حتى 256 KiB)",
             "fileInvalid": "اختر ملف PDF واحدًا أو ملف نص UTF-8 لا يتجاوز 256 KiB.",
             "fileReading": "جارٍ قراءة عقد المستثمرين…",
             "fileReadFailed": "تعذرت قراءة عقد المستثمرين.",
-            "invalidTarget": "أدخل مبلغ تمويل موجبًا بعملة USDC على الشبكة التجريبية.",
+            "invalidTarget": "أدخل مبلغ تمويل موجبًا بعملة USDC التجريبية.",
             "missingContract": "أرفق العقد الذي يحدد ما يحصل عليه المستثمرون.",
             "wallet": "اربط محفظة المطوّر لنشر هذه الاتفاقية.",
             "planChanged": "تغيّر المخطط. اختر النسخة التي ترغب في تمويلها.",
@@ -2181,7 +2181,7 @@
             "executed": "نُفّذت الاتفاقية. يمكن تحويل المساهمات إلى المطوّر.",
             "cancelConfirm": "هل تريد إلغاء جولة التمويل وإتاحة الاسترداد للمستثمرين؟",
             "refundsOpen": "يمكن للمستثمرين الآن استرداد مساهماتهم بعملة USDC.",
-            "goal": "الهدف {{amount}} USDC على devnet",
+            "goal": "الهدف {{amount}} USDC تجريبي",
             "download": "تنزيل عقد المستثمرين ({{name}})",
             "payoutWallet": "محفظة دفع المطوّر",
             "contributorEligibility": "أهلية المساهم",
@@ -2190,8 +2190,8 @@
             "contractLabel": "عقد المستثمرين",
             "unminted": "تُفتح المساهمات عندما يسجّل المطوّر هذه الاتفاقية على Solana.",
             "contribute": "تقديم مساهمة",
-            "amount": "كم من USDC على devnet تريد المساهمة به بموجب عقد {{name}}؟",
-            "contributed": "تمت المساهمة بمبلغ {{amount}} USDC على devnet.",
+            "amount": "كم من USDC التجريبي تريد المساهمة به بموجب عقد {{name}}؟",
+            "contributed": "تمت المساهمة بمبلغ {{amount}} USDC تجريبي.",
             "walletRequirements": "تحتاج محفظتك إلى USDC على شبكة devnet للمساهمة، وإلى SOL على الشبكة نفسها لدفع الرسوم وإنشاء الحسابات.",
             "timeRemaining": "الوقت المتبقي",
             "finalTenDays": "الأيام العشرة الأخيرة",
@@ -2199,13 +2199,17 @@
             "confirmed": "تم تأكيد المساهمة",
             "deposits": "المساهمات",
             "reading": "جارٍ تحميل المساهمات…",
-            "progress": "{{raised}} من {{target}} USDC على devnet",
+            "progress": "{{raised}} من {{target}} USDC تجريبي",
             "release": "تحويل USDC إلى المطوّر",
             "mismatch": "تختلف شروط التمويل عن الاتفاقية المنشورة.",
             "devnet": "انتقل إلى Solana devnet لهذه الجولة.",
             "usdcOnly": "اختر تقديم مساهمة لتمويل الاتفاقية بعملة USDC.",
             "refundBatch": "استرداد {{batch}} من أصل {{count}} مساهمات",
-            "apartmentsSolana": "تعمل جولات الشقق على Solana: اربط محفظة Solana الخاصة بالمطوّر."
+            "apartmentsSolana": "تعمل جولات الشقق على Solana: اربط محفظة Solana الخاصة بالمطوّر.",
+            "walletRequirementsEvm": "تحتاج محفظتك إلى USDC تجريبي على شبكة {{network}} للمساهمة، وإلى ETH على الشبكة نفسها لدفع الرسوم.",
+            "testUsdcFaucet": "احصل على USDC تجريبي",
+            "needsEth": "تحتاج هذه المحفظة إلى ETH على شبكة {{chain}} لرسوم المعاملات.",
+            "needsUsdc": "تحتاج هذه المحفظة إلى USDC على شبكة {{chain}} للمساهمة."
         },
         "boost": {
             "title": "دعم",
@@ -2228,7 +2232,8 @@
                 "unavailable": "تعذر تحميل عميل برنامج الدعم.",
                 "notActive": "لا يمكن دعم سوى اتفاق نشط.",
                 "nothingToRefund": "لا توجد عملية دعم يمكن لهذه المحفظة استردادها.",
-                "nothingToRelease": "لا توجد عمليات دعم لصرفها."
+                "nothingToRelease": "لا توجد عمليات دعم لصرفها.",
+                "crowdfundingOnly": "على شبكة {{chain}} لا يقبل المساهمات إلا اتفاق التمويل الجماعي."
             }
         },
         "compare": {

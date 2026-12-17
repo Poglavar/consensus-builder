@@ -786,7 +786,7 @@
         const fundingHtml = '<section class="agreement-funding-form" data-agreement-funding-form' + (values.electorate === 'investors' ? '' : ' hidden') + ' aria-labelledby="agreement-funding-title">'
             + `<h4 id="agreement-funding-title">${esc(t('agreement.funding.title', 'Developer crowdfunding'))}</h4>`
             + planSelectorHtml(view.plans || [], view.plan)
-            + `<label class="proposal-editor-field"><span>${esc(t('agreement.funding.target', 'Funding target (devnet USDC)'))}</span><input type="text" inputmode="decimal" data-agreement-funding-target value="${esc(funding.targetInput || '')}"></label>`
+            + `<label class="proposal-editor-field"><span>${esc(t('agreement.funding.target', 'Funding target (test USDC)'))}</span><input type="text" inputmode="decimal" data-agreement-funding-target value="${esc(funding.targetInput || '')}"></label>`
             + `<label class="proposal-editor-field"><span>${esc(t('agreement.funding.contract', 'Investor contract (PDF or UTF-8 text, up to 256 KiB)'))}</span><input type="file" accept="application/pdf,text/plain,.txt" data-agreement-funding-file></label>`
             + `<p class="agreement-hint" data-agreement-funding-file-name>${esc(funding.contract?.name || '')}</p>`
             + apartmentEditorHtml(funding)

@@ -86,12 +86,12 @@ describe('agreement panel tabs', () => {
 describe('crowdfunding progress', () => {
     it('distinguishes unread escrow from zero and keeps exact totals beyond the target', () => {
         const amount = raised => panel.fundingAmountView('2500000000', raised);
-        expect(amount(null)).toEqual({ target: '2500', value: null, text: 'Target of 2500 devnet USDC' });
-        expect(amount(0n)).toMatchObject({ value: '0', text: '0 of 2500 devnet USDC' });
+        expect(amount(null)).toEqual({ target: '2500', value: null, text: 'Target of 2500 test USDC' });
+        expect(amount(0n)).toMatchObject({ value: '0', text: '0 of 2500 test USDC' });
         expect(amount(1n).value).toBe('0.000001');
-        expect(amount(1000000n)).toEqual({ target: '2500', value: '1', text: '1 of 2500 devnet USDC' });
+        expect(amount(1000000n)).toEqual({ target: '2500', value: '1', text: '1 of 2500 test USDC' });
         expect(amount(2500000000n).value).toBe('2500');
-        expect(amount(18446744073709551615n)).toMatchObject({ value: '2500', text: '18446744073709.551615 of 2500 devnet USDC' });
+        expect(amount(18446744073709551615n)).toMatchObject({ value: '2500', text: '18446744073709.551615 of 2500 test USDC' });
     });
 
     it('shows the actual time left and drains only over the ten days through the deadline', () => {

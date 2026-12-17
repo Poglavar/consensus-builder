@@ -102,7 +102,7 @@ A binding agreement to raise test USDC (Solana devnet, or Base Sepolia when the 
 
 ### Contribution target
 
-The minimum credited contributions, in base units of one token mint, an agreement needs before it can settle: `funding.targetUsdcAtomic` in devnet USDC for a crowdfunding agreement, frozen at mint as `required_funding` and `funding_mint`. Credited means donated less refunded in the agreement's `proposal_pledge` donation escrow. Anyone records the target as met with `confirm_funding`; the program reads the escrow and its vault itself, so no lens is involved.
+The minimum credited contributions, in base units of one token mint, an agreement needs before it can settle: `funding.targetUsdcAtomic` in test USDC for a crowdfunding agreement, frozen at mint as `required_funding` and `funding_mint`. Credited means donated less refunded in the agreement's `proposal_pledge` donation escrow. Anyone records the target as met with `confirm_funding`; the program reads the escrow and its vault itself, so no lens is involved. On Base the `Agreement` contract holds the contributions in USDC itself (`fundingToken`, `requiredFunding`): the contribution that reaches the target records it as met, and contributions are refunded only after a cancel or expiry.
 
 ### Investor contract
 

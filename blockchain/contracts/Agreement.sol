@@ -54,7 +54,7 @@ contract Agreement is SchemaResolver {
         uint64 executedAt;
         address fundingToken;       // ERC-20 of the contribution target (zero with none)
         uint256 requiredFunding;    // contributions needed, in token base units (0: no target)
-        uint256 contributed;        // contributions held, not yet released or refunded
+        uint256 contributed;        // contributions held, less refunds; once Executed, what was released to the sponsor
         bool fundingMet;            // contributions reached the target (stays met: no refunds while Active)
         uint64 fundingMetAt;
         bytes32 planCidHash;        // sha256 of the plan CID named at create (the sponsor's claim), as on Solana
@@ -68,6 +68,7 @@ contract Agreement is SchemaResolver {
     bytes32[] private _keys;
     mapping(bytes32 => bytes32[]) private _byPlan;   // planCidHash => keys
     mapping(bytes32 => mapping(address => uint256)) public contributionOf; // key => contributor => amount held
+    mapping(bytes32 => uint256) public contributorCount; // key => wallets that have contributed (refunds do not lower it)
 
     event AgreementCreated(bytes32 indexed key, address indexed sponsor, bytes32 indexed planCidHash, string cid, string planCid, address[] lenses, uint8 lensThreshold, address payout, uint64 deadline, uint256 requiredWei, address fundingToken, uint256 requiredFunding, bool openGround, uint64 createdAt);
     event AgreementFunded(bytes32 indexed key, string cid, uint256 amountWei, uint256 escrowWei, uint64 fundedAt);
@@ -178,6 +179,7 @@ contract Agreement is SchemaResolver {
         uint256 before = token.balanceOf(address(this));
         token.safeTransferFrom(msg.sender, address(this), amount);
         uint256 received = token.balanceOf(address(this)) - before;
+        if (contributionOf[key][msg.sender] == 0) contributorCount[key] += 1;
         contributionOf[key][msg.sender] += received;
         a.contributed += received;
         emit AgreementContributed(key, msg.sender, received, a.contributed, uint64(block.timestamp));
@@ -204,7 +206,7 @@ contract Agreement is SchemaResolver {
         uint256 amount = a.escrowWei;
         uint256 released = a.contributed;
         a.escrowWei = 0;
-        a.contributed = 0;
+        // `contributed` stays as the amount released: Executed refunds nothing, so it is never paid twice.
         a.status = STATUS_EXECUTED;
         a.executedAt = uint64(block.timestamp);
         emit AgreementExecuted(key, a.cid, a.payout, amount, released, a.decisionAttestation, a.executedAt);

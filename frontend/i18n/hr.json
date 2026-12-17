@@ -8606,12 +8606,12 @@
                 "overviewNoFloor": "Kat nepoznat"
             },
             "title": "Skupno financiranje projekta",
-            "target": "Ciljani iznos (USDC, devnet)",
+            "target": "Ciljani iznos (testni USDC)",
             "contract": "Ugovor za ulagatelje (PDF ili tekst u UTF-8, do 256 KiB)",
             "fileInvalid": "Odaberi jedan PDF ili tekst u UTF-8 do 256 KiB.",
             "fileReading": "Učitavanje ugovora za ulagatelje…",
             "fileReadFailed": "Ugovor za ulagatelje nije moguće učitati.",
-            "invalidTarget": "Unesite pozitivan cilj financiranja u USDC-u na devnetu.",
+            "invalidTarget": "Unesite pozitivan cilj financiranja u testnom USDC-u.",
             "missingContract": "Priložite ugovor koji određuje što ulagači dobivaju.",
             "wallet": "Za objavu sporazuma poveži novčanik nositelja projekta.",
             "planChanged": "Odabrani se plan promijenio. Odaberi verziju koju želiš financirati.",
@@ -8620,7 +8620,7 @@
             "executed": "Sporazum je proveden. Uplate se mogu prenijeti nositelju projekta.",
             "cancelConfirm": "Otkazati financiranje i omogućiti povrat ulagateljima?",
             "refundsOpen": "Ulagatelji sada mogu preuzeti svoj USDC.",
-            "goal": "Cilj je {{amount}} USDC na devnetu",
+            "goal": "Cilj je {{amount}} testnih USDC",
             "download": "Preuzmi ugovor za ulagatelje ({{name}})",
             "payoutWallet": "Novčanik za isplatu nositelju projekta",
             "contributorEligibility": "Prihvatljivost uplatitelja",
@@ -8629,8 +8629,8 @@
             "contractLabel": "Ugovor za ulagatelje",
             "unminted": "Uplate se otvaraju kad nositelj projekta zapiše sporazum na Solanu.",
             "contribute": "Uplati",
-            "amount": "Koliko USDC na devnetu želiš uplatiti prema ugovoru {{name}}?",
-            "contributed": "Uplaćeno je {{amount}} USDC na devnetu.",
+            "amount": "Koliko testnih USDC želiš uplatiti prema ugovoru {{name}}?",
+            "contributed": "Uplaćeno je {{amount}} testnih USDC.",
             "walletRequirements": "Za uplatu trebate USDC na devnetu, a za naknade i otvaranje računa SOL na devnetu. Oboje mora biti u istom novčaniku.",
             "timeRemaining": "Preostalo vrijeme",
             "finalTenDays": "Zadnjih 10 dana",
@@ -8638,13 +8638,17 @@
             "confirmed": "Uplata je potvrđena",
             "deposits": "Uplate",
             "reading": "Učitavanje uplata…",
-            "progress": "{{raised}} od {{target}} USDC na devnetu",
+            "progress": "{{raised}} od {{target}} testnih USDC",
             "release": "Prenesi USDC nositelju projekta",
             "mismatch": "Uvjeti financiranja razlikuju se od objavljenog sporazuma.",
             "devnet": "Za ovo financiranje odaberi Solana devnet.",
             "usdcOnly": "Odaberi Uplati za financiranje sporazuma USDC-om.",
             "refundBatch": "Preuzmi povrat za {{batch}} od {{count}} uplata",
-            "apartmentsSolana": "Krugovi za stanove odvijaju se na Solani: poveži Solana novčanik nositelja projekta."
+            "apartmentsSolana": "Krugovi za stanove odvijaju se na Solani: poveži Solana novčanik nositelja projekta.",
+            "walletRequirementsEvm": "Za uplatu trebate testni USDC na mreži {{network}}, a za naknade ETH na istoj mreži. Oboje mora biti u istom novčaniku.",
+            "testUsdcFaucet": "Nabavi testni USDC",
+            "needsEth": "Ovom novčaniku treba ETH na mreži {{chain}} za naknade transakcija.",
+            "needsUsdc": "Ovom novčaniku treba USDC na mreži {{chain}} za uplatu."
         },
         "boost": {
             "title": "Podrži",
@@ -8667,7 +8671,8 @@
                 "unavailable": "Klijent programa za podršku nije se mogao učitati.",
                 "notActive": "Podržati se može samo aktivan sporazum.",
                 "nothingToRefund": "Ovaj novčanik nema podršku za povrat.",
-                "nothingToRelease": "Nema podrški za isplatu."
+                "nothingToRelease": "Nema podrški za isplatu.",
+                "crowdfundingOnly": "Na mreži {{chain}} uplate prima samo sporazum o skupnom financiranju."
             }
         },
         "compare": {

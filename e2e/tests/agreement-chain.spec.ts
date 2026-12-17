@@ -134,7 +134,7 @@ test.describe('Agreements on chain @core', () => {
     await page.goto(`/agreements/${cid}?city=${city}&at=${view.at}&act=donate&amount=1.25&lang=en`, { waitUntil: 'domcontentloaded' });
     const panel = agreementPanel(page);
     const fundingGoal = panel.locator('[data-agreement-funding-goal]');
-    await expect(fundingGoal).toContainText('0 of 12.5 devnet USDC');
+    await expect(fundingGoal).toContainText('0 of 12.5 test USDC');
     const fundingBar = panel.getByRole('progressbar', { name: 'Contributions', exact: true });
     const timeBar = panel.getByRole('progressbar', { name: 'Time remaining · Final 10 days' });
     await expect(fundingBar).toHaveAttribute('max', '12.5');
@@ -158,8 +158,8 @@ test.describe('Agreements on chain @core', () => {
     await contribution.focus();
     await page.keyboard.press('Enter');
     const prompt = page.locator('.cb-dialog--prompt');
-    await expect(prompt).toContainText('How much devnet USDC will you contribute');
-    const amount = prompt.getByRole('textbox', { name: /How much devnet USDC/ });
+    await expect(prompt).toContainText('How much test USDC will you contribute');
+    const amount = prompt.getByRole('textbox', { name: /How much test USDC/ });
     await expect(amount).toHaveValue('1.25');
     await expect(amount).toBeFocused();
     const clockInBackground = panel.locator('[data-agreement-funding-time-meter]');
@@ -239,17 +239,17 @@ test.describe('Agreements on chain @core', () => {
     await expect(receipt).toHaveCount(0);
     await page.evaluate(() => (window as any).__confirmContribution());
     await expect(prompt).toHaveCount(0);
-    await expect(receipt).toContainText('Contributed 0.1 devnet USDC.');
+    await expect(receipt).toContainText('Contributed 0.1 test USDC.');
     const inline = panel.locator('[data-agreement-boost-action="boost"] + [data-agreement-boost-status]');
-    await expect(inline).toHaveText('Contributed 0.1 devnet USDC.');
+    await expect(inline).toHaveText('Contributed 0.1 test USDC.');
     await page.evaluate(() => (window as any).__finishEscrowRead());
-    await expect(fundingGoal).toContainText('0.1 of 12.5 devnet USDC');
+    await expect(fundingGoal).toContainText('0.1 of 12.5 test USDC');
     await expect(receipt.getByRole('button', { name: 'OK', exact: true })).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(receipt).toHaveCount(0);
     await expect(contribution).toBeFocused();
     await expect(fundingBar).toHaveAttribute('value', '0.1');
-    await expect(inline).toHaveText('Contributed 0.1 devnet USDC.');
+    await expect(inline).toHaveText('Contributed 0.1 test USDC.');
     await expect(inline).toHaveClass(/status--success/);
     await expect(inline).toBeInViewport();
     expect(await inline.evaluate(node => {

@@ -65,6 +65,7 @@ describe('the ABI matches Agreement.sol', () => {
             // contributionOf is the public mapping's getter.
             if (fragment.name === 'contributionOf') { expect(SOURCE).toMatch(/mapping\(bytes32 => mapping\(address => uint256\)\) public contributionOf/); continue; }
             if (fragment.name === 'decisionSchema') { expect(SOURCE).toMatch(/bytes32 public immutable decisionSchema/); continue; }
+            if (fragment.name === 'contributorCount') { expect(SOURCE).toMatch(/mapping\(bytes32 => uint256\) public contributorCount/); continue; }
             expect(declared.get(fragment.name), fragment.name).toBe(fragment.format('sighash'));
         }
     });
@@ -159,6 +160,26 @@ describe('amounts, refs and the lens set', () => {
         const eas = new ethers.Interface(Evm.EAS_ABI).encodeErrorResult('InvalidSchema', []);
         expect(Evm.revertOf(ethers, { info: { error: { data: eas } } })).toEqual({ name: 'InvalidSchema', args: [] });
         expect(Evm.revertOf(ethers, { message: 'nope' })).toBe(null);
+    });
+});
+
+describe('batched contributions (EIP-5792)', () => {
+    it('falls back to two transactions only when the wallet cannot batch, never on a rejection', () => {
+        for (const code of [4200, -32601, 5700, 5710, 5760]) expect(Evm.batchUnsupported({ code }), String(code)).toBe(true);
+        expect(Evm.batchUnsupported({ message: 'The method "wallet_sendCalls" does not exist / is not available.' })).toBe(true);
+        expect(Evm.batchUnsupported({ code: 4001, message: 'User rejected the request.' })).toBe(false);
+        expect(Evm.batchUnsupported({ code: -32000, message: 'execution reverted' })).toBe(false);
+    });
+
+    it('reads wallet_getCallsStatus in both its versions', () => {
+        const receipt = (hash, status = '0x1') => ({ transactionHash: hash, status });
+        expect(Evm.callsStatus({ status: 100 })).toEqual({ state: 'pending', hashes: [] });
+        expect(Evm.callsStatus({ status: 'PENDING' }).state).toBe('pending');
+        expect(Evm.callsStatus({ status: 200, receipts: [receipt('0xa'), receipt('0xb')] })).toEqual({ state: 'confirmed', hashes: ['0xa', '0xb'] });
+        expect(Evm.callsStatus({ status: 'CONFIRMED', receipts: [receipt('0xa')] }).state).toBe('confirmed');
+        expect(Evm.callsStatus({ status: 200, receipts: [receipt('0xa', '0x0')] }).state).toBe('failed');
+        expect(Evm.callsStatus({ status: 500, receipts: [] }).state).toBe('failed');
+        expect(Evm.callsStatus({ status: 'FAILED' }).state).toBe('failed');
     });
 });
 

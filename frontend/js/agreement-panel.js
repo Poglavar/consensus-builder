@@ -896,11 +896,11 @@
 
     function fundingAmountView(targetAtomic, raisedAtomic, tr = t) {
         const target = recordApi().formatUsdc(targetAtomic);
-        if (raisedAtomic == null) return { target, value: null, text: tr('agreement.funding.goal', 'Target of {{amount}} devnet USDC', { amount: target }) };
+        if (raisedAtomic == null) return { target, value: null, text: tr('agreement.funding.goal', 'Target of {{amount}} test USDC', { amount: target }) };
         const raised = recordApi().formatUsdc(raisedAtomic);
         return {
             target, value: BigInt(raisedAtomic) > BigInt(targetAtomic) ? target : raised,
-            text: tr('agreement.funding.progress', '{{raised}} of {{target}} devnet USDC', { raised, target })
+            text: tr('agreement.funding.progress', '{{raised}} of {{target}} test USDC', { raised, target })
         };
     }
 
@@ -1100,7 +1100,7 @@
             plan: tr('agreement.panel.plan', 'Agreement plan'),
             status: tr('agreement.chain.facts.status', 'Status'),
             rule: tr('agreement.sections.rule', 'Decision rule'),
-            ...(agreements?.some(item => item.funding) ? { fundingTarget: tr('agreement.funding.target', 'Funding target (devnet USDC)'),
+            ...(agreements?.some(item => item.funding) ? { fundingTarget: tr('agreement.funding.target', 'Funding target (test USDC)'),
                 ...(raised ? { raised: tr('agreement.compare.raised', 'Raised · contributors (read from Solana)') } : {}),
                 contract: tr('agreement.funding.contractLabel', 'Investor contract') } : {}),
             approval: tr('agreement.compare.approval', 'Approval'),

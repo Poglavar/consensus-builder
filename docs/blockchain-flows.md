@@ -273,6 +273,8 @@ the current agreement model):
   create), the target confirmed by the contribution that reaches it; `execute` (permissionless: escrow
   to `payout`, contributions to the sponsor, as `release_donations` does on Solana); `cancel` (the
   sponsor, no decision recorded); `expire` (anyone, after the deadline); `refundContribution`.
+  `contributorCount(key)` counts the wallets that contributed, and once executed `contributed` stays
+  as the amount released to the sponsor, so the contribution card reads both from the chain.
   `agreementsForPlan(sha256(planCid))` lists a plan's agreements without a server.
 - **AgreementDecision-v1 on EAS**: `string agreementCid, address sponsor, string decision, string
   evidenceRef, uint64 sourceObservedAt`, registered not revocable with the `Agreement` contract as
@@ -336,8 +338,10 @@ mock API and a local validator), then docs and the vocabulary entries it changes
          wallet, or the one chosen when both are). Built; settled end to end on a local anvil
          chain (`backend/test/evm-agreement-anvil.test.js`). Until step 5 the index refuses an EVM
          mint (`unsupported-chain`), so the mint is kept on the device only, with that warning.
-      2. Contributions in USDC: approve and contribute in one wallet approval where the wallet
-         batches calls (EIP-5792 `wallet_sendCalls`), else two; refunds; the contribution list.
+      2. Contributions in USDC to a crowdfunding agreement on Base: approve and contribute in one
+         wallet approval where the wallet batches calls (EIP-5792 `wallet_sendCalls`), else two;
+         refunds after a cancel or expiry; execution releases them. Base has no boosts. Built;
+         settled on anvil with a batching and a non-batching wallet. Agents contribute in step 7.
       3. `ParcelNFT`/`ProposalNFT` retired.
    5. Index, lifecycle job and land events for EVM agreements.
    6. Parcel anchors on EVM (`ParcelAnchor`), so every input parcel is anchored before a mint.
