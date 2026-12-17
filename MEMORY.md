@@ -393,3 +393,5 @@
 - 2026-10-15: The user approved extracting traffic simulation and observed junction recognition into private domain repositories, with public reads in the shared API and canonical tables in shared geodata; preserve existing behavior and defer new functionality.
 
 - 2026-10-19: The user renamed the source archive to `restatements/`: existing situations and published plans expressed using the app’s proposal and plan tools, with dates and source provenance retained.
+
+- 2026-10-19: For future Urban Game Theory email, the user specifies `dev@urbangametheory.xyz` via Zoho in the user's own authenticated browser profile as the sender.
