@@ -4,7 +4,7 @@
   "transport": "streamable-http",
   "authentication": "none",
   "website": "https://urbangametheory.xyz",
-  "documentation": "https://github.com/Poglavar/consensus-builder/blob/colosseum-worlds-fair/docs/mcp-editing.md",
+  "documentation": "https://github.com/Poglavar/consensus-builder/blob/main/docs/mcp-editing.md",
   "support": "https://urbangametheory.xyz/feedback.html",
   "privacyPolicy": "https://urbangametheory.xyz/mcp-privacy.html",
   "icon": "https://urbangametheory.xyz/images/consensus-builder-logo-2.png",

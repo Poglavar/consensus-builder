@@ -2,9 +2,9 @@
 name: Backend tests
 on:
   push:
-    branches: [colosseum-worlds-fair, main]
+    branches: [main]
   pull_request:
-    branches: [colosseum-worlds-fair, main]
+    branches: [main]
 permissions:
   contents: read
 concurrency:

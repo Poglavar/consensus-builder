@@ -25,7 +25,7 @@ The videos recorded on 26 October 2026 include English narration, captions and t
 - [Agent runtime](../backend/agents/README.md).
 - [Restatements of existing situations and plans](../restatements/README.md).
 
-The protocol build is maintained on `colosseum-worlds-fair`. Its [architecture](https://github.com/Poglavar/consensus-builder/blob/colosseum-worlds-fair/docs/architecture.md), [protocol contracts](https://github.com/Poglavar/consensus-builder/blob/colosseum-worlds-fair/docs/protocol.md), [reproducible build](https://github.com/Poglavar/consensus-builder/blob/colosseum-worlds-fair/docs/hackathon-build.md) and [Solana programs](https://github.com/Poglavar/consensus-builder/tree/colosseum-worlds-fair/blockchain/solana) describe that branch. They do not imply that every integration is enabled on every branch or location.
+The protocol build is maintained on `main`. Its [architecture](architecture.md), [protocol contracts](protocol.md), [reproducible build](hackathon-build.md) and [Solana programs](../blockchain/solana) describe that branch. They do not imply that every integration is enabled on every branch or location.
 
 ## Documents by subject
 

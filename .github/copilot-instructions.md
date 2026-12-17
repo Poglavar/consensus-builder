@@ -1,6 +1,6 @@
 ## Copilot Instructions for `consensus-builder`
 
-- The deployed `colosseum-worlds-fair` branch includes the Express/PostGIS API, the Leaflet frontend, and EVM and Solana contracts. Check the current checkout when reproducing a live issue.
+- The deployed `main` branch includes the Express/PostGIS API, the Leaflet frontend, and EVM and Solana contracts. Check the current checkout when reproducing a live issue.
 - Follow the [project instructions](../AGENTS.md) and use the [feature ownership table](../docs/development.md#where-to-change-a-feature) to find the implementation and focused tests.
 
 ### Runbook

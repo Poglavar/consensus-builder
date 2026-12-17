@@ -51,7 +51,7 @@ same modules as the scheduled deterministic agents; an LLM host is a different c
 second agent system.
 
 ```sh
-git clone --branch colosseum-worlds-fair https://github.com/Poglavar/consensus-builder.git
+git clone https://github.com/Poglavar/consensus-builder.git
 cd consensus-builder/backend
 npm ci
 npm run mcp

@@ -12,7 +12,7 @@ const backend = read('../deploy-backend.sh');
 describe('deploy scripts', () => {
     it('default to the production branch and refuse a local HEAD that is not origin/BRANCH', () => {
         for (const script of [frontend, backend]) {
-            expect(script).toContain('BRANCH="${BRANCH:-colosseum-worlds-fair}"');
+            expect(script).toContain('BRANCH="${BRANCH:-main}"');
             expect(script).toContain('if [[ "${LOCAL_HEAD}" != "${REMOTE_HEAD}" ]]; then');
         }
         // The frontend guard runs before anything is generated or uploaded.

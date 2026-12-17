@@ -3,7 +3,7 @@
 # Frontend deployment script for consensus-builder.
 #
 # Migrated from the old "rsync the local working tree" pattern to a server-side Git sync:
-# the server fetches the selected branch (colosseum-worlds-fair, the production branch, by default)
+# the server fetches the selected branch (main by default)
 # into the production checkout, exports that commit's frontend/ to a temporary tree, stamps a cache-bust
 # build token there, and syncs the built tree into the nginx docroot. Deploys now ship exactly
 # what's on that remote branch (so: commit + push before deploying), and do not depend on local
@@ -15,7 +15,7 @@ set -euo pipefail
 
 # ---- Configuration ----
 SSH_HOST="${SSH_HOST:-prod-de}"
-BRANCH="${BRANCH:-colosseum-worlds-fair}"                       # production runs this branch, not main
+BRANCH="${BRANCH:-main}"                                        # production runs main
 # The server's one copy of the repo: the production checkout the backend runs from (synced by
 # backend/deploy-backend.sh). This script only fetches into it and never touches its working tree.
 REMOTE_REPO='/root/code/consensus-builder'

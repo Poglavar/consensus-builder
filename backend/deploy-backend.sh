@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Deploy the consensus-builder backend to the `prod-de` server: the server syncs the
-# selected branch (colosseum-worlds-fair, the production branch, by default), reinstalls
+# selected branch (main by default), reinstalls
 # deps, and reloads the API and ugt-mcp PM2 processes, then a public smoke test confirms the
 # API is healthy and the public proof manifest must report the deployed commit. (Migrated
 # from the old rsync-based flow to Git sync; the repo is cloned at $DEPLOY_DIR on the server.)
@@ -11,7 +11,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SSH_HOST="${SSH_HOST:-prod-de}"
 DEPLOY_DIR="${DEPLOY_DIR:-/root/code/consensus-builder/backend}"   # server-side path; override per host
 PM2_APP="${PM2_APP:-consensus-builder-api}"
-BRANCH="${BRANCH:-colosseum-worlds-fair}"   # production runs this branch, not main
+BRANCH="${BRANCH:-main}"   # production runs main
 PUBLIC_API_BASE="${PUBLIC_API_BASE:-https://api.urbangametheory.xyz}"   # where the release check reads
 DEPLOY_SMOKE_RETRIES="${DEPLOY_SMOKE_RETRIES:-5}"
 DEPLOY_SMOKE_RETRY_DELAY_SECONDS="${DEPLOY_SMOKE_RETRY_DELAY_SECONDS:-5}"
