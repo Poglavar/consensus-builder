@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const require = createRequire(import.meta.url);
-const turf = require('../../frontend/vendor/turf-6.5.0/turf.min.js');
+const turf = require('../../frontend/vendor/turf-6.5.0-polygon-clipping-0.15.7/turf.min.js');
 const facades = require('../../frontend/js/three-building-facades.js');
 const arrangement = require('../../frontend/js/proposals/parcel-arrangement.js');
 const boundary = require('./fixtures/parcel-cut-boundary.json');

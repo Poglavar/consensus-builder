@@ -1,7 +1,7 @@
 // Keep subdivision candidate generation and the bounded combinatorial search off the UI thread.
 (function () {
     const build = new URL(self.location.href).searchParams.get('build') || '';
-    importScripts(`../vendor/turf-6.5.0/turf.min.js?build=${encodeURIComponent(build)}`,
+    importScripts(`../vendor/turf-6.5.0-polygon-clipping-0.15.7/turf.min.js?build=${encodeURIComponent(build)}`,
         `urban-blocks-model.js?build=${encodeURIComponent(build)}`,
         `urban-blocks-subdivision.js?build=${encodeURIComponent(build)}`);
     let source = null, prepared = null;

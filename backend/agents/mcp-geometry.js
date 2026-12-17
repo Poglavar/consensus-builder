@@ -3,9 +3,9 @@
 import { readFileSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 import { createRequire } from 'node:module';
-const source = readFileSync(new URL('../../frontend/vendor/turf-6.5.0/turf.min.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../../frontend/vendor/turf-6.5.0-polygon-clipping-0.15.7/turf.min.js', import.meta.url), 'utf8');
 export function installAppGeometry(context) {
-    runInContext(source, context, { filename: 'turf-6.5.0/turf.min.js', timeout: 10_000 });
+    runInContext(source, context, { filename: 'turf-6.5.0-polygon-clipping-0.15.7/turf.min.js', timeout: 10_000 });
     return context.turf;
 }
 const context = createContext({ structuredClone, performance, URL, TextEncoder, Uint8Array, Buffer });

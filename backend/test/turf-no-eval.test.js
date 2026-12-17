@@ -1,15 +1,15 @@
 // The vendored turf bundle must load and work without generating code at run time, so the site's
-// Content-Security-Policy needs no 'unsafe-eval' (scripts/precompile-turf-orientation.mjs).
+// Content-Security-Policy needs no 'unsafe-eval' (scripts/build-turf-bundle.mjs replaces rbush's accessor compiler).
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
-const source = readFileSync(new URL('../../frontend/vendor/turf-6.5.0/turf.min.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../../frontend/vendor/turf-6.5.0-polygon-clipping-0.15.7/turf.min.js', import.meta.url), 'utf8');
 
-// A realm where new Function(), Function.apply() and eval() fail, as under a CSP without 'unsafe-eval'.
+// A realm where eval(), new Function() and Function() throw EvalError, as under a CSP without 'unsafe-eval'
+// (V8's own switch, so Function.prototype stays usable as it is in the browser).
 function loadWithoutEval() {
-    const refuse = () => { throw new EvalError('code generation refused (no unsafe-eval)'); };
-    const context = vm.createContext({ Function: refuse, eval: refuse });
+    const context = vm.createContext({}, { codeGeneration: { strings: false } });
     context.self = context;
     vm.runInContext(source, context, { filename: 'turf.min.js' });
     return context;

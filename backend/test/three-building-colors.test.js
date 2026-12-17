@@ -7,7 +7,7 @@ import { parse } from '@babel/parser';
 import * as THREE from 'three';
 
 const require = createRequire(import.meta.url);
-const turf = require('../../frontend/vendor/turf-6.5.0/turf.min.js');
+const turf = require('../../frontend/vendor/turf-6.5.0-polygon-clipping-0.15.7/turf.min.js');
 const arrangement = require('../../frontend/js/proposals/parcel-arrangement.js');
 let previousTurf;
 beforeEach(() => { previousTurf = globalThis.turf; globalThis.turf = turf; });

@@ -219,7 +219,7 @@ describe('three-floor-plans volumetric adapter',()=>{
         expect(Math.min(...z)).toBeCloseTo(.02);expect(Math.max(...z)).toBeCloseTo(.07);
     });
     it('clips non-apartment surfaces once per layout, preserving holes, apartment islands and tread heights',async()=>{
-        const turf=require('../../frontend/vendor/turf-6.5.0/turf.min.js');
+        const turf=require('../../frontend/vendor/turf-6.5.0-polygon-clipping-0.15.7/turf.min.js');
         const ring=(a,b)=>[[a,0],[b,0],[b,4],[a,4]];
         const sharedParts=[{kind:'slab',rings:[ring(0,10),ring(4,5)],baseM:-.2,heightM:.2},
             {kind:'stair',rings:[ring(4,5)],baseM:1,heightM:.2}];

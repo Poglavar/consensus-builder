@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 
 const require = createRequire(import.meta.url);
-const turf = require('../../frontend/vendor/turf-6.5.0/turf.min.js');
+const turf = require('../../frontend/vendor/turf-6.5.0-polygon-clipping-0.15.7/turf.min.js');
 const source = readFileSync(new URL('../../frontend/js/area-monitor/draw.js', import.meta.url), 'utf8');
 
 // About 7.8 m × 11 m boxes in Zagreb, side by side along longitude.

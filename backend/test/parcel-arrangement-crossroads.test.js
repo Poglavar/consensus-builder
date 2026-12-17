@@ -19,8 +19,9 @@ afterEach(() => {
 it('forms identical crossroads through MCP, reordered browser replay, and precomputed hits', async () => {
     globalThis.turf = appTurf;
     const baseline = arrangement.arrangementOf(parcel, 'test-site', takes).pieces;
+    // The road piece as polygon-clipping 0.15.7 cuts it (0.15.3, inside turf 6.5.0's published bundle, gave 4cf8f9c1…).
     expect(await agreement.outputHash(baseline.find(piece => piece.kind === 'road').geometry))
-        .toBe('piece1-sha256:4cf8f9c19e121fc3deb52e650a75c78e10bec56246c48894f1597c2f528319f1');
+        .toBe('piece1-sha256:29a14d601433ff8dfc58ab1ffee1eca006b94de19966a5694ef4008da9e3aa76');
     for (const order of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]) {
         const roads = order.map(index => takes[index]);
         expect(arrangement.arrangementOf(parcel, 'test-site', roads).pieces).toEqual(baseline);

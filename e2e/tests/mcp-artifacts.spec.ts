@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '../../frontend');
 (globalThis as any).turf = turf;
 const site = { type: 'Polygon', coordinates: [[[-0.1, 51.5], [-0.099, 51.5], [-0.099, 51.501], [-0.1, 51.501], [-0.1, 51.5]]] };
 const files = [
-  'vendor/proj4-2.22.0/proj4.js', 'vendor/turf-6.5.0/turf.min.js', 'vendor/noble-hashes-1.8.0/sha256.js',
+  'vendor/proj4-2.22.0/proj4.js', 'vendor/turf-6.5.0-polygon-clipping-0.15.7/turf.min.js', 'vendor/noble-hashes-1.8.0/sha256.js',
   'vendor/ipfs-file-cid/ipfs-file-cid.js', 'js/cid.js', 'js/geometry-tolerances.js', 'js/metric-frame.js', 'js/corridor-profile.js', 'js/corridor-osm-form.js', 'js/corridor-junction.js',
   'js/corridor-transition.js', 'js/proposals/corridor-levels.js', 'js/corridor-footprint.js', 'js/proposals/formation-depth.js',
   'js/proposals/authored-record.js', 'js/proposals/footprint-parts.js', 'js/design-record.js', 'js/proposals/parcel-arrangement.js', 'js/polygon-topology.js', 'js/parcel-layout-validation.js', 'js/parcel-layout-layouts.js', 'js/reparcellization-slice.js',

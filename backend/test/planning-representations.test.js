@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const scene = require('../../frontend/js/planning/scene.js');
 const envelopes = require('../../frontend/js/planning/envelopes.js');
 const feed = require('../../frontend/js/planning/feed.js');
-const turf = require('../../frontend/vendor/turf-6.5.0/turf.min.js');
+const turf = require('../../frontend/vendor/turf-6.5.0-polygon-clipping-0.15.7/turf.min.js');
 const geometry = { type: 'Polygon', coordinates: [[[10, 40], [10.001, 40], [10.001, 40.001], [10, 40.001], [10, 40]]] };
 const inset = { type: 'Polygon', coordinates: [[[10.0002,40.0002],[10.0008,40.0002],[10.0008,40.0008],[10.0002,40.0008],[10.0002,40.0002]]] };
 const row = () => ({ cestica_id: 17, parcel_id: 'HR-1-17/2', gup_id: 2025, zone: '2.4', rule_id: 'rule-a',
