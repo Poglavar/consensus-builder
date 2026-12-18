@@ -397,10 +397,15 @@ mock API and a local validator), then docs and the vocabulary entries it changes
    8. Market contracts on Gnosis Conditional Tokens and its LMSR market maker, "executed by the
       deadline" only (`AgreementMarkets`, `AgreementOutcomeReporter`,
       [README](../blockchain/contracts/README-agreement-markets.md)). Built; tested on the local chain.
-   9. Markets in the Bets sheet and for agents.
-      1. The bridge reads, opens, trades, settles, redeems and reclaims an agreement's market on its
-         chain ([README](../blockchain/contracts/README-agreement-markets.md#browser-bridge)). Built.
-      2. Where people and agents reach it: open.
+   9. Markets for people and agents.
+      1. The bridge reads, quotes, opens, trades, settles, redeems and reclaims an agreement's market
+         on its chain ([README](../blockchain/contracts/README-agreement-markets.md#browser-bridge)).
+         Built.
+      2. People: the agreement panel's Bet opens the agreement's market dialog
+         (`chain/evm-market-dialog.js`, its logic in `chain/evm-market-view.js`) on a chain with
+         agreement markets, also once the agreement has ended. The Bets sheet and points stay
+         Solana-only. Built; `e2e/tests/evm-agreement-market.spec.ts`.
+      3. Agents: the market tools on an EVM agreement. Open.
    10. Base Sepolia deploy and one live cycle (needs the user's yes: a public deploy and prod
        process settings).
 

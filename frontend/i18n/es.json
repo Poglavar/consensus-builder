@@ -8995,7 +8995,18 @@
                 "unsettled": "Primero liquida el mercado.",
                 "nothingToRedeem": "Esta cartera no tiene participaciones en este mercado.",
                 "reclaimed": "Los fondos del mercado ya se recuperaron."
-            }
+            },
+            "onChain": "Se negocia en USDC en {{chain}}.",
+            "side": "Resultado",
+            "action": "Operación",
+            "stake": "Apuesta (USDC)",
+            "quote": "Ver precio",
+            "reclaim": "Recuperar los fondos del mercado",
+            "funding": "Abrirlo toma {{amount}} de tu cartera. Tras la liquidación, lo que el mercado tenga por encima de los pagos a los ganadores vuelve a ti.",
+            "chance": "{{percent}} % de probabilidad de SÍ",
+            "position": "{{yes}} SÍ · {{no}} NO",
+            "connect": "Conecta una cartera de Ethereum para operar en {{chain}}.",
+            "reclaimed": "Se recuperaron {{amount}}."
         },
         "chain": {
             "heading": "En la cadena",

@@ -1060,8 +1060,9 @@
          * The agreement's market on its chain: { chainId, account (the agreement key), market (the maker's
          * address, null until the sponsor opens it), conditionId, collateral (USDC), b, qYes, qNo (as
          * frontend/js/bets/lmsr.js prices them), closesAt (the agreement's deadline), tradable, outcome
-         * ('yes' | 'no' | null until reported), reclaimed, sponsor, status, wallet, positions { yes, no }
-         * of `wallet` (default the connected one) }. Amounts are USDC base units (bigint).
+         * ('yes' | 'no' | null until reported), reclaimed, sponsor, status, now (the chain's time, seconds),
+         * wallet, positions { yes, no } of `wallet` (default the connected one) }. Amounts are USDC base
+         * units (bigint).
          */
         async function marketState({ agreement, wallet = connectedWallet() } = {}) {
             const ethers = await ethersLib();
@@ -1069,7 +1070,7 @@
             const state = {
                 chainId: ctx.ref.chainId, account: ctx.ref.account, market: ctx.maker, conditionId: ctx.conditionId, collateral: ctx.book.USDC,
                 b: ctx.b, qYes: 0n, qNo: 0n, closesAt: ctx.value.deadline, tradable: false, outcome: null, reclaimed: ctx.reclaimed,
-                sponsor: ctx.value.authority, status: ctx.value.status, wallet: wallet || null, positions: { yes: 0n, no: 0n }
+                sponsor: ctx.value.authority, status: ctx.value.status, now: ctx.now, wallet: wallet || null, positions: { yes: 0n, no: 0n }
             };
             if (!ctx.maker) return state;
             const ids = await positionIds(ctx);
@@ -1080,6 +1081,20 @@
                 state.positions = { yes, no };
             }
             return state;
+        }
+
+        /**
+         * What `shares` of `side` cost (buy) or return (sale) now, quoted on the maker (calcNetCost, the
+         * figure tradeMarket holds a trade to): { side, shares, action, amount }. Needs no wallet.
+         */
+        async function quoteMarket({ agreement, side, shares, action = 'buy' } = {}) {
+            const amounts = tradeAmounts(side, shares, action);
+            const ethers = await ethersLib();
+            const ctx = await marketContext(ethers, agreement);
+            if (!ctx.maker) throw marketError.notOpen();
+            if (!ctx.active) throw marketError.closed();
+            const net = await new ethers.Contract(ctx.maker, LMSR_MAKER_ABI, ctx.reader).calcNetCost(amounts);
+            return { side, shares: BigInt(shares), action, amount: action === 'buy' ? net : -net };
         }
 
         /**
@@ -1214,7 +1229,7 @@
 
         return {
             mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet, donations, donate, refundDonations, releaseDonations, mintedParcelIds, anchor, anchoredOn, anchorRegistryOf, parcelsAnchoredBy,
-            marketContractsOf, marketState, openMarket, tradeMarket, settleMarket, redeemMarket, reclaimMarket
+            marketContractsOf, marketState, quoteMarket, openMarket, tradeMarket, settleMarket, redeemMarket, reclaimMarket
         };
     }
 

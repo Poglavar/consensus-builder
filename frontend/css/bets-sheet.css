@@ -587,3 +587,44 @@
         --mobile-sheet-initial-height: 65dvh;
     }
 }
+
+/* ========== EVM agreement market (js/chain/evm-market-dialog.js) ==========
+   An agreement minted on an EVM chain bets in its own dialog, opened from the agreement panel. */
+
+.evm-market {
+    display: grid;
+    gap: var(--cb-space-3);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.evm-market p { margin: 0; }
+
+.evm-market__meta,
+.evm-market__status {
+    font-size: var(--cb-text-sm);
+    line-height: var(--cb-leading);
+    color: var(--cb-text-muted);
+}
+
+.evm-market__standing {
+    font-size: var(--cb-text-lg);
+    font-weight: var(--cb-weight-semibold);
+    color: var(--cb-text-strong);
+}
+
+.evm-market__trade,
+.evm-market__open {
+    display: grid;
+    gap: var(--cb-space-2);
+}
+
+.evm-market [hidden] { display: none; }
+
+.evm-market__field {
+    display: grid;
+    gap: var(--cb-space-1);
+    font-size: var(--cb-text-sm);
+}
+
+.evm-market__quote { font-weight: var(--cb-weight-semibold); }

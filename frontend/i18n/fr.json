@@ -2231,7 +2231,18 @@
                 "unsettled": "Réglez d’abord le marché.",
                 "nothingToRedeem": "Ce portefeuille ne détient aucune part de ce marché.",
                 "reclaimed": "Le financement du marché a déjà été récupéré."
-            }
+            },
+            "onChain": "Négocié en USDC sur {{chain}}.",
+            "side": "Issue",
+            "action": "Opération",
+            "stake": "Mise (USDC)",
+            "quote": "Voir le prix",
+            "reclaim": "Récupérer les fonds du marché",
+            "funding": "L’ouverture prélève {{amount}} sur votre portefeuille. Après le règlement, ce que le marché détient au-delà des gains des gagnants vous revient.",
+            "chance": "{{percent}} % de chances pour OUI",
+            "position": "{{yes}} OUI · {{no}} NON",
+            "connect": "Connectez un portefeuille Ethereum pour négocier sur {{chain}}.",
+            "reclaimed": "{{amount}} récupérés."
         },
         "chain": {
             "actions": {

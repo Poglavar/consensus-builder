@@ -8967,7 +8967,18 @@
                 "unsettled": "Settle the market first.",
                 "nothingToRedeem": "This wallet holds no shares of this market.",
                 "reclaimed": "The market’s funding was taken back already."
-            }
+            },
+            "onChain": "Traded in USDC on {{chain}}.",
+            "side": "Outcome",
+            "action": "Trade",
+            "stake": "Stake (USDC)",
+            "quote": "Get quote",
+            "reclaim": "Take back the market’s funding",
+            "funding": "Opening takes {{amount}} from your wallet. After settlement, what the market holds beyond the winners’ payouts comes back to you.",
+            "chance": "{{percent}}% chance of YES",
+            "position": "{{yes}} YES · {{no}} NO",
+            "connect": "Connect an Ethereum wallet to trade on {{chain}}.",
+            "reclaimed": "Took back {{amount}}."
         },
         "chain": {
             "heading": "On chain",

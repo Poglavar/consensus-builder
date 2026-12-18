@@ -31,7 +31,9 @@ export async function selectDevnetUsdc(page: Page): Promise<void> {
 
 // The chain record the index keeps of a minted agreement (POST /agreements/:cid/onchain): `status`
 // as the index observed it (null: not observed), `decision` the lens's.
-export interface MintedRecord { account?: string; sponsor?: string; status?: string | null; decision?: string }
+// A minted agreement's chain record: on Solana devnet by default, or on an EVM chain (`chain: 'evm'`)
+// at `contract`, keyed by the bytes32 `account`.
+export interface MintedRecord { chain?: 'solana' | 'evm'; chainId?: string; contract?: string; account?: string; sponsor?: string; status?: string | null; decision?: string }
 
 export interface FiledAgreement {
   title: string | null;
@@ -52,7 +54,9 @@ export interface FiledAgreement {
 }
 
 const onchainRecord = (minted: MintedRecord) => ({
-  chain: 'solana', cluster: 'devnet', account: minted.account || MINTED_ACCOUNT, sponsor: minted.sponsor || MINTED_SPONSOR,
+  ...(minted.chain === 'evm'
+    ? { chain: 'evm', chainId: minted.chainId || '84532', contract: minted.contract, account: minted.account, sponsor: minted.sponsor }
+    : { chain: 'solana', cluster: 'devnet', account: minted.account || MINTED_ACCOUNT, sponsor: minted.sponsor || MINTED_SPONSOR }),
   status: minted.status === undefined ? 'active' : minted.status, decision: minted.decision || 'pending',
 });
 

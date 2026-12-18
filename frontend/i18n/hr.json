@@ -9018,7 +9018,18 @@
                 "unsettled": "Najprije namirite tržište.",
                 "nothingToRedeem": "Ovaj novčanik nema udjela na ovom tržištu.",
                 "reclaimed": "Sredstva tržišta već su vraćena."
-            }
+            },
+            "onChain": "Trguje se u USDC-u na mreži {{chain}}.",
+            "side": "Ishod",
+            "action": "Trgovanje",
+            "stake": "Ulog (USDC)",
+            "quote": "Prikaži cijenu",
+            "reclaim": "Vrati sredstva tržišta",
+            "funding": "Otvaranje uzima {{amount}} iz vašeg novčanika. Nakon namirenja vraća vam se sve što tržište drži iznad isplata dobitnicima.",
+            "chance": "{{percent}} % izgleda za DA",
+            "position": "{{yes}} DA · {{no}} NE",
+            "connect": "Povežite Ethereum novčanik za trgovanje na mreži {{chain}}.",
+            "reclaimed": "Vraćeno je {{amount}}."
         },
         "chain": {
             "heading": "Na lancu",

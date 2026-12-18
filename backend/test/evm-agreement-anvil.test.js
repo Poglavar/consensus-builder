@@ -293,6 +293,10 @@ describe.skipIf(skipReason)('the EVM agreement bridge on anvil', () => {
         // then approve and trade as two transactions from a wallet that cannot batch.
         const shares = 1_000_000n;
         const quoted = Lmsr.buyCost(b, 0n, 0n, 'yes', shares);
+        // The maker's own quote, read without a wallet, is what the trade is held to.
+        const onChain = await traderSide.bridge.quoteMarket({ agreement, side: 'yes', shares });
+        expect(Number(quoted - onChain.amount)).toBeGreaterThanOrEqual(0);
+        expect(Number(quoted - onChain.amount)).toBeLessThanOrEqual(1);
         const before = traderSide.wallet.requests.length;
         await expect(traderSide.bridge.tradeMarket({ agreement, side: 'yes', shares, limit: quoted - 10n })).rejects.toMatchObject({ code: 'slippage' });
         expect(traderSide.wallet.requests.length).toBe(before);
@@ -308,6 +312,10 @@ describe.skipIf(skipReason)('the EVM agreement bridge on anvil', () => {
         // A sale: setApprovalForAll and trade; the position drops by the shares sold.
         const sold = await traderSide.bridge.tradeMarket({ agreement, side: 'yes', shares: 400_000n, action: 'sell', limit: 1n });
         expect(sold).toMatchObject({ position: 600_000n });
+        // lmsr.js never quotes a sale above what the maker pays, and is at most one unit under it.
+        const sellQuote = Lmsr.sellReturn(b, shares, 0n, 'yes', 400_000n);
+        expect(Number(sold.proceeds - sellQuote)).toBeGreaterThanOrEqual(0);
+        expect(Number(sold.proceeds - sellQuote)).toBeLessThanOrEqual(1);
         await expect(traderSide.bridge.tradeMarket({ agreement, side: 'yes', shares: 700_000n, action: 'sell', limit: 1n })).rejects.toMatchObject({ code: 'insufficient-shares' });
         await expect(traderSide.bridge.settleMarket({ agreement })).rejects.toMatchObject({ code: 'not-ended' });
 

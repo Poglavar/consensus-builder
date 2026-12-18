@@ -1462,8 +1462,14 @@
 
         // ---- the chain (M3) ----------------------------------------------------------------------
 
-        // The markets offer a bet on this agreement (window.AgreementBets, js/bets/).
+        // The markets offer a bet on this agreement: on an EVM chain with agreement markets, its own
+        // market dialog (EvmMarketDialog), also after it ended, to settle, collect and reclaim; on Solana
+        // the Bets sheet (window.AgreementBets, js/bets/) while it is live.
         function betAvailable(agreement) {
+            if (familyOf(agreement) === 'evm') {
+                const ref = agreement ? bridgeOn(agreement)?.onchainRef(agreement) : null;
+                return Boolean(win.EvmMarketDialog && ref && state.chain && state.chain.account === ref.account && state.chain.markets === true);
+            }
             const status = observedRemote(state.remote, chainView(agreement)?.chain)?.status;
             if (['executed', 'cancelled', 'expired'].includes(status)) return false;
             const bets = win.AgreementBets;
@@ -1547,6 +1553,17 @@
                 if (!current()) return;
                 console.warn(`[${new Date().toISOString()}] [AgreementPanel] ${ref.account} could not be read`, error);
                 state.chain = { account: ref.account, loading: false, value: terminal, error: (error && error.message) || String(error), attestation: null, lensError: null };
+            }
+            // Whether the agreement's EVM chain has agreement markets, for the Bet action (betAvailable).
+            if (familyOf(agreement) === 'evm') {
+                try {
+                    const markets = Boolean(await bridge.marketContractsOf(ref.chainId));
+                    if (!current()) return;
+                    state.chain = { ...state.chain, markets };
+                } catch (error) {
+                    if (!current()) return;
+                    console.warn(`[${new Date().toISOString()}] [AgreementPanel] the market contracts of ${bridge.networkName(ref)} could not be read`, error);
+                }
             }
             if (isOpen() && state.id === id) renderPanel();
             if (!value || value.status !== 'Active' || value.decision !== 'Pending') return;
@@ -2223,6 +2240,13 @@
 
         function bet() {
             const id = state.id;
+            const agreement = state.agreement;
+            if (agreement && familyOf(agreement) === 'evm') {
+                // The dialog's trades can settle or expire the agreement: read it again when it closes.
+                Promise.resolve().then(() => win.EvmMarketDialog.open(agreement, { onClose: () => { if (state.id === id) readChain(state.agreement); } }))
+                    .catch(error => report(`the market of ${id} could not be opened`, error));
+                return;
+            }
             Promise.resolve().then(() => win.AgreementBets.open(id)).catch(error => report(`the bet on ${id} could not be opened`, error));
         }
 

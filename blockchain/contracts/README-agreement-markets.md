@@ -129,7 +129,9 @@ on the agreement's own chain, with the connected wallet, through the contracts t
 
 - `marketState`: the maker, `b`, the quantities lmsr.js prices (`qYes − qNo` is the maker's
   `NO − YES` outcome-token balance), whether it trades, the reported outcome, whether the sponsor has
-  reclaimed, and a wallet's YES and NO positions.
+  reclaimed, the chain's time, and a wallet's YES and NO positions.
+- `quoteMarket`: what a buy costs or a sale returns now (`calcNetCost`), with no wallet; lmsr.js's
+  own figures stay within one base unit of it.
 - `openMarket` (sponsor): the USDC approve and `open` in one wallet approval where the wallet batches
   calls (EIP-5792), else two transactions.
 - `tradeMarket`: a buy or sale bounded by the most it may cost or the least it must return, quoted on
@@ -141,7 +143,10 @@ on the agreement's own chain, with the connected wallet, through the contracts t
 - `redeemMarket`: the wallet's winning shares pay one USDC base unit each.
 - `reclaimMarket` (sponsor, once): the maker's leftover after settlement.
 
-Nothing in the interface or the agent tools calls these yet (port step 9 in
+People reach them from the agreement panel's Bet, which on a chain with these contracts opens the
+agreement's market dialog (`frontend/js/chain/evm-market-dialog.js`): the chance, the wallet's
+position, a buy or sale on the maker's quote, and open, settle, collect and reclaim as they apply.
+The Bets sheet and points stay on Solana. The agent tools do not call these yet (port step 9 in
 [blockchain-flows.md](../../docs/blockchain-flows.md)).
 
 ## Remaining work
