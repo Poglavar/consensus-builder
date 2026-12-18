@@ -1,6 +1,7 @@
 // The parcel panel's "History" section: per cadastral parcel a collapsible History showing the
 // permanent per-parcel log from GET /parcels/:parcelUid/history (agreements proposed over it, lens
-// ownership attestations, executed agreements) as a timeline with explorer links. The pure
+// ownership attestations, executed agreements) as a timeline with explorer links, under one line per
+// chain saying whether the parcel has an anchor there. The pure
 // builders (URL, link resolution, event text, timeline HTML) take no DOM and are exported via
 // CommonJS for headless tests; renderSection (the Info tab's collapsed History section) is the thin
 // DOM layer, fetching a parcel only when opened.
@@ -72,23 +73,28 @@
 
     function normalizeHistory(body) {
         const events = body && Array.isArray(body.events) ? body.events.filter(event => event && typeof event.type === 'string') : [];
-        const anchor = body && body.anchor && typeof body.anchor === 'object' ? body.anchor : { account: null, exists: null };
-        return { parcelUid: body && body.parcelUid, anchor, events };
+        const anchors = body && Array.isArray(body.anchors) ? body.anchors.filter(anchor => anchor && typeof anchor === 'object') : [];
+        return { parcelUid: body && body.parcelUid, anchors, events };
     }
 
-    function buildAnchorHtml(anchor, t = plainT) {
+    // One chain's line: the anchor observed, not found, or unknown, linked to the Solana anchor account
+    // or the EVM chain's registry. Only a chain observation (source 'chain') says yes or no.
+    function buildAnchorHtml(anchor, t = plainT, base = '') {
         const unknown = () => t('panel.proposal.parcelHistory.anchorUnknown', 'Parcel anchor status unavailable');
-        if (!anchor || !anchor.account) return `<p class="parcel-history-anchor">${escapeText(unknown())}</p>`;
-        const link = `<a class="cb-link cb-link--external" href="https://explorer.solana.com/address/${encodeURIComponent(anchor.account)}?cluster=devnet" target="_blank" rel="noopener noreferrer">${escapeText(shortKey(anchor.account))}</a>`;
-        const state = anchor.source !== 'chain' ? unknown() : anchor.exists === true
-            ? t('panel.proposal.parcelHistory.anchorExists', 'Parcel anchor observed on Solana devnet')
-            : anchor.exists === false ? t('panel.proposal.parcelHistory.anchorMissing', 'No parcel anchor found on Solana devnet') : unknown();
+        if (!anchor || !anchor.address) return `<p class="parcel-history-anchor">${escapeText(unknown())}</p>`;
+        const chain = String(anchor.name || anchor.chain || '');
+        const href = resolveLink(anchor.link, base);
+        const label = escapeText(shortKey(anchor.address));
+        const link = href ? `<a class="cb-link cb-link--external" href="${escapeText(href)}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
+        const state = anchor.source !== 'chain' ? `${unknown()} (${chain})` : anchor.exists === true
+            ? t('panel.proposal.parcelHistory.anchorExists', 'Parcel anchor observed on {{chain}}', { chain })
+            : anchor.exists === false ? t('panel.proposal.parcelHistory.anchorMissing', 'No parcel anchor found on {{chain}}', { chain }) : `${unknown()} (${chain})`;
         return `<p class="parcel-history-anchor">${escapeText(state)}: ${link}</p>`;
     }
 
     function buildTimelineHtml(history, { t = plainT, base = '' } = {}) {
-        const { anchor, events } = normalizeHistory(history);
-        const anchorHtml = buildAnchorHtml(anchor, t);
+        const { anchors, events } = normalizeHistory(history);
+        const anchorHtml = (anchors.length ? anchors : [null]).map(anchor => buildAnchorHtml(anchor, t, base)).join('');
         if (!events.length) return `${anchorHtml}<p class="parcel-history-empty">${escapeText(t('panel.proposal.parcelHistory.empty', 'Nothing recorded for this parcel yet.'))}</p>`;
         const items = events.map(event => {
             const { title, details } = describeEvent(event, t);

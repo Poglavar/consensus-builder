@@ -179,6 +179,17 @@ describe.skipIf(skipReason)('the EVM agreement bridge on anvil', () => {
 
         // The browser's minted-anchors layer reads them all back.
         expect(await oneByOne.bridge.mintedParcelIds('31337')).toEqual(['HR-335347-1/1', 'HR-335347-1/2', ...parcelIds]);
+        // The parcel panel's status, and an agent profile's parcels anchored with each wallet.
+        expect(await oneByOne.bridge.anchoredOn('31337', ['HR-335347-1/1', 'HR-335349-1'])).toEqual([true, false]);
+        expect(await oneByOne.bridge.parcelsAnchoredBy('31337', sponsor)).toEqual(['HR-335347-1/2', ...parcelIds]);
+        expect(await oneByOne.bridge.parcelsAnchoredBy('31337', stranger)).toEqual(['HR-335347-1/1']);
+
+        // The parcel panel's Mint anchor on the chain it names: the new parcel only, in its own transaction.
+        const before = oneByOne.wallet.requests.length;
+        const anchoredNow = await oneByOne.bridge.anchor({ parcelIds: ['HR-335347-1/1', 'HR-335349-1'], chainId: '31337' });
+        expect(anchoredNow).toMatchObject({ chainId: '31337', registry: addresses.ParcelAnchor, anchored: [{ parcelId: 'HR-335349-1' }], alreadyAnchored: ['HR-335347-1/1'], skipped: [] });
+        expect(oneByOne.wallet.requests.slice(before)).toEqual(['wallet_sendCalls', 'eth_sendTransaction']);
+        expect(await oneByOne.bridge.anchoredOn('31337', ['HR-335349-1'])).toEqual([true]);
 
         // A chain that lists no registry: refused before any wallet is asked.
         const { ParcelAnchor: _registry, ...withoutRegistry } = addresses;
@@ -187,6 +198,8 @@ describe.skipIf(skipReason)('the EVM agreement bridge on anvil', () => {
             .rejects.toMatchObject({ code: 'no-anchor-registry' });
         expect(unlisted.wallet.requests).toEqual([]);
         expect(await unlisted.bridge.mintedParcelIds('31337')).toBeNull();
+        expect(await unlisted.bridge.anchoredOn('31337', ['HR-335347-1/1'])).toBeNull();
+        expect(await unlisted.bridge.parcelsAnchoredBy('31337', sponsor)).toBeNull();
     }, 60_000);
 
     it('lets only the sponsor cancel, returning the escrow', async () => {

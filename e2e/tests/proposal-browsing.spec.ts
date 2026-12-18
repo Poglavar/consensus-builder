@@ -5,6 +5,7 @@ import { clickMapPoint, openCity, openParcel, PARCEL_GEOMETRY, PARCEL_ID, propos
 
 const SOLANA_WALLET = '7xKXtg2CWYcy6EH8d9xvPht4JyhV46Lxgq6vN6hS9wZT';
 const ANCHOR_ACCOUNT = '3WsVS6LkLo4ySLaLvxKdwuD37fcCjE2Yu9fVh1nMfxbg';
+const ANCHOR_REGISTRY = '0xaCaCAcacACACacacACacaCAcAcACACACACACACAc';
 const AGREEMENT_ACCOUNT = 'Ekpt4qMsJWyyraDfPfq2zkT1JwMsJCKrSmkoNGgHreFR';
 const LENS_MEMBER = 'GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB';
 const ATTESTATION = 'F25s3DdjXdCxYBhh2z8FBusVEMT4b9bGNFVKJi3wFoF4';
@@ -97,7 +98,10 @@ test.describe('Proposal browsing @features', () => {
       status: 200, contentType: 'application/json',
       body: JSON.stringify({
         parcelUid: PARCEL_ID,
-        anchor: { account: ANCHOR_ACCOUNT, exists: null, source: 'unavailable' },
+        anchors: [
+          { chain: 'solana-devnet', name: 'Solana devnet', address: ANCHOR_ACCOUNT, link: `https://explorer.solana.com/address/${ANCHOR_ACCOUNT}?cluster=devnet`, exists: null, source: 'unavailable' },
+          { chain: 'eip155:84532', name: 'Base Sepolia', address: ANCHOR_REGISTRY, link: `https://sepolia.basescan.org/address/${ANCHOR_REGISTRY}`, exists: true, source: 'chain' }
+        ],
         events: [
           { type: 'agreement_published', at: '2026-08-10T08:00:00Z', agreementCid: AGREEMENT_CID, title: 'Block 1234 readjustment',
             link: `/agreements/${AGREEMENT_CID}` },
@@ -139,11 +143,16 @@ test.describe('Proposal browsing @features', () => {
     await expect(executed).toContainText('Agreement executed');
     await expect(executed).toContainText(`Lens: ${LENS_MEMBER.slice(0, 4)}…${LENS_MEMBER.slice(-4)}`);
     await expect(executed.getByRole('link', { name: 'View' })).toHaveAttribute('href', 'https://explorer.solana.com/tx/tx-executed?cluster=devnet');
-    await expect(history.locator('.parcel-history-anchor')).toContainText('Parcel anchor status unavailable');
-    await expect(history.locator('.parcel-history-anchor')).not.toContainText('No parcel anchor found');
+    // One anchor line per chain: Solana devnet unread (unknown, never "not found"), Base Sepolia's registry holds it.
+    const anchors = history.locator('.parcel-history-anchor');
+    await expect(anchors).toHaveCount(2);
+    await expect(anchors.nth(0)).toContainText('Parcel anchor status unavailable (Solana devnet)');
+    await expect(anchors.nth(0)).not.toContainText('No parcel anchor found');
+    await expect(anchors.nth(1)).toContainText('Parcel anchor observed on Base Sepolia');
+    await expect(anchors.nth(1).getByRole('link')).toHaveAttribute('href', `https://sepolia.basescan.org/address/${ANCHOR_REGISTRY}`);
     // An event's View and the parcel anchor's account open the Solana explorer.
     await followLink(page, executed.getByRole('link', { name: 'View' }), 'https://explorer.solana.com/tx/tx-executed?cluster=devnet');
-    await followLink(page, history.locator('.parcel-history-anchor a'), `https://explorer.solana.com/address/${ANCHOR_ACCOUNT}?cluster=devnet`);
+    await followLink(page, anchors.nth(0).locator('a'), `https://explorer.solana.com/address/${ANCHOR_ACCOUNT}?cluster=devnet`);
   });
 
   test('stacked proposals open the visible side-by-side parcel comparison', async ({ mockApi: page }) => {

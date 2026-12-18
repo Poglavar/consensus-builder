@@ -1486,9 +1486,9 @@ function setSectionCount(sectionType, count, fallbackLabel = '') {
 /**
  * Load the parcels anchored with the connected wallet into the dialog's Linked parcels list, listed but
  * never counted as owned or valued: the Solana parcel_nft anchors whose old owner field names the
- * wallet (anchors before v2; v2 anchors have no owner). An EVM wallet has none: the EVM ParcelNFT is
- * retired, and ParcelAnchor (port step 6) has no owner either. Designs are not minted, so the chain
- * names no proposals here (plan-design-agreement.md, M3).
+ * wallet (anchors before v2; v2 anchors have no owner), or the anchors an EVM wallet created in its
+ * chain's ParcelAnchor registry (which records who paid for each, and has no owner either). Designs
+ * are not minted, so the chain names no proposals here (plan-design-agreement.md, M3).
  */
 async function loadAgentChainData(agent, isUserAgent) {
     // The loaders below observe the connected wallet, never another agent's wallet.
@@ -1496,15 +1496,19 @@ async function loadAgentChainData(agent, isUserAgent) {
     const targetModal = document.querySelector('.agent-dialog-modal');
     if (!targetModal || targetModal.dataset.agentId !== agent.id) return;
     const walletScope = getCurrentAgentWalletScope();
-    if (!walletScope || !walletScope.chainId.startsWith('solana-')) return;
-    const solanaCluster = walletScope.chainId.slice(7);
+    if (!walletScope) return;
+    const solanaCluster = walletScope.chainId.startsWith('solana-') ? walletScope.chainId.slice(7) : null;
 
-    if (window.ensureWalletVendors) {
+    if (solanaCluster && window.ensureWalletVendors) {
         await window.ensureWalletVendors('solana');
         if (!targetModal.isConnected || !window.AgentWalletScope.matches(walletScope, getCurrentAgentWalletScope())) return;
     }
-    if (!window.SolanaChainDataLoader || !window.solanaWeb3) {
+    if (solanaCluster && (!window.SolanaChainDataLoader || !window.solanaWeb3)) {
         console.warn('Solana chain data loader not ready');
+        return;
+    }
+    if (!solanaCluster && !window.EvmAgreementBridge) {
+        console.warn('EVM agreement bridge not ready');
         return;
     }
 
@@ -1533,22 +1537,26 @@ async function loadAgentChainData(agent, isUserAgent) {
         return;
     }
 
-    // The parcel_nft program of the wallet's cluster.
+    // The parcel_nft program of the wallet's Solana cluster, or the ParcelAnchor registry of its EVM chain.
     let parcelAddress = null;
     try {
-        parcelAddress = await window.SolanaChainDataLoader.resolveProgramAddress(chainId, 'ParcelNFT');
-        if (!parcelAddress && solanaCluster === 'devnet') {
-            parcelAddress = await window.SolanaChainDataLoader.resolveProgramAddress('solana', 'ParcelNFT');
+        if (solanaCluster) {
+            parcelAddress = await window.SolanaChainDataLoader.resolveProgramAddress(chainId, 'ParcelNFT');
+            if (!parcelAddress && solanaCluster === 'devnet') {
+                parcelAddress = await window.SolanaChainDataLoader.resolveProgramAddress('solana', 'ParcelNFT');
+            }
+        } else {
+            parcelAddress = await window.EvmAgreementBridge.anchorRegistryOf(chainId);
         }
     } catch (err) {
-        console.warn('Failed to resolve the ParcelNFT address', err);
+        console.warn('Failed to resolve the parcel anchor address', err);
     }
     if (!isCurrentProfile()) return;
     if (!parcelAddress) {
-        console.warn('Missing the ParcelNFT address for chain', chainId);
+        console.warn('No parcel anchor program or registry for chain', chainId);
         return;
     }
-    console.log('[AgentDialog] Resolved the ParcelNFT address', { parcelAddress });
+    console.log('[AgentDialog] Resolved the parcel anchor address', { parcelAddress });
 
     // Only show the loader when there is nothing to show yet.
     if (!agentDialogListData.parcels || !agentDialogListData.parcels.data.length) {
@@ -1557,18 +1565,20 @@ async function loadAgentChainData(agent, isUserAgent) {
 
     const fetchPromise = (async () => {
         try {
-            const parcels = await window.SolanaChainDataLoader.getParcelsFromChain(walletAddress, solanaCluster, parcelAddress);
+            const parcelIds = solanaCluster
+                ? (await window.SolanaChainDataLoader.getParcelsFromChain(walletAddress, solanaCluster, parcelAddress)).map(parcel => parcel.parcelId)
+                : await window.EvmAgreementBridge.parcelsAnchoredBy(chainId, walletAddress);
             if (!isCurrentProfile()) return;
 
             const existingParcels = getAgentParcelDetails(agent.id);
             replaceAgentDialogListData('parcels', Array.from(new Set([
-                ...existingParcels.map(p => (p.id || p)), ...parcels.map(p => p.parcelId)
+                ...existingParcels.map(p => (p.id || p)), ...parcelIds
             ])));
 
             // Keep only this wallet response as chain evidence, including a successful empty result.
             agentWalletObservations[agent.id] = {
                 scope: walletScope, contractAddress: parcelAddress,
-                parcelIds: parcels.map(parcel => parcel.parcelId), fetchedAt: Date.now()
+                parcelIds, fetchedAt: Date.now()
             };
 
             renderFirstPageForList('parcels');

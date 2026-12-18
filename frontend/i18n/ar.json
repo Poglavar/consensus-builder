@@ -4160,8 +4160,8 @@
                 "owner": "المالك {{key}}",
                 "ownerCount": "عدد المالكين المثبتين: {{count}}",
                 "lens": "Lens: {{keys}}",
-                "anchorExists": "تم رصد مرساة قطعة الأرض المساحية على شبكة Solana devnet",
-                "anchorMissing": "لم يتم العثور على مرساة قطعة الأرض المساحية على شبكة Solana devnet",
+                "anchorExists": "تم رصد مرساة قطعة الأرض المساحية على شبكة {{chain}}",
+                "anchorMissing": "لم يتم العثور على مرساة قطعة الأرض المساحية على شبكة {{chain}}",
                 "anchorUnknown": "حالة مرساة قطعة الأرض المساحية غير متاحة",
                 "event": {
                     "agreementPublished": "تم اقتراح اتفاق",

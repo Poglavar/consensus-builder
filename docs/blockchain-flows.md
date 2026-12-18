@@ -298,8 +298,9 @@ the current agreement model):
   minted-anchors layer reads it, and an agent anchors there with `ugt_anchor_parcels` and a
   `chainId`. The parcel panel reads and mints the anchor on the reading network (the connected
   wallet's network, else the reader's choice, Solana Devnet by default), as the minted-anchors layer
-  reads it. Still on Solana only: the parcel history's anchor, and the parcels an agent profile lists
-  (an EVM wallet lists none).
+  reads it. A parcel's History says whether it has an anchor on Solana devnet and in each EVM
+  registry `addresses.json` lists (read by the server, `GET /parcels/:parcelUid/history` `anchors`),
+  and an EVM wallet's agent profile lists the parcels it anchored (the registry's `anchoredBy`).
 
 Programs and contracts that reach a mainnet are immutable and open source (decision of 2026-10-09),
 so every account layout above is final at that deploy; devnet and testnet carry the iteration.
@@ -385,7 +386,7 @@ mock API and a local validator), then docs and the vocabulary entries it changes
          registry through the bridge (`parcels/blockchain.js` `resolveParcelClaimContext`,
          `parcels/ui/claim.js`). Built; `e2e/tests/parcel-nft-status.spec.ts`.
       3. The parcel history's anchor and the agent profile's anchored parcels on EVM (the registry's
-         `anchoredBy`).
+         `anchoredBy`). Built.
    7. Agent and MCP tools (`ugt_mint_agreement` with a chain id). Built: an agreement whose sponsor is
       an EVM address is proposed, minted (`wei`, `chainId`), read, funded (`targetWei`), executed,
       expired, cancelled, confirmed as a lens member and refunded through the same tools, which run

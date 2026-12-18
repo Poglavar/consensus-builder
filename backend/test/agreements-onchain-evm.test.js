@@ -13,7 +13,7 @@ import { createContentApp } from './helpers/create-app.js';
 import { agreementContent, agreementRow, cidOf, designContent } from './helpers/content-fixtures.js';
 import { anvilSkipReason, startAgreementChain } from './helpers/evm-anvil.js';
 import {
-    EVM_MOVING_FIELDS, createEvmAgreementChain, evmAgreementConfig, evmAgreementKeyOf, evmOnchainMoved, isEvmTransactionHash,
+    EVM_MOVING_FIELDS, createEvmAgreementChain, evmAgreementConfig, evmAgreementKeyOf, evmOnchainMoved, evmParcelAnchorRegistries, isEvmTransactionHash,
     onchainFromEvmRecord, refreshEvmOnchain
 } from '../agreements/onchain-evm.js';
 
@@ -73,6 +73,16 @@ describe('the Agreement key and contracts of an EVM chain', () => {
         expect(() => evmAgreementConfig('999', { env: {}, addressBook: { 999: BOOK[84532] } })).toThrow(expect.objectContaining({ code: 'no-rpc' }));
         // The shipped address book has no Agreement until the Base Sepolia deploy.
         expect(() => evmAgreementConfig('84532')).toThrow(expect.objectContaining({ code: 'unsupported-chain' }));
+    });
+
+    it('lists the ParcelAnchor registries addresses.json names, checksummed, by chain id', () => {
+        const registry = '0xacacacacacacacacacacacacacacacacacacacac';
+        expect(evmParcelAnchorRegistries({ addressBook: { 84532: { ParcelAnchor: registry }, 31337: { ParcelAnchor: registry }, 11155111: { Agreement: CONTRACT }, solana: { ParcelAnchor: registry } } })).toEqual([
+            { chainId: '31337', chain: 'eip155:31337', name: 'Local chain', registry: ethers.getAddress(registry) },
+            { chainId: '84532', chain: 'eip155:84532', name: 'Base Sepolia', registry: ethers.getAddress(registry) }
+        ]);
+        // The shipped address book lists none until the Base Sepolia deploy.
+        expect(evmParcelAnchorRegistries()).toEqual([]);
     });
 
     it('takes a transaction hash only as 0x and 64 hex digits', () => {

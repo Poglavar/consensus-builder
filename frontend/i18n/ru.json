@@ -2353,8 +2353,8 @@
                 "owner": "Владелец {{key}}",
                 "ownerCount": "Удостоверенных владельцев: {{count}}",
                 "lens": "Линза: {{keys}}",
-                "anchorExists": "Якорь участка найден в Solana devnet",
-                "anchorMissing": "Якорь участка не найден в Solana devnet",
+                "anchorExists": "Якорь участка найден в сети {{chain}}",
+                "anchorMissing": "Якорь участка не найден в сети {{chain}}",
                 "anchorUnknown": "Статус якоря участка недоступен",
                 "event": {
                     "agreementPublished": "Соглашение предложено",

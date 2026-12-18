@@ -6,12 +6,13 @@
 // one per input parcel of an executed agreement, pointing at it; attested by the current Solana agreement
 // program, a retired one, or an EVM chain's Agreement contract, each event labelled with which). Every `at` is the source's own time;
 // an event whose source carries no time keeps `at: null` and sorts last, it is never given the time of
-// this read.
+// this read. Beside the events, whether the parcel has an anchor on Solana devnet and in each EVM
+// chain's ParcelAnchor registry that addresses.json lists.
 
 import { PublicKey } from '@solana/web3.js';
 import { createHash } from 'node:crypto';
 import { AGREEMENT_PROGRAMS, agreementProgramOf } from '../agreements/onchain.js';
-import { evmAgreementContracts } from '../agreements/onchain-evm.js';
+import { EvmAgreement, evmAgreementContracts, evmParcelAnchorRegistries } from '../agreements/onchain-evm.js';
 import { AGREEMENT_EXECUTED_EVENT_TYPE, explorer } from './agreement-lifecycle.js';
 
 export const PARCEL_PROGRAM_ID = '4zadC1FgWPQLv6qv66mjEBthBqTvrmxL5oDcHQzNtkV1';
@@ -172,26 +173,42 @@ export function sortHistory(events) {
     });
 }
 
-// Current account observation only. A transaction touching a derived address establishes neither
-// an anchor's existence nor its creation time. Unavailable evidence stays unknown, not false.
-async function loadAnchor(parcelUid, readAnchorAccount) {
-    const account = deriveParcelAnchor(parcelUid);
-    if (readAnchorAccount) {
+// Current observation only. A transaction touching a derived address establishes neither an anchor's
+// existence nor its creation time. Unavailable evidence stays unknown, not false.
+async function observeAnchor(anchor, read) {
+    if (read) {
         try {
-            const exists = await readAnchorAccount(account, parcelUid);
+            const exists = await read();
             if (typeof exists !== 'boolean') throw new Error('Anchor reader returned no existence observation.');
-            return { account, exists, source: 'chain' };
+            return { ...anchor, exists, source: 'chain' };
         } catch (error) {
-            console.warn(`[${new Date().toISOString()}] parcel history: anchor ${account} status unavailable`, error.message);
+            console.warn(`[${new Date().toISOString()}] parcel history: anchor ${anchor.address} on ${anchor.chain} status unavailable`, error.message);
         }
     }
-    return { account, exists: null, source: 'unavailable' };
+    return { ...anchor, exists: null, source: 'unavailable' };
 }
 
-export async function loadParcelHistory(pool, parcelUid, { readAnchorAccount = null, evmContracts = evmAgreementContracts() } = {}) {
+/**
+ * The parcel's anchor on each chain: [{ chain ('solana-devnet' | 'eip155:<chainId>'), name, address
+ * (the Solana anchor account, or the EVM chain's registry), link, exists, source }], Solana devnet
+ * first. `readAnchorAccount(account, parcelUid)` and `readEvmAnchor(registryEntry, parcelUid)` answer
+ * true or false, or throw.
+ */
+function loadAnchors(parcelUid, { readAnchorAccount, readEvmAnchor, anchorRegistries }) {
+    const account = deriveParcelAnchor(parcelUid);
+    return Promise.all([
+        observeAnchor({ chain: 'solana-devnet', name: 'Solana devnet', address: account, link: account ? explorer('address', account, 'devnet') : null },
+            readAnchorAccount && (() => readAnchorAccount(account, parcelUid))),
+        ...anchorRegistries.map(entry => observeAnchor(
+            { chain: entry.chain, name: entry.name, address: entry.registry, link: EvmAgreement.explorerUrl({ chainId: entry.chainId, contract: entry.registry }) },
+            readEvmAnchor && (() => readEvmAnchor(entry, parcelUid))))
+    ]);
+}
+
+export async function loadParcelHistory(pool, parcelUid, { readAnchorAccount = null, readEvmAnchor = null, evmContracts = evmAgreementContracts(), anchorRegistries = evmParcelAnchorRegistries() } = {}) {
     const uid = validParcelUid(parcelUid);
     if (!uid) throw new Error('parcelUid is required');
-    const [agreements, attestations, landEvents, anchor] = await Promise.all([
+    const [agreements, attestations, landEvents, anchors] = await Promise.all([
         pool.query(`
             SELECT cid, title, created_at
             FROM consensus.agreement
@@ -215,12 +232,12 @@ export async function loadParcelHistory(pool, parcelUid, { readAnchorAccount = n
             ORDER BY source_observed_at, event_id
             LIMIT ${ROW_LIMIT}
         `, [uid, AGREEMENT_EXECUTED_EVENT_TYPE]),
-        loadAnchor(uid, readAnchorAccount)
+        loadAnchors(uid, { readAnchorAccount, readEvmAnchor, anchorRegistries })
     ]);
     const events = sortHistory([
         ...agreements.rows.map(agreementEvent),
         ...attestations.rows.map(ownershipEvent),
         ...landEvents.rows.map(row => landEventHistoryEvent(row, { evmContracts }))
     ]);
-    return { parcelUid: uid, anchor, events };
+    return { parcelUid: uid, anchors, events };
 }

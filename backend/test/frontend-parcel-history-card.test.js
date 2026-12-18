@@ -18,7 +18,10 @@ const short = value => `${value.slice(0, 4)}…${value.slice(-4)}`;
 // does not know, untimed and with a link it must not render.
 const history = {
     parcelUid: 'HR-335347-1208/3',
-    anchor: { account: 'AnchorPda1111111111111111111111111111111111', exists: true, source: 'chain' },
+    anchors: [
+        { chain: 'solana-devnet', name: 'Solana devnet', address: 'AnchorPda1111111111111111111111111111111111', link: 'https://explorer.solana.com/address/AnchorPda1111111111111111111111111111111111?cluster=devnet', exists: true, source: 'chain' },
+        { chain: 'eip155:84532', name: 'Base Sepolia', address: '0xaCaCAcacACACacacACacaCAcAcACACACACACACAc', link: 'https://sepolia.basescan.org/address/0xaCaCAcacACACacacACacaCAcAcACACACACACACAc', exists: false, source: 'chain' }
+    ],
     events: [
         { type: 'agreement_published', at: '2026-10-21T10:00:00.000Z', agreementCid: CID, title: 'Corner <b>', link: `/agreements/${CID}` },
         { type: 'parcel_ownership', at: '2026-10-21T12:00:00.000Z', member: MEMBER, owner: '9S7jXSkWyDYF1W95E8JYDwjpqR9tfXZiMKc6L3NGgJ71', ownerCount: 2, hash: 'sha256:' + 'ab'.repeat(32), link: 'https://explorer.solana.com/address/x?cluster=devnet' },
@@ -79,24 +82,30 @@ describe('parcel history card builders', () => {
         expect(html).toContain('2 attested owner(s)');
         expect(html).toContain(`Lens: ${short(LENS)}`);
         expect(html).toContain(`title="sha256:${'cd'.repeat(32)}"`);
-        expect(html).toContain('Parcel anchor observed on Solana devnet');
+        expect(html).toContain('Parcel anchor observed on Solana devnet: <a class="cb-link cb-link--external" href="https://explorer.solana.com/address/AnchorPda1111111111111111111111111111111111?cluster=devnet"');
+        expect(html).toContain('No parcel anchor found on Base Sepolia: <a class="cb-link cb-link--external" href="https://sepolia.basescan.org/address/0xaCaCAcacACACacacACacaCAcAcACACACACACACAc"');
+        expect(html).toContain(`>${short('0xaCaCAcacACACacacACacaCAcAcACACACACACACAc')}</a>`);
     });
 
     it('describes an empty history and a missing anchor', () => {
-        const html = card.buildTimelineHtml({ parcelUid: 'x', anchor: { account: 'Pda1', exists: false, source: 'chain' }, events: [] });
+        const html = card.buildTimelineHtml({ parcelUid: 'x', anchors: [{ chain: 'solana-devnet', name: 'Solana devnet', address: 'Pda1', exists: false, source: 'chain' }], events: [] });
         expect(html).toContain('No parcel anchor found on Solana devnet');
         expect(html).toContain('Nothing recorded for this parcel yet.');
     });
 
     it('keeps unavailable evidence distinct from absence and never renders an inferred mint time', () => {
-        for (const anchor of [null, { account: 'Pda1', exists: null, source: 'unavailable' },
-            { account: 'Pda1', exists: false, source: 'unavailable' },
-            { account: 'Pda1', exists: true, source: 'transaction-store', mintedAt: '2026-09-16T10:04:00Z' }]) {
+        const pda = { chain: 'solana-devnet', name: 'Solana devnet', address: 'Pda1' };
+        for (const anchor of [null, { ...pda, exists: null, source: 'unavailable' },
+            { ...pda, exists: false, source: 'unavailable' },
+            { ...pda, exists: true, source: 'transaction-store', mintedAt: '2026-09-16T10:04:00Z' }]) {
             expect(card.buildAnchorHtml(anchor)).toContain('Parcel anchor status unavailable');
             expect(card.buildAnchorHtml(anchor)).not.toContain('No parcel anchor found');
         }
-        expect(card.buildAnchorHtml({ ...history.anchor, mintedAt: '2026-09-16T10:04:00Z' })).not.toContain('since');
-        expect(card.normalizeHistory({}).anchor.exists).toBeNull();
+        expect(card.buildAnchorHtml({ ...history.anchors[0], mintedAt: '2026-09-16T10:04:00Z' })).not.toContain('since');
+        expect(card.normalizeHistory({}).anchors).toEqual([]);
+        expect(card.buildTimelineHtml({ events: [] })).toContain('Parcel anchor status unavailable');
+        // A link the card would not follow is text, never an href.
+        expect(card.buildAnchorHtml({ ...pda, link: 'javascript:alert(1)', exists: true, source: 'chain' })).not.toContain('href');
     });
 
     it('builds the parcel panel section collapsed, one History per parcel, named History for one parcel and by id for several', () => {

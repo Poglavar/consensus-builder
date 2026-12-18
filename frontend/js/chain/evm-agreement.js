@@ -105,6 +105,8 @@
         'function missing(string[] parcelIds) view returns (bool[] flags)',
         'function count() view returns (uint256)',
         'function anchors(uint256 offset, uint256 limit) view returns ((string parcelId, string metadataURI, uint64 anchoredAt, address anchoredBy)[])',
+        'function countBy(address creator) view returns (uint256)',
+        'function anchoredBy(address creator, uint256 offset, uint256 limit) view returns ((string parcelId, string metadataURI, uint64 anchoredAt, address anchoredBy)[])',
         'error ParcelAlreadyAnchored(string parcelId)', 'error EmptyParcelId()', 'error LengthMismatch()', 'error IndexOutOfRange(uint256 index)'
     ]);
     // Anchors per anchorBatch transaction (each costs roughly 100k gas), and ids per registry read.
@@ -450,6 +452,24 @@
             const registry = await anchorRegistryOf(chainId);
             if (!registry) return null;
             return (await missingFlags(await ethersLib(), chainId, registry, parcelIds)).map(flag => !flag);
+        }
+
+        /**
+         * The parcel ids `creator` anchored on `chainId`, in creation order (an agent profile's linked
+         * parcels: listed as anchored with the wallet, never as owned), or null when the chain lists no
+         * registry.
+         */
+        async function parcelsAnchoredBy(chainId, creator) {
+            const address = await anchorRegistryOf(chainId);
+            if (!address) return null;
+            const ethers = await ethersLib();
+            const registry = new ethers.Contract(address, PARCEL_ANCHOR_ABI, readProvider(ethers, chainId));
+            const total = Number(await registry.countBy(creator));
+            const ids = [];
+            for (let offset = 0; offset < total; offset += ANCHOR_READ_PAGE) {
+                ids.push(...(await registry.anchoredBy(creator, offset, ANCHOR_READ_PAGE)).map(entry => entry.parcelId));
+            }
+            return ids;
         }
 
         // missing() for `parcelIds` on the registry at `address`, read in pages.
@@ -915,7 +935,7 @@
             throw failure(t('agreement.boost.errors.nothingToRelease', 'There are no boosts to release.'), 'nothing-to-release');
         }
 
-        return { mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet, donations, donate, refundDonations, releaseDonations, mintedParcelIds, anchor, anchoredOn, anchorRegistryOf };
+        return { mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet, donations, donate, refundDonations, releaseDonations, mintedParcelIds, anchor, anchoredOn, anchorRegistryOf, parcelsAnchoredBy };
     }
 
     return {

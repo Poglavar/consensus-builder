@@ -1,6 +1,7 @@
 // Characterize the connected-wallet loader's profile boundary and asynchronous result ownership. The
-// Solana wallet fills only the profile's parcels: designs are not minted, so it names no chain
-// proposals (plan-design-agreement.md, M3), and an EVM wallet names no parcels (the ParcelNFT is retired).
+// wallet fills only the profile's parcels: designs are not minted, so it names no chain proposals
+// (plan-design-agreement.md, M3). A Solana wallet's come from the parcel_nft program, an EVM wallet's
+// from its chain's ParcelAnchor registry (the anchors it created).
 import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parse } from '@babel/parser';
@@ -25,6 +26,8 @@ function harness() {
     let modal = { dataset: { agentId: 'user' }, isConnected: true };
     const lists = () => Object.fromEntries(['parcels', 'created'].map(key => [key, { data: [], loaded: 0 }]));
     const fetchParcels = vi.fn(() => { requested.resolve(); return response.promise; });
+    const anchoredBy = vi.fn(async () => ['evm-parcel']);
+    const registries = { '0x14a34': '0xacACacACacACacACacACacACacACacACacACacAC' };
     const merge = vi.fn(() => true);
     const cache = vi.fn();
     const errors = vi.fn();
@@ -35,7 +38,8 @@ function harness() {
                 resolveProgramAddress: async (_chain, name) => name === 'ParcelNFT' ? 'parcel-program' : null,
                 getParcelsFromChain: fetchParcels
             },
-            solanaWeb3: {}
+            solanaWeb3: {},
+            EvmAgreementBridge: { anchorRegistryOf: async chainId => registries[chainId] || null, parcelsAnchoredBy: anchoredBy }
         },
         document: { querySelector: () => modal },
         console: { log() {}, debug() {}, warn() {} },
@@ -53,7 +57,7 @@ function harness() {
         modal = { dataset: { agentId: id }, isConnected: true };
         context.agentDialogListData = lists();
     };
-    return { context, load, requested, response, fetchParcels, merge, cache, errors, switchProfile, setWallet: state => { walletState = state; }, setEvm: state => { evmState = state; }, setLocal: ids => { localParcels = ids.map(id => ({ id })); } };
+    return { context, load, requested, response, fetchParcels, anchoredBy, merge, cache, errors, switchProfile, setWallet: state => { walletState = state; }, setEvm: state => { evmState = state; }, setLocal: ids => { localParcels = ids.map(id => ({ id })); } };
 }
 
 describe('connected-wallet profile scope', () => {
@@ -75,14 +79,24 @@ describe('connected-wallet profile scope', () => {
         expect(h.context.agentWalletObservations.user).toMatchObject({ scope: { walletAddress: 'wallet-a', chainId: 'solana-devnet' }, contractAddress: 'parcel-program', parcelIds: ['wallet-parcel'] });
         expect(h.cache).toHaveBeenCalledWith('user', expect.objectContaining({ scope: { walletAddress: 'wallet-a', chainId: 'solana-devnet' } }));
     });
-    it('reads no parcels for an EVM wallet: no EVM network has a parcel registry', async () => {
+    it("reads an EVM wallet's parcels from its chain's anchor registry, and none on a chain without one", async () => {
         const h = harness();
+        const wallet = '0x1111111111111111111111111111111111111111';
         h.setWallet({ status: 'disconnected', accounts: [] });
-        h.setEvm({ status: 'connected', accounts: ['0x1111111111111111111111111111111111111111'], chainId: '0x14a34' });
+        h.setEvm({ status: 'connected', accounts: [wallet], chainId: '0x14a34' });
         await h.load();
         expect(h.fetchParcels).not.toHaveBeenCalled();
-        expect(h.merge).not.toHaveBeenCalled();
-        expect(h.context.agentWalletObservations).toEqual({});
+        expect(h.anchoredBy).toHaveBeenCalledWith('0x14a34', wallet);
+        expect(h.merge.mock.calls).toEqual([['parcels', ['evm-parcel']]]);
+        expect(h.context.agentWalletObservations.user).toMatchObject({ scope: { walletAddress: wallet, chainId: '0x14a34' }, contractAddress: '0xacACacACacACacACacACacACacACacACacACacAC', parcelIds: ['evm-parcel'] });
+
+        const other = harness();
+        other.setWallet({ status: 'disconnected', accounts: [] });
+        other.setEvm({ status: 'connected', accounts: [wallet], chainId: '0xaa36a7' });
+        await other.load();
+        expect(other.anchoredBy).not.toHaveBeenCalled();
+        expect(other.merge).not.toHaveBeenCalled();
+        expect(other.context.agentWalletObservations).toEqual({});
     });
     it.each(['other', 'user'])('discards late observations after replacing the dialog with %s', async id => {
         const h = harness();

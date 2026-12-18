@@ -2340,8 +2340,8 @@
                 "owner": "Vlasnik {{key}}",
                 "ownerCount": "Potvrđenih vlasnika: {{count}}",
                 "lens": "Leća: {{keys}}",
-                "anchorExists": "Sidro čestice opaženo na Solana devnetu",
-                "anchorMissing": "Sidro čestice nije pronađeno na Solana devnetu",
+                "anchorExists": "Sidro čestice opaženo na mreži {{chain}}",
+                "anchorMissing": "Sidro čestice nije pronađeno na mreži {{chain}}",
                 "anchorUnknown": "Status sidra čestice nije dostupan",
                 "event": {
                     "agreementPublished": "Sporazum predložen",

@@ -1,13 +1,16 @@
 // The permanent per-parcel log (oracle/parcel-history.js, GET /parcels/:parcelUid/history): the published
 // agreements that take the parcel, lens members' ownership attestations and the parcel's agreement_executed
 // entries, merged by each source's own time (ties in causal order, untimed last, no time invented), the
-// parcel anchor observation, and the ?parcelUid= filter of GET /oracle/events.
+// parcel's anchor observed on Solana devnet and in each listed EVM ParcelAnchor registry, and the
+// ?parcelUid= filter of GET /oracle/events.
 import express from 'express';
 import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PublicKey } from '@solana/web3.js';
 import { createHash } from 'node:crypto';
-import { setupParcelHistoryRoute } from '../routes/parcel-history.js';
+import { ethers } from 'ethers';
+import { createEvmAnchorReader, setupParcelHistoryRoute } from '../routes/parcel-history.js';
+import { anvilSkipReason, startAgreementChain } from './helpers/evm-anvil.js';
 import { setupLandEventsRoute } from '../routes/land-events.js';
 import {
     AGREEMENT_PUBLISHED_EVENT_TYPE, OWNERSHIP_EVENT_TYPE, PARCEL_PROGRAM_ID,
@@ -57,9 +60,17 @@ function stubPool({ agreements = [], attestations = [], landEvents = [] } = {}) 
     };
 }
 
-function appFor(pool, readAnchorAccount = async () => true) {
+// The Solana devnet anchor line as the history returns it.
+const solanaAnchor = (parcelUid, exists, source = 'chain') => {
+    const address = deriveParcelAnchor(parcelUid);
+    return { chain: 'solana-devnet', name: 'Solana devnet', address, link: `https://explorer.solana.com/address/${address}?cluster=devnet`, exists, source };
+};
+const REGISTRY = '0xaCaCAcacACACacacACacaCAcAcACACACACACACAc';
+const baseSepolia = { chainId: '84532', chain: 'eip155:84532', name: 'Base Sepolia', registry: REGISTRY };
+
+function appFor(pool, readAnchorAccount = async () => true, { readEvmAnchor = null, anchorRegistries = [] } = {}) {
     const app = express();
-    setupParcelHistoryRoute(app, pool, { readAnchorAccount });
+    setupParcelHistoryRoute(app, pool, { readAnchorAccount, readEvmAnchor, anchorRegistries });
     setupLandEventsRoute(app, pool);
     return app;
 }
@@ -77,7 +88,7 @@ describe('GET /parcels/:parcelUid/history', () => {
         expect(res.status).toBe(200);
         expect(res.headers['cache-control']).toBe('no-store');
         expect(res.body.parcelUid).toBe(PARCEL);
-        expect(res.body.anchor).toEqual({ account: deriveParcelAnchor(PARCEL), exists: true, source: 'chain' });
+        expect(res.body.anchors).toEqual([solanaAnchor(PARCEL, true)]);
         expect(res.body.events).toEqual([
             { type: 'agreement_published', at: '2026-09-16T10:00:00.000Z', agreementCid: CID, title: 'Densify the corner', link: `/agreements/${CID}` },
             {
@@ -131,33 +142,47 @@ describe('GET /parcels/:parcelUid/history', () => {
         expect(res.status).toBe(200);
         expect(res.body).toEqual({
             parcelUid: 'HR-000000-1',
-            anchor: { account: deriveParcelAnchor('HR-000000-1'), exists: false, source: 'chain' },
+            anchors: [solanaAnchor('HR-000000-1', false)],
             events: []
         });
         expect(reader).toHaveBeenCalledWith(deriveParcelAnchor('HR-000000-1'), 'HR-000000-1');
     });
 
+    it("observes each listed EVM registry beside Solana, each chain's failure unknown on its own", async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        const sepolia = { chainId: '11155111', chain: 'eip155:11155111', name: 'Sepolia', registry: REGISTRY };
+        const readEvmAnchor = vi.fn(async entry => { if (entry.chainId === '11155111') throw new Error('rpc down'); return true; });
+        const res = await request(appFor(stubPool(), async () => false, { readEvmAnchor, anchorRegistries: [baseSepolia, sepolia] })).get(`/parcels/${encodeURIComponent(PARCEL)}/history`);
+        expect(res.body.anchors).toEqual([
+            solanaAnchor(PARCEL, false),
+            { chain: 'eip155:84532', name: 'Base Sepolia', address: REGISTRY, link: `https://sepolia.basescan.org/address/${REGISTRY}`, exists: true, source: 'chain' },
+            { chain: 'eip155:11155111', name: 'Sepolia', address: REGISTRY, link: null, exists: null, source: 'unavailable' }
+        ]);
+        expect(readEvmAnchor).toHaveBeenCalledWith(baseSepolia, PARCEL);
+        warn.mockRestore();
+    });
+
     it('keeps anchor existence unknown when the chain read fails', async () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-        const history = await loadParcelHistory(stubPool(), 'HR-1-2', { readAnchorAccount: async () => { throw new Error('rpc down'); } });
-        expect(history.anchor).toEqual({ account: deriveParcelAnchor('HR-1-2'), exists: null, source: 'unavailable' });
+        const history = await loadParcelHistory(stubPool(), 'HR-1-2', { readAnchorAccount: async () => { throw new Error('rpc down'); }, anchorRegistries: [] });
+        expect(history.anchors).toEqual([solanaAnchor('HR-1-2', null, 'unavailable')]);
         warn.mockRestore();
     });
 
     it('preserves unknown when no account reader exists, and anchors ids longer than a raw seed', async () => {
         const pool = stubPool();
-        expect((await loadParcelHistory(pool, PARCEL)).anchor).toEqual({ account: deriveParcelAnchor(PARCEL), exists: null, source: 'unavailable' });
+        expect((await loadParcelHistory(pool, PARCEL, { anchorRegistries: [] })).anchors).toEqual([solanaAnchor(PARCEL, null, 'unavailable')]);
         const reader = vi.fn();
         reader.mockResolvedValue(false);
         const long = 'x'.repeat(100);
-        expect((await loadParcelHistory(pool, long, { readAnchorAccount: reader })).anchor).toEqual({ account: deriveParcelAnchor(long), exists: false, source: 'chain' });
+        expect((await loadParcelHistory(pool, long, { readAnchorAccount: reader, anchorRegistries: [] })).anchors).toEqual([solanaAnchor(long, false)]);
         expect(reader).toHaveBeenCalledWith(deriveParcelAnchor(long), long);
     });
 
     it.each([null, undefined, 'true', 1])('does not coerce an invalid account observation into existence: %j', async value => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
         const history = await loadParcelHistory(stubPool(), PARCEL, { readAnchorAccount: async () => value });
-        expect(history.anchor).toMatchObject({ exists: null, source: 'unavailable' });
+        expect(history.anchors[0]).toMatchObject({ exists: null, source: 'unavailable' });
         warn.mockRestore();
     });
 
@@ -229,4 +254,24 @@ describe('GET /oracle/events?parcelUid=', () => {
         expect(res.body.parcelUid).toBeUndefined();
         expect(pool.calls.at(-1).sql).not.toMatch(/inputParcelIds/);
     });
+});
+
+// The server's EVM reader against a real ParcelAnchor registry: an anchored parcel, one without, and a
+// registry that does not answer.
+describe.skipIf(anvilSkipReason)('createEvmAnchorReader on anvil', () => {
+    it('answers from the registry and throws when it cannot read', async () => {
+        const chain = await startAgreementChain({ portOffset: 19 });
+        try {
+            const registry = new ethers.Contract(chain.addresses.ParcelAnchor, ['function anchor(string parcelId, string metadataURI) returns (bytes32)'], await chain.provider.getSigner(chain.accounts[1]));
+            await (await registry.anchor(PARCEL, `https://urbangametheory.xyz/parcel/${PARCEL}`)).wait();
+            const read = createEvmAnchorReader({ env: { EVM_RPC_URL_31337: chain.rpcUrl } });
+            const entry = { chainId: '31337', registry: chain.addresses.ParcelAnchor };
+            expect(await read(entry, PARCEL)).toBe(true);
+            expect(await read(entry, 'HR-1-2')).toBe(false);
+            await expect(read({ chainId: '31337', registry: chain.accounts[2] }, PARCEL)).rejects.toThrow();
+            await expect(createEvmAnchorReader({ env: {} })({ chainId: '999999', registry: REGISTRY }, PARCEL)).rejects.toThrow('No RPC is configured for EVM chain 999999.');
+        } finally {
+            chain.stop();
+        }
+    }, 60_000);
 });

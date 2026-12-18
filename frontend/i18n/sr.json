@@ -2340,8 +2340,8 @@
                 "owner": "Vlasnik {{key}}",
                 "ownerCount": "Potvrđenih vlasnika: {{count}}",
                 "lens": "Sočivo: {{keys}}",
-                "anchorExists": "Sidro parcele opaženo na Solana devnetu",
-                "anchorMissing": "Sidro parcele nije pronađeno na Solana devnetu",
+                "anchorExists": "Sidro parcele opaženo na mreži {{chain}}",
+                "anchorMissing": "Sidro parcele nije pronađeno na mreži {{chain}}",
                 "anchorUnknown": "Status sidra parcele nije dostupan",
                 "event": {
                     "agreementPublished": "Sporazum predložen",

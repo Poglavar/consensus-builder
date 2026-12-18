@@ -2348,8 +2348,8 @@
                 "owner": "Propietario {{key}}",
                 "ownerCount": "Propietarios atestados: {{count}}",
                 "lens": "Lente: {{keys}}",
-                "anchorExists": "Ancla de parcela observada en Solana devnet",
-                "anchorMissing": "No se encontró el ancla de parcela en Solana devnet",
+                "anchorExists": "Ancla de parcela observada en {{chain}}",
+                "anchorMissing": "No se encontró el ancla de parcela en {{chain}}",
                 "anchorUnknown": "El estado del ancla de parcela no está disponible",
                 "event": {
                     "agreementPublished": "Acuerdo propuesto",

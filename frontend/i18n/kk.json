@@ -2325,8 +2325,8 @@
                 "owner": "Иесі {{key}}",
                 "ownerCount": "Куәландырылған иелер: {{count}}",
                 "lens": "Линза: {{keys}}",
-                "anchorExists": "Учаске зәкірі Solana devnet желісінде табылды",
-                "anchorMissing": "Solana devnet желісінде учаске зәкірі табылмады",
+                "anchorExists": "Учаске зәкірі {{chain}} желісінде табылды",
+                "anchorMissing": "{{chain}} желісінде учаске зәкірі табылмады",
                 "anchorUnknown": "Учаске зәкірінің мәртебесі белгісіз",
                 "event": {
                     "agreementPublished": "Келісім ұсынылды",

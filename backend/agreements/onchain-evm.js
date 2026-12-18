@@ -86,6 +86,16 @@ export function evmAgreementChainIds({ addressBook = loadAddressBook() } = {}) {
 }
 
 /**
+ * The ParcelAnchor registries addresses.json lists: [{ chainId, chain: 'eip155:<chainId>', name,
+ * registry (checksummed) }], by chain id.
+ */
+export function evmParcelAnchorRegistries({ addressBook = loadAddressBook() } = {}) {
+    return Object.keys(addressBook).filter(id => /^\d+$/.test(id) && lensCore.isEvmAddress(addressBook[id].ParcelAnchor))
+        .sort((a, b) => Number(a) - Number(b))
+        .map(chainId => ({ chainId, chain: evmChainLabel(chainId), name: EvmAgreement.chainName(chainId), registry: ethers.getAddress(addressBook[chainId].ParcelAnchor) }));
+}
+
+/**
  * The Agreement contracts addresses.json lists, as land events name them (attester, checksummed):
  * [{ chainId, chain: 'eip155:<chainId>', contract }], by chain id.
  */

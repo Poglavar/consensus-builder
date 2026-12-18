@@ -4041,8 +4041,8 @@
                 "owner": "Proprietário {{key}}",
                 "ownerCount": "{{count}} proprietário(s) atestado(s)",
                 "lens": "Lens: {{keys}}",
-                "anchorExists": "Âncora da parcela observada na devnet da Solana",
-                "anchorMissing": "Nenhuma âncora da parcela encontrada na devnet da Solana",
+                "anchorExists": "Âncora da parcela observada em {{chain}}",
+                "anchorMissing": "Nenhuma âncora da parcela encontrada em {{chain}}",
                 "anchorUnknown": "Estado da âncora da parcela indisponível",
                 "event": {
                     "agreementPublished": "Acordo proposto",
