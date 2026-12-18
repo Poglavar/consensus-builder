@@ -16,7 +16,8 @@
 //   3. at every node where three or more arms meet, the land each kerb-return corner needs beyond
 //      the straight edges (corridor-junction.js, road-editor.md decision 2) — a junction's corners
 //      belong to the junction, so the land take has them too;
-//   4. all metric coordinates snapped to SNAP_M before clipping; every output edge split into pieces of
+//   4. all metric coordinates snapped to SNAP_M before clipping; the union's rings cleaned of hairline
+//      spikes, duplicate vertices and parts without area (withoutSpikes); every output edge split into pieces of
 //      at most DENSIFY_M, then the union back to WGS84 through the same frame. Densifying matters
 //      because whoever reads the stored polygon (PostGIS, Leaflet, turf) treats each edge as a
 //      straight line in lon/lat, while it was straight in the frame: an undivided 500 m edge bows
@@ -29,7 +30,7 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (global) {
     'use strict';
 
-    const ALGORITHM = 'corridor-footprint/3';
+    const ALGORITHM = 'corridor-footprint/4';
     // A road placed into a parcel (docs/road-in-parcel.md): its land is the site it was given,
     // whatever its lanes cut (definition.bound).
     const BOUNDED_ALGORITHM = 'corridor-site/1';
@@ -238,6 +239,50 @@
         return rings;
     }
 
+    // The union's ring without its hairline defects, or null when nothing with area is left. Where
+    // a piece ends a fraction of a millimetre off another piece's edge, the union keeps the overlap
+    // as a spike: the boundary runs out along that edge and straight back over itself (a 3 m
+    // out-and-back where a side street's corner meets its straight edge, Borovje urbani blokovi).
+    // That ring touches itself; any reader that moves its vertices by a little (the 3D mesher drops
+    // vertices under 2 cm apart) makes it cross itself, and the 3D view then drops the whole road.
+    // Removed, repeatedly until none is left: a vertex within `tolerance` of the one before it, and
+    // the tip of a spike (the boundary turns back on itself and the far end of the shorter leg lies
+    // within `tolerance` of the longer leg's line).
+    function withoutSpikes(ring, tolerance = NODE_KEY_M) {
+        const points = ring.slice(0, -1).map(p => [p[0], p[1]]);
+        let changed = true;
+        while (changed && points.length >= 3) {
+            changed = false;
+            for (let i = 0; i < points.length && points.length >= 3; i += 1) {
+                const a = points[(i - 1 + points.length) % points.length];
+                const b = points[i];
+                const c = points[(i + 1) % points.length];
+                const u = [b[0] - a[0], b[1] - a[1]];
+                const v = [c[0] - b[0], c[1] - b[1]];
+                const lu = Math.hypot(u[0], u[1]);
+                const lv = Math.hypot(v[0], v[1]);
+                const duplicate = lu <= tolerance;
+                const spike = !duplicate && u[0] * v[0] + u[1] * v[1] < 0
+                    && Math.abs(u[0] * v[1] - u[1] * v[0]) <= tolerance * Math.max(lu, lv);
+                if (duplicate || spike) { points.splice(i, 1); changed = true; i -= 1; }
+            }
+        }
+        if (points.length < 3) return null;
+        let doubled = 0;
+        points.forEach((p, i) => { const q = points[(i + 1) % points.length]; doubled += p[0] * q[1] - q[0] * p[1]; });
+        if (Math.abs(doubled) / 2 <= tolerance * tolerance) return null;
+        return [...points, [points[0][0], points[0][1]]];
+    }
+
+    // The union's polygons with every ring cleaned (withoutSpikes); a polygon whose outer ring has
+    // no area left is dropped, and so is a hole without area.
+    function cleanPolygons(polygons) {
+        return polygons.map(rings => {
+            const outer = withoutSpikes(rings[0]);
+            return outer ? [outer, ...rings.slice(1).map(ring => withoutSpikes(ring)).filter(Boolean)] : null;
+        }).filter(Boolean);
+    }
+
     // A closed metric ring with every edge split into equal pieces no longer than maxM.
     function densifyRing(ring, maxM) {
         const out = [];
@@ -330,9 +375,11 @@
         junctionLandCorners(metricArms, foreign).forEach(corner => { accumulated = unionFeatures(turf, accumulated, corner); });
 
         const geometry = accumulated.geometry;
+        const polygons = cleanPolygons(geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates);
+        if (!polygons.length) return null;
         const toLngLatRing = ring => densifyRing(ring, DENSIFY_M).map(xy => frame.toLngLat(xy));
-        if (geometry.type === 'Polygon') return { type: 'Polygon', coordinates: geometry.coordinates.map(toLngLatRing) };
-        return { type: 'MultiPolygon', coordinates: geometry.coordinates.map(rings => rings.map(toLngLatRing)) };
+        if (polygons.length === 1) return { type: 'Polygon', coordinates: polygons[0].map(toLngLatRing) };
+        return { type: 'MultiPolygon', coordinates: polygons.map(rings => rings.map(toLngLatRing)) };
     }
 
     const boundSiteOf = definition => {
@@ -448,5 +495,5 @@
         return { polygon, constructionFrame: { ...frame.provenance(), algorithm, ...versions() } };
     }
 
-    return Object.freeze({ ALGORITHM, BOUNDED_ALGORITHM, SNAP_M, DENSIFY_M, rectangle, bendWedge, sharedNodeWedges, junctionLandCorners, densifyRing, baseStretchId, centerlinePositions, footprintOfArms, footprintIn, laneFootprintIn, frameForDefinition, materialize });
+    return Object.freeze({ ALGORITHM, BOUNDED_ALGORITHM, SNAP_M, DENSIFY_M, rectangle, bendWedge, sharedNodeWedges, junctionLandCorners, withoutSpikes, densifyRing, baseStretchId, centerlinePositions, footprintOfArms, footprintIn, laneFootprintIn, frameForDefinition, materialize });
 });

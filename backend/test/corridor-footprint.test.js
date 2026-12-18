@@ -303,6 +303,42 @@ describe('reproduces what the browser built', () => {
         expect(givenUp ? turf.area(givenUp) : 0).toBeLessThan(5);
         expect((turf.area(tapered) - area) / area).toBeLessThan(0.03);
     });
+
+    // Where a side street's junction corner ends a hair off the street's straight edge, the union
+    // ran the boundary 3 m out along that edge and back over itself. The 3D view drops vertices
+    // under 2 cm apart and then refuses a ring that crosses itself, so the whole 19,000 m² street
+    // network of "Borovje – urbani blokovi" was not drawn in Compare.
+    it('gives the urban-blocks street network a ring the 3D view can draw: no spikes, no empty parts', () => {
+        const { definition } = JSON.parse(borovje('data/urban-blocks-footprint.json'));
+        const { ringSelfIntersectsXY } = require('../../frontend/js/corridor-profile.js');
+        const built = footprint.materialize(definition);
+        const frame = frameFromProvenance(built.constructionFrame);
+        const polygons = built.polygon.type === 'Polygon' ? [built.polygon.coordinates] : built.polygon.coordinates;
+        // The 3D mesher's reading of a ring (three-mode.js arrayOfLngLatRingsToShape).
+        const as3D = ring => {
+            const out = [];
+            ring.map(position => frame.toMetric(position)).forEach(v => {
+                const prev = out[out.length - 1];
+                if (!prev || Math.hypot(v[0] - prev[0], v[1] - prev[1]) >= 0.02) out.push(v);
+            });
+            if (out.length > 1 && Math.hypot(out[0][0] - out.at(-1)[0], out[0][1] - out.at(-1)[1]) < 0.02) out.pop();
+            return out;
+        };
+        polygons.forEach(rings => {
+            expect(turf.area(turf.polygon(rings))).toBeGreaterThan(1);
+            rings.forEach(ring => expect(ringSelfIntersectsXY(as3D(ring))).toBe(false));
+        });
+        expect(turf.area(built.polygon)).toBeGreaterThan(19000);
+    });
+
+    it('removes a spike, a duplicate vertex and a ring without area, and keeps a clean ring as it is', () => {
+        const square = [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]];
+        expect(footprint.withoutSpikes(square)).toEqual(square);
+        // out along the top edge to x=13 and back, a hair off the line, with a doubled vertex
+        const spiked = [[0, 0], [10, 0], [10, 10], [13, 10.00005], [13.00001, 10.00005], [0, 10], [0, 0]];
+        expect(footprint.withoutSpikes(spiked)).toEqual([[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]);
+        expect(footprint.withoutSpikes([[0, 0], [5, 5], [5, 5], [0, 0]])).toBeNull();
+    });
 });
 
 describe('the arm-level construction and the corridor frame', () => {
