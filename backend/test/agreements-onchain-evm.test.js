@@ -71,8 +71,10 @@ describe('the Agreement key and contracts of an EVM chain', () => {
             expect(() => evmAgreementConfig(chainId, { env: {}, addressBook: BOOK }), chainId).toThrow(expect.objectContaining({ code: 'unsupported-chain' }));
         }
         expect(() => evmAgreementConfig('999', { env: {}, addressBook: { 999: BOOK[84532] } })).toThrow(expect.objectContaining({ code: 'no-rpc' }));
-        // The shipped address book has no Agreement until the Base Sepolia deploy.
-        expect(() => evmAgreementConfig('84532')).toThrow(expect.objectContaining({ code: 'unsupported-chain' }));
+        // The shipped address book lists Base Sepolia's Agreement and no Ethereum Sepolia one.
+        const shipped = require('../../frontend/contracts/addresses.json');
+        expect(evmAgreementConfig('84532', { env: {} })).toMatchObject({ chainId: '84532', contract: shipped[84532].Agreement, usdc: shipped[84532].USDC });
+        expect(() => evmAgreementConfig('11155111', { env: {} })).toThrow(expect.objectContaining({ code: 'unsupported-chain' }));
     });
 
     it('lists the ParcelAnchor registries addresses.json names, checksummed, by chain id', () => {
@@ -81,8 +83,9 @@ describe('the Agreement key and contracts of an EVM chain', () => {
             { chainId: '31337', chain: 'eip155:31337', name: 'Local chain', registry: ethers.getAddress(registry) },
             { chainId: '84532', chain: 'eip155:84532', name: 'Base Sepolia', registry: ethers.getAddress(registry) }
         ]);
-        // The shipped address book lists none until the Base Sepolia deploy.
-        expect(evmParcelAnchorRegistries()).toEqual([]);
+        // The shipped address book lists the registry deployed on Base Sepolia.
+        const shipped = require('../../frontend/contracts/addresses.json');
+        expect(evmParcelAnchorRegistries()).toEqual([{ chainId: '84532', chain: 'eip155:84532', name: 'Base Sepolia', registry: ethers.getAddress(shipped[84532].ParcelAnchor) }]);
     });
 
     it('takes a transaction hash only as 0x and 64 hex digits', () => {

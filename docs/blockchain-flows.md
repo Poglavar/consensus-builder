@@ -364,8 +364,8 @@ mock API and a local validator), then docs and the vocabulary entries it changes
          `contracts/addresses.json` lists, reads the record over `EVM_RPC_URL_<chainId>`
          (`backend/agreements/onchain-evm.js`) and checks it as on Solana, an investor round's USDC
          terms included. Built; read from the contract on anvil (`backend/test/agreements-onchain-evm.test.js`).
-         Until step 10 lists the Base Sepolia contract, the index refuses a Base mint (`unsupported-chain`):
-         the panel keeps the mint on the device and says the server did not record it.
+         A chain whose Agreement contract is not listed is refused (`unsupported-chain`): the panel keeps
+         the mint on the device and says the server did not record it.
       2. The lifecycle job and land events for EVM agreements, and their parcel history: each pass of
          `oracle/agreement-lifecycle-job.mjs` reads the Solana cluster, then every EVM chain whose
          Agreement contract `contracts/addresses.json` lists, one chain's failure not stopping the next.
@@ -410,8 +410,12 @@ mock API and a local validator), then docs and the vocabulary entries it changes
          `ugt_resolve_market`, `ugt_claim_market`, `ugt_reclaim_market_seed`), through the panel's
          bridge with the agent's EVM key; `ugt_get_agreement` answers the market. Built;
          `backend/test/ugt-agent-tools-evm.test.js` (fake bridge and an anvil cycle).
-   10. Base Sepolia deploy and one live cycle (needs the user's yes: a public deploy and prod
-       process settings).
+   10. Base Sepolia deploy and one live cycle. The Agreement, its parcel anchor registry and the market
+       contracts are deployed there and listed in `frontend/contracts/addresses.json`. A live cycle ran
+       through the EVM bridge and the agents' market tools: a USDC round minted, confirmed by its lens
+       member and executed by a contribution; and an owners' agreement whose market was opened, traded
+       both ways, settled NO after a cancel, collected and reclaimed. The server's EVM reader read each
+       record back. Built; production still needs the lens member's EVM key (`LENS_EVM_PRIVATE_KEY`).
 
 ## Open questions
 

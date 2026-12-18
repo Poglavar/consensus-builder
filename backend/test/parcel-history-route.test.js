@@ -18,6 +18,10 @@ import {
 } from '../oracle/parcel-history.js';
 import { AGREEMENT_PROGRAM_ID, OLD_AGREEMENT_PROGRAM_ID } from '../agreements/onchain.js';
 import { cidOf } from './helpers/content-fixtures.js';
+import { evmAgreementContracts } from '../agreements/onchain-evm.js';
+
+// The Agreement contracts the shipped address book lists (Base Sepolia's), as the parcel filter inlines them.
+const SHIPPED_EVM_AGREEMENTS = evmAgreementContracts().map(entry => `'${entry.contract}'`).join(', ');
 
 const PARCEL = 'HR-335347-1208/3';
 const CID = cidOf({ schema: 'agreement/v1', title: 'Densify the corner' });
@@ -118,7 +122,7 @@ describe('GET /parcels/:parcelUid/history', () => {
         const landCall = pool.calls.find(call => /FROM consensus\.land_event/.test(call.sql));
         expect(landCall.params).toEqual([PARCEL, 'agreement_executed']);
         expect(landCall.sql).toMatch(/WHERE event_type = \$2 AND/);
-        expect(landCall.sql).toContain(`attester IN ('${AGREEMENT_PROGRAM_ID}', 'ESJ1w3rpzXtUXcZFgRfzHYRBzcrT7HeCychLNXvdBeYH', 'GtdgeRH89f2qLj4j4v6NcecWSr6RDPP9y4TMfPCGA5jQ')`);
+        expect(landCall.sql).toContain(`attester IN ('${AGREEMENT_PROGRAM_ID}', 'ESJ1w3rpzXtUXcZFgRfzHYRBzcrT7HeCychLNXvdBeYH', 'GtdgeRH89f2qLj4j4v6NcecWSr6RDPP9y4TMfPCGA5jQ', ${SHIPPED_EVM_AGREEMENTS})`);
         expect(landCall.sql).toMatch(/subject_type = 'parcel' AND subject_id = \$1::text/);
         expect(pool.calls).toHaveLength(3);
     });

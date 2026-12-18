@@ -358,7 +358,7 @@ describe('POST /agreements/:cid/onchain', () => {
             [{ ...pointer(), extra: true }, CID, 400, 'bad-request'],
             [{ chain: 'solana', cluster: 'devnet' }, CID, 400, 'bad-request'],
             [pointer({ chain: 'tron' }), CID, 400, 'unsupported-chain'],
-            [{ chain: 'evm', chainId: '84532', contract: `0x${'e5'.repeat(20)}`, account: `0x${'ab'.repeat(32)}` }, CID, 400, 'unsupported-chain'],
+            [{ chain: 'evm', chainId: '11155111', contract: `0x${'e5'.repeat(20)}`, account: `0x${'ab'.repeat(32)}` }, CID, 400, 'unsupported-chain'],
             [pointer({ cluster: 'mainnet-beta' }), CID, 400, 'unsupported-cluster'],
             [pointer({ signature: 'not-a-signature' }), CID, 400, 'bad-request'],
             [pointer(), cidOf(park), 404, 'agreement-not-found'],

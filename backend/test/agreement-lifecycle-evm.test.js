@@ -121,8 +121,9 @@ describe('an Agreement contract in parcel history and land events', () => {
         expect(landEventHistoryEvent({ event_type: AGREEMENT_EXECUTED_EVENT_TYPE, source_observed_at: new Date(1060 * 1000), outcome: 'executed', attester: CONTRACT,
             transaction_signature: '0x12', source_hash: 'sha256:00', evidence: { agreementCid: CID, account: KEY, source: { transactionUrl: 'https://sepolia.basescan.org/tx/0x12' } } }, { evmContracts }))
             .toMatchObject({ agreementProgram: { contract: CONTRACT }, account: KEY, link: 'https://sepolia.basescan.org/tx/0x12' });
-        // The shipped address book lists no Agreement until the Base Sepolia deploy.
-        expect(evmAgreementContracts()).toEqual([]);
+        // The shipped address book lists the Agreement deployed on Base Sepolia, checksummed.
+        const shipped = require('../../frontend/contracts/addresses.json');
+        expect(evmAgreementContracts()).toEqual([{ chainId: '84532', chain: 'eip155:84532', contract: ethers.getAddress(shipped[84532].Agreement) }]);
     });
 });
 

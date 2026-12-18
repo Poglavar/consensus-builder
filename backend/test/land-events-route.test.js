@@ -10,6 +10,10 @@ import { setupLandEventsRoute } from '../routes/land-events.js';
 import { COURT_SCHEMA_V2 } from '../oracle/court-parcel-operation.js';
 import { AGREEMENT_PROGRAM_ID, OLD_AGREEMENT_PROGRAM_ID } from '../agreements/onchain.js';
 import { cidOf } from './helpers/content-fixtures.js';
+import { evmAgreementContracts } from '../agreements/onchain-evm.js';
+
+// The Agreement contracts the shipped address book lists (Base Sepolia's), as the parcel filter inlines them.
+const SHIPPED_EVM_AGREEMENTS = evmAgreementContracts().map(entry => `'${entry.contract}'`).join(', ');
 
 const ACCOUNT = 'Gsvt6nMhsvfrEDgvcqZDzPKZhhqACFEi3mueMxQNQ6UT';
 const CID = cidOf({ schema: 'agreement/v1', title: 'Corner lot' });
@@ -196,7 +200,7 @@ describe('GET /oracle/events', () => {
         expect(res.body).toMatchObject({ count: 0, eventType: 'agreement_executed', agreement: CID, parcelUid: 'HR-1/1' });
         const [sql, params] = pool.query.mock.calls[0];
         expect(params).toEqual(['agreement_executed', ACCOUNT, CID, 'HR-1/1', 7]);
-        expect(sql).toContain(`attester IN ('${AGREEMENT_PROGRAM_ID}', 'ESJ1w3rpzXtUXcZFgRfzHYRBzcrT7HeCychLNXvdBeYH', 'GtdgeRH89f2qLj4j4v6NcecWSr6RDPP9y4TMfPCGA5jQ')`);
+        expect(sql).toContain(`attester IN ('${AGREEMENT_PROGRAM_ID}', 'ESJ1w3rpzXtUXcZFgRfzHYRBzcrT7HeCychLNXvdBeYH', 'GtdgeRH89f2qLj4j4v6NcecWSr6RDPP9y4TMfPCGA5jQ', ${SHIPPED_EVM_AGREEMENTS})`);
         expect(sql).toMatch(/THEN subject_type = 'parcel' AND subject_id = \$4::text\s+ELSE evidence->'inputParcelIds' @> jsonb_build_array\(\$4::text\)/);
         expect(sql).toMatch(/LIMIT \$5/);
     });

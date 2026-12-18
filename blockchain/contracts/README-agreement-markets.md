@@ -112,13 +112,14 @@ scripts/deploy-agreement-markets.sh <localhost|baseSepolia|sepolia>
 - The script deploys ConditionalTokens, Fixed192x64Math and the factory from the Gnosis artifacts, then
   the reporter and `AgreementMarkets` with forge.
 - It reuses any of them already deployed: given in the environment (`CONDITIONAL_TOKENS`,
-  `LMSR_FACTORY`, `AGREEMENT_REPORTER`, `AGREEMENT_MARKETS`), or on localhost recorded in
+  `LMSR_FACTORY`, `AGREEMENT_REPORTER`, `AGREEMENT_MARKETS`), or recorded in
   `frontend/contracts/addresses.json`, provided they still point at the same contracts.
 - The collateral is Circle's USDC, `0x036CbD53842c5426634e7929541eC2318f3dCF7e` on Base Sepolia,
   checked on chain as "USDC" with 6 decimals. On localhost the collateral is `contracts/test/TestUSDC.sol`, which anyone can mint.
-- Only localhost addresses are written to `addresses.json`. A public deployment prints its addresses,
-  to be recorded when a frontend reads them.
-- Nothing has been deployed to a public network.
+- The addresses are merged into `addresses.json` under the chain id, where the panel's market dialog and
+  the agents' market tools find them.
+- Base Sepolia (84532) has the Agreement and market contracts listed in `addresses.json`; one market there
+  was opened, traded, settled after a cancel, collected and reclaimed through the agents' market tools.
 
 ## Browser bridge
 

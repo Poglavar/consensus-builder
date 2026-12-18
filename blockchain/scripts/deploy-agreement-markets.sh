@@ -4,13 +4,13 @@
 # maker factory (with its Fixed192x64Math library) from Gnosis's published solc 0.5.10 builds in the
 # npm packages of solidity-deps/, then AgreementOutcomeReporter and AgreementMarkets with forge.
 # Each one is reused when it is already deployed there: given in the environment (CONDITIONAL_TOKENS,
-# LMSR_FACTORY, AGREEMENT_REPORTER, AGREEMENT_MARKETS) or, on localhost, listed in
-# frontend/contracts/addresses.json, and still has code and points at the same contracts.
+# LMSR_FACTORY, AGREEMENT_REPORTER, AGREEMENT_MARKETS) or listed in frontend/contracts/addresses.json,
+# and still has code and points at the same contracts.
 # Usage: scripts/deploy-agreement-markets.sh <localhost|baseSepolia>
 # Collateral: the chain's USDC (Circle's on Base Sepolia; on localhost the contracts/test/TestUSDC.sol that
 # scripts/deploy-agreement.sh records as USDC, deployed here when it is not there).
-# Only localhost addresses are written to frontend/contracts/addresses.json; a public deployment prints
-# its addresses, to be recorded deliberately once a frontend reads them.
+# The addresses are merged into frontend/contracts/addresses.json under the chain id, where the agreement
+# panel's market dialog and the agents' market tools find them (frontend/js/chain/evm-agreement.js).
 # The deployer key is DEPLOYER_PRIVATE_KEY in blockchain/.env (localhost uses anvil's first account);
 # nothing here prints it. Needs `pnpm install` in solidity-deps/ first.
 set -euo pipefail
@@ -45,7 +45,7 @@ recorded() {
     local var="$1" name="$2" address=""
     if [ -n "${!var:-}" ]; then
         address="${!var}"
-    elif [ "$NETWORK" = localhost ]; then
+    else
         address=$(node -e 'const a = require(process.argv[1])[process.argv[2]] || {}; process.stdout.write(a[process.argv[3]] || "")' "$(pwd)/$ADDRESSES" "$CHAIN_ID" "$name")
     fi
     [ -z "$address" ] || cast to-check-sum-address "$address"
@@ -143,9 +143,8 @@ SUMMARY=$(node -e '
 const [ct, factory, reporter, markets, collateral] = process.argv.slice(1);
 process.stdout.write(JSON.stringify({ ConditionalTokens: ct, LMSRMarketMakerFactory: factory, AgreementOutcomeReporter: reporter, AgreementMarkets: markets, USDC: collateral }));
 ' "$CONDITIONAL_TOKENS" "$LMSR_FACTORY" "$REPORTER" "$MARKETS" "$COLLATERAL")
-if [ "$NETWORK" = localhost ]; then
-    # Merge, never overwrite: other chains' and the Solana entries stay as they are.
-    node -e '
+# Merge, never overwrite: other chains' and the Solana entries stay as they are.
+node -e '
 const fs = require("fs");
 const [file, chainId, summary] = process.argv.slice(1);
 const addresses = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -154,7 +153,4 @@ addresses[chainId] = { ...(addresses[chainId] || {}), ...add };
 fs.writeFileSync(file, JSON.stringify(addresses, null, 2) + "\n");
 console.error(`[${new Date().toISOString()}] ${file}: chain ${chainId} now lists the agreement market contracts`);
 ' "$(pwd)/$ADDRESSES" "$CHAIN_ID" "$SUMMARY"
-else
-    echo "[$(stamp)] chain $CHAIN_ID agreement market contracts (not written to addresses.json):" >&2
-fi
 echo "$SUMMARY"
