@@ -150,8 +150,12 @@ for (const fail of [false, true]) test(`terminal chain status survives a pending
     const pending = new Promise((yes, no) => { resolve = yes; reject = no; });
     const terminal = { status: 'Executed', decision: 'Satisfied' };
     const state = { id: 'a1', chainToken: 0, chain: { account: 'account1', value: terminal } };
+    // A whole bridge, so a stale Active read takes the success path rather than failing at the log line.
+    const bridge = { onchainRef: () => ({ account: 'account1', cluster: 'devnet' }), read: () => pending,
+        amountsOf: () => ({ escrow: '0', required: '0' }), networkName: () => 'devnet', native: { symbol: 'SOL' } };
+    // readChain picks the agreement's chain family's bridge (bridgeOn, familyOf); this one is on Solana.
     const context = { state, isBinding: () => true, isOpen: () => true, renderPanel() {}, log() {}, console,
-        win: { AgreementBridge: { onchainRef: () => ({ account: 'account1', cluster: 'devnet' }), read: () => pending } } };
+        familyOf: () => 'solana', bridgeOn: () => bridge, win: { AgreementBridge: bridge } };
     vm.runInNewContext(fn, context);
     const reading = context.readChain({ id: 'a1' });
     assert.equal(state.chain.loading, true);
