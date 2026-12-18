@@ -210,10 +210,11 @@
             onTotal(ids.length);
             return ids;
         },
-        // No EVM network has a parcel registry: the ParcelNFT is retired and ParcelAnchor comes with
-        // port step 6 (docs/blockchain-flows.md).
-        async evm() {
-            return null;
+        // An EVM network's ParcelAnchor registry (blockchain/contracts/ParcelAnchor.sol), read through the
+        // EVM bridge; a network whose addresses.json entry lists none has no registry (null).
+        async evm(network, { onTotal, onProgress }) {
+            await global.ensureWalletVendors?.('evm');
+            return global.EvmAgreementBridge.mintedParcelIds(global.ReadingNetwork.chainIdDecimal(network), { onTotal, onProgress });
         }
     };
 

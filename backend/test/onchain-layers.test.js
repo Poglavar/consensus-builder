@@ -1,5 +1,6 @@
 // The network the map's on-chain layers read, the "For sale on chain" coins, and the per-chain
-// minted-parcel readers (frontend/js/reading-network.js, property-offer-layer.js, minted-layer.js).
+// minted-parcel readers (frontend/js/reading-network.js, property-offer-layer.js, minted-layer.js; an EVM
+// network's ParcelAnchor registry through chain/evm-agreement.js mintedParcelIds).
 import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -113,7 +114,18 @@ describe('minted parcels per network', () => {
         expect(await readMintedParcelIds('none', { readers, kindOf })).toEqual({ status: 'no-network' });
     });
 
-    it('finds no parcel registry on an EVM network: the ParcelNFT is retired', async () => {
-        expect(await readMintedParcelIds('0x14a34', { kindOf })).toEqual({ status: 'no-registry' });
+    it('reads an EVM network\'s ParcelAnchor registry by its chain id, and finds none where none is listed', async () => {
+        const asked = [];
+        globalThis.ReadingNetwork = network;
+        globalThis.EvmAgreementBridge = { mintedParcelIds: async (chainId, { onTotal }) => { asked.push(chainId); onTotal(1); return chainId === '84532' ? ['HR-1-2'] : null; } };
+        try {
+            const totals = [];
+            expect(await readMintedParcelIds('0x14a34', { kindOf, onTotal: total => totals.push(total) })).toEqual({ status: 'read', ids: ['HR-1-2'] });
+            expect(await readMintedParcelIds('0xaa36a7', { kindOf })).toEqual({ status: 'no-registry' });
+            expect([asked, totals]).toEqual([['84532', '11155111'], [1]]);
+        } finally {
+            delete globalThis.EvmAgreementBridge;
+            delete globalThis.ReadingNetwork;
+        }
     });
 });

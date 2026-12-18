@@ -6,7 +6,9 @@
 // records the decision and executes the agreement, paying the escrow out; another agreement is
 // cancelled. A crowdfunding round takes USDC (TestUSDC) contributions, approved and contributed in one
 // EIP-5792 batch or, from a wallet that cannot batch, in two transactions; its lens member's
-// confirmation releases them to the sponsor, and a cancelled round refunds them. Needs `anvil` and the
+// confirmation releases them to the sponsor, and a cancelled round refunds them. A mint anchors the
+// agreement's input parcels in the ParcelAnchor registry first: in the create's batch, or as anchor
+// transactions of 25 before it from a wallet that cannot batch. Needs `anvil` and the
 // forge build (helpers/evm-anvil.js); without them the suite is skipped and says why.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
@@ -15,6 +17,8 @@ import { anvilSkipReason as skipReason, startAgreementChain } from './helpers/ev
 const require = createRequire(import.meta.url);
 const { ethers } = require('ethers');
 const Evm = require('../../frontend/js/chain/evm-agreement.js');
+const ParcelAnchor = require('../../frontend/js/parcels/parcel-anchor.js');
+const { cidOfObject } = require('../../frontend/js/cid.js');
 
 if (skipReason) console.warn(`[${new Date().toISOString()}] evm-agreement-anvil: skipped, ${skipReason}`);
 
@@ -64,15 +68,16 @@ function fakeWallet(account, { batching = false } = {}) {
     return { state, requests, manager: { getState: () => state, getProvider: () => eip1193, switchChain: async () => {} } };
 }
 
-function bridgeFor(account, options = {}) {
+function bridgeFor(account, { book = () => addresses, ...options } = {}) {
     const wallet = fakeWallet(account, options);
     const win = {
         ethers,
         walletManager: wallet.manager,
         EVM_RPC_URLS: { 31337: RPC },
+        ParcelAnchor,
         fetch: async url => {
             expect(url).toBe('/contracts/addresses.json');
-            return { ok: true, json: async () => ({ 31337: addresses }) };
+            return { ok: true, json: async () => ({ 31337: book() }) };
         },
         AgreementRecord: { publishedCid: agreement => agreement.published.cid, approvalSubject: () => ({ kind: 'agreement' }) },
         ProposalApprovalRelay: { pull: async () => [] },
@@ -86,9 +91,9 @@ function bridgeFor(account, options = {}) {
     return { bridge: Evm.browser(win), wallet };
 }
 
-function agreementOf({ cid = CID, sponsor, lens, onchain = null }) {
+function agreementOf({ cid = CID, sponsor, lens, onchain = null, parcelIds = [] }) {
     return {
-        id: `ag-${cid.slice(-4)}`, deadline: null, inputs: {}, onchain,
+        id: `ag-${cid.slice(-4)}`, deadline: null, inputs: { parcels: parcelIds.map(parcelId => ({ parcelId })) }, onchain,
         rule: { electorate: 'owners', binding: true, lens, lensThreshold: 1 },
         published: { cid, sponsor, content: { planCid: PLAN_CID, sponsor } }
     };
@@ -140,6 +145,48 @@ describe.skipIf(skipReason)('the EVM agreement bridge on anvil', () => {
         value = await sponsorSide.read(agreement);
         expect(value).toMatchObject({ status: 'Executed', decision: 'Satisfied', lensConfirmed: [member], escrowWei: 0n, decisionAttestation: expect.stringMatching(/^0x[0-9a-f]{64}$/) });
         expect(await balanceAt() - before).toBe(ethers.parseEther('1'));
+    }, 60_000);
+
+    it('anchors the input parcels before the create, in its one batch or 25 a transaction, skipping what is anchored and what cannot be', async () => {
+        const [, , member, , sponsor, stranger] = accounts.map(account => ethers.getAddress(account));
+        const registry = new ethers.Contract(addresses.ParcelAnchor, [...Evm.PARCEL_ANCHOR_ABI, 'function anchor(string parcelId, string metadataURI) returns (bytes32)',
+            'function anchorOf(string parcelId) view returns ((string parcelId, string metadataURI, uint64 anchoredAt, address anchoredBy))'], await provider.getSigner(stranger));
+        await (await registry.anchor('HR-335347-1/1', 'https://example.org/earlier')).wait();
+        const tooLong = `HR-${'9'.repeat(300)}`;
+        const batched = bridgeFor(sponsor, { batching: true });
+        const agreement = agreementOf({ cid: cidOfObject({ anchors: 'batched' }), sponsor, lens: [member], parcelIds: ['HR-335347-1/1', 'HR-335347-1/2', tooLong] });
+        const minted = await batched.bridge.mint({ agreement, lenses: [member], lensThreshold: 1, payout: sponsor });
+        // One wallet approval for the anchors and the create.
+        expect(batched.wallet.requests).toEqual(['wallet_sendCalls', 'wallet_getCallsStatus']);
+        expect(minted.inputAnchors).toEqual({ anchored: [{ parcelId: 'HR-335347-1/2', signature: minted.signature }], alreadyAnchored: ['HR-335347-1/1'],
+            skipped: [{ parcelId: tooLong, reason: 'id-too-long' }] });
+        expect(Array.from(await registry.missing(['HR-335347-1/1', 'HR-335347-1/2']))).toEqual([false, false]);
+        const anchored = await registry.anchorOf('HR-335347-1/2');
+        expect([anchored.metadataURI, anchored.anchoredBy]).toEqual(['https://urbangametheory.xyz/parcel/HR-335347-1/2', sponsor]);
+        expect((await registry.anchorOf('HR-335347-1/1')).metadataURI).toBe('https://example.org/earlier');
+        expect(await batched.bridge.read({ ...agreement, onchain: Evm.pointerOf(minted, minted.signature) })).toMatchObject({ status: 'Active' });
+
+        // A wallet that cannot batch: two anchor transactions (25 + 5), then the create.
+        const oneByOne = bridgeFor(sponsor);
+        const parcelIds = Array.from({ length: 30 }, (_, index) => `HR-335348-${index + 1}`);
+        const progress = [];
+        const second = await oneByOne.bridge.mint({ agreement: agreementOf({ cid: cidOfObject({ anchors: 'one by one' }), sponsor, lens: [member], parcelIds }), lenses: [member], lensThreshold: 1, payout: sponsor,
+            onStatus: status => { if (status.state === 'anchoring') progress.push(status.detail); } });
+        expect(oneByOne.wallet.requests).toEqual(['wallet_sendCalls', 'eth_sendTransaction', 'eth_sendTransaction', 'eth_sendTransaction']);
+        expect(progress).toEqual([{ done: 25, total: 30 }, { done: 30, total: 30 }]);
+        expect(second.inputAnchors.anchored.map(row => row.parcelId)).toEqual(parcelIds);
+        expect(Array.from(await registry.missing(parcelIds)).every(flag => flag === false)).toBe(true);
+
+        // The browser's minted-anchors layer reads them all back.
+        expect(await oneByOne.bridge.mintedParcelIds('31337')).toEqual(['HR-335347-1/1', 'HR-335347-1/2', ...parcelIds]);
+
+        // A chain that lists no registry: refused before any wallet is asked.
+        const { ParcelAnchor: _registry, ...withoutRegistry } = addresses;
+        const unlisted = bridgeFor(sponsor, { book: () => withoutRegistry });
+        await expect(unlisted.bridge.mint({ agreement: agreementOf({ cid: cidOfObject({ anchors: 'no registry' }), sponsor, lens: [member], parcelIds: ['HR-335349-1'] }), lenses: [member], lensThreshold: 1, payout: sponsor }))
+            .rejects.toMatchObject({ code: 'no-anchor-registry' });
+        expect(unlisted.wallet.requests).toEqual([]);
+        expect(await unlisted.bridge.mintedParcelIds('31337')).toBeNull();
     }, 60_000);
 
     it('lets only the sponsor cancel, returning the escrow', async () => {

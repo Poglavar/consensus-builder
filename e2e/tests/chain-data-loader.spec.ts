@@ -1,5 +1,6 @@
 // The Solana chain loader's reads of parcel anchors: the program address per cluster and the parcels
-// a wallet holds. EVM has no parcel registry (the ParcelNFT is retired); designs are not minted
+// a wallet holds. An EVM network's registry is the ParcelAnchor contract (chain/evm-agreement.js
+// mintedParcelIds; the ParcelNFT is retired); designs are not minted
 // (plan-design-agreement.md, M3).
 import { test, expect } from '../helpers/fixtures';
 import { waitForMapReady } from '../helpers/app';

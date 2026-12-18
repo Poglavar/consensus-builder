@@ -2376,6 +2376,7 @@
                 "recordMismatch": "O registo na cadeia {{key}} pertence a outro acordo.",
                 "evmRecordMissing": "O acordo não está registado na rede {{chain}}.",
                 "noUsdc": "Não há USDC configurado na rede {{chain}}.",
+                "noAnchorRegistry": "Não há registo de âncoras de parcelas na rede {{chain}}, por isso as âncoras das parcelas do acordo não podem ser emitidas.",
                 "payoutInvalid": "O pagamento tem de ir para um endereço EVM."
             },
             "sponsorChoice": {

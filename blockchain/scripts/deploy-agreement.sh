@@ -2,9 +2,11 @@
 # Deploys the Agreement contract (docs/blockchain-flows.md, EVM) to one EVM network with forge, then
 # registers its AgreementDecision-v1 schema in the chain's EAS SchemaRegistry with the new contract as
 # resolver, not revocable (the uid is keccak256(schema, resolver, false), which the contract computes as
-# decisionSchema()), and records Agreement, EAS, the schema uid and the chain's USDC (what crowdfunding
-# contributions are paid in) in frontend/contracts/addresses.json under the chain id. A redeploy is a new
-# contract with a new schema registration.
+# decisionSchema()), and records Agreement, EAS, the schema uid, the chain's USDC (what crowdfunding
+# contributions are paid in) and ParcelAnchor (the ownerless parcel anchors every input parcel needs before
+# a mint) in frontend/contracts/addresses.json under the chain id. A redeploy is a new Agreement contract
+# with a new schema registration; the listed ParcelAnchor is reused while it is deployed, since its anchors
+# are permanent.
 # USDC: Circle's on Base Sepolia; on localhost contracts/test/TestUSDC.sol, reused while it is deployed.
 # Usage: scripts/deploy-agreement.sh <localhost|baseSepolia>
 # localhost (anvil) has no EAS: the real SchemaRegistry and EAS from lib/eas-contracts are deployed first.
@@ -68,6 +70,13 @@ if [ -z "$USDC" ]; then
     fi
 fi
 
+ANCHOR=$(node -e 'process.stdout.write((require(process.argv[1])[process.argv[2]] || {}).ParcelAnchor || "")' "$(pwd)/../frontend/contracts/addresses.json" "$CHAIN_ID")
+if [ -n "$ANCHOR" ] && [ "$(cast code "$ANCHOR" --rpc-url "$DEPLOY_RPC_URL")" != 0x ] && cast call "$ANCHOR" 'count()(uint256)' --rpc-url "$DEPLOY_RPC_URL" >/dev/null 2>&1; then
+    echo "[$(stamp)] reusing ParcelAnchor $ANCHOR" >&2
+else
+    ANCHOR=$(deploy contracts/ParcelAnchor.sol:ParcelAnchor) || exit 1
+fi
+
 AGREEMENT=$(deploy contracts/Agreement.sol:Agreement --constructor-args "$EAS") || exit 1
 SCHEMA=$(cast call "$AGREEMENT" 'DECISION_SCHEMA()(string)' --rpc-url "$DEPLOY_RPC_URL" | sed 's/^"//; s/"$//')
 SCHEMA_UID=$(cast call "$AGREEMENT" 'decisionSchema()(bytes32)' --rpc-url "$DEPLOY_RPC_URL")
@@ -80,9 +89,9 @@ echo "[$(stamp)] AgreementDecision-v1 schema uid $SCHEMA_UID on chain $CHAIN_ID"
 # Merge, never overwrite: other chains' and the Solana entries stay as they are.
 node -e '
 const fs = require("fs");
-const [file, chainId, agreement, eas, schemaUid, usdc] = process.argv.slice(1);
+const [file, chainId, agreement, eas, schemaUid, usdc, anchor] = process.argv.slice(1);
 const addresses = JSON.parse(fs.readFileSync(file, "utf8"));
-addresses[chainId] = { ...(addresses[chainId] || {}), Agreement: agreement, EAS: eas, AgreementDecisionSchema: schemaUid, USDC: usdc };
+addresses[chainId] = { ...(addresses[chainId] || {}), Agreement: agreement, EAS: eas, AgreementDecisionSchema: schemaUid, USDC: usdc, ParcelAnchor: anchor };
 fs.writeFileSync(file, JSON.stringify(addresses, null, 2) + "\n");
-console.error(`[${new Date().toISOString()}] ${file}: chain ${chainId} now lists Agreement ${agreement}, EAS ${eas}, schema ${schemaUid}, USDC ${usdc}`);
-' ../frontend/contracts/addresses.json "$CHAIN_ID" "$AGREEMENT" "$EAS" "$SCHEMA_UID" "$USDC"
+console.error(`[${new Date().toISOString()}] ${file}: chain ${chainId} now lists Agreement ${agreement}, EAS ${eas}, schema ${schemaUid}, USDC ${usdc}, ParcelAnchor ${anchor}`);
+' ../frontend/contracts/addresses.json "$CHAIN_ID" "$AGREEMENT" "$EAS" "$SCHEMA_UID" "$USDC" "$ANCHOR"

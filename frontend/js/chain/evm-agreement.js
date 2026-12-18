@@ -8,7 +8,10 @@
 // the wallet batches calls, EIP-5792) and takes it back after a cancel or expiry; a
 // lens member confirms with its own EAS AgreementDecision-v1 attestation, which the contract (the
 // schema's resolver) records and, when it completes the lens, executes in the same transaction; anyone
-// executes a satisfied and funded agreement or expires one past its deadline. Every send is simulated
+// executes a satisfied and funded agreement or expires one past its deadline. Before the create, every
+// input parcel without an anchor on that chain is anchored in the ParcelAnchor registry
+// (blockchain/contracts/ParcelAnchor.sol), in the same wallet approval where the wallet batches calls;
+// the minted-anchors layer reads the registry through mintedParcelIds. Every send is simulated
 // first (staticCall) so a refusal names the contract's error, then reports the status states of the
 // Solana bridge (preparing → awaiting_signature → submitted → confirmed). window.EvmAgreementBridge;
 // the pure helpers are exported for node (backend/test/evm-agreement.test.js).
@@ -93,6 +96,36 @@
     ]);
     // One refundContribution call returns a wallet's whole contribution.
     const MAX_REFUNDS_PER_TX = 1;
+
+    // The ParcelAnchor registry's calls: ownerless anchors keyed keccak256(parcelId), created once by
+    // anyone; anchorBatch skips what exists, so a resumed batch never fails on its own earlier work.
+    const PARCEL_ANCHOR_ABI = Object.freeze([
+        'function anchorBatch(string[] parcelIds, string[] metadataURIs) returns (uint256 created)',
+        'function missing(string[] parcelIds) view returns (bool[] flags)',
+        'function count() view returns (uint256)',
+        'function anchors(uint256 offset, uint256 limit) view returns ((string parcelId, string metadataURI, uint64 anchoredAt, address anchoredBy)[])',
+        'error ParcelAlreadyAnchored(string parcelId)', 'error EmptyParcelId()', 'error LengthMismatch()', 'error IndexOutOfRange(uint256 index)'
+    ]);
+    // Anchors per anchorBatch transaction (each costs roughly 100k gas), and ids per registry read.
+    const ANCHORS_PER_TX = 25;
+    const ANCHOR_READ_PAGE = 200;
+
+    /**
+     * The anchor transactions an agreement's input parcels need: `targets` from ParcelAnchor.anchorTargets
+     * ([{ anchorId, metadataUri }]), `missingFlags` the registry's missing() answer for them in order.
+     * → { batches: [{ parcelIds, metadataUris }] of at most `perTx`, alreadyAnchored: [parcelId] }
+     */
+    function anchorBatches(targets, missingFlags, perTx = ANCHORS_PER_TX) {
+        if (!Array.isArray(missingFlags) || missingFlags.length !== targets.length) throw new Error('anchorBatches: one missing flag per target');
+        const missing = targets.filter((target, index) => missingFlags[index] === true);
+        const alreadyAnchored = targets.filter((target, index) => missingFlags[index] !== true).map(target => target.anchorId);
+        const batches = [];
+        for (let start = 0; start < missing.length; start += perTx) {
+            const chunk = missing.slice(start, start + perTx);
+            batches.push({ parcelIds: chunk.map(target => target.anchorId), metadataUris: chunk.map(target => target.metadataUri) });
+        }
+        return { batches, alreadyAnchored };
+    }
 
     // A wallet that cannot send an atomic batch (EIP-5792 wallet_sendCalls): unknown method (4200,
     // -32601), an unsupported capability or chain (5700, 5710), or no atomic execution (5760). Such a
@@ -282,7 +315,7 @@
         const data = [error?.data, error?.error?.data, error?.info?.error?.data, error?.revert?.data]
             .find(value => typeof value === 'string' && /^0x[0-9a-fA-F]{8}/.test(value));
         if (!data) return error?.revert?.name ? { name: error.revert.name, args: Array.from(error.revert.args || []) } : null;
-        for (const abi of [AGREEMENT_ABI, EAS_ABI]) {
+        for (const abi of [AGREEMENT_ABI, EAS_ABI, PARCEL_ANCHOR_ABI]) {
             try {
                 const parsed = new ethers.Interface(abi).parseError(data);
                 if (parsed) return { name: parsed.name, args: Array.from(parsed.args) };
@@ -312,13 +345,16 @@
         }
 
         let addressBook = null;
-        async function contractsOf(chainId) {
+        async function addressesOf(chainId) {
             if (!addressBook) {
                 addressBook = win.fetch('/contracts/addresses.json', { cache: 'no-store' })
                     .then(response => (response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`))))
                     .catch(error => { addressBook = null; throw error; });
             }
-            const entry = (await addressBook)[normalizeChainId(chainId)] || {};
+            return (await addressBook)[normalizeChainId(chainId)] || {};
+        }
+        async function contractsOf(chainId) {
+            const entry = await addressesOf(chainId);
             if (!isEvmAddress(entry.Agreement) || !isEvmAddress(entry.EAS) || !KEY.test(idOf(entry.AgreementDecisionSchema))) {
                 throw failure(t('agreement.chain.errors.noEvmContract', 'The agreement contract is not deployed on {{chain}}.', { chain: chainName(chainId) }), 'no-contract');
             }
@@ -369,10 +405,8 @@
             return { wallet, signer: await new ethers.BrowserProvider(provider, Number(chainId)).getSigner(wallet) };
         }
 
-        // Simulate, sign, send, confirm. A simulation failure names the contract's error.
-        async function send(ethers, contract, method, args, options = {}) {
-            const overrides = options.value ? { value: options.value } : {};
-            emitStatus(options, 'preparing');
+        // A refusal of `method` names the contract's error before anything is signed.
+        async function simulate(ethers, contract, method, args, overrides = {}) {
             try {
                 await contract[method].staticCall(...args, overrides);
             } catch (error) {
@@ -381,6 +415,13 @@
                 log(`${method} would be refused: ${reason}`);
                 throw failure(t('agreement.chain.errors.simulationFailed', 'The transaction would fail: {{reason}}', { reason }), 'simulation-failed', { cause: error, revert });
             }
+        }
+
+        // Simulate, sign, send, confirm. A simulation failure names the contract's error.
+        async function send(ethers, contract, method, args, options = {}) {
+            const overrides = options.value ? { value: options.value } : {};
+            emitStatus(options, 'preparing');
+            await simulate(ethers, contract, method, args, overrides);
             emitStatus(options, 'awaiting_signature');
             let tx;
             try {
@@ -394,6 +435,54 @@
             if (!receipt || receipt.status !== 1) throw failure(t('agreement.chain.errors.reverted', 'The transaction failed on chain.'), 'reverted', { signature: tx.hash });
             emitStatus(options, 'confirmed', { signature: tx.hash });
             return { signature: tx.hash, receipt };
+        }
+
+        // missing() for `parcelIds` on the registry at `address`, read in pages.
+        async function missingFlags(ethers, chainId, address, parcelIds) {
+            const registry = new ethers.Contract(address, PARCEL_ANCHOR_ABI, readProvider(ethers, chainId));
+            const flags = [];
+            for (let start = 0; start < parcelIds.length; start += ANCHOR_READ_PAGE) {
+                flags.push(...Array.from(await registry.missing(parcelIds.slice(start, start + ANCHOR_READ_PAGE))));
+            }
+            return flags;
+        }
+
+        // The agreement's input parcels that have no anchor on `chainId` yet, as anchorBatch calls on
+        // the chain's registry (docs/blockchain-flows.md Flow 3), the parcel's page as each URI. `report`
+        // lists the parcels anchored now (filled as the calls confirm), before, and the ids that cannot
+        // be anchored (reported, not fatal: the same ids as on Solana).
+        async function inputAnchors(ethers, chainId, agreement) {
+            const parcelIds = (agreement.inputs?.parcels || []).map(parcel => parcel.parcelId);
+            const report = { anchored: [], alreadyAnchored: [], skipped: [] };
+            if (!parcelIds.length) return { registry: null, batches: [], report };
+            const { parcels: targets, skipped } = win.ParcelAnchor.anchorTargets(parcelIds);
+            report.skipped = skipped;
+            if (skipped.length) log(`input parcels that cannot be anchored: ${skipped.map(row => row.parcelId).join(', ')}`);
+            if (!targets.length) return { registry: null, batches: [], report };
+            const registry = (await addressesOf(chainId)).ParcelAnchor;
+            if (!isEvmAddress(registry)) throw failure(t('agreement.chain.errors.noAnchorRegistry', 'There is no parcel anchor registry on {{chain}}, so the anchors of the agreement’s parcels cannot be minted.', { chain: chainName(chainId) }), 'no-anchor-registry');
+            const { batches, alreadyAnchored } = anchorBatches(targets, await missingFlags(ethers, chainId, registry, targets.map(target => target.anchorId)));
+            report.alreadyAnchored = alreadyAnchored;
+            return { registry, batches, report };
+        }
+
+        /**
+         * The parcel ids anchored on `chainId`, in creation order, or null when the chain lists no
+         * ParcelAnchor registry. onTotal(count) once the count is read, onProgress(done, total) per page.
+         */
+        async function mintedParcelIds(chainId, { onTotal = () => {}, onProgress = () => {} } = {}) {
+            const ethers = await ethersLib();
+            const address = (await addressesOf(chainId)).ParcelAnchor;
+            if (!isEvmAddress(address)) return null;
+            const registry = new ethers.Contract(address, PARCEL_ANCHOR_ABI, readProvider(ethers, chainId));
+            const total = Number(await registry.count());
+            onTotal(total);
+            const ids = [];
+            for (let offset = 0; offset < total; offset += ANCHOR_READ_PAGE) {
+                ids.push(...(await registry.anchors(offset, ANCHOR_READ_PAGE)).map(anchor => anchor.parcelId));
+                onProgress(ids.length, total);
+            }
+            return ids;
         }
 
         // The proposed agreement's CID, sponsor and plan CID, or a refusal in words.
@@ -451,8 +540,9 @@
          * requiredWei, payout, fundingToken, requiredFunding), signed by the sponsor's wallet on the
          * wallet's chain when the contract is there, else Base Sepolia. Defaults as the Solana bridge's
          * mint; a crowdfunding round mints its record's lens, deadline and USDC target, paying out to its
-         * sponsor. A record already at the key is this agreement minted before (signature null).
-         * @returns {Promise<{ signature, account, chainId, contract, explorerUrl }>}
+         * sponsor. A record already at the key is this agreement minted before (signature null). Every
+         * input parcel without an anchor on the chain is anchored first (inputAnchors, anchorAndCreate).
+         * @returns {Promise<{ signature, account, chainId, contract, explorerUrl, inputAnchors }>}
          */
         async function mint({ agreement, lenses, lensThreshold, deadline, required = 0n, payout, onStatus } = {}) {
             const ethers = await ethersLib();
@@ -492,12 +582,44 @@
             const existing = await readAt(ethers, ref, { cid, sponsor });
             if (existing) {
                 log(`${cid} is already minted at ${key} on ${chainName(chainId)}`);
-                return { signature: null, account: key, chainId, contract: contracts.Agreement, explorerUrl: explorerUrl(ref) };
+                return { signature: null, account: key, chainId, contract: contracts.Agreement, explorerUrl: explorerUrl(ref), inputAnchors: { anchored: [], alreadyAnchored: [], skipped: [] } };
             }
-            const sent = await send(ethers, contract, 'create',
-                [cid, planCid, lenses, threshold, deadlineAt, !!(agreement.inputs && agreement.inputs.openGroundM2 > 0), BigInt(required), idOf(payout), fundingToken, requiredFunding], { onStatus });
-            log(`minted ${cid} at ${key} on ${chainName(chainId)}`, { signature: sent.signature, lenses, lensThreshold: threshold, requiredFunding: String(requiredFunding), deadline: deadlineAt, requiredWei: String(required) });
-            return result(sent, ref);
+            const createArgs = [cid, planCid, lenses, threshold, deadlineAt, !!(agreement.inputs && agreement.inputs.openGroundM2 > 0), BigInt(required), idOf(payout), fundingToken, requiredFunding];
+            const anchors = await inputAnchors(ethers, chainId, agreement);
+            const signature = await anchorAndCreate(ethers, { chainId, wallet, signer, contract, createArgs, anchors, onStatus });
+            // The record itself, not the wallet's word for it.
+            if (!(await readAt(ethers, ref, { cid, sponsor }))) throw failure(t('agreement.chain.errors.reverted', 'The transaction failed on chain.'), 'reverted', { signature });
+            log(`minted ${cid} at ${key} on ${chainName(chainId)}`, { signature, lenses, lensThreshold: threshold, requiredFunding: String(requiredFunding), deadline: deadlineAt, requiredWei: String(required),
+                anchored: anchors.report.anchored.length, alreadyAnchored: anchors.report.alreadyAnchored.length });
+            return { signature, account: key, chainId, contract: contracts.Agreement, explorerUrl: explorerUrl({ ...ref, tx: signature }), inputAnchors: anchors.report };
+        }
+
+        // The input anchors and the create in one wallet approval where the wallet batches calls
+        // (EIP-5792), else each anchor batch and then the create as transactions of their own. The create
+        // is simulated first, so its refusal is named before anything is anchored. → the create's hash
+        // (the batch's last).
+        async function anchorAndCreate(ethers, { chainId, wallet, signer, contract, createArgs, anchors, onStatus }) {
+            const { registry, batches, report } = anchors;
+            if (!batches.length) return (await send(ethers, contract, 'create', createArgs, { onStatus })).signature;
+            emitStatus({ onStatus }, 'preparing');
+            await simulate(ethers, contract, 'create', createArgs);
+            const anchorContract = new ethers.Contract(registry, PARCEL_ANCHOR_ABI, signer);
+            const total = batches.reduce((sum, batch) => sum + batch.parcelIds.length, 0);
+            const calls = [
+                ...batches.map(batch => ({ to: registry, data: anchorContract.interface.encodeFunctionData('anchorBatch', [batch.parcelIds, batch.metadataUris]), value: '0x0' })),
+                { to: contract.target, data: contract.interface.encodeFunctionData('create', createArgs), value: '0x0' }
+            ];
+            const batched = await sendBatch(ethers, chainId, wallet, calls, { onStatus });
+            if (batched !== null) {
+                report.anchored.push(...batches.flatMap(batch => batch.parcelIds.map(parcelId => ({ parcelId, signature: batched }))));
+                return batched;
+            }
+            for (const batch of batches) {
+                const sent = await send(ethers, anchorContract, 'anchorBatch', [batch.parcelIds, batch.metadataUris], { onStatus });
+                report.anchored.push(...batch.parcelIds.map(parcelId => ({ parcelId, signature: sent.signature })));
+                emitStatus({ onStatus }, 'anchoring', { detail: { done: report.anchored.length, total } });
+            }
+            return (await send(ethers, contract, 'create', createArgs, { onStatus })).signature;
         }
 
         // The sponsor adds `amount` (wei) to the escrow.
@@ -733,11 +855,11 @@
             throw failure(t('agreement.boost.errors.nothingToRelease', 'There are no boosts to release.'), 'nothing-to-release');
         }
 
-        return { mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet, donations, donate, refundDonations, releaseDonations };
+        return { mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet, donations, donate, refundDonations, releaseDonations, mintedParcelIds };
     }
 
     return {
-        CHAINS, DEFAULT_CHAIN_ID, constants, native, AGREEMENT_ABI, EAS_ABI, ERC20_ABI, DECISION_TYPES, MAX_REFUNDS_PER_TX, batchUnsupported, callsStatus,
+        CHAINS, DEFAULT_CHAIN_ID, constants, native, AGREEMENT_ABI, EAS_ABI, ERC20_ABI, PARCEL_ANCHOR_ABI, ANCHORS_PER_TX, DECISION_TYPES, MAX_REFUNDS_PER_TX, batchUnsupported, callsStatus, anchorBatches,
         normalizeChainId, chainName, fromNative, toNative, amountsOf, onchainRef, explorerUrl, networkName, pointerOf, mintLenses,
         decodeRecord, chainActions, lensProblem, deadlineSeconds, decisionData, revertOf, browser
     };

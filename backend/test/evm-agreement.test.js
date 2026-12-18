@@ -70,6 +70,28 @@ describe('the ABI matches Agreement.sol', () => {
         }
     });
 
+    it('reads and writes the ParcelAnchor registry with the types and errors it declares', () => {
+        const source = fs.readFileSync(path.join(here, '../../blockchain/contracts/ParcelAnchor.sol'), 'utf8');
+        const declaredErrors = [...source.matchAll(/^\s*error (\w+)\(([^)]*)\);/gm)].map(([, name, params]) => `${name}(${solidityParams(params).join(',')})`);
+        const fragments = new ethers.Interface(Evm.PARCEL_ANCHOR_ABI).fragments;
+        expect(fragments.filter(f => f.type === 'error').map(f => f.format('sighash')).sort()).toEqual(declaredErrors.sort());
+        const declared = new Map([...source.matchAll(/function (\w+)\(([^)]*)\)\s*(?:external|public)/g)]
+            .map(([, name, params]) => [name, `${name}(${solidityParams(params).join(',')})`]));
+        for (const fragment of fragments.filter(f => f.type === 'function')) expect(declared.get(fragment.name), fragment.name).toBe(fragment.format('sighash'));
+    });
+
+    it('plans the missing anchors in transactions of 25, keeping what is anchored aside', () => {
+        const targets = Array.from({ length: 27 }, (_, index) => ({ anchorId: `HR-1-${index}`, metadataUri: `https://urbangametheory.xyz/parcel/HR-1-${index}` }));
+        const flags = targets.map((target, index) => index !== 3);
+        const { batches, alreadyAnchored } = Evm.anchorBatches(targets, flags);
+        expect(alreadyAnchored).toEqual(['HR-1-3']);
+        expect(batches.map(batch => batch.parcelIds.length)).toEqual([25, 1]);
+        expect(batches[1]).toEqual({ parcelIds: ['HR-1-26'], metadataUris: ['https://urbangametheory.xyz/parcel/HR-1-26'] });
+        expect(batches[0].parcelIds).not.toContain('HR-1-3');
+        expect(Evm.anchorBatches(targets, targets.map(() => false))).toEqual({ batches: [], alreadyAnchored: targets.map(target => target.anchorId) });
+        expect(() => Evm.anchorBatches(targets, flags.slice(1))).toThrow(/one missing flag per target/);
+    });
+
     it('encodes AgreementDecision-v1 as DECISION_SCHEMA declares it', () => {
         const schema = SOURCE.match(/DECISION_SCHEMA =\s*"([^"]+)"/)[1];
         expect(schema.split(',').map(part => part.split(' ')[0])).toEqual([...Evm.DECISION_TYPES]);
