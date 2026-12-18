@@ -8982,6 +8982,21 @@
             "noDecisions": "Aún no hay decisiones firmadas.",
             "footer": "Generado el {{date}}. El CID fija todas las condiciones anteriores: cualquiera puede recalcularlo a partir del acuerdo publicado. Ejecutar el acuerdo en la cadena solo libera su depósito; el registro legal y la construcción son aparte."
         },
+        "market": {
+            "errors": {
+                "notOpen": "El promotor aún no ha abierto el mercado de este acuerdo.",
+                "closed": "Las operaciones están cerradas: el acuerdo ya no está activo o su plazo ha vencido.",
+                "notEnded": "El acuerdo está activo y dentro de su plazo, así que su mercado aún no se puede liquidar.",
+                "noMarkets": "No hay mercados de acuerdos en {{chain}}.",
+                "exists": "El mercado de este acuerdo ya está abierto.",
+                "needsUsdc": "Esta cartera necesita más USDC en {{chain}} para esto.",
+                "slippage": "El precio superó tu límite; vuelve a cotizar.",
+                "insufficientShares": "Esta cartera tiene menos participaciones que esas.",
+                "unsettled": "Primero liquida el mercado.",
+                "nothingToRedeem": "Esta cartera no tiene participaciones en este mercado.",
+                "reclaimed": "Los fondos del mercado ya se recuperaron."
+            }
+        },
         "chain": {
             "heading": "En la cadena",
             "confirmMember": {

@@ -193,6 +193,20 @@ describe('batched contributions (EIP-5792)', () => {
         expect(Evm.batchUnsupported({ code: -32000, message: 'execution reverted' })).toBe(false);
     });
 
+    it("builds a market maker's trade vector [NO, YES]: positive buys, negative sells", () => {
+        expect(Evm.tradeAmounts('yes', 5n, 'buy')).toEqual([0n, 5n]);
+        expect(Evm.tradeAmounts('no', '7', 'sell')).toEqual([-7n, 0n]);
+        expect(() => Evm.tradeAmounts('maybe', 5n, 'buy')).toThrow(expect.objectContaining({ code: 'invalid-side' }));
+        expect(() => Evm.tradeAmounts('yes', 5n, 'hold')).toThrow(expect.objectContaining({ code: 'invalid-action' }));
+        expect(() => Evm.tradeAmounts('yes', 0n, 'buy')).toThrow(expect.objectContaining({ code: 'invalid-shares' }));
+    });
+
+    it("reads lmsr.js's quantities from the maker's NO and YES balances, by their difference", () => {
+        expect(Evm.marketQuantities(10n, 4n)).toEqual({ qYes: 6n, qNo: 0n });
+        expect(Evm.marketQuantities(4n, 10n)).toEqual({ qYes: 0n, qNo: 6n });
+        expect(Evm.marketQuantities(3n, 3n)).toEqual({ qYes: 0n, qNo: 0n });
+    });
+
     it('reads wallet_getCallsStatus in both its versions', () => {
         const receipt = (hash, status = '0x1') => ({ transactionHash: hash, status });
         expect(Evm.callsStatus({ status: 100 })).toEqual({ state: 'pending', hashes: [] });

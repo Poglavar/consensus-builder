@@ -8,16 +8,19 @@
 // EIP-5792 batch or, from a wallet that cannot batch, in two transactions; its lens member's
 // confirmation releases them to the sponsor, and a cancelled round refunds them. A mint anchors the
 // agreement's input parcels in the ParcelAnchor registry first: in the create's batch, or as anchor
-// transactions of 25 before it from a wallet that cannot batch. Needs `anvil` and the
-// forge build (helpers/evm-anvil.js); without them the suite is skipped and says why.
+// transactions of 25 before it from a wallet that cannot batch. An agreement's market (AgreementMarkets
+// on the Gnosis contracts) is opened by its sponsor, traded at lmsr.js's prices, settled YES on
+// execution or NO after an expiry, redeemed by a trader and reclaimed by the sponsor. Needs `anvil`
+// and the forge build (helpers/evm-anvil.js); without them the suite is skipped and says why.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
-import { anvilSkipReason as skipReason, startAgreementChain } from './helpers/evm-anvil.js';
+import { marketsSkipReason as skipReason, startAgreementChain } from './helpers/evm-anvil.js';
 
 const require = createRequire(import.meta.url);
 const { ethers } = require('ethers');
 const Evm = require('../../frontend/js/chain/evm-agreement.js');
 const ParcelAnchor = require('../../frontend/js/parcels/parcel-anchor.js');
+const Lmsr = require('../../frontend/js/bets/lmsr.js');
 const { cidOfObject } = require('../../frontend/js/cid.js');
 
 if (skipReason) console.warn(`[${new Date().toISOString()}] evm-agreement-anvil: skipped, ${skipReason}`);
@@ -40,7 +43,8 @@ async function rpc(method, params = []) {
 
 // An EIP-1193 wallet over anvil's unlocked accounts. With `batching`, wallet_sendCalls sends each call
 // in turn and wallet_getCallsStatus answers their receipts; without it the wallet does not know the
-// method (4200). `requests` lists the wallet methods asked, so a test sees how many approvals it took.
+// method (4200). `requests` lists the approvals asked (transactions and call batches), so a test sees how
+// many approvals it took; status queries are not approvals, and repeat while a batch is pending.
 function fakeWallet(account, { batching = false } = {}) {
     const state = { status: 'connected', accounts: [account], chainId: 31337 };
     const requests = [];
@@ -48,7 +52,7 @@ function fakeWallet(account, { batching = false } = {}) {
     const eip1193 = {
         async request({ method, params = [] }) {
             if (method === 'eth_requestAccounts' || method === 'eth_accounts') return state.accounts;
-            if (method === 'eth_sendTransaction' || method.startsWith('wallet_')) requests.push(method);
+            if (method === 'eth_sendTransaction' || method === 'wallet_sendCalls') requests.push(method);
             if (method === 'wallet_sendCalls') {
                 if (!batching) throw Object.assign(new Error('The method wallet_sendCalls is not supported.'), { code: 4200 });
                 const [{ from, calls }] = params;
@@ -111,7 +115,7 @@ function roundOf({ cid, sponsor, lens, target }) {
 
 describe.skipIf(skipReason)('the EVM agreement bridge on anvil', () => {
     beforeAll(async () => {
-        chain = await startAgreementChain({ fundedAccounts: all => all.slice(6, 9) });
+        chain = await startAgreementChain({ fundedAccounts: all => all.slice(6, 9), markets: true });
         ({ rpcUrl: RPC, provider, accounts, addresses } = chain);
     }, 60_000);
 
@@ -157,7 +161,7 @@ describe.skipIf(skipReason)('the EVM agreement bridge on anvil', () => {
         const agreement = agreementOf({ cid: cidOfObject({ anchors: 'batched' }), sponsor, lens: [member], parcelIds: ['HR-335347-1/1', 'HR-335347-1/2', tooLong] });
         const minted = await batched.bridge.mint({ agreement, lenses: [member], lensThreshold: 1, payout: sponsor });
         // One wallet approval for the anchors and the create.
-        expect(batched.wallet.requests).toEqual(['wallet_sendCalls', 'wallet_getCallsStatus']);
+        expect(batched.wallet.requests).toEqual(['wallet_sendCalls']);
         expect(minted.inputAnchors).toEqual({ anchored: [{ parcelId: 'HR-335347-1/2', signature: minted.signature }], alreadyAnchored: ['HR-335347-1/1'],
             skipped: [{ parcelId: tooLong, reason: 'id-too-long' }] });
         expect(Array.from(await registry.missing(['HR-335347-1/1', 'HR-335347-1/2']))).toEqual([false, false]);
@@ -229,7 +233,7 @@ describe.skipIf(skipReason)('the EVM agreement bridge on anvil', () => {
         const batched = bridgeFor(batcher, { batching: true });
         const states = [];
         const first = await batched.bridge.donate({ agreement: round, amountAtomic: 20_000_000n, onStatus: s => states.push(s.state) });
-        expect(batched.wallet.requests).toEqual(['wallet_sendCalls', 'wallet_getCallsStatus']);
+        expect(batched.wallet.requests).toEqual(['wallet_sendCalls']);
         expect(states).toEqual(['awaiting_signature', 'submitted', 'confirmed']);
         expect(first.signature).toMatch(/^0x[0-9a-f]{64}$/);
         // The allowance it approved is spent, so the next contribution is approved again.
@@ -260,4 +264,85 @@ describe.skipIf(skipReason)('the EVM agreement bridge on anvil', () => {
         expect(await refunding.donations(cancelled, { mine: true })).toEqual({ escrow: { totalDonated: 0n, totalRefunded: 0n, donorCount: 1, released: false }, mine: [] });
         await expect(refunding.refundDonations({ agreement: cancelled })).rejects.toMatchObject({ code: 'nothing-to-refund' });
     }, 90_000);
+
+    it('opens, trades, settles, redeems and reclaims an agreement market, and settles NO after an expiry', async () => {
+        const [, , member, , , trader, , , , sponsor] = accounts.map(account => ethers.getAddress(account));
+        const usdc = new ethers.Contract(addresses.USDC, ['function mint(address to, uint256 amount)', 'function balanceOf(address) view returns (uint256)'], await provider.getSigner(accounts[0]));
+        for (const holder of [sponsor, trader]) await (await usdc.mint(holder, 100_000_000n)).wait();
+        const sponsorSide = bridgeFor(sponsor, { batching: true });
+        const traderSide = bridgeFor(trader);
+        const mintOne = async label => {
+            const agreement = agreementOf({ cid: cidOfObject({ market: label }), sponsor, lens: [member] });
+            const minted = await sponsorSide.bridge.mint({ agreement, lenses: [member], lensThreshold: 1, payout: sponsor });
+            agreement.onchain = Evm.pointerOf(minted, minted.signature);
+            return agreement;
+        };
+        const agreement = await mintOne('yes');
+        expect(await traderSide.bridge.marketState({ agreement })).toMatchObject({ market: null, b: 0n, tradable: false, outcome: null });
+        await expect(traderSide.bridge.tradeMarket({ agreement, side: 'yes', shares: 1_000_000n, limit: 1_000_000n })).rejects.toMatchObject({ code: 'market-not-open' });
+
+        // The sponsor opens it: approve and open in one batch; funding ceil(b · ln 2).
+        await expect(traderSide.bridge.openMarket({ agreement, b: 5_000_000n })).rejects.toMatchObject({ code: 'not-authority' });
+        const b = 5_000_000n;
+        const opened = await sponsorSide.bridge.openMarket({ agreement, b });
+        expect(opened).toMatchObject({ b, funding: 3_465_736n, market: expect.stringMatching(/^0x[0-9a-fA-F]{40}$/) });
+        expect(sponsorSide.wallet.requests.slice(-1)).toEqual(['wallet_sendCalls']);
+        await expect(sponsorSide.bridge.openMarket({ agreement, b })).rejects.toMatchObject({ code: 'market-exists' });
+
+        // A buy at lmsr.js's price (within one unit): refused past the limit before any wallet prompt,
+        // then approve and trade as two transactions from a wallet that cannot batch.
+        const shares = 1_000_000n;
+        const quoted = Lmsr.buyCost(b, 0n, 0n, 'yes', shares);
+        const before = traderSide.wallet.requests.length;
+        await expect(traderSide.bridge.tradeMarket({ agreement, side: 'yes', shares, limit: quoted - 10n })).rejects.toMatchObject({ code: 'slippage' });
+        expect(traderSide.wallet.requests.length).toBe(before);
+        const bought = await traderSide.bridge.tradeMarket({ agreement, side: 'yes', shares, limit: quoted });
+        expect(bought).toMatchObject({ side: 'yes', shares, position: shares });
+        expect(Number(quoted - bought.cost)).toBeGreaterThanOrEqual(0);
+        expect(Number(quoted - bought.cost)).toBeLessThanOrEqual(1);
+        expect(traderSide.wallet.requests.slice(before)).toEqual(['wallet_sendCalls', 'eth_sendTransaction', 'eth_sendTransaction']);
+        let state = await traderSide.bridge.marketState({ agreement });
+        expect(state).toMatchObject({ market: opened.market, b, qYes: shares, qNo: 0n, tradable: true, positions: { yes: shares, no: 0n } });
+        expect(Lmsr.chance(state.b, state.qYes, state.qNo, 'yes')).toBeGreaterThan(50);
+
+        // A sale: setApprovalForAll and trade; the position drops by the shares sold.
+        const sold = await traderSide.bridge.tradeMarket({ agreement, side: 'yes', shares: 400_000n, action: 'sell', limit: 1n });
+        expect(sold).toMatchObject({ position: 600_000n });
+        await expect(traderSide.bridge.tradeMarket({ agreement, side: 'yes', shares: 700_000n, action: 'sell', limit: 1n })).rejects.toMatchObject({ code: 'insufficient-shares' });
+        await expect(traderSide.bridge.settleMarket({ agreement })).rejects.toMatchObject({ code: 'not-ended' });
+
+        // Executed: trading closes and the market settles YES; the trader's 600,000 YES pay 600,000.
+        expect(await bridgeFor(member).bridge.confirmAsMember({ agreement })).toMatchObject({ executed: true });
+        await expect(traderSide.bridge.tradeMarket({ agreement, side: 'no', shares, limit: 10_000_000n })).rejects.toMatchObject({ code: 'market-closed' });
+        await expect(traderSide.bridge.redeemMarket({ agreement })).rejects.toMatchObject({ code: 'market-unsettled' });
+        expect(await traderSide.bridge.settleMarket({ agreement })).toMatchObject({ outcome: 'yes', signature: expect.stringMatching(/^0x/) });
+        expect(await traderSide.bridge.settleMarket({ agreement })).toMatchObject({ outcome: 'yes', signature: null });
+        expect(await traderSide.bridge.redeemMarket({ agreement })).toMatchObject({ payout: 600_000n });
+        await expect(traderSide.bridge.redeemMarket({ agreement })).rejects.toMatchObject({ code: 'nothing-to-redeem' });
+
+        // The sponsor takes back the funding plus what the trader paid net, less the winners' 600,000.
+        await expect(traderSide.bridge.reclaimMarket({ agreement })).rejects.toMatchObject({ code: 'not-authority' });
+        expect(await sponsorSide.bridge.reclaimMarket({ agreement })).toMatchObject({ amount: opened.funding + bought.cost - sold.proceeds - 600_000n });
+        await expect(sponsorSide.bridge.reclaimMarket({ agreement })).rejects.toMatchObject({ code: 'reclaimed' });
+        expect(await traderSide.bridge.marketState({ agreement })).toMatchObject({ outcome: 'yes', reclaimed: true, tradable: false });
+
+        // Past its deadline an Active agreement is expired in the settle's approval, and NO wins.
+        const lapsed = await mintOne('no');
+        await sponsorSide.bridge.openMarket({ agreement: lapsed, b });
+        const no = await traderSide.bridge.tradeMarket({ agreement: lapsed, side: 'no', shares, limit: quoted });
+        const snapshot = await rpc('evm_snapshot');
+        try {
+            // Past a mint's default deadline (90 days).
+            await rpc('evm_increaseTime', [91 * 24 * 3600]);
+            await rpc('evm_mine');
+            await expect(traderSide.bridge.tradeMarket({ agreement: lapsed, side: 'no', shares, limit: quoted })).rejects.toMatchObject({ code: 'market-closed' });
+            const settledBy = traderSide.wallet.requests.length;
+            expect(await traderSide.bridge.settleMarket({ agreement: lapsed })).toMatchObject({ outcome: 'no' });
+            expect(traderSide.wallet.requests.slice(settledBy)).toEqual(['wallet_sendCalls', 'eth_sendTransaction', 'eth_sendTransaction']);
+            expect((await sponsorSide.bridge.read(lapsed)).status).toBe('Expired');
+            expect(await traderSide.bridge.redeemMarket({ agreement: lapsed })).toMatchObject({ payout: no.position });
+        } finally {
+            await rpc('evm_revert', [snapshot]);
+        }
+    }, 120_000);
 });

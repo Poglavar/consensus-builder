@@ -2218,6 +2218,21 @@
             "noDecisions": "Aucune décision signée pour l’instant.",
             "footer": "Généré le {{date}}. Le CID fixe toutes les conditions ci-dessus : chacun peut le recalculer à partir de l’accord publié. Exécuter l’accord sur la chaîne ne libère que son séquestre ; l’enregistrement légal et la construction sont distincts."
         },
+        "market": {
+            "errors": {
+                "notOpen": "Le porteur n’a pas encore ouvert le marché de cet accord.",
+                "closed": "Les échanges sont clos : l’accord n’est plus actif ou son échéance est passée.",
+                "notEnded": "L’accord est actif et avant son échéance : son marché ne peut pas encore être réglé.",
+                "noMarkets": "Il n’y a pas de marchés d’accords sur {{chain}}.",
+                "exists": "Le marché de cet accord est déjà ouvert.",
+                "needsUsdc": "Ce portefeuille a besoin de plus d’USDC sur {{chain}} pour cela.",
+                "slippage": "Le prix a dépassé votre limite ; demandez un nouveau devis.",
+                "insufficientShares": "Ce portefeuille détient moins de parts que cela.",
+                "unsettled": "Réglez d’abord le marché.",
+                "nothingToRedeem": "Ce portefeuille ne détient aucune part de ce marché.",
+                "reclaimed": "Le financement du marché a déjà été récupéré."
+            }
+        },
         "chain": {
             "actions": {
                 "confirmMember": "Confirmer en tant que membre de l’instance de vérification",

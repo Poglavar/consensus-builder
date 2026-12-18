@@ -112,6 +112,60 @@
     // Anchors per anchorBatch transaction (each costs roughly 100k gas), and ids per registry read.
     const ANCHORS_PER_TX = 25;
     const ANCHOR_READ_PAGE = 200;
+    // How often a submitted call batch's status is asked of the wallet.
+    const BATCH_POLL_MS = 1000;
+
+    // Agreement markets (blockchain/contracts/README-agreement-markets.md): AgreementMarkets opens one
+    // Gnosis LMSR maker per agreement key, funded and collateralised in the chain's USDC; outcome slot 0
+    // is NO and slot 1 YES (index sets 1 and 2); AgreementOutcomeReporter reports Executed as YES,
+    // Cancelled or Expired as NO.
+    const MARKETS_ABI = Object.freeze([
+        'function marketOf(bytes32 key) view returns (address)',
+        'function liquidityOf(bytes32 key) view returns (uint256)',
+        'function reclaimed(bytes32 key) view returns (bool)',
+        'function conditionIdOf(bytes32 key) view returns (bytes32)',
+        'function fundingFor(uint256 b) pure returns (uint256)',
+        'function open(bytes32 key, uint256 b) returns (address market)',
+        'function reclaim(bytes32 key) returns (uint256 amount)',
+        'error NotSponsor()', 'error NotActive()', 'error DeadlinePassed()', 'error MarketExists()', 'error NoMarket()',
+        'error AlreadyReclaimed()', 'error InvalidLiquidity()'
+    ]);
+    const CONDITIONAL_TOKENS_ABI = Object.freeze([
+        'function getCollectionId(bytes32 parentCollectionId, bytes32 conditionId, uint256 indexSet) view returns (bytes32)',
+        'function getPositionId(address collateralToken, bytes32 collectionId) pure returns (uint256)',
+        'function balanceOf(address owner, uint256 id) view returns (uint256)',
+        'function payoutDenominator(bytes32 conditionId) view returns (uint256)',
+        'function payoutNumerators(bytes32 conditionId, uint256 index) view returns (uint256)',
+        'function isApprovedForAll(address owner, address operator) view returns (bool)',
+        'function setApprovalForAll(address operator, bool approved)',
+        'function redeemPositions(address collateralToken, bytes32 parentCollectionId, bytes32 conditionId, uint256[] indexSets)'
+    ]);
+    const LMSR_MAKER_ABI = Object.freeze([
+        'function calcNetCost(int256[] outcomeTokenAmounts) view returns (int256)',
+        'function trade(int256[] outcomeTokenAmounts, int256 collateralLimit) returns (int256)'
+    ]);
+    const REPORTER_ABI = Object.freeze(['function report(bytes32 key)']);
+    const MARKET_CONTRACTS = Object.freeze(['AgreementMarkets', 'ConditionalTokens', 'AgreementOutcomeReporter', 'USDC']);
+
+    // The maker's trade vector [NO, YES] for `shares` (USDC base units of outcome tokens) of `side`
+    // ('yes' | 'no'): positive buys, negative sells.
+    function tradeAmounts(side, shares, action) {
+        const amount = BigInt(shares);
+        if (side !== 'yes' && side !== 'no') throw failure('Choose YES or NO.', 'invalid-side');
+        if (action !== 'buy' && action !== 'sell') throw failure('Choose buy or sell.', 'invalid-action');
+        if (amount <= 0n) throw failure('Trade a positive number of shares.', 'invalid-shares');
+        const signed = action === 'buy' ? amount : -amount;
+        return side === 'yes' ? [0n, signed] : [signed, 0n];
+    }
+
+    // frontend/js/bets/lmsr.js's (qYes, qNo) from the maker's NO and YES outcome-token balances. An LMSR
+    // price or cost depends only on qYes − qNo, and a trade moves the maker's balances so that
+    // makerNo − makerYes follows it: a buy of x YES for c splits c into c of each side and hands out x
+    // YES, a sale of x YES takes x YES back and merges what it pays out.
+    function marketQuantities(makerNo, makerYes) {
+        const difference = BigInt(makerNo) - BigInt(makerYes);
+        return difference >= 0n ? { qYes: difference, qNo: 0n } : { qYes: 0n, qNo: -difference };
+    }
 
     /**
      * The anchor transactions an agreement's input parcels need: `targets` from ParcelAnchor.anchorTargets
@@ -371,7 +425,8 @@
                 const configured = win.EVM_RPC_URLS && typeof win.EVM_RPC_URLS[id] === 'string' ? win.EVM_RPC_URLS[id].trim() : '';
                 const url = configured || (CHAINS[id] || {}).rpc;
                 if (!url) throw failure(t('agreement.chain.errors.noRpc', 'No RPC is configured for {{chain}}.', { chain: chainName(id) }), 'no-rpc');
-                readers.set(id, new ethers.JsonRpcProvider(url, Number(id), { staticNetwork: true }));
+                // No request cache: a balance or record read right after a transaction must see it.
+                readers.set(id, new ethers.JsonRpcProvider(url, Number(id), { staticNetwork: true, cacheTimeout: -1 }));
             }
             return readers.get(id);
         }
@@ -833,29 +888,19 @@
             }
             if (!id) throw failure(t('agreement.chain.errors.reverted', 'The transaction failed on chain.'), 'reverted');
             emitStatus(options, 'submitted', { batch: id });
-            const reader = readProvider(ethers, chainId);
+            // The wallet tells a batch's progress only when asked (EIP-5792 has no notification), so it is
+            // asked now and then every BATCH_POLL_MS until the batch is final. New blocks are no signal:
+            // one mined before a block listener starts is never announced, and a local chain that mines
+            // only for transactions may mine no other.
             const settled = await new Promise((resolve, reject) => {
-                // A block that arrives during a check is checked after it: on a chain that makes blocks
-                // only for transactions (anvil) it may be the last one.
-                let checking = false;
-                let again = false;
-                let done = false;
                 const check = async () => {
-                    if (checking) { again = true; return; }
-                    checking = true;
                     try {
                         const status = callsStatus(await provider.request({ method: 'wallet_getCallsStatus', params: [id] }));
-                        if (status.state !== 'pending') { done = true; reader.off('block', check); resolve(status); }
+                        if (status.state === 'pending') setTimeout(check, BATCH_POLL_MS); else resolve(status);
                     } catch (error) {
-                        done = true;
-                        reader.off('block', check);
                         reject(error);
-                    } finally {
-                        checking = false;
-                        if (again && !done) { again = false; check(); }
                     }
                 };
-                reader.on('block', check);
                 check();
             });
             const signature = settled.hashes.at(-1) || null;
@@ -935,11 +980,247 @@
             throw failure(t('agreement.boost.errors.nothingToRelease', 'There are no boosts to release.'), 'nothing-to-release');
         }
 
-        return { mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet, donations, donate, refundDonations, releaseDonations, mintedParcelIds, anchor, anchoredOn, anchorRegistryOf, parcelsAnchoredBy };
+        // ---- Agreement markets ----
+
+        const marketError = {
+            notOpen: () => failure(t('agreement.market.errors.notOpen', 'The sponsor has not opened this agreement’s market.'), 'market-not-open'),
+            closed: () => failure(t('agreement.market.errors.closed', 'Trading has closed: the agreement is no longer active or its deadline has passed.'), 'market-closed'),
+            notEnded: () => failure(t('agreement.market.errors.notEnded', 'The agreement is active and before its deadline, so its market cannot be settled yet.'), 'not-ended')
+        };
+
+        // The market contracts `chainId` lists in the address book, or null without them.
+        async function marketContractsOf(chainId) {
+            const book = await addressesOf(chainId);
+            return MARKET_CONTRACTS.every(name => isEvmAddress(book[name])) ? book : null;
+        }
+
+        // The agreement's record and market on its chain, its contracts bound to `runner` (default the reader).
+        async function marketContext(ethers, agreement, runner = null) {
+            const { ref, value } = await current(ethers, agreement);
+            const book = await marketContractsOf(ref.chainId);
+            if (!book) throw failure(t('agreement.market.errors.noMarkets', 'There are no agreement markets on {{chain}}.', { chain: chainName(ref.chainId) }), 'no-markets');
+            const reader = readProvider(ethers, ref.chainId);
+            const on = runner || reader;
+            const registry = new ethers.Contract(book.AgreementMarkets, MARKETS_ABI, on);
+            const tokens = new ethers.Contract(book.ConditionalTokens, CONDITIONAL_TOKENS_ABI, on);
+            const [maker, conditionId, b, reclaimed, block] = await Promise.all([
+                registry.marketOf(ref.account), registry.conditionIdOf(ref.account), registry.liquidityOf(ref.account), registry.reclaimed(ref.account), reader.getBlock('latest')
+            ]);
+            const now = Number(block?.timestamp);
+            if (!Number.isSafeInteger(now)) throw failure(t('agreement.chain.errors.chainTime', 'The chain’s time could not be read; try again.'), 'chain-time');
+            const active = value.status === 'Active' && (!value.deadline || now < value.deadline);
+            return { ref, value, book, reader, registry, tokens, conditionId, b, reclaimed, now, active, maker: maker === ZERO_ADDRESS ? null : maker };
+        }
+
+        // The NO and YES position ids (ConditionalTokens ERC-1155 ids) of the market's outcome tokens.
+        async function positionIds(ctx) {
+            const [no, yes] = await Promise.all([1, 2].map(async indexSet => ctx.tokens.getPositionId(ctx.book.USDC, await ctx.tokens.getCollectionId(ZERO_HASH, ctx.conditionId, indexSet))));
+            return { no, yes };
+        }
+
+        async function marketOutcome(ctx) {
+            if ((await ctx.tokens.payoutDenominator(ctx.conditionId)) === 0n) return null;
+            return (await ctx.tokens.payoutNumerators(ctx.conditionId, 1)) > 0n ? 'yes' : 'no';
+        }
+
+        // `contract.method(args)`, after `first` ({ contract, method, args }) when one is needed: both in
+        // one wallet approval where the wallet batches calls (EIP-5792), else one after the other.
+        async function sendAfter(ethers, chainId, wallet, first, contract, method, args, onStatus) {
+            if (!first) return (await send(ethers, contract, method, args, { onStatus })).signature;
+            const call = (target, name, values) => ({ to: target.target, data: target.interface.encodeFunctionData(name, values), value: '0x0' });
+            const signature = await sendBatch(ethers, chainId, wallet, [call(first.contract, first.method, first.args), call(contract, method, args)], { onStatus });
+            if (signature !== null) return signature;
+            await send(ethers, first.contract, first.method, first.args, { onStatus });
+            return (await send(ethers, contract, method, args, { onStatus })).signature;
+        }
+
+        // Refuses before any wallet prompt when the wallet lacks ETH for fees or `usdc` base units of USDC.
+        async function requireFunds(ctx, wallet, token, usdc = 0n) {
+            const [eth, balance] = await Promise.all([ctx.reader.getBalance(wallet), usdc > 0n ? token.balanceOf(wallet) : 0n]);
+            const missingEth = eth === 0n;
+            const missingUsdc = usdc > 0n && balance < usdc;
+            if (!missingEth && !missingUsdc) return;
+            const chain = chainName(ctx.ref.chainId);
+            const messages = [];
+            if (missingEth) messages.push(t('agreement.funding.needsEth', 'This wallet needs ETH on {{chain}} for transaction fees.', { chain }));
+            if (missingUsdc) messages.push(t('agreement.market.errors.needsUsdc', 'This wallet needs more USDC on {{chain}} for this.', { chain }));
+            throw failure(messages.join(' '), 'insufficient-balance', { missingEth, missingUsdc });
+        }
+
+        // An agreement that is still Active after its deadline is expired in the same approval first.
+        function expireFirst(ethers, ctx, signer) {
+            if (ctx.value.status !== 'Active') return null;
+            if (ctx.active) throw marketError.notEnded();
+            return { contract: new ethers.Contract(ctx.ref.contract, AGREEMENT_ABI, signer), method: 'expire', args: [ctx.ref.account] };
+        }
+
+        const marketResult = (ctx, signature, extra = {}) => ({ signature, chainId: ctx.ref.chainId, account: ctx.ref.account, explorerUrl: signature ? explorerUrl({ ...ctx.ref, tx: signature }) : null, ...extra });
+
+        /**
+         * The agreement's market on its chain: { chainId, account (the agreement key), market (the maker's
+         * address, null until the sponsor opens it), conditionId, collateral (USDC), b, qYes, qNo (as
+         * frontend/js/bets/lmsr.js prices them), closesAt (the agreement's deadline), tradable, outcome
+         * ('yes' | 'no' | null until reported), reclaimed, sponsor, status, wallet, positions { yes, no }
+         * of `wallet` (default the connected one) }. Amounts are USDC base units (bigint).
+         */
+        async function marketState({ agreement, wallet = connectedWallet() } = {}) {
+            const ethers = await ethersLib();
+            const ctx = await marketContext(ethers, agreement);
+            const state = {
+                chainId: ctx.ref.chainId, account: ctx.ref.account, market: ctx.maker, conditionId: ctx.conditionId, collateral: ctx.book.USDC,
+                b: ctx.b, qYes: 0n, qNo: 0n, closesAt: ctx.value.deadline, tradable: false, outcome: null, reclaimed: ctx.reclaimed,
+                sponsor: ctx.value.authority, status: ctx.value.status, wallet: wallet || null, positions: { yes: 0n, no: 0n }
+            };
+            if (!ctx.maker) return state;
+            const ids = await positionIds(ctx);
+            const [makerNo, makerYes, outcome] = await Promise.all([ctx.tokens.balanceOf(ctx.maker, ids.no), ctx.tokens.balanceOf(ctx.maker, ids.yes), marketOutcome(ctx)]);
+            Object.assign(state, marketQuantities(makerNo, makerYes), { outcome, tradable: ctx.active && !outcome });
+            if (wallet) {
+                const [no, yes] = await Promise.all([ctx.tokens.balanceOf(wallet, ids.no), ctx.tokens.balanceOf(wallet, ids.yes)]);
+                state.positions = { yes, no };
+            }
+            return state;
+        }
+
+        /**
+         * The sponsor opens the agreement's market with liquidity `b` (USDC base units): AgreementMarkets
+         * takes fundingFor(b) = ceil(b · ln 2) from the wallet, the token's approve in the same wallet
+         * approval where the wallet batches calls. Resolves { signature, market, b, funding, ... }.
+         */
+        async function openMarket({ agreement, b, onStatus } = {}) {
+            const liquidity = BigInt(b);
+            const ethers = await ethersLib();
+            const { wallet, signer } = await signerOn(ethers, mintedRef(agreement).chainId);
+            const ctx = await marketContext(ethers, agreement, signer);
+            if (!sameKey(ctx.value.authority, wallet)) throw failure(t('agreement.chain.errors.notAuthority', 'Only the sponsor’s wallet ({{sponsor}}) can do this.', { sponsor: short(ctx.value.authority) }), 'not-authority');
+            if (ctx.maker) throw failure(t('agreement.market.errors.exists', 'This agreement’s market is open already.'), 'market-exists');
+            if (!ctx.active) throw marketError.closed();
+            const funding = await ctx.registry.fundingFor(liquidity);
+            const token = new ethers.Contract(ctx.book.USDC, ERC20_ABI, signer);
+            await requireFunds(ctx, wallet, token, funding);
+            const first = (await token.allowance(wallet, ctx.book.AgreementMarkets)) < funding ? { contract: token, method: 'approve', args: [ctx.book.AgreementMarkets, funding] } : null;
+            const signature = await sendAfter(ethers, ctx.ref.chainId, wallet, first, ctx.registry, 'open', [ctx.ref.account, liquidity], onStatus);
+            const market = await ctx.registry.connect(ctx.reader).marketOf(ctx.ref.account);
+            if (market === ZERO_ADDRESS) throw failure(t('agreement.chain.errors.reverted', 'The transaction failed on chain.'), 'market-missing', { signature });
+            log(`opened the market of ${ctx.ref.account} at ${market} with b ${String(liquidity)}`, { signature });
+            return marketResult(ctx, signature, { market, b: liquidity, funding });
+        }
+
+        /**
+         * Buys or sells `shares` (USDC base units of outcome tokens) of `side` ('yes' | 'no'), bounded by
+         * `limit`: the most a buy may cost, the least a sale must return. A buy first approves the maker
+         * for `limit`, a sale first lets the maker move the wallet's outcome tokens (setApprovalForAll),
+         * each in the trade's wallet approval where the wallet batches calls. Checked afterwards: the
+         * wallet's position moved by `shares`. Resolves { signature, side, shares, cost | proceeds, position }.
+         */
+        async function tradeMarket({ agreement, side, shares, action = 'buy', limit, onStatus } = {}) {
+            const amounts = tradeAmounts(side, shares, action);
+            const bound = BigInt(limit);
+            const ethers = await ethersLib();
+            const { wallet, signer } = await signerOn(ethers, mintedRef(agreement).chainId);
+            const ctx = await marketContext(ethers, agreement, signer);
+            if (!ctx.maker) throw marketError.notOpen();
+            if (!ctx.active) throw marketError.closed();
+            const maker = new ethers.Contract(ctx.maker, LMSR_MAKER_ABI, signer);
+            const net = await maker.calcNetCost(amounts);
+            if (action === 'buy' ? net > bound : -net < bound) {
+                throw failure(t('agreement.market.errors.slippage', 'The price moved past your limit; quote again.'), 'slippage', { quoted: action === 'buy' ? net : -net });
+            }
+            const id = (await positionIds(ctx))[side];
+            const before = await ctx.tokens.balanceOf(wallet, id);
+            const token = new ethers.Contract(ctx.book.USDC, ERC20_ABI, signer);
+            let first = null;
+            if (action === 'buy') {
+                await requireFunds(ctx, wallet, token, net);
+                if ((await token.allowance(wallet, ctx.maker)) < bound) first = { contract: token, method: 'approve', args: [ctx.maker, bound] };
+            } else {
+                if (before < BigInt(shares)) throw failure(t('agreement.market.errors.insufficientShares', 'This wallet holds fewer shares than that.'), 'insufficient-shares');
+                await requireFunds(ctx, wallet, token);
+                if (!(await ctx.tokens.isApprovedForAll(wallet, ctx.maker))) first = { contract: ctx.tokens, method: 'setApprovalForAll', args: [ctx.maker, true] };
+            }
+            const signature = await sendAfter(ethers, ctx.ref.chainId, wallet, first, maker, 'trade', [amounts, action === 'buy' ? bound : -bound], onStatus);
+            const position = await ctx.tokens.connect(ctx.reader).balanceOf(wallet, id);
+            if (position - before !== (action === 'buy' ? BigInt(shares) : -BigInt(shares))) {
+                throw failure(t('agreement.chain.errors.reverted', 'The transaction failed on chain.'), 'trade-missing', { signature, before, position });
+            }
+            log(`${action === 'buy' ? 'bought' : 'sold'} ${String(shares)} ${side.toUpperCase()} on ${ctx.ref.account}`, { signature });
+            return marketResult(ctx, signature, { side, shares: BigInt(shares), [action === 'buy' ? 'cost' : 'proceeds']: action === 'buy' ? net : -net, position });
+        }
+
+        /**
+         * Reports the market's outcome once the agreement has left Active (YES if executed, NO if
+         * cancelled or expired), expiring an agreement past its deadline first in the same approval.
+         * Anyone may. Resolves { signature (null when reported already), outcome }.
+         */
+        async function settleMarket({ agreement, onStatus } = {}) {
+            const ethers = await ethersLib();
+            const { wallet, signer } = await signerOn(ethers, mintedRef(agreement).chainId);
+            const ctx = await marketContext(ethers, agreement, signer);
+            if (!ctx.maker) throw marketError.notOpen();
+            const reported = await marketOutcome(ctx);
+            if (reported) return marketResult(ctx, null, { outcome: reported });
+            const first = expireFirst(ethers, ctx, signer);
+            await requireFunds(ctx, wallet, null);
+            const reporter = new ethers.Contract(ctx.book.AgreementOutcomeReporter, REPORTER_ABI, signer);
+            const signature = await sendAfter(ethers, ctx.ref.chainId, wallet, first, reporter, 'report', [ctx.ref.account], onStatus);
+            const outcome = await marketOutcome({ ...ctx, tokens: ctx.tokens.connect(ctx.reader) });
+            if (!outcome) throw failure(t('agreement.chain.errors.reverted', 'The transaction failed on chain.'), 'outcome-missing', { signature });
+            log(`settled the market of ${ctx.ref.account}: ${outcome.toUpperCase()}`, { signature });
+            return marketResult(ctx, signature, { outcome });
+        }
+
+        // The connected wallet redeems its outcome tokens once the market is settled: each winning share
+        // pays one USDC base unit. Resolves { signature, payout }.
+        async function redeemMarket({ agreement, onStatus } = {}) {
+            const ethers = await ethersLib();
+            const { wallet, signer } = await signerOn(ethers, mintedRef(agreement).chainId);
+            const ctx = await marketContext(ethers, agreement, signer);
+            if (!ctx.maker) throw marketError.notOpen();
+            if (!(await marketOutcome(ctx))) throw failure(t('agreement.market.errors.unsettled', 'Settle the market first.'), 'market-unsettled');
+            const ids = await positionIds(ctx);
+            const [no, yes] = await Promise.all([ctx.tokens.balanceOf(wallet, ids.no), ctx.tokens.balanceOf(wallet, ids.yes)]);
+            if (no === 0n && yes === 0n) throw failure(t('agreement.market.errors.nothingToRedeem', 'This wallet holds no shares of this market.'), 'nothing-to-redeem');
+            const token = new ethers.Contract(ctx.book.USDC, ERC20_ABI, ctx.reader);
+            await requireFunds(ctx, wallet, token);
+            const before = await token.balanceOf(wallet);
+            const sent = await send(ethers, ctx.tokens, 'redeemPositions', [ctx.book.USDC, ZERO_HASH, ctx.conditionId, [1, 2]], { onStatus });
+            const payout = (await token.balanceOf(wallet)) - before;
+            log(`redeemed ${String(payout)} USDC base units from the market of ${ctx.ref.account}`, { signature: sent.signature });
+            return marketResult(ctx, sent.signature, { payout });
+        }
+
+        /**
+         * The sponsor takes back what the maker holds once the agreement has left Active: the leftover of
+         * the funding plus what traders paid, less what the winners are owed (reporting the outcome first
+         * when nobody has, and expiring an agreement past its deadline in the same approval). Once.
+         * Resolves { signature, amount }.
+         */
+        async function reclaimMarket({ agreement, onStatus } = {}) {
+            const ethers = await ethersLib();
+            const { wallet, signer } = await signerOn(ethers, mintedRef(agreement).chainId);
+            const ctx = await marketContext(ethers, agreement, signer);
+            if (!sameKey(ctx.value.authority, wallet)) throw failure(t('agreement.chain.errors.notAuthority', 'Only the sponsor’s wallet ({{sponsor}}) can do this.', { sponsor: short(ctx.value.authority) }), 'not-authority');
+            if (!ctx.maker) throw marketError.notOpen();
+            if (ctx.reclaimed) throw failure(t('agreement.market.errors.reclaimed', 'The market’s funding was taken back already.'), 'reclaimed');
+            const first = expireFirst(ethers, ctx, signer);
+            const token = new ethers.Contract(ctx.book.USDC, ERC20_ABI, ctx.reader);
+            await requireFunds(ctx, wallet, token);
+            const before = await token.balanceOf(wallet);
+            const signature = await sendAfter(ethers, ctx.ref.chainId, wallet, first, ctx.registry, 'reclaim', [ctx.ref.account], onStatus);
+            const amount = (await token.balanceOf(wallet)) - before;
+            log(`reclaimed ${String(amount)} USDC base units from the market of ${ctx.ref.account}`, { signature });
+            return marketResult(ctx, signature, { amount });
+        }
+
+        return {
+            mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet, donations, donate, refundDonations, releaseDonations, mintedParcelIds, anchor, anchoredOn, anchorRegistryOf, parcelsAnchoredBy,
+            marketContractsOf, marketState, openMarket, tradeMarket, settleMarket, redeemMarket, reclaimMarket
+        };
     }
 
     return {
         CHAINS, DEFAULT_CHAIN_ID, constants, native, AGREEMENT_ABI, EAS_ABI, ERC20_ABI, PARCEL_ANCHOR_ABI, ANCHORS_PER_TX, DECISION_TYPES, MAX_REFUNDS_PER_TX, batchUnsupported, callsStatus, anchorBatches,
+        MARKETS_ABI, CONDITIONAL_TOKENS_ABI, LMSR_MAKER_ABI, REPORTER_ABI, tradeAmounts, marketQuantities,
         normalizeChainId, chainName, fromNative, toNative, amountsOf, onchainRef, explorerUrl, networkName, pointerOf, mintLenses,
         decodeRecord, chainActions, lensProblem, deadlineSeconds, decisionData, revertOf, browser
     };

@@ -9005,6 +9005,21 @@
             "noDecisions": "Još nema potpisanih odluka.",
             "footer": "Napravljeno {{date}}. CID utvrđuje sve gornje uslove: svako može ponovo da ga izračuna iz objavljenog sporazuma. Izvršenje sporazuma na lancu oslobađa samo njegov depozit; upis u katastar i gradnja su zasebni."
         },
+        "market": {
+            "errors": {
+                "notOpen": "Investitor još nije otvorio tržište ovog sporazuma.",
+                "closed": "Trgovanje je zatvoreno: sporazum više nije aktivan ili mu je rok istekao.",
+                "notEnded": "Sporazum je aktivan i rok mu još nije istekao, pa se njegovo tržište još ne može namiriti.",
+                "noMarkets": "Na mreži {{chain}} nema tržišta sporazuma.",
+                "exists": "Tržište ovog sporazuma je već otvoreno.",
+                "needsUsdc": "Ovom novčaniku treba više USDC-a na mreži {{chain}} za ovo.",
+                "slippage": "Cena je prešla vaše ograničenje; zatražite novu ponudu.",
+                "insufficientShares": "Ovaj novčanik ima manje udela od toga.",
+                "unsettled": "Prvo namirite tržište.",
+                "nothingToRedeem": "Ovaj novčanik nema udela na ovom tržištu.",
+                "reclaimed": "Sredstva tržišta su već vraćena."
+            }
+        },
         "chain": {
             "heading": "Na lancu",
             "confirmMember": {

@@ -398,6 +398,9 @@ mock API and a local validator), then docs and the vocabulary entries it changes
       deadline" only (`AgreementMarkets`, `AgreementOutcomeReporter`,
       [README](../blockchain/contracts/README-agreement-markets.md)). Built; tested on the local chain.
    9. Markets in the Bets sheet and for agents.
+      1. The bridge reads, opens, trades, settles, redeems and reclaims an agreement's market on its
+         chain ([README](../blockchain/contracts/README-agreement-markets.md#browser-bridge)). Built.
+      2. Where people and agents reach it: open.
    10. Base Sepolia deploy and one live cycle (needs the user's yes: a public deploy and prod
        process settings).
 

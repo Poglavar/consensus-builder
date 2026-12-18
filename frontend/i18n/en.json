@@ -8954,6 +8954,21 @@
             "noDecisions": "No signed decisions yet.",
             "footer": "Generated {{date}}. The CID fixes every term above: anyone can recompute it from the published agreement. Executing the agreement on chain releases only its escrow; legal registration and construction are separate."
         },
+        "market": {
+            "errors": {
+                "notOpen": "The sponsor has not opened this agreement’s market.",
+                "closed": "Trading has closed: the agreement is no longer active or its deadline has passed.",
+                "notEnded": "The agreement is active and before its deadline, so its market cannot be settled yet.",
+                "noMarkets": "There are no agreement markets on {{chain}}.",
+                "exists": "This agreement’s market is open already.",
+                "needsUsdc": "This wallet needs more USDC on {{chain}} for this.",
+                "slippage": "The price moved past your limit; quote again.",
+                "insufficientShares": "This wallet holds fewer shares than that.",
+                "unsettled": "Settle the market first.",
+                "nothingToRedeem": "This wallet holds no shares of this market.",
+                "reclaimed": "The market’s funding was taken back already."
+            }
+        },
         "chain": {
             "heading": "On chain",
             "confirmMember": {

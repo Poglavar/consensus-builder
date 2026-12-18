@@ -2218,6 +2218,21 @@
             "noDecisions": "Ainda não há decisões assinadas.",
             "footer": "Gerado em {{date}}. O CID fixa todas as condições acima: qualquer pessoa pode recalculá-lo a partir do acordo publicado. Executar o acordo na cadeia apenas liberta o seu depósito; o registo legal e a construção são separados."
         },
+        "market": {
+            "errors": {
+                "notOpen": "O promotor ainda não abriu o mercado deste acordo.",
+                "closed": "As negociações fecharam: o acordo já não está ativo ou o prazo terminou.",
+                "notEnded": "O acordo está ativo e dentro do prazo, por isso o mercado ainda não pode ser liquidado.",
+                "noMarkets": "Não há mercados de acordos na rede {{chain}}.",
+                "exists": "O mercado deste acordo já está aberto.",
+                "needsUsdc": "Esta carteira precisa de mais USDC na rede {{chain}} para isto.",
+                "slippage": "O preço ultrapassou o seu limite; peça uma nova cotação.",
+                "insufficientShares": "Esta carteira tem menos participações do que isso.",
+                "unsettled": "Liquide primeiro o mercado.",
+                "nothingToRedeem": "Esta carteira não tem participações neste mercado.",
+                "reclaimed": "Os fundos do mercado já foram recuperados."
+            }
+        },
         "chain": {
             "actions": {
                 "confirmMember": "Confirmar como membro da lente",
