@@ -180,15 +180,19 @@ export function createIndexClient({
     }
 
     /**
-     * POST /agreements/:cid/onchain { chain, cluster, account, signature }: the account the agreement was
-     * minted as (201 recorded, 200 refreshed). The server reads the account and the transaction on its own
-     * RPC, which can lag the sender's: a signature it cannot see yet is asked again after a pause.
+     * POST /agreements/:cid/onchain: the account the agreement was minted as (201 recorded, 200
+     * refreshed), { chain: 'solana', cluster, account, signature } or, on an EVM chain,
+     * { chain: 'evm', chainId, contract, account, signature } (EvmAgreementBridge.pointerOf). The server
+     * reads the account and the transaction on its own RPC, which can lag the sender's: a signature it
+     * cannot see yet is asked again after a pause.
      */
-    async function recordOnchain(cid, { chain = 'solana', cluster, account, signature = null } = {}) {
+    async function recordOnchain(cid, { chain = 'solana', cluster, chainId, contract, account, signature = null } = {}) {
         requireCid(cid);
-        if (!cluster || !account) throw new Error('recordOnchain needs cluster and account');
+        const evm = chain === 'evm';
+        if (evm ? !chainId || !contract || !account : !cluster || !account) throw new Error(evm ? 'recordOnchain needs chainId, contract and account on an EVM chain' : 'recordOnchain needs cluster and account');
+        const body = evm ? { chain, chainId: String(chainId), contract, account, signature } : { chain, cluster, account, signature };
         for (let attempt = 1; ; attempt += 1) {
-            const result = await call('POST', `/agreements/${encodeURIComponent(cid)}/onchain`, { chain, cluster, account, signature });
+            const result = await call('POST', `/agreements/${encodeURIComponent(cid)}/onchain`, body);
             if (result.ok) {
                 if (!onchainNames(result.body, account)) throw mismatch('record the chain account', account, result.body?.onchain?.account);
                 return result.body;

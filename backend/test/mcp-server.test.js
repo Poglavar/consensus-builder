@@ -247,8 +247,9 @@ describe('Urban Game Theory MCP server', () => {
         await connect(stubTools());
         const byName = await toolsByName();
         const mint = byName.ugt_mint_agreement.inputSchema;
-        expect(Object.keys(mint.properties)).toEqual(['agreementCid', 'lamports', 'confirm']);
-        expect([...mint.required].sort()).toEqual(['agreementCid', 'confirm', 'lamports']);
+        // lamports for a Solana sponsor's agreement, wei and chainId for an EVM sponsor's.
+        expect(Object.keys(mint.properties)).toEqual(['agreementCid', 'lamports', 'wei', 'chainId', 'confirm']);
+        expect([...mint.required].sort()).toEqual(['agreementCid', 'confirm']);
         expect(Object.keys(byName.ugt_bet_on_agreement.inputSchema.properties)).toEqual(['agreementCid', 'marketAddress', 'side', 'amountUsdc', 'confirm']);
         expect(byName.ugt_open_agreement_market.inputSchema.required).toEqual(expect.arrayContaining(['agreementAccount', 'liquidityUsdc', 'closesAt', 'confirm']));
         expect(byName.ugt_bet_on_agreement.inputSchema.properties.side.enum).toEqual(['yes', 'no']);

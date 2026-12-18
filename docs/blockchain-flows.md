@@ -206,8 +206,9 @@ once (`signAllTransactions`) approves the anchors and the create together, other
 EVM chain the anchors are `anchorBatch` calls on the chain's `ParcelAnchor` (25 a transaction, parcels
 already anchored skipped) sent with the create as one EIP-5792 batch where the wallet batches calls,
 else as transactions of their own before it (`chain/evm-agreement.js` `inputAnchors`); a chain whose
-`addresses.json` entry lists no `ParcelAnchor` refuses the mint (`no-anchor-registry`). The parcel
-panel's "Mint anchor" and the agents still anchor on Solana whichever wallet is connected. The anchor PDA is seeded by the
+`addresses.json` entry lists no `ParcelAnchor` refuses the mint (`no-anchor-registry`). An agent
+anchors there with `ugt_anchor_parcels` and a `chainId` (the bridge's `anchor`); the parcel panel's
+"Mint anchor" still anchors on Solana whichever wallet is connected. The anchor PDA is seeded by the
 id's sha256, so ids longer than one 32-byte seed (Kazakh and other source ids) are anchored too. An anchor's URI is the parcel's page
 (`https://urbangametheory.xyz/parcel/<anchor id>`), so anchoring pins nothing. To build: the
 checklist's `k/N` display.
@@ -293,9 +294,10 @@ the current agreement model):
   their Sepolia and Base Sepolia addresses. Parcel anchors on EVM are the ownerless `ParcelAnchor`
   registry (`blockchain/contracts/ParcelAnchor.sol`, deployed with the Agreement contract and reused
   across its redeploys): an EVM agreement's mint anchors its input parcels there, and the
-  minted-anchors layer reads it. The parcel panel's anchor status and "Mint anchor" still read and
-  mint on Solana whichever wallet is connected (port step 6.2), and an EVM wallet lists no parcels in
-  its agent profile.
+  minted-anchors layer reads it, and an agent anchors there with `ugt_anchor_parcels` and a
+  `chainId`. The parcel panel's anchor status and "Mint anchor" still read and mint on Solana
+  whichever wallet is connected (port step 6.2), and an EVM wallet lists no parcels in its agent
+  profile.
 
 Programs and contracts that reach a mainnet are immutable and open source (decision of 2026-10-09),
 so every account layout above is final at that deploy; devnet and testnet carry the iteration.
@@ -379,7 +381,13 @@ mock API and a local validator), then docs and the vocabulary entries it changes
          one transaction at a time (`backend/test/evm-agreement-anvil.test.js`).
       2. The parcel panel's anchor status and "Mint anchor" on the connected wallet's chain, and the
          parcel history's anchor on EVM.
-   7. Agent and MCP tools (`ugt_mint_agreement` with a chain id).
+   7. Agent and MCP tools (`ugt_mint_agreement` with a chain id). Built: an agreement whose sponsor is
+      an EVM address is proposed, minted (`wei`, `chainId`), read, funded (`targetWei`), executed,
+      expired, cancelled, confirmed as a lens member and refunded through the same tools, which run
+      the panel's bridge in node with the agent's `UGT_AGENT_EVM_PRIVATE_KEY`
+      (`agents/evm-agent-bridge.js`); `ugt_anchor_parcels` takes a `chainId`. Agents cannot yet
+      contribute USDC to an EVM round: `ugt_donate` is keyed by a Solana account and an `operationId`
+      that the Agreement contract has no counterpart for.
    8. Market contracts on Gnosis Conditional Tokens and its LMSR market maker, "executed by the
       deadline" only (`AgreementMarkets`, `AgreementOutcomeReporter`,
       [README](../blockchain/contracts/README-agreement-markets.md)). Built; tested on the local chain.

@@ -9160,7 +9160,7 @@
                 "recordMismatch": "Zapis na lancu {{key}} pripada drugom sporazumu.",
                 "evmRecordMissing": "Sporazum nije zabilježen na mreži {{chain}}.",
                 "noUsdc": "Na mreži {{chain}} nije postavljen USDC.",
-                "noAnchorRegistry": "Na mreži {{chain}} nema registra sidara čestica, pa se sidra čestica sporazuma ne mogu iskovati.",
+                "noAnchorRegistry": "Na mreži {{chain}} nema registra sidara čestica, pa se ondje sidra čestica ne mogu iskovati.",
                 "payoutInvalid": "Isplata mora ići na EVM adresu."
             },
             "sponsorChoice": {

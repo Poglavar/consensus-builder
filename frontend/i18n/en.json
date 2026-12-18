@@ -9109,7 +9109,7 @@
                 "recordMismatch": "The chain record at {{key}} is another agreement’s.",
                 "evmRecordMissing": "The agreement is not recorded on {{chain}}.",
                 "noUsdc": "No USDC is configured on {{chain}}.",
-                "noAnchorRegistry": "There is no parcel anchor registry on {{chain}}, so the anchors of the agreement’s parcels cannot be minted.",
+                "noAnchorRegistry": "There is no parcel anchor registry on {{chain}}, so parcel anchors cannot be minted there.",
                 "payoutInvalid": "The payout must be an EVM address."
             },
             "sponsorChoice": {

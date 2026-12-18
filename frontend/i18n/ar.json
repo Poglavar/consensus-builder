@@ -2468,7 +2468,7 @@
                 "recordMismatch": "السجل {{key}} على السلسلة يخص اتفاقا آخر.",
                 "evmRecordMissing": "الاتفاق غير مسجل على شبكة {{chain}}.",
                 "noUsdc": "لا توجد USDC مهيأة على شبكة {{chain}}.",
-                "noAnchorRegistry": "لا يوجد سجل لمراسي القطع على شبكة {{chain}}، لذا لا يمكن سك مراسي قطع الاتفاق.",
+                "noAnchorRegistry": "لا يوجد سجل لمراسي القطع على شبكة {{chain}}، لذا لا يمكن سك مراسي القطع عليها.",
                 "payoutInvalid": "يجب أن يكون الاستلام عنوان EVM."
             },
             "sponsorChoice": {

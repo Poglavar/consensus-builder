@@ -11,7 +11,8 @@
 // executes a satisfied and funded agreement or expires one past its deadline. Before the create, every
 // input parcel without an anchor on that chain is anchored in the ParcelAnchor registry
 // (blockchain/contracts/ParcelAnchor.sol), in the same wallet approval where the wallet batches calls;
-// the minted-anchors layer reads the registry through mintedParcelIds. Every send is simulated
+// anchor() anchors any parcels there (an agent's ugt_anchor_parcels); the minted-anchors layer reads
+// the registry through mintedParcelIds. Every send is simulated
 // first (staticCall) so a refusal names the contract's error, then reports the status states of the
 // Solana bridge (preparing → awaiting_signature → submitted → confirmed). window.EvmAgreementBridge;
 // the pure helpers are exported for node (backend/test/evm-agreement.test.js).
@@ -460,7 +461,7 @@
             if (skipped.length) log(`input parcels that cannot be anchored: ${skipped.map(row => row.parcelId).join(', ')}`);
             if (!targets.length) return { registry: null, batches: [], report };
             const registry = (await addressesOf(chainId)).ParcelAnchor;
-            if (!isEvmAddress(registry)) throw failure(t('agreement.chain.errors.noAnchorRegistry', 'There is no parcel anchor registry on {{chain}}, so the anchors of the agreement’s parcels cannot be minted.', { chain: chainName(chainId) }), 'no-anchor-registry');
+            if (!isEvmAddress(registry)) throw failure(t('agreement.chain.errors.noAnchorRegistry', 'There is no parcel anchor registry on {{chain}}, so parcel anchors cannot be minted there.', { chain: chainName(chainId) }), 'no-anchor-registry');
             const { batches, alreadyAnchored } = anchorBatches(targets, await missingFlags(ethers, chainId, registry, targets.map(target => target.anchorId)));
             report.alreadyAnchored = alreadyAnchored;
             return { registry, batches, report };
@@ -599,27 +600,66 @@
         // is simulated first, so its refusal is named before anything is anchored. → the create's hash
         // (the batch's last).
         async function anchorAndCreate(ethers, { chainId, wallet, signer, contract, createArgs, anchors, onStatus }) {
-            const { registry, batches, report } = anchors;
-            if (!batches.length) return (await send(ethers, contract, 'create', createArgs, { onStatus })).signature;
+            if (!anchors.batches.length) return (await send(ethers, contract, 'create', createArgs, { onStatus })).signature;
             emitStatus({ onStatus }, 'preparing');
             await simulate(ethers, contract, 'create', createArgs);
+            return sendAnchors(ethers, { chainId, wallet, signer, anchors, then: { contract, method: 'create', args: createArgs }, onStatus });
+        }
+
+        // The anchor batches, then `then` ({ contract, method, args }, a last call such as the create),
+        // in one wallet approval where the wallet batches calls (EIP-5792), else each as a transaction of
+        // its own, reporting the anchors' progress. Fills anchors.report.anchored. → the batch's hash, or
+        // the last transaction's.
+        async function sendAnchors(ethers, { chainId, wallet, signer, anchors, then = null, onStatus }) {
+            const { registry, batches, report } = anchors;
             const anchorContract = new ethers.Contract(registry, PARCEL_ANCHOR_ABI, signer);
             const total = batches.reduce((sum, batch) => sum + batch.parcelIds.length, 0);
-            const calls = [
-                ...batches.map(batch => ({ to: registry, data: anchorContract.interface.encodeFunctionData('anchorBatch', [batch.parcelIds, batch.metadataUris]), value: '0x0' })),
-                { to: contract.target, data: contract.interface.encodeFunctionData('create', createArgs), value: '0x0' }
-            ];
+            const calls = batches.map(batch => ({ to: registry, data: anchorContract.interface.encodeFunctionData('anchorBatch', [batch.parcelIds, batch.metadataUris]), value: '0x0' }));
+            if (then) calls.push({ to: then.contract.target, data: then.contract.interface.encodeFunctionData(then.method, then.args), value: '0x0' });
             const batched = await sendBatch(ethers, chainId, wallet, calls, { onStatus });
             if (batched !== null) {
                 report.anchored.push(...batches.flatMap(batch => batch.parcelIds.map(parcelId => ({ parcelId, signature: batched }))));
                 return batched;
             }
+            let signature = null;
             for (const batch of batches) {
-                const sent = await send(ethers, anchorContract, 'anchorBatch', [batch.parcelIds, batch.metadataUris], { onStatus });
-                report.anchored.push(...batch.parcelIds.map(parcelId => ({ parcelId, signature: sent.signature })));
+                ({ signature } = await send(ethers, anchorContract, 'anchorBatch', [batch.parcelIds, batch.metadataUris], { onStatus }));
+                report.anchored.push(...batch.parcelIds.map(parcelId => ({ parcelId, signature })));
                 emitStatus({ onStatus }, 'anchoring', { detail: { done: report.anchored.length, total } });
             }
-            return (await send(ethers, contract, 'create', createArgs, { onStatus })).signature;
+            return then ? (await send(ethers, then.contract, then.method, then.args, { onStatus })).signature : signature;
+        }
+
+        // The chain an anchor goes to: the wallet's when it lists a registry, else Base Sepolia.
+        async function anchorChainId() {
+            const current = normalizeChainId(win.walletManager?.getState?.()?.chainId);
+            if (current && isEvmAddress((await addressesOf(current)).ParcelAnchor)) return current;
+            return DEFAULT_CHAIN_ID;
+        }
+
+        /**
+         * Anchors `parcelIds` (anchor ids, ParcelAnchor.anchorIdOf) in the ParcelAnchor registry of the
+         * wallet's chain (Base Sepolia when the wallet's chain lists none), as an agent's
+         * ugt_anchor_parcels does: parcels already anchored and ids that cannot be anchored are reported,
+         * the rest go 25 to a transaction, in one wallet approval where the wallet batches calls. The
+         * registry is read back before it reports them anchored.
+         * → { chainId, registry, anchored: [{ parcelId, signature }], alreadyAnchored, skipped, explorerUrl }
+         */
+        async function anchor({ parcelIds, onStatus } = {}) {
+            const ethers = await ethersLib();
+            const chainId = await anchorChainId();
+            const anchors = await inputAnchors(ethers, chainId, { inputs: { parcels: (parcelIds || []).map(parcelId => ({ parcelId })) } });
+            let signature = null;
+            if (anchors.batches.length) {
+                const { wallet, signer } = await signerOn(ethers, chainId);
+                signature = await sendAnchors(ethers, { chainId, wallet, signer, anchors, onStatus });
+                const anchoredIds = anchors.report.anchored.map(row => row.parcelId);
+                if ((await missingFlags(ethers, chainId, anchors.registry, anchoredIds)).some(Boolean)) {
+                    throw failure(t('agreement.chain.errors.reverted', 'The transaction failed on chain.'), 'reverted', { signature });
+                }
+                log(`anchored ${anchoredIds.length} parcels on ${chainName(chainId)}`, { signature, alreadyAnchored: anchors.report.alreadyAnchored.length, skipped: anchors.report.skipped.length });
+            }
+            return { chainId, registry: anchors.registry, ...anchors.report, explorerUrl: signature ? explorerUrl({ chainId, tx: signature }) : null };
         }
 
         // The sponsor adds `amount` (wei) to the escrow.
@@ -761,18 +801,24 @@
             emitStatus(options, 'submitted', { batch: id });
             const reader = readProvider(ethers, chainId);
             const settled = await new Promise((resolve, reject) => {
+                // A block that arrives during a check is checked after it: on a chain that makes blocks
+                // only for transactions (anvil) it may be the last one.
                 let checking = false;
+                let again = false;
+                let done = false;
                 const check = async () => {
-                    if (checking) return;
+                    if (checking) { again = true; return; }
                     checking = true;
                     try {
                         const status = callsStatus(await provider.request({ method: 'wallet_getCallsStatus', params: [id] }));
-                        if (status.state !== 'pending') { reader.off('block', check); resolve(status); }
+                        if (status.state !== 'pending') { done = true; reader.off('block', check); resolve(status); }
                     } catch (error) {
+                        done = true;
                         reader.off('block', check);
                         reject(error);
                     } finally {
                         checking = false;
+                        if (again && !done) { again = false; check(); }
                     }
                 };
                 reader.on('block', check);
@@ -855,7 +901,7 @@
             throw failure(t('agreement.boost.errors.nothingToRelease', 'There are no boosts to release.'), 'nothing-to-release');
         }
 
-        return { mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet, donations, donate, refundDonations, releaseDonations, mintedParcelIds };
+        return { mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet, donations, donate, refundDonations, releaseDonations, mintedParcelIds, anchor };
     }
 
     return {

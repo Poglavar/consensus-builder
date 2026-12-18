@@ -27,6 +27,8 @@ const agreementAccount = z.string().regex(BASE58_KEY)
 const agreementCid = z.string().regex(CID).describe('Agreement CID (bafkrei…), as ugt_propose_agreement or ugt_list_agreements answers it');
 const designCid = z.string().regex(CID).describe('Design CID (bafkrei…)');
 const lamports = z.string().regex(/^\d+$/).describe('Whole lamports as a decimal string, for example "0" or "10000000" (0.01 SOL)');
+const wei = z.string().regex(/^\d+$/).describe('Whole wei as a decimal string, for example "0" or "10000000000000000" (0.01 ETH)');
+const evmChainId = z.string().regex(/^\d+$/).describe('EVM chain id as a decimal string: "84532" Base Sepolia (the default)');
 const amountUsdc = z.string().regex(/^\d+(\.\d{1,6})?$/).describe('Exact devnet USDC decimal string, for example "0.05"');
 const shares = z.string().regex(/^\d+(\.\d{1,6})?$/).describe('Share quantity with up to six decimal places, for example "0.05"');
 const confirmation = z.literal(true).describe('Explicitly authorize this write, paid or signed devnet action');
@@ -100,7 +102,7 @@ class UrbanGameTheoryMcpServer extends McpServer {
 
 export function createUrbanGameTheoryMcpServer({ mode = 'local', env = process.env, fetchImpl, tools, decorateResult = value => value, resolveDraftReference, diagnosticRecorder = null, sharedPlans = null } = {}) {
     if (!['hosted', 'local'].includes(mode)) throw new Error('mode must be hosted or local');
-    if (mode === 'hosted' && env.UGT_AGENT_KEYPAIR) throw new Error('Hosted MCP must have no UGT_AGENT_KEYPAIR');
+    if (mode === 'hosted' && (env.UGT_AGENT_KEYPAIR || env.UGT_AGENT_EVM_PRIVATE_KEY)) throw new Error('Hosted MCP must have no UGT_AGENT_KEYPAIR or UGT_AGENT_EVM_PRIVATE_KEY');
     const actions = tools || createUrbanGameTheoryTools({ mode, env, fetchImpl, resolveDraftReference });
     Object.assign(actions, createSharedPlanMcpTools({ actions, sharedPlans }));
     actions.agreementEvidence ??= createAgreementEvidenceTool({ env, fetchImpl }).agreementEvidence;
@@ -144,7 +146,7 @@ export function createUrbanGameTheoryMcpServer({ mode = 'local', env = process.e
 
     server.registerTool('ugt_get_agreement', {
         title: 'Read one agreement and its chain account',
-        description: 'Read an agreement from the index (GET /agreements/:cid) plus, when its content names a sponsor, its chain account (PDA of sponsor and CID) and that account as the chain holds it now (accountState: status, lenses (the member keys), lensThreshold (how many must confirm), lensConfirmed (members whose confirmation is recorded), contribution target (fundingMint, requiredFunding, fundingMet, fundingObserved), deadline, required and escrowed lamports, decision); minted is false until the sponsor creates it.',
+        description: 'Read an agreement from the index (GET /agreements/:cid) plus, when its content names a sponsor, its chain account (PDA of sponsor and CID) and that account as the chain holds it now (accountState: status, lenses (the member keys), lensThreshold (how many must confirm), lensConfirmed (members whose confirmation is recorded), contribution target (fundingMint, requiredFunding, fundingMet, fundingObserved), deadline, required and escrowed lamports, decision); minted is false until the sponsor creates it. An EVM sponsor\'s agreement answers chain "evm", the chainId and record key its index record names, and the record the Agreement contract holds there (amounts in wei and USDC base units).',
         inputSchema: z.object({ agreementCid }), annotations: READ_ONLY
     }, handler(args => actions.getAgreement(args)));
     server.registerTool('ugt_agreement_evidence', {
@@ -218,15 +220,15 @@ export function createUrbanGameTheoryMcpServer({ mode = 'local', env = process.e
     server.registerTool('ugt_sell_agreement_shares', { description: 'Sell a fixed share quantity from your position on the selected market. The quote sets the minimum return; local signing applies.', inputSchema: z.object({ agreementCid, marketAddress: pubkey, side: z.enum(['yes', 'no']), shares, confirm: confirmation }), annotations: PAID_NON_IDEMPOTENT }, handler(args => actions.sellAgreementSharesOnAgreement(args)));
     server.registerTool('ugt_mint_agreement', {
         title: 'Mint a binding agreement as its sponsor',
-        description: 'Create a binding owner or investor crowdfunding agreement account on devnet with UGT_AGENT_KEYPAIR, which must be the agreement sponsor. The account commits the CID, the lens members and threshold, the deadline and, for crowdfunding, the devnet-USDC funding target the program confirms itself; the agreement program counts only those members\' decisions. The index reads back those exact published terms before recording it. Crowdfunding donations remain in the existing USDC donation escrow and are not sent by minting. Before signing, the server pins the agreement, its plan and its designs on IPFS (or, when it cannot and UGT_PINATA_JWT is set, this agent pins them with that Pinata key), and the pinning provider must confirm each CID; otherwise nothing is signed. Every input parcel is then anchored (as ugt_anchor_parcels does; existing anchors cost nothing, an id longer than 32 bytes is reported in inputAnchors.skipped) before the account is created. Repeating it signs nothing new.',
-        inputSchema: z.object({ agreementCid, lamports, confirm: confirmation }),
+        description: 'Create a binding owner or investor crowdfunding agreement account on devnet with UGT_AGENT_KEYPAIR, which must be the agreement sponsor. The account commits the CID, the lens members and threshold, the deadline and, for crowdfunding, the devnet-USDC funding target the program confirms itself; the agreement program counts only those members\' decisions. The index reads back those exact published terms before recording it. Crowdfunding donations remain in the existing USDC donation escrow and are not sent by minting. Before signing, the server pins the agreement, its plan and its designs on IPFS (or, when it cannot and UGT_PINATA_JWT is set, this agent pins them with that Pinata key), and the pinning provider must confirm each CID; otherwise nothing is signed. Every input parcel is then anchored (as ugt_anchor_parcels does; existing anchors cost nothing, an id longer than 256 bytes is reported in inputAnchors.skipped) before the account is created. Repeating it signs nothing new. An agreement whose sponsor is an EVM address is created instead on the Agreement contract of chainId (Base Sepolia by default) with UGT_AGENT_EVM_PRIVATE_KEY, which must be that sponsor: give wei (the escrow execution requires, "0" for crowdfunding, whose USDC contributions the contract holds) instead of lamports; the input parcels are anchored in that chain\'s ParcelAnchor registry, in transactions of 25 before the create.',
+        inputSchema: z.object({ agreementCid, lamports: lamports.optional(), wei: wei.optional(), chainId: evmChainId.optional(), confirm: confirmation }),
         annotations: PAID_IDEMPOTENT
     }, handler(args => actions.mintAgreement(args)));
 
     server.registerTool('ugt_fund_agreement', {
         title: 'Fund a minted agreement',
-        description: 'Top the escrow of an Active agreement up to targetLamports as its sponsor (only the sponsor may fund). A target the escrow already holds signs nothing.',
-        inputSchema: z.object({ agreementCid, targetLamports: lamports, confirm: confirmation }),
+        description: 'Top the escrow of an Active agreement up to targetLamports as its sponsor (only the sponsor may fund), or up to targetWei for an agreement on an EVM chain (with UGT_AGENT_EVM_PRIVATE_KEY). A target the escrow already holds signs nothing.',
+        inputSchema: z.object({ agreementCid, targetLamports: lamports.optional(), targetWei: wei.optional(), confirm: confirmation }),
         annotations: PAID_IDEMPOTENT
     }, handler(args => actions.fundAgreement(args)));
 
@@ -334,38 +336,38 @@ export function createUrbanGameTheoryMcpServer({ mode = 'local', env = process.e
     // An agreement's chain steps a person takes in the agreement panel, signed with the agent's key.
     server.registerTool('ugt_execute_agreement', {
         title: 'Execute an agreement',
-        description: 'Permissionlessly execute a minted agreement whose lens decision is recorded as satisfied, whose escrow holds what it requires and whose deadline has not passed: the escrow goes to its payout. Executed already is a replay. Browser wallets use ugt_approval_link with action execute.',
+        description: 'Permissionlessly execute a minted agreement whose lens decision is recorded as satisfied, whose escrow holds what it requires and whose deadline has not passed: the escrow goes to its payout. Executed already is a replay. An agreement on an EVM chain is executed there with UGT_AGENT_EVM_PRIVATE_KEY. Browser wallets use ugt_approval_link with action execute.',
         inputSchema: z.object({ agreementCid, confirm: confirmation }), annotations: PAID_IDEMPOTENT
     }, handler(args => actions.executeAgreement(args)));
 
     server.registerTool('ugt_expire_agreement', {
         title: 'Expire an agreement',
-        description: 'Permissionlessly expire an Active agreement after its deadline: the escrow returns to the sponsor, contributors can take theirs back, and its market settles NO. Browser wallets use ugt_approval_link with action expire.',
+        description: 'Permissionlessly expire an Active agreement after its deadline: the escrow returns to the sponsor, contributors can take theirs back, and its market settles NO. An agreement on an EVM chain is expired there with UGT_AGENT_EVM_PRIVATE_KEY. Browser wallets use ugt_approval_link with action expire.',
         inputSchema: z.object({ agreementCid, confirm: confirmation }), annotations: PAID_IDEMPOTENT
     }, handler(args => actions.expireAgreement(args)));
 
     server.registerTool('ugt_cancel_agreement', {
         title: 'Cancel an agreement',
-        description: 'As the agreement\'s sponsor (this agent\'s wallet), withdraw it before its lens decision is recorded: the escrow returns to the sponsor and contributors can take theirs back. Cancelled already is a replay. Browser wallets use ugt_approval_link with action cancel.',
+        description: 'As the agreement\'s sponsor (this agent\'s wallet), withdraw it before its lens decision is recorded: the escrow returns to the sponsor and contributors can take theirs back. Cancelled already is a replay. An EVM sponsor\'s agreement is cancelled with UGT_AGENT_EVM_PRIVATE_KEY, which must be that sponsor. Browser wallets use ugt_approval_link with action cancel.',
         inputSchema: z.object({ agreementCid, confirm: confirmation }), annotations: PAID_IDEMPOTENT
     }, handler(args => actions.cancelAgreement(args)));
 
     server.registerTool('ugt_confirm_as_lens_member', {
         title: 'Confirm as lens member',
-        description: 'When this agent\'s key is one of the agreement\'s lens members: state its decision on chain as the agreement panel\'s "Confirm as lens member" does (its AgreementDecision-v1 attestation, recorded with attest). An owners\' agreement is confirmed only once its relayed signed decisions pass the rule. When this confirmation completes the lens, the same transaction executes the agreement and, for a crowdfunding round, confirms the target and releases the contributions. Confirmed already is a replay. Browser wallets use ugt_approval_link with action confirm-member.',
+        description: 'When this agent\'s key is one of the agreement\'s lens members: state its decision on chain as the agreement panel\'s "Confirm as lens member" does (its AgreementDecision-v1 attestation, recorded with attest). An owners\' agreement is confirmed only once its relayed signed decisions pass the rule. When this confirmation completes the lens, the same transaction executes the agreement and, for a crowdfunding round, confirms the target and releases the contributions. Confirmed already is a replay. On an EVM chain the member is UGT_AGENT_EVM_PRIVATE_KEY\'s address and its decision is one EAS AgreementDecision-v1 attestation, which the Agreement contract records (and executes on) as it is made. Browser wallets use ugt_approval_link with action confirm-member.',
         inputSchema: z.object({ agreementCid, confirm: confirmation }), annotations: PAID_IDEMPOTENT
     }, handler(args => actions.confirmAsLensMember(args)));
 
     server.registerTool('ugt_record_lens_decision', {
         title: 'Record a lens decision',
-        description: 'Permissionlessly record a lens member\'s AgreementDecision-v1 attestation that is already on Solana on the agreement\'s account (attest). The program\'s checks run first; a decision already recorded or a member already confirmed is a replay.',
+        description: 'Permissionlessly record a lens member\'s AgreementDecision-v1 attestation that is already on Solana on the agreement\'s account (attest); on an EVM chain the contract records each decision as it is attested, so there is nothing to record. The program\'s checks run first; a decision already recorded or a member already confirmed is a replay.',
         inputSchema: z.object({ agreementCid, attestation: pubkey.describe('The AgreementDecision-v1 attestation account (a lens member lists it at GET <service>/lens/attestations?kind=decision)'), confirm: confirmation }),
         annotations: PAID_IDEMPOTENT
     }, handler(args => actions.recordLensDecision(args)));
 
     server.registerTool('ugt_refund_contributions', {
         title: 'Take back contributions',
-        description: 'Take back every contribution this wallet still has in a cancelled or expired agreement\'s USDC escrow, as the agreement panel\'s refund does: a reserved apartment\'s listing is cleared in the same transaction. A crowdfunding round refunds at most four positions per call; remaining says how many are left.',
+        description: 'Take back every contribution this wallet still has in a cancelled or expired agreement\'s USDC escrow, as the agreement panel\'s refund does: a reserved apartment\'s listing is cleared in the same transaction. A crowdfunding round refunds at most four positions per call; remaining says how many are left. On an EVM chain this wallet (UGT_AGENT_EVM_PRIVATE_KEY) takes its whole contribution back in one transaction.',
         inputSchema: z.object({ agreementCid, confirm: confirmation }), annotations: PAID_IDEMPOTENT
     }, handler(args => actions.refundContributions(args)));
 
@@ -384,9 +386,9 @@ export function createUrbanGameTheoryMcpServer({ mode = 'local', env = process.e
     }, handler(args => actions.reserveApartment(args)));
 
     server.registerTool('ugt_anchor_parcels', {
-        title: 'Anchor parcels on Solana',
-        description: 'Create parcel anchors on the parcel_nft program as the parcel panel\'s "Mint anchor" does: an ownerless public record per parcel, seeded by its anchor id (HR-<cadastral municipality>-<parcel number>, else the source parcel id), whose URI is the parcel\'s page on the app (<UGT_APP_ORIGIN>/parcel/<anchor id>; nothing is pinned). Nobody owns an anchor: this wallet pays rent and gains no rights. Several anchors go in one transaction; an existing anchor is reported and costs nothing, and an id that cannot seed one (over 32 bytes) is reported in skipped.',
-        inputSchema: z.object({ city: z.string().min(1), parcelSourceId: z.string().min(1), parcelIds: z.array(z.string().min(1)).min(1).max(10), confirm: confirmation }),
+        title: 'Anchor parcels',
+        description: 'Create parcel anchors on the parcel_nft program as the parcel panel\'s "Mint anchor" does: an ownerless public record per parcel, seeded by its anchor id (HR-<cadastral municipality>-<parcel number>, else the source parcel id), whose URI is the parcel\'s page on the app (<UGT_APP_ORIGIN>/parcel/<anchor id>; nothing is pinned). Nobody owns an anchor: this wallet pays rent and gains no rights. Several anchors go in one transaction; an existing anchor is reported and costs nothing, and an id that cannot seed one (over 256 bytes) is reported in skipped. With chainId the anchors go instead into that EVM chain\'s ParcelAnchor registry, signed with UGT_AGENT_EVM_PRIVATE_KEY (the URI is then https://urbangametheory.xyz/parcel/<anchor id>), 25 per transaction.',
+        inputSchema: z.object({ city: z.string().min(1), parcelSourceId: z.string().min(1), parcelIds: z.array(z.string().min(1)).min(1).max(10), chainId: evmChainId.optional(), confirm: confirmation }),
         annotations: PAID_IDEMPOTENT
     }, handler(args => actions.anchorParcels(args)));
 

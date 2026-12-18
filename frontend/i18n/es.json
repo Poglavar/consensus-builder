@@ -9137,7 +9137,7 @@
                 "recordMismatch": "El registro en la cadena {{key}} es de otro acuerdo.",
                 "evmRecordMissing": "El acuerdo no está registrado en {{chain}}.",
                 "noUsdc": "No hay USDC configurado en {{chain}}.",
-                "noAnchorRegistry": "No hay registro de anclas de parcelas en {{chain}}, así que no se pueden acuñar las anclas de las parcelas del acuerdo.",
+                "noAnchorRegistry": "No hay registro de anclas de parcelas en {{chain}}, así que allí no se pueden acuñar anclas de parcelas.",
                 "payoutInvalid": "El beneficiario debe ser una dirección EVM."
             },
             "sponsorChoice": {

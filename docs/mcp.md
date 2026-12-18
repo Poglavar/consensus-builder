@@ -53,17 +53,19 @@ flowchart LR
     P[Person] -- talks to --> A[Their agent]
     P -- reviews and signs --> APP[urbangametheory.xyz app + wallet]
     A -- Streamable HTTP --> H["Hosted /mcp<br/>reads, drafts, edits, private previews,<br/>confirmed unsigned publish, approval links"]
-    A2[Autonomous agent] -- stdio --> L["Local package<br/>everything hosted has +<br/>signing with UGT_AGENT_KEYPAIR"]
+    A2[Autonomous agent] -- stdio --> L["Local package<br/>everything hosted has +<br/>signing with UGT_AGENT_KEYPAIR<br/>and UGT_AGENT_EVM_PRIVATE_KEY"]
     H --> API[api.urbangametheory.xyz<br/>index, parcels, planning]
     L --> API
     L --> SOL[Solana devnet<br/>agreement, market, pledge programs]
+    L --> EVM[Base Sepolia<br/>Agreement, EAS, ParcelAnchor]
     APP --> SOL
     H -. approval link .-> APP
 ```
 
 One implementation, two transports. `createUrbanGameTheoryMcpServer({ mode: 'hosted' | 'local' })`
 in `backend/agents/mcp-server.mjs` registers the tools for a mode. Hosted registers no tool that
-signs or pays and refuses to start with `UGT_AGENT_KEYPAIR` set; local adds the wallet tools.
+signs or pays and refuses to start with `UGT_AGENT_KEYPAIR` or `UGT_AGENT_EVM_PRIVATE_KEY` set;
+local adds the wallet tools.
 
 - **Hosted:** `backend/agents/mcp-http.mjs`, a stateless Streamable HTTP service on loopback with
   `/healthz`, `/mcp/server-card` and `/mcp/previews/<token>` (redirects to the app's private
@@ -234,7 +236,7 @@ load. Links carry no secret and are safe to forward.
 - Any signing or custody on the hosted server.
 - Accounts, OAuth or per-user state on the hosted server.
 - Editing a person's unsaved browser state, local asset files or generated runtime caches.
-- Mainnet, EVM agreements, Canton.
+- Mainnet, Canton.
 
 ## Open items
 

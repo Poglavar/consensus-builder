@@ -35,8 +35,11 @@ the contributions), `ugt_record_lens_decision`, `ugt_execute_agreement`, `ugt_ca
 buyer the round's lens has qualified pays the unit's deposit and reserves it); `ugt_inspect_agreement`
 with `includeAvailability` reads the section's states and counts (`apartmentStats`). On a parcel (the Tools tab's "Mint anchor"):
 `ugt_anchor_parcels`, with the panel's anchor id and URI (`ParcelAnchor`), several anchors per
-transaction; `ugt_mint_agreement` anchors the agreement's input parcels first, as the agreement panel's
-Mint does. On a published property
+transaction (with `chainId`, in that EVM chain's `ParcelAnchor` registry); `ugt_mint_agreement`
+anchors the agreement's input parcels first, as the agreement panel's Mint does. An agreement whose
+sponsor is an EVM address takes the same tools, signed with `UGT_AGENT_EVM_PRIVATE_KEY` through the
+panel's EVM bridge (`agents/evm-agent-bridge.js`); a contribution to an EVM round is not yet an agent
+tool. On a published property
 offer (the offer panel): `ugt_mint_property_offer`, `ugt_take_property_offer` (commit),
 `ugt_confirm_property_offer` (as a lens member), `ugt_execute_property_offer`, `ugt_cancel_property_offer` and
 `ugt_expire_property_offer`; a lens member states a first holder with `ugt_state_holding`. The node adapters (`agents/chain-actions.js`, `agents/apartment-actions.js`, `agents/property-offer-signer.js`)

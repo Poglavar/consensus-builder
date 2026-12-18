@@ -2376,7 +2376,7 @@
                 "recordMismatch": "L’enregistrement {{key}} sur la chaîne appartient à un autre accord.",
                 "evmRecordMissing": "L’accord n’est pas enregistré sur {{chain}}.",
                 "noUsdc": "Aucun USDC n’est configuré sur {{chain}}.",
-                "noAnchorRegistry": "Il n’y a pas de registre d’ancrages de parcelles sur {{chain}} : les ancrages des parcelles de l’accord ne peuvent pas être créés.",
+                "noAnchorRegistry": "Il n’y a pas de registre d’ancrages de parcelles sur {{chain}} : aucun ancrage de parcelle ne peut y être créé.",
                 "payoutInvalid": "Le versement doit aller à une adresse EVM."
             },
             "sponsorChoice": {

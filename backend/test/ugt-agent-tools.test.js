@@ -263,7 +263,7 @@ describe('publishing designs and agreements', () => {
         await expect(tools.proposeAgreement({ agreement: { ...agreement.content, extra: 1 }, confirm: true }))
             .rejects.toThrow(/not in its published agreement\/v1 form; it differs at extra \(published: absent\)/);
         await expect(tools.proposeAgreement({ agreement: { ...agreement.content, sponsor: 'not-a-wallet' }, confirm: true }))
-            .rejects.toThrow(/agreement.sponsor must be the base58 wallet/);
+            .rejects.toThrow(/agreement.sponsor must be the wallet that will mint it \(a base58 Solana key, or an EVM address/);
         expect(api.posts()).toEqual([]);
     });
 });

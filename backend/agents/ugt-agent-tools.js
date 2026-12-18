@@ -44,6 +44,7 @@ import {
 } from './agreement-minter.js';
 import { anchorParcels, apartmentQualification, cancelAgreement, confirmAsLensMember, refundContributions } from './chain-actions.js';
 import { listApartments, readRoundInventory, reserveApartment, roundAccepting, roundStats } from './apartment-actions.js';
+import { agentEvmWallet, createEvmAgentBridge, evmAgreementModel } from './evm-agent-bridge.js';
 import {
     cancelOffer, commitOffer, confirmOffer, createOfferOnChain, createOnchainRecorder, executeOffer, expireOffer, stateHolding
 } from './property-offer-signer.js';
@@ -56,6 +57,8 @@ const require = createRequire(import.meta.url);
 const agreementClient = require('../../frontend/js/solana/agreement-client.js');
 const agreementRecord = require('../../frontend/js/agreement-record.js');
 const parcelAnchor = require('../../frontend/js/parcels/parcel-anchor.js');
+const evmAgreement = require('../../frontend/js/chain/evm-agreement.js');
+const lensCore = require('../../frontend/js/lens-core.js');
 agreementClient.configure({ web3: require('@solana/web3.js') });
 
 const DEFAULT_API_BASE = 'https://api.urbangametheory.xyz';
@@ -159,6 +162,14 @@ function cappedLamports(value, label, maximum) {
     return text;
 }
 
+// A whole number of wei as a decimal string, at most `maximum` (UGT_MCP_MAX_WEI_PER_ACTION).
+function cappedWei(value, label, maximum) {
+    const text = typeof value === 'bigint' ? String(value) : typeof value === 'string' ? value.trim() : '';
+    if (!/^\d+$/.test(text)) throw new Error(`${label} must be a whole number of wei as a decimal string, for example "0"`);
+    if (BigInt(text) > BigInt(maximum)) throw new Error(`${label} (${text} wei) exceeds UGT_MCP_MAX_WEI_PER_ACTION (${maximum} wei)`);
+    return text;
+}
+
 function assertOfferPriceUnderCap({ currency, price, maxUsdcPerAction, maxLamportsPerAction }) {
     const atomic = wholeLamports(String(price ?? ''), 'property offer price');
     if (currency === 'USDC') {
@@ -249,8 +260,8 @@ function publishedDesign(content, label = 'design') {
  */
 function publishedAgreement(content, plan) {
     if (!isPlainObject(content) || content.schema !== AGREEMENT_SCHEMA) throw new Error(`agreement must be an ${AGREEMENT_SCHEMA} object`);
-    if (content.sponsor != null && !walletOf(content.sponsor)) {
-        throw new Error('agreement.sponsor must be the base58 wallet that will mint it, or null');
+    if (content.sponsor != null && !walletOf(content.sponsor) && !lensCore.isEvmAddress(content.sponsor)) {
+        throw new Error('agreement.sponsor must be the wallet that will mint it (a base58 Solana key, or an EVM address for an agreement on an EVM chain), or null');
     }
     const inputs = isPlainObject(content.inputs) ? content.inputs : {};
     const rebuilt = agreementObject({
@@ -297,6 +308,9 @@ export function createUrbanGameTheoryTools({
     const live = enabled(env.UGT_MCP_LIVE);
     const maxUsdcPerAction = String(env.UGT_MCP_MAX_USDC_PER_ACTION || '0.25');
     const maxLamportsPerAction = wholeLamports(env.UGT_MCP_MAX_LAMPORTS_PER_ACTION ?? '10000000', 'UGT_MCP_MAX_LAMPORTS_PER_ACTION');
+    // 0.01 ETH, as the lamports cap is 0.01 SOL.
+    const maxWeiPerAction = String(env.UGT_MCP_MAX_WEI_PER_ACTION ?? '10000000000000000').trim();
+    if (!/^\d+$/.test(maxWeiPerAction)) throw new Error('UGT_MCP_MAX_WEI_PER_ACTION must be a whole number of wei as a decimal string');
     const impl = {
         createPaidClient,
         createOracleFactClient,
@@ -343,6 +357,8 @@ export function createUrbanGameTheoryTools({
         cancelOffer,
         expireOffer,
         stateHolding,
+        createEvmAgentBridge,
+        agentEvmWallet,
         pinWithPinata: options => require('../../frontend/js/ipfs-own-key.js').pinWithPinata(options),
         // Existing buildings with their height and storeys as the city's building facts resolve them (ugt_compare).
         existingFacts: (records, options) => existingWithFacts(records, { ...options, fetchImpl }),
@@ -373,6 +389,16 @@ export function createUrbanGameTheoryTools({
         return signing;
     }
 
+    // The agent's EVM wallet (UGT_AGENT_EVM_PRIVATE_KEY) driving the agreement panel's EVM bridge on
+    // `chainId`, with the relayed owner decisions read from the index as the panel's relay reads them.
+    function evmSigner(chainId) {
+        if (mode !== 'local') throw new Error('Hosted MCP cannot sign or pay');
+        return impl.createEvmAgentBridge({
+            wallet: impl.agentEvmWallet(env), chainId, env, log,
+            decisions: async cid => (await companion.request(`/agreements/${cid}/decisions`)).decisions
+        });
+    }
+
     function index() {
         indexClient ??= impl.createIndexClient({ apiBase, origin: appOrigin, fetchImpl, log });
         return indexClient;
@@ -392,6 +418,46 @@ export function createUrbanGameTheoryTools({
 
     // The exact canonical bytes a mint references: the agreement, its plan and the plan's designs, each
     // checked against its CID (for pinning with the agent's own key).
+    // Content before the mint (docs/blockchain-flows.md Flow 2): our server pins it, or, when it cannot
+    // and UGT_PINATA_JWT is set, this agent pins it with that own key. A provider confirms each CID, or
+    // nothing is signed.
+    async function pinMintContent(agreementCid, content) {
+        try {
+            await index().pinForMint(agreementCid);
+        } catch (error) {
+            if (!env.UGT_PINATA_JWT) throw error;
+            const objects = await mintContentObjects(agreementCid, content);
+            await impl.pinWithPinata({ objects, jwt: env.UGT_PINATA_JWT, fetchImpl });
+        }
+    }
+
+    // An EVM sponsor's mint: the agreement panel's EVM mint (chain/evm-agreement.js) with the agent's
+    // EVM key on `chainId` (Base Sepolia by default), which must list the Agreement contract. `wei` is
+    // the escrow execution requires; every input parcel is anchored in the chain's ParcelAnchor
+    // registry before the create. The index records the record the chain holds.
+    // `wei` comes capped (cappedWei).
+    async function mintOnEvm({ agreementCid, content, wei, chainId, lamports }) {
+        if (lamports !== undefined) throw new Error(`agreement ${agreementCid} has an EVM sponsor: give its escrow in wei, not lamports`);
+        const required = wei ?? '0';
+        if (content.rule?.electorate === 'investors' && required !== '0') {
+            throw new Error('A crowdfunding agreement has no native execution escrow: mint it with wei "0". Its contributions are USDC the Agreement contract holds.');
+        }
+        const bridge = evmSigner(chainId ?? evmAgreement.DEFAULT_CHAIN_ID);
+        if (!lensCore.isEvmAddress(bridge.contracts().Agreement)) throw new Error(`there is no Agreement contract on ${evmAgreement.chainName(bridge.chainId())} (chain ${bridge.chainId()})`);
+        if (!lensCore.sameKey(content.sponsor, bridge.address)) {
+            throw new Error(`agreement ${agreementCid} names sponsor ${content.sponsor}, not this agent's EVM wallet ${bridge.address}: only its sponsor can create its record`);
+        }
+        const lensIssue = agreementRecord.lensRuleError(content.rule);
+        if (lensIssue) throw new Error(`agreement ${agreementCid}: ${lensIssue}`);
+        await pinMintContent(agreementCid, content);
+        const minted = await bridge.mint({
+            agreement: evmAgreementModel({ cid: agreementCid, content }), required: BigInt(required), payout: bridge.address,
+            onStatus: status => { if (status.state === 'anchoring') log(`${agreementCid}: anchored ${status.detail.done}/${status.detail.total} input parcels`); }
+        });
+        const recorded = await index().recordOnchain(agreementCid, evmAgreement.pointerOf(minted, minted.signature));
+        return { agreementCid, ...minted, onchain: recorded.onchain ?? null };
+    }
+
     async function mintContentObjects(agreementCid, content) {
         const plan = await companion.request(`/plans/${content.planCid}`);
         if (plan?.cid !== content.planCid || cidOfObject(plan.content) !== content.planCid) throw new Error(`plan ${content.planCid} of agreement ${agreementCid} could not be read as published`);
@@ -432,8 +498,14 @@ export function createUrbanGameTheoryTools({
     }
 
     // An indexed binding agreement, checked against its CID, with the chain account its sponsor and CID derive.
+    // An agreement's chain side. An EVM sponsor's comes back as `evm`: the panel's model of it and the
+    // agent's EVM bridge on the chain its index record names (minted first, ugt_mint_agreement).
     async function chainAgreement(agreementCid) {
         const agreement = verifiedRow(await indexedAgreement(agreementCid), agreementCid, 'agreement');
+        if (lensCore.isEvmAddress(agreement.content?.sponsor)) {
+            if (agreement.onchain?.chain !== 'evm') throw Object.assign(new Error(`agreement ${agreementCid} is not minted on an EVM chain yet (ugt_mint_agreement)`), { code: 'not-minted' });
+            return { agreement, evm: { model: evmAgreementModel(agreement), bridge: evmSigner(agreement.onchain.chainId) } };
+        }
         const sponsor = walletOf(agreement.content?.sponsor);
         if (!sponsor) throw new Error(`agreement ${agreementCid} names no sponsor wallet, so it has no chain account`);
         return { agreement, sponsor, account: agreementAccountOf(agreementCid, sponsor) };
@@ -443,7 +515,8 @@ export function createUrbanGameTheoryTools({
     // and CID derive, the Agreement account read from the chain, and whether it still takes listings and
     // reservations (Active and before its deadline).
     async function apartmentRound(agreementCid) {
-        const { agreement, sponsor, account } = await chainAgreement(agreementCid);
+        const { agreement, sponsor, account, evm } = await chainAgreement(agreementCid);
+        if (evm) throw Object.assign(new Error(`agreement ${agreementCid} is on an EVM chain, where there are no apartment rounds`), { code: 'not-apartment-round' });
         if (!agreement.content.funding?.apartments) throw Object.assign(new Error(`agreement ${agreementCid} offers no apartments`), { code: 'not-apartment-round' });
         const { keypair, connection } = signer();
         const value = await impl.readAgreementAccount(connection, { cid: agreementCid, sponsor });
@@ -545,8 +618,10 @@ export function createUrbanGameTheoryTools({
             agreementProgram: AGREEMENT_PROGRAM_ID,
             liveActionsEnabled: live,
             keypairConfigured: Boolean(env.UGT_AGENT_KEYPAIR),
+            evmKeyConfigured: Boolean(env.UGT_AGENT_EVM_PRIVATE_KEY),
             maxUsdcPerAction,
             maxLamportsPerAction,
+            maxWeiPerAction,
             usdcMint: USDC_DEVNET
         },
 
@@ -591,8 +666,16 @@ export function createUrbanGameTheoryTools({
 
         // The index row, the chain account its sponsor and CID derive, and that account as the chain
         // holds it now (null until the sponsor mints it).
+        // An EVM sponsor's agreement is read on the chain its index record names (null until minted).
         async getAgreement({ agreementCid } = {}) {
             const agreement = await indexedAgreement(agreementCid);
+            if (lensCore.isEvmAddress(agreement.content?.sponsor) && agreement.content?.rule?.binding !== false) {
+                const onchain = agreement.onchain?.chain === 'evm' ? agreement.onchain : null;
+                const accountState = onchain
+                    ? await impl.createEvmAgentBridge({ wallet: null, chainId: onchain.chainId, env, log }).read(evmAgreementModel(verifiedRow(agreement, agreementCid, 'agreement')))
+                    : null;
+                return { agreement, sponsor: agreement.content.sponsor, chain: 'evm', chainId: onchain?.chainId ?? null, account: onchain?.account ?? null, minted: Boolean(accountState), accountState, previewUrl: `${appOrigin}/agreements/${agreementCid}` };
+            }
             const sponsor = walletOf(agreement.content?.sponsor);
             if (!sponsor || agreement.content?.rule?.binding === false) return { agreement, sponsor, account: null, minted: false, accountState: null, previewUrl: `${appOrigin}/agreements/${agreementCid}` };
             const accountState = await impl.readAgreementAccount(chain(), { cid: agreementCid, sponsor });
@@ -734,14 +817,21 @@ export function createUrbanGameTheoryTools({
         // Create the agreement's account as its sponsor and fund the escrow to `lamports` (also the escrow
         // execution requires), then record the account in the index. Repeating it creates nothing twice.
         // Binding owners and investor crowdfunding agreements use the same agreement account. Polls do not.
-        async mintAgreement({ agreementCid, lamports, confirm } = {}) {
+        // An agreement whose sponsor is an EVM address is minted on an EVM chain (mintOnEvm, `wei` and
+        // `chainId`); a Solana sponsor's on devnet with `lamports`.
+        async mintAgreement({ agreementCid, lamports, wei, chainId, confirm } = {}) {
             requireLive(confirm);
-            const required = cappedLamports(lamports, 'lamports', maxLamportsPerAction);
+            // The caps refuse before anything is read.
+            const requiredLamports = lamports === undefined ? undefined : cappedLamports(lamports, 'lamports', maxLamportsPerAction);
+            const requiredWei = wei === undefined ? undefined : cappedWei(wei, 'wei', maxWeiPerAction);
             const { content } = await indexedAgreement(agreementCid);
             if (cidOfObject(content) !== agreementCid) throw new Error(`indexed agreement ${agreementCid} does not match its content hash; refusing to mint`);
             if (!['owners', 'investors'].includes(content.rule?.electorate) || content.rule?.binding !== true) {
                 throw new Error(`agreement ${agreementCid} is a non-binding ${content.rule?.electorate ?? 'unknown'} vote: it is a poll in the index and is never minted`);
             }
+            if (lensCore.isEvmAddress(content.sponsor)) return mintOnEvm({ agreementCid, content, wei: requiredWei, chainId, lamports });
+            if (wei !== undefined || chainId !== undefined) throw new Error(`agreement ${agreementCid} has a Solana sponsor: give its escrow in lamports; wei and chainId are for an EVM sponsor`);
+            const required = requiredLamports ?? cappedLamports(lamports, 'lamports', maxLamportsPerAction);
             if (content.rule?.electorate === 'investors' && required !== '0') {
                 throw new Error('A crowdfunding agreement has no native execution escrow: mint it with lamports "0". Investor USDC stays in the donation escrow.');
             }
@@ -755,16 +845,7 @@ export function createUrbanGameTheoryTools({
             // target, which the program confirms itself (confirm_funding).
             const lensIssue = agreementRecord.lensRuleError(content.rule);
             if (lensIssue) throw new Error(`agreement ${agreementCid}: ${lensIssue}`);
-            // Content before the mint (docs/blockchain-flows.md Flow 2): our server pins it, or, when it
-            // cannot and UGT_PINATA_JWT is set, this agent pins it with that own key. A provider confirms
-            // each CID, or nothing is signed.
-            try {
-                await index().pinForMint(agreementCid);
-            } catch (error) {
-                if (!env.UGT_PINATA_JWT) throw error;
-                const objects = await mintContentObjects(agreementCid, content);
-                await impl.pinWithPinata({ objects, jwt: env.UGT_PINATA_JWT, fetchImpl });
-            }
+            await pinMintContent(agreementCid, content);
             // Every input parcel anchored before the account exists (docs/blockchain-flows.md Flow 3), as the
             // agreement panel's Mint does; anchored ones cost nothing, an id that cannot seed one is reported.
             const anchors = await anchorTargetsSigned((content.inputs?.parcels || []).map(parcel => parcel.parcelId));
@@ -780,8 +861,19 @@ export function createUrbanGameTheoryTools({
         },
 
         // Top the escrow up to `targetLamports` as the sponsor; a target already held signs nothing.
-        async fundAgreement({ agreementCid, targetLamports, confirm } = {}) {
+        // On an EVM chain the target is `targetWei`, and only the shortfall is sent.
+        async fundAgreement({ agreementCid, targetLamports, targetWei, confirm } = {}) {
             requireLive(confirm);
+            if (targetWei !== undefined) {
+                const target = BigInt(cappedWei(targetWei, 'targetWei', maxWeiPerAction));
+                const { evm } = await chainAgreement(agreementCid);
+                if (!evm) throw new Error(`agreement ${agreementCid} has a Solana sponsor: give targetLamports`);
+                const held = (await evm.bridge.read(evm.model))?.escrowWei ?? 0n;
+                if (held >= target) return { agreementCid, signature: null, escrowWei: String(held), fundedWei: '0' };
+                const funded = await evm.bridge.fund({ agreement: evm.model, amount: target - held });
+                const escrowWei = (await evm.bridge.read(evm.model))?.escrowWei ?? 0n;
+                return { agreementCid, ...funded, escrowWei: String(escrowWei), fundedWei: String(escrowWei - held) };
+            }
             const target = cappedLamports(targetLamports, 'targetLamports', maxLamportsPerAction);
             const { keypair, connection } = signer();
             return impl.fundAgreement({
@@ -799,6 +891,7 @@ export function createUrbanGameTheoryTools({
             const amountAtomic = positiveAmount(amountUsdc, maxUsdcPerAction);
             const { content } = await indexedAgreement(agreementCid);
             const sponsor = walletOf(content?.sponsor);
+            if (lensCore.isEvmAddress(content?.sponsor)) throw new Error(`agreement ${agreementCid} is on an EVM chain, which has no agreement markets yet`);
             if (!sponsor) throw new Error(`agreement ${agreementCid} names no sponsor wallet, so it has no chain account to bet on`);
             const { keypair, connection } = signer();
             const state = await impl.readAgreementAccount(connection, { cid: agreementCid, sponsor });
@@ -820,6 +913,7 @@ export function createUrbanGameTheoryTools({
             if (sharesAtomic <= 0n) throw new Error('shares must be positive');
             const { content } = await indexedAgreement(agreementCid);
             const sponsor = walletOf(content?.sponsor);
+            if (lensCore.isEvmAddress(content?.sponsor)) throw new Error(`agreement ${agreementCid} is on an EVM chain, which has no agreement markets yet`);
             if (!sponsor) throw new Error(`agreement ${agreementCid} names no sponsor wallet, so it has no chain account to trade`);
             const { keypair, connection } = signer();
             const state = await impl.readAgreementAccount(connection, { cid: agreementCid, sponsor });
@@ -963,7 +1057,8 @@ export function createUrbanGameTheoryTools({
         // Execute (permissionless): the satisfied, funded agreement pays its escrow to its payout.
         async executeAgreement({ agreementCid, confirm } = {}) {
             requireLive(confirm);
-            const { account } = await chainAgreement(agreementCid);
+            const { account, evm } = await chainAgreement(agreementCid);
+            if (evm) return { agreementCid, ...await evm.bridge.execute({ agreement: evm.model }) };
             const { keypair, connection } = signer();
             return { agreementCid, account, ...await impl.executeAgreement({ connection, payerKeypair: keypair, account, sendAndConfirm: impl.sendAndConfirmPolling }) };
         },
@@ -971,7 +1066,8 @@ export function createUrbanGameTheoryTools({
         // Expire (permissionless) after the deadline: the escrow returns to the sponsor.
         async expireAgreement({ agreementCid, confirm } = {}) {
             requireLive(confirm);
-            const { account } = await chainAgreement(agreementCid);
+            const { account, evm } = await chainAgreement(agreementCid);
+            if (evm) return { agreementCid, ...await evm.bridge.expire({ agreement: evm.model }) };
             const { keypair, connection } = signer();
             return { agreementCid, account, ...await impl.expireAgreement({ connection, signerKeypair: keypair, account, sendAndConfirm: impl.sendAndConfirmPolling }) };
         },
@@ -979,7 +1075,8 @@ export function createUrbanGameTheoryTools({
         // Cancel, as the sponsor, before the lens's decision is recorded.
         async cancelAgreement({ agreementCid, confirm } = {}) {
             requireLive(confirm);
-            const { sponsor } = await chainAgreement(agreementCid);
+            const { sponsor, evm } = await chainAgreement(agreementCid);
+            if (evm) return { agreementCid, ...await evm.bridge.cancel({ agreement: evm.model }) };
             const { keypair, connection } = signer();
             if (keypair.publicKey.toBase58() !== sponsor) throw new Error(`only agreement ${agreementCid}'s sponsor ${sponsor} can cancel it, not this agent's wallet ${keypair.publicKey.toBase58()}`);
             return { agreementCid, ...await impl.cancelAgreement({ connection, sponsorKeypair: keypair, cid: agreementCid, sendAndConfirm: impl.sendAndConfirmPolling }) };
@@ -989,7 +1086,9 @@ export function createUrbanGameTheoryTools({
         // member" does in the agreement panel. Owner agreements count the relayed signed decisions first.
         async confirmAsLensMember({ agreementCid, confirm } = {}) {
             requireLive(confirm);
-            const { agreement } = await chainAgreement(agreementCid);
+            const { agreement, evm } = await chainAgreement(agreementCid);
+            // On an EVM chain: one EAS attestation, which the contract records (and executes on).
+            if (evm) return { agreementCid, ...await evm.bridge.confirmAsMember({ agreement: evm.model }) };
             const receipts = agreement.content.rule?.electorate === 'investors' ? null
                 : (await companion.request(`/agreements/${agreementCid}/decisions`)).decisions;
             const { keypair, connection } = signer();
@@ -999,7 +1098,8 @@ export function createUrbanGameTheoryTools({
         // Record (permissionless) a lens member's AgreementDecision-v1 attestation already on Solana.
         async recordLensDecision({ agreementCid, attestation, confirm } = {}) {
             requireLive(confirm);
-            const { account } = await chainAgreement(agreementCid);
+            const { account, evm } = await chainAgreement(agreementCid);
+            if (evm) throw new Error(`agreement ${agreementCid} is on an EVM chain, where the Agreement contract records each EAS decision as it is attested: there is nothing to record`);
             const { keypair, connection } = signer();
             return { agreementCid, account, ...await impl.recordAgreementDecision({ connection, payerKeypair: keypair, account, attestation, sendAndConfirm: impl.sendAndConfirmPolling }) };
         },
@@ -1007,7 +1107,8 @@ export function createUrbanGameTheoryTools({
         // Take back this wallet's contributions to a cancelled or expired agreement (apartment deposits included).
         async refundContributions({ agreementCid, confirm } = {}) {
             requireLive(confirm);
-            const { agreement } = await chainAgreement(agreementCid);
+            const { agreement, evm } = await chainAgreement(agreementCid);
+            if (evm) return { agreementCid, ...await evm.bridge.refundDonations({ agreement: evm.model }) };
             const { keypair, connection } = signer();
             return { agreementCid, ...await impl.refundContributions({ connection, donorKeypair: keypair, agreement, sendAndConfirm: impl.sendAndConfirmPolling }) };
         },
@@ -1051,7 +1152,8 @@ export function createUrbanGameTheoryTools({
         // Anchor parcels on parcel_nft as the parcel panel's "Mint anchor" does: the same anchor id
         // (ParcelAnchor.anchorIdOf), the parcel's page on UGT_APP_ORIGIN as its URI, several anchors per
         // transaction, existing ones skipped. An id that cannot seed an anchor is reported in `skipped`.
-        async anchorParcels({ city, parcelSourceId, parcelIds, confirm } = {}) {
+        // On an EVM chain (`chainId`) the anchors go into that chain's ParcelAnchor registry.
+        async anchorParcels({ city, parcelSourceId, parcelIds, chainId, confirm } = {}) {
             requireLive(confirm);
             const { features } = await companion.parcels({ city, parcelSourceId, parcelIds });
             const anchorIds = features.map(feature => {
@@ -1059,6 +1161,11 @@ export function createUrbanGameTheoryTools({
                 if (!anchorId) throw new Error(`parcel ${feature.id ?? '(no id)'} has no anchor id`);
                 return anchorId;
             });
+            if (chainId !== undefined) {
+                const bridge = evmSigner(chainId);
+                if (!lensCore.isEvmAddress(bridge.contracts().ParcelAnchor)) throw new Error(`there is no parcel anchor registry on ${evmAgreement.chainName(chainId)} (chain ${bridge.chainId()})`);
+                return bridge.anchor({ parcelIds: anchorIds });
+            }
             return anchorTargetsSigned(anchorIds);
         },
 
