@@ -67,18 +67,29 @@
         return null;
     }
 
-    // Parcel anchors live on Solana only (the EVM ParcelNFT is retired; EVM anchors return with
-    // ParcelAnchor, port step 6). The anchor is read on the connected Solana wallet's cluster, else
-    // on devnet, whichever wallet is connected, so the chain is always known to the status line.
+    // The anchor is read and minted on the reading network (reading-network.js: the connected wallet's
+    // network, else the reader's choice, Solana Devnet by default), the one the minted-anchors layer
+    // reads: a Solana cluster's parcel_nft program, or an EVM chain's ParcelAnchor registry
+    // (chain/evm-agreement.js). The chain is always known to the status line.
     async function resolveParcelClaimContext() {
         const globalScope = typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : null);
         if (!globalScope) {
             throw new Error('Global scope not available.');
         }
-        const solanaWalletManager = globalScope.solanaWalletManager;
-        const solanaState = solanaWalletManager && typeof solanaWalletManager.getState === 'function' ? solanaWalletManager.getState() : null;
-        const connected = !!(solanaState && solanaState.status === 'connected' && Array.isArray(solanaState.accounts) && solanaState.accounts.length > 0);
-        const cluster = (connected && solanaState.cluster) || 'devnet';
+        const reading = globalScope.ReadingNetwork;
+        const network = reading ? reading.get() : 'solana-devnet';
+        if (reading && reading.kind(network) === 'evm') {
+            const chainId = reading.chainIdDecimal(network);
+            const bridge = globalScope.EvmAgreementBridge;
+            return {
+                chainId,
+                chainSlug: reading.label(network),
+                chainType: 'evm',
+                contractAddress: bridge ? await bridge.anchorRegistryOf(chainId) : null,
+                provider: null
+            };
+        }
+        const cluster = (reading && reading.cluster(network)) || 'devnet';
         const context = {
             chainId: 'solana',
             chainSlug: `solana-${cluster}`,

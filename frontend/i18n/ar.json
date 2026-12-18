@@ -3825,6 +3825,7 @@
             "nft": {
                 "statusUnknown": "لم يتم التحقق من المرساة بعد.",
                 "statusMinted": "سُكّت المرساة على Solana",
+                "statusMintedOn": "سُكّت المرساة على شبكة {{chain}}",
                 "statusNotMinted": "لم تُسك المرساة بعد",
                 "statusPrompt": "حدد قطعة أرض مساحية للتحقق من مرساتها.",
                 "retryTooltip": "انقر للتحقق مجددا",
@@ -3907,6 +3908,8 @@
                 "title": "سك مراسي قطع الأراضي",
                 "chain": "السلسلة",
                 "program": "برنامج المراسي",
+                "registry": "سجل المراسي",
+                "connectEvmWallet": "صل محفظة Ethereum لسك المراسي على شبكة {{chain}}.",
                 "payer": "الدافع",
                 "selectOne": "حدد قطعة أرض واحدة على الأقل لسك مرساتها.",
                 "selectFirst": "حدد قطعة أرض قبل سك مرساتها.",

@@ -2059,6 +2059,7 @@
             "nft": {
                 "statusUnknown": "Sidro još nije provjereno.",
                 "statusMinted": "Sidro iskovano na Solani",
+                "statusMintedOn": "Sidro iskovano na mreži {{chain}}",
                 "statusNotMinted": "Sidro još nije iskovano",
                 "statusPrompt": "Odaberi česticu da provjeriš njezino sidro.",
                 "retryTooltip": "Klikni za ponovnu provjeru",
@@ -2090,6 +2091,8 @@
                 "title": "Iskuj sidra čestica",
                 "chain": "Mreža",
                 "program": "Program sidara",
+                "registry": "Registar sidara",
+                "connectEvmWallet": "Poveži Ethereum novčanik za kovanje sidara na mreži {{chain}}.",
                 "payer": "Plaća",
                 "selectOne": "Odaberi barem jednu česticu za koju ćeš iskovati sidro.",
                 "selectFirst": "Odaberi česticu prije kovanja njezina sidra.",

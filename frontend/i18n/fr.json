@@ -3715,6 +3715,7 @@
             "nft": {
                 "statusUnknown": "Ancrage pas encore vérifié.",
                 "statusMinted": "Ancrage créé sur Solana",
+                "statusMintedOn": "Ancrage créé sur {{chain}}",
                 "statusNotMinted": "Ancrage pas encore créé",
                 "statusPrompt": "Sélectionnez une parcelle pour vérifier son ancrage.",
                 "retryTooltip": "Cliquez pour vérifier à nouveau",
@@ -3788,6 +3789,8 @@
                 "title": "Créer des ancrages de parcelles",
                 "chain": "Chaîne",
                 "program": "Programme d’ancrage",
+                "registry": "Registre d’ancrages",
+                "connectEvmWallet": "Connectez un portefeuille Ethereum pour créer des ancrages sur {{chain}}.",
                 "payer": "Payé par",
                 "selectOne": "Sélectionnez au moins une parcelle pour en créer l’ancrage.",
                 "selectFirst": "Sélectionnez une parcelle avant de créer son ancrage.",

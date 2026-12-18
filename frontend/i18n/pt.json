@@ -3715,6 +3715,7 @@
             "nft": {
                 "statusUnknown": "Âncora ainda não verificada.",
                 "statusMinted": "Âncora emitida na Solana",
+                "statusMintedOn": "Âncora emitida na rede {{chain}}",
                 "statusNotMinted": "Âncora ainda não emitida",
                 "statusPrompt": "Selecione uma parcela para verificar a sua âncora.",
                 "retryTooltip": "Clique para verificar novamente",
@@ -3788,6 +3789,8 @@
                 "title": "Emitir âncoras de parcelas",
                 "chain": "Cadeia",
                 "program": "Programa de âncoras",
+                "registry": "Registo de âncoras",
+                "connectEvmWallet": "Ligue uma carteira Ethereum para emitir âncoras na rede {{chain}}.",
                 "payer": "Pago por",
                 "selectOne": "Selecione pelo menos uma parcela para emitir a sua âncora.",
                 "selectFirst": "Selecione uma parcela antes de emitir a sua âncora.",

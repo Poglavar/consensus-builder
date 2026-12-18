@@ -2044,6 +2044,7 @@
             "nft": {
                 "statusUnknown": "Anchor not checked yet.",
                 "statusMinted": "Anchor minted on Solana",
+                "statusMintedOn": "Anchor minted on {{chain}}",
                 "statusNotMinted": "No anchor minted yet",
                 "statusPrompt": "Select a parcel to check its anchor.",
                 "retryTooltip": "Click to check again",
@@ -2075,6 +2076,8 @@
                 "title": "Mint parcel anchors",
                 "chain": "Chain",
                 "program": "Anchor program",
+                "registry": "Anchor registry",
+                "connectEvmWallet": "Connect an Ethereum wallet to mint anchors on {{chain}}.",
                 "payer": "Paid by",
                 "selectOne": "Select at least one parcel to mint an anchor for.",
                 "selectFirst": "Select a parcel before minting its anchor.",

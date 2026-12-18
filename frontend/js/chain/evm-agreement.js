@@ -438,6 +438,20 @@
             return { signature: tx.hash, receipt };
         }
 
+        // The ParcelAnchor registry `chainId` lists in the address book, or null.
+        async function anchorRegistryOf(chainId) {
+            const registry = (await addressesOf(chainId)).ParcelAnchor;
+            return isEvmAddress(registry) ? registry : null;
+        }
+
+        // Whether each of `parcelIds` has an anchor on `chainId` (the parcel panel's anchor status), or
+        // null when the chain lists no registry.
+        async function anchoredOn(chainId, parcelIds) {
+            const registry = await anchorRegistryOf(chainId);
+            if (!registry) return null;
+            return (await missingFlags(await ethersLib(), chainId, registry, parcelIds)).map(flag => !flag);
+        }
+
         // missing() for `parcelIds` on the registry at `address`, read in pages.
         async function missingFlags(ethers, chainId, address, parcelIds) {
             const registry = new ethers.Contract(address, PARCEL_ANCHOR_ABI, readProvider(ethers, chainId));
@@ -460,8 +474,8 @@
             report.skipped = skipped;
             if (skipped.length) log(`input parcels that cannot be anchored: ${skipped.map(row => row.parcelId).join(', ')}`);
             if (!targets.length) return { registry: null, batches: [], report };
-            const registry = (await addressesOf(chainId)).ParcelAnchor;
-            if (!isEvmAddress(registry)) throw failure(t('agreement.chain.errors.noAnchorRegistry', 'There is no parcel anchor registry on {{chain}}, so parcel anchors cannot be minted there.', { chain: chainName(chainId) }), 'no-anchor-registry');
+            const registry = await anchorRegistryOf(chainId);
+            if (!registry) throw failure(t('agreement.chain.errors.noAnchorRegistry', 'There is no parcel anchor registry on {{chain}}, so parcel anchors cannot be minted there.', { chain: chainName(chainId) }), 'no-anchor-registry');
             const { batches, alreadyAnchored } = anchorBatches(targets, await missingFlags(ethers, chainId, registry, targets.map(target => target.anchorId)));
             report.alreadyAnchored = alreadyAnchored;
             return { registry, batches, report };
@@ -472,9 +486,9 @@
          * ParcelAnchor registry. onTotal(count) once the count is read, onProgress(done, total) per page.
          */
         async function mintedParcelIds(chainId, { onTotal = () => {}, onProgress = () => {} } = {}) {
+            const address = await anchorRegistryOf(chainId);
+            if (!address) return null;
             const ethers = await ethersLib();
-            const address = (await addressesOf(chainId)).ParcelAnchor;
-            if (!isEvmAddress(address)) return null;
             const registry = new ethers.Contract(address, PARCEL_ANCHOR_ABI, readProvider(ethers, chainId));
             const total = Number(await registry.count());
             onTotal(total);
@@ -633,21 +647,21 @@
         // The chain an anchor goes to: the wallet's when it lists a registry, else Base Sepolia.
         async function anchorChainId() {
             const current = normalizeChainId(win.walletManager?.getState?.()?.chainId);
-            if (current && isEvmAddress((await addressesOf(current)).ParcelAnchor)) return current;
+            if (current && await anchorRegistryOf(current)) return current;
             return DEFAULT_CHAIN_ID;
         }
 
         /**
-         * Anchors `parcelIds` (anchor ids, ParcelAnchor.anchorIdOf) in the ParcelAnchor registry of the
-         * wallet's chain (Base Sepolia when the wallet's chain lists none), as an agent's
-         * ugt_anchor_parcels does: parcels already anchored and ids that cannot be anchored are reported,
+         * Anchors `parcelIds` (anchor ids, ParcelAnchor.anchorIdOf) in the ParcelAnchor registry of
+         * `chainId`, else of the wallet's chain (Base Sepolia when the wallet's chain lists none), as the
+         * parcel panel's Mint anchor and an agent's ugt_anchor_parcels do: parcels already anchored and ids that cannot be anchored are reported,
          * the rest go 25 to a transaction, in one wallet approval where the wallet batches calls. The
          * registry is read back before it reports them anchored.
          * → { chainId, registry, anchored: [{ parcelId, signature }], alreadyAnchored, skipped, explorerUrl }
          */
-        async function anchor({ parcelIds, onStatus } = {}) {
+        async function anchor({ parcelIds, chainId: asked = null, onStatus } = {}) {
             const ethers = await ethersLib();
-            const chainId = await anchorChainId();
+            const chainId = normalizeChainId(asked) || await anchorChainId();
             const anchors = await inputAnchors(ethers, chainId, { inputs: { parcels: (parcelIds || []).map(parcelId => ({ parcelId })) } });
             let signature = null;
             if (anchors.batches.length) {
@@ -901,7 +915,7 @@
             throw failure(t('agreement.boost.errors.nothingToRelease', 'There are no boosts to release.'), 'nothing-to-release');
         }
 
-        return { mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet, donations, donate, refundDonations, releaseDonations, mintedParcelIds, anchor };
+        return { mint, fund, confirmAsMember, execute, cancel, expire, read, findAttestation, connectedWallet, donations, donate, refundDonations, releaseDonations, mintedParcelIds, anchor, anchoredOn, anchorRegistryOf };
     }
 
     return {

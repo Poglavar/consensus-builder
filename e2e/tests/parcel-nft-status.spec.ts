@@ -1,29 +1,69 @@
-// The parcel panel's Tools tab reads the parcel's anchor on Solana (the connected Solana wallet's
-// cluster, else devnet; the EVM ParcelNFT is retired) and links the anchor on the explorer; "Mint
-// anchor" is off once it exists. There is no Claim: parcel anchors are ownerless, so nothing is claimed.
+// The parcel panel's Tools tab reads the parcel's anchor on the reading network (the connected wallet's
+// network, else the reader's choice, Solana Devnet by default): a Solana cluster's parcel_nft program,
+// or an EVM chain's ParcelAnchor registry, which "Mint anchor" then anchors in with the Ethereum
+// wallet. It links the anchor on the explorer; "Mint anchor" is off once it exists. There is no
+// Claim: parcel anchors are ownerless, so nothing is claimed.
 import { test, expect } from '../helpers/fixtures';
 import { openCity, openParcel } from '../helpers/runtime';
 import { followLink } from '../helpers/links';
 import { connectWalletByConnectorId, injectMockEvmWallet, injectMockSolanaWallet, stubSolanaParcelMint, waitForBlockchainRuntime } from '../helpers/blockchain';
 
-test('with only an EVM wallet, the anchor status reads the Solana anchor on devnet', async ({ mockApi: page }) => {
-  const ANCHOR = '9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin';
+// The bridge's registry calls are stubbed (Base Sepolia lists no ParcelAnchor until it is deployed);
+// everything between them and the panel is the app's own.
+const REGISTRY = '0xacACacACacACacACacACacACacACacACacACacAC';
+const ANCHOR_TX = `0x${'ab'.repeat(32)}`;
+async function stubAnchorRegistry(page, { anchored }) {
+  await page.evaluate(({ registry, tx, anchored }) => {
+    const w = window as any;
+    w.__anchorReads = [];
+    w.__anchorWrites = [];
+    let isAnchored = anchored;
+    w.EvmAgreementBridge = {
+      ...w.EvmAgreementBridge,
+      anchorRegistryOf: async (chainId: string) => (chainId === '84532' ? registry : null),
+      anchoredOn: async (chainId: string, parcelIds: string[]) => { w.__anchorReads.push({ chainId, parcelIds }); return parcelIds.map(() => isAnchored); },
+      anchor: async ({ parcelIds, chainId }: { parcelIds: string[], chainId: string }) => {
+        w.__anchorWrites.push({ chainId, parcelIds });
+        isAnchored = true;
+        return { chainId, registry, anchored: parcelIds.map(parcelId => ({ parcelId, signature: tx })), alreadyAnchored: [], skipped: [], explorerUrl: null };
+      }
+    };
+  }, { registry: REGISTRY, tx: ANCHOR_TX, anchored });
+}
+
+test('with an Ethereum wallet on Base Sepolia, the anchor status reads its registry and Mint anchor anchors there', async ({ mockApi: page }) => {
   await injectMockEvmWallet(page, { chainIdHex: '0x14a34', walletKind: 'metamask' });
   await openCity(page);
   await connectWalletByConnectorId(page, 'metamask');
-  // Only the read is stubbed: the anchor is looked up on Solana devnet with no Solana wallet.
-  await page.evaluate(anchor => {
-    const w = window as any;
-    w.__anchorReads = [];
-    w.SolanaChainDataLoader.getParcelMintStatus = async (parcelId: string, programId: string, cluster: string) => {
-      w.__anchorReads.push({ parcelId, programId, cluster });
-      return { minted: true, tokenId: anchor };
-    };
-  }, ANCHOR);
+  await stubAnchorRegistry(page, { anchored: false });
   await openParcel(page, 'tools');
   const status = page.locator('#parcelMintStatus');
-  await followLink(page, status.getByRole('link', { name: 'Anchor minted on Solana' }), `https://explorer.solana.com/address/${ANCHOR}?cluster=devnet`);
-  expect(await page.evaluate(() => (window as any).__anchorReads.map((read: any) => read.cluster))).toContain('devnet');
+  await expect(status.getByRole('button', { name: 'No anchor minted yet' })).toBeVisible();
+  const reads = await page.evaluate(() => (window as any).__anchorReads);
+  expect(reads.at(-1).chainId).toBe('84532');
+  const parcelId = reads.at(-1).parcelIds[0];
+
+  await page.locator('#mintAndClaimButton').click();
+  const dialog = page.locator('.parcel-mint-modal');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('Base Sepolia');
+  await expect(dialog.getByText('Anchor registry')).toBeVisible();
+  await expect(dialog.getByRole('link', { name: REGISTRY })).toHaveAttribute('href', `https://sepolia.basescan.org/address/${REGISTRY}`);
+  await dialog.getByRole('button', { name: 'Mint anchor', exact: true }).click();
+  const success = page.locator('#parcel-mint-success-modal');
+  await expect(success).toContainText('The parcel’s anchor is minted.');
+  await expect(success.getByRole('link', { name: 'View on explorer' })).toHaveAttribute('href', `https://sepolia.basescan.org/tx/${ANCHOR_TX}`);
+  expect(await page.evaluate(() => (window as any).__anchorWrites)).toEqual([{ chainId: '84532', parcelIds: [parcelId] }]);
+});
+
+test('with an Ethereum wallet, an anchored parcel links its chain\'s registry and anchoring is off', async ({ mockApi: page }) => {
+  await injectMockEvmWallet(page, { chainIdHex: '0x14a34', walletKind: 'metamask' });
+  await openCity(page);
+  await connectWalletByConnectorId(page, 'metamask');
+  await stubAnchorRegistry(page, { anchored: true });
+  await openParcel(page, 'tools');
+  const status = page.locator('#parcelMintStatus');
+  await followLink(page, status.getByRole('link', { name: 'Anchor minted on Base Sepolia' }), `https://sepolia.basescan.org/address/${REGISTRY}`);
   await expect(page.locator('#mintAndClaimButton')).toBeDisabled();
 });
 

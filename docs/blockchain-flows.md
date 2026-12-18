@@ -207,8 +207,9 @@ EVM chain the anchors are `anchorBatch` calls on the chain's `ParcelAnchor` (25 
 already anchored skipped) sent with the create as one EIP-5792 batch where the wallet batches calls,
 else as transactions of their own before it (`chain/evm-agreement.js` `inputAnchors`); a chain whose
 `addresses.json` entry lists no `ParcelAnchor` refuses the mint (`no-anchor-registry`). An agent
-anchors there with `ugt_anchor_parcels` and a `chainId` (the bridge's `anchor`); the parcel panel's
-"Mint anchor" still anchors on Solana whichever wallet is connected. The anchor PDA is seeded by the
+anchors there with `ugt_anchor_parcels` and a `chainId`, and the parcel panel's "Mint anchor" on an
+EVM reading network with the connected Ethereum wallet (both through the bridge's `anchor`). The
+anchor PDA is seeded by the
 id's sha256, so ids longer than one 32-byte seed (Kazakh and other source ids) are anchored too. An anchor's URI is the parcel's page
 (`https://urbangametheory.xyz/parcel/<anchor id>`), so anchoring pins nothing. To build: the
 checklist's `k/N` display.
@@ -295,9 +296,10 @@ the current agreement model):
   registry (`blockchain/contracts/ParcelAnchor.sol`, deployed with the Agreement contract and reused
   across its redeploys): an EVM agreement's mint anchors its input parcels there, and the
   minted-anchors layer reads it, and an agent anchors there with `ugt_anchor_parcels` and a
-  `chainId`. The parcel panel's anchor status and "Mint anchor" still read and mint on Solana
-  whichever wallet is connected (port step 6.2), and an EVM wallet lists no parcels in its agent
-  profile.
+  `chainId`. The parcel panel reads and mints the anchor on the reading network (the connected
+  wallet's network, else the reader's choice, Solana Devnet by default), as the minted-anchors layer
+  reads it. Still on Solana only: the parcel history's anchor, and the parcels an agent profile lists
+  (an EVM wallet lists none).
 
 Programs and contracts that reach a mainnet are immutable and open source (decision of 2026-10-09),
 so every account layout above is final at that deploy; devnet and testnet carry the iteration.
@@ -379,8 +381,11 @@ mock API and a local validator), then docs and the vocabulary entries it changes
       1. The registry, its deploy beside the Agreement contract, the agreement mint's anchors and the
          minted-anchors layer. Built; anchored and minted against the registry on anvil, batched and
          one transaction at a time (`backend/test/evm-agreement-anvil.test.js`).
-      2. The parcel panel's anchor status and "Mint anchor" on the connected wallet's chain, and the
-         parcel history's anchor on EVM.
+      2. The parcel panel's anchor status and "Mint anchor" on the reading network, an EVM chain's
+         registry through the bridge (`parcels/blockchain.js` `resolveParcelClaimContext`,
+         `parcels/ui/claim.js`). Built; `e2e/tests/parcel-nft-status.spec.ts`.
+      3. The parcel history's anchor and the agent profile's anchored parcels on EVM (the registry's
+         `anchoredBy`).
    7. Agent and MCP tools (`ugt_mint_agreement` with a chain id). Built: an agreement whose sponsor is
       an EVM address is proposed, minted (`wei`, `chainId`), read, funded (`targetWei`), executed,
       expired, cancelled, confirmed as a lens member and refunded through the same tools, which run

@@ -2067,6 +2067,7 @@
             "nft": {
                 "statusUnknown": "Ancla aún no comprobada.",
                 "statusMinted": "Ancla acuñada en Solana",
+                "statusMintedOn": "Ancla acuñada en {{chain}}",
                 "statusNotMinted": "Aún no se ha acuñado el ancla",
                 "statusPrompt": "Selecciona una parcela para comprobar su ancla.",
                 "retryTooltip": "Haz clic para comprobar de nuevo",
@@ -2098,6 +2099,8 @@
                 "title": "Acuñar anclas de parcelas",
                 "chain": "Cadena",
                 "program": "Programa de anclas",
+                "registry": "Registro de anclas",
+                "connectEvmWallet": "Conecta una billetera de Ethereum para acuñar anclas en {{chain}}.",
                 "payer": "Pagado por",
                 "selectOne": "Selecciona al menos una parcela para acuñar su ancla.",
                 "selectFirst": "Selecciona una parcela antes de acuñar su ancla.",

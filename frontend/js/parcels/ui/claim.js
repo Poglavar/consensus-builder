@@ -51,18 +51,24 @@
         return text.toLowerCase() === 'hardhat' ? 'localhost' : text;
     }
 
-    // Parcel anchors live on Solana only (parcels/blockchain.js resolveParcelClaimContext).
-    function getParcelExplorerBaseUrl(chainId, chainSlug) {
+    // Anchors are read on the reading network (parcels/blockchain.js resolveParcelClaimContext): a
+    // Solana cluster, or an EVM chain whose explorer the EVM bridge names.
+    const isSolanaChain = (chainId, chainSlug) => {
         const normalizedId = chainId !== undefined && chainId !== null ? chainId.toString() : '';
         const slug = chainSlug ? chainSlug.toString().toLowerCase() : '';
-        return normalizedId === 'solana' || normalizedId.startsWith('solana-') || slug.startsWith('solana-')
-            ? 'https://explorer.solana.com'
-            : null;
+        return normalizedId === 'solana' || normalizedId.startsWith('solana-') || slug.startsWith('solana-');
+    };
+    function getParcelExplorerBaseUrl(chainId, chainSlug) {
+        if (isSolanaChain(chainId, chainSlug)) return 'https://explorer.solana.com';
+        const chains = global.EvmAgreementBridge && global.EvmAgreementBridge.CHAINS;
+        const chain = chains && chainId !== undefined && chainId !== null ? chains[String(chainId)] : null;
+        return (chain && chain.explorer) || null;
     }
 
-    // The anchor account of a minted parcel on the Solana explorer.
+    // The anchor account of a minted parcel on the Solana explorer (an EVM anchor is an entry of its
+    // chain's registry, linked by the registry's address).
     function buildParcelNftExplorerUrl({ chainId, chainSlug, tokenId } = {}) {
-        if (tokenId === undefined || tokenId === null) return null;
+        if (tokenId === undefined || tokenId === null || !isSolanaChain(chainId, chainSlug)) return null;
         const base = getParcelExplorerBaseUrl(chainId, chainSlug);
         const tokenValue = toStringSafe(tokenId);
         if (!base || !tokenValue) return null;
@@ -88,8 +94,11 @@
     }
 
     // Anchors are minted from a Solana wallet.
+    // A wallet that mints on the reading network: an Ethereum wallet on an EVM chain, else a Solana one.
     function isWalletConnected() {
-        const walletManager = global.solanaWalletManager;
+        const reading = global.ReadingNetwork;
+        const evm = Boolean(reading && reading.kind(reading.get()) === 'evm');
+        const walletManager = evm ? global.walletManager : global.solanaWalletManager;
         const walletState = walletManager && typeof walletManager.getState === 'function' ? walletManager.getState() : null;
         const accounts = walletState && Array.isArray(walletState.accounts) ? walletState.accounts : [];
         return Boolean(walletState && walletState.status === 'connected' && accounts.length > 0);
@@ -287,12 +296,17 @@
         const displayChain = formatChainLabel(result.chainSlug);
 
         if (result.minted) {
-            const messageText = tParcel('panel.parcel.nft.statusMinted', {}, 'Anchor minted on Solana');
-            const explorerUrl = buildParcelNftExplorerUrl({
-                chainId: result.chainId,
-                chainSlug: result.chainSlug,
-                tokenId: result.tokenId
-            });
+            const evm = result.chainType === 'evm';
+            const messageText = evm
+                ? tParcel('panel.parcel.nft.statusMintedOn', { chain: displayChain }, `Anchor minted on ${displayChain}`)
+                : tParcel('panel.parcel.nft.statusMinted', {}, 'Anchor minted on Solana');
+            const explorerUrl = evm
+                ? buildExplorerAddressUrl({ chainId: result.chainId, chainSlug: result.chainSlug, address: result.contractAddress })
+                : buildParcelNftExplorerUrl({
+                    chainId: result.chainId,
+                    chainSlug: result.chainSlug,
+                    tokenId: result.tokenId
+                });
             let messageContent = messageText;
             if (explorerUrl) {
                 const link = global.document ? global.document.createElement('a') : null;
@@ -323,11 +337,19 @@
 
     async function fetchParcelMintStatus(parcelId, claimContext = null) {
         const context = claimContext || await resolveParcelClaimContext();
+        const where = { chainId: context.chainId, chainSlug: context.chainSlug, chainType: context.chainType, contractAddress: context.contractAddress };
+        if (context.chainType === 'evm') {
+            // The chain's ParcelAnchor registry (chain/evm-agreement.js); no registry is no answer.
+            const anchored = context.contractAddress && global.EvmAgreementBridge
+                ? await global.EvmAgreementBridge.anchoredOn(context.chainId, [parcelId])
+                : null;
+            if (!anchored) throw Object.assign(new Error(tParcel('agreement.chain.errors.noAnchorRegistry', { chain: context.chainSlug }, `There is no parcel anchor registry on ${context.chainSlug}, so parcel anchors cannot be minted there.`)), { code: 'no-anchor-registry' });
+            return anchored[0] ? { minted: true, tokenId: null, ...where } : { minted: false, ...where };
+        }
         const loader = global.SolanaChainDataLoader;
-        if (!context.contractAddress) throw new Error(tParcel('panel.parcel.anchorDialog.noProgram', {}, 'The parcel anchor program is not configured for this chain.'));
+        if (!context.contractAddress) throw Object.assign(new Error(tParcel('panel.parcel.anchorDialog.noProgram', {}, 'The parcel anchor program is not configured for this chain.')), { code: 'no-anchor-registry' });
         if (!loader) throw new Error('Solana chain data loader not available.');
         const result = await loader.getParcelMintStatus(parcelId, context.contractAddress, context.cluster, { forceRefresh: true });
-        const where = { chainId: context.chainId, chainSlug: context.chainSlug, contractAddress: context.contractAddress };
         return result.minted ? { minted: true, tokenId: result.tokenId, ...where } : { minted: false, ...where };
     }
 
@@ -404,7 +426,11 @@
                 }
                 return result;
             } catch (error) {
-                if (currentParcelMintStatusParcelId === parcelId) {
+                if (currentParcelMintStatusParcelId === parcelId && error?.code === 'no-anchor-registry') {
+                    // Nothing to retry: the chain has no anchors to read or mint.
+                    setParcelMintStatusIndicator(error.message, 'neutral');
+                    currentParcelMintStatusCache = null;
+                } else if (currentParcelMintStatusParcelId === parcelId) {
                     if (typeof console !== 'undefined' && typeof console.warn === 'function') {
                         console.warn('Parcel anchor status check failed:', error);
                     }
@@ -874,7 +900,8 @@
         if (!address) return null;
         const base = getParcelExplorerBaseUrl(chainId, chainSlug);
         if (!base) return null;
-        const cid = (chainId || chainSlug || '').toString();
+        // The cluster is in the slug (solana-<cluster>); a Solana chainId is just 'solana'.
+        const cid = (chainSlug || chainId || '').toString();
         if (cid.startsWith('solana')) {
             const cluster = cid.replace(/^solana-?/, '') || 'devnet';
             const suffix = cluster !== 'mainnet-beta' ? `?cluster=${cluster}` : '';
@@ -887,7 +914,7 @@
         if (!txHash) return null;
         const base = getParcelExplorerBaseUrl(chainId, chainSlug);
         if (!base) return null;
-        const cid = (chainId || chainSlug || '').toString();
+        const cid = (chainSlug || chainId || '').toString();
         if (cid.startsWith('solana')) {
             const cluster = cid.replace(/^solana-?/, '') || 'devnet';
             const suffix = cluster !== 'mainnet-beta' ? `?cluster=${cluster}` : '';
@@ -896,7 +923,7 @@
         return `${base}/tx/${encodeURIComponent(txHash)}`;
     }
 
-    async function buildParcelMintModal({ parcels, chainSlug, chainId, contractAddress, ownerAddress, onConfirm, onExit }) {
+    async function buildParcelMintModal({ parcels, chainSlug, chainId, chainType = 'solana', contractAddress, ownerAddress, onConfirm, onExit }) {
         removeParcelMintModal('replace');
         parcelMintModalOnExit = typeof onExit === 'function' ? onExit : null;
 
@@ -910,8 +937,10 @@
         const displayChain = chainSlug ? `${String(chainSlug).charAt(0).toUpperCase()}${String(chainSlug).slice(1)}` : 'unknown';
         const metaList = [
             { label: tParcel('panel.parcel.anchorDialog.chain', {}, 'Chain'), value: displayChain },
-            { label: tParcel('panel.parcel.anchorDialog.program', {}, 'Anchor program'), value: contractAddress || 'n/a', monospace: true, url: buildExplorerAddressUrl({ chainId, chainSlug, address: contractAddress }) },
-            // The wallet pays the rent of each anchor; it does not become an owner.
+            chainType === 'evm'
+                ? { label: tParcel('panel.parcel.anchorDialog.registry', {}, 'Anchor registry'), value: contractAddress || 'n/a', monospace: true, url: buildExplorerAddressUrl({ chainId, chainSlug, address: contractAddress }) }
+                : { label: tParcel('panel.parcel.anchorDialog.program', {}, 'Anchor program'), value: contractAddress || 'n/a', monospace: true, url: buildExplorerAddressUrl({ chainId, chainSlug, address: contractAddress }) },
+            // The wallet pays the rent (on EVM, the gas) of each anchor; it does not become an owner.
             { label: tParcel('panel.parcel.anchorDialog.payer', {}, 'Paid by'), value: ownerAddress || 'n/a', monospace: true, url: buildExplorerAddressUrl({ chainId, chainSlug, address: ownerAddress }) }
         ];
         metaList.forEach((item) => {
@@ -1204,8 +1233,13 @@
                 return;
             }
 
-            // Anchors are minted on Solana only (the EVM ParcelNFT is retired; EVM anchors return with
-            // ParcelAnchor, port step 6).
+            // Anchors are minted on the reading network, where the status line reads them: an EVM
+            // chain's ParcelAnchor registry with the connected Ethereum wallet, else Solana.
+            const claimContext = await resolveParcelClaimContext();
+            if (claimContext.chainType === 'evm') {
+                await openEvmParcelMintModal(parcels, claimContext, options);
+                return;
+            }
             const solanaWalletManager = global.solanaWalletManager;
             const solanaState = solanaWalletManager && typeof solanaWalletManager.getState === 'function' ? solanaWalletManager.getState() : null;
             const isSolanaConnected = solanaState && solanaState.status === 'connected' && Array.isArray(solanaState.accounts) && solanaState.accounts.length > 0;
@@ -1251,6 +1285,47 @@
         }
     }
 
+    // The Mint anchor dialog on an EVM chain: the connected Ethereum wallet anchors the selected parcels in
+    // the chain's ParcelAnchor registry through the EVM bridge (25 a transaction, in one wallet approval
+    // where the wallet batches calls; parcels already anchored cost nothing).
+    async function openEvmParcelMintModal(parcels, context, options) {
+        const chain = context.chainSlug;
+        const evmState = global.walletManager && typeof global.walletManager.getState === 'function' ? global.walletManager.getState() : null;
+        const ownerAddress = evmState && evmState.status === 'connected' && Array.isArray(evmState.accounts) ? evmState.accounts[0] : null;
+        if (!ownerAddress || !global.EvmAgreementBridge) {
+            throw new Error(tParcel('panel.parcel.anchorDialog.connectEvmWallet', { chain }, `Connect an Ethereum wallet to mint anchors on ${chain}.`));
+        }
+        if (!context.contractAddress) {
+            throw new Error(tParcel('agreement.chain.errors.noAnchorRegistry', { chain }, `There is no parcel anchor registry on ${chain}, so parcel anchors cannot be minted there.`));
+        }
+        await buildParcelMintModal({
+            parcels,
+            chainSlug: chain,
+            chainId: context.chainId,
+            chainType: 'evm',
+            contractAddress: context.contractAddress,
+            ownerAddress,
+            onExit: typeof options.onExit === 'function' ? options.onExit : null,
+            onConfirm: async ({ parcels: selectedParcels, setBusy, statusEl }) => {
+                const onStatus = status => {
+                    if (status.state !== 'anchoring' || !statusEl) return;
+                    const { done, total } = status.detail;
+                    statusEl.textContent = tParcel('panel.parcel.anchorDialog.progress', { done, total }, `Minting anchors: ${done} of ${total}…`);
+                };
+                try {
+                    const result = await global.EvmAgreementBridge.anchor({ parcelIds: selectedParcels.map(p => p.parcelId), chainId: context.chainId, onStatus });
+                    setBusy(false);
+                    const transactions = [...new Set(result.anchored.map(row => row.signature).filter(Boolean))].map(txHash => ({ txHash }));
+                    return { mintedParcelIds: [...result.anchored.map(row => row.parcelId), ...result.alreadyAnchored], transactions, chainId: context.chainId, skipped: result.skipped };
+                } catch (err) {
+                    console.error(`[${new Date().toISOString()}] EVM parcel anchoring failed on ${chain}`, err);
+                    setBusy(false, err?.message || tParcel('panel.parcel.anchorDialog.failed', {}, 'Minting failed. Please try again.'));
+                    return { mintedParcelIds: [], statusMessage: err?.message };
+                }
+            }
+        });
+    }
+
     const deriveParcelIdentifier = global.Parcels?.blockchain?.deriveParcelIdentifier || global.deriveParcelIdentifier;
     const resolveParcelClaimContext = global.Parcels?.blockchain?.resolveParcelClaimContext || global.resolveParcelClaimContext;
 
@@ -1286,6 +1361,14 @@
     if (typeof global.addEventListener === 'function') {
         global.addEventListener('i18n:translationsLoaded', handleToolsTabLanguageChange);
         global.addEventListener('cityChanged', localizeToolsTab);
+    }
+    // The anchor is read on the reading network: a change of network reads it again.
+    if (global.document && typeof global.document.addEventListener === 'function') {
+        global.document.addEventListener('cb:readingnetwork', () => {
+            const toolsTab = global.document.getElementById('tools-tab');
+            if (toolsTab && !toolsTab.hidden) triggerParcelToolsTabActivated(true);
+            else resetParcelMintStatusState();
+        });
     }
     if (global.document && typeof global.document.addEventListener === 'function') {
         if (global.document.readyState === 'loading') {
