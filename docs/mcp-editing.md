@@ -22,6 +22,15 @@ Use the selected `marketAddress` for `ugt_buy_agreement_shares_on_account`,
 its configured keypair and spending limit. The hosted catalogue can be read without a signer.
 [Funded market terms and settlement](lmsr-market.md)
 
+An agreement minted on an EVM chain has one market, the one its agreement panel's Bet opens: the same
+tools take it by `agreementCid`, with no `marketAddress`, signed with `UGT_AGENT_EVM_PRIVATE_KEY`
+through the panel's EVM bridge. Its sponsor opens it with `liquidityUsdc` alone (it closes at the
+agreement's deadline, and what opening takes, ceil(b × ln 2), stays within the per-action USDC cap); a
+buy takes as many shares as `amountUsdc` buys, never costing more; a sale is held to the market maker's
+quote; anyone settles it once the agreement has ended; a claim pays both of the wallet's sides; the
+sponsor reclaims the rest once. `ugt_get_agreement` answers its `market` (chance of YES, and the agent's
+positions). It is not in `ugt_markets`, which lists the index's Solana markets.
+
 ## Chain steps a person takes with a wallet
 
 Everything a person signs in the app has a local signing tool, signed with the agent's own key behind

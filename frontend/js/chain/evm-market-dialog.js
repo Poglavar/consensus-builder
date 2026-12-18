@@ -140,8 +140,7 @@
 
         function describeFunding() {
             const b = View.parseUsdc(liquidity.input.value);
-            // fundingFor(b) = ceil(b · ln 2), as AgreementMarkets takes it (README-agreement-markets.md).
-            fundingLine.textContent = b ? t('agreement.market.funding', 'Opening takes {{amount}} from your wallet; what is left after settlement comes back to you.', { amount: usdc((b * 693147180559945309n + 10n ** 18n - 1n) / 10n ** 18n) }) : '';
+            fundingLine.textContent = b ? t('agreement.market.funding', 'Opening takes {{amount}} from your wallet. After settlement, what the market holds beyond the winners’ payouts comes back to you.', { amount: usdc(View.fundingFor(b)) }) : '';
         }
 
         function render() {

@@ -33,6 +33,14 @@ const amountUsdc = z.string().regex(/^\d+(\.\d{1,6})?$/).describe('Exact devnet 
 const shares = z.string().regex(/^\d+(\.\d{1,6})?$/).describe('Share quantity with up to six decimal places, for example "0.05"');
 const confirmation = z.literal(true).describe('Explicitly authorize this write, paid or signed devnet action');
 const pubkey = z.string().regex(BASE58_KEY).describe('base58 Solana public key');
+// A market tool's market: an agreement's own by its CID (an EVM agreement has one market, on its chain),
+// or a Solana agreement account's selected market.
+const marketAddress = z.string().regex(BASE58_KEY).optional()
+    .describe('Solana: the market address from ugt_markets (required there). An agreement on an EVM chain has one market: omit it');
+const marketAgreement = {
+    agreementCid: agreementCid.optional().describe('Agreement CID: its market on the agreement\'s own chain (EVM or Solana). Give this or agreementAccount'),
+    agreementAccount: agreementAccount.optional().describe('Solana agreement account (PDA). Give this or agreementCid')
+};
 const recipeHash = z.string().regex(/^(sha256:)?[0-9a-fA-F]{64}$/).describe('Committed 32-byte external-market recipe hash');
 const design = z.object({ schema: z.literal('design/v1') }).passthrough()
     .describe('A design/v1 object exactly as the app publishes it: schema, goal, title, description, author, city, site, toleranceM, geometry, origin, authoredAt (each present, null when empty) and one payload (roadProposal, buildingProposal, structureProposal or parcelLayout). JSON Schema: ugt_help({topic:"schemas/design"}) → schema.$defs.design');
@@ -210,14 +218,14 @@ export function createUrbanGameTheoryMcpServer({ mode = 'local', env = process.e
     server.registerTool('ugt_chain_agreements', { description: 'Discover agreement program accounts directly from Solana devnet without the UGT API. Returns CIDs, status, escrow, lens members, threshold, confirmations and any contribution target. The RPC reads the bounded agreement program; output is capped.', inputSchema: z.object({ limit: z.number().int().min(1).max(100).default(20) }), annotations: READ_ONLY }, handler(args => actions.listChainAgreements(args)));
     server.registerTool('ugt_chain_agreement', { description: 'Read and validate an agreement account directly from Solana devnet, with the UGT API offline.', inputSchema: z.object({ agreementAccount }), annotations: READ_ONLY }, handler(args => actions.getChainAgreement(args)));
     server.registerTool('ugt_open_agreement_market', {
-        description: 'Open a devnet USDC market as the signing wallet. Choose the closing Unix second and LMSR liquidity b in USDC. The USDC seed is rounded up from b × ln(2) and uses the operator spending cap. For public-record questions supply a supported tuple, evidence schema and credential. The verifier is trustedAttester, which must be one of the agreement\'s lens members (default: its first). The sponsor and every lens member are insiders who cannot trade.',
-        inputSchema: z.object({ agreementAccount, liquidityUsdc: amountUsdc, closesAt: z.number().int().positive(),
+        description: 'Open a devnet USDC market as the signing wallet. Choose the closing Unix second and LMSR liquidity b in USDC. The USDC seed is rounded up from b × ln(2) and uses the operator spending cap. For public-record questions supply a supported tuple, evidence schema and credential. The verifier is trustedAttester, which must be one of the agreement\'s lens members (default: its first). The sponsor and every lens member are insiders who cannot trade. An agreement on an EVM chain (by agreementCid) has one market, opened by its sponsor and closing at its deadline: give only liquidityUsdc; what opening takes, ceil(b × ln 2), stays within the spending cap, and there no wallet is an insider.',
+        inputSchema: z.object({ ...marketAgreement, liquidityUsdc: amountUsdc, closesAt: z.number().int().positive().optional().describe('Solana: the closing Unix second (required there). An EVM agreement\'s market closes at its deadline: omit it'),
             external: z.object({ tuple: z.object({ milestone: z.enum(['adopted','permitted','built']), deadline: z.string(),
                 subject: z.object({ jurisdiction: z.string(), authority: z.string(), label: z.string(), parcelIds: z.array(z.string()).min(1) }), evidence: z.record(z.string(), z.unknown()) }),
                 credential: pubkey, schema: pubkey }).optional(), trustedAttester: pubkey.optional(), confirm: confirmation }), annotations: PAID_IDEMPOTENT
     }, handler(args => actions.openMarket(args)));
     server.registerTool('ugt_buy_agreement_shares_on_account', { description: 'Buy shares on the selected agreement market within a devnet USDC budget.', inputSchema: z.object({ agreementAccount, marketAddress: pubkey, side: z.enum(['yes', 'no']), amountUsdc, confirm: confirmation }), annotations: PAID_NON_IDEMPOTENT }, handler(args => actions.betOnAccount(args)));
-    server.registerTool('ugt_sell_agreement_shares', { description: 'Sell a fixed share quantity from your position on the selected market. The quote sets the minimum return; local signing applies.', inputSchema: z.object({ agreementCid, marketAddress: pubkey, side: z.enum(['yes', 'no']), shares, confirm: confirmation }), annotations: PAID_NON_IDEMPOTENT }, handler(args => actions.sellAgreementSharesOnAgreement(args)));
+    server.registerTool('ugt_sell_agreement_shares', { description: 'Sell a fixed share quantity from your position on the selected market. The quote sets the minimum return; local signing applies. On an EVM chain the quote is the agreement\'s market maker\'s own, and shares, position and proceeds come back in USDC base units.', inputSchema: z.object({ agreementCid, marketAddress, side: z.enum(['yes', 'no']), shares, confirm: confirmation }), annotations: PAID_NON_IDEMPOTENT }, handler(args => actions.sellAgreementSharesOnAgreement(args)));
     server.registerTool('ugt_mint_agreement', {
         title: 'Mint a binding agreement as its sponsor',
         description: 'Create a binding owner or investor crowdfunding agreement account on devnet with UGT_AGENT_KEYPAIR, which must be the agreement sponsor. The account commits the CID, the lens members and threshold, the deadline and, for crowdfunding, the devnet-USDC funding target the program confirms itself; the agreement program counts only those members\' decisions. The index reads back those exact published terms before recording it. Crowdfunding donations remain in the existing USDC donation escrow and are not sent by minting. Before signing, the server pins the agreement, its plan and its designs on IPFS (or, when it cannot and UGT_PINATA_JWT is set, this agent pins them with that Pinata key), and the pinning provider must confirm each CID; otherwise nothing is signed. Every input parcel is then anchored (as ugt_anchor_parcels does; existing anchors cost nothing, an id longer than 256 bytes is reported in inputAnchors.skipped) before the account is created. Repeating it signs nothing new. An agreement whose sponsor is an EVM address is created instead on the Agreement contract of chainId (Base Sepolia by default) with UGT_AGENT_EVM_PRIVATE_KEY, which must be that sponsor: give wei (the escrow execution requires, "0" for crowdfunding, whose USDC contributions the contract holds) instead of lamports; the input parcels are anchored in that chain\'s ParcelAnchor registry, in transactions of 25 before the create.',
@@ -234,14 +242,14 @@ export function createUrbanGameTheoryMcpServer({ mode = 'local', env = process.e
 
     server.registerTool('ugt_bet_on_agreement', {
         title: 'Buy agreement market shares',
-        description: 'Buy YES or NO at the price of the selected funded market.',
-        inputSchema: z.object({ agreementCid, marketAddress: pubkey, side: z.enum(['yes', 'no']), amountUsdc, confirm: confirmation }),
+        description: 'Buy YES or NO at the price of the selected funded market. On an EVM chain: as many shares of the agreement\'s one market as amountUsdc buys, never costing more.',
+        inputSchema: z.object({ agreementCid, marketAddress, side: z.enum(['yes', 'no']), amountUsdc, confirm: confirmation }),
         annotations: PAID_NON_IDEMPOTENT
     }, handler(args => actions.betOnAgreement(args)));
     server.registerTool('ugt_buy_agreement_shares', {
         title: 'Buy agreement market shares',
-        description: 'Buy shares on a selected agreement market with a devnet USDC budget.',
-        inputSchema: z.object({ agreementCid, marketAddress: pubkey, side: z.enum(['yes', 'no']), amountUsdc, confirm: confirmation }),
+        description: 'Buy shares on a selected agreement market with a devnet USDC budget (on an EVM chain, the agreement\'s one market in that chain\'s test USDC).',
+        inputSchema: z.object({ agreementCid, marketAddress, side: z.enum(['yes', 'no']), amountUsdc, confirm: confirmation }),
         annotations: PAID_NON_IDEMPOTENT
     }, handler(args => actions.buyAgreementSharesOnAgreement(args)));
 
@@ -315,21 +323,21 @@ export function createUrbanGameTheoryMcpServer({ mode = 'local', env = process.e
 
     server.registerTool('ugt_resolve_market', {
         title: 'Resolve an agreement market',
-        description: 'Settle this market. External questions accept up to two attestation accounts. A pending proposal can be challenged with one attestation or finalized after its window.',
-        inputSchema: z.object({ agreementAccount, marketAddress: pubkey, evidence: z.array(pubkey).max(2).optional(), confirm: confirmation }), annotations: PAID_IDEMPOTENT
+        description: 'Settle this market. External questions accept up to two attestation accounts. A pending proposal can be challenged with one attestation or finalized after its window. An EVM agreement\'s market settles from the agreement\'s status once it has ended (expiring it first past its deadline), with no evidence.',
+        inputSchema: z.object({ ...marketAgreement, marketAddress, evidence: z.array(pubkey).max(2).optional(), confirm: confirmation }), annotations: PAID_IDEMPOTENT
     }, handler(args => actions.resolve(args)));
 
     server.registerTool('ugt_claim_market', {
         title: 'Claim market winnings',
-        description: 'Claim the payout on this wallet’s position in the selected market.',
-        inputSchema: z.object({ agreementAccount, marketAddress: pubkey, side: z.enum(['yes', 'no']), confirm: confirmation }),
+        description: 'Claim the payout on this wallet’s position in the selected market. An EVM agreement\'s market pays both of the wallet\'s sides at once.',
+        inputSchema: z.object({ ...marketAgreement, marketAddress, side: z.enum(['yes', 'no']).optional().describe('Solana: the side to claim (required there); an EVM market takes none'), confirm: confirmation }),
         annotations: PAID_IDEMPOTENT
     }, handler(args => actions.claim(args)));
 
     server.registerTool('ugt_reclaim_market_seed', {
         title: 'Take back a market stake',
-        description: 'As the wallet that opened the selected market: once it is resolved, take back what its payouts leave of the LMSR seed (reclaim_seed): the vault less what unclaimed winning positions are still owed. Nothing left signs nothing.',
-        inputSchema: z.object({ agreementAccount, marketAddress: pubkey, confirm: confirmation }),
+        description: 'As the wallet that opened the selected market: once it is resolved, take back what its payouts leave of the LMSR seed (reclaim_seed): the vault less what unclaimed winning positions are still owed. Nothing left signs nothing. On an EVM chain the agreement\'s sponsor takes back what the market holds beyond the winners\' payouts, once.',
+        inputSchema: z.object({ ...marketAgreement, marketAddress, confirm: confirmation }),
         annotations: PAID_IDEMPOTENT
     }, handler(args => actions.reclaimSeed(args)));
 

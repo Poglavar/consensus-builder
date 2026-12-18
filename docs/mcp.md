@@ -122,7 +122,9 @@ Read the exact list and schemas from `ugt_capabilities` and `ugt_help`. The grou
   fulfil, resolve, claim, external markets, ownership requests, chain reads from Solana, and
   `ugt_buy_verified_fact` (x402; hosted returns the challenge through `ugt_inspect_verified_fact`).
   They need `UGT_MCP_LIVE=1`, `confirm: true`, the `UGT_MCP_MAX_USDC_PER_ACTION` cap for USDC actions,
-  and the `UGT_MCP_MAX_LAMPORTS_PER_ACTION` cap (default `10000000` lamports) for SOL actions.
+  and the `UGT_MCP_MAX_LAMPORTS_PER_ACTION` cap (default `10000000` lamports) for SOL actions. An
+  agreement on an EVM chain is minted, funded, settled and its market traded by its CID with
+  `UGT_AGENT_EVM_PRIVATE_KEY` ([mcp-editing.md](mcp-editing.md#agreement-prediction-markets)).
 
 ### Approval links
 

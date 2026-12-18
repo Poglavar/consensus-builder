@@ -251,7 +251,14 @@ describe('Urban Game Theory MCP server', () => {
         expect(Object.keys(mint.properties)).toEqual(['agreementCid', 'lamports', 'wei', 'chainId', 'confirm']);
         expect([...mint.required].sort()).toEqual(['agreementCid', 'confirm']);
         expect(Object.keys(byName.ugt_bet_on_agreement.inputSchema.properties)).toEqual(['agreementCid', 'marketAddress', 'side', 'amountUsdc', 'confirm']);
-        expect(byName.ugt_open_agreement_market.inputSchema.required).toEqual(expect.arrayContaining(['agreementAccount', 'liquidityUsdc', 'closesAt', 'confirm']));
+        // A market by its agreement's CID (EVM or Solana) or a Solana account; closesAt and the market only on Solana.
+        expect(byName.ugt_open_agreement_market.inputSchema.required).toEqual(['liquidityUsdc', 'confirm']);
+        expect(Object.keys(byName.ugt_open_agreement_market.inputSchema.properties)).toEqual(expect.arrayContaining(['agreementCid', 'agreementAccount', 'closesAt']));
+        for (const name of ['ugt_resolve_market', 'ugt_claim_market', 'ugt_reclaim_market_seed']) {
+            expect(byName[name].inputSchema.required, name).toEqual(['confirm']);
+            expect(Object.keys(byName[name].inputSchema.properties), name).toEqual(expect.arrayContaining(['agreementCid', 'agreementAccount', 'marketAddress']));
+        }
+        expect(byName.ugt_bet_on_agreement.inputSchema.required).toEqual(['agreementCid', 'side', 'amountUsdc', 'confirm']);
         expect(byName.ugt_bet_on_agreement.inputSchema.properties.side.enum).toEqual(['yes', 'no']);
         expect(Object.keys(byName.ugt_propose_agreement.inputSchema.properties)).toEqual(['agreement', 'expectedCid', 'designs', 'confirm']);
         expect(Object.keys(byName.ugt_publish_design.inputSchema.properties)).toEqual(['design', 'expectedCid', 'parcelSourceId', 'confirm']);

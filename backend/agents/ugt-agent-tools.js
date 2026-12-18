@@ -58,6 +58,7 @@ const agreementClient = require('../../frontend/js/solana/agreement-client.js');
 const agreementRecord = require('../../frontend/js/agreement-record.js');
 const parcelAnchor = require('../../frontend/js/parcels/parcel-anchor.js');
 const evmAgreement = require('../../frontend/js/chain/evm-agreement.js');
+const evmMarketView = require('../../frontend/js/chain/evm-market-view.js');
 const lensCore = require('../../frontend/js/lens-core.js');
 agreementClient.configure({ web3: require('@solana/web3.js') });
 
@@ -511,6 +512,49 @@ export function createUrbanGameTheoryTools({
         return { agreement, sponsor, account: agreementAccountOf(agreementCid, sponsor) };
     }
 
+    // Which market a market tool means: an agreement's own by `agreementCid` (on its EVM chain, or the
+    // Solana account its sponsor and CID derive), else a Solana `agreementAccount`'s. An EVM agreement
+    // has one market (the agreement panel's market dialog), so it takes no marketAddress; it comes back
+    // with the agent's EVM bridge and the market read now.
+    async function marketTarget({ agreementAccount, agreementCid, marketAddress }) {
+        if (Boolean(agreementAccount) === Boolean(agreementCid)) throw new Error('Give agreementCid, or a Solana agreementAccount, not both');
+        if (agreementAccount) return { agreementAccount };
+        const { account, evm } = await chainAgreement(agreementCid);
+        if (!evm) return { agreementAccount: account };
+        if (marketAddress) throw new Error(`agreement ${agreementCid} is on an EVM chain, where it has one market: omit marketAddress`);
+        return { agreementCid, ...evm, state: await evm.bridge.marketState({ agreement: evm.model }) };
+    }
+
+    // An EVM agreement's market as the agreement panel's market dialog reads it, with the chance of YES
+    // (percent, while it trades) and the positions of the agent's own EVM wallet where it has one; null
+    // on a chain without agreement markets.
+    async function evmMarketRead(reader, model) {
+        const holder = mode === 'local' && String(env.UGT_AGENT_EVM_PRIVATE_KEY || '').trim() ? impl.agentEvmWallet(env).address : null;
+        try {
+            const state = await reader.marketState({ agreement: model, wallet: holder });
+            return { ...state, chanceYes: evmMarketView.view(state, { nowSeconds: state.now }).chance };
+        } catch (error) {
+            if (error.code === 'no-markets') return null;
+            throw error;
+        }
+    }
+
+    // An EVM market action's answer: the agreement, its chain and key, the market and the bridge's result.
+    const evmMarketAnswer = (target, result) => ({
+        agreementCid: target.agreementCid, chain: 'evm', chainId: target.state.chainId, agreementAccount: target.state.account, market: target.state.market, ...result
+    });
+
+    // Buys `side` shares of an EVM agreement's market for at most `budget` USDC base units: as many as
+    // the budget buys at lmsr.js prices, which never quote under the maker, with the budget as the bound.
+    async function evmBuy(target, side, budget) {
+        const { model, bridge, state } = target;
+        // The bridge's own refusal (not opened yet, or trading has closed) for a market that does not trade.
+        if (!state.tradable) await bridge.quoteMarket({ agreement: model, side, shares: 1n });
+        const shares = evmMarketView.sharesForStake(state, side, budget);
+        if (shares <= 0n) throw new Error(`amountUsdc buys no ${side} share at the current price`);
+        return evmMarketAnswer(target, await bridge.tradeMarket({ agreement: model, side, shares, action: 'buy', limit: budget }));
+    }
+
     // A minted apartment round (agreement panel, funding section): its index row, the account its sponsor
     // and CID derive, the Agreement account read from the chain, and whether it still takes listings and
     // reservations (Active and before its deadline).
@@ -645,8 +689,22 @@ export function createUrbanGameTheoryTools({
             }), count: accounts.length, truncated: accounts.length > limit };
         },
         getChainAgreement: ({ agreementAccount }) => impl.readAgreementAccount(chain(), { account: agreementAccount }),
-        async openMarket({ agreementAccount, liquidityUsdc, closesAt, external, trustedAttester, confirm }) {
+        // By `agreementCid` on the agreement's own chain, or on a Solana `agreementAccount`. An EVM
+        // agreement's market closes at its deadline and only its sponsor opens it; what opening takes
+        // (AgreementMarkets.fundingFor) stays within the per-action USDC cap.
+        async openMarket({ agreementAccount, agreementCid, liquidityUsdc, closesAt, external, trustedAttester, confirm }) {
             requireLive(confirm);
+            const target = await marketTarget({ agreementAccount, agreementCid });
+            if (target.state) {
+                if (closesAt !== undefined || external || trustedAttester) throw new Error(`agreement ${agreementCid} is on an EVM chain, where its one market closes at its deadline: closesAt, external and trustedAttester do not apply`);
+                const b = usdcToAtomic(liquidityUsdc);
+                if (b <= 0n) throw new Error('liquidityUsdc must be positive');
+                const funding = evmMarketView.fundingFor(b);
+                if (funding > usdcToAtomic(maxUsdcPerAction)) throw new Error(`opening with liquidity ${liquidityUsdc} USDC takes ${evmMarketView.formatUsdc(funding)} USDC, over UGT_MCP_MAX_USDC_PER_ACTION (${maxUsdcPerAction} USDC)`);
+                return evmMarketAnswer(target, await target.bridge.openMarket({ agreement: target.model, b }));
+            }
+            agreementAccount = target.agreementAccount;
+            if (!Number.isInteger(closesAt) || closesAt <= 0) throw new Error('closesAt (a Unix second) is required for a Solana market');
             const { keypair, connection } = signer();
             const publishRecipe = async (data, expectedCid) => {
                 const response = await fetchImpl(apiBase + '/markets/recipes', { method: 'POST', signal: AbortSignal.timeout(30000),
@@ -671,10 +729,11 @@ export function createUrbanGameTheoryTools({
             const agreement = await indexedAgreement(agreementCid);
             if (lensCore.isEvmAddress(agreement.content?.sponsor) && agreement.content?.rule?.binding !== false) {
                 const onchain = agreement.onchain?.chain === 'evm' ? agreement.onchain : null;
-                const accountState = onchain
-                    ? await impl.createEvmAgentBridge({ wallet: null, chainId: onchain.chainId, env, log }).read(evmAgreementModel(verifiedRow(agreement, agreementCid, 'agreement')))
-                    : null;
-                return { agreement, sponsor: agreement.content.sponsor, chain: 'evm', chainId: onchain?.chainId ?? null, account: onchain?.account ?? null, minted: Boolean(accountState), accountState, previewUrl: `${appOrigin}/agreements/${agreementCid}` };
+                const reader = onchain ? impl.createEvmAgentBridge({ wallet: null, chainId: onchain.chainId, env, log }) : null;
+                const model = onchain ? evmAgreementModel(verifiedRow(agreement, agreementCid, 'agreement')) : null;
+                const accountState = reader ? await reader.read(model) : null;
+                const market = accountState ? await evmMarketRead(reader, model) : null;
+                return { agreement, sponsor: agreement.content.sponsor, chain: 'evm', chainId: onchain?.chainId ?? null, account: onchain?.account ?? null, minted: Boolean(accountState), accountState, market, previewUrl: `${appOrigin}/agreements/${agreementCid}` };
             }
             const sponsor = walletOf(agreement.content?.sponsor);
             if (!sponsor || agreement.content?.rule?.binding === false) return { agreement, sponsor, account: null, minted: false, accountState: null, previewUrl: `${appOrigin}/agreements/${agreementCid}` };
@@ -891,7 +950,7 @@ export function createUrbanGameTheoryTools({
             const amountAtomic = positiveAmount(amountUsdc, maxUsdcPerAction);
             const { content } = await indexedAgreement(agreementCid);
             const sponsor = walletOf(content?.sponsor);
-            if (lensCore.isEvmAddress(content?.sponsor)) throw new Error(`agreement ${agreementCid} is on an EVM chain, which has no agreement markets yet`);
+            if (lensCore.isEvmAddress(content?.sponsor)) return { side: normalizedSide, amountUsdc, ...await evmBuy(await marketTarget({ agreementCid, marketAddress }), normalizedSide, amountAtomic) };
             if (!sponsor) throw new Error(`agreement ${agreementCid} names no sponsor wallet, so it has no chain account to bet on`);
             const { keypair, connection } = signer();
             const state = await impl.readAgreementAccount(connection, { cid: agreementCid, sponsor });
@@ -913,7 +972,12 @@ export function createUrbanGameTheoryTools({
             if (sharesAtomic <= 0n) throw new Error('shares must be positive');
             const { content } = await indexedAgreement(agreementCid);
             const sponsor = walletOf(content?.sponsor);
-            if (lensCore.isEvmAddress(content?.sponsor)) throw new Error(`agreement ${agreementCid} is on an EVM chain, which has no agreement markets yet`);
+            if (lensCore.isEvmAddress(content?.sponsor)) {
+                // The maker's quote now is the least the sale must return.
+                const target = await marketTarget({ agreementCid, marketAddress });
+                const quote = await target.bridge.quoteMarket({ agreement: target.model, side: normalizedSide, shares: sharesAtomic, action: 'sell' });
+                return { side: normalizedSide, ...evmMarketAnswer(target, await target.bridge.tradeMarket({ agreement: target.model, side: normalizedSide, shares: sharesAtomic, action: 'sell', limit: quote.amount })) };
+            }
             if (!sponsor) throw new Error(`agreement ${agreementCid} names no sponsor wallet, so it has no chain account to trade`);
             const { keypair, connection } = signer();
             const state = await impl.readAgreementAccount(connection, { cid: agreementCid, sponsor });
@@ -1035,20 +1099,30 @@ export function createUrbanGameTheoryTools({
             });
         },
 
-        async resolve({ agreementAccount, marketAddress, evidence = [], confirm } = {}) {
+        // An EVM agreement's market settles from the agreement's chain status (expiring it first past its
+        // deadline), with no evidence.
+        async resolve({ agreementAccount, agreementCid, marketAddress, evidence = [], confirm } = {}) {
             requireLive(confirm);
+            const target = await marketTarget({ agreementAccount, agreementCid, marketAddress });
+            if (target.state) {
+                if (evidence.length) throw new Error(`agreement ${agreementCid} is on an EVM chain, whose market settles from the agreement's status: evidence does not apply`);
+                return evmMarketAnswer(target, await target.bridge.settleMarket({ agreement: target.model }));
+            }
             const { keypair, connection } = signer();
             return impl.resolveAgreementMarket({
-                connection, resolverKeypair: keypair, subject: agreementAccount, marketAddress: selectedMarket(marketAddress), evidence,
+                connection, resolverKeypair: keypair, subject: target.agreementAccount, marketAddress: selectedMarket(marketAddress), evidence,
                 sendAndConfirm: impl.sendAndConfirmPolling
             });
         },
 
-        async claim({ agreementAccount, marketAddress, side, confirm } = {}) {
+        // An EVM market pays both of the wallet's sides at once, so it takes no side.
+        async claim({ agreementAccount, agreementCid, marketAddress, side, confirm } = {}) {
             requireLive(confirm);
+            const target = await marketTarget({ agreementAccount, agreementCid, marketAddress });
+            if (target.state) return evmMarketAnswer(target, await target.bridge.redeemMarket({ agreement: target.model }));
             const { keypair, connection } = signer();
             return impl.claimAgreementMarket({
-                connection, claimerKeypair: keypair, subject: agreementAccount, marketAddress: selectedMarket(marketAddress), side,
+                connection, claimerKeypair: keypair, subject: target.agreementAccount, marketAddress: selectedMarket(marketAddress), side,
                 sendAndConfirm: impl.sendAndConfirmPolling
             });
         },
@@ -1185,11 +1259,14 @@ export function createUrbanGameTheoryTools({
 
         // The market's opener takes back what its resolved market's payouts leave of the LMSR seed
         // (reclaim_seed), as the bet dialog's "Take back my stake" does for a wallet.
-        async reclaimSeed({ agreementAccount, marketAddress, confirm } = {}) {
+        // On an EVM chain the sponsor takes back what the maker holds beyond the winners' payouts, once.
+        async reclaimSeed({ agreementAccount, agreementCid, marketAddress, confirm } = {}) {
             requireLive(confirm);
+            const target = await marketTarget({ agreementAccount, agreementCid, marketAddress });
+            if (target.state) return evmMarketAnswer(target, await target.bridge.reclaimMarket({ agreement: target.model }));
             const { keypair, connection } = signer();
             return impl.reclaimAgreementMarketSeed({
-                connection, creatorKeypair: keypair, subject: agreementAccount, marketAddress: selectedMarket(marketAddress),
+                connection, creatorKeypair: keypair, subject: target.agreementAccount, marketAddress: selectedMarket(marketAddress),
                 sendAndConfirm: impl.sendAndConfirmPolling
             });
         },

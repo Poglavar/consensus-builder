@@ -11,6 +11,15 @@
 
     const DECIMALS = 6;
     const UNIT = 10n ** BigInt(DECIMALS);
+    // AgreementMarkets.LN2 and ONE: the contract's own fixed point for ln 2.
+    const LN2 = 693147180559945309n;
+    const ONE = 10n ** 18n;
+
+    // What opening a market with liquidity `b` takes from the sponsor: ceil(b · ln 2), as
+    // AgreementMarkets.fundingFor computes it.
+    function fundingFor(b) {
+        return (BigInt(b) * LN2 + ONE - 1n) / ONE;
+    }
 
     // A typed USDC (or share) amount in base units: positive, at most six decimals; null otherwise.
     function parseUsdc(text) {
@@ -62,5 +71,5 @@
         return lmsr().sharesForBudget(state.b, state.qYes, state.qNo, side, stake);
     }
 
-    return { DECIMALS, parseUsdc, formatUsdc, view, sharesForStake };
+    return { DECIMALS, parseUsdc, formatUsdc, fundingFor, view, sharesForStake };
 });

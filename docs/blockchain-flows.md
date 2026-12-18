@@ -405,7 +405,11 @@ mock API and a local validator), then docs and the vocabulary entries it changes
          (`chain/evm-market-dialog.js`, its logic in `chain/evm-market-view.js`) on a chain with
          agreement markets, also once the agreement has ended. The Bets sheet and points stay
          Solana-only. Built; `e2e/tests/evm-agreement-market.spec.ts`.
-      3. Agents: the market tools on an EVM agreement. Open.
+      3. Agents: the market tools take an agreement's market by its CID, on its own chain
+         (`ugt_open_agreement_market`, `ugt_bet_on_agreement`, `ugt_sell_agreement_shares`,
+         `ugt_resolve_market`, `ugt_claim_market`, `ugt_reclaim_market_seed`), through the panel's
+         bridge with the agent's EVM key; `ugt_get_agreement` answers the market. Built;
+         `backend/test/ugt-agent-tools-evm.test.js` (fake bridge and an anvil cycle).
    10. Base Sepolia deploy and one live cycle (needs the user's yes: a public deploy and prod
        process settings).
 

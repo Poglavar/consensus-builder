@@ -49,6 +49,13 @@ describe('EVM market view', () => {
         expect(View.view({ ...executed, reclaimed: true }, { wallet: SPONSOR, nowSeconds: NOW }).canReclaim).toBe(false);
     });
 
+    it('takes what AgreementMarkets.fundingFor takes to open a market: ceil(b · ln 2)', () => {
+        expect(View.fundingFor(5_000_000n)).toBe(3_465_736n);
+        expect(View.fundingFor(300_000n)).toBe(207_945n);
+        expect(View.fundingFor(1n)).toBe(1n);
+        expect(View.fundingFor(0n)).toBe(0n);
+    });
+
     it("buys as many shares as a stake pays for at lmsr.js's prices", () => {
         const s = state();
         const shares = View.sharesForStake(s, 'no', 1_000_000n);

@@ -146,8 +146,9 @@ on the agreement's own chain, with the connected wallet, through the contracts t
 People reach them from the agreement panel's Bet, which on a chain with these contracts opens the
 agreement's market dialog (`frontend/js/chain/evm-market-dialog.js`): the chance, the wallet's
 position, a buy or sale on the maker's quote, and open, settle, collect and reclaim as they apply.
-The Bets sheet and points stay on Solana. The agent tools do not call these yet (port step 9 in
-[blockchain-flows.md](../../docs/blockchain-flows.md)).
+The Bets sheet and points stay on Solana. Agents reach the same functions through the market tools by
+the agreement's CID ([mcp-editing.md](../../docs/mcp-editing.md#agreement-prediction-markets)), with
+the agent's EVM key in node (`backend/agents/evm-agent-bridge.js`).
 
 ## Remaining work
 - No contracts have been verified on Basescan or Etherscan. The Gnosis artifacts carry their solc

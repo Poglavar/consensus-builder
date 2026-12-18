@@ -46,6 +46,27 @@ describe('local MCP chain actions', () => {
         expect(reclaimAgreementMarketSeed).toHaveBeenCalledTimes(1);
     });
 
+    it('settles, claims and reclaims a Solana agreement\'s market by its CID, on the account its sponsor and CID derive', async () => {
+        const row = indexed(Keypair.generate().publicKey.toBase58());
+        const account = agreementAccountOf(row.cid, row.content.sponsor);
+        const resolveAgreementMarket = vi.fn(async () => ({ signature: 'resolve' }));
+        const claimAgreementMarket = vi.fn(async () => ({ signature: 'claim' }));
+        const reclaimAgreementMarketSeed = vi.fn(async () => ({ signature: 'reclaim' }));
+        const live = tools({ resolveAgreementMarket, claimAgreementMarket, reclaimAgreementMarketSeed, createIndexClient: row.createIndexClient });
+        await live.resolve({ agreementCid: row.cid, marketAddress: MARKET, confirm: true });
+        await live.claim({ agreementCid: row.cid, marketAddress: MARKET, side: 'no', confirm: true });
+        await live.reclaimSeed({ agreementCid: row.cid, marketAddress: MARKET, confirm: true });
+        for (const action of [resolveAgreementMarket, claimAgreementMarket, reclaimAgreementMarketSeed]) {
+            expect(action).toHaveBeenCalledWith(expect.objectContaining({ subject: account, marketAddress: MARKET }));
+        }
+        expect(claimAgreementMarket.mock.calls[0][0].side).toBe('no');
+        // One of the two: an account and a CID together, or neither, is refused before anything is signed.
+        await expect(live.resolve({ agreementCid: row.cid, agreementAccount: ACCOUNT, marketAddress: MARKET, confirm: true })).rejects.toThrow(/not both/);
+        await expect(live.claim({ marketAddress: MARKET, side: 'yes', confirm: true })).rejects.toThrow(/Give agreementCid, or a Solana agreementAccount/);
+        expect(resolveAgreementMarket).toHaveBeenCalledTimes(1);
+        expect(claimAgreementMarket).toHaveBeenCalledTimes(1);
+    });
+
     it('executes, expires, records a lens decision and refunds on the account the indexed agreement derives', async () => {
         const row = indexed(Keypair.generate().publicKey.toBase58());
         const account = agreementAccountOf(row.cid, row.content.sponsor);

@@ -3,19 +3,21 @@
 // (agents/evm-agent-bridge.js). The index is an injected client. First each tool's request of a fake
 // bridge (which chain, which model, what is refused before anything is asked); then, on anvil, the
 // real bridge and contracts: the mint with its input anchor recorded in the index, the read, a top-up
-// to a target, the cancel, a lens member's EAS confirmation and a contribution that executes a round.
+// to a target, the cancel, a lens member's EAS confirmation, a contribution that executes a round, and
+// an agreement market opened, traded, settled, collected and reclaimed by the agreement's CID.
 import { createRequire } from 'node:module';
 import { Keypair } from '@solana/web3.js';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createUrbanGameTheoryTools } from '../agents/ugt-agent-tools.js';
 import { createEvmAgentBridge, evmAgreementModel } from '../agents/evm-agent-bridge.js';
 import { agreementObject, designObject, noMoney, ownersRule, parcelOutputs, planForDesigns, registryRights } from '../agents/agreement-objects.js';
-import { anvilSkipReason, startAgreementChain } from './helpers/evm-anvil.js';
+import { anvilSkipReason, marketsSkipReason, startAgreementChain } from './helpers/evm-anvil.js';
 import { cidOfObject } from '../cid.js';
 
 const require = createRequire(import.meta.url);
 const { ethers } = require('ethers');
 const Evm = require('../../frontend/js/chain/evm-agreement.js');
+const MarketView = require('../../frontend/js/chain/evm-market-view.js');
 
 // Throwaway keys, made up for these tests.
 const SPONSOR_KEY = `0x${'6b'.repeat(32)}`;
@@ -68,8 +70,18 @@ function fakeIndex(agreement, { onchain = null } = {}) {
     };
 }
 
-// What the tools ask of the bridge: the methods the agreement panel calls, recorded.
-function fakeBridge({ contracts = { Agreement: CONTRACT, ParcelAnchor: REGISTRY }, escrow = [] } = {}) {
+const MAKER = ethers.getAddress(`0x${'b8'.repeat(20)}`);
+const KEY = `0x${'4b'.repeat(32)}`;
+// An agreement market as the bridge reads it: open, trading, nothing held.
+const OPEN_MARKET = {
+    chainId: '11155111', account: KEY, market: MAKER, b: 5_000_000n, qYes: 1_000_000n, qNo: 0n, closesAt: 4_070_908_800, tradable: true,
+    outcome: null, reclaimed: false, sponsor: AGENT, status: 'Active', now: 1_800_000_000, wallet: AGENT, positions: { yes: 0n, no: 0n }
+};
+const noMarkets = () => { throw Object.assign(new Error('There are no agreement markets on Sepolia.'), { code: 'no-markets' }); };
+
+// What the tools ask of the bridge: the methods the agreement panel calls, recorded. `market` is the
+// market marketState reads (default: a chain without agreement markets).
+function fakeBridge({ contracts = { Agreement: CONTRACT, ParcelAnchor: REGISTRY }, escrow = [], market = null } = {}) {
     const made = [];
     const calls = [];
     const step = (name, answer = () => ({ signature: `0x${name}` })) => vi.fn(async args => { calls.push(name); return answer(args); });
@@ -79,7 +91,17 @@ function fakeBridge({ contracts = { Agreement: CONTRACT, ParcelAnchor: REGISTRY 
         fund: step('fund'), execute: step('execute'), expire: step('expire'), cancel: step('cancel'),
         confirmAsMember: step('confirmAsMember', () => ({ signature: '0xattest', executed: true })),
         refundDonations: step('refundDonations'),
-        anchor: step('anchor', ({ parcelIds }) => ({ chainId: made.at(-1).chainId, registry: REGISTRY, anchored: parcelIds.map(parcelId => ({ parcelId, signature: '0xanchor' })), alreadyAnchored: [], skipped: [] }))
+        anchor: step('anchor', ({ parcelIds }) => ({ chainId: made.at(-1).chainId, registry: REGISTRY, anchored: parcelIds.map(parcelId => ({ parcelId, signature: '0xanchor' })), alreadyAnchored: [], skipped: [] })),
+        marketState: step('marketState', () => (market ? { ...market } : noMarkets())),
+        quoteMarket: step('quoteMarket', ({ side, shares, action }) => {
+            if (!market?.tradable) throw Object.assign(new Error('Trading has closed: the agreement is no longer active or its deadline has passed.'), { code: 'market-closed' });
+            return { side, shares, action, amount: 123_456n };
+        }),
+        openMarket: step('openMarket', ({ b }) => ({ signature: '0xopen', market: MAKER, b, funding: MarketView.fundingFor(b) })),
+        tradeMarket: step('tradeMarket', ({ side, shares, action }) => ({ signature: '0xtrade', side, shares, [action === 'buy' ? 'cost' : 'proceeds']: 1n, position: shares })),
+        settleMarket: step('settleMarket', () => ({ signature: '0xsettle', outcome: 'no' })),
+        redeemMarket: step('redeemMarket', () => ({ signature: '0xredeem', payout: 7n })),
+        reclaimMarket: step('reclaimMarket', () => ({ signature: '0xreclaim', amount: 9n }))
     };
     const create = vi.fn(options => {
         made.push({ chainId: String(options.chainId), address: options.wallet ? options.wallet.address : null });
@@ -176,7 +198,58 @@ describe('the panel\'s steps on a minted EVM agreement', () => {
         await expect(tools.recordLensDecision({ agreementCid: agreement.cid, attestation: Keypair.generate().publicKey.toBase58(), confirm: true }))
             .rejects.toThrow(/records each EAS decision as it is attested/);
         await expect(tools.listApartments({ agreementCid: agreement.cid, confirm: true })).rejects.toMatchObject({ code: 'not-apartment-round' });
-        await expect(tools.betOnAgreement({ agreementCid: agreement.cid, side: 'yes', amountUsdc: '0.05', confirm: true })).rejects.toThrow(/EVM chain, which has no agreement markets yet/);
+    });
+
+    it('trades the agreement\'s one market by its CID: a buy within the budget, a sale at the maker\'s quote, settle, collect and reclaim', async () => {
+        const index = fakeIndex(agreement, { onchain: pointer });
+        const bridge = fakeBridge({ market: OPEN_MARKET });
+        const tools = toolsWith({ index, bridge });
+        const model = evmAgreementModel(index.row);
+
+        const bought = await tools.betOnAgreement({ agreementCid: agreement.cid, side: 'no', amountUsdc: '0.05', confirm: true });
+        const shares = MarketView.sharesForStake(OPEN_MARKET, 'no', 50_000n);
+        expect(shares).toBeGreaterThan(0n);
+        // As many shares as the budget buys at lmsr.js prices, the budget the most the trade may cost.
+        expect(bridge.methods.tradeMarket.mock.calls[0][0]).toEqual({ agreement: model, side: 'no', shares, action: 'buy', limit: 50_000n });
+        expect(bought).toMatchObject({ agreementCid: agreement.cid, chain: 'evm', chainId: '11155111', agreementAccount: KEY, market: MAKER, side: 'no', amountUsdc: '0.05', signature: '0xtrade', shares });
+        expect(await tools.buyAgreementSharesOnAgreement({ agreementCid: agreement.cid, side: 'yes', amountUsdc: '0.05', confirm: true })).toMatchObject({ side: 'yes', market: MAKER });
+
+        const sold = await tools.sellAgreementSharesOnAgreement({ agreementCid: agreement.cid, side: 'yes', shares: '0.02', confirm: true });
+        expect(bridge.methods.quoteMarket.mock.calls.at(-1)[0]).toEqual({ agreement: model, side: 'yes', shares: 20_000n, action: 'sell' });
+        expect(bridge.methods.tradeMarket.mock.calls.at(-1)[0]).toEqual({ agreement: model, side: 'yes', shares: 20_000n, action: 'sell', limit: 123_456n });
+        // Shares, position and proceeds in base units, as the bridge reports them.
+        expect(sold).toMatchObject({ chain: 'evm', side: 'yes', shares: 20_000n, proceeds: 1n });
+
+        expect(await tools.resolve({ agreementCid: agreement.cid, confirm: true })).toMatchObject({ chain: 'evm', market: MAKER, outcome: 'no', signature: '0xsettle' });
+        expect(await tools.claim({ agreementCid: agreement.cid, confirm: true })).toMatchObject({ chain: 'evm', payout: 7n, signature: '0xredeem' });
+        expect(await tools.reclaimSeed({ agreementCid: agreement.cid, confirm: true })).toMatchObject({ chain: 'evm', amount: 9n, signature: '0xreclaim' });
+        for (const name of ['settleMarket', 'redeemMarket', 'reclaimMarket']) expect(bridge.methods[name].mock.calls[0][0]).toEqual({ agreement: model });
+        expect(new Set(bridge.made.map(row => `${row.chainId}:${row.address}`))).toEqual(new Set([`11155111:${AGENT}`]));
+    });
+
+    it('opens the market as the sponsor with what opening takes within the USDC cap, and refuses before signing what does not apply', async () => {
+        const index = fakeIndex(agreement, { onchain: pointer });
+        const bridge = fakeBridge({ market: { ...OPEN_MARKET, market: null, b: 0n, qYes: 0n, tradable: false } });
+        const tools = toolsWith({ index, bridge });
+        // b = 0.3 USDC takes ceil(0.3 · ln 2) = 0.207945 USDC, under the default 0.25 cap.
+        expect(await tools.openMarket({ agreementCid: agreement.cid, liquidityUsdc: '0.3', confirm: true })).toMatchObject({ chain: 'evm', agreementCid: agreement.cid, market: MAKER, b: 300_000n, funding: 207_945n });
+        expect(bridge.methods.openMarket.mock.calls[0][0]).toEqual({ agreement: evmAgreementModel(index.row), b: 300_000n });
+
+        const refused = async (tool, args) => {
+            const before = bridge.calls.filter(name => !['marketState', 'quoteMarket'].includes(name)).length;
+            const error = await tools[tool]({ confirm: true, ...args }).then(() => null, caught => caught);
+            expect(bridge.calls.filter(name => !['marketState', 'quoteMarket'].includes(name)).length, tool).toBe(before);
+            return error?.message;
+        };
+        expect(await refused('openMarket', { agreementCid: agreement.cid, liquidityUsdc: '5' })).toMatch(/takes 3\.465736 USDC, over UGT_MCP_MAX_USDC_PER_ACTION \(0\.25 USDC\)/);
+        expect(await refused('openMarket', { agreementCid: agreement.cid, liquidityUsdc: '0.3', closesAt: 4_070_908_800 })).toMatch(/one market closes at its deadline: closesAt, external and trustedAttester do not apply/);
+        expect(await refused('betOnAgreement', { agreementCid: agreement.cid, side: 'yes', amountUsdc: '0.05', marketAddress: Keypair.generate().publicKey.toBase58() })).toMatch(/one market: omit marketAddress/);
+        expect(await refused('betOnAgreement', { agreementCid: agreement.cid, side: 'yes', amountUsdc: '0.3' })).toMatch(/exceeds UGT_MCP_MAX_USDC_PER_ACTION/);
+        // Not trading (here: not opened yet), the bridge's own refusal.
+        expect(await refused('betOnAgreement', { agreementCid: agreement.cid, side: 'yes', amountUsdc: '0.05' })).toMatch(/Trading has closed/);
+        expect(await refused('resolve', { agreementCid: agreement.cid, evidence: [Keypair.generate().publicKey.toBase58()] })).toMatch(/evidence does not apply/);
+        expect(await refused('claim', { agreementCid: agreement.cid, agreementAccount: Keypair.generate().publicKey.toBase58() })).toMatch(/Give agreementCid, or a Solana agreementAccount, not both/);
+        expect(await refused('reclaimSeed', {})).toMatch(/Give agreementCid, or a Solana agreementAccount/);
     });
 
     it('asks nothing of an agreement not minted yet, and reads one that is with no key', async () => {
@@ -186,8 +259,14 @@ describe('the panel\'s steps on a minted EVM agreement', () => {
         expect(await toolsWith({ index: unminted, bridge }).getAgreement({ agreementCid: agreement.cid })).toMatchObject({ chain: 'evm', minted: false, account: null, accountState: null });
         expect(bridge.made).toEqual([]);
         const read = await toolsWith({ index: fakeIndex(agreement, { onchain: pointer }), bridge, env: { UGT_API_BASE: LIVE.UGT_API_BASE } }).getAgreement({ agreementCid: agreement.cid });
-        expect(read).toMatchObject({ sponsor: AGENT, chain: 'evm', chainId: '11155111', account: pointer.account, minted: true, accountState: { status: 'Active' } });
+        expect(read).toMatchObject({ sponsor: AGENT, chain: 'evm', chainId: '11155111', account: pointer.account, minted: true, accountState: { status: 'Active' }, market: null });
         expect(bridge.made).toEqual([{ chainId: '11155111', address: null }]);
+        // With agreement markets on its chain: the market, its chance of YES, and with no key no holder.
+        const markets = fakeBridge({ market: OPEN_MARKET });
+        const withMarket = await toolsWith({ index: fakeIndex(agreement, { onchain: pointer }), bridge: markets, env: { UGT_API_BASE: LIVE.UGT_API_BASE } }).getAgreement({ agreementCid: agreement.cid });
+        expect(withMarket.market).toMatchObject({ market: MAKER, chanceYes: MarketView.view(OPEN_MARKET, { nowSeconds: OPEN_MARKET.now }).chance });
+        expect(markets.methods.marketState.mock.calls[0][0].wallet).toBeNull();
+        expect(withMarket.market.chanceYes).toBeGreaterThan(50);
     });
 
     it('anchors parcels in an EVM chain\'s registry when asked for a chain', async () => {
@@ -285,4 +364,62 @@ describe.skipIf(skipReason)('the agent\'s EVM key on anvil', () => {
         await expect(reader.anchor({ parcelIds: ['HR-1-99'] })).rejects.toMatchObject({ code: 'wallet-required' });
         expect(reader.address).toBeNull();
     });
+});
+
+describe.skipIf(skipReason || marketsSkipReason)('the agent\'s EVM key on an agreement market on anvil', () => {
+    let markets;
+    let env;
+
+    beforeAll(async () => {
+        markets = await startAgreementChain({ portOffset: 23, fundedAccounts: () => [AGENT], markets: true });
+        await markets.rpc('anvil_setBalance', [AGENT, ethers.toQuantity(ethers.parseEther('10'))]);
+        env = { ...LIVE, EVM_RPC_URL_31337: markets.rpcUrl };
+    }, 120_000);
+
+    afterAll(() => { markets?.stop(); });
+
+    it('opens, buys both sides, reads, sells, settles NO after a cancel, collects and reclaims by the agreement\'s CID', async () => {
+        const agreement = agreementOf();
+        const index = fakeIndex(agreement);
+        const create = vi.fn(options => createEvmAgentBridge({ ...options, addressBook: { 31337: markets.addresses } }));
+        const tools = createUrbanGameTheoryTools({ env, fetchImpl: vi.fn(), dependencies: { createIndexClient: () => index.client, createEvmAgentBridge: create } });
+        const usdc = new ethers.Contract(markets.addresses.USDC, ['function balanceOf(address) view returns (uint256)'], markets.provider);
+        const cid = agreement.cid;
+        await tools.mintAgreement({ agreementCid: cid, chainId: '31337', confirm: true });
+        expect((await tools.getAgreement({ agreementCid: cid })).market).toMatchObject({ market: null, tradable: false, chanceYes: null });
+
+        // What opening takes is checked against the cap before anything is signed.
+        const start = await usdc.balanceOf(AGENT);
+        await expect(tools.openMarket({ agreementCid: cid, liquidityUsdc: '5', confirm: true })).rejects.toThrow(/over UGT_MCP_MAX_USDC_PER_ACTION/);
+        const opened = await tools.openMarket({ agreementCid: cid, liquidityUsdc: '0.3', confirm: true });
+        expect(opened).toMatchObject({ chain: 'evm', chainId: '31337', agreementCid: cid, b: 300_000n, funding: 207_945n, market: expect.stringMatching(/^0x[0-9a-fA-F]{40}$/) });
+        expect(await usdc.balanceOf(AGENT)).toBe(start - 207_945n);
+        // The cap was checked on the contract's own arithmetic.
+        expect(MarketView.fundingFor(300_000n)).toBe(opened.funding);
+
+        const yes = await tools.betOnAgreement({ agreementCid: cid, side: 'yes', amountUsdc: '0.05', confirm: true });
+        const no = await tools.betOnAgreement({ agreementCid: cid, side: 'no', amountUsdc: '0.02', confirm: true });
+        expect(yes.cost).toBeLessThanOrEqual(50_000n);
+        expect(no.cost).toBeLessThanOrEqual(20_000n);
+        expect(yes.shares).toBeGreaterThan(50_000n);
+        expect(await usdc.balanceOf(AGENT)).toBe(start - 207_945n - yes.cost - no.cost);
+        const read = (await tools.getAgreement({ agreementCid: cid })).market;
+        expect(read).toMatchObject({ market: opened.market, tradable: true, wallet: AGENT, positions: { yes: yes.shares, no: no.shares } });
+        expect(read.chanceYes).toBeGreaterThan(50);
+
+        const sold = await tools.sellAgreementSharesOnAgreement({ agreementCid: cid, side: 'yes', shares: '0.01', confirm: true });
+        expect(sold).toMatchObject({ chain: 'evm', side: 'yes', position: yes.shares - 10_000n });
+        expect(sold.proceeds).toBeGreaterThan(0n);
+
+        // Cancelled: anyone settles NO, the NO shares pay one unit each, and the sponsor takes back the rest once.
+        await tools.cancelAgreement({ agreementCid: cid, confirm: true });
+        expect(await tools.resolve({ agreementCid: cid, confirm: true })).toMatchObject({ chain: 'evm', outcome: 'no' });
+        const beforeCollect = await usdc.balanceOf(AGENT);
+        expect(await tools.claim({ agreementCid: cid, confirm: true })).toMatchObject({ payout: no.shares });
+        expect(await usdc.balanceOf(AGENT)).toBe(beforeCollect + no.shares);
+        const reclaimed = await tools.reclaimSeed({ agreementCid: cid, confirm: true });
+        expect(reclaimed.amount).toBeGreaterThan(0n);
+        expect(await usdc.balanceOf(AGENT)).toBe(beforeCollect + no.shares + reclaimed.amount);
+        await expect(tools.reclaimSeed({ agreementCid: cid, confirm: true })).rejects.toMatchObject({ code: 'reclaimed' });
+    }, 120_000);
 });
