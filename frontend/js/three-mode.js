@@ -13201,6 +13201,9 @@
         params.set('lat', lat.toFixed(6));
         params.set('lon', lng.toFixed(6));
         if (ids.length) params.set('proposals', ids.join(','));
+        // radio=1: the walk starts with the city's radio station playing, where the city's
+        // world offers one (the header button stops it); elsewhere it changes nothing.
+        params.set('radio', '1');
         const cfg = window.CityConfigManager;
         const walk = cfg && typeof cfg.getWalkConfig === 'function' ? cfg.getWalkConfig() : null;
         if (!walk || !walk.url) return null;
