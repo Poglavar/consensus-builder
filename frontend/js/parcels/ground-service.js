@@ -660,6 +660,14 @@
                 const footprint = footprintOf(record);
                 const fingerprint = geometryFingerprint(footprint);
                 if (!footprint || !fingerprint) {
+                    if (!record.site && !declared.get(record).length && !record.roadProposal?.definition?.bound
+                        && record.roadProposal?.definition?.surfaceLandClaim === 'empty') {
+                        const parts = root.__footprintParts?.footprintParts(record);
+                        if (!parts?.invalid && parts?.surfaceLandClaim === 'empty' && !parts.polygons.length) {
+                            profile.coveredMembers += 1;
+                            return;
+                        }
+                    }
                     const error = new Error(`Proposal ${record.proposalId || record.title || ''} has neither cadastral ids nor a usable footprint.`);
                     error.code = 'proposal-cadastral-ground-unspecified';
                     throw error;

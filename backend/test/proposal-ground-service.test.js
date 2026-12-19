@@ -337,6 +337,19 @@ describe('CadastralParcelRepository', () => {
         expect(fetchRoadIds.mock.calls.map(call => call[1].city)).toEqual(['city-a', 'city-b']);
     });
 
+    it('accepts a buried unbound centreline for display and publication without querying surface parcels', async () => {
+        const parts = require('../../frontend/js/proposals/footprint-parts.js');
+        const { service, fetchParcelsUnderGeometry } = fixture({ root: { __footprintParts: parts } });
+        const points = [[{ lat: 45, lng: 15, level: -1 }, { lat: 45.01, lng: 15, level: -1 }]];
+        const road = { goal: 'road-track', roadProposal: { definition: { points, surfaceLandClaim: 'empty' } } };
+        for (const purpose of ['application', 'publish']) await service.ensureProposalGround([road], { purpose });
+        expect(fetchParcelsUnderGeometry).not.toHaveBeenCalled();
+        points[0][1].level = 0;
+        await expect(service.ensureProposalGround([road], { purpose: 'application' })).rejects.toMatchObject({
+            code: 'proposal-cadastral-ground-unspecified'
+        });
+    });
+
     it('uses a corridor\'s flat cadastral ids without a second footprint fetch', async () => {
         const { service, fetchParcelsByIds, fetchParcelsUnderGeometry } = fixture();
         const road = {
