@@ -2033,6 +2033,14 @@
                  js/road-drawing.js). Part of the panel, so it docks, minimises and reads with it; the
                  metrics above scroll and this row stays. -->
             <div id="road-drawing-controls" class="road-panel-controls" hidden>
+                <label class="corridor-level-control">
+                    <span data-i18n-key="panel.road.levelLabel">Level</span>
+                    <select id="road-drawing-level">
+                        <option value="-1" data-i18n-key="panel.road.levelUnderground">−1 underground</option>
+                        <option value="0" data-i18n-key="panel.road.levelSurface" selected>0 surface</option>
+                        <option value="1" data-i18n-key="panel.road.levelElevated">+1 elevated</option>
+                    </select>
+                </label>
                 <div class="cb-actions">
                     <button id="undoRoadButton" class="btn" onclick="undoLastRoadOrTrackSegment()"
                         data-i18n-key="panel.road.undoButton">Undo (U)</button>
@@ -2433,6 +2441,7 @@
             // it stays outside the bundles.
             'js/corridor-profile.js',
             // bundle:start proposal-geometry
+            'js/corridor-format.js',
             'js/corridor-osm-form.js',
             'js/proposals/footprint-parts.js',
             'js/proposals/plan-order.js',

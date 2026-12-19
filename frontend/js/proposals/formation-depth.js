@@ -215,10 +215,10 @@
 
     // The stored shape of a road (roads.md §11): the OSM document alone under
     // roadProposal.definition.osm. Applied at the local store's row and the publish body.
-    function encodeRoadRecord(record) {
+    function encodeRoadRecord(record, options) {
         const definition = record && record.roadProposal && record.roadProposal.definition;
         if (!definition || typeof definition !== 'object') return record;
-        return { ...record, roadProposal: { ...record.roadProposal, definition: corridorOsmForm().toRecord(definition) } };
+        return { ...record, roadProposal: { ...record.roadProposal, definition: corridorOsmForm().toRecord(definition, options) } };
     }
 
     // The running shape: the stretch and cross-section fields decoded from the stored document.

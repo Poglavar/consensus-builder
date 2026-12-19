@@ -269,6 +269,13 @@ export async function checkProposalBinding(db, proposal, declaredIds, { site = n
         return { ok: false, status: 400, code: INVALID_FOOTPRINT, error: `Design geometry is invalid: ${parts.invalid}.` };
     }
     const withSite = site ? { ...proposal, site } : proposal;
+    if (parts.surfaceLandClaim === 'empty' && !site && !parts.polygons.length) {
+        if (declared.length) return { ok: false, status: 400, code: BINDING_CODES.unboundParcels,
+            error: 'An underground design takes no surface parcels.' };
+        const binding = unboundBinding({ coverage: COVERAGE.none, toleranceM, siteM2: 0,
+            reason: 'underground', computedAt: (now ? now() : new Date()).toISOString() });
+        return { ok: true, binding, city, parcelSourceId, site: null, ...(derive ? { cadastreParcelIds: [] } : {}) };
+    }
     const needsParcels = requiresParcels(withSite);
     if (needsParcels && !declared.length) {
         return {
@@ -289,7 +296,7 @@ export async function checkProposalBinding(db, proposal, declaredIds, { site = n
     if (site || hasFootprint(parts)) {
         // A legacy centre line is buffered only by the browser's corridor builder; the server has
         // no second way to build its land.
-        if (parts.centerline) {
+        if (parts.centerline && parts.surfaceLandClaim !== 'empty') {
             return { ok: false, status: 400, code: INVALID_FOOTPRINT,
                 error: 'The road has only a legacy centre line: its corridor land (roadProposal.definition.polygon) must be rebuilt before it can be bound.' };
         }

@@ -46,7 +46,11 @@
 
     const finite = value => typeof value === 'number' && Number.isFinite(value);
     const round3 = value => Math.round(value * 1000) / 1000;
+    // Coordinates alone are not a node identity: a bridge and a tunnel may occupy the same
+    // horizontal position while remaining independently editable. Include the authored relative
+    // level in the key so the OSM form cannot collapse stacked decks into one node.
     const coordKey = point => `${Number(point.lat).toFixed(COORD_DECIMALS)},${Number(point.lng).toFixed(COORD_DECIMALS)}`;
+    const format = () => global.__corridorFormat || require('./corridor-format.js');
     const laneGroup = type => (parkingOrientation(type) ? 'parking' : type);
 
     // ---- lanes <-> tags ------------------------------------------------------------------------
@@ -198,7 +202,7 @@
         const raw = rawStretches(definition);
         const nodes = new Map();
         const nodeFor = (point, source) => {
-            const key = coordKey(point);
+            const key = JSON.stringify([coordKey(point), levelOf(point), source?.elevationM ?? null]);
             if (!nodes.has(key)) {
                 const node = { type: 'node', id: -(nodes.size + 1), lat: Number(point.lat), lon: Number(point.lng) };
                 const tags = {};
@@ -213,6 +217,14 @@
         const ways = entries.map((entry, index) => {
             const tags = { ...classTags(definition, entry.profile), ...(laneTagsOf(entry.profile, definition.drivingSide === 'left' ? 'left' : 'right') || {}) };
             if (entry.segmentId !== null && entry.segmentId !== undefined) tags['cb:segment'] = String(entry.segmentId);
+            // The cross-section editor draws a monorail as a rail strip. Its
+            // schematic strip width/gauge cannot turn it into conventional rail.
+            const id = tags['cb:segment'] || 'w' + -(index + 1);
+            if (definition.corridorBaseline?.some(row => row.id === id && row.monorail)) {
+                if (!tags.railway) throw new Error('Corridor: cannot change a monorail to a road');
+                tags.railway = 'monorail';
+                delete tags.gauge;
+            }
             const sources = Array.isArray(raw[index]) ? raw[index] : [];
             return { type: 'way', id: -(index + 1), nodes: entry.points.map((point, p) => nodeFor(point, sources[p])), tags };
         });
@@ -271,7 +283,7 @@
     // never disagree. A definition that is not a drawn road or track (a designation: land with no
     // centre line, or a polygon alone) has no form and keeps its fields in both shapes.
 
-    const VIEW_FIELDS = ['points', 'segments', 'segmentIds', 'profile', 'segmentProfiles', 'width', 'sidewalkWidth', 'drivingSide'];
+    const VIEW_FIELDS = ['points', 'segments', 'segmentIds', 'profile', 'segmentProfiles', 'width', 'sidewalkWidth', 'drivingSide', 'corridorBaseline'];
 
     const withoutViewFields = definition => {
         const record = { ...definition };
@@ -310,16 +322,22 @@
     // The stored shape of a definition. A view (stretch fields present) is encoded into its form,
     // which must read back as the same stretches; a record is returned as it is, minus any stray
     // view field; a definition with no stretches is returned unchanged.
-    function toRecord(definition) {
+    function toRecord(definition, options = {}) {
         if (!definition || typeof definition !== 'object') return definition;
         const hasView = segmentEntries(definition).length > 0;
-        if (!hasView) return definition.osm ? withoutViewFields(definition) : { ...definition };
+        if (!hasView) {
+            if (!definition.osm) return { ...definition };
+            const record = withoutViewFields(definition);
+            record.engineering = format().engineeringFor(record.osm, record.engineering, null, options);
+            return record;
+        }
         const form = osmFormOf(definition);
         if (!form) return { ...definition };
         const why = disagreement(definition, form);
         if (why) throw new Error(`corridor-osm-form: the record cannot carry this road as an OSM document: ${why}`);
         const record = withoutViewFields(definition);
         record.osm = form;
+        record.engineering = format().engineeringFor(form, definition.engineering, definition.corridorBaseline, options);
         return record;
     }
 
@@ -330,6 +348,7 @@
         if (!definition || typeof definition !== 'object' || !definition.osm) return definition;
         const decoded = definitionFromOsmForm(definition.osm);
         const view = withoutViewFields(definition);
+        if (definition.engineering) view.corridorBaseline = format().baseline(definition.osm);
         delete view.osm;
         return decoded ? Object.assign(view, decoded) : view;
     }

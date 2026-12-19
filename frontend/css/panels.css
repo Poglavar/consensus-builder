@@ -304,6 +304,14 @@ a phone it is the bottom sheet, up to half the screen (the phone block at the en
     display: none;
 }
 
+.corridor-level-control {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.corridor-level-control select { flex: 1; min-width: 0; }
+
 #road-drawing-controls > .cb-actions {
     display: flex;
     gap: 8px;

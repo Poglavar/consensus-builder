@@ -49,6 +49,7 @@ Rules that shape the list:
 - public.gup_street_line
 - consensus.design
 - consensus.plan
+- consensus.corridor_conversion
 - consensus.shared_plan_session (schema-only — private collaboration content and capability verifiers; backend/db/shared-plan-session-ddl.sql)
 - consensus.agreement
 - consensus.agreement_decision

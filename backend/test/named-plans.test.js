@@ -214,6 +214,18 @@ describe('named plan browser transport', () => {
         const altered = client(async () => Response.json({ cid, content: { ...content, title: 'Changed' } }));
         await expect(altered.save(content)).rejects.toThrow('does not match');
     });
+    it('opens the converted plan on a direct link and keeps explicit CID reads exact', async () => {
+        const win = arrival();
+        const converted = PlanRecord.create(content.title, [a], view);
+        const next = Cid.cidOfObject(converted);
+        win.compactPlanArrival.record.convertedCid = next;
+        win.fetch = vi.fn(async () => Response.json({ cid: next, content: converted }));
+        const api = NamedPlans.browser(win);
+        await api.open();
+        expect(win.handleSharedDesignRoute).toHaveBeenCalledWith([a], expect.anything());
+        expect((await api.fetchPlan(cid)).content).toEqual(content);
+        expect(win.showEphemeralMessage).toHaveBeenCalledWith(expect.stringContaining(cid.slice(-8)), 6000, 'success');
+    });
     it('restores a compact arrival in place and reuses its verified record in the app', async () => {
         const location = new URL(`https://app.example/plans/${cid}`);
         const history = { state: {}, replaceState: vi.fn() };

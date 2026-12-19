@@ -479,12 +479,25 @@ const proposalStorage = {
             if (name.startsWith(PROPOSAL_ROW_PREFIX)) rows.push([name.slice(PROPOSAL_ROW_PREFIX.length), value]);
         });
         const fragments = new Map();
+        const converted = new Map();
         rows.forEach(([rowId, raw]) => {
             try {
-                const normalized = this._normalizeProposal({ ...JSON.parse(raw) });
+                let record = JSON.parse(raw);
+                const definition = record?.roadProposal?.definition;
+                let upgraded = null;
+                if (definition && !definition.engineering && (definition.osm || definition.points?.length || definition.segments?.length)) {
+                    const root = typeof window !== 'undefined' ? window : globalThis;
+                    const next = root.__formationDepth.encodeRoadRecord(record, { migrate: true });
+                    if (next.roadProposal.definition.engineering) {
+                        record = next;
+                        upgraded = JSON.stringify(next);
+                    }
+                }
+                const normalized = this._normalizeProposal({ ...record });
                 if (!normalized.proposalId) normalized.proposalId = rowId;
                 const id = this._indexProposal(normalized);
                 if (id) fragments.set(id, raw);
+                if (id && upgraded) converted.set(proposalRowKey(rowId), upgraded);
             } catch (error) {
                 // One malformed row cannot erase every other local proposal.
                 console.error(`[proposalStorage] Rejected invalid stored proposal ${rowId}`, error);
@@ -493,6 +506,12 @@ const proposalStorage = {
         const storedNext = Number(manifest && manifest.nextProposalId);
         this.nextProposalId = Number.isFinite(storedNext) && storedNext >= 0 ? Math.floor(storedNext) : 0;
         this._persistFragments = fragments;
+        // Upgrade only decoded local rows. Never rewrite a manifest, a failed
+        // row or an unrelated proposal as a side effect of opening the store.
+        if (converted.size) {
+            Promise.resolve(PersistentStorage.atomicWrite({ puts: converted, deletes: [] }))
+                .catch(error => console.error('Local corridor conversion failed', error));
+        }
     },
 
     _allocateProposalId() {

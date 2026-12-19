@@ -13,6 +13,16 @@ SET ROLE geo_user;
 
 CREATE SCHEMA IF NOT EXISTS consensus;
 
+-- A historical content id always resolves to its exact original. Normal listings
+-- contain only the current representation of each converted design or plan.
+CREATE TABLE IF NOT EXISTS consensus.corridor_conversion (
+    original text PRIMARY KEY,
+    converted text NOT NULL CHECK (converted <> original),
+    kind text NOT NULL CHECK (kind IN ('design','plan')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS consensus.design (
     cid                   text        PRIMARY KEY,           -- CIDv1 UnixFS file sha2-256 base32 of the canonical content
     city                  text,                              -- where the site lies (proposals/publication-city.js), not the city the author named

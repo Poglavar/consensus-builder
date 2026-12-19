@@ -133,6 +133,19 @@ describe('definition <-> form', () => {
         expect(P.corridorSegmentEntries(back).map(entry => entry.profile)).toEqual(P.corridorSegmentEntries(definition).map(entry => entry.profile));
     });
 
+    it('keeps stacked nodes distinct when decks share coordinates', () => {
+        const point = { lat: 45.8, lng: 15.97 };
+        const view = {
+            points: [[{ ...point, level: -1 }, { ...point, level: -1 }], [{ ...point, level: 1 }, { ...point, level: 1 }]],
+            segments: [[{ ...point, level: -1 }, { ...point, level: -1 }], [{ ...point, level: 1 }, { ...point, level: 1 }]],
+            profile: strips(10), segmentIds: ['under', 'over']
+        };
+        const osm = form.osmFormOf(view);
+        expect(osm.elements.filter(element => element.type === 'node')).toHaveLength(2);
+        const back = form.definitionFromOsmForm(osm);
+        expect(back.points.map(stretch => stretch[0].level)).toEqual([-1, 1]);
+    });
+
     it('keeps a road adopted from OSM in its own class', () => {
         const osm = form.osmFormOf({ ...twoStretches(), metadata: { highway: 'tertiary' } });
         expect(osm.elements.filter(element => element.type === 'way').every(way => way.tags.highway === 'tertiary')).toBe(true);

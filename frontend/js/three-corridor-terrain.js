@@ -89,6 +89,24 @@
                 }
             }
             if (profile) {
+                // This is a display surface. Keep solved elevations, source
+                // points and measured terrain intact when projecting the sketch.
+                if (profile.ok && points.some(p => Number.isFinite(p.level) && p.level !== 0)) {
+                    const { step } = root.__corridorLevels.rampRule(corridorProfile?.strips);
+                    const stations = profile.stations;
+                    let from = 0;
+                    for (let to = 1; to < stations.length; to++) {
+                        if (!stations[to].isSourceVertex) continue;
+                        const a = stations[from], b = stations[to];
+                        const low = points[a.sourceIndex]?.level || 0;
+                        const high = points[b.sourceIndex]?.level || 0;
+                        for (let i = from ? from + 1 : 0; i <= to; i++) {
+                            const t = b.s > a.s ? (stations[i].s - a.s) / (b.s - a.s) : 1;
+                            stations[i].z += step * (low + t * (high - low));
+                        }
+                        from = to;
+                    }
+                }
                 // Profile projections clamp to their endpoints, so callers must not let one road arm
                 // supply terrain to an unrelated road across the scene. This still leaves enough room
                 // for the widest strip, its junction patch and the cut-wall overlap.

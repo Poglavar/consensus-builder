@@ -95,12 +95,20 @@ describe('a road in the local store', () => {
         expect(reloaded.polygon.type).toBe('Polygon');
     });
 
-    it('takes a row stored before the record (stretch fields only) and stores it as the record at its next save', async () => {
+    it('upgrades a local row once on load without inventing heights or waiting for an edit', async () => {
         storage.proposals.clear();
         rows.clear();
         rows.set('cadastre_proposals_manifest', JSON.stringify({ version: 1, nextProposalId: 2 }));
         rows.set('proposal:old-1', JSON.stringify({ ...drawn(), proposalId: 'old-1' }));
         storage.load();
+        await Promise.resolve();
+        const first = rows.get('proposal:old-1');
+        const migrated = JSON.parse(first).roadProposal.definition;
+        expect(migrated.engineering.schema).toBe('corridor/v1');
+        expect(migrated.engineering.alignments[0].relativeProfile).toBeUndefined();
+        storage.load();
+        await Promise.resolve();
+        expect(rows.get('proposal:old-1')).toBe(first);
         const loaded = storage.getProposal('old-1').roadProposal.definition;
         expect(loaded.points).toEqual([[A, B]]);
         expect(loaded.osm).toBeUndefined();

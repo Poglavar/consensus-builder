@@ -148,7 +148,8 @@
             const partsApi = root.__footprintParts || (typeof require === 'function' ? require('./proposals/footprint-parts.js') : null);
             if (!partsApi) throw new Error('The authored footprint selector is not loaded.');
             const parts = partsApi.footprintParts(object);
-            if (parts.invalid || !parts.polygons.length) add('design-shape', 'A design needs a site or a polygon drawing in its payload.');
+            const emptyUnderground = parts.surfaceLandClaim === 'empty' && partsApi.isFullyUnderground?.(object.roadProposal?.definition);
+            if (parts.invalid || (!parts.polygons.length && !emptyUnderground)) add('design-shape', 'A design needs a site or a polygon drawing in its payload.');
         }
         if (object.site != null && !(isObject(object.site) && (object.site.type === 'Polygon' || object.site.type === 'MultiPolygon')
             && Array.isArray(object.site.coordinates))) {

@@ -54,6 +54,22 @@
             .filter(segment => segment.length >= 2);
     }
 
+    function isFullyUnderground(definition) {
+        const raw = (Array.isArray(definition?.points) && definition.points.length && definition.points)
+            || (Array.isArray(definition?.segments) && definition.segments) || [];
+        let segments = Array.isArray(raw[0]) ? raw : [raw];
+        // Stored corridor records carry only the OSM form. Decode just the level-bearing geometry
+        // here so design validation can apply the empty-land rule before the normal view conversion.
+        if ((!segments.length || !segments.some(segment => segment.length >= 2)) && definition?.osm?.elements) {
+            const nodes = new Map(definition.osm.elements.filter(item => item?.type === 'node').map(item => [item.id, item]));
+            segments = definition.osm.elements.filter(item => item?.type === 'way' && Array.isArray(item.nodes))
+                .map(way => way.nodes.map(id => nodes.get(id)).filter(Boolean).map(node => ({ level: Number(node.tags?.['cb:level']) })))
+                .filter(segment => segment.length >= 2);
+        }
+        return segments.length > 0 && segments.every(segment => Array.isArray(segment) && segment.length >= 2
+            && segment.every(point => Number(point?.level) <= -1));
+    }
+
     /**
      * The authored parts of a proposal's footprint.
      * @returns {{ polygons: object[], centerline: null|{ definition: object, segments: number[][][],
@@ -89,7 +105,12 @@
             layout.plots.forEach(plot => add('parcelLayout.plots', plot && plot.geometry));
         }
         const definition = proposal.roadProposal && proposal.roadProposal.definition;
-        if (definition && definition.polygon) {
+        if (definition && definition.surfaceLandClaim === 'empty' && isFullyUnderground(definition)) {
+            // Fully underground corridors intentionally publish without a surface polygon.
+            out.surfaceLandClaim = 'empty';
+            const segments = centerlineSegments(definition);
+            if (segments.length) out.centerline = { definition, segments, halfWidthM: 0 };
+        } else if (definition && definition.polygon) {
             add('roadProposal.definition.polygon', definition.polygon);
         } else if (definition && typeof definition === 'object') {
             const segments = centerlineSegments(definition);
@@ -125,8 +146,8 @@
     }
 
     function hasFootprint(parts) {
-        return !!parts && !parts.invalid && (parts.polygons.length > 0 || !!parts.centerline);
+        return !!parts && !parts.invalid && (parts.polygons.length > 0 || !!parts.centerline || parts.surfaceLandClaim === 'empty');
     }
 
-    return { MAX_FOOTPRINT_VERTICES, footprintParts, hasFootprint, polygonVertexCount };
+    return { MAX_FOOTPRINT_VERTICES, footprintParts, hasFootprint, polygonVertexCount, isFullyUnderground };
 });

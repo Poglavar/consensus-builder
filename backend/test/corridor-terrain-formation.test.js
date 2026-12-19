@@ -87,6 +87,23 @@ function crossMagnitude(positions, triangleOffset) {
 }
 
 describe('corridor terrain stations', () => {
+    it('projects road and rail levels onto the view without changing authored heights', () => {
+        const previous = [globalThis.__corridorTerrainFormation, globalThis.__corridorLevels];
+        try {
+            globalThis.__corridorTerrainFormation = require('../../frontend/js/corridor-terrain-formation.js');
+            globalThis.__corridorLevels = require('../../frontend/js/proposals/corridor-levels.js');
+            const api = require('../../frontend/js/three-corridor-terrain.js').create({
+                latLngToXY: (lat, lng) => [lng, lat], xyToLatLng: () => ({ lat: 0 }), corridorWidth: () => 6
+            });
+            const points = [-1, 0, 1].map((level, index) => Object.freeze({ lat: 0, lng: index * 300, level, elevationM: 123 }));
+            for (const [type, h] of [['rail', 10], ['driving', 6]]) {
+                const profile = api.corridorFormationForPoints(points, () => 100, { strips: [{ type }] }, 0);
+                const heights = profile.stations.filter(s => s.isSourceVertex).map(s => s.z);
+                expect(heights).toEqual([100 - h, 100, 100 + h]);
+                expect(points[0].elevationM).toBe(123);
+            }
+        } finally { [globalThis.__corridorTerrainFormation, globalThis.__corridorLevels] = previous; }
+    });
     it('retains source vertices while limiting every added station interval', () => {
         const source = [[0, 0], [3, 0], [3, 11], [13, 11]];
         const stations = densifyPolyline(source, 4);

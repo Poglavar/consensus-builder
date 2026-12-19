@@ -64,7 +64,23 @@
     function parseOsm(text) {
         const source = String(text || '');
         const trimmed = source.trimStart();
+        if (trimmed.startsWith('{')) {
+            const doc = JSON.parse(source);
+            if ((doc.project_data || doc).version === 16) {
+                const format = globalThis.__corridorFormat || require('./corridor-format.js');
+                const corridors = format.fromProject(doc);
+                // Fit bounds uses only positions. Node identifiers are local to each corridor.
+                const elements = corridors.flatMap(c => c.osm.elements.filter(e => e.type === 'node'));
+                return { corridors, form: { elements }, placement: 'georeference', warnings: [] };
+            }
+        }
         const { elements, extension } = trimmed.startsWith('{') ? documentFromJson(source) : { elements: elementsFromXml(source), extension: null };
+        if (extension?.engineering) {
+            const format = globalThis.__corridorFormat || require('./corridor-format.js');
+            const form = { version: 0.6, elements };
+            format.paths(form);
+            return { form, extension, placement: 'georeference', warnings: [] };
+        }
         const warnings = [];
         const nodes = new Map(elements.filter(element => element.type === 'node' && finite(element.lat) && finite(element.lon)).map(node => [node.id, node]));
         let ways = elements.filter(element => element.type === 'way' && Array.isArray(element.nodes) && isRoadWay(element));

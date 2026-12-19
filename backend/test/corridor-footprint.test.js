@@ -173,7 +173,7 @@ describe('corridor footprint construction', () => {
         expect(again.polygon).toEqual(first.polygon);
     });
 
-    it('throws instead of building a partial footprint', () => {
+    it('rejects malformed land but materializes a fully underground corridor without surface land', () => {
         const [a, b] = lineFrom(PLACES.zagreb, [[90, 50]]);
         const far = destination(PLACES.zagreb, 90, 70000);
         expect(() => footprint.materialize(definitionOf([[latLng(a), latLng(far)]]))).toThrow(/beyond the 60000 m domain|more than the 60000 m/);
@@ -181,7 +181,9 @@ describe('corridor footprint construction', () => {
         expect(() => footprint.materialize(definitionOf([]))).toThrow(/no centre line/);
         expect(() => footprint.materialize(definitionOf([[latLng(a), latLng(b)]], { width: 0 }))).toThrow(/no width/);
         const underground = [latLng(a, { level: -1 }), latLng(b, { level: -1 })];
-        expect(() => footprint.materialize(definitionOf([underground]))).toThrow(/underground/);
+        const buried = footprint.materialize(definitionOf([underground]));
+        expect(buried.polygon).toBeNull();
+        expect(buried.surfaceLandClaim).toBe('empty');
     });
 });
 

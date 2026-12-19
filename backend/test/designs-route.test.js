@@ -16,6 +16,7 @@ import { MAX_DESIGN_LIST_LIMIT, MAX_PARCEL_FILTER } from '../routes/designs.js';
 const SELECT_ONE = /FROM consensus\.design WHERE cid = \$1/;
 const SELECT_MANY = /FROM consensus\.design WHERE cid = ANY/;
 const INSERT = /INSERT INTO consensus\.design/;
+const ORIGINAL_CID_EXCLUSION = /NOT EXISTS \(SELECT 1 FROM consensus\.corridor_conversion WHERE original = cid\)/;
 
 // The row an INSERT … RETURNING gives back for its parameters.
 function insertedRow(params) {
@@ -313,7 +314,7 @@ describe('GET /designs', () => {
         expect(res.status).toBe(200);
         expect(res.body.count).toBe(1);
         expect(res.body.designs[0]).toMatchObject({ cid: cidOf(designContent()), goal: 'park' });
-        expect(call.sql).not.toMatch(/WHERE/);
+        expect(call.sql).toMatch(ORIGINAL_CID_EXCLUSION);
         expect(call.sql).toMatch(/ORDER BY created_at DESC, cid\s+LIMIT \$1 OFFSET \$2/);
         expect(call.params).toEqual([100, 0]);
     });
@@ -330,16 +331,16 @@ describe('GET /designs', () => {
 
     it('filters by city, text and box, in that parameter order', async () => {
         const { call } = await listed('?city=ZAGREB&q=park&bbox=15.9,45.7,16.1,45.9&limit=5');
-        expect(call.sql).toMatch(/WHERE city = \$1 AND \(title ILIKE \$2 OR author ILIKE \$2 OR cid ILIKE \$2\) AND site && ST_MakeEnvelope\(\$3, \$4, \$5, \$6, 4326\) AND ST_Intersects\(site, ST_MakeEnvelope\(\$3, \$4, \$5, \$6, 4326\)\)/);
+        expect(call.sql).toMatch(/WHERE NOT EXISTS \(SELECT 1 FROM consensus\.corridor_conversion WHERE original = cid\) AND city = \$1 AND \(title ILIKE \$2 OR author ILIKE \$2 OR cid ILIKE \$2\) AND site && ST_MakeEnvelope\(\$3, \$4, \$5, \$6, 4326\) AND ST_Intersects\(site, ST_MakeEnvelope\(\$3, \$4, \$5, \$6, 4326\)\)/);
         expect(call.params).toEqual(['zagreb', '%park%', 15.9, 45.7, 16.1, 45.9, 5, 0]);
     });
 
     it('filters by the author text, trimmed and ignoring case, alongside text search; an empty one is no filter', async () => {
         const { call } = await listed('?city=london&q=park&author=%20Affordabot%20&limit=5');
-        expect(call.sql).toMatch(/WHERE city = \$1 AND \(title ILIKE \$2 OR author ILIKE \$2 OR cid ILIKE \$2\) AND lower\(btrim\(author\)\) = lower\(\$3\)/);
+        expect(call.sql).toMatch(/WHERE NOT EXISTS \(SELECT 1 FROM consensus\.corridor_conversion WHERE original = cid\) AND city = \$1 AND \(title ILIKE \$2 OR author ILIKE \$2 OR cid ILIKE \$2\) AND lower\(btrim\(author\)\) = lower\(\$3\)/);
         expect(call.params).toEqual(['london', '%park%', 'Affordabot', 5, 0]);
         const { call: blank } = await listed('?author=%20');
-        expect(blank.sql).not.toMatch(/WHERE/);
+        expect(blank.sql).toMatch(ORIGINAL_CID_EXCLUSION);
         const { res, call: refused } = await listed(`?author=${'a'.repeat(256)}`);
         expect([res.status, res.body.code]).toEqual([400, 'bad-request']);
         expect(refused).toBeUndefined();
@@ -347,6 +348,7 @@ describe('GET /designs', () => {
 
     it('supports title ordering and CID text search', async () => {
         const { call } = await listed('?q=abc&order=title&limit=5');
+        expect(call.sql).toMatch(ORIGINAL_CID_EXCLUSION);
         expect(call.sql).toMatch(/\(title ILIKE \$1 OR author ILIKE \$1 OR cid ILIKE \$1\)/);
         expect(call.sql).toMatch(/ORDER BY lower\(title\), cid/);
         expect(call.params[0]).toBe('%abc%');
@@ -356,14 +358,14 @@ describe('GET /designs', () => {
         const { call } = await listed(`?q=${encodeURIComponent(' 50%_off\\ ')}`);
         expect(call.params).toEqual(['%50\\%\\_off\\\\%', 100, 0]);
         const { call: blank } = await listed('?q=%20%20');
-        expect(blank.sql).not.toMatch(/ILIKE/);
+        expect(blank.sql).toMatch(ORIGINAL_CID_EXCLUSION);
     });
 
     // A parcel's designs are found by the parcel through the binding index, however large the
     // parcel is: a box would also hold its neighbours' designs and fill the page with them.
     it('filters by parcel set and design type, pages by offset, and reports the total and type counts', async () => {
         const { res, call } = await listed('?city=zagreb&parcel=HR-1-12,%20HR-1-13,HR-1-12&goal=park,road-track&order=oldest&limit=1&offset=2&facets=goal');
-        expect(call.sql).toMatch(/WHERE city = \$1 AND consensus\.design_parcel_ids\(binding\) && \$2::text\[\] AND goal = ANY\(\$3::text\[\]\)/);
+        expect(call.sql).toMatch(/WHERE NOT EXISTS \(SELECT 1 FROM consensus\.corridor_conversion WHERE original = cid\) AND city = \$1 AND consensus\.design_parcel_ids\(binding\) && \$2::text\[\] AND goal = ANY\(\$3::text\[\]\)/);
         expect(call.sql).toMatch(/ORDER BY created_at ASC, cid\s+LIMIT \$4 OFFSET \$5/);
         expect(call.params).toEqual(['zagreb', ['HR-1-12', 'HR-1-13'], ['park', 'road-track'], 1, 2]);
         expect(res.body).toMatchObject({ count: 1, total: 7, hasMore: true, nextOffset: 3, goals: { park: 3, 'road-track': 1 } });
@@ -376,7 +378,7 @@ describe('GET /designs', () => {
         pool.answer(/FROM consensus\.design/, { rows: [] });
         const res = await request(appFor(pool).app).get('/designs?parcel=HR-1-12&goal=park&facets=goal');
         const facet = pool.getCalls().find(call => /GROUP BY goal/.test(call.sql));
-        expect(facet.sql).toMatch(/WHERE consensus\.design_parcel_ids\(binding\) && \$1::text\[\] GROUP BY goal/);
+        expect(facet.sql).toMatch(/WHERE NOT EXISTS \(SELECT 1 FROM consensus\.corridor_conversion WHERE original = cid\) AND consensus\.design_parcel_ids\(binding\) && \$1::text\[\] GROUP BY goal/);
         expect(facet.params).toEqual([['HR-1-12']]);
         expect(res.body).toMatchObject({ count: 0, total: 0, hasMore: false, nextOffset: null, goals: {} });
     });
@@ -413,6 +415,14 @@ describe('GET /designs', () => {
 });
 
 describe('POST /designs/batch', () => {
+    it('returns an original design alongside its converted id without replacing the addressed bytes', async () => {
+        const a = designContent(), id = cidOf(a);
+        const converted = cidOf(designContent({ title: 'Converted' }));
+        const pool = createMockPool();
+        pool.answer(SELECT_MANY, { rows: [{ ...designRow(a), converted }] });
+        const res = await request(appFor(pool).app).post('/designs/batch').send({ cids: [id] });
+        expect(res.body.items[0].design).toMatchObject({ cid: id, content: a, convertedCid: converted });
+    });
     it('answers every requested CID once, in request order, null for those it does not hold', async () => {
         const a = designContent();
         const b = designContent({ title: 'Second park' });

@@ -991,7 +991,7 @@ async function handleProposalRouteFromUrl() {
                 } else if (designMatch) {
                     const cids = designMatch[1].split(',').map(cid => cid.trim()).filter(Boolean);
                     console.log(`[${new Date().toISOString()}] [handleProposalRouteFromUrl] design link: ${cids.length} design(s)`, cids);
-                    await handleSharedDesignRoute(cids);
+                    await handleSharedDesignRoute(cids, { directDesignLink: true });
                 } else {
                     console.log(`[${new Date().toISOString()}] [handleProposalRouteFromUrl] agreement link`, agreementMatch[1]);
                     await window.AgreementSync.handleAgreementRoute(agreementMatch[1]);

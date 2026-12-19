@@ -305,7 +305,9 @@ function rebuildRoadDefinitionFootprint(definition) {
     delete definition.constructionFrame;
     const polygon = corridorSurfaceFootprintForDefinition(definition);
     definition.polygon = polygon;
-    definition.latLngPairs = convertRoadPolygonToLatLngPairs(roadPolygonFromGeoJSON(polygon));
+    if (!polygon && window.__footprintParts.isFullyUnderground(definition)) definition.surfaceLandClaim = 'empty';
+    else delete definition.surfaceLandClaim;
+    definition.latLngPairs = polygon ? convertRoadPolygonToLatLngPairs(roadPolygonFromGeoJSON(polygon)) : null;
     delete definition.demolishedBuildings;
     delete definition.demolitionScanned;
     return definition.polygon;

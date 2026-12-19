@@ -671,7 +671,7 @@ describe('finish', () => {
         world.key('f');
         await world.idle();
         expect(globalThis.instantCreateProposalFromDraft.calls).toHaveLength(1);
-        expect(globalThis.pendingRoadDrawingProposal.centerline).toEqual(drawn);
+        expect(globalThis.pendingRoadDrawingProposal.centerline).toEqual(drawn.map(segment => segment.map(point => ({ ...point, level: 0 }))));
     });
 
     it('F pressed while a click is being placed finishes once the point is in', async () => {
@@ -712,6 +712,15 @@ describe('finish', () => {
 });
 
 describe('reopening a saved corridor (seed)', () => {
+    it('keeps levels and explicit heights through the live seed and finish path', async () => {
+        const world = open();
+        const centerline = [[{ ...at(0, 0), level: -1, elevationM: 104.23 }, { ...at(300, 0), level: 0, elevationM: 114 }]];
+        const seed = { centerline, segmentIds: ['s9'], profile: globalThis.corridorProfileFromLegacy(7.5, 1, false) };
+        expect(await world.api.startSeededCorridorDrawing('road', seed, null)).toBe(true);
+        world.key('f');
+        await world.idle();
+        expect(globalThis.pendingRoadDrawingProposal.centerline).toEqual(centerline);
+    });
     it('startSeededCorridorDrawing opens the tool on the corridor: its segments, ids, profile and parcels', async () => {
         const world = open({ parcels: [PARCEL_ON_ROUTE] });
         const profile = globalThis.corridorProfileFromLegacy(10, 2, false);

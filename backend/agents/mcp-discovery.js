@@ -84,6 +84,7 @@ export const MCP_FEATURES = Object.freeze([
     { feature: 'parcel-layout', create: 'ugt_draft_parcel_layout', algorithms: ['equal', 'schelling'],
         planningAreas: 'ugt_planning_areas', guidance: 'Use planningArea from a point lookup to subdivide the entire selected zoning area.' },
     { feature: 'corridors', create: ['ugt_draft_road', 'ugt_draft_track'],
+        levels: 'Supply one level per explicit point, −1 underground, 0 surface, +1 elevated. Ramps need room for the limiting grade.',
         junctions: { tools: ['ugt_draft_road', 'ugt_draft_track', 'ugt_import_design', 'ugt_edit_design', 'ugt_modify_design'], input: 'plan', output: ['consequences.junctions'],
             rule: 'Same-level crossings and touches with the plan’s roads and tracks become junctions on both, as in the map editor. A changed neighbour is replaced in the returned plan revision by a new revision with origin.cid.' } },
     { feature: 'stations', create: 'ugt_draft_station', kinds: ['bus', 'tram', 'underground', 'elevated'],

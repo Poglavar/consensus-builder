@@ -40,7 +40,8 @@ describe('a road downloads as the OSM document Road → Import reads back', () =
             edgeFill: { limit: 'parcel' }, metadata: { mode: 'bounded', isRoad: true, isCorridor: true }, connections: [{ peer: 'other-road' }] });
         const [file] = Exports.downloadsFor(record);
         const doc = JSON.parse(file.text);
-        expect(Object.keys(doc['cb:definition']).sort()).toEqual(['bound', 'edgeFill', 'gradeSeparations', 'metadata', 'tunnels']);
+        expect(Object.keys(doc['cb:definition']).sort()).toEqual(['bound', 'edgeFill', 'engineering', 'gradeSeparations', 'metadata', 'tunnels']);
+        expect(doc['cb:definition'].engineering).toMatchObject({ schema: 'corridor/v1', alignments: [{ id: 'a' }, { id: 'b' }] });
         const back = imports.recordsFromImport(imports.formatFor('x.osm.json', null, file.text).parse(file.text))[0].roadProposal.definition;
         expect(back.tunnels).toEqual([tunnel]);
         expect(back.segmentIds).toEqual(['a', 'b']);

@@ -167,8 +167,15 @@
     // The authored parts of a road definition that sit beside its OSM document and travel in a road
     // file as `cb:definition` (design-file-exports.js writes them). Derived parts (footprint,
     // demolitions, connections to other roads) are made again when the road is placed.
-    const CARRIED_FIELDS = ['tunnels', 'gradeSeparations', 'bound', 'edgeFill', 'junctions', 'constructionFrame', 'metadata'];
+    const CARRIED_FIELDS = ['tunnels', 'gradeSeparations', 'bound', 'edgeFill', 'junctions', 'constructionFrame', 'metadata', 'engineering'];
     function recordsFromImport(parsed, options = {}) {
+        if (parsed?.corridors) {
+            return parsed.corridors.flatMap(({ osm, engineering }, i) => recordsFromImport({
+                form: osm, extension: { engineering }, roads: [{ id: engineering.alignments[0].id,
+                    name: (options.fallbackTitle || 'Track') + ' ' + (i + 1),
+                    wayIds: osm.elements.filter(e => e.type === 'way').map(e => e.id) }]
+            }, options));
+        }
         const form = parsed && parsed.form;
         const sided = way => (options.drivingSide === 'left' && !(way.tags && way.tags.driving_side)
             ? { ...way, tags: { ...(way.tags || {}), driving_side: 'left' } } : way);
@@ -204,6 +211,12 @@
                 ...(highway ? { highway } : {})
             };
             if (carried) CARRIED_FIELDS.forEach(field => { if (field !== 'metadata' && carried[field] !== undefined) definition[field] = JSON.parse(JSON.stringify(carried[field])); });
+            if (definition.engineering) {
+                const format = adapter('__corridorFormat', './corridor-format.js');
+                const source = { version: 0.6, elements: [...nodes, ...roadWays] };
+                format.engineeringFor(source, definition.engineering, null, { migrate: true });
+                definition.corridorBaseline = format.baseline(source);
+            }
             const title = name || `${options.fallbackTitle || 'Imported road'} ${index + 1}`;
             records.push({
                 author: options.author || 'import',
@@ -241,8 +254,8 @@
         const failed = [];
         for (const record of records) {
             const definition = record.roadProposal.definition;
-            if (typeof global.rebuildRoadDefinitionFootprint === 'function') global.rebuildRoadDefinitionFootprint(definition);
             try {
+                if (typeof global.rebuildRoadDefinitionFootprint === 'function') global.rebuildRoadDefinitionFootprint(definition);
                 // The parcels a road reaches are read from the ground loaded in this browser, so the
                 // ground under its land is loaded first: a road made away from the view, or below
                 // the parcel zoom, would otherwise declare none of the parcels it takes. A failed
@@ -336,17 +349,17 @@
         }
         const map = global.map;
         const centre = map && typeof map.getCenter === 'function' ? map.getCenter() : null;
-        let parsed;
+        let parsed, records;
         try {
             if (chosen.tool) await global.ensureOptionalTool(chosen.tool);
             parsed = chosen.parse(text, { anchor: centre ? { lat: centre.lat, lng: centre.lng, headingDeg: 0 } : undefined });
+            const author = (typeof global.getProposalAuthorValue === 'function' && global.getProposalAuthorValue()) || 'import';
+            records = recordsFromImport(parsed, { author, source: chosen.label.toLowerCase(), fallbackTitle: t('panel.road.importedRoad', 'Imported road'),
+                drivingSide: ['osm', 'geojson'].includes(chosen.id) ? global.CityConfigManager.getDrivingSide() : undefined });
         } catch (error) {
             status(t('panel.road.importFailed', 'Could not import {{file}}: {{reason}}', { file: file.name, reason: String(error && error.message || error) }));
             return null;
         }
-        const author = (typeof global.getProposalAuthorValue === 'function' && global.getProposalAuthorValue()) || 'import';
-        const records = recordsFromImport(parsed, { author, source: chosen.label.toLowerCase(), fallbackTitle: t('panel.road.importedRoad', 'Imported road'),
-            drivingSide: ['osm', 'geojson'].includes(chosen.id) ? global.CityConfigManager.getDrivingSide() : undefined });
         const skippedNote = parsed.skipped ? ' ' + t('panel.road.importSkippedFeatures', '{{count}} feature(s) that are not lines (points, polygons) were left out.', { count: parsed.skipped }) : '';
         if (!records.length) {
             status(t('panel.road.importNone', '{{file}} holds no road this app can draw.', { file: file.name }) + skippedNote);

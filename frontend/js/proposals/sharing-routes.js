@@ -777,7 +777,7 @@ async function handleSharedDesignRoute(cids, options = {}) {
     try {
         if (typeof map === 'undefined' || !map) throw new Error('The map is not ready.');
         const requested = Array.from(new Set((Array.isArray(cids) ? cids : []).map(cid => String(cid || '').trim()).filter(Boolean)));
-        const valid = requested.filter(cid => window.Cid.isCid(cid));
+        let valid = requested.filter(cid => window.Cid.isCid(cid));
         requested.filter(cid => !window.Cid.isCid(cid)).forEach(cid => {
             result.failed.push({ id: cid, label: cid, reason: t('proposals.share.errors.notACid', 'This is not a design link.') });
         });
@@ -791,8 +791,20 @@ async function handleSharedDesignRoute(cids, options = {}) {
             total: valid.length,
             title: t('proposals.share.route.title', 'Shared designs')
         });
-        const fetched = options.draftRows ? { rows: options.draftRows, missing: [] }
+        let fetched = options.draftRows ? { rows: options.draftRows, missing: [] }
             : valid.length ? await window.DesignSync.fetchDesigns(valid, { forDisplay: true }) : { rows: new Map(), missing: [] };
+        // A standalone map link follows the format migration. Membership of
+        // agreements and named snapshots must always use the requested bytes.
+        if (options.directDesignLink && !options.draftRows) {
+            const ids = valid.map(id => fetched.rows.get(id)?.convertedCid || id);
+            if (ids.some((id, i) => id !== valid[i])) {
+                if (!ids.every(id => window.Cid.isCid(id))) throw new Error('Invalid converted design link');
+                const conversions = ids.flatMap((id, i) => id !== valid[i] ? [valid[i].slice(-8) + ' → ' + id.slice(-8)] : []);
+                valid = [...new Set(ids)];
+                fetched = await window.DesignSync.fetchDesigns(valid, { forDisplay: true });
+                showEphemeralMessage(conversions.join(', '), 6000, 'info');
+            }
+        }
         // A missing design is reported as missing where it was looked for (chain/read-source.js).
         const notFound = fetched.readFrom === 'chain' ? t('readSource.designNotOnChain', 'This design could not be read from IPFS.')
             : fetched.readFrom === 'both' ? t('readSource.designNowhere', 'This design is not on our server and could not be read from IPFS.')

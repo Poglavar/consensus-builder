@@ -442,7 +442,10 @@
             });
         });
         const polygon = footprintOfArms(arms, frame, { junctions: definition.junctions });
-        if (!polygon) throw new Error('corridor-footprint: nothing acquires the surface (every edge is underground)');
+        // A wholly underground corridor is still a valid materialised design. It deliberately has
+        // no cadastral surface polygon; callers must carry this explicit policy instead of treating
+        // the missing polygon as an unprepared draft.
+        if (!polygon) return null;
         return polygon;
     }
 
@@ -487,6 +490,7 @@
         // `options.transitions === false` builds the stepped land without transition zones: a
         // diagnostic for comparing against land built before zones existed, never a stored recipe.
         const polygon = footprintIn(definition, frame, { transitions: options.transitions !== false });
+        if (!polygon) return { polygon: null, surfaceLandClaim: 'empty', constructionFrame: { ...frame.provenance(), algorithm: ALGORITHM, ...versions() } };
         const diameter = diameterIn(polygon, frame);
         if (diameter > api.CONTRACT.MAX_FOOTPRINT_DIAMETER_M) {
             throw new Error(`corridor-footprint: footprint spans ${Math.round(diameter)} m, more than the ${api.CONTRACT.MAX_FOOTPRINT_DIAMETER_M} m allowed`);

@@ -518,7 +518,8 @@ async function createProposal() {
                                 const lat = Number(pt.lat !== undefined ? pt.lat : (Array.isArray(pt) ? pt[1] : null));
                                 const lng = Number(pt.lng !== undefined ? pt.lng : (Array.isArray(pt) ? pt[0] : null));
                                 if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
-                                return { lat, lng };
+                                return { lat, lng, ...(Number.isFinite(pt.level) ? { level: pt.level } : {}),
+                                    ...(Number.isFinite(pt.elevationM) ? { elevationM: pt.elevationM } : {}) };
                             }).filter(Boolean)
                             : null)
                         .filter(seg => Array.isArray(seg) && seg.length >= 2)
@@ -537,6 +538,9 @@ async function createProposal() {
                     isCorridor: true
                 };
                 const roadDefinition = {
+                    ...(roadDrawingContext.engineering ? { engineering: safeClone(roadDrawingContext.engineering),
+                        corridorBaseline: safeClone(roadDrawingContext.corridorBaseline) } : {}),
+                    ...(roadDrawingContext.surfaceLandClaim === 'empty' ? { surfaceLandClaim: 'empty' } : {}),
                     points: centerlinePoints,
                     segments: centerlinePoints,
                     // Index-aligned with `segments`: identity survives a copy, so continuing a road in a

@@ -237,6 +237,17 @@ describe('intent design artifacts', () => {
         expect(decoded.design).toEqual(design);
         expect(cidOfObject(decoded.design)).toBe(cidOfObject(design));
     });
+    it('uses the editor ramp rule for road and track intents and retains levels on widening', () => {
+        const input = { ...common, kind: 'road', points: [[-0.1, 51.5], [-0.094, 51.5]], preset: '1+1', levels: [0, 1] };
+        const road = builder.build(input, { turf });
+        const wider = builder.modify(road, [{ type: 'widen', metres: 4, side: 'north' }], { turf });
+        expect(wider.roadProposal.definition.engineering.alignments[0].relativeProfile.offsetsM).toEqual([0, 6]);
+        const rail = builder.build({ ...input, kind: 'track', preset: undefined, levels: [-1, -1] }, { turf });
+        expect(rail.roadProposal.definition.surfaceLandClaim).toBe('empty');
+        expect(rail.roadProposal.definition.engineering.alignments[0].relativeProfile.offsetsM).toEqual([-10, -10]);
+        expect(() => builder.build({ ...input, levels: [1] }, { turf })).toThrow(/per point/);
+        expect(() => builder.build({ ...input, points: [[-0.1, 51.5], [-0.0999, 51.5]] }, { turf })).toThrow(/ramp/);
+    });
     it('widens an eastbound road northward and preserves its south boundary', () => {
         const road = builder.build({ ...common, kind: 'road', points: [[-0.1, 51.5], [-0.099, 51.5]], preset: '1+1' }, { turf });
         const wider = builder.modify(road, [{ type: 'widen', metres: 4, side: 'north' }], { turf });

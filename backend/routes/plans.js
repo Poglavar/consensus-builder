@@ -10,7 +10,9 @@ export function validatePlanContent(content) { return PlanRecord.validate(conten
 
 // Saving a plan indexes it only; nothing is pinned to IPFS (docs/ipfs-storage.md).
 export function setupPlansRoute(app, { pool, uploadRateLimiter } = {}) {
-    const read = async cid => (await pool.query('SELECT cid, content, created_at AS "publishedAt" FROM consensus.plan WHERE cid = $1', [cid])).rows[0] || null;
+    const read = async cid => (await pool.query(`SELECT cid, content, created_at AS "publishedAt",
+        (SELECT converted FROM consensus.corridor_conversion WHERE original = cid) AS "convertedCid"
+        FROM consensus.plan WHERE cid = $1`, [cid])).rows[0] || null;
     const listLimit = raw => {
         if (raw === undefined) return 20;
         if (typeof raw !== 'string' || !/^[1-9]\d*$/.test(raw)) return null;
@@ -55,6 +57,7 @@ export function setupPlansRoute(app, { pool, uploadRateLimiter } = {}) {
                 const city = normalizeCityCode(rawCity);
                 const { rows } = await pool.query(`SELECT cid, content, created_at AS "publishedAt" FROM consensus.plan
                     WHERE ($1::text IS NULL OR content->'view'->>'city' = $1)
+                    AND NOT EXISTS (SELECT 1 FROM consensus.corridor_conversion WHERE original = cid)
                     ORDER BY created_at DESC, cid LIMIT $2 OFFSET $3`, [city || null, limit + 1, offset]);
                 const hasMore = rows.length > limit;
                 const plans = rows.slice(0, limit).map(row => ({ ...row, title: row.content.title,
@@ -65,6 +68,7 @@ export function setupPlansRoute(app, { pool, uploadRateLimiter } = {}) {
                 SELECT cid, created_at AS "publishedAt", content->>'title' AS title, jsonb_array_length(content->'designCids') AS design_count
                 FROM consensus.plan
                 WHERE content->'designCids' @> jsonb_build_array($1::text)
+                AND NOT EXISTS (SELECT 1 FROM consensus.corridor_conversion WHERE original = cid)
                 ORDER BY cid
                 LIMIT $2 OFFSET $3`, [design, limit + 1, offset]);
             const hasMore = rows.length > limit;

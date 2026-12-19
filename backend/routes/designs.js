@@ -78,15 +78,21 @@ export function serializeDesignSummaryRow(row) {
 }
 
 export async function loadDesign(db, cid) {
-    const { rows } = await db.query(`SELECT ${COLUMNS} FROM ${DESIGN_TABLE} WHERE cid = $1`, [cid]);
-    return rows.length ? serializeDesignRow(rows[0]) : null;
+    const { rows } = await db.query(`SELECT ${COLUMNS},
+        (SELECT converted FROM consensus.corridor_conversion WHERE original = cid) AS converted
+        FROM ${DESIGN_TABLE} WHERE cid = $1`, [cid]);
+    if (!rows.length) return null;
+    return { ...serializeDesignRow(rows[0]), ...(rows[0].converted ? { convertedCid: rows[0].converted } : {}) };
 }
 
 /** Indexed designs by CID (a Map holding only the ones found). */
 export async function loadDesigns(db, cids) {
     if (!cids.length) return new Map();
-    const { rows } = await db.query(`SELECT ${COLUMNS} FROM ${DESIGN_TABLE} WHERE cid = ANY($1::text[])`, [cids]);
-    return new Map(rows.map(row => [row.cid, serializeDesignRow(row)]));
+    const { rows } = await db.query(`SELECT ${COLUMNS},
+        (SELECT converted FROM consensus.corridor_conversion WHERE original = cid) AS converted
+        FROM ${DESIGN_TABLE} WHERE cid = ANY($1::text[])`, [cids]);
+    return new Map(rows.map(row => [row.cid, { ...serializeDesignRow(row),
+        ...(row.converted ? { convertedCid: row.converted } : {}) }]));
 }
 
 /**
@@ -386,6 +392,7 @@ export function setupDesignsRoute(app, deps) {
                 SELECT bound.parcel_id, COUNT(*)::int AS designs
                 FROM ${DESIGN_TABLE}, unnest(consensus.design_parcel_ids(binding)) AS bound(parcel_id)
                 WHERE consensus.design_parcel_ids(binding) && $1::text[] AND bound.parcel_id = ANY($1::text[]) ${cityClause}
+                AND NOT EXISTS (SELECT 1 FROM consensus.corridor_conversion WHERE original = cid)
                 GROUP BY bound.parcel_id`, params);
             return res.json({ counts: Object.fromEntries(rows.map(row => [row.parcel_id, Number(row.designs)])) });
         } catch (error) {
@@ -474,7 +481,7 @@ export function setupDesignsRoute(app, deps) {
             return res.status(400).json({ error: `offset must be an integer from 0 to ${MAX_LIST_OFFSET}.`, code: 'bad-request' });
         }
         const offset = rawOffset === undefined ? 0 : Number(rawOffset);
-        const clauses = [];
+        const clauses = ['NOT EXISTS (SELECT 1 FROM consensus.corridor_conversion WHERE original = cid)'];
         const params = [];
         const city = normalizeCityCode(rawCity);
         if (city) {

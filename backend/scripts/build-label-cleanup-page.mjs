@@ -14,7 +14,7 @@ const mappings = {};
 for (const file of manifests) Object.assign(mappings, JSON.parse(await fs.readFile(file, 'utf8')).mappings);
 const scripts = [
     'vendor/noble-hashes-1.8.0/sha256.js', 'vendor/ipfs-file-cid/ipfs-file-cid.js', 'js/cid.js',
-    'js/corridor-profile.js', 'js/corridor-osm-form.js', 'js/proposals/authored-record.js',
+    'js/corridor-profile.js', 'js/corridor-format.js', 'js/corridor-osm-form.js', 'js/proposals/authored-record.js',
     'js/proposals/formation-depth.js', 'js/design-record.js', 'js/plan-record.js',
     'js/agreement-record.js', 'js/publication-label-cleanup.js'
 ];

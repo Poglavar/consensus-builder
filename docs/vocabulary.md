@@ -625,7 +625,9 @@ Transport land and its authored road or track design. Its alignment and cross-se
 
 Where its land lies on no parcel it binds (open ground), the corridor forms that land as ground pieces of its own (`groundIds`, no cadastral parcel); a corridor later in the plan order takes their crossing, and unapplying it gives the ground back.
 
-A corridor design's canonical stored form is `roadProposal.definition.osm`. Expanded drawing fields are a view of that form and do not independently determine the design's CID.
+A corridor stores OSM 0.6 JSON in `roadProposal.definition.osm` and the matching `corridor/v1` alignments in `definition.engineering`. Both contribute to the design CID. Drawing fields and the edit baseline exist only in the working view. Each alignment refers to its way by `cb:segment` or the local way id. A node's `cb:level` is relative to terrain. The drawing choices are underground (−1), ground (0) and elevated (+1). Fractional positions on a ramp survive import.
+
+The original height profile, controls and service references survive a change of view. A new level sketch carries estimated offsets in metres, using 6 m per level on roads and shared surfaces and 10 m on independent rail. A fully underground unbound corridor has an empty surface claim. A bound site, a ramp and an elevated stretch retain their land claim. A converted design is a separate revision. Agreements remain on the bytes people agreed to.
 
 ### Bounded road
 

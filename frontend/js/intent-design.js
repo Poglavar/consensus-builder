@@ -87,7 +87,10 @@
         return { goal: 'road-track', site: material.polygon, geometry: null, roadProposal: { definition: d.osm.toRecord(definition) } };
     }
     function buildRoad(intent, d) {
-        if (intent.bounded === true && intent.kind === 'road') return buildBoundedRoad(intent, d);
+        if (intent.bounded === true && intent.kind === 'road') {
+            if (intent.levels) fail('Levels require explicit centreline points');
+            return buildBoundedRoad(intent, d);
+        }
         if (!Array.isArray(intent.points) || intent.points.length < 2 || intent.points.length > 200
             || intent.points.some(p => !Array.isArray(p) || p.length !== 2 || !p.every(finite) || Math.abs(p[0]) > 180 || Math.abs(p[1]) > 85)) fail('A road needs 2–200 WGS84 [longitude, latitude] points');
         let profile = roadProfile(intent, d);
@@ -98,7 +101,19 @@
         }
         profile = d.osm.profileAtMillimetre(profile);
         if (d.profile.corridorProfileWidth(profile) > 100) fail('Road cross-section must be at most 100 metres');
-        const points = intent.points.map(([lng, lat]) => ({ lat, lng }));
+        const levels = intent.levels;
+        if (levels != null) {
+            if (!Array.isArray(levels) || levels.length !== intent.points.length
+                || levels.some(level => !(intent.original ? finite(level) && Math.abs(level) <= 1 : [-1, 0, 1].includes(level))))
+                fail('Supply one valid level per point');
+            const { step, grade } = load('__corridorLevels', './proposals/corridor-levels.js').rampRule(profile.strips);
+            for (let i = 1; i < levels.length; i++) {
+                const minimum = step * Math.abs(levels[i] - levels[i - 1]) / grade;
+                if (minimum && d.turf.distance(intent.points[i - 1], intent.points[i], { units: 'meters' }) < minimum - 1e-6)
+                    fail('The ramp needs at least ' + Math.ceil(minimum) + ' m');
+            }
+        }
+        const points = intent.points.map(([lng, lat], index) => ({ lat, lng, ...(levels ? { level: levels[index] } : {}) }));
         const definition = { kind: 'road', points: [points], segments: [points], segmentIds: ['intent-street'], profile, width: d.profile.corridorProfileWidth(profile), tunnels: [], drivingSide: drivingSideOf(intent) };
         if (profile.strips.some(lane => lane.type === 'rail')) {
             const speed = intent.speed ?? intent.trackSpeed ?? 120;
@@ -109,8 +124,14 @@
             if (d.corridorGeometry.measureCorridorCurvature([points], minimum).length) fail('Track bends violate the authored minimum radius; revise points or the speed target');
             definition.metadata = { ...intent.metadata, type: 'track', isTrack: true, isRoad: false, isCorridor: true, trackSpeed: speed, trackMinRadius: minimum };
         } else if (intent.kind === 'track') fail('A track cross-section needs at least one rail lane');
+        if (intent.original?.engineering) {
+            definition.engineering = intent.original.engineering;
+            definition.corridorBaseline = intent.original.corridorBaseline;
+            definition.segmentIds = intent.original.segmentIds || [definition.engineering.alignments[0].id];
+        }
         const material = d.footprint.materialize(definition);
         definition.polygon = material.polygon;
+        if (material.surfaceLandClaim) definition.surfaceLandClaim = material.surfaceLandClaim;
         definition.constructionFrame = material.constructionFrame;
         return { goal: 'road-track', site: material.polygon, geometry: null, roadProposal: { definition: d.osm.toRecord(definition) } };
     }
@@ -232,7 +253,10 @@
                         lanes.splice(change.index, 1);
                     }
                 } else fail('This change does not apply to a road');
-                const built = buildRoad({ points, lanes, drivingSide: view.drivingSide, metadata: view.metadata, trackSpeed: view.metadata?.trackSpeed, trackMinRadius: view.metadata?.trackMinRadius, ...(view.metadata?.isTrack ? { kind: 'track' } : {}) }, d);
+                const vertices = entries.flatMap((entry, index) => entry.points.slice(index ? 1 : 0));
+                const levels = vertices.some(p => finite(p.level)) ? vertices.map(p => p.level ?? 0) : undefined;
+                if (view.points?.flat().some(p => finite(p.elevationM))) fail('Preserve measured heights by editing the source alignment');
+                const built = buildRoad({ points, lanes, levels, original: view, drivingSide: view.drivingSide, metadata: view.metadata, trackSpeed: view.metadata?.trackSpeed, trackMinRadius: view.metadata?.trackMinRadius, ...(view.metadata?.isTrack ? { kind: 'track' } : {}) }, d);
                 Object.assign(record, built);
             } else if (record.structureProposal && change.type === 'set_kind') {
                 if (!['park', 'square', 'lake'].includes(change.value)) fail('Unknown space kind');

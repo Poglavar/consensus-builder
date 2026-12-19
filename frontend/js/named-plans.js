@@ -109,12 +109,20 @@
                 win.console.warn(`[${new Date().toISOString()}] [NamedPlans] the panel of plan ${record.cid} could not open`, error);
             }
         }
-        const arrive = () => routeCid ? fetchPlan(routeCid).then(record => ({ record })).catch(error => ({ error })) : null;
+        // Only a direct map link selects the new representation. An agreement
+        // and every explicit fetchPlan(cid) still read the exact revision.
+        async function arrivalRecord() {
+            const original = await fetchPlan(routeCid);
+            if (!original.convertedCid) return original;
+            const converted = await fetchPlan(original.convertedCid, { indexOnly: true });
+            return { ...converted, originalCid: routeCid };
+        }
+        const arrive = () => routeCid ? arrivalRecord().then(record => ({ record })).catch(error => ({ error })) : null;
         return {
             link,
             fetchPlan,
             async resolveEntry() {
-                const record = await fetchPlan(routeCid);
+                const record = await arrivalRecord();
                 win.history.replaceState(win.history.state, '', restoreUrl(arrivalHref, record.content.view, win.MapShare));
                 return { record, base: backend(), source: win.ReadSource.get() };
             },
@@ -170,7 +178,8 @@
                 // A scheduled plan opens its time control; ?when= opens it at that month, ?buildout= simulates it.
                 win.BuildoutClock?.arrive(current);
                 if (!loaded.blocked && !loaded.failed.length) {
-                    win.showEphemeralMessage(t('proposals.share.named.opened', 'Opened “{{title}}”.', { title: current.content.title }), 6000, 'success');
+                    const lineage = current.originalCid ? ' (' + current.originalCid.slice(-8) + ' → ' + current.cid.slice(-8) + ')' : '';
+                    win.showEphemeralMessage(t('proposals.share.named.opened', 'Opened “{{title}}”.', { title: current.content.title }) + lineage, 6000, 'success');
                 }
                 await showArrivedPlan(current);
             }

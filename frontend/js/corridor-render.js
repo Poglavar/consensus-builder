@@ -1092,6 +1092,20 @@ function buildCorridorRender(proposal, junctions = []) {
                 // keyed layer of its own (refreshCorridorJunctionLayers), so the same object is
                 // drawn once whichever corridors meet there.
                 renderCorridorLaneMarkings(markings, group, CORRIDOR_MARKINGS_PANE);
+                // One overlay per level, including transitions. Keep the actual
+                // rail, lane and parcel geometry underneath independently selectable.
+                const runs = { underground: [], elevated: [], ramp: [] };
+                for (const { points } of entries) for (let i = 1; i < points.length; i++) {
+                    const a = points[i - 1].level || 0, b = points[i].level || 0;
+                    if (!a && !b) continue;
+                    const key = a !== b ? 'ramp' : a < 0 ? 'underground' : 'elevated';
+                    runs[key].push([points[i - 1], points[i]]);
+                }
+                for (const [key, lines] of Object.entries(runs)) if (lines.length) {
+                    L.polyline(lines, { pane: CORRIDOR_MARKINGS_PANE, interactive: false,
+                        className: 'corridor-level-' + key, weight: 4, opacity: 0.85,
+                        dashArray: key === 'underground' ? '6 6' : key === 'ramp' ? '2 5' : null }).addTo(group);
+                }
                 renderAppliedCorridorHitTargets(allStrips, proposal, group, definition, entries, frame);
                 entry.strips = allStrips.length;
             }

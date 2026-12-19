@@ -99,7 +99,18 @@
         return summary;
     }
 
+    // Sketch defaults for the drawing tool and the intent API. On a shared
+    // surface the street sets the height and rail sets the limiting grade.
+    function rampRule(strips) {
+        const lanes = strips || [];
+        const tracks = lanes.filter(lane => lane.type === 'rail');
+        const step = tracks.length && !lanes.some(lane => lane.type === 'driving' || lane.type === 'bus') ? 10 : 6;
+        const grade = tracks.some(lane => lane.gauge === 1435) ? 0.04 : tracks.length ? 0.06 : 0.08;
+        return { step, grade };
+    }
+
     return {
+        rampRule,
         UNDERGROUND,
         LEVEL_EPSILON,
         levelOf,

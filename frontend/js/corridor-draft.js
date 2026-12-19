@@ -27,7 +27,13 @@
             segmentIds: Array.isArray(definition.segmentIds) ? definition.segmentIds.slice() : [],
             profile: cloneDraftValue(profileOverride || definition.profile) || null,
             tunnels: cloneDraftValue(definition.tunnels) || [],
-            gradeSeparations: cloneDraftValue(definition.gradeSeparations) || []
+            gradeSeparations: cloneDraftValue(definition.gradeSeparations) || [],
+            // These are authored engineering inputs, not renderer caches. Keep them attached to
+            // the drawing seed so opening an imported track and saving it as a new draft cannot
+            // silently discard its baseline/profile constraints.
+            engineering: cloneDraftValue(definition.engineering),
+            corridorBaseline: cloneDraftValue(definition.corridorBaseline),
+            surfaceLandClaim: definition.surfaceLandClaim
         };
     }
 
@@ -66,6 +72,9 @@
             sidewalkWidth: seed?.sidewalkWidth,
             tunnels: cloneDraftValue(seed?.tunnels || []),
             gradeSeparations: cloneDraftValue(seed?.gradeSeparations || previousDefinition?.gradeSeparations || []),
+            engineering: cloneDraftValue(seed?.engineering !== undefined ? seed.engineering : previousDefinition?.engineering),
+            corridorBaseline: cloneDraftValue(seed?.corridorBaseline !== undefined ? seed.corridorBaseline : previousDefinition?.corridorBaseline),
+            surfaceLandClaim: seed?.surfaceLandClaim !== undefined ? seed.surfaceLandClaim : previousDefinition?.surfaceLandClaim,
             segmentProfiles: cloneDraftValue(seed?.segmentProfiles || previousDefinition?.segmentProfiles || {}),
             polygon: cloneDraftValue(seed?.polygon !== undefined ? seed.polygon : previousDefinition?.polygon || null),
             latLngPairs: cloneDraftValue(seed?.latLngPairs !== undefined ? seed.latLngPairs : previousDefinition?.latLngPairs || null),
@@ -103,6 +112,9 @@
                 sidewalkWidth: definition.sidewalkWidth,
                 tunnels: cloneDraftValue(definition.tunnels || []),
                 gradeSeparations: cloneDraftValue(definition.gradeSeparations || []),
+                engineering: cloneDraftValue(definition.engineering),
+                corridorBaseline: cloneDraftValue(definition.corridorBaseline),
+                surfaceLandClaim: definition.surfaceLandClaim,
                 segmentProfiles: cloneDraftValue(definition.segmentProfiles || {}),
                 trackSpeed: definition.metadata?.trackSpeed,
                 trackMinRadius: definition.metadata?.trackMinRadius

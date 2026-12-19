@@ -14,7 +14,7 @@ export const appTurf = installAppGeometry(context);
 runInContext(readFileSync(new URL('../../frontend/vendor/proj4-2.22.0/proj4.js', import.meta.url), 'utf8'), context, { timeout: 10_000 });
 runInContext(readFileSync(new URL('../../frontend/vendor/noble-hashes-1.8.0/sha256.js', import.meta.url), 'utf8'), context, { timeout: 10_000 });
 const frontend = new URL('../../frontend/js/', import.meta.url);
-for (const path of ['cid.js', 'metric-frame.js', 'local-frame.js', 'footprint-geometry.js', 'corridor-profile.js', 'corridor-osm-form.js', 'corridor-junction.js',
+for (const path of ['cid.js', 'metric-frame.js', 'local-frame.js', 'footprint-geometry.js', 'corridor-profile.js', 'corridor-format.js', 'corridor-osm-form.js', 'corridor-junction.js',
     'corridor-transition.js', 'proposals/corridor-levels.js', 'corridor-footprint.js', 'corridor-clearance.js', 'corridor-tunnel.js',
     'corridor-geometry.js', 'proposals/corridor-authoring.js', 'proposals/formation-depth.js',
     'geometry-tolerances.js', 'polygon-topology.js', 'proposals/parcel-arrangement.js',

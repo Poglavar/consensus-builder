@@ -15,6 +15,18 @@
 // ---------------------------------------------------------------------------
 let roadDrawingMode = false;
 let corridorDrawKind = 'road';
+// Author-selected relative vertical level for newly placed vertices. Existing seeded vertices keep
+// their recorded values; this control only affects fresh clicks in the active drawing.
+let roadDrawingLevel = 0;
+let roadEngineering = null;
+let roadCorridorBaseline = null;
+
+function ensureRoadDrawingLevelControl() {
+    const select = document.getElementById('road-drawing-level');
+    if (!select) return;
+    select.value = String(roadDrawingLevel);
+    select.onchange = () => { roadDrawingLevel = Number(select.value); };
+}
 
 function canStartRoadDrawingInCurrentMode() {
     const state = typeof window !== 'undefined' ? window.__mapModeState : null;
@@ -1383,7 +1395,9 @@ function draftLatLng(point) {
     if (!point) return null;
     const lat = Number(point.lat !== undefined ? point.lat : point[1]);
     const lng = Number(point.lng !== undefined ? point.lng : point[0]);
-    return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    return { lat, lng, ...(Number.isFinite(point.level) ? { level: point.level } : {}),
+        ...(Number.isFinite(point.elevationM) ? { elevationM: point.elevationM } : {}) };
 }
 
 // Geometry tools own their live mutable state; this is the single snapshot boundary that turns it
@@ -1400,6 +1414,8 @@ function saveCurrentCorridorDrawingDraft(kind = corridorDrawingKind()) {
 
     const seed = {
         centerline: entries.map(entry => entry.points),
+        engineering: roadEngineering,
+        corridorBaseline: roadCorridorBaseline,
         segmentIds: entries.map(entry => entry.id),
         profile: getRoadDrawingProfile(),
         width: roadWidth,
@@ -1571,7 +1587,7 @@ function normalizeSeedSegments(input) {
         const lat = Number(pt.lat !== undefined ? pt.lat : (Array.isArray(pt) ? pt[1] : NaN));
         const lng = Number(pt.lng !== undefined ? pt.lng : (Array.isArray(pt) ? pt[0] : NaN));
         if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
-        return L.latLng(lat, lng);
+        return Object.assign(L.latLng(lat, lng), draftLatLng(pt));
     };
     const isNested = Array.isArray(input[0]);
     const rawSegments = isNested ? input : [input];
@@ -1587,6 +1603,11 @@ function normalizeSeedSegments(input) {
 function seedRoadDrawing(seed) {
     if (!seed) return false;
     const segments = normalizeSeedSegments(seed.centerline || seed.segments || seed.points);
+    roadEngineering = seed.engineering || null;
+    roadCorridorBaseline = seed.corridorBaseline || null;
+    roadDrawingLevel = Math.sign(segments.at(-1)?.at(-1)?.level || 0);
+    const select = document.getElementById('road-drawing-level');
+    if (select) select.value = String(roadDrawingLevel);
     if (!segments.length) return false;
 
     if (Number.isFinite(Number(seed.width))) roadWidth = Number(seed.width);
@@ -2170,7 +2191,7 @@ function toggleRoadDrawTool() {
         if (roadDrawButton) roadDrawButton.setAttribute('aria-pressed', 'true');
 
         const roadDrawingControls = document.getElementById('road-drawing-controls');
-        if (roadDrawingControls) roadDrawingControls.hidden = false;
+        if (roadDrawingControls) { roadDrawingControls.hidden = false; ensureRoadDrawingLevelControl(); }
         map.getContainer().style.cursor = 'crosshair';
         map.getContainer().classList.add('crosshairs-cursor');
 
@@ -2198,7 +2219,7 @@ function toggleRoadDrawTool() {
             const statusElement = document.getElementById('status');
             if (statusElement) updateStatus(statusText);
             const roadDrawingControls = document.getElementById('road-drawing-controls');
-            if (roadDrawingControls) roadDrawingControls.hidden = false;
+            if (roadDrawingControls) { roadDrawingControls.hidden = false; ensureRoadDrawingLevelControl(); }
             updateRoadCrossSectionButton();
             updateUndoButtonState();
             attachRoadDrawingInteractivity();
@@ -2893,6 +2914,22 @@ async function handleRoadClick(e) {
     // places the point exactly where the pointer is.
     let snap = roadSnapSuppressed(e) ? null : findRoadSnapTarget(e.latlng);
     let clickPoint = snap ? snap.latlng : e.latlng;
+    const clickedLevel = Number.isFinite(clickPoint.level) ? clickPoint.level : 0;
+    if (!snap || clickedLevel !== roadDrawingLevel) {
+        snap = null;
+        clickPoint = Object.assign(L.latLng(e.latlng.lat, e.latlng.lng), { level: roadDrawingLevel });
+    }
+    const previous = roadPoints.at(-1);
+    const delta = Math.abs((clickPoint.level || 0) - (previous?.level || 0));
+    if (previous && delta && typeof map.distance === 'function') {
+        const lanes = getRoadDrawingProfile()?.strips || [];
+        const { step, grade } = window.__corridorLevels.rampRule(lanes);
+        const minimum = step * delta / grade;
+        if (map.distance(previous, clickPoint) < minimum - 1e-6) {
+            updateStatus(translateRoadText('panel.road.rampTooShort', 'The ramp needs at least {{metres}} m.', { metres: Math.ceil(minimum) }));
+            return;
+        }
+    }
     clearRoadSnapMarker();
 
     // Preserve the authored position, including exact snap connections. Finish reviews the
@@ -3987,7 +4024,9 @@ async function finishRoadDrawingOnce() {
         // server materialises it in — not the session's, so preparing reproduces it exactly.
         metricFrameModule().frameFor(segments.flat())
     );
-    if (!finalRoadPolygon) {
+    const fullyUnderground = segments.length > 0 && segments.every(segment => segment.length >= 2
+        && segment.every(point => point.level <= -1));
+    if (!finalRoadPolygon && !fullyUnderground) {
         showRoadAlert('invalid_road_shape_please_try_drawing_the_road_again', 'Invalid road shape. Please try drawing the road again.');
         exitRoadDrawingMode();
         return;
@@ -4017,7 +4056,7 @@ async function finishRoadDrawingOnce() {
 
     // A corridor is a material proposal: one drawn across ground without parcels (unsurveyed
     // land, an explore city) has an empty binding and is still a proposal (PARCEL-OPTIONAL.md).
-    const affectedParcels = roadAffectedParcels;
+    const affectedParcels = fullyUnderground ? [] : roadAffectedParcels;
     if (affectedParcels.length === 0) {
         console.info(`[${new Date().toISOString()}] [road-drawing] the corridor crosses no loaded parcel; it is created with an empty binding`);
     }
@@ -4043,7 +4082,12 @@ async function finishRoadDrawingOnce() {
                 const lat = Number(pt?.lat ?? (Array.isArray(pt) ? pt[1] : null));
                 const lng = Number(pt?.lng ?? (Array.isArray(pt) ? pt[0] : null));
                 if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
-                return { lat, lng };
+                const source = pt && typeof pt === 'object' ? pt : {};
+                const result = { lat, lng };
+                if (Number.isFinite(source.level)) result.level = source.level;
+                if (Number.isFinite(source.elevationM)) result.elevationM = source.elevationM;
+                if (source.levelSource) result.levelSource = source.levelSource;
+                return result;
             }).filter(Boolean),
             id: segmentIds[index] || null
         }))
@@ -4051,12 +4095,11 @@ async function finishRoadDrawingOnce() {
 
     const centerlineSegments = centerlineWithIds.map(entry => entry.points);
     const centerlineSegmentIds = centerlineWithIds.map(entry => entry.id);
-
-    const latLngPairs = convertRoadPolygonToLatLngPairs(finalRoadPolygon);
-    const geoPolygon = convertLatLngPairsToGeoJSON(latLngPairs);
+    const latLngPairs = fullyUnderground ? null : convertRoadPolygonToLatLngPairs(finalRoadPolygon);
+    const geoPolygon = fullyUnderground ? null : convertLatLngPairsToGeoJSON(latLngPairs);
 
     // Log polygon creation for debugging
-    if (!geoPolygon || !geoPolygon.type || !Array.isArray(geoPolygon.coordinates)) {
+    if (!fullyUnderground && (!geoPolygon || !geoPolygon.type || !Array.isArray(geoPolygon.coordinates))) {
         console.error('[finishRoadDrawing] Failed to create GeoJSON polygon from road geometry:', {
             hasFinalRoadPolygon: !!finalRoadPolygon,
             finalRoadPolygonLength: Array.isArray(finalRoadPolygon) ? finalRoadPolygon.length : 'not array',
@@ -4064,7 +4107,7 @@ async function finishRoadDrawingOnce() {
             latLngPairsLength: Array.isArray(latLngPairs) ? latLngPairs.length : 'not array',
             geoPolygon
         });
-    } else if (window?.__DEBUG_ROAD_DRAWING__) {
+    } else if (geoPolygon && window?.__DEBUG_ROAD_DRAWING__) {
         console.debug('[finishRoadDrawing] Created GeoJSON polygon', {
             type: geoPolygon.type,
             coordsLength: geoPolygon.coordinates?.[0]?.length || 0
@@ -4074,10 +4117,13 @@ async function finishRoadDrawingOnce() {
     const roadDrawingContext = {
         parcelIds: selectedParcelIds.slice(),
         centerline: centerlineSegments,
+        engineering: roadEngineering,
+        corridorBaseline: roadCorridorBaseline,
         segmentIds: centerlineSegmentIds,
         profile: roadProfile ? { strips: roadProfile.strips.map(strip => ({ ...strip })) } : null,
         drivingSide: roadDrivingSide,
-        polygon: geoPolygon,
+        polygon: fullyUnderground ? null : geoPolygon,
+        ...(fullyUnderground ? { surfaceLandClaim: 'empty' } : {}),
         polygonOrder: 'lnglat', // Explicit: geoPolygon is GeoJSON format [lng, lat]
         latLngPairs,
         width: roadWidth,
@@ -4188,6 +4234,11 @@ async function cancelRoadDrawing() {
 
 // Reset road drawing variables and state
 function resetRoadDrawing(hidePanel = true) {
+    roadDrawingLevel = 0;
+    roadEngineering = null;
+    roadCorridorBaseline = null;
+    const select = document.getElementById('road-drawing-level');
+    if (select) select.value = '0';
     openingRoadCrossSection = null;
     roadSegments = [];
     roadSegmentIds = [];

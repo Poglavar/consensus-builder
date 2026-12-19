@@ -30,6 +30,8 @@ describe('corridor drawing drafts', () => {
         width: 10,
         sidewalkWidth: 1,
         tunnels: [{ id: 'building-tunnel:a', kind: 'building', edgeKey: 'a', buildingIds: ['b1'] }],
+        engineering: { verticalProfile: [{ dM: 0, elevationM: 112.4 }] },
+        corridorBaseline: { source: 'imported-track', revision: 'r7' },
         profile: { strips: [{ type: 'sidewalk', width: 1 }, { type: 'driving', width: 9 }] }
     };
 
@@ -42,6 +44,8 @@ describe('corridor drawing drafts', () => {
         expect(seed.segmentIds).toEqual(['s1']);
         expect(seed.width).toBe(10);
         expect(seed.tunnels).toEqual(definition.tunnels);
+        expect(seed.engineering).toEqual(definition.engineering);
+        expect(seed.corridorBaseline).toEqual(definition.corridorBaseline);
     });
 
     it('clones proposal geometry and profile instead of mutating immutable source data', () => {
