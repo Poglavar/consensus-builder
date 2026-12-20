@@ -1,4 +1,4 @@
-FROM node:20-alpine
+FROM node:24-alpine
 WORKDIR /app
 # node-canvas (renders the proposal thumbnails server-side) publishes no prebuilt binary for musl, so
 # it compiles from source here and needs the cairo/pango/jpeg/gif headers plus a toolchain. They stay
