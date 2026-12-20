@@ -49,6 +49,7 @@ Each document describes a current contract, an open plan or research. Verificati
 - [Design language](design-language.md): components, tokens, messages and element names. [Click stack](click-stack.md), [dividers](dividers.md), [language expansion](language-expansion.md).
 - Roads and rail: [road editor](road-editor.md), [corridor elevation](corridor-elevation.md) and its [levels plan](corridor-levels-plan.md), [road in a parcel](road-in-parcel.md), [schelling plans](schelling-parcels.md).
 - Buildings: [urban rules and massing](urban-rule-massing.md), [freeform buildings](freeform-building.md), [floor plans](floor-plans.md), [building floor models](building-floor-models.md), [IFC import](ifc-import.md), [planning rule audit](planning-rule-audit.md), [area estimate](area-estimate.md) (command line).
+- [Underground buildings in proposals](underground-buildings.md) explores attached basements, shared garages, land effects and X-ray.
 - [Agreement editor](agreement-editor.md), [accessible map editing](accessible-map-editing.md), [Bogotá agreement demo data](demo/bogota-agreements/README.md), [build-out timeline](buildout-timeline.md), [Agent city](agent-city.md).
 
 **Sources and cities**
@@ -66,6 +67,7 @@ Each document describes a current contract, an open plan or research. Verificati
 
 **3D views**
 
+- [A shared bird’s-eye city view](aerial-viewers.md) compares Model mode with the city map and outlines a trial with streamed buildings.
 - Model view: [ground](3d-ground.md), [life](3d-life.md), [Overture scenery](overture-buildings.md), [Zagreb buildings performance](BUILDINGS-3D-PERFORMANCE.md), [OSM 3D world](osm-3d-world.md).
 - Photo view: [Google 3D Tiles](realistic-3d.md), [terrain fitting](3d-terrain-fitting.md), [seams review](photoreal-seams-review.md), [elevation realism](elevation-realism.md).
 
