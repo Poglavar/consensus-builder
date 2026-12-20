@@ -233,12 +233,127 @@ var ZagrebNavigation = (() => {
       factor: Math.max(dx / width, dy / height)
     };
   }
-  function keyAction({ key, shiftKey, ctrlKey, metaKey, altKey }) {
-    if (ctrlKey || metaKey || altKey) return null;
+  function keyAction({ key, code, shiftKey, ctrlKey, metaKey, altKey, isComposing, defaultPrevented }) {
+    if (!key || ctrlKey || metaKey || altKey || isComposing || defaultPrevented) return null;
     if (key === "+" || key === "=") return "in";
-    if (key === "-" || key === "_") return "out";
-    const direction = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" }[key];
-    return direction ? (shiftKey ? "turn-" : "") + direction : null;
+    if (key === "-" || key === "_" || key === "\u2212") return "out";
+    const letter = key.toLowerCase();
+    if (key === "?" || letter === "h" || shiftKey && key === "/" && code === "Slash") return "help";
+    if (letter === "n") return "north";
+    if (letter === "u") return "overhead";
+    const direction = {
+      arrowleft: "left",
+      arrowright: "right",
+      arrowup: "up",
+      arrowdown: "down",
+      a: "left",
+      d: "right",
+      w: "up",
+      s: "down"
+    }[letter];
+    return typeof direction === "string" ? (shiftKey ? "turn-" : "") + direction : null;
+  }
+  function cameraKeys(canvas, {
+    mode,
+    move,
+    translate,
+    dragging = () => false,
+    cancel,
+    bubbleMoves = false
+  }) {
+    const labels = {
+      title: ["Tipkovni\u010Dki pre\u010Daci", "Keyboard shortcuts"],
+      pan: ["Pomak", "Pan"],
+      turn: ["Okret i nagib", "Turn and tilt"],
+      orbit: ["Okret oko zgrade i nagib", "Orbit and tilt"],
+      yaw: ["Okret oko zgrade", "Orbit"],
+      walk: ["Hodanje", "Walk"],
+      jump: ["Skok", "Jump"],
+      zoom: ["Pribli\u017Ei i udalji", "Zoom in and out"],
+      north: ["Sjever gore", "Face north"],
+      overhead: ["Pogled odozgo", "Look straight down"],
+      close: ["Zatvori pomo\u0107", "Close help"]
+    };
+    const doc = canvas.ownerDocument;
+    const label = (id) => translate?.(id) || labels[id][doc?.documentElement?.lang?.startsWith("en") ? 1 : 0];
+    const hint = label("title") + " (H / ?)";
+    if (!canvas.title) canvas.title = hint;
+    canvas.setAttribute?.("aria-description", hint);
+    canvas.setAttribute?.("aria-keyshortcuts", "H ?");
+    function resolve(event) {
+      const view = mode();
+      if (!view || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return null;
+      if (event.key === "Escape" && dragging()) return "cancel";
+      const action = keyAction(event);
+      if (!action || action === "help") return action;
+      if (view === "walk") return null;
+      if (action === "north" && view !== "map") return null;
+      if (action === "overhead" && view !== "map" && view !== "tower") return null;
+      if (view === "yaw" && (action.endsWith("up") || action.endsWith("down"))) return null;
+      return action;
+    }
+    function keydown(event) {
+      const action = resolve(event);
+      if (!action) return;
+      event.preventDefault();
+      if (!bubbleMoves || action === "cancel" || action === "help") event.stopPropagation?.();
+      if (action === "cancel") return cancel();
+      if (action === "help") {
+        if (!event.repeat) {
+          if (dragging()) cancel();
+          showCameraHelp(doc, mode(), label);
+        }
+        return;
+      }
+      move(action, event);
+    }
+    return { keydown, handlesKey: (event) => !!resolve(event) };
+  }
+  function showCameraHelp(doc, mode, label) {
+    const dialog = doc.createElement("dialog");
+    dialog.className = "camera-help";
+    dialog.setAttribute("aria-label", label("title"));
+    const add = (parent, tag, text) => {
+      const el = doc.createElement(tag);
+      el.textContent = text;
+      parent.append(el);
+      return el;
+    };
+    add(dialog, "h2", label("title"));
+    const list = add(dialog, "dl", "");
+    function row(keys, id) {
+      add(add(list, "dt", ""), "kbd", keys).dir = "ltr";
+      add(list, "dd", label(id));
+    }
+    const arrows = "W A S D / \u2191 \u2190 \u2193 \u2192";
+    if (mode === "walk") {
+      row(arrows, "walk");
+      row("Space", "jump");
+    } else {
+      if (mode === "yaw") row("A D / \u2190 \u2192", "yaw");
+      else row(arrows, mode === "model" ? "orbit" : "pan");
+      if (["map", "tower", "pan"].includes(mode)) row("Shift + WASD / \u2191 \u2190 \u2193 \u2192", "turn");
+      row("+ / \u2212", "zoom");
+      if (mode === "map") row("N", "north");
+      if (mode === "map" || mode === "tower") row("U", "overhead");
+    }
+    row("H / ?", "title");
+    const close = add(dialog, "button", label("close") + " (Esc)");
+    close.type = "button";
+    close.addEventListener("click", () => dialog.close());
+    function dismiss(e) {
+      if (!dialog.open || e.key !== "Escape" && keyAction(e) !== "help") return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (!e.repeat) dialog.close();
+    }
+    dialog.addEventListener("close", () => {
+      doc.defaultView.removeEventListener("keydown", dismiss, true);
+      dialog.remove();
+    }, { once: true });
+    (doc.fullscreenElement || doc.body).append(dialog);
+    dialog.showModal();
+    doc.defaultView.addEventListener("keydown", dismiss, true);
   }
   function actionMove(action, width, height) {
     const center = { x: width / 2, y: height / 2 };
@@ -247,6 +362,7 @@ var ZagrebNavigation = (() => {
     return {
       in: { factor: 0.5 },
       out: { factor: 2 },
+      north: { north: true },
       overhead: { overhead: true },
       left: pan(-step, 0),
       right: pan(step, 0),
@@ -259,7 +375,15 @@ var ZagrebNavigation = (() => {
     }[action];
   }
   var distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-  function attachMapNavigation(canvas, { start, move, select, reduceMotion, enabled = () => true }) {
+  function attachMapNavigation(canvas, {
+    start,
+    move,
+    select,
+    reduceMotion,
+    enabled = () => true,
+    keyboardMode = () => enabled() ? "map" : null,
+    translate
+  }) {
     const controller = new AbortController();
     const listen = (target, name, fn) => target.addEventListener(name, fn, { signal: controller.signal, passive: false });
     const point = (e) => {
@@ -281,7 +405,9 @@ var ZagrebNavigation = (() => {
       detachTouch.cancel();
       clearTap();
       stopWheel();
+      const pointer = drag?.id;
       drag = null;
+      if (pointer != null && canvas.hasPointerCapture?.(pointer)) canvas.releasePointerCapture(pointer);
       box?.remove();
       box = null;
       canvas.classList.remove("nav-dragging");
@@ -292,20 +418,14 @@ var ZagrebNavigation = (() => {
       start();
       move(actionMove(name, canvas.clientWidth, canvas.clientHeight));
     }
-    listen(canvas, "keydown", (e) => {
-      if (!enabled() || e.defaultPrevented) return;
-      if (e.key === "Escape" && drag) {
-        e.preventDefault();
-        e.stopPropagation();
-        reset();
-        return;
-      }
-      const name = keyAction(e);
-      if (!name) return;
-      e.preventDefault();
-      e.stopPropagation();
-      action(name);
+    const keys = cameraKeys(canvas, {
+      mode: keyboardMode,
+      translate,
+      move: action,
+      dragging: () => !!drag,
+      cancel: reset
     });
+    listen(canvas, "keydown", keys.keydown);
     function flushWheel(now) {
       wheelFrame = null;
       if (!enabled()) return stopWheel();
@@ -408,7 +528,7 @@ var ZagrebNavigation = (() => {
         start();
       }
     });
-    return { action, reset, destroy() {
+    return { action, reset, handlesKey: keys.handlesKey, destroy() {
       reset();
       detachTouch();
       controller.abort();
@@ -493,8 +613,8 @@ var ZagrebNavigation = (() => {
         "Pinch to zoom, twist to turn or slide two fingers up and down to tilt."
       ),
       msg(
-        "Strelicama pomi\u010Dete kartu. Uz Shift je okre\u0107ete i naginjete. Tipkama + i \u2212 mijenjate mjerilo.",
-        "Use arrows to pan, Shift + arrows to turn and tilt, and + or \u2212 to zoom."
+        "Strelicama ili tipkama WASD pomi\u010Dete kartu. Uz Shift je okre\u0107ete i naginjete. Tipkama + i \u2212 mijenjate mjerilo. Za sve pre\u010Dace kliknite kartu i pritisnite H ili ?.",
+        "Pan with arrows or WASD. Hold Shift to turn and tilt. Zoom with + or \u2212. Focus the view and press H or ? for all shortcuts."
       )
     ]) {
       const p = document.createElement("p");
@@ -507,7 +627,7 @@ var ZagrebNavigation = (() => {
       if (!pad.contains(e.target)) show(false);
     }
     function escape(e) {
-      if (panel.hidden || e.key !== "Escape") return;
+      if (panel.hidden || e.key !== "Escape" || !pad.contains(e.target)) return;
       e.preventDefault();
       e.stopPropagation();
       show(false);
@@ -543,16 +663,16 @@ var ZagrebNavigation = (() => {
       const distance2 = ((grabHeight ?? origin.dot(normal)) - normal.dot(ray.origin)) / denominator;
       return distance2 > 0 ? ray.at(distance2, new THREE.Vector3()) : null;
     }
-    function move({ from, to = from, factor = 1, bearing = 0, tilt = 0, overhead = false }) {
+    function move({ from, to = from, factor = 1, bearing = 0, tilt = 0, north = false, overhead = false }) {
       const { target } = controls;
       const normal = subject ? camera.getWorldDirection(new THREE.Vector3()) : up;
       const anchor = from && (!subject || to !== from) && project(from, normal, target, true);
-      if (factor !== 1 || bearing || tilt || overhead) {
+      if (factor !== 1 || bearing || tilt || north || overhead) {
         const offset = camera.position.clone().sub(target).applyQuaternion(upright);
         const view = new THREE.Spherical().setFromVector3(offset);
         view.radius = bound(view.radius * factor, Math.max(1e-3, controls.minDistance), controls.maxDistance);
         view.phi = bound(overhead ? 0 : view.phi + tilt * Math.PI / 180, controls.minPolarAngle, controls.maxPolarAngle);
-        view.theta -= bearing * Math.PI / 180;
+        view.theta = north ? 0 : view.theta - bearing * Math.PI / 180;
         view.makeSafe();
         camera.position.copy(offset.setFromSpherical(view).applyQuaternion(inverse)).add(target);
         camera.lookAt(target);
@@ -581,7 +701,8 @@ var ZagrebNavigation = (() => {
     terrain,
     subject,
     pad,
-    msg = (hr) => hr
+    msg = (hr) => hr,
+    translate
   } = {}) {
     if (controls.domElement) controls.dispose();
     controls.enableDamping = false;
@@ -590,6 +711,8 @@ var ZagrebNavigation = (() => {
     const orbit = orbitMove(THREE, camera, controls, canvas, { terrain, subject });
     const navigation = attachMapNavigation(canvas, {
       enabled: () => controls.enabled && enabled(),
+      keyboardMode: () => controls.enabled && enabled() ? subject ? "tower" : "map" : null,
+      translate,
       reduceMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).has("reduceMotion"),
       start() {
         orbit.start();

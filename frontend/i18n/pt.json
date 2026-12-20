@@ -5422,6 +5422,15 @@
         "partitionInvalid": "Não é possível aplicar \"{{title}}\": as parcelas que forma não cobririam exatamente o terreno que substituem ({{detail}}). O projeto fica guardado, não aplicado."
     },
     "threeMode": {
+        "cameraKeys": {
+            "title": "Atalhos de teclado",
+            "pan": "Deslocar o mapa",
+            "turn": "Rodar e inclinar",
+            "zoom": "Aproximar e afastar",
+            "north": "Orientar para norte",
+            "overhead": "Vista de cima",
+            "close": "Fechar a ajuda"
+        },
         "parcelPanel": {
             "devCharge": "Taxa de construção {{price}}/m²",
             "devChargeUnset": "Taxa de construção não definida: mova o controlo",

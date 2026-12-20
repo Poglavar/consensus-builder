@@ -6811,6 +6811,15 @@
         }
     },
     "threeMode": {
+        "cameraKeys": {
+            "title": "Tipkovnički prečaci",
+            "pan": "Pomak",
+            "turn": "Okret i nagib",
+            "zoom": "Približi i udalji",
+            "north": "Sjever gore",
+            "overhead": "Pogled odozgo",
+            "close": "Zatvori pomoć"
+        },
         "walkPickHint": "Kliknite tlo gdje želite započeti šetnju (Esc odustaje).",
         "controls": {
             "buildingRenderingAria": "Prikaz zgrada",

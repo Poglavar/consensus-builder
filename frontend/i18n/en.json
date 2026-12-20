@@ -6772,6 +6772,15 @@
         }
     },
     "threeMode": {
+        "cameraKeys": {
+            "title": "Keyboard shortcuts",
+            "pan": "Pan",
+            "turn": "Turn and tilt",
+            "zoom": "Zoom in and out",
+            "north": "Face north",
+            "overhead": "Look straight down",
+            "close": "Close help"
+        },
         "walkPickHint": "Click the ground where you want to start walking (Esc cancels).",
         "controls": {
             "buildingRenderingAria": "Building rendering",

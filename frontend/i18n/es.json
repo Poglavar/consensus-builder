@@ -6799,6 +6799,15 @@
         }
     },
     "threeMode": {
+        "cameraKeys": {
+            "title": "Atajos de teclado",
+            "pan": "Desplazar",
+            "turn": "Girar e inclinar",
+            "zoom": "Acercar y alejar",
+            "north": "Orientar al norte",
+            "overhead": "Vista cenital",
+            "close": "Cerrar la ayuda"
+        },
         "walkPickHint": "Haz clic en el suelo donde quieras empezar a caminar (Esc cancela).",
         "controls": {
             "buildingRenderingAria": "Representación de edificios",

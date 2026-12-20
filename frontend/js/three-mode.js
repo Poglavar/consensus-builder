@@ -12132,6 +12132,11 @@
         if (controls) controls.navigation = window.ZagrebNavigation.attachOrbitNavigation(
             THREE, camera, controls, renderer.domElement, {
                 enabled: () => isActive && !storeyDrag,
+                translate(id) {
+                    const key = 'threeMode.cameraKeys.' + id;
+                    const text = window.i18n?.t?.(key);
+                    return text !== key ? text : null;
+                },
                 start() { noteInput(); editingAtPress = mapSelectionBlockedByEditor(); },
                 select(event) {
                     // A placement may have released its edit lock before the tap timer fired.
@@ -13440,6 +13445,7 @@
     // still pass through; modifier combinations retain their browser/OS default without reaching
     // application-level 2D listeners.
     function handleThreeModeKeyboardContext(evt) {
+        if (evt.defaultPrevented || evt.isComposing || evt.target?.closest?.('dialog.camera-help')) return;
         // This window capture handler can consume keys before document listeners see them.
         if (isActive) noteInput();
         if (pendingIntroAutoRotate || controls?.autoRotate || manualAutoRotateActive) stopIntroAutoRotate();
@@ -13459,8 +13465,8 @@
         });
         if (action === 'pass') return;
         // Let the focused canvas consume camera keys before the 2D shortcuts.
-        if (action === 'block-2d' && controls?.enabled && evt.target === renderer?.domElement
-            && /^(Arrow(Left|Right|Up|Down)|[+=_-])$/.test(evt.key)) return;
+        if (controls?.enabled && evt.target === renderer?.domElement
+            && controls.navigation?.handlesKey(evt)) return;
         if (action === 'cancel-walk') cancelWalkPick();
         else if (action === 'clear-isolation') deselectScene();
         // Page Up / Page Down move X-ray's open storey while its control shows.
