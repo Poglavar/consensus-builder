@@ -609,15 +609,11 @@
     let modelParcelMeasurements = null;
     let lastParcelCount = null;
 
-    let parcelClickHandler = null;
     // The parcel under the last click (three-click-plan.js): its panel, its massing and its outline,
     // without dimming the city. The parcel view (isolatedParcelId) follows when its section opens.
     let viewedParcelId = null;
-    let parcelPointerDownHandler = null;
     let inputHandler = null;      // pointermove/wheel on the canvas: noteInput
     let proposalSelectionUnsubscribe = null;
-    // Pointer-down position, used to tell a short click apart from an orbit/tilt drag.
-    let clickDownXY = null;
 
     // Scale factor to control how close the camera is vs top-down fit distance.
     // 1.0 means the 3D camera sits at the natural distance to fit the current
@@ -9954,6 +9950,7 @@
         // The open storey's wall is grabbed: the camera does not orbit while it is dragged.
         evt.stopImmediatePropagation();
         evt.preventDefault();
+        controls?.navigation?.reset();
         if (apartmentAddress?.building !== target.building) selectApartment(target.building, null, target.group.userData.cutawayLevel);
         renderer.domElement.setPointerCapture?.(evt.pointerId);
         storeyDrag = { pointerId: evt.pointerId, group: target.group, bands: target.bands, plane };
@@ -12129,10 +12126,21 @@
         renderer.domElement.addEventListener('pointermove', inputHandler, { passive: true });
         renderer.domElement.addEventListener('wheel', inputHandler, { passive: true });
 
-        // Parcel selection emphasizes it in place; click empty/again or Escape to reset.
-        // pointerdown records the press position so a click that ends a drag is ignored.
-        parcelPointerDownHandler = (e) => { noteInput(); if (e.button === 0) clickDownXY = { x: e.clientX, y: e.clientY }; };
-        renderer.domElement.addEventListener('pointerdown', parcelPointerDownHandler);
+        // Editing handles and the storey overlay take pointer capture first. The map
+        // controller dispatches a selection only after ruling out a drag or double tap.
+        let editingAtPress = false;
+        if (controls) controls.navigation = window.ZagrebNavigation.attachOrbitNavigation(
+            THREE, camera, controls, renderer.domElement, {
+                enabled: () => isActive && !storeyDrag,
+                start() { noteInput(); editingAtPress = mapSelectionBlockedByEditor(); },
+                select(event) {
+                    // A placement may have released its edit lock before the tap timer fired.
+                    if (editingAtPress && !walkPickActive) return;
+                    const click = event.button == null ? { button: 0, clientX: event.clientX, clientY: event.clientY } : event;
+                    if (walkPickActive) walkPickClickHandler?.(click);
+                    else handleParcelClick(click);
+                },
+            });
         // Capture: a grab on the open storey's wall is taken before the camera controls see it.
         storeyOverlay = storeyDragApi.overlay(THREE, scene);
         Object.entries(storeyPointerListeners).forEach(([type, listener]) => renderer.domElement.addEventListener(type, listener, { capture: true }));
@@ -12167,8 +12175,6 @@
             }
         });
         refreshApartmentSelection();
-        parcelClickHandler = handleParcelClick;
-        renderer.domElement.addEventListener('click', parcelClickHandler);
         if (!proposalSelectionUnsubscribe && window.ProposalSelection?.subscribe) {
             // One selection is several writes (clear, select, parcel) and the rebuild below walks
             // every applied proposal: the writes of one task coalesce into one rebuild.
@@ -12598,26 +12604,22 @@
         hideRenderingOverlay();
         isTransitioning3D = false;
         if (controls && controls.dispose) {
+            controls.navigation?.destroy();
             try { controls.dispose(); } catch (_) { }
         }
         controls = null;
         // Tear down 3D selection pointer listeners and reset state.
         if (renderer && renderer.domElement) {
-            if (parcelClickHandler) { try { renderer.domElement.removeEventListener('click', parcelClickHandler); } catch (_) { } }
-            if (parcelPointerDownHandler) { try { renderer.domElement.removeEventListener('pointerdown', parcelPointerDownHandler); } catch (_) { } }
             if (inputHandler) {
                 try { renderer.domElement.removeEventListener('pointermove', inputHandler); } catch (_) { }
                 try { renderer.domElement.removeEventListener('wheel', inputHandler); } catch (_) { }
             }
         }
         inputHandler = null;
-        parcelClickHandler = null;
-        parcelPointerDownHandler = null;
         if (proposalSelectionUnsubscribe) {
             try { proposalSelectionUnsubscribe(); } catch (_) { }
             proposalSelectionUnsubscribe = null;
         }
-        clickDownXY = null;
         // The stack closes with the scene and sends a hosted Buildings and massing panel home.
         try { window.ThreeClickStack?.close({ silent: true }); } catch (_) { }
         isolatedParcelId = null;
@@ -12763,11 +12765,7 @@
         try { window.hideLogoutModal?.(); } catch (_) { }
     }
 
-    // How to tilt the camera is the one control nothing on screen advertises: left-drag pans, and
-    // rotating needs Ctrl/Cmd (or the right button) — see three-snapshot-navigation.js, which flips
-    // OrbitControls' LEFT button between PAN and ROTATE while the modifier is held. So it is
-    // offered, once, a little after arriving: long enough not to land in the middle of the entry
-    // animation, and gone again before it becomes furniture.
+    // Explain the modifier once after entry, after the camera settles.
     const VIEW_ANGLE_HINT_DELAY_MS = 10000;
     const VIEW_ANGLE_HINT_VISIBLE_MS = 6000;
     let viewAngleHintTimer = null;
@@ -12802,8 +12800,7 @@
             const el = document.createElement('div');
             el.className = 'three-view-hint';
             el.setAttribute('role', 'status');
-            // Touch: one finger pans, two fingers are DOLLY_ROTATE (three-snapshot-navigation.js),
-            // so moving two fingers together tilts/turns the view — there is no Ctrl to press.
+            // One finger pans. Twist to turn or slide two fingers vertically to tilt.
             const coarsePointer = typeof window.matchMedia === 'function'
                 && window.matchMedia('(pointer: coarse)').matches;
             el.textContent = coarsePointer
@@ -12985,7 +12982,7 @@
         stopSceneWork();
         pendingModelLoads = 0;
         updateBuildingsLoader();
-        if (controls) controls.enabled = false;
+        if (controls) { controls.navigation?.reset(); controls.enabled = false; }
         const retain = sceneReady && threeResources.measureSceneBytes(scene).total <= WARM_SCENE_MAX_BYTES;
         if (!retain) disposeScene();
         if (exitMapCenter && typeof map !== 'undefined' && map && typeof map.setView === 'function') {
@@ -13331,20 +13328,12 @@
 
     function handleParcelClick(evt) {
         if (evt.button !== 0) return;
-        // An on-map editor owns map clicks while its edit lock is held. OrbitControls remain
-        // untouched, so users can still rotate and pan the 3D view around the live design.
-        if (mapSelectionBlockedByEditor()) { clickDownXY = null; return; }
+        // Editing owns selection while the camera remains available around the design.
+        if (mapSelectionBlockedByEditor()) return;
         if (suppressClickAfterRotateStop) { suppressClickAfterRotateStop = false; return; }
         if (suppressClickAfterStoreyDrag) { suppressClickAfterStoreyDrag = false; return; }
         // Walk-pick owns clicks while it's active.
         if (walkPickActive) return;
-        // Ignore the click that ends a camera drag (orbit/tilt) — only a near-stationary
-        // press-and-release should select.
-        if (clickDownXY) {
-            const moved = Math.hypot(evt.clientX - clickDownXY.x, evt.clientY - clickDownXY.y);
-            clickDownXY = null;
-            if (moved > 6) return;
-        }
         // A design drawn without being applied (a simulation ghost, the Agent city) opens itself.
         if (xrayScope && !window.multiParcelSelection?.isActive) {
             const picked = apartmentHover?.pick({ x: evt.clientX, y: evt.clientY });
@@ -13469,6 +13458,9 @@
                     && window.MapShell.isBlockingDialogOpen()))
         });
         if (action === 'pass') return;
+        // Let the focused canvas consume camera keys before the 2D shortcuts.
+        if (action === 'block-2d' && controls?.enabled && evt.target === renderer?.domElement
+            && /^(Arrow(Left|Right|Up|Down)|[+=_-])$/.test(evt.key)) return;
         if (action === 'cancel-walk') cancelWalkPick();
         else if (action === 'clear-isolation') deselectScene();
         // Page Up / Page Down move X-ray's open storey while its control shows.
@@ -13520,6 +13512,7 @@
 
     function startWalkPick() {
         if (!isActive || walkPickActive) return;
+        controls?.navigation?.reset();
         walkPickActive = true;
         if (walkBtn) walkBtn.setAttribute('aria-pressed', 'true');
         if (threeContainer) threeContainer.classList.add('three-mode-walk-pick');
@@ -13534,10 +13527,6 @@
             cancelWalkPick();
             openWalkAt(ll);
         };
-        // 'click' (not 'mousedown') so OrbitControls drags don't trigger a pick.
-        if (renderer && renderer.domElement) {
-            renderer.domElement.addEventListener('click', walkPickClickHandler);
-        }
     }
 
     function walkPickHintText() {
@@ -13554,9 +13543,7 @@
         if (toast && toast.textContent === walkPickHintText()) toast.textContent = '';
         if (walkBtn) walkBtn.setAttribute('aria-pressed', 'false');
         if (threeContainer) threeContainer.classList.remove('three-mode-walk-pick');
-        if (renderer && renderer.domElement && walkPickClickHandler) {
-            renderer.domElement.removeEventListener('click', walkPickClickHandler);
-        }
+        controls?.navigation?.reset();
         walkPickClickHandler = null;
     }
 

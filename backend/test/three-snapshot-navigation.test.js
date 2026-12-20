@@ -127,6 +127,16 @@ describe('3D snapshot navigation', () => {
         });
     });
 
+    it('hands map gestures to one controller while storeys, editing and walking retain their selections', () => {
+        const loader = readFileSync(new URL('../../frontend/js/map-mode-loader.js', import.meta.url), 'utf8');
+        expect(loader).toMatch(/camera-input\.js[\s\S]*three-mode\.js/);
+        expect(threeModeSource).toContain('window.ZagrebNavigation.attachOrbitNavigation(');
+        expect(threeModeSource).toContain('enabled: () => isActive && !storeyDrag');
+        expect(threeModeSource).toContain('if (walkPickActive) walkPickClickHandler?.(click)');
+        expect(threeModeSource).toContain('evt.target === renderer?.domElement');
+        expect(threeModeSource).toContain('controls.navigation?.destroy()');
+    });
+
     it('keeps a cloned entry anchor instead of following later camera movement', () => {
         const focus = { type: 'Point', coordinates: [15.97, 45.81] };
         const anchor = captureSceneLoadAnchor(focus);
