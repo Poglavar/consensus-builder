@@ -156,12 +156,16 @@
     function render(doc, record, data) {
         const view = scene(record, data);
         const title = record.title || record.name || record.proposalName || win.i18n.t('proposalDrafts.proposal');
+        const cid = win.DesignSync.publishedCid(record);
+        const identity = cid ? 'CID ' + cid : record.proposalId
+            ? win.i18n.t('agentDialog.localProposalKey', { id: record.proposalId }) : '';
         const node = (tag, value) => element(doc, tag, value);
         const pages = [];
         function page(heading) {
             const sheet = node('article'), head = node('header'), footer = node('footer'), content = node('main');
-            head.append(node('b', 'Urban Game Theory'), node('span', heading));
-            footer.append(node('span', title), node('span'));
+            head.append(node(pages.length ? 'strong' : 'h1', title), node('span', heading));
+            if (identity) head.append(node('code', identity));
+            footer.append(node('b', 'Urban Game Theory'), node('span'));
             sheet.append(head, content, footer);
             doc.body.append(sheet);
             pages.push(sheet);
@@ -170,7 +174,7 @@
         const intro = page(win.i18n.t('panel.proposal.tabs.overview'));
         const meta = [win.CityConfigManager.getCityConfig(record.city)?.label, record.author,
             record.createdAt && fmt.formatDate(record.createdAt), view.centre?.slice().reverse().map(v => v.toFixed(5)).join(', ')];
-        intro.append(node('h1', title), node('p', meta.filter(Boolean).join('   ·   ')));
+        intro.append(node('p', meta.filter(Boolean).join('   ·   ')));
         const facts = node('dl');
         for (const [label, value] of ui.facts(data)) {
             const group = node('div');

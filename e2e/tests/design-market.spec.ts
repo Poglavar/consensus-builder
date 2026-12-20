@@ -52,6 +52,9 @@ test('market cost uses the saved track, supports keyboard sorting and prints all
   await page.getByRole('button', { name: 'Print or save as PDF' }).press('Enter');
   const frame = page.frameLocator('iframe.design-report-frame[data-printed]');
   await expect(frame.locator('article')).toHaveCount(2);
+  const title = await page.evaluate(id => (window as any).proposalStorage.getProposal(id).title, id);
+  await expect(frame.locator('header h1, header strong')).toHaveText([title, title]);
+  await expect(frame.locator('header code')).toHaveText(['Local ID ' + id, 'Local ID ' + id]);
   await expect(frame.locator('figure svg')).toHaveCount(2);
   await expect(frame.locator('svg .rail-line').first()).toBeAttached();
   await expect(frame.locator('svg .number')).toHaveText('1');
@@ -63,8 +66,14 @@ test('market cost uses the saved track, supports keyboard sorting and prints all
     data.rows = Array.from({ length: 80 }, (_, i) => ({ ...data.rows[0], number: i + 1, id: 'HR-340057-' + (i + 1) }));
     const doc = document.querySelector<HTMLIFrameElement>('iframe.design-report-frame')!.contentDocument!;
     doc.body.replaceChildren();
-    w.DesignReport.render(doc, { ...record, description: 'Long description '.repeat(700) + 'End of text' }, data);
-  }, id);
+    const revision = { ...record, title: 'River crossing '.repeat(10).trim(), description: 'Long description '.repeat(700) + 'End of text' };
+    const cid = w.DesignRecord.cidOf(revision);
+    revision.published = { cid, apiBase: w.DesignSync.apiBase() };
+    w.DesignReport.render(doc, revision, data);
+    const headers = Array.from(doc.querySelectorAll('header'));
+    return headers.every(head => head.querySelector('code')?.textContent === 'CID ' + cid
+      && head.firstElementChild?.textContent === revision.title && head.scrollWidth <= head.clientWidth);
+  }, id).then(identified => expect(identified).toBe(true));
   await expect(frame.locator('tbody tr')).toHaveCount(80);
   await expect(frame.locator('p').last()).toContainText('End of text');
   expect(await frame.locator('table').count()).toBeGreaterThan(2);
