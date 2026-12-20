@@ -13022,6 +13022,7 @@
             countryCode: 'HR',
             label: 'Zagreb, Croatia',
             currency: { locale: 'hr-HR', code: 'EUR' },
+            landValues: { source: 'zagreb-ppv' },
             map: {
                 initialView: {
                     type: 'center',

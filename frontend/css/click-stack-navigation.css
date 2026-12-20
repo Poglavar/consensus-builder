@@ -29,6 +29,10 @@
 .has-content-tabs .click-stack__agreement-properties:not([data-stack-page="actions"]) .panel-body > .agreement-panel-actions,
 .has-content-tabs .click-stack__agreement-properties:not([data-stack-page="actions"]) .panel-body > [data-record-about] { display: none; }
 .has-content-tabs .click-stack__relation-label { display: none; }
+.has-content-tabs .click-stack__choices[data-kind="formed"] .click-stack__chip-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
 #click-stack .has-content-tabs .click-stack__strip, #three-click-stack .has-content-tabs .click-stack__strip { max-height: none; }
 .has-content-tabs .selected-parcels-list { max-height: none; }
 .has-content-tabs .parcel-proposals-list .proposal-item-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }

@@ -119,6 +119,7 @@
             });
             if (active === 'parcel-measurements-tab' || active === 'measurements') win.ParcelMeasurements?.opened(body);
             if (kind === 'designs' && active === 'stats') win.DesignStats?.opened(body);
+            if (kind === 'designs' && active === 'market-cost') win.DesignStats?.openMarket(body, nav.querySelector('[data-page="market-cost"]'));
             if (kind === 'designs') win.BuildingOwnership?.syncDesignXray(body);
         }
         function sync() {

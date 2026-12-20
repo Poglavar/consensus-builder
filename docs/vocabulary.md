@@ -358,6 +358,8 @@ The browser-local result of applying a design to the parcel fabric. It includes 
 
 A design's operation that cuts or replaces live ground and produces land pieces. Creating a fabric piece is separate from minting a blockchain account.
 
+The **Formed parcels** of a cadastral parcel are its current pieces in the live fabric, including remainders and road or track land. They can come from several successive cuts. The **Output parcels** of one design are the pieces that design produced.
+
 One authored site can produce several body pieces or explicit layout plots; what it leaves of the
 parcels it cuts is their remainder, not its output. Producer metadata marks only the pieces a design
 produced. Cadastral input references are independent of the number of body pieces.
@@ -1383,6 +1385,12 @@ The land, value or funds supplied by a party to a stated arrangement. Land contr
 ### Entitlement
 
 What a party is due from the readjustment before cash balances it. By area: the land it put in less the stated contribution ratio of its whole parcels, which never exceeds the land it put in. By value: the share of the value of the land distributed to parties and the proposer that matches the value the party put in. It is distinct from the land or cash actually allocated to that party.
+
+### Design market cost
+
+The estimated price of the surface land a design takes across all owners, in the city's currency. Each take is the intersection of the design site with an original cadastral parcel. Its two shares use the full cadastral polygon area and full design area respectively. Disconnected parts of one take count together. A design with an explicitly empty surface claim takes zero surface land.
+
+Each take uses the area's market rates per m² weighted by the land in each price zone. The total sums the itemized costs rounded to cents. A gap in parcel or price coverage leaves only a subtotal for fully priced takes. Overlapping cadastral claims prevent summing. The estimate excludes buildings, transaction costs and construction. Agreement valuations remain independent.
 
 ### Land valuation
 

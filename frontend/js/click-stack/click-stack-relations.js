@@ -16,8 +16,16 @@
             || instance.agreement?.published?.cid || instance.published?.cid
             || instance.cid || instance.serverId || instance.id || '';
     }
+    function displayName(instance, kind, win) {
+        const label = instance?.label || instance?.id || '';
+        if (kind !== 'formed' || !instance.feature?.geometry) return label;
+        const props = instance.feature.properties || {};
+        const role = props.isCorridor ? win.i18n.t(props.isTrack ? 'parcelCompare.corridor.track' : 'parcelCompare.corridor.road') : '';
+        const area = Number.isFinite(props.calculatedArea) ? props.calculatedArea : win.turf.area(instance.feature);
+        return [label, role, win.CbFormat.formatArea(area)].filter(Boolean).join(' · ');
+    }
     function instanceLabel(instance, kind, win, peers = []) {
-        return recordLabels(win).label(instance?.label || instance?.id || '', recordId(instance, kind, win), peers);
+        return recordLabels(win).label(displayName(instance, kind, win), recordId(instance, kind, win), peers);
     }
     function recordTime(instance, kind, win) {
         if (!instance || instance.membershipPlaceholder || !namedKinds.has(kind)) return null;
@@ -175,7 +183,7 @@
         // button takes the stack to the object (docs/click-stack.md, "Object lists").
         const peers = (group.instances || []).map(instance => recordId(instance, group.kind, win));
         for (const instance of group.instances || []) {
-            const name = instance.label || instance.id || '';
+            const name = displayName(instance, group.kind, win);
             const item = doc.createElement('span');
             item.className = 'click-stack__link';
             const chip = doc.createElement('button');

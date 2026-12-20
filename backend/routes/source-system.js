@@ -16,6 +16,7 @@ require('../../frontend/js/browser-source-readers.js');
 require('../../frontend/js/parcels/dgu-live.js');
 require('../../frontend/js/overture-tiles.js');
 require('../../frontend/js/economic-sources.js');
+require('../../frontend/js/land-value-sources.js');
 require('../../frontend/js/imagery-source.js');
 require('../../frontend/js/browser-ownership-source.js');
 const BROWSER_FAMILIES = new Set(['geocoding', 'imagery', 'terrain-profile', 'transit-alignments', 'economics', 'reality-mesh']);

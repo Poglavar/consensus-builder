@@ -544,19 +544,21 @@
         async function ensureFootprint(geometry, options = {}) {
             const started = now();
             const city = normalizeId(options.city) || cityKey();
+            const provide = features => options.retainOnly === true ? undefined
+                : provideFeatures(features, { city, mutation: options.mutation || null, slicer: options.slicer || null });
             const geom = geometry && geometry.type === 'Feature' ? geometry.geometry : geometry;
             const fingerprint = geometryFingerprint(geom);
             if (!fingerprint) throw new Error('Cannot request cadastral ground without a polygon footprint.');
             const key = scoped(city, fingerprint);
             if (footprintResults.has(key)) {
                 const result = clone(footprintResults.get(key));
-                await provideFeatures(result.features, { city, mutation: options.mutation || null, slicer: options.slicer || null });
+                await provide(result.features);
                 return { members: 1, coveredMembers: 1, requests: 0, result, elapsed: now() - started };
             }
             const pending = footprintInFlight.get(key);
             if (pending) {
                 const shared = clone(await pending);
-                await provideFeatures(shared.result?.features, { city, mutation: options.mutation || null, slicer: options.slicer || null });
+                await provide(shared.result?.features);
                 return shared;
             }
             const requestTransport = transport();
@@ -602,7 +604,7 @@
                 .finally(() => { if (footprintInFlight.get(key) === task) footprintInFlight.delete(key); });
             footprintInFlight.set(key, task);
             const result = clone(await task);
-            await provideFeatures(result.result?.features, { city, mutation: options.mutation || null, slicer: options.slicer || null });
+            await provide(result.result?.features);
             return result;
         }
 

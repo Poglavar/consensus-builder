@@ -10,10 +10,11 @@
     // shortens either to what a person reads.
     function parcelLabel(id, feature) {
         const props = (feature && feature.properties) || {};
-        if (props.rootParcelNumber) {
-            const ordinal = props.syntheticIndex !== undefined && props.syntheticIndex !== null ? ` #${props.syntheticIndex}` : '';
-            return `${props.rootParcelNumber}${ordinal}`;
-        }
+        // A cut inherits its source number. Its own outline-based id is the same one
+        // the panel header shows, including when there is no synthetic index.
+        if (props.rootParcelNumber && props.syntheticIndex != null) return `${props.rootParcelNumber} #${props.syntheticIndex}`;
+        if (props.rootParcelId && String(props.rootParcelId) !== String(id)) return global._parcelIdLabel(id);
+        if (props.rootParcelNumber) return String(props.rootParcelNumber);
         try {
             const number = feature && global.getParcelDisplayNumberFromFeature?.(feature, '');
             if (number) return global._parcelIdLabel(number);
@@ -177,7 +178,7 @@
                 return (fabric?.producedBy?.(id) || []).filter(feature => global.__formationDepth.isBodyParcel(proposal, feature))
                     .map(feature => ({ id: String(fabric.featureId(feature)), feature }));
             },
-            piecesOfParcel: id => (fabric?.entriesForCadastre?.([String(id)]) || [])
+            piecesOfParcel: id => (fabric?.entriesForCadastre?.([String(id)], { includeCorridors: true }) || [])
                 .map(feature => ({ id: String(fabric.featureId(feature)), feature, producerId: feature.properties?.producedByProposalId ?? null })),
             designsOnParcel: id => global.ParcelSetProposals.lookup([String(id)], { onPublished }).entries.map(entry => ({
                 id: entry.serverId || global.getProposalKey?.(entry.proposal) || entry.proposal.proposalId, proposal: entry.proposal, serverId: entry.serverId || null })),

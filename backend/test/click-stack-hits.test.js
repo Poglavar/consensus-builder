@@ -97,7 +97,7 @@ describe('click stack hits', () => {
         const onPublished = vi.fn();
         const { hits } = context.ClickStackHits.withNeighbours({ parcels: [{ id: 'HR-1-12', feature: parcel, live: true }] }, 'parcels',
             { id: 'HR-1-12', feature: parcel, live: true }, { onPublished });
-        expect(context.LiveParcelFabric.entriesForCadastre).toHaveBeenCalledWith(['HR-1-12']);
+        expect(context.LiveParcelFabric.entriesForCadastre).toHaveBeenCalledWith(['HR-1-12'], { includeCorridors: true });
         // The parcel itself is not one of its own pieces.
         expect(hits.formed.map(item => [item.id, item.designId, item.designLabel])).toEqual([['HR-1-12#a', 'road', 'Road']]);
         expect(context.ParcelSetProposals.lookup).toHaveBeenCalledWith(['HR-1-12'], { onPublished });
@@ -107,6 +107,21 @@ describe('click stack hits', () => {
         expect(context.buildingsOn).toHaveBeenCalledWith(parcel);
         expect(hits.built.map(item => [item.id, item.label, item.onParcel])).toEqual([['b1', 'House', true]]);
         expect(hits.permitted.map(item => [item.id, item.label])).toEqual([['m1', 'HR-1-12'], ['m2', 'By evidence']]);
+    });
+
+    it('names both remainders by their outlines and includes the track between them', () => {
+        const id = 'HR-340057-2800/1';
+        const pieces = ['pa', 'pb', 'rc'].map((suffix, index) => parcelFeature({
+            parcelId: `${id}#${suffix}`, cadastreParcelIds: [id], rootParcelId: id, rootParcelNumber: '2800/1',
+            ...(index === 2 ? { isCorridor: true, isTrack: true, producedByProposalId: 'track' } : {})
+        }));
+        const { context } = loadHits();
+        context.LiveParcelFabric = { featureId: f => f.properties.parcelId,
+            entriesForCadastre: (_, opts) => pieces.filter(f => opts?.includeCorridors || !f.properties.isCorridor) };
+        const { hits } = context.ClickStackHits.withNeighbours({}, 'parcels', { id, feature: parcelFeature() });
+        const group = clickModel.contextFor('parcels', { id }, hits)[0];
+        expect(group.instances.map(f => f.label)).toEqual(['2800/1#pa', '2800/1#pb', '2800/1#rc']);
+        expect(group.instances.map(f => f.designId)).toEqual([null, null, 'track']);
     });
 
     it('splits rendered zoning areas from permitted massing while keeping source labels', () => {

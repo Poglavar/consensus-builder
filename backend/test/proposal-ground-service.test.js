@@ -87,6 +87,19 @@ describe('CadastralParcelRepository', () => {
         expect(fetchParcelsByIds).toHaveBeenCalledTimes(2);
     });
 
+    it('can read a design footprint for a report without integrating ground, even from the cache', async () => {
+        const { service, onFeatures, fetchParcelsUnderGeometry } = fixture({
+            fetchParcelsUnderGeometry: vi.fn(async () => parcelResult(['HR-A']))
+        });
+        for (let i = 0; i < 2; i++) {
+            expect((await service.ensureFootprint(polygon(0), { retainOnly: true })).result.ids).toEqual(['HR-A']);
+        }
+        expect(onFeatures).not.toHaveBeenCalled();
+        await service.ensureFootprint(polygon(0));
+        expect(onFeatures).toHaveBeenCalledOnce();
+        expect(fetchParcelsUnderGeometry).toHaveBeenCalledOnce();
+    });
+
     it('times out a wedged footprint transport and retries the same footprint', async () => {
         const fetchParcelsUnderGeometry = vi.fn()
             .mockImplementationOnce(() => new Promise(() => {}))

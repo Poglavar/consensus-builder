@@ -43,6 +43,9 @@ describe('public source-system metadata routes', () => {
         }
         expect(families.find(family => family.id === 'geocoding').runtime).toBe('shared');
         expect(families.find(family => family.id === 'economics').runtime).toBe('shared');
+        expect(families.find(family => family.id === 'land-values')).toMatchObject({
+            runtime: 'browser', registered: true, sources: [{ id: 'zagreb-ppv', adapter: 'ppv-land' }]
+        });
         expect(families.find(family => family.id === 'geocoding').sources).toContainEqual(expect.objectContaining({ id: 'photon' }));
         expect(families.find(family => family.id === 'reality-mesh').sources).toContainEqual(expect.objectContaining({ id: 'google-photorealistic', config: { id: 'google-photorealistic', assetId: 2275207 } }));
         const imagery = families.find(family => family.id === 'imagery');

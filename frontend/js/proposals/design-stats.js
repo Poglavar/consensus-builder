@@ -143,6 +143,45 @@
         page.dataset.stackPageLabel = t('threeMode.parcelPanel.stats');
         contexts.set(page, { proposal, layoutNote });
         body.append(page);
+        body.querySelector('[data-design-market]')?.remove();
+        const market = body.ownerDocument.createElement('section');
+        market.dataset.designMarket = '';
+        market.dataset.stackPageKey = 'market-cost';
+        market.dataset.stackPageLabel = t('designMarket.title');
+        contexts.set(market, { proposal });
+        body.append(market);
+    }
+
+    function openMarket(body, control) {
+        const page = body.querySelector('[data-design-market]');
+        const context = contexts.get(page);
+        if (!context || context.started) return;
+        context.started = true;
+        const status = page.ownerDocument.createElement('p');
+        status.setAttribute('role', 'status');
+        status.textContent = t('common.busy.loading');
+        page.replaceChildren(status);
+        win.BusyControl.track(control, async () => {
+            await win.ensureOptionalTool('designMarket');
+            const data = await win.DesignMarket.read(context.proposal);
+            if (page.isConnected) win.DesignMarketUI.render(page, data, context.proposal, retry);
+        }).catch(error => {
+            console.warn('[Design market] Could not measure the design', error);
+            if (!page.isConnected) return;
+            status.setAttribute('role', 'alert');
+            status.textContent = t('designMarket.error');
+            const button = page.ownerDocument.createElement('button');
+            button.type = 'button';
+            button.className = 'btn';
+            button.textContent = t('sourceSystem.retry');
+            button.addEventListener('click', retry);
+            page.append(button);
+        });
+        function retry() {
+            context.started = false;
+            control.focus();
+            openMarket(body, control);
+        }
     }
 
     function refresh(force) {
@@ -156,5 +195,5 @@
     win.addEventListener('planninggeometrychange', () => refresh(false));
     win.addEventListener('proposedBuildingsUpdated', () => refresh(true));
     win.document.addEventListener('building-layers-changed', () => refresh(true));
-    win.DesignStats = { mount, opened };
+    win.DesignStats = { mount, opened, openMarket };
 })(window);

@@ -74,7 +74,10 @@ this bar, retaining their editors, controls, loading behavior and state:
   and tabs for related Plans and parcels where present. The Parcels tab counts its list rows.
   Published building designs have a Flats tab that counts the flats listed in offers, developer rounds
   or holding requests. Cadastral land ownership is in the parcel's Ownership tab. Stats uses the same
-  measurements and cost assumptions on the Map, in Model and in Photo.
+  measurements and cost assumptions on the Map, in Model and in Photo. **Market cost** shows
+  the [design market cost](vocabulary.md#design-market-cost) and a sortable table of takes.
+  Print or save as PDF opens the same report here and in Download design. Its numbered map
+  refers to the original cadastral parcels in the table.
 - Plans: Actions, Stats & analysis, Designs and Agreements; a plan has no Info tab. A `/plans/<cid>`
   link opens this section once the plan is drawn, in 2D, unless the inspector already shows
   something. Actions opens with a short summary for a reader (`js/record-about.js`) once the
@@ -184,7 +187,8 @@ replace one with its own (the model view reads buildings from its scene).
     it has no independently authored design membership.
   - A design offers the plans and agreements it belongs to, plus its affected parcels or formed land.
   - A formed parcel offers its producing design and source cadastral parcels.
-  - A source parcel can offer its formed pieces or designs on that parcel.
+  - A source parcel can offer its current formed pieces or designs on that parcel. Each piece
+    shows its own identifier and area, including a road or track strip with its use.
   Each group has its own content tab, including when it has only one target.
   Missing or off-screen targets remain useful links. A related item is an object
   list item (design-language.md, "Object lists"): hovering it outlines its object, clicking it keeps

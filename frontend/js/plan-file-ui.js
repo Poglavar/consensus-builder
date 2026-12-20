@@ -260,7 +260,7 @@
         // `extras`: further downloads, [{ label, hook, make: () => ({ text, name, type }) }].
         // `getCity` and `getLink` (the permanent address, or null) feed the planning application entry.
         function controls({ getRecords = null, getView = () => win.MapShare.capture(win), getTitle = () => 'My plan', getSources = () => ({}), getSchedule = () => null, extras = [],
-            getCity = () => win.CityConfigManager?.getCurrentCityId?.(), getLink = () => null, plan = false } = {}) {
+            getCity = () => win.CityConfigManager?.getCurrentCityId?.(), getLink = () => null, plan = false, report = null } = {}) {
             const group = doc.createElement('div'); group.className = 'plan-file-controls';
             let busy = false;
             const buttons = [];
@@ -289,6 +289,10 @@
                     download(JSON.stringify(win.CityJsonExport.fromPlanFile(await make(), { proj4: win.proj4 })) + '\n', `${fileStem(getTitle())}.city.json`, 'application/city+json');
                 }, 'cityjson');
             }
+            if (report) button(win.getProposalI18nHelper()('agreement.record.print', 'Print or save as PDF'), async () => {
+                await win.ensureOptionalTool('designReport');
+                return win.DesignReport.print(report);
+            }, 'print-design', 'print');
             extras.forEach(extra => button(extra.label, () => { const file = extra.make(); download(file.text, file.name, file.type); }, extra.hook));
             if (getRecords) addApplicationEntry({ button, getRecords, getTitle, getCity, getLink, plan }).catch(e => error(e, 'plan-export-failed'));
             return group;
@@ -368,7 +372,7 @@
             const extras = win.DesignFileExports.downloadsFor(record).map(file => ({ label: t(...EXTRA_LABELS[file.id]), hook: file.id,
                 make: () => ({ text: file.text, name: fileStem(title()) + file.suffix, type: file.type }) }));
             const cid = () => win.DesignSync.publishedCid(record);
-            win.showSimpleShareModal({ title: t('design', 'Download design'), body: controls({ getRecords: () => [record], getTitle: title, extras,
+            win.showSimpleShareModal({ title: t('design', 'Download design'), body: controls({ getRecords: () => [record], getTitle: title, extras, report: record,
                 getCity: () => record.city || win.CityConfigManager?.getCurrentCityId?.(),
                 getLink: () => cid() ? `${win.location.origin}/designs/${cid()}` : null }), actions: [] });
         }

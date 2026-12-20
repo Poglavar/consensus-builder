@@ -1,8 +1,8 @@
 /* Surface symbols and planted-tree markers shared by drawn and applied corridor cross-sections. */
 
-.corridor-level-underground { stroke: var(--cb-accent, #6253b1); }
-.corridor-level-elevated { stroke: var(--cb-warning, #b5700d); }
-.corridor-level-ramp { stroke: var(--cb-text, #41444a); }
+.corridor-level-underground { stroke: var(--cb-map-underground); }
+.corridor-level-elevated { stroke: var(--cb-warning); }
+.corridor-level-ramp { stroke: var(--cb-text); }
 
 .corridor-decoration {
     background: transparent;

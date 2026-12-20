@@ -1,0 +1,59 @@
+.design-market {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cb-space-3);
+    min-width: 0;
+    color: var(--cb-text);
+    font-size: var(--cb-text-md);
+    font-variant-numeric: tabular-nums;
+}
+.design-market dl {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--cb-space-3);
+    margin: 0;
+}
+.design-market dd { margin: var(--cb-space-1) 0 0; font-size: var(--cb-text-lg); font-weight: var(--cb-weight-bold); }
+.design-market dt, .design-market p { margin: 0; color: var(--cb-text-muted); }
+.design-market .cb-actions { flex-wrap: wrap; }
+.design-market__scroll {
+    max-height: 48vh;
+    overflow: auto;
+    border: 1px solid var(--cb-line);
+    border-radius: var(--cb-radius-md);
+}
+.design-market table { width: 100%; border-spacing: 0; text-align: end; }
+.design-market :is(th, td) { padding: var(--cb-space-2); border-bottom: 1px solid var(--cb-line); white-space: nowrap; }
+.design-market th { background: var(--cb-surface); }
+.design-market th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    text-align: start;
+    border-inline-end: 1px solid var(--cb-line);
+    max-width: 10em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.design-market thead { position: sticky; top: 0; z-index: var(--cb-z-local-1); }
+.design-market thead th { background: var(--cb-surface-2); padding: 0; }
+.design-market small { color: var(--cb-text-muted); font-weight: var(--cb-weight-normal); }
+.design-market th button {
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    border: 0;
+    cursor: pointer;
+    width: 100%;
+    min-width: 6em;
+    white-space: normal;
+    padding: var(--cb-space-2);
+    min-height: var(--cb-control-height);
+}
+.design-market th button::after { content: ' ↕'; }
+.design-market th[aria-sort="ascending"] button::after { content: ' ↑'; }
+.design-market th[aria-sort="descending"] button::after { content: ' ↓'; }
+.design-market th button:focus-visible { outline: 2px solid var(--cb-primary); outline-offset: -2px; }
+.design-market tbody tr:hover > * { background: var(--cb-surface-2); }
+.design-report-frame { position: fixed; width: 1px; height: 1px; inset: 0; border: 0; pointer-events: none; opacity: 0; }

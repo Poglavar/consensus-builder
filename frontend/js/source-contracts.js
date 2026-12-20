@@ -63,6 +63,10 @@
             record: operation(obj({}, [], true), array(obj({}, [], true)),
                 'Provider method record(pool, query) returns planning items; the route adds its response envelope.', ['pool [runtime context]', 'query'])
         },
+        'land-values': {
+            zones: operation(obj({}), featureCollection,
+                'WGS84 polygons with economic land rates in properties (amount per m², currency, asOf, sourceId, sourceName, sourceUrl, scope). Gaps have no price. No design geometry is sent.', [])
+        },
         economics: {
             rates: operation(obj({ city: obj({}, [], true), areaRates: { type: 'object' } }),
                 array(obj({ metric: { enum: ['land', 'roadLand', 'sale', 'construction', 'rent', 'saleTax', 'devCharge'] }, unit: { enum: ['m2-land', 'm2-floor', 'm2-floor-month', 'share-of-sale'] },
@@ -185,6 +189,7 @@
         parcels: ['sanjuan-dgc', 'mapguide-selectfeatures', 'opendatasoft', 'tijuana-implan-wms', 'hu-oeny', 'roma-qgis-wms', 'bd-bhumi-naksha', 'bhuvan-tg-cad', 'arcgis', 'wfs', 'ogc-api', 'socrata', 'geojson-snapshot', 'gml-snapshot', 'shapefile-snapshot', 'shapefile-zip', 'hmlr-browser', 'catastro-wfs', 'dlrs-sheet', 'kerala-entebhoomi', 'nairobi-outlines', 'kazakhstan-pkk', 'msda-point', 'tkgm-point', 'pl-uldk-point', 'bev-tiles', 'vector-tiles', 'hamburg-alkis-wfs', 'frankfurt-wfs', 'gml-wfs', 'pulse-public', 'bf-dgi-geojson', 'divo-ecommunes-xml', 'dda-public-plots', 'shenzhen-land-certain', 'arcgis-hub', 'arcgis-webmap', 'asig-wms-kml', 'be-cadgis', 'changhua-urbangis', 'cheongju-mapmoa', 'corrientes-wms', 'diyarbakir-eimar', 'ecommunes-xml', 'flatgeobuf-range', 'geogeo-emap', 'geojson-range', 'geopixel', 'gwangju-jijuk', 'huaibei-cadastre', 'huainan-mapshine', 'interpi-sigef', 'kartverket-eiendom', 'kg-gisar-wms', 'kml-kmz', 'mersin-eimar', 'moj-mapxml', 'netgis-runxml', 'pk-glis', 'reestr54-bounded', 'ru-cadastral-report', 'sakarya-sbb-bounded', 'saltillo-visor', 'santos-lotes', 'shapefile-range', 'sisgran-wms', 'sofia-isofmap', 'supermap-map', 'taichung-gismap', 'tatarstan-cadastre-bounded', 'toscana-catasto', 'ua-kadastr-landuse', 'ugnlis-parcel-search', 'uy-dnc-snig', 'dgu-wfs', 'oss-wfs', 'parcel-ba', 'parcel-bg', 'parcel-lj', 'parcel-nyc', 'dgu-live'],
         buildings: ['wien-lod2', 'nl-3dbag', 'nrw-lod2', 'nyc-3d', 'berlin-lod2', 'hamburg-lod2', 'bw-lod2', 'sachsen-lod2', 'gdi-3d', 'dgu', 'nyc-arcgis', 'nyc-socrata', 'osm', 'kz-nsdi-buildings', 'global-building-atlas', 'arcgis', 'wfs', 'ogc-api', 'socrata', 'geojson-snapshot', 'overpass', 'city-model', 'gdi-map', 'dgu-map', 'osm-reference', 'overture-pmtiles'],
         planning: ['gup', 'nyc-pilot', 'atlas-url', 'bogota-pot', 'alatau-genplan', 'kz-municipal-zoning'], economics: ['rate-table', 'area-rates', 'scenario-assumptions'],
+        'land-values': ['ppv-land'],
         imagery: ['xyz', 'wms', 'xyz-basemap', 'maptiler-basemap', 'vector-basemap'], geocoding: ['photon'], 'transit-alignments': ['static-geojson'],
         'terrain-profile': ['dgu-dtm-20m'], 'road-network': ['osm-road-network'], 'frontage-streets': ['osm-street-frontage'],
         'block-barriers': ['overpass-block-roads'], 'street-register': ['postgis-street-register'], 'street-identity': ['osm-tag-ref', 'postgis-street-register-match'],
@@ -194,9 +199,10 @@
         'building-facts': ['record', 'wcs-surface-terrain', 'shared-building-facts']
     };
     const nativeOnly = new Set(['record', 'wcs-surface-terrain', 'shared-building-facts', 'cesium-ion-3dtiles','oss-wfs', 'parcel-ba', 'parcel-bg', 'parcel-lj', 'parcel-nyc', 'dgu-live', 'gdi-map', 'dgu-map', 'osm-reference', 'hr-oss-public-fallback','wien-lod2','nl-3dbag','nrw-lod2','nyc-3d','berlin-lod2','hamburg-lod2','bw-lod2','sachsen-lod2','gdi-3d', 'dgu', 'nyc-arcgis', 'nyc-socrata', 'osm', 'gup', 'nyc-pilot', 'bogota-pot', 'alatau-genplan', 'gla-lpvs-2026', 'scenario-assumptions',
-        'osm-road-network', 'osm-street-frontage', 'postgis-street-register', 'osm-tag-ref', 'postgis-street-register-match', 'postgis-road-reservations', 'postgis-road-classification', 'osm-decor-trees',
+        'ppv-land', 'osm-road-network', 'osm-street-frontage', 'postgis-street-register', 'osm-tag-ref', 'postgis-street-register-match', 'postgis-road-reservations', 'postgis-road-classification', 'osm-decor-trees',
         'floor-plan-publication', 'hr-oss', 'ar-caba', 'rs-bg', 'us-nyc', 'si-gurs', 'kz-nsdi-buildings', 'global-building-atlas', 'kz-municipal-zoning']);
     const requiredMethods = {
+        'land-values': ['zones'],
         parcels: ['queryBounds', 'queryIds', 'queryGeometry'], buildings: ['near', 'footprints', 'footprintsUnder'],
         planning: ['query', 'record'], economics: ['rates'], imagery: ['tileUrl', 'basemap'], geocoding: ['search'],
         'transit-alignments': ['load'], 'terrain-profile': ['profile', 'url'], 'road-network': ['readNetwork', 'readLiveNetwork'], 'frontage-streets': ['near'],

@@ -587,5 +587,16 @@ test.describe('Click stack @core', () => {
     await expect(formed.locator('#parcel-info-panel')).toBeVisible();
     await parcelTab(page, 'propose-tab').click();
     await expect(formed.locator('.parcel-build-btn--park')).toBeVisible();
+    await stackSection(page, 'parcels').locator('.click-stack__row').press('Enter');
+    const parcel = stackSection(page, 'parcels');
+    await parcel.locator('[data-page="relation-formed"]').press('Enter');
+    const pieces = parcel.locator('.click-stack__chip[data-kind="formed"]');
+    await expect(pieces).toHaveCount(3);
+    const labels = await pieces.locator('.click-stack__chip-label').allTextContents();
+    expect(new Set(labels.map(label => label.split(' · ')[0])).size).toBe(3);
+    expect(labels.every(label => label.includes('m²'))).toBe(true);
+    const road = pieces.filter({ hasText: 'Road' });
+    await road.press('Enter');
+    await expect(road).toHaveAttribute('aria-pressed', 'true');
   });
 });

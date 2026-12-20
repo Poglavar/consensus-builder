@@ -1,5 +1,5 @@
 // Download a plan or a design as a file from any surface: PlanFileUI.plan and PlanFileUI.design offer
-// the editable plan, GeoJSON and CityJSON downloads only (no import), named after the record's title.
+// the editable plan, GeoJSON and CityJSON downloads and a printable report for an individual design.
 import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -68,7 +68,11 @@ describe('PlanFileUI downloads from any surface', () => {
         const ui = FileUI.browser(win);
         ui.design({ proposalId: 'p1', title: 'Riverside Blocks č' });
         expect(modals[0].title).toBe('Download design');
-        expect(actionsOf(modals[0])).toEqual(['json', 'geojson', 'cityjson']);
+        expect(actionsOf(modals[0])).toEqual(['json', 'geojson', 'cityjson', 'print-design']);
+        win.DesignReport = { print: vi.fn() };
+        await buttonOf(modals[0], 'print-design').click();
+        expect(win.ensureOptionalTool).toHaveBeenCalledWith('designReport');
+        expect(win.DesignReport.print).toHaveBeenCalledWith({ proposalId: 'p1', title: 'Riverside Blocks č' });
         await buttonOf(modals[0], 'json').click();
         expect(win.PlanFile.create).toHaveBeenCalledWith([{ proposalId: 'p1', title: 'Riverside Blocks č' }], expect.objectContaining({ title: 'Riverside Blocks č' }));
         expect(downloads[0].name).toBe('riverside-blocks-c.ugt.json');

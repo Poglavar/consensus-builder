@@ -204,6 +204,7 @@ in commits.
 
 ## Data sources and providers
 
+- 2026-12-20: Design Market cost reads land prices through the city's configured source. Zagreb uses the PPV land layer. The inspector and print report share one calculation on original cadastral parcels.
 - 2026-10-31: OpenStreetMap through our backend's shared Overpass chain is the default for everything OSM-derived in every city; per-city caches (osm_road, osm_decor) only answer faster and the live read is their fallback.
 - 2026-10-30: Source loading (docs/source-loading-plan.md): the screen sets the building budget on the parcel cell grid; sources load and fail independently; fallbacks are one ordered list per concept in city config; URL sources are read in the browser, never relayed; 3D free panning deferred.
 - 2026-10-28: City configs: `frontend/data/city-configs.js` is the source of truth; `scripts/build-city-files.mjs --run` generates `data/city-index.js` plus one file per city. `overture-tiles` building source is retired; cities use `'osm'`.
