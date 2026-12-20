@@ -338,6 +338,29 @@
         return dialogApi;
     }
 
+    // Only the configured planner receives this one-use port. An arbitrary
+    // opener cannot inject a design by posting a message to the map window.
+    async function receiveTransitFile(host) {
+        if (!host.opener) throw new Error('Missing transit planner tab');
+        const origin = new URL(host.CityConfigManager.getDriveConfig().url).origin;
+        const { port1, port2 } = new host.MessageChannel();
+        let timer;
+        try {
+            return await new Promise((resolve, reject) => {
+                timer = host.setTimeout(() => reject(new Error('Transit file timed out')), 15000);
+                port1.onmessage = ({ data }) => {
+                    if (data instanceof host.File && data.name === 'transit-project.json') resolve(data);
+                    else reject(new Error('Invalid transit file'));
+                };
+                host.opener.postMessage({ type: 'ugt:transit-ready' }, origin, [port2]);
+                host.opener = null;
+            });
+        } finally {
+            host.clearTimeout(timer);
+            port1.close();
+        }
+    }
+
     async function importCorridorFile(file, formatId) {
         if (!file) return null;
         const extension = extensionOf(file.name);
@@ -354,7 +377,8 @@
             if (chosen.tool) await global.ensureOptionalTool(chosen.tool);
             parsed = chosen.parse(text, { anchor: centre ? { lat: centre.lat, lng: centre.lng, headingDeg: 0 } : undefined });
             const author = (typeof global.getProposalAuthorValue === 'function' && global.getProposalAuthorValue()) || 'import';
-            records = recordsFromImport(parsed, { author, source: chosen.label.toLowerCase(), fallbackTitle: t('panel.road.importedRoad', 'Imported road'),
+            const fallbackTitle = parsed.corridors ? t('proposalDrafts.design.track', 'Track') : t('panel.road.importedRoad', 'Imported road');
+            records = recordsFromImport(parsed, { author, source: chosen.label.toLowerCase(), fallbackTitle,
                 drivingSide: ['osm', 'geojson'].includes(chosen.id) ? global.CityConfigManager.getDrivingSide() : undefined });
         } catch (error) {
             status(t('panel.road.importFailed', 'Could not import {{file}}: {{reason}}', { file: file.name, reason: String(error && error.message || error) }));
@@ -402,5 +426,5 @@
         global.openCorridorImportChooser = openCorridorImportChooser;
     }
 
-    return { CARRIED_FIELDS, recordsFromImport, createRoadRecords, importCorridorFile, openCorridorImportPicker, openCorridorImportChooser, FORMATS, formatFor, extensionOf, parseGeoJson, detectJsonFormat };
+    return { CARRIED_FIELDS, recordsFromImport, createRoadRecords, receiveTransitFile, importCorridorFile, openCorridorImportPicker, openCorridorImportChooser, FORMATS, formatFor, extensionOf, parseGeoJson, detectJsonFormat };
 });

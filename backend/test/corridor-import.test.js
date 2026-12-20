@@ -38,6 +38,27 @@ function parsed() {
     };
 }
 
+describe('transit planner file', () => {
+    it('offers the port only to the configured origin and accepts the planner export', async () => {
+        const file = new File(['{"version":16}'], 'transit-project.json');
+        let request;
+        const host = {
+            MessageChannel, File, setTimeout, clearTimeout,
+            CityConfigManager: { getDriveConfig: () => ({ url: 'https://planner.test/editor/' }) },
+            opener: { postMessage(message, origin, [port]) {
+                request = { message, origin };
+                port.postMessage(file);
+                port.close();
+            } }
+        };
+        const received = await imports.receiveTransitFile(host);
+        expect(request).toEqual({ message: { type: 'ugt:transit-ready' }, origin: 'https://planner.test' });
+        expect(await received.text()).toBe(await file.text());
+        expect(host.opener).toBeNull();
+        await expect(imports.receiveTransitFile(host)).rejects.toThrow(/Missing transit/);
+    });
+});
+
 describe('recordsFromImport', () => {
     it('makes one record per road, with its stretches, cross-sections and class', () => {
         const records = imports.recordsFromImport(parsed(), { author: 'tester', createdAt: '2026-10-15T12:00:00.000Z', source: 'opendrive' });

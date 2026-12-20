@@ -969,6 +969,23 @@ async function handleProposalRouteFromUrl() {
     try {
         const pathname = (window.location.pathname || '').replace(/\/$/, '');
 
+        if (!pathname && new URLSearchParams(window.location.search).get('transit') === '1') {
+            // Consume the request once. Reloading should restore the local map.
+            const url = new URL(window.location.href);
+            url.searchParams.delete('transit');
+            window.history.replaceState(window.history.state, '', url.href);
+            const file = await window.__corridorImport.receiveTransitFile(window);
+            await waitForSharedLinkWelcome();
+            showProposalLoadOverlay(window.i18n.t('proposals.share.route.importing'));
+            try {
+                await window.ProposalManager.reapplyAppliedProposals();
+                await window.__corridorImport.importCorridorFile(file, 'osm');
+            } finally {
+                hideProposalLoadOverlay();
+            }
+            return;
+        }
+
         // Design and agreement links load their own ground, so the boot's parcel fetch is given
         // back however their route ends.
         if (pathname === '/designs' && new URLSearchParams(window.location.search).has('draft')) {

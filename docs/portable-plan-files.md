@@ -38,6 +38,13 @@ click stack's design card and plan section, and the design panel (`PlanFileUI.de
 design that is only published is fetched for the file and not stored. These dialogs offer the two
 downloads only, and a file is named after its plan or design title (`riverside-blocks.ugt.json`).
 
+The transit planner opens the map with `?transit=1` and an initial `at` position.
+The map offers a single-use message port to the configured planner origin
+and imports the file received on that port through Road → Import. It waits
+for the existing map to finish loading first. Each track becomes a local
+design, with service data carried on the first alignment. This does not
+publish a plan. The same file can be read by `ugt_import_design` as OSM JSON.
+
 A road or track also downloads as a road file (`<title>.osm.json`, `design-file-exports.js`) that
 Road → Import and MCP `ugt_import_design` (`format: 'osm'`) read back as the same road. It is the
 record's own OSM document, every way named with the design's title (the OSM import makes one road

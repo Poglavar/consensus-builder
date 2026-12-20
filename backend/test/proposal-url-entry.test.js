@@ -57,11 +57,39 @@ describe('proposal URL entry', () => {
     it.each([`/designs/${DESIGN_A},${DESIGN_B}`, `/designs/${DESIGN_A},${DESIGN_B}/`])('opens the shared designs at %s, then gives the parcel fetch back', async pathname => {
         const app = boot(pathname);
         await app.handleProposalRouteFromUrl();
-        expect(app.handleSharedDesignRoute).toHaveBeenCalledExactlyOnceWith([DESIGN_A, DESIGN_B]);
+        expect(app.handleSharedDesignRoute).toHaveBeenCalledExactlyOnceWith([DESIGN_A, DESIGN_B], { directDesignLink: true });
         expect(app.window.AgreementSync.handleAgreementRoute).not.toHaveBeenCalled();
         expect(app.window.skipParcelFetchUntilProposalLoaded).toBe(false);
         expect(app.map.fire).toHaveBeenCalledWith('moveend');
         expect(app.window.location.pathname).toBe(pathname);
+    });
+
+    it('consumes the transit file once and imports only after the local map is restored', async () => {
+        const app = boot('/');
+        const url = new URL('https://map.test/?at=45,16,14&transit=1');
+        const events = [];
+        const file = { name: 'transit-project.json' };
+        Object.assign(app, {
+            URL, URLSearchParams,
+            waitForSharedLinkWelcome: async () => events.push('welcome'),
+            showProposalLoadOverlay: () => events.push('busy'),
+            hideProposalLoadOverlay: () => events.push('idle')
+        });
+        Object.assign(app.window, {
+            location: url,
+            history: { replaceState: (_, __, href) => { url.href = href; } },
+            i18n: { t: key => key },
+            ProposalManager: { reapplyAppliedProposals: async () => events.push('restored') },
+            __corridorImport: {
+                receiveTransitFile: async () => { events.push('received'); return file; },
+                importCorridorFile: async (...args) => events.push(args)
+            }
+        });
+        await app.handleProposalRouteFromUrl();
+        await app.handleProposalRouteFromUrl();
+        expect(url.searchParams.has('transit')).toBe(false);
+        expect(url.searchParams.get('at')).toBe('45,16,14');
+        expect(events).toEqual(['received', 'welcome', 'busy', 'restored', [file, 'osm'], 'idle']);
     });
 
     it('opens a proposed agreement at /agreements/<cid>', async () => {
