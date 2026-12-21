@@ -21,8 +21,8 @@ features and public proof links added after it.
 
 ```sh
 cd backend
-npm ci
-npm test
+pnpm install --frozen-lockfile
+pnpm test
 ```
 
 The backend suite uses Vitest. Network, signing, database, and live-ledger behavior is mocked unless
@@ -33,7 +33,7 @@ test layers and their limits. To run the browser suite visibly:
 
 ```sh
 cd e2e
-npm run test:headed
+pnpm run test:headed
 ```
 
 The browser fixtures exercise real UI actions against deterministic local API responses. Wallet
@@ -45,7 +45,7 @@ For only the hackathon protocol and documentation contracts:
 
 ```sh
 cd backend
-npx vitest run \
+pnpm exec vitest run \
   test/hackathon-repository.test.js \
   test/hackathon-demo.test.js \
   test/hackathon-deck.test.js \
@@ -64,7 +64,7 @@ npx vitest run \
 The frontend is static HTML, CSS, and JavaScript; there is no compile step.
 
 ```sh
-npx http-server frontend -p 8080 -c-1
+pnpm dlx http-server frontend -p 8080 -c-1
 ```
 
 Then open:
@@ -91,7 +91,7 @@ Never commit that file. With the required database schemas and data loaded:
 
 ```sh
 cd backend
-npm start
+pnpm start
 ```
 
 Useful read-only checks:
@@ -115,7 +115,7 @@ Agent planning can be deterministic and does not require an Anthropic key:
 cd backend
 node agents/run.mjs --dry-run
 node agents/support-run.mjs --dry-run --api https://api.urbangametheory.xyz
-npm run demo:x402 -- --dry-run --url https://api.urbangametheory.xyz
+pnpm run demo:x402 --dry-run --url https://api.urbangametheory.xyz
 ```
 
 The first command needs the local geodata database to generate candidates. The x402 dry run reads
@@ -126,7 +126,7 @@ An MCP-capable host can use the same action adapters without an Anthropic key:
 
 ```sh
 cd backend
-npm run mcp
+pnpm run mcp
 ```
 
 That default is read-only and exposes twenty-five tools. Paid proposal/fact tools and every signed
@@ -141,7 +141,7 @@ The programs use Anchor crates `0.30.1`; the checked-in workspace is known to bu
 
 ```sh
 cd blockchain/solana
-npm ci
+pnpm install --frozen-lockfile
 rustup default stable
 avm install 0.32.1
 avm use 0.32.1
@@ -199,7 +199,7 @@ For a bounded, read-only command-line walkthrough of the same public evidence:
 
 ```bash
 cd backend
-npm run demo:judge
+pnpm run demo:judge
 ```
 
 The machine-readable scope is `/hackathon/proof.json`; scheduled outcome/freshness evidence is
@@ -214,7 +214,7 @@ The same public evidence can be checked without trusting the Demo Center UI:
 
 ```sh
 cd backend
-npm run audit:hackathon -- --url https://api.urbangametheory.xyz
+pnpm run audit:hackathon --url https://api.urbangametheory.xyz
 ```
 
 The audit reads eleven unauthenticated endpoints, including the manifest-selected canonical case,

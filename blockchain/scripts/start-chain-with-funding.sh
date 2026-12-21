@@ -2,7 +2,7 @@
 
 # Start Hardhat node in the background
 echo "🚀 Starting Hardhat node..."
-npx hardhat node --network hardhat --no-deploy &
+pnpm exec hardhat node --network hardhat --no-deploy &
 NODE_PID=$!
 
 # Wait for the node to be ready
@@ -29,7 +29,7 @@ done
 
 # Fund the account
 echo "💰 Funding account 0xfcf94dd41b2b5d6c887a30273f995d01baca1a45 with 99 ETH..."
-npx hardhat run scripts/fund-account.ts --network localhost
+pnpm exec hardhat run scripts/fund-account.ts --network localhost
 
 # Keep the node running
 echo "✅ Hardhat node is running with funded account"

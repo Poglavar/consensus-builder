@@ -22,7 +22,11 @@ describe('frontend release identity', () => {
         // backend checkout; release.json must carry that same identity.
         expect(deploy).toContain('COMMIT=$(git -C "$REMOTE_REPO" rev-parse "origin/$BRANCH")');
         expect(deploy).toContain('if [ "$COMMIT" != "$EXPECTED_SHA" ]; then');
-        expect(deploy).toContain('archive "$COMMIT" frontend backend/package-lock.json');
+        expect(deploy).toContain('archive "$COMMIT" frontend | tar');
+        expect(deploy).toContain('cd "$BUILD_TOOLS_DIR" && corepack pnpm install --frozen-lockfile --prod=false');
+        expect(deploy).toContain("--exclude='build-tools'");
+        const tools = JSON.parse(read('../../frontend/build-tools/package.json'));
+        expect(read('../../frontend/build-tools/pnpm-lock.yaml')).toContain('esbuild@' + tools.devDependencies.esbuild);
         expect(deploy).toContain('"$SOURCE_DIR/frontend/release.json" "$BUILD_ID" "$counter" "$TS" "$COMMIT"');
     });
 });

@@ -19,7 +19,6 @@ BRANCH="${BRANCH:-main}"                                        # production run
 # The server's one copy of the repo: the production checkout the backend runs from (synced by
 # backend/deploy-backend.sh). This script only fetches into it and never touches its working tree.
 REMOTE_REPO='/root/code/consensus-builder'
-ESBUILD_DIR='/var/cache/cb-frontend-esbuild'                   # locked esbuild for minification, outside any checkout
 DOCROOT='/var/www/urbangametheory.xyz'                         # nginx docroot
 # Laptop-generated runtime config lands here first (same filesystem as the docroot, outside it),
 # so the remote block can rename it into the docroot atomically before the HTML switch.
@@ -79,7 +78,7 @@ ssh_server "mkdir -p '$CONFIG_INCOMING'"
 scp "$SCRIPT_DIR/carto-config.js" "$SCRIPT_DIR/rpc-config.js" "$SSH_HOST:$CONFIG_INCOMING/"
 
 # ---- Remote deploy: fetch, export the commit, stamp build token, back up, sync to docroot, reload nginx ----
-ssh_server "BRANCH='$BRANCH' REMOTE_REPO='$REMOTE_REPO' ESBUILD_DIR='$ESBUILD_DIR' DOCROOT='$DOCROOT' CONFIG_INCOMING='$CONFIG_INCOMING' COUNTER_FILE='$COUNTER_FILE' SEED='$SEED' EXPECTED_SHA='$LOCAL_HEAD' bash -s" <<'REMOTE'
+ssh_server "BRANCH='$BRANCH' REMOTE_REPO='$REMOTE_REPO' DOCROOT='$DOCROOT' CONFIG_INCOMING='$CONFIG_INCOMING' COUNTER_FILE='$COUNTER_FILE' SEED='$SEED' EXPECTED_SHA='$LOCAL_HEAD' bash -s" <<'REMOTE'
 set -euo pipefail
 
 # Fetch only: the production checkout's working tree and HEAD belong to the backend deploy. The
@@ -97,7 +96,7 @@ trap 'rm -rf "$WORK_DIR"' EXIT
 SOURCE_DIR="$WORK_DIR/source"
 STAGING_DIR="$WORK_DIR/stage"
 mkdir -p "$SOURCE_DIR" "$STAGING_DIR"
-git -C "$REMOTE_REPO" archive "$COMMIT" frontend backend/package-lock.json | tar -x -C "$SOURCE_DIR"
+git -C "$REMOTE_REPO" archive "$COMMIT" frontend | tar -x -C "$SOURCE_DIR"
 
 # Build token for cache busting. Counter lives outside the repo so reset --hard never wipes it;
 # seed it from the local counter on first run.
@@ -127,19 +126,10 @@ for p in paths:
 PY
 echo "🆕 Cache-bust token: $BUILD_ID"
 
-# build-static.cjs minifies every bundle with esbuild, a backend devDependency it resolves from
-# backend/ upwards, and stops when it is missing. The exported tree has no backend install, and the
-# checkout's may lock another version, so install exactly the version this commit's
-# backend/package-lock.json locks into ESBUILD_DIR (only when it differs) and link it in as the
-# exported tree's root node_modules.
-ESBUILD_LOCKED=$(node -p "require('$SOURCE_DIR/backend/package-lock.json').packages['node_modules/esbuild'].version")
-ESBUILD_INSTALLED=$(node -p "try { require('$ESBUILD_DIR/node_modules/esbuild/package.json').version } catch (error) { '' }")
-if [ "$ESBUILD_INSTALLED" != "$ESBUILD_LOCKED" ]; then
-    echo "📦 Installing esbuild $ESBUILD_LOCKED for bundle minification (found: ${ESBUILD_INSTALLED:-none})"
-    mkdir -p "$ESBUILD_DIR"
-    npm install --prefix "$ESBUILD_DIR" --no-save --no-package-lock --no-audit --no-fund "esbuild@$ESBUILD_LOCKED"
-fi
-ln -s "$ESBUILD_DIR/node_modules" "$SOURCE_DIR/node_modules"
+# Install the dedicated frozen build-tools package exported with the frontend.
+BUILD_TOOLS_DIR="$SOURCE_DIR/frontend/build-tools"
+(cd "$BUILD_TOOLS_DIR" && corepack pnpm install --frozen-lockfile --prod=false)
+ln -s "$BUILD_TOOLS_DIR/node_modules" "$SOURCE_DIR/node_modules"
 
 # Build immutable production-only classic-script bundles from the exported, metadata-stamped
 # source tree into the staging directory.
@@ -173,7 +163,7 @@ mkdir -p "$DOCROOT"
 rsync -a \
     --exclude='*.html' \
     --exclude='.git' --exclude='.gitignore' --exclude='node_modules' --exclude='.DS_Store' \
-    --exclude='deploy-frontend.sh' --exclude='rollback-frontend.sh' \
+    --exclude='deploy-frontend.sh' --exclude='rollback-frontend.sh' --exclude='build-tools' \
     --exclude='Dockerfile' --exclude='.env' --exclude='.deploy-build-counter' \
     --exclude='/carto-config.js' --exclude='/rpc-config.js' \
     "$STAGING_DIR/" "$DOCROOT/"
@@ -186,7 +176,7 @@ done
 rsync -a --delete \
     --filter='protect /css/*.*.css' --filter='protect /css/bundles/*.*.css' --filter='protect /i18n/*.*.json' \
     --exclude='.git' --exclude='.gitignore' --exclude='node_modules' --exclude='.DS_Store' \
-    --exclude='deploy-frontend.sh' --exclude='rollback-frontend.sh' \
+    --exclude='deploy-frontend.sh' --exclude='rollback-frontend.sh' --exclude='build-tools' \
     --exclude='Dockerfile' --exclude='.env' --exclude='.deploy-build-counter' \
     --exclude='/carto-config.js' --exclude='/rpc-config.js' \
     "$STAGING_DIR/" "$DOCROOT/"

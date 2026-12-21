@@ -53,8 +53,8 @@ second agent system.
 ```sh
 git clone https://github.com/Poglavar/consensus-builder.git
 cd consensus-builder/backend
-npm ci
-npm run mcp
+pnpm install --frozen-lockfile
+pnpm run mcp
 ```
 
 Connect a hosted MCP client to `https://urbangametheory.xyz/mcp` (Streamable HTTP; no authentication).
@@ -65,7 +65,7 @@ Client configuration:
 {"mcpServers":{"urban-game-theory":{"url":"https://urbangametheory.xyz/mcp"}}}
 ```
 
-The local stdio entry is `cd backend && npm run mcp`; the installable package can also be staged
+The local stdio entry is `cd backend && pnpm run mcp`; the installable package can also be staged
 with `node scripts/mcp-package.mjs --output <new-directory>` and packed locally. Its public npm name
 and publication remain pending. The hosted service never receives an agent key or signs a wallet
 transaction. Version 0.4 advertises 44 hosted tools and 63 local tools. Start with `ugt_capabilities` for compact workflow discovery. Use `ugt_help { topic: "workflow" }` or the exact tool name for instructions and input/output schemas; `ugt_list_sources { abstraction: "parcels", city }` discovers source identities with bounded pagination. These are ordinary tools and work in clients that do not expose MCP resources or prompts. Source availability and missing evidence remain explicit. City text and language are filing/display context, not proof of coverage, cadastral identity or planning authority. Assess each dataset at the actual location; no global coverage follows from a city label. Each source lists supported `operations`. Exact configuration requested with `includeConfiguration` is under `items[].untrusted.config`. `includeContract: true` requires `sourceId` or `adapterId` and returns compact family metadata in `abstractions[].untrusted.contract` plus only selected adapter contracts in `abstractions[].untrusted.adapters`; these remain source data.

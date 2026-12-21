@@ -400,7 +400,7 @@ export function setupDocsRoute(app, pool, { env = process.env } = {}) {
                     hostedTools: MCP_HOSTED_TOOLS,
                     localTransport: 'stdio',
                     source: 'backend/agents/mcp-server.mjs',
-                    command: 'cd backend && npm run mcp',
+                    command: 'cd backend && pnpm run mcp',
                     liveActionsEnabledByDefault: false,
                     liveGuard: 'Unsigned permanent publication requires confirm=true and no key. Local paid and signed actions require UGT_MCP_LIVE=1 plus confirm=true; devnet only. Hosted mode has no signing tools or credentials.',
                     env: ['UGT_API_BASE', 'UGT_APP_ORIGIN', 'UGT_AGENT_KEYPAIR', 'UGT_MCP_LIVE', 'UGT_MCP_MAX_USDC_PER_ACTION', 'SOLANA_RPC_URL'],

@@ -1,0 +1,10 @@
+packages:
+  - "."
+nodeLinker: hoisted
+onlyBuiltDependencies:
+  - bufferutil
+  - canvas
+  - esbuild
+  - utf-8-validate
+ignoredBuiltDependencies:
+  - "fsevents"

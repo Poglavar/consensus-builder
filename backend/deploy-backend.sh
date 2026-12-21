@@ -61,8 +61,8 @@ if [[ "${SERVER_HEAD}" != "${EXPECTED_SHA}" ]]; then
     exit 1
 fi
 
-echo "Installing dependencies (npm ci)..."
-npm ci
+echo "Installing dependencies (corepack pnpm install --frozen-lockfile)..."
+corepack pnpm install --frozen-lockfile
 
 # Apply schema DDL BEFORE the reload, so new code never runs against an old schema. psql -1 runs
 # every file in ONE transaction with ON_ERROR_STOP: any error rolls all of it back and, via set -e,
@@ -164,7 +164,7 @@ echo "Running production smoke test..."
 smoke_attempt=1
 smoke_passed=0
 while [ "${smoke_attempt}" -le "${DEPLOY_SMOKE_RETRIES}" ]; do
-    if npm run smoke:prod:parcels; then
+    if corepack pnpm run smoke:prod:parcels; then
         smoke_passed=1
         break
     fi

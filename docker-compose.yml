@@ -40,7 +40,7 @@ services:
       # sources have to be mounted at the path the require resolves to.
       - ./frontend:/frontend:ro
     # Sync deps into the mounted node_modules volume before starting nodemon.
-    command: sh -c "npm install && npx nodemon server.js"
+    command: sh -c "corepack pnpm install --frozen-lockfile && corepack pnpm exec nodemon server.js"
 
   db:
     image: my-postgis:18.6-3.6.2-ubuntu26.04

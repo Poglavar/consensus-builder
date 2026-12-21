@@ -34,7 +34,7 @@ const BACKEND_ENV = new URL('../../../backend/.env', import.meta.url);
 if (fs.existsSync(BACKEND_ENV)) process.loadEnvFile(BACKEND_ENV);
 
 // Resolve chain-only packages from blockchain/solana's own package boundary. Production operator
-// hosts must run `npm ci` there before invoking this root-level script.
+// hosts must run `pnpm install --frozen-lockfile` there before invoking this root-level script.
 const solanaRequire = createRequire(new URL('../package.json', import.meta.url));
 const localRequire = createRequire(import.meta.url);
 const {

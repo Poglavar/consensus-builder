@@ -24,7 +24,7 @@ function loadEsbuild() {
         resolved = require.resolve('esbuild', { paths: [ESBUILD_SEARCH_ROOT] });
     } catch (error) {
         throw new Error(`esbuild is required to minify the static bundles but cannot be resolved from ${ESBUILD_SEARCH_ROOT}. `
-            + 'Install the backend dependencies (npm ci --prefix backend --include=dev) or the locked esbuild version.', { cause: error });
+            + 'Install the backend dependencies (pnpm --dir backend install --frozen-lockfile --prod=false) or the locked esbuild version.', { cause: error });
     }
     esbuild = require(resolved);
     return esbuild;
@@ -544,7 +544,8 @@ function buildStatic(sourceRoot, outputDir) {
         filter: source => {
             const resolved = path.resolve(source);
             return path.basename(source) !== 'build-static.cjs' && resolved !== indexPath
-                && resolved !== cityConfigsSource && resolved !== tmpDir;
+                && resolved !== cityConfigsSource && resolved !== tmpDir
+                && resolved !== path.join(sourceRoot, 'build-tools');
         }
     });
     const lazyMode = buildLazyModeBundles(sourceRoot);

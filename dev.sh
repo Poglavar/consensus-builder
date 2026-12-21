@@ -40,7 +40,7 @@ BACKEND_URL="http://localhost:${BACKEND_PORT}"
 FRONTEND_URL="http://localhost:${FRONTEND_PORT}/?backend=${BACKEND_URL}"
 
 if [ ! -d "$ROOT/backend/node_modules" ]; then
-  echo "[dev] WARNING: $ROOT/backend/node_modules missing — run 'cd backend && npm install' first." >&2
+  echo "[dev] WARNING: $ROOT/backend/node_modules missing — run 'cd backend && pnpm install --frozen-lockfile' first." >&2
 fi
 if [ ! -f "$ROOT/backend/.env" ]; then
   echo "[dev] WARNING: $ROOT/backend/.env missing — backend may fail to reach the database." >&2

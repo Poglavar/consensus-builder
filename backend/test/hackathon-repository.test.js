@@ -30,7 +30,7 @@ describe('hackathon repository documentation', () => {
             expect(readme).toContain(target);
         }
         expect(read('docs/architecture.md')).toContain('```mermaid');
-        expect(read('docs/hackathon-build.md')).toContain('npm ci');
+        expect(read('docs/hackathon-build.md')).toContain('pnpm install --frozen-lockfile');
         expect(readme).toContain('https://x.com/UrbanGameTheory');
         expect(read('docs/HACKATHON.md')).toContain('@UrbanGameTheory');
         expect(read('backend/routes/hackathon-proof.js')).toContain("handle: '@UrbanGameTheory'");
@@ -93,7 +93,7 @@ describe('hackathon repository documentation', () => {
         expect(audit).toContain('deterministic_supporter');
         expect(audit).toContain('external_market_lifecycle');
         expect(script).toContain('result.status !== \'verified\'');
-        expect(read('docs/hackathon-build.md')).toContain('npm run audit:hackathon');
+        expect(read('docs/hackathon-build.md')).toContain('pnpm run audit:hackathon');
         expect(read('backend/package.json')).toContain('"demo:judge"');
         expect(read('backend/deploy-backend.sh')).toContain('export RELEASE_SHA="$(git rev-parse HEAD)"');
         expect(read('backend/ecosystem.config.cjs')).toContain('RELEASE_SHA: process.env.RELEASE_SHA || null');
@@ -111,6 +111,6 @@ describe('hackathon repository documentation', () => {
         for (const name of ['ugt_submit_proposal', 'ugt_forecast']) expect(server).not.toContain(name);
         expect(tools).toContain("live actions are disabled; set UGT_MCP_LIVE=1");
         expect(tools).toContain('UGT_MCP_MAX_USDC_PER_ACTION');
-        expect(read('backend/routes/docs-agents.md')).toContain('npm run mcp');
+        expect(read('backend/routes/docs-agents.md')).toContain('pnpm run mcp');
     });
 });

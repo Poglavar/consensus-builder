@@ -54,7 +54,7 @@ export default defineConfig({
 
   /* Start a static file server if no external server is running */
   webServer: {
-    command: `npx serve ../frontend -l ${serverURL.port || '8080'} --no-clipboard`,
+    command: `pnpm dlx serve ../frontend -l ${serverURL.port || '8080'} --no-clipboard`,
     url: serverURL.origin,
     reuseExistingServer: true,
     timeout: 15_000,

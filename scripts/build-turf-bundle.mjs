@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds frontend/vendor/turf-6.5.0-polygon-clipping-0.15.7/turf.min.js (the turf the page and the government-plan
-// worker load) from the @turf/turf backend/package-lock.json installs, so the browser clips polygons with the same
+// worker load) from the @turf/turf backend/pnpm-lock.yaml installs, so the browser clips polygons with the same
 // code as the backend and its tests. The published turf.min.js of 6.5.0 carries polygon-clipping 0.15.3 where npm
 // installs 0.15.7 with it; the two give different shapes on about 3% of clips and the older fails on some the newer
 // clips (measured on a block of 140 flats in Iskaznica, whose twin of this script is zagreb-zgrade's).
@@ -81,7 +81,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         console.log(`Usage: node scripts/build-turf-bundle.mjs --write
 
 Bundles the turf functions the frontend calls (${SOURCES.join(', ')}, frontend/*.html) from backend/node_modules
-(run npm ci in backend first) with ${ESBUILD} into
+(run pnpm install --frozen-lockfile in backend first) with ${ESBUILD} into
   ${BUNDLE.slice(root.length + 1)}
 as a classic script that sets the global turf (page, worker importScripts) and module.exports (node).`);
         process.exit(process.argv.includes('--write') ? 0 : 1);
