@@ -67,7 +67,7 @@ export function buildHackathonProofManifest({ apiBase, env = process.env, deploy
         },
         publicProof: {
             manifest: `${base}/hackathon/proof.json`,
-            auditCommand: 'cd backend && npm run demo:judge',
+            auditCommand: 'cd backend && pnpm run demo:judge',
             agentCapabilities: `${base}/docs/agents.json`,
             oracleFactDiscovery: `${base}/agent/discovery?resource=oracle-facts`,
             independentX402: {

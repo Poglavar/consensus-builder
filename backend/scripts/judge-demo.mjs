@@ -7,7 +7,7 @@ import { buildJudgeDemo } from '../agents/judge-demo.js';
 function usage(code = 0) {
     console.log([
         'Run the public Hyperstition judge walkthrough.', '',
-        'Usage: npm run demo:judge -- [options]',
+        'Usage: pnpm run demo:judge [options]',
         '  --url <backend>   Default: https://api.urbangametheory.xyz',
         '  --json            Print machine-readable output',
         '  --help'

@@ -62,7 +62,7 @@ trap cleanup EXIT INT TERM
 # Backend: run with cwd=backend so dotenv loads THIS worktree's backend/.env; API_PORT sets the
 # port. A shell env var wins over .env (dotenv does not override), so an exported DATABASE_URL
 # overrides the one in backend/.env.
-( cd "$ROOT/backend" && API_PORT="$BACKEND_PORT" npm start ) &
+( cd "$ROOT/backend" && API_PORT="$BACKEND_PORT" pnpm start ) &
 pids+=("$!")
 
 # Frontend: plain static server of the frontend dir.
