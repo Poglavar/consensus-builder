@@ -1,20 +1,70 @@
 [
   {
-    "url": "https://dnh.nlrmp.in/avanika/ContactUs.aspx"
+    "url": "https://dnh.nlrmp.in/avanika/ContactUs.aspx",
+    "reason": "Prior supplied failed URL reviewed as historical evidence; not retried because it is not a polygon endpoint."
   },
   {
     "url": "https://ddd.gov.in/hi/service/%E0%A4%B0%E0%A4ाजस्व सेवा/"
   },
   {
-    "url": "https://dnh.nlrmp.in/psurveylive/Logininit.aspx"
+    "url": "https://dnh.nlrmp.in/psurveylive/Logininit.aspx",
+    "reason": "Prior supplied failed login route reviewed as historical evidence; current survey landing and indexed Login_M1 route were separately checked and returned HTTP 500."
   },
   {
-    "url": "https://ddd.gov.in/notice/silvassa-municipal-council-silvassa-11/"
+    "url": "https://ddd.gov.in/notice/silvassa-municipal-council-silvassa-11/",
+    "reason": "Prior supplied failed notice URL reviewed as historical evidence; it is a procurement/notice route, not a parcel service."
   },
   {
-    "url": "https://dilrmp.gov.in/dilrmpold/MapULPIN/tehsil-level/496"
+    "url": "https://dilrmp.gov.in/dilrmpold/MapULPIN/tehsil-level/496",
+    "reason": "Prior supplied route is an official status table, not a polygon service; it was used only as status evidence."
   },
   {
-    "url": "https://ddd.gov.in/hi/service/%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%B8%E0%A5%8D%E0%A4%B5-%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE/"
+    "url": "https://ddd.gov.in/hi/service/%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%B8%E0%A5%8D%E0%A4%B5-%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE/",
+    "reason": "Prior supplied failed route was reachable in current discovery, but it links only to the Bhoo-Naksha procedure; no parcel geometry was returned."
+  },
+  {
+    "url": "https://silinfo.ncog.gov.in/Silvassa/admin/gisModule",
+    "reason": "Official DNH district GIS link; DNS resolved to 164.100.78.251 but HTTPS connection timed out after 8 seconds. No viewer HTML, configuration, layer list, or geometry was returned."
+  },
+  {
+    "url": "http://silinfo.ncog.gov.in/Silvassa/admin/gisModule",
+    "reason": "HTTP retry of the same normalized official GIS host/path also timed out after 8 seconds; no fallback or redirect was returned."
+  },
+  {
+    "url": "https://dnh.nlrmp.in/psurveylive/",
+    "reason": "Official district Bhoo-Naksha Revenue link; current request returned HTTP 500 ASP.NET Internal Server Error."
+  },
+  {
+    "url": "https://dnh.nlrmp.in/psurveylive/Login_M1.aspx",
+    "reason": "Current public survey-service route advertised in the indexed official service page returned HTTP 500 ASP.NET Internal Server Error. No login bypass was attempted."
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/server/rest/services/dolr_urbansurvey/Naksha_Plots?f=pjson",
+    "reason": "Current NAKSHA generic parcel-service URL referenced by production JavaScript returned HTTP 404. The state-specific DNH/DD configuration is blank, so no alternate DNH layer was inferred."
+  },
+  {
+    "url": "http://geoportal.natmo.gov.in:1213/NSA_geology_publish_ws?service=WFS&request=GetCapabilities",
+    "reason": "Official NATMO Silvassa metadata advertises this WFS URL, but the request timed out after 8 seconds. The dataset metadata describes Silvassa Town as a JPEG raster Golden Map Service, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://stategisportal.nic.in/stategisportal/Home/State/38",
+    "reason": "HTTPS request failed TLS verification because the host served a self-signed certificate chain. No certificate exception was authorized; the same route was inspected over ordinary HTTP and found to be an administrative-only BharatMaps viewer."
+  },
+  {
+    "url": "https://smcdnh.in/",
+    "reason": "Official Silvassa Municipal Council link timed out on HTTPS. Search evidence identifies the current municipal GIS property-survey procurement as ongoing, not an available parcel dataset."
+  },
+  {
+    "url": "https://ddd.gov.in/hi/service/%E0%A4%B0%E0%A4%BE%E0%A4जस्व सेवा/",
+    "reason": "Prior supplied malformed/failed Hindi route reviewed as historical evidence; the current correctly encoded official Hindi revenue page was reachable and linked the Bhoo-Naksha service."
+  },
+  {
+    "url": "https://dnh.gov.in/importantlinks/"
+  },
+  {
+    "url": "https://swp.dddgov.in/integrate-land-property-portal"
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/NakshaPortal/"
   }
 ]

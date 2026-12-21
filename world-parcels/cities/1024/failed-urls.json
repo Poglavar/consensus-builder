@@ -18,5 +18,16 @@
   {
     "url": "https://www.catastro.gov.py/api/v1/public/distritos",
     "reason": "500"
+  },
+  {
+    "url": "https://geonode.ine.gov.py/",
+    "reason": "DNS resolution failed from the research environment (curl exit 6); no parcel layer was evidenced."
+  },
+  {
+    "url": "https://geoportal.paraguay.gov.py/",
+    "reason": "DNS resolution failed from the research environment (curl exit 6); no parcel layer was evidenced."
+  },
+  {
+    "url": "https://www.catastro.gov.py/geoserver/ows"
   }
 ]

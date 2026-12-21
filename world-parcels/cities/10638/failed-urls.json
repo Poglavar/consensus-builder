@@ -1,5 +1,31 @@
 [
   {
-    "url": "https://www.zhucheng.gov.cn/"
+    "url": "https://www.zhucheng.gov.cn/",
+    "reason": "Supplied historical failed URL; not retried without a recorded fix."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=14&x=13625&y=6433&shape=shape",
+    "reason": "HTTP 400 code 308010 parameter error; cadastral-district tile, not a parcel feature response."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djzq3?type=wvts&tablename=djzq3&z=14&x=13625&y=6433",
+    "reason": "HTTP 400 code 308010 parameter error; cadastral-subdistrict tile, not a parcel feature response."
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "Direct DNS failure and web retrieval 502; no national parcel service could be inspected."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 at the national map root; no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/getResourceLayerList"
+  },
+  {
+    "url": "http://ywtb.dnr.shandong.gov.cn:8085/loginType"
   }
 ]

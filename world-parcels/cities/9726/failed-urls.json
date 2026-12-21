@@ -1,14 +1,49 @@
 [
   {
-    "url": "https://www.kffddj.cn/"
+    "url": "https://www.kffddj.cn/",
+    "reason": "Historical failed URL supplied by the queue. The current recheck returned HTTP 200, so this is retained only as historical attempt evidence; it is not a current service failure."
   },
   {
-    "url": "https://www.kffddj.cn/news/view-44-5114.html"
+    "url": "https://www.kffddj.cn/news/view-44-5114.html",
+    "reason": "Historical unsuccessful URL supplied by the queue; no parcel source was obtained from it."
   },
   {
-    "url": "https://www.kffddj.cn/page-51.html"
+    "url": "https://www.kffddj.cn/page-51.html",
+    "reason": "Historical unsuccessful URL supplied by the queue; no parcel source was obtained from it."
   },
   {
-    "url": "https://henan.tianditu.gov.cn/kaifeng/"
+    "url": "https://henan.tianditu.gov.cn/kaifeng/",
+    "reason": "Historical failed URL supplied by the queue. The current recheck returned HTTP 200, but the portal exposed no cadastral parcel polygon service."
+  },
+  {
+    "url": "http://bm.kfbdcdj.org:8099/index.html",
+    "reason": "Official Kaifeng cadastral-map handoff; current TCP connection refused before HTML or parcel response."
+  },
+  {
+    "url": "https://bm.kfbdcdj.org:8099/index.html",
+    "reason": "Narrow HTTPS diagnostic to the same official viewer host/port; current TCP connection refused."
+  },
+  {
+    "url": "https://www.kfbdcdj.cn/",
+    "reason": "Official Kaifeng registration application link discovered from the municipal registry page; current HTTPS connection failed, so it yielded no viewer/API response."
+  },
+  {
+    "url": "https://www.kfbdcdj.cn/ywbl/index?colID=5",
+    "reason": "Official registration application link from the municipal registry page; browser fetch returned a cache-miss/unavailable result and no parcel geometry endpoint."
+  },
+  {
+    "url": "http://hnbdc.dnr.henan.gov.cn:8000/"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/kaifeng/map.htm"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/kaifeng/feature.html"
+  },
+  {
+    "url": "http://hnbdc.dnr.henan.gov.cn:8000/API/api/Region/GetRegion"
   }
 ]

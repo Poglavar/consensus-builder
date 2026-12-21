@@ -1,5 +1,14 @@
 [
   {
-    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download"
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "HTTP 302 self-redirect; the saved prior endpoint and current bare route do not yield a download and loop until the redirect limit."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Reading_Borough_Council.zip",
+    "reason": "HTTP 302 location points back to the same archive path without a signed-download redirect; followed request hit the redirect limit."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception response: ServiceUnavailable / Service WFS is disabled. The public WMS and static GML route remain available."
   }
 ]

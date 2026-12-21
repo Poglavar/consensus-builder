@@ -1,0 +1,183 @@
+{
+  "descriptor": {
+    "id": "cv-ingt-planta-pre-cadastro",
+    "name": "INGT Cabo Verde preliminary cadastral parcels",
+    "adapter": "arcgis",
+    "endpoint": "https://ingtgeo.gov.cv/arcgisingt/rest/services/PLANTA_PRE_CADASTRO/MapServer/0",
+    "idField": "GLOBALID",
+    "idType": "string",
+    "idPattern": "^\\{[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\\}$",
+    "objectIdField": "OBJECTID",
+    "idPrefix": "CV-INGT-PRE-",
+    "outFields": [
+      "OBJECTID",
+      "GLOBALID"
+    ],
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "queryFormat": "geojson",
+    "pageSize": 1000,
+    "idBatchSize": 20,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 45000,
+    "countryCode": "CV",
+    "metricSrid": 32627,
+    "scope": "Preliminary cadastral records. Only three near-locator parcel polygons qualified initially; discovery observed additional bounded windows. No citywide or finalized-registry completeness established.",
+    "attribution": "Instituto Nacional de Gestão do Território (INGT), Cabo Verde. Preliminary cadastre; source geometry retained.",
+    "catalogueUrl": "https://ingtgeo.gov.cv/arcgisingt/rest/services/PLANTA_PRE_CADASTRO/MapServer/0?f=pjson",
+    "licenceNote": "No explicit reuse licence established in first-party service metadata; verify reuse terms and attribution before activation.",
+    "capabilities": {
+      "areaEnumeration": true
+    },
+    "cityIds": []
+  },
+  "collection": {
+    "type": "FeatureCollection",
+    "crs": {
+      "type": "name",
+      "properties": {
+        "name": "EPSG:4326"
+      }
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "id": 208209,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -23.594926719288445,
+                15.063058989229607
+              ],
+              [
+                -23.594959656801123,
+                15.063079396675127
+              ],
+              [
+                -23.594994660396978,
+                15.063026054793951
+              ],
+              [
+                -23.594961722891206,
+                15.063005646450167
+              ],
+              [
+                -23.594926719288445,
+                15.063058989229607
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "OBJECTID": 208209,
+          "GLOBALID": "{CBFA1E67-C8FD-4AB4-B213-000109E955E9}"
+        }
+      },
+      {
+        "type": "Feature",
+        "id": 208267,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -23.59496715523869,
+                15.063269117836006
+              ],
+              [
+                -23.595002692388753,
+                15.063301235799484
+              ],
+              [
+                -23.595045477243602,
+                15.063280163200211
+              ],
+              [
+                -23.595090699094435,
+                15.063264624434224
+              ],
+              [
+                -23.59513760406471,
+                15.06325487656622
+              ],
+              [
+                -23.595075667596557,
+                15.063199668404813
+              ],
+              [
+                -23.595059643862093,
+                15.0632138393449
+              ],
+              [
+                -23.595068590342198,
+                15.063221813818828
+              ],
+              [
+                -23.595042069834825,
+                15.063245268514928
+              ],
+              [
+                -23.59503642675639,
+                15.063240238392066
+              ],
+              [
+                -23.595010803490805,
+                15.063262899446604
+              ],
+              [
+                -23.594992567008116,
+                15.063246644374773
+              ],
+              [
+                -23.59496715523869,
+                15.063269117836006
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "OBJECTID": 208267,
+          "GLOBALID": "{BDE3BC4C-80DF-4530-89CC-08E506925272}"
+        }
+      },
+      {
+        "type": "Feature",
+        "id": 208515,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -23.595020751185913,
+                15.063624462038169
+              ],
+              [
+                -23.595024965024884,
+                15.063646682837648
+              ],
+              [
+                -23.595061552790398,
+                15.06364013217477
+              ],
+              [
+                -23.5950573389475,
+                15.063617911376005
+              ],
+              [
+                -23.595020751185913,
+                15.063624462038169
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "OBJECTID": 208515,
+          "GLOBALID": "{72B98FCF-1A43-45AC-96D2-ABA4279D1A6C}"
+        }
+      }
+    ]
+  }
+}

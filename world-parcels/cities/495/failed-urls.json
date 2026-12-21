@@ -1,20 +1,80 @@
 [
   {
-    "url": "https://www.gob.pe/institucion/satpiura/institucional"
+    "url": "https://www.gob.pe/institucion/satpiura/institucional",
+    "reason": "Prior city evidence marked this route unsuccessful; not retried because current SAT pages still exposed no anonymous parcel geometry endpoint."
   },
   {
-    "url": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/PROYECCIONES_25K/MapServer/7"
+    "url": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/PROYECCIONES_25K/MapServer/7",
+    "reason": "Prior city evidence marked this route unsuccessful; projection/basemap service is not a parcel layer."
   },
   {
-    "url": "https://www.gob.pe/institucion/munipiura/noticias/946801-regidora-teresa-calva-participo-en-lanzamiento-del-proyecto-de-levantamiento-de-catastro-urbano-de-piura"
+    "url": "https://www.gob.pe/institucion/munipiura/noticias/946801-regidora-teresa-calva-participo-en-lanzamiento-del-proyecto-de-levantamiento-de-catastro-urbano-de-piura",
+    "reason": "Prior city evidence marked direct route unsuccessful; current search result documents the project but exposes no parcel API."
   },
   {
-    "url": "https://geoportal.cofopri.gob.pe/cofopri/rest/services/Cofopri/Catastro_PCDPI/MapServer?f=pjson"
+    "url": "https://geoportal.cofopri.gob.pe/cofopri/rest/services/Cofopri/Catastro_PCDPI/MapServer?f=pjson",
+    "reason": "Prior city evidence marked the COFOPRI REST route unsuccessful; not retried because it is a previously failed known route."
   },
   {
-    "url": "https://geoportal.cofopri.gob.pe/cofopri/rest/services?f=pjson"
+    "url": "https://geoportal.cofopri.gob.pe/cofopri/rest/services?f=pjson",
+    "reason": "Prior city evidence marked the COFOPRI service directory unsuccessful; not retried."
   },
   {
-    "url": "http://geoportal.cofopri.gob.pe/cofopri/rest/services?f=pjson"
+    "url": "http://geoportal.cofopri.gob.pe/cofopri/rest/services?f=pjson",
+    "reason": "Prior city evidence marked the HTTP COFOPRI directory unsuccessful; not retried."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/sicar/Default.aspx",
+    "reason": "Bounded direct GET timed out after two retries; no viewer configuration obtained. Retry the official viewer when the host is reachable."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/public/Catastro_Rural/MapServer?f=pjson",
+    "reason": "Bounded direct metadata GET timed out after two retries; official indexed REST metadata was still observed and positive geometry was obtained through the public consultation route."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/public/Catastro_Rural/MapServer/0?f=pjson",
+    "reason": "Bounded direct layer-metadata GET was inaccessible by timeout; official indexed layer metadata was observed separately."
+  },
+  {
+    "url": "http://georural.midagri.gob.pe/geoservicios/rest/services/public/Catastro_Rural/MapServer?f=pjson",
+    "reason": "Bounded HTTP direct metadata GET also timed out; no HTTP fallback used."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/public/Catastro_Rural/MapServer/0/query",
+    "reason": "Direct official layer/query requests were inaccessible by timeout from this environment; retry exact bounded queries directly during qualification."
+  },
+  {
+    "url": "https://geosnirh.ana.gob.pe/server/rest/services/Prototipo_Cuenca_Chira/Capas_Prototipo_Cuenca_Chira/MapServer/11/query",
+    "reason": "Official ANA Predios Rurales layer was identified, but metadata and point-query requests timed out; no positive ANA geometry was claimed."
+  },
+  {
+    "url": "https://geosnirh.ana.gob.pe/server/rest/services/Prototipo_Cuenca_Chira/Capas_Prototipo_Cuenca_Chira/MapServer?f=pjson",
+    "reason": "Official ANA service metadata request timed out."
+  },
+  {
+    "url": "https://geosnirh.ana.gob.pe/server/rest/services/Prototipo_Cuenca_Chira/Capas_Prototipo_Cuenca_Chira/MapServer/11?f=pjson",
+    "reason": "Official ANA Predios Rurales layer metadata request timed out."
+  },
+  {
+    "url": "https://winlmprap09.midagri.gob.pe/winlmprap13/rest/services/public/Catastral_Rural_produccion/MapServer?f=pjson",
+    "reason": "Alternative indexed MIDAGRI ArcGIS host timed out after bounded retries; not used as the candidate endpoint."
+  },
+  {
+    "url": "https://siaju.tagre.pe/catastro/api/buscar",
+    "reason": "One initial probe used malformed JSON and returned HTTP 400; subsequent valid public requests succeeded. This is an observation relay, not the proposed source endpoint."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/public/Catastro_Rural/MapServer/0",
+    "reason": "metadata-observed; direct host timeout"
+  },
+  {
+    "url": "https://geosnirh.ana.gob.pe/server/rest/services/Prototipo_Cuenca_Chira/Capas_Prototipo_Cuenca_Chira/MapServer/11",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://siaju.tagre.pe/catastro"
+  },
+  {
+    "url": "https://www.gob.pe/es/63173-acceder-al-visor-de-la-base-grafica-registral"
   }
 ]

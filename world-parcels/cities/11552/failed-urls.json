@@ -1,11 +1,79 @@
 [
   {
-    "url": "https://land.huizhou.gov.cn/zwdt/gzdt/content/post_5010824.html"
+    "url": "https://land.huizhou.gov.cn/zwdt/gzdt/content/post_5010824.html",
+    "reason": "Retained prior route: official page documents the map service but requires real-name and facial verification before map query; no anonymous geometry. Not blindly retried because the recorded blocker remains the specific unresolved issue."
   },
   {
-    "url": "https://land.huizhou.gov.cn/jhzj/content/post_5768301.html"
+    "url": "https://land.huizhou.gov.cn/jhzj/content/post_5768301.html",
+    "reason": "Retained prior route: official service report confirms the registration service but does not publish an anonymous parcel-vector endpoint."
   },
   {
-    "url": "https://land.huizhou.gov.cn/"
+    "url": "https://land.huizhou.gov.cn/",
+    "reason": "Retained prior route: official home page was previously used to establish the local registry custodian; no public anonymous parcel endpoint was exposed."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/LiquidGIS/Catalog.gis?REQUEST=GetTopicUserResource&format=json",
+    "reason": "HTTP 200 text response, but first-party body says 您没有访问此系统的权限 (no permission); no resource catalog or parcel schema returned."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/LiquidGIS/Catalog.gis?REQUEST=GetCity&format=json",
+    "reason": "HTTP 200 text response, but first-party body says no permission; no city or parcel data returned."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou/LiquidGIS/Catalog.gis?REQUEST=GetDMDZTopic&format=json",
+    "reason": "HTTP 200 text response, but first-party body says no permission; no thematic layers or parcel data returned."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou//LiquidGIS/Catalog.gis?REQUEST=GetTopicUserResource&format=json",
+    "reason": "Current viewer bundle constructs this double-slash form when UserKey is empty; first-party response says no permission."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou//LiquidGIS/Catalog.gis?REQUEST=GetCity&format=json",
+    "reason": "Current viewer bundle form; first-party response says no permission."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/huizhou//LiquidGIS/Catalog.gis?REQUEST=GetDMDZTopic&format=json",
+    "reason": "Current viewer bundle form; first-party response says no permission."
+  },
+  {
+    "url": "http://183.63.231.39/LiquidGIS/Catalog.gis?REQUEST=GetTopicUserResource&format=json",
+    "reason": "The official viewer IP route also returned the first-party no-permission response."
+  },
+  {
+    "url": "http://183.63.231.39/huizhou/LiquidGIS/Catalog.gis?REQUEST=GetTopicUserResource&format=json",
+    "reason": "The official viewer IP with the city prefix returned the first-party no-permission response."
+  },
+  {
+    "url": "http://gis.huizhou.gov.cn/",
+    "reason": "Hostname did not resolve. This is an older GIS hostname referenced by the current viewer bundle, not evidence that Huizhou lacks a cadastre."
+  },
+  {
+    "url": "https://gis.huizhou.gov.cn/",
+    "reason": "Hostname did not resolve."
+  },
+  {
+    "url": "http://gis.huizhou.gov.cn/ArcGIS/MapService/Catalog/",
+    "reason": "Hostname did not resolve; no service catalog could be inspected."
+  },
+  {
+    "url": "http://gis.huizhou.gov.cn/ArcGIS/MapService/Catalog/SDE.DIGITALBOLUO.gis",
+    "reason": "Hostname did not resolve; this configured layer is an indoor-panorama reference, not established cadastral data."
+  },
+  {
+    "url": "https://www.webmap.cn/",
+    "reason": "HTTP 502 Bad Gateway from the national catalogue host; no catalogue content or Huizhou parcel service could be inspected."
+  },
+  {
+    "url": "https://map.mnr.gov.cn/",
+    "reason": "Hostname did not resolve."
+  },
+  {
+    "url": "https://www.hzgtjy.com/Web/Index/LandDetail?id=10043"
+  },
+  {
+    "url": "https://land.huizhou.gov.cn/ywly/cggg/content/post_5668332.html"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/guangzhou/zstdcs/"
   }
 ]

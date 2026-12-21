@@ -10,5 +10,117 @@
   {
     "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/999999999/999999999/999999999",
     "reason": "400"
+  },
+  {
+    "url": "https://kbsportal.konya.bel.tr/gateway/layer-service/api/layer/GetLayers",
+    "reason": "HTTP 401 missing ozt; anonymous access requires a portal token. No login attempted."
+  },
+  {
+    "url": "https://kbsportal.konya.bel.tr/gateway/map-service/api/proxy/GetWfsLayerList",
+    "reason": "HTTP 404; current bundle uses a different protected route."
+  },
+  {
+    "url": "https://kbsportal.konya.bel.tr/gateway/map-service/api/Proxy/GetLayerExtent?layerId=1",
+    "reason": "HTTP 401 missing ozt."
+  },
+  {
+    "url": "https://kbsportal.konya.bel.tr/gateway/map-service/api/proxy/GetWfsMap?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 401 missing ozt."
+  },
+  {
+    "url": "https://kbsportal.konya.bel.tr/gateway/map-service/api/proxy/GetWfsMap?service=WFS&version=1.1.0&request=GetFeature&outputFormat=application/json&typeName=1&srsName=EPSG:3857&bbox=3619200,4549300,3620200,4550300,EPSG:3857",
+    "reason": "HTTP 401 missing ozt; no anonymous parcel feature response."
+  },
+  {
+    "url": "https://kentrehberi.konya.bel.tr/",
+    "reason": "HTTP redirect to maintenance page stating the old viewer moved to kbsportal.konya.bel.tr; no parcel endpoint."
+  },
+  {
+    "url": "https://kentrehberi.selcuklu.bel.tr/",
+    "reason": "Redirect loop/login wall to Account/TwoFactor; no anonymous parcel response."
+  },
+  {
+    "url": "https://kentrehberi.selcuklu.bel.tr/Map/LoadLayerGroups",
+    "reason": "Redirected to Account/Index and back to login; no anonymous layer response."
+  },
+  {
+    "url": "https://acikveri-konya.digitalcosmonot.com/api/3/action/package_search?q=parsel",
+    "reason": "HTTP 200 catalog response with zero datasets; no parcel polygon resource."
+  },
+  {
+    "url": "https://acikveri-konya.digitalcosmonot.com/api/3/action/package_search?q=kadastro",
+    "reason": "HTTP 200 catalog response with zero datasets; no cadastral polygon resource."
+  },
+  {
+    "url": "https://cbs.karatay.bel.tr/geoserver/KaratayWS/wfs?service=WFS&request=GetFeature&version=1.1.0&typeName=KaratayWS:tasinmazlar&outputFormat=application/json&srsName=EPSG:3857&bbox=3616319.56,4560198.45,3616519.56,4560398.45,EPSG:3857&maxFeatures=3&propertyName=adaparsel,ada,parsel,poly",
+    "reason": "HTTP 200 but zero features; exact WUP-centered window is outside the advertised Karatay parcel extent."
+  },
+  {
+    "url": "https://cbs.karatay.bel.tr/geoserver/KaratayWS/wfs?service=WFS&request=GetFeature&version=1.1.0&typeName=KaratayWS:tasinmazlar&outputFormat=application/json&srsName=EPSG:4326&bbox=32.500,37.660,32.520,37.680,EPSG:4326&maxFeatures=3&propertyName=adaparsel,ada,parsel,poly",
+    "reason": "HTTP 200 but zero features; EPSG:4326 bounded probe returned no features."
+  },
+  {
+    "url": "https://cbs.karatay.bel.tr/geoserver/KaratayWS/wfs?service=WFS&request=GetFeature&version=1.1.0&typeName=KaratayWS:tasinmazlar&outputFormat=application/json&srsName=EPSG:4326&bbox=32.600,37.700,32.620,37.720,EPSG:4326&maxFeatures=3&propertyName=adaparsel,ada,parsel,poly",
+    "reason": "HTTP 200 but zero features; EPSG:4326 bounded probe returned no features."
+  },
+  {
+    "url": "https://cbs.karatay.bel.tr/geoserver/KaratayWS/wfs?service=WFS&request=GetFeature&version=1.1.0&typeName=KaratayWS:tasinmazlar&outputFormat=application/json&srsName=EPSG:4326&bbox=32.800,37.900,32.820,37.920,EPSG:4326&maxFeatures=3&propertyName=adaparsel,ada,parsel,poly",
+    "reason": "HTTP 200 but zero features; EPSG:4326 bounded probe returned no features."
+  },
+  {
+    "url": "https://cbs.karatay.bel.tr/geoserver/KaratayWS/wfs?service=WFS&request=GetFeature&version=1.1.0&typeName=KaratayWS:tasinmazlar&outputFormat=application/json&bbox=455899.29,4168209.97,457674.69,4170419.69&maxFeatures=3&propertyName=adaparsel,ada,parsel,poly",
+    "reason": "HTTP 200 but zero features; native-CRS bounded window inside declared extent was empty."
+  },
+  {
+    "url": "https://cbs.karatay.bel.tr/geoserver/KaratayWS/wfs?service=WFS&request=GetFeature&version=1.1.0&typeName=KaratayWS:tasinmazlar&outputFormat=application/json&bbox=482416.70,4194738.75,484179.32,4196954.18&maxFeatures=3&propertyName=adaparsel,ada,parsel,poly",
+    "reason": "HTTP 200 but zero features; native-CRS bounded window inside declared extent was empty."
+  },
+  {
+    "url": "https://cbs.karatay.bel.tr/geoserver/KaratayWS/wfs?service=WFS&request=GetFeature&version=1.1.0&typeName=KaratayWS:tasinmazlar&outputFormat=application/json&featureid=tasinmazlar.fid-75707e5a_1a15908ddee_6971&propertyName=adaparsel,ada,parsel,poly",
+    "reason": "HTTP 200 but zero features; observed server fid was not a repeatable exact-ID read and is not retained."
+  },
+  {
+    "url": "https://keos.karatay.bel.tr/imardurumu/service/imarsvc.aspx?type=idariilce",
+    "reason": "403"
+  },
+  {
+    "url": "https://kbsportal.konya.bel.tr/gateway/integration-service/api/Cadastral/GetBlockAndParcelWKT?adaNo=1&parselNo=1",
+    "reason": "401"
+  },
+  {
+    "url": "https://keos.karatay.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=15104%2F18&tamKelimeAra=1",
+    "reason": "HTTP 200 empty array; no matching current parcel record without a Tapu Mahalle filter."
+  },
+  {
+    "url": "https://keos.karatay.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=15831%2F4&tamKelimeAra=1",
+    "reason": "HTTP 200 empty array; no matching current parcel record without a Tapu Mahalle filter."
+  },
+  {
+    "url": "https://keos.karatay.bel.tr/imardurumu/service/imarsvc.aspx?type=adaparsel&adaparsel=4707%2F11&tamKelimeAra=1",
+    "reason": "HTTP 200 empty array; no matching current parcel record without a Tapu Mahalle filter."
+  },
+  {
+    "url": "https://imar.selcuklu.bel.tr/",
+    "reason": "HTTP redirect to a login/captcha workflow; no anonymous parcel geometry response."
+  },
+  {
+    "url": "https://cbs.meram.bel.tr/imar-durumu",
+    "reason": "Two bounded HTTPS attempts timed out; no geometry response."
+  },
+  {
+    "url": "https://acikveri.konya.bel.tr/api/3/action/package_search?q=parsel&rows=20",
+    "reason": "HTTP 200 catalog response with zero datasets; no parcel polygon resource."
+  },
+  {
+    "url": "https://acikveri.konya.bel.tr/api/3/action/package_search?q=kadastro&rows=20",
+    "reason": "HTTP 200 catalog response with zero datasets; no cadastral polygon resource."
+  },
+  {
+    "url": "https://acikveri.konya.bel.tr/api/3/action/package_search?q=cadastral&rows=20",
+    "reason": "HTTP 200 catalog response with zero datasets; no cadastral polygon resource."
+  },
+  {
+    "url": "https://acikveri.konya.bel.tr/api/3/action/package_search?q=parcel&rows=20",
+    "reason": "HTTP 200 catalog response with zero datasets; no parcel polygon resource."
   }
 ]

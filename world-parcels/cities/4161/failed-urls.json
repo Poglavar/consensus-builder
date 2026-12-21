@@ -8,7 +8,8 @@
     "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
   },
   {
-    "url": "https://www.gauteng.gov.za/"
+    "url": "https://www.gauteng.gov.za/",
+    "reason": "Prior general provincial homepage check did not yield an actionable parcel polygon service."
   },
   {
     "url": "https://ags.joburg.org.za/cgis/config.json",
@@ -19,6 +20,15 @@
     "reason": "timeout after 20 seconds"
   },
   {
-    "url": "https://ags.joburg.org.za/cgismobi"
+    "url": "https://ags.joburg.org.za/cgismobi",
+    "reason": "Prior saved evidence did not yield a usable public viewer/API route."
+  },
+  {
+    "url": "https://ags.joburg.org.za/mobi",
+    "reason": "Current official City of Johannesburg page link returned HTTP 404."
+  },
+  {
+    "url": "https://extaddins.joburg.org.za/OnlineMaps/Home/OpenOnlineMaps",
+    "reason": "Current official viewer launch returned an application error caused by backend database connectivity; no parcel polygon response was available."
   }
 ]

@@ -13,5 +13,52 @@
   },
   {
     "url": "https://asetku.kuningankab.go.id/"
+  },
+  {
+    "url": "https://geosrv-app.atrbpn.go.id/geoserver/geonode/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "DNS resolution failed; configured ATR/BPN public WMS was unavailable."
+  },
+  {
+    "url": "https://mapservice.coredatajds.id/geoserver/basis_data_dbmpr/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "DNS resolution failed; current Wargi viewer WMS host was unavailable."
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/api/v2/resources?format=json&page_size=1000",
+    "reason": "HTTP 404 from an obsolete/wrong API base; current JavaScript configuration uses /geonode/api/v2/resources, which returned 200."
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/api/v2/resources?format=json&page_size=1000&search=tanah",
+    "reason": "HTTP 404 from the obsolete/wrong API base; no parcel response."
+  },
+  {
+    "url": "https://data.jabarprov.go.id/",
+    "reason": "HTTP 403; no public catalogue page or parcel service was accessible."
+  },
+  {
+    "url": "https://sapeta.jabarprov.go.id/",
+    "reason": "HTTP 403; no public geospatial catalogue or parcel service was accessible."
+  },
+  {
+    "url": "https://mppdigital.jabarprov.go.id/gis/wjis2024/home/detail/0/0/Kuningan",
+    "reason": "HTTP 403; no public parcel layer response."
+  },
+  {
+    "url": "https://proxyapps.data.go.id/organization/kabupaten-kuningan?page=2",
+    "reason": "Official catalogue organization page timed out; no dataset geometry or parcel endpoint was obtained."
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/21"
+  },
+  {
+    "url": "https://geoserver.cirebonkota.go.id/geoserver/bpn/ows"
+  },
+  {
+    "url": "https://atlas.atrbpn.go.id/geonode/api/v2/resources"
+  },
+  {
+    "url": "https://geosrv-app.atrbpn.go.id/geoserver/geonode/wms"
+  },
+  {
+    "url": "https://mapservice.coredatajds.id/geoserver/basis_data_dbmpr/wms"
   }
 ]

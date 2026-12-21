@@ -1,8 +1,47 @@
 [
   {
-    "url": "https://settlement.gov.bd/Map/MapSearch"
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Retained prior failed route from the city settings; not retried because the newer map.settlement.gov.bd service provided the current DLRS catalogue route."
   },
   {
-    "url": "https://dlrs.gov.bd/site/page/359236ae-4c8a-49e0-b2ab-1e9b13994908/Digital-BRS-%28Search-Map/-Khatian)"
+    "url": "https://dlrs.gov.bd/site/page/359236ae-4c8a-49e0-b2ab-1e9b13994908/Digital-BRS-%28Search-Map/-Khatian)",
+    "reason": "Retained prior failed route from the city settings; not retried because the newer map.settlement.gov.bd service provided the current DLRS catalogue route."
+  },
+  {
+    "url": "https://coxsbazar.gov.bd/",
+    "reason": "TLS verification failure in ordinary curl"
+  },
+  {
+    "url": "https://udd.coxsbazar.gov.bd/",
+    "reason": "TLS verification failure in ordinary curl"
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 503 from the official viewer-discovered WFS capabilities endpoint; no repeated 5xx probing."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search",
+    "reason": "HTTP 200 returned eight digitized BRS map-product records but no parcel geometry, CRS, bbox, or parcel feature IDs."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/maps/717450801559162000",
+    "reason": "HTTP 200 returned map-sheet metadata only; no public vector download or polygon response."
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "HTTP 200 returned a four-district Chattogram subset that omitted Cox's Bazar, so it did not provide a city parcel probe."
+  },
+  {
+    "url": "https://old.landzoning.gov.bd/land_use_map.php",
+    "reason": "HTTP 200 exposed a land-use zoning form, not a cadastral parcel geometry service."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/"
+  },
+  {
+    "url": "https://map.land.gov.bd/"
+  },
+  {
+    "url": "https://dlrs.portal.gov.bd/pages/static-pages/6922e15c933eb65569e2bb33"
   }
 ]

@@ -1,14 +1,21 @@
 [
   {
-    "url": "https://cuencaendatos.cuenca.gob.ec/dataset/geoportal-catastros-cuenca"
+    "url": "https://cuencaendatos.cuenca.gob.ec/dataset/geoportal-catastros-cuenca",
+    "reason": "Unsuccessful route supplied by the queue; not retried during the validation-only artifact correction, and no response evidence is retained here."
   },
   {
-    "url": "https://www.cuenca.gob.ec/content/direccion-general-de-avaluos-y-catastros"
+    "url": "https://www.cuenca.gob.ec/content/direccion-general-de-avaluos-y-catastros",
+    "reason": "Unsuccessful route supplied by the queue; not retried during the validation-only artifact correction, and no response evidence is retained here."
   },
   {
-    "url": "https://ide.cuenca.gob.ec/geoportal-web/viewer.jsf?map=1"
+    "url": "https://ide.cuenca.gob.ec/geoportal-web/viewer.jsf?map=1",
+    "reason": "Unsuccessful route supplied by the queue; not retried during the validation-only artifact correction, and no response evidence is retained here."
   },
   {
-    "url": "https://www.cuenca.gob.ec/sites/default/files/manuales/Plataforma_Virtual_uso_ocupacion_suelo.pdf"
+    "url": "https://www.cuenca.gob.ec/sites/default/files/manuales/Plataforma_Virtual_uso_ocupacion_suelo.pdf",
+    "reason": "Unsuccessful route supplied by the queue; not retried during the validation-only artifact correction, and no response evidence is retained here."
+  },
+  {
+    "url": "https://ide.cuenca.gob.ec/geoportal-web/viewer.jsf?map=53"
   }
 ]

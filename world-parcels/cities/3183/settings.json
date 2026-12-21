@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "3183",
+  "name": "Mykolaiv",
+  "countryCode": "UA",
+  "point": [
+    46.9596870954058,
+    32.0172558160937
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "ua-kadastr-com-ua-landuse",
+      "name": "Kadastr.com.ua cadastral parcels — Dnipro and Mykolaiv",
+      "adapter": "ua-kadastr-landuse",
+      "endpoint": "https://back.geoserver.click/api/landuse/4810136300:03:006:0059",
+      "tileEndpoint": "https://jdwepohzmflyupbpmxkg.supabase.co/functions/v1/kadastrova-karta-proxy",
+      "operator": "Kadastr.com.ua independent public cadastral-map provider",
+      "countryCode": "UA",
+      "cityIds": [
+        "dnipro",
+        "mykolaiv"
+      ],
+      "idPrefix": "UA-KADASTR-",
+      "idField": "cadnum",
+      "idType": "string",
+      "parcelNumberField": "cadnum",
+      "outFields": [
+        "cadnum"
+      ],
+      "responseSrid": 4326,
+      "responseAxisOrder": "longitude-latitude",
+      "sourceCrs": "Undeclared by API; geographic longitude/latitude observed, treated as WGS84 for display; georeferencing unverified",
+      "metricSrid": 32636,
+      "maxFeatures": 80,
+      "maxTiles": 9,
+      "maxBboxKm2": 1,
+      "maxConcurrentQueries": 1,
+      "maxResponseBytes": 16777216,
+      "timeoutMs": 25000,
+      "capabilities": {
+        "bbox": true,
+        "exactId": true,
+        "areaEnumeration": true,
+        "geometry": "full-wgs84"
+      },
+      "scope": "Bounded native cadnum parcels in Dnipro and Mykolaiv. Tile index discovers IDs; landuse exact lookup supplies unchanged full geometry. Citywide coverage, currentness, government provenance and survey alignment remain unverified.",
+      "attribution": "Kadastr.com.ua · independent public cadastral map. Underlying registry provenance, currentness and survey alignment unverified.",
+      "catalogueUrl": "https://kadastr.com.ua/",
+      "licenceNote": "Public anonymous viewer/API. No explicit reuse licence established; redistribution terms require follow-up.",
+      "defaultForCity": true
+    }
+  ]
+}

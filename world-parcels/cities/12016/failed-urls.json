@@ -1,5 +1,28 @@
 [
   {
-    "url": "https://xkjg.zgj.ningbo.gov.cn/bdc/Html/bdcyy.html"
+    "url": "https://xkjg.zgj.ningbo.gov.cn/bdc/Html/bdcyy.html",
+    "reason": "Prior queue-retained failed URL; current recheck returned HTTP 200, but it is only an official registration appointment workflow and not a parcel-vector service."
+  },
+  {
+    "url": "https://www.nbmap.gov.cn/djxx/regular",
+    "reason": "404"
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/ningbo/",
+    "reason": "420"
+  },
+  {
+    "url": "https://www.nbmap.gov.cn/ningbo/onlinenbmap/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/",
+    "reason": "Direct request redirected to a 404 route in this environment; public indexed catalogue review found no Beilun cadastral parcel dataset."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/platform-main/index.html"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/"
   }
 ]

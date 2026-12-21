@@ -6,5 +6,29 @@
   {
     "url": "https://gis.westerncape.gov.za/server2/rest/services/SpatialDataWarehouse/SG_PlanningCadastre/MapServer/1",
     "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://gis.george.gov.za/server/rest/services/Public_Viewer_Web_Map_Portal/FeatureServer?f=pjson",
+    "reason": "HTTP 200 body contained ArcGIS error 499 Token Required."
+  },
+  {
+    "url": "https://gis.george.gov.za/server/services/Public_Viewer_Web_Map_Portal/MapServer/WMSServer?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "HTTP 499 ArcGIS Server error; no anonymous capabilities or polygon response."
+  },
+  {
+    "url": "https://gis.george.gov.za/server/services/Public_Viewer_Web_Map_Portal/MapServer/WFSServer?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 499 ArcGIS Server error; no anonymous capabilities or polygon response."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?where=1%3D1&geometry=22.468%2C-34.002%2C22.488%2C-33.982&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=5",
+    "reason": "HTTP 200 with ArcGIS error 400 Failed to execute query; no geometry retained."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?where=1%3D1&geometry=22.468%2C-34.002%2C22.488%2C-33.982&geometryType=esriGeometryEnvelope&inSR=4148&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=5",
+    "reason": "HTTP 200 with ArcGIS error 400 Failed to execute query; native-CRS retry did not produce a usable response."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query",
+    "reason": "Both WGS84 and native-CRS bounded forms returned ArcGIS error 400."
   }
 ]

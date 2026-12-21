@@ -1,14 +1,75 @@
 [
   {
-    "url": "https://krd.ru/administratsiya/administratsii-krasnodara/departament-arkhitektury-i-gradostroitelstva/podvedomstvennye-organizatsii/org-08102013-1702/"
+    "url": "https://krd.ru/administratsiya/administratsii-krasnodara/departament-arkhitektury-i-gradostroitelstva/podvedomstvennye-organizatsii/org-08102013-1702/",
+    "reason": "Supplied prior failed URL; not retried. The official page was still identified in current search evidence as the municipal GISOGD custodian context."
   },
   {
-    "url": "https://docs.krd.ru/document/6a1ee5c52f63bc52dac08cfa"
+    "url": "https://docs.krd.ru/document/6a1ee5c52f63bc52dac08cfa",
+    "reason": "Supplied prior failed URL; not retried. Search evidence identifies a city cadastral-plan document, but it is not a machine-readable parcel service."
   },
   {
-    "url": "https://krd.ru/upload/iblock/b88/idy3fb72c01t3j78thg5y29qsmbgo2lb/Vestnik-13_300_-ot-30.11.2023.pdf"
+    "url": "https://krd.ru/upload/iblock/b88/idy3fb72c01t3j78thg5y29qsmbgo2lb/Vestnik-13_300_-ot-30.11.2023.pdf",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://krd.ru/administratsiya/administratsii-krasnodara/departament-munitsipalnoy-sobstvennosti-i-gorodskikh-zemel/"
+    "url": "https://krd.ru/administratsiya/administratsii-krasnodara/departament-munitsipalnoy-sobstvennosti-i-gorodskikh-zemel/",
+    "reason": "Supplied prior failed URL; not retried."
+  },
+  {
+    "url": "https://nspd.gov.ru/",
+    "reason": "Connection timeout; no response body."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?query=23%3A43%3A0309037%3A1406&thematicSearchId=4",
+    "reason": "Two bounded default-TLS requests timed out; no geometry observed."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/aeggis/v3/36048/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Connection timeout; no capabilities document."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/aeggis/v3/36048/wms?service=WMS&request=GetMap&version=1.3.0&layers=36048&styles=&crs=EPSG%3A3857&bbox=4342000%2C5600000%2C4350000%2C5610000&width=256&height=256&format=application%2Fjson",
+    "reason": "Connection timeout; no raster response and no polygon evidence."
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "Alternate service was not usable from this environment; TLS verification was not bypassed."
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/arcgis/rest/services/PKK6/CadastreObjects/MapServer?f=pjson",
+    "reason": "Connection timeout; no layer metadata or geometry."
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/api/features/1/23%3A43%3A0309037%3A1406",
+    "reason": "Connection timeout; no parcel response."
+  },
+  {
+    "url": "https://maps.krasnodar.ru/",
+    "reason": "Connection timeout; indexed official descriptions identify agricultural-field monitoring, not a cadastral parcel layer."
+  },
+  {
+    "url": "http://maps.krasnodar.ru/",
+    "reason": "Connection timeout on the HTTP variant; not treated as a distinct source endpoint."
+  },
+  {
+    "url": "https://geoportal.krasnodar.ru/",
+    "reason": "Connection timeout; no public viewer configuration or parcel layer."
+  },
+  {
+    "url": "https://rgis.krasnodar.ru/",
+    "reason": "Connection timeout; no public viewer configuration or parcel layer."
+  },
+  {
+    "url": "https://map.nspd.gov.ru/",
+    "reason": "Current map alias was inaccessible in the public fetch; no parcel service response."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal"
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2"
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/arcgis/rest/services/PKK6/CadastreObjects/MapServer"
   }
 ]

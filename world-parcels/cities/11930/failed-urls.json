@@ -1,8 +1,50 @@
 [
   {
-    "url": "https://zrzyj.zhangzhou.gov.cn/"
+    "url": "https://zrzyj.zhangzhou.gov.cn/",
+    "reason": "Official municipal site timed out on current HTTPS fetch; no public map/service could be inspected."
   },
   {
-    "url": "https://zrzyt.fujian.gov.cn/ztzl/sxzygwzxsqzx/zyzxzx/202410/t20241017_6549514.htm"
+    "url": "https://zrzyt.fujian.gov.cn/ztzl/sxzygwzxsqzx/zyzxzx/202410/t20241017_6549514.htm",
+    "reason": "Prior failed route retained from the queue record; not repeated because the failed-URL evidence does not identify a parcel endpoint."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/",
+    "reason": "Official provincial map host timed out from this environment."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/map",
+    "reason": "Official provincial map portal timed out from this environment."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/zz/portal/index.html",
+    "reason": "Guessed Zhangzhou portal path was inaccessible; no first-party evidence established that this path is the current Zhangzhou node."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "Direct request returned HTTP 502 in this environment; web search rendering of the official catalog was available but yielded no cadastral parcel result."
+  },
+  {
+    "url": "https://zzchy.cn/index.aspx?lanmuid=78&sublanmuid=722"
+  },
+  {
+    "url": "https://www.gov.cn/zhengce/zhengceku/202403/P020240312438108110230.pdf"
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://zzchy.cn/index.aspx?lanmuid=62&sublanmuid=564"
+  },
+  {
+    "url": "https://zzchy.cn/index.aspx?lanmuid=79&sublanmuid=730&id=979"
+  },
+  {
+    "url": "https://zzchy.cn/index.aspx?lanmuid=79&sublanmuid=733&id=622"
+  },
+  {
+    "url": "https://zrzyt.fujian.gov.cn/wsbs/chdlxx/xgfw/"
+  },
+  {
+    "url": "https://zrzyt.fujian.gov.cn/zwgk/xwdt/zrzyyw/202610/t20261009_7222216.htm"
   }
 ]

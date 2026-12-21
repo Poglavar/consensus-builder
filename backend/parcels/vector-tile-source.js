@@ -8,6 +8,10 @@ import { HttpError } from '../utils/helpers.js';
 import { providerHttpError, upstreamError, validateBounds, validateGeometry } from './source-contract.js';
 import { geometryParcelFeature, parseGeometryParcelId, geometryLookupBounds, GEOMETRY_IDENTITY_KIND } from './geometry-identity.js';
 import { OVERLAP_GROUND_POLICY, withOverlapGround } from './overlap-ground.js';
+import { createNativeInteriorTileSource } from './vector-tile-native-source.js';
+import { createGeographicInteriorTileSource } from './vector-tile-geographic-source.js';
+import { createNcaParcelSource, isNcaSource } from './by-nca-source.js';
+import { concatBytes } from './byte-utils.js';
 
 const columnName = value => typeof value === 'string' && /^[A-Za-z_][A-Za-z0-9_.()]{0,63}$/.test(value);
 const overlaps = (a, b) => a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
@@ -89,7 +93,15 @@ function connectedParts(fragments) {
 }
 
 export function createVectorTileParcelSource(descriptor, { fetchImpl = globalThis.fetch } = {}) {
+    if (descriptor.tileMatrix === 'geographic-2x1') return createGeographicInteriorTileSource(descriptor, { fetchImpl });
+    if (descriptor.identityKind === 'native' && descriptor.geometryMode === 'interior-only') {
+        if (isNcaSource(descriptor)) return createNcaParcelSource(descriptor, { fetchImpl });
+        return createNativeInteriorTileSource(descriptor, { fetchImpl });
+    }
     const { id, endpoint, idPrefix, layer, groupFields, outFields, parcelNumberField } = descriptor;
+    // This mixed cadastral snapshot also contains roads, water and settlement polygons.
+    // Category is a source schema rule, including for existing catalog entries: unknown is not Parcel.
+    const kgisParcels = id === 'in-ka-kgis-tiles' && layer === 'KGISMAPS_KN_Cadastrals';
     const zoom = descriptor.zoom, extent = descriptor.extent ?? 4096;
     const maxTiles = descriptor.maxTiles ?? 36, maxFeatures = descriptor.maxFeatures ?? 4000;
     const maxBboxKm2 = descriptor.maxBboxKm2 ?? 1, lookupCellSize = descriptor.lookupCellSize ?? 0.002;
@@ -128,9 +140,20 @@ export function createVectorTileParcelSource(descriptor, { fetchImpl = globalThi
         // An empty tile is answered with 404 or 204 and holds no parcels.
         if (response.status === 404 || response.status === 204) return new Uint8Array();
         if (!response.ok) throw providerHttpError(response);
-        const bytes = new Uint8Array(await response.arrayBuffer());
-        if (bytes.byteLength > 16 * 1024 * 1024) throw upstreamError('Parcel tile exceeds the byte limit.');
-        return bytes;
+        const reader = response.body?.getReader();
+        if (!reader) throw upstreamError('Parcel tile has no readable body.');
+        const chunks = [];
+        let size = 0;
+        try {
+            for (;;) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                size += value.byteLength;
+                if (size > 16 * 1024 * 1024) throw upstreamError('Parcel tile exceeds the byte limit.');
+                chunks.push(value);
+            }
+        } finally { await reader.cancel(); reader.releaseLock(); }
+        return concatBytes(chunks, size);
     }
 
     function decode(bytes, x, y) {
@@ -145,6 +168,7 @@ export function createVectorTileParcelSource(descriptor, { fetchImpl = globalThi
         for (let i = 0; i < source.length; i++) {
             const part = source.feature(i);
             if (part.type !== 3) continue;
+            if (kgisParcels && part.properties.Category !== 'Parcel') continue;
             // A row missing its key is grouped by its whole attribute set, which its fragments share.
             let key = groupFields.map(field => part.properties[field]);
             if (key.some(value => value === undefined || value === null || value === '')) {

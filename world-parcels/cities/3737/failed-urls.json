@@ -6,5 +6,53 @@
   {
     "url": "http://www.kcna.kp/",
     "reason": "503"
+  },
+  {
+    "url": "https://naenara.com.kp/",
+    "reason": "Current anonymous DNS resolution timed out after 10 seconds."
+  },
+  {
+    "url": "https://map.ngii.go.kr/",
+    "reason": "HTTP 400 Request Blocked; no viewer configuration or parcel response."
+  },
+  {
+    "url": "https://map.ngii.go.kr/ms/map/NlipMap.do",
+    "reason": "HTTP 400 Request Blocked before viewer configuration or parcel feature access."
+  },
+  {
+    "url": "https://map.ngii.go.kr/ms/map/NorthKorea.do",
+    "reason": "HTTP 400 Request Blocked; guessed route did not expose a service."
+  },
+  {
+    "url": "https://map.ngii.go.kr/ms/map/NorthMap.do",
+    "reason": "HTTP 400 Request Blocked; guessed route did not expose a service."
+  },
+  {
+    "url": "https://map.ngii.go.kr/ms/map/Aerial.do",
+    "reason": "HTTP 400 Request Blocked; no parcel service response."
+  },
+  {
+    "url": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FileName=2021%EB%85%84+%EA%B5%AD%EA%B0%80%EA%B3%B5%EA%B0%84%EC%A0%95%EB%B3%B4%EC%A0%95%EC%B1%85+%EC%8B%9C%ED%96%89%EA%B3%84%ED%9A%8D.pdf&FilePath=portal%2FDextUpload%2F202104%2F20210429_113303_465.pdf",
+    "reason": "307 redirect loop/no body."
+  },
+  {
+    "url": "https://www.molit.go.kr/USR/law/m_46/dtl.jsp?r_id=4348",
+    "reason": "Redirect loop in live fetch; indexed official text was documentary only."
+  },
+  {
+    "url": "https://journal.kci.go.kr/krihs/archive/articlePdf?artiId=ART002826171",
+    "reason": "Direct request returned HTTP 400; indexed article evidence was scope corroboration only."
+  },
+  {
+    "url": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp"
+  },
+  {
+    "url": "https://www.data.go.kr/data/15057570/openapi.do"
+  },
+  {
+    "url": "https://www.ngii.go.kr/nlsc/eng/nsoutput/ouputintro2"
+  },
+  {
+    "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148741737"
   }
 ]

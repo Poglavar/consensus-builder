@@ -1,5 +1,10 @@
 [
   {
-    "url": "https://maps.nlsc.gov.tw/T09/mapshow.action"
+    "url": "https://maps.nlsc.gov.tw/T09/mapshow.action",
+    "reason": "Supplied prior failed URL; this legacy route was not retried because the run used the distinct Changhua County service. A failed route is not treated as evidence of absent cadastre."
+  },
+  {
+    "url": "https://urbangis.chcg.gov.tw/map/ajax/datahandler.ashx",
+    "reason": "Repeated anonymous POSTs to the viewer's datahandler route returned an HTML Object moved response to /warehouse/?aspxerrorpath=/map/ajax/datahandler.ashx rather than parcel JSON. The current SelHandler.ashx route was followed from the same viewer JavaScript and returned usable parcel records."
   }
 ]

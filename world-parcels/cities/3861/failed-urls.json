@@ -1,14 +1,30 @@
 [
   {
-    "url": "https://www.moj.gov.iq/contact_us.php"
+    "url": "https://www.moj.gov.iq/contact_us.php",
+    "reason": "Inherited queue-supplied prior failed route; not retried because it is a contact page rather than a parcel service."
   },
   {
-    "url": "https://www.moj.gov.iq/view.7337/"
+    "url": "https://www.moj.gov.iq/view.7337/",
+    "reason": "Inherited queue-supplied prior failed route; not retried because no parcel-vector endpoint was indicated."
   },
   {
-    "url": "https://www.moj.gov.iq/view.8347/"
+    "url": "https://www.moj.gov.iq/view.8347/",
+    "reason": "Inherited queue-supplied prior failed route; current search evidence only established a Babylon registry visit, not a public parcel service."
   },
   {
-    "url": "https://moj.gov.iq/view.9289/"
+    "url": "https://moj.gov.iq/view.9289/",
+    "reason": "This URL was listed as failed in prior queue evidence; the current HTTPS retry returned HTTP 200 and an article, but still no Al-Hillah parcel endpoint."
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/51259/10039/cat",
+    "reason": "418"
+  },
+  {
+    "url": "https://mnpcd.mop.gov.iq/GovernorateDetails.php?gov=6",
+    "reason": "404"
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "HTTP 302 redirected to the IGP home page; no current service view or parcel layer was returned."
   }
 ]

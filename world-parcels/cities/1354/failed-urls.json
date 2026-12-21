@@ -1,11 +1,73 @@
 [
   {
-    "url": "https://www.gmsantacruz.gob.bo/Tramites-Municipales/Tramites-de-la-Secretaria-Municipal-de-Planificacion/Direccion-de-Gestion-Catastral/?id=19"
+    "url": "https://www.gmsantacruz.gob.bo/Tramites-Municipales/Tramites-de-la-Secretaria-Municipal-de-Planificacion/Direccion-de-Gestion-Catastral/?id=19",
+    "reason": "Supplied prior evidence marked this municipal route unsuccessful; current official web results now expose the cadastral procedure page, but the page itself is prose/procedures rather than parcel geometry."
   },
   {
-    "url": "https://guiaurbana.gmsantacruz.gob.bo/"
+    "url": "https://guiaurbana.gmsantacruz.gob.bo/",
+    "reason": "Supplied prior evidence marked the root route unsuccessful; the current viewer is reachable at the working subpath /guiaurbana/."
   },
   {
-    "url": "https://www.gmsantacruz.gob.bo/Publicaciones-Municipales/rendicion_de_cuentas_2025_inicial.pdf"
+    "url": "https://www.gmsantacruz.gob.bo/Publicaciones-Municipales/rendicion_de_cuentas_2025_inicial.pdf",
+    "reason": "Supplied prior evidence marked the report URL unsuccessful; it documents the Guía Urbana project but is not a parcel-vector service."
+  },
+  {
+    "url": "https://geobolivia.planificacion.gob.bo/",
+    "reason": "Current direct HTTPS request returned HTTP 502 Bad Gateway; no parcel response obtained."
+  },
+  {
+    "url": "https://geonode.planificacion.gob.bo/",
+    "reason": "Current direct HTTPS request returned HTTP 502 Bad Gateway; no catalogue/viewer response obtained."
+  },
+  {
+    "url": "https://geonode.planificacion.gob.bo/api/v2/resources?limit=5",
+    "reason": "Current direct HTTPS request returned HTTP 502 Bad Gateway."
+  },
+  {
+    "url": "https://geonode.planificacion.gob.bo/api/v2/layers?limit=5",
+    "reason": "Current direct HTTPS request returned HTTP 502 Bad Gateway."
+  },
+  {
+    "url": "https://geo.gob.bo/",
+    "reason": "Current direct request failed DNS resolution; no parcel service response obtained."
+  },
+  {
+    "url": "https://idg.ine.gob.bo/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "Current bounded request timed out without a response; the URL was found only in non-first-party GeoBolivia documentation and produced no usable city parcel evidence."
+  },
+  {
+    "url": "https://geo.inra.gob.bo/geoserver/ows",
+    "reason": "Current direct request failed DNS resolution; no WFS capabilities or polygon response obtained."
+  },
+  {
+    "url": "https://guiaurbana.gmsantacruz.gob.bo/guiaurbana/index.html",
+    "reason": "HTTP 404 Not Found; the viewer is served from the directory route /guiaurbana/."
+  },
+  {
+    "url": "https://guiaurbana.gmsantacruz.gob.bo:444/geoserver/ows?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Two bounded attempts timed out without a response; the working WMS capabilities route returned only the names/street layer and was not used as parcel evidence."
+  },
+  {
+    "url": "https://guiaurbana.gmsantacruz.gob.bo/geoserver/ows?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "HTTP 404 Not Found on the default HTTPS port; current JavaScript specifies port 444."
+  },
+  {
+    "url": "http://guiaurbana.gmsantacruz.gob.bo:444/geoserver/ows?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "Empty HTTP reply; the working service uses HTTPS on port 444."
+  },
+  {
+    "url": "https://guiaurbana.gmsantacruz.gob.bo:444/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Current recheck timed out after 25 seconds with 0 response bytes; prior retained capabilities evidence remains available for qualification."
+  },
+  {
+    "url": "https://guiaurbana.gmsantacruz.gob.bo:444/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=guiaurbana%3Apredios_scz&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-63.1605%2C-17.7978%2C-63.1589%2C-17.7964%2CEPSG%3A4326&count=3&propertyName=shape",
+    "reason": "Current recheck timed out after 25 seconds with 0 response bytes; no current response was obtained."
+  },
+  {
+    "url": "https://guiaurbana.gmsantacruz.gob.bo:444/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=guiaurbana%3Apredios_scz&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-63.1605%2C-17.7978%2C-63.1589%2C-17.7964%2CEPSG%3A4326&count=3&propertyName=shape",
+    "reason": "Current alternate OWS recheck timed out after 25 seconds with 0 response bytes; repeated same-host probing was stopped."
+  },
+  {
+    "url": "https://guiaurbana.gmsantacruz.gob.bo:444/geoserver/wfs"
   }
 ]

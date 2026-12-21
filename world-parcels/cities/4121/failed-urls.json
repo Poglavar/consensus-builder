@@ -3,6 +3,57 @@
     "url": "https://admshack.ryazan.gov.ru/documents/otsenka_reguliruyushchego_vozdeystviya/ekspertiza_npa/"
   },
   {
-    "url": "https://nspd.gov.ru/"
+    "url": "https://nspd.gov.ru/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://geogisro.ryazangov.ru/",
+    "reason": "TLS certificate verification failure"
+  },
+  {
+    "url": "http://geogisro.ryazangov.ru/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.geogisro.ryazangov.ru/",
+    "reason": "TLS certificate verification failure"
+  },
+  {
+    "url": "http://geogisro.ryazangov.ru/index.php",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=62%3A29&CRS=EPSG%3A4326",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=62%3A29%3A0020004%3A5062&CRS=EPSG%3A4326",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/map",
+    "reason": "TLS certificate verification failure"
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "TLS certificate verification failure"
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://rosreestr.gov.ru/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "HTTP 200 returned only text/plain body OK, not WFS capabilities or geometry."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal"
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2"
   }
 ]

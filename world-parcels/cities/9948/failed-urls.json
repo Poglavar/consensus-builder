@@ -1,9 +1,11 @@
 [
   {
-    "url": "https://data.changchun.gov.cn/"
+    "url": "https://data.changchun.gov.cn/",
+    "reason": "Prior queue attempt unsuccessful; not retried"
   },
   {
-    "url": "https://zrzyj.changchun.gov.cn/"
+    "url": "https://zrzyj.changchun.gov.cn/",
+    "reason": "request failed"
   },
   {
     "url": "https://www.tianditu.gov.cn/",
@@ -11,5 +13,83 @@
   },
   {
     "url": "https://www.mnr.gov.cn/ and https://data.gov.cn/"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://gzj.changchun.gov.cn/",
+    "reason": "TLS handshake failure; TLS verification was not disabled"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/restDataDownloadApplyController/public/queryPage.json",
+    "reason": "HTTP 200 application response: 用户未登录"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/sysconfig/findByFilterParam",
+    "reason": "HTTP 200 application response: 无效token或token已过期"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/analysisCatalog/queryCatalogLayers.json?rc=220100",
+    "reason": "HTTP 404; route unavailable"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/oneMapCatalogNew/listCatalog.json",
+    "reason": "HTTP 404; route unavailable"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/analysisCatalog/listCatalogTree.json",
+    "reason": "HTTP 404; route unavailable"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/adf-gis-server/datasource/geosrv/list",
+    "reason": "HTTP 404; route unavailable"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/node/children.do",
+    "reason": "HTTP 404; route unavailable"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/atlas-map/node/list.do",
+    "reason": "HTTP 404; legacy route unavailable"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "Prior queue attempt unsuccessful"
+  },
+  {
+    "url": "https://data.gov.cn/",
+    "reason": "Prior queue attempt unsuccessful"
+  },
+  {
+    "url": "http://gzj.changchun.gov.cn/"
+  },
+  {
+    "url": "http://gzj.changchun.gov.cn/ywpd/bdcdj/bdcdj/"
+  },
+  {
+    "url": "https://zrzy.jl.gov.cn/"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/cityNode/queryByTree.json"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/mapconfig/findMapQueryConfig.json?isDefault=1&rc=220100"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/mapconfig/findMapCityById.json?date=1"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/menu/listTreeByToken.json?flag=new&regionCode=220100"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/restPublicServiceController/searchPage.json"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/; https://www.mnr.gov.cn/; https://data.gov.cn/"
   }
 ]

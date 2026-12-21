@@ -1,14 +1,60 @@
 [
   {
-    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/"
+    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/",
+    "reason": "HTTP 200 official project prose; no anonymous parcel geometry, layer endpoint or download. Supplied prior failure was rechecked."
   },
   {
-    "url": "https://kplr.gkp.pk/"
+    "url": "https://kplr.gkp.pk/",
+    "reason": "HTTP 200 SDC/appointment portal; no public parcel geometry. Supplied prior failure was rechecked."
   },
   {
-    "url": "https://revenue.kp.gov.pk/director-land-record/"
+    "url": "https://revenue.kp.gov.pk/director-land-record/",
+    "reason": "Official DLR description/procedure page; no public parcel geometry or service endpoint. Supplied prior failure was reviewed."
   },
   {
-    "url": "https://pdaapp.kp.gov.pk/find-plot"
+    "url": "https://pdaapp.kp.gov.pk/find-plot",
+    "reason": "Supplied prior failed route; no current successful parcel source was found and the route was not retried blindly."
+  },
+  {
+    "url": "https://kplr.gkp.pk/SearchLandRecord",
+    "reason": "HTTP 302 to /Account/Login?code=0 followed by HTTP 200 admin-login page; no credentials used or access control bypassed."
+  },
+  {
+    "url": "https://efard.kplr.gkp.pk/",
+    "reason": "HTTP 200 public ownership/Fard workflow, but it requires identity inputs and exposes no parcel polygons or safe IDs."
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/",
+    "reason": "HTTP 200 project site for merged districts; current public JS/configuration exposed no parcel-vector endpoint and no D.I. Khan city geometry."
+  },
+  {
+    "url": "https://dikhan.kp.gov.pk/",
+    "reason": "HTTP 200 official local portal; current CMS and service catalogue exposed Fard/procedure content only, with no parcel geometry."
+  },
+  {
+    "url": "https://mgn1.kp.gov.pk/api/services/grouped?domain=dikhan",
+    "reason": "HTTP 200 four-service CMS response; no parcel layer or geometry."
+  },
+  {
+    "url": "https://mgn1.kp.gov.pk/api/services/details/fard-8468?domain=dikhan",
+    "reason": "HTTP 200 Fard service detail; no map endpoint, file, geometry or parcel identity."
+  },
+  {
+    "url": "https://pndkp.gov.pk/gis-hub/",
+    "reason": "HTTP 200 GIS programme description; no public parcel endpoint or feature response."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "HTTP 200 census/administrative GIS description; no cadastral parcel feature service for D.I. Khan."
+  },
+  {
+    "url": "https://www.sop.gov.pk/SiteImage/Tender/rfp_cadastral_mapping.pdf",
+    "reason": "Official cadastral-mapping RFP/procurement material, not a public D.I. Khan polygon dataset."
+  },
+  {
+    "url": "https://mgn1.kp.gov.pk/api/services/grouped"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/25"
   }
 ]

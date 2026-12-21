@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Initial direct refresh hit a transient DNS resolution timeout; the same official request later succeeded with normal TLS and a narrow host-resolution pin to 41.59.86.76."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=taspro:spatial_units36",
+    "reason": "Initial direct refresh hit a transient DNS resolution timeout; the same official request later succeeded with normal TLS and a narrow host-resolution pin to 41.59.86.76."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:spatial_units36&outputFormat=application/json&propertyName=geom,uid&bbox=35.733,-6.173,35.753,-6.153,EPSG:4326&maxFeatures=3",
+    "reason": "The web fetch path reported this query URL as inaccessible; a direct official request to the same service later returned bounded GeoJSON successfully."
+  }
+]

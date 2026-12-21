@@ -14,5 +14,127 @@
   {
     "url": "https://geoportal.irkobl.ru/agate_usolesibirgo/map",
     "reason": "TLS certificate verification failure"
+  },
+  {
+    "url": "https://geoportal.irkobl.ru/",
+    "reason": "Current web fetch timed out; no parcel service response."
+  },
+  {
+    "url": "http://geoportal.irkobl.ru/agate_usolesibirgo/map",
+    "reason": "HTTP 301 redirects to the blocked HTTPS route; no parcel payload."
+  },
+  {
+    "url": "https://geoportal.irkobl.ru/agate_web/map",
+    "reason": "Current web route was not accessible; no parcel payload."
+  },
+  {
+    "url": "https://gisogd.irkobl.ru/",
+    "reason": "Normal TLS verification failed locally with unable to get local issuer certificate."
+  },
+  {
+    "url": "https://gisogd.irkobl.ru/agate_usolesibirgo/map",
+    "reason": "Normal TLS verification failed locally with unable to get local issuer certificate."
+  },
+  {
+    "url": "https://geoportal.irkobl.ru/agate_usolesibirgo/config.json",
+    "reason": "Normal TLS verification failed locally; configuration could not be read."
+  },
+  {
+    "url": "https://geoportal.irkobl.ru/agate_usolesibirgo/map/config.json",
+    "reason": "Normal TLS verification failed locally; configuration could not be read."
+  },
+  {
+    "url": "https://geoportal.kadsurvey.ru/",
+    "reason": "Normal TLS verification failed locally; the equivalent HTTP viewer was used without bypassing TLS."
+  },
+  {
+    "url": "https://geoportal.kadsurvey.ru/portal/",
+    "reason": "Normal TLS verification failed locally; no route response."
+  },
+  {
+    "url": "https://geoportal.kadsurvey.ru/geoportal/",
+    "reason": "Normal TLS verification failed locally; no route response."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 404; this custom map route does not expose WMS GetCapabilities."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/wms?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 404; no generic WMS capabilities route."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getLayerInfo?act=getSemantics&lId=100",
+    "reason": "HTTP 200 empty response for unsupported action; no feature geometry."
+  },
+  {
+    "url": "https://terraos.ru/cadastre/38/irkutsk/",
+    "reason": "Current direct fetch returned HTTP 404/help content redirecting users to official NSPD; no polygon payload."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.19%2C52.19%2C104.21%2C52.21&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.20,52.20."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.24%2C52.19%2C104.26%2C52.21&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.25,52.20."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.29%2C52.19%2C104.31%2C52.21&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.30,52.20."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.34%2C52.19%2C104.36%2C52.21&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.35,52.20."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.39%2C52.19%2C104.41%2C52.21&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.40,52.20."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.19%2C52.26%2C104.21%2C52.28&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.20,52.27."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.24%2C52.26%2C104.26%2C52.28&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.25,52.27."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.29%2C52.26%2C104.31%2C52.28&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.30,52.27 near the unchanged WUP point."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.34%2C52.26%2C104.36%2C52.28&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.35,52.27."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.39%2C52.26%2C104.41%2C52.28&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.40,52.27."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.19%2C52.33%2C104.21%2C52.35&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.20,52.34."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.24%2C52.33%2C104.26%2C52.35&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.25,52.34."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.29%2C52.33%2C104.31%2C52.35&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.30,52.34."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.34%2C52.33%2C104.36%2C52.35&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.35,52.34."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&QUERY_LAYERS=KARTA_POKRYTII%3Avector_zemleustr_kadastr-polygon&STYLES=&SRS=EPSG%3A4326&BBOX=104.39%2C52.33%2C104.41%2C52.35&WIDTH=400&HEIGHT=400&X=200&Y=200&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=50",
+    "reason": "HTTP 200 FeatureCollection with zero features in bounded Irkutsk window centered at 104.40,52.34."
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getMap/KARTA_POKRYTII/wms"
+  },
+  {
+    "url": "http://geoportal.kadsurvey.ru/getLayerInfo?act=getSemanticsDict&lId=100"
   }
 ]

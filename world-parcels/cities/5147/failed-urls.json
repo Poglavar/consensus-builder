@@ -1,5 +1,56 @@
 [
   {
-    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/"
+    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/",
+    "reason": "Supplied historical failure; current retry returned HTTP 200, but only documentary Kohat computerization evidence and no parcel geometry endpoint."
+  },
+  {
+    "url": "https://pndkp.gov.pk/gis-hub/",
+    "reason": "403"
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/settlement-and-land-record-7-districts/",
+    "reason": "HTTP 200 progress page; the Kohat reference is Darra Adam Khel merged-district work and no machine-readable city parcel polygons were exposed."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/sdcs/",
+    "reason": "HTTP 200 service-center directory; Kohat SDC marker and service-purpose prose only, no parcel geometry."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/dlr-msg/",
+    "reason": "HTTP 200 GIS/cadastre purpose page; no public polygon service."
+  },
+  {
+    "url": "https://kplr.gkp.pk/SearchLandRecord",
+    "reason": "HTTP 302 to /Account/Login?code=0; anonymous search is access-restricted and no parcel response was available."
+  },
+  {
+    "url": "https://efard.kplr.gkp.pk/",
+    "reason": "HTTP 200 authenticated ownership/Fard workflow; no public parcel map or geometry route, and no credentials or unsafe identity fields were used."
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/",
+    "reason": "HTTP 200 public project/progress site; no public parcel map/API/geometry route, and the Kohat reference is Darra Adam Khel."
+  },
+  {
+    "url": "https://kohat.kp.gov.pk/",
+    "reason": "HTTP 200 local government landing page; no public cadastral parcel service identified."
+  },
+  {
+    "url": "https://uadakohat.gkp.pk/",
+    "reason": "HTTP 200 local urban-authority site; GIS/planning references and generic downloads only, no cadastral parcel dataset or polygon endpoint."
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/",
+    "reason": "HTTP 200 national mapping site; cadastral capability and Islamabad/Lahore project material, but no public Kohat parcel-vector endpoint."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "Reviewed official GIS material describes census/mauza/administrative layers and scanned revenue records, not public cadastral parcel polygons."
+  },
+  {
+    "url": "https://kplr.gkp.pk/Appointment/GetDists"
+  },
+  {
+    "url": "https://kplr.gkp.pk/Appointment/GetSDCCenters?DistrictID=22"
   }
 ]

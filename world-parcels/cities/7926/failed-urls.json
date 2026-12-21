@@ -1,8 +1,95 @@
 [
   {
-    "url": "https://geoportal.jemberkab.go.id/main/"
+    "url": "https://geoportal.jemberkab.go.id/main/",
+    "reason": "Supplied prior failed URL; current web fetch returned HTTP 521 and the route exposed no usable viewer configuration."
   },
   {
-    "url": "https://bhumi.atrbpn.go.id/bantuan/peta"
+    "url": "https://bhumi.atrbpn.go.id/bantuan/peta",
+    "reason": "Supplied prior known national viewer failure; not retried or repackaged because the route is outside this new-source search."
+  },
+  {
+    "url": "https://geoportal.jemberkab.go.id/geoserver/palapa/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "https://jemberkab.ina-sdi.or.id/geoserver/wms?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "TLS verification failed because the host presented a self-signed certificate; no certificate exception was authorized. The documented HTTP route was used instead."
+  },
+  {
+    "url": "https://jemberkab.ina-sdi.or.id/geoserver/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "TLS verification failed because the host presented a self-signed certificate; no certificate exception was authorized."
+  },
+  {
+    "url": "http://jemberkab.ina-sdi.or.id/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=RuangJember%3Ajawatimur_350920190808143531&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=113.6816986372%2C-8.1903025809%2C113.7016986372%2C-8.1703025809%2CEPSG%3A4326&count=3",
+    "reason": "HTTP 200 exception XML: Unknown namespace [RuangJember]; no geometry."
+  },
+  {
+    "url": "http://jemberkab.ina-sdi.or.id/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=DISKOMINFO%3Ajember_desa_350920190808222616&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=113.6816986372%2C-8.1903025809%2C113.7016986372%2C-8.1703025809%2CEPSG%3A4326&count=3",
+    "reason": "HTTP 200 exception XML: Unknown namespace [DISKOMINFO]; no geometry."
+  },
+  {
+    "url": "https://geoportal.jemberkab.go.id/geoserver/palapa/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 403 Cloudflare access page; no public capabilities."
+  },
+  {
+    "url": "https://geoportal.jemberkab.go.id/geoserver/palapa/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 403 Cloudflare access page; no public capabilities."
+  },
+  {
+    "url": "https://geoportal.jemberkab.go.id/geoserver/palapa/ows?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 403 Cloudflare access page; no public capabilities."
+  },
+  {
+    "url": "http://geoportal.jemberkab.go.id/geoserver/palapa/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 403 Cloudflare access page; no public capabilities."
+  },
+  {
+    "url": "https://portal-data.jemberkab.go.id/public/index.php",
+    "reason": "HTTP 403 Cloudflare access page; no public dataset/API response."
+  },
+  {
+    "url": "http://portal-data.jemberkab.go.id/",
+    "reason": "HTTP 403 Cloudflare access page."
+  },
+  {
+    "url": "http://portal-data.jemberkab.go.id/api/3/action/package_search?q=tanah&rows=100",
+    "reason": "HTTP 403 Cloudflare access page; no catalogue API response."
+  },
+  {
+    "url": "https://portal-data.jemberkab.go.id/api/3/action/package_search?q=tanah&rows=100",
+    "reason": "HTTP 403 Cloudflare access page; no catalogue API response."
+  },
+  {
+    "url": "https://data.go.id/api/3/action/package_search?q=Jember&rows=100",
+    "reason": "HTTP 404 Next.js page; this current data.go.id deployment does not expose the legacy CKAN API route."
+  },
+  {
+    "url": "https://data.go.id/api/3/action/package_show?id=596d4f7a-8b4a-4ca2-8057-00012f42d77d",
+    "reason": "HTTP 404 Next.js page; the dataset was inspected through the current HTML catalogue page instead."
+  },
+  {
+    "url": "https://geoportal.pertanian.go.id/arcgis/rest/services/Hosted/JEMBER_21_SUMBERSARI/FeatureServer/0/query?where=1%3D1&geometry=113.6816986372%2C-8.1903025809%2C113.7016986372%2C-8.1703025809&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cobjectid_1%2Cpenggunaan_lahan&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 500 because objectid_1 is not an available field. The exact metadata was reread and the corrected safe-field query succeeded; no unsafe fields were requested."
+  },
+  {
+    "url": "http://jemberkab.ina-sdi.or.id/geoserver/wfs"
+  },
+  {
+    "url": "https://geoportal.jemberkab.go.id/geoserver/palapa/wms"
+  },
+  {
+    "url": "https://geoportal.pertanian.go.id/arcgis/rest/services/Hosted/JEMBER_21_SUMBERSARI/FeatureServer/0"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/12"
+  },
+  {
+    "url": "https://data.go.id/dataset/dataset/jawatimur"
+  },
+  {
+    "url": "https://data.go.id/dataset/dataset/jember_desa"
+  },
+  {
+    "url": "https://geoportal.pertanian.go.id/arcgis/rest/services/Hosted/JEMBER_21_SUMBERSARI/FeatureServer/0/query"
   }
 ]

@@ -1,17 +1,93 @@
 [
   {
-    "url": "https://zrzyj.yingkou.gov.cn/"
+    "url": "https://zrzyj.yingkou.gov.cn/",
+    "reason": "Current official bureau site was reachable but did not expose a public parcel geometry route after its site map, JavaScript configuration and search endpoints were inspected."
   },
   {
-    "url": "https://zrzyj.yingkou.gov.cn/007/007002/20220711/738fcb9b-44fb-4375-87de-39583d3f509a.html"
+    "url": "https://zrzyj.yingkou.gov.cn/007/007002/20220711/738fcb9b-44fb-4375-87de-39583d3f509a.html",
+    "reason": "Official notice confirms registration-result query channels, but the reachable page contained no usable attachment, polygon file or public map/API endpoint."
   },
   {
-    "url": "https://zrzyj.yingkou.gov.cn/govxxgk/zrzyj/2017-06-13/a055c9dd-3a27-421a-bc64-2bcf47843ceb.html"
+    "url": "https://zrzyj.yingkou.gov.cn/govxxgk/zrzyj/2017-06-13/a055c9dd-3a27-421a-bc64-2bcf47843ceb.html",
+    "reason": "Queue-supplied prior route was unsuccessful; current-site and registry-procedure rechecks found no public parcel geometry endpoint."
   },
   {
-    "url": "https://liaoning.tianditu.gov.cn/yingkou"
+    "url": "https://liaoning.tianditu.gov.cn/yingkou",
+    "reason": "TLS certificate validation failed because the certificate is expired; no parcel layer could be inspected. TLS verification was not disabled."
   },
   {
-    "url": "https://www.yingkou.gov.cn/govxxgk/ykszf/2022-11-03/9766dda8-a54e-40fb-b803-0901c19e9b99.html"
+    "url": "https://www.yingkou.gov.cn/govxxgk/ykszf/2022-11-03/9766dda8-a54e-40fb-b803-0901c19e9b99.html",
+    "reason": "Queue-supplied prior route was unsuccessful; current city-government and service-portal searches found no public parcel geometry endpoint."
+  },
+  {
+    "url": "http://liaoning.tianditu.gov.cn/yingkou",
+    "reason": "HTTP request timed out with no response; no parcel service was obtained."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/",
+    "reason": "TLS certificate validation failed because the certificate is expired; no regional service catalogue could be inspected."
+  },
+  {
+    "url": "https://zrzyj.yingkou.gov.cn/EWB_YK_Mid/rest/lightfrontaction/getwebmap",
+    "reason": "HTTP 200 but response contained only municipal website navigation categories, not a cadastral parcel service or geometry."
+  },
+  {
+    "url": "https://zrzyj.yingkou.gov.cn/EWB_YK_Mid/rest/lightfrontaction/searchgovinfolist",
+    "reason": "Official searches for 地籍, 宗地 and 地理信息 returned zero records; 不动产 returned notices only and no parcel geometry endpoint."
+  },
+  {
+    "url": "https://zwfw.yingkou.gov.cn/",
+    "reason": "Official service portal exposes real-estate service navigation but no anonymous cadastral polygon service or download was found."
+  },
+  {
+    "url": "https://www.yingkou.gov.cn/",
+    "reason": "City government site provided general government/service navigation but no anonymous cadastral polygon service or download was found."
+  },
+  {
+    "url": "https://zrzyj.yingkou.gov.cn/007/007001/20260309/000cd906-cd6b-4bce-87d7-0dc4c4b49987.html",
+    "reason": "Official procedure confirms cadastral survey inputs but contains no usable attachment, polygon file or public map/API endpoint."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/standardmap/SearchMap.html",
+    "reason": "Official regional map-search route exposed no Yingkou cadastral polygon service."
+  },
+  {
+    "url": "https://zrzy.ln.gov.cn/zdxx/land-publish/home/internet-page",
+    "reason": "Regional land-information route exposed no anonymous Yingkou parcel geometry service."
+  },
+  {
+    "url": "https://zrzyj.yingkou.gov.cn/dynamic/map/webmap.html",
+    "reason": "Municipal map page did not expose an anonymous cadastral parcel layer or geometry endpoint."
+  },
+  {
+    "url": "https://zrzyj.yingkou.gov.cn/js/ajaxReq.js",
+    "reason": "Inspected site request helper; it exposed no public parcel service route."
+  },
+  {
+    "url": "https://zrzyj.yingkou.gov.cn/dynamic/map/js/webmap.js",
+    "reason": "Inspected map JavaScript; it exposed no public cadastral parcel geometry route."
+  },
+  {
+    "url": "https://zrzyj.yingkou.gov.cn/007/007002/20261016/b46524ec-2f9f-416d-97ce-c2fe275eb090.html",
+    "reason": "Official land-registration content route contained no public parcel polygon file or map/API endpoint."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "National general map portal; no Yingkou-specific parcel polygon dataset was exposed."
+  },
+  {
+    "url": "https://app.www.gov.cn/govdata/gov/202403/13/512938/article.html",
+    "reason": "National policy material, not a public Yingkou parcel geometry service."
+  },
+  {
+    "url": "https://app.www.gov.cn/govdata/gov/202310/12/508153/article.html",
+    "reason": "National policy material, not a public Yingkou parcel geometry service."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "National agency route; no anonymous Yingkou parcel geometry endpoint was exposed."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
   }
 ]

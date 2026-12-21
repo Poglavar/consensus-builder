@@ -1,5 +1,46 @@
 [
   {
-    "url": "https://www.ssaa.ir/"
+    "url": "https://www.ssaa.ir/",
+    "reason": "Prior retained failure supplied in queue context; not repeated."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver",
+    "reason": "rejected-after-service-failure"
+  },
+  {
+    "url": "https://my.ssaa.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://kateb.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://ekherameh.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/",
+    "reason": "502"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "502"
+  },
+  {
+    "url": "https://zamin.gov.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://svs.bonyadmaskan.ir/",
+    "reason": "504"
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP redirected to HTTPS and final HTTPS request returned 502; not a distinct endpoint."
   }
 ]

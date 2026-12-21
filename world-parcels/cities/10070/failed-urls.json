@@ -1,17 +1,38 @@
 [
   {
-    "url": "https://sqsbdc.cn/Query_zdt.aspx"
+    "url": "https://sqsbdc.cn/Query_zdt.aspx",
+    "reason": "Queue-provided prior unsuccessful parcel-source URL; not retried blindly."
   },
   {
-    "url": "https://sqsbdc.cn/Query_djt.aspx"
+    "url": "https://sqsbdc.cn/Query_djt.aspx",
+    "reason": "Queue-provided prior unsuccessful parcel-source URL; not retried blindly."
   },
   {
-    "url": "https://sqsbdc.cn/index_article.aspx?category_id=24&channel_id=9"
+    "url": "https://sqsbdc.cn/index_article.aspx?category_id=24&channel_id=9",
+    "reason": "Queue-provided prior unsuccessful local-registry URL; not retried blindly."
   },
   {
-    "url": "https://sqsbdc.cn/index_article.aspx?category_id=25&channel_id=9"
+    "url": "https://sqsbdc.cn/index_article.aspx?category_id=25&channel_id=9",
+    "reason": "Queue-provided prior unsuccessful local-registry URL; not retried blindly."
   },
   {
-    "url": "https://sqsbdc.cn/"
+    "url": "https://sqsbdc.cn/",
+    "reason": "Queue-provided prior unsuccessful local-registry URL; not retried blindly."
+  },
+  {
+    "url": "http://222.138.172.5:8222/",
+    "reason": "promising-but-blocked; no geometry observed; not a qualification candidate"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/shangqiu/geoserver/tdt/wfs?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "404"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/shangqiu/portal/app/list?pageNum=1&pageSize=100",
+    "reason": "404"
+  },
+  {
+    "url": "https://222.138.172.5:8222/",
+    "reason": "HTTPS connection to the official viewer host/port also timed out after 5 seconds."
   }
 ]

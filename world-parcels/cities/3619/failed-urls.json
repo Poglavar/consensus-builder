@@ -1,15 +1,19 @@
 [
   {
-    "url": "https://www.lands.go.tz/uploads/documents/sw-1682065961-HUDUMA%20YA%20UPIMAJI%20NA%20RAMANI.pdf"
+    "url": "https://www.lands.go.tz/uploads/documents/sw-1682065961-HUDUMA%20YA%20UPIMAJI%20NA%20RAMANI.pdf",
+    "reason": "Prior attempt recorded unsuccessful retrieval; official search evidence was available separately and describes cadastral survey procedure, not a parcel-vector endpoint."
   },
   {
-    "url": "https://www.lands.go.tz/index.php/news/waziri-wa-ardhi-dkt-akwilapo-aingia-site-kutafuta-suluhu-ya-migogoro-ya-ardhi-mkoani-tanga"
+    "url": "https://www.lands.go.tz/index.php/news/waziri-wa-ardhi-dkt-akwilapo-aingia-site-kutafuta-suluhu-ya-migogoro-ya-ardhi-mkoani-tanga",
+    "reason": "Prior attempt recorded unsuccessful retrieval; current official search result confirms land-administration context but not a parcel-vector service."
   },
   {
-    "url": "https://landrent.lands.go.tz/"
+    "url": "https://landrent.lands.go.tz/",
+    "reason": "Prior attempt recorded unsuccessful route; current search evidence identifies it as a land-rent self-assessment page, not a polygon service."
   },
   {
-    "url": "https://tangacc.go.tz/storage/app/uploads/public/5e4/e34/22e/5e4e3422e74ed679319954.pdf"
+    "url": "https://tangacc.go.tz/storage/app/uploads/public/5e4/e34/22e/5e4e3422e74ed679319954.pdf",
+    "reason": "Prior attempt recorded unsuccessful retrieval."
   },
   {
     "url": "https://www.tangacc.go.tz/",
@@ -28,10 +32,12 @@
     "reason": "timeout"
   },
   {
-    "url": "https://tanga.go.tz/new/waziri-ndejembi-ateta-na-wataalamu-wa-ardhi-kuipanga-tanga"
+    "url": "https://tanga.go.tz/new/waziri-ndejembi-ateta-na-wataalamu-wa-ardhi-kuipanga-tanga",
+    "reason": "Prior attempt recorded unsuccessful retrieval."
   },
   {
-    "url": "https://eardhi.lands.go.tz/"
+    "url": "https://eardhi.lands.go.tz/",
+    "reason": "Prior attempt recorded unsuccessful retrieval; the current viewer root and main.js were refreshed successfully."
   },
   {
     "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
@@ -42,9 +48,19 @@
     "reason": "timeout"
   },
   {
-    "url": "https://www.lands.go.tz/"
+    "url": "https://www.lands.go.tz/",
+    "reason": "Prior attempt recorded unsuccessful retrieval; current Ministry search routes supplied the custodian evidence."
   },
   {
-    "url": "https://tanga.go.tz/tanga-city"
+    "url": "https://tanga.go.tz/tanga-city",
+    "reason": "Prior attempt recorded unsuccessful retrieval."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:survey_polygons&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&bbox=39.0985679%2C-5.0910619%2C39.0987679%2C-5.0908619%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "HTTP 200 with numberMatched=0 in the exact immutable WUP micro-window; this is a point/window miss, not a citywide absence finding."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:survey_spatial_units&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=uid%2Cgeom&bbox=39.08%2C-5.11%2C39.12%2C-5.07%2CEPSG%3A4326&maxFeatures=3&startIndex=3",
+    "reason": "HTTP 200 but WFS returned ServiceException XML: cannot do natural order without a primary key; deterministic offset paging remains unresolved."
   }
 ]

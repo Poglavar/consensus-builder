@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "6351",
+  "name": "Malatya",
+  "countryCode": "TR",
+  "point": [
+    38.3470232345555,
+    38.3022656904749
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "tr-battalgazi-keos-kentrehberi-parsel",
+      "name": "Battalgazi Belediyesi Kent Rehberi cadastral parcels",
+      "adapter": "netgis-runxml",
+      "endpoint": "https://keos.battalgazi.bel.tr/Netgis7/ncwebgisservice.asmx/RunXML",
+      "countryCode": "TR",
+      "country": "Türkiye",
+      "authority": "Battalgazi Belediyesi",
+      "license": "Public read-only municipal viewer; no explicit open-data licence or automated redistribution terms established. Attribution retained; terms remain a follow-up.",
+      "attribution": "Battalgazi Belediyesi Kent Rehberi · NetGIS REHBER6 · kentrehberi_parsel",
+      "homepage": "https://keos.battalgazi.bel.tr/keos/",
+      "workspace": "REHBER6",
+      "layer": "kentrehberi_parsel",
+      "idField": "objectid",
+      "idPrefix": "TR-BATTALGAZI-KENTREHBERI-OBJECTID-",
+      "outFields": [
+        "objectid"
+      ],
+      "sourceCrs": "EPSG:7935",
+      "sourceProjection": "PROJCS[\"ITRF96 / TM39\", GEOGCS[\"ITRF 1996\", DATUM[\"International Terrestrial Reference Frame 1996\", SPHEROID[\"GRS 1980\", 6378137, 298.257222101, AUTHORITY[\"EPSG\", \"7019\"]], AUTHORITY[\"EPSG\", \"6654\"]], PRIMEM[\"Greenwich\", 0, AUTHORITY[\"EPSG\", \"8901\"]], UNIT[\"Degree\", 0.0174532925199433, AUTHORITY[\"EPSG\", \"9102\"]]], PROJECTION[\"Transverse_Mercator\", AUTHORITY[\"EPSG\", \"9807\"]], PARAMETER[\"Central_Meridian\", 39], PARAMETER[\"Latitude_Of_Origin\", 0], PARAMETER[\"Scale_Factor\", 1], PARAMETER[\"False_Easting\", 500000], PARAMETER[\"False_Northing\", 0], UNIT[\"Metre\", 1, AUTHORITY[\"EPSG\", \"9001\"]], AUTHORITY[\"EPSG\", \"7935\"]]",
+      "responseCrs": "EPSG:4326",
+      "returnsWGS84": true,
+      "metricSrid": 32637,
+      "browserTransport": "relay",
+      "capabilities": {
+        "areaEnumeration": true,
+        "exactIds": true
+      },
+      "pageSize": 200,
+      "maxFeatures": 2000,
+      "maxBboxKm2": 1,
+      "maxResponseBytes": 2097152,
+      "timeoutMs": 45000,
+      "coverage": {
+        "scope": "bounded-sample",
+        "citywideCompleteness": false,
+        "basis": "Native cadastral parcels in Battalgazi, a central Malatya district. Exact queue point had no hit; full district and city completeness unproven."
+      },
+      "discovery": {
+        "jurisdiction": {
+          "countryCode": "TR",
+          "city": "Malatya",
+          "basis": "Battalgazi central district; three observed urban parcels approximately 1.5 km from immutable queue point."
+        },
+        "sourcePurpose": "cadastral-parcels"
+      },
+      "maxConcurrentQueries": 1,
+      "scope": "Partial Malatya urban coverage from Battalgazi municipal REHBER6 parcel table.",
+      "licenceNote": "Public read-only municipal viewer; no explicit open-data licence or automated redistribution terms established. Attribution retained; terms remain a follow-up.",
+      "duplicateNativeRowPolicy": "Reject duplicate native objectid values within each response; preserve distinct IDs and full geometry.",
+      "cityIds": [
+        "malatya"
+      ],
+      "defaultForCity": true,
+      "operator": "Battalgazi Belediyesi / Netcad NetGIS",
+      "catalogueUrl": "https://keos.battalgazi.bel.tr/keos/"
+    }
+  ]
+}

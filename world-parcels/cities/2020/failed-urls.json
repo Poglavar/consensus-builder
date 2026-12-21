@@ -1,20 +1,46 @@
 [
   {
-    "url": "https://csg.dlrrd.gov.za/data.htm"
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "Saved prior attempt failed to fetch the official data page; current search indexing still identifies it, and the current REST service was used instead."
   },
   {
-    "url": "https://csg.dlrrd.gov.za/"
+    "url": "https://csg.dlrrd.gov.za/",
+    "reason": "Saved prior local fetch failed; current official search indexing identifies the CSG portal."
   },
   {
-    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer?f=pjson"
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer?f=pjson",
+    "reason": "Saved prior request route was unsuccessful in the local probe; the current DFFE mirror service page is available, but the CSGGIS route supplied the retained sample."
   },
   {
-    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2?f=pjson"
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2?f=pjson",
+    "reason": "Saved prior layer request was unsuccessful in the local probe; the DFFE mirror is a documented alternate route but was not needed for the current positive sample."
   },
   {
-    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query"
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query",
+    "reason": "Saved prior query shape returned an ArcGIS error; no new DFFE query was needed after the current CSGGIS layer succeeded."
   },
   {
-    "url": "https://eservices.evaluations.co.za/nmbm/index.aspx"
+    "url": "https://eservices.evaluations.co.za/nmbm/index.aspx",
+    "reason": "Saved prior municipal valuation viewer route was unsuccessful; it is a valuation interface, not a verified anonymous cadastral polygon source."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/spatial.htm",
+    "reason": "Current web fetch returned HTTP 502 in the research tool; indexed official content identifies Erven as available spatial data."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/a9a8f908e82c443b9cb7bede69f5985e/data?f=json",
+    "reason": "Saved prior viewer-configuration route failed or was unavailable; the current public REST layer metadata and query endpoint were directly readable."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/portal/home/item.html?id=fa52f20b758a4713b3e9f9c58b418fdc",
+    "reason": "Current web fetch could not access the portal item; indexed official metadata was available, and the live layer endpoint was directly readable."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?where=1%3D1&geometry=27.2595405341925%2C-25.6309313148614%2C27.2795405341925%2C-25.6109313148614&geometryType=esriGeometryEnvelope&inSR=4148&spatialRel=esriSpatialRelIntersects&outFields=PRCL_KEY&returnGeometry=true&outSR=4326&resultRecordCount=20&f=geojson",
+    "reason": "Saved prior Rustenburg-specific request returned an ArcGIS error; it is outside this Gqeberha record and is not evidence against Gqeberha."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query",
+    "reason": "The current exact unchanged WUP point query returned count 0. This is a centre-point miss, not a service or citywide coverage failure."
   }
 ]

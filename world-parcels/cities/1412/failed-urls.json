@@ -1,14 +1,84 @@
 [
   {
-    "url": "https://tabriz.ir/"
+    "url": "https://tabriz.ir/",
+    "reason": "Historical failed URL supplied in queue context; no working municipal parcel route was found and it was not retried."
   },
   {
-    "url": "http://map.tabriz.ir/"
+    "url": "http://map.tabriz.ir/",
+    "reason": "Historical failed URL supplied in queue context; current HTTPS route also timed out during the bounded endpoint check."
   },
   {
-    "url": "https://tabrizgis.ir/"
+    "url": "https://tabrizgis.ir/",
+    "reason": "Historical failed URL supplied in queue context; no working parcel service was found."
   },
   {
-    "url": "https://t.me/s/ShahryarnewsTBZ?after=217915"
+    "url": "https://t.me/s/ShahryarnewsTBZ?after=217915",
+    "reason": "Historical failed URL supplied in queue context; a news/channel page is not a cadastral parcel source."
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "HTTPS connection timed out after 8 seconds. Search evidence describes Shamim as a credentialed surveying/GNSS service, not an anonymous parcel-polygon API."
+  },
+  {
+    "url": "https://ssaa.ir/",
+    "reason": "HTTPS connection timed out after 8 seconds; no public parcel endpoint could be inspected."
+  },
+  {
+    "url": "https://www.ncc.gov.ir/",
+    "reason": "DNS resolution timed out."
+  },
+  {
+    "url": "https://citizen.tabriz.ir/",
+    "reason": "HTTPS connection timed out after 8 seconds; no municipal GIS/parcel service was available."
+  },
+  {
+    "url": "https://gis.tabriz.ir/",
+    "reason": "HTTPS connection timed out after 8 seconds; no municipal GIS/parcel service was available."
+  },
+  {
+    "url": "https://map.tabriz.ir/",
+    "reason": "Current HTTPS endpoint check timed out after 8 seconds; no parcel response was available."
+  },
+  {
+    "url": "https://www.ostan-as.ir/",
+    "reason": "Direct request DNS resolution timed out; the web search/open route reached an official 403 page, so no regional map/API configuration was accessible."
+  },
+  {
+    "url": "https://ostan-as.ir/",
+    "reason": "Direct request DNS resolution timed out."
+  },
+  {
+    "url": "https://easabt.gov.ir/",
+    "reason": "DNS resolution failed; historical provincial registry domain did not expose a current parcel service."
+  },
+  {
+    "url": "https://www.easabt.gov.ir/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://map.ir/vector/styles/main/mapir-xyz-group_layer.json",
+    "reason": "Redirect loop exceeded the bounded 50-redirect limit; parent style already showed no cadastral layer."
+  },
+  {
+    "url": "https://map.ir/api/",
+    "reason": "HTTP 404; no parcel API root."
+  },
+  {
+    "url": "https://zamin.gov.ir/"
+  },
+  {
+    "url": "https://zamin.gov.ir/assets/index-iQP9ylQv.js"
+  },
+  {
+    "url": "https://map.ir/"
+  },
+  {
+    "url": "https://map.ir/vector/styles/main/mapir-xyz-style.json"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Tabriz%20(parcel%20OR%20cadastre%20OR%20cadastral)"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Iran%20(parcel%20OR%20cadastre%20OR%20cadastral)"
   }
 ]

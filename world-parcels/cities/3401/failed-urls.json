@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?where=1%3D1&geometry=27.2595405341925%2C-25.6309313148614%2C27.2795405341925%2C-25.6109313148614&geometryType=esriGeometryEnvelope&inSR=4148&spatialRel=esriSpatialRelIntersects&outFields=PRCL_KEY&returnGeometry=true&outSR=4326&resultRecordCount=20&f=geojson",
+    "reason": "HTTP 200 ArcGIS JSON error code 400, Failed to execute query. Cause was fixed by using the successful inSR=4326/f=json request shape; no access control was bypassed."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query",
+    "reason": "A first bounded geometry request using f=geojson plus the provider's unsupported parameter combination returned HTTP 400 ArcGIS error. The route was repaired by using f=json with inSR=4326; subsequent count and full-geometry requests succeeded."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query",
+    "reason": "Exact unchanged WUP point query returned zero features. This is a centre-point miss, not evidence of source absence; a bounded CSGGIS count query was positive."
+  },
+  {
+    "url": "https://www.rustenburg.gov.za/",
+    "reason": "TLS certificate validation failed in the local environment; no TLS bypass was used."
+  },
+  {
+    "url": "https://www.rustenburg.gov.za/pages/maps_gis.php",
+    "reason": "TLS certificate validation failed in the local environment; the official page was identified by web discovery, but no direct parcel-vector route was verified."
+  }
+]

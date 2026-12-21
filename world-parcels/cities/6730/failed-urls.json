@@ -2,5 +2,40 @@
   {
     "url": "https://parselsorguv2.tkgm.gov.tr/",
     "reason": "search result available; direct sandbox fetch failed with 502/DNS resolution failure"
+  },
+  {
+    "url": "https://keos.batman.bel.tr/keos/",
+    "reason": "blocked"
+  },
+  {
+    "url": "http://keos.batman.bel.tr/keos/",
+    "reason": "HTTP fallback to the municipal Kent Rehberi also timed out."
+  },
+  {
+    "url": "http://keos.batman.bel.tr/imardurumu/",
+    "reason": "Official municipal E-İmar route timed out before HTML/configuration."
+  },
+  {
+    "url": "https://akillisehir.batman.bel.tr/portal/apps/webappviewer/index.html?id=1ea1867de5464bb49c84556d051d8940",
+    "reason": "Historical Batman city-guide ArcGIS Web App host timed out; no current configuration or layer endpoint was exposed."
+  },
+  {
+    "url": "http://akillisehir.batman.bel.tr/portal/apps/webappviewer/index.html?id=1ea1867de5464bb49c84556d051d8940",
+    "reason": "HTTP fallback to the historical city-guide host also timed out."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/1ea1867de5464bb49c84556d051d8940?f=pjson",
+    "reason": "HTTP 400: ArcGIS Online said the referenced item does not exist or is inaccessible; no service layer or polygon was obtained."
+  },
+  {
+    "url": "https://gis-prod-api.csb.gov.tr/trk_cbsgm_std_il_wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Official TUCBS example WFS capabilities request timed out; no Batman parcel layer was established."
+  },
+  {
+    "url": "http://gis-prod-api.csb.gov.tr/trk_cbsgm_std_il_wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP fallback to the official TUCBS example WFS also timed out."
+  },
+  {
+    "url": "https://www.batman.bel.tr/"
   }
 ]
