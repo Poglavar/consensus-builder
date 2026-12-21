@@ -1,11 +1,89 @@
 [
   {
-    "url": "https://www.meizhou.gov.cn/attachment/0/226/226516/2834527.pdf"
+    "url": "https://www.meizhou.gov.cn/attachment/0/226/226516/2834527.pdf",
+    "reason": "Supplied prior unsuccessful parcel-source URL; not retried in this run and not treated as proof of absent cadastre."
   },
   {
-    "url": "https://www.meizhou.gov.cn/zwgk/zfjg/szrzyj/bdcdj/fwzn/content/post_2719711.html"
+    "url": "https://www.meizhou.gov.cn/zwgk/zfjg/szrzyj/bdcdj/fwzn/content/post_2719711.html",
+    "reason": "Supplied prior unsuccessful parcel-source URL; not retried in this run and not treated as proof of absent cadastre."
   },
   {
-    "url": "https://www.meizhou.gov.cn/zwgk/zfjg/szrzyj/bdcdj/smgg/content/post_2732715.html"
+    "url": "https://www.meizhou.gov.cn/zwgk/zfjg/szrzyj/bdcdj/smgg/content/post_2732715.html",
+    "reason": "Supplied prior unsuccessful parcel-source URL; not retried in this run and not treated as proof of absent cadastre."
+  },
+  {
+    "url": "https://www.meizhou.gov.cn/",
+    "reason": "HTTP 521 from the current municipal origin; no public parcel service response."
+  },
+  {
+    "url": "https://www.meizhou.gov.cn/m_index.html",
+    "reason": "HTTP 521 from the current municipal origin."
+  },
+  {
+    "url": "https://www.meizhou.gov.cn/zwgk/zfjg/szrzyj/",
+    "reason": "HTTP 521 from the current municipal origin."
+  },
+  {
+    "url": "https://www.meizhou.gov.cn/zwgk/zfjg/szrzyj/gkmlpt/index",
+    "reason": "HTTP 521 from the current municipal origin."
+  },
+  {
+    "url": "https://www.meizhou.gov.cn/zwgk/zfjg/szrzyj/bdcdj/",
+    "reason": "HTTP 521 from the current municipal origin."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/meizhou/",
+    "reason": "HTTP 502 current first-party service-node error; tested viewer variants also returned the same error page."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/GeoResourceCenter/proxyHandler?resourceCatalog/queryResourceCatalogList",
+    "reason": "HTTP 500 frontend proxy error ('no protocol'); direct public catalog API route was checked instead."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/server/GDJBNTBHTB/rest/maps.json",
+    "reason": "HTTP 404; service uses a WMS endpoint and this route did not expose parcel data."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/server/GDJBNTBHTB/rest/maps",
+    "reason": "HTTP 404; service uses a WMS endpoint and this route did not expose parcel data."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156440000",
+    "reason": "HTTP 418 WAF response from the official national catalog; no access-control bypass attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "HTTP 502 from the official national catalog."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=700",
+    "reason": "HTTP 418 WAF response from the official national store; no access-control bypass attempted."
+  },
+  {
+    "url": "https://www.meizhou.gov.cn/attachment/0/209/209804/2606667.pdf"
+  },
+  {
+    "url": "https://www.meizhou.gov.cn/attachment/0/217/217505/2791204.pdf"
+  },
+  {
+    "url": "https://www.meizhou.gov.cn/attachment/0/198/198049/2686213.pdf"
+  },
+  {
+    "url": "https://ysqgk.gd.gov.cn/753013/choice"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/GeoResourceCenter/index.html"
+  },
+  {
+    "url": "https://nr.gd.gov.cn/zwgknew/zcjd/sn/content/post_3275914.html"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/GeoResourceCenter/share/page"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/GeoResourceCenter/resourceCatalog/queryResourceCatalogList"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/server/GDJBNTBHTB/wms?SERVICE=WMS&REQUEST=GetCapabilities"
   }
 ]

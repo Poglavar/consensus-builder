@@ -30,12 +30,81 @@
     "url": "https://nainital.nic.in/hi/service/%E0%A4%AD%E0%A5%82%E0%A4%B2%E0%A5%87%E0%A4%96-%E0%A4%96%E0%A4%BE%E0%A4%A4%E0%A5%8C%E0%A4%A8%E0%A5%80/"
   },
   {
-    "url": "https://bhunaksha.nic.in/bhunaksha/userhome.jsp"
+    "url": "https://bhunaksha.nic.in/bhunaksha/userhome.jsp",
+    "reason": "Prior retained attempt: unsuccessful public route; no usable Uttarakhand parcel response."
   },
   {
-    "url": "https://eregistrationukgov.in/GIS/MapClient.aspx"
+    "url": "https://eregistrationukgov.in/GIS/MapClient.aspx",
+    "reason": "Accessible UI is a circle-rate/village/road viewer; its configured services are not cadastral parcel layers."
   },
   {
     "url": "https://gis.eregistrationukgov.in/gisportal/HelpDocument/Citizen%20Portal/help.html"
+  },
+  {
+    "url": "https://online.eregistrationukgov.in/e_search/Frm_Cadastral_Map.aspx",
+    "reason": "Reached an e-Search login/CAPTCHA wall; no anonymous geometry response."
+  },
+  {
+    "url": "https://ebhunaksha.uk.gov.in/",
+    "reason": "Current attempt: connection timed out to 103.116.27.159:443 after 8 seconds."
+  },
+  {
+    "url": "http://ebhunaksha.uk.gov.in/",
+    "reason": "Current attempt: connection timed out to 103.116.27.159:80 after 8 seconds."
+  },
+  {
+    "url": "https://ebhunaksha.uk.gov.in/index.html",
+    "reason": "Current attempt: connection timed out to 103.116.27.159:443 after 8 seconds."
+  },
+  {
+    "url": "https://ebhunaksha.uk.gov.in/05/index.html",
+    "reason": "Current attempt: connection timed out to 103.116.27.159:443 after 8 seconds."
+  },
+  {
+    "url": "http://ebhunaksha.uk.gov.in/05/index.html",
+    "reason": "Current attempt: connection timed out to 103.116.27.159:80 after 8 seconds."
+  },
+  {
+    "url": "https://ebhunaksha.uk.gov.in/05/",
+    "reason": "Current attempt: connection timed out to 103.116.27.159:443 after 8 seconds."
+  },
+  {
+    "url": "https://ebhunaksha.uk.gov.in/05/js/MapClientPage.js",
+    "reason": "Current attempt: no response within the bounded request timeout."
+  },
+  {
+    "url": "https://udgisproperty.uk.gov.in/",
+    "reason": "Municipal property-tax GIS route timed out on HTTPS; source purpose is property-tax mapping, not cadastral parcels."
+  },
+  {
+    "url": "http://udgisproperty.uk.gov.in/",
+    "reason": "Municipal property-tax GIS route timed out on HTTP; source purpose is property-tax mapping, not cadastral parcels."
+  },
+  {
+    "url": "https://www.stategisportal.nic.in/stategisportal/home/map/05",
+    "reason": "TLS certificate chain was self-signed; no certificate exception was authorized or used. The reachable HTTP viewer was inspected instead."
+  },
+  {
+    "url": "https://stategisportal.nic.in/stategisportal/home/map/05",
+    "reason": "HTTPS viewer check timed out; reachable HTTP route was inspected and contained no cadastral parcel layer."
+  },
+  {
+    "url": "https://ebhulekh.uk.gov.in/",
+    "reason": "Current state land-record host timed out; no parcel geometry route was obtained."
+  },
+  {
+    "url": "https://bor.uk.gov.in/"
+  },
+  {
+    "url": "https://informatics.nic.in/files/websites/april-2026/honble-chief-minister-of-uttarakhand-launches-six-online-revenue-applications.php"
+  },
+  {
+    "url": "https://bor.uk.gov.in/bhu-abhilekh/"
+  },
+  {
+    "url": "http://stategisportal.nic.in/stategisportal/home/map/05"
+  },
+  {
+    "url": "https://ptaxnnh.com/"
   }
 ]

@@ -1,8 +1,18 @@
 [
   {
-    "url": "https://lis.pulse.gop.pk/"
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Queue-retained failed route and known PULSE source; not retried or repackaged under the new-source-only policy. The current search instead followed the distinct official d2d and vdfile viewers."
   },
   {
-    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/6"
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/6",
+    "reason": "Queue-retained failed known Punjab PULSE cadastral layer; not retried because the host/service is already in the frozen/live inventories. The vdfile configuration independently confirms this is the Dera Ghazi Khan cadastral sublayer, but no new source is claimed."
+  },
+  {
+    "url": "https://d2d.pulse.gop.pk/api/LandHierarchy/GetDivisionsList",
+    "reason": "HTTP 401 Unauthorized with WWW-Authenticate: Bearer on the official D2D viewer API. No anonymous hierarchy response was available, so no mauza ID could be selected for a parcel query."
+  },
+  {
+    "url": "https://gismaps.pulse.gop.pk/arcgis/rest/services/Door_To_Door_Survey/DoorToDoor_V_25_07_2025/MapServer?f=pjson",
+    "reason": "DNS resolution failed. This hostname was embedded as the current map-service URL in the official d2d viewer HTML; no service metadata or geometry was obtained."
   }
 ]

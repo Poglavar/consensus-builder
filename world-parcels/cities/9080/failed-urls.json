@@ -4,6 +4,27 @@
     "reason": "<urlopen error timed out>"
   },
   {
-    "url": "https://ghzrzyj.cq.gov.cn/ztlm_186/cqsbdcdj/"
+    "url": "https://ghzrzyj.cq.gov.cn/ztlm_186/cqsbdcdj/",
+    "reason": "Prior failed URL supplied in the queue context; current official subroutes and the linked viewer were checked instead."
+  },
+  {
+    "url": "http://www.tianditucq.com/",
+    "reason": "timeout after 20 seconds"
+  },
+  {
+    "url": "https://www.cqbdcdj.com/frameX3/api/Script/Get/5751b6f0-b1ee-4403-b182-efea31815769",
+    "reason": "HTTP 200 transport but JSON code 900 NoLoginException; anonymous API access denied and no geometry returned."
+  },
+  {
+    "url": "https://www.cqbdcdj.com/frameX3/api/Script/Get/7903234348218c59?goto=login",
+    "reason": "HTTP 302 to a login script route; no anonymous parcel response."
+  },
+  {
+    "url": "https://www.cqbdcdj.com/frameX3/api/Script/Get/b6aa3f0635a87455?mode=1",
+    "reason": "HTTP 302 to Chongqing government SSO; no login attempted."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF interception page; no parcel layer exposed."
   }
 ]

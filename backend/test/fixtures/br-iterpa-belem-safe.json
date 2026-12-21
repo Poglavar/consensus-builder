@@ -1,0 +1,142 @@
+{
+  "descriptor": {
+    "id": "br-pa-iterpa-sigef-brasil-pa-layer98",
+    "name": "ITERPA SIGEF Brasil (PA) land parcels",
+    "adapter": "arcgis",
+    "endpoint": "https://arcgisportal.iterpa.pa.gov.br/server/rest/services/SICARF/acervoFundiarioMapserver/MapServer/98/query",
+    "idField": "globalid",
+    "idType": "string",
+    "idPattern": "^\\{[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\\}$",
+    "objectIdField": "objectid_1",
+    "idPrefix": "BR-PA-ITERPA-SIGEF-",
+    "outFields": [
+      "objectid_1",
+      "globalid"
+    ],
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "queryFormat": "geojson",
+    "pageSize": 1000,
+    "idBatchSize": 20,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 15000,
+    "countryCode": "BR",
+    "stateCode": "PA",
+    "metricSrid": 32722,
+    "cityIds": [],
+    "operator": "Instituto de Terras do Pará (ITERPA); INCRA SIGEF upstream",
+    "attribution": "ITERPA · SIGEF Brasil (PA) / INCRA · bounded rural land parcels",
+    "scope": "Pará state SIGEF rural/fundiary records. One complete polygon observed in Belém municipality 1501402; urban lot coverage and citywide completeness are unknown. No parcel coverage at the WUP locator is established.",
+    "licenceNote": "Public anonymous ArcGIS archive; no explicit dataset reuse licence established. Currentness, original publication vintage and programmatic reuse terms remain second-pass follow-ups.",
+    "capabilities": {
+      "bbox": true,
+      "exactId": true,
+      "areaEnumeration": true
+    },
+    "discovery": {
+      "jurisdiction": {
+        "countryCode": "BR",
+        "basis": "Official ITERPA SICARF links its Acervo Fundiário Público; layer 98 is SIGEF Brasil (PA). INCRA documentation identifies SIGEF records as certified or regularization georeferenced land parcels.",
+        "evidence": [
+          "https://sicarf.iterpa.pa.gov.br/informacoes/observacoes",
+          "https://arcgisportal.iterpa.pa.gov.br/server/rest/services/SICARF/acervoFundiarioMapserver/MapServer/98?f=pjson",
+          "https://www.gov.br/conecta/catalogo/apis/sigef-geo"
+        ]
+      },
+      "keepPublishedFields": true
+    }
+  },
+  "response": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": 35347,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -48.443795830000006,
+                -1.3736938899546784
+              ],
+              [
+                -48.44606916999999,
+                -1.3753919399546424
+              ],
+              [
+                -48.44602527999996,
+                -1.3754522199546548
+              ],
+              [
+                -48.44594527999999,
+                -1.3755619399546644
+              ],
+              [
+                -48.445887219999975,
+                -1.375641389954646
+              ],
+              [
+                -48.44584860999998,
+                -1.3756947199546636
+              ],
+              [
+                -48.44582693999996,
+                -1.3757241699546627
+              ],
+              [
+                -48.44580582999998,
+                -1.375753059954615
+              ],
+              [
+                -48.44579139000001,
+                -1.3757730599546127
+              ],
+              [
+                -48.44576028,
+                -1.3758155599546225
+              ],
+              [
+                -48.445724170000005,
+                -1.3758649999546213
+              ],
+              [
+                -48.445706669999986,
+                -1.3758888899546373
+              ],
+              [
+                -48.44566666999998,
+                -1.3759441699546102
+              ],
+              [
+                -48.44564360999999,
+                -1.3759755599546093
+              ],
+              [
+                -48.44557333000001,
+                -1.376072219954602
+              ],
+              [
+                -48.44551832999998,
+                -1.376147499954632
+              ],
+              [
+                -48.445443329999996,
+                -1.3762016699546307
+              ],
+              [
+                -48.443795830000006,
+                -1.3736938899546784
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "objectid_1": 35347,
+          "globalid": "{A12704E0-D3BF-4565-9346-37C3F2C217F8}"
+        }
+      }
+    ]
+  }
+}

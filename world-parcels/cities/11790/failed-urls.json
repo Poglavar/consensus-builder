@@ -9,7 +9,8 @@
     "url": "https://www.lytdt.com:9002/longyan-portal/"
   },
   {
-    "url": "https://www.longyan.gov.cn/hd/zxft/wqhg/zrzyj_251023/"
+    "url": "https://www.longyan.gov.cn/hd/zxft/wqhg/zrzyj_251023/",
+    "reason": "Direct TLS request returned an empty reply; official search retrieval supplied the public Q&A content."
   },
   {
     "url": "https://www.lytdt.com:9002/longyan-dchy-web/",
@@ -18,5 +19,81 @@
   {
     "url": "https://www.lytdt.com:9002/longyan-dchy-web/api",
     "reason": "404"
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/map",
+    "reason": "HTTPS viewer timed out from this environment; no current JS/configuration could be fetched from the provincial host."
+  },
+  {
+    "url": "http://fujian.tianditu.gov.cn/map",
+    "reason": "HTTP viewer connection timed out."
+  },
+  {
+    "url": "https://www.tdt.fj.cn/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "http://www.tdt.fj.cn/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://www.tdt.fj.cn/map",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "http://www.tdt.fj.cn/map",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://zrzyj.longyan.gov.cn/",
+    "reason": "Browser retrieval returned 502/connection failure; direct TLS request returned an empty reply."
+  },
+  {
+    "url": "https://zrzyj.longyan.gov.cn/bsfw/",
+    "reason": "Direct TLS request returned an empty reply; official search retrieval supplied page context only."
+  },
+  {
+    "url": "http://www.fjxinluo.gov.cn/",
+    "reason": "HTTP request returned an empty reply."
+  },
+  {
+    "url": "https://www.fjxinluo.gov.cn/",
+    "reason": "HTTP 403 Forbidden."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/lyxinluo/",
+    "reason": "Configured Xinluo node route timed out."
+  },
+  {
+    "url": "https://fujian.tianditu.gov.cn/lyxinluo/index.html",
+    "reason": "Configured Xinluo node route timed out."
+  },
+  {
+    "url": "http://218.6.120.103:18085/",
+    "reason": "Connection refused."
+  },
+  {
+    "url": "http://218.6.120.103:18085/index",
+    "reason": "Connection refused."
+  },
+  {
+    "url": "http://218.6.120.103:18085/login",
+    "reason": "Connection refused."
+  },
+  {
+    "url": "http://218.6.120.103:18085/api",
+    "reason": "Connection refused."
+  },
+  {
+    "url": "http://218.6.120.103:18085/swagger-ui.html",
+    "reason": "Connection refused; no API documentation exposed."
+  },
+  {
+    "url": "http://218.6.120.103:18085/v2/api-docs",
+    "reason": "Connection refused; no API schema exposed."
+  },
+  {
+    "url": "http://218.6.120.106:6080/arcgis/rest/services/LYCQVEC2025/MapServer/4/query",
+    "reason": "HTTP 400 after an exploratory query used fields not present on the generic fwm layer; layer metadata did not establish cadastral purpose, so no guessed field retry was made."
   }
 ]

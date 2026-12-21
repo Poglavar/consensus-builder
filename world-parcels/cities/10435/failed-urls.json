@@ -1,5 +1,61 @@
 [
   {
-    "url": "https://revenue.cg.nic.in/bhunaksha/"
+    "url": "https://revenue.cg.nic.in/bhunaksha/",
+    "reason": "Prior queue failed URL rechecked: HTTP 200 viewer, but no full parcel polygon service; retained as the unsuccessful prior route."
+  },
+  {
+    "url": "http://cg.nic.in/bhunakshaweb",
+    "reason": "Official gateway target timed out after 15 seconds."
+  },
+  {
+    "url": "https://cg.nic.in/bhunakshaweb",
+    "reason": "Official gateway target timed out after 15 seconds."
+  },
+  {
+    "url": "http://cgdemo.nic.in/bhunaksha",
+    "reason": "Official gateway target failed DNS resolution."
+  },
+  {
+    "url": "https://revenue.cg.nic.in/bhunaksha/WMS?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0",
+    "reason": "HTTP 500 with empty response."
+  },
+  {
+    "url": "https://revenue.cg.nic.in/bhunaksha/WMS?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0",
+    "reason": "HTTP 500 with empty response; no WFS feature types."
+  },
+  {
+    "url": "https://revenue.cg.nic.in/bhunaksha/WMS?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+    "reason": "HTTP 500 with empty response."
+  },
+  {
+    "url": "https://revenue.cg.nic.in/bhunaksha/ScalarDatahandler?OP=5&state=22&levels=43,01,03,039&plotno=1",
+    "reason": "HTTP 200 but has_data=N; no geometry."
+  },
+  {
+    "url": "https://stategisportal.nic.in/stategisportal/Home/Map/22",
+    "reason": "TLS verification failed on self-signed certificate chain; no bypass authorized; web fetch also timed out."
+  },
+  {
+    "url": "https://digitaldwaar.cgstate.gov.in/",
+    "reason": "Official data-exchange portal returned a JavaScript app requiring login/subscription; no anonymous parcel API."
+  },
+  {
+    "url": "https://revenue.cg.nic.in/bhunaksha/WMS?SERVICE=WMS&REQUEST=GetFeatureInfo&VERSION=1.1.1&LAYERS=VILLAGE_MAP&QUERY_LAYERS=VILLAGE_MAP&STYLES=VILLAGE_MAP&SRS=EPSG:0&BBOX=501.98,306.52,4994.15,3603.26&WIDTH=800&HEIGHT=600&FORMAT=image/png&INFO_FORMAT=application/json&X=400&Y=300&state=22&gis_code=430103.039",
+    "reason": "HTTP 200 returned image/png rather than JSON feature geometry."
+  },
+  {
+    "url": "https://www.geoportal.natmo.gov.in/dataset/durg"
+  },
+  {
+    "url": "https://durg.gov.in/service/%E0%A4%AD%E0%A5%82-%E0%A4%A8%E0%A4%95%E0%A5%8D%E2%80%8D%E0%A4%B6%E0%A4%BE/"
+  },
+  {
+    "url": "https://bhuiyan.cg.nic.in/bhuNakshaPage.aspx"
+  },
+  {
+    "url": "https://dilrmp.gov.in/dilrmpold/MapULPIN/tehsil-level/409"
+  },
+  {
+    "url": "https://www.municipalcorporationdurg.in/en/"
   }
 ]

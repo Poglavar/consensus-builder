@@ -1,17 +1,50 @@
 [
   {
-    "url": "https://lis.pulse.gop.pk/"
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Provided prior failed route; current retry succeeded with HTTP 200 and exposed the Sahiwal sublayer."
   },
   {
-    "url": "https://pulse.gop.pk/pulse-loginpanel0901/uploads/400384072865907472130156258_1779444426_22-05-2026.pdf"
+    "url": "https://pulse.gop.pk/pulse-loginpanel0901/uploads/400384072865907472130156258_1779444426_22-05-2026.pdf",
+    "reason": "Provided prior failed route; this specific historical PDF was not re-used as a parcel endpoint and no current successful retrieval was established."
   },
   {
-    "url": "https://pulse.gop.pk/"
+    "url": "https://pulse.gop.pk/",
+    "reason": "timeout"
   },
   {
-    "url": "https://www.punjab-zameen.gov.pk/"
+    "url": "https://www.punjab-zameen.gov.pk/",
+    "reason": "Provided prior failed route; current official PLRA portal request timed out."
   },
   {
-    "url": "https://sargodha.punjab.gov.pk/revenue-office"
+    "url": "https://sargodha.punjab.gov.pk/revenue-office",
+    "reason": "Provided prior failed route for a different Punjab district and not applicable to Sahiwal; it was not used as a Sahiwal source."
+  },
+  {
+    "url": "https://sahiwal.punjab.gov.pk/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://lgcd.punjab.gov.pk/system/files/Tehsil%20Council%20Sahiwal.pdf",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://pmu-lgcdd.gop.pk/public/assets/wp-content/uploads/landuse_report/District_Sahiwal_LandUse_Zoning_Plan_Report.pdf",
+    "reason": "404"
+  },
+  {
+    "url": "https://punjab-zameen.gov.pk/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://sahiwaldivision.punjab.gov.pk/",
+    "reason": "Discovery found the official division route, but no separate public parcel polygon service was established from it."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/29?f=pjson",
+    "reason": "Unauthenticated metadata request returned ArcGIS service error 499 Token Required; the official anonymous reader bootstrap was then used."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/29",
+    "reason": "The first-party anonymous reader bootstrap documented by the publisher viewer currently returns HTTP 500 with the unchanged JSON error \"Token Manager request failed.\" and no token. The configured layer independently returns ArcGIS error 499 Token Required without that token. Fresh production qualifier exact-ID-first-read and exact-ID-independent-read both fail at this HTTP 500 before any geometry request. No live polygons are available to verify, render or select; integration exits at independen"
   }
 ]

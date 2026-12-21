@@ -14,12 +14,17 @@
     "url": "https://www.igca.gov.ao/home and related /contactos, /quem-quem and /produtos-e-servicos pages"
   },
   {
-    "url": "https://www.igca.gov.ao/home"
+    "url": "https://www.igca.gov.ao/home",
+    "reason": "request failed"
   },
   {
     "url": "https://inscrevaja.minfin.gov.ao/"
   },
   {
     "url": "https://governo.gov.ao/provincia/cubango"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/69546ec440934e6b8efe6a2d26307e27/data?f=pjson",
+    "reason": "HTTP 200 with a zero-byte response during current catalogue-data refresh; item metadata and the FeatureServer/service layer remained usable."
   }
 ]

@@ -1,21 +1,29 @@
 [
   {
-    "url": "https://cuanzanorte.gov.ao/web/provincias-detalhes/6"
+    "url": "https://cuanzanorte.gov.ao/web/provincias-detalhes/6",
+    "reason": "Prior direct-fetch failure recorded in queue evidence; current /web/sobrenos route was used instead."
   },
   {
-    "url": "https://cuanzanorte.gov.ao/web/mapa-de-angola"
+    "url": "https://cuanzanorte.gov.ao/web/mapa-de-angola",
+    "reason": "Prior direct-fetch failure recorded in queue evidence; no parcel vector endpoint was obtained from that route."
   },
   {
-    "url": "https://igca.gov.ao/index.php"
+    "url": "https://igca.gov.ao/index.php",
+    "reason": "Prior direct-fetch failure recorded in queue evidence; current indexed IGCA canonical pages supplied authority/context evidence."
   },
   {
-    "url": "https://inscrevaja.minfin.gov.ao/"
+    "url": "https://inscrevaja.minfin.gov.ao/",
+    "reason": "Prior route failure recorded in queue evidence; not used as anonymous polygon evidence."
   },
   {
-    "url": "https://mapcarta.com/pt/16823830"
+    "url": "https://mapcarta.com/pt/16823830",
+    "reason": "Prior general-web route failure recorded in queue evidence; not a first-party parcel source."
   },
   {
     "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Cuanza_Norte_AGT_gdb/FeatureServer/0",
     "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Cuanza_Norte_AGT_gdb/FeatureServer/0/query"
   }
 ]

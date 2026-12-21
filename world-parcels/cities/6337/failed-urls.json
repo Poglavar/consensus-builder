@@ -1,5 +1,56 @@
 [
   {
-    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/"
+    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/",
+    "reason": "Current retry succeeded as official prose, but the route was unsuccessful as a parcel source because no public polygon geometry, layer, or download was exposed."
+  },
+  {
+    "url": "https://kplr.gkp.pk/SearchLandRecord",
+    "reason": "Login wall; no anonymous geometry route and no credentials used."
+  },
+  {
+    "url": "https://efard.kplr.gkp.pk/",
+    "reason": "Public landing page requires account/identity workflow and issues e-Fard records as PDFs; no parcel polygons exposed."
+  },
+  {
+    "url": "https://pndkp.gov.pk/gis-hub/",
+    "reason": "GIS Hub description without a public viewer, layer, service endpoint, or anonymous vector response."
+  },
+  {
+    "url": "https://pndkp.gov.pk/download/swabi-asdi-release/",
+    "reason": "HTTP 403 VPN/security restriction on direct request; available search metadata describes a fund-release document rather than a parcel dataset."
+  },
+  {
+    "url": "https://housingkp.gov.pk/",
+    "reason": "Root official host returned a maintenance page; the linked NPV asset was reachable but wrong-purpose/wrong-extent for Swabi."
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/",
+    "reason": "Official GIS land-record project is explicitly scoped to merged districts, not Swabi; no Swabi parcel service exposed."
+  },
+  {
+    "url": "https://portal.kpminerals.gov.pk/portal/CustomHtml.aspx?PageID=81961213-ed59-460b-ae4f-985a38b8bba2",
+    "reason": "Mineral-title cadastre only; not land-parcel cadastral geometry for Swabi."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "Official census/admin GIS and scanned Mussavi/Mauza-boundary material, not accessible parcel polygons."
+  },
+  {
+    "url": "https://kplr.gkp.pk/"
+  },
+  {
+    "url": "https://npv.proplytix.com.pk/assets/khasra-B3d4eKYD.geojson"
+  },
+  {
+    "url": "https://npv.proplytix.com.pk/assets/projectboundry-B7vvKQ5q.geojson"
+  },
+  {
+    "url": "https://npv.proplytix.com.pk/assets/mouzaboundry-6xE9OmuH.geojson"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/2"
+  },
+  {
+    "url": "https://swabi.kp.gov.pk/"
   }
 ]

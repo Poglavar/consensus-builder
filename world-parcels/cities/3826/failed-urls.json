@@ -1,17 +1,50 @@
 [
   {
-    "url": "https://www.xnsbdc.cn/index"
+    "url": "https://www.xnsbdc.cn/index",
+    "reason": "Prior failed URL supplied by the queue; retained as historical evidence. The current public route is /outnet/index, which succeeded only as a registration homepage."
   },
   {
-    "url": "https://www.xnsbdc.cn/bsznpage"
+    "url": "https://www.xnsbdc.cn/bsznpage",
+    "reason": "Prior failed URL supplied by the queue; the current municipal site uses /outnet/bsznpage, but no parcel geometry endpoint was exposed."
   },
   {
-    "url": "https://www.xining.gov.cn.wsyby.8686c.com/zwgk/fdzdgknr/ghxx/202506/P020250603362712543062.pdf"
+    "url": "https://www.xining.gov.cn.wsyby.8686c.com/zwgk/fdzdgknr/ghxx/202506/P020250603362712543062.pdf",
+    "reason": "Prior failed URL supplied by the queue; the current indexed document is a land-space-planning PDF, not a cadastral parcel dataset."
   },
   {
-    "url": "https://www.xnsbdc.cn/cygn/ywbl"
+    "url": "https://www.xnsbdc.cn/cygn/ywbl",
+    "reason": "Prior failed URL supplied by the queue; the current /outnet/cygn/ywbl route redirected to /outnet/userlogin."
   },
   {
-    "url": "https://www.xnsbdc.cn/view/2021bszns/2fd59a997d54403ea6b606eeb14018d6"
+    "url": "https://www.xnsbdc.cn/view/2021bszns/2fd59a997d54403ea6b606eeb14018d6",
+    "reason": "Prior failed URL supplied by the queue; no current anonymous parcel geometry route was found from the municipal procedures."
+  },
+  {
+    "url": "https://www.xnsbdc.cn/outnet/cygn/zscx",
+    "reason": "HTTP 302 to /outnet/userlogin; login wall, no credentials or bypass attempted."
+  },
+  {
+    "url": "https://www.xnsbdc.cn/outnet/cygn/sljd",
+    "reason": "HTTP 302 to /outnet/userlogin; no anonymous parcel geometry."
+  },
+  {
+    "url": "https://www.xnsbdc.cn/outnet/cygn/item",
+    "reason": "HTTP 302 to /outnet/userlogin; no anonymous parcel geometry."
+  },
+  {
+    "url": "https://www.xnsbdc.cn/outnet/cygn/ywbl",
+    "reason": "HTTP 302 to /outnet/userlogin; no anonymous parcel geometry."
+  },
+  {
+    "url": "https://www.xnsbdc.cn/outnet/cygn/cdhy",
+    "reason": "HTTP 302 to /outnet/userlogin; no anonymous parcel geometry."
+  },
+  {
+    "url": "https://www.qhsbdc.cn/",
+    "reason": "HTTPS connection timed out after 20 seconds with one bounded retry; retry action is to recheck the official platform from a network path that can reach the host and inspect its public JavaScript configuration."
+  },
+  {
+    "url": "https://qinghai.tianditu.gov.cn/qhbzmap/",
+    "reason": "HTTPS connection timed out after 20 seconds with one bounded retry; retry action is to recheck the official Qinghai Tianditu viewer and follow its current service configuration."
   }
 ]

@@ -13,5 +13,49 @@
   },
   {
     "url": "https://xinjiang.tianditu.gov.cn/map/index.js"
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/servicelist/list",
+    "reason": "Current viewer-derived service-catalog route returned HTTP 404 application shell; no service record or parcel geometry was returned."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/platformmaintenance/servicelist/list",
+    "reason": "Current viewer-derived platform service-catalog route returned HTTP 404 JSON (No message available)."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/subjectlayer/subjec/layercatalogweb/collect/getLayerItems",
+    "reason": "Incorrect subjectlayer-prefixed version of the viewer API returned HTTP 404 Tomcat; the current bundle uses the root /subjec path instead."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/subjectlayer/subjec/basicweb/sysbasegroup/listByFilter",
+    "reason": "Incorrect subjectlayer-prefixed version of the viewer API returned HTTP 404 Tomcat."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/subjec/layercatalogweb/collect/getLayerItems",
+    "reason": "Empty POST body returned HTTP 200 with application code 501 and data=null; the viewer's filter payload was then replayed successfully at the same endpoint."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapboxstyleweb/zrzy_zjd/style.json",
+    "reason": "Catalog-listed 宅基地 style route returned HTTP 404; no parcel geometry or usable service schema was returned."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "National TianDiTu root returned HTTP 418 and exposed no parcel service configuration."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/tdtxj-map/api//192.168.1.149:6080/arcgis/rest/services/%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E7%A1%AE%E6%9D%83%E6%95%B0%E6%8D%AE/MapServer?f=pjson",
+    "reason": "Viewer-derived public gateway returned HTTP 404; the catalog's private ArcGIS upstream was not exposed."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/jsydzd/wmts"
+  },
+  {
+    "url": "https://www.xjsllandcloud.org.cn/"
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/zrzy_zjd/wmts"
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/tdtxj-map/api//192.168.1.149:6080/arcgis/rest/services/%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E7%A1%AE%E6%9D%83%E6%95%B0%E6%8D%AE/MapServer"
   }
 ]

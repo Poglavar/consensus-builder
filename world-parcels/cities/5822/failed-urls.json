@@ -1,11 +1,56 @@
 [
   {
-    "url": "https://www.sindhzameen.gos.pk/"
+    "url": "https://www.sindhzameen.gos.pk/",
+    "reason": "Supplied prior failed route; not retried because current page routes were investigated instead."
   },
   {
-    "url": "https://sindhzameen.gos.pk/maps.aspx"
+    "url": "https://sindhzameen.gos.pk/maps.aspx",
+    "reason": "Initial direct GET timed out; a query-string cache-busting variant later returned the menu successfully."
   },
   {
     "url": "https://larmis.sindh.gov.pk/ and https://gis.sindh.gov.pk/"
+  },
+  {
+    "url": "https://larmis.sindh.gov.pk/",
+    "reason": "Supplied prior failed route; no current public parcel geometry was found there."
+  },
+  {
+    "url": "https://gis.sindh.gov.pk/",
+    "reason": "Supplied prior failed route; no current public parcel geometry was found there."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/Default.aspx",
+    "reason": "Direct GET timed out after 25 seconds; current indexed/opened content and alternate first-party routes still established the custodian."
+  },
+  {
+    "url": "https://map.sindhzameen.gos.pk/",
+    "reason": "Local DNS resolution failed; web fetch returned 502 Bad Gateway."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/SindhMaps.aspx",
+    "reason": "Direct request timed out; indexed official page only describes general/base maps, not parcel geometry."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Taluka.aspx?district=Hyderabad",
+    "reason": "Selected Aabri Deh POST timed out after 30 seconds; no geometry response was received."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/VfFormVF1.aspx",
+    "reason": "HEAD request timed out after 25 seconds; route describes survey registers but no public parcel geometry endpoint was observed."
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Sindh_Map.aspx"
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Taluka.aspx"
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/maps.aspx?x=1"
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Sindh_Map.aspx?x=1"
+  },
+  {
+    "url": "https://sindhzameen.gos.pk/map/Taluka.aspx/bindTaluka"
   }
 ]

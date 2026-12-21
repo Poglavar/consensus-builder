@@ -1,11 +1,38 @@
 [
   {
-    "url": "https://ri.gob.do/?page_id=331"
+    "url": "https://ri.gob.do/?page_id=331",
+    "reason": "Retained prior city evidence marks this parcel-source route unsuccessful; not retried because it is known RI material and the new-source policy excludes repackaging it."
   },
   {
-    "url": "https://servicios.ri.gob.do/ConsultaParcelario"
+    "url": "https://servicios.ri.gob.do/ConsultaParcelario",
+    "reason": "Retained prior city evidence marks this parcel-source route unsuccessful; not retried because it is known RI material and the new-source policy excludes repackaging it."
   },
   {
-    "url": "https://ri.gob.do/wp-content/uploads/download/Instructivo%20para%20la%20nueva%20consulta%20del%20parcelario.pdf"
+    "url": "https://ri.gob.do/wp-content/uploads/download/Instructivo%20para%20la%20nueva%20consulta%20del%20parcelario.pdf",
+    "reason": "Retained prior city evidence marks this parcel-source route unsuccessful; not retried because it is known RI material and the new-source policy excludes repackaging it."
+  },
+  {
+    "url": "https://ayuntamientosantiago.gob.do/solicitud-de-informacion-cartografica/",
+    "reason": "Official municipal page was reachable but exposed a request/catalogue page and planning documents, not an anonymous cadastral parcel-polygon dataset or service endpoint."
+  },
+  {
+    "url": "https://gobernacionsantiago.gob.do/catastro-municipal/",
+    "reason": "Official regional/local page was reachable but is a placeholder service description with no cadastral polygon endpoint."
+  },
+  {
+    "url": "https://geoportal.iderd.gob.do/geoserver/ows?request=GetCapabilities&service=wfs&version=2.0.0",
+    "reason": "Official IDERD WFS route returned HTTP 403 with a Cloudflare challenge on the public GET; no CAPTCHA or access-control bypass was attempted."
+  },
+  {
+    "url": "https://geoportal.iderd.gob.do/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Two additional bounded retries also returned HTTP 403 with cf-mitigated: challenge; repeated access failure was stopped."
+  },
+  {
+    "url": "https://metadatos.iderd.gob.do/geonetwork/srv/spa/csw?REQUEST=GetCapabilities&SERVICE=CSW",
+    "reason": "Official IDERD CSW link returned HTTP 503 from the service; it was not used as a parcel source."
+  },
+  {
+    "url": "https://plataforma.sini.gob.do/geoserver/ows?request=GetCapabilities&service=wfs&version=2.0.0",
+    "reason": "The web fetcher reported a content-type/HTTP 400 fetch error for this link, but the same official SINI WFS capabilities succeeded through a direct bounded GET; this is recorded as a fetcher-route failure, not a provider outage."
   }
 ]

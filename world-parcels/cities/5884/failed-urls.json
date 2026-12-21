@@ -1,5 +1,63 @@
 [
   {
     "url": "https://esup.isfahan.ir/"
+  },
+  {
+    "url": "https://map.isfahan.ir/",
+    "reason": "Municipal map host resolved to 188.191.176.70 but HTTPS connection timed out after bounded retries; no viewer HTML or service configuration was observed."
+  },
+  {
+    "url": "http://map.isfahan.ir/home/portal",
+    "reason": "HTTP alternative to the municipal map timed out; no viewer or parcel service was observed."
+  },
+  {
+    "url": "https://isfahan.ir/",
+    "reason": "Official municipal root timed out after the bounded connection timeout."
+  },
+  {
+    "url": "https://gis.isfahan.ir/",
+    "reason": "DNS resolution failed; no GIS service was observed."
+  },
+  {
+    "url": "https://geoportal.isfahan.ir/",
+    "reason": "DNS resolution failed; no geoportal service was observed."
+  },
+  {
+    "url": "https://ssaa.ir/",
+    "reason": "National Land Registry Organization root timed out; no public service configuration was observed."
+  },
+  {
+    "url": "https://cadastre.ssaa.ir/",
+    "reason": "Cadastre subdomain failed to resolve/connect within the bounded timeout; no parcel layer was observed."
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "Registry positioning/cadastre subdomain failed to connect within the bounded timeout; no parcel layer was observed."
+  },
+  {
+    "url": "https://ncc.gov.ir/",
+    "reason": "National Cartographic Center root returned HTTP 502; no catalog or parcel service was observed."
+  },
+  {
+    "url": "https://map.ir/vector/styles/main/mapir-xyz-style.json",
+    "reason": "Public map style route returned HTTP 502. The map.ir root and configuration identified basemap/search/routing functions, not a cadastral parcel layer."
+  },
+  {
+    "url": "https://map.isfahan.ir/home/portal"
+  },
+  {
+    "url": "https://zamin.gov.ir/"
+  },
+  {
+    "url": "https://services1.arcgis.com/k8WRSCmxGgCwZufI/ArcGIS/rest/services/Esfahan_DataLayer/FeatureServer/0"
+  },
+  {
+    "url": "https://services1.arcgis.com/k8WRSCmxGgCwZufI/ArcGIS/rest/services/Esfahan_DataLayer/FeatureServer"
+  },
+  {
+    "url": "https://zamin.gov.ir/assets/index-iQP9ylQv.js"
+  },
+  {
+    "url": "https://map.ir/"
   }
 ]

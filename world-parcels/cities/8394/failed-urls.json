@@ -1,18 +1,67 @@
 [
   {
-    "url": "https://bhumiabhilekh.maharashtra.gov.in/Contact/ContactDS?districtId=11&source=DistrictContact"
+    "url": "https://bhumiabhilekh.maharashtra.gov.in/Contact/ContactDS?districtId=11&source=DistrictContact",
+    "reason": "Supplied prior evidence: unsuccessful route; no parcel polygon response."
   },
   {
-    "url": "https://bhumiabhilekh.maharashtra.gov.in/DistrictSCLR/DistrictInfo?districtId=11"
+    "url": "https://bhumiabhilekh.maharashtra.gov.in/DistrictSCLR/DistrictInfo?districtId=11",
+    "reason": "Supplied prior evidence marked unsuccessful, although the current web index documents Nashik cadastral-map digitization; no polygon API response was obtained."
   },
   {
-    "url": "https://bhumiabhilekh.maharashtra.gov.in/"
+    "url": "https://bhumiabhilekh.maharashtra.gov.in/",
+    "reason": "Supplied prior evidence: unsuccessful route; no parcel polygon response."
   },
   {
-    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/index.html"
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/index.html",
+    "reason": "Supplied prior evidence: unsuccessful viewer route; known BhuNaksha source excluded from new-source probing."
   },
   {
     "url": "https://indianopenmaps.com/not-so-open/cadastrals/maharashtra/mrsac/{z}/{x}/{y}.pbf",
     "reason": "Held: binding (22 parcels, 65 requests) {\"binding\":{\"errorType\":\"HttpError\",\"httpStatus\":400}}"
+  },
+  {
+    "url": "https://bhumiabhilekh.maharashtra.gov.in/Services",
+    "reason": "Current direct request timed out after the bounded timeout; the indexed page was still reviewed via official search result content."
+  },
+  {
+    "url": "https://bhumiabhilekh.maharashtra.gov.in/Services/eMaps",
+    "reason": "Current official e-Maps route timed out; no anonymous polygon download/API response was obtained."
+  },
+  {
+    "url": "https://bhumiabhilekh.maharashtra.gov.in/Services/MahabhumiApiPortal",
+    "reason": "Current official API-portal route timed out; no parcel polygon response was obtained."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_mh_27_43/FeatureServer/0?f=pjson",
+    "reason": "HTTP 200 response body was ArcGIS error 499 Token Required. The official anonymous token route was then used; no access control was bypassed."
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/server/rest/services/dolr_urbansurvey/Naksha_Plots/FeatureServer?f=pjson",
+    "reason": "HTTP 404 Not Found for the stale/current-configured public service path."
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/NakshaPortalAPI/api/MastersMenu/GetPublicULBList",
+    "reason": "Anonymous POST {} returned HTTP 400 because the official API requires StateID; this route was retried once with the documented state identifier."
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/NakshaPortalAPI/api/MastersMenu/GetPublicULBList (POST StateID=27)",
+    "reason": "HTTP 200 but response was status=false, message=Data not Found; no public Maharashtra ULB/parcel route was exposed."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_mh_27_43/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=pjson",
+    "reason": "Token-authenticated HTTP 200 response reported count=0 for the Maharashtra layer."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_mh_27_43/FeatureServer/0/query?where=1%3D1&outFields=objectid%2Cold_survey_no%2Csoi_plot_no%2Cclr_plot_no%2Cglobalid&returnGeometry=true&outSR=4326&geometry=73.77%2C19.97%2C73.80%2C20.00&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&resultRecordCount=50&f=geojson",
+    "reason": "Token-authenticated HTTP 200 empty FeatureCollection for a bounded window containing the exact WUP point."
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/rest/MapInfo/getPlotInfo"
+  },
+  {
+    "url": "https://nashikgeoportal.com/geoserver/wfs"
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_mh_27_43/FeatureServer/0"
   }
 ]

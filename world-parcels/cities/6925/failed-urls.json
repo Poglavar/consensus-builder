@@ -1,14 +1,62 @@
 [
   {
-    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama"
+    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama",
+    "reason": "Supplied prior unsuccessful route / known national provider; not retried or repackaged under the new-source policy."
   },
   {
-    "url": "https://tkgm.gov.tr/van-bm/bagli-mudurlukler"
+    "url": "https://tkgm.gov.tr/van-bm/bagli-mudurlukler",
+    "reason": "Supplied prior regional route failure; current web discovery found the official regional page and used it for custodian context only, with no new polygon service."
   },
   {
-    "url": "https://www.van.gov.tr/tapu-kadastro-15-bolge-mudurlugu"
+    "url": "https://www.van.gov.tr/tapu-kadastro-15-bolge-mudurlugu",
+    "reason": "Supplied prior route failure; no parcel-polygon service was evidenced."
   },
   {
-    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/38.5071088507022/43.3803052768634"
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/38.5071088507022/43.3803052768634",
+    "reason": "Supplied prior route failure; known TKGM endpoint excluded from new-source probing."
+  },
+  {
+    "url": "https://cbs.van.bel.tr/imardurumu/",
+    "reason": "Official Van Metropolitan Municipality route; current HTTPS connection timed out. No repeated retries or access-control bypass was attempted."
+  },
+  {
+    "url": "http://cbs.van.bel.tr/imardurumu/",
+    "reason": "Official Van Metropolitan Municipality route; HTTP returned 504 Gateway Timeout."
+  },
+  {
+    "url": "https://cbs.van.bel.tr/keos/",
+    "reason": "Official Van Metropolitan Municipality alternate route; HTTPS connection timed out."
+  },
+  {
+    "url": "http://cbs.van.bel.tr/keos/",
+    "reason": "Official Van Metropolitan Municipality alternate route; HTTP returned 504 Gateway Timeout."
+  },
+  {
+    "url": "https://cbs.van.bel.tr/imardurumu/imar.aspx",
+    "reason": "Historical/alternate official Van parcel route; current HTTPS connection timed out."
+  },
+  {
+    "url": "http://cbs.van.bel.tr/imardurumu/imar.aspx?parselid=2332",
+    "reason": "Historical/alternate official Van parcel route; HTTP returned 504 Gateway Timeout."
+  },
+  {
+    "url": "http://keos.ipekyolu.bel.tr:90/Keos/",
+    "reason": "Official İpekyolu Kent Rehberi route; connection reset. The current HTTPS E-İmar route on the same host was used instead."
+  },
+  {
+    "url": "http://keos.tusba.bel.tr:82/keos/",
+    "reason": "Official Tuşba municipality route discovered in local-language source; connection timed out."
+  },
+  {
+    "url": "https://keos.tusba.bel.tr:82/keos/",
+    "reason": "Official Tuşba municipality route; HTTPS connection timed out."
+  },
+  {
+    "url": "http://keos.vanedremit.bel.tr/keos/",
+    "reason": "Official Edremit municipality route; connection could not be established."
+  },
+  {
+    "url": "https://keos.vanedremit.bel.tr/keos/",
+    "reason": "Official Edremit municipality route; TLS verification failed with 'EE certificate key too weak'. No certificate exception was used for evidence and no data was retained from an unverified request."
   }
 ]

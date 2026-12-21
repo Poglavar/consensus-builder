@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "228",
+  "name": "The Hague",
+  "countryCode": "NL",
+  "point": [
+    52.0557405659841,
+    4.31485282827224
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "nl-den-haag-kadastralepercelen-ods-2026",
+      "name": "Gemeente Den Haag Kadastrale percelen",
+      "adapter": "opendatasoft",
+      "endpoint": "https://den-haag-opendata.opendatasoft.com/api/explore/v2.1/catalog/datasets/kadastralepercelen/records",
+      "idField": "kadaand",
+      "idType": "string",
+      "idPrefix": "NL-DENHAAG-ODS-",
+      "geometryField": "geo_shape",
+      "outFields": [
+        "kadaand"
+      ],
+      "pageSize": 100,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "maxConcurrentQueries": 1,
+      "countryCode": "NL",
+      "metricSrid": 32631,
+      "cityIds": [
+        "thehague"
+      ],
+      "defaultForCity": true,
+      "operator": "Gemeente 's-Gravenhage / Datashop Den Haag",
+      "scope": "Municipal cadastral-parcel location extract for 's-Gravenhage. Bounded evidence only; citywide completeness and currentness are unverified. Publisher excludes legal and surveying use.",
+      "attribution": "Gemeente Den Haag / Open Data Den Haag; Kadastrale percelen Den Haag (CC0 1.0). Reference map only; not for legal or surveying use.",
+      "license": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "catalogueUrl": "https://den-haag-opendata.opendatasoft.com/explore/assets/kadastralepercelen/",
+      "capabilities": {
+        "areaEnumeration": true,
+        "exactIds": true
+      },
+      "discovery": {
+        "jurisdiction": {
+          "countryCode": "NL",
+          "cityCode": "228",
+          "basis": "Municipal first-party metadata identifies cadastral parcel locations and territory 's-Gravenhage; see evidence/source-metadata.json."
+        }
+      },
+      "maxResponseBytes": 16777216,
+      "maxTotalResponseBytes": 67108864
+    }
+  ]
+}

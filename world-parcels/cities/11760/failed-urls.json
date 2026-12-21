@@ -1,11 +1,87 @@
 [
   {
-    "url": "https://zrzyhghj.jiaxing.gov.cn/module/download/downfile.jsp?classid=0&filename=41bb5dda35bb4ec3b43b2bbb9673a902.pdf"
+    "url": "https://zrzyhghj.jiaxing.gov.cn/module/download/downfile.jsp?classid=0&filename=41bb5dda35bb4ec3b43b2bbb9673a902.pdf",
+    "reason": "Inherited failed URL from the queue record; not retried."
   },
   {
-    "url": "https://fzggw.jiaxing.gov.cn/module/download/downfile.jsp?classid=0&filename=99ea2571f29b48a9ad64fdcebefe0621.pdf"
+    "url": "https://fzggw.jiaxing.gov.cn/module/download/downfile.jsp?classid=0&filename=99ea2571f29b48a9ad64fdcebefe0621.pdf",
+    "reason": "Inherited failed URL from the queue record; not retried as a failure; current official copy was available for document evidence but did not contain a parcel endpoint."
   },
   {
-    "url": "https://www.nanhu.gov.cn/art/2025/3/28/art_1229299402_166894.html"
+    "url": "https://www.nanhu.gov.cn/art/2025/3/28/art_1229299402_166894.html",
+    "reason": "Inherited failed URL from the queue record; not retried."
+  },
+  {
+    "url": "https://bdcdj.jiaxing.gov.cn:8088/p",
+    "reason": "HTTP 502 Bad Gateway from the current official local-registration entrypoint; no service shell or parcel geometry returned."
+  },
+  {
+    "url": "http://bdcdj.jiaxing.gov.cn:8181/hlw/Index.aspx",
+    "reason": "Bounded connection timeout on an older route; not treated as current evidence."
+  },
+  {
+    "url": "https://bdcdj.jiaxing.gov.cn:8181/hlw/Index.aspx",
+    "reason": "Bounded connection timeout on an older route; not treated as current evidence."
+  },
+  {
+    "url": "https://data.jiaxing.gov.cn/jxopen/",
+    "reason": "TLS certificate expired; no certificate-verification exception was used."
+  },
+  {
+    "url": "http://data.jiaxing.gov.cn/open/rest/v1/openDataCatalog/listPaging",
+    "reason": "Unsigned request returned 401 and bounded signed requests returned authentication/system errors; no parcel record or geometry."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/base/list/new.do",
+    "reason": "Anonymous official catalog request returned an authorization error: 未携带授权参数，非法访问！."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/resources/base/list.do",
+    "reason": "Anonymous legacy catalog request returned the same authorization error; no parcel resource or geometry."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/app/login/checkLogin.do",
+    "reason": "Redirected to CAS login; no login or bypass attempted."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/jiaxing/",
+    "reason": "HTTP 420 blacklist page from the official Jiaxing Tianditu link; stopped without bypass."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/",
+    "reason": "HTTP 420 blacklist page; no viewer or parcel layer observed."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/map",
+    "reason": "HTTP 420 blacklist page; no viewer or parcel layer observed."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF response; no bypass attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=1460",
+    "reason": "HTTP 502 unavailable route; no Jiaxing parcel service identified."
+  },
+  {
+    "url": "https://zrzyhghj.jiaxing.gov.cn/"
+  },
+  {
+    "url": "https://zrzyhghj.jiaxing.gov.cn/col/col1229235428/bdcdj/xkt/index.html"
+  },
+  {
+    "url": "https://zrzyhghj.jiaxing.gov.cn/art/2020/9/28/art_1229240442_3540790.html"
+  },
+  {
+    "url": "http://data.jiaxing.gov.cn/jxopen/"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/platform-main/index.html"
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/RSComplat/rest/site/getSiteByAreaCode?areaCode=330400&callback=cb"
+  },
+  {
+    "url": "https://search.ngcc.cn/"
   }
 ]

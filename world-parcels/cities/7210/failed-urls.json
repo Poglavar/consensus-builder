@@ -1,8 +1,60 @@
 [
   {
-    "url": "https://sirusa.web.bps.go.id/metadata/kegiatan/e6ead4b0-b7fc-40d6-5ab5-fba0dfae4aea"
+    "url": "https://sirusa.web.bps.go.id/metadata/kegiatan/e6ead4b0-b7fc-40d6-5ab5-fba0dfae4aea",
+    "reason": "Supplied historical failed URL; not retried because the current indexed BPS metadata listing was available at a different route."
   },
   {
-    "url": "https://www.bpnkabjepara.com/"
+    "url": "https://www.bpnkabjepara.com/",
+    "reason": "Supplied historical failed URL; not retried because the current official kab-jepara.atrbpn.go.id route was checked instead."
+  },
+  {
+    "url": "https://geoportal.jepara.go.id/",
+    "reason": "HTTPS connection timed out after bounded connect timeout; no portal or service configuration."
+  },
+  {
+    "url": "http://geoportal.jepara.go.id/",
+    "reason": "HTTP 302 redirected to HTTPS, whose connection timed out."
+  },
+  {
+    "url": "https://geoportal.jepara.go.id/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTPS connection timed out; no WFS capabilities or feature response."
+  },
+  {
+    "url": "https://opendata.jepara.go.id/",
+    "reason": "HTTPS connection timed out; no catalog response."
+  },
+  {
+    "url": "https://opendata.jepara.go.id/api/3/action/package_search?q=tanah",
+    "reason": "HTTPS connection timed out; no CKAN search response."
+  },
+  {
+    "url": "https://opendata.jepara.go.id/api/3/action/package_search?q=geospasial",
+    "reason": "HTTPS connection timed out; no CKAN search response."
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/sdi/",
+    "reason": "National geospatial catalog timed out after bounded request with no response bytes."
+  },
+  {
+    "url": "https://geoportal.jatengprov.go.id/",
+    "reason": "Regional official hostname did not resolve."
+  },
+  {
+    "url": "https://geoserver.jatengprov.go.id/geoserver/ows",
+    "reason": "Regional GeoServer hostname did not resolve."
+  },
+  {
+    "url": "https://sdi.jatengprov.go.id/",
+    "reason": "Regional SDI hostname did not resolve."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/getPersil",
+    "reason": "Anonymous POST returned HTTP 401 Unauthorized; login/token flow was not used."
+  },
+  {
+    "url": "https://geoportal.jepara.go.id/geoserver/ows"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/25"
   }
 ]

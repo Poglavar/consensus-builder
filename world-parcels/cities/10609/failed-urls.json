@@ -1,14 +1,67 @@
 [
   {
-    "url": "https://bilaspur.gov.in/en/service/bhuiyan/"
+    "url": "https://bilaspur.gov.in/en/service/bhuiyan/",
+    "reason": "Provided prior failed route; not retried because current official search evidence already identified the state Bhuiyan/BhuNaksha destination."
   },
   {
-    "url": "https://bilaspur.gov.in/en/service/bhunaksha/"
+    "url": "https://bilaspur.gov.in/en/service/bhunaksha/",
+    "reason": "Provided prior failed route; not retried because current official search evidence already identified the state BhuNaksha destination."
   },
   {
-    "url": "https://revenue.cg.nic.in/clr.aspx"
+    "url": "https://revenue.cg.nic.in/clr.aspx",
+    "reason": "Provided prior failed route; not retried because it is a legacy CLR route and the current Revenue site links the live BhuNaksha service."
   },
   {
-    "url": "https://bilaspur.gov.in/service/%E0%A4%AD%E0%A5%82-%E0%A4%A8%E0%A4%95%E0%A5%8D%E0%A4%B6%E0%A4%BE/"
+    "url": "https://bilaspur.gov.in/service/%E0%A4%AD%E0%A5%82-%E0%A4%A8%E0%A4%95%E0%A5%8D%E0%A4%B6%E0%A4%BE/",
+    "reason": "Provided prior failed Hindi route; current Hindi search instead confirmed the live state viewer."
+  },
+  {
+    "url": "https://revenue.cg.nic.in/bhunaksha/WMS?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 500; this custom state WMS endpoint does not expose standard capabilities."
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/WFS?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; no WFS route."
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; no WFS route."
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; no GeoServer WFS route."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 200 OGC exception: ServiceUnavailable / Service WFS is disabled; no polygon route."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&QUERY_LAYERS=cadastral:CG_CAD&LAYERS=cadastral:CG_CAD&INFO_FORMAT=application/json",
+    "reason": "Twenty-five sequential bounded Bilaspur requests returned zero features; exact WUP cell included. No geometry or safe ID was observed."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&QUERY_LAYERS=cadastral:CG_CAD&LAYERS=cadastral:CG_CAD&INFO_FORMAT=application/json",
+    "reason": "Axis-order/version cross-check for a bounded Bilaspur area returned zero features; no geometry or safe ID was observed."
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/WMS?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&QUERY_LAYERS=PLOT_LIST&LAYERS=PLOT_LIST&INFO_FORMAT=application/json",
+    "reason": "HTTP 200 image/png raster response; the service ignored the JSON feature-info request and exposed no vector geometry."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms",
+    "reason": "Twenty-five bounded Bilaspur feature-info probes returned zero features; no usable polygon."
+  },
+  {
+    "url": "https://bhunaksha.cg.nic.in/WMS",
+    "reason": "Returned raster image only; no vector geometry."
+  },
+  {
+    "url": "https://revenue.cg.nic.in/bhunaksha/rest/MapInfo/getPlotAtXY"
+  },
+  {
+    "url": "https://stategisportal.nic.in/stategisportal/Home/State/22"
+  },
+  {
+    "url": "https://nigambilaspur.com/website/ward-map-bilaspur"
   }
 ]

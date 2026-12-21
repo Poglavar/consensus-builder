@@ -22,5 +22,38 @@
   },
   {
     "url": "https://geofloripa.pmf.sc.gov.br/geoserver/Geoportal/ows?service=WMS&version=1.3.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://florianopolis-geoportal.geowise.com.br/",
+    "reason": "403"
+  },
+  {
+    "url": "https://geofloripa.pmf.sc.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://geofloripa.pmf.sc.gov.br/geoserver/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=Geoportal%3Alotes_pgv_2023&outputFormat=application%2Fjson",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://geofloripa.pmf.sc.gov.br/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Geoportal%3Alotes_pgv_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-48.608%2C-27.593%2C-48.606%2C-27.591%2CEPSG%3A4326&maxFeatures=1",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://geofloripa.pmf.sc.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Geoportal%3Alotes_pgv_2023&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&propertyName=inscricao%2Cgeom&cql_filter=INTERSECTS%28geom%2CSRID%3D4326%3BPOINT%28-48.6070878%20-27.5924739%29%29",
+    "reason": "browser probe timeout"
+  },
+  {
+    "url": "http://geofloripa.pmf.sc.gov.br/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Geoportal%3Alotes_pgv_2023&outputFormat=application%2Fjson&maxFeatures=1",
+    "reason": "HTTP route returned 301 to the official HTTPS endpoint; not used to bypass TLS or access controls."
+  },
+  {
+    "url": "https://geofloripa.pmf.sc.gov.br/geoserver/ows"
+  },
+  {
+    "url": "https://redeplanejamento.pmf.sc.gov.br/pt-BR/gestao-territorial/sistemainformacoes"
+  },
+  {
+    "url": "https://davidandrade-amb.com.br/ferramentas/terreno"
   }
 ]

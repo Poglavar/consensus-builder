@@ -1,11 +1,22 @@
 [
   {
-    "url": "https://www.city.kumamoto.jp/kiji0031849/index.html"
+    "url": "https://www.city.kumamoto.jp/kiji0031849/index.html",
+    "reason": "Prior failed route retained from the queue record; the current page was checked as authority evidence but does not itself provide a polygon download endpoint."
   },
   {
-    "url": "https://www.city.kumamoto.jp/kiji00312383/index.html"
+    "url": "https://www.city.kumamoto.jp/kiji00312383/index.html",
+    "reason": "Prior failed route retained from the queue record; the current page describes the municipal map viewer and listed layers but no anonymous parcel polygon API was established there."
   },
   {
-    "url": "https://www.sonicweb-asp.jp/kumamoto/"
+    "url": "https://www.sonicweb-asp.jp/kumamoto/",
+    "reason": "Prior failed viewer route retained from the queue record; it was not bypassed or repackaged. The current city page points to the viewer for general municipal map information, while the usable parcel polygons came from the BODIK download."
+  },
+  {
+    "url": "https://odm.bodik.jp/api/3/action/package_show?id=040001_chibansankouzu",
+    "reason": "Current anonymous API request could not connect to odm.bodik.jp; the equivalent current CKAN API on data.bodik.jp succeeded and was used instead."
+  },
+  {
+    "url": "https://data.bodik.jp/dataset/fd8bf322-05de-4fb9-bc41-a4cd874f7bc3/resource/405ab896-2d0e-4aa2-a197-5c0a5ebec7f1/download/utf8_r070101_chibansankouzu_kumamotocity.zip",
+    "reason": "The accessible, genuine Kumamoto municipal parcel source is published as one DEFLATE geometry member: 78,126,624 compressed bytes and 161,963,576 extracted bytes. A complete spatial scan is 240,090,200 bytes, above the mandatory 64 MiB city limit. Its ZIP directory contains no spatial/DEFLATE seek index, the official metadata says datastore_active=false, the bounded DataStore query returns 404, and resource_view_list is empty. Bounded prefix reads do not prove complete viewport membership. The i"
   }
 ]

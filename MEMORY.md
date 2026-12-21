@@ -8,6 +8,11 @@
 
 - 2026-10-18: Resume parcel research and qualification on Valhalla toward 1,000 supported cities, continuing from the latest saved evidence; this lifts the October 12 worldwide-research pause.
 
+- 2026-10-18: road-drawing.js state stays in its top-level `let`s; `window.__roadDrawing.session` (module.exports in node) is a live read/write view of every one of them, so tests drive the real tool across calls without a 1,000-reference rename that would collide with concurrent edits.
+- 2026-10-18: road-drawing.js is a classic script with one namespace export: every top-level function stays a browser global and is also listed on `window.__roadDrawing` / `module.exports`; the finalization gate resolves road-finalization-state.js by require when its global is absent.
+- 2026-10-18: reparcellization.js is a factory, `createReparcellizationEditor()` (fresh state per call, returns openReparcellizationModal + state + every function); the page makes one editor at load for `window.openReparcellizationModal`, node require() returns only the factory.
+- 2026-10-18: Editor characterization tests run the real file in a fake browser world (backend/test/helpers/road-drawing-env.js, reparcellization-env.js over helpers/fake-dom.js) with the real pure modules as collaborators; a small HTML-parsing fake DOM was chosen over adding jsdom/happy-dom as a dependency. ROAD_DRAWING_SOURCE / REPARCELLIZATION_SOURCE load a mutant copy for red checks.
+
 - 2026-10-15: For the on-map production cutover, preserve built capabilities without maintaining legacy implementation compatibility. The user accepts switching between 2D and model views instead of simultaneous previews, and intentionally removes the parcel/ground View in 3D shortcut.
 
 - 2026-10-14: Geometry editors use the global view buttons; in desktop 3D their controls dock left so Layers can remain open on the right.
@@ -305,9 +310,9 @@
   among bbox neighbours. Z-order is by PANES (strips 655 < junctions 656 < markings 657 < rails 658 <
   hit 659), never by build order. ~610 ms per refresh → ~30 ms.
 - **One IndexedDB row per proposal record.** `proposal:<id>` rows + `cadastre_proposals_manifest`; a
-  mutation writes only its touched rows/deletes in the coordinator's single transaction. The legacy
-  `cadastre_proposals` envelope is migrated into rows once at load (primary tab only) and deleted in
-  the same write; `PROPOSALS_STATE_VERSION` still gates the legacy read. Plan apply: 601 MB → 3.6 MB.
+  mutation writes only its touched rows/deletes in the coordinator's single transaction. The older
+  `cadastre_proposals` single-blob envelope is abandoned, not migrated (2026-10-18, below). Plan
+  apply: 601 MB → 3.6 MB.
 - **Stored file URLs never come from the request Host** (2026-09-04). The API bakes in
   `PUBLIC_API_BASE_URL` when pinned (prod) and otherwise returns/stores the served PATH
   (`/uploads/images/<file>`); the client resolves paths — and re-anchors stale `localhost:<port>`
@@ -740,3 +745,6 @@ Expanded SAM 3 head fine-tuning used 96 training tiles and fresh 16-tile validat
 - 2026-10-18: Block, Row and Detached are rules on their parcels and never a free placement (`FREE_PLACEMENT_GOALS` is park, square, lake, station and Freeform). Dropping one off its parcels asks: convert to ONE Freeform building kept there (Block and Row; Detached only when it covers one parcel), apply the same rule to the parcels mostly inside the dropped outline (`__freeformConversion.parcelsMostlyInside`, reusable for the cadastre swap), or put it back. "Convert to freeform building" (details panel and the rule editors) merges the rule's stored massing into one building: union footprint, one height; refused when the buildings do not touch or differ in height; never reads live parcels. Saves by the edit rule (local in place, published as a counterproposal). Supersedes the 2026-10-15 free-movement line for Block and Row. Rationale: the user — leaving a rule's parcels is a conversion, not a free-placement variant of the rule.
 - 2026-10-18: Converting a rule to Freeform freezes the rule's stored massing (the envelope) at the maximum height the rule allows, never the example build-out the map varies inside it; parts of different heights take the highest (no height refusal), the user lowers it in the Freeform editor. A Detached dropped off its parcels converts to one Freeform proposal per house (each parcel's envelope on its own moved parcel; local: the first keeps the id, the others are new; published: all counterproposals); a saved Detached converts without a drag only on one parcel. Rationale: the user — the varied heights are only an example of building less than allowed.
 - 2026-10-18: A converted or dropped proposal that lands on an applied one goes through the same apply/conflict step as any apply (claims.js appliedRivals via ProposalManager.applyProposal; in-place saves stand rivals down too): no separate path or road rule for conversions.
+- 2026-10-18: The system validates proposals for correctness only, never for plausibility, and treats agent and human proposers the same; making sensible proposals is the proposing agent's job (user decision; the audit idea of a plausibility gate for agent proposals is dropped).
+- 2026-10-18: Old `cadastre_proposals` envelope blobs are abandoned, no migration: nothing reads, converts, validates or deletes them, so a browser that still holds one boots with no local proposals and keeps the blob untouched (user decision: no backwards compatibility).
+- 2026-10-18: The boot replay runs in clock-checked slices (frontend/js/work-slicer.js: clock read after every unit, ~8 ms slices, yields via scheduler.postTask background priority, never scheduler.yield), long steps are generator step functions whose one-shot callers run them to completion (one implementation), it is cancelled at a slice boundary by cityLeaving/cityChanged or cancelReplay, and its deadline is 60 s without progress instead of 120 s total. Rationale: scheduler.yield's high-priority continuations starved timers and fetch replies for seconds, and a total limit rolled slow phones back mid-replay.

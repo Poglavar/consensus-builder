@@ -7,7 +7,8 @@
     "reason": "held result is not proven to be a source limitation: referenced first-party evidence does not show an observable source limitation"
   },
   {
-    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/parcel-searchfilter"
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/parcel-searchfilter",
+    "reason": "A first POST using the wrong dictionary value county=gulu_1 returned HTTP 201 with an empty array; the corrected official binding county=cad_co_aswa returned block and plot values."
   },
   {
     "url": "https://mlhud.go.ug/ugnlis/"
@@ -38,5 +39,9 @@
   },
   {
     "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/"
+  },
+  {
+    "url": "https://gulucity.go.ug/",
+    "reason": "HTTP 200 with a zero-byte body on the bounded anonymous GET; no local parcel endpoint could be inspected."
   }
 ]

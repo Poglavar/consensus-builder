@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query",
+    "reason": "An initial comma-delimited envelope parameter variant returned HTTP 200 with zero features. The same official CSG mirror subsequently returned a positive polygon for the unchanged point and a JSON-object envelope, so the zero result was treated as a request-shape issue, not absence."
+  },
+  {
+    "url": "https://services3.arcgis.com/WJPtuw3vpg1Ruyr9/ArcGIS/rest/services/Cadastral_April_2026/FeatureServer",
+    "reason": "The endpoint responded, but the inspected service exposed only Parent_Farm, Farm_Portion_History, and Farm_Portion layers; no urban Erven layer was available for the city probe."
+  },
+  {
+    "url": "https://www.govanmbeki.gov.za/planning-and-development/",
+    "reason": "The official municipal page exposes GIS/planning responsibilities but no anonymous cadastral parcel layer, download, or query endpoint."
+  },
+  {
+    "url": "https://www.govanmbeki.gov.za/contact-2-2/",
+    "reason": "The official municipal contact page confirms the Embalenhle Region 3 office but exposes no parcel-vector service."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/0e803717ce0f47a38c229cd9f8c61fa?f=pjson",
+    "reason": "HTTP 200 wrapper returned ArcGIS item-inaccessible error; no usable provincial urban parcel layer was obtained from this route."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/",
+    "reason": "Official CSG homepage/procedure route was reachable but is not itself an anonymous parcel-polygon query endpoint; the live viewer/API routes were followed instead."
+  }
+]

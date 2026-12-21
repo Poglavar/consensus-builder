@@ -1,9 +1,11 @@
 [
   {
-    "url": "https://data.nanchang.gov.cn/"
+    "url": "https://data.nanchang.gov.cn/",
+    "reason": "Prior failed city-data route retained from queue evidence; no actionable parcel endpoint was recovered."
   },
   {
-    "url": "https://zrzyj.nanchang.gov.cn/"
+    "url": "https://zrzyj.nanchang.gov.cn/",
+    "reason": "Prior failed city natural-resources route retained from queue evidence; current first-party bureau route is bnr.nc.gov.cn."
   },
   {
     "url": "https://www.tianditu.gov.cn/",
@@ -11,5 +13,73 @@
   },
   {
     "url": "https://www.mnr.gov.cn/ and https://data.gov.cn/"
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "Prior national portal route did not yield an actionable Nanchang parcel endpoint."
+  },
+  {
+    "url": "https://data.gov.cn/",
+    "reason": "Prior national data-portal route did not yield an actionable Nanchang parcel endpoint."
+  },
+  {
+    "url": "https://www.nc3s.cn/arcgis/apps/webappviewer/index.html?id=528dde9330294581b3fdb20bd300309d",
+    "reason": "Current verified request redirects HTTP 302 to /login; no credentials or access-control bypass was attempted."
+  },
+  {
+    "url": "http://www.nc3s.cn/arcgis/apps/webappviewer/index.html?id=528dde9330294581b3fdb20bd300309d",
+    "reason": "Plain-HTTP request timed out with no response; HTTPS was retained as the only verified transport."
+  },
+  {
+    "url": "https://portal01.nc3s.cn/Portal/viewer/index.html",
+    "reason": "TLS verification failed because the host served a self-signed SANGFOR certificate; no certificate bypass was used."
+  },
+  {
+    "url": "https://www.nc3s.cn/arcgis/rest/services?f=pjson",
+    "reason": "Bounded public fetch reported the ArcGIS service-directory URL was not accessible; no layer metadata."
+  },
+  {
+    "url": "https://www.nc3s.cn/arcgis/rest/services",
+    "reason": "Bounded public fetch reported the ArcGIS service-directory URL was not accessible; no service inventory."
+  },
+  {
+    "url": "https://www.nc3s.cn/arcgis/apps/webappviewer/configs/528dde9330294581b3fdb20bd300309d.json",
+    "reason": "Conventional Web AppBuilder configuration route was not accessible; no operational-layer configuration."
+  },
+  {
+    "url": "https://www.nc3s.cn/download.html",
+    "reason": "Official NC3S download page timed out before a cadastral download or service record could be inspected."
+  },
+  {
+    "url": "https://nc3s.cn/Portal/viewer/resource.html",
+    "reason": "NC3S resource catalog timed out before a public data-service record could be inspected."
+  },
+  {
+    "url": "https://zrzy.jxggzyjy.cn/map/index",
+    "reason": "Official Jiangxi natural-resources map route timed out before viewer configuration or layers could be inspected."
+  },
+  {
+    "url": "https://bnr.jiangxi.gov.cn/jxdag/page/maindex.html?usercode=null",
+    "reason": "Official Jiangxi geospatial-resource catalog route timed out; no Nanchang parcel record or download."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/",
+    "reason": "Official Jiangxi Tianditu route timed out before a service catalog or parcel layer could be inspected."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=13",
+    "reason": "National natural-resources archive route returned HTTP 502; no Nanchang parcel service record."
+  },
+  {
+    "url": "https://www.ncsbdc.com/arcgis/rest/services/GCSNCBDCKJK/GCSNCBDCKJK_DBZD/MapServer/0"
+  },
+  {
+    "url": "https://bnr.nc.gov.cn/ncszrzyj/bdcdj/lists.shtml"
+  },
+  {
+    "url": "https://bnr.nc.gov.cn/ncszrzyj/flfge/202405/79606d390c4b4cc4977328e7ac4dcdb1.shtml"
+  },
+  {
+    "url": "https://www.nc.gov.cn/ncszf/bmcx/bmcx.shtml"
   }
 ]

@@ -20,9 +20,11 @@
     "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
   },
   {
-    "url": "https://www.igca.gov.ao/home"
+    "url": "https://www.igca.gov.ao/home",
+    "reason": "Prior research recorded this alternate hostname as unsuccessful; no current direct retry was needed because the canonical indexed IGCA routes were available."
   },
   {
-    "url": "https://www.lundanorte.gov.ao/"
+    "url": "https://www.lundanorte.gov.ao/",
+    "reason": "Prior research recorded this alternate hostname as unsuccessful; current canonical provincial route was available through indexed results."
   }
 ]

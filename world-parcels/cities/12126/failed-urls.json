@@ -1,5 +1,30 @@
 [
   {
-    "url": "https://giscloud.taichung.gov.tw/dashboard/getSummary.cfm?type=WMS"
+    "url": "https://giscloud.taichung.gov.tw/dashboard/getSummary.cfm?type=WMS",
+    "reason": "The page was reachable and identified the public cadastral WMS layer, but WMS is raster map imagery/metadata and did not provide a parcel polygon response; it is not used as the candidate geometry endpoint."
+  },
+  {
+    "url": "https://lohas.taichung.gov.tw/webgis/index.html",
+    "reason": "Anonymous fetch timed out after 20 seconds before viewer configuration could be inspected; the alternate gismap.taichung.gov.tw viewer was reachable."
+  },
+  {
+    "url": "https://wfs.nlsc.gov.tw/WFS?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetCapabilities",
+    "reason": "Direct anonymous probe failed DNS resolution for wfs.nlsc.gov.tw; no WFS response was observed. Official NLSC documentation indicates cadastral WFS access may require application."
+  },
+  {
+    "url": "https://gismap.taichung.gov.tw/address/CFM/locate_land.cfm",
+    "reason": "The exact-ID test payload key_no=08113500010000 returned HTTP 200 with an empty FeatureCollection. The same endpoint returned positive parcel polygons for four other Taichung section keys, so this is an ID-level miss, not an endpoint failure."
+  },
+  {
+    "url": "https://giscloud.taichung.gov.tw/embed/webapi.cfm",
+    "reason": "Current public-viewer SPQUERY attempt for G97_B_LNPAR_P at the transformed WUP point returned HTTP 200 JSON code 002 stating that the current host/IP was not authorized for the WebAPI; no polygon was obtained and no access control was bypassed."
+  },
+  {
+    "url": "https://gismap.taichung.gov.tw/gismap/CFM/locate_land.cfm",
+    "reason": "Current POST requests key_no=04075500010000, 04075500020000, 04075500100000, 05000300010000, and 05100000100000 returned empty FeatureCollections. These are parcel-ID misses, not endpoint failure; positive responses were obtained from 05100000010000, 05101800010000, and 01005800010000."
+  },
+  {
+    "url": "https://gismap.taichung.gov.tw/gismap/duckcsv/layermeta.cfm",
+    "reason": "Current POST metadata checks for G97_B_LNPAR_P and 地籍圖 returned an empty DATA array. The catalogue still provided layer name/count evidence, while the working geometry came from the viewer's locate_land.cfm endpoint."
   }
 ]

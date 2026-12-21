@@ -1,5 +1,55 @@
 [
   {
-    "url": "https://service.gov.krd/ar/service/moj-01-ar"
+    "url": "https://service.gov.krd/ar/service/moj-01-ar",
+    "reason": "Prior queue failure was recorded for this KRG Ministry of Justice service URL; the current ordinary curl request returned HTTP 403. Search-indexed page text confirms an identity-mediated registration-copy procedure, but no anonymous geometry route was available."
+  },
+  {
+    "url": "https://services.gov.krd/en/service/moj-09-en",
+    "reason": "Current ordinary curl request returned HTTP 403. The official indexed page was still reviewable and documents owner/attorney boundary demarcation, not a public parcel API. No retry was made after the 403."
+  },
+  {
+    "url": "https://services.gov.krd/ku/service/moj-19-ku",
+    "reason": "Current ordinary curl request returned HTTP 403. The official indexed page was still reviewable and documents Duhok parcel-separation processing, not anonymous parcel geometry. No retry was made after the 403."
+  },
+  {
+    "url": "https://krso.gov.krd/en/statistics/map",
+    "reason": "Current ordinary curl request returned HTTP 403. Official indexed content exposes administrative/thematic GIS material but no cadastral parcel layer. No retry was made after the 403."
+  },
+  {
+    "url": "https://krso.gov.krd/ku/statistics/%D9%86%D9%87-%D8%AE%D8%B4%D9%87-%D8%B3%D8%A7%D8%B2%D9%89",
+    "reason": "Current ordinary curl request returned HTTP 403. The official Kurdish page was reviewable through indexed content and lists only administrative boundaries and land-use/land-cover material. No retry was made after the 403."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://duhok.gov.krd/",
+    "reason": "Current ordinary curl request returned HTTP 403. The indexed official landing page says the Duhok Government website is coming soon and exposes no parcel service. No retry was made after the 403."
+  },
+  {
+    "url": "https://krso.gov.krd/content/upload/1/root/krso-kurdish-technical-report-13-12-2023-%281%29-compressed.pdf",
+    "reason": "The official KRSO download link was discovered, but the web retrieval tool refused the 20,773,987-byte response. Indexed page content identifies it as land-use/land-cover material, not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/Services.aspx?m=d24f0c1a-6ed8-4185-839d-aec82744694a"
+  },
+  {
+    "url": "https://web.uoz.edu.krd/rsgis/gis_projects/"
+  },
+  {
+    "url": "https://services8.arcgis.com/z51B3N9zmm7sQ70x/ArcGIS/rest/services/Altas/FeatureServer/12"
+  },
+  {
+    "url": "https://www.moj.gov.iq/view.9289/"
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/40227/10049/cat"
+  },
+  {
+    "url": "https://gisgp.com/boundaries/iraq/duhok"
+  },
+  {
+    "url": "https://web.uoz.edu.krd/rsgis/services/12/"
   }
 ]

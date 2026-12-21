@@ -7,5 +7,60 @@
   },
   {
     "url": "https://zwfw-new.hunan.gov.cn/onething/v3/bszn.jsp?param=f5c242c1143e6d1dba1267f695bde74e_96304a05189e0911912b6bcc15b811fbdf896a47d1d6a94241e6f8e5d3e0f0b952b3cc5a4a79b615a65a280ac444f345f4b63fbfa6f787eb7fe2369b356a51b9a5e0732dd1c0437574457fd9cd837b337e830af7af8eb82668c1efd3fa6b214414ac42745e8f08029c3626a0a29d22dc462a270435cf75467d3b5b552496fc83999bcb7cc55cde040dd8bd133895bed6594f3ba71881629dc79fa354816c5241c126a3d9a9dd7698a6b68a9e972651f8ba6fcd160833e27e05ea91b7e40a6a61d2d2fc80f00d0cd1d902ade1e1f4acfe16368075f5414694"
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/ZHUZHOU/LILING/portal/resources/index.html",
+    "reason": "HTTPS request timed out and the viewer page was inaccessible; no service list or parcel geometry."
+  },
+  {
+    "url": "http://hunan.tianditu.gov.cn/ZHUZHOU/LILING/portal/resources/index.html",
+    "reason": "HTTP request timed out; no alternate public service response."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/ZHUZHOU/LILING/portal/map/index.html",
+    "reason": "Web fetch was inaccessible; no viewer JavaScript/configuration or parcel query route."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/ZHUZHOU/LILING/portal/services/index.html",
+    "reason": "Web fetch was inaccessible; no service catalogue or parcel layer metadata."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/iserver/services/map-tdt/rest/maps/vec",
+    "reason": "Documented generic vector-basemap route timed out; not a parcel response."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/iserver/services/map-HNPOI/rest/maps/HNPOI",
+    "reason": "HTTP 404; generic POI route, not a parcel response."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/subApp/resources/index.html",
+    "reason": "Provincial shared/open resources route timed out; no parcel dataset."
+  },
+  {
+    "url": "https://www.liling.gov.cn/",
+    "reason": "Municipal homepage connection reset or timed out over HTTP/HTTPS; no parcel route could be followed."
+  },
+  {
+    "url": "https://liling.gov.cn/",
+    "reason": "Bare-domain HTTPS request timed out; no parcel route could be followed."
+  },
+  {
+    "url": "https://zwfw-new.hunan.gov.cn/hnzwfw/portal/WCcByBF0QjqavaDWE5rr7w/index.html",
+    "reason": "Shell request timed out; indexed page is a registration query/procedure page and yielded no parcel geometry."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/public/topWeb.html"
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/ZHUZHOU/LILING/"
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/portal/map/index.html"
+  },
+  {
+    "url": "https://zwfw-new.hunan.gov.cn/onething/service/generalinfo.jsp?areacode=430281999000&orgId=&pager.desc=true&pager.offset=12&word="
+  },
+  {
+    "url": "https://zrzyt.hunan.gov.cn/xxgk/gzdt/sxxx/202504/t20250425_33654798.html"
   }
 ]

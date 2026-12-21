@@ -1,26 +1,38 @@
 [
   {
-    "url": "https://www.tkgm.gov.tr/sanliurfa-bm/bagli-mudurlukler/sanliurfa-kadastro-mudurlugu"
+    "url": "https://www.tkgm.gov.tr/sanliurfa-bm/bagli-mudurlukler/sanliurfa-kadastro-mudurlugu",
+    "reason": "Supplied prior unsuccessful URL; current web search identified the official custodian page, but the known TKGM provider was not retried as a new source."
   },
   {
-    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama"
+    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama",
+    "reason": "Supplied prior unsuccessful URL; current official page was used as national-purpose context only and the known TKGM provider was excluded from new-source probing."
   },
   {
-    "url": "https://www.sanliurfa.bel.tr/"
+    "url": "https://www.sanliurfa.bel.tr/",
+    "reason": "Supplied prior unsuccessful URL; the current canonical no-www municipal homepage returned HTTP 200, so the old failure was treated as route-specific."
   },
   {
-    "url": "https://keos.sanliurfa.bel.tr/keos/"
+    "url": "https://keos.sanliurfa.bel.tr/keos/",
+    "reason": "Supplied prior unsuccessful URL; the current GET returned HTTP 200 and exposed the live viewer configuration."
   },
   {
-    "url": "https://keos.sanliurfa.bel.tr/imardurumu/"
+    "url": "https://keos.sanliurfa.bel.tr/imardurumu/",
+    "reason": "Supplied prior unsuccessful URL; the current web fetch returned the municipal e-İmar page, but no geometry was retained from that route."
   },
   {
-    "url": "https://parselsorgu.tkgm.gov.tr/"
+    "url": "https://parselsorgu.tkgm.gov.tr/",
+    "reason": "Supplied prior unsuccessful URL; known TKGM provider excluded from new-source probing."
   },
   {
-    "url": "https://parselsorguv2.tkgm.gov.tr/"
+    "url": "https://parselsorguv2.tkgm.gov.tr/",
+    "reason": "Supplied prior unsuccessful URL; known TKGM provider excluded from new-source probing."
   },
   {
-    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/"
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/",
+    "reason": "Supplied prior unsuccessful URL; known TKGM provider excluded from new-source probing."
+  },
+  {
+    "url": "https://bulutkbs.gov.tr/Rehber/",
+    "reason": "Official municipal homepage link; current web fetch timed out. No parcel-vector service was inferred from the unavailable route; the separate keos NetGIS route was used."
   }
 ]

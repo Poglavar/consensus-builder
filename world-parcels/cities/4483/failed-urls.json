@@ -1,5 +1,62 @@
 [
   {
     "url": "https://gisbhunaksha.punjab.gov.in/"
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WMS?service=WMS&request=GetCapabilities",
+    "reason": "HTTP 500 with empty body; no capabilities document."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WFS?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404 Bhu-Naksha error page; no WFS service."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404 Bhu-Naksha error page; no public GeoServer WFS route."
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WMS?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=PLOT_LIST&QUERY_LAYERS=PLOT_LIST&INFO_FORMAT=application/json&SRS=EPSG:32643&BBOX=488040.8229,3493570.509,488104.526,3493609.065&WIDTH=512&HEIGHT=512&X=256&Y=256&state=03&gis_code=0201701109537568&plot_id=h2tzAILOQI-nmA1p8gxzzA",
+    "reason": "HTTP 200 but response content-type was image/png rather than feature JSON; no vector geometry was obtained."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_pb_03_43/FeatureServer/0?f=pjson",
+    "reason": "HTTP 499 ArcGIS Token Required."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_pb_03_43/FeatureServer/0/query?where=1%3D1&geometry=489131.62%2C3498428.91&geometryType=esriGeometryPoint&inSR=32643&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 499 ArcGIS Token Required; no point hit/no-hit conclusion."
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_pb_03_43/FeatureServer/0/query"
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/WMS"
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/index.jsp"
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/rest/Levels/ListsAfterLevel"
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/rest/MapInfo/getVVVVExtentGeoref"
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/rest/MapInfo/getPlotAtXY"
+  },
+  {
+    "url": "https://gisbhunaksha.punjab.gov.in/ScalarDatahandler"
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/NakshaPortal/main.js"
+  },
+  {
+    "url": "https://jamabandi.punjab.gov.in/CadastralMap.aspx"
+  },
+  {
+    "url": "https://amritsar.nic.in/fard-online/"
+  },
+  {
+    "url": "https://nakshagis.dolr.gov.in/utm4243/rest/services/Naksha_43/Naksha_pb_03_43/FeatureServer/0"
   }
 ]

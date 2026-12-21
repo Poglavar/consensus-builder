@@ -1,14 +1,107 @@
 [
   {
-    "url": "https://dichvucong.nghean.gov.vn/trang-chu/tra-cuu/chi-tiet-thu-tuc?ma-thu-tuc=50203"
+    "url": "https://dichvucong.nghean.gov.vn/trang-chu/tra-cuu/chi-tiet-thu-tuc?ma-thu-tuc=50203",
+    "reason": "Prior supplied parcel-source failure; current page is now reachable but is procedure-only and has no anonymous polygon endpoint."
   },
   {
-    "url": "https://dosm.vnsdi.gov.vn/"
+    "url": "https://dosm.vnsdi.gov.vn/",
+    "reason": "Prior supplied route; old national portal does not provide a verified anonymous Vinh polygon response."
   },
   {
-    "url": "https://dt-authen.mplis.gov.vn/"
+    "url": "https://dt-authen.mplis.gov.vn/",
+    "reason": "Prior supplied authentication route; no anonymous parcel geometry."
   },
   {
-    "url": "https://vinh.nghean.gov.vn/"
+    "url": "https://vinh.nghean.gov.vn/",
+    "reason": "Prior supplied city route; no verified public parcel service was established from it."
+  },
+  {
+    "url": "https://tnmt.nghean.gov.vn/",
+    "reason": "Current request redirected to /NotActive.htm and then returned HTTP 404; no parcel service."
+  },
+  {
+    "url": "https://cloud.gmap.vn/docs/",
+    "reason": "First-party documentation route returned HTTP 503. The parcel endpoint was separately identified from the current public playground JavaScript and was probed successfully with empty Vinh results."
+  },
+  {
+    "url": "https://vn2000.vn/api/thongtindiachinh?vido=18.6850994827433&kinhdo=105.680967248425",
+    "reason": "Provider-documented cadastral route failed DNS resolution within the bounded timeout; no retry beyond the transient-failure limit."
+  },
+  {
+    "url": "https://vn2000.vn/api/locationinfo?lat=18.6850994827433&lng=105.680967248425",
+    "reason": "Provider-documented alternate route failed TLS certificate verification. No source-specific certificate exception was authorized or used."
+  },
+  {
+    "url": "https://gis.vn/api/thongtindiachinh?vido=18.6850994827433&kinhdo=105.680967248425",
+    "reason": "Alternate host/path returned HTTP 404; it is not the documented canonical service."
+  },
+  {
+    "url": "https://gis.vn/api/locationinfo?lat=18.6850994827433&lng=105.680967248425",
+    "reason": "Alternate host/path returned HTTP 404; it is not the documented canonical service."
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/apisdi/api/getToken",
+    "reason": "Initial no-body POST returned HTTP 411 Length Required; the corrected Content-Length: 0 request returned HTTP 200 with an empty token and no parcel access."
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/apisdi/api/Values?urlportal=https://vnsdi.mae.gov.vn",
+    "reason": "National API probe returned HTTP 500; no cadastral feature response."
+  },
+  {
+    "url": "https://cloud.gmap.vn/hasura/api/rest/gql/property/parcel/get-parcel-by-lat-lon"
+  },
+  {
+    "url": "https://vn2000.vn/api/thongtindiachinh"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/apisdi"
+  },
+  {
+    "url": "https://www.vpdkna.com/"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/assets/config-dosm.json"
+  },
+  {
+    "url": "https://cloud.gmap.vn/data/samples/parcel.json"
+  },
+  {
+    "url": "https://gis.vn/api"
+  },
+  {
+    "url": "https://motcua.nghean.gov.vn/kiosk/chi-tiet/chi-tiet-thu-tuc?ma-thu-tuc=50173&mcq="
+  },
+  {
+    "url": "https://data.nghean.gov.vn/"
+  },
+  {
+    "url": "https://tienphongtf.com/products/land-management"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/infomation"
+  },
+  {
+    "url": "https://vnsdi.mae.gov.vn/apisdi/api/Values"
+  },
+  {
+    "url": "https://dla.mplis.gov.vn/"
+  },
+  {
+    "url": "https://dt.mplis.gov.vn/dc/Helps/guides/CungCapThongTin/HoSoDiaChinh.html"
+  },
+  {
+    "url": "https://dichvucong.monre.gov.vn/pages/ChiTietDichVuTrucTuyen.aspx?dv=67"
+  },
+  {
+    "url": "https://cloud.gmap.vn/en/data/"
+  },
+  {
+    "url": "https://cloud.gmap.vn/playground/"
+  },
+  {
+    "url": "https://sodo.gis.vn/"
   }
 ]

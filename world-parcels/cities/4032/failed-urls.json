@@ -4,12 +4,27 @@
     "reason": "502"
   },
   {
-    "url": "https://www.tkgm.gov.tr/kurumsal/organizasyon-yapisi/tasra-teskilati"
+    "url": "https://www.tkgm.gov.tr/kurumsal/organizasyon-yapisi/tasra-teskilati",
+    "reason": "Supplied prior unsuccessful route; current national context was checked without treating the old failure as absence evidence."
   },
   {
-    "url": "https://sakarya.bel.tr/tr/Harita"
+    "url": "https://sakarya.bel.tr/tr/Harita",
+    "reason": "Supplied prior unsuccessful route; current official Kent Rehberi route was used instead."
   },
   {
-    "url": "https://sakarya.bel.tr/trtemap-index.xml/Mudurluk/harita-sube-mudurlugu/19"
+    "url": "https://sakarya.bel.tr/trtemap-index.xml/Mudurluk/harita-sube-mudurlugu/19",
+    "reason": "Supplied prior unsuccessful route; current official Kent Rehberi route was used instead."
+  },
+  {
+    "url": "https://sbbpublicapi.sakarya.bel.tr/api/v1/",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoserver.sakarya.bel.tr/geoserver/PLAN/wms?service=WMS&request=GetCapabilities",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://sbbpublicapi.sakarya.bel.tr/api/v1/CityGuide/Common/GetTkgmDistrictsWithLocation",
+    "reason": "HTTP 404; current viewer configuration uses singular GetTkgmDistrictWithLocation."
   }
 ]

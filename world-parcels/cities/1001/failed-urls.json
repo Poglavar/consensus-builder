@@ -1,5 +1,9 @@
 [
   {
-    "url": "https://www.city.kitakyushu.lg.jp/contents/05300015.html"
+    "url": "https://www.city.kitakyushu.lg.jp/contents/05300015.html",
+    "reason": "Retained prior failed parcel-source route. The page is now readable and documents cadastral surveying, but it is explanatory only and does not expose a downloadable/queryable parcel polygon service."
+  },
+  {
+    "url": "https://gsic-opendata.s3.ap-northeast-1.amazonaws.com/aigid/aigid-moj/2026/40/aigid-moj-40105/40105_%E5%8C%97%E4%B9%9D%E5%B7%9E%E5%B8%82%E6%88%B8%E7%95%91%E5%8C%BA_%E5%85%AC%E5%85%B1%E5%BA%A7%E6%A8%992%E7%B3%BB_%E7%AD%86R_2026.geojson"
   }
 ]

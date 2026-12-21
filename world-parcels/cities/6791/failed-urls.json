@@ -1,8 +1,48 @@
 [
   {
-    "url": "https://astrgorod.ru/podrazdeleniya/upravlenie-rosreestra-po-astrahanskoy-oblasti-informiruet-0"
+    "url": "https://astrgorod.ru/podrazdeleniya/upravlenie-rosreestra-po-astrahanskoy-oblasti-informiruet-0",
+    "reason": "Prior queue URL was checked as current official guidance; it has no parcel-vector endpoint, so no actionable source was obtained."
   },
   {
-    "url": "https://nspd.gov.ru/"
+    "url": "https://nspd.gov.ru/",
+    "reason": "Prior failed URL; root was not repeatedly retried. Current /map and direct parcel API were tested instead."
+  },
+  {
+    "url": "https://nigic.ru/",
+    "reason": "503"
+  },
+  {
+    "url": "http://nigic.ru/",
+    "reason": "503"
+  },
+  {
+    "url": "http://astrakhan.bgp.rekod.ru/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=30%3A12%3A010297%3A213",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://nspd.gov.ru/map",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/api/features/1?text=30%3A12%3A010297%3A213&limit=12&tolerance=4",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/api/features/1/30:12:010297:213",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://pkk5.rosreestr.ru/api/features/1?text=30%3A12%3A010297%3A213&limit=12&tolerance=4",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://apk.geosamara.ru/wfs12?request=GetFeature&typeNames=geosmr:AS_1_1121"
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal"
   }
 ]

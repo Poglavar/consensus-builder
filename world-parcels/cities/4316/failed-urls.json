@@ -1,17 +1,26 @@
 [
   {
-    "url": "https://www.inspire.niedersachsen.de/doorman/noauth/alkis-dls-cp?REQUEST=GetCapabilities&SERVICE=WFS"
+    "url": "https://www.inspire.niedersachsen.de/doorman/noauth/alkis-dls-cp?REQUEST=GetCapabilities&SERVICE=WFS",
+    "reason": "Historical failed URL supplied by the queue. Current recheck at the same service succeeded with HTTP 200 and a WFS 2.0.0 capabilities document. The old failure is retained as history, not treated as a current blocker."
   },
   {
-    "url": "https://www.hannover.de/Service/Presse-Medien/Landeshauptstadt-Hannover/Stadtkarte-1-1000-SKH1000"
+    "url": "https://www.hannover.de/Service/Presse-Medien/Landeshauptstadt-Hannover/Stadtkarte-1-1000-SKH1000",
+    "reason": "Historical non-canonical Hannover page URL supplied by the queue. Current canonical SKH1000 page was found and opened successfully."
   },
   {
-    "url": "https://numis.niedersachsen.de/trefferanzeige?docuuid=d5b05158-fd60-4749-9913-4d4afa85986b"
+    "url": "https://numis.niedersachsen.de/trefferanzeige?docuuid=d5b05158-fd60-4749-9913-4d4afa85986b",
+    "reason": "Historical NUMIS URL supplied by the queue. Current page is live and confirms the LGLN cadastral-parcel WFS."
   },
   {
-    "url": "https://www.inspire.niedersachsen.de/doorman/noauth/alkis-dls-cp?SERVICE=WFS&VERSION=2.0.0&REQUEST=DescribeFeatureType&TYPENAMES=cp%3ACadastralParcel"
+    "url": "https://www.inspire.niedersachsen.de/doorman/noauth/alkis-dls-cp?SERVICE=WFS&VERSION=2.0.0&REQUEST=DescribeFeatureType&TYPENAMES=cp%3ACadastralParcel",
+    "reason": "Historical failed DescribeFeatureType request supplied by the queue. Current recheck succeeded with HTTP 200 and returned the exact case-sensitive schema, including nationalCadastralReference and geometry."
   },
   {
-    "url": "https://www.inspire.niedersachsen.de/doorman/noauth/alkis-dls-cp?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=cp%3ACadastralParcel&BBOX=9.7540%2C52.3779%2C9.7542%2C52.3781%2Curn%3Aogc%3Adef%3Acrs%3AOGC%3A%3ACRS84"
+    "url": "https://www.inspire.niedersachsen.de/doorman/noauth/alkis-dls-cp?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=cp%3ACadastralParcel&BBOX=9.7540%2C52.3779%2C9.7542%2C52.3781%2Curn%3Aogc%3Adef%3Acrs%3AOGC%3A%3ACRS84",
+    "reason": "Historical failed exact-point WGS84/CRS84 request supplied by the queue. It was not retried verbatim; the corrected native EPSG:25832 bounded request returned three Polygon parcels, so the prior result is not evidence of absent Hannover coverage."
+  },
+  {
+    "url": "https://www.inspire.niedersachsen.de/doorman/noauth/alkis-dls-cp",
+    "reason": "Temporary publisher maintenance at the receipt endpoint. Fresh capabilities, schema, native EPSG:25832 bbox and two native RESOURCEID reads all returned HTTP 303 to the publisher maintenance page, then HTTP 200 text/html stating the service is temporarily unavailable for maintenance. No usable GML parcels were returned. The production adapter rejects these redirects and actually raises HTTP-status 502 parcel-source-unavailable on both independent exact reads. Qualification exactIds/stableGeometr"
   }
 ]

@@ -1,1 +1,48 @@
-[]
+[
+  {
+    "url": "https://lahoredivision.punjab.gov.pk/system/files/District%20Lahore%20-%20TehsilRaiwind.jpg",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://excise.punjab.gov.pk/gis",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://116.0.52.52:86/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://uiptlive2.urbanunit.gov.pk:8019/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://lahore.punjab.gov.pk/node/3948"
+  },
+  {
+    "url": "https://www.punjab-zameen.gov.pk/assets/documents/procurement/archproc/Bid_Doc_PrintingSolution.pdf"
+  },
+  {
+    "url": "https://punjab-zameen.gov.pk/"
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/"
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/"
+  },
+  {
+    "url": "https://nsdi.gov.pk/"
+  },
+  {
+    "url": "https://services5.arcgis.com/sjP4Ugu5s0dZWLjd/ArcGIS/rest/services/Pakistan_Administrative_district_boundary_Punjab/FeatureServer"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer"
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/SiteImage/Tender/rfp_cadastral_mapping.pdf"
+  },
+  {
+    "url": "https://lis.pulse.gop.pk/"
+  }
+]

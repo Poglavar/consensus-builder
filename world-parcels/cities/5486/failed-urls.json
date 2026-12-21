@@ -1,14 +1,50 @@
 [
   {
-    "url": "https://baotou.gov.cn/zfxxgk/fdzdgknr/fd_xzgfxwj/zhzw/202510/t20251002_662243.html"
+    "url": "https://baotou.gov.cn/zfxxgk/fdzdgknr/fd_xzgfxwj/zhzw/202510/t20251002_662243.html",
+    "reason": "Prior unsuccessful parcel-source URL supplied in the queue context; not retried."
   },
   {
-    "url": "https://zfhcxjsj.baotou.gov.cn/ywdt/ywdt_tzgg/202606/t20260630_932945.html"
+    "url": "https://zfhcxjsj.baotou.gov.cn/ywdt/ywdt_tzgg/202606/t20260630_932945.html",
+    "reason": "Prior unsuccessful parcel-source URL supplied in the queue context; not retried."
   },
   {
-    "url": "https://zrzyj.baotou.gov.cn/zwgk/fdzdgknr/jgjj/jsdw/202509/t20250928_594817.html"
+    "url": "https://zrzyj.baotou.gov.cn/zwgk/fdzdgknr/jgjj/jsdw/202509/t20250928_594817.html",
+    "reason": "Prior unsuccessful parcel-source URL supplied in the queue context; official page was found by current search, but it contains custodian prose and no public parcel endpoint."
   },
   {
-    "url": "https://zrzyj.baotou.gov.cn/gzdt/yshj/202509/t20250930_611049.html"
+    "url": "https://zrzyj.baotou.gov.cn/gzdt/yshj/202509/t20250930_611049.html",
+    "reason": "Prior unsuccessful parcel-source URL supplied in the queue context; official page was found by current search, but it documents Tianditu map browsing without parcel features."
+  },
+  {
+    "url": "https://baotou.tianditu.gov.cn/",
+    "reason": "DNS resolution failure; no city-specific host resolved."
+  },
+  {
+    "url": "https://nmg.tianditu.gov.cn/",
+    "reason": "DNS resolution failure; no abbreviated regional host resolved."
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/adf-gis-server/appcatalog/tree",
+    "reason": "HTTP 404 JSON; current public catalogue route was not available anonymously."
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/adf-gis-server/config/indexlayers/list?keyword=",
+    "reason": "HTTP 404 JSON; current public index-layer route was not available anonymously."
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/catalog/browse/default",
+    "reason": "HTTP 404 JSON; route was not available and the documented operation is a state-changing PUT, which was not attempted."
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/resources/base/list/new.do",
+    "reason": "HTTP 404 JSON; resource-list route was not available under the current public API prefix."
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/mapconfig/findMapQueryConfig.json",
+    "reason": "HTTP 550 with JSON body reporting server status 500; no query-layer configuration returned."
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/baotou/portal/",
+    "reason": "Anonymous GET timed out after 20 seconds with no response body; no retry was made after the city-node timeout."
   }
 ]

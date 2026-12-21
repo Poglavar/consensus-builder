@@ -1,5 +1,26 @@
 [
   {
-    "url": "https://bhumi.atrbpn.go.id/bantuan/peta"
+    "url": "https://bhumi.atrbpn.go.id/bantuan/peta",
+    "reason": "Supplied prior failed URL; not retried because current /peta and layer catalog were checked instead."
+  },
+  {
+    "url": "https://sapeta.jabarprov.go.id/maps?search=tanah&openCatalog=true",
+    "reason": "403"
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/ows",
+    "reason": "403"
+  },
+  {
+    "url": "https://data.purwakartakab.go.id/peta",
+    "reason": "TLS certificate verification failed because the server certificate is expired; no certificate exception or TLS bypass was authorized. Indexed page review listed non-cadastral layers."
+  },
+  {
+    "url": "https://tanahair.indonesia.go.id/sdi/api/3/action/package_search?q=Purwakarta&rows=100",
+    "reason": "Anonymous HTTPS request timed out after 20 seconds with no response; indexed results were thematic soil/planning data, not cadastral parcels."
+  },
+  {
+    "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=umum%3APersil&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=107.4514497353%2C-6.5384034541%2C107.4614497353%2C-6.5284034541%2CEPSG%3A4326&propertyName=nib",
+    "reason": "HTTP 403 nginx HTML on bounded Purwakarta request; no geometry or safe ID. Repeated 403 routes were not retried."
   }
 ]

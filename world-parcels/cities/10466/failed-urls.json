@@ -2,5 +2,71 @@
   {
     "url": "https://www.zzszq.gov.cn/",
     "reason": "connection failed in research environment"
+  },
+  {
+    "url": "https://szrzyhghj.zaozhuang.gov.cn/",
+    "reason": "Current Zaozhuang Natural Resources and Planning Bureau host failed to connect in the bounded request."
+  },
+  {
+    "url": "https://www.zzgtzy.gov.cn/",
+    "reason": "Legacy Zaozhuang natural-resources host did not resolve."
+  },
+  {
+    "url": "https://zzzwfw.sd.gov.cn/zz/department/departmentHall/departmentHallInfo?id=ZZ370400GT",
+    "reason": "Official service-hall route failed to connect in the bounded request; no parcel service configuration was returned."
+  },
+  {
+    "url": "http://zzdata.sd.gov.cn/",
+    "reason": "Zaozhuang open-data host returned HTTP 403."
+  },
+  {
+    "url": "https://zzdata.sd.gov.cn/",
+    "reason": "HTTPS request to the Zaozhuang open-data host timed out."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/resource/noLogin/lastUpdateServiceList",
+    "reason": "Public endpoint returned HTTP-level JSON status 500 (操作失败，请稍后重试); it exposed no service record or geometry."
+  },
+  {
+    "url": "https://shandong.tianditu.gov.cn/",
+    "reason": "TLS verification failed because the certificate key was too weak; no source-specific certificate exception was authorized or used."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "National TianDiTu root returned HTTP 418 from the research environment."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "Bounded national discovery request timed out/DNS-failed before a page or service configuration was returned."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/qd_zd?type=wfs&service=wfs&request=getfeature&tk=7eb93a0aa23e344bb537e03027ed269d&version=1.0.0&srsname=EPSG%3A4490&typeName=wsqd_zd%3ADLk_FJlbUUYKWhyvHFZTmM&outputFormat=application%2Fjson&CQL_FILTER=INTERSECTS(shape%2CPOINT(117.543919330528%2034.862914136582))",
+    "reason": "HTTP 200 XML ServiceException: backend referenced unavailable column xzqdm; no parcel geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/qd_zd?type=wfs&service=wfs&request=getfeature&tk=7eb93a0aa23e344bb537e03027ed269d&version=1.0.0&srsname=EPSG%3A4490&typeName=wsqd_zd%3ADLk_FJlbUUYKWhyvHFZTmM&outputFormat=application%2Fjson&propertyName=bdcdyh%2Cshape&maxFeatures=3&bbox=117.493919330528%2C34.812914136582%2C117.593919330528%2C34.912914136582%2CEPSG%3A4490",
+    "reason": "HTTP 200 XML ServiceException: backend referenced unavailable column bdcdyh; no parcel geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn:8091/arcgis/rest/services/DJ/sd_qdzd/MapServer?f=pjson",
+    "reason": "Official alternate Qingdao parcel route timed out after bounded request."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/Config_url.v002.js",
+    "reason": "Old SDMap configuration path returned HTTP 404; current viewer config is on the lbs.sdmap.gov.cn host."
+  },
+  {
+    "url": "http://ywtb.dnr.shandong.gov.cn:8085/pubApply/pubSys/sysConfig",
+    "reason": "HTTP 200 returned the application HTML shell, not a public parcel-vector JSON configuration."
+  },
+  {
+    "url": "https://ywtb.dnr.shandong.gov.cn:8085/loginType",
+    "reason": "HTTPS on the HTTP application port failed with a TLS wrong-version error; HTTP shell route was checked instead."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/qd_zd"
+  },
+  {
+    "url": "http://ywtb.dnr.shandong.gov.cn:8085/loginType"
   }
 ]

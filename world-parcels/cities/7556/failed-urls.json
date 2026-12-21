@@ -1,5 +1,10 @@
 [
   {
-    "url": "https://barnaul-zem.ru/"
+    "url": "https://barnaul-zem.ru/",
+    "reason": "Supplied prior failed URL; not retried in this attempt. Historical evidence described it as the local committee site without an anonymous geometry endpoint."
+  },
+  {
+    "url": "https://kk.reestr54.ru/barnaul/",
+    "reason": "First POST attempt returned HTTP 403 because the required same-origin Referer header was omitted. A corrected anonymous POST with Referer and the page-issued CSRF cookie returned HTTP 200 JSON; this is a request-level failure, not a source-wide block."
   }
 ]

@@ -1,8 +1,30 @@
 [
   {
-    "url": "https://www.city.toyohashi.lg.jp/16943.htm"
+    "url": "https://www.city.toyohashi.lg.jp/16943.htm",
+    "reason": "Page is reachable and links the public ちずみる豊橋 GIS, but it does not expose a public cadastral parcel polygon endpoint."
   },
   {
-    "url": "https://www.city.toyohashi.lg.jp/4311.htm"
+    "url": "https://www.city.toyohashi.lg.jp/4311.htm",
+    "reason": "Page is reachable and describes a 地籍図 copy/request procedure; no machine-readable parcel geometry service is exposed."
+  },
+  {
+    "url": "https://www2.wagmap.jp/toyohashi/Portal",
+    "reason": "Municipal portal is reachable, but its listed public themes do not include a cadastral parcel polygon layer."
+  },
+  {
+    "url": "https://www.pref.aichi.jp/soshiki/toshi/chiseki.html",
+    "reason": "Regional page explains cadastral surveying and municipal responsibility but provides no Toyohashi parcel dataset or service endpoint."
+  },
+  {
+    "url": "https://maps.pref.aichi.jp/",
+    "reason": "Regional GIS catalogue was reachable; no concrete Toyohashi cadastral polygon layer or downloadable parcel endpoint was identified."
+  },
+  {
+    "url": "https://www.geospatial.jp/ckan/dataset/houmusyouchizu-2023-1-1136",
+    "reason": "Older Toyohashi MOJ route was metadata/XML-only in the observed listing; it was not used as the polygon source because the newer AIGID package supplied the observed GeoJSON polygons."
+  },
+  {
+    "url": "https://www.geospatial.jp/ckan/dataset/86b44ee1-80d5-462e-8d6d-1ced76476136/resource/d8d5bacf-40d4-4146-90bf-8c5174cb3e72/download/23201__7_r_2025.geojson",
+    "reason": "503"
   }
 ]

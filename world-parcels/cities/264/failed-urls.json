@@ -1,5 +1,46 @@
 [
   {
-    "url": "https://map.nca.by/"
+    "url": "https://map.nca.by/",
+    "reason": "Supplied prior failed URL; current recheck on this run returned HTTP 200 and the viewer was followed successfully."
+  },
+  {
+    "url": "https://gismap.by/",
+    "reason": "403"
+  },
+  {
+    "url": "https://gis.maps.by/arcgis/rest/services?f=pjson",
+    "reason": "404"
+  },
+  {
+    "url": "https://map.nca.by/api/layer/available",
+    "reason": "401"
+  },
+  {
+    "url": "https://belgeodesy.by/",
+    "reason": "502"
+  },
+  {
+    "url": "https://brest.gismap.by/",
+    "reason": "Connection reset with Incapsula access-denied page."
+  },
+  {
+    "url": "https://brest.gismap.by/arcgis/rest/services?f=pjson",
+    "reason": "Connection reset with Incapsula access-denied page; repeated probing stopped."
+  },
+  {
+    "url": "https://gomel.gismap.by/arcgis/rest/services?f=pjson",
+    "reason": "20-second timeout with no current response."
+  },
+  {
+    "url": "https://meta.geo.by/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "20-second timeout; corrected official /geoserver/wfs capabilities URL succeeded."
+  },
+  {
+    "url": "https://gisserver.nca.by:8080/geoserver/",
+    "reason": "Connection refused; TLS verification was not disabled."
+  },
+  {
+    "url": "https://nca.by/",
+    "reason": "Landing-page fetch timed out; no parcel service was inferred from the failure."
   }
 ]

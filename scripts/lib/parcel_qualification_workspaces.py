@@ -7,9 +7,11 @@ import json
 import os
 import re
 import shutil
+import ssl
 import subprocess
 import uuid
 import copy
+import fcntl
 from pathlib import Path
 from typing import Any
 
@@ -137,7 +139,10 @@ def _parent_overlay_paths(root: Path, base_revision: str = "HEAD") -> tuple[set[
         root, "diff", "--no-renames", "--name-only", "-z", base_revision).stdout.encode()))
     tracked = {rel for rel in tracked if not _matches_revision(root, rel, base_revision)}
     base_tracked = _tracked_paths(root, base_revision)
-    untracked = {rel for rel in _untracked_paths(root) - base_tracked if _is_allowed_untracked(rel)}
+    applied = root / "tmp/parcel-shared-runtime/applied.json"
+    published = set(json.loads(applied.read_text()).get("files", {})) if applied.is_file() else set()
+    untracked = {rel for rel in _untracked_paths(root) - base_tracked
+                 if _is_allowed_untracked(rel) or rel in published}
     return tracked, untracked
 
 
@@ -237,6 +242,7 @@ def _input_paths(hashes: dict[str, Any]) -> set[str]:
     paths.update(hashes.get("sampleFiles", {}).keys())
     paths.update(hashes.get("receiptEvidenceFiles", {}).keys())
     paths.update(hashes.get("coverageProbeEvidenceFiles", {}).keys())
+    paths.update(hashes.get("integrationInputs", {}).keys())
     return paths
 
 
@@ -308,18 +314,18 @@ def _remap_value(value: Any, parent: Path, child: Path) -> Any:
 
 
 def _ensure_node_modules(parent: Path, child: Path) -> None:
-    source = parent / "backend/node_modules"
-    target = child / "backend/node_modules"
-    if not source.exists():
-        return
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if target.is_symlink():
-        if target.resolve() != source.resolve():
-            raise RuntimeError("workspace backend/node_modules symlink points somewhere unexpected")
-        return
-    if target.exists():
-        raise RuntimeError("workspace backend/node_modules exists and is not the approved symlink")
-    target.symlink_to(source.resolve(), target_is_directory=True)
+    for relative in ("backend/node_modules", "e2e/node_modules"):
+        source, target = parent / relative, child / relative
+        if not source.exists():
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.is_symlink():
+            if target.resolve() != source.resolve():
+                raise RuntimeError(f"workspace {relative} symlink points somewhere unexpected")
+            continue
+        if target.exists():
+            raise RuntimeError(f"workspace {relative} exists and is not the approved symlink")
+        target.symlink_to(source.resolve(), target_is_directory=True)
 
 
 def _write_metadata(path: Path, metadata: dict[str, Any]) -> None:
@@ -334,6 +340,50 @@ def _read_metadata(path: Path) -> dict[str, Any]:
 
 
 def prepare_workspace(root: Path, state_dir: Path, slot: int, city: dict[str, Any],
+                      receipt: dict[str, Any], packet: dict[str, Any],
+                      base_revision: str | None = None) -> dict[str, Any]:
+    """Serialize slot preparation, including recovery after an interrupted owner."""
+    root = Path(root).resolve()
+    state_dir = Path(state_dir)
+    state_dir = (root / state_dir).resolve() if not state_dir.is_absolute() else state_dir.resolve()
+    if slot not in SLOT_IDS:
+        raise ValueError("qualification workspace slot must be 1 or 2")
+    locks = state_dir / "qualification-workspaces"
+    locks.mkdir(parents=True, exist_ok=True)
+    with (locks / f"slot-{slot}.lock").open("a+") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        return _prepare_workspace(root, state_dir, slot, city, receipt, packet, base_revision)
+
+
+def _preserve_interrupted_preparation(root: Path, metadata_path: Path, metadata: dict) -> None:
+    """Preserve partial copies and private files before releasing an owned slot."""
+    run_id = metadata.get("runId", "")
+    if not isinstance(run_id, str) or not re.fullmatch(r"[0-9a-f]{32}", run_id):
+        raise RuntimeError("invalid interrupted preparation identity")
+    child = Path(metadata["root"])
+    branch = metadata["branch"]
+    recovered = child.with_name(f"{child.name}-interrupted-{run_id}")
+    recovered_branch = f"{branch}-interrupted-{run_id}"
+    if child.exists():
+        if recovered.exists() or _git(child, "branch", "--show-current").stdout.strip() != branch:
+            raise RuntimeError("interrupted preparation worktree identity mismatch")
+        _git(root, "worktree", "move", str(child), str(recovered))
+    # The deterministic destination also covers interruption between move and rename.
+    if recovered.exists():
+        actual = _git(recovered, "branch", "--show-current").stdout.strip()
+        if actual == branch:
+            _git(recovered, "branch", "-m", recovered_branch)
+        elif actual != recovered_branch:
+            raise RuntimeError("interrupted preparation branch identity mismatch")
+    elif _git(root, "show-ref", "--verify", f"refs/heads/{branch}", check=False).returncode == 0:
+        _git(root, "branch", "-m", branch, recovered_branch)
+    _write_metadata(metadata_path.with_name(f"interrupted-{run_id}.json"),
+                    {**metadata, "status": "interrupted-preparation", "root": str(recovered),
+                     "branch": recovered_branch})
+    metadata_path.unlink()
+
+
+def _prepare_workspace(root: Path, state_dir: Path, slot: int, city: dict[str, Any],
                       receipt: dict[str, Any], packet: dict[str, Any],
                       base_revision: str | None = None) -> dict[str, Any]:
     """Prepare one persistent private worktree and copy the exact reviewed input set."""
@@ -363,6 +413,17 @@ def prepare_workspace(root: Path, state_dir: Path, slot: int, city: dict[str, An
     tracked_overlay, untracked_overlay = _parent_overlay_paths(root, parent_head)
     run_id = uuid.uuid4().hex
     owned_inputs = {}
+    preparing = {"schemaVersion": 1, "slot": slot, "root": str(child), "branch": branch,
+                 "status": "preparing", "runId": run_id, "parentHead": parent_head,
+                 "cityCode": str(city["cityCode"]), "metadataPath": str(metadata_path)}
+
+    if metadata_path.exists():
+        metadata = _read_metadata(metadata_path)
+        if (metadata.get("slot") != slot or metadata.get("branch") != branch
+                or Path(metadata.get("root", "")).resolve() != child.resolve()):
+            raise RuntimeError("qualification workspace metadata identity mismatch")
+        if metadata.get("status") == "preparing":
+            _preserve_interrupted_preparation(root, metadata_path, metadata)
 
     if metadata_path.exists():
         metadata = _read_metadata(metadata_path)
@@ -385,6 +446,7 @@ def prepare_workspace(root: Path, state_dir: Path, slot: int, city: dict[str, An
         ignored_before = _ignored_snapshot(child)
         parent_paths = tracked_overlay | untracked_overlay | _tracked_paths(root, parent_head)
         _check_path_overlap(parent_paths, ignored)
+        _write_metadata(metadata_path, preparing)
         # Imported worker changes belong to the parent workflow. Reuse resets the
         # finished worktree without creating a permanent rescue archive.
         _git(child, "clean", "-fd")
@@ -399,11 +461,15 @@ def prepare_workspace(root: Path, state_dir: Path, slot: int, city: dict[str, An
         branch_ref = _git(root, "show-ref", "--verify", f"refs/heads/{branch}", check=False)
         if branch_ref.returncode == 0:
             raise RuntimeError("qualification worktree branch exists without owned metadata; refusing reuse")
+        # Persist ownership before Git or copying can leave a partial worktree.
+        _write_metadata(metadata_path, preparing)
         _git(root, "worktree", "add", "-b", branch, str(child), parent_head)
         _apply_parent_overlay(root, child, tracked_overlay, untracked_overlay)
 
     owned_inputs = _copy_inputs(root, child, inputs, owned_inputs)
     _ensure_node_modules(root, child)
+    from parcel_city_knowledge import sync_failed_urls
+    sync_failed_urls(root, child)
     worker_state = child / "tmp/parcel-qualification-jobs" / run_id
     worker_state.mkdir(parents=True, exist_ok=False)
     child_city = _remap_value(city, root, child)
@@ -456,6 +522,58 @@ def finish_workspace(workspace: dict[str, Any]) -> None:
     metadata["finishHead"] = _head(root)
     metadata["status"] = "finished"
     _write_metadata(metadata_path, metadata)
+
+
+def reopen_workspace(workspace: dict[str, Any]) -> None:
+    """Continue the same verified owned city task after an integration failure."""
+    finish_workspace(workspace)
+    path = Path(workspace["metadataPath"])
+    metadata = _read_metadata(path)
+    metadata["status"] = "prepared"
+    _write_metadata(path, metadata)
+
+
+def _public_certificate(root: Path, rel: str) -> bool:
+    """Only bounded, regular X.509 certificates are disposable, never PEM key material."""
+    path, parts = root / rel, Path(rel).parts
+    if (path.suffix.lower() != ".pem" or not rel.startswith(("tmp/", "backend/parcels/certificates/"))
+            or any((root / Path(*parts[:i])).is_symlink() for i in range(1, len(parts) + 1))
+            or not path.is_file() or path.stat().st_size > 64 * 1024):
+        return False
+    try:
+        text = path.read_text(encoding="ascii")
+        if not re.fullmatch(r"\s*(?:-----BEGIN CERTIFICATE-----[A-Za-z0-9+/=\s]+-----END CERTIFICATE-----\s*)+", text):
+            return False
+        ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT).load_verify_locations(cadata=text)
+        return True
+    except (OSError, UnicodeError, ValueError, ssl.SSLError):
+        return False
+
+
+def retain_workspace(workspace: dict[str, Any], reason: str) -> dict[str, Any]:
+    """Release a slot by moving its owned checkout intact; never discard private data."""
+    metadata_path = Path(workspace["metadataPath"])
+    metadata = _read_metadata(metadata_path)
+    if (metadata.get("runId") != workspace.get("runId")
+            or metadata.get("slot") != workspace.get("slot")
+            or Path(metadata.get("root", "")).resolve() != Path(workspace["root"]).resolve()
+            or metadata_path.name != f"slot-{workspace['slot']}.json"):
+        raise RuntimeError("qualification workspace retention identity mismatch")
+    worker_state = Path(workspace["stateDir"]) / "state.json"
+    if worker_state.is_file():
+        for process in _read_metadata(worker_state).get("activeProcesses", []):
+            try:
+                os.kill(int(process["pid"]), 0)
+            except ProcessLookupError:
+                continue
+            raise RuntimeError("qualification worker is still alive; refusing to move its workspace")
+    owner = metadata_path.parent.parent.parent.parent
+    _preserve_interrupted_preparation(owner, metadata_path, metadata)
+    retained_path = metadata_path.with_name(f"interrupted-{metadata['runId']}.json")
+    retained = _read_metadata(retained_path)
+    retained.update(status="cleanup-blocked", reason=reason[:2000])
+    _write_metadata(retained_path, retained)
+    return {"root": retained["root"], "metadataPath": str(retained_path), "runId": retained["runId"]}
 
 
 def discard_workspace(workspace: dict[str, Any]) -> None:
@@ -514,7 +632,7 @@ def discard_workspace(workspace: dict[str, Any]) -> None:
         raise RuntimeError("qualification dependency owner belongs to another repository")
     ignored = _ignored_inventory(root)
     for rel in sorted(ignored):
-        if rel in {"node_modules", "backend/node_modules"}:
+        if rel in {"node_modules", "backend/node_modules", "e2e/node_modules"}:
             link = root / rel
             if (not link.is_symlink()
                     or not (owner / rel).exists()
@@ -536,6 +654,8 @@ def discard_workspace(workspace: dict[str, Any]) -> None:
                 if all(path.is_file() and not path.is_symlink() and path.suffix == ".pyc"
                        for path in files):
                     continue
+        if _public_certificate(root, rel):
+            continue
         if not rel.startswith("tmp/") or _sensitive_path(rel):
             raise RuntimeError(f"unexpected ignored private path prevents workspace discard: {rel}")
 

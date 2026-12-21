@@ -1,8 +1,10 @@
 [
   {
-    "url": "https://t.me/s/yazdshahr/15252"
+    "url": "https://t.me/s/yazdshahr/15252",
+    "reason": "Supplied prior failed URL; not retried because this is a validation-only retry and no prior response evidence is available."
   },
   {
-    "url": "https://esup.yazd.ir/"
+    "url": "https://esup.yazd.ir/",
+    "reason": "Supplied prior failed URL; not retried because this is a validation-only retry and no prior response evidence is available."
   }
 ]

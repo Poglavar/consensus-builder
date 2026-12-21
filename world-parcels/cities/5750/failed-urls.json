@@ -1,14 +1,37 @@
 [
   {
-    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama"
+    "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama",
+    "reason": "Supplied prior unsuccessful route; current page was reviewed for context, but the known TKGM provider was not retried as a new source."
   },
   {
-    "url": "https://www.tkgm.gov.tr/kurumsal/organizasyon-yapisi/tasra-teskilati"
+    "url": "https://www.tkgm.gov.tr/kurumsal/organizasyon-yapisi/tasra-teskilati",
+    "reason": "Supplied prior unsuccessful route; current official search results confirmed Adana Kadastro Müdürlüğü and the route was not retried as a candidate."
   },
   {
     "url": "https://adana.gov.tr/yoneticilerimiz-gorev-dagilimi"
   },
   {
-    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/35.27607428462/37.0133674018056"
+    "url": "https://cbsapi.tkgm.gov.tr/megsiswebapi.v3.1/api/parsel/35.27607428462/37.0133674018056",
+    "reason": "Supplied prior unsuccessful known TKGM point route; excluded by the new-source-only policy and not retried."
+  },
+  {
+    "url": "https://gis-prod-api.csb.gov.tr/trk_cbsgm_std_il_wfs?service=WFS&request=GetCapabilities",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gispya.seyhan.bel.tr/arcgis/rest/services/KENTREHBERI/MapServer/4",
+    "reason": "Normal TLS verification failed because the certificate was expired; the same host/path was tested over public HTTP without disabling TLS."
+  },
+  {
+    "url": "https://keos.seyhan.bel.tr/",
+    "reason": "Official e-Belediye Kent Haritası/E-İmar destination timed out; the linked first-party ArcGIS service remained usable."
+  },
+  {
+    "url": "http://keos.seyhan.bel.tr/",
+    "reason": "HTTP fallback also did not complete within the bounded check."
+  },
+  {
+    "url": "https://adana.gov.tr/yoneticilerimiz-gorev-dagilim",
+    "reason": "Supplied prior unsuccessful route; no parcel service was evidenced there and it was not retried."
   }
 ]
