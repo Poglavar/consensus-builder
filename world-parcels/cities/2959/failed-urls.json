@@ -14,5 +14,117 @@
   {
     "url": "https://rasa.ncc.org.ir/",
     "reason": "DNS failure"
+  },
+  {
+    "url": "https://dorsa.ardabilman.ir/",
+    "reason": "HTTPS connection timed out; no viewer HTML or API configuration."
+  },
+  {
+    "url": "https://ardabilman.ir/",
+    "reason": "HTTPS connection timed out; no public parcel service response."
+  },
+  {
+    "url": "https://ardabil.ir/",
+    "reason": "DNS failure."
+  },
+  {
+    "url": "https://www.ardabil.ir/",
+    "reason": "DNS failure."
+  },
+  {
+    "url": "https://gis.ardabil.ir/",
+    "reason": "DNS failure."
+  },
+  {
+    "url": "https://map.ardabil.ir/",
+    "reason": "DNS failure."
+  },
+  {
+    "url": "https://geoportal.ardabil.ir/",
+    "reason": "DNS failure."
+  },
+  {
+    "url": "http://ardabilman.ir/",
+    "reason": "HTTP connection timed out."
+  },
+  {
+    "url": "http://ardabilman.ir/vehicle",
+    "reason": "HTTP connection timed out."
+  },
+  {
+    "url": "http://dorsa.ardabilman.ir/",
+    "reason": "HTTP connection timed out."
+  },
+  {
+    "url": "http://dorsa.ardabilman.ir/vehicle",
+    "reason": "HTTP connection timed out."
+  },
+  {
+    "url": "http://nserver.ardabilnezam.ir/",
+    "reason": "HTTP connection timed out; no map service response."
+  },
+  {
+    "url": "http://nserver.ardabilnezam.ir/Map",
+    "reason": "HTTP connection timed out; no map service response."
+  },
+  {
+    "url": "http://nserver.ardabilnezam.ir/Map.aspx",
+    "reason": "HTTP connection timed out; no map service response."
+  },
+  {
+    "url": "https://iransdi.ncc.org.ir/",
+    "reason": "DNS failure."
+  },
+  {
+    "url": "https://ncc.gov.ir/",
+    "reason": "TLS verification failed because the certificate was expired; no TLS bypass was authorized."
+  },
+  {
+    "url": "https://ardabil.mrud.ir/",
+    "reason": "DNS failure; no provincial road-and-urban-development parcel route."
+  },
+  {
+    "url": "http://ardabil.mrud.ir/",
+    "reason": "DNS failure; no provincial road-and-urban-development parcel route."
+  },
+  {
+    "url": "https://cadastre.mimt.gov.ir/",
+    "reason": "HTTPS connection timed out; in any event this is mining-rights cadastral data, not ordinary land parcels."
+  },
+  {
+    "url": "https://mcs.mimt.gov.ir/",
+    "reason": "HTTPS connection timed out; in any event this is mining-rights cadastral data, not ordinary land parcels."
+  },
+  {
+    "url": "https://simac.ir/",
+    "reason": "HTTPS connection timed out; the promising property/parcel-management system was not anonymously reachable."
+  },
+  {
+    "url": "http://simac.ir/",
+    "reason": "HTTP connection timed out."
+  },
+  {
+    "url": "https://www.simac.ir/",
+    "reason": "HTTPS connection timed out."
+  },
+  {
+    "url": "https://simacsupport.ir/",
+    "reason": "DNS resolution/connection timed out; no support/configuration route."
+  },
+  {
+    "url": "http://simacsupport.ir/",
+    "reason": "DNS resolution/connection timed out."
+  },
+  {
+    "url": "https://www.simacsupport.ir/",
+    "reason": "DNS failure."
+  },
+  {
+    "url": "https://ardabil.simac.ir/",
+    "reason": "DNS failure; likely tenant hostname did not resolve."
+  },
+  {
+    "url": "http://ostan-ar.ir/",
+    "reason": "DNS resolution timed out on the HTTP route; the HTTPS provincial portal was separately reachable."
   }
 ]

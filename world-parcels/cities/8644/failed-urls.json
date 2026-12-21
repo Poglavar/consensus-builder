@@ -1,11 +1,51 @@
 [
   {
-    "url": "https://haridwar.nic.in/service/land-records/"
+    "url": "https://haridwar.nic.in/service/land-records/",
+    "reason": "Provided queue failed URL; not retried because the current official Hindi district page was reachable and points to the same state land-records service."
   },
   {
     "url": "https://haridwar.nic.in/hi/service/%E0%A4%AD%E0%A5%82%E0%A4%AE%E0%A4%BF-%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A5%89%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A5%8D%E0%A4%B8/"
   },
   {
-    "url": "https://registration.uk.gov.in/"
+    "url": "https://registration.uk.gov.in/",
+    "reason": "Provided queue failed URL; not retried because the current official Stamps GIS and registration pages were inspected separately."
+  },
+  {
+    "url": "https://ebhunaksha.uk.gov.in/",
+    "reason": "Anonymous TLS-verified direct GET timed out after 15 seconds; no viewer HTML/configuration/API response."
+  },
+  {
+    "url": "https://ebhunaksha.uk.gov.in/bhunaksha",
+    "reason": "Anonymous TLS-verified direct GET timed out after 15 seconds; no map response."
+  },
+  {
+    "url": "https://bhunaksha.uk.gov.in/",
+    "reason": "DILRMP-listed legacy host direct GET timed out after 20 seconds."
+  },
+  {
+    "url": "https://bhunaksha.uk.gov.in/05/index.html",
+    "reason": "Prior cohort exact route rechecked with TLS-verified IPv4 GET; timed out after 15 seconds."
+  },
+  {
+    "url": "https://ebhulekh.uk.gov.in/",
+    "reason": "Direct textual-land-records host GET timed out after 25 seconds; no geometry route attempted through it."
+  },
+  {
+    "url": "https://bhulekh.uk.gov.in/",
+    "reason": "Direct legacy textual-land-records host GET timed out after 25 seconds; web retrieval exposed only the RoR interface, not parcel geometry."
+  },
+  {
+    "url": "https://gis.eregistrationukgov.in/CitizenPortal/index.html",
+    "reason": "Current direct GET returned HTTP 404; prior cohort configuration route is no longer present at this path."
+  },
+  {
+    "url": "https://gis.eregistrationukgov.in/CitizenPortal/config.json",
+    "reason": "Current direct GET returned HTTP 404; no current viewer configuration at this path."
+  },
+  {
+    "url": "https://gis.eregistrationukgov.in/server/rest/services/UKSTAMPS/SRO_Circle_Rate_Main_Basemap/MapServer"
+  },
+  {
+    "url": "https://naksha.dolr.gov.in/NakshaPortal/cms_new_theme"
   }
 ]

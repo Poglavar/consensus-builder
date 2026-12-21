@@ -1,11 +1,56 @@
 [
   {
-    "url": "https://zrzy.ankang.gov.cn/Content-2753951.html"
+    "url": "https://zrzy.ankang.gov.cn/Content-2753951.html",
+    "reason": "Queue-supplied prior failed parcel-source URL; not retried because no recorded cause was available to fix and the current Natural Resources Bureau root was checked instead."
   },
   {
-    "url": "https://zrzy.ankang.gov.cn/Content-2721411.html"
+    "url": "https://zrzy.ankang.gov.cn/Content-2721411.html",
+    "reason": "Queue-supplied prior failed parcel-source URL; not retried because no recorded cause was available to fix and the current Natural Resources Bureau root was checked instead."
   },
   {
-    "url": "https://www.ankang.gov.cn/Content-2618353.html"
+    "url": "https://www.ankang.gov.cn/Content-2618353.html",
+    "reason": "Queue-supplied prior failed parcel-source URL; not retried because no recorded cause was available to fix and the current municipal homepage/navigation was checked instead."
+  },
+  {
+    "url": "https://bdc.sxrer.cn/",
+    "reason": "Official property-registration portal host resolved to 61.185.238.244 but timed out on ordinary HTTPS and HTTP requests; no login or access-control bypass attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "National geospatial catalog returned 502 Bad Gateway; its indexed description does not identify public cadastral polygons for Ankang."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "National property-registration query host failed DNS resolution from the research environment."
+  },
+  {
+    "url": "https://www.ankang.gov.cn/"
+  },
+  {
+    "url": "https://zrzy.ankang.gov.cn/Content-2677323.html"
+  },
+  {
+    "url": "https://zrzyt.shaanxi.gov.cn/zrzygz/bdcdj/index_2.html"
+  },
+  {
+    "url": "https://shaanxi.tianditu.gov.cn/portal/"
+  },
+  {
+    "url": "https://shaanxi.tianditu.gov.cn/ServiceSystem/Tile/rest/service/SxImgMap201804/token/TileServer"
+  },
+  {
+    "url": "https://shaanxi.tianditu.gov.cn/ServiceSystem/Tile/rest/service/SxImgMap201708/token/TileServer"
+  },
+  {
+    "url": "https://www.ankang.gov.cn/Node-94819.html"
+  },
+  {
+    "url": "https://zrzy.ankang.gov.cn/"
+  },
+  {
+    "url": "https://shaanxi.tianditu.gov.cn/back/api/res/services/"
+  },
+  {
+    "url": "https://shaanxi.tianditu.gov.cn/ServiceSystem/Tile/rest/service/sxww2022Geo/token/VectorTileServer/styles/default.json"
   }
 ]

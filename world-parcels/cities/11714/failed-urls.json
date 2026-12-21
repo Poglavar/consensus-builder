@@ -10,5 +10,39 @@
   },
   {
     "url": "https://ysqgk.gd.gov.cn/660299/choice"
+  },
+  {
+    "url": "https://www.haifeng.gov.cn/",
+    "reason": "DNS resolution failed in the research environment; no alternative direct Haifeng portal endpoint was discovered."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/geostar/dlst2/geoEntityData?SERVICE=geoEntityData&VERSION=2.1.0&REQUEST=GetCapabilities",
+    "reason": "HTTP 200 XML ServiceExceptionReport: 服务配置错误; no capabilities or parcel schema."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/geostar/dlst2/geoEntityData?SERVICE=geoEntityData&VERSION=2.1.0&REQUEST=getConfigData",
+    "reason": "HTTP 200 XML ServiceExceptionReport: 服务配置错误."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/geostar/dlst2/geoEntityData?SERVICE=geoEntityData&VERSION=2.1.0&REQUEST=GetEntityData",
+    "reason": "HTTP 200 XML ServiceExceptionReport: 服务配置错误 for the exact WUP point request."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/GeoResourceCenter/share/service/list",
+    "reason": "HTTP 200 empty records for Haifeng, Shanwei, 宗地, 地籍, 不动产, and 地理实体 searches; the unfiltered public list had no cadastral service."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj_gkcx/proxyWebService/nature",
+    "reason": "Current request returned HTTP 502 upstream timeout; no login or access-control bypass attempted."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap&typeId=19",
+    "reason": "Current request returned HTTP 502; the webmap root also returned a CloudWAF HTTP 418 block."
+  },
+  {
+    "url": "https://www.shanwei.gov.cn/swsfcj/gkmlpt/content/1/1088/post_1088106.html"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/geostar/dlst2/geoEntityData"
   }
 ]

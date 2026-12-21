@@ -14,5 +14,54 @@
   {
     "url": "https://bhumi.atrbpn.go.id/api/proksi",
     "reason": "405"
+  },
+  {
+    "url": "https://geodatabase.gresikkab.go.id/webgis/main",
+    "reason": "HTTP 403 Cloudflare response to anonymous GET; no bypass attempted."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/7cfa198115d346c8ad7d7e90ed8f91f1/data?f=json",
+    "reason": "HTTP 403 SB_0005: subscription disabled/item data inaccessible; StoryMap metadata and published_data resource were still available."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/3a1f1152789f4e49a464fb947ad05bb0/data?f=json",
+    "reason": "HTTP 403 SB_0005: subscription disabled/item data inaccessible; this was the administrative AoI web map, not a parcel candidate."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/b178c52832e345dba8d4cf9328649523/data?f=json",
+    "reason": "HTTP 403 SB_0005: subscription disabled/item data inaccessible; land-use/RDTR web map, excluded as planning data."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/b3f17d02298143488cf65b092fd8beb3/data?f=json",
+    "reason": "HTTP 403 SB_0005: subscription disabled/item data inaccessible; thematic land-use web map, not treated as cadastral."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/d0284eddba1c48a98546a05c13ef10cf/data?f=json",
+    "reason": "HTTP 403 SB_0005: subscription disabled/item data inaccessible; thematic land-control web map, not treated as cadastral."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/702921eda4664ba583ad3f91395472d5/data?f=json",
+    "reason": "HTTP 403 SB_0005: subscription disabled/item data inaccessible; thematic ownership web map, not treated as a new source."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/654e7cb5fc274080a9186f23bc8d17d2/data?f=json"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/654e7cb5fc274080a9186f23bc8d17d2?f=json"
+  },
+  {
+    "url": "https://mpp.gresikkab.go.id/layanan/info_layanan?loket=TWpZPQ%3D%3D"
+  },
+  {
+    "url": "https://jdih.kemenkoinfra.go.id/cfind/source/files/permen-atrbpn/2021/permen-12-tahun-2021-full.pdf"
+  },
+  {
+    "url": "https://sitrjatim.id/webgis"
+  },
+  {
+    "url": "https://lokageogresik.org/katalog-data.html"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/12"
   }
 ]

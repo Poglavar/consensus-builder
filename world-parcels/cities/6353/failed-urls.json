@@ -8,10 +8,12 @@
     "reason": "unavailable via web open"
   },
   {
-    "url": "https://www.mtpf.gov.et/"
+    "url": "https://www.mtpf.gov.et/",
+    "reason": "Checked as a national/urban-planning lead; no actionable cadastral polygon endpoint was established in the retained evidence."
   },
   {
-    "url": "https://data.gov.et/"
+    "url": "https://data.gov.et/",
+    "reason": "Checked as a national data-portal lead; no actionable cadastral polygon endpoint was established in the retained evidence."
   },
   {
     "url": "https://ethionsdi.gov.et/",

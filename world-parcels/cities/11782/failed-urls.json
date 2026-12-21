@@ -1,5 +1,52 @@
 [
   {
-    "url": "https://www.jinhua.gov.cn/module/download/downfile.jsp?classid=0&filename=238d85601fba404496e624aec4aeb932.pdf"
+    "url": "https://www.jinhua.gov.cn/module/download/downfile.jsp?classid=0&filename=238d85601fba404496e624aec4aeb932.pdf",
+    "reason": "Prior retained failed URL; current indexed result identifies it as a government planning/control-line PDF, not a parcel geometry source; not retried."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/catalog/list.do",
+    "reason": "HTTP 200 JSON authorization failure: 未携带授权参数，非法访问！; no login or bypass attempted."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/resources-server/node/tree/using.do",
+    "reason": "HTTP 200 JSON authorization failure: 未携带授权参数，非法访问！; no login or bypass attempted."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/",
+    "reason": "HTTP 200 blacklist page reported suspected attack behavior and blocked the client IP; no bypass or repeated probing."
+  },
+  {
+    "url": "https://open.data.jinhua.gov.cn/jdop_front/channal/data_public.do?deptId=330700ZFA20000&domainId=0",
+    "reason": "Bounded direct request timed out during DNS/connection; search-indexed portal evidence was used instead."
+  },
+  {
+    "url": "https://open.data.jinhua.gov.cn/channal/data_public.do?domainId=0",
+    "reason": "Bounded direct request timed out; no repeated retry."
+  },
+  {
+    "url": "https://zrzyj.jinhua.gov.cn/",
+    "reason": "Bounded direct request timed out at connection/TLS; no repeated retry."
+  },
+  {
+    "url": "https://www.jinhua.gov.cn/",
+    "reason": "Bounded direct request timed out at connection/TLS; search indexing exposed specific pages but no parcel endpoint."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/docs/catalogueservices/"
+  },
+  {
+    "url": "https://res.95api.com/182831.html"
+  },
+  {
+    "url": "https://zlzd.zrzyt.zj.gov.cn/"
+  },
+  {
+    "url": "https://z.mnr.gov.cn/"
+  },
+  {
+    "url": "https://lbs.tianditu.gov.cn/server/search2.html"
+  },
+  {
+    "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3586/site/attach/0/8360e8d78b894bcabd2b36df4a2dbfc0.pdf"
   }
 ]

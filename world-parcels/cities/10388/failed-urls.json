@@ -1,12 +1,15 @@
 [
   {
-    "url": "https://zrzyt.hubei.gov.cn/fbjd/zhengce/qtzdgkwj/202509/t20250923_5777770.shtml"
+    "url": "https://zrzyt.hubei.gov.cn/fbjd/zhengce/qtzdgkwj/202509/t20250923_5777770.shtml",
+    "reason": "Supplied historical failed route; no parcel-vector response."
   },
   {
-    "url": "https://zrzyt.hubei.gov.cn/bmdt/sxdt/202609/t20260911_6012201.shtml"
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/sxdt/202609/t20260911_6012201.shtml",
+    "reason": "Supplied historical failure, although the current request now returned HTTP 200; article has no parcel-vector response."
   },
   {
-    "url": "https://zrzyt.hubei.gov.cn/zdwwgk/Zdgk/nzdgzs/150544/z20250421_6845623.aspx?AreaCode=420900"
+    "url": "https://zrzyt.hubei.gov.cn/zdwwgk/Zdgk/nzdgzs/150544/z20250421_6845623.aspx?AreaCode=420900",
+    "reason": "Supplied historical failed route; no parcel-vector response."
   },
   {
     "url": "https://zrzyj.hanchuan.gov.cn/",
@@ -19,5 +22,34 @@
   {
     "url": "https://www.tianditu.gov.cn/",
     "reason": "418"
+  },
+  {
+    "url": "https://www.hanchuan.gov.cn/",
+    "reason": "Connection reset during bounded GET."
+  },
+  {
+    "url": "http://zrzy.xiaogan.gov.cn/",
+    "reason": "Cache-redirect loop; no viewer or API response."
+  },
+  {
+    "url": "https://zrzy.xiaogan.gov.cn/",
+    "reason": "Bounded HTTPS timeout."
+  },
+  {
+    "url": "https://zwfw.hubei.gov.cn/s/index.html",
+    "reason": "Bounded HTTPS timeout before viewer/API response."
+  },
+  {
+    "url": "https://hubei.tianditu.gov.cn/",
+    "reason": "Repeated bounded HTTPS timeouts."
+  },
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/sxdt/201911/t20191101_286741.shtml"
+  },
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/sxdt/202411/t20241122_5423266.shtml"
+  },
+  {
+    "url": "https://zrzyt.hubei.gov.cn/bmdt/zrzyyw/202109/t20210913_3752900.shtml"
   }
 ]

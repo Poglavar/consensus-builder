@@ -5,5 +5,33 @@
   },
   {
     "url": "https://ghzrzyj.cq.gov.cn/zz/flq/zwgk/fdzdgknr/jgzn/xsdw/202408/t20240822_13543764.html"
+  },
+  {
+    "url": "https://www.cqbdcdj.com/frameX3/api/Script/Post/b138124a-3cd6-4ce1-a991-ff117a3c12b9",
+    "reason": "promising-but-blocked-before-geometry"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.cqlandcloud.org.cn/landCloudW",
+    "reason": "HTTP 404. The discovered official Cloud Query app is a land-use/red-line query, not an observed cadastral parcel-vector service."
+  },
+  {
+    "url": "https://www.cqmap.com/bzdt/foot.html",
+    "reason": "DNS failure from this environment; the route is a standard-map route and did not expose a parcel service."
+  },
+  {
+    "url": "http://ykb.cq315house.com/cqwwsq/",
+    "reason": "Official municipal FAQ link; DNS failure and no parcel response."
+  },
+  {
+    "url": "https://ykb.cq315house.com/cqwwsq/",
+    "reason": "HTTPS fallback DNS failure and no parcel response."
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "Official national real-estate-registration portal found in discovery; DNS failure from this environment and no parcel service response."
   }
 ]

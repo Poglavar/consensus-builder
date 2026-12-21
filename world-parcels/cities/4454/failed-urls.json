@@ -1,5 +1,38 @@
 [
   {
-    "url": "https://iloilocity.gov.ph/iloilo-city-government-directory/"
+    "url": "https://iloilocity.gov.ph/iloilo-city-government-directory/",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "401"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "401"
+  },
+  {
+    "url": "https://cadastre.geoidex.com/index.php/cadastral-databases/lotdata/parcels",
+    "reason": "406"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "HTTP 200 but unsuccessful for Iloilo: the only Parcel data layer extent is Metro Manila and no vector geometry/IDs are exposed by WMS capabilities."
+  },
+  {
+    "url": "https://rgin6.depdev.gov.ph/",
+    "reason": "Timed out after 30 seconds; no public regional dataset response."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms"
+  },
+  {
+    "url": "https://geoserver.philsa.gov.ph/geoserver/wfs"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wfs"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows"
   }
 ]

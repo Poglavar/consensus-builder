@@ -1,8 +1,22 @@
 [
   {
-    "url": "http://220.178.199.12/tdt/index.html"
+    "url": "http://220.178.199.12/tdt/index.html",
+    "reason": "Queue-provided prior failed municipal viewer route; the current municipal homepage still links it, but it was not blindly retried because the queue marks it unsuccessful."
   },
   {
-    "url": "https://zrzyj.huainan.gov.cn/xwzx/ztzl/yhyshj/551751803.html"
+    "url": "https://zrzyj.huainan.gov.cn/xwzx/ztzl/yhyshj/551751803.html",
+    "reason": "Queue-provided prior failed Huainan official route; alternate official city pages were reachable and no parcel-vector response was established from this route."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/",
+    "reason": "Official provincial portal returned HTTP 418 CloudWAF block ('request suspected attack') before viewer/configuration access."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/huainan/",
+    "reason": "Official provincial Huainan route returned HTTP 418 CloudWAF block before viewer/configuration access."
+  },
+  {
+    "url": "https://mapshine.cn/hnbdc/jsapi_332/init.js",
+    "reason": "request failed"
   }
 ]

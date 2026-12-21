@@ -1,14 +1,62 @@
 [
   {
-    "url": "https://satelitskisnimci.rgz.gov.rs/geoportal/"
+    "url": "https://satelitskisnimci.rgz.gov.rs/geoportal/",
+    "reason": "saved prior attempt failed; no current parcel response"
   },
   {
-    "url": "https://preview.rgz.gov.rs/public-access"
+    "url": "https://preview.rgz.gov.rs/public-access",
+    "reason": "saved prior attempt failed; current search result describes public access but did not yield a polygon route"
   },
   {
-    "url": "https://geosrbija.rs/usluge/rest-api/"
+    "url": "https://geosrbija.rs/usluge/rest-api/",
+    "reason": "saved prior attempt failed; historical route, no current polygon response"
   },
   {
-    "url": "https://a3.geosrbija.rs/katastar"
+    "url": "https://a3.geosrbija.rs/katastar",
+    "reason": "saved prior attempt failed; current bounded request also timed out"
+  },
+  {
+    "url": "https://www.rgz.gov.rs/geo-srbija",
+    "reason": "current HTTPS request entered a self-redirect loop"
+  },
+  {
+    "url": "https://portal.rgz.gov.rs/",
+    "reason": "current bounded connection timed out"
+  },
+  {
+    "url": "https://a3.geosrbija.rs/",
+    "reason": "current bounded connection timed out"
+  },
+  {
+    "url": "https://ogc-tmp.geosrbija.rs/regdkp/ows?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "current bounded connection timed out"
+  },
+  {
+    "url": "https://portal.rgz.gov.rs/rga-portal-api/gis/wms/proxy?SERVICE=WMS&REQUEST=GetCapabilities",
+    "reason": "current bounded connection timed out"
+  },
+  {
+    "url": "https://mapanovisad.rs/",
+    "reason": "HTTPS connection timed out; the official HTTP entry was separately reachable"
+  },
+  {
+    "url": "http://www.mapanovisad.rs/mapserver2015/mapviewerajax/ajaxviewer.aspx",
+    "reason": "direct viewer request without the public session returned HTTP 401 Basic authentication"
+  },
+  {
+    "url": "http://www.mapanovisad.rs/mapserver2015/mapagent/mapagent.fcgi",
+    "reason": "direct MapGuide request without the public session returned HTTP 401 Basic authentication"
+  },
+  {
+    "url": "http://www.mapanovisad.rs/mapserver2015/nsmaps/Service/AjaxService.asmx/GetKatParcele",
+    "reason": "JSON POST route returned HTTP 500 because this legacy method disallows POST; SOAP endpoint was then used"
+  },
+  {
+    "url": "http://www.mapanovisad.rs/mapserver2015/mapagent/mapagent.fcgi?OPERATION=GETFEATURES",
+    "reason": "MapGuide 2015 endpoint returned HTTP 559 invalid operation; the supported SELECTFEATURES operation was used"
+  },
+  {
+    "url": "http://www.mapanovisad.rs/mapserver2015/mapagent/mapagent.fcgi?OPERATION=SELECTFEATURES",
+    "reason": "multi-property request returned Oracle/FDO missing-expression error; geometry-only safe-field request succeeded"
   }
 ]

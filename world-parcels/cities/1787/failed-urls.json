@@ -4,9 +4,59 @@
     "reason": "403"
   },
   {
-    "url": "https://momah.gov.sa/ar/e-services/alkhrayt-alhdryt"
+    "url": "https://momah.gov.sa/ar/e-services/alkhrayt-alhdryt",
+    "reason": "Retained prior route had no usable response; not retried."
   },
   {
-    "url": "https://balady.gov.sa/ar/node/11430"
+    "url": "https://balady.gov.sa/ar/node/11430",
+    "reason": "Retained prior route had no usable response; not retried because it is the known U Maps route."
+  },
+  {
+    "url": "https://momah.gov.sa/en/e-services/urban-maps",
+    "reason": "Current fetch timed out."
+  },
+  {
+    "url": "https://geoportal.sa/",
+    "reason": "Current fetch returned a request-rejected response."
+  },
+  {
+    "url": "https://geocatalog.geoportal.sa/geonetwork/srv/api/search/records/_search?fast=index&from=1&to=30&q=Land%20Parcels",
+    "reason": "GeoNetwork API route returned HTTP 500 ServiceNotFoundEx."
+  },
+  {
+    "url": "https://geocatalog.geoportal.sa/geonetwork/srv/eng/q?fast=index&from=1&to=30&q=Land%20Parcels",
+    "reason": "GeoNetwork route returned HTTP 500 ServiceNotFoundEx."
+  },
+  {
+    "url": "https://geocatalog.geoportal.sa/geonetwork/srv/api/search/records/_search",
+    "reason": "Anonymous POST search attempts returned HTTP 400 with no body; CSW was used as the documented alternative."
+  },
+  {
+    "url": "https://gisapps.taifcity.gov.sa/basemap/",
+    "reason": "HTTPS connection failed with curl error 7 after bounded timeout."
+  },
+  {
+    "url": "http://gisapps.taifcity.gov.sa/basemap/",
+    "reason": "HTTP redirected to HTTPS, whose connection failed; no bypass attempted."
+  },
+  {
+    "url": "https://services2.arcgis.com/nNFT8IAsoas8oFUk/arcgis/rest/services/%D8%A7%D9%85%D8%A7%D9%86%D8%A9_%D8%A7%D9%84%D8%B7%D8%A7%D8%A6%D9%81/FeatureServer/0/query?f=pjson&where=1%3D1&geometry=40.3731011229675%2C21.2276595807387%2C40.4731011229675%2C21.3276595807387&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true",
+    "reason": "HTTP 200 but count=0; the service full extent starts at 40.470640662674306E, so the bounded WUP-city probe is outside the layer extent."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=(Taif%20OR%20%22At%20Ta%27if%22)%20(parcel%20OR%20cadastral%20OR%20%22land%20plot%22)",
+    "reason": "HTTP 200 with zero matching public items."
+  },
+  {
+    "url": "https://services2.arcgis.com/nNFT8IAsoas8oFUk/arcgis/rest/services/%D8%A7%D9%85%D8%A7%D9%86%D8%A9_%D8%A7%D9%84%D8%B7%D8%A7%D8%A6%D9%81/FeatureServer"
+  },
+  {
+    "url": "https://geocatalog.geoportal.sa/geonetwork"
+  },
+  {
+    "url": "https://umaps.momah.gov.sa/server/rest/services"
+  },
+  {
+    "url": "https://services2.arcgis.com/nNFT8IAsoas8oFUk/arcgis/rest/services/امانة_الطائف/FeatureServer"
   }
 ]

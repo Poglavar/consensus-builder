@@ -1,11 +1,67 @@
 [
   {
-    "url": "https://lis.pulse.gop.pk/"
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Provided prior failed route; current bounded retry succeeded with HTTP 200 and supplied the current viewer configuration."
   },
   {
-    "url": "https://www.pulse.gop.pk/"
+    "url": "https://www.pulse.gop.pk/",
+    "reason": "Provided prior failed route; no current successful request to this exact www URL was established; the non-www official project page was only search-indexed/currently timed out in the web reader."
   },
   {
-    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/13"
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/13",
+    "reason": "Provided prior unauthenticated route failed; current official viewer token bootstrap and authenticated metadata/query requests succeeded."
+  },
+  {
+    "url": "https://pulse.gop.pk/",
+    "reason": "Current web-reader fetch timed out; indexed official project material was available and the viewer route worked."
+  },
+  {
+    "url": "https://kasur.punjab.gov.pk/",
+    "reason": "Direct request timed out; the indexed /geography page supplied only geography prose and no parcel endpoint."
+  },
+  {
+    "url": "https://lahoredivision.punjab.gov.pk/",
+    "reason": "Direct request timed out; divisional search/index pages supplied revenue context but no parcel endpoint."
+  },
+  {
+    "url": "https://lgcd.punjab.gov.pk/district-kasur",
+    "reason": "Direct request timed out; indexed local-government content supplied administrative bodies only."
+  },
+  {
+    "url": "https://pmdfc.punjab.gov.pk/gis-map-16_cities-pcp",
+    "reason": "Direct request timed out; indexed official page lists 16 Punjab Cities Program municipalities and excludes Kasur."
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/",
+    "reason": "DNS resolution timed out; no public Kasur parcel service was established from the national mapping route."
+  },
+  {
+    "url": "https://stategisportal.nic.in/stategisportal/Home/Map/3",
+    "reason": "TLS verification failed on a self-signed certificate chain; TLS verification was not disabled and the India Punjab portal is wrong jurisdiction."
+  },
+  {
+    "url": "https://www.onemap.punjab.gov.pk/",
+    "reason": "DNS resolution failed; available search result was the India Punjab OneMap domain and was excluded as wrong jurisdiction."
+  },
+  {
+    "url": "https://kasur.punjab.gov.pk/geography"
+  },
+  {
+    "url": "https://lahoredivision.punjab.gov.pk/rev_section"
+  },
+  {
+    "url": "https://pulse.gop.pk/wp-content/uploads/procurment_file/3980749312122.pdf"
+  },
+  {
+    "url": "https://www.onemap.punjab.gov.in/"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/30"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/25"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/35"
   }
 ]

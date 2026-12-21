@@ -3,7 +3,8 @@
     "url": "https://kot-balikpapan.atrbpn.go.id/"
   },
   {
-    "url": "https://dppr.balikpapan.go.id/halaman/informasi-tata-ruang"
+    "url": "https://dppr.balikpapan.go.id/halaman/informasi-tata-ruang",
+    "reason": "Historical failed URL supplied by the queue; not retried because current official One Map/BUPC routes were checked instead."
   },
   {
     "url": "https://balikpapan.go.id/profil/49"
@@ -12,9 +13,92 @@
     "url": "https://geonode.balikpapan.go.id/"
   },
   {
-    "url": "https://geonode.balikpapan.go.id/developer/"
+    "url": "https://geonode.balikpapan.go.id/developer/",
+    "reason": "Historical failed URL supplied by the queue; current GeoNode home, API, and WFS capabilities were rechecked successfully."
   },
   {
-    "url": "https://epbb.balikpapan.go.id/"
+    "url": "https://epbb.balikpapan.go.id/",
+    "reason": "Historical failed URL supplied by the queue; current search evidence identifies it as PBB tax mapping, not cadastral registry data, so no parcel-source retry was made."
+  },
+  {
+    "url": "https://onemaponedata.balikpapan.go.id/map",
+    "reason": "HTTP 404 Not Found; the current portal instead redirects PETAITR to the ArcGIS planning app."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Daerah_Irigasi?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Daerah_Irigasi_Kab_Kota?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Daerah_Irigasi_Update_2025?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Hosted?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Integrasi_Sawah_Pertanian_Kaltim?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Invent_Daerah_Irigasi_2025?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/KITA_KALTIM?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Pekerjaan_SDA?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Perkim?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Pertanian?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Peta_Administrasi?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Peta_Ketentuan_Khusus?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/SPPR_2024?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/SPPR_2025?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Struktur_Ruang?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Struktur_Ruang_Aall?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services/Sumber_Daya_Air?f=pjson",
+    "reason": "HTTP 200 with ArcGIS error code -1: unable to check folder permission because the internal :7443 sharing component was unreachable."
+  },
+  {
+    "url": "https://geonode.balikpapan.go.id/geoserver/ows"
+  },
+  {
+    "url": "https://data.balikpapan.go.id/api/3/action/package_search"
+  },
+  {
+    "url": "https://portal-simtaru.kaltimprov.go.id/server/rest/services"
   }
 ]

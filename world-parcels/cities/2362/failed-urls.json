@@ -8,9 +8,59 @@
     "reason": "timeout"
   },
   {
-    "url": "https://www.dol.go.th/lopburi/home"
+    "url": "https://www.dol.go.th/lopburi/home",
+    "reason": "Prior queue failure recorded for this route; current slash-normalized first-party page was separately reachable."
   },
   {
-    "url": "https://www.dol.go.th/landmap/home/"
+    "url": "https://www.dol.go.th/landmap/home/",
+    "reason": "Prior queue failure recorded for this route; current page is reachable but only links to the credentialed/blocked LandsMaps route and does not expose parcel geometry."
+  },
+  {
+    "url": "https://landsmaps.dol.go.th/index.html",
+    "reason": "Current direct HTTPS recheck timed out."
+  },
+  {
+    "url": "https://geo-utils.faarm.in.th/parcel/dol/ns4/16/01/69156",
+    "reason": "Documented FAARMis route; DNS resolution failed (curl error 6)."
+  },
+  {
+    "url": "https://geo-utils.faarm.in.th/parcel/dol/ns4/16/01/6871",
+    "reason": "Documented FAARMis route; DNS resolution failed (curl error 6)."
+  },
+  {
+    "url": "https://geo-utils.faarm.in.th/parcel/dol/ns4/16/01/63029",
+    "reason": "Documented FAARMis route; DNS resolution failed (curl error 6)."
+  },
+  {
+    "url": "https://data.go.th/api/3/action/package_show?id=5375725d-048e-44c1-8437-bc0d4f3dfd22",
+    "reason": "Official catalog API request returned an Access Denied security page; catalog metadata documents Consumer-Key/Consumer-Secret and identity verification for the parcel API."
+  },
+  {
+    "url": "https://ltax.dla.go.th/geoserver/wfs?service=WFS&request=GetFeature&version=1.1.0&typeName=dla:ltax_parcel&outputFormat=application/json&bbox=100.60,14.75,100.70,14.87,EPSG:4326&resultType=hits",
+    "reason": "Official DLA WFS is reachable but its ltax_parcel published extent ends at latitude 13.464; Lop Buri bbox returned zero and is outside service coverage."
+  },
+  {
+    "url": "https://portal.dol.go.th/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=LPCPUBLIC:DOLNSL&outputFormat=application/json&propertyName=nsl_id,nsl_no,utmparno,pro_code,geom&bbox=100.60,14.75,100.70,14.87,EPSG:4326&resultType=hits",
+    "reason": "Official DOL public-land WFS route returned zero in the Lop Buri bbox; capabilities expose DOLNSL/public-land and administrative layers, not a general private cadastral layer."
+  },
+  {
+    "url": "https://portal.dol.go.th/api/layers/",
+    "reason": "Official DOL portal catalog route returned HTTP 403 Forbidden; no retry or bypass attempted."
+  },
+  {
+    "url": "https://portal.dol.go.th/api/layers/?limit=100",
+    "reason": "Official DOL portal catalog route returned HTTP 403 Forbidden; no retry or bypass attempted."
+  },
+  {
+    "url": "https://portal.dol.go.th/geoserver/rest/workspaces.json",
+    "reason": "Official DOL GeoServer REST admin/catalog route returned HTTP 403 Forbidden; no retry or bypass attempted."
+  },
+  {
+    "url": "https://gisportal.alro.go.th/arcgis/rest/services/Hosted/%E0%B9%81%E0%B8%9B%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%94%E0%B8%B4%E0%B8%99/VectorTileServer?f=pjson",
+    "reason": "ALRO hosted vector-tile route returned ArcGIS error 499 Token Required; the official public MapServer route was used instead."
+  },
+  {
+    "url": "https://gisportal.alro.go.th/arcgis/rest/services/Hosted/%E0%B9%81%E0%B8%9B%E0%B8%A5%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%94%E0%B8%B4%E0%B8%99/FeatureServer?f=pjson",
+    "reason": "ALRO hosted FeatureServer route returned ArcGIS error 499 Token Required; no token acquisition or bypass attempted."
   }
 ]

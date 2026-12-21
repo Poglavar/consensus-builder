@@ -1,18 +1,68 @@
 [
   {
-    "url": "https://yamunanagar.nic.in/revenue/"
+    "url": "https://yamunanagar.nic.in/revenue/",
+    "reason": "Prior failed-URL record retained for completeness; current/previous official page evidence confirms the registry custodian, but the page exposes no parcel-vector endpoint."
   },
   {
-    "url": "https://yamunanagar.nic.in/e-governance/"
+    "url": "https://yamunanagar.nic.in/e-governance/",
+    "reason": "Prior failed-URL record retained; official directory links Web-HALRIS but does not expose parcel geometry."
   },
   {
-    "url": "https://haryanait.gov.in/web-halris/"
+    "url": "https://haryanait.gov.in/web-halris/",
+    "reason": "Prior failed-URL record retained; agency overview describes Web-HALRIS but exposes no public parcel geometry/schema."
   },
   {
-    "url": "https://www.dilrmp.gov.in/dilrmpold/MapULPIN/tehsil-level/71"
+    "url": "https://www.dilrmp.gov.in/dilrmpold/MapULPIN/tehsil-level/71",
+    "reason": "Prior failed-URL record retained; district map-digitization status page did not expose a usable parcel layer/API."
   },
   {
     "url": "https://hsacggm.in/map/rest/services/EODB/EODB_v1/MapServer/19",
     "reason": "Held: metric (72 parcels, 103 requests) {\"metric\":{\"errorType\":\"Error\",\"code\":\"metric-report-failed\"}}"
+  },
+  {
+    "url": "https://gis.ulbharyana.gov.in/maps",
+    "reason": "HTTP 302 login wall; no credentials or OTP used."
+  },
+  {
+    "url": "https://117.239.84.123/geoserver/DULBGIS/wms/?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "Direct configured GeoServer host timed out after 20 seconds."
+  },
+  {
+    "url": "https://117.239.84.123/geoserver/DULBGIS/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Direct configured GeoServer host timed out after 20 seconds."
+  },
+  {
+    "url": "https://gis.ulbharyana.gov.in/geoserver/DULBGIS/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "Official domain proxy returned HTTP 403."
+  },
+  {
+    "url": "https://gis.ulbharyana.gov.in/geoserver/DULBGIS/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Official domain proxy returned HTTP 403."
+  },
+  {
+    "url": "https://hsac.in/eodb/",
+    "reason": "Cadastral portal is login/OTP gated; no login was attempted and no anonymous geometry was exposed."
+  },
+  {
+    "url": "https://gis.haryana.gov.in/viewrevrgeocode",
+    "reason": "Connection timed out after 20 seconds; no parcel response."
+  },
+  {
+    "url": "https://gis.ulbharyana.gov.in/mapscitizen"
+  },
+  {
+    "url": "https://gis.ulbharyana.gov.in/js/layerscitizen.js"
+  },
+  {
+    "url": "https://117.239.84.123/geoserver/DULBGIS/wms/"
+  },
+  {
+    "url": "https://haryanadp.gov.in/?page_id=1178"
+  },
+  {
+    "url": "https://stategisportal.nic.in/stategisportal/home/map/6"
+  },
+  {
+    "url": "https://gis.ulbharyana.gov.in/geoserver/DULBGIS/wms/"
   }
 ]

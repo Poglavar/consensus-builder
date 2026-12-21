@@ -1,14 +1,65 @@
 [
   {
-    "url": "https://www.landhc.gov.tw/"
+    "url": "https://www.landhc.gov.tw/",
+    "reason": "Historical failed URL supplied by the queue; not treated as proof of absent cadastre."
   },
   {
-    "url": "https://land.hccg.gov.tw/"
+    "url": "https://land.hccg.gov.tw/",
+    "reason": "Historical failed URL supplied by the queue; current official local pages were nevertheless found through the current web search."
   },
   {
-    "url": "https://land.hccg.gov.tw/news/?id=461&mode=data&parent_id=10004&type_id=10653"
+    "url": "https://land.hccg.gov.tw/news/?id=461&mode=data&parent_id=10004&type_id=10653",
+    "reason": "Historical failed URL supplied by the queue; current search evidence describes the local cadastral-map viewer, but no anonymous polygon endpoint was obtained."
   },
   {
-    "url": "https://eghouse.hccg.gov.tw/webgis/index.html"
+    "url": "https://eghouse.hccg.gov.tw/webgis/index.html",
+    "reason": "Historical viewer route supplied by the queue; no usable public polygon response was obtained from this route."
+  },
+  {
+    "url": "https://wfs.nlsc.gov.tw/WFS?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetFeature&TYPENAME=WFS%3ACADAS_MERGE&SRSNAME=EPSG%3A4326&outputFormat=GML&FILTER=point120.994438775396%2C24.815790546669",
+    "reason": "HTTP 200 but response body was Permission Denied; NLSC documentation marks cadastral WFS access as restricted/whitelist based."
+  },
+  {
+    "url": "https://compute.geodac.tw/vectortiles/shp/VA18146/",
+    "reason": "Official BigGIS-configured tile root; TCP connection timed out from the research host."
+  },
+  {
+    "url": "https://compute.geodac.tw/vectortiles/shp/VA18146/14/7025/13698.pbf",
+    "reason": "Exact WUP-point z14 MVT tile; TCP connection timed out before a response."
+  },
+  {
+    "url": "https://gis.ardswc.gov.tw/geoinfo_api/api/public/geodac/corevectors/query/1C-000B1/geojson",
+    "reason": "Guessed public API route returned HTTP 404 url_not_found; not a documented route in the current viewer configuration."
+  },
+  {
+    "url": "https://gis.ardswc.gov.tw/geoinfo_api/api/public/geodac/corevectors/query/1C-000B1/jxml",
+    "reason": "Guessed public API route returned HTTP 404 url_not_found."
+  },
+  {
+    "url": "https://gis.ardswc.gov.tw/geoinfo_api/api/public/geodac/corevectors/query/VA18146/jxml",
+    "reason": "Guessed public API route returned HTTP 404 url_not_found."
+  },
+  {
+    "url": "https://gis.ardswc.gov.tw/map/php/SendAPIByAuth.php?url=geodac%2Fcorevectors%2Flist%2F1C-000B1",
+    "reason": "Collection query route returned HTTP 404 url_not_found; the documented columns route did work, but no feature collection route was exposed."
+  },
+  {
+    "url": "https://wfs.nlsc.gov.tw/WFS",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://wfs.nlsc.gov.tw/WFS?SERVICE=WFS&REQUEST=GetCapabilities"
+  },
+  {
+    "url": "https://gis.ardswc.gov.tw/map/?share_frame=share_frame_1780760017605"
+  },
+  {
+    "url": "https://gis.ardswc.gov.tw/map/php/SendAPIByAuth.php?url=geodac%2Fcorevectors%2Flist%2F1C-000B1%2Fcolumns"
+  },
+  {
+    "url": "https://data.gov.tw/en/datasets/165301"
+  },
+  {
+    "url": "https://mqt-hccgetw.land.nat.gov.tw/"
   }
 ]

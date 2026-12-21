@@ -1,5 +1,45 @@
 [
   {
-    "url": "https://www.yixing.gov.cn/zrzyghj/"
+    "url": "https://www.yixing.gov.cn/zrzyghj/",
+    "reason": "Retained prior failed route; the current Jiangsu provincial Yixing subsite was used instead and the old route was not retried."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/yixing/",
+    "reason": "412"
+  },
+  {
+    "url": "http://61.177.139.228:38080/Apps/wxdj/index.html",
+    "reason": "Official Wuxi cadastral-system URL timed out at connection; repeated requests were not made."
+  },
+  {
+    "url": "http://www.landyx.cn/",
+    "reason": "DNS resolution timed out. Official Yixing notices identify this as the land-use-right auction system, not a cadastral parcel service."
+  },
+  {
+    "url": "http://landyx.cn/",
+    "reason": "DNS resolution timed out. The official purpose evidence is land auction, not cadastral parcel geometry."
+  },
+  {
+    "url": "http://58.213.154.120:81/wxyx/",
+    "reason": "The IP-linked Yixing site route timed out at connection; no retry or access-control workaround was attempted."
+  },
+  {
+    "url": "http://zrzy.jiangsu.gov.cn/wxyx/wbdy/tytb/",
+    "reason": "HTTP route DNS resolution timed out; the HTTPS alternative returned only a generic department header and no map configuration."
+  },
+  {
+    "url": "http://zrzy.jiangsu.gov.cn/wxyx/"
+  },
+  {
+    "url": "http://zrzy.jiangsu.gov.cn/wxyx/gtzx/gzdt/202609/t20260916_2102960.htm"
+  },
+  {
+    "url": "https://www.yixing.gov.cn/doc/2022/02/24/1020869.shtml"
+  },
+  {
+    "url": "https://zrzy.wuxi.gov.cn/doc/2021/09/16/3459882.shtml"
+  },
+  {
+    "url": "https://zrzy.wuxi.gov.cn/doc/2024/07/01/4341229.shtml"
   }
 ]

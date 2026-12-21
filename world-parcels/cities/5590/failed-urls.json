@@ -21,5 +21,41 @@
   {
     "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer/{9,10,8}/query?where=1%3D1&geometry=...&returnGeometry=true&resultRecordCount=3&f=pjson",
     "reason": "400"
+  },
+  {
+    "url": "https://dki-siap.atrbpn.go.id/server/rest/services/persil_bhumi_pemegang_hak_/MapServer?f=pjson",
+    "reason": "HTTP 499 Token Required; no anonymous service metadata or parcel query was available"
+  },
+  {
+    "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer/6/query?where=1%3D1&geometry=106.8260%2C-6.1760%2C106.8280%2C-6.1740&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 400 Pagination is not supported; retried without resultRecordCount and received 1 Polygon"
+  },
+  {
+    "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer/8/query?where=1%3D1&geometry=106.7480%2C-6.1710%2C106.7500%2C-6.1690&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 400 Pagination is not supported; retried without resultRecordCount and received 128 Polygon features"
+  },
+  {
+    "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer/10/query?where=1%3D1&geometry=106.9000%2C-6.2300%2C106.9020%2C-6.2280&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 400 Pagination is not supported; retried without resultRecordCount and received 140 Polygon features"
+  },
+  {
+    "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer/7/query?where=1%3D1&geometry=106.8180%2C-6.1300%2C106.8200%2C-6.1280&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 400 Pagination is not supported; retried without resultRecordCount and received 16 Polygon features"
+  },
+  {
+    "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer/6/query?resultRecordCount=3",
+    "reason": "HTTP 400 Pagination is not supported; retry without resultRecordCount succeeded"
+  },
+  {
+    "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer/8/query?resultRecordCount=3",
+    "reason": "HTTP 400 Pagination is not supported; retry without resultRecordCount succeeded"
+  },
+  {
+    "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer/10/query?resultRecordCount=3",
+    "reason": "HTTP 400 Pagination is not supported; retry without resultRecordCount succeeded"
+  },
+  {
+    "url": "https://jakartasatu.jakarta.go.id/server/rest/services/BPN/Persil_BPN_2021_map/MapServer/7/query?resultRecordCount=3",
+    "reason": "HTTP 400 Pagination is not supported; retry without resultRecordCount succeeded"
   }
 ]

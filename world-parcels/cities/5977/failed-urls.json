@@ -1,5 +1,10 @@
 [
   {
-    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download"
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Prior and fresh direct curl attempts without the current back parameter followed a redirect loop and ended with curl error 47 after 50 redirects. The current download index route with ?back=true and the concrete Luton local-authority path were successful; this failure is transport-route specific, not evidence of absent cadastre."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "request failed"
   }
 ]

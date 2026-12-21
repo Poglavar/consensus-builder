@@ -19,5 +19,58 @@
   {
     "url": "https://sig.muniguate.com/",
     "reason": "403"
+  },
+  {
+    "url": "https://portal.ric.gob.gt/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=GEO_RIC%3APREDIO&outputFormat=application%2Fjson&srsName=CRS%3A84&bbox=-90.56%2C14.58%2C-90.52%2C14.61%2CCRS%3A84&count=3&propertyName=ccc%2Cgeometria",
+    "reason": "HTTP 200, valid FeatureCollection, numberMatched=0 in the bounded WUP-point window."
+  },
+  {
+    "url": "https://portal.ric.gob.gt/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=GEO_RIC%3APREDIO&outputFormat=application%2Fjson&srsName=CRS%3A84&bbox=-90.56%2C14.58%2C-90.52%2C14.61%2CEPSG%3A90180&count=3&propertyName=ccc%2Cgeometria",
+    "reason": "HTTP 200, valid FeatureCollection, numberMatched=0 using the equivalent native EPSG:90180 window."
+  },
+  {
+    "url": "https://portal.ric.gob.gt/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=GEO_RIC%3APREDIO&outputFormat=application%2Fjson&srsName=CRS%3A84&bbox=-90.60%2C14.55%2C-90.50%2C14.65%2CCRS%3A84&count=3&propertyName=ccc%2Cgeometria",
+    "reason": "HTTP 200, numberMatched=0 in a central city bounding window."
+  },
+  {
+    "url": "https://portal.ric.gob.gt/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=GEO_RIC%3APREDIO&outputFormat=application%2Fjson&srsName=CRS%3A84&bbox=-90.60%2C14.65%2C-90.50%2C14.75%2CCRS%3A84&count=3&propertyName=ccc%2Cgeometria",
+    "reason": "HTTP 200, numberMatched=0 in a northern city bounding window."
+  },
+  {
+    "url": "https://portal.ric.gob.gt/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=GEO_RIC%3APREDIO&outputFormat=application%2Fjson&srsName=CRS%3A84&bbox=-90.50%2C14.50%2C-90.40%2C14.60%2CCRS%3A84&count=3&propertyName=ccc%2Cgeometria",
+    "reason": "HTTP 200, numberMatched=0 in an eastern/southeastern city bounding window."
+  },
+  {
+    "url": "https://gis.muniguate.com/estadistica/",
+    "reason": "HTTP 403 Cloudflare access-denied page; stopped without challenge bypass or retry."
+  },
+  {
+    "url": "https://pot.muniguate.com/mapa.php",
+    "reason": "HTTP 403 Cloudflare access-denied page; stopped without challenge bypass or retry."
+  },
+  {
+    "url": "https://gis2.muniguate.com/datos/api/3/action/package_search?rows=100",
+    "reason": "HTTP 403 Cloudflare access-denied page; the browser-indexed catalog was used only for metadata discovery."
+  },
+  {
+    "url": "https://ideg.segeplan.gob.gt/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "TLS certificate verification failed; no certificate exception was authorized and no insecure retry was attempted."
+  },
+  {
+    "url": "https://pubs.usgs.gov/of/2002/0306-f/ofr02306F_1.zip",
+    "reason": "HTTP 403 Forbidden on the official historical archive download."
+  },
+  {
+    "url": "https://pubs.usgs.gov/of/2002/0306-f/ofr02306F_2.zip",
+    "reason": "HTTP 403 Forbidden on the official historical archive download."
+  },
+  {
+    "url": "https://portal.ric.gob.gt/geoserver/wfs"
+  },
+  {
+    "url": "https://gis2.muniguate.com/datos"
+  },
+  {
+    "url": "https://gis.muniguate.com/server/rest"
   }
 ]

@@ -1,5 +1,47 @@
 [
   {
-    "url": "https://www.hegang.gov.cn/hegang/jgjj/202604/ea4ea95ed51046f0a09365379eed624c.shtml"
+    "url": "https://www.hegang.gov.cn/hegang/jgjj/202604/ea4ea95ed51046f0a09365379eed624c.shtml",
+    "reason": "Queue-supplied prior unsuccessful URL; not retried in this run."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/gateway/catalog/resource/search.json",
+    "reason": "404"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/web/gateway/catalog/resource/search.json",
+    "reason": "404"
+  },
+  {
+    "url": "http://heilongjiang.tianditu.gov.cn:8195/portalproxy/iserver/services/BIG_HLJ_XH_2021_1520/rest/maps/BIG_HLJ_XH_2021_1520",
+    "reason": "HTTP 302 to /sso/login; no credentials or access-control bypass used. The public metadata identifies the underlying service as a non-queryable basemap, not a parcel source."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/portalproxy/iserver/services/BIG_HLJ_XH_2021_1520/rest/maps/BIG_HLJ_XH_2021_1520",
+    "reason": "HTTP 404; no public proxy route at this path."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/portalproxy/iserver/services/BIG_HLJ_XH_2021_1520/rest/maps/BIG_HLJ_XH_2021_1520",
+    "reason": "HTTP 404; no public proxy route at this path."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/web/services/2082696305.json",
+    "reason": "HTTP 404 resource does not exist; stale catalog resource and no parcel metadata."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/web/services/466264189.json",
+    "reason": "HTTP 404 resource does not exist; no parcel metadata."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/web/services/627744813.json",
+    "reason": "HTTP 404 resource does not exist; no parcel metadata."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/iportal/gateway/catalog/resource/search.json"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/bigdataCenterNew/iserver/services/BIG_HLJ_XH_2021_1520/rest/maps/BIG_HLJ_XH_2021_1520"
+  },
+  {
+    "url": "https://hegang.gov.cn/"
   }
 ]

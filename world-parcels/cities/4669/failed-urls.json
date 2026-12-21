@@ -1,14 +1,52 @@
 [
   {
-    "url": "https://settlement.gov.bd/Map/MapSearch"
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Supplied prior failed route; not retried in this run. Current indexed page is an official map-search UI, not a verified parcel-vector response."
   },
   {
-    "url": "https://zso.pabna.gov.bd/"
+    "url": "https://zso.pabna.gov.bd/",
+    "reason": "Supplied prior failed route; current indexed official ZSO content was used instead."
   },
   {
     "url": "https://map.land.gov.bd/"
   },
   {
-    "url": "https://dlrs.gov.bd/site/page/359236ae-4c8a-49e0-b2ab-1e9b13994908/Digital-BRS-%28Search-Map/"
+    "url": "https://dlrs.gov.bd/site/page/359236ae-4c8a-49e0-b2ab-1e9b13994908/Digital-BRS-%28Search-Map/",
+    "reason": "Supplied prior failed route; current DLRS/Ministry alternatives were used instead."
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode",
+    "reason": "500"
+  },
+  {
+    "url": "https://geodash.gov.bd/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "Initial no-cookie POST returned HTTP 419 CSRF token mismatch; a fresh official page session/cookie then made the same route usable."
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows",
+    "reason": "DescribeFeatureType for wsDMMS:global_search returned a ServiceExceptionReport: dmms PostgreSQL connection rejected by pg_hba.conf."
+  },
+  {
+    "url": "https://geo.iwmbd.com:8080/geoserver/wsDMMS/ows",
+    "reason": "HTTPS retry failed TLS negotiation with OpenSSL wrong-version error on the HTTP service port; no certificate-verification bypass is treated as evidence."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/"
+  },
+  {
+    "url": "https://settlement.gov.bd/Khatian/GetSheetJsonBySurvey"
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://socds.portal.gov.bd/pages/static-pages/695e3b0bc4774958d7b722b8"
+  },
+  {
+    "url": "https://zso.pabna.gov.bd/pages/static-pages/697fc1f635ce18e1c06cefa8"
   }
 ]

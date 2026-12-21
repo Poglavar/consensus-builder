@@ -7,6 +7,35 @@
     "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2?f=pjson"
   },
   {
-    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2"
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
+    "reason": "Prior qualification route was recorded as failed; current metadata and native-CRS query requalification succeeded. Retained here to preserve the unsuccessful prior attempt."
+  },
+  {
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query?f=geojson&where=1%3D1&geometry=26.8147489748905%2C-27.9662344821935&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY%2CPRCL_TYPE&returnGeometry=true&outSR=4326",
+    "reason": "HTTP 200 with zero exact-point features. A separate bounded window on the same layer returned positive Polygon and MultiPolygon features; this is a point miss only."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?f=geojson&where=1%3D1&geometry=26.8097489748905%2C-27.9712344821935%2C26.8197489748905%2C-27.9612344821935&geometryType=esriGeometryEnvelope&inSR=4148&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY%2CPRCL_TYPE&returnGeometry=true&outSR=4326&resultRecordCount=1000",
+    "reason": "HTTP 200 response body contained ArcGIS error code 400 Failed to execute query. Native EPSG:4148 plus pjson succeeded; this is a request CRS/format failure, not a source absence claim."
+  },
+  {
+    "url": "https://matjhabeng.co.za/",
+    "reason": "Official municipal digital-services site was found, but the reviewed public routes did not expose an anonymous cadastral parcel-polygon endpoint."
+  },
+  {
+    "url": "https://www.matjhabengmunicipality.co.za/assets/resources/idp/2022_23/LUS/Matjhabeng%20LUS%20Zoning%20Farm%20Portions%20Maps.pdf",
+    "reason": "Official land-use/zoning map PDF, not an accessible cadastral parcel polygon dataset."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/",
+    "reason": "Official CSG homepage documents/provides links to cadastral services but is not itself an anonymous parcel-polygon endpoint; ArcGIS layer routes were used."
+  },
+  {
+    "url": "https://rsa360data.co.za/Cadastral2025/ts/PropertySearch.php",
+    "reason": "Private property-search interface; not retained as first-party cadastral polygon evidence."
+  },
+  {
+    "url": "https://www.in2assets.co.za/property/4536/residential-auction-free-state-lejweleputswa-district-municipality-riebeeckstad",
+    "reason": "Real-estate offered-lot listing, not a cadastral parcel dataset."
   }
 ]

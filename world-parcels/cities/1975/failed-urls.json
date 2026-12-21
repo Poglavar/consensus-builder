@@ -8,64 +8,130 @@
     "reason": "401"
   },
   {
-    "url": "https://map-vpdk.hanoi.gov.vn/"
+    "url": "https://map-vpdk.hanoi.gov.vn/",
+    "reason": "HTTP 200 first-party landing page, but anonymous access stops at Đăng nhập; no public parcel query was exposed."
   },
   {
-    "url": "https://map-vpdk.hanoi.gov.vn/auth/login"
+    "url": "https://map-vpdk.hanoi.gov.vn/auth/login",
+    "reason": "Login route; no anonymous parcel geometry."
   },
   {
-    "url": "https://map-vpdk.hanoi.gov.vn/static/manifest.json"
+    "url": "https://map-vpdk.hanoi.gov.vn/static/manifest.json",
+    "reason": "No usable anonymous parcel service configuration."
   },
   {
-    "url": "https://storage-vpdk.hanoi.gov.vn/"
+    "url": "https://storage-vpdk.hanoi.gov.vn/",
+    "reason": "No usable anonymous parcel download route."
   },
   {
-    "url": "https://sonnmt.hanoi.gov.vn/index.php/tin-t-c/tin-t-c-s-ki-n/21972-n-n-t-ng-d-qu-n-tr-d-t-dai-hi-n-d-i"
+    "url": "https://sonnmt.hanoi.gov.vn/index.php/tin-t-c/tin-t-c-s-ki-n/21972-n-n-t-ng-d-qu-n-tr-d-t-dai-hi-n-d-i",
+    "reason": "Official prose/article route; no public parcel geometry endpoint."
   },
   {
-    "url": "https://hanoi.gov.vn/chi-dao-cua-ubnd-thanh-pho-ha-noi/ban-hanh-dinh-muc-kinh-te-ky-thuat-do-dac-thanh-lap-ban-do-dia-chinh-4260316104353393.htm"
+    "url": "https://hanoi.gov.vn/chi-dao-cua-ubnd-thanh-pho-ha-noi/ban-hanh-dinh-muc-kinh-te-ky-thuat-do-dac-thanh-lap-ban-do-dia-chinh-4260316104353393.htm",
+    "reason": "Official cadastral-measurement decision; no public parcel geometry endpoint."
   },
   {
-    "url": "https://sonnmt.hanoi.gov.vn/"
+    "url": "https://sonnmt.hanoi.gov.vn/",
+    "reason": "Official agency landing page; no public parcel geometry endpoint."
   },
   {
-    "url": "https://vnsdi.mae.gov.vn/infomation"
+    "url": "https://vnsdi.mae.gov.vn/infomation",
+    "reason": "National portal did not expose an anonymous Hanoi parcel polygon route."
   },
   {
-    "url": "https://vnsdi.mae.gov.vn/assets/config-dosm.json"
+    "url": "https://vnsdi.mae.gov.vn/assets/config-dosm.json",
+    "reason": "No usable anonymous cadastral parcel service configuration."
   },
   {
-    "url": "https://vnsdi.mae.gov.vn/apisdi/api/Values?urlportal="
+    "url": "https://vnsdi.mae.gov.vn/apisdi/api/Values?urlportal=",
+    "reason": "No usable anonymous cadastral parcel service catalog response."
   },
   {
-    "url": "https://vnsdi.mae.gov.vn/hdsd-api"
+    "url": "https://vnsdi.mae.gov.vn/hdsd-api",
+    "reason": "API documentation route did not expose an anonymous Hanoi parcel polygon route."
   },
   {
-    "url": "https://gis.vn/api"
+    "url": "https://gis.vn/api",
+    "reason": "No usable public Hanoi cadastral polygon response."
   },
   {
-    "url": "https://gis.vn/view-script/apimaps_api.js"
+    "url": "https://gis.vn/view-script/apimaps_api.js",
+    "reason": "No usable public Hanoi cadastral polygon service was exposed."
   },
   {
-    "url": "https://vn2000.vn/api/thongtindiachinh?vido=21.0098618850427&kinhdo=105.83552531084"
+    "url": "https://vn2000.vn/api/thongtindiachinh?vido=21.0098618850427&kinhdo=105.83552531084",
+    "reason": "No usable public parcel polygon response at the exact WUP point."
   },
   {
-    "url": "https://cloud.gmap.vn/en/products/parcels/"
+    "url": "https://cloud.gmap.vn/en/products/parcels/",
+    "reason": "Commercial product page; no public downloadable/queryable parcel polygon route verified."
   },
   {
-    "url": "https://cloud.gmap.vn/en/guides/parcel-lookup/"
+    "url": "https://cloud.gmap.vn/en/guides/parcel-lookup/",
+    "reason": "Commercial guide; no public parcel polygon endpoint verified."
   },
   {
-    "url": "https://cloud.gmap.vn/data/samples/parcel.json"
+    "url": "https://cloud.gmap.vn/data/samples/parcel.json",
+    "reason": "No usable Hanoi parcel dataset response."
   },
   {
-    "url": "https://cloud.gmap.vn/en/"
+    "url": "https://cloud.gmap.vn/en/",
+    "reason": "Commercial landing page; no public Hanoi parcel polygon endpoint verified."
   },
   {
-    "url": "https://cloud.gmap.vn/docs/"
+    "url": "https://cloud.gmap.vn/docs/",
+    "reason": "Documentation route; no public Hanoi parcel polygon endpoint verified."
   },
   {
-    "url": "https://cloud.gmap.vn/api/hasura/gql/property/parcel/get-parcel-by-lat-lon",
-    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+    "url": "https://data.govone.vn/DatDai/",
+    "reason": "DNS resolution failed; no current service could be inspected."
+  },
+  {
+    "url": "https://services.arcgis.com/EaQ3hSM51DBnlwMq/ArcGIS/rest/services/thuadat/FeatureServer",
+    "reason": "HTTP 200 metadata, but full extent is a small Hòa Bình footprint outside Hanoi; wrong geographic scope."
+  },
+  {
+    "url": "https://services-ap1.arcgis.com/AfxD6kgKv0v6ESQd/arcgis/rest/services/BD_Thanh_Tri_WFL1/FeatureServer?f=pjson",
+    "reason": "HTTP 499 Token Required. No token was requested or used."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/6d25534eb2224836aac309db38fcc38c?f=json",
+    "reason": "HTTP 403: subscription is disabled and the item is not accessible; no parcel layer could be verified."
+  },
+  {
+    "url": "https://services.arcgis.com/EaQ3hSM51DBnlwMq/arcgis/rest/services/QuanBaDinh/FeatureServer",
+    "reason": "HTTP 200, but first-party metadata identifies administrative ward/district boundaries, not cadastral parcels; excluded as wrong layer."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/tiles/vector-views-tiles/dia-chinh/14/13008/7213.mvt",
+    "reason": "HTTP 401 Token Required for the official cadastral tile route. No credentials or bypass was attempted."
+  },
+  {
+    "url": "https://dt-authen.mplis.gov.vn/",
+    "reason": "HTTP 200 national LIS login page with MFA/identity wall; no anonymous parcel geometry."
+  },
+  {
+    "url": "https://maps.gdla.gov.vn/",
+    "reason": "HTTP 200 public land-inventory map, but current public configuration exposes land-inventory/administrative routes rather than anonymous cadastral parcel geometry."
+  },
+  {
+    "url": "https://services7.arcgis.com/iNLmn3DMjnu5wEKf/arcgis/rest/services/Thửa_Đất/FeatureServer/0/metadata",
+    "reason": "HTTP response was empty/unusable for purpose metadata; layer and service pjson metadata were used instead."
+  },
+  {
+    "url": "https://services7.arcgis.com/iNLmn3DMjnu5wEKf/arcgis/rest/services/Thửa_Đất/FeatureServer/0"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/afef78335efb4ac9a0bc8bffd375b535?f=json"
+  },
+  {
+    "url": "https://services7.arcgis.com/iNLmn3DMjnu5wEKf/arcgis/rest/services/Thửa_Đất/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://services7.arcgis.com/iNLmn3DMjnu5wEKf/arcgis/rest/services/Thửa_Đất/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://services7.arcgis.com/iNLmn3DMjnu5wEKf/arcgis/rest/services/Thửa_Đất/FeatureServer/0/query"
   }
 ]

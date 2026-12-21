@@ -6,9 +6,37 @@
     "url": "https://zrzyj.chifeng.gov.cn/zzllms/zzGzdt/index_74.html"
   },
   {
-    "url": "https://zrzyj.chifeng.gov.cn/zwgk/czxx/"
+    "url": "https://zrzyj.chifeng.gov.cn/zwgk/czxx/",
+    "reason": "Returned a JavaScript redirect to an HTTP disclosure route rather than a parcel source; no parcel data or service configuration was exposed."
   },
   {
-    "url": "https://chifeng.gov.cn/zwgk/"
+    "url": "https://chifeng.gov.cn/zwgk/",
+    "reason": "Bounded anonymous HTTPS GET returned HTTP 502; no parcel source was obtained and no retry beyond the bounded request was made."
+  },
+  {
+    "url": "https://neimenggu.tianditu.gov.cn/api/dataServiceNew/details/",
+    "reason": "404"
+  },
+  {
+    "url": "https://zwfwj.chifeng.gov.cn/oportal/",
+    "reason": "request failed"
+  },
+  {
+    "url": "http://zwfwj.chifeng.gov.cn:8989/oportal/index",
+    "reason": "Bounded anonymous request timed out; no login, credentials or access-control bypass was attempted."
+  },
+  {
+    "url": "https://nmg.tianditu.gov.cn/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://nmgmap.tianditu.gov.cn/",
+    "reason": "Official-looking alternate Inner Mongolia map hostname did not resolve; no service response was obtained."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=dataDownload"
   }
 ]

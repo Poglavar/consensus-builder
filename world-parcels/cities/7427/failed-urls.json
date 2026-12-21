@@ -1,11 +1,46 @@
 [
   {
-    "url": "https://jhang.punjab.gov.pk/revenue_dept"
+    "url": "https://jhang.punjab.gov.pk/revenue_dept",
+    "reason": "Prior recorded failed route; current official result was rechecked as prose only and still exposed no parcel geometry service."
   },
   {
-    "url": "https://jamabandi.punjab.gov.pk/CadastralMap.aspx?itemPID=19"
+    "url": "https://jamabandi.punjab.gov.pk/CadastralMap.aspx?itemPID=19",
+    "reason": "Prior recorded failed route; it is Punjab, India, not the applicable Punjab, Pakistan jurisdiction, and was not retried."
   },
   {
-    "url": "https://lis.pulse.gop.pk/"
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Prior recorded failed route; the current viewer is a known PULSE provider and was not repackaged as a new source. No new Jhang parcel endpoint was established."
+  },
+  {
+    "url": "https://jhang.punjab.gov.pk/map_jhang",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://jamabandi.punjab.gov.in/CadastralMap.aspx?itemPID=19",
+    "reason": "Prior recorded failure and wrong jurisdiction (Punjab, India); not retried."
+  },
+  {
+    "url": "https://geo.pmu-lgcdd.gop.pk/geoserver/PMU_LGCDD/ows"
+  },
+  {
+    "url": "https://pmu-lgcdd.gop.pk/portal/assets/scripts/wateen.js?v=02092026"
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/"
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/"
+  },
+  {
+    "url": "https://geo.pmu-lgcdd.gop.pk/geoserver/PMU_LGCDD/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://geo.pmu-lgcdd.gop.pk/geoserver/PMU_LGCDD/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=PMU_LGCDD:tbl_khasra_boundary"
+  },
+  {
+    "url": "https://mcjhang.lgpunjab.org.pk/wp-content/uploads/2024/05/Base-Map_MC-Jhang_2023-24.pdf"
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/Detail/NDMyMmM3ODYtMzI3OC00NTg4LWE2ZWMtODExZjdmNGQ1MDY0"
   }
 ]

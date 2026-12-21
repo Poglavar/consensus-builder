@@ -4,5 +4,28 @@
   },
   {
     "url": "https://yc.jszwfw.gov.cn/"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.yancheng.gov.cn/opendata/ump_gateway/open/data_service/listPageCatalogVo",
+    "reason": "Anonymous catalog API responded successfully, but 地籍 and 宗地 returned recordCount=0; other matching records were documents/services without parcel geometry."
+  },
+  {
+    "url": "https://zrzy.jiangsu.gov.cn/",
+    "reason": "Official applicable provincial portal DNS resolution timed out after the bounded timeout; no viewer/configuration could be read."
+  },
+  {
+    "url": "https://zrzy.jiangsu.gov.cn/jsbzdt/index.html",
+    "reason": "Official provincial Tianditu route failed to connect within the bounded timeout; no layer/configuration could be read."
+  },
+  {
+    "url": "https://z.mnr.gov.cn/",
+    "reason": "Official national land-information portal DNS resolution timed out after the bounded timeout; no parcel service could be inspected."
+  },
+  {
+    "url": "https://www.yancheng.gov.cn/art/2026/5/26/art_34238_4427348.html"
   }
 ]

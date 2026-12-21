@@ -5,5 +5,59 @@
   {
     "url": "https://indianopenmaps.com/not-so-open/cadastrals/maharashtra/mrsac/{z}/{x}/{y}.pbf",
     "reason": "Held before qualification: Parcel tile fragments do not close across a tile edge."
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/rest/MapInfo/getPlotInfo",
+    "reason": "promising_blocked"
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/",
+    "reason": "Official BhuNaksha host timed out on a bounded HTTPS GET; no session, HTML or configuration was obtained."
+  },
+  {
+    "url": "http://mahabhunakasha.mahabhumi.gov.in/27/index.html",
+    "reason": "Official BhuNaksha HTTP viewer route timed out; no redirect or viewer configuration was obtained."
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/index.html",
+    "reason": "Official BhuNaksha HTTPS viewer route timed out; no viewer configuration was obtained."
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/index.jsp",
+    "reason": "Official BhuNaksha JSP viewer route timed out; no viewer configuration was obtained."
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/mobile/www/index.html",
+    "reason": "Official mobile viewer was reported by the web fetcher as a redirect loop; no current JavaScript/configuration was obtained."
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/rest/Levels/ListsAfterLevel?state=27&level=0&codes=&hasmap=true",
+    "reason": "Anonymous hierarchy request was inaccessible; no response or village codes were obtained."
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/rest/MapInfo/getMapPlots?state=27&giscode=RVM140127000000000000",
+    "reason": "Anonymous map-plots request was inaccessible; no response or survey IDs were obtained."
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/rest/MapInfo/getPlotInfo?state=27&giscode=RVM140127000000000000&plotno=1&srs=4326",
+    "reason": "Anonymous parcel request was inaccessible; no response or polygon was obtained."
+  },
+  {
+    "url": "https://www.mrsac.gov.in/MRSAC/map/map/view/",
+    "reason": "Official MRSAC map route timed out before HTML, viewer configuration or layer metadata was obtained."
+  },
+  {
+    "url": "https://mrsac.gov.in/MRSAC/pages/web_applications",
+    "reason": "Official MRSAC web-app index timed out before application links/configuration could be inspected."
+  },
+  {
+    "url": "https://www.bhumiabhilekh.maharashtra.gov.in/",
+    "reason": "One direct shell fetch timed out/DNS failed; the same official site was independently readable through the web index, so this is a transport failure only, not a registry absence finding."
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/rest/MapInfo/getMapPlots"
+  },
+  {
+    "url": "https://mahabhunakasha.mahabhumi.gov.in/27/rest/Levels/ListsAfterLevel"
   }
 ]

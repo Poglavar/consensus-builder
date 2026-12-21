@@ -1,11 +1,48 @@
 [
   {
-    "url": "https://jdz.gov.cn/zwgk/fdzdgknr/zcwj/zcjd/t977888.shtml"
+    "url": "https://jdz.gov.cn/zwgk/fdzdgknr/zcwj/zcjd/t977888.shtml",
+    "reason": "Supplied prior failed route; current official search/page evidence was reviewed and the current page was reachable, but it contains no parcel endpoint."
   },
   {
-    "url": "https://bdc.jdz.gov.cn/wx/WX/App/WFW.aspx"
+    "url": "https://bdc.jdz.gov.cn/wx/WX/App/WFW.aspx",
+    "reason": "Supplied prior failed route; current GET returned HTML 200, but the page is a menu shell and did not return parcel geometry."
   },
   {
-    "url": "https://www.jdz.gov.cn/zwgk/fdzdgknr/zcwj/zfwj/szfbgswj/t920879.shtml"
+    "url": "https://www.jdz.gov.cn/zwgk/fdzdgknr/zcwj/zfwj/szfbgswj/t920879.shtml",
+    "reason": "Supplied prior failed route; current official page was found, but it is policy prose with no parcel endpoint or geometry."
+  },
+  {
+    "url": "https://bdc.jdz.gov.cn/api/nres",
+    "reason": "404"
+  },
+  {
+    "url": "https://bdc.jdz.gov.cn/api/ios",
+    "reason": "404"
+  },
+  {
+    "url": "https://bdc.jdz.gov.cn/wx/WX/App/YCDJ/RemoteHandle/YWDJHandler.ashx?action=initUserInfo&T=1792713699003",
+    "reason": "Anonymous direct handler request redirected to the official callsupport error page and returned no user/query data or geometry."
+  },
+  {
+    "url": "https://jxdb.drc.jiangxi.gov.cn/",
+    "reason": "Provincial public-data catalog host timed out after a bounded 20-second ordinary request."
+  },
+  {
+    "url": "https://bnr.jiangxi.gov.cn/jxdag/page/maindex.html",
+    "reason": "Provincial geospatial archive route did not complete in the bounded ordinary probe and was reported inaccessible by the web retrieval route."
+  },
+  {
+    "url": "http://bnr.jiangxi.gov.cn/jxdag/page/maindex.html",
+    "reason": "Supplied HTTP archive route did not complete in the bounded ordinary probe."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=1046",
+    "reason": "National catalog route timed out; no metadata or parcel geometry returned."
+  },
+  {
+    "url": "https://jdz.gov.cn/zwgk/glgk/zfjg/gzbm/szgj/nsjg/t749237.shtml"
+  },
+  {
+    "url": "https://jdz.gov.cn/zwgk/fdzdgknr/zcwj/zfwj/szfbgswj/t920879.shtml"
   }
 ]

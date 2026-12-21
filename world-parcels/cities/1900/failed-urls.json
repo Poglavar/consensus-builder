@@ -1,14 +1,62 @@
 [
   {
-    "url": "https://catastro.hermosillo.gob.mx/"
+    "url": "https://catastro.hermosillo.gob.mx/",
+    "reason": "Prior queue failure supplied for reuse; current home page was reachable but exposed no anonymous parcel geometry."
   },
   {
-    "url": "https://catastro.hermosillo.gob.mx/areas/sc.html"
+    "url": "https://catastro.hermosillo.gob.mx/areas/sc.html",
+    "reason": "Prior queue failure supplied for reuse; current municipal services page describes procedures but exposes no parcel geometry endpoint."
   },
   {
-    "url": "https://catastro.hermosillo.gob.mx/pdfS/2025/planos-valores-unitarios-catastro%202025.pdf"
+    "url": "https://catastro.hermosillo.gob.mx/pdfS/2025/planos-valores-unitarios-catastro%202025.pdf",
+    "reason": "Prior queue failure supplied for reuse; value-plan PDF is a cadastral valuation/planning document, not an anonymous parcel polygon service."
   },
   {
-    "url": "https://www.hermosillo.gob.mx/entidades/tesoreria-municipal/"
+    "url": "https://www.hermosillo.gob.mx/entidades/tesoreria-municipal/",
+    "reason": "Prior queue failure supplied for reuse; current indexed page identifies Dirección de Catastro and procedures but no polygon endpoint."
+  },
+  {
+    "url": "https://datos.ran.gob.mx/conjuntoDatosPublico.php",
+    "reason": "403"
+  },
+  {
+    "url": "https://sig.hermosillo.gob.mx/sig/login.asp",
+    "reason": "HTTP 200 login wall; no anonymous parcel geometry and no login attempted."
+  },
+  {
+    "url": "https://cdigital.hermosillo.gob.mx/",
+    "reason": "HTTP 200 login wall requiring Usuario and Codigo Autorizacion; no credentials used."
+  },
+  {
+    "url": "https://sigem.hermosillo.gob.mx/sigem/default.aspx",
+    "reason": "Bounded 20-second request timed out; no map/API configuration or polygon response."
+  },
+  {
+    "url": "https://www.hermosillo.gob.mx/_s2/landing.html",
+    "reason": "Bounded 20-second request timed out; web discovery describes a SIGEM maintenance landing page and no parcel API."
+  },
+  {
+    "url": "https://hdigital.hermosillo.gob.mx/",
+    "reason": "Bounded 20-second request timed out; indexed content describes municipal cadastral procedures, not a public polygon layer."
+  },
+  {
+    "url": "https://catastro.hermosillo.gob.mx/consulta.asp",
+    "reason": "HTTP 200 clave-catastral form only; no geometry response was requested because the route is not an area parcel service and unsafe owner/address/tax fields were out of scope."
+  },
+  {
+    "url": "https://sistemas.sedatu.gob.mx/PlataformaMRC/",
+    "reason": "HTTP 200 login form; no anonymous cadastral layer access."
+  },
+  {
+    "url": "https://sistemas.sedatu.gob.mx/PlataformaMRC/ConecGeo/",
+    "reason": "HTTP 200 login form for the geographic connector; no anonymous service metadata or polygon response."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/services/",
+    "reason": "HTTP 200 public service catalogue listed no Hermosillo/Sonora parcel service; listed cadastral WMS entries were Guadalajara and Querétaro, outside this city."
+  },
+  {
+    "url": "https://www.inegi.org.mx/temas/mg/",
+    "reason": "Public statistical/geostatistical layers only; no cadastral parcel dataset for Hermosillo."
   }
 ]

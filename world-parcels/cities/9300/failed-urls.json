@@ -3,22 +3,65 @@
     "url": "https://www.guiyang.gov.cn/"
   },
   {
-    "url": "https://zrzyj.guiyang.gov.cn/"
+    "url": "https://zrzyj.guiyang.gov.cn/",
+    "reason": "request failed"
   },
   {
-    "url": "https://data.guiyang.gov.cn/"
+    "url": "https://data.guiyang.gov.cn/",
+    "reason": "Prior queue attempt recorded as unsuccessful; the current official provincial open-data catalog route was used instead."
   },
   {
-    "url": "https://gz.tianditu.gov.cn/"
+    "url": "https://gz.tianditu.gov.cn/",
+    "reason": "Prior queue attempt recorded as unsuccessful; no retry or access-control bypass."
   },
   {
-    "url": "https://gzdata.gov.cn/"
+    "url": "https://gzdata.gov.cn/",
+    "reason": "Prior queue attempt recorded as unsuccessful; no retry because the official provincial catalog was reachable."
   },
   {
-    "url": "https://www.mnr.gov.cn/"
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "Prior queue attempt recorded as unsuccessful; national search used the reachable official land-acquisition portal instead."
   },
   {
     "url": "https://www.tianditu.gov.cn/",
     "reason": "418"
+  },
+  {
+    "url": "https://guiyang.gov.cn/",
+    "reason": "Prior queue attempt recorded as unsuccessful; not repeated because the current bureau subdomain was reachable."
+  },
+  {
+    "url": "https://zyghj.guiyang.gov.cn/newsite/xczs/dtfw/",
+    "reason": "HTTP 200 but only city map publications; no cadastral parcel layer or polygon endpoint."
+  },
+  {
+    "url": "https://zyghj.guiyang.gov.cn/newsite/ghsj/sjfb/",
+    "reason": "HTTP 200 but only planning/administrative data summaries; no cadastral parcel layer."
+  },
+  {
+    "url": "https://data.guizhou.gov.cn/guiyang/open-data?orgId=3c3666e1-237b-4a5b-b39e-0850ce4ca497",
+    "reason": "HTTP 200 catalog page; no public Guiyang cadastral polygon resource found."
+  },
+  {
+    "url": "https://data.guizhou.gov.cn/api/search/data/getDataListByParams",
+    "reason": "HTTP 200 catalog searches returned tables/metadata, not parcel geometries."
+  },
+  {
+    "url": "https://data.guizhou.gov.cn/api/search/data/getDataDetailByDataId",
+    "reason": "Inspected relevant catalog records; land-trade and registration metadata had no polygon geometry, and one DLG metadata request returned 204."
+  },
+  {
+    "url": "https://z.mnr.gov.cn/",
+    "reason": "National land-acquisition publication portal; no cadastral parcel feature service for Guiyang."
+  },
+  {
+    "url": "https://lbs.tianditu.gov.cn/server/search2.html",
+    "reason": "Official documentation describes address/search service, not a Guiyang cadastral polygon layer."
+  },
+  {
+    "url": "https://www.gywb.cn/system/2022/11/18/053057935.shtml"
+  },
+  {
+    "url": "https://www.thepaper.cn/newsDetail_forward_17446962"
   }
 ]

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "320",
+  "name": "Ulaanbaatar",
+  "countryCode": "MN",
+  "point": [
+    47.9264085180838,
+    106.873731314057
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "mn-egazar-geoware-parcels",
+      "name": "Mongolia e-gazar Ulaanbaatar district cadastral parcels",
+      "adapter": "wfs",
+      "layerProfile": "mn-egazar-districts-v1",
+      "endpoint": "https://geoserver.egazar.gov.mn/geoserver/geoware/ows",
+      "version": "2.0.0",
+      "layerTemplate": "geoware:geo_view_parcel_soum_egazar_{soumCode}_{date}",
+      "egazarDistrictCodes": [
+        "01119",
+        "01125"
+      ],
+      "idField": "parcel_id",
+      "idType": "string",
+      "idPattern": "^[0-9]{10}$",
+      "idPrefix": "MN-EGAZAR-",
+      "geometryField": "geometry",
+      "outFields": [
+        "parcel_id"
+      ],
+      "requestProperties": true,
+      "pageSize": 100,
+      "idBatchSize": 20,
+      "maxFeatures": 3000,
+      "maxBboxKm2": 2,
+      "minRequestIntervalMs": 250,
+      "maxConcurrentQueries": 1,
+      "countryCode": "MN",
+      "metricSrid": 32648,
+      "cityIds": [
+        "320"
+      ],
+      "defaultForCity": false,
+      "scope": "Bounded initial availability for native cadastral parcels in districts 01119 and 01125 of Ulaanbaatar. Three reviewed parcels only; capital-wide completeness and the unchanged queue-point parcel coverage are unverified.",
+      "attribution": "Agency for Land Administration and Management, Geodesy and Cartography / e-gazar.gov.mn",
+      "catalogueUrl": "https://www.gazar.gov.mn/service2/static/cadastre",
+      "viewerUrl": "https://egazar.gov.mn/map",
+      "sourceCrs": "EPSG:4326 (WFS declaration; native CRS unverified)",
+      "licence": "Unresolved; confirm formal reuse terms before activation.",
+      "identityRecipe": "Canonical ID: MN-EGAZAR-{districtCode}-{exact native parcel_id}; sourceParcelId is the unchanged native parcel_id. Dated layer suffix is not part of canonical identity.",
+      "capabilities": {
+        "areaEnumeration": true,
+        "exactIds": true,
+        "geometryQuery": true
+      }
+    }
+  ]
+}

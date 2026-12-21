@@ -1,9 +1,11 @@
 [
   {
-    "url": "https://data.jinan.gov.cn/"
+    "url": "https://data.jinan.gov.cn/",
+    "reason": "Prior attempt unsuccessful; no actionable parcel endpoint recovered."
   },
   {
-    "url": "https://zrzyghj.jinan.gov.cn/"
+    "url": "https://zrzyghj.jinan.gov.cn/",
+    "reason": "Prior attempt unsuccessful; current city bureau route is nrp.jinan.gov.cn."
   },
   {
     "url": "https://www.tianditu.gov.cn/",
@@ -17,48 +19,79 @@
     "reason": "403"
   },
   {
-    "url": "https://nrp.jinan.gov.cn/geoesb/proxy/services/maps/rest/d64a919b08dd4710bf57fc1bb0b1028e/886e60bb7e014f22a707de23e6f6505d"
+    "url": "https://nrp.jinan.gov.cn/geoesb/proxy/services/maps/rest/d64a919b08dd4710bf57fc1bb0b1028e/886e60bb7e014f22a707de23e6f6505d",
+    "reason": "Prior attempt unsuccessful; current recheck with the live map config and browser-like user-agent returned the official SuperMap map metadata."
   },
   {
-    "url": "https://nrp.jinan.gov.cn/col80660/art/2024/art_80660_4938881.html"
+    "url": "https://nrp.jinan.gov.cn/col80660/art/2024/art_80660_4938881.html",
+    "reason": "Prior attempt unsuccessful; current official page is readable and identifies the public cadastral-map platform."
   },
   {
-    "url": "https://nrp.jinan.gov.cn/nav/"
+    "url": "https://nrp.jinan.gov.cn/nav/",
+    "reason": "Prior attempt unsuccessful; current recheck returned HTTP 200 with the live viewer HTML."
   },
   {
-    "url": "https://nrp.jinan.gov.cn/map/static/config/mapmanage-config.js"
+    "url": "https://nrp.jinan.gov.cn/map/static/config/mapmanage-config.js",
+    "reason": "Prior attempt unsuccessful; current recheck returned HTTP 200 and was used to follow the map service route."
   },
   {
-    "url": "https://lbs.sdmap.gov.cn/"
+    "url": "https://lbs.sdmap.gov.cn/",
+    "reason": "Prior regional map route unsuccessful; no actionable Jinan parcel polygon endpoint recovered."
   },
   {
-    "url": "https://www.webmap.cn/main.do?method=index1"
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "Prior national map route unsuccessful; no actionable Jinan parcel polygon endpoint recovered."
   },
   {
-    "url": "https://nrp.jinan.gov.cn/"
+    "url": "https://nrp.jinan.gov.cn/",
+    "reason": "Prior attempt unsuccessful; current official site is reachable and links the current map portal."
   },
   {
-    "url": "http://60.208.121.161:8083/bdcApiNew/index.html"
+    "url": "http://60.208.121.161:8083/bdcApiNew/index.html",
+    "reason": "Two bounded ordinary GET attempts timed out; no login, CAPTCHA bypass, or retry beyond the transient retry limit was attempted."
   },
   {
-    "url": "https://nrp.jinan.gov.cn/map/"
+    "url": "https://nrp.jinan.gov.cn/map/",
+    "reason": "Prior route unsuccessful; current concrete viewer path /map/index.html returned HTTP 200."
   },
   {
-    "url": "https://nrp.jinan.gov.cn/geoesb/proxy/services/maps/rest/d64a919b08dd4710bf57fc1bb0b1028e/886e60bb7e014f22a707de23e6f6505d/layers.json"
+    "url": "https://nrp.jinan.gov.cn/geoesb/proxy/services/maps/rest/d64a919b08dd4710bf57fc1bb0b1028e/886e60bb7e014f22a707de23e6f6505d/layers.json",
+    "reason": "Prior attempt unsuccessful; current recheck returned HTTP 200 layer metadata."
   },
   {
-    "url": "https://zrzyt.shandong.gov.cn/"
+    "url": "https://zrzyt.shandong.gov.cn/",
+    "reason": "Prior regional portal attempt unsuccessful; no separate Jinan parcel polygon endpoint recovered."
   },
   {
-    "url": "https://www.shandong.gov.cn/"
+    "url": "https://www.shandong.gov.cn/",
+    "reason": "Prior regional government portal attempt unsuccessful; no separate Jinan parcel polygon endpoint recovered."
   },
   {
-    "url": "https://www.mnr.gov.cn/"
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "Prior national portal attempt unsuccessful; no Jinan parcel polygon endpoint recovered."
   },
   {
-    "url": "https://nrp.jinan.gov.cn/map/static/config/app-config.js"
+    "url": "https://nrp.jinan.gov.cn/map/static/config/app-config.js",
+    "reason": "Prior attempt unsuccessful; current recheck returned HTTP 200 and exposed the public map proxy configuration."
   },
   {
-    "url": "https://nrp.jinan.gov.cn/geoesb/proxy/services/maps/rest/d64a919b08dd4710bf57fc1bb0b1028e/886e60bb7e014f22a707de23e6f6505d/queryResults.json?returnContent=true"
+    "url": "https://nrp.jinan.gov.cn/geoesb/proxy/services/maps/rest/d64a919b08dd4710bf57fc1bb0b1028e/886e60bb7e014f22a707de23e6f6505d/queryResults.json?returnContent=true",
+    "reason": "First POST returned HTTP 500 because the request used the wrong layer name ZD0824_Project; a corrected request using the exact case-sensitive layer name ZD0824_Project@地籍数据 returned positive polygons."
+  },
+  {
+    "url": "https://data.gov.cn/",
+    "reason": "Prior national catalog attempt unsuccessful; no Jinan parcel polygon endpoint recovered."
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/geoesb/proxy/services/maps/rest/d64a919b08dd4710bf57fc1bb0b1028e/886e60bb7e014f22a707de23e6f6505d/maps/ZD.json",
+    "reason": "HTTP 500: the proxy resource already identifies map ZD; appending /maps/ZD produced a resource-template mismatch."
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/skygeoesbmengine/services/resource/data/full.json",
+    "reason": "HTTP 302 to the CAS login wall; no login or credentials used."
+  },
+  {
+    "url": "https://nrp.jinan.gov.cn/skygeoesbmengine/services/catalog/gategoty/view.json",
+    "reason": "HTTP 302 to the CAS login wall; no login or credentials used."
   }
 ]

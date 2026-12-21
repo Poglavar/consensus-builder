@@ -8,12 +8,22 @@
     "reason": "499"
   },
   {
-    "url": "https://mcburewala.lgpunjab.org.pk/wp-content/uploads/2024/05/Base-Map_MC-Burewala_2023-24.pdf"
+    "url": "https://mcburewala.lgpunjab.org.pk/wp-content/uploads/2024/05/Base-Map_MC-Burewala_2023-24.pdf",
+    "reason": "Prior route was a PDF basemap, not a queryable parcel polygon service."
   },
   {
     "url": "https://lis.pulse.gop.pk/"
   },
   {
-    "url": "https://www.punjab-zameen.gov.pk/"
+    "url": "https://www.punjab-zameen.gov.pk/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer?f=pjson",
+    "reason": "Unauthenticated metadata request returned HTTP 200 with ArcGIS error 499 Token Required; the official viewer token route resolved this access condition."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/37?f=pjson",
+    "reason": "Unauthenticated metadata request returned HTTP 200 with ArcGIS error 499 Token Required; the official viewer token route resolved this access condition."
   }
 ]

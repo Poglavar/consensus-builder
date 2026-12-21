@@ -4,19 +4,24 @@
     "reason": "400"
   },
   {
-    "url": "https://kigomaujijimc.go.tz/"
+    "url": "https://kigomaujijimc.go.tz/",
+    "reason": "Saved prior direct request was unsuccessful; indexed official municipal subpages were later reachable but no anonymous parcel-vector service was exposed."
   },
   {
-    "url": "https://www.kigoma.go.tz/kigoma"
+    "url": "https://www.kigoma.go.tz/kigoma",
+    "reason": "Saved prior route was unsuccessful; regional indexed material confirmed surveying activity but no public parcel-vector endpoint."
   },
   {
-    "url": "https://eardhi.lands.go.tz/"
+    "url": "https://eardhi.lands.go.tz/",
+    "reason": "Saved prior attempt was unsuccessful; current anonymous retry of the viewer root and main.js succeeded."
   },
   {
-    "url": "https://www.lands.go.tz/news/e-ardhi-yafanya-kazi-viwanja-4-851-vyapandishwa-na-kuhidihinishwa-tabora-na-kigoma"
+    "url": "https://www.lands.go.tz/news/e-ardhi-yafanya-kazi-viwanja-4-851-vyapandishwa-na-kuhidihinishwa-tabora-na-kigoma",
+    "reason": "Saved prior www.lands.go.tz TLS hostname-verification failure; current indexed Ministry evidence was available and the official e-Ardhi/WFS endpoint was independently reached."
   },
   {
-    "url": "https://www.lands.go.tz/services"
+    "url": "https://www.lands.go.tz/services",
+    "reason": "No usable parcel polygon endpoint was recovered from this Ministry services route; the live e-Ardhi viewer was the actionable alternative."
   },
   {
     "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
@@ -27,6 +32,7 @@
     "reason": "TLS hostname verification failure"
   },
   {
-    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro:spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=29.6423006847059,-4.89342756153032,29.6623006847059,-4.87342756153032,EPSG:4326&propertyName=id,uid&count=3"
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro:spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=29.6423006847059,-4.89342756153032,29.6623006847059,-4.87342756153032,EPSG:4326&propertyName=id,uid&count=3",
+    "reason": "Saved prior generic spatial_units route had no usable response; the current qualified_spatial_units layer provided the positive parcel evidence."
   }
 ]

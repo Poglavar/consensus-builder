@@ -1,8 +1,71 @@
 [
   {
-    "url": "https://ghzrzyj.cq.gov.cn/zwgk_186/fdzdgknr/czyjs/202603/P020260302354998109920.pdf"
+    "url": "https://ghzrzyj.cq.gov.cn/zwgk_186/fdzdgknr/czyjs/202603/P020260302354998109920.pdf",
+    "reason": "Retained prior failed route; not retried because it is a budget PDF rather than a parcel service and no route-fix evidence was available."
   },
   {
-    "url": "https://yc.cq.gov.cn/"
+    "url": "https://yc.cq.gov.cn/",
+    "reason": "Retained prior failed route; not retried because the current official Yongchuan domain is www.cqyc.gov.cn and the department route was checked directly."
+  },
+  {
+    "url": "https://ghzrzyj.cq.gov.cn/dzzl/",
+    "reason": "404 Not Found; the linked route did not expose a parcel service."
+  },
+  {
+    "url": "https://zhfw.ghzrzyj.cq.gov.cn:8099/zrzyzgportal/zdxinxi/landNotice/list?page=1&pageSize=10",
+    "reason": "HTTP 200 JSON authentication failure code 50014; no geometry returned without credentials. Access was not bypassed."
+  },
+  {
+    "url": "https://www.tianditucq.com/",
+    "reason": "TLS verification failed: certificate subject did not match host; no certificate exception was used."
+  },
+  {
+    "url": "http://www.tianditucq.com/",
+    "reason": "HTTP request timed out after 10 seconds with no response; same normalized host/path as the HTTPS attempt, not a new source."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "Direct request returned HTTP 502 Bad Gateway; catalog search did not yield a Yongchuan parcel endpoint."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "Direct request returned HTTP 502 Bad Gateway; no parcel layer could be inspected."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=dataDownload",
+    "reason": "Direct request returned HTTP 418 WAF interception; search-result metadata described general/topographic downloads, not Yongchuan parcels."
+  },
+  {
+    "url": "https://cloudcenter.tianditu.gov.cn/dataSource",
+    "reason": "Direct request returned HTTP 418 WAF interception; no public parcel download was observed."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "Direct request returned HTTP 418 WAF interception; no parcel layer was observed."
+  },
+  {
+    "url": "https://ykb.cq315house.com/cqwwsq/",
+    "reason": "Official Chongqing procedure page linked this registry entrance, but DNS resolution failed; no access-control bypass or credentials were attempted."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://ghzrzyj.cq.gov.cn/zz/ycq/"
+  },
+  {
+    "url": "https://www.cqyc.gov.cn/ykb/bmdt/"
+  },
+  {
+    "url": "https://ghzrzyj.cq.gov.cn/ztlm_186/cqsbdcdj/yzzd/202003/t20200323_5980576.html"
+  },
+  {
+    "url": "https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/tdtcq/wap.html"
+  },
+  {
+    "url": "https://zhfw.ghzrzyj.cq.gov.cn:8099/zrzyzgportal/"
+  },
+  {
+    "url": "https://www.geodata.cn/main/face_science_detail?guid=54198306575068"
   }
 ]

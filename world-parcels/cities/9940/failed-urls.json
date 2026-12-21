@@ -1,11 +1,85 @@
 [
   {
-    "url": "https://zrzyj.yingkou.gov.cn/govxxgk/zrzyj/2021-07-12/95127723-8057-4783-a0e3-559fd77b3136.html"
+    "url": "https://zrzyj.yingkou.gov.cn/govxxgk/zrzyj/2021-07-12/95127723-8057-4783-a0e3-559fd77b3136.html",
+    "reason": "Queue-supplied prior route was unsuccessful; no current public parcel geometry endpoint was obtained."
   },
   {
-    "url": "https://www.huaihua.gov.cn/huaihua/c100191/202504/ede9772e80dd4acaa8f5f484c55d09a1.shtml"
+    "url": "https://www.huaihua.gov.cn/huaihua/c100191/202504/ede9772e80dd4acaa8f5f484c55d09a1.shtml",
+    "reason": "Queue-supplied prior route was unsuccessful; no current public parcel geometry endpoint was obtained."
   },
   {
-    "url": "https://www.huaihua.gov.cn/huaihua/c200023/201805/5d5a1d66296449c6ac6e1009b4f808b2.shtml"
+    "url": "https://www.huaihua.gov.cn/huaihua/c200023/201805/5d5a1d66296449c6ac6e1009b4f808b2.shtml",
+    "reason": "Queue-supplied prior route was unsuccessful; no current public parcel geometry endpoint was obtained."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/yingkou",
+    "reason": "Official page was inspected through indexed first-party content; it exposes general map categories, not a cadastral parcel feature layer. Direct HTTPS validation also failed earlier on an expired certificate; TLS verification was not disabled."
+  },
+  {
+    "url": "http://liaoning.tianditu.gov.cn/yingkou",
+    "reason": "HTTP fallback timed out with no parcel service response."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/standardmap/index.html",
+    "reason": "Official standard-map catalogue provides downloadable reference maps, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://zrzyj.yingkou.gov.cn/",
+    "reason": "Official local bureau site and indexed content establish the custodian but did not expose an anonymous parcel geometry route."
+  },
+  {
+    "url": "https://zrzyj.yingkou.gov.cn/007/007001/20260309/000cd906-cd6b-4bce-87d7-0dc4c4b49987.html",
+    "reason": "Registration procedure describes cadastral survey results, parcel maps and boundary coordinates but contains no polygon dataset or public GIS endpoint."
+  },
+  {
+    "url": "https://zrzyj.yingkou.gov.cn/007/007002/20220711/738fcb9b-44fb-4375-87de-39583d3f509a.html",
+    "reason": "Official notice describes query channels and result formatting but contains no usable parcel geometry endpoint or download."
+  },
+  {
+    "url": "https://zwfw.yingkou.gov.cn/",
+    "reason": "Official service portal exposes real-estate service navigation but no anonymous cadastral polygon service or download."
+  },
+  {
+    "url": "https://www.yingkou.gov.cn/",
+    "reason": "City government site provides government/service navigation but no anonymous cadastral polygon service or download."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/public/topWeb.html",
+    "reason": "Official portal lists general map/developer/service resources and a Huaihua node, but no cadastral parcel layer was identified; direct retrieval from this environment timed out."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/HUAIHUA/",
+    "reason": "Official Huaihua node was found, but no parcel layer or feature endpoint was exposed and the node does not resolve the immutable Yingkou/point mismatch."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/HUAIHUA/portal/map/index.html",
+    "reason": "Current route returned cache miss/unavailable content; no parcel service configuration or geometry was obtained."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/portal/map/index.html",
+    "reason": "Official online map is a general map/POI interface; no cadastral parcel layer or polygon response was observed."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/subApp/resources/index.html",
+    "reason": "Official service-resource route timed out; no parcel service catalogue or geometry was obtained."
+  },
+  {
+    "url": "https://zrzyghj.huaihua.gov.cn/",
+    "reason": "Direct anonymous request returned HTTP 403 from WAAP. No access control was bypassed; indexed first-party content did not reveal a parcel feature endpoint."
+  },
+  {
+    "url": "https://zwfw-new.hunan.gov.cn/onething/service/index.jsp?areacode=431201000000&main=1&type=xndtfr",
+    "reason": "Official catalogue lists Huaihua registration workflows but no anonymous cadastral parcel geometry service or download."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "National public map platform/policy route did not expose a city-specific anonymous Yingkou or Huaihua cadastral polygon dataset."
+  },
+  {
+    "url": "https://zrzyj.yingkou.gov.cn/007/007002/20261016/b46524ec-2f9f-416d-97ce-c2fe275eb090.html",
+    "reason": "Official window-setting page describes cadastral-survey and land-survey data-entry duties, but the current anonymous route returned a cache miss and no parcel geometry endpoint was exposed."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
   }
 ]

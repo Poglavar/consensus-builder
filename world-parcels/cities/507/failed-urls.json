@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "url": "https://sigsa.inmuebles.gov.ar/server/rest/services/Servicio_GIS/Mapa_CatastralUrbanoRural/FeatureServer?f=pjson",
+    "reason": "curl failed with OpenSSL unsafe legacy renegotiation disabled; no TLS verification bypass was used."
+  },
+  {
+    "url": "https://sigsa.inmuebles.gov.ar/server/rest/services/Servicio_GIS/Mapa_CatastralUrbanoRural/MapServer?f=pjson",
+    "reason": "curl failed with OpenSSL unsafe legacy renegotiation disabled; no TLS verification bypass was used."
+  },
+  {
+    "url": "https://sigsa.inmuebles.gov.ar/server/rest/services/OVI_Servicios/Mapa_OVI/MapServer?f=pjson",
+    "reason": "curl failed with OpenSSL unsafe legacy renegotiation disabled; no TLS verification bypass was used."
+  },
+  {
+    "url": "http://sigsa.inmuebles.gov.ar/server/rest/services/Servicio_GIS/Mapa_CatastralUrbanoRural/FeatureServer?f=pjson",
+    "reason": "The official HTTP route timed out after 30 seconds with no response; it was not treated as evidence of absent cadastre."
+  },
+  {
+    "url": "https://geocloud.municipalidadsalta.gob.ar/geoserver/wfs",
+    "reason": "A no-parameter WFS request returned HTTP 400 Bad Request; the documented GetCapabilities request with service/request/version parameters succeeded."
+  }
+]
