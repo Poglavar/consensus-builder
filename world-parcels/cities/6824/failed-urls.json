@@ -1,17 +1,69 @@
 [
   {
-    "url": "https://rawalpindi.punjab.gov.pk/administration"
+    "url": "https://rawalpindi.punjab.gov.pk/administration",
+    "reason": "timeout"
   },
   {
-    "url": "https://www.punjab-zameen.gov.pk/"
+    "url": "https://www.punjab-zameen.gov.pk/",
+    "reason": "Supplied prior failed route; current web results identify PLRA services, but no new anonymous Taxila parcel geometry endpoint was found and the known PULSE family was excluded."
   },
   {
-    "url": "https://www.punjab-zameen.gov.pk/serviceCenters"
+    "url": "https://www.punjab-zameen.gov.pk/serviceCenters",
+    "reason": "Supplied prior failed route; service-center information is administrative and does not expose anonymous parcel polygons."
   },
   {
-    "url": "https://rda.gop.pk/wp-content/uploads/2023/02/Classification_Map_Taxila.pdf"
+    "url": "https://rda.gop.pk/wp-content/uploads/2023/02/Classification_Map_Taxila.pdf",
+    "reason": "Supplied prior failed route; current search/open access identifies a static Taxila land-use classification PDF, not a cadastral parcel dataset or service."
   },
   {
-    "url": "https://lis.pulse.gop.pk/"
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Supplied prior failed route; current request succeeded with HTTP 200, but the viewer points to the already-known PULSE provider family and lists Rawalpindi rather than a new Taxila source."
+  },
+  {
+    "url": "https://geonode.pakistangis.org/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://geonode.pakistangis.org/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://geonode.pakistangis.org/api/layers/?limit=100",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://rawalpindi.punjab.gov.pk/district_admin",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://myproject.lovable.app/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/Detail/NzBhNTUzZDQtNTY3Yi00YTM5LWJlYjMtY2IxODU1NWQ4NDdi",
+    "reason": "Official geospatial-services page loaded, but it exposes service descriptions/custom products rather than an anonymous Taxila parcel layer."
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/Detail/YzA2N2I1NjUtYzM3ZC00NWNkLWFhZjQtODM3OTNkNTg3ZjNh",
+    "reason": "Official thematic-maps page loaded, but it exposes paid preview images and no cadastral polygon service."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "Official census GIS page describes enumeration/administrative mapping, not cadastral parcels or a public Taxila polygon endpoint."
+  },
+  {
+    "url": "https://rda.gop.pk/downloads"
+  },
+  {
+    "url": "https://pmdfc.punjab.gov.pk/gis-map-16_cities-pcp"
+  },
+  {
+    "url": "https://surveyofpakistan.gov.pk/"
+  },
+  {
+    "url": "https://geonode.pakistangis.org/geoserver/wfs"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer"
   }
 ]

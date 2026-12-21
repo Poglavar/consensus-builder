@@ -1,0 +1,85 @@
+[
+  {
+    "url": "https://katastar.ba/servisi",
+    "reason": "Current anonymous curl returned HTTP 403 Cloudflare challenge; indexed official page is catalog evidence only."
+  },
+  {
+    "url": "https://servisi.katastar.ba/geoserver/web/",
+    "reason": "Current anonymous curl returned HTTP 403 Cloudflare challenge."
+  },
+  {
+    "url": "https://servisi.katastar.ba/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Current anonymous curl returned HTTP 403 Cloudflare challenge; linked public WFS did not yield capabilities."
+  },
+  {
+    "url": "https://servisi.katastar.ba/geoserver/ows?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "Current anonymous curl returned HTTP 403 Cloudflare challenge."
+  },
+  {
+    "url": "https://servisi.katastar.ba/geoserver/ows?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "Current anonymous curl returned HTTP 403 Cloudflare challenge."
+  },
+  {
+    "url": "https://katastar.ba/pregled",
+    "reason": "Current anonymous curl returned HTTP 403 Cloudflare challenge; official viewer page is login/disabled for unauthenticated use."
+  },
+  {
+    "url": "https://katastar.ba/geoportal/preglednik/",
+    "reason": "Current anonymous curl returned HTTP 403 Cloudflare challenge; official viewer page is login/disabled for unauthenticated use."
+  },
+  {
+    "url": "https://gispp.zavodzpr-sa.ba/public/",
+    "reason": "Official Sarajevo Canton WebCity public portal link timed out on bounded anonymous connection attempts."
+  },
+  {
+    "url": "https://ekatastar.rgurs.org/Javni_Uvid",
+    "reason": "Current anonymous request reset the connection before any viewer or parcel response."
+  },
+  {
+    "url": "https://jr.bdcentral.net/Content/Read/pododjeljenje-za-katastarske-knjige?lang=hr",
+    "reason": "Current anonymous request timed out connecting to the Brčko District official lead."
+  },
+  {
+    "url": "http://gispp.zavodzpr-sa.ba/public/",
+    "reason": "HTTP public-portal variant also timed out; no viewer or service response."
+  },
+  {
+    "url": "https://gispp.zavodzpr-sa.ba/public",
+    "reason": "No-trailing-slash public-portal variant timed out."
+  },
+  {
+    "url": "https://gispp.zavodzpr-sa.ba/registered/",
+    "reason": "Registered Sarajevo Canton portal variant timed out; no anonymous parcel response was attempted beyond the connection check."
+  },
+  {
+    "url": "http://ekatastar.rgurs.org/Javni_Uvid",
+    "reason": "HTTP variant reset the connection before a public parcel response."
+  },
+  {
+    "url": "http://jr.bdcentral.net/",
+    "reason": "HTTP Brčko District host timed out."
+  },
+  {
+    "url": "https://jr.bdcentral.net/",
+    "reason": "HTTPS Brčko District host timed out."
+  },
+  {
+    "url": "https://www.jr.bdcentral.net/Content/Read/pododjeljenje-za-katastarske-knjige?lang=hr",
+    "reason": "WWW host variant timed out."
+  },
+  {
+    "url": "https://www.bdcentral.net/",
+    "reason": "Brčko District general host timed out while checking for a public cadastral route."
+  },
+  {
+    "url": "https://geoportal.rgurs.org/metakatalog",
+    "reason": "Official catalog route redirected to an HTTP URL that timed out; no parcel service metadata was obtained."
+  },
+  {
+    "url": "https://www.katastar.ba/servisi",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://servisi.katastar.ba/geoserver/ows"
+  }
+]

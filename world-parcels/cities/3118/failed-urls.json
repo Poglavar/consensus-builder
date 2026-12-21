@@ -1,0 +1,88 @@
+[
+  {
+    "url": "https://www.impots.gouv.ne/media/telech/Arrete%20N%20231%20MF%20DGI%20DFFC%20du%2025%20juin%202020.pdf",
+    "reason": "TLS certificate expired; no TLS bypass used. Indexed official text establishes a steering project, not an accessible parcel endpoint."
+  },
+  {
+    "url": "https://www.arse.gouv.ne/index.php/communiques-de-presse/657-communique-relatif-a-l-ouverture-de-bureaux-de-la-conservation-fonciere-et-des-hypotheques-a-maradi-tahoua-et-zinder",
+    "reason": "TLS certificate hostname mismatch; no TLS bypass used. Indexed official result states Zinder covers Diffa formalities; no public geometry endpoint."
+  },
+  {
+    "url": "https://orastec.uemoa.int/geoserver/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "TLS certificate expired; no capabilities/type names/CRS or parcel layer."
+  },
+  {
+    "url": "https://orastec.uemoa.int/layers/geonode_data%3Ageonode%3ALimite_Niger",
+    "reason": "TLS certificate expired; indexed route is a national boundary layer, not parcels."
+  },
+  {
+    "url": "https://orastec.uemoa.int/api/base/?limit=200",
+    "reason": "TLS certificate expired; no API response."
+  },
+  {
+    "url": "https://diffa.ne/",
+    "reason": "DNS resolution failed; no municipal cadastral site."
+  },
+  {
+    "url": "https://www.diffa.ne/",
+    "reason": "DNS resolution failed; no municipal cadastral site."
+  },
+  {
+    "url": "https://mairie-diffa.ne/",
+    "reason": "DNS resolution failed; no municipal cadastral site."
+  },
+  {
+    "url": "https://salb.un.org/en/data/ner",
+    "reason": "HTTP 403; administrative-unit catalogue only, not a parcel source; no bypass."
+  },
+  {
+    "url": "https://orastec.uemoa.int/",
+    "reason": "TLS certificate expired."
+  },
+  {
+    "url": "https://orastec.uemoa.int/api/0.1/layers/?limit=200",
+    "reason": "TLS certificate expired."
+  },
+  {
+    "url": "https://orastec.uemoa.int/api/layers/?limit=200",
+    "reason": "TLS certificate expired."
+  },
+  {
+    "url": "https://orastec.uemoa.int/catalogue/api/search?limit=200",
+    "reason": "TLS certificate expired."
+  },
+  {
+    "url": "https://orastec.uemoa.int/layers/geonode_data:geonode:Limite_Niger",
+    "reason": "Web route failed with gateway/cache error; indexed layer is a national boundary, not parcels."
+  },
+  {
+    "url": "https://orastec.uemoa.int/layers/geonode%3ALimite_Niger/metadata_detail",
+    "reason": "Web route failed with cache miss; no parcel metadata or geometry."
+  },
+  {
+    "url": "http://orastec.uemoa.int/api/base/?limit=200",
+    "reason": "HTTP route timed out."
+  },
+  {
+    "url": "http://orastec.uemoa.int/geoserver/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP route timed out."
+  },
+  {
+    "url": "https://ansi.ne/?p=1143"
+  },
+  {
+    "url": "https://www.pvi.ne/poste/avis-de-demande-de-cotation"
+  },
+  {
+    "url": "https://www.gouv.ne/index.php/actualite-des-ministeres/879-compte-rendu-de-la-reunion-presidee-par-le-ministre-de-l-urbanisme-et-de-l-habitat"
+  },
+  {
+    "url": "https://ignniger.org/service-cartographie.html"
+  },
+  {
+    "url": "https://spn2a.org/wp-content/uploads/2020/05/Annexe-2-Rapport-base-de-donnees-et-SIG_REVISION-07-MAI-20.pdf"
+  },
+  {
+    "url": "https://www.decentralisation-niger.net/index.php/regions/diffa"
+  }
+]

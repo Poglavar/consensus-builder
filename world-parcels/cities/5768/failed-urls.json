@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Arun_District_Council.zip",
+    "reason": "Initial anonymous GET returned HTTP 302/no archive. Ordinary cookie/bootstrap and redirect follow-up succeeded with the same official route; retained as a transport observation, not a source rejection."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=inspire%3ACP.CadastralParcel&query_layers=inspire%3ACP.CadastralParcel&crs=CRS%3A84&bbox=-0.687145003645796%2C50.7844744955779%2C-0.672345003645796%2C50.7930744955779&width=50&height=50&i=25&j=25&info_format=application%2Fvnd.ogc.gml&feature_count=5",
+    "reason": "HTTP 200 ServiceException LayerNotQueryable because WMS capabilities mark inspire:CP.CadastralParcel queryable=0; no ID+geometry response. The official ZIP remains usable."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ServiceUnavailable exception: Service WFS is disabled."
+  },
+  {
+    "url": "https://www.arun.gov.uk/personal-searches",
+    "reason": "Direct curl returned an empty reply. Official search evidence was available and describes office-only local-land-charges mapping, not a public cadastral polygon service."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://sig.ran.gob.mx/acceso.php",
+    "reason": "403"
+  },
+  {
+    "url": "https://datos.ran.gob.mx/conjuntoDatosPublico.php",
+    "reason": "403"
+  },
+  {
+    "url": "https://geoserver.smaot.app/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://pmduoet.iplaneg.net/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "TLS verification failure"
+  }
+]

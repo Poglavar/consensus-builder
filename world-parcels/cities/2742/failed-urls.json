@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Direct anonymous GET returned HTTP 302 to the identical path; the current official catalogue route with ordinary anonymous bootstrap returned HTTP 200."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Cheshire_West_and_Chester_Council.zip",
+    "reason": "Initial direct anonymous GET returned HTTP 302 to the identical archive path; the current source-specific anonymous session flow returned HTTP 200 and the complete archive."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport stated Service WFS is disabled. This is a WFS capability blocker only; the official GML download is usable."
+  },
+  {
+    "url": "https://maps.cheshirewestandchester.gov.uk/cwac/webmapping",
+    "reason": "HTTP 200 public viewer, but current page/configuration exposed council basemaps and service/planning/environment/highway/address layers, not a cadastral parcel vector layer."
+  },
+  {
+    "url": "https://maps.cheshirewestandchester.gov.uk/cwac/webmapping/api/mappingapi/GetHierarchy?ispublic=true",
+    "reason": "HTTP 200 layer configuration, but no cadastral parcel layer or parcel WFS was listed."
+  },
+  {
+    "url": "https://www.cheshirewestandchester.gov.uk/residents/planning-and-building-control/local-land-charges/submission-of-local-authority-searches",
+    "reason": "HTTP 200 local land-charge search procedure; not a general cadastral parcel geometry source."
+  },
+  {
+    "url": "https://www.data.gov.uk/dataset/7ed417cf-c599-4273-8548-49e2b27328ce/cheshirewestandchester-inspire",
+    "reason": "Accessible catalogue record is marked Not released; no parcel download was available there."
+  }
+]

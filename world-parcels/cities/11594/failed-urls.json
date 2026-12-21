@@ -1,5 +1,38 @@
 [
   {
-    "url": "https://szrx.zgsr.gov.cn/ecall/case/article/62"
+    "url": "https://szrx.zgsr.gov.cn/ecall/case/article/62",
+    "reason": "Supplied historical failure; not retried because it is a municipal service article and not a parcel-vector endpoint."
+  },
+  {
+    "url": "http://bnr.zgsr.gov.cn/",
+    "reason": "Official municipal bureau host returned HTTP 405 from the WAF for ordinary GET; no viewer or service configuration was exposed."
+  },
+  {
+    "url": "https://bnr.zgsr.gov.cn/",
+    "reason": "TLS certificate verification failed with a self-signed certificate; no narrow exception was authorized and no request was retried with verification disabled."
+  },
+  {
+    "url": "https://yth.bnr.jiangxi.gov.cn:8080/platform-fe/",
+    "reason": "Official Jiangxi geospatial-resource catalog link timed out before a data catalog or parcel record could be inspected."
+  },
+  {
+    "url": "http://dchy.bnr.jiangxi.gov.cn/",
+    "reason": "Official Jiangxi multi-survey management link timed out; no public parcel layer was exposed."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "Official national catalog returned HTTP 418 web-application block; no Shangrao parcel record or public service metadata was exposed."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/static/config.js"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/workorder/config/base/map/list"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do"
   }
 ]

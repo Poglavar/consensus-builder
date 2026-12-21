@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots?partner_id=0",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://geoportal.gov.sd/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "http://geoportal.gov.sd/about_en.html",
+    "reason": "DNS resolution failed for historical HTTP route."
+  },
+  {
+    "url": "https://ssa.gov.sd/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://alahdonline.net/%D9%85%D8%AF%D9%8A%D8%B1-%D9%85%D9%83%D8%AA%D8%A8-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9-%D8%A8%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%87%D9%86/",
+    "reason": "Timed out; secondary local-custodian context only."
+  },
+  {
+    "url": "https://sj.gov.sd/ar/content/page/%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A6%D9%8A%D8%A9",
+    "reason": "Upstream HTTP 521 during direct opening."
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/cities"
+  },
+  {
+    "url": "https://ggim.un.org/country-reports/documents/Country_Report_Sudan_2022.pdf"
+  },
+  {
+    "url": "https://storymaps.arcgis.com/stories/6a54ed0c923d489e91b318fee15b8cf9"
+  },
+  {
+    "url": "https://www.wnie.gov.sd/about_state.php"
+  },
+  {
+    "url": "https://nic.gov.sd/public/projectDetails/3"
+  },
+  {
+    "url": "https://aqari.nctr.sd/ar"
+  },
+  {
+    "url": "https://sj.gov.sd/ar/content/page/%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A"
+  },
+  {
+    "url": "https://ayah1122.github.io/Sudan_GIS/"
+  }
+]

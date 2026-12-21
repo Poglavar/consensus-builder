@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://geoportail2.anstat.ci/cartotheques",
+    "reason": "Official ANStat cartothèque returned HTTP 403 Cloudflare managed challenge; no viewer configuration or parcel geometry could be inspected anonymously. Indexed content showed administrative/infrastructure/cartographic layers, not a cadastral parcel layer."
+  },
+  {
+    "url": "https://geoportail.anstat.ci/",
+    "reason": "Official ANStat Géoportail returned HTTP 403 Cloudflare managed challenge to the direct request; no parcel layer was evidenced from the live page."
+  },
+  {
+    "url": "http://sigfu.gouv.ci/geoserver/sigfu/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP route returned 301 to HTTPS, so it did not provide a parcel service response."
+  },
+  {
+    "url": "https://sigfu.gouv.ci/geoserver/sigfu/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Browser navigation to the official configured WFS hung through the bounded attempt; the direct request client could not verify the host certificate chain. No capabilities response was retained."
+  },
+  {
+    "url": "https://sigfu.gouv.ci/geoserver/sigfu/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=sigfu:la_spatial_unit_polygon_parcel_current",
+    "reason": "TLS certificate-chain verification failed before the schema response."
+  },
+  {
+    "url": "https://sigfu.gouv.ci/geoserver/sigfu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sigfu:la_spatial_unit_polygon_parcel_current&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=3&propertyName=su_id%2Cidufci%2Cblock_number%2Clot_number%2Callotment&bbox=-3.5083885%2C6.7209919%2C-3.4883885%2C6.7409919%2CEPSG%3A4326",
+    "reason": "The exact bounded Abengourou parcel probe failed TLS certificate-chain verification before any feature response; no polygon or ID was observed."
+  },
+  {
+    "url": "https://abengourou.ecommunes.ci/MapServer/AgentLot.aspx/Query",
+    "reason": "inputs changed during qualification"
+  },
+  {
+    "url": "https://sigfu.gouv.ci/parcelles",
+    "reason": "Official page found, but direct TLS validation failed and browser fetch timed out."
+  },
+  {
+    "url": "https://geoportail.afor.ci/",
+    "reason": "Connection timed out after the bounded 30-second attempt."
+  }
+]

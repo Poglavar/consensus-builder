@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://api.urbangametheory.xyz/parcel-provider-relay/gb-hmlr-browser-v1",
+    "reason": "One current anonymous/configuration-specific POST retry returned HTTP 403. Repeated access-control failures were stopped. The official HMLR session-cookie route succeeded, so this is a relay/deployment transport blocker rather than evidence against the source."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/",
+    "reason": "The web fetch of the generic HMLR service root reported an HTTP 400 redirect loop. The current official INSPIRE download catalogue and Great Yarmouth authority ZIP were separately accessible and supplied the positive parcel evidence."
+  }
+]

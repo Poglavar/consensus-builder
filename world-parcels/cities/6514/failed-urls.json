@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://makani.sharkia.gov.eg/login",
+    "reason": "Official Sharqia spatial-variables system returned an anonymous login wall; no credentials or login attempt was used."
+  },
+  {
+    "url": "https://www.sharkia.gov.eg/",
+    "reason": "Official governorate portal was checked for local GIS/cadastre routes; no public parcel endpoint was exposed."
+  },
+  {
+    "url": "https://sharkia.gov.eg/",
+    "reason": "Alternate official governorate hostname did not yield an actionable anonymous parcel endpoint during the bounded request."
+  },
+  {
+    "url": "https://sharkia-semii.netlify.app/maps-service",
+    "reason": "Governorate map directory listed thematic maps but exposed no cadastral parcel service or download."
+  },
+  {
+    "url": "https://www.esa.gov.eg/main.aspx",
+    "reason": "National survey authority landing page establishes custodianship and services, not an anonymous parcel polygon feed."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "Official digital-map route is a request, inspection, quotation, payment and delivery workflow; the anonymous page exposes scale choices but no parcel vectors."
+  },
+  {
+    "url": "https://www.esa.gov.eg/egypt_maps.aspx",
+    "reason": "Static national and regional map PDFs, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx",
+    "reason": "Static directorate image map, not an accessible parcel vector service."
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/Topographic_Maps.pdf",
+    "reason": "Official documentation describes map products and availability through the authority; it is not a city parcel dataset."
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233?serviceName=-%D8%B7%D9%84%D8%A8-%D8%A8%D9%8A%D8%A7%D9%86-%D9%85%D8%B3%D8%A7%D8%AD%D9%8A-%D8%B9%D9%86-%D9%82%D8%B7%D8%B9%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6",
+    "reason": "Government survey-statement request page, not a parcel geometry service; direct curl TLS verification also failed on the expired certificate, and no certificate exception was used."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson",
+    "reason": "Public national ArcGIS service catalog contained no parcel/cadastre service matching the city search."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted?f=pjson",
+    "reason": "Hosted-service catalog exposed thematic, survey and building layers but no Al-Zawamel parcel layer."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0",
+    "reason": "Polygon Land layer is an IDSC managed-asset layer with a small Cairo extent, not cadastral parcels; city bbox probe returned 0."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0",
+    "reason": "Polygon agriculture-area statistics layer; its published extent ends at 27.880769938384777 latitude, far south of Al-Zawamel, and city bbox probe returned 0."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/survey/MapServer/0",
+    "reason": "Layer geometry type is Point, not parcel polygons."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/0",
+    "reason": "Layer is Building polygons, explicitly excluded from cadastral parcel sourcing."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1",
+    "reason": "Layer is CITY administrative polygons, explicitly excluded from cadastral parcel sourcing."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=31.453%2C30.362%2C31.473%2C30.383&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ID&returnGeometry=true&outSR=4326",
+    "reason": "Exact bounded Al-Zawamel window returned zero features from the non-cadastral Cairo Land asset layer."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=31.571%2C30.099%2C31.594%2C30.121&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ID&returnGeometry=true&outSR=4326",
+    "reason": "Positive control returned one Cairo asset polygon, but the layer is not cadastral and the window is outside Al-Zawamel."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=31.453%2C30.362%2C31.473%2C30.383&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid_1&returnGeometry=true&outSR=4326",
+    "reason": "Exact bounded Al-Zawamel window returned zero features from an agriculture-statistics layer whose extent excludes the city."
+  }
+]

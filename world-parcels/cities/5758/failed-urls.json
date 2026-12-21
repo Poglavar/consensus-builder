@@ -8,12 +8,54 @@
     "reason": "503"
   },
   {
-    "url": "https://map.land.gov.bd/"
+    "url": "https://map.land.gov.bd/",
+    "reason": "Prior supplied failure; current GET succeeded and is documented separately."
   },
   {
-    "url": "https://settlement.gov.bd/Map/MapSearch"
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Prior supplied failure; current GET succeeded and is a known route."
   },
   {
-    "url": "https://zso.tangail.gov.bd/pages/static-pages/6995e30835ce18e1c07b27e2"
+    "url": "https://zso.tangail.gov.bd/pages/static-pages/6995e30835ce18e1c07b27e2",
+    "reason": "Prior supplied failure; current ZSO root TLS verification failed."
+  },
+  {
+    "url": "https://zso.tangail.gov.bd/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=wsDMMS:global_search&outputFormat=application/json",
+    "reason": "PostgreSQL pg_hba connection failure before schema response."
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=wsDMMS:global_search&bbox=89.90,24.23,89.94,24.27,EPSG:4326&maxFeatures=3&outputFormat=application/json",
+    "reason": "PostgreSQL pg_hba connection failure before feature response."
+  },
+  {
+    "url": "https://nsdi.gov.bd/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 404."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/locations/districts",
+    "reason": "Initial request HTTP 400 without required division; corrected request succeeded."
+  },
+  {
+    "url": "http://geo.iwmbd.com:8080/geoserver/wsDMMS/ows",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search"
+  },
+  {
+    "url": "https://server.nsdi.gov.bd/iserver/services/data-arcgis-3/wfs200/geo/FeatureServer"
+  },
+  {
+    "url": "https://map.land.gov.bd/assets/js/main.js"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/"
   }
 ]

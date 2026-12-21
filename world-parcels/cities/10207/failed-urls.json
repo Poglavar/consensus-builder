@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/tamil-nadu/tngis/14/11725/7757.pbf",
+    "reason": "504"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/tamil-nadu/tngis/{z}/{x}/{y}.pbf"
+  }
+]

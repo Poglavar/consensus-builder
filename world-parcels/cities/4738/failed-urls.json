@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://db.ngis.uz/db/rest/services",
+    "reason": "promising-but-blocked"
+  },
+  {
+    "url": "https://open.ngis.uz/",
+    "reason": "Anonymous TLS-verified GET timed out after 25 seconds before HTML or viewer configuration was returned."
+  },
+  {
+    "url": "https://db.ngis.uz/db/rest/services?f=pjson",
+    "reason": "Anonymous TLS-verified ArcGIS REST service-directory GET timed out after 20 seconds. No retry beyond the bounded timeout."
+  },
+  {
+    "url": "http://db.ngis.uz/db/rest/services?f=pjson",
+    "reason": "HTTP fallback to the same host/path also timed out after 20 seconds; HTTP/HTTPS variation is not treated as a new source."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/639e417ede6e430b8d3f91fbc503e2c4?f=json",
+    "reason": "Search-indexed official NGIS item metadata request returned HTTP 403. No authentication or access-control bypass was attempted."
+  },
+  {
+    "url": "https://gis.agro.uz/server/rest/services?f=pjson",
+    "reason": "Official Ministry of Agriculture ArcGIS REST request failed local TLS certificate verification; no insecure or global TLS-disable retry was made. The route is also agricultural monitoring, not evidenced legal cadastral parcels."
+  },
+  {
+    "url": "http://gis.agro.uz/server/rest/services?f=pjson",
+    "reason": "HTTP fallback to the same official agriculture host/path timed out after 20 seconds."
+  },
+  {
+    "url": "https://dshk.uz/",
+    "reason": "Direct request returned HTTP 403. Search-indexed official content describes urban-planning cadastral documents and regulations, not a public legal parcel layer."
+  },
+  {
+    "url": "https://davreestr.uz/",
+    "reason": "Anonymous request timed out after 20 seconds. Official descriptions identify a rights-register workflow requiring cadastral-number/owner interaction, not an anonymous polygon service; no credentials or CAPTCHA bypass was attempted."
+  },
+  {
+    "url": "https://andkadastrai.uz/",
+    "reason": "The official Andijon regional page did not resolve in the local DNS resolver; search-indexed content shows a login form, not a public parcel endpoint."
+  }
+]

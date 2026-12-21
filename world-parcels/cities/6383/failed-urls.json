@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Direct request returned an HTTP 302 to the same path with no usable payload; ordinary anonymous page/bootstrap retry succeeded for the concrete Maidstone authority ZIP."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception reported ServiceUnavailable: Service WFS is disabled. Static official GML download supplied the usable parcel polygons."
+  }
+]

@@ -1,0 +1,117 @@
+[
+  {
+    "url": "https://makani.sharkia.gov.eg/login",
+    "reason": "Official regional GIS route returned a login wall requiring email and password; no anonymous parcel API, WFS, OGC API, or download was disclosed."
+  },
+  {
+    "url": "https://www.sharkia.gov.eg/",
+    "reason": "Official Sharqia Governorate homepage timed out after a bounded 20-second anonymous request; no retry storm or bypass was attempted."
+  },
+  {
+    "url": "https://www.esa.gov.eg/geoportal.aspx",
+    "reason": "Official ESA route returned agency/certified-company information, not a Kafr Ibrash parcel-vector service or download."
+  },
+  {
+    "url": "https://www.esa.gov.eg/",
+    "reason": "Official ESA home establishes survey/property-map remit but exposes no anonymous Kafr Ibrash parcel-vector endpoint."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "Official ESA route describes a request/quotation/purchase workflow for digital maps; it does not expose anonymous parcel geometry or stable parcel IDs."
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx",
+    "reason": "Official ESA route is a directorate locator/map page, not a parcel-vector service."
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233?serviceName=-%D8%B7%D9%84%D8%A8-%D8%A8%D9%8A%D8%A7%D9%86-%D9%85%D8%B3%D8%A7%D8%AD%D9%8A-%D8%B9%D9%86-%D9%82%D8%B7%D8%B9%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6",
+    "reason": "Official route is a survey-statement procedure rather than an accessible polygon source; direct TLS-verified request failed because the host certificate was expired, and TLS verification was not disabled."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "Current HTTPS request timed out after 15 seconds without an HTTP response; no parcel service was established."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson",
+    "reason": "Catalog index responded, but no parcel/cadastral service was exposed among the current national service names."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted?f=pjson",
+    "reason": "Hosted catalog index responded, but no parcel/cadastral service was exposed; relevant polygon layers were wrong-purpose datasets."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer?f=pjson",
+    "reason": "Map service metadata exposes Building, CITY, CENTER, and STATE administrative/non-parcel layers only."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/0?f=pjson",
+    "reason": "Layer metadata identifies Building with polygon geometry, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1?f=pjson",
+    "reason": "Layer metadata identifies CITY administrative boundaries, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/2?f=pjson",
+    "reason": "Layer metadata identifies CENTER administrative boundaries, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/3?f=pjson",
+    "reason": "Layer metadata identifies STATE administrative boundaries, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0?f=pjson",
+    "reason": "Layer metadata identifies agricultural/statistical attributes, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/ForInvest/FeatureServer?f=pjson",
+    "reason": "Service metadata identifies an investment map service, not a cadastral parcel service."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/ForInvest/FeatureServer/0?f=pjson",
+    "reason": "Layer metadata identifies ForInvestAfMAp with country/indicator/year fields, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/unplanning/FeatureServer?f=pjson",
+    "reason": "Service metadata identifies an unplanning service, not a cadastral parcel service."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/unplanning/FeatureServer/1?f=pjson",
+    "reason": "Layer metadata identifies unplanned-area planning polygons, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?q=parcel%20OR%20cadastral&num=100&f=pjson",
+    "reason": "Current portal search returned no parcel/cadastral item; the returned result was an image-interpretation web mapping application."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/0/query",
+    "reason": "Exact-point and bounded-window probes returned zero features; layer metadata identifies Building, not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1/query",
+    "reason": "Exact-point and bounded-window probes returned zero features; layer metadata identifies CITY administrative boundaries, not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/2/query",
+    "reason": "Positive polygons are Mashtul El Souk/other administrative center boundaries, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/3/query",
+    "reason": "Positive polygons are Sharqia/state administrative boundaries, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0/query",
+    "reason": "Exact-point and bounded-window probes returned zero features; metadata identifies agricultural/statistical polygons, not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/ForInvest/FeatureServer/0/query",
+    "reason": "Positive polygon is an Egypt-scale investment/indicator map feature with country/indicator/year fields, not a cadastral parcel."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/unplanning/FeatureServer/1/query",
+    "reason": "Positive polygons are explicitly unplanned-area planning zones, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer"
+  }
+]

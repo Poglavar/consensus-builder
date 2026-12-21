@@ -1,0 +1,80 @@
+[
+  {
+    "url": "https://sl-gov.org/services/service-land-records",
+    "reason": "Official registry procedure page only; no public parcel map, API, download or polygon response."
+  },
+  {
+    "url": "https://mopwlh.govsomaliland.org/",
+    "reason": "Cloudflare HTTP 522 with Retry-After: 120; no retry or bypass used."
+  },
+  {
+    "url": "https://mpwr.gov.so/",
+    "reason": "Cloudflare HTTP 403 challenge; access control was not bypassed."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/ows?request=GetCapabilities&service=WFS&version=1.1.0",
+    "reason": "Live WFS has no parcel/cadastral feature type in its enumerated layer list."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/catalogue/csw?service=CSW&version=2.0.2&request=GetRecords&resultType=results&elementSetName=full&maxRecords=50&constraintlanguage=CQL_TEXT&constraint=%3CPropertyIsLike%3E%3CPropertyName%3Ecsw%3AAnyText%3C%2FPropertyName%3E%3cLiteral%3Eparcel%3C%2FLiteral%3E%3C%2FPropertyIsLike%3E",
+    "reason": "CSW returned a MissingParameterValue typenames exception; no parcel result set."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/api/v2/resources/?limit=100&q=parcel",
+    "reason": "The q parameter was not restrictive and returned 498 unrelated resources; no parcel evidence."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/api/v2/resources/?page_size=100&filter%7Btitle.icontains%7D=parcel",
+    "reason": "GeoNode catalog returned total=0."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/api/v2/resources/?page_size=100&filter%7Btitle.icontains%7D=cadastral",
+    "reason": "GeoNode catalog returned total=0."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/api/v2/resources/?page_size=100&filter%7Btitle.icontains%7D=Ceel%20Afweyn",
+    "reason": "GeoNode catalog returned total=0."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Asom_buildings&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=47.20%2C9.91%2C47.23%2C9.95%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "Returned building-footprint MultiPolygons, not cadastral parcels."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Asom_adm3_districts_unocha&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=47.20%2C9.91%2C47.23%2C9.95%2CEPSG%3A4326",
+    "reason": "Returned administrative district boundary MultiPolygons, not cadastral parcels."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Asom_buildings&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=47.23%2C9.91%2C47.26%2C9.95%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "Returned building-footprint MultiPolygons, not cadastral parcels."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Asom_buildings&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=47.17%2C9.88%2C47.20%2C9.92%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "Returned building-footprint MultiPolygons, not cadastral parcels."
+  },
+  {
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/ArcGIS/rest/services/Somalia_Adminstrative_Boundaries/FeatureServer/3/query?f=json&geometry=47.2171000063985%2C9.92783341210225&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CREG_NAME%2CDIST_NAME%2CDIST_CODE&returnGeometry=false",
+    "reason": "HTTP 400 due to wrong field spelling; schema inspection showed the actual case-sensitive field is DIS_CODE. The corrected administrative query was not a parcel source."
+  },
+  {
+    "url": "https://paylink.so/",
+    "reason": "TLS error and login-wall/out-of-scope LRMIS route; no anonymous parcel response."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/"
+  },
+  {
+    "url": "https://spatial.faoswalim.org/api/v2/resources/?page_size=20&filter%7Balternate.icontains%7D=som_buildings"
+  },
+  {
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/ArcGIS/rest/services/Somalia_Adminstrative_Boundaries/FeatureServer/3?f=pjson"
+  },
+  {
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/ArcGIS/rest/services/Somalia_Adminstrative_Boundaries/FeatureServer/3/query?f=json&geometry=47.2171000063985%2C9.92783341210225&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CREG_NAME%2CDIST_NAME%2CDIS_CODE&returnGeometry=false"
+  },
+  {
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/ArcGIS/rest/services/Somalia_Adminstrative_Boundaries/FeatureServer/3/query"
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/ows"
+  }
+]

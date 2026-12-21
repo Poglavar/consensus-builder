@@ -1,0 +1,52 @@
+[
+  {
+    "url": "https://cadastre.mines.gov.gn/LandfolioGuinee/Login.aspx",
+    "reason": "HTTP 200 login page; anonymous GET reaches a credential wall."
+  },
+  {
+    "url": "https://cadastre.mines.gov.gn/arcgis/rest/services/MapPortal/GuineaPortal_ActiveLayer/MapServer?f=pjson",
+    "reason": "HTTP 200 JSON error 499 Token Required."
+  },
+  {
+    "url": "https://cadastre.mines.gov.gn/arcgis/rest/services/MapPortal/GuineaPortal_ActiveLayer/MapServer/0?f=pjson",
+    "reason": "HTTP 200 JSON error 499 Token Required."
+  },
+  {
+    "url": "https://cadastre.mines.gov.gn/arcgis/rest/services/MapPortal/GuineaPortal_ActiveLayer/MapServer/0/query",
+    "reason": "Exact-point bounded query returned 499 Token Required; no bypass attempted."
+  },
+  {
+    "url": "https://cadastre.mines.gov.gn/arcgis/rest/services/Admin/MapServer?f=pjson",
+    "reason": "HTTP 200 JSON error 499 Token Required."
+  },
+  {
+    "url": "https://cadastre.mines.gov.gn/arcgis/rest/services/SSRSMaps_SOE/MapServer/0/query",
+    "reason": "Successful wrong-layer response: Pays country boundary, not parcels."
+  },
+  {
+    "url": "https://www.dgpeip.gov.gn/patrimoine",
+    "reason": "Coverage statistics only; no Kamsar parcel geometry or endpoint."
+  },
+  {
+    "url": "https://habitat.gov.gn/2024/08/09/",
+    "reason": "Cadastre-modernisation project prose only; no public polygon service."
+  },
+  {
+    "url": "https://anasp.gov.gn/",
+    "reason": "Official Kamsar/Boké context checked; no cadastral parcel geometry or service."
+  },
+  {
+    "url": "https://matd.gov.gn/matd-les-ressortissants-de-kamsar-saluent-leur-erection-de-leur-localite-en-prefecture/",
+    "reason": "Official Kamsar administrative news; no cadastral parcel geometry, service or download."
+  },
+  {
+    "url": "https://service-public.gov.gn/ova_sev/certificat-dimmatriculation-de-titre-foncier/",
+    "reason": "Official title procedure only; no polygon dataset."
+  },
+  {
+    "url": "https://guinee.cadastreminier.org/en/"
+  },
+  {
+    "url": "https://cadastre.mines.gov.gn/arcgis/rest/services?f=pjson"
+  }
+]

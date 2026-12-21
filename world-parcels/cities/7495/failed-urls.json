@@ -1,0 +1,52 @@
+[
+  {
+    "url": "https://bic.cd/cadastral-map",
+    "reason": "Public map route redirects unauthenticated users to /auth; no anonymous interactive parcel map was available. The public REST table was tested separately."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,gps_coordinates,area_sqm,province,ville,commune,quartier,territoire,latitude,longitude&province=eq.Tanganyika&limit=3",
+    "reason": "HTTP 200 but returned only synthetic TEST-* polygons labelled Kalemie, not Moba."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,gps_coordinates,area_sqm,province,ville,commune,quartier,territoire,latitude,longitude&territoire=eq.Moba&limit=3",
+    "reason": "HTTP 200 but all returned polygons were labelled ville=Kalemie with synthetic TEST-* identities; Moba scope is not established."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,gps_coordinates,area_sqm,province,ville,commune,quartier,territoire,latitude,longitude&latitude=gte.-7.08&latitude=lte.-6.99&longitude=gte.29.72&longitude=lte.29.82&limit=3",
+    "reason": "HTTP 200 with zero rows in the bounded window containing the exact WUP point."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,gps_coordinates,area_sqm,province,ville,commune,quartier,territoire,latitude,longitude&ville=eq.Moba&limit=3",
+    "reason": "HTTP 200 with zero rows."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,gps_coordinates,area_sqm,province,ville,commune,quartier,territoire,latitude,longitude&commune=eq.Kirungu&limit=3",
+    "reason": "HTTP 200 with zero rows."
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services",
+    "reason": "Official ANAT page advertises an open-data portal and Geoportail interface, but the current page exposes no parcel endpoint, download, or viewer configuration."
+  },
+  {
+    "url": "https://ins.gouv.cd/cartographie",
+    "reason": "Official INS SIG page is marked Bientôt disponible; no anonymous parcel layer or download."
+  },
+  {
+    "url": "https://formation.gouv.cd/geoportail/",
+    "reason": "Government geoportal exposes establishments and administrative map controls; parcel data is not exposed and administration requires login."
+  },
+  {
+    "url": "https://geoservices-rdc.com/",
+    "reason": "Thematic/environmental and mining geoservices; no land-cadastral parcel polygon service for Moba."
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions",
+    "reason": "Official registry directory confirms Moba as a cadastral district but provides no parcel geometry endpoint or download."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/",
+    "reason": "timeout"
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/robots.txt",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "403"
+  },
+  {
+    "url": "https://dzds.dz/api/",
+    "reason": "403"
+  },
+  {
+    "url": "https://dzds.dz/robots.txt",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "503"
+  },
+  {
+    "url": "https://www.wilaya-tamanrasset.dz/directions_annuaire",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://www.wilaya-tamanrasset.dz/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://wilaya-tamanrasset.dz/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://www.bndg.asga.dz/bndg/CARTO_500K/Default.aspx",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://anfu.dz/",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.wilaya-tamanrasset.dz/espace_citoyen",
+    "reason": "Web viewer fetch timed out and direct HTTPS validation failed; no cadastral polygon service exposed."
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php",
+    "reason": "Reachable HTTP 200 urban-planning POS/PDAU viewer, but no cadastral parcel layer or polygon response."
+  },
+  {
+    "url": "https://portal.dataalgeria.cerist.dz/",
+    "reason": "Reachable open-data landing page, but no cadastral parcel catalog, layer, or polygon response."
+  },
+  {
+    "url": "https://www.inct.mdn.dz/source/act-dn.php",
+    "reason": "Connection reset; indexed official content concerns topographic/geodetic products, not an anonymous cadastral parcel service."
+  },
+  {
+    "url": "https://geoalgeria.com/fr/data",
+    "reason": "Independent thematic open-data catalog; no cadastral parcel package and not a first-party cadastral source."
+  },
+  {
+    "url": "https://mapalgeria.com/",
+    "reason": "Commercial geospatial studio landing page; no public first-party cadastral parcel endpoint."
+  },
+  {
+    "url": "https://www.joradp.dz/FTP/jo-arabe/2023/A2023048.pdf"
+  }
+]

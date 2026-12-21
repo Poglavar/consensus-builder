@@ -1,14 +1,82 @@
 [
   {
-    "url": "https://www.leshan.gov.cn/lsswszf/ysjs/92337985/2025092616070493407800000/20250926160847-461604.pdf"
+    "url": "https://www.leshan.gov.cn/lsswszf/ysjs/92337985/2025092616070493407800000/20250926160847-461604.pdf",
+    "reason": "Provided prior failed URL reviewed; not retried because it is not a current parcel service endpoint."
   },
   {
-    "url": "https://www.leshan.gov.cn/lsswszf/xzgfxwjs/90053490/2016092216324641826300000.html"
+    "url": "https://www.leshan.gov.cn/lsswszf/xzgfxwjs/90053490/2016092216324641826300000.html",
+    "reason": "Provided prior failed URL reviewed; not retried because it is not a current parcel service endpoint."
   },
   {
-    "url": "https://www.leshan.gov.cn/lsswszf/jgjj/92337985/687753280467013.html"
+    "url": "https://www.leshan.gov.cn/lsswszf/jgjj/92337985/687753280467013.html",
+    "reason": "Provided prior failed URL reviewed; not retried because it is not a current parcel service endpoint."
   },
   {
-    "url": "https://szrzyhghj.leshan.gov.cn/sgtzyj/bdczcfg/202503/88f57be025d045ee8bab4af9cf49d350.shtml"
+    "url": "https://szrzyhghj.leshan.gov.cn/sgtzyj/bdczcfg/202503/88f57be025d045ee8bab4af9cf49d350.shtml",
+    "reason": "Provided prior failed URL reviewed; not retried because it is not a current parcel service endpoint."
+  },
+  {
+    "url": "http://www.lsmap.cn/imap/imapserver/defaultrest/services/ls_shortpath/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.scgis.net.cn/imap/iMapServer/DefaultRest/services/",
+    "reason": "connection timeout"
+  },
+  {
+    "url": "https://www.leshan.gov.cn/lsswszf/zwdt/index.html",
+    "reason": "Official municipal map page loads point-location markers and a Baidu base map, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://www.leshan.gov.cn/lsswszf/resource/js/map.js",
+    "reason": "Viewer JavaScript configures only marker locations and Baidu map display; no parcel feature source."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/leshan/",
+    "reason": "Official Leshan public map page is live but exposes only a base-map viewer; no parcel layer or feature query."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/leshan/static/map/switchLayer.js",
+    "reason": "Viewer configuration contains only Tianditu base tiles; no cadastral feature service."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/leshan/static/js/0.6a457febbec034fb593d.js",
+    "reason": "Map chunk contains the Leshan map shell and base tiles only; no parcel endpoint."
+  },
+  {
+    "url": "https://www.lsbdc.cn/?areaCode=511100000000",
+    "reason": "Official registry portal is a registration workflow; public page does not provide parcel polygons."
+  },
+  {
+    "url": "https://www.lsbdc.cn/gchhtml/lsmh/index/static/js/app.js",
+    "reason": "Registry JavaScript exposes encrypted application/status routes, not an anonymous cadastral polygon layer."
+  },
+  {
+    "url": "https://www.lsbdc.cn/gchhtml/lsmh/index/static/js/Indexs.js",
+    "reason": "Lazy-loaded registry account page queries authenticated application records; no parcel geometry."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=25",
+    "reason": "Catalogue route timed out for direct fetch; indexed content describes basic mapping/imagery rather than cadastral parcels."
+  },
+  {
+    "url": "http://www.lsmap.cn/",
+    "reason": "DNS failure."
+  },
+  {
+    "url": "http://www.lsmap.cn/imap/imapserver/defaultrest/services/",
+    "reason": "DNS failure."
+  },
+  {
+    "url": "http://www.lsmap.cn/imap/imapserver/DefaultRest/services/",
+    "reason": "DNS failure; case-only variant was not treated as a new endpoint."
+  },
+  {
+    "url": "https://www.scgis.net.cn/",
+    "reason": "Connection timeout while checking the possible provincial REST host; repeated probing stopped."
+  },
+  {
+    "url": "http://www.scgis.net.cn/",
+    "reason": "Connection unavailable during the bounded host check; no service response obtained."
   }
 ]

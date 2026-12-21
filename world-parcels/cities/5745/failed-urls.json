@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception reported ServiceUnavailable: Service WFS is disabled; this is a service limitation, not evidence of absent cadastral data. The official static RBWM ZIP remained usable."
+  },
+  {
+    "url": "https://mol.rbwm.gov.uk/mol/includes/js/map_layers_config.js",
+    "reason": "HTTP 404 for the RBWM viewer-referenced configuration path; the map UI and map.js were accessible but exposed only civic/planning feature layers, not a cadastral parcel service."
+  }
+]

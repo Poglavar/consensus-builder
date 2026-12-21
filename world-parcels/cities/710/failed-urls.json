@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.chomacouncil.gov.zm/?page_id=3078",
+    "reason": "Direct curl failed TLS certificate verification; web search identified the official page, but it was not used for geometry."
+  },
+  {
+    "url": "https://www.chomacouncil.gov.zm/?page_id=770",
+    "reason": "Direct curl failed TLS certificate verification; web search identified the official page, but it was not used for geometry."
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query",
+    "reason": "Anonymous query attempts returned HTTP 400 Failed to execute query or Pagination is not supported; route not used for the candidate."
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/ows",
+    "reason": "Three usable parcels passed classification and repeated exact-ID geometry checks. Qualifier exited 0; all 3 focused tests passed. Alignment, reuse terms, broader coverage and ArcGIS reconciliation remain follow-ups. Citywide completeness is unproven."
+  }
+]

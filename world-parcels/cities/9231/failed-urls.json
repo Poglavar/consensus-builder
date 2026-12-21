@@ -10,5 +10,9 @@
   },
   {
     "url": "https://upbhunaksha.gov.in/bhunakshaserver/MapInfo/getPlotAtXY and /MapInfo/getPlotByPlotNo"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/uttar-pradesh/ncog/14/11788/6903.pbf",
+    "reason": "404"
   }
 ]

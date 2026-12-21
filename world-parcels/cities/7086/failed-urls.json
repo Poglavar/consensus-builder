@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://cadastre.ssaa.ir/",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://iraneland.ir/",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://www.ncc.gov.ir/",
+    "reason": "TLS verification failure"
+  },
+  {
+    "url": "https://rasa.ncc.org.ir/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://kerman.ir/",
+    "reason": "Bounded HTTPS request timed out; no municipal GIS viewer or parcel endpoint observed."
+  },
+  {
+    "url": "http://kerman.ir/",
+    "reason": "Bounded HTTP request timed out; no municipal GIS viewer or parcel endpoint observed."
+  },
+  {
+    "url": "https://gis.kerman.ir/",
+    "reason": "DNS resolution timed out; no service observed."
+  },
+  {
+    "url": "https://map.kerman.ir/",
+    "reason": "Bounded connection timed out; no service observed."
+  },
+  {
+    "url": "https://webgis.kerman.ir/",
+    "reason": "DNS resolution timed out; no service observed."
+  },
+  {
+    "url": "https://geo.kerman.ir/",
+    "reason": "No usable response within the bounded request; no service configuration or geometry observed."
+  },
+  {
+    "url": "https://services1.arcgis.com/yAQXemoDSgzdfV2A/ArcGIS/rest/services/Iran_District_data/FeatureServer/0"
+  }
+]

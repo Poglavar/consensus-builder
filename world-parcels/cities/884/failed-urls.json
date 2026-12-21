@@ -1,0 +1,12 @@
+[
+  {
+    "url": "https://webmap.city.fukuoka.lg.jp/",
+    "reason": "TLS handshake failed with OpenSSL error 'dh key too small' before viewer configuration retrieval; no TLS bypass was used."
+  },
+  {
+    "url": "https://gsic-opendata.s3.ap-northeast-1.amazonaws.com/aigid/aigid-moj/2026/40/aigid-moj-40132/40132_%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA_%E5%85%AC%E5%85%B1%E5%BA%A7%E6%A8%962%E7%B3%BB_%E7%AD%86R_2026.geojson"
+  },
+  {
+    "url": "https://webmap.city.fukuoka.lg.jp/fukuoka/OpenData?mids=66&pno=1"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://api.incra.gov.br/sigef-geo/v1/parcelas?municipio=Santos&uf=SP&page=0&size=1",
+    "reason": "Anonymous HTTPS GET timed out after 20 seconds with HTTP status 000; no geometry response. No credentials or access-control bypass was attempted."
+  },
+  {
+    "url": "https://egov.santos.sp.gov.br/sigsantosweb/sigsantosweb/login.php",
+    "reason": "Official internal SIGSantos page returned a login wall requiring an identifier and password; no login or bypass was attempted."
+  },
+  {
+    "url": "https://egov.santos.sp.gov.br/tribusweb/AtualizacaoCadastral/AtualizacaoCadastral/Principal",
+    "reason": "The official Cadastro Imobiliário link resolved to a Tribusweb maintenance message and did not expose parcel polygons."
+  },
+  {
+    "url": "https://www.santos.sp.gov.br/static/files_www/files/portal_files/SEDURB/COINURB/Mapas_Aux/lotes_2026-sir.dxf",
+    "reason": "The linked DXF was not consumed by the web reader because it returned binary image/vnd.dxf content; the linked 2026 SHP ZIP was successfully downloaded and used instead."
+  }
+]

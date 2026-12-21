@@ -1,0 +1,60 @@
+[
+  {
+    "url": "https://nandail.mymensingh.gov.bd/pages/static-pages/69707b18a31054345f153002",
+    "reason": "Bounded direct recheck timed out; indexed official page exposed local context but no parcel API."
+  },
+  {
+    "url": "https://mymensingh.gov.bd/",
+    "reason": "Bounded direct recheck timed out; no regional parcel service was exposed."
+  },
+  {
+    "url": "https://dlrs.portal.gov.bd/",
+    "reason": "Bounded direct recheck timed out; official indexed material was discovery-only and known provider routes were excluded."
+  },
+  {
+    "url": "https://map.land.gov.bd/",
+    "reason": "HTTP 200, but Nandail is absent from the current advertised coverage and the endpoint is already in the live catalog for another city."
+  },
+  {
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "HTTP 200 map/search UI; underlying DLRS provider is already known and was not repackaged."
+  },
+  {
+    "url": "https://geoportal.nsdi.gov.bd/iportal/gateway/catalog/search.json?resourceType=DATA&pageSize=100&currentPage=1&text=Nandail",
+    "reason": "HTTP 200, zero records."
+  },
+  {
+    "url": "https://geoportal.nsdi.gov.bd/iportal/gateway/catalog/search.json?resourceType=DATA&pageSize=100&currentPage=1&text=Mymensingh",
+    "reason": "HTTP 200, three village/constituency records only."
+  },
+  {
+    "url": "https://geoportal.nsdi.gov.bd/iportal/gateway/catalog/search.json?resourceType=DATA&pageSize=100&currentPage=1&text=plot",
+    "reason": "HTTP 200, only unpublished wrong-city DNCC plot resource."
+  },
+  {
+    "url": "https://geoportal.nsdi.gov.bd/iportal/gateway/catalog/search.json?resourceType=SERVICE&pageSize=100&currentPage=1",
+    "reason": "HTTP 200, no cadastral parcel service."
+  },
+  {
+    "url": "http://gis.gov.bd/bn/gis_file.php?id=10",
+    "reason": "HTTP 200 administrative-boundary metadata only."
+  },
+  {
+    "url": "http://gis.gov.bd/bn/gis_file.php?id=57",
+    "reason": "HTTP 200 blank-title DLRS layer record with no public service/download or Nandail scope."
+  },
+  {
+    "url": "https://oldweb.lged.gov.bd/UploadedDocument/Map/MYMENSINGH/mymensingh/nandail/nandail.pdf",
+    "reason": "HTTP 200 PDF map; not parcel-vector data and no IDs/polygons."
+  },
+  {
+    "url": "http://geodash.gov.bd/",
+    "reason": "DNS resolution failed; NSDI/BGISP alternatives were checked."
+  },
+  {
+    "url": "https://settlement.gov.bd/Khatian/GetSheetJsonBySurvey"
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
+  }
+]

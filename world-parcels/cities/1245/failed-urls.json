@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://geonode.haitidata.org/",
+    "reason": "TLS self-signed-certificate verification failure; no bypass."
+  },
+  {
+    "url": "https://test.haitidata.org/",
+    "reason": "Anonymous GET timed out after 15 seconds."
+  },
+  {
+    "url": "https://geonode.staging.haitidata.org/api/layers/?page=1&page_size=100",
+    "reason": "HTTP 404; WFS capabilities used instead."
+  },
+  {
+    "url": "https://geonode.staging.haitidata.org/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:titre_legal&outputFormat=application/json&srsName=EPSG:4326&bbox=-72.70,19.44,-72.66,19.48,EPSG:4326&count=10",
+    "reason": "HTTP 200 with zero features in target-city bbox; advertised extent is Port-au-Prince. Scope mismatch, not evidence of absent cadastre."
+  },
+  {
+    "url": "https://geonode.haitidata.org/geoserver/wfs"
+  },
+  {
+    "url": "https://geonode.staging.haitidata.org/api/layers/"
+  },
+  {
+    "url": "https://sia-haiti.tech/dashboard-national/donnees/cartes/"
+  },
+  {
+    "url": "https://cnigs.ht/haitidata/"
+  },
+  {
+    "url": "https://geonode.staging.haitidata.org/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://agriculture.gouv.ht/acces-a-la-terre/"
+  },
+  {
+    "url": "https://www.omrh.gouv.ht/Media/news/202103221115_MTPTC_ONACA.pdf"
+  },
+  {
+    "url": "https://dgi.gouv.ht/"
+  },
+  {
+    "url": "https://geonode.staging.haitidata.org/geoserver/wfs"
+  },
+  {
+    "url": "https://geonode.staging.haitidata.org/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:titre_legal"
+  },
+  {
+    "url": "https://geonode.staging.haitidata.org/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:hti_boundaries_communes_adm2_cnigs_polygon"
+  }
+]

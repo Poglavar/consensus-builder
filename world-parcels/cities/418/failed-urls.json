@@ -1,0 +1,64 @@
+[
+  {
+    "url": "https://gis.bitola.gov.mk/geoserver/opstina_bitola/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=opstina_bitola%3Akatastarski_parceli",
+    "reason": "HTTP 400: GeoServer could not find the cadastral WFS type; no vector schema or polygon response."
+  },
+  {
+    "url": "https://gis.bitola.gov.mk/geoserver/opstina_bitola/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=opstina_bitola%3Akatastarski_parceli&propertyName=the_geom&outputFormat=application%2Fjson&count=1&bbox=21.329%2C41.030%2C21.333%2C41.034%2CEPSG%3A4326",
+    "reason": "HTTP 400: Feature type opstina_bitola:katastarski_parceli unknown; geometry-only bounded request returned no polygon."
+  },
+  {
+    "url": "https://gis.bitola.gov.mk/geoserver/opstina_bitola/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=opstina_bitola%3Akatastarski_parceli&propertyName=the_geom&outputFormat=application%2Fjson&count=1&bbox=21.329%2C41.030%2C21.333%2C41.034%2CEPSG%3A4326",
+    "reason": "HTTP 200 WFS exception report: Feature type opstina_bitola:katastarski_parceli unknown; no polygon."
+  },
+  {
+    "url": "https://gis.bitola.gov.mk/geoserver/opstina_bitola/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=opstina_bitola%3Akatastarski_parceli&QUERY_LAYERS=opstina_bitola%3Akatastarski_parceli&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=1&PROPERTYNAME=the_geom&CRS=EPSG%3A6316&BBOX=7528109.276%2C4542993.603%2C7528443.929%2C4543439.071&WIDTH=512&HEIGHT=512&I=256&J=256",
+    "reason": "HTTP 200 WMS exception report: requested property the_geom does not exist; no geometry-capable feature response."
+  },
+  {
+    "url": "https://gis.bitola.gov.mk/geoserver/rest/workspaces/opstina_bitola/datastores.json",
+    "reason": "HTTP 401 GeoServer REST admin route; no public service configuration was exposed and no credentials were used."
+  },
+  {
+    "url": "https://gis.bitola.gov.mk/geoserver/rest/workspaces/opstina_bitola/layers.json",
+    "reason": "HTTP 401 GeoServer REST admin route; no public service configuration was exposed and no credentials were used."
+  },
+  {
+    "url": "https://www.katastar.gov.mk/",
+    "reason": "HTTPS connection timed out after the bounded 8-second connect timeout; official indexed/report material was used only for agency/service context."
+  },
+  {
+    "url": "https://ossp.katastar.gov.mk/OSSP/",
+    "reason": "HTTPS connection timed out after the bounded 5-second connect timeout; no public national parcel service response."
+  },
+  {
+    "url": "http://ossp.katastar.gov.mk/OSSP/",
+    "reason": "Plain-HTTP connection timed out after the bounded 5-second connect timeout; no fallback response."
+  },
+  {
+    "url": "https://nipp.katastar.gov.mk/",
+    "reason": "The current national portal route was not reachable from this environment; no parcel service response was obtained."
+  },
+  {
+    "url": "http://nipp.katastar.gov.mk/",
+    "reason": "Plain-HTTP connection timed out after the bounded 5-second connect timeout; no parcel service response."
+  },
+  {
+    "url": "https://gis.bitola.gov.mk/nexuspublicportal/PublicPortal/Map"
+  },
+  {
+    "url": "https://gis.bitola.gov.mk/geoserver/opstina_bitola/wms"
+  },
+  {
+    "url": "https://gis.bitola.gov.mk/geoserver/opstina_bitola/wfs"
+  },
+  {
+    "url": "https://gis.bitola.gov.mk/geoserver/opstina_bitola/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=opstina_bitola%3Aparceli_izvod"
+  },
+  {
+    "url": "https://www.katastar.gov.mk/wp-content/uploads/dokumenti/6mesecni_izvestai/Sestmesecen_izvestaj_juli_dekemvri_2023.pdf"
+  },
+  {
+    "url": "https://data.gov.mk/dataset/katactapckn-onwtnhn"
+  }
+]

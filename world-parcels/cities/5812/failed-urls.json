@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "The official service returned an OWS ExceptionReport: ServiceUnavailable / Service WFS is disabled. No vector WFS response was available; use the official authority ZIP download route."
+  },
+  {
+    "url": "https://www.northnorthants.gov.uk/applications-appeals-and-enforcement/view-planning-applications-and-mapping/view-local-plan-mapping",
+    "reason": "Transport succeeded but the official local route is a planning-policy map, not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/8fe4633adbe54151b0be87172af85d39/data?f=json",
+    "reason": "Transport succeeded but current Corby web-map configuration exposed planning/administrative/nature layers and no cadastral parcel layer."
+  },
+  {
+    "url": "https://www.northnorthants.gov.uk/building-control-and-local-land-charges/personal-searches-local-land-charges",
+    "reason": "The council page documents local land-charge search procedures and registers, not accessible parcel polygons; it was not used as parcel evidence."
+  }
+]

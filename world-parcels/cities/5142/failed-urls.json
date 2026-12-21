@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel&rows=100",
+    "reason": "TLS certificate verification failed with a local issuer error; no TLS bypass was attempted."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?_tags_limit=0&tags=parcel_v3_test",
+    "reason": "Current direct fetch timed out; the search-indexed catalog result was retained and showed Bishoftu parcel datasets, not Areka."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/snnp-regional-state-administrative-boundary",
+    "reason": "Current direct fetch timed out/cache miss; the indexed result is an administrative-boundary dataset, not cadastral parcels."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "HTTPS certificate verification failed with a self-signed certificate after the HTTP route redirected to HTTPS; no certificate exception was attempted."
+  },
+  {
+    "url": "https://southethiopiaportal.gov.et/",
+    "reason": "Shell request could not resolve the host; the indexed official portal's government page also returned 502 in the current web fetch."
+  },
+  {
+    "url": "https://southethiopiaportal.gov.et/government",
+    "reason": "Current web fetch returned 502 Bad Gateway; no parcel service was exposed."
+  },
+  {
+    "url": "https://wolaita.gov.et/en/",
+    "reason": "Direct shell fetch returned HTTP 403, although the current web fetch exposed the official page content."
+  },
+  {
+    "url": "https://www.wolaita.gov.et/en/",
+    "reason": "Direct shell fetch returned HTTP 403 with a Cloudflare challenge; no challenge bypass was attempted."
+  },
+  {
+    "url": "https://areka.land.et/",
+    "reason": "DNS resolution failed; no Areka eLand deployment was found."
+  },
+  {
+    "url": "https://sodo.land.et/",
+    "reason": "DNS resolution failed; no Wolaita Sodo eLand deployment was found."
+  },
+  {
+    "url": "https://areka.cloud.com.et/",
+    "reason": "DNS resolution failed; no Areka cloud.com.et deployment was found."
+  },
+  {
+    "url": "https://sodo.cloud.com.et/",
+    "reason": "DNS resolution failed; no Sodo cloud.com.et deployment was found."
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  }
+]

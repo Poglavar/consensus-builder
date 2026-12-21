@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://geoportal-demo.rks-gov.net/",
+    "reason": "Current anonymous GET failed with DNS error: could not resolve host; no demo parcel route was available and no access-control bypass was attempted."
+  },
+  {
+    "url": "https://geoportal.rks-gov.net/kgp/api/GeoServerProxy/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=KCM_DEV_WS%3AParcelGeomView&outputFormat=application%2Fjson&srsName=EPSG%3A7392&bbox=7477457%2C4674968%2C7478457%2C4675968%2CEPSG%3A7392",
+    "reason": "Current viewer-supported GET-style WFS request returned HTTP 404; the public route requires the viewer's POST proxy shape."
+  },
+  {
+    "url": "https://geoportal.rks-gov.net/kgp/api/GeoServerProxy/wfs?aris=false",
+    "reason": "Current viewer e6() WFS POST for exact-point parcel bbox [7477900,4675400,7478020,4675560] returned HTTP 204 with zero bytes; no polygon."
+  },
+  {
+    "url": "https://geoportal.rks-gov.net/kgp/api/GeoServerProxy/wfs?aris=true",
+    "reason": "Alternative official ARIS WFS POST over bounded Prizren bbox [7476700,4675100,7477800,4676200] returned HTTP 204 with zero bytes; no polygon."
+  },
+  {
+    "url": "https://geoportal.rks-gov.net/kgp/api/DownloadData/GetShapeFile",
+    "reason": "Current official bounded download POST with layerName ParcelGeomView and extent [7477457,4674968,7478457,4675968] returned HTTP 500 with a generic problem response; no archive retained."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://lundanorte.gov.ao/?id=262",
+    "reason": "Direct HTTPS GET timed out after 30 seconds; indexed official page was usable for institutional context but exposed no parcel endpoint or geometry."
+  },
+  {
+    "url": "https://frontoffice.minfin.gov.ao/frontoffice/cadastrar-patrimonio?operation=01&patrimonyTypeV3=01",
+    "reason": "The official AGT property-cadastro route is a front-office workflow with login/account context and no anonymous parcel-vector response; no credentials or bypass were used."
+  },
+  {
+    "url": "https://gedae.ggpen.gov.ao/?page_id=336",
+    "reason": "Official GGPEN vector-data service page exposed no public Lucapa parcel download or feature endpoint."
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Lunda_Norte_AGT_gdb/FeatureServer/0",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  }
+]

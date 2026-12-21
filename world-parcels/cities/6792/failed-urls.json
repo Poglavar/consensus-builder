@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://eland.addiscadaster.gov.et/",
+    "reason": "Addis-only e-Land portal; no Shakiso coverage."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ncrprs_cadaster/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Addis parcel extent misses Shakiso."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&propertyName=id,geometry&bbox=38.9062032605156,5.77026311499723,38.9064032605156,5.77046311499723,EPSG:4326&maxFeatures=3",
+    "reason": "HTTP 200 zero-feature Shakiso window against Addis service; extent miss only."
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/",
+    "reason": "Adama-only e-Land portal; no Shakiso coverage."
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ncrprs_cadaster/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Adama parcel extent misses Shakiso."
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&propertyName=id,geometry&bbox=38.9062032605156,5.77026311499723,38.9064032605156,5.77046311499723,EPSG:4326&maxFeatures=3",
+    "reason": "HTTP 200 zero-feature Shakiso window against Adama service; extent miss only."
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application/json&srsName=EPSG:4326&propertyName=parcel_code,geom&bbox=38.9062032605156,5.77026311499723,38.9064032605156,5.77046311499723,EPSG:4326&maxFeatures=3",
+    "reason": "WFS rejected unavailable parcel_code; corrected exact schema fields were then used."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "Certificate verification failure/self-signed certificate and web timeout; no TLS bypass."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "302 redirect to HTTPS endpoint that could not be fetched under default TLS verification."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel&rows=100",
+    "reason": "Catalog API certificate verification failure; web catalog search showed no Shakiso parcel dataset."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/bishoftu-parcel-codification-sample",
+    "reason": "Bishoftu-only parcel sample, not Shakiso."
+  },
+  {
+    "url": "https://oromialand.et/",
+    "reason": "No public parcel geometry/API route exposed."
+  },
+  {
+    "url": "https://mui.gov.et/land-and-cadastre-ceo/",
+    "reason": "General federal bureau information, no Shakiso parcel geometry."
+  },
+  {
+    "url": "https://land.et/",
+    "reason": "Current platform coverage lists Bishoftu, Adama and Shagar, not Shakiso."
+  },
+  {
+    "url": "https://www.oromiacommunication.gov.et/pages/Kallacha%20Oromiyaa%20Bara%2030%20Lakk.%2020.pdf",
+    "reason": "Local procedure notices, not a public polygon dataset."
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ncrprs_cadaster/wfs?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish"
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ncrprs_cadaster/wfs?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish"
+  }
+]

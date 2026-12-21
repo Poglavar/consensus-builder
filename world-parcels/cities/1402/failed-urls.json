@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://jergisng.jerusalem.muni.il/baseWab/?config=../gisviewerngsupport/api/InjectingConfig&locale=he",
+    "reason": "403"
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/Parcels_All_PLA/MapServer?f=pjson",
+    "reason": "HTTP 499 Token Required. This is a separate GeoMOLG parcel service exposed in the viewer directory; the working candidate is the distinct public ParcelsRegistered_11 service."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/Parcels_All_PLA/MapServer/0?f=pjson",
+    "reason": "HTTP 499 Token Required; no layer metadata was returned anonymously."
+  },
+  {
+    "url": "https://orthophotos.geomolg.ps/adaptor/rest/services/Parcels_All_PLA/MapServer/0/query",
+    "reason": "Anonymous query route redirected HTTP 302 to the ArcGIS REST login page even when using the viewer's public configuration route; no geometry was retained and no login or private credential was attempted."
+  },
+  {
+    "url": "https://www.odata.org.il/dataset/6249d42d-ab06-497f-8b2e-0a1c57b4c877/resource/b754c698-7c7b-4b29-9a81-fc774d8b11bf/download/-2021.csv",
+    "reason": "HTTP 403 Cloudflare challenge on the third-party mirror. The first-party Jerusalem Data Portal download was separately followed and returned a table with blank Shape values."
+  },
+  {
+    "url": "https://www.odata.org.il/dataset/6249d42d-ab06-497f-8b2e-0a1c57c4c877/resource/b754c698-7c7b-4b29-9a81-fc774d8b11bf/download/-2021.csv",
+    "reason": "HTTP 403 Cloudflare challenge on the third-party mirror. The first-party Jerusalem Data Portal route was separately followed and returned a table with blank Shape values; it did not provide usable parcel polygons."
+  }
+]

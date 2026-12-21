@@ -1,0 +1,75 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "TCP connection to port 443 timed out after 10 seconds; no HTML or viewer configuration."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "TCP connection to port 443 timed out; no public response."
+  },
+  {
+    "url": "http://fadaeldjazair.mf.gov.dz/",
+    "reason": "TCP connection to port 80 timed out; HTTP fallback did not expose the service."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "TCP connection to port 443 timed out; no public response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/en/",
+    "reason": "TCP connection to port 443 timed out; no public response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/contact",
+    "reason": "TCP connection to port 443 timed out; official portal contact/configuration route could not be inspected."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/EDCFPUBLICHOME/",
+    "reason": "TCP connection to port 443 timed out; cadastral-document service route could not be inspected."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/recherche4",
+    "reason": "Known public CC15 cadastral-plan route identified in current web results, but the host was unreachable; no request/response or polygon was obtained."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "HTTP 503 Service Unavailable."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/assets2/img/DocumentCad/demande_extrait_cadastral_fran%C3%A7ais.pdf",
+    "reason": "HTTP 503 from the official DGDN host; document route was not available in this environment."
+  },
+  {
+    "url": "https://www.mf.gov.dz/",
+    "reason": "HTTP 500 from the Ministry of Finance homepage; no cadastral route was exposed by the response."
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "Current national geodata viewer timed out over HTTPS and HTTP; no service configuration or parcel layer could be inspected."
+  },
+  {
+    "url": "http://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "HTTP fallback also timed out; no service configuration or parcel layer could be inspected."
+  },
+  {
+    "url": "https://www.inct.mdn.dz/site_arabe/source/act-dn.php",
+    "reason": "Official digital-geodata page timed out; indexed product description was topographic/geodetic, not a parcel polygon service."
+  },
+  {
+    "url": "https://dcwghardaia.dz/index.php/wilaya",
+    "reason": "Accessible local government page, but it is a commerce directorate informational page with no cadastral map, API, or parcel polygons."
+  },
+  {
+    "url": "https://anesrif.dz/pdfviewer/public/storage/pdfs/3.Plan%20de%20Participation%20des%20Parties%20Prenantes%20P3P-Laghouat-Ghardaia.pdf",
+    "reason": "Official project report describes corridor survey KMZ/DWG material but does not publish a public parcel polygon dataset; scope is project-specific, not citywide cadastre."
+  },
+  {
+    "url": "https://www.joradp.dz/FTP/JO-FRANCAIS/2022/F2022061.pdf"
+  },
+  {
+    "url": "https://www.mf.gov.dz/images/pdf/publication/BO_2021-S2_-.pdf"
+  },
+  {
+    "url": "https://geoportail.asal.dz/server/rest/services/?f=pjson"
+  }
+]

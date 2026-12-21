@@ -2,5 +2,17 @@
   {
     "url": "https://www.tkgm.gov.tr/e-hizmetler/sik-kullanilanlar/parsel-sorgulama",
     "reason": "HTTP 403 / parcel-source-blocked"
+  },
+  {
+    "url": "https://cbs.diyarbakir.bel.tr/imardurumu/service/imarsvc.aspx?type=idariilce",
+    "reason": "Initial direct request without the viewer's required X-Service-Nonce/cookie pair returned HTTP 403; the official viewer-issued nonce route then succeeded."
+  },
+  {
+    "url": "https://cbs.diyarbakir.bel.tr/imardurumu/service/imarsvc.aspx?type=tapuMahalle",
+    "reason": "Initial direct request without the viewer's required X-Service-Nonce/cookie pair returned HTTP 403; the official viewer-issued nonce route then succeeded."
+  },
+  {
+    "url": "https://cbs.diyarbakir.bel.tr/imardurumu/service/imarsvc.aspx?type=mahalle",
+    "reason": "Initial direct request without the viewer's required X-Service-Nonce/cookie pair returned HTTP 403; the official viewer-issued nonce route then succeeded."
   }
 ]

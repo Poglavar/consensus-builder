@@ -11,12 +11,46 @@
     "url": "https://www2.bauru.sp.gov.br/geoprocessamento/"
   },
   {
-    "url": "https://bauru.geopixel.com.br/geopixelcidades3/"
+    "url": "https://bauru.geopixel.com.br/geopixelcidades3/",
+    "reason": "Supplied historical failed viewer path; the current working viewer is /geopixelcidades-bauru/."
   },
   {
     "url": "https://www2.bauru.sp.gov.br/seplan/mapas_digitais.aspx"
   },
   {
-    "url": "https://www2.bauru.sp.gov.br/seplan/projetos_parcelamento_solo.aspx"
+    "url": "https://www2.bauru.sp.gov.br/seplan/projetos_parcelamento_solo.aspx",
+    "reason": "Supplied historical route; municipal parcel procedure prose is not a polygon service."
+  },
+  {
+    "url": "https://geoportal.sp.gov.br/",
+    "reason": "State alternative could not be retrieved by the web research route; no Bauru parcel geometry was observed."
+  },
+  {
+    "url": "https://www.infraestruturameioambiente.sp.gov.br/geoportal/",
+    "reason": "State alternative could not be retrieved by the web research route; no Bauru parcel geometry was observed."
+  },
+  {
+    "url": "https://bauru.geopixel.com.br/geoserver_bauru/bauru/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 XML exception: GeoServer reports Service WFS is disabled."
+  },
+  {
+    "url": "https://bauru.geopixel.com.br/geoserver_bauru/bauru/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 401 Basic authentication challenge, including when retried with the public application session; no access-control bypass attempted."
+  },
+  {
+    "url": "https://bauru.geopixel.com.br/geopixelcidades-bauru_server/rest/json/userTables?theme_id=3353",
+    "reason": "HTTP 200 JSON error: IllegalDatabaseAccessException; schema probing was denied. No unsafe table attributes were requested or retained."
+  },
+  {
+    "url": "https://bauru.geopixel.com.br/geopixelcidades-bauru_server/rest/json/getPointedGeometry?themeid=7999&x=-49.074484645653&y=-22.3181273663533&buffer=0.0005",
+    "reason": "HTTP 200 JSON error: IllegalDatabaseAccessException; theme 7999 was not used. Current public Lotes theme 3353 was used instead."
+  },
+  {
+    "url": "https://bauru.geopixel.com.br/geopixelcidades-bauru_server/rest/json/getPointedGeometry?themeid=3353&x=-49.13&y=-22.31&buffer=0.0005",
+    "reason": "HTTP 200 JSON response geometria não localizada at a single point; point/tolerance miss, not evidence of absent cadastre."
+  },
+  {
+    "url": "https://bauru.geopixel.com.br/geopixelcidades-bauru_server/rest/json/getPointedGeometry?themeid=3353&x=-49.12&y=-22.26&buffer=0.0005",
+    "reason": "HTTP 200 JSON response geometria não localizada at a single point; point/tolerance miss, not evidence of absent cadastre."
   }
 ]

@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Mansfield_District_Council.zip",
+    "reason": "Initial direct anonymous request returned HTTP 302 to the same ZIP path; the ordinary anonymous session-cookie flow later succeeded with HTTP 200."
+  }
+]

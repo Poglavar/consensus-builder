@@ -13,5 +13,9 @@
   },
   {
     "url": "https://landrevenue.rajasthan.gov.in/content/landrevenuenew/en/board-of-revenue-for-raj-dep/about-us/section/cadstralmap.html"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/rajasthan/ncog/15/23297/13842.pbf",
+    "reason": "A fresh certificate-verified unauthenticated GET of the exact receipt endpoint returned HTTP 403 and the complete 17-byte error body \"error code: 1010\" from its Cloudflare edge. Evidence preserves the numeric HTTP status, URL, response date, safe headers, body and body hash. Live Node/browser parcel reads also time out, so exactIds/stableGeometry and real-app rendering/selection cannot be verified from this environment. This is an observed publisher access limitation, not absent cadastre, an uns"
   }
 ]

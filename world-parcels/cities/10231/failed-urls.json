@@ -4,10 +4,71 @@
     "reason": "400 then timeout"
   },
   {
-    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/LIS_Folder/LandInformationSystem_Query/MapServer"
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/LIS_Folder/LandInformationSystem_Query/MapServer",
+    "reason": "Prior queue attempt: provider route failed/held; not retried as a new source."
   },
   {
     "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/Bhunaksha_Folder/Bhunaksha_query/MapServer/0",
     "reason": "Held before qualification: Parcel provider is unavailable."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/gwc/service/wms/?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=cadastral%3ATelangana_Cad_sisdp_p2&QUERY_LAYERS=cadastral%3ATelangana_Cad_sisdp_p2&STYLES=&CRS=EPSG%3A4326&BBOX=79.568,17.983,79.578,17.993&WIDTH=512&HEIGHT=512&FORMAT=image%2Fpng&INFO_FORMAT=application%2Fjson&I=256&J=256&FEATURE_COUNT=10",
+    "reason": "400"
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/wfs?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "HTTP 200 OGC exception: ServiceUnavailable, Service WFS is disabled."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/gwc/service/wms/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=cadastral%3ATelangana_Cad_sisdp_p2&QUERY_LAYERS=cadastral%3ATelangana_Cad_sisdp_p2&STYLES=&SRS=EPSG%3A4326&BBOX=79.568,17.983,79.578,17.993&WIDTH=512&HEIGHT=512&FORMAT=image%2Fpng&INFO_FORMAT=text%2Fhtml&X=256&Y=256&FEATURE_COUNT=10",
+    "reason": "HTTP 200 OGC ServiceException: default style specifies missing attribute par_num."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/gwc/service/wms/?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=cadastral%3ATelangana_Cad_sisdp_p2&QUERY_LAYERS=cadastral%3ATelangana_Cad_sisdp_p2&INFO_FORMAT=application%2Fvnd.ogc.gml&SLD_BODY=%3CStyledLayerDescriptor%3E...%3C%2FStyledLayerDescriptor%3E",
+    "reason": "Custom polygon SLD retry still returned the same missing-par_num style/schema exception; no geometry."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=cadastral%3ATelangana_Cad_sisdp_p2&QUERY_LAYERS=cadastral%3ATelangana_Cad_sisdp_p2&STYLES=&SRS=EPSG%3A4326&BBOX=79.568,17.983,79.578,17.993&WIDTH=512&HEIGHT=512&FORMAT=image%2Fpng&INFO_FORMAT=application%2Fjson&X=256&Y=256&FEATURE_COUNT=10",
+    "reason": "HTTP 200 direct GeoServer OGC ServiceException: default style specifies missing attribute par_num."
+  },
+  {
+    "url": "https://bhubharati.telangana.gov.in/gis/",
+    "reason": "Anonymous GET timed out after 20 seconds; no current API or geometry response."
+  },
+  {
+    "url": "http://bhubharati.telangana.gov.in/gis/",
+    "reason": "Anonymous HTTP GET timed out after 8 seconds."
+  },
+  {
+    "url": "https://www.bhubharati.telangana.gov.in/gis/",
+    "reason": "Anonymous HTTPS GET timed out after 8 seconds."
+  },
+  {
+    "url": "https://bhubharati.telangana.gov.in/gis/index.html",
+    "reason": "Anonymous HTTPS GET timed out after 8 seconds."
+  },
+  {
+    "url": "https://bhubharati.telangana.gov.in/gis/index.jsp",
+    "reason": "Anonymous HTTPS GET timed out while checking the alternate viewer entry point."
+  },
+  {
+    "url": "https://dharani.telangana.gov.in/gis",
+    "reason": "Anonymous GET timed out after 20 seconds; no geometry response."
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/gwc/service/wms/ (bounded WUP GetFeatureInfo, EPSG:4326)",
+    "reason": "400"
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/gwc/service/wms"
+  },
+  {
+    "url": "https://bhubharati.telangana.gov.in/gis"
+  },
+  {
+    "url": "https://warangal.telangana.gov.in/service/land-records/"
+  },
+  {
+    "url": "https://bhuvan-vec1.nrsc.gov.in/bhuvan/gwc/service/wms/"
   }
 ]

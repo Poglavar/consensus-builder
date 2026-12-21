@@ -1,11 +1,14 @@
 [
   {
-    "url": "https://catastro.cancun.gob.mx/dcm/home/conocenos"
+    "url": "https://catastro.cancun.gob.mx/dcm/home/conocenos",
+    "reason": "Official page evidence described consultation/regularization but did not expose an anonymous parcel-vector endpoint or usable polygon response."
   },
   {
-    "url": "https://cancun.gob.mx/uploads/19/129/Tabla%20Version%20Final%20Catastro.pdf"
+    "url": "https://cancun.gob.mx/uploads/19/129/Tabla%20Version%20Final%20Catastro.pdf",
+    "reason": "The official document is a municipal value-zone plan, not a cadastral parcel polygon dataset or machine-readable parcel service."
   },
   {
-    "url": "https://catastro.cancun.gob.mx/dcm/home/inicio"
+    "url": "https://catastro.cancun.gob.mx/dcm/home/inicio",
+    "reason": "The official Catastro home evidenced registry custody, but no anonymous parcel-vector route, schema, safe ID, or polygon response was available."
   }
 ]

@@ -1,5 +1,43 @@
 [
   {
-    "url": "https://sana.sy/governorates/homs/2587275/"
+    "url": "https://sana.sy/governorates/homs/2587275/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://www.ecsc.gov.sy/mobile",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://homsmd.sy/coming-soon",
+    "reason": "cache miss / unavailable in web fetch"
+  },
+  {
+    "url": "https://anjaz.gov.sy/",
+    "reason": "Unverified platform-name route attempted from the official reports; DNS resolution failed. No parcel endpoint was established."
+  },
+  {
+    "url": "https://unhabitat.org/sites/default/files/2025/03/good_land_governance_interventions_in_the_arab_region.pdf",
+    "reason": "Search result identifies cadastral archive work in Homs governorate, but anonymous PDF fetch returned HTTP 403; no public parcel endpoint or polygon was obtained."
+  },
+  {
+    "url": "https://services.arcgis.com/lqRTrQp2HrfnJt8U/ArcGIS/rest/services/Homs/FeatureServer"
+  },
+  {
+    "url": "https://molae.gov.sy/faq/"
+  },
+  {
+    "url": "https://homsmd.sy/directorates"
+  },
+  {
+    "url": "https://t.me/HomsGov1/2254"
+  },
+  {
+    "url": "https://sana.sy/locals/2587275/"
+  },
+  {
+    "url": "https://sana.sy/governorates/2433432/"
+  },
+  {
+    "url": "https://sana.sy/locals/2522661/"
   }
 ]

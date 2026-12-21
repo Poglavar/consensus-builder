@@ -1,0 +1,114 @@
+[
+  {
+    "url": "https://data.gov.gh/dataset/shapefiles-all-districts-ghana-170-districts",
+    "reason": "502"
+  },
+  {
+    "url": "https://anda.gov.gh/",
+    "reason": "Direct bounded request timed out; search-indexed official context was available, but no parcel service was exposed."
+  },
+  {
+    "url": "https://anda.gov.gh/physical-planning/",
+    "reason": "Official physical-planning page describes plans and Survey Unit collaboration but exposes no cadastral parcel geometry, API, or download."
+  },
+  {
+    "url": "https://anda.gov.gh/about-us/",
+    "reason": "Official Anloga District context page establishes jurisdiction but exposes no parcel geometry or cadastral download."
+  },
+  {
+    "url": "https://anda.gov.gh/wp-content/uploads/2024/09/Anloga-District-Assembly_Final-Draft-Plan-2022-2025.pdf",
+    "reason": "District development-plan PDF contains district/community planning context, not a machine-readable cadastral parcel layer."
+  },
+  {
+    "url": "https://www.lc.gov.gh/",
+    "reason": "Official Lands Commission home page exposes agency/service context but no anonymous parcel layer or download."
+  },
+  {
+    "url": "https://www.lc.gov.gh/regional-lands-commissions/",
+    "reason": "Volta Regional Lands Commission is listed, but the page provides no public viewer, service endpoint, or parcel polygons."
+  },
+  {
+    "url": "https://www.lc.gov.gh/2025/08/15/land-act-2020-act-1036-notice-of-registration-deed-to-land-3/",
+    "reason": "Official Volta registration notice refers to cadastral plans and plan numbers, but publishes no parcel geometry or download."
+  },
+  {
+    "url": "https://www.lc.gov.gh/2025/07/07/land-act-2020-act-1036-notice-of-application-for-registration-of-deed-to-land/",
+    "reason": "Official regional registration notice contains textual plan/locality details only, not machine-readable parcel polygons."
+  },
+  {
+    "url": "https://www.lc.gov.gh/wp-content/uploads/2021/06/RTI_Manual-LANDS-COMMISSION.pdf",
+    "reason": "First-party responsibilities/manual; no public Anloga parcel layer or geometry endpoint."
+  },
+  {
+    "url": "https://www.lc.gov.gh/about-us/organizational-structure/survey-mapping-division-smd/",
+    "reason": "First-party cadastral responsibility/procedure page only; no public parcel geometry."
+  },
+  {
+    "url": "https://www.lc.gov.gh/services/deed-registration/",
+    "reason": "Registration procedure requires an approved plan and exposes no machine-readable parcel layer."
+  },
+  {
+    "url": "https://www.lc.gov.gh/fees-charges/",
+    "reason": "Fees for cadastral/parcel plans and registry-map searches only; no downloadable polygons."
+  },
+  {
+    "url": "https://onlineservices.lc.gov.gh/",
+    "reason": "Public service landing page/login workflow; no anonymous cadastral map, WFS, ArcGIS layer, or polygon response."
+  },
+  {
+    "url": "https://elis.lc.gov.gh/",
+    "reason": "HTTP 200 Enterprise Land Information System login wall; credentials required and none were used."
+  },
+  {
+    "url": "https://luspa.gov.gh/",
+    "reason": "Spatial-planning regulator/LUPMIS material; no public Anloga cadastral parcel service."
+  },
+  {
+    "url": "https://luspa.gov.gh/volta-regional-office/",
+    "reason": "Regional planning office route; no public parcel geometry or download."
+  },
+  {
+    "url": "https://voltaregion.gov.gh/index.php/regional-minister-hon-james-gunus-working-visit-to-the-lands-commission-in-ho/",
+    "reason": "Official regional news confirms the Lands Commission custodian but exposes no parcel dataset or geometry service."
+  },
+  {
+    "url": "https://data.gov.gh/search?query=cadastral",
+    "reason": "Direct bounded request failed to connect; indexed open-data results did not identify cadastral parcels."
+  },
+  {
+    "url": "https://home.gis.gov.gh/",
+    "reason": "TLS certificate verification failed because the certificate was expired; no certificate bypass was attempted."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Anloga%20parcel&num=100&f=json",
+    "reason": "Public catalog search returned total 0; no Anloga parcel service found."
+  },
+  {
+    "url": "https://services8.arcgis.com/BuDSiwZVG3gNaQUz/arcgis/rest/services/Accra_Lands/FeatureServer",
+    "reason": "Real polygon parcel layer observed, but provider extent is Accra only and the exact Anloga WUP point is outside it; excluded as wrong extent and non-first-party."
+  },
+  {
+    "url": "https://services8.arcgis.com/BuDSiwZVG3gNaQUz/arcgis/rest/services/Accra_Lands/FeatureServer/3/query?geometry=0.951716744869561%2C5.83983180768541&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=OBJECTID&outSR=4326&f=geojson",
+    "reason": "Exact WUP point query returned 0 features because it is outside the Accra service extent; this is not evidence of Anloga absence."
+  },
+  {
+    "url": "https://services1.arcgis.com/DIcffHalFljSYvfk/arcgis/rest/services/Ghana_map_WFL1/FeatureServer",
+    "reason": "Public service contains zoning/planning and administrative polygons, not cadastral parcel polygons for Anloga."
+  },
+  {
+    "url": "https://services7.arcgis.com/iEMmryaM5E3wkdnU/arcgis/rest/services/28732e50_4df6_11e1_bbda_12313d192257/FeatureServer/0",
+    "reason": "One western-Ghana Golden Triangle polygon, not cadastral parcels; exact WUP point returned 0."
+  },
+  {
+    "url": "https://cpsm.cersgis.org/",
+    "reason": "Ghana eMapping and Monitoring System describes development-activity data in pilot districts, not a public cadastral parcel layer for Anloga."
+  },
+  {
+    "url": "https://www.gerhardbechtold.com/LUPMIS/Design/index.html",
+    "reason": "LUPMIS documentation establishes a planning/UPN system and pilot history, but provides no current anonymous Anloga polygon dataset or public service endpoint."
+  },
+  {
+    "url": "https://ghlandcommission.org/",
+    "reason": "Non-government domain with registry/marketplace claims; excluded from authoritative source qualification and no first-party parcel geometry was verified."
+  }
+]

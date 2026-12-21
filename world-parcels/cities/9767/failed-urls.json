@@ -8,15 +8,59 @@
     "reason": "400"
   },
   {
-    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/LIS_Folder/LandInformationSystem_Query/MapServer/0"
+    "url": "https://tgrac.telangana.gov.in/arcgis/rest/services/LIS_Folder/LandInformationSystem_Query/MapServer/0",
+    "reason": "Prior queue evidence: unsuccessful route; not retried under the new-source-only policy."
   },
   {
-    "url": "https://tgrac.telangana.gov.in/trac/surveyoflands-project.php"
+    "url": "https://tgrac.telangana.gov.in/trac/surveyoflands-project.php",
+    "reason": "Prior queue evidence: unsuccessful route; current page was considered only as agency prose, not as a new parcel service."
   },
   {
-    "url": "https://bhulandrecords.in/"
+    "url": "https://bhulandrecords.in/",
+    "reason": "Prior queue evidence: unsuccessful route; not used as a new source and not retried."
   },
   {
-    "url": "https://dilrmp.gov.in/dilrmpold/PhyscialComponent/mapDigitization/tehsil-level/533"
+    "url": "https://dilrmp.gov.in/dilrmpold/PhyscialComponent/mapDigitization/tehsil-level/533",
+    "reason": "Prior queue evidence: unsuccessful route; current indexed DILRMP status was used only as non-geometry progress evidence and the route was not retried."
+  },
+  {
+    "url": "https://drive.google.com/file/d/1TA3Lwa9IfDC27zytz_2otMU0PmpA2CFD/view",
+    "reason": "New local cadastral-download lead, blocked by Google Drive sign-in/401 response before file bytes or polygons could be observed."
+  },
+  {
+    "url": "https://drive.google.com/drive/folders/1zqacHdtONfWnz1oHoB1oydAGYIMdTe-1",
+    "reason": "New local cadastral-download lead, blocked by Google Drive sign-in/401 response before a shapefile could be listed or downloaded."
+  },
+  {
+    "url": "https://drive.google.com/file/d/1TA3Lwa9IfDC27zytz_2otMU0PmpA2CFD/view?usp=drive_link",
+    "reason": "HTTP 401 from anonymous GET; response was Google Drive sign-in HTML, not the advertised KML file."
+  },
+  {
+    "url": "https://drive.google.com/file/d/1XSb-zHmmR4dQJ49iW1BKFkkI5juCzg05/view?usp=sharing",
+    "reason": "HTTP 200 but response was Google Drive sign-in HTML; no shapefile bytes were available anonymously."
+  },
+  {
+    "url": "https://drive.google.com/drive/folders/1zqacHdtONfWnz1oHoB1oydAGYIMdTe-1?usp=drive_link",
+    "reason": "HTTP 200 but response was Google Drive sign-in HTML; the advertised shapefile folder could not be listed anonymously."
+  },
+  {
+    "url": "https://drive.usercontent.google.com/download?id=1TA3Lwa9IfDC27zytz_2otMU0PmpA2CFD&export=download&confirm=t",
+    "reason": "HTTP 200 sign-in HTML rather than KML bytes; no access-control bypass attempted."
+  },
+  {
+    "url": "https://drive.usercontent.google.com/download?id=1XSb-zHmmR4dQJ49iW1BKFkkI5juCzg05&export=download&confirm=t",
+    "reason": "HTTP 200 sign-in HTML rather than shapefile bytes; no access-control bypass attempted."
+  },
+  {
+    "url": "https://bhubharati.telangana.gov.in/gis/",
+    "reason": "Bounded direct HTTPS GET timed out after 30 seconds. Search indexing proves the official parcel-map page exists, but no live viewer/configuration or geometry response was observed."
+  },
+  {
+    "url": "https://bhubharati.telangana.gov.in/gis/index.html",
+    "reason": "Bounded direct HTTPS GET timed out after 8 seconds; no alternate path was inferred as a working service."
+  },
+  {
+    "url": "https://nizamabadcorporation.telangana.gov.in/",
+    "reason": "Official municipal homepage fetch timed out in the web probe; the NMC GIS download index was checked separately."
   }
 ]

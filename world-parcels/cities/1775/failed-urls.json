@@ -1,0 +1,78 @@
+[
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted",
+    "reason": "HTTP 403: ArcGIS Services Directory disabled. Direct official REST service metadata remained accessible through known service paths."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?where=1%3D1&geometry=31.0229317405001%2C30.7178373925829&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Returned 0 features; published layer extent is outside Shubra Khit and the layer purpose is asset inventory, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?where=1%3D1&geometry=31.00%2C30.69%2C31.05%2C30.75&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Bounded Shubra Khit window returned 0 features; this is a wrong-extent/non-cadastral source result, not evidence of cadastral absence."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/egypt/FeatureServer/0",
+    "reason": "Polygon layer is governorate-boundary data with GOV_NAME/المحافظة fields, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/shpfile_egypt/FeatureServer/0",
+    "reason": "Polygon layer is Egypt governorate-boundary data with GOV_NAME/GOV_CODE fields, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/egyptnew/FeatureServer/1",
+    "reason": "Polygon layer is country-boundary data with COUNTRY/ISO fields, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0",
+    "reason": "Polygon layer is agricultural-area/statistics data with governorate/center/area fields, not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/survey/MapServer/0",
+    "reason": "Layer is a point survey layer (dbo.SURVEY), not parcel polygons."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "Official digital-map page provides purchase/request instructions only; no anonymous parcel vector endpoint or download."
+  },
+  {
+    "url": "https://www.esa.gov.eg/city_maps2.aspx",
+    "reason": "Current city-map inventory was populated for Cairo districts (including Cairo Shubra), not Shubra Khit in Beheira, and exposed no vector download."
+  },
+  {
+    "url": "https://www.esa.gov.eg/paper_maps_search.aspx",
+    "reason": "Paper-map search page; no machine-readable parcel geometry or public vector service."
+  },
+  {
+    "url": "http://behira.gov.eg/Public/CenterDetails.aspx?id=11",
+    "reason": "Official Shubra Khit center page exposes only a center marker on an OpenStreetMap basemap; no parcel layer or API."
+  },
+  {
+    "url": "http://behira.gov.eg/Public/UtilityNetworksCenter.aspx",
+    "reason": "Official local surveying/planning-center page exposes branch markers and service prose, not parcel polygons or a downloadable/queryable dataset."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "Anonymous request timed out; no current portal configuration or parcel-vector response obtained."
+  },
+  {
+    "url": "http://geoportal.capmas.gov.eg/",
+    "reason": "Anonymous request timed out; no current portal configuration or parcel-vector response obtained."
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233?serviceName=-%D8%B7%D9%84%D8%A8-%D8%A8%D9%8A%D8%A7%D9%86-%D9%85%D8%B3%D8%A7%D8%AD%D9%8A-%D8%B9%D9%86-%D9%82%D8%B7%D8%B9%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6",
+    "reason": "Official surveying-statement procedure route failed TLS verification because the certificate was expired; no certificate exception was authorized and no geometry was requested."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0"
+  },
+  {
+    "url": "https://www.esa.gov.eg/"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query"
+  }
+]

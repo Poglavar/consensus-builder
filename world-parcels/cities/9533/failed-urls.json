@@ -25,5 +25,9 @@
   },
   {
     "url": "https://mahabhumi.gov.in/Mahabhumilink/MainDashboard/MainDashboard"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/maharashtra/mrsac/13/5850/3670.pbf",
+    "reason": "Fresh ordinary requests from the qualification environment cannot read the public cadastral snapshot: the source CDN returned HTTP 403 / Cloudflare error 1010, and both independent production-adapter exact-ID reads timed out. The actual Udgir app also loaded the correct city/source binding but failed its live polygon read with the same timeout. Adapter/configuration support is implemented and 54 targeted headless unit tests pass; the limitation is current public source access, not missing implem"
   }
 ]

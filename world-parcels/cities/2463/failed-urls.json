@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://api.urbangametheory.xyz/parcel-provider-relay/gb-hmlr-browser-v1",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/North_Somerset_Council.zip",
+    "reason": "An initial HEAD/no-session request followed a redirect loop (curl reported maximum redirects). A cookie-aware ordinary GET then followed the publisher session redirect and signed S3 redirect to HTTP 200; the URL is retained as a successful source route after session handling."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "The direct curl fetch followed a redirect loop. The official download catalogue, archive and current WMS capabilities were independently accessible; no source absence was inferred."
+  },
+  {
+    "url": "https://n-somerset.gov.uk/my-services/planning-building-control/planning-map",
+    "reason": "Direct anonymous GET returned HTTP 403 from the council nginx endpoint. This is a planning viewer, not a proven cadastral parcel service; no bypass was attempted."
+  },
+  {
+    "url": "https://n-somerset.gov.uk/my-services/planning-building-control/planning-applications/get-involved-planning-applications/search-planning-application",
+    "reason": "Direct anonymous GET returned HTTP 403 from the council nginx endpoint. This is a planning-application service, not a proven cadastral parcel service; no bypass was attempted."
+  },
+  {
+    "url": "https://n-somerset.gov.uk/my-services/planning-building-control/local-land-charges/land-ownership-enquiries",
+    "reason": "Direct anonymous GET returned HTTP 403 from the council nginx endpoint. The indexed first-party page describes enquiry procedure, not a public parcel geometry service; no bypass was attempted."
+  },
+  {
+    "url": "https://n-somerset.gov.uk/council-democracy/north-somerset-insight-data-statistics/north-somerset-planning-data",
+    "reason": "Direct anonymous GET returned HTTP 403 from the council nginx endpoint. The indexed first-party page concerns planning datasets, not a general cadastral parcel layer; no bypass was attempted."
+  }
+]

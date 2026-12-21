@@ -1,0 +1,63 @@
+[
+  {
+    "url": "https://roksa.ly/license-request",
+    "reason": "Official Sabha municipal licensing page loaded, but its HTML contains permit fields and no cadastral map, parcel geometry, WFS/ArcGIS/OGC endpoint or downloadable parcel file."
+  },
+  {
+    "url": "https://portal.lsdi.ly/map/search/ajax?list%5B%5D=RERA&txtSearch=parcel&page=1&pol=",
+    "reason": "Catalog search returned RERA metadata records, including parcel-related records, but no parcel geometry endpoint or downloadable vector source."
+  },
+  {
+    "url": "https://portal.lsdi.ly/map/search/ajax/info?id=1287",
+    "reason": "Official Cadastral Index Sheet record is a manual map with availability Unknown; it provides no public digital polygon response."
+  },
+  {
+    "url": "https://portal.lsdi.ly/map/search/ajax/info?id=1297",
+    "reason": "Official Parcel database record is marked availability No and spatial representation Digital-Tabular; no polygon geometry is available from the record."
+  },
+  {
+    "url": "https://geoserver.lsdi.ly/geoserver/LSDI/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Current public WFS capabilities list only AOI/metadata and other thematic feature types, including LSDI:aoi_rera; no cadastral parcel feature type is advertised."
+  },
+  {
+    "url": "https://geoserver.lsdi.ly/geoserver/LSDI/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=LSDI%3Aaoi_rera",
+    "reason": "Schema describes an AOI layer with geom MultiPolygon, description and md_fk only; it is not a parcel layer and exposes no safe parcel identity field."
+  },
+  {
+    "url": "https://geoserver.lsdi.ly/geoserver/LSDI/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=LSDI%3Aaoi_rera&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=14.40%2C27.00%2C14.47%2C27.08%2CEPSG%3A4326&maxFeatures=2000",
+    "reason": "Sabha-centered bounded request returned 15 broad AOI/coverage MultiPolygons with metadata diagnostics aoi_rera.104-aoi_rera.118, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://geospatiallibya.ly/",
+    "reason": "First-party-looking geospatial consultancy/institutional page lists RERA and Survey Authority relationships but exposes no public Sabha parcel vector service or download."
+  },
+  {
+    "url": "https://al-amlak.ly/",
+    "reason": "Official State Properties page describes an ArcGIS-based GIS capability and land/property administration, but no public cadastral parcel layer, service URL or Sabha polygon response was exposed."
+  },
+  {
+    "url": "https://roksa.ly/",
+    "reason": "Municipal landing page is a licensing workflow and contains no parcel map or public geospatial service configuration."
+  },
+  {
+    "url": "https://aladel.gov.ly/home/wp-content/uploads/2015/12/add-121.pdf",
+    "reason": "RERA institutional article is procedural/context material about registration and digitization; it contains no machine-readable parcel polygons or public query endpoint."
+  },
+  {
+    "url": "https://aladel.gov.ly/home/wp-content/uploads/2015/05/aladala0111.pdf",
+    "reason": "RERA publication discusses electronic archiving and administration; it is not a public polygon dataset or parcel API."
+  },
+  {
+    "url": "https://lawsociety.ly/legislation/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-890-%D9%84%D8%B3%D9%86%D8%A9-1984-%D9%85-%D8%A8%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7-%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84-%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%B3%D8%A8%D9%87%D8%A7",
+    "reason": "Sabha comprehensive-planning decision is planning context, not cadastral parcel geometry or an accessible parcel service."
+  },
+  {
+    "url": "https://portal.lsdi.ly/"
+  },
+  {
+    "url": "https://lana.gov.ly/post.php?id=255754&lang=ar"
+  },
+  {
+    "url": "https://lawsociety.ly/legislation/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-336-%D9%84%D8%B3%D9%86%D8%A9-2024-%D9%85-%D8%A8%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A8%D8%B9%D8%B6-%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85-%D9%81%D9%8A"
+  }
+]

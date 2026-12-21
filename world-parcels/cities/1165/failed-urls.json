@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://gs.geoportal.cm/geoserver/cameroon/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS resolution failed for gs.geoportal.cm; no TLS or access-control bypass was attempted."
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/search_logement?commune_id=366&type_logement=parcelle_securisees&parcelles_info=tf&realisation_parcelles_securisees=false",
+    "reason": "HTTP 200 JSON but zero logements and no parcel polygon."
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/search_logement?commune_id=366&type_logement=parcelle_securisees&parcelles_info=arret_municipal&realisation_parcelles_securisees=false",
+    "reason": "HTTP 200 JSON but zero logements and no parcel polygon."
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/search_logement?commune_id=366&type_logement=parcelle_securisees&parcelles_info=&realisation_parcelles_securisees=false",
+    "reason": "HTTP 200 JSON but zero logements and no parcel polygon."
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/search_logement?commune_id=205&type_logement=parcelle_securisees&parcelles_info=tf&realisation_parcelles_securisees=false",
+    "reason": "HTTP 200 JSON but zero logements and no parcel polygon in Kribi I."
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/search_logement?commune_id=205&type_logement=parcelle_securisees&parcelles_info=arret_municipal&realisation_parcelles_securisees=false",
+    "reason": "HTTP 200 JSON but zero logements and no parcel polygon in Kribi I."
+  },
+  {
+    "url": "https://api.geoportal.cam/api/v1/datasets"
+  },
+  {
+    "url": "https://api.geoportal.cam/api/v1/datasets/admin-boundaries/metadata.json"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/listcoms?search=Kribi"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/getcoms?commune_id=366"
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/getcoms?commune_id=205"
+  },
+  {
+    "url": "https://www.researchgate.net/publication/376066831_Implementation_of_a_GIS_for_management_effectiveness_of_data_relating_to_land_property_in_the_department_of_the_ocean_Kribi_location"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Chesterfield_Borough_Council.zip",
+    "reason": "Direct anonymous curl encountered a repeated HTTP 302 redirect to the same publisher route and stopped after 8 redirects; the current cookie-aware integration flow then succeeded."
+  },
+  {
+    "url": "https://www.chesterfield.gov.uk/planning-and-building-control/local-land-charges-and-searches/",
+    "reason": "HTTP 200, but this is a local-land-charges/search procedure and does not publish a safe general cadastral parcel-vector layer."
+  },
+  {
+    "url": "https://www.chesterfield.gov.uk/planning-and-building-control/planning-policy-and-the-local-plan/interactive-local-planning-map/",
+    "reason": "HTTP 200, but the documented layers are planning policy, constraints and call-for-sites data, not cadastral parcels."
+  },
+  {
+    "url": "https://www.derbyshire.gov.uk/council/partnerships/derbyshire-mapping-portal/derbyshire-mapping-portal.aspx",
+    "reason": "HTTP 200, but the regional viewer's own terms say property boundaries do not relate to land ownership and the route did not expose a usable cadastral parcel vector."
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Official portal timed out before returning HTML or map/service configuration."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "Official French portal route timed out."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "Official cadastral-information route timed out."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "Official DGDN website returned HTTP 503 with a maintenance page."
+  },
+  {
+    "url": "https://a.dgdn.dz/",
+    "reason": "Legacy official DGDN site timed out."
+  },
+  {
+    "url": "https://a.dgdn.dz/elbayadh.html",
+    "reason": "Possible official El Bayadh cadastral-directorate page was inaccessible."
+  },
+  {
+    "url": "https://a.dgdn.dz/el-bayadh.html",
+    "reason": "Alternate official El Bayadh cadastral-directorate route was inaccessible."
+  },
+  {
+    "url": "https://a.dgdn.dz/elbayedh.html",
+    "reason": "Alternate transliteration of the official El Bayadh cadastral-directorate route was inaccessible."
+  },
+  {
+    "url": "https://bndg.asga.dz/BNDG/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "Official national map viewer timed out; no parcel layer could be inspected."
+  },
+  {
+    "url": "https://www.inct.mdn.dz/source/act-dn.php",
+    "reason": "Official INCT digital-data page reset the connection."
+  },
+  {
+    "url": "https://sigh.anurb.dz/index.php"
+  }
+]

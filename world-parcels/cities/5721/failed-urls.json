@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+    "reason": "Anonymous/web retrieval hit a redirect loop; the current download index with ?back=true succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Bracknell_Forest_Council.zip",
+    "reason": "Initial no-cookie GET returned HTTP 302 to the identical path without archive bytes; the same official URL succeeded after ordinary anonymous session/bootstrap and redirect follow."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 exception response reported ServiceUnavailable: Service WFS is disabled. The official downloadable archive and WMS remained available."
+  }
+]

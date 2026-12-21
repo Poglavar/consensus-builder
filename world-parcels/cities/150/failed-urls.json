@@ -1,5 +1,40 @@
 [
   {
-    "url": "https://www.kashi.gov.cn/ksdqxzgs/c116466/202303/8953043dc7384faf95b7997496e105e0.shtml"
+    "url": "https://www.kashi.gov.cn/ksdqxzgs/c116466/202303/8953043dc7384faf95b7997496e105e0.shtml",
+    "reason": "Queue-provided failed URL; not retried. Search evidence shows an administrative plan describing/proposing online cadastral-map lookup, not a public parcel geometry service."
+  },
+  {
+    "url": "https://gansu.tianditu.gov.cn/subjectlayer/layercataloggroup/selectbyfilter",
+    "reason": "The stale hard-coded backend referenced by the legacy Xinjiang map bundle returned a Gansu thematic catalog. It contained land-use and facility layers but no cadastral/宗地 layer and is not Kashgar or Xinjiang service evidence."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/subjec/layercatalogweb/collect/getLayerItems",
+    "reason": "The first viewer-derived POST body caused an empty HTTP response; a second request using the exact constructor fields from the current JavaScript succeeded with HTTP 200."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/8/182/35.pbf",
+    "reason": "Kashgar WUP-centered tile probe returned HTTP 200 with zero bytes and no feature geometry."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/zrzy_zjd/8/182/35.pbf",
+    "reason": "Kashgar WUP-centered tile probe returned HTTP 200 with zero bytes and no feature geometry."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/jsydzd/8/182/32.pbf",
+    "reason": "A tile inside the style-advertised jsydzd bounds also returned HTTP 200 with zero bytes; no positive polygon response could be observed outside Kashgar either."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapservicepublishweb/vectortileoperations/pbf/zrzy_zjd/8/182/32.pbf",
+    "reason": "A tile inside the style-advertised zrzy_zjd bounds also returned HTTP 200 with zero bytes; no positive polygon response could be observed outside Kashgar either."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/platformmaintenance/downloadresource/selectbyfilter",
+    "reason": "Official data-resource and file-resource categories both returned zero records; no parcel download was available."
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapboxstyleweb/jsydzd/style.json"
+  },
+  {
+    "url": "https://xinjiang.tianditu.gov.cn/v/adf-web-mapboxstyleweb/zjd/style.json"
   }
 ]

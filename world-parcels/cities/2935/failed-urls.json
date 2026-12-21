@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/",
+    "reason": "TLS connection timed out; official portal root unavailable."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/",
+    "reason": "TLS connection timed out; French portal route unavailable."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar/",
+    "reason": "Official Arabic route was unavailable through the current web fetch; no geometry observed."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/fr/geo_services/",
+    "reason": "TLS connection timed out; service configuration could not be followed."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/ar-dz",
+    "reason": "TLS connection timed out; no public parcel service response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "Official WFS discovery request timed out; no feature type, CRS or parcel response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/delivrance_automatique/recherche3.php",
+    "reason": "Official cadastral search route timed out; no anonymous geometry response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/mission-documentaire/index_public_35.html",
+    "reason": "Official document route timed out; no parcel polygon route observed."
+  },
+  {
+    "url": "https://www.cadastre.gov.dz/",
+    "reason": "DNS resolution failed; no current official parcel service response."
+  },
+  {
+    "url": "https://an-cadastre.dz/",
+    "reason": "DNS resolution failed; no current official parcel service response."
+  },
+  {
+    "url": "https://www.dgdn.gov.dz/",
+    "reason": "First-party DGDN host returned HTTP 503; official custodian page was unavailable."
+  },
+  {
+    "url": "https://sigh.anurb.dz/Referentiel.php",
+    "reason": "ANURB urbanism reference route redirected to login; no credentials used and no parcel response."
+  },
+  {
+    "url": "https://bndg.asga.dz/bndg/CARTO200K_P/Default_BNDG.aspx",
+    "reason": "Official BNDG viewer exposes 1:200,000 cartography/administrative layers, not cadastral parcels; direct host probe also timed out."
+  },
+  {
+    "url": "https://dzds.dz/",
+    "reason": "National digital-services root returned HTTP 403; no access-control bypass or login attempted."
+  },
+  {
+    "url": "https://dzds.dz/ar-dz",
+    "reason": "Arabic national digital-services route timed out; no parcel geometry response."
+  },
+  {
+    "url": "https://fadaeldjazair.mf.gov.dz/geoserver/ows"
+  }
+]

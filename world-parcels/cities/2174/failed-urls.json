@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://cadastre.gouv.cd/",
+    "reason": "DNS resolution failed from the current environment; no official viewer/API response was obtained and TLS was not bypassed."
+  },
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "HTTP 401 Basic authentication challenge from the Ministry CSP-discovered backend host; no credentials used."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels?select=parcel_number%2Cprovince%2Ccommune%2Cquartier%2Cavenue%2Clatitude%2Clongitude%2Carea_sqm%2Cgps_coordinates%2Cparcel_sides%2Cparcel_type%26province=eq.Kwango%26deleted_at=is.null%26limit=3",
+    "reason": "HTTP 400 PGRST100 from the initial malformed query encoding; the corrected safe-field query was then retried and returned HTTP 200 with zero visible rows."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels?select=parcel_number%2Cprovince%2Ccommune%2Cquartier%2Cavenue%2Clatitude%2Clongitude%2Carea_sqm%2Cgps_coordinates%2Cparcel_sides%2Cparcel_type&province=eq.Kwango&deleted_at=is.null&limit=3",
+    "reason": "HTTP 401 invalid API key on one malformed local header attempt; the current embedded public key was extracted from the live viewer and the corrected request succeeded with zero visible rows."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cprovince%2Cville%2Ccommune%2Cquartier%2Cavenue%2Clatitude%2Clongitude%2Carea_sqm%2Cgps_coordinates%2Cparcel_sides%2Cparcel_type%2Cproperty_title_type&province=ilike.*Kwango*&deleted_at=is.null&limit=3",
+    "reason": "HTTP 400 because the public view has no deleted_at column; the corrected Kwango/Kenge view request succeeded and showed only TEST rows."
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-json/wp/v2/view-config",
+    "reason": "HTTP 400 rest_missing_callback_param requiring kind and name; no parcel-layer configuration was exposed and no guessed parameters were submitted."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels",
+    "reason": "One initial malformed-query attempt returned HTTP 400 and one malformed local API-key header returned HTTP 401; corrected safe-field query returned HTTP 200 with zero visible rows."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public",
+    "reason": "One initial view query returned HTTP 400 because deleted_at is not a public-view column; corrected Kenge-filtered query returned HTTP 200 with TEST rows."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://ins.gouv.cd/cartographie"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://bic.cd/cadastral-map"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cprovince%2Cville%2Ccommune%2Cquartier%2Cavenue%2Clatitude%2Clongitude%2Carea_sqm%2Cgps_coordinates%2Cparcel_type%2Cproperty_title_type&province=eq.Kwango&ville=eq.Kenge&commune=eq.Kenge&limit=100"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/rpc/search_parcels_public"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-json/"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-json/v1/"
+  }
+]

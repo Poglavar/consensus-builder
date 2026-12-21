@@ -4,12 +4,55 @@
     "reason": "502"
   },
   {
-    "url": "https://www.dongtai.gov.cn/art/2026/7/7/art_24447_4436513.html"
+    "url": "https://www.dongtai.gov.cn/art/2026/7/7/art_24447_4436513.html",
+    "reason": "Supplied prior unsuccessful route; current indexed official page was used as bureau-purpose evidence, not as a parcel service."
   },
   {
-    "url": "https://czj.yancheng.gov.cn/ycczjzfcg/tempfile/c757b88f5a774d07a01be95a76a10697.pdf"
+    "url": "https://czj.yancheng.gov.cn/ycczjzfcg/tempfile/c757b88f5a774d07a01be95a76a10697.pdf",
+    "reason": "Supplied prior unsuccessful procurement-document route; procurement evidence was reviewed through the current official HTML announcement instead."
   },
   {
-    "url": "https://www.dongtai.gov.cn/"
+    "url": "https://www.dongtai.gov.cn/",
+    "reason": "Supplied prior unsuccessful root route; current indexed first-party pages were used instead."
+  },
+  {
+    "url": "https://www.jszwfw.gov.cn/jsjis/front/login.do?appMark=ycszwfwtysfrzxt&gotoUrl=aHR0cHM6Ly93d3cueWNzeGQuY24vZXN0YXRlcGxhdC1vbGNvbW1vbi9hcGkvdjIvbmpkaGpzendmd01vZGVsL3JldHVybnVybD96d2R0dXVpZD0hQCF5Y3N4c3N4ZHB0",
+    "reason": "Current official fallback route returned a unified identity login page with CAPTCHA; no anonymous parcel geometry was exposed and no access control was bypassed."
+  },
+  {
+    "url": "https://www.ycsxd.cn/estateplat-olcommon/api/v2/njdhjszwfwModel/returnurl?zwdtuuid=!@!ycsxssxdpt",
+    "reason": "Current exact route discovered from the official selector timed out at connect; no HTTP response or parcel geometry."
+  },
+  {
+    "url": "https://www.ycsxd.cn/estateplat-olcommon/",
+    "reason": "Bounded current HTTPS request timed out at connect; no application shell."
+  },
+  {
+    "url": "https://www.ycsxd.cn/",
+    "reason": "Bounded current HTTPS request timed out at connect; no public application shell."
+  },
+  {
+    "url": "https://www.ycsxd.cn/estateplat-olcommon/api/v2/njdhjszwfwModel/returnurl",
+    "reason": "Bounded current HTTPS request timed out at connect; no HTTP response or parcel geometry."
+  },
+  {
+    "url": "https://ycsxd.cn/estateplat-olcommon/api/v2/njdhjszwfwModel/returnurl?zwdtuuid=!@!ycsxssxdpt",
+    "reason": "Bounded non-www HTTPS request timed out at connect; no HTTP response or parcel geometry."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "National map portal direct request returned a gateway/block response; public basemap access is not cadastral parcel-vector evidence."
+  },
+  {
+    "url": "https://yancheng.tianditu.gov.cn/",
+    "reason": "Guessed regional-node host did not resolve; no parcel service was exposed and the failure is not evidence of cadastral absence."
+  },
+  {
+    "url": "https://dongtai.tianditu.gov.cn/",
+    "reason": "Guessed city-node host did not resolve; no parcel service was exposed and the failure is not evidence of cadastral absence."
+  },
+  {
+    "url": "https://js.tianditu.gov.cn/",
+    "reason": "Guessed provincial-node host did not resolve; no parcel service was exposed and the failure is not evidence of cadastral absence."
   }
 ]

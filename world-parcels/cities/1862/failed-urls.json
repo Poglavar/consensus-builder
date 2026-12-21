@@ -1,12 +1,34 @@
 [
   {
-    "url": "https://zilas.gsb.gov.zm/"
+    "url": "https://zilas.gsb.gov.zm/",
+    "reason": "Prior city research recorded this route as unsuccessful; no current error detail was retained. It is not used as evidence of absent cadastre."
   },
   {
-    "url": "https://gis.mlgzambia.com/geoserver/wfs?service=WFS&request=GetCapabilities"
+    "url": "https://gis.mlgzambia.com/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Prior research recorded the generic request as unsuccessful. Current viewer-derived retry with version=1.0.0 returned HTTP 200 and exposed the actionable WFS layers."
   },
   {
     "url": "https://gis.szi.gov.zm/gn/wfs",
     "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+  },
+  {
+    "url": "https://gis.mlgzambia.com/geoserver/zambia_public_parcels/wfs?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "HTTP 404; the current public viewer uses the root /geoserver/wfs route, not a workspace-prefixed route."
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query",
+    "reason": "Current exact-point/count/zero-predicate ArcGIS query variants returned HTTP 400 Failed to execute query despite successful layer metadata; not used for retained geometry."
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/Cadastre/MapServer/0/query",
+    "reason": "Current ArcGIS query variants returned HTTP 400 Failed to execute query; metadata was readable but no geometry was retained from this route."
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/Cadastre/MapServer/0/query",
+    "reason": "Non-www retry of the ArcGIS query also returned HTTP 400."
+  },
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/FeatureServer/0/query",
+    "reason": "FeatureServer query retry returned HTTP 400 Unable to complete operation."
   }
 ]

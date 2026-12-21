@@ -1,0 +1,62 @@
+[
+  {
+    "url": "http://www.zoucheng.gov.cn/",
+    "reason": "HTTP 503 Service Temporarily Unavailable; no local parcel route exposed."
+  },
+  {
+    "url": "https://www.zoucheng.gov.cn/",
+    "reason": "TLS certificate chain verification failed; no certificate bypass was authorized."
+  },
+  {
+    "url": "https://nrp.jining.gov.cn/col/col60655/index.html",
+    "reason": "HTTP 200 official registry topic page, but the current page exposed explanatory material and a provincial entry only; no anonymous parcel-vector endpoint or geometry."
+  },
+  {
+    "url": "https://nrp.jining.gov.cn/col/col60642/index.html",
+    "reason": "HTTP 200 official entrance page; listed links were the Shandong one-window service, app download and an authenticated query page, with no public parcel-vector endpoint."
+  },
+  {
+    "url": "http://www.shandong.gov.cn/col/col94091/",
+    "reason": "HTTP 200 provincial service page; no anonymous parcel-vector endpoint was exposed."
+  },
+  {
+    "url": "http://www.shandong.gov.cn/api-gateway/jpaas-juspace-web-sdywtb/front/redirect/addTicket?mark=sdbdc",
+    "reason": "HTTP 302 redirect to the provincial authentication/login wall; no login or credential use attempted."
+  },
+  {
+    "url": "http://bzdt.shandongmap.cn/standard-map",
+    "reason": "Connection timed out after 20 seconds; current page/configuration unavailable."
+  },
+  {
+    "url": "https://bzdt.shandongmap.cn/standard-map",
+    "reason": "Connection timed out after 15 seconds; current page/configuration unavailable."
+  },
+  {
+    "url": "http://58.59.31.66:8000/catalog/portal/",
+    "reason": "Connection timed out after 15 seconds; no catalogue or parcel download route observed."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "HTTP 502 Bad Gateway from the national catalogue route; no Zoucheng parcel service observed."
+  },
+  {
+    "url": "https://www.ngcc.cn/dlxxzy/gjjcdlxxsjk/",
+    "reason": "HTTP 200 national resource page describes DOM, DLG, DEM and topographic-map databases; no cadastral parcel polygons or Zoucheng-specific download/service."
+  },
+  {
+    "url": "http://shandong.tianditu.gov.cn/tdtSDMapService/LayerTree.svc/GetAllLayers?value=0&UserID=-1&dctime=1792709000000",
+    "reason": "HTTP 200 layer catalogue response, but it returned only cadastral district/subdistrict layers and no parcel layer; no parcel geometry was retained."
+  },
+  {
+    "url": "http://shandong.tianditu.gov.cn/tdtSDMapService/LayerTree.svc/GetAllLayers"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022 and https://service.sdmap.gov.cn/service/djzq3"
+  },
+  {
+    "url": "http://shandong.tianditu.gov.cn/map.html"
+  },
+  {
+    "url": "http://shandong.tianditu.gov.cn/js/map-f9060b4a2fbd9b013847.js"
+  }
+]

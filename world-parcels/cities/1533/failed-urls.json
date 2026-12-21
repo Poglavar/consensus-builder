@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://landsmaps.dol.go.th/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://portal.dol.go.th/api/layers/",
+    "reason": "403"
+  },
+  {
+    "url": "https://eis.ldd.go.th/ArcGIS/rest/services/testparcel2/MapServer/0/query?where=1%3D1&geometry=98.3626348479171%2C7.86778877865705%2C98.3726348479171%2C7.87778877865705&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.ldd.go.th/ldd-data/mapsoilD8.html",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://phuketdol.go.th/frontpage",
+    "reason": "Official Phuket Land Office page returned HTTP 403 to the web fetch; indexed official content was used only to establish registry purpose."
+  },
+  {
+    "url": "https://www.phuket.go.th/webpk/contents.php?str=introduce_map",
+    "reason": "Official provincial map page returned HTTP 429 to the web fetch; no parcel endpoint was exposed by the accessible provincial sitemap."
+  },
+  {
+    "url": "https://orgweb.ldd.go.th/osm",
+    "reason": "Official LDD mapping-information page timed out in the web fetch; no parcel service was established from it."
+  },
+  {
+    "url": "https://eis.ldd.go.th/ArcGIS/rest/services/testparcel2/MapServer/0/query?...&f=geojson",
+    "reason": "400"
+  }
+]

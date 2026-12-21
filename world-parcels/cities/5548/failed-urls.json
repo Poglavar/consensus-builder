@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://data.yorkopendata.org/dataset/land-and-property-assets",
+    "reason": "HTTP 403 from the public data host; search evidence describes a City of York Council land/property-assets dataset, but it was not needed because the official HMLR parcel archive was accessible."
+  },
+  {
+    "url": "https://maps.york.gov.uk/arcgis/rest/services/Public/LV_CouncilDemocracy/MapServer/19",
+    "reason": "HTTP 200, but the layer is CS-0049 Land and property assets with TERRIER_NO/council-asset semantics, not cadastral parcels; excluded as wrong purpose."
+  },
+  {
+    "url": "https://maps.york.gov.uk/arcgis/rest/services/Public/LV_CouncilDemocracy/MapServer/19/query?where=1%3D1&outFields=TERRIER_NO&returnGeometry=true&f=geojson&resultRecordCount=3",
+    "reason": "HTTP 200 with exceededTransferLimit=true and council-asset polygons; not a cadastral parcel response and no data was retained."
+  }
+]

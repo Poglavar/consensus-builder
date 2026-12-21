@@ -1,11 +1,53 @@
 [
   {
-    "url": "https://bdc.yueyang.gov.cn/Publish/PC/html/djtcx/index.html"
+    "url": "https://bdc.yueyang.gov.cn/Publish/PC/html/djtcx/index.html",
+    "reason": "Direct current GET timed out after 15 seconds; official indexed page was available only as a page shell with no polygon response."
   },
   {
-    "url": "https://yybb.yueyang.gov.cn/65518/73959/content_2288486.html"
+    "url": "https://yybb.yueyang.gov.cn/65518/73959/content_2288486.html",
+    "reason": "Supplied historical failed URL; not retried because the current official zygh.yueyang.gov.cn route and Hunan portal were checked instead."
   },
   {
-    "url": "https://bdc.yueyang.gov.cn/yywechat/"
+    "url": "https://bdc.yueyang.gov.cn/yywechat/",
+    "reason": "Supplied historical failed URL; current indexed service shell was inspected, but no anonymous parcel endpoint was exposed and no direct retry was made after the main portal timeout."
+  },
+  {
+    "url": "https://portal.hunanbdc.cn/query/index?DJFS=2&district=NDMwNjAw&field=query",
+    "reason": "Anonymous GET timed out after 12 seconds; no body, schema, or geometry."
+  },
+  {
+    "url": "https://portal.hunanbdc.cn/",
+    "reason": "Root request timed out after 12 seconds; no public API discovery."
+  },
+  {
+    "url": "https://portal.hunanbdc.cn/login",
+    "reason": "Application/login shell requires JavaScript and did not expose an anonymous parcel feature response."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/YUEYANG/",
+    "reason": "Official Yueyang city-map route timed out; no viewer configuration or parcel layer."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/subApp/resources/index.html",
+    "reason": "Official regional service-resource catalogue timed out; no service endpoint obtained."
+  },
+  {
+    "url": "https://gtj.yueyang.gov.cn/",
+    "reason": "Historical municipal natural-resources hostname failed DNS resolution; current zygh.yueyang.gov.cn was used instead."
+  },
+  {
+    "url": "https://zygh.yueyang.gov.cn/"
+  },
+  {
+    "url": "https://zygh.yueyang.gov.cn/31047/31320/31321/content_2401424.html"
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/portal/city/index.html"
+  },
+  {
+    "url": "https://zrzyt.hunan.gov.cn/zrzyt/xxgk/tzgg/202303/29266876/files/bb67a4cc1c8240c2bd35151877318950.pdf"
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=862"
   }
 ]

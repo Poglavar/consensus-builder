@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://wfs.geonorge.no/skwms1/wfs.matrikkel.v1?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 500 from the official Kartverket/Geonorge WFS host; response says 'Error on line 1: Premature end of file'. This is a service-route failure, not evidence that Norway or Oslo lacks cadastral data."
+  }
+]

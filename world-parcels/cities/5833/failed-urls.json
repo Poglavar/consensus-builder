@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://www.geoportal.seduh.df.gov.br/geoportal/",
+    "reason": "HTTPS request failed TLS verification because the host presented a self-signed certificate chain. TLS verification was not disabled and the route was not bypassed; the current IDE-DF viewer/configuration was used instead."
+  },
+  {
+    "url": "https://www.ide.df.gov.br/geoportal/configs/config_widgets.json",
+    "reason": "HTTP 404 while following the current viewer's optional configuration path; this was a viewer asset route, not the parcel service."
+  }
+]

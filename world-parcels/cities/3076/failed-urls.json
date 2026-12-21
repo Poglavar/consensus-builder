@@ -1,14 +1,61 @@
 [
   {
-    "url": "https://investpromo.gov.iq/wp-content/uploads/2024/11/%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%B7%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9-2024.pdf"
+    "url": "https://investpromo.gov.iq/wp-content/uploads/2024/11/%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%B7%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9-2024.pdf",
+    "reason": "Supplied prior failed URL; not retried because no changed route or blocker-fix evidence was available."
   },
   {
-    "url": "https://moj.gov.iq/view.9289/"
+    "url": "https://moj.gov.iq/view.9289/",
+    "reason": "Supplied prior failed URL. Current web evidence confirms it is a procedural Ministry of Justice announcement, not an anonymous parcel polygon endpoint."
   },
   {
-    "url": "https://eservice.ur.gov.iq/index/new-service/10360"
+    "url": "https://eservice.ur.gov.iq/index/new-service/10360",
+    "reason": "Supplied prior failed URL. Current web evidence describes an owner-authenticated request for a deed and property map; no public polygon response is exposed."
   },
   {
-    "url": "https://baghdad.gov.iq/map.html"
+    "url": "https://baghdad.gov.iq/map.html",
+    "reason": "Direct TLS-verified GET returned HTTP 403. The indexed page exposes a Google Maps iframe and no cadastral service."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/Services.aspx?m=d24f0c1a-6ed8-4185-839d-aec82744694a",
+    "reason": "Page loads, but the listed services are state-land ownership and informal-settlement locations; no cadastral parcel layer or download is exposed."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=8026a1f8-8a7a-474d-8cdb-fbefea9a7ca9",
+    "reason": "The advertised state-land service redirects to /Default.aspx rather than exposing a map or data endpoint."
+  },
+  {
+    "url": "https://igp.ur.gov.iq/View.aspx?i=a6440aed-581d-40ce-b12f-fa9e5f819191",
+    "reason": "The advertised service is an informal-settlement map in an ArcGIS iframe, not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/898dbc16ff8e4f5c9bccbbacce8c7c5b/data?f=json",
+    "reason": "Successful response, but all 14 geometries are Points representing government-property records, not parcel polygons; unsafe raw attributes were not retained."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/6ab4a6798ac6446d8cb8ca9fddc8ed11/data?f=json",
+    "reason": "Successful web-map response, but layers are administrative boundaries, projects, a ring road, and the non-parcel property-point layer; no cadastral parcel layer is present."
+  },
+  {
+    "url": "https://nogp.gov.iq/DatasetDetailsA.aspx?id=69",
+    "reason": "TLS verification failed with the current certificate chain. Search-index evidence identifies the dataset as a Baghdad district/subdistrict Excel table, not parcel polygons; no TLS bypass was used."
+  },
+  {
+    "url": "https://ur.gov.iq/index/show-eservice/40227/10049/cat",
+    "reason": "Direct request returned HTTP 418 CloudWAF attack-suspected block. Indexed content describes an in-person/owner deed-and-map procedure and provides no polygon endpoint."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/6ab4a6798ac6446d8cb8ca9fddc8ed11"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/6ab4a6798ac6446d8cb8ca9fddc8ed11/data"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/898dbc16ff8e4f5c9bccbbacce8c7c5b"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/898dbc16ff8e4f5c9bccbbacce8c7c5b/data"
+  },
+  {
+    "url": "https://services.arcgis.com/WuOOLJRNDvMolc3x/arcgis/rest/services/Safwan_IRAQ_gdb/FeatureServer"
   }
 ]

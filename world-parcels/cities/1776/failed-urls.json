@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://www.opcmanicaland.gov.zw/",
+    "reason": "TLS validation failure"
+  },
+  {
+    "url": "https://zimgeoportal.org.zw/",
+    "reason": "403"
+  },
+  {
+    "url": "https://zimgeoportal.org.zw/datasets/?theme=15",
+    "reason": "403"
+  },
+  {
+    "url": "https://services7.arcgis.com/uIx4DcYtJ6IrYNdp/arcgis/rest/services/Mutare_Suburbs/FeatureServer",
+    "reason": "499"
+  },
+  {
+    "url": "https://internal.ladsafrica.co.zw/",
+    "reason": "HTTP 302 to /login followed by HTTP 200 username/password login page; no anonymous parcel geometry or public read-only route."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Mutare%20land%20parcel&num=100&f=json",
+    "reason": "Public catalog returned total 0; no Mutare parcel service was found. This is not evidence that Mutare lacks cadastre."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Mutare%20cadastral&num=100&f=json",
+    "reason": "Public catalog returned total 0 for the exact search; broader search found only control-network/suburb items, not parcel polygons."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Mutare%20property&num=100&f=json",
+    "reason": "Public catalog returned no parcel/property feature service."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Mutare%20stands&num=100&f=json",
+    "reason": "Public catalog returned no stand/parcel feature service."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Mutare%20parcel&num=100&f=json",
+    "reason": "Public catalog returned no parcel feature service."
+  },
+  {
+    "url": "https://mutarecity.org/",
+    "reason": "Official local site reachable, but no public parcel layer, viewer/API, download or polygon response was exposed."
+  },
+  {
+    "url": "https://mutarecity.org/ova_dep/spatial-planning-department/",
+    "reason": "Official local land-management page describes layout/stand duties but exposes no machine-readable parcel geometry or service endpoint."
+  },
+  {
+    "url": "https://www.agric.gov.zw/?page_id=7971",
+    "reason": "Official Surveyor General page confirms cadastral products/services but exposes no anonymous Mutare parcel polygon service or download."
+  },
+  {
+    "url": "https://cadastral.kms.co.zw/config.json",
+    "reason": "Viewer configuration resolves to a control-point FeatureServer, not a parcel layer; subsequent metadata identified esriGeometryPoint."
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/k1l1MVSpnL8IO1hv/arcgis/rest/services/Cadastral_Control_Network_of_Zimbabwe_WFL1/FeatureServer/0/query",
+    "reason": "Accessible responses were point control features only; WUP-centered windows returned no features and the sanity response returned three points, never parcel polygons."
+  },
+  {
+    "url": "https://ladsafrica.co.zw/public/services/enterprise-resource-planning-erp-software"
+  },
+  {
+    "url": "https://www.agric.gov.zw/?page_id=7965"
+  },
+  {
+    "url": "https://www.agric.gov.zw/?page_id=6817"
+  },
+  {
+    "url": "https://zimgeoportal.org.zw/datasets/marondera-property-cadastral-stands-layer/"
+  }
+]

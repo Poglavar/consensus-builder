@@ -1,0 +1,80 @@
+[
+  {
+    "url": "https://amenagement.gouv.td/",
+    "reason": "Official ministry home page exposed no public parcel-vector service."
+  },
+  {
+    "url": "https://amenagement.gouv.td/index.php/research/",
+    "reason": "Dedicated land/cadastre page says the service is under construction; no geometry."
+  },
+  {
+    "url": "https://amenagement.gouv.td/?s=cadastre",
+    "reason": "Official search returned ministry prose/events, not parcel polygons."
+  },
+  {
+    "url": "https://amenagement.gouv.td/?s=Oum+Hadjer",
+    "reason": "Official exact-city search returned no results."
+  },
+  {
+    "url": "https://www.cdig.td/",
+    "reason": "Public geographic-information site exposed no direct parcel download."
+  },
+  {
+    "url": "https://www.cdig.td/cgu/",
+    "reason": "Terms/authority page only; no parcel layer or reuse licence."
+  },
+  {
+    "url": "https://www.cdig.td/?s=cadastre",
+    "reason": "Official CDIG search returned no cadastre result."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=cadastral&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "GeoNode catalog returned total 0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=parcelle&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "GeoNode catalog returned total 0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=parcelles&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "GeoNode catalog returned total 0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=foncier&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "GeoNode catalog returned total 0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=cadastre&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "GeoNode catalog returned total 0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=Umm%20Hajar&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "GeoNode catalog returned total 0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=Am%20Hajar&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "GeoNode catalog returned total 0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=Oum%20Hadjer&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "GeoNode catalog returned total 0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&search=%D8%A3%D9%85%20%D8%AD%D8%AC%D8%B1&search_index=title_abstract&filter%7Bmetadata_only%7D=false",
+    "reason": "Arabic first-party catalog search returned total 0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&page_size=100&filter%7Bresource_type.in%7D=dataset&filter%7Bmetadata_only%7D=false",
+    "reason": "GeoNode dataset filter returned total 0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "WFS capabilities returned HTTP 200 but zero feature types, so no parcel layer or city geometry probe was possible."
+  },
+  {
+    "url": "https://geoportail.cdig.td/"
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources?page=1&page_size=100&filter%7Bmetadata_only%7D=false"
+  }
+]

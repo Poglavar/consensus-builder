@@ -1,9 +1,11 @@
 [
   {
-    "url": "https://tramites.nayarit.gob.mx/ciudadano/ficha/919"
+    "url": "https://tramites.nayarit.gob.mx/ciudadano/ficha/919",
+    "reason": "Official cadastral procedure found, but it offers paid CD/USB cartography and no anonymous polygon endpoint."
   },
   {
-    "url": "https://www.tepic.gob.mx/detalle/GobTepic_24-27_1_Web.pdf"
+    "url": "https://www.tepic.gob.mx/detalle/GobTepic_24-27_1_Web.pdf",
+    "reason": "Official report is cadastral evidence but only describes PDF urban-block plans; no polygon response or endpoint."
   },
   {
     "url": "https://www.tepic.gob.mx/organigrama/"
@@ -12,6 +14,67 @@
     "url": "https://transparenciafiscal.tepic.gob.mx/file.php?sub=128"
   },
   {
-    "url": "https://www.implantepic.gob.mx/mapa-digital-interactivo/"
+    "url": "https://www.implantepic.gob.mx/mapa-digital-interactivo/",
+    "reason": "HTTP 200, but current viewer is traffic accident/Waze mapping, not cadastral parcels."
+  },
+  {
+    "url": "https://predial.tepic.gob.mx/",
+    "reason": "TLS certificate verification failed; HTTP fallback was only a cadastral-key lookup page with no geometry, so TLS was not bypassed."
+  },
+  {
+    "url": "http://predial.tepic.gob.mx/",
+    "reason": "HTTP 200 HTML page exposes a Clave Catastral POST lookup, not a public parcel geometry service; no unsafe lookup POST was attempted."
+  },
+  {
+    "url": "https://www.implantepic.gob.mx/wp-json/wp/v2/search?search=catastro&per_page=100",
+    "reason": "HTTP 200 empty search result; no additional cadastral page or service discovered."
+  },
+  {
+    "url": "https://www.implantepic.gob.mx/wp-json/wp/v2/search?search=planeria&per_page=100",
+    "reason": "HTTP 429 rate limit; stopped further requests to this host."
+  },
+  {
+    "url": "https://catastro.migob.mx/",
+    "reason": "HTTP 403 security-service block; no bypass attempted and no Nayarit/Tepic layer was observed."
+  },
+  {
+    "url": "https://sig.ran.gob.mx/",
+    "reason": "HTTP 403 from current RAN SIG host; no login or access-control bypass attempted."
+  },
+  {
+    "url": "https://datos.gob.mx/api/3/action/package_show?id=58dacd94-7228-41b0-8ea9-5bace6b64e59",
+    "reason": "HTTP 403 Access Denied while checking the historical SEDATU cadastral catalog dataset."
+  },
+  {
+    "url": "https://docs.google.com/spreadsheets/d/1g-oH3kvlacoXnCsist0ghE5DRh_6HsV10sXI1jkZg1k/export?format=csv",
+    "reason": "HTTP 410; linked historical catalog CSV was deleted."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/services/",
+    "reason": "Catalog accessible, but no Tepic/Nayarit cadastral service; listed Mexican cadastral entries are other cities and WMS-only."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/services/?page=2",
+    "reason": "Catalog returned the same non-Tepic entries; no actionable parcel service."
+  },
+  {
+    "url": "https://sds.nayarit.gob.mx/Content/files/OTerritorial/datosabiertos/02_zona_metro_tepicxalisco/zmtx_shp.zip",
+    "reason": "HTTP 200 download, but inspection found one metropolitan planning-boundary polygon, not parcels."
+  },
+  {
+    "url": "https://www.tepic.gob.mx/",
+    "reason": "Municipal home page checked; it links the predial portal and reports but no public parcel geometry endpoint."
+  },
+  {
+    "url": "https://www.tepic.gob.mx/dependencias.html",
+    "reason": "Municipal dependency page checked; no public cadastral vector service was linked."
+  },
+  {
+    "url": "https://www.implantepic.gob.mx/",
+    "reason": "IMPLAN home page checked; no cadastral parcel service was exposed."
+  },
+  {
+    "url": "https://www.tepic.gob.mx/assets/img/galerias/gacetas/GAC_GACETA%20EXTRAORDINARIA%20NO.%2025%20PRIMER%20INFORME%20DE%20GOBIERNO.pdf",
+    "reason": "Official report repeats PDF plan-viewer evidence; no public parcel vector source."
   }
 ]

@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Initial anonymous no-cookie GET returned a same-path HTTP 302 redirect loop. The current public route was then retried through the normal anonymous session/bootstrap flow and the Cambridge archive download succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Cambridge_City_Council.zip",
+    "reason": "Initial direct archive GET returned a same-path HTTP 302 instead of a file. The same official endpoint succeeded after the public download-page session established the publisher redirect flow."
+  },
+  {
+    "url": "https://www.cambridge.gov.uk/planning-and-building-control",
+    "reason": "Accessible first-party city page, but its exposed products are planning/local-land-charges procedures rather than cadastral parcel polygons; excluded as wrong purpose, not provider absence."
+  },
+  {
+    "url": "https://maps.cambridgeshire.gov.uk/",
+    "reason": "Accessible first-party county property/services map; no anonymous cadastral parcel polygon layer or parcel download was evidenced."
+  },
+  {
+    "url": "https://www.data.gov.uk/dataset/cc4bdf0c-9390-48a9-95fa-9283d0b6f71c/cambridgeshire-county-council-property-assets2",
+    "reason": "First-party catalogue entry is council-owned/leased property assets, not cadastral parcels; excluded as wrong purpose."
+  }
+]

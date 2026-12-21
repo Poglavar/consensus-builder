@@ -1,0 +1,53 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/all",
+    "reason": "Official resource index timed out through the public fetch path."
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/",
+    "reason": "Plain HTTP returned an empty reply."
+  },
+  {
+    "url": "http://www.ethionsdi.gov.et/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Plain HTTP returned an empty reply; the HTTPS service could not be verified."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel&rows=100",
+    "reason": "Direct CKAN API request failed TLS verification due to an untrusted certificate."
+  },
+  {
+    "url": "http://data.moa.gov.et/api/3/action/package_search?q=parcel&rows=100",
+    "reason": "HTTP redirected to the TLS-blocked HTTPS endpoint without returning catalog JSON."
+  },
+  {
+    "url": "https://bishoftu.land.et/",
+    "reason": "Official city eLand host timed out; it is also a Bishoftu route, not an Asassa source."
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/assets/app.config.json",
+    "reason": "Guessed configuration URL returned the application HTML shell instead of JSON; the current official api.config.json route was used instead."
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster%3Av_1_registered_parcel&outputFormat=application%2Fjson&srsname=EPSG%3A4326&bbox=39.18%2C7.08%2C39.21%2C7.13%2CEPSG%3A4326&maxFeatures=3",
+    "reason": "The service responded successfully but returned zero features for this bounded Asassa window; this is a scope miss, not evidence of citywide absence."
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/assets/api.config.json"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/ows?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/wfs?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ncrprs_cadaster%3Av_1_registered_parcel"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster%3Av_1_registered_parcel&outputFormat=application%2Fjson&srsname=EPSG%3A4326&bbox=39.24%2C8.49%2C39.27%2C8.52%2CEPSG%3A4326&maxFeatures=3"
+  },
+  {
+    "url": "https://gs.adamacity.gov.et/geoserver/wfs"
+  }
+]

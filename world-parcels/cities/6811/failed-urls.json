@@ -12,12 +12,45 @@
     "reason": "405"
   },
   {
-    "url": "https://map.land.gov.bd/"
+    "url": "https://map.land.gov.bd/",
+    "reason": "Supplied prior failed route was rechecked and now returned HTTP 200; no parcel polygon was exposed by the current viewer without a Barishal selectable dataset."
   },
   {
-    "url": "https://settlement.gov.bd/Home/"
+    "url": "https://settlement.gov.bd/Home/",
+    "reason": "Supplied prior failed route; current official settlement/map portals were used instead."
   },
   {
-    "url": "https://dlrs.portal.gov.bd/"
+    "url": "https://dlrs.portal.gov.bd/",
+    "reason": "Supplied prior failed route; current official DLRS and Ministry portals were used instead."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "503"
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search?division=%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2&district=%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2&upazila=%E0%A6%AC%E0%A6%B0%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%20%E0%A6%B8%E0%A6%A6%E0%A6%B0&page=1&limit=21",
+    "reason": "HTTP 400 because the current catalogue client requires a mouza parameter for location search; corrected exact Char Baria request returned map-product metadata only, still no geometry."
+  },
+  {
+    "url": "https://www.geospatialbangladesh.info/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=poura%3ALand%20Parcel&bbox=90.3571689216%2C22.6974140071%2C90.3611689216%2C22.7014140071%2CEPSG%3A4326&maxFeatures=5&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=mouzaname%2Cmouzanum%2Csheetnum%2Cplotnum%2Cversion%2Csurveyper%2Cpourashava%2Cgeom",
+    "reason": "HTTP 200 but the only returned MultiPolygon was feature Land Parcel.54387 with mouzaname=Extent, null plot/sheet fields and pourashava=Bangladesh; excluded as a national extent wrapper, not a parcel."
+  },
+  {
+    "url": "https://www.geospatialbangladesh.info/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=pourashava%3Aland_parcel&bbox=90.3571689216%2C22.6974140071%2C90.3611689216%2C22.7014140071%2CEPSG%3A4326&maxFeatures=5&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
+    "reason": "HTTP 200 but the only returned MultiPolygon was feature land_parcel.54387 with mouzaname=Extent and Bangladesh-wide extent semantics; excluded as a non-parcel wrapper."
+  },
+  {
+    "url": "https://barisal.gov.bd/",
+    "reason": "Ordinary TLS verification failed with an untrusted certificate chain; no TLS bypass was used. Official Barishal district service pages were available through search and were used."
+  },
+  {
+    "url": "https://www.barisal.gov.bd/",
+    "reason": "Ordinary TLS verification failed with an untrusted certificate chain; no TLS bypass was used."
+  },
+  {
+    "url": "https://map.settlement.gov.bd/api/search"
+  },
+  {
+    "url": "https://www.geospatialbangladesh.info/geoserver/ows"
   }
 ]

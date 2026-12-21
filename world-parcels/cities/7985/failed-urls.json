@@ -1,0 +1,94 @@
+[
+  {
+    "url": "https://gis.katsinastate.gov.ng/api",
+    "reason": "HTTP 404; no public API root."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/map",
+    "reason": "HTTP 404; no public map route."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/maps",
+    "reason": "HTTP 404; no public maps route."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/land-search",
+    "reason": "HTTP 404; no public land-search route."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/geospatial-services",
+    "reason": "HTTP 404; no public geospatial-services route."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/services/digital-mapping",
+    "reason": "HTTP 404; the service catalogue link did not expose a map or parcel layer."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/services/gis-analysis",
+    "reason": "HTTP 404; the service catalogue link did not expose a map or parcel layer."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/",
+    "reason": "HTTP 200 official portal, but no anonymous parcel layer, geometry or download was exposed."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/services",
+    "reason": "HTTP 200 official service catalogue, but Digital Mapping/GIS Analysis were descriptions/routes rather than a usable parcel source."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/e-service",
+    "reason": "HTTP 200 certificate-verification procedure; no parcel geometry."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/s/verify",
+    "reason": "HTTP 200 verification application; current API is certificate/payment workflow and no parcel geometry."
+  },
+  {
+    "url": "https://gis.katsinastate.gov.ng/legal-search",
+    "reason": "HTTP 200 office/reference legal-search procedure; no public parcel vector."
+  },
+  {
+    "url": "https://katgis.org.ng/",
+    "reason": "HTTP 200 alias of KATGIS; no anonymous parcel geometry."
+  },
+  {
+    "url": "https://katgis.org.ng/Assignment.pdf",
+    "reason": "HTTP 200 official procedure PDF; not a parcel polygon dataset."
+  },
+  {
+    "url": "https://katgis.org.ng/Recertification_Programme.pdf",
+    "reason": "HTTP 200 official procedure PDF; not a parcel polygon dataset."
+  },
+  {
+    "url": "https://mols.kt.gov.ng/",
+    "reason": "HTTP 200 official land authority page; no public parcel layer."
+  },
+  {
+    "url": "https://mols.kt.gov.ng/registration/",
+    "reason": "HTTP 200 land-registration procedure; not a parcel polygon dataset."
+  },
+  {
+    "url": "https://mols.kt.gov.ng/wp-content/uploads/2023/12/TOR-FOR-CREATION-OF-A-DIGITAL-ARCHIVE-1-1.pdf",
+    "reason": "HTTP 200 digital-archive terms of reference; no public parcel endpoint or polygons."
+  },
+  {
+    "url": "https://katsinastate.gov.ng/ova_sev/land-administration/",
+    "reason": "HTTP 200 official state page pointing to KATGIS; no parcel-vector route."
+  },
+  {
+    "url": "https://osgof.gov.ng/services/",
+    "reason": "HTTP 200 national cadastral/survey service prose; no public Malumfashi parcel layer."
+  },
+  {
+    "url": "https://ncrs.gov.ng/services/cadastral-mapping",
+    "reason": "HTTP 200 national cadastral-mapping prose; no public Malumfashi parcel layer."
+  },
+  {
+    "url": "https://ngsa.gov.ng/mgcp-topographic-maps-of-nigeria/",
+    "reason": "HTTP 200 topographic-map product; wrong source purpose, not cadastral parcels."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 200 WFS capabilities, but no parcel/cadastral/plot/property layer among 26 feature types; not actionable as a parcel source."
+  }
+]

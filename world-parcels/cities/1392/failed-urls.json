@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://map.nca.by/api/layer/available",
+    "reason": "401"
+  },
+  {
+    "url": "https://vitebsk.gov.by/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://vitebsk-region.gov.by/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://vitebsk.vitebsk-region.gov.by/",
+    "reason": "timeout/no response"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Direct anonymous GET returned HTTP 302 to the identical path; the current ?back=true catalogue route succeeded. This is a transport/session behavior, not source absence."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Calderdale_Metropolitan_Borough_Council.zip",
+    "reason": "Initial direct anonymous GET returned HTTP 302 to the identical ZIP path with no archive bytes; the ordinary public session-cookie flow then succeeded with HTTP 200."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport: ServiceUnavailable, Service WFS is disabled."
+  },
+  {
+    "url": "https://apps.westyorks-ca.gov.uk/arcgis/rest/services/Hosted?f=pjson",
+    "reason": "Direct anonymous ArcGIS metadata request returned HTTP 403 Azure WAF; access controls were not bypassed."
+  },
+  {
+    "url": "https://apps.westyorks-ca.gov.uk/arcgis/rest/services/Hosted/Land_gdb/FeatureServer?f=pjson",
+    "reason": "Direct anonymous ArcGIS metadata request returned HTTP 403 Azure WAF; the ambiguous regional layer could not be classified as cadastral."
+  },
+  {
+    "url": "https://new.calderdale.gov.uk/maps/streets",
+    "reason": "HTTP 200 current municipal Aurora viewer is a streets/transport map, not a general cadastral parcel-vector source."
+  },
+  {
+    "url": "https://new.calderdale.gov.uk/maps/planning-map",
+    "reason": "HTTP 200 current municipal Aurora viewer is a planning-application/wind-turbine map, not a cadastral parcel source."
+  },
+  {
+    "url": "https://new.calderdale.gov.uk/maps/council-assets",
+    "reason": "HTTP 200 current municipal Aurora viewer is a council asset-holdings map, not a general cadastral parcel source."
+  },
+  {
+    "url": "https://new.calderdale.gov.uk/business-services/land-and-premises/council-property-register",
+    "reason": "HTTP 200 local property-register procedure covers council-owned assets and directs non-council ownership queries to Land Registry; it does not publish a general parcel fabric."
+  }
+]

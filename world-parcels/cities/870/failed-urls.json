@@ -1,0 +1,18 @@
+[
+  {
+    "url": "http://map.darek.kg/",
+    "reason": "HTTP 302 to /dashboard/; root route exposed no parcel data."
+  },
+  {
+    "url": "http://map.darek.kg/dashboard/",
+    "reason": "HTTP 200 XAMPP dashboard HTML; no parcel-vector route or GISAR configuration was exposed."
+  },
+  {
+    "url": "http://map.darek.kg/dashboard/javascripts/all.js",
+    "reason": "HTTP 200 XAMPP JavaScript asset; no GISAR/WMS parcel reference was exposed."
+  },
+  {
+    "url": "https://umsosh.kg/map/assets/js/bundle.min.js?v=20261015renew3",
+    "reason": "HTTP 404 because the page's relative asset resolves under /map/assets/. The corrected /map/assets/ path served municipal-property application code, not cadastral parcels."
+  }
+]

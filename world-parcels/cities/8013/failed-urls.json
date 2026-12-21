@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://www.eblands.online/property.php",
+    "reason": "The public property-search page is an applicable registry route but requires a paid security number and serial number; no anonymous parcel geometry or public vector endpoint is exposed."
+  },
+  {
+    "url": "https://www.eblands.online/beacon.php",
+    "reason": "The public beacon register requires registered-surveyor username/password and is a point-coordinate service, not an anonymous parcel-polygon source."
+  },
+  {
+    "url": "https://www.eblands.online/dashboard.php",
+    "reason": "The dashboard exposes only aggregate C-of-O statistics and embedded chart data, without parcel geometry or safe parcel IDs."
+  },
+  {
+    "url": "https://www.eblands.online/data_list.php?nav=1",
+    "reason": "The public C-of-O page returned 50 document records whose observed town is Abakaliki; it did not expose an Ishiagu parcel-vector layer."
+  },
+  {
+    "url": "https://www.eblands.online/data_list.php?nav=2",
+    "reason": "The public C-of-O page returned 50 document records whose observed town is Abakaliki; it did not expose an Ishiagu parcel-vector layer."
+  },
+  {
+    "url": "https://www.eblands.online/data_list.php?nav=3",
+    "reason": "The public C-of-O page returned 50 document records whose observed town is Abakaliki; it did not expose an Ishiagu parcel-vector layer."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "National cadastral mandate/CGIS prose and service descriptions were reachable, but no anonymous parcel polygon endpoint or downloadable parcel file was exposed."
+  },
+  {
+    "url": "https://osgof.gov.ng/WEBMAP%20CONTROLS/OSGOF%20CONTROLS%20WEBMAP.html",
+    "reason": "The public viewer is a survey-control map with point geometry, not a cadastral parcel layer."
+  },
+  {
+    "url": "https://osgof.gov.ng/WEBMAP%20CONTROLS/layers/CONTROLS_2.js",
+    "reason": "The current static layer contains control points, including nearby Ivo points, but no parcel polygons."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Current WFS capabilities returned energy, infrastructure, towns/villages and state-boundary feature types only; no cadastral parcel type."
+  },
+  {
+    "url": "https://ebonyistate.gov.ng/ministries/lands-and-survey/MIN-88RUZ7R6",
+    "reason": "Official state ministry page confirms the custodian but publishes no Ishiagu parcel geometry service or download."
+  },
+  {
+    "url": "https://ebonyistate.gov.ng/services/land-application/SRV-LMR726YV",
+    "reason": "Official state service is an application/enquiry workflow and does not publish parcel polygons."
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows"
+  },
+  {
+    "url": "https://akwagis.xyz/server/rest/services/SurveyMap/mainDrafter/FeatureServer/3"
+  }
+]

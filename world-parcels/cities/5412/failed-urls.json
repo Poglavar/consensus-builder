@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://geoportal.morelos.gob.mx/RPPYC/",
+    "reason": "HTTP 200 login page requires a username, password, and municipality. No login or credential attempt was made. The public settings.js and ArcGIS REST routes exposed the usable anonymous service without bypassing access controls."
+  },
+  {
+    "url": "https://geoportal.morelos.gob.mx/server/rest/services/rpp/7/MapServer/28/query?f=geojson&objectIds=38210&outFields=OBJECTID&returnGeometry=true&outSR=4326&returnZ=false&returnM=false",
+    "reason": "HTTP 400 'Failed to execute query' for one OBJECTID returned by the north-west returnIdsOnly manifest. A later bounded geometry query returned OBJECTID 38188 successfully, and a combined exact-ID request with 38188, 103165, and 104723 succeeded; treat this as an exact-ID/query consistency question for qualification, not as parcel absence."
+  },
+  {
+    "url": "https://geoportal.morelos.gob.mx/server/rest/services/rpp/7/MapServer/28/query?f=geojson&where=OBJECTID%3D38210&outFields=OBJECTID&returnGeometry=true&outSR=4326&returnZ=false&returnM=false",
+    "reason": "HTTP 400 'Failed to execute query' for the equivalent where-based exact-ID read of OBJECTID 38210; this is the same provider inconsistency and not evidence of absent parcels."
+  },
+  {
+    "url": "https://geoportal.morelos.gob.mx/server/rest/services/rpp/7/MapServer/28/query?f=geojson&objectIds=104723%2C38210%2C103165&outFields=OBJECTID&returnGeometry=true&outSR=4326&returnZ=false&returnM=false",
+    "reason": "HTTP 400 because the combined exact-ID request included OBJECTID 38210. The corrected combined request using 104723, 38188, and 103165 returned three polygons."
+  },
+  {
+    "url": "https://geoportal.morelos.gob.mx/server/rest/services/rpp/7/MapServer/28/query?objectIds=38210&outFields=OBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "400"
+  },
+  {
+    "url": "https://geoportal.morelos.gob.mx/server/rest/services/rpp/7/MapServer/28/query?where=OBJECTID%3D38210&outFields=OBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "400"
+  },
+  {
+    "url": "https://geoportal.morelos.gob.mx/server/rest/services/rpp/7/MapServer/28/query?objectIds=104723%2C38210%2C103165&outFields=OBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "400"
+  }
+]

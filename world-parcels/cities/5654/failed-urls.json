@@ -1,5 +1,6 @@
 [
   {
-    "url": "https://csb.kayseri.bel.tr/CbsFaaliyetleri"
+    "url": "https://csb.kayseri.bel.tr/CbsFaaliyetleri",
+    "reason": "Supplied prior failed URL; response/cause is not preserved and the route was not retried during artifact validation."
   }
 ]

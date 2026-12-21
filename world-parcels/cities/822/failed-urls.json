@@ -1,0 +1,110 @@
+[
+  {
+    "url": "https://www.anats.td/",
+    "reason": "Official Bongor CAU locator is reachable, but the current viewer exposes only a point marker and OSM basemap, not parcel polygons or parcel IDs."
+  },
+  {
+    "url": "https://www.anats.td/static/js/918.0e903b31.chunk.js",
+    "reason": "Current map JavaScript contains hard-coded CAU markers only; no cadastral layer or parcel endpoint."
+  },
+  {
+    "url": "https://www.anats.td/static/js/main.257a64ae.js",
+    "reason": "Current application bundle was inspected for parcel routes; it exposes the service-centre map but no public parcel endpoint."
+  },
+  {
+    "url": "https://www.anats.td/static/js/937.8fb25ad2.chunk.js",
+    "reason": "Current map dependency bundle was inspected; it contains map support but no cadastral parcel layer or safe parcel IDs."
+  },
+  {
+    "url": "https://www.cdig.td/",
+    "reason": "Official CDIG landing page links the GeoNode portal and describes data dissemination, but exposes no Bongor parcel polygons or download."
+  },
+  {
+    "url": "https://geoportail.cdig.td/",
+    "reason": "Public GeoNode portal is reachable, but its current catalogue and public layer services expose no parcel layer."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?filter%7Btitle.icontains%7D=Bongor&page_size=100",
+    "reason": "Returned one Bongor borehole document, not parcel geometry."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?filter%7Btitle.icontains%7D=cadastre&page_size=100",
+    "reason": "Returned total=0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?filter%7Btitle.icontains%7D=parcelle&page_size=100",
+    "reason": "Returned total=0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?filter%7Btitle.icontains%7D=foncier&page_size=100",
+    "reason": "Returned total=0."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?filter%7Btitle.icontains%7D=parcelles&page_size=100",
+    "reason": "Returned no cadastral parcel dataset."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?filter%7Btitle.icontains%7D=topographie&page_size=100",
+    "reason": "Returned no Bongor parcel dataset; topographic/cartographic results would not establish cadastral polygons."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/resources/?filter%7Bresource_type%7D=layer&page_size=100",
+    "reason": "Returned total=0; no public GeoNode layer resources."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/maps/?page_size=100",
+    "reason": "Returned total=0; no public maps."
+  },
+  {
+    "url": "https://geoportail.cdig.td/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 but empty FeatureTypeList; no WFS type name or parcel geometry endpoint."
+  },
+  {
+    "url": "https://geoportail.cdig.td/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 200 but no advertised feature types."
+  },
+  {
+    "url": "https://geoportail.cdig.td/geoserver/ows?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 200 but empty layer list; no raster or vector layer to inspect."
+  },
+  {
+    "url": "https://geoportail.cdig.td/api/v2/layers/?page_size=100",
+    "reason": "HTTP 404; no public layers API at this route."
+  },
+  {
+    "url": "https://geoportail.cdig.td/layers/",
+    "reason": "HTTP 404; no public layer browser at this route."
+  },
+  {
+    "url": "https://primature.gouv.td/bongor-mayo-kebbi-est/",
+    "reason": "Official Bongor/Mayo-Kebbi Est page provides governance context only and no parcel source."
+  },
+  {
+    "url": "https://anie.td/wp-content/uploads/2024/03/arrete_ndeg077_fixant_les_delais_dexecution_du_traitement_des_dossiers_fonciers1.pdf",
+    "reason": "Official bilingual cadastral procedure, but no anonymous parcel polygons, layer, endpoint, or safe IDs."
+  },
+  {
+    "url": "https://www.afdb.org/sites/default/files/tchad_paset_rapport_para_version_finale_approuvee_27.10.2022.pdf",
+    "reason": "Project report mentions a Bongor cadastral-map appendix, but provides no first-party machine-readable parcel dataset or safe polygon IDs."
+  },
+  {
+    "url": "https://store.usgs.gov/product/19317",
+    "reason": "Topographic map sheet, not cadastral parcel data."
+  },
+  {
+    "url": "https://commons.wikimedia.org/wiki/File%3ANC_33-7_Bongor%2C_Chad_%28GeoPDF%29_-_PCL_Map_Collection_-_nc-33-7-bongor-chad.pdf",
+    "reason": "Public GeoPDF/topographic map, not first-party cadastral parcel data."
+  },
+  {
+    "url": "https://download.geofabrik.de/africa/chad.html",
+    "reason": "OSM country extract; no cadastral purpose or first-party parcel layer."
+  },
+  {
+    "url": "https://geo.nyu.edu/catalog/sde-columbia-fewsn_1996_chadadmn4",
+    "reason": "Administrative boundary polygons, explicitly not cadastral parcels."
+  },
+  {
+    "url": "https://cad-atlas.com/city/bongor-chad/",
+    "reason": "Commercial site-plan marketing page; claims use of cadastral records but does not expose a first-party Chad cadastral layer, safe parcel IDs, or anonymous parcel polygons."
+  }
+]

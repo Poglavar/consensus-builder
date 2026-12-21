@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/madhya-pradesh/surveys/mpbhulekh/14/11731/7135.pbf",
+    "reason": "Temporary availability failure observed on the exact reviewed publisher endpoint: a fresh normal public GET and independent production relay GET both returned HTTP 504. The unchanged qualifier also received four HTTP 504 responses and failed both exactIds and stableGeometry. No absent-cadastre, non-parcel, permanent denial or citywide conclusion is drawn. The separate concrete-tile/template admission mismatch remains a local implementation issue and is not the basis for this source limitation."
+  }
+]

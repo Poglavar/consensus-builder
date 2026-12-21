@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://darazo-lg.bauchistate.gov.ng/",
+    "reason": "500"
+  },
+  {
+    "url": "https://www.bauchistate.gov.ng/sdm_categories/bagis-reports/",
+    "reason": "500"
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/services",
+    "reason": "HTTP 302 to /login; anonymous parcel access is blocked by the official portal."
+  },
+  {
+    "url": "https://baugis.vercel.app/public-maps",
+    "reason": "200 informational map, but current JavaScript exposes facilities/points and basemaps only, not cadastral polygons."
+  },
+  {
+    "url": "https://baugis.vercel.app/dashboard",
+    "reason": "200 static dashboard shell with no public parcel geometry request or response."
+  },
+  {
+    "url": "https://baugis.vercel.app/citizen-portal",
+    "reason": "200 portal shell with no anonymous parcel geometry or safe parcel IDs."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources?limit=100&q=cadastral",
+    "reason": "Catalog returned no cadastral/parcel resource among its 30 published resources."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "WFS capabilities list no cadastral or parcel feature type."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Atowns_villages&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=10.38%2C10.97%2C10.44%2C11.02%2CEPSG%3A4326&count=3",
+    "reason": "Bounded response was an empty Point-layer response, not cadastral polygons."
+  },
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "Official national cadastral-survey service prose without a public parcel-vector endpoint or download."
+  },
+  {
+    "url": "https://cad-atlas.com/cities/nigeria/bauchi/",
+    "reason": "Commercial CAD streets/buildings/topography source; explicitly not cadastral parcels."
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/"
+  }
+]

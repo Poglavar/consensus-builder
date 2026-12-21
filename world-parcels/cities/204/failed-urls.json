@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://portaldocadastro.ingt.gov.cv/processos-online/?servico=informacao-cadastral&secao=informacao-cadastral",
+    "reason": "HTTP 302 to the official /login/ route. No login, credentials or access-control bypass was attempted."
+  },
+  {
+    "url": "https://geoservicos-ingt.gov.cv/",
+    "reason": "HTTP 200 returned the default Apache Tomcat landing page rather than a public geoservice catalog. The documented /geoserver/ows WFS route was checked separately and did not expose parcel feature types."
+  },
+  {
+    "url": "https://ingtgeo.gov.cv/arcgisingt/rest/services/PLANTA_PRE_CADASTRO/MapServer/0/query?geometry=204631.83%2C42909.37%2C205631.83%2C43909.37&geometryType=esriGeometryEnvelope&inSR=4826&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CNUM_LOTE%2CID_MATRIZ%2CNUM_MATRIZ%2CCODIGO_MATRIZ%2CREG_PREDIAL%2CID_REGISTO_PREDIAL%2CTIPO_LICENCA%2CID_CONCELHO%2CSDE.CM_BDADOS_SAL.AREA%2CGLOBALID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 400: Pagination is not supported. The bounded request was corrected by removing resultRecordCount; the corrected response returned 646 polygons."
+  },
+  {
+    "url": "https://ingtgeo.gov.cv/arcgisingt/rest/services/PLANTA_PRE_CADASTRO/MapServer/0/query?geometry=204631.83%2C42909.37%2C205631.83%2C43909.37&geometryType=esriGeometryEnvelope&inSR=4826&spatialRel=esriSpatialRelIntersects&returnGeometry=true&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 400 because pagination is unsupported; corrected request without resultRecordCount succeeded with 646 features."
+  },
+  {
+    "url": "https://ingtgeo.gov.cv/arcgisingt/rest/services/PLANTA_PRE_CADASTRO/MapServer/0",
+    "reason": "Configured the existing production adapter. Qualification passed classification, exact IDs and stable geometry for three unchanged parcel polygons; all three focused tests passed. CRS alignment, currentness, reuse terms and wider coverage remain follow-ups. No activation performed."
+  },
+  {
+    "url": "https://ingtgeo.gov.cv/arcgisingt/rest/services/PLANTA_PRE_CADASTRO/MapServer/0/query?geometry=204631.83%2C42909.37%2C205631.83%2C43909.37&geometryType=esriGeometryEnvelope&inSR=4826&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CNUM_LOTE%2CID_MATRIZ%2CNUM_MATRIZ%2CCODIGO_MATRIZ%2CREG_PREDIAL%2CID_REGISTO_PREDIAL%2CTIPO_LICENCA%2CSDE.CM_BDADOS_SAL.AREA%2CGLOBALID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "400"
+  },
+  {
+    "url": "https://geoservicos-ingt.gov.cv/geoserver/ows",
+    "reason": "The saved WFS check did not expose parcel feature types; the route was not used as evidence of absence."
+  }
+]

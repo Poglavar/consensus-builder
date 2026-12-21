@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/andhra-pradesh/apsac/13/5962/3713.pbf",
+    "reason": "Current public snapshot tile access fails with HTTP 504 at the exact frozen receipt endpoint. Fresh qualification (five normal-TLS requests: one HTTP 200, four HTTP 504) cannot complete exact-ID and independent stable-geometry reads; current-code real-app requests also return HTTP 504. A separate bounded direct publisher request confirms HTTP 504. This is a current gateway/access limitation, not evidence of permanent unavailability, missing cadastre, non-parcel data, or unsupported implementatio"
+  }
+]

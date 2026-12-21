@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://geoportal.jogjakota.go.id/",
+    "reason": "Landing request timed out with no response during bounded read."
+  },
+  {
+    "url": "https://geoportal.jogjakota.go.id/api/v2/resources/?page=1",
+    "reason": "GeoNode API route timed out with no response."
+  },
+  {
+    "url": "https://geoportal.jogjakota.go.id/api/base/",
+    "reason": "GeoNode API route timed out with no response."
+  },
+  {
+    "url": "https://geoportal.jogjakota.go.id/geoserver/web/",
+    "reason": "HTTP 403; no public parcel service established."
+  },
+  {
+    "url": "https://g.jogjakota.go.id/geoserver/1.0/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 401 API-key gateway; no key or private token used."
+  },
+  {
+    "url": "https://g.jogjakota.go.id/geoserver/1.0/ows?service=WFS&request=GetFeature&typeName=geonode:batas_administrasi_kecamatan_kota_yogyakarta&outputFormat=application/json&srsName=EPSG:4326&bbox=110.428,-7.776,110.430,-7.774",
+    "reason": "HTTP 401 API-key gateway; administrative layer, not parcel geometry."
+  },
+  {
+    "url": "https://geoserver.jogjakota.go.id/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "Host did not resolve during the bounded request; no public parcel vector route established."
+  },
+  {
+    "url": "https://geoportal.jogjaprov.go.id/sharing/rest/search?q=tanah&num=20&f=json",
+    "reason": "Wrong portal base returned HTTP 404; corrected route is under /portal/sharing/rest and was successful."
+  },
+  {
+    "url": "https://geoportal.jogjaprov.go.id/portal/sharing/rest/content/items",
+    "reason": "ArcGIS REST collection route without an item ID returned HTTP 400; concrete item metadata routes succeeded."
+  },
+  {
+    "url": "https://gatramatra.jogjakota.go.id/",
+    "reason": "HTTP 301 to /maintenance.jpg followed by HTTP 404; no public parcel/API service established."
+  },
+  {
+    "url": "https://geoportal.jogjaprov.go.id/server/rest/services/DISPERTARU/Tanah_Desa_DIY/FeatureServer/0/query?where=1%3D1%26geometry=110.4277725%2C-7.7759637%2C110.4297725%2C-7.7739637%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=objectid%26returnGeometry=true%26outSR=4326%26resultRecordCount=3%26orderByFields=objectid%26f=geojson",
+    "reason": "HTTP 403 from initial malformed request with ampersands encoded into where; corrected request succeeded."
+  },
+  {
+    "url": "https://geoportal.jogjaprov.go.id/server/rest/services/DISPERTARU/Tanah_Desa_DIY/FeatureServer/0/query?where=1%3D1%26geometry=110.362%2C-7.804%2C110.372%2C-7.794%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=objectid%26returnGeometry=true%26outSR=4326%26resultRecordCount=3%26orderByFields=objectid%26f=geojson",
+    "reason": "HTTP 403 from initial malformed request with ampersands encoded into where; corrected request succeeded."
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/13/query?where=1%3D1%26geometry=110.427772528777%2C-7.77596371723721%2C110.429772528777%2C-7.77396371723721%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=objectid%26returnGeometry=true%26outSR=4326%26resultRecordCount=3%26f=geojson",
+    "reason": "Web fetch attempt encoded ampersands into the where parameter and could not access the URL; direct bounded curl query later succeeded."
+  },
+  {
+    "url": "https://geoportal.jogjaprov.go.id/server/rest/services/DISPERTARU/Tanah_Desa_DIY/FeatureServer/0/query?where=1%3D1%26geometry=110.427772528777%2C-7.77596371723721%2C110.429772528777%2C-7.77396371723721%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=objectid%26returnGeometry=true%26outSR=4326%26resultRecordCount=3%26orderByFields=objectid%26f=geojson",
+    "reason": "Web fetch attempt encoded ampersands into the where parameter and could not access the URL; direct bounded curl query later succeeded."
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/13?f=pjson",
+    "reason": "Initial direct curl attempt hit a transient DNS resolution timeout; the same metadata URL succeeded on the bounded retry."
+  },
+  {
+    "url": "https://peta.jogjakota.go.id/map",
+    "reason": "Initial direct curl attempt hit a DNS resolution timeout; the official page was independently opened through web access and showed no parcel layer in the indexed configuration."
+  }
+]

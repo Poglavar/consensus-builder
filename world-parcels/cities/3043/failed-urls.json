@@ -1,8 +1,48 @@
 [
   {
-    "url": "https://valencia.sigat.net/"
+    "url": "https://valencia.sigat.net/",
+    "reason": "Prior recorded failed route from failed-urls.json; not retried in this attempt. Search evidence identifies it as municipal fiscal administration, but no public parcel geometry was established."
   },
   {
-    "url": "https://valencia.sigat.net/documentos/ordenanzas/ordenanza_inmuebles_urbanos_del_municipio_valencia.pdf"
+    "url": "https://valencia.sigat.net/documentos/ordenanzas/ordenanza_inmuebles_urbanos_del_municipio_valencia.pdf",
+    "reason": "Prior recorded failed URL; not retried. A current indexed ordinance URL on the same municipal SIGAT host was separately checked and returned HTTP 404."
+  },
+  {
+    "url": "https://valencia.sigat.net/wp-content/uploads/2024/10/Ordenanza-Inmuebles-Urbanos-23-9247.pdf",
+    "reason": "HTTP 404 Not Found from the current indexed official URL; no response document was available."
+  },
+  {
+    "url": "https://ide.igvsb.gob.ve/wms/?service=WMS&request=GetCapabilities",
+    "reason": "DNS resolution failed; no service response."
+  },
+  {
+    "url": "https://ide.igvsb.gob.ve/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "DNS resolution failed; no service response."
+  },
+  {
+    "url": "https://visor.ide.igvsb.gob.ve/nacional/portal.php",
+    "reason": "DNS resolution failed; no viewer response."
+  },
+  {
+    "url": "https://www.igvsb.gob.ve/",
+    "reason": "request failed"
+  },
+  {
+    "url": "http://enlinea.alcaldiadevalencia.gob.ve/"
+  },
+  {
+    "url": "https://igvsb.gob.ve/catastro"
+  },
+  {
+    "url": "https://igvsb.gob.ve/servicio/7"
+  },
+  {
+    "url": "https://geoportal.provita.org.ve/"
+  },
+  {
+    "url": "https://igvsb.gob.ve/"
+  },
+  {
+    "url": "http://enlinea.alcaldiadevalencia.gob.ve/menu"
   }
 ]

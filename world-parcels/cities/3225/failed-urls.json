@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Saved prior evidence records direct anonymous GET as HTTP 302 to the identical path; the current official catalogue route with back=true succeeded."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Halton_Borough_Council.zip",
+    "reason": "The current direct archive request first returned HTTP 302 to the identical path before the ordinary anonymous redirect flow returned HTTP 200; retained as a transport observation, not source absence."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport stated Service WFS is disabled; static official GML download is usable."
+  },
+  {
+    "url": "https://geodata.halton.gov.uk/",
+    "reason": "HTTP 200 council geodata landing page described planning/operational datasets but exposed no cadastral parcel dataset."
+  },
+  {
+    "url": "https://geodata.halton.gov.uk/dalp.html",
+    "reason": "HTTP 200 DALP catalogue exposed planning-policy layers only; no cadastral parcel layer."
+  },
+  {
+    "url": "https://geodata.halton.gov.uk/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 capabilities exposed planning/environment/operational layers but no cadastral parcel feature type."
+  },
+  {
+    "url": "https://www4.halton.gov.uk/Pages/councildemocracy/onlinemapping.aspx",
+    "reason": "HTTP 200 local map index exposed thematic/administrative maps, not general cadastral parcel vectors."
+  },
+  {
+    "url": "https://map.halton.gov.uk/webmapLayers8external/Map.aspx?x=353316.625&y=381698.293&resolution=25&epsg=27700&mapname=linked&baseLayer=Grayscale%20Base&datalayers=Halton%20Borough%20Boundary%2cselectFeaturesControl_container",
+    "reason": "HTTP 200 Cadcorp viewer configuration had thematic/administrative layers and no cadastral parcel layer or public parcel API."
+  },
+  {
+    "url": "https://www.halton.gov.uk/business-employer-support-funding/local-land-charges",
+    "reason": "HTTP 200 land-charge search procedure; not a general cadastral parcel-vector source."
+  }
+]

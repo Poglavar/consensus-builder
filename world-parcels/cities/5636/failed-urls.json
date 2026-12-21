@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/gujarat/ncog/13/5718/3598.pbf",
+    "reason": "504"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/gujarat/ncog/{z}/{x}/{y}.pbf"
+  }
+]

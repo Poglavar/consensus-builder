@@ -1,20 +1,106 @@
 [
   {
-    "url": "https://shiraz.ir/"
+    "url": "https://shiraz.ir/",
+    "reason": "Historical queue failure; current anonymous parcel-source route was not established."
   },
   {
-    "url": "https://map.shiraz.ir/"
+    "url": "https://map.shiraz.ir/",
+    "reason": "Historical queue failure; no current public parcel service route was established."
   },
   {
-    "url": "https://eshahr.shiraz.ir/"
+    "url": "https://eshahr.shiraz.ir/",
+    "reason": "Historical queue failure/login-oriented municipal route; no public parcel geometry was established."
   },
   {
-    "url": "https://sarv.shiraz.ir/"
+    "url": "https://sarv.shiraz.ir/",
+    "reason": "Historical queue failure; no public parcel geometry was established."
   },
   {
     "url": "https://www.samanehha.com/web/2550/سایت-شهرداری-شیراز-ورود-به-سایت-خدمات-الکترونیک"
   },
   {
     "url": "https://vista.ir/2609/219/0mfgl/کاهش-۳۵-درصدی-عوارض-پروانه-ساختمانی-در-شیراز-فقط-تا-۷-مهر"
+  },
+  {
+    "url": "https://services5.arcgis.com/U8xJBTiAx2RGR2e2/ArcGIS/rest/services/IRAN/FeatureServer/3",
+    "reason": "Rejected as non-cadastral after metadata and bounded geometry probe."
+  },
+  {
+    "url": "https://zamin.gov.ir/",
+    "reason": "Rejected as an information/service portal without an observed public parcel feature dataset."
+  },
+  {
+    "url": "https://www.samanehha.com/web/2550/%D8%B3%D8%A7%DB%8C%D8%AA-%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C-%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2",
+    "reason": "Third-party informational page, not a parcel dataset or service; it only describes the municipal smart map."
+  },
+  {
+    "url": "https://vista.ir/2609/219/0mfgl/%DA%A9%D8%A7%D9%87%D8%B4-%DB%B3%DB%B5-%D8%AF%D8%B1%D8%B5%D8%AF%DB%8C-%D8%B9%D9%88%D8%A7%D8%B1%D8%B6-%D9%BE%D8%B1%D9%88%D8%A7%D9%86%D9%87-%D8%B3%D8%A7%D8%AE%D8%AA%D9%85%D8%A7%D9%86%DB%8C-%D8%AF%D8%B1-%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2-%D9%81%D9%82%D8%B7-%D8%AA%D8%A7-%DB%B۷-%D9%85%D9%87%D8%B1",
+    "reason": "Third-party municipal building-permit article, not a cadastral parcel source."
+  },
+  {
+    "url": "https://data.shiraz.ir/",
+    "reason": "TLS-default bounded probe timed out during DNS resolution; no HTTP response or parcel endpoint was observed."
+  },
+  {
+    "url": "https://sdi.shiraz.ir/",
+    "reason": "TLS-default bounded probe timed out during DNS resolution; no HTTP response or parcel endpoint was observed."
+  },
+  {
+    "url": "https://esup.shiraz.ir/",
+    "reason": "TLS-default bounded probe timed out during DNS resolution; no HTTP response or parcel endpoint was observed."
+  },
+  {
+    "url": "https://cadastre.ssaa.ir/",
+    "reason": "TLS-default bounded probe timed out connecting; no anonymous parcel response was observed."
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "TLS-default bounded probe timed out connecting; no anonymous parcel response was observed."
+  },
+  {
+    "url": "https://my.ssaa.ir/",
+    "reason": "TLS-default bounded probe timed out connecting; no anonymous parcel response was observed."
+  },
+  {
+    "url": "https://ncc.org.ir/",
+    "reason": "TLS-default bounded probe could not resolve the host; no anonymous parcel response was observed."
+  },
+  {
+    "url": "https://portal.iraneland.ir/",
+    "reason": "TLS-default bounded probe timed out connecting; the reachable iraneland.ir route instead redirected to zamin.gov.ir."
+  },
+  {
+    "url": "https://www.iraneland.ir/",
+    "reason": "TLS-default bounded probe could not resolve the host; the apex iraneland.ir redirect was checked instead."
+  },
+  {
+    "url": "https://iraneland.ir/"
+  },
+  {
+    "url": "https://zamin.gov.ir/assets/index-iQP9ylQv.js"
+  },
+  {
+    "url": "https://zamin.gov.ir/api/info"
+  },
+  {
+    "url": "https://services5.arcgis.com/U8xJBTiAx2RGR2e2/ArcGIS/rest/services/IRAN/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://services5.arcgis.com/U8xJBTiAx2RGR2e2/ArcGIS/rest/services/IRAN/FeatureServer/3?f=pjson"
+  },
+  {
+    "url": "https://services5.arcgis.com/U8xJBTiAx2RGR2e2/ArcGIS/rest/services/IRAN/FeatureServer/3/query"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=pjson&num=100&q=Shiraz"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=pjson&num=100&q=%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2"
+  },
+  {
+    "url": "https://cadastre.ssaa.ir/; https://shamim.ssaa.ir/; https://my.ssaa.ir/; https://ncc.org.ir/"
+  },
+  {
+    "url": "https://data.shiraz.ir/; https://sdi.shiraz.ir/; https://esup.shiraz.ir/"
   }
 ]

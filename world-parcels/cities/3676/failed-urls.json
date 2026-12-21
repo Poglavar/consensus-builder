@@ -1,0 +1,73 @@
+[
+  {
+    "url": "https://govsomaliland.org/article/e-land-registry",
+    "reason": "Official e-Land Registry page is reachable but says Content will update soon and exposes no parcel viewer, API, download, schema or geometry."
+  },
+  {
+    "url": "https://www.govsomaliland.org/",
+    "reason": "Current official portal root returned HTTP 522 from Cloudflare during direct retrieval."
+  },
+  {
+    "url": "https://www.govsomaliland.org/uploads/files/2025/01/2025-01-20-12-57-20-52-1737377840.pdf",
+    "reason": "Official Somaliland SDI guide could not be downloaded directly because the host returned HTTP 522; indexed guide content lists non-cadastral layers only."
+  },
+  {
+    "url": "https://mopwlh.govsomaliland.org/",
+    "reason": "Official Ministry of Public Works, Land and Housing host returned HTTP 522; no public parcel endpoint was exposed by search-indexed pages."
+  },
+  {
+    "url": "https://govsomalilandmap.org/downloads/somaliland_shapefile.zip",
+    "reason": "Advertised boundary download path returned HTTP 404; the working KML is administrative regions, not parcels."
+  },
+  {
+    "url": "https://govsomalilandmap.org/downloads/somaliland.geojson",
+    "reason": "Advertised boundary download path returned HTTP 404; no parcel geometry."
+  },
+  {
+    "url": "https://govsomalilandmap.org/downloads/somaliland_boundaries.csv",
+    "reason": "Advertised boundary download path returned HTTP 404; no parcel geometry."
+  },
+  {
+    "url": "https://spatial.faoswalim.org/api/v2/resources?page=1&page_size=600",
+    "reason": "Large catalog request timed out; smaller catalog pages and live WFS capabilities were successfully inspected and showed no cadastral feature type."
+  },
+  {
+    "url": "https://geonode.igad.int/",
+    "reason": "Regional IGAD GeoNode host timed out before a catalog or service response."
+  },
+  {
+    "url": "https://geonode.igad.int/api/v2/resources?page=1&page_size=100",
+    "reason": "Regional IGAD catalog API request timed out; no layer schema or parcel response was observed."
+  },
+  {
+    "url": "https://mpwr.gov.so/services/",
+    "reason": "Federal Somalia MPWR&H page returned HTTP 403 Cloudflare challenge; no bypass was attempted and indexed service prose exposed no public polygon route."
+  },
+  {
+    "url": "https://mpwr.gov.so/citizen-services/",
+    "reason": "Federal Somalia MPWR&H public-service page returned HTTP 403 Cloudflare challenge; no bypass was attempted."
+  },
+  {
+    "url": "http://erigavolocalgov.com/",
+    "reason": "Old Erigavo local-council URL failed DNS resolution."
+  },
+  {
+    "url": "https://erigavolocalgov.com/",
+    "reason": "HTTPS variant of the old Erigavo local-council URL also failed DNS resolution."
+  },
+  {
+    "url": "https://govsomalilandmap.org/"
+  },
+  {
+    "url": "https://govsomalilandmap.org/downloads/somaliland_map.kml"
+  },
+  {
+    "url": "https://spatial.faoswalim.org/api/v2/resources?page=1&page_size=100"
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities"
+  },
+  {
+    "url": "https://spatial.faoswalim.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:som_adm3_districts_unocha&outputFormat=application/json&srsName=EPSG:4326&bbox=47.357,10.604,47.377,10.625,EPSG:4326"
+  }
+]

@@ -12,6 +12,26 @@
     "url": "https://zrzy.guizhou.gov.cn/wzgb/zwgk/zdlyxxgk/tjsj/202408/P020240806399707155474.pdf"
   },
   {
-    "url": "https://zrzyj.gzlps.gov.cn/"
+    "url": "https://zrzyj.gzlps.gov.cn/",
+    "reason": "Current HTTP 200 home page is reachable, but the municipal site and its current site map expose no anonymous parcel-polygon service or download route. This is a failed source lead, not evidence that Liupanshui lacks a cadastre."
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/tdtoperation/specialDirectory/getFlagListBefore",
+    "reason": "HTTP 200 official anonymous thematic catalog returned one Tile layer named 2022年上半年影像 (GZS2022DOM1); no parcel polygon layer or safe parcel ID."
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/tdtoperation/dataDownloadInterface/getPage",
+    "reason": "The initial form-encoded POST returned HTTP 415; the corrected JSON POST returned 40 official map/imagery records and no parcel polygon download."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog?source=156520000",
+    "reason": "Official national catalog request returned HTTP 418 CloudWAF interception, so no catalog records or parcel endpoint could be inspected."
+  },
+  {
+    "url": "https://www.gzimageservice.cn/arcgis/rest/services/nineCity/LPSSBoundMap/MapServer?f=pjson",
+    "reason": "Viewer-disclosed service metadata request timed out after 20 seconds; the configured service name is LPSSBoundMap, which is boundary-map context rather than a cadastral parcel layer."
+  },
+  {
+    "url": "https://www.gzimageservice.cn/arcgis/rest/services/nineCity/LPSSBoundMap/MapServer"
   }
 ]

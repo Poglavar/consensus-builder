@@ -1,0 +1,124 @@
+[
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/home",
+    "reason": "403"
+  },
+  {
+    "url": "https://anamgis.anambrastate.gov.ng/",
+    "reason": "403"
+  },
+  {
+    "url": "https://smart.anambrastate.gov.ng/services/anamgis",
+    "reason": "403"
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "403"
+  },
+  {
+    "url": "https://survey.engis.en.gov.ng/api/surveys/999999/geojson/",
+    "reason": "404"
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://orumbasouth.an.gov.ng/",
+    "reason": "Direct HTTPS request failed to connect; search-indexed local-government page exposed context and non-cadastral services but no parcel route."
+  },
+  {
+    "url": "https://www.mol.anambrastate.gov.ng/anamgis/",
+    "reason": "Reachable official ANAMGIS page provided purpose prose only; no public parcel API, viewer service or polygon download was exposed."
+  },
+  {
+    "url": "http://www.onlineservices.mol.anambrastate.org/",
+    "reason": "Official Ministry link; HTTP request did not provide an accessible parcel service and redirects toward the protected current host."
+  },
+  {
+    "url": "https://www.onlineservices.mol.anambrastate.org/",
+    "reason": "Official Ministry link; redirects to the current protected online-services host, which returned a Cloudflare challenge."
+  },
+  {
+    "url": "http://onlineservices.mol.anambrastate.org/",
+    "reason": "Legacy HTTP online-services host did not provide an accessible parcel service and redirects toward the protected current host."
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.org/",
+    "reason": "Legacy HTTPS online-services host redirects to the current protected host; no parcel service was accessible."
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/",
+    "reason": "HTTP 403 Cloudflare managed challenge on the host root; no public parcel service metadata."
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/api",
+    "reason": "HTTP 403 Cloudflare managed challenge; no API schema or parcel response."
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/api/",
+    "reason": "HTTP 403 Cloudflare managed challenge; no API schema or parcel response."
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/swagger",
+    "reason": "HTTP 403 Cloudflare managed challenge; no public API documentation."
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/swagger/index.html",
+    "reason": "HTTP 403 Cloudflare managed challenge; no public API documentation."
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/map",
+    "reason": "HTTP 403 Cloudflare managed challenge; no public map HTML or service configuration."
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/viewer",
+    "reason": "HTTP 403 Cloudflare managed challenge; no public viewer HTML or service configuration."
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/login",
+    "reason": "HTTP 403 Cloudflare managed challenge; no login page or anonymous parcel access. No credentials were used."
+  },
+  {
+    "url": "https://survey.engis.en.gov.ng/api/layouts-visible/?in_bbox=7.229,5.974,7.241,5.985&limit=60",
+    "reason": "HTTP 200 empty FeatureCollection, but this is an Enugu State layouts/planning endpoint, not a cadastral parcel layer; zero result is not an absence claim."
+  },
+  {
+    "url": "https://survey.engis.en.gov.ng/api/layouts-visible/?in_bbox=7.493,6.435,7.505,6.447&limit=3",
+    "reason": "HTTP 200 returned MultiPolygon layout features with id/name display properties, not cadastral parcels; wrong state and excluded source purpose."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 200 capabilities contained no cadastral, parcel, plot or property feature type."
+  },
+  {
+    "url": "https://services6.arcgis.com/UwEXjTguDDovBVaQ/arcgis/rest/services/Parcels/FeatureServer/0?f=pjson",
+    "reason": "Reachable polygon layer is explicitly WestCOG/Connecticut data in EPSG:6434, not Nigeria; excluded as wrong geographic source."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "Official national cadastral mandate page, but no public Anambra/Umunze parcel-vector service or download."
+  },
+  {
+    "url": "https://services6.arcgis.com/UwEXjTguDDovBVaQ/arcgis/rest/services/Parcels/FeatureServer?f=pjson",
+    "reason": "Reachable ArcGIS service is explicitly WestCOG/Connecticut parcel data, not Nigeria; excluded as wrong geographic source."
+  },
+  {
+    "url": "https://anambrastate.gov.ng/ease-of-doing-business/land-property/",
+    "reason": "Official state land/property procedure page was not an accessible parcel-vector source; direct request returned HTTP 403."
+  },
+  {
+    "url": "https://survey.engis.en.gov.ng/api/layouts-visible/"
+  },
+  {
+    "url": "https://onlineservices.mol.anambrastate.gov.ng/geoserver/ows"
+  }
+]

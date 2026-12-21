@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/West_Berkshire_Council.zip",
+    "reason": "The first direct anonymous GET returned HTTP 302 to the same URL and did not yield the archive until the official catalogue page's anonymous cookie/redirect flow was used; the same official route then succeeded."
+  },
+  {
+    "url": "https://gis1.westberks.gov.uk/applicationtemplates/onlinemap/",
+    "reason": "Official West Berkshire online-map host timed out on a bounded anonymous HTTPS GET after 30 seconds; no access-control bypass or repeated retry was attempted, and no cadastral layer was inferred from the timeout."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://observa.campinagrande.br/index.php/mapa-digital-da-cidade/",
+    "reason": "Official municipal map is limited to municipal limits, bairros and districts and exposes no cadastral parcel vector service."
+  },
+  {
+    "url": "https://www.google.com/maps/d/u/0/embed?mid=1UYQNaqnOoZmTN593ggWtcE9dFacjWgw9",
+    "reason": "Viewer-only Google My Maps content; no first-party parcel polygon endpoint or safe parcel identity was exposed."
+  },
+  {
+    "url": "https://ecidadeonline.campinagrande.pb.gov.br/",
+    "reason": "Tax/certificate portal; no anonymous parcel polygon response."
+  },
+  {
+    "url": "https://sigef.incra.gov.br/",
+    "reason": "Promising official rural parcel service is behind Gov.br authentication for public consultation; concrete retry action is to recheck if an anonymous official download/API route is later published, without bypassing login."
+  },
+  {
+    "url": "https://sigaesa.aesa.pb.gov.br/",
+    "reason": "State viewer is not a parcel source; current configuration exposes environmental/water layers only."
+  }
+]

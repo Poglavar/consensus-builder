@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/madhya-pradesh/surveys/mpbhulekh/14/11600/7043.pbf",
+    "reason": "404"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/madhya-pradesh/surveys/mpbhulekh/14/11599/7041.pbf",
+    "reason": "Temporary snapshot-provider unavailability: two fresh qualifier invocations could not complete independent exact-ID reads. Direct requests to the reviewed tile returned HTTP 504 repeatedly (one earlier request returned HTTP 200); the fresh real-app browser read also failed with provider HTTP 504. This does not establish absent cadastre, non-parcel content or permanent unavailability."
+  }
+]

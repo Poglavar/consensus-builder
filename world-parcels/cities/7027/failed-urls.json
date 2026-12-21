@@ -1,0 +1,69 @@
+[
+  {
+    "url": "https://makani.sharkia.gov.eg/",
+    "reason": "HTTP 302 redirect to the authenticated /login page; no anonymous operational map or parcel API."
+  },
+  {
+    "url": "https://makani.sharkia.gov.eg/login",
+    "reason": "Login wall; public HTML exposes only a decorative basemap and governorate-center markers, not parcel geometry."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "HTTPS request timed out; no usable public response."
+  },
+  {
+    "url": "http://geoportal.capmas.gov.eg/",
+    "reason": "HTTP request timed out; no usable public response."
+  },
+  {
+    "url": "https://portal.esa.gov.eg/Portal",
+    "reason": "DNS resolution failed; legacy portal route unavailable."
+  },
+  {
+    "url": "http://portal.esa.gov.eg/Portal",
+    "reason": "DNS resolution failed; legacy portal route unavailable."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1/query",
+    "reason": "Accessible ArcGIS query is CITY administrative polygons; exact WUP point returned 0 and Salehia-name hits are not cadastral parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/0/query",
+    "reason": "Accessible ArcGIS query is Building polygons, not cadastral parcels; bounded WUP window returned 0."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "Official route is request/inspection/quotation/payment/collection for digital maps; no anonymous parcel polygon payload or download."
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx",
+    "reason": "Official directorate page links a Sharqia contact image/map graphic, not a queryable parcel dataset."
+  },
+  {
+    "url": "https://www.esa.gov.eg/districts/%D8%B4%D8%B1%D9%82%D9%8A%D8%A9.jpeg",
+    "reason": "Returned a JPEG contact/office graphic, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://ida.gov.eg/ar/investmap",
+    "reason": "Industrial offered-land map/listing; explicitly excluded because it is not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=3611",
+    "reason": "New-city offered-land allocation table; explicitly excluded because it is not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://www.esa.gov.eg/"
+  }
+]

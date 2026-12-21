@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Barnsley_Metropolitan_Borough_Council.zip",
+    "reason": "The first direct anonymous request returned HTTP 302 to the identical ZIP path with a short self-redirect body and no archive bytes. The same official public URL succeeded after ordinary anonymous session-cookie setup and following the publisher's signed redirect; this was recorded as an access-flow issue, not source absence."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 200 returned an OWS ExceptionReport with exceptionCode ServiceUnavailable and text 'Service WFS is disabled'. The official WMS and local-authority GML download remain available; no access-control bypass was attempted."
+  }
+]

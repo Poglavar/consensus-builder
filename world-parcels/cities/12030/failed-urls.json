@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://www.linhai.gov.cn/",
+    "reason": "TLS connection timed out from the research environment; official indexed pages were checked separately."
+  },
+  {
+    "url": "https://www.linhai.gov.cn/col/col1229397998/index.html",
+    "reason": "HTTP 403 from the official city site; no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://www.linhai.gov.cn/col/col1229398024/index.html",
+    "reason": "HTTP 403 from the official city site; no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://dlxxbs.zjzwfw.gov.cn/ReportServer/rest/external/catalog/tree?callback=cb",
+    "reason": "Official Zhejiang thematic-service host did not resolve; no access-control bypass was attempted."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/",
+    "reason": "HTTP 420 blacklist page from the public viewer host; the route did not establish a cadastral layer."
+  },
+  {
+    "url": "https://zhejiang.tianditu.gov.cn/map",
+    "reason": "HTTP 420 blacklist page from the public viewer host; no parcel API was exposed."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/press-viewer/",
+    "reason": "HTTP 404; the portal's configured viewer route was unavailable."
+  },
+  {
+    "url": "https://ditu.zjzwfw.gov.cn/atlas-vtile/index.html",
+    "reason": "HTTP 420 blacklist page; no parcel layer was established and no bypass was attempted."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "National official portal DNS resolution timed out from the research environment; it was an administrative routing page, not an observed parcel endpoint."
+  },
+  {
+    "url": "https://www.ccgp.gov.cn/cggg/dfgg/fblbgg/202609/t20260915_27331354.htm"
+  },
+  {
+    "url": "https://www.linhai.gov.cn/art/2024/5/27/art_1229777162_59066105.html"
+  }
+]

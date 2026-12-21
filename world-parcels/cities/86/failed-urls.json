@@ -1,8 +1,38 @@
 [
   {
-    "url": "https://nspd.gov.ru/map?thematic=PKK"
+    "url": "https://nspd.gov.ru/map?thematic=PKK",
+    "reason": "Supplied prior failed URL; not retried."
   },
   {
-    "url": "https://rosreestr.gov.ru/"
+    "url": "https://rosreestr.gov.ru/",
+    "reason": "Supplied prior failed URL; not retried."
+  },
+  {
+    "url": "https://geoportal.gov39.ru/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Bounded request timed out."
+  },
+  {
+    "url": "https://geoportal.gov39.ru/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Bounded request timed out."
+  },
+  {
+    "url": "http://geoportal.gov39.ru/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Bounded HTTP request timed out."
+  },
+  {
+    "url": "https://geoportal.klgd.ru/index.php/lizmap/service/?repository=publicrepo&project=kaliningrad&SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=%D0%97%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BA%D0%B8",
+    "reason": "HTTP 400: TypeName unknown; the parcel layer is not exposed as WFS."
+  },
+  {
+    "url": "https://geoportal.klgd.ru/index.php/lizmap/service/?repository=publicrepo&project=kaliningrad&SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=__________________0429aa64_cdf8_4d3d_be99_a33495735368",
+    "reason": "HTTP 400: internal layer id unknown to WFS."
+  },
+  {
+    "url": "https://geoportal.klgd.ru/index.php/lizmap/service/?repository=publicrepo&project=kaliningrad&SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=%D0%97%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BA%D0%B8",
+    "reason": "HTTP 400: TypeName unknown."
+  },
+  {
+    "url": "https://kk.reestr54.ru/kaliningrad/",
+    "reason": "Initial POST attempt was not sent because of a local command syntax error; the corrected request succeeded. The URL itself was not provider-failed."
   }
 ]

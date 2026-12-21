@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/land/plots?partner_id=0",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.geoportal.gov.sd/",
+    "reason": "DNS resolution failed; official NIC-linked portal was unavailable."
+  },
+  {
+    "url": "https://geoportal.gov.sd/about_en.html",
+    "reason": "DNS resolution failed; historical English portal route unavailable."
+  },
+  {
+    "url": "https://geoportal.gov.sd/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "DNS resolution failed before WFS capabilities could be retrieved."
+  },
+  {
+    "url": "https://sgdc.geoportal.gov.sd/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Request timed out before headers; separate root probe to the same host also failed DNS resolution."
+  },
+  {
+    "url": "https://hasahisa.gov.sd/",
+    "reason": "Official locality host did not resolve."
+  },
+  {
+    "url": "https://www.hasahisa.gov.sd/",
+    "reason": "Official locality www host did not resolve."
+  },
+  {
+    "url": "https://omraniea-gzs.gov.sd/",
+    "reason": "Official Gezira urban-planning ministry host did not resolve."
+  },
+  {
+    "url": "https://www.omraniea-gzs.gov.sd/",
+    "reason": "Official Gezira urban-planning ministry www host did not resolve."
+  },
+  {
+    "url": "https://aqari.nctr.sd/slr/api/land/plots?partner_id=0",
+    "reason": "Client route redirected to a locale page rather than returning parcel data; the corresponding public API route was then 404 Land not found."
+  },
+  {
+    "url": "https://nic.gov.sd/public/projectDetails/3"
+  },
+  {
+    "url": "https://sj.gov.sd/ar/content/book/%D8%A7%D9%84%D8%B5%D8%AF%D9%8A%D9%82-%D9%81%D8%B6%D9%84-%D8%A7%D9%84%D9%84%D9%87-%D8%B9%D8%A8%D8%A7%D8%AF%D9%8A-%D8%B6%D8%AF-%D8%A7%D9%84%D9%85%D9%82%D8%AF%D9%85-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D9%86"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/states"
+  },
+  {
+    "url": "https://aqari.nctr.sd/api/slr/api/cities"
+  }
+]

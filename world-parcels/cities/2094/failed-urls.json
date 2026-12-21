@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://ggpen-maps.onrender.com/api/embed-url?partner=utente",
+    "reason": "404"
+  },
+  {
+    "url": "https://www.samayongo.com/cubal/mapas/pdm1/index-ENG.html",
+    "reason": "Official Cubal publication documents a Carta Cadastral Municipal but exposes only map documents (PDF/TIFF/PNG), not queryable parcel polygons or safe IDs."
+  },
+  {
+    "url": "https://www.samayongo.com/cubal/mapas/ct05/ct05cn20_f277_f037_d300.pdf",
+    "reason": "First-party Cubal technical-map PDF is raster/cartographic documentation; it is not an accessible polygon dataset."
+  },
+  {
+    "url": "https://www.benguela.gov.ao/",
+    "reason": "Bounded request timed out; no provincial parcel endpoint was obtained from this route."
+  },
+  {
+    "url": "https://www.igca.gov.ao/home",
+    "reason": "Request timed out; search evidence identifies IGCA's mandate but no parcel response was obtained from this route."
+  },
+  {
+    "url": "https://igca.gov.ao/index.php",
+    "reason": "Alternate IGCA host request timed out; no anonymous parcel service was obtained."
+  },
+  {
+    "url": "https://angola-geoportal-powered-by-esri-africa.hub.arcgis.com/",
+    "reason": "Current catalog groups exposed settlement/general Africa datasets but no Cubal cadastral parcel item."
+  },
+  {
+    "url": "https://angola.africageoportal.com/search?q=Cubal",
+    "reason": "Catalog search returned the portal shell without an actionable Cubal parcel dataset."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search",
+    "reason": "Public ArcGIS catalog searches for Angola/Cubal cadastral terms returned no relevant first-party Cubal parcel service; unrelated results were excluded."
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Benguela_AGT_Oficial_gdb/FeatureServer/0",
+    "reason": "Isolated import error: RuntimeError: admission was applied, but headless release checks failed: headless admission release checks failed (1):          expect(byCode.SI).toMatchObject({ coverage: 'full', tier: 'sou…\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\u001b[22m\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m backend/test/world-coverage-build.test.js\u001b[2m > \u001b[22mbuildCoverage\u001b[2m > \u001b[22mregions in the current data\u001b[2m > \u001b[22mkeeps the United States partial while reviewed states are full and gapped states stay part"
+  },
+  {
+    "url": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Benguela_AGT_Oficial_gdb/FeatureServer/0/query",
+    "reason": "One broad 0.02-degree returnCountOnly envelope request timed out after the bounded timeout; smaller returnIdsOnly windows succeeded and the endpoint remains actionable."
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://catalogo.collect.pde.gov.mz/geonetwork/srv/eng/catalog.search",
+    "reason": "502"
+  },
+  {
+    "url": "https://zambezia.dndt.gov.mz/lims",
+    "reason": "Cache miss; direct HTTPS/HTTP timed out after public DNS resolution to 105.235.221.166; no anonymous layer response."
+  },
+  {
+    "url": "https://dportal.dndt.gov.mz/",
+    "reason": "Cache miss; direct HTTPS/HTTP timed out after public DNS resolution to 105.235.221.166; no anonymous layer response."
+  },
+  {
+    "url": "https://geoportal.dndt.gov.mz/",
+    "reason": "Direct DNS/transport failure; homepage only observed through web retrieval."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/Data/RCPlanCadastroLayersVisualizacao/MapServer/2/query",
+    "reason": "Zero features in exact and wider Morrumbala windows; project-entity purpose, not proven cadastral parcels."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/Data/RCPlanCadastroProjectosDB/MapServer/7/query",
+    "reason": "ArcGIS 400 on initial envelope query; project-entity purpose, not proven parcels; no positive Morrumbala polygon."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/MEF/RCSNIPPlanCadastroLayersOperacionais/FeatureServer/2/query",
+    "reason": "ArcGIS 400; published extent [37.147210,-14.952564,37.680046,-14.5544405] is outside Morrumbala."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/Data/CMCMPlanCadastroLayersVisualizacao/FeatureServer/0/query",
+    "reason": "Actual Matola parcel layer returned zero Morrumbala features; published extent is Matola."
+  },
+  {
+    "url": "https://www.mozgis.gov.mz/server/rest/services/CMCV/Município_de_Vilankulos/FeatureServer/1/query",
+    "reason": "Actual Vilankulos talhão layer returned zero Morrumbala features; published extent is Vilankulos."
+  }
+]

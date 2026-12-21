@@ -1,14 +1,73 @@
 [
   {
-    "url": "https://www.zs.gov.cn/zrzyj/gggs/content/post_2335819.html"
+    "url": "https://www.zs.gov.cn/zrzyj/gggs/content/post_2335819.html",
+    "reason": "Supplied prior attempt recorded the linked viewer route as unsuccessful; the official notice itself was reachable during current discovery and the current official entry was used to recheck the viewer after its 2026-10-08 deployment change."
   },
   {
-    "url": "http://120.234.108.57:8081/onemap-search/index.html"
+    "url": "http://120.234.108.57:8081/onemap-search/index.html",
+    "reason": "Supplied prior attempt was unsuccessful; current official entry now serves the viewer index successfully at the same normalized host/path."
   },
   {
-    "url": "http://120.234.108.57:8081/onemap-search/static/config/Global.js"
+    "url": "http://120.234.108.57:8081/onemap-search/static/config/Global.js",
+    "reason": "Supplied prior attempt was unsuccessful; current recheck now returned HTTP 200 from the current viewer bundle."
   },
   {
-    "url": "http://120.234.108.57:8081/onemap-search/js/app.6192e5f5.js?v=1.0"
+    "url": "http://120.234.108.57:8081/onemap-search/js/app.6192e5f5.js?v=1.0",
+    "reason": "Supplied prior attempt was unsuccessful; current recheck of the current app bundle returned HTTP 200, but its API still requires a token."
+  },
+  {
+    "url": "http://120.234.108.57:8081/onemap-search/search/auth/iframeTicket",
+    "reason": "HTTP 404; the current bundle uses the host-root API path /search/auth/iframeTicket, not the viewer-subdirectory path."
+  },
+  {
+    "url": "http://120.234.108.57:8081/search/auth/iframeTicket",
+    "reason": "HTTP 401 JSON response: no token or ticket; access forbidden. No login or bypass attempted."
+  },
+  {
+    "url": "http://120.234.108.57:8081/search/getFieldSearch",
+    "reason": "HTTP 401 JSON response on safe zddm exact-field probe; no record or geometry returned."
+  },
+  {
+    "url": "http://120.234.108.57:8081/search/getParcelInExtent",
+    "reason": "HTTP 401 JSON response on bounded exact-WUP-area extent probe; no record or geometry returned."
+  },
+  {
+    "url": "http://www.gdzwfw.gov.cn/hlwbdcdj_gkcx/proxyWebService/nature",
+    "reason": "Empty reply from the server on the official province-wide visual cadastral lookup route; official instructions require identity authentication, and no geometry was returned."
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj_gkcx/proxyWebService/nature",
+    "reason": "HTTP 502 from the research proxy with upstream connect timeout; no anonymous geometry response. The route's official instructions require identity authentication."
+  },
+  {
+    "url": "https://120.234.108.94:10000/portal/home",
+    "reason": "Official current Zhongshan entry links this joint-survey information portal, but TLS certificate verification failed; no TLS exception was used. It was not treated as an anonymous parcel source."
+  },
+  {
+    "url": "https://www.zs.gov.cn/zrzyj/gdgg/content/post_2550921.html"
+  },
+  {
+    "url": "https://www.zs.gov.cn/zrzyj/jgjs/jgsz/"
+  },
+  {
+    "url": "https://nync.zs.gov.cn/zwgk/tzgg/content/post_2645996.html"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/zhongshan/"
+  },
+  {
+    "url": "https://nr.gd.gov.cn/zwgknew/zcjd/sn/content/post_3275914.html"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2"
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://zsepb.zs.gov.cn/attachment/0/536/536051/2509065.pdf"
+  },
+  {
+    "url": "https://www.gdjinyue.com/uploadfile/file/20250519/20250519103340_57449.pdf"
   }
 ]

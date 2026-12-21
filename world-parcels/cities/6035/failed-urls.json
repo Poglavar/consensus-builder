@@ -1,0 +1,62 @@
+[
+  {
+    "url": "http://ekitigeospatial.com/",
+    "reason": "HTTP 200 official landing page, but no parcel geometry, map service or download was exposed."
+  },
+  {
+    "url": "http://ekitigeospatial.com/about",
+    "reason": "HTTP 200 official about page, but land/GIS modernization prose contained no parcel geometry or public vector endpoint."
+  },
+  {
+    "url": "https://ekitigeospatial.com/",
+    "reason": "TLS certificate expired; HTTPS could not be verified. HTTP was used only to inspect the public page and it exposed no parcel endpoint. TLS verification was not disabled."
+  },
+  {
+    "url": "https://ekitigeospatial.com/about",
+    "reason": "Official web search/open attempt returned 502; the equivalent HTTP page was reachable but contained only land-administration prose and links, not parcel geometry."
+  },
+  {
+    "url": "https://lmis-frontend.staging.ekitigeospatial-lmis.com/",
+    "reason": "Public landing page works, but it is an application/login workflow with no anonymous cadastral parcel viewer or vector download."
+  },
+  {
+    "url": "https://lmis-frontend.staging.ekitigeospatial-lmis.com/signin",
+    "reason": "Login wall; no credentials used and no public parcel-vector route exposed."
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/users/me",
+    "reason": "HTTP 401 Not authenticated; Bearer required."
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/",
+    "reason": "HTTP 200 service-root response only ({status: Running!}); no parcel layer or geometry."
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/openapi.json",
+    "reason": "HTTP 200 schema response, but no public cadastral parcel layer, bbox query, CRS or safe parcel-ID response is documented."
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/applications",
+    "reason": "HTTP 401 Not authenticated; application records are not an established cadastral parcel layer."
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/applications/steps",
+    "reason": "HTTP 401 Not authenticated; workflow metadata, not parcel geometry."
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/api",
+    "reason": "HTTP 404 Not Found; no generic API route."
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/health",
+    "reason": "HTTP 404 Not Found; no health/data route."
+  },
+  {
+    "url": "https://lmis-backend.staging.ekitigeospatial-lmis.com/swagger.json",
+    "reason": "HTTP 404 Not Found; only the public OpenAPI schema route was available, with no public parcel layer."
+  },
+  {
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services",
+    "reason": "Generic user ArcGIS catalog had no Ise-Ekiti cadastral parcel layer and was not established as an official Ekiti State source."
+  }
+]

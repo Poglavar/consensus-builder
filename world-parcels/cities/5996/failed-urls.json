@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Retained prior evidence recorded a same-path redirect loop on the base catalogue route; the current session-aware catalogue page and Bedford Borough Council ZIP route succeeded, so this is a transport-route failure rather than source absence."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS ExceptionReport: ServiceUnavailable, Service WFS is disabled. The official local-authority GML download remains usable."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "Anonymous GET returned an unconsumed 302 Found page pointing at a hidden CDN challenge link; no access-control bypass was attempted. This did not block the official download or the GOV.UK purpose evidence."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Bedford_Borough_Council.zip",
+    "reason": "The publisher offers Bedford as a ZIP containing one 96,700,613-byte DEFLATE GML member, larger than the mandatory 64 MiB per-city extraction budget. HTTP byte ranges can inspect ZIP metadata but no parcel-ID or bbox index or independent parcel members are exposed by this distribution. The first-party alternative WFS capability response states Service WFS is disabled. Fresh repeatable exact reads were attempted through the bounded native-polygon adapter and stopped before full download/extractio"
+  }
+]

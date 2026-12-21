@@ -1,0 +1,81 @@
+[
+  {
+    "url": "https://mojocity.gov.et/",
+    "reason": "Official Mojo City Administration homepage reached, but it exposed no cadastral parcel map, polygon download or public spatial API."
+  },
+  {
+    "url": "https://mojocity.gov.et/departments/",
+    "reason": "Official municipal departments page reached; municipality/building/plan context was present but no parcel polygon endpoint was exposed."
+  },
+  {
+    "url": "https://mojocity.gov.et/ova_dep/municipality-office/",
+    "reason": "Official municipal office page reached; no anonymous cadastral parcel geometry route was exposed."
+  },
+  {
+    "url": "https://mojocity.gov.et/wp-json/wp/v2/pages?per_page=100",
+    "reason": "Current municipal WordPress page inventory returned generic pages and no cadastral data service."
+  },
+  {
+    "url": "https://mojocity.gov.et/wp-json/wp/v2/search?search=land&per_page=100",
+    "reason": "Municipal first-party search returned generic pages/collection content, not a public parcel polygon route."
+  },
+  {
+    "url": "https://oromialand.org/",
+    "reason": "Official Oromia Land Bureau homepage reached and states GIS/cadaster availability, but no public parcel endpoint or downloadable polygon layer was exposed."
+  },
+  {
+    "url": "https://oromialand.org/services",
+    "reason": "Official regional land services page evidences land registration and Parcel Split and Merge procedures, but provides no anonymous parcel geometry service."
+  },
+  {
+    "url": "https://oromialand.org/api/resources?blogs=false&name=*",
+    "reason": "Current frontend API route returned an empty JSON array; no GIS or cadastral resource was returned."
+  },
+  {
+    "url": "https://oromialand.org/downloads",
+    "reason": "Official downloads page exposed forms/guidance/static resource UI, but no Mojo parcel polygon file."
+  },
+  {
+    "url": "https://oromiaplan.gov.et/om/content/xillannoo-fi-imaammataa",
+    "reason": "Official Oromia Planning and Development GIS directorate page describes preparation/distribution of GIS data and maps, but no public cadastral parcel endpoint was exposed."
+  },
+  {
+    "url": "https://oromiaurbanplanning.gov.et/en",
+    "reason": "Official Oromia Urban Planning Institute site reached; planning/map services were described, but no parcel polygon service was exposed."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?_res_format_limit=0&organization=space-science-and-geospatia-institute-ssgi",
+    "reason": "Official catalog search showed SSGI layers including Bishoftu parcel-code/codification data, but no Mojo parcel dataset."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "Official national NSDI route failed TLS verification with a self-signed certificate in the chain; TLS was not bypassed. Search-indexed first-party content states that the portal supports WMS/WFS/CSW, but no current polygon response was obtained."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Current official NSDI WFS GetCapabilities URL could not be read because the host presented a self-signed certificate; no TLS exception was authorized."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/geoserver/geonode/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Alternate official-host WFS route also failed certificate verification; access controls were not bypassed."
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/",
+    "reason": "Official e-Land page is explicitly Addis Ababa Land Holding Registration and Information Agency, not Mojo; it was not treated as regional coverage."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=geometry%2Cuniqueparcelid&bbox=39.1217197468139%2C8.58519185538362%2C39.1317197468139%2C8.59519185538362%2CEPSG%3A4326&count=25&maxFeatures=25&sortBy=uniqueparcelid",
+    "reason": "Valid HTTP 200 GeoJSON response with zero features in the WUP-centre Mojo window; shared catalog scope is Addis Ababa only, so this is a wrong-extent source for Mojo."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_parcel_cadaster_publish&outputFormat=application%2Fjson&srsName=EPSG%3A4326&propertyName=geometry%2Cuniqueparcelid&bbox=39.1317197468139%2C8.58519185538362%2C39.1417197468139%2C8.59519185538362%2CEPSG%3A4326&count=25&maxFeatures=25&sortBy=uniqueparcelid",
+    "reason": "Valid HTTP 200 GeoJSON response with zero features in a second bounded Mojo window; source remains Addis-only and cannot support Mojo."
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows"
+  }
+]

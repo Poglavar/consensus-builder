@@ -1,0 +1,6 @@
+[
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/rajasthan/ncog/15/23159/14178.pbf",
+    "reason": "Current public tile access from this worker is denied: the exact frozen endpoint returned Cloudflare HTTP 403 with error code 1010; bounded reads outside the sandbox also returned HTTP 403. Both independent live adapter reads timed out, and the real Banswara browser app loaded but its parcel read timed out. This is a current worker-network access limitation, not a claim that the cadastral snapshot lacks parcels or is globally unavailable. No access control was bypassed."
+  }
+]

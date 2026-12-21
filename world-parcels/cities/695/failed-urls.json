@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://geoportal.asig.gov.al/map/",
+    "reason": "Anonymous route redirected to CAS login and the login route ended HTTP 500; no viewer JavaScript/configuration was available without credentials. The service endpoint was discovered from official service metadata and capabilities instead."
+  },
+  {
+    "url": "https://geoportal.asig.gov.al/en/services?category=cadastral+parcels",
+    "reason": "Current anonymous request entered a redirect loop through /en/casservice; the indexed first-party page still documents ALBSCAD but did not itself expose the live service URL."
+  },
+  {
+    "url": "https://geoportal.asig.gov.al/sq/sherbimet",
+    "reason": "Current anonymous request entered a redirect loop through /sq/casservice; the indexed first-party page documents Parcelat Kadastrale (ALBSCAD)."
+  },
+  {
+    "url": "https://geoportal.asig.gov.al/geonetwork/srv/api/search?q=ALBSCAD&fast=index&from=1&to=20",
+    "reason": "HTTP 500 GeoNetwork ServiceNotFoundEx; no metadata record response."
+  },
+  {
+    "url": "https://geoportal.asig.gov.al:85/utm34n/wmts/1.0.0/WMTSCapabilities.xml",
+    "reason": "Historical official manual route; current connection timed out after 20 seconds. It was not treated as the current parcel service."
+  },
+  {
+    "url": "https://geoportal.asig.gov.al:85/utm34n/wms?service=WMS&request=GetCapabilities",
+    "reason": "Historical official manual route; current connection timed out after 20 seconds."
+  },
+  {
+    "url": "https://geoportal.asig.gov.al:85/utm34n/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Historical official manual route; current connection timed out after 20 seconds."
+  },
+  {
+    "url": "https://geoportal.asig.gov.al/service/zrpp/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "HTTP 200 OGC ExceptionReport: GeoServer says Service WFS is disabled; no vector WFS response. The working WMS KML route is retained as the candidate source."
+  },
+  {
+    "url": "https://asig.gov.al/en/geoportal/",
+    "reason": "Direct TLS verification failed with the local certificate chain (curl error 60); no certificate exception was used. The official page was independently observed through the public web result and the geoportal host was reachable with verified TLS."
+  }
+]

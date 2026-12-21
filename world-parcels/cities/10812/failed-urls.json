@@ -1,0 +1,64 @@
+[
+  {
+    "url": "https://zrzy.bengbu.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "http://zrzy.bengbu.gov.cn/",
+    "reason": "403"
+  },
+  {
+    "url": "https://zrzy.bengbu.gov.cn/ztzl/",
+    "reason": "403"
+  },
+  {
+    "url": "https://zrzy.bengbu.gov.cn/col/col10521/index.html",
+    "reason": "403"
+  },
+  {
+    "url": "https://zrzy.bengbu.gov.cn/xxgk/",
+    "reason": "403"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/admin/mapBaseScenario/queryMapBaseScenarioPageList",
+    "reason": "404"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/emap/admin/mapServices/queryMapServicesListByScenario",
+    "reason": "418"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/ResourceCenter/index.html",
+    "reason": "404"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/ServiceMarket/proxyHandler?goladminProxy/mapFront/queryDefaultScenario",
+    "reason": "401"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/ServiceMarket/proxyHandler?goladminProxy/mapFront/querySysConfigs",
+    "reason": "401"
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://map.tianditu.gov.cn/",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "502"
+  },
+  {
+    "url": "https://bb.ahzwfw.gov.cn/bog-bsdt/static/workProcess/components/applicationMaterial.html?ssqdCode=ac23f25da76b49a39b78bc7e9c87f082"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/"
+  }
+]

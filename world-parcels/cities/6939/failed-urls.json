@@ -1,0 +1,91 @@
+[
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "Direct anonymous fetch timed out after 25 seconds; no viewer configuration or service endpoint was obtained."
+  },
+  {
+    "url": "https://tgeodata.emra.gov.eg/en",
+    "reason": "Direct request could not complete: the host timed out in web inspection and curl stopped at TLS certificate verification. No certificate exception or TLS bypass was attempted."
+  },
+  {
+    "url": "https://psm.gov.eg/Services/233?serviceName=-%D8%B7%D9%84%D8%A8-%D8%A8%D9%8A%D8%A7%D9%86-%D9%85%D8%B3%D8%A7%D8%AD%D9%8A-%D8%B9%D9%86-%D9%82%D8%B7%D8%B9%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%B6",
+    "reason": "Official public-service page returned 502 in web inspection; search snippet described a request for a survey statement, not a polygon dataset."
+  },
+  {
+    "url": "https://www.sharkia.gov.eg/",
+    "reason": "Regional governorate root timed out after 25 seconds; no GIS route was observed."
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/geo/Egyptian%20National%20Cadaster%20Information%20Systems.pdf",
+    "reason": "Official cadastre documentation PDF was not opened by the web reader because its content length exceeded the reader limit; indexed material was documentation only, not a parcel endpoint."
+  },
+  {
+    "url": "https://lands.nuca.gov.eg/"
+  },
+  {
+    "url": "https://lands.nuca.gov.eg/ar/ViewCity.aspx?ID=021"
+  },
+  {
+    "url": "https://lands.nuca.gov.eg/ar/ViewProject.aspx?ID=1245"
+  },
+  {
+    "url": "https://lands.nuca.gov.eg/ar/ViewProject.aspx?ID=1248"
+  },
+  {
+    "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=3603"
+  },
+  {
+    "url": "https://lands.nuca.gov.eg/Images/DataImages/June26/10Ramadan/villa/icon_CC/GeneratedImages/dzc_output.xml"
+  },
+  {
+    "url": "https://services.nuca.gov.eg/ar/ViewZone.aspx?ID=261"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/home"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=pjson&num=100&start=1&q=parcel"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=pjson&num=100&start=1&q=cadastral"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/portal/sharing/rest/search?f=pjson&num=100&start=1&q=%22Tenth%20of%20Ramadan%22"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?f=pjson&where=1%3D1&geometry=31.68%2C30.27%2C31.79%2C30.35&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?f=pjson&where=1%3D1&returnCountOnly=true"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?f=pjson&where=1%3D1&returnExtentOnly=true"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0/query?f=geojson&where=1%3D1&geometry=31.57%2C30.10%2C31.60%2C30.12&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=ID%2CName_E%2CLandArea%2CCityID%2CStateID&returnGeometry=true&outSR=4326"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/2?f=pjson"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/2/query?f=geojson&where=1%3D1&geometry=31.7332118775888%2C30.3124206464418&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID_1%2CNAME%2CGOV_NAME%2CMARKAZ_NM%2CLOC_CODE&returnGeometry=true&outSR=4326"
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/0"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/GISAssetsManagement/FeatureServer/2"
+  }
+]

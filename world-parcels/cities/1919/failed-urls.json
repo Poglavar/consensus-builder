@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://myvale.valeofglamorgan.gov.uk/jscon/atMapSettingsJS.aspx",
+    "reason": "HTTP 404 from the viewer's stale debug-path request; the root configuration endpoint returned HTTP 200."
+  },
+  {
+    "url": "https://www.valeofglamorgan.gov.uk/en/living/planning_and_building_control/Planning/planning_policy/Planning-Policy.aspx",
+    "reason": "HTTP 200, but this is a planning-policy route and its MyVale layers are not general cadastral parcel vectors."
+  },
+  {
+    "url": "https://www.valeofglamorgan.gov.uk/cy/living/planning_and_building_control/Planning/planning_policy/Planning-Policy.aspx",
+    "reason": "HTTP 200, but Welsh-language page exposes planning proposals/constraints, not general cadastral parcel vectors."
+  },
+  {
+    "url": "https://myvale.valeofglamorgan.gov.uk/mycouncil.aspx?MapSource=ValeOfGlamorgan/AllMaps&Layers=Community_Facilities,Settlements,Transport_Highways&StartEasting=311395&StartNorthing=167640&StartZoom=5000&tab=maps",
+    "reason": "HTTP 200 viewer; current configuration/capabilities expose planning, settlements, transport and civic layers, not cadastral parcels."
+  },
+  {
+    "url": "https://myvale.valeofglamorgan.gov.uk/GetOWS.ashx?service=WMS&request=GetCapabilities&version=1.3.0&MapSource=ValeOfGlamorgan%2FAllMaps",
+    "reason": "HTTP 200 capabilities, but no cadastral parcel layer was present; available layers were planning/settlements/transport and other civic themes."
+  },
+  {
+    "url": "https://www.valeofglamorgan.gov.uk/en/our_council/Land-Charges.aspx",
+    "reason": "HTTP 200 local procedure; land-charges register/search service is not a general parcel polygon dataset."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Vale_of_Glamorgan_Council.zip",
+    "reason": "Initial anonymous GET returned HTTP 302/no archive; ordinary cookie/bootstrap retry succeeded with the same official route and is retained as the usable source."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception ServiceUnavailable: Service WFS is disabled."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WMS&version=1.3.0&request=GetFeatureInfo&layers=inspire%3ACP.CadastralParcel&query_layers=inspire%3ACP.CadastralParcel&crs=CRS%3A84&bbox=-3.281%2C51.405%2C-3.261%2C51.415&width=256&height=256&i=128&j=128&info_format=application%2Fvnd.ogc.gml&feature_count=5",
+    "reason": "HTTP 200 ServiceException LayerNotQueryable because the official WMS capabilities mark CP.CadastralParcel queryable=0; no ID+geometry response."
+  }
+]

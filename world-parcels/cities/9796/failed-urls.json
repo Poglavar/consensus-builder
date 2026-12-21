@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://zyghj.qhd.gov.cn/",
+    "reason": "Direct HTTPS request timed out; no current municipal cadastral viewer or parcel service was obtained."
+  },
+  {
+    "url": "https://zrzyj.qhd.gov.cn/",
+    "reason": "Direct request did not complete within the bounded timeout; no parcel service was obtained."
+  },
+  {
+    "url": "https://qhdggzy.cn/qhdggzy/",
+    "reason": "Direct request timed out; public-resource pages did not yield a parcel polygon service."
+  },
+  {
+    "url": "https://www.qetdz.gov.cn/",
+    "reason": "HTTP 405 on the direct route; this development-zone site did not expose a cadastral parcel service."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA/0.json",
+    "reason": "HTTP 404 resource-template error; map service has no numeric feature child route."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA/1.json",
+    "reason": "HTTP 404 resource-template error; map service has no numeric feature child route."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-xianjishuju/rest/maps.json",
+    "reason": "HTTP 404; no map-directory route at this service path."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-xianjishuju2/rest/maps.json",
+    "reason": "HTTP 404; no map-directory route at this service path."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services.json"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA/queryResults.json"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/streetscape/static/config/app-config.js"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%AD%90%E5%8C%BA/layers.json"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/data-HBDATA-2/rest/data/datasources/name/HBDATA/datasets.json"
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-xianjishuju/wfs100?service=WFS&request=GetCapabilities"
+  }
+]

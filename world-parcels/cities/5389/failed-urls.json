@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://www.nigisservices.com/index.php/information/maps",
+    "reason": "Official NIGIS Maps page was reachable, but its cadastral content is a Minna-only PNG raster and it exposes no Mokwa parcel-vector endpoint or safe parcel IDs."
+  },
+  {
+    "url": "https://www.nigisservices.com/index.php/information/landfolio-3",
+    "reason": "Official NIGIS Downloads page exposes application/search/survey forms only; no parcel polygon file or public vector service was found."
+  },
+  {
+    "url": "https://www.nigisservices.com/index.php/landfolio-5",
+    "reason": "Official NIGIS area-office page was reachable, but the fetched public HTML exposed no Mokwa parcel service, geometry download, or GIS API."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?search=parcel",
+    "reason": "Catalog search returned generic non-cadastral resources and no parcel dataset."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?search=cadastral",
+    "reason": "Catalog search returned no cadastral dataset."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?search=land",
+    "reason": "Catalog search returned no land-parcel dataset."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?search=Mokwa",
+    "reason": "Catalog search returned no Mokwa-specific parcel dataset."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/ows?service=WFS&request=GetCapabilities&version=1.0.0",
+    "reason": "Live WFS capabilities contained no cadastral/parcel/plot/property layer, so no Mokwa parcel probe could be made."
+  },
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "Official national surveyor site advertises cadastral-survey requests but exposes no anonymous Mokwa parcel-vector endpoint or download."
+  },
+  {
+    "url": "https://nsudb.nigerstate.gov.ng/about/",
+    "reason": "Official state urban-development page confirms Mokwa/New Bussa jurisdiction but exposes development-control context only, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://nigerstate.gov.ng/niger-state-ministry-of-lands-and-survey/"
+  },
+  {
+    "url": "https://www.nigisservices.com/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/"
+  },
+  {
+    "url": "https://geoserver.ogunstate.gov.ng/geoserver/ows"
+  },
+  {
+    "url": "https://akwagis.xyz/server/rest/services/SurveyMap/mainDrafter/FeatureServer/3"
+  }
+]

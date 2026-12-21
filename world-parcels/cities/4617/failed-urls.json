@@ -1,0 +1,43 @@
+[
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels?select=id%2Cparcel_number%2Cprovince%2Cterritoire%2Csection_type%2Cparcel_type%2Cland_district%2Cgps_coordinates%2Cparcel_sides%2Carea_sqm&province=eq.Kasa%C3%AF-Central&limit=3",
+    "reason": "HTTP 400 from PostgREST: requested column section_type does not exist. The query was corrected to the case-sensitive fields exposed by the live client contract; the corrected Kasaï-Central probe returned HTTP 200 with []."
+  },
+  {
+    "url": "https://bic.cd/cadastral-map",
+    "reason": "The current public JavaScript route redirects unauthenticated users to /auth; no login, credential or access-control bypass was attempted."
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://ins.gouv.cd/cartographie"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels?select=id%2Cparcel_number%2Cprovince%2Cville%2Ccommune%2Cquartier%2Cavenue%2Cterritoire%2Cparcel_type%2Cland_district%2Cgps_coordinates%2Cparcel_sides%2Carea_sqm&province=eq.Kasa%C3%AF-Central&limit=3"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels?select=id%2Cparcel_number%2Cprovince%2Cterritoire%2Cparcel_type%2Cgps_coordinates%2Cparcel_sides&territoire=eq.Luiza&limit=3"
+  },
+  {
+    "url": "https://documents1.worldbank.org/curated/en/099110325142117436/pdf/P178389-97d6cf1b-2f1a-4d43-987b-09d2f63fa7f9.pdf"
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records/CD-CRSN-DOC301"
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/geonetwork/api/records/BE-RMCA-EARTHS-040432"
+  },
+  {
+    "url": "https://www.leganet.cd/Legislation/JO/2020/JO.15.08.2020.pdf"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://wfs.datafordeler.dk/MATRIKLEN2/MatGaeldendeOgForeloebigWFS/1.0.0/WFS?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 401 Unauthorized with WWW-Authenticate: Bearer when queried without the public viewer API key; the current viewer configuration was then followed and its embedded public key produced the successful 200 capabilities/probes. No login or private credential was used."
+  },
+  {
+    "url": "https://wfs.datafordeler.dk/MATRIKLEN2/MatGaeldendeOgForeloebigWFS/1.0.0/WFS",
+    "reason": "The first-party WFS endpoint returned HTTP 401 with WWW-Authenticate: Bearer for a fresh one-feature bounded read and two independent exact-ID reads of native parcel 10427748. Each actual HTTP response is saved separately. Current publisher documentation specifies API-key/OAuth authentication. The task forbids credentials, including the embedded viewer key used by historical discovery, so this attempt cannot obtain live parcel geometry. Adapter and factory tests cannot remove this upstream authe"
+  }
+]

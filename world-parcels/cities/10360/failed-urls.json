@@ -1,14 +1,81 @@
 [
   {
-    "url": "https://zrzyj.benxi.gov.cn/zwfw/fwzn/bdcdj"
+    "url": "https://zrzyj.benxi.gov.cn/zwfw/fwzn/bdcdj",
+    "reason": "Inherited queue failure; current municipal procedure/search routes were checked instead and no parcel geometry endpoint was exposed."
   },
   {
-    "url": "https://zrzyj.benxi.gov.cn/gzdt/content_667955"
+    "url": "https://zrzyj.benxi.gov.cn/gzdt/content_667955",
+    "reason": "Inherited queue failure; not retried because it is an article route, not a parcel service."
   },
   {
-    "url": "https://zrzyj.benxi.gov.cn/jgzn/jgsz"
+    "url": "https://zrzyj.benxi.gov.cn/jgzn/jgsz",
+    "reason": "Inherited queue failure; current official organization/custodian evidence was obtained from indexed and current routes instead."
   },
   {
-    "url": "https://zwfw.benxi.gov.cn/epoint-web-zwdt/"
+    "url": "https://zwfw.benxi.gov.cn/epoint-web-zwdt/",
+    "reason": "Inherited queue failure; current linked department task page was reachable, but it is a procedure portal and not a parcel geometry service."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/benxi/",
+    "reason": "TLS certificate expired; no certificate exception was used, so the viewer JavaScript/configuration could not be followed."
+  },
+  {
+    "url": "http://liaoning.tianditu.gov.cn/benxi/",
+    "reason": "HTTP fallback timed out; no parcel service response."
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services?f=pjson",
+    "reason": "TLS certificate expired; no ArcGIS service directory or parcel layer metadata obtained."
+  },
+  {
+    "url": "http://liaoning.tianditu.gov.cn/OneMapServer/rest/services?f=pjson",
+    "reason": "HTTP fallback timed out; no service directory response."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF; national catalogue unavailable without bypassing access controls."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/catalog/",
+    "reason": "HTTP 418 CloudWAF; no catalogue records or parcel endpoint."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/server/",
+    "reason": "HTTP 418 CloudWAF; no catalogue records or parcel endpoint."
+  },
+  {
+    "url": "https://zwfw.benxi.gov.cn/epoint-web-zwdt/rest/bxzwdtTask/getOuInfo",
+    "reason": "HTTP 200 custom error because the portal expects its encrypted JSON request wrapper; endpoint returned department/procedure metadata only, not geometry."
+  },
+  {
+    "url": "https://zwfw.benxi.gov.cn/epoint-web-zwdt/rest/bxzwdtTask/getAllTaskList",
+    "reason": "HTTP 200 custom error because the portal expects its encrypted JSON request wrapper; endpoint returned procedure-list metadata only, not geometry."
+  },
+  {
+    "url": "https://zrzyj.benxi.gov.cn/s?wd=%E5%9C%B0%E7%B1%8D",
+    "reason": "HTTP 200 full-text search page with 119 articles; no parcel endpoint, layer or polygon."
+  },
+  {
+    "url": "https://zrzyj.benxi.gov.cn/s?wd=%E4%B8%8D%E5%8A%A8%E4%BA%A7",
+    "reason": "HTTP 200 full-text search page with 55 articles; procedures and notices only, no parcel endpoint."
+  },
+  {
+    "url": "https://zrzyj.benxi.gov.cn/s?wd=%E4%B8%80%E5%BC%A0%E5%9B%BE",
+    "reason": "HTTP 200 full-text search page with 89 articles; no cadastral parcel layer or download."
+  },
+  {
+    "url": "https://zwfw.benxi.gov.cn/epoint-web-zwdt/rest/"
+  },
+  {
+    "url": "https://liaoning.tianditu.gov.cn/OneMapServer/rest/services"
+  },
+  {
+    "url": "https://zrzyj.benxi.gov.cn/publicity/jgzn"
+  },
+  {
+    "url": "https://www.webmap.cn/"
+  },
+  {
+    "url": "https://www.benxi.gov.cn/publicity/szfxx/zfwj/zfgz/97126"
   }
 ]

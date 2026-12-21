@@ -1,0 +1,121 @@
+[
+  {
+    "url": "https://bagis.bauchistate.gov.ng/",
+    "reason": "500"
+  },
+  {
+    "url": "https://alkaleri-lga.bauchistate.gov.ng/",
+    "reason": "500"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/ows?service=WFS&request=GetCapabilities",
+    "reason": "404"
+  },
+  {
+    "url": "https://bagis.bauchistate.gov.ng/sitemap.xml",
+    "reason": "HTTP 200 sitemap listed only the root; no parcel route."
+  },
+  {
+    "url": "https://bagis.bauchistate.gov.ng/map",
+    "reason": "HTTP 404; no map route."
+  },
+  {
+    "url": "https://bagis.bauchistate.gov.ng/viewer",
+    "reason": "HTTP 404; no viewer route."
+  },
+  {
+    "url": "https://bagis.bauchistate.gov.ng/geoserver",
+    "reason": "HTTP 404; no GeoServer route."
+  },
+  {
+    "url": "https://bagis.bauchistate.gov.ng/arcgis/rest/services",
+    "reason": "HTTP 404; no ArcGIS REST route."
+  },
+  {
+    "url": "https://bagis.bauchistate.gov.ng/wp-json/",
+    "reason": "HTTP 404; no public configuration/API route."
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/",
+    "reason": "Certificate-of-Occupancy site, no parcel geometry or spatial service."
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/search",
+    "reason": "Text search form only; no geometry; no unsafe property query was submitted."
+  },
+  {
+    "url": "https://cofo.bauchistate.gov.ng/about-us",
+    "reason": "Explanatory page only; no parcel geometry or spatial service."
+  },
+  {
+    "url": "https://baugis.bauchistate.gov.ng/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://gis.bauchistate.gov.ng/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://maps.bauchistate.gov.ng/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://survey.bauchistate.gov.ng/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://lands.bauchistate.gov.ng/",
+    "reason": "DNS resolution failed."
+  },
+  {
+    "url": "https://baugis.vercel.app/public-maps",
+    "reason": "Non-official static marker map, no cadastral parcel polygons or safe IDs."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?filter=parcel&page_size=100",
+    "reason": "Catalog returned no parcel dataset."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?filter=cadastral&page_size=100",
+    "reason": "Catalog returned no cadastral resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?filter=Alkaleri&page_size=100",
+    "reason": "Catalog returned no Alkaleri-specific resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?filter=land&page_size=100",
+    "reason": "Catalog returned no cadastral parcel resource."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/api/v2/resources/?filter=Bauchi&page_size=100",
+    "reason": "Request timed out before a response."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "Reachable WFS catalog with no parcel/cadastral feature type."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "Reachable WMS catalog with no parcel/cadastral layer."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=se4allWS%3Anigeria_state_boundaries&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=10.2325863554509%2C10.1679740080816%2C10.4325863554509%2C10.3679740080816%2CEPSG%3A4326&count=10",
+    "reason": "Bounded response was administrative boundaries, not parcels."
+  },
+  {
+    "url": "https://osgof.gov.ng/",
+    "reason": "Official national surveying/mapping prose; no anonymous Alkaleri parcel polygon endpoint."
+  },
+  {
+    "url": "https://nasrda.gov.ng/department-of-mission-planning-it-and-data-management/",
+    "reason": "Official SDI/NGDI description; no public Alkaleri parcel layer or download."
+  },
+  {
+    "url": "https://ngsa.gov.ng/geodata-centre/",
+    "reason": "Official geoscientific repository description; no Alkaleri cadastral parcel service."
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs"
+  }
+]

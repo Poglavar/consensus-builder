@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Brentwood_Borough_Council.zip",
+    "reason": "Initial no-cookie request returned HTTP 302 to the same URL and a 464-byte HTML response; the ordinary anonymous session/bootstrap retry returned the ZIP successfully."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 XML exception: ServiceUnavailable / Service WFS is disabled. The static official authority ZIP is usable."
+  },
+  {
+    "url": "https://www.brentwood.gov.uk/planning-and-building-control",
+    "reason": "Direct anonymous fetch returned HTTP 403; the official search result identifies planning/building-control/land-charge material, not a general cadastral parcel-vector service. No bypass attempted."
+  },
+  {
+    "url": "https://www.brentwood.gov.uk/my-property",
+    "reason": "Direct anonymous fetch returned HTTP 403; the official search result identifies property-asset and policy maps, not a general cadastral parcel-vector service. No bypass attempted."
+  },
+  {
+    "url": "https://www.data.gov.uk/dataset/482eccfc-d2a5-4c84-8b35-b2e0bf0c3a9b/inspire-gis-datasets-for-brentwood-borough-council",
+    "reason": "The official catalogue record says Brentwood Council's INSPIRE GIS data is not released; no usable parcel geometry was exposed."
+  }
+]

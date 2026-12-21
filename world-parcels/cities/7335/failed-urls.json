@@ -1,0 +1,77 @@
+[
+  {
+    "url": "https://map.ir/geoserver/wms?service=WMS&request=GetCapabilities",
+    "reason": "401"
+  },
+  {
+    "url": "https://map.ir/geoserver/gwc/service/wms?service=WMS&request=GetCapabilities",
+    "reason": "401"
+  },
+  {
+    "url": "https://map.ir/geoserver/Shiveh/wms?service=WMS&request=GetCapabilities",
+    "reason": "401"
+  },
+  {
+    "url": "https://rasa.ncc.org.ir/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://cadastre.mimt.gov.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://zahedan.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.zahedan.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gis.zahedan.ir/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://webgis.zahedan.ir/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://gis.sistanbaluchestan.ir/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://sistanbaluchestan.ir/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://sabt.gov.ir/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://ssaa.ir/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://ncc.org.ir/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.ncc.org.ir/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "http://zahedan.ir/",
+    "reason": "Municipal HTTP host timed out."
+  },
+  {
+    "url": "http://www.zahedan.ir/",
+    "reason": "Municipal www HTTP host timed out."
+  },
+  {
+    "url": "https://map.ir/geoserver/wms"
+  }
+]

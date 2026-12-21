@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://map.land.gov.bd/getAdminByCode",
+    "reason": "One initial anonymous POST with a stale CSRF token returned HTTP 419. A fresh session/token was then obtained from the official home page and the same endpoint returned HTTP 200; this was an access/session failure, not source absence."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Repeated HTTP 503 Service Unavailable after two retries; current portal-backed POST source remained usable."
+  },
+  {
+    "url": "https://gis.land.gov.bd/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Repeated HTTP 503 Service Unavailable after two retries; current portal-backed POST source remained usable."
+  },
+  {
+    "url": "https://geo.iwmbd.com:8080/geoserver/wsDMMS/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "TLS negotiation failure on the legacy host. HTTPS verification was not disabled and no HTTP downgrade was attempted."
+  },
+  {
+    "url": "https://chattogramdiv.gov.bd/",
+    "reason": "Direct curl failed certificate verification; web search/read evidence was available, and no parcel service was found. No certificate exception was used."
+  },
+  {
+    "url": "https://brahmanbaria.gov.bd/",
+    "reason": "Direct curl failed certificate verification; the official local pages were still reviewed through web results. No certificate exception was used."
+  },
+  {
+    "url": "https://sadar.brahmanbaria.gov.bd/",
+    "reason": "Direct curl failed certificate verification; the official Sadar pages were still reviewed through web results. No certificate exception was used."
+  },
+  {
+    "url": "https://dlrs.portal.gov.bd/",
+    "reason": "Direct curl failed certificate verification; the official portal was still reviewed through web results. No certificate exception was used."
+  },
+  {
+    "url": "https://dlrs.gov.bd/",
+    "reason": "Direct curl failed certificate verification; the official portal was still reviewed through web results. No certificate exception was used."
+  },
+  {
+    "url": "https://map.land.gov.bd/",
+    "reason": "Two initial anonymous curl attempts without the browser-like request headers timed out before response bytes. A fresh request with User-Agent, Accept and Connection: close then returned HTTP 200; this was a request/session transport issue, not source absence."
+  }
+]

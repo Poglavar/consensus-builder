@@ -1,0 +1,76 @@
+[
+  {
+    "url": "https://shiremunicipal.gov.et/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.shiremunicipal.gov.et/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://tg.gov.et/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://www.tg.gov.et/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/geoserver/ows?service=WFS&request=GetCapabilities",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode:tigray_regional_state&outputFormat=application/json&srsname=EPSG:4326&bbox=38.2785,14.0973,38.2885,14.1073,EPSG:4326&maxFeatures=3",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/tigray-regional-state-administrative-boundary",
+    "reason": "TLS failure in direct request"
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://www.data.moa.gov.et/api/3/action/package_search?q=parcel",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://lschub.eiar.gov.et/",
+    "reason": "TLS failure"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ncrprs_cadaster:v_1_registered_parcel&outputFormat=application/json&srsname=EPSG:4326&bbox=38.2785,14.0973,38.2885,14.1073,EPSG:4326&maxFeatures=3",
+    "reason": "HTTP 200 but zero features for Shire because the service extent is Addis Ababa; not evidence of citywide absence."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?tags=tigray_regional_state"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "https://nsis.moa.gov.et/"
+  },
+  {
+    "url": "https://land.et/"
+  },
+  {
+    "url": "https://www.tigdigital.gov.et/"
+  },
+  {
+    "url": "https://geos.addiscadaster.gov.et/geoserver/ows"
+  }
+]

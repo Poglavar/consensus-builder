@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.impots.gouv.ne/",
+    "reason": "TLS certificate expired during direct curl request; TLS verification was not disabled. Search-indexed official result showed the DGI site in maintenance."
+  },
+  {
+    "url": "https://impots.gouv.ne/",
+    "reason": "TLS certificate expired during direct curl request; TLS verification was not disabled."
+  },
+  {
+    "url": "https://www.demarches.gouv.ne/index.php/direction-services/administration-centrale/les-directions-generales/la-direction-generale-des-impots",
+    "reason": "TLS certificate subject-name mismatch during direct curl request; TLS verification was not disabled."
+  },
+  {
+    "url": "https://www.civitac-niger.org/fr/node/49?_exception_statuscode=404&destination=%2Ffr%3Fpage%3D1&page=0",
+    "reason": "Search-result route returned a web fetch cache miss/404-style error and was not a first-party cadastral service."
+  },
+  {
+    "url": "https://salb.un.org/en/data/ner",
+    "reason": "Anonymous web fetch returned 403; the indexed page describes administrative-unit polygons only, not cadastral parcels."
+  },
+  {
+    "url": "https://www.impots.gouv.ne/media/telech/Plan%20strategique%20DGI%202025%202027.pdf",
+    "reason": "Direct web fetch timed out; indexed official text was available and described modernization planning, not a public parcel endpoint."
+  }
+]

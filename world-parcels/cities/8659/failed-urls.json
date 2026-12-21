@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://bagis.bauchistate.gov.ng/",
+    "reason": "HTTP 500: Error establishing a database connection; no public parcel layer could be inspected."
+  },
+  {
+    "url": "http://bagis.bauchistate.gov.ng/",
+    "reason": "Redirected to HTTPS, whose current BAGIS response is HTTP 500 with a database error."
+  },
+  {
+    "url": "https://www.bagis.bauchistate.gov.ng/",
+    "reason": "HTTP 500 with the same database-connection error; no parcel service metadata."
+  },
+  {
+    "url": "https://baugis.vercel.app/",
+    "reason": "Static platform page without an exposed cadastral parcel endpoint; not a first-party state data service."
+  },
+  {
+    "url": "https://baugis.vercel.app/public-maps",
+    "reason": "HTTP 200 viewer contains only basemaps/points-of-interest search; no cadastral polygons or safe parcel IDs."
+  },
+  {
+    "url": "https://baugis.vercel.app/_next/static/chunks/app/public-maps/page-ddee83c2a128a3ae.js",
+    "reason": "Viewer JavaScript contains no parcel layer or polygon API configuration."
+  },
+  {
+    "url": "https://baugis.gov.ng/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://www.baugis.gov.ng/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://land.bauchistate.gov.ng/",
+    "reason": "DNS resolution failure."
+  },
+  {
+    "url": "https://nationalgeospatialhub.nasrda.gov.ng/",
+    "reason": "No inspectable Ningi/Bauchi parcel-vector route was obtained in the bounded request."
+  },
+  {
+    "url": "https://services7.arcgis.com/lUdbtIChKxpnw5qG/ArcGIS/rest/services/GRID3_Nigeria_SHP/FeatureServer",
+    "reason": "Accessible ArcGIS data is not cadastral parcels; it contains administrative/transport/facility layers."
+  },
+  {
+    "url": "https://osgof.gov.ng/mission-vision/"
+  }
+]

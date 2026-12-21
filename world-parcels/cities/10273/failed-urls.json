@@ -16,5 +16,9 @@
   },
   {
     "url": "https://www.tnurbantree.tn.gov.in/kovilpatti/ta/%E0%AE%B5%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%9F%E0%AF%81-%E0%AE%B5%E0%AE%B0%E0%AF%88%E0%AE%AA%E0%AE%9F%E0%AE%AE%E0%AF%8D/"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/tamil-nadu/tngis/14/11736/7772.pbf",
+    "reason": "Current unauthenticated HTTPS GET to the exact reviewed snapshot tile returns HTTP 403 from Cloudflare. Both fresh production exact-ID reads time out after 20 seconds, and the real Kovilpatti browser app also times out loading live parcels. This is a current access limitation from this runner, not evidence of absent cadastre or permanent/source-wide unavailability. Existing city settings are preserved; no credentials, access-control bypass, or saved-geometry substitution was attempted."
   }
 ]

@@ -1,0 +1,64 @@
+[
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "HTTP 401 authorization wall; no access-control bypass attempted."
+  },
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/rest/v1/",
+    "reason": "HTTP 401/no API key."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/documents?view=catalog",
+    "reason": "Working document catalog, but no parcel polygons or Kakanda layer."
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-content/uploads/2026/09/PROJET-PILOTE-DE-NUMERISATION-DU-CADASTRE-Horizont_260916_160028-compressed.pdf",
+    "reason": "Official pilot document describes archival digitization in seven Kinshasa circles, not a public Kakanda parcel-vector dataset."
+  },
+  {
+    "url": "https://bic.cd/",
+    "reason": "Working cadastral-information application, but current catalog is limited to Nord-Kivu and Sud-Kivu."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/catalog_config?select=config_key%2Cconfig_value&is_active=eq.true",
+    "reason": "Working public configuration confirms BIC province scope only Nord-Kivu/Sud-Kivu."
+  },
+  {
+    "url": "https://www.lualaba.gouv.cd/lubudi-2/",
+    "reason": "Official Lubudi page contains a generic map presentation, not parcel polygons or a GIS service."
+  },
+  {
+    "url": "https://www.lualaba.gouv.cd/directions/",
+    "reason": "Official page returned no cadastral/GIS service."
+  },
+  {
+    "url": "https://www.lualaba.gouv.cd/wp-json/wp/v2/search?search=cadastre&per_page=100",
+    "reason": "HTTP 200 empty search result."
+  },
+  {
+    "url": "https://haut-katanga.gouv.cd/services/pression-fonciere/",
+    "reason": "Land-pressure/conflict information for an adjacent province, not a Kakanda parcel dataset."
+  },
+  {
+    "url": "https://haut-katanga.gouv.cd/wp-json/wp/v2/search?search=cadastre&per_page=100",
+    "reason": "No parcel source; province is geographically inapplicable to Kakanda."
+  },
+  {
+    "url": "https://caid.cd/cartes/downloads/100.pdf",
+    "reason": "Lubudi administrative map with boundaries/infrastructure, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://cami.cd/mes-cartes/",
+    "reason": "Mining cadastre portal route; wrong source purpose for land parcels."
+  },
+  {
+    "url": "https://drclicences.cami.cd/EN/",
+    "reason": "Working mining-rights ArcGIS viewer, not a land-parcel cadastral layer."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-json/"
+  }
+]

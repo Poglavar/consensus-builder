@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://bagis.bauchistate.gov.ng/",
+    "reason": "HTTP 500 from the official BAGIS host; no viewer or parcel service configuration was available."
+  },
+  {
+    "url": "http://bagis.bauchistate.gov.ng/",
+    "reason": "Redirected to the HTTPS BAGIS host, which returned HTTP 500."
+  },
+  {
+    "url": "https://bagis.bauchistate.gov.ng/wp-json/",
+    "reason": "HTTP 404; no public API route."
+  },
+  {
+    "url": "https://bagis.bauchistate.gov.ng/wp-json/wp/v2/pages",
+    "reason": "HTTP 404; no public page/API route."
+  },
+  {
+    "url": "https://bagis.bauchistate.gov.ng/sitemap_index.xml",
+    "reason": "HTTP 404; no alternate sitemap route."
+  },
+  {
+    "url": "https://www.bauchistate.gov.ng/?download_id=3444&sdm_process_download=1",
+    "reason": "HTTP 500 while retrieving the official BAGIS SOP download."
+  },
+  {
+    "url": "https://mlgca.bauchistate.gov.ng/",
+    "reason": "HTTP 500 from the official Bauchi LGA portal; no Misau map or parcel route could be inspected."
+  },
+  {
+    "url": "https://baugis.gov.ng/",
+    "reason": "DNS resolution failed; this hostname was not the live baugis.vercel.app public-map route."
+  },
+  {
+    "url": "https://apps.bgis.com/",
+    "reason": "HTTP 403 and no Bauchi/Misau cadastral attribution was established; no parcel response was requested further."
+  },
+  {
+    "url": "https://www.bauchistate.gov.ng/sdm_downloads/bagis-law-2019/",
+    "reason": "Official page retrieval returned a cache-miss error in the web route; the reports index was still available, but no parcel data was exposed."
+  },
+  {
+    "url": "https://bagis.bauchistate.gov.ng/robots.txt"
+  },
+  {
+    "url": "https://bagis.bauchistate.gov.ng/sitemap.xml"
+  },
+  {
+    "url": "https://baugis.vercel.app/public-maps"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&request=GetCapabilities"
+  },
+  {
+    "url": "https://osgof.gov.ng/services/"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=se4allWS%3Anigeria_state_boundaries"
+  },
+  {
+    "url": "https://data.nigeriase4all.gov.ng/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=se4allWS%3Anigeria_state_boundaries&outputFormat=application%2Fjson&srsName=CRS%3A84&bbox=10.4662%2C11.3117%2C10.4666%2C11.3121%2CCRS%3A84&count=5"
+  }
+]

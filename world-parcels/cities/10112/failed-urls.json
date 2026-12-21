@@ -1,11 +1,54 @@
 [
   {
-    "url": "https://www.changde.gov.cn/cdzx/bmdt/content_78211517"
+    "url": "https://www.changde.gov.cn/cdzx/bmdt/content_78211517",
+    "reason": "Inherited queue failure; indexed official content was reviewed as procedure/custodian evidence and not treated as a parcel-vector endpoint; not retried."
   },
   {
-    "url": "https://zrzyhghj.changde.gov.cn/slzq/ztzl1__xwzx/ztzl/fzjs/content_1091558"
+    "url": "https://zrzyhghj.changde.gov.cn/slzq/ztzl1__xwzx/ztzl/fzjs/content_1091558",
+    "reason": "Inherited queue failure; official indexed notice describes online registration services but exposes no parcel geometry; not retried."
   },
   {
-    "url": "https://zrzyhghj.changde.gov.cn/xwzx/tzgg/content_78210747"
+    "url": "https://zrzyhghj.changde.gov.cn/xwzx/tzgg/content_78210747",
+    "reason": "Inherited queue failure; current bureau homepage and search routes were checked instead; no public parcel-vector endpoint was exposed."
+  },
+  {
+    "url": "http://223.151.53.110:8085/",
+    "reason": "Official homepage-linked Changde space-time platform; TCP connection timed out after 25 seconds. This is the concrete blocker for the promising new source."
+  },
+  {
+    "url": "http://223.151.53.110:8085/iserver/services",
+    "reason": "Likely SuperMap public service-directory route; connection timed out after 5 seconds."
+  },
+  {
+    "url": "http://223.151.53.110:8085/arcgis/rest/services",
+    "reason": "Alternative ArcGIS public service-directory route; connection timed out after 5 seconds."
+  },
+  {
+    "url": "http://223.151.53.110:8085/geoserver/web",
+    "reason": "Alternative GeoServer route; connection timed out after 5 seconds."
+  },
+  {
+    "url": "http://223.151.53.110:8085/mapserver",
+    "reason": "Alternative map-service route; connection timed out after 5 seconds."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/public/topWeb.html",
+    "reason": "Official Hunan public geospatial portal timed out after 25 seconds before viewer JavaScript/configuration or parcel geometry could be inspected."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/",
+    "reason": "Official Hunan geospatial root timed out in a bounded direct request; no service metadata or geometry."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=1595",
+    "reason": "Official national catalog Changde bureau listing returned HTTP 502; no parcel service metadata or geometry."
+  },
+  {
+    "url": "https://gxpt.zrzyt.hunan.gov.cn/",
+    "reason": "Official Hunan natural-resources all-factor market root timed out; indexed content concerns land-market offers, not cadastral parcels."
+  },
+  {
+    "url": "https://zwfw-new.hunan.gov.cn/onething/service/index.jsp?type=xndtbm&orgId=496dd339e28a4e889dc4f541d987a7ae&areacode=430701000000",
+    "reason": "Official Hunan service link from the municipal bureau failed DNS in the bounded request; no service shell or parcel geometry."
   }
 ]

@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/FeatureServer?f=pjson",
+    "reason": "HTTP 403 from IBAMA Cloudflare security page; direct service metadata was not available to the anonymous request."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/FeatureServer/0?f=pjson",
+    "reason": "HTTP 403 from IBAMA Cloudflare security page; no anonymous layer response."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/lim_imovel_sigef_publico_a/FeatureServer/10/query?f=geojson&where=1%3D1&geometry=-37.10%2C-10.94%2C-37.04%2C-10.89&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cparcela_co&returnGeometry=true&outSR=4326&resultRecordCount=3",
+    "reason": "Anonymous web fetch was inaccessible; no response features or count were observed."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/i3geo/ogc.php?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Timed out after 20 seconds without a response."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/i3geo/ogc.php?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Single bounded retry for a transient service timeout timed out after 30 seconds."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/i3geo/ogc.php?service=WFS&version=1.0.0&request=GetFeature&typeName=sigef%3Aparcela_certificada&outputFormat=application%2Fjson&srsName=EPSG%3A4326&BBOX=-37.10%2C-10.94%2C-37.04%2C-10.89&maxFeatures=3",
+    "reason": "Bounded Acervo Fundiário WFS feature request timed out after 30 seconds; no response count or polygon."
+  },
+  {
+    "url": "https://geoserver.car.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities&sections=FeatureTypeList",
+    "reason": "HTTP 200 but the current FeatureTypeList was empty, so no usable CAR parcel feature type was established."
+  },
+  {
+    "url": "https://geoserver.car.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=sicar%3ACAR_VALIDADO_IMOVEL&outputFormat=application%2Fgml%2Bxml%3B%20version%3D3.2",
+    "reason": "HTTP 200 OGC exception response with InvalidParameterValue/type-not-found for the documented CAR layer name."
+  },
+  {
+    "url": "https://geoserver.fazenda.aracaju.se.gov.br/ows"
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/lim_imovel_sigef_publico_a/FeatureServer/10"
+  },
+  {
+    "url": "https://geoserver.car.gov.br/geoserver/ows"
+  },
+  {
+    "url": "https://www.gov.br/conecta/catalogo/apis/sigef-geo"
+  }
+]

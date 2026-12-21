@@ -1,11 +1,52 @@
 [
   {
-    "url": "https://plataforma.uberlandia.mg.gov.br/plataforma/f/t/imovelsel"
+    "url": "https://plataforma.uberlandia.mg.gov.br/plataforma/f/t/imovelsel",
+    "reason": "Prior queue failure; current anonymous curl returned HTTP 403 and the web-rendered form showed an application error, with no geometry."
   },
   {
-    "url": "https://www.uberlandia.mg.gov.br/prefeitura/secretarias/planejamento-urbano/mapas-e-bairros/"
+    "url": "https://www.uberlandia.mg.gov.br/prefeitura/secretarias/planejamento-urbano/mapas-e-bairros/",
+    "reason": "Prior queue failure; current anonymous curl returned HTTP 403. Web retrieval showed static PDF/DWG links but no parcel API."
   },
   {
-    "url": "https://www.uberlandia.mg.gov.br/prefeitura/orgaos-municipais/prodaub/projetos-prodaub/sistema-de-geoprocessamento/"
+    "url": "https://www.uberlandia.mg.gov.br/prefeitura/orgaos-municipais/prodaub/projetos-prodaub/sistema-de-geoprocessamento/",
+    "reason": "Prior queue failure; current anonymous curl returned HTTP 403. Web retrieval showed purpose prose but no service configuration."
+  },
+  {
+    "url": "https://docs.uberlandia.mg.gov.br/wp-content/uploads/2025/07/Mapa-Loteamentos-2025.dwg",
+    "reason": "Official vector-file link; web retrieval reported unsupported application/octet-stream and direct download timed out, so no polygon could be inspected."
+  },
+  {
+    "url": "https://docs.uberlandia.mg.gov.br/wp-content/uploads/2025/07/Mapa-Loteamentos-2025.pdf",
+    "reason": "Official static map link; direct request timed out. Web retrieval identified a one-page PDF, not machine-readable parcel geometry."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/lim_imovel_sigef_publico_a/MapServer/10?f=pjson",
+    "reason": "Official SIGEF layer metadata route; direct request returned HTTP 403 with the IBAMA/Cloudflare security block."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/lim_imovel_sigef_publico_a/MapServer/10/query?where=1%3D1&geometry=-48.40%2C-19.00%2C-48.15%2C-18.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Cparcela_co&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=3",
+    "reason": "Bounded anonymous Uberlândia query; endpoint was inaccessible before query execution, with no polygon response."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/BasesSincronizadas/lim_sigef_publico_incra_p/FeatureServer/0/query?where=municipio_%3D3170206&outFields=objectid%2Cparcela_co%2Cmunicipio_%2Cuf_id&returnGeometry=false&f=pjson&resultRecordCount=3",
+    "reason": "Official alternate SIGEF layer query by IBGE municipality code 3170206; endpoint was inaccessible before query execution."
+  },
+  {
+    "url": "https://acervofundiario.incra.gov.br/acervo/login.php",
+    "reason": "Official Acervo Fundiário route timed out in bounded anonymous request; indexed official page states current access requires gov.br authentication, which was not attempted."
+  },
+  {
+    "url": "https://homologa.geoserver.meioambiente.mg.gov.br/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "Initial guessed IDE-Sisema WFS path returned HTTP 404; the corrected official root /ows route was then checked successfully."
+  },
+  {
+    "url": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/lim_imovel_sigef_publico_a/MapServer/10",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.gov.br/pt-br/servicos/obter-coordenadas-e-baixar-os-arquivos-dos-imoveis-ruras-certificados"
+  },
+  {
+    "url": "https://homologa.geoserver.meioambiente.mg.gov.br/ows?service=WFS&request=GetCapabilities&version=2.0.0"
   }
 ]

@@ -1,0 +1,90 @@
+[
+  {
+    "url": "https://www.otc.nat.tn/geoportail",
+    "reason": "Official cadastral geoportal page returned descriptive project text only; no public viewer or polygon endpoint."
+  },
+  {
+    "url": "https://www.otc.nat.tn/products",
+    "reason": "Official OTC products page exposes paid per-parcel/plan products, not anonymous vector geometry."
+  },
+  {
+    "url": "https://www.otc.nat.tn/carts/2",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://www.cpf.gov.tn/CPFWebSite/Arabe/SrvEnLigne.php",
+    "reason": "Online land-registry services require title-number/request/payment workflow and expose no anonymous parcel geometry."
+  },
+  {
+    "url": "https://www.cpf.gov.tn/CPFWebSite/Arabe/PublicationDescriptionTitre.php",
+    "reason": "Title-information form, not a public parcel-vector service."
+  },
+  {
+    "url": "https://www.cpf.gov.tn/CPFWebSite/Arabe/index.php?Action=0",
+    "reason": "Service terms/payment workflow; no parcel geometry endpoint."
+  },
+  {
+    "url": "https://geopau.gov.tn/arcgis/rest/services/pau/PAUadmin/MapServer?f=pjson",
+    "reason": "404 Not Found; configured PAU administrative/planning layer, not cadastral parcels."
+  },
+  {
+    "url": "https://geopau.gov.tn/arcgis/rest/services/pau/SCANs/MapServer?f=pjson",
+    "reason": "404 Not Found; configured scanned planning maps, not cadastral parcels."
+  },
+  {
+    "url": "http://geopau.gov.tn/arcgis/rest/services/pau/PAUadmin/MapServer?f=pjson",
+    "reason": "404 Not Found; legacy HTTP variant of the configured PAU planning service."
+  },
+  {
+    "url": "http://geopau.gov.tn/arcgis/rest/services/pau/SCANs/MapServer?f=pjson",
+    "reason": "404 Not Found; legacy HTTP variant of the configured scanned planning service."
+  },
+  {
+    "url": "https://www.onagri.nat.tn/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Redirect/404 route did not yield usable WFS capabilities or a parcel layer."
+  },
+  {
+    "url": "https://www.onagri.nat.tn//geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "reason": "Redirect/404 double-slash route did not yield usable WFS capabilities or a parcel layer."
+  },
+  {
+    "url": "https://www.cpf.gov.tn/",
+    "reason": "Normal TLS request failed certificate verification; no insecure retry used."
+  },
+  {
+    "url": "http://www.cpf.gov.tn/",
+    "reason": "Redirected to HTTPS CPF site, whose normal TLS certificate verification failed."
+  },
+  {
+    "url": "https://catalog.data.gov.tn/api/3/action/package_search?q=cadastre",
+    "reason": "TLS certificate verification failed; no TLS bypass used for evidence."
+  },
+  {
+    "url": "https://catalog.data.gov.tn/api/3/action/package_search?q=parcelle",
+    "reason": "TLS certificate verification failed; no TLS bypass used for evidence."
+  },
+  {
+    "url": "https://catalog.data.gov.tn/api/3/action/package_search?q=foncier",
+    "reason": "TLS certificate verification failed; no TLS bypass used for evidence."
+  },
+  {
+    "url": "https://www.domainetat.tn/?lang=fr&p=8907",
+    "reason": "Official article confirms online plan consultation exists, but does not expose a parcel geometry service; normal fetch returned a gateway failure."
+  },
+  {
+    "url": "https://www.commune-fouchana.gov.tn/ar/patrimoine_municipal",
+    "reason": "Municipal property page returned no marker records or parcel polygons; it is not a cadastral source."
+  },
+  {
+    "url": "https://www.otc.nat.tn/district"
+  },
+  {
+    "url": "https://geopau.gov.tn/apps/config.xml"
+  },
+  {
+    "url": "https://catalog.data.gov.tn/"
+  },
+  {
+    "url": "https://www.google.com/search?q=Tunisia+cadastral+parcel+GIS+WFS+official+cadastre+map+Fouchana"
+  }
+]

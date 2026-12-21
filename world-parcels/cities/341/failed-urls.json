@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-parcel-polygons/records?select=civic_number%2Cstreetname%2Ctax_coord%2Csite_id%2Cgeom%2Cgeo_point_2d&where=intersects%28geom%2Cgeom%27POINT%28-123.0337036477943%2049.2485786477943%29%27%29&limit=3&offset=0",
+    "reason": "HTTP 200 but zero features intersected the exact WUP point; retained as a zero-hit probe, not an absence claim."
+  },
+  {
+    "url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-parcel-polygons/records?select=civic_number%2Cstreetname%2Ctax_coord%2Csite_id%2Cgeom%2Cgeo_point_2d&where=in_bbox%28geo_point_2d%2C49.21%2C-123.02%2C49.22%2C-123.00%29&limit=3&offset=0",
+    "reason": "HTTP 200 with zero features for the attempted southeast window; the window was outside the observed City dataset bbox on the east side."
+  },
+  {
+    "url": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/biotics/bc_parcelmaps_ownership/MapServer/1/query?geometry=-123.0337036477943%2C49.2485786477943&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=PID%2CPID_NUMBER%2CPLAN_NUMBER%2CPARCEL_NAME%2CPARCEL_STATUS%2CPARCEL_CLASS%2COWNER_TYPE%2CMUNICIPALITY%2CREGIONAL_DISTRICT%2CWHEN_UPDATED%2CFEATURE_AREA_SQM%2CFEATURE_LENGTH_M%2CPID_FORMATTED%2COBJECTID&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "HTTP 200 with zero features at the exact WUP point; not evidence of citywide absence."
+  },
+  {
+    "url": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/biotics/bc_parcelmaps_ownership/MapServer/1/query?geometry=-123.04%2C49.28%2C-123.01%2C49.30&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=PID%20IS%20NOT%20NULL&outFields=PID%2CPLAN_NUMBER%2CPARCEL_NAME%2CPARCEL_STATUS%2CPARCEL_CLASS%2COWNER_TYPE%2CMUNICIPALITY%2CREGIONAL_DISTRICT%2CWHEN_UPDATED%2CFEATURE_AREA_SQM%2CFEATURE_LENGTH_M%2CPID_FORMATTED%2COBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 200 with zero PID-bearing features in the northeast bounded window; scope remains bounded and no completeness inference is made."
+  },
+  {
+    "url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-parcel-polygons/records?select=site_id%2Cgeom&where=intersects%28geom%2Cgeom%27POINT%28-123.033703171079%2049.2485786477943%29%27%29&limit=3&offset=0",
+    "reason": "HTTP 200 with zero features at the exact immutable WUP point; an exact-point miss only."
+  },
+  {
+    "url": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/biotics/bc_parcelmaps_ownership/MapServer/1/query?f=geojson&where=PID%20IS%20NOT%20NULL&geometry=-123.04%2C49.25%2C-123.02%2C49.27&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=PID&returnGeometry=true&resultRecordCount=3&resultOffset=0",
+    "reason": "Current HTTP 200 response returned zero features in this east Vancouver bounded window; a bounded miss only."
+  },
+  {
+    "url": "https://delivery.maps.gov.bc.ca/arcgis/rest/services/biotics/bc_parcelmaps_ownership/MapServer/1/query?geometry=-123.04%2C49.28%2C-123.01%2C49.30&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=PID%20IS%20NOT%20NULL&outFields=PID%2CPLAN_NUMBER%2CPARCEL_NAME%2CPARCEL_STATUS%2CPARCEL_CLASS%2COWNER_TYPE%2CMUNICIPALITY%2CREGIONAL_DISTRICT%2CFEATURE_AREA_SQM%2CFEATURE_LENGTH_M%2CPID_FORMATTED%2COBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "HTTP 200 with zero PID-bearing features in the northeast bounded window; scope remains bounded and no completeness inference is made."
+  }
+]

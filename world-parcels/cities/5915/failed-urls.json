@@ -1,11 +1,58 @@
 [
   {
-    "url": "https://sicammpt.pueblacapital.gob.mx/server/rest/services/C_H_PUE/MapServer/103?f=pjson"
+    "url": "https://sicammpt.pueblacapital.gob.mx/server/rest/services/C_H_PUE/MapServer/103?f=pjson",
+    "reason": "Prior queue evidence records the municipal route as unsuccessful; not retried because no remediable cause was recorded."
   },
   {
-    "url": "https://sicammpt.pueblacapital.gob.mx/server/rest/services/C_H_PUE/MapServer/103/query?where=1%3D1&geometry=-98.2032596830628%2C19.0430350801074&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=json"
+    "url": "https://sicammpt.pueblacapital.gob.mx/server/rest/services/C_H_PUE/MapServer/103/query?where=1%3D1&geometry=-98.2032596830628%2C19.0430350801074&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=json",
+    "reason": "Prior evidence supplied with the queue identifies this municipal query as unsuccessful; not retried because no remediable cause was recorded."
   },
   {
-    "url": "https://memorias.pueblacapital.gob.mx/xv-tramites-y-servicios/387-tesoreria-municipal/3194-direccion-de-catastro"
+    "url": "https://memorias.pueblacapital.gob.mx/xv-tramites-y-servicios/387-tesoreria-municipal/3194-direccion-de-catastro",
+    "reason": "Prior evidence supplied with the queue identifies this municipal page as unsuccessful; the current municipal cadastral page was not used as a parcel endpoint."
+  },
+  {
+    "url": "https://sicammpt.pueblacapital.gob.mx/server/rest/services/C_H_PUE/MapServer/103",
+    "reason": "Prior evidence supplied with the queue identifies this municipal route as unsuccessful; not retried because no remediable cause was recorded."
+  },
+  {
+    "url": "https://arcgisouc.aguapuebla.mx/arcgis/rest/services/Produccion/General/FeatureServer/4/query?where=1%3D1%26geometry=-98.2032596830628%2C19.0430350801074%26geometryType=esriGeometryPoint%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outFields=OBJECTID%26returnGeometry=true%26outSR=4326%26resultRecordCount=3%26f=geojson",
+    "reason": "Malformed exploratory request encoded query separators inside where and returned HTML instead of JSON; corrected with an ordinary ArcGIS GET and received a positive polygon."
+  },
+  {
+    "url": "https://sei.puebla.gob.mx/mapas/mapas",
+    "reason": "Direct request from the research host failed to connect to port 443; the official page was still reviewed through indexed first-party search results and produced no parcel endpoint."
+  },
+  {
+    "url": "https://geoportal.puebla.gob.mx/",
+    "reason": "Direct request from the research host failed to connect to port 443; the official geoportal was still reviewed through indexed first-party search results and exposed thematic/boundary content, not a verified parcel polygon endpoint."
+  },
+  {
+    "url": "https://implan.pueblacapital.gob.mx/sig/item/24-sistema-de-informacion-geografica-municipal",
+    "reason": "Current first-party page read returned 404; indexed result still identified the municipal GIS link."
+  },
+  {
+    "url": "https://datos.ran.gob.mx/conjuntoDatosPublico.php",
+    "reason": "Current indexed first-party read returned HTTP 403; search result showed social-property products, not an urban Puebla parcel vector source."
+  },
+  {
+    "url": "https://implan.pueblacapital.gob.mx/sig",
+    "reason": "Current direct request returned HTTP 404 after one bounded retry."
+  },
+  {
+    "url": "https://sigemp.implanpuebla.gob.mx/CUDapp/",
+    "reason": "Current direct request timed out after a 20-second bounded timeout and one retry; no viewer configuration was used or bypassed."
+  },
+  {
+    "url": "https://mapss.sigsa.info/server/rest/services/CATASTRO_AGUA/CATASTRO_AGUA/FeatureServer/5/query?where=1%3D1&geometry=-98.2032596830628%2C19.0430350801074&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Layer metadata returned HTTP 200 and identified a polygon zone layer, but the anonymous point parcel query returned HTTP 500 after one bounded retry; no positive parcel polygon was retained from this route."
+  },
+  {
+    "url": "https://arcgisouc.aguapuebla.mx/arcgis/rest/services/Produccion/General",
+    "reason": "Fresh metadata request used the wrong ArcGIS service path and returned HTTP 400 Invalid URL; the correct FeatureServer service path succeeded."
+  },
+  {
+    "url": "https://arcgisouc.aguapuebla.mx/arcgis/rest/services/Produccion/General/FeatureServer/4/query?where=1%3D1&geometry=-98.2032596830628%2C19.0430350801074&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=geojson",
+    "reason": "Correctly separated fresh point query timed out after a 30-second bounded timeout; one 45-second retry also timed out. Saved 2026-10-24 first-party receipt remains positive for this exact point."
   }
 ]

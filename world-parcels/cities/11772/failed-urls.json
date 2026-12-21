@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://bdc.nantong.cn:8091/estateplat-olcommon/api/v2/jszwfwModel/redirecturl",
+    "reason": "connect timeout"
+  },
+  {
+    "url": "https://www.nantong.gov.cn/ntsrmzf/ntxw/content/a96ace6c-05b3-4971-bbc5-c98c1ce22739.html",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.qidong.gov.cn/",
+    "reason": "TLS handshake failure"
+  },
+  {
+    "url": "http://www.qidong.gov.cn/",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=909",
+    "reason": "418"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap&typeId=19",
+    "reason": "418"
+  },
+  {
+    "url": "https://ntqd.jszwfw.gov.cn/jszwfw/bscx/itemlist/bszn.do?iddept_ql_inf=1132068101425001954000715001007&iddept_yw_inf=113206810142500195400071500100701&ql_kind=07&webId=52"
+  }
+]

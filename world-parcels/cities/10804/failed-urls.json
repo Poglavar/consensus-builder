@@ -1,11 +1,65 @@
 [
   {
-    "url": "https://rzjjzwfw.sd.gov.cn/kfq/project/rizhao/default/public/assets/file/%E5%8A%9E%E7%90%86%E6%96%B0%E6%88%BF%E4%B8%8D%E5%8A%A8%E4%BA%A7%E7%99%BB%E8%AE%B0%E8%AF%81%E7%A7%BB%E5%8A%A8%E7%AB%AF%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.pdf"
+    "url": "https://rzjjzwfw.sd.gov.cn/kfq/project/rizhao/default/public/assets/file/%E5%8A%9E%E7%90%86%E6%96%B0%E6%88%BF%E4%B8%8D%E5%8A%A8%E4%BA%A7%E7%99%BB%E8%AE%B0%E8%AF%81%E7%A7%BB%E5%8A%A8%E7%AB%AF%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.pdf",
+    "reason": "Queue-supplied prior failed route; no successful parcel geometry evidence and not retried without a fix."
   },
   {
-    "url": "https://www.sdcourt.gov.cn/rzlsqfy/resource/cms/article/7171657/7913535/2021111010324999092.pdf"
+    "url": "https://www.sdcourt.gov.cn/rzlsqfy/resource/cms/article/7171657/7913535/2021111010324999092.pdf",
+    "reason": "Direct fetch timed out; search snippet was used only as historical/procedure evidence and no parcel endpoint was obtained."
   },
   {
-    "url": "https://rzzwfw.sd.gov.cn/"
+    "url": "https://rzzwfw.sd.gov.cn/",
+    "reason": "Queue-supplied prior failed route; no successful parcel geometry evidence and not retried without a fix."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=10&x=851&y=404&shape=shape",
+    "reason": "400"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=12&x=3407&y=1616&shape=shape",
+    "reason": "400"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=14&x=13631&y=6466&shape=shape",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.rzsbdc.com/ysl/",
+    "reason": "timeout after 10 seconds"
+  },
+  {
+    "url": "https://www.rzsbdc.com/",
+    "reason": "timeout after 10 seconds"
+  },
+  {
+    "url": "https://www.rz.gov.cn/",
+    "reason": "DNS resolution failed"
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/xzqh/getTreeList",
+    "reason": "401"
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=10&x=851&y=395&shape=shape",
+    "reason": "HTTP 400 code 308010; initial tile variant returned no geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=12&x=3404&y=1583&shape=shape",
+    "reason": "HTTP 400 code 308010; initial tile variant returned no geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=14&x=13618&y=6334&shape=shape",
+    "reason": "HTTP 400 code 308010; initial tile variant returned no geometry."
+  },
+  {
+    "url": "https://www.rizhao.gov.cn/",
+    "reason": "TLS certificate hostname mismatch under normal verification; no certificate exception was authorized."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/style/noLogin/getList",
+    "reason": "The route returned status 1 / 信息不存在 and no layer geometry metadata."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice"
   }
 ]

@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 OWS exception reported ServiceUnavailable: Service WFS is disabled; this is a service limitation, not evidence of absent cadastral data. The official static Dacorum ZIP remained usable."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Dacorum_Borough_Council.zip",
+    "reason": "The first direct response was HTTP 302 to the publisher's signed S3 object; the ordinary public redirect-following request returned HTTP 200 and the archive was verified."
+  },
+  {
+    "url": "https://letstalk.dacorum.gov.uk/infrastructure_localplan2023/widgets/81311/faqs",
+    "reason": "First-party Dacorum infrastructure map documentation exposes proposals, settlement/borough boundaries and development areas, not a general cadastral parcel-vector source."
+  },
+  {
+    "url": "https://webapps.dacorum.gov.uk/SearchDecisionNotices/",
+    "reason": "First-party Dacorum decision-notice search exposes planning records and addresses, not a general cadastral parcel-vector source; no unsafe fields were requested or retained."
+  },
+  {
+    "url": "https://webmaps.hertfordshire.gov.uk/hertfordshire/councilinfo.htm",
+    "reason": "Hertfordshire county public webmap lists council information, settlements and administrative areas, not cadastral parcel polygons."
+  },
+  {
+    "url": "https://gisinfo.hertfordshire.gov.uk/GISdata/dldata.htm",
+    "reason": "Hertfordshire public GIS downloads checked were landscape-character and rights-of-way datasets, not cadastral parcel polygons."
+  }
+]

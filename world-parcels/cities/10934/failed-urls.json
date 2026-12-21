@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://www.shuyang.gov.cn/",
+    "reason": "TLS certificate hostname verification failed; no certificate exception was authorized and no parcel route was inspected through this URL."
+  },
+  {
+    "url": "http://www.shuyang.gov.cn/",
+    "reason": "HTTP 493 JFE deny:geo; no local parcel route exposed."
+  },
+  {
+    "url": "https://sqbdchlw.com/?qgyc=fromqgyc",
+    "reason": "Official Jiangsu portal link; HTTP 493 JFE deny:geo before viewer/API discovery."
+  },
+  {
+    "url": "http://sqbdchlw.com/?qgyc=fromqgyc",
+    "reason": "HTTP variation also returned HTTP 493 JFE deny:geo; not a new endpoint under normalized comparison."
+  },
+  {
+    "url": "https://sqbdchlw.com/",
+    "reason": "Root route returned HTTP 493 JFE deny:geo."
+  },
+  {
+    "url": "https://www.sqbdchlw.com/?qgyc=fromqgyc",
+    "reason": "Hostname does not resolve; this is not the hostname linked by the official Jiangsu portal."
+  },
+  {
+    "url": "https://zwfw.xzspj.suqian.gov.cn/sq_yzw/sq_index?checkCode=null&gotourl=null&moduleSite=321300",
+    "reason": "HTTP 493 JFE deny:geo; government-service iframe did not expose a parcel endpoint."
+  },
+  {
+    "url": "https://data.suqian.gov.cn/oportal/catalog/index?filterParam=org_code&filterParamCode=113213000143194180&page=1",
+    "reason": "HTTP 493 JFE deny:geo; no open parcel dataset could be inspected."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/suqian/map/static/staticmap/standard.html?v=2",
+    "reason": "HTTP 200 standard-map catalogue, but it exposes downloadable/raster standard maps, not parcel polygons or a feature-query service."
+  },
+  {
+    "url": "https://jiangsu.tianditu.gov.cn/staticServer/site/atlas/2025/suqianStandrad/%E6%B2%AD%E9%98%B3%E5%8E%BF/01-16%E5%BC%80%E3%80%8A%E6%B2%AD%E9%98%B3%E5%8E%BF%E5%9C%B0%E5%9B%BE%E2%80%94%E5%9F%BA%E7%A1%80%E8%A6%81%E7%B4%A0%E7%89%88%E3%80%8B%EF%BC%88%E6%9C%89%E9%82%BB%E5%8C%BA%E5%88%86%E5%8C%BA%E6%97%A0%E8%AE%BE%E8%89%B2%EF%BC%89/leaflet.html",
+    "reason": "HTTP 200 image-tile viewer; wrong data type for parcel-vector qualification."
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2",
+    "reason": "Current direct request returned HTTP 418 anti-bot response; no Shuyang parcel service was exposed."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "Hostname did not resolve from this environment; no national parcel route was established."
+  },
+  {
+    "url": "https://www.jszwfw.gov.cn/bdczt/bdcindex.html",
+    "reason": "Landing page succeeded and supplied the official Shuyang service link, but it did not itself return anonymous parcel geometry."
+  },
+  {
+    "url": "https://zrzy.jiangsu.gov.cn/sq/"
+  },
+  {
+    "url": "https://jsggzy.jszwfw.gov.cn/jyxx/003013/003013001/20260509/10986133.html"
+  },
+  {
+    "url": "https://www.ngcc.cn/dlxxzy/gjjcdlxxsjk/"
+  },
+  {
+    "url": "https://sqbdchlw.zrzy.suqian.gov.cn/api/xsdjtcx/getConfig"
+  }
+]

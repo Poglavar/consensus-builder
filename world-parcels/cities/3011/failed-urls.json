@@ -1,0 +1,78 @@
+[
+  {
+    "url": "https://monofeya.gov.eg/",
+    "reason": "Official Monufia portal timed out on a bounded GET; no regional GIS or parcel route could be inspected."
+  },
+  {
+    "url": "https://monofeya.gov.eg/HaykalTanzemy/cities/tala/achievment/disp_news.aspx?ID=970",
+    "reason": "Official Tala page timed out on a bounded GET; no city GIS or parcel endpoint was exposed."
+  },
+  {
+    "url": "https://www.esa.gov.eg/",
+    "reason": "Official cadastral custodian page was reachable, but it exposed institutional/service prose and no anonymous Tala parcel polygons."
+  },
+  {
+    "url": "https://www.esa.gov.eg/amlak.aspx",
+    "reason": "Official page confirms Monufia state-property survey/digitization work but publishes no public parcel-vector service and does not establish complete cadastre coverage."
+  },
+  {
+    "url": "https://www.esa.gov.eg/benya.aspx",
+    "reason": "National cadastral-information-system project description only; no public layer, endpoint, or polygon download."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "Digital maps require a formal paid/request workflow specifying location, layers, format, and projection; no anonymous dataset was exposed."
+  },
+  {
+    "url": "https://www.esa.gov.eg/testmap.aspx",
+    "reason": "Static directorate office map only; no cadastral viewer or parcel vector."
+  },
+  {
+    "url": "https://www.esa.gov.eg/naze3_project22.aspx",
+    "reason": "Tala-specific parcel/expropriation record and linked decision PDF, but not a reusable parcel dataset or queryable polygon service."
+  },
+  {
+    "url": "https://www.esa.gov.eg/geoportal.aspx",
+    "reason": "Official page is a geoportal information/certification page with no public map-service configuration or parcel endpoint."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services?f=pjson",
+    "reason": "Public root inventory was reachable, but no parcel layer was exposed at the root and no Tala parcel service was identified."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/GIS_2025?f=pjson",
+    "reason": "ArcGIS returned code 499 Token Required; access controls were not bypassed."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/server/rest/services/Group_GIS_2025?f=pjson",
+    "reason": "ArcGIS returned code 499 Token Required; access controls were not bypassed."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/sharing/rest/search?f=json&num=100&q=parcel",
+    "reason": "Public portal search returned zero items."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/sharing/rest/search?f=json&num=100&q=cadastral",
+    "reason": "Public portal search returned zero items."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/sharing/rest/search?f=json&num=100&q=land",
+    "reason": "Public results were generic Esri templates/tools, not a land-parcel dataset."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/sharing/rest/search?f=json&num=100&q=Tala",
+    "reason": "Public results were generic story-map templates, not a Tala dataset."
+  },
+  {
+    "url": "https://geoportal.mwri.gov.eg/portal/sharing/rest/search?f=json&num=100&q=%D8%AA%D9%84%D8%A7",
+    "reason": "Arabic public portal search returned zero items."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer?f=pjson",
+    "reason": "Live national service lists building and administrative polygon layers only; no cadastral/parcel layer."
+  },
+  {
+    "url": "https://lands.nuca.gov.eg/ar/ViewZone.aspx?ID=1476",
+    "reason": "Official NUCA offered-lot viewer returned a zone-loading error and an Alamein raster tile configuration; wrong scope and purpose for Tala cadastral parcels."
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "TLS verification failed because the official host presented a self-signed certificate; the public web fetch also timed out. No TLS bypass was used."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/about/",
+    "reason": "Public web fetch timed out; no portal configuration or dataset metadata could be inspected."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/all",
+    "reason": "Public web fetch timed out; no catalog entries could be inspected."
+  },
+  {
+    "url": "https://www.ethionsdi.gov.et/all",
+    "reason": "TLS verification failed because the alternate official host presented a self-signed certificate."
+  },
+  {
+    "url": "http://ethionsdi.gov.et/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP redirected to HTTPS; following the official WFS route was blocked by the same self-signed certificate, so no GetCapabilities response was obtained."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/ethiopian-administrative-boundary2",
+    "reason": "Direct request failed certificate validation; the search-indexed dataset is administrative boundaries rather than cadastral parcels and was excluded."
+  },
+  {
+    "url": "http://www.debremarkos.gov.et/",
+    "reason": "DNS resolution failed after bounded retries; no local site or parcel route was available."
+  },
+  {
+    "url": "http://debremarkos.gov.et/",
+    "reason": "DNS resolution failed after bounded retries; no local site or parcel route was available."
+  },
+  {
+    "url": "https://www.amhara.gov.et/"
+  },
+  {
+    "url": "https://www.amhara.gov.et/services"
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "https://www.mofed.gov.et/media/filer_public/69/f5/69f59101-e915-4142-a80b-29d335da1aff/2018_ec_budget_year_goe_federal_budget_proclamation.pdf"
+  },
+  {
+    "url": "https://www.hopr.gov.et/documents/portlet_file_entry/20181/%E1%8B%A8%E1%8A%A8%E1%89%B0%E1%88%9B%2B%E1%88%AC%E1%89%B5%2B%E1%8B%9D%E1%88%98%E1%8B%9D%E1%88%88%E1%89%A3%2B%E1%88%A8%E1%89%82%E1%89%85%2Bአዋጅ%2B.pdf/dedb22f0-3719-c9a8-ff1f-1df04f53ca8b?download=true"
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/CHCGML/A03M_1W/MapServer/0",
+    "reason": "Rejected as wrong-purpose map-sheet index even though metadata advertises polygons covering the WUP point."
+  },
+  {
+    "url": "http://land.siping.gov.cn/",
+    "reason": "Direct TLS-unrelated HTTP request failed DNS resolution after an 8-second connect timeout; no retry or access-control bypass was attempted."
+  },
+  {
+    "url": "https://land.siping.gov.cn/",
+    "reason": "Official municipal-site route timed out in the bounded web fetch; the municipal site was treated as unavailable, not as proof that Siping lacks cadastre."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/oneMapCatalogNew/queryCatalogSchemeIdByUser?catalogType=1",
+    "reason": "Current viewer JavaScript route returned HTTP 404; no login or token workaround was attempted."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/DLSQ/TuDi/MapServer?f=pjson",
+    "reason": "Catalog URL returned ArcGIS error 500, Service DLSQ/TuDi/MapServer not found. The actual jltdt/TuDi route was then inspected and identified as Raster Layer."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/CHCGML/A03M_1W/MapServer/0/query?where=1%3D1&geometry=124.392176255859%2C43.1569561169615&geometryType=esriGeometryPoint&inSR=4490&spatialRel=esriSpatialRelIntersects&outFields=FID%2CidNewMapNu%2CidMapTitle&returnGeometry=true&outSR=4326&f=pjson",
+    "reason": "Provider returned an HTML illegal-URL response. The layer was already identified from metadata as a map-sheet index, not cadastral parcels; no repeated query or bypass was attempted."
+  },
+  {
+    "url": "https://zrzy.jl.gov.cn/zwgk/tjxx/ch/",
+    "reason": "Regional official data-directory page returned HTTP 403 from the bounded web fetch; the accessible official Jilin notice and live provincial viewer were used instead."
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/static/config.js"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/menu/listAllValidMenusTree.json?flag=new"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/api/restPublicServiceController/searchPage.json"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services?f=pjson"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/CHCGML?f=pjson"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/jltdt?f=pjson"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/SDJC?f=pjson"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/WetLand?f=pjson"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/zrzyztfw?f=pjson"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/jltdt/TuDi/MapServer?f=pjson"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/jltdt/TuDi/MapServer/0?f=pjson"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/CHCGML/A03M_1W/MapServer/0?f=pjson"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/CHCGML/A03M_1W/MapServer/0/query"
+  },
+  {
+    "url": "https://z.mnr.gov.cn/"
+  },
+  {
+    "url": "https://search.ngcc.cn/dlxxzy/gjjcdlxxsjk/"
+  },
+  {
+    "url": "https://jilin.tianditu.gov.cn/arcgis/rest/services/jltdt/TuDi/MapServer/0"
+  }
+]

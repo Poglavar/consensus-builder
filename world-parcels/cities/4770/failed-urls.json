@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://ethionsdi.gov.et/",
+    "reason": "Normal TLS verification failed because the server presents a self-signed certificate; no exception or bypass used."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/api/layers/",
+    "reason": "Normal TLS verification failed; no GeoNode layer catalog response obtained."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Normal TLS verification failed; no WFS capabilities or type names obtained."
+  },
+  {
+    "url": "https://ethionsdi.gov.et/catalogue/csw?service=CSW&version=2.0.2&request=GetCapabilities",
+    "reason": "Current public web fetch could not access the HTTPS CSW endpoint; no catalog response obtained."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=parcel",
+    "reason": "Normal TLS verification failed because the host certificate chain could not be verified."
+  },
+  {
+    "url": "https://data.moa.gov.et/api/3/action/package_search?q=Mota",
+    "reason": "Normal TLS verification failed because the host certificate chain could not be verified."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?q=Mota",
+    "reason": "Current public web fetch could not access the query page; indexed catalog evidence did not show a Mota parcel dataset."
+  },
+  {
+    "url": "https://data.moa.gov.et/dataset/?_tags_limit=0&tags=parcel_v3_test",
+    "reason": "Current public web fetch timed out; indexed result was Bishoftu Town Parcel code, not Mota."
+  },
+  {
+    "url": "https://amhara.mui.gov.et/wp-json/wp/v2/search?search=Mota&per_page=100",
+    "reason": "Official search returned an empty JSON array; no Mota parcel route found."
+  },
+  {
+    "url": "https://amhara.mui.gov.et/wp-json/wp/v2/search?search=%E1%88%9E%E1%8C%A3&per_page=100",
+    "reason": "Official Amharic search returned an empty JSON array; no ሞጣ parcel route found."
+  },
+  {
+    "url": "https://eland.addiscadaster.gov.et/"
+  },
+  {
+    "url": "https://eland.adamacity.gov.et/"
+  },
+  {
+    "url": "https://amhara.gov.et/api/services"
+  },
+  {
+    "url": "https://mui.gov.et/geospatial-information/"
+  },
+  {
+    "url": "https://mui.gov.et/municipal-services-standardization-and-modernization-desk/"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.bathnes.gov.uk/request-local-authority-search",
+    "reason": "HTTP 200 but wrong purpose for parcel geometry: local land charges/search procedure, not a cadastral polygon dataset."
+  },
+  {
+    "url": "https://www.westofengland-ca.gov.uk/",
+    "reason": "HTTP 200 but regional strategy/planning/transport material; no cadastral parcel layer or regional cadastral mandate was evidenced."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "HTTP 200 exception response reports ServiceUnavailable: Service WFS is disabled; the successful official GML download remains the actionable route."
+  },
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/tech-guidance",
+    "reason": "Bounded anonymous request encountered a 302 redirect loop/max-redirection failure; GML format and CRS were independently evidenced by the downloaded archive and official guidance."
+  }
+]

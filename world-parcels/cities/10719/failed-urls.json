@@ -10,5 +10,9 @@
   },
   {
     "url": "https://apsac.ap.gov.in/gisserver/rest/services/REVENUE/cadastral_ap_cache/MapServer?f=pjson"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/andhra-pradesh/apsac/13/5931/3721.pbf",
+    "reason": "The reviewed publisher tile route is currently unavailable from this worker: a fresh qualifier made four exact-ID GET requests and all returned HTTP 504; independent direct normal-TLS GETs to the reviewed tile and its accepted neighbour also returned HTTP 504 with Gateway Timeout bodies. The real Tenali app loaded its correct source binding with freshly rebuilt production adapters, but both live tile attempts returned 504 before polygons, rendering or selection. This is an observed current gatew"
   }
 ]

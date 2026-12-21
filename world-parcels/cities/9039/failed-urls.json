@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/maharashtra/mrsac/13/5817/3623.pbf",
+    "reason": "Parcel provider is unavailable (HTTP 504)."
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/maharashtra/mrsac/{z}/{x}/{y}.pbf"
+  }
+]

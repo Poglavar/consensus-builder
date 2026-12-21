@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://gis.memphistn.gov/server/rest/services/Parcel/CERT_TAX_PARCELS/FeatureServer/0/query?where=1%3D1&geometry=%7B%22xmin%22%3A-89.96%2C%22ymin%22%3A35.07%2C%22xmax%22%3A-89.90%2C%22ymax%22%3A35.14%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPARCELID%2CPARID&returnGeometry=true&outSR=4326&resultRecordCount=3&f=json",
+    "reason": "HTTP 200 but zero features for the WGS84 envelope; the same geographic center returned polygons after querying in the service's advertised native WKID 2274."
+  },
+  {
+    "url": "https://www.assessor.shelbycountytn.gov/gis",
+    "reason": "Connection timed out after 20 seconds with one bounded retry; no access control was bypassed."
+  }
+]

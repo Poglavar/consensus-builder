@@ -1,0 +1,79 @@
+[
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/cadastre",
+    "reason": "HTTP 404; no current public parcel layer at this route."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/carte",
+    "reason": "HTTP 404; no current public cadastral map at this route."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/geoportail",
+    "reason": "HTTP 404; no current public geoportal at this route."
+  },
+  {
+    "url": "https://supabasecadastre.193.203.191.123.sslip.io/",
+    "reason": "HTTP 401 Basic Unauthorized; no credentials were used and no anonymous parcel service was established."
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-json/",
+    "reason": "HTTP 200 CMS API, but route/media inspection exposed no public parcel vector layer, WFS, ArcGIS layer or parcel download."
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services",
+    "reason": "HTTP 200 official page, but the territorial-data geoportal entry was a placeholder and no public parcel vector endpoint was exposed by its current JavaScript/configuration."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,parcel_type,province,ville,commune,quartier,avenue,territoire,collectivite,groupement,village,latitude,longitude,gps_coordinates,area_sqm&ville=ilike.*Basankusu*&limit=20",
+    "reason": "HTTP 200 with zero rows; no positive Basankusu parcel polygon. This is a bounded empty query, not an absence claim."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,parcel_type,province,ville,commune,quartier,avenue,territoire,collectivite,groupement,village,latitude,longitude,gps_coordinates,area_sqm&province=ilike.*%C3%89quateur*&or=(ville.ilike.*Basankusu*,territoire.ilike.*Basankusu*,village.ilike.*Basankusu*)&limit=10",
+    "reason": "HTTP 200 with six matches, but all were Mbandaka/Basoko-area records near 0.05N, 18.26E with TEST-* parcel numbers; wrong geographic scope for Basankusu."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,parcel_type,province,ville,commune,quartier,avenue,territoire,collectivite,groupement,village,latitude,longitude,gps_coordinates,area_sqm&province=eq.%C3%89quateur&limit=1000",
+    "reason": "HTTP 200 with 150 records, but the full observed extent was the same Mbandaka-area cluster and did not cover Basankusu."
+  },
+  {
+    "url": "https://equateur.cd/",
+    "reason": "Provincial route timed out; no usable provincial cadastral/geodata endpoint was established."
+  },
+  {
+    "url": "https://geoservices-rdc.com/",
+    "reason": "Reachable non-government site, but inspected content exposed general geoservices/mining-cadastre references and no public land-parcel polygon endpoint."
+  },
+  {
+    "url": "https://formation.gouv.cd/geoportail/",
+    "reason": "Official geoportal exposed establishments, roads/satellite/topographic layers and provincial limits, not cadastral parcels."
+  },
+  {
+    "url": "https://cami.cd/",
+    "reason": "Official mining-cadastre service; mining concessions/rights are not land cadastral parcels for this task."
+  },
+  {
+    "url": "https://services1.arcgis.com/RTK5Unh1Z71JKIiR/ArcGIS/rest/services/DRC/FeatureServer/0",
+    "reason": "Reachable ArcGIS polygon layer for administrative boundaries, not cadastral parcels."
+  },
+  {
+    "url": "https://www.data.amerigeoss.org/dataset/drc-admin-boundaries-level-2",
+    "reason": "Administrative-boundary dataset; not parcel geometry."
+  },
+  {
+    "url": "https://pharmasig.ktc.cd/admin/geography",
+    "reason": "OSM-derived health/admin geography, not a cadastral parcel dataset."
+  },
+  {
+    "url": "https://geocatalogue.africamuseum.be/geonetwork/srv/api/records/CD-CRSN-DOC1912",
+    "reason": "Historical map/catalogue record; no current parcel polygons or usable city parcel endpoint."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-content/uploads/2026/09/PROJET-PILOTE-DE-NUMERISATION-DU-CADASTRE-Horizont_260916_160028-compressed.pdf"
+  }
+]

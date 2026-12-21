@@ -1,5 +1,37 @@
 [
   {
-    "url": "https://sefaz.feiradesantana.ba.gov.br/?iptu=1&pg=servicosonline&tipo_inscricao=plantas-digitalizadas"
+    "url": "https://sefaz.feiradesantana.ba.gov.br/?iptu=1&pg=servicosonline&tipo_inscricao=plantas-digitalizadas",
+    "reason": "HTTP 200 returned the municipal SEFAZ page and iframe wrapper, but the route exposes only a document/name search, not parcel polygons or a geometry API. This is not evidence that the municipal cadastre is absent."
+  },
+  {
+    "url": "https://sefaz.feiradesantana.ba.gov.br/plantas-digitalizadas/index.php",
+    "reason": "HTTP 200 returned a name-search form only; no parcel geometry, CRS or durable parcel identity."
+  },
+  {
+    "url": "https://sefaz.feiradesantana.ba.gov.br/plantas-digitalizadas/controller.js",
+    "reason": "HTTP 200 JavaScript showed the search calls /plantas-digitalizadas/controller.php and inserts text HTML; it is a document-search controller, not a parcel polygon service."
+  },
+  {
+    "url": "https://map.geo.sei.ba.gov.br/arcgis/rest/services?f=pjson",
+    "reason": "Official SEI ArcGIS service-directory request timed out after 20 seconds; no catalog or parcel layer response was obtained."
+  },
+  {
+    "url": "https://map.geo.sei.ba.gov.br/arcgis/rest/services/servicos_sei?f=pjson",
+    "reason": "Official SEI regional folder request timed out after 20 seconds; no schema or geometry response was obtained."
+  },
+  {
+    "url": "https://geoportal.ide.ba.gov.br/geoportal/consulta",
+    "reason": "Official IDE-Bahia metadata consultation request timed out after 20 seconds; indexed first-party material was used only to establish the catalog role, not a parcel endpoint."
+  },
+  {
+    "url": "https://cadastrometadados.ide.ba.gov.br/geonetwork/srv/api/search?from=1&to=100&q=parcela",
+    "reason": "Official IDE-Bahia GeoNetwork catalog API request timed out after 20 seconds; no parcel record or service URL was obtained."
+  },
+  {
+    "url": "https://mapas.conder.ba.gov.br/arcgis/rest/services/DIRCAS/Tematico_IMOVEL_PROPRIETARIO/MapServer/0/query?f=json&where=1%3D1&geometry=-38.9712452893144%2C-12.2611235269799%2C-38.9512452893144%2C-12.2411235269799&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true",
+    "reason": "HTTP 200 returned {\"count\":0} for a 0.02-degree window around the unchanged Feira WUP point. The layer's native extent is Salvador-area, so this is a wrong-scope result, not proof of citywide absence."
+  },
+  {
+    "url": "https://mapas.conder.ba.gov.br/arcgis/rest/services/DIRCAS/Tematico_IMOVEL_PROPRIETARIO/MapServer/0/query"
   }
 ]

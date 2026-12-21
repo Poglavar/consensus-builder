@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://geoportalcat.guayaquil.gob.ec/arcgis/rest/services/Catastro_Urbano/Predios_Urbanos/MapServer/0/query?where=1%3D1&geometry=-79.97%2C-2.21%2C-79.95%2C-2.19&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+    "reason": "The 0.02-degree southwest count request timed out at the 30-second bound. A narrower southwest window was then used and returned two polygons; no repeated retry of the timed-out request."
+  },
+  {
+    "url": "https://www.datosabiertos.gob.ec/dataset/base-de-datos-de-bienes-inmuebles-catastrados",
+    "reason": "National catalogue page returned HTTP 403 to the fetcher; search result described a property database but no observed Guayaquil parcel polygon service."
+  },
+  {
+    "url": "https://sil.guayaquil.gob.ec/visores-geograficos/",
+    "reason": "Direct curl request returned HTTP 522 during this attempt; official search results still exposed the municipal viewer text and the municipal ArcGIS endpoint was independently reachable."
+  }
+]

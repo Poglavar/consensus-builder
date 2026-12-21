@@ -1,11 +1,74 @@
 [
   {
-    "url": "https://angelescity.gov.ph/"
+    "url": "https://angelescity.gov.ph/",
+    "reason": "Retained prior failed route from the queue packet; not retried because a current official home page was found at the same authority via search."
   },
   {
     "url": "https://www.angelescity.gov.ph/assets/pdf/citizen_charter/tax_fees/issuance-of-certified-true-copy-of-tax-declaration.pdf"
   },
   {
     "url": "https://www.foi.gov.ph/requests/cadastral-map-of-angeles-city-of-pampanga/"
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/testparcel1/FeatureServer/0?f=pjson",
+    "reason": "HTTP 200 HTML ArcGIS Web Adaptor Application Error: Could not access any server machines; JSON metadata unavailable."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/testparcel1/FeatureServer",
+    "reason": "Official REST directory fetch failed with a cache miss/current service access error; no JSON service response was available."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/testparcel1/FeatureServer/0/query?where=1%3D1&geometry=120.63%2C15.10%2C120.67%2C15.15&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Exact Angeles bounded probe returned HTTP 200 HTML Web Adaptor error, not GeoJSON; no count, polygon, or ID observed."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer?f=pjson",
+    "reason": "HTTP 200 HTML ArcGIS Web Adaptor Application Error: Could not access any server machines."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer",
+    "reason": "Official REST directory fetch failed with a cache miss/current service access error; no JSON service response was available."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2?f=pjson",
+    "reason": "HTTP 200 HTML ArcGIS Web Adaptor Application Error: Could not access any server machines."
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/services/PHIVOLCS/HAS_PARCELS/MapServer/WMSServer?request=GetCapabilities&service=WMS",
+    "reason": "HTTP 200 HTML ArcGIS Web Adaptor Application Error: Could not access any server machines."
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows?service=WFS&request=GetCapabilities&version=1.1.0",
+    "reason": "HTTP 401 Unauthorized; direct WFS feature access is not anonymous. Geoportal WMS metadata was reachable but its parcel extent excludes Angeles."
+  },
+  {
+    "url": "https://www.foi.gov.ph/requests/cadastral-map-of-angeles-city/"
+  },
+  {
+    "url": "https://www.pampanga.gov.ph/"
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/testparcel1/FeatureServer/0"
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/HAS_PARCELS/FeatureServer/2"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/wms"
+  },
+  {
+    "url": "https://pgas.ph/gis/Maps"
+  },
+  {
+    "url": "https://gis.clark.com.ph/cfz-locators/"
+  },
+  {
+    "url": "https://gisweb.phivolcs.dost.gov.ph/arcgis/rest/services/PHIVOLCS/testparcel1/FeatureServer/0/query"
+  },
+  {
+    "url": "https://geoserver.geoportal.gov.ph/geoserver/geoportal/ows"
+  },
+  {
+    "url": "https://pgas.ph/gis/App/GetActiveLayer"
   }
 ]

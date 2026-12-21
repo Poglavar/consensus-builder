@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://www.e.cnr.gob.sv/ClaveCatastral/",
+    "reason": "HTTP 403 Forbidden on anonymous GET. This is a concrete access failure for the CNR viewer route; no access control was bypassed."
+  },
+  {
+    "url": "https://geovisor.opamss.org.sv/server/rest/services/CNR_Capas_Base/MapServer",
+    "reason": "HTTP 200, but the current service exposes only department, district, municipality, and AMSS perimeter boundary layers; no parcel polygon layer was available at this route."
+  },
+  {
+    "url": "https://services8.arcgis.com/AamuaBHBnpGFgvGV/ArcGIS/rest/services/Mapabase/FeatureServer/1/query?where=1%3D1&geometry=-386736.0338%2C1531547.5816%2C-386536.0338%2C1531747.5816&geometryType=esriGeometryEnvelope&inSR=32617&outSR=4326&outFields=OBJECTID_1%2CCLAVECAT&returnGeometry=true&f=geojson&resultRecordCount=3",
+    "reason": "HTTP 200 with zero features at the exact WUP point window because the point lies just outside the observed service extent; not evidence of citywide absence."
+  },
+  {
+    "url": "https://services8.arcgis.com/AamuaBHBnpGFgvGV/ArcGIS/rest/services/Mapabase/FeatureServer/1/query?where=1%3D1&geometry=-390500%2C1527000%2C-390000%2C1527500&geometryType=esriGeometryEnvelope&inSR=32617&outSR=4326&outFields=OBJECTID_1%2CCLAVECAT&returnGeometry=true&f=geojson&resultRecordCount=3",
+    "reason": "HTTP 200 with zero features in one west-side bounded test window; local empty result only."
+  },
+  {
+    "url": "https://services8.arcgis.com/AamuaBHBnpGFgvGV/ArcGIS/rest/services/Mapabase/FeatureServer/1/query?where=1%3D1%26geometry=-89.1765%2C13.7173%2C-89.1745%2C13.7193%26geometryType=esriGeometryEnvelope%26inSR=4326%26spatialRel=esriSpatialRelIntersects%26outSR=4326%26outFields=CLAVECAT%26returnGeometry=true%26f=geojson%26resultRecordCount=3",
+    "reason": "Malformed retry returned the ArcGIS HTML directory; corrected request was used afterward."
+  },
+  {
+    "url": "https://services8.arcgis.com/AamuaBHBnpGFgvGV/ArcGIS/rest/services/Mapabase/FeatureServer/1/query?where=1%3D1&geometry=-89.1765%2C13.7173%2C-89.1745%2C13.7193&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=CLAVECAT&returnGeometry=true&f=geojson&resultRecordCount=3",
+    "reason": "HTTP 200 zero features in corrected WUP-area window; point lies outside APLAN extent."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/0523b890538b413fa193a9ff43e6d614/data?f=pjson",
+    "reason": "Empty item-data response; no parcel geometry or usable metadata."
+  },
+  {
+    "url": "https://geovisor.opamss.org.sv/server/rest/services/Geo_OPAMSS_Planimetria/MapServer/31/query?where=1%3D1&geometry=-89.1755135685697%2C13.7182927900234&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=cod_parcel&returnGeometry=true&f=geojson&resultRecordCount=3",
+    "reason": "HTTP 200 zero features at exact WUP point; surrounding bounded window returned parcels."
+  },
+  {
+    "url": "https://geovisor.opamss.org.sv/server/rest/services/Geo_OPAMSS_Planimetria/MapServer/31/query?where=1%3D1&geometry=-89.170%2C13.720%2C-89.168%2C13.722&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=cod_parcel&returnGeometry=true&f=geojson&resultRecordCount=3",
+    "reason": "HTTP 200 zero features in one east-side window inside published extent; local empty result only."
+  }
+]

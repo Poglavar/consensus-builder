@@ -22,5 +22,12 @@
   },
   {
     "url": "https://jharbhunaksha.jharkhand.gov.in/"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/jharkhand/jsac/15/24168/14169.pbf",
+    "reason": "403"
+  },
+  {
+    "url": "https://indianopenmaps.com/not-so-open/cadastrals/jharkhand/jsac/{z}/{x}/{y}.pbf"
   }
 ]

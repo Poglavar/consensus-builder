@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-json/wp/v2/view-config",
+    "reason": "400"
+  },
+  {
+    "url": "https://www.hautuele.cd/",
+    "reason": "Bounded HTTPS request failed DNS resolution; no provincial parcel service could be inspected at that host."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id,parcel_number,parcel_type,province,ville,commune,quartier,territoire,latitude,longitude,gps_coordinates,area_sqm&ville=ilike.*Isiro*&parcel_number=not.ilike.TEST-*&limit=100",
+    "reason": "HTTP 200 but returned 0 production/non-TEST Isiro records; the only positive rows were test fixtures and are not actionable cadastral-source evidence."
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services",
+    "reason": "HTTP 200 portal-service page, but no public parcel layer, endpoint, download, or Isiro polygon response was exposed."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/ressources/documents/projet-pilote-de-numerisation-du-cadastre",
+    "reason": "HTTP 200 documentary viewer/PDF only; no anonymous parcel-vector endpoint, layer, or polygon download was exposed."
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/api/documents?view=catalog"
+  },
+  {
+    "url": "https://backend-cadastre.193.203.191.123.sslip.io/wp-json/"
+  },
+  {
+    "url": "https://bic.cd/assets/index-BrUTiL_J.js"
+  },
+  {
+    "url": "https://bic.cd/assets/CadastralMap-CVNYyCaG.js"
+  },
+  {
+    "url": "https://www.hautuele.cd/composition/"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://servicepublic.gouv.cd/service/4671"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/catalog_config?select=config_key,config_value&is_active=eq.true"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public (ville=Isiro)"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public (ville=Isiro, parcel_number not TEST-*)"
+  },
+  {
+    "url": "https://www.researchgate.net/publication/400370809_Apport_de_la_Cartographie_Numerique_sur_la_Resolution_des_conflits_fonciers_entre_les_territoires_de_Bafwasende_et_Wamba_Rungu_et_la_ville_d%27Isiro_dans_les_Provinces_du_Haut-Uele_et_de_Tshopo_en_Repub"
+  }
+]

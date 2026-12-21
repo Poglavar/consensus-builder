@@ -1,0 +1,96 @@
+[
+  {
+    "url": "http://geoportal.capmas.gov.eg/",
+    "reason": "Timed out after 10 seconds; no current catalog or parcel layer."
+  },
+  {
+    "url": "https://geoportal.capmas.gov.eg/",
+    "reason": "Timed out; no current catalog or parcel layer."
+  },
+  {
+    "url": "https://northsinai.gov.eg/home.aspx",
+    "reason": "Timed out; HTTP portal was inspected instead."
+  },
+  {
+    "url": "http://www.northsinai.gov.eg/MainPage/DispMaps.aspx?ID=4",
+    "reason": "Raster-only Arish map record; no parcel polygons."
+  },
+  {
+    "url": "http://www.northsinai.gov.eg/areas/DocLib/elarish_Map.jpg",
+    "reason": "Raster only; no vector parcel data."
+  },
+  {
+    "url": "http://www.northsinai.gov.eg/services/RealEstateAgency/RealEstateAgency.aspx",
+    "reason": "Informational registration page; no public geometry."
+  },
+  {
+    "url": "http://www.northsinai.gov.eg/services/RealEstateAgency/rea.html",
+    "reason": "Static informational content; no parcel service."
+  },
+  {
+    "url": "https://www.esa.gov.eg/sellingmaproomdigital.aspx",
+    "reason": "Request/quotation/delivery procedure, not an anonymous endpoint."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer?f=pjson",
+    "reason": "No cadastral parcel layer."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/0/query",
+    "reason": "Building layer/failed bounded query; not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1/query",
+    "reason": "CITY polygon only; not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0",
+    "reason": "Agricultural/statistical polygons; no Arish parcel features."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/shpfile_egypt/FeatureServer/0",
+    "reason": "Administrative boundary, not parcels."
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/unplanning/FeatureServer/1",
+    "reason": "Planning polygons, not parcels."
+  },
+  {
+    "url": "https://services5.arcgis.com/BQze1FcqlULgeygv/ArcGIS/rest/services/%D9%82%D8%B7%D8%B9_%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A_view/FeatureServer",
+    "reason": "Non-government parcel-named service outside Arish extent; WKID 28191."
+  },
+  {
+    "url": "https://services5.arcgis.com/BQze1FcqlULgeygv/ArcGIS/rest/services/%D9%82%D8%B7%D8%B9_%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A_view/FeatureServer/0/query",
+    "reason": "Arish bbox count 0."
+  },
+  {
+    "url": "http://www.northsinai.gov.eg/home.aspx"
+  },
+  {
+    "url": "http://www.northsinai.gov.eg/MainPage/AllMaps.aspx"
+  },
+  {
+    "url": "https://www.esa.gov.eg/files/geo/Egyptian%20National%20Cadaster%20Information%20Systems.pdf"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1/query?where=1%3D1&geometry=33.8091185221747%2C31.1347031486485&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Map/FeatureServer/1/query?where=1%3D1&geometry=33.70%2C31.05%2C33.92%2C31.25&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/AREA_AGRI/FeatureServer/0/query?where=1%3D1&geometry=33.70%2C31.05%2C33.92%2C31.25&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/shpfile_egypt/FeatureServer/0/query?where=1%3D1&geometry=33.70%2C31.05%2C33.92%2C31.25&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json"
+  },
+  {
+    "url": "https://www.egis.idsc.gov.eg/server/rest/services/Hosted/unplanning/FeatureServer/1/query?where=1%3D1&geometry=33.70%2C31.05%2C33.92%2C31.25&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json"
+  },
+  {
+    "url": "https://services5.arcgis.com/BQze1FcqlULgeygv/ArcGIS/rest/services/%D9%82%D8%B7%D8%B9_%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A_view/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://services5.arcgis.com/BQze1FcqlULgeygv/ArcGIS/rest/services/%D9%82%D8%B7%D8%B9_%D8%A7%D9%84%D8%A7%D8%B1%D8%A7%D8%B6%D9%8A_view/FeatureServer/0/query?where=1%3D1&geometry=33.70%2C31.05%2C33.92%2C31.25&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json"
+  }
+]

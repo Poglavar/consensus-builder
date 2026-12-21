@@ -11,9 +11,51 @@
     "url": "https://orenmfc.orb.ru/services/departments/upravlenie-federalnoj-sluzhby-gosudarstvennoy-registracii-kadastra-i-kartografii-po-orenburgskoy-oblasti-rosreestr-i-filial-fgbu-fkp-rosreestra-po-orenburgskoy-oblasti-kadastrovaya-palata/gosudarstvennaya-usluga-po-gosudarstvennomu-kadastrovomu-uchetu-nedvizhimogo-imushchestva-i-ili-gosudarstvennoy-registratsii-prav-na-nedvizhimoe-imushchestvo-i-sdelok-s-nim/"
   },
   {
-    "url": "https://www.rkc56.ru/attach/orenburg/docs/Pisma_Rosreestra/2025/Pismo-Rosreestra-ot-13.12.2024-N06-02428_24_.pdf"
+    "url": "https://www.rkc56.ru/attach/orenburg/docs/Pisma_Rosreestra/2025/Pismo-Rosreestra-ot-13.12.2024-N06-02428_24_.pdf",
+    "reason": "Supplied prior route; not retried in this run."
   },
   {
-    "url": "https://56.rosreestr.gov.ru/"
+    "url": "https://56.rosreestr.gov.ru/",
+    "reason": "Supplied prior route; not retried in this run."
+  },
+  {
+    "url": "https://orenmfc.orb.ru/services/departments/upravlenie-federalnoj-sluzhby-gosudarstvennoy-registratsii-kadastra-i-kartografii-po-orenburgskoy-oblasti-rosreestr-i-filial-fgbu-fkp-rosreestra-po-orenburgskoy-oblasti-kadastrovaya-palata/gosudarstvennaya-usluga-po-gosudarstvennomu-kadastrovomu-uchetu-nedvizhimogo-imushchestva-i-ili-gosudarstvennoy-registratsii-prav-na-nedvizhimoe-imushchestvo-i-sdelok-s-nim/",
+    "reason": "Supplied prior route; not retried in this run."
+  },
+  {
+    "url": "https://geois.orb.ru/",
+    "reason": "Official regional GIS OGD root returned HTTP 403 to bounded anonymous fetch."
+  },
+  {
+    "url": "https://geois.orb.ru/informationsystems/gis-ogd",
+    "reason": "Official regional GIS OGD page returned HTTP 403 to bounded anonymous fetch."
+  },
+  {
+    "url": "https://geois.orb.ru/gis-ogd-orenburgskoj-oblasti",
+    "reason": "Official regional GIS OGD page could be discovered in search but returned HTTP 403 when opened; no viewer configuration was obtained."
+  },
+  {
+    "url": "https://orenburg.ru/",
+    "reason": "Municipal site returned HTTP 403 to bounded anonymous fetch."
+  },
+  {
+    "url": "https://www.orenburg.ru/",
+    "reason": "TLS verification failed because the host presented a self-signed certificate; TLS verification was not disabled or bypassed."
+  },
+  {
+    "url": "https://geoportal.orb.ru/",
+    "reason": "DNS resolution failure; no portal response."
+  },
+  {
+    "url": "https://portal.gisogd.orb.ru/",
+    "reason": "DNS resolution failure; no portal response."
+  },
+  {
+    "url": "https://nspd.gov.ru/map",
+    "reason": "Current bounded anonymous request timed out; no viewer HTML or parcel geometry was obtained."
+  },
+  {
+    "url": "https://kk.reestr54.ru/orenburgskaya-oblast/",
+    "reason": "West point JSON POST returned HTTP 200 with badresponse 'Объект не найден либо сервис Росреестра не доступен.' and no parcel geometry; point miss only."
   }
 ]

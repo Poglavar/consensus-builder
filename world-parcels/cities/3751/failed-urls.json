@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download/Wyre_Forest_District_Council.zip",
+    "reason": "Initial ordinary no-cookie GET returned HTTP 302 to the same path and no archive; the ordinary anonymous session/bootstrap retry succeeded with HTTP 200 ZIP."
+  },
+  {
+    "url": "https://inspire.landregistry.gov.uk/inspire/ows?service=WFS&request=GetCapabilities&version=2.0.0",
+    "reason": "HTTP 200 XML exception reported ServiceUnavailable: Service WFS is disabled. This is an access/service limitation, not evidence of absent cadastral data."
+  },
+  {
+    "url": "https://radish.wyreforestdc.gov.uk/home/mapping.aspx",
+    "reason": "HTTP 200 first-party service map; current linked layers are planning and municipal services, not general cadastral parcel vectors."
+  },
+  {
+    "url": "https://www.wyreforestdc.gov.uk/planning-and-buildings/planning-policy/wyre-forest-district-local-plan-2016-2036/",
+    "reason": "HTTP 200 planning/local-plan route; land allocations and designations are wrong-purpose for cadastral parcel geometry."
+  },
+  {
+    "url": "https://www.worcestershire.gov.uk/council-services/business/digital-worcestershire/geographic-information-system-maps",
+    "reason": "HTTP 200 county GIS inventory; no general cadastral parcel-vector layer was exposed, and the regional authority is not the cadastral custodian for this source."
+  },
+  {
+    "url": "https://gis.worcestershire.gov.uk/wccgisonline/maps.aspx?l=18",
+    "reason": "HTTP 200 county public-service viewer; no cadastral parcel layer was exposed."
+  }
+]

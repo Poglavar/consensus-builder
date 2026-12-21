@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://plagis.plateaustate.gov.ng/login",
+    "reason": "404"
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/register",
+    "reason": "404"
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/dashboard",
+    "reason": "404"
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/map",
+    "reason": "404"
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/portal",
+    "reason": "404"
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/gis",
+    "reason": "404"
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/viewer",
+    "reason": "404"
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/api",
+    "reason": "404"
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/webgis",
+    "reason": "404"
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/property-search",
+    "reason": "404"
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/cadastral",
+    "reason": "404"
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/parcels",
+    "reason": "404"
+  },
+  {
+    "url": "https://mangulga.com.ng/departments-agencies/",
+    "reason": "DNS failure"
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/document/rates/Cadastral-Zones.pdf",
+    "reason": "200 but not a parcel dataset: Greater Jos zone/fee reference only, no Mangu geometry or IDs."
+  },
+  {
+    "url": "https://osgof.gov.ng/cadastral-legal-surveys/",
+    "reason": "200 but mandate/procedure prose only; no public parcel vector response."
+  },
+  {
+    "url": "https://osgof.gov.ng/cartography-geography-information-systems-gis/",
+    "reason": "200 but service/contact page only; no public parcel vector response."
+  },
+  {
+    "url": "https://osgof.gov.ng/services/",
+    "reason": "200 but request-for-service page only; no anonymous parcel vector response."
+  },
+  {
+    "url": "https://plagis.plateaustate.gov.ng/{login,register,dashboard,map,portal,gis,viewer,api,webgis,property-search,cadastral,parcels}",
+    "reason": "404"
+  }
+]

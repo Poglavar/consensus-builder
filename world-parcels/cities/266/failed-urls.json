@@ -1,0 +1,109 @@
+[
+  {
+    "url": "https://nipp.katastar.gov.mk/",
+    "reason": "TLS connection timed out after the bounded 8-second connect timeout; no portal configuration or parcel service response."
+  },
+  {
+    "url": "https://nipp.katastar.gov.mk/en/",
+    "reason": "TLS connection timed out; no public parcel service response."
+  },
+  {
+    "url": "https://nipp.katastar.gov.mk/geoportal/catalog/main/home.page",
+    "reason": "TLS connection timed out; no public parcel service response."
+  },
+  {
+    "url": "http://nipp.katastar.gov.mk/",
+    "reason": "Plain-HTTP fallback did not complete within the bounded command timeout; no response was captured and no TLS/access-control bypass was attempted."
+  },
+  {
+    "url": "https://nipp2.katastar.gov.mk:5003/geonipp/",
+    "reason": "TLS connection timed out; no public portal configuration or parcel service response."
+  },
+  {
+    "url": "https://ossp.katastar.gov.mk/OSSP/",
+    "reason": "TLS connection timed out; no public parcel response."
+  },
+  {
+    "url": "https://ikat.katastar.gov.mk/",
+    "reason": "TLS connection timed out; no public parcel response."
+  },
+  {
+    "url": "https://www.katastar.gov.mk/",
+    "reason": "TLS connection timed out from the research environment; official indexed material was used only for agency/service context."
+  },
+  {
+    "url": "https://www.katastar.gov.mk/en/",
+    "reason": "TLS connection timed out; no portal configuration or parcel response."
+  },
+  {
+    "url": "https://gis.katastar.gov.mk/",
+    "reason": "Host did not resolve; no public parcel response."
+  },
+  {
+    "url": "http://starportal.skopje.gov.mk/DesktopDefault.aspx?tabid=738&tabindex=0",
+    "reason": "HTTP redirected to HTTPS, whose certificate was expired; TLS verification was not disabled and no exception was authorized."
+  },
+  {
+    "url": "https://starportal.skopje.gov.mk/DesktopDefault.aspx?tabid=738&tabindex=0",
+    "reason": "TLS certificate expired; no exception was authorized. Indexed official page content was inspected through search results and no parcel vector service was listed."
+  },
+  {
+    "url": "https://gis.centar.gov.mk/geoserver/opstina_centar/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=opstina_centar%3Akatastarski_parceli",
+    "reason": "HTTP 400: GeoServer could not find this type in WFS; the cadastral-named layer is not an advertised WFS feature type."
+  },
+  {
+    "url": "https://gis.centar.gov.mk/geoserver/opstina_centar/ows?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=opstina_centar%3Akatastarski_objekti",
+    "reason": "HTTP 400: GeoServer could not find this type in WFS; no cadastral-object feature type was exposed."
+  },
+  {
+    "url": "https://e-uslugi.katastar.gov.mk/",
+    "reason": "TLS connection timed out; no anonymous parcel-vector route was exposed."
+  },
+  {
+    "url": "https://urbanizam.katastar.gov.mk/",
+    "reason": "TLS connection timed out; the documented service is the professional graphical register for construction/urban-planning land, not an anonymous cadastral parcel vector source."
+  },
+  {
+    "url": "https://address.katastar.gov.mk/AKNRegistar",
+    "reason": "TLS connection timed out; address registry route, not an observed cadastral polygon service."
+  },
+  {
+    "url": "https://gisportal.skopje.gov.mk/arcgis/rest/services/OUT/StaraCarsijaWGS/FeatureServer/3",
+    "reason": "Prior saved probe did not capture a response; the current retry succeeded against this same endpoint and established the candidate source."
+  },
+  {
+    "url": "https://gis.centar.gov.mk/geoserver/opstina_centar/ows",
+    "reason": "Saved prior probe did not establish a usable cadastral polygon response; current Centar WFS checks also exposed no cadastral parcel feature type."
+  },
+  {
+    "url": "https://portal.app.gov.mk/arcgis/rest/services/APP/Servis_za_opsti_podatoci_od_AKNnew/MapServer",
+    "reason": "Saved prior probe did not establish a usable parcel polygon route; the current APP route checked only cadastral-municipality boundaries."
+  },
+  {
+    "url": "https://gis.centar.gov.mk/geoserver/opstina_centar/wms",
+    "reason": "Saved prior probe did not establish a usable cadastral polygon response; the current Centar WFS checks also exposed no cadastral parcel feature type."
+  },
+  {
+    "url": "https://gisportal.skopje.gov.mk/arcgis/rest/services?f=pjson"
+  },
+  {
+    "url": "https://ossp.katastar.gov.mk/OSSP/OL4JSFProxy/parceli_ko?LAYERS=PARCELI_KO%3APARCELI_INFO&TRANSPARENT=TRUE&FORMAT=image%2Fpng&WIDTH=64&HEIGHT=64&TILED=true&RESIZE=resize&GRIDSET=MSCS6316&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG%3A6316&BBOX=7541000,4649000,7541100,4649100",
+    "reason": "TLS connection timed out after bounded 8-second connect timeout; no WMS response or polygon service response."
+  },
+  {
+    "url": "https://aerodrom.ins.com.mk/geoserver/opstina_aerodrom/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=opstina_aerodrom%3Akatastarski_parceli",
+    "reason": "HTTP 400: GeoServer could not find type opstina_aerodrom:katastarski_parceli; the WMS cadastral-parcel layer is not exposed as this WFS feature type."
+  },
+  {
+    "url": "https://aerodrom.ins.com.mk/geoserver/opstina_aerodrom/wms?service=WMS&request=GetCapabilities&version=1.3.0",
+    "reason": "WMS capabilities were reachable and advertised katastarski_parceli as a map layer, but WMS provides raster map output here; no anonymous polygon feature route was established."
+  },
+  {
+    "url": "https://aerodrom.ins.com.mk/geoserver/opstina_aerodrom/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=opstina_aerodrom%3Amikro_gradezni_parceli",
+    "reason": "The feature type is exposed, but its schema is planning/building land: mikro_gradezna_parcela_id, klasa_namena, max_visina, katnost, parking_mesta and building-intensity fields. It is not the cadastral parcel source required here."
+  },
+  {
+    "url": "https://gisportal.skopje.gov.mk/arcgis/rest/services/OUT/StaraCarsijaWGS/FeatureServer/3/query?where=1%3D1&geometry=21.4316245746407%2C41.9986248004842&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID&returnGeometry=true&outSR=32634&f=geojson&resultRecordCount=3",
+    "reason": "HTTP 200 with zero features at the exact WUP point; bounded map-extent miss, not an access failure and not evidence of citywide absence."
+  }
+]

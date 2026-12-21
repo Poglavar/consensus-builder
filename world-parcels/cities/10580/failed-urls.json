@@ -1,5 +1,38 @@
 [
   {
-    "url": "https://www.bhsbdcdjzx.com/"
+    "url": "https://www.bhsbdcdjzx.com/",
+    "reason": "Retained prior evidence recorded this URL as unsuccessful. Current recheck on 2026-10-21 returned HTTP 200, but only an authenticated/identity-bound registration workflow and no anonymous parcel geometry."
+  },
+  {
+    "url": "https://www.bhsbdcdjzx.com/Content/%E5%8C%97%E6%B5%B7%E5%B8%82%E4%B8%8D%E5%8A%A8%E4%BA%A7%E7%BB%BC%E5%90%88%E6%9C%8D%E5%8A%A1%E5%B9%B3%E5%8F%B0%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf",
+    "reason": "Official manual route timed out in the web access route; no request was retried because the live HTML/JavaScript already showed the certificate workflow and the positive parcel source was found elsewhere."
+  },
+  {
+    "url": "http://180.141.91.32:9000/",
+    "reason": "Registry page's data-support link timed out on anonymous connection; not a public parcel service was established."
+  },
+  {
+    "url": "https://www.beihai.gov.cn/xxgkbm/bhszrzyj/ztzl_26/ghgl/ghgs/",
+    "reason": "HTTPS certificate validation failed because the server certificate was expired; the HTTP route was reachable and contained planning announcements only. TLS verification was not disabled."
+  },
+  {
+    "url": "http://bh.data.gxzf.gov.cn/",
+    "reason": "Historical official Beihai open-data portal timed out with no response."
+  },
+  {
+    "url": "https://bh.data.gxzf.gov.cn/",
+    "reason": "HTTPS variant of the historical official Beihai open-data portal timed out at connection."
+  },
+  {
+    "url": "https://www.webmap.cn/",
+    "reason": "National catalog root timed out in the web access route; the indexed catalog route was still checked and produced no separate Beihai parcel source."
+  },
+  {
+    "url": "https://guangxi.tianditu.gov.cn/",
+    "reason": "Web access route timed out once; a direct current GET then returned HTTP 200 and exposed the current JavaScript/configuration, so this was not treated as a blocker."
+  },
+  {
+    "url": "https://guangxi.tianditu.gov.cn/assets/onlineMap-91e306c4.js",
+    "reason": "One bounded download timed out after a large partial response; the required layer-tree and GIS configuration assets were retrieved and the public catalog/query routes were usable."
   }
 ]

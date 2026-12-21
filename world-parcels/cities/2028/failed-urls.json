@@ -1,0 +1,81 @@
+[
+  {
+    "url": "https://www.liracity.go.ug/",
+    "reason": "Official city site was a civic/information route; no public cadastral parcel layer or download was exposed."
+  },
+  {
+    "url": "https://www.liracity.go.ug/downloads",
+    "reason": "Official downloads route exposed city plans/budgets and public documents, not parcel polygons or a GIS service."
+  },
+  {
+    "url": "https://www.liracity.go.ug/about-lira",
+    "reason": "Official city context page confirms Lango/Lira geography but exposes no cadastral geometry."
+  },
+  {
+    "url": "https://www.lira.go.ug/land-management-and-registration",
+    "reason": "Official district land-service page exposed no anonymous parcel polygon endpoint or download."
+  },
+  {
+    "url": "https://mlhud.go.ug/lands-managment/department-of-surveys-and-mapping/",
+    "reason": "Official national survey/mapping mandate and fee/procedure page; no anonymous parcel geometry."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/parcel-searchfilter",
+    "reason": "Official Lira-coded POST probe timed out twice; no response body or geometry."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/parcel-search",
+    "reason": "Official Lira-coded exact probe timed out; no response body or geometry."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-boudaries",
+    "reason": "HTTP 500 Internal server error; no geometry."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-commune",
+    "reason": "Timed out without a response; no geometry."
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/localites",
+    "reason": "HTTP 200 empty array; no parcel feature or polygon."
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/",
+    "reason": "HTTP 403 at the GeoServer root; no public service metadata."
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; configured public WFS path unavailable."
+  },
+  {
+    "url": "https://gis.mlhud.go.ug/geoserver/portal/wfs?service=WFS&request=GetCapabilities",
+    "reason": "HTTP 404; configured workspace WFS path unavailable."
+  },
+  {
+    "url": "https://www.arcgis.com/apps/instant/portfolio/index.html?appid=d16559649b3944ea86bbff5a17c0adaf",
+    "reason": "Readable public Lira GIS portfolio, but its actual layers concern informal-settlement services and infrastructure, not cadastral parcels; excluded."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Lira%20parcel",
+    "reason": "Public catalog search returned no result."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=100&q=Lira%20cadastral",
+    "reason": "Public catalog search returned one unrelated child-assessment service, not Lira cadastral parcels; excluded."
+  },
+  {
+    "url": "https://ugnlis.mlhud.go.ug/"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/getDictionary?category=caddistrict"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/getDictionary?category=cadcounty"
+  },
+  {
+    "url": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/getDictionary?category=cadmunitowncity"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/d16559649b3944ea86bbff5a17c0adaf/data?f=json"
+  }
+]

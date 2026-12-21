@@ -1,0 +1,78 @@
+[
+  {
+    "url": "https://mpwr.gov.so/citizen-services/",
+    "reason": "Official cadastral-registration service page was reachable but exposed no public parcel polygons or service endpoint."
+  },
+  {
+    "url": "https://mpwr.gov.so/services/",
+    "reason": "Official service page was reachable but exposed no public parcel polygons or service endpoint."
+  },
+  {
+    "url": "https://mopw.sw.so/wp-content/uploads/2024/04/Urban-Land-Law-English_FINAL-Approved.pdf",
+    "reason": "Official South West registry procedure, but no downloadable/queryable parcel geometry."
+  },
+  {
+    "url": "https://www.moilgr.sw.so/category/trending/",
+    "reason": "Official local-government route documents Burhkaba council activity but exposes no parcel dataset."
+  },
+  {
+    "url": "https://buurhakaba.com/",
+    "reason": "TLS connection failed with OpenSSL SSL_ERROR_SYSCALL; no bypass or repeated retry used."
+  },
+  {
+    "url": "https://geonetwork.faoswalim.org/",
+    "reason": "Legacy FAO SWALIM GeoNetwork hostname did not resolve; current SoDMA catalog was checked instead."
+  },
+  {
+    "url": "https://sodma-dev.okfn.org/api/3/action/package_search?q=parcel&rows=100",
+    "reason": "Official SoDMA CKAN API returned count=0."
+  },
+  {
+    "url": "https://sodma-dev.okfn.org/api/3/action/package_search?q=cadastral&rows=100",
+    "reason": "Official SoDMA CKAN API returned count=0."
+  },
+  {
+    "url": "https://sodma-dev.okfn.org/api/3/action/package_search?q=land&rows=100",
+    "reason": "Returned thematic land datasets only; no cadastral parcel source."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Buurhakaba%20parcel&num=100&f=json",
+    "reason": "Public ArcGIS catalog returned total=0."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Baidoa%20parcel&num=100&f=json",
+    "reason": "Nearest regional-capital catalog search returned total=0."
+  },
+  {
+    "url": "https://www.somalia-municipality-risk-dashboard.com/api/municipalities/",
+    "reason": "Current public municipality catalog has no Buurhakaba entry."
+  },
+  {
+    "url": "https://www.somalia-municipality-risk-dashboard.com/api/landparcels/?municipality=Buurhakaba",
+    "reason": "Parameter ignored; response contains only Mogadishu MOG/* polygons, outside the city."
+  },
+  {
+    "url": "https://www.somalia-municipality-risk-dashboard.com/api/landparcels/?bbox=44.0687868810854,2.78649705204587,44.0887868810854,2.80649705204587",
+    "reason": "Exact WUP-point-centered request returned the same seven Mogadishu polygons; no Buurhakaba intersection."
+  },
+  {
+    "url": "https://www.somalia-municipality-risk-dashboard.com/api/landparcels/?bbox=44.0487868810854,2.78649705204587,44.0687868810854,2.80649705204587",
+    "reason": "West adjacent request returned the same seven Mogadishu polygons; no Buurhakaba intersection."
+  },
+  {
+    "url": "https://www.somalia-municipality-risk-dashboard.com/api/landparcels/?bbox=44.0887868810854,2.78649705204587,44.1087868810854,2.80649705204587",
+    "reason": "East adjacent request returned the same seven Mogadishu polygons; no Buurhakaba intersection."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?q=Somalia%20parcel&num=100&f=json"
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/3501ab5b7b6849299ac3473eee72c0a2/data?f=json"
+  },
+  {
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Land_Ownership/FeatureServer?f=pjson"
+  },
+  {
+    "url": "https://www.somalia-municipality-risk-dashboard.com/api/landparcels/"
+  }
+]

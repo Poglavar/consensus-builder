@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://gs.geoportal.cm/geoserver/cameroon/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "DNS failure: Could not resolve host gs.geoportal.cm; no parcel-layer capabilities could be inspected."
+  },
+  {
+    "url": "https://api.geoportal.cam/api/v1/datasets",
+    "reason": "HTTP 200 catalog response, but no cadastral or parcel dataset was listed; only non-parcel national layers were available."
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/search_logement?commune_id=143&type_logement=parcelle_securisees&parcelles_info=tf&realisation_parcelles_securisees=false",
+    "reason": "HTTP 200 with zero secure-parcel records for Kaélé's TF filter; bounded zero is not citywide absence."
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/search_logement?commune_id=143&type_logement=parcelle_securisees&parcelles_info=arret_municipal&realisation_parcelles_securisees=false",
+    "reason": "HTTP 200 with zero secure-parcel records for Kaélé's municipal-order filter; bounded zero is not citywide absence."
+  },
+  {
+    "url": "https://cadastrenkam.cloud/",
+    "reason": "HTTP 200 landing page, but the advertised service is explicitly the Nkam departmental cadastre, not Kaélé/Mayo-Kani, and no public parcel read was exposed."
+  },
+  {
+    "url": "https://registrefoncier237.com/verify",
+    "reason": "Independent user-submitted land-verification registry, not a first-party MINDCAF cadastral parcel source; excluded without requesting titleholder or owner data."
+  },
+  {
+    "url": "https://www.minhdu.gov.cm/sigwebminhdu/public/index.php/home"
+  },
+  {
+    "url": "https://minat.gov.cm/presentation/carte-des-regions/extreme-nord/"
+  },
+  {
+    "url": "https://www.mindcaf.gov.cm/fr/"
+  }
+]

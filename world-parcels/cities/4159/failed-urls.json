@@ -1,0 +1,55 @@
+[
+  {
+    "url": "https://bic.cd/cadastral-map",
+    "reason": "Current route returned the application shell but the viewer requires authentication; no anonymous parcel polygon was accessible."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cprovince%2Cland_district%2Cville%2Ccommune%2Cquartier%2Clatitude%2Clongitude%2Cgps_coordinates%2Cparcel_type&limit=1",
+    "reason": "HTTP 400: guessed field land_district does not exist; the request was corrected using exact fields from the successful viewer-backed query."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/",
+    "reason": "HTTP 401 on anonymous REST metadata/OpenAPI route; no credentials were used and the table-specific public route was tested instead."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cprovince%2Cville%2Ccommune%2Cquartier%2Cavenue%2Clatitude%2Clongitude%2Cgps_coordinates%2Cparcel_type&province=eq.Kasa%C3%AF&ville=ilike.*Luebo*&limit=50",
+    "reason": "HTTP 200 with zero rows for the bounded Luebo city-name probe."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cprovince%2Cville%2Ccommune%2Cquartier%2Cgps_coordinates%2Cparcel_type&province=eq.Kasa%C3%AF&parcel_number=not.ilike.TEST-*&limit=100",
+    "reason": "HTTP 200 with zero non-TEST rows in Kasaï; the only returned Kasaï records were synthetic Tshikapa test rows."
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public"
+  },
+  {
+    "url": "https://www.anat.gouv.cd/services"
+  },
+  {
+    "url": "https://affairesfoncieres.gouv.cd/secretariat/circonscriptions"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/"
+  },
+  {
+    "url": "https://www.affairesfoncieres.gouv.cd/services-fonciers/demandes"
+  },
+  {
+    "url": "https://amenagement.gouv.cd/sgat/"
+  },
+  {
+    "url": "https://bic.cd/"
+  },
+  {
+    "url": "https://bic.cd/assets/ParcelMapPreview-Chmub5Jm.js"
+  },
+  {
+    "url": "https://bic.cd/assets/useCadastralSearch-fzT-9fk4.js"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cprovince%2Cville%2Ccommune%2Cquartier%2Cavenue%2Clatitude%2Clongitude%2Cgps_coordinates%2Cparcel_type&limit=1"
+  },
+  {
+    "url": "https://vqrcggcqgnkanngqhcga.supabase.co/rest/v1/cadastral_parcels_public?select=id%2Cparcel_number%2Cprovince%2Cville%2Ccommune%2Cquartier%2Cavenue%2Clatitude%2Clongitude%2Cgps_coordinates%2Cparcel_type&province=eq.Kasa%C3%AF&limit=1000"
+  }
+]

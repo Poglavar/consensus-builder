@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://use-land-property-data.service.gov.uk/datasets/inspire/download",
+    "reason": "Direct anonymous GET returned HTTP 302 to the identical path; no archive response was returned on that direct route. The current ?back=true catalogue and ordinary session-cookie flow succeeded."
+  },
+  {
+    "url": "https://opendata.wigan.gov.uk/api/3/action/package_search?q=Wigan%20Council%20Ownership&rows=10",
+    "reason": "HTTP 404; Wigan Open Data is an ArcGIS Hub portal rather than a CKAN API. The official ArcGIS REST search/service route was then used."
+  }
+]
