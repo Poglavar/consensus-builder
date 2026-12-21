@@ -84,12 +84,7 @@
       "idPattern": "^[0-9]{11}$",
       "idPrefix": "ML-NINACAD-",
       "outFields": [
-        "ninacad",
-        "uoid",
-        "numeroparc",
-        "section",
-        "surface",
-        "perimetre"
+        "ninacad"
       ],
       "pageSize": 500,
       "maxFeatures": 10000,
@@ -106,7 +101,15 @@
       "licenceUrl": "https://ninacad.sprdf.ml/",
       "catalogueUrl": "https://ninacad.sprdf.ml/",
       "attribution": "SPRDF / NINACAD cadastral parcels; adapted to WGS84. See publisher conditions.",
-      "parcelNumberField": "numeroparc"
+      "geometryField": "geom",
+      "requestProperties": true,
+      "metricSridByCity": {
+        "bamako": 32629
+      },
+      "cityScopes": {
+        "segou": "Fresh initial qualification on 2026-10-20: 3 bounded public parcel polygons passed repeated exact native-ID reads with unchanged geometry. This is not citywide completeness, survey accuracy, legal title, verified coordinate alignment, currentness or reuse permission.",
+        "sikasso": "Fresh initial qualification on 2026-10-20: 3 bounded public parcel polygons passed repeated exact native-ID reads with unchanged geometry. This is not citywide completeness, survey accuracy, legal title, verified coordinate alignment, currentness or reuse permission."
+      }
     }
   ]
 }

@@ -1,14 +1,86 @@
 [
   {
-    "url": "https://efard.kplr.gkp.pk/"
+    "url": "https://efard.kplr.gkp.pk/",
+    "reason": "Current page loads, but it requires account registration/biometric workflow for ownership records and exposes no anonymous parcel polygon service."
   },
   {
-    "url": "https://urbanpolicyunit.gkp.pk/wp-content/uploads/2025/05/4.-Charsadda-City-Final-Master-Plan-2024-2042.pdf"
+    "url": "https://urbanpolicyunit.gkp.pk/wp-content/uploads/2025/05/4.-Charsadda-City-Final-Master-Plan-2024-2042.pdf",
+    "reason": "Current document is a city master plan with raster/satellite land-use mapping, not a public cadastral parcel vector service."
   },
   {
-    "url": "https://unhabitat.org.pk/digitization-of-land-records/"
+    "url": "https://unhabitat.org.pk/digitization-of-land-records/",
+    "reason": "Current historical project page confirms a Charsadda GIS/land-record pilot but exposes no current public polygon endpoint or download."
   },
   {
-    "url": "https://sdlr.kp.gov.pk/"
+    "url": "https://sdlr.kp.gov.pk/",
+    "reason": "Current public site describes merged-district settlement/digitization and exposes no Charsadda parcel layer; authenticated progress/dashboard routes were not usable anonymously."
+  },
+  {
+    "url": "https://kplr.gkp.pk/SearchLandRecord",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/progress",
+    "reason": "HTTP 200 final page was Auth/Login content; no public geometry."
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/tabform",
+    "reason": "HTTP 200 final page was Auth/Login content; no public geometry."
+  },
+  {
+    "url": "https://sdlr.kp.gov.pk/dashboard",
+    "reason": "HTTP 200 final page was Auth/Login content; no public geometry."
+  },
+  {
+    "url": "https://charsadda.kp.gov.pk/",
+    "reason": "Official district portal loaded, but the current page/API exposes general content only and no public cadastral parcel service."
+  },
+  {
+    "url": "https://kplr.gkp.pk/",
+    "reason": "Current SDC/appointment portal loaded, but no anonymous parcel geometry or public cadastral layer was exposed."
+  },
+  {
+    "url": "https://kplr.gkp.pk/SDCCenters",
+    "reason": "Current Charsadda-area SDC listing is an appointment/centre directory, not a parcel polygon service."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/computerization-of-land-record-in-18-districts/",
+    "reason": "Official Phase-II land-record scope page, not a parcel geometry endpoint."
+  },
+  {
+    "url": "https://revenue.kp.gov.pk/director-land-record/",
+    "reason": "Official Directorate custody/GIS-responsibility page, not a public parcel geometry endpoint."
+  },
+  {
+    "url": "https://pndkp.gov.pk/gis-hub/",
+    "reason": "Official planning GIS Hub mission page; no public cadastral layer or service endpoint."
+  },
+  {
+    "url": "https://kpboit.gov.pk/digital-mapping-of-kp-districts/",
+    "reason": "Official KP district/division listing, not a cadastral parcel service."
+  },
+  {
+    "url": "https://lubca.gkp.pk/downloads/",
+    "reason": "Official planning/building-control and master-plan downloads, not a parcel-vector service."
+  },
+  {
+    "url": "https://urbanpolicyunit.gkp.pk/documents/1629/",
+    "reason": "Official master-plan document index, not a parcel-vector service."
+  },
+  {
+    "url": "https://urbanpolicyunit.gkp.pk/wp-content/uploads/2025/04/DLUP-Charsadda.pdf",
+    "reason": "Official district land-use plan, not an exposed cadastral parcel-vector dataset."
+  },
+  {
+    "url": "https://www.surveyofpakistan.gov.pk/",
+    "reason": "National mapping authority product/service page; no anonymous Charsadda parcel layer or download."
+  },
+  {
+    "url": "https://www.pbs.gov.pk/gis/",
+    "reason": "National census/administrative GIS page; no public cadastral parcel feature service."
+  },
+  {
+    "url": "https://portal.kpminerals.gov.pk/Portal/MapPage.aspx?PageID=5d4bfcf9-1fb6-45a8-8fac-3ef929410de1",
+    "reason": "Mineral-title cadastre/wrong-purpose map and current map-service errors; not ordinary land parcels."
   }
 ]

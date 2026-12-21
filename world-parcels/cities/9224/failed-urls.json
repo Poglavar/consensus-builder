@@ -1,5 +1,54 @@
 [
   {
-    "url": "https://zwfw.guizhou.gov.cn/eptemp.aspx?areacode=520300"
+    "url": "https://zwfw.guizhou.gov.cn/eptemp.aspx?areacode=520300",
+    "reason": "Supplied prior failed route; current official Guizhou/Zunyi routes were checked instead and this route was not retried."
+  },
+  {
+    "url": "https://www.gzimageservice.cn/arcgis/rest/services/nineCity/ZYSBoundMap/MapServer?f=pjson",
+    "reason": "Configured official Zunyi service host timed out."
+  },
+  {
+    "url": "https://www.gzimageservice.cn/arcgis/rest/services/nineCity/ZYSBoundMap/MapServer/0?f=pjson",
+    "reason": "Configured official Zunyi layer metadata request timed out."
+  },
+  {
+    "url": "https://www.gzimageservice.cn/arcgis/rest/services/nineCity/ZYSBoundMap/MapServer/0/query?where=1%3D1&geometry=106.85%2C27.60%2C107.02%2C27.78&geometryType=esriGeometryEnvelope&inSR=4490&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=true&outSR=4326&resultRecordCount=3&f=pjson",
+    "reason": "Configured official Zunyi service query timed out."
+  },
+  {
+    "url": "https://www.gzrsservice.com/arcgis/rest/services/BoundMap2019/MapServer",
+    "reason": "Services Directory HTML returned HTTP 403 because directory browsing is disabled; explicit f=pjson metadata was used instead."
+  },
+  {
+    "url": "https://www.gzrsservice.com/arcgis/rest/services/BoundMap2019/MapServer/0/query?where=1%3D1%26returnGeometry=true%26outFields=*&f=pjson",
+    "reason": "Initial malformed query returned HTTP 400; corrected bounded query then returned zero polyline features."
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/imgService/rest/services/GZSLYBaseMapMAP/MapServer?f=pjson",
+    "reason": "Official imagery service returned HTTP 503; imagery is not cadastral parcel geometry."
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/tdtoperation/dataDownloadInterface/getPage?current=1&unitName=&size=9&field=data_statistics&sort=desc&startTime=&endTime=&dataName=&code=5203&flag=zunyi",
+    "reason": "GET returned HTTP 405; current viewer uses JSON POST, which was successful but listed only maps/imagery."
+  },
+  {
+    "url": "https://zunyi.tianditu.gov.cn/",
+    "reason": "request failed"
+  },
+  {
+    "url": "https://zy.tianditu.gov.cn/",
+    "reason": "DNS resolution failed; no official source was found at this guessed alias."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://www.gzimageservice.cn/arcgis/rest/services/nineCity/ZYSBoundMap/MapServer"
+  },
+  {
+    "url": "https://www.gzrsservice.com/arcgis/rest/services/BoundMap2019/MapServer/0"
+  },
+  {
+    "url": "https://guizhou.tianditu.gov.cn/tdtoperation/dataDownloadInterface/getPage"
   }
 ]

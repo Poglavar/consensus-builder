@@ -1,14 +1,50 @@
 [
   {
-    "url": "https://manipurrev.nic.in/lrsystem.htm"
+    "url": "https://manipurrev.nic.in/lrsystem.htm",
+    "reason": "Prior unsuccessful route supplied by the queue; not retried in this attempt."
   },
   {
-    "url": "https://manipurrev.nic.in/lrPrepare.htm"
+    "url": "https://manipurrev.nic.in/lrPrepare.htm",
+    "reason": "Prior unsuccessful route supplied by the queue; not retried in this attempt."
   },
   {
-    "url": "https://manipurrev.nic.in/mlr789.htm"
+    "url": "https://manipurrev.nic.in/mlr789.htm",
+    "reason": "Prior unsuccessful route supplied by the queue; not retried in this attempt."
   },
   {
-    "url": "https://manipur.gov.in/wp-content/uploads/2013/02/imphal-west_municipality_cadastral.pdf"
+    "url": "https://manipur.gov.in/wp-content/uploads/2013/02/imphal-west_municipality_cadastral.pdf",
+    "reason": "Prior unsuccessful route supplied by the queue; current search found the same official PDF, but its disclaimer makes it planning-only and directs users to obtain the office cadastral map; it is not a usable parcel polygon dataset."
+  },
+  {
+    "url": "https://apigisvillages.elandmanipur.mn.gov.in/api/village-kml",
+    "reason": "401"
+  },
+  {
+    "url": "https://apigisvillages.elandmanipur.mn.gov.in/api/departments",
+    "reason": "HTTP 401 Unauthorized; response advertises Bearer authentication. No anonymous metadata access."
+  },
+  {
+    "url": "https://stategisportal.nic.in/stategisportal/home/map/14",
+    "reason": "Current curl request failed TLS verification because of a self-signed certificate in the chain; web fetch also returned 502. TLS verification was not disabled."
+  },
+  {
+    "url": "https://louchapathap.nic.in/lrMan.aspx",
+    "reason": "HTTP 302 to the current tax/portal route; no cadastral map response."
+  },
+  {
+    "url": "https://louchapathap.nic.in/Map.aspx",
+    "reason": "HTTP 302 to the current tax/portal route; no cadastral map response."
+  },
+  {
+    "url": "https://louchapathap.nic.in/MIS/frmMap.aspx",
+    "reason": "HTTP 302 to the current tax/portal route; no cadastral map response."
+  },
+  {
+    "url": "https://louchapathap.nic.in/MIS/frmBhunaksha.aspx",
+    "reason": "HTTP 302 to the current tax/portal route; no cadastral map response."
+  },
+  {
+    "url": "https://louchapathap.nic.in/MIS/frmCadastralMap.aspx",
+    "reason": "HTTP 302 to the current tax/portal route; no cadastral map response."
   }
 ]

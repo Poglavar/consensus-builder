@@ -16,6 +16,28 @@
     "reason": "403"
   },
   {
-    "url": "https://www.danzhou.gov.cn/danzhou/rdzt/bdcdj/zcfg/202305/t20230510_3413994.html"
+    "url": "https://www.danzhou.gov.cn/danzhou/rdzt/bdcdj/zcfg/202305/t20230510_3413994.html",
+    "reason": "Supplied prior failure; not retried because it was registry procedure/policy prose, not a public parcel-vector service."
+  },
+  {
+    "url": "http://59.212.226.90:6080/arcgis/rest/services/hainan/%E6%B5%B7%E5%8D%97%E7%9C%81%E5%9F%8E%E9%95%87%E5%9C%B0%E7%B1%8D%E8%B0%83%E6%9F%A5/MapServer?f=pjson",
+    "reason": "Concrete configured service root timed out before any HTTP response."
+  },
+  {
+    "url": "http://59.212.226.90:6080/arcgis/rest/services/hainan/%E6%B5%B7%E5%8D%97%E7%9C%81%E5%9F%8E%E9%95%87%E5%9C%B0%E7%B1%8D%E8%B0%83%E6%9F%A5/MapServer/0?f=pjson",
+    "reason": "Concrete configured parcel layer metadata route timed out before any HTTP response."
+  },
+  {
+    "url": "http://59.212.226.90:6080/arcgis/rest/services/hainan/%E6%B5%B7%E5%8D%97%E7%9C%81%E5%9F%8E%E9%95%87%E5%9C%B0%E7%B1%8D%E8%B0%83%E6%9F%A5/MapServer/0/query?where=1%3D1&geometry=109.562031037454%2C19.5098711711538%2C109.582031037454%2C19.5298711711538&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=DJH%2CSCMJ%2CSXM&returnGeometry=true&outSR=4326&f=geojson",
+    "reason": "Bounded Danzhou WUP-centred parcel query timed out before any HTTP response; no polygon or safe ID observed."
+  },
+  {
+    "url": "http://59.212.226.90:6080/arcgis/rest/services/hainan/%E6%B5%B7%E5%8D%97%E7%9C%81%E5%9F%8E%E9%95%87%E5%9C%B0%E7%B1%8D%E8%B0%83%E6%9F%A5/MapServer"
+  },
+  {
+    "url": "https://budongchan.hainan.gov.cn/"
+  },
+  {
+    "url": "https://yzlt.hniplan.com/config.json"
   }
 ]

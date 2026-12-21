@@ -4,5 +4,41 @@
   },
   {
     "url": "https://nspd.gov.ru/"
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v1/intersects?typeIntersect=fullObject",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://apk.geosamara.ru/wfs7",
+    "reason": "rejected-for-this-city"
+  },
+  {
+    "url": "https://geoportal.samregion.ru/",
+    "reason": "HTTPS connection timed out after 20 seconds; no response body."
+  },
+  {
+    "url": "http://geoportal.samregion.ru/",
+    "reason": "HTTP connection timed out after 20 seconds; no response body."
+  },
+  {
+    "url": "https://map.samadm.ru/",
+    "reason": "DNS resolution failed in the research environment; no municipal map configuration could be inspected."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v1/intersects",
+    "reason": "Novel official parcel route, bounded anonymous POST timed out after 30 seconds with no HTTP response; a corrected retry with typeIntersect=fullObject also timed out."
+  },
+  {
+    "url": "https://a.fcad.su/pkk/NjN8MTM2MDAwMDAwMDAw",
+    "reason": "Indexed third-party Samara cadastral-map alternative; DNS resolution failed, and it is not first-party evidence."
+  },
+  {
+    "url": "https://apk.geosamara.ru/wfs7?service=WFS&version=2.0.0&request=GetFeature&typeNames=geosmr%3ASM_1_788&srsName=EPSG%3A3857&bbox=5585606.261840725%2C7019728.029919291%2C5592285.431288322%2C7027164.569694618%2CEPSG%3A3857&count=3&outputFormat=application%2Fjson",
+    "reason": "HTTP 200 but empty result for the bounded Samara window; not an access failure, but no actionable positive parcel source."
+  },
+  {
+    "url": "https://apk.geosamara.ru/wfs7?service=WFS&version=2.0.0&request=GetFeature&typeNames=geosmr%3ASM_1_276&srsName=EPSG%3A3857&bbox=5585606.261840725%2C7019728.029919291%2C5592285.431288322%2C7027164.569694618%2CEPSG%3A3857&count=3&outputFormat=application%2Fjson",
+    "reason": "HTTP 200 but bbox/count were ignored and all 693 returned features inspected were Kostroma parcels, outside Samara."
   }
 ]

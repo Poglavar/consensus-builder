@@ -1,11 +1,75 @@
 [
   {
-    "url": "https://bzqzf.gov.cn/jczwgk/gkly/zrzyly/qqdj/bdcdj/11787654.html"
+    "url": "https://bzqzf.gov.cn/jczwgk/gkly/zrzyly/qqdj/bdcdj/11787654.html",
+    "reason": "Inherited queue failure; not retried."
   },
   {
-    "url": "https://bzqzf.gov.cn/public/6600143/11686229.html"
+    "url": "https://bzqzf.gov.cn/public/6600143/11686229.html",
+    "reason": "Inherited queue failure; not retried."
   },
   {
-    "url": "https://bzs.sczwfw.gov.cn/module/download/downfile.jsp?classid=0&filename=540694ca759e419584b8e72a092606ea.pdf"
+    "url": "https://bzs.sczwfw.gov.cn/module/download/downfile.jsp?classid=0&filename=540694ca759e419584b8e72a092606ea.pdf",
+    "reason": "Inherited queue failure; current PDF route was separately reached through the updated service list but contains procedures, not parcel geometry."
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "http://zrzygh.cnbz.gov.cn/",
+    "reason": "HTTP 403 WAF before municipal bureau HTML or service configuration."
+  },
+  {
+    "url": "https://zrzygh.cnbz.gov.cn/",
+    "reason": "HTTPS returned HTTP 403 WAF; no access-control bypass attempted."
+  },
+  {
+    "url": "https://www.sczwfw.gov.cn/jiq/front/item/inline?areaCode=511900000000",
+    "reason": "HTTP 200 procedure listing; no public cadastral parcel layer or geometry."
+  },
+  {
+    "url": "https://www.sczwfw.gov.cn/tftb/hos-server/pub/jmas/jmasbucket/jmopen_files/webapp/html5/bzsbdccxpc/index.html",
+    "reason": "HTTP 200 owner-specific registration lookup; no parcel geometry, and its signed API requires unsafe personal identity inputs that were not requested."
+  },
+  {
+    "url": "https://dnr.sc.gov.cn/scdnr/sjfw/sc_sjfw.shtml",
+    "reason": "HTTP 200 provincial data-services page; no cadastral parcel service."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/html/services.html",
+    "reason": "HTTP 200 service catalog shell; no cadastral service listed."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/portal/api/public/service/list?outfields=id,name,blurb,type,createdate&pageindex=1&pagesize=100",
+    "reason": "HTTP 200 with seven non-cadastral services only."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/portal/api/public/service/list?outfields=id&queryParams=%5B%7B%27name%27:%27type%27,%27value%27:%27%E6%95%B0%E6%8D%AE%E6%9F%A5%E8%AF%A2%E6%9C%8D%E5%8A%A1%27%7D%5D",
+    "reason": "HTTP 200 with zero data-query services."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "HTTP 502 national catalog response."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=25",
+    "reason": "HTTP 502 Sichuan catalog response."
+  },
+  {
+    "url": "https://www.webmap.cn/",
+    "reason": "HTTP 418 CloudWAF."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF; no bypass attempted."
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/portal/api/public/service/list"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/"
+  },
+  {
+    "url": "https://cbgc.scol.com.cn/news/8057708"
   }
 ]

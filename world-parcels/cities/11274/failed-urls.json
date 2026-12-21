@@ -4,12 +4,52 @@
     "reason": "403"
   },
   {
-    "url": "https://zrzyhghj.tl.gov.cn/tlszrzyhghj/dtgl/pc/content/content_1687371447390756864.html"
+    "url": "https://zrzyhghj.tl.gov.cn/tlszrzyhghj/dtgl/pc/content/content_1687371447390756864.html",
+    "reason": "Supplied historical failed publication route; the current official bureau publication route was rechecked successfully, so the historical URL was not retried without a known fix."
   },
   {
-    "url": "http://59.203.206.77:8090/"
+    "url": "http://59.203.206.77:8090/",
+    "reason": "Supplied historical failed route; not retried without a recorded cause to fix."
   },
   {
-    "url": "https://59.203.206.77:8090/"
+    "url": "https://59.203.206.77:8090/",
+    "reason": "Supplied historical failed route; not retried without a recorded cause to fix."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/tongling/",
+    "reason": "HTTP 418 CloudWAF response; no parcel geometry or service configuration obtained."
+  },
+  {
+    "url": "http://www.tldchy.cn/map_server.html",
+    "reason": "Official bureau-linked map-server page timed out after bounded retries; no access-control bypass attempted."
+  },
+  {
+    "url": "https://www.ahzwfw.gov.cn/sqdj/smarthub/apply.do?itemId=7fd1345228ae44b6935aa91c2729db57",
+    "reason": "HTTP 403 public WAF block; no login or bypass attempted."
+  },
+  {
+    "url": "https://www.ahzwfw.gov.cn/sqdj/smarthub/apply.do?itemId=a26adfe5877a4574bcd806a7a39c21ef",
+    "reason": "HTTP 403 public WAF block on the current 2026 service record; no login or bypass attempted."
+  },
+  {
+    "url": "http://www.tlsbdc.cn/tlweb/bdcorder.html?servicecode=02c10c2b6c4042c797d599f6b4f6fdb5&ac=340700000000&sc=02c10c2b6c4042c797d599f6b4f6fdb5",
+    "reason": "Connection timed out after bounded retries; no parcel UI or API response."
+  },
+  {
+    "url": "https://www.tlsbdc.cn/tlweb/bdcorder.html?servicecode=02c10c2b6c4042c797d599f6b4f6fdb5&ac=340700000000&sc=02c10c2b6c4042c797d599f6b4f6fdb5",
+    "reason": "HTTPS connection timed out after a bounded request; no TLS verification was disabled."
+  },
+  {
+    "url": "https://tl.ahzwfw.gov.cn/bog-bsdt/implement/queryImplementInfo.do",
+    "reason": "HTTP 200 but service-detail lookup returned flag=false/no data for the public service code; no parcel endpoint was exposed."
+  },
+  {
+    "url": "https://zrzyhghj.tl.gov.cn/tlszrzyhghj/chzhgl/pc/content/content_1730172591909675008.html"
+  },
+  {
+    "url": "https://zrzyhghj.tl.gov.cn/tlszrzyhghj/c00038/pc/content/content_1993842101826936832.html"
+  },
+  {
+    "url": "https://tl.ahzwfw.gov.cn/bog-bsdt/implement/queryImplements.do"
   }
 ]

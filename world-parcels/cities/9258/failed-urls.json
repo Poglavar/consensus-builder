@@ -1,5 +1,17 @@
 [
   {
-    "url": "https://www.lf.gov.cn/Item/139689.aspx"
+    "url": "https://www.lf.gov.cn/Item/139689.aspx",
+    "reason": "Queue-supplied prior failed URL; current search evidence still resolves only to municipal registration/procedure material and no anonymous parcel geometry. No owner or identity-gated query was attempted."
+  },
+  {
+    "url": "https://www.lf.gov.cn/Item/97627.aspx",
+    "reason": "Official Langfang natural-resources registration-plan page could not be fetched by the web source (cache miss); its indexed text was documentation about registry duties, not a parcel endpoint."
+  },
+  {
+    "url": "https://2024nh.csgpc.org/detail/26608.html",
+    "reason": "Regional natural-resources data article timed out in the web source; search evidence was insufficient to establish a public Langfang parcel endpoint."
+  },
+  {
+    "url": "https://hebei.tianditu.gov.cn/iserver/services/map-HBDJQ/rest/maps/%E6%B2%B3%E5%8C%97%E5%9C%B0%E7%B1%8D%E5%8C%BA"
   }
 ]

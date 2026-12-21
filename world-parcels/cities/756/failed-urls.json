@@ -19,5 +19,32 @@
   },
   {
     "url": "https://db.ncdd.gov.kh/gazetteer/view/district.castle?ds=1710"
+  },
+  {
+    "url": "https://people.mlmupc.gov.kh/api/v1/locations/search?q=Siem%20Reap",
+    "reason": "401"
+  },
+  {
+    "url": "https://people.mlmupc.gov.kh/api/v1/filter-feature?location_code=1710",
+    "reason": "401"
+  },
+  {
+    "url": "https://data.mef.gov.kh/api/v1/public-datasets/pd_68e370856a965e00074a5e7b/json?page=1&page_size=3",
+    "reason": "403"
+  },
+  {
+    "url": "https://krongsiemreap.gov.kh/"
+  },
+  {
+    "url": "https://siemreap.info.gov.kh/km/"
+  },
+  {
+    "url": "https://mlmupc.gov.kh/cadastral-services/"
+  },
+  {
+    "url": "https://mlmupc.gov.kh/"
+  },
+  {
+    "url": "https://data.mef.gov.kh/datasets/pd_66c2f89949eb6c00013c1385"
   }
 ]

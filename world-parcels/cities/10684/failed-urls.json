@@ -1,5 +1,66 @@
 [
   {
-    "url": "https://dnr.gxzf.gov.cn/xwzx/zrzx/t18352698.shtml"
+    "url": "https://dnr.gxzf.gov.cn/xwzx/zrzx/t18352698.shtml",
+    "reason": "Prior queue evidence marks this agency-prose URL unsuccessful; it was not used as proof of absent cadastre and was not retried because the live regional viewer supplied the actionable source."
+  },
+  {
+    "url": "https://zrzyj.yulin.gov.cn/",
+    "reason": "TLS certificate expired in the anonymous curl check; the same municipal host was readable over HTTP and its public-services page supplied the cadastral link. No TLS verification bypass was used."
+  },
+  {
+    "url": "https://www.yulin.gov.cn/",
+    "reason": "TLS certificate expired in the anonymous curl check; the HTTP municipal portal was readable and was used for discovery."
+  },
+  {
+    "url": "https://dnr.gxzf.gov.cn/",
+    "reason": "Direct curl timed out during this attempt; the official regional portal was independently observed through indexed first-party results and the live Guangxi Tianditu viewer was reachable."
+  },
+  {
+    "url": "https://yls.tianditu.gov.cn/",
+    "reason": "DNS resolution failed; no official Yulin-specific Tianditu host was established."
+  },
+  {
+    "url": "https://yulin.tianditu.gov.cn/",
+    "reason": "DNS resolution failed; no official Yulin-specific Tianditu host was established."
+  },
+  {
+    "url": "http://zrzyj.yulin.gov.cn/bsfw/",
+    "reason": "404; the municipal natural-resources host root was available, but this guessed service path was not."
+  },
+  {
+    "url": "http://zrzyj.yulin.gov.cn/zwdt/",
+    "reason": "404; the municipal natural-resources host did not expose this guessed section path."
+  },
+  {
+    "url": "http://117.141.193.94:8088/estate/estateinfo/list",
+    "reason": "GET returned 405 Allow: POST. The documented form POST route was then used without credentials and only safe schema/count observations were retained."
+  },
+  {
+    "url": "http://117.141.193.94:8088/profile/upload/450902002001GB01507F00680000/450902002001GB01507F00680002.jpg",
+    "reason": "404; the page's image URL is mounted below /estate, and the corrected /estate/profile/upload path returned a JPEG cadastral/unit plan."
+  },
+  {
+    "url": "https://guangxi.tianditu.gov.cn/mapgxservice/rest/services/TMP/oldTM260414new/MapServer/5/query",
+    "reason": "A bounded exact-ID request using f=geojson produced an empty server reply; native f=json returned the same polygon geometry successfully."
+  },
+  {
+    "url": "https://guangxi.tianditu.gov.cn/assets/index-54b06eac.js",
+    "reason": "Current viewer JavaScript download returned partial bytes but timed out at 25 seconds; the official HTML shell, current layer-tree endpoint and live ArcGIS service were independently reachable."
+  },
+  {
+    "url": "https://guangxi.tianditu.gov.cn/mapgxservice/rest/services/TMP/oldTM260414new/MapServer/8/query?f=json&geometry=110.147073%2C22.627673%2C110.153073%2C22.633673&geometryType=esriGeometryEnvelope&inSR=4490&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CZDID&returnGeometry=true&outSR=4490",
+    "reason": "The large central geometry response timed out at 25 seconds after a partial response; the same bounded window returned 919 records successfully with returnGeometry=false, and three exact geometry reads succeeded."
+  },
+  {
+    "url": "https://guangxi.tianditu.gov.cn/mapgxservice/rest/services/TMP/oldTM260414new/MapServer/8/query",
+    "reason": "Prior large central geometry request timed out after partial response; attributes-only bounded response and small exact geometry reads succeeded."
+  },
+  {
+    "url": "http://117--141--193--94----8088-f7cbb9a783.zipv6.gxzf.gov.cn/estate/",
+    "reason": "Current refresh of the municipal homepage's linked service returned HTTP 403 anonymously; this did not affect the independently usable Guangxi parcel layer."
+  },
+  {
+    "url": "https://bdcyc.mnr.gov.cn/",
+    "reason": "Current bounded anonymous check failed during DNS resolution timeout; no national Yulin polygon endpoint was established."
   }
 ]

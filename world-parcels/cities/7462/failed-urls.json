@@ -10,5 +10,81 @@
   },
   {
     "url": "https://www.admomsk.ru/web/guest/government/divisions/32/about"
+  },
+  {
+    "url": "https://isogd55.omskportal.ru/api/gis/core/mapping/freezone/map/omskreg/3",
+    "reason": "HTTP 500: map was null; corrected current map identifier 16895 was then retrieved, but its regional catalog had no actionable parcel polygon layer."
+  },
+  {
+    "url": "https://gisogd55.omskportal.ru/map/tiles/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=agate_omskreg%3Aagate_omskreg_geo_gkn_parcel_exist_e17e5257&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=73.3498446301569%2C54.9738341202561%2C73.3698446301569%2C54.9938341202561%2CEPSG%3A4326&count=3",
+    "reason": "HTTP 200 with zero matched features in the regional layer at the WUP-centre window."
+  },
+  {
+    "url": "https://gisogd55.omskportal.ru/map/tiles/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=agate_omskreg%3Aagate_omskreg_geo_gkn_parcel_exist_e17e5257&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=73.05%2C54.80%2C73.70%2C55.15%2CEPSG%3A4326&count=3",
+    "reason": "HTTP 200 with zero matched features; not treated as evidence of absence."
+  },
+  {
+    "url": "https://gisogd55.omskportal.ru/map/tiles/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=agate_omskreg%3Aagate_omskreg_geo_gkn_parcel_exist_e17e5257&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=54.80%2C73.05%2C55.15%2C73.70%2CEPSG%3A4326&count=3",
+    "reason": "HTTP 200 with zero matched features; coordinate-axis variant did not produce geometry."
+  },
+  {
+    "url": "https://gisogd55.omskportal.ru/map/tiles/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=agate_omskreg%3Aagate_omskreg_geo_gkn_parcel_exist_e17e5257&outputFormat=application%2Fjson&bbox=73.05%2C54.80%2C73.70%2C55.15&maxFeatures=3",
+    "reason": "HTTP 200 with zero matched features."
+  },
+  {
+    "url": "https://gisogd55.omskportal.ru/map/tiles/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=agate_omskreg%3Aagate_omskreg_geo_gkn_parcel_exist_e17e5257&outputFormat=application%2Fjson&maxFeatures=1",
+    "reason": "HTTP 200 with zero features in an unbounded first-feature request."
+  },
+  {
+    "url": "https://gisogd55.omskportal.ru/api/v1/zusearch/agate_omskreg?search=55%3A36%3A150105%3A26",
+    "reason": "HTTP 200 with an empty search result; no geometry observed."
+  },
+  {
+    "url": "https://gisogd55.omskportal.ru/api/v1/zusearch/agate_omskreg?search=55%3A36%3A030201%3A1840",
+    "reason": "HTTP 200 with an empty search result; no geometry observed."
+  },
+  {
+    "url": "https://gisogd55.omskportal.ru/api/v1/spatialsearch/agate_omskreg/docs/73.3598446301569/54.9838341202561",
+    "reason": "HTTP 200 with no GISOGD document or orphan geometry at the exact point."
+  },
+  {
+    "url": "https://nspd.gov.ru/map",
+    "reason": "Public map request timed out after 30 seconds; stopped without bypassing access controls."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?query=55%3A36%3A150105%3A26&thematicSearchId=1",
+    "reason": "Public API request timed out after 20 seconds; no geometry observed."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/aeggis/v3/36048/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo&LAYERS=36048&QUERY_LAYERS=36048&INFO_FORMAT=application%2Fjson&CRS=EPSG%3A4326&I=256&J=256&WIDTH=512&HEIGHT=512&BBOX=73.3498446301569%2C54.9738341202561%2C73.3698446301569%2C54.9938341202561",
+    "reason": "Public WMS request timed out after 25 seconds; no geometry observed."
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/aeggis/v2/36048/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+    "reason": "TLS certificate verification failed; no certificate bypass or TLS disable was used."
+  },
+  {
+    "url": "http://nspd.rosreestr.gov.ru/api/aeggis/v2/36048/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+    "reason": "HTTP 200 with a two-byte empty response, not a usable parcel service."
+  },
+  {
+    "url": "https://gisogd55.omskportal.ru/map/tiles/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=agate_omskreg%3Aagate_omskreg_geo_gkn_parcel_exist_e17e5257&outputFormat=application%2Fjson&bbox=54.80%2C73.05%2C55.15%2C73.70%2CEPSG%3A4326&count=3",
+    "reason": "HTTP 200 with zero matched features; coordinate-axis variant did not produce geometry."
+  },
+  {
+    "url": "https://agrogis.omskportal.ru/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Official linked AgroGIS host refused the connection; no capabilities or parcel layer response was obtained."
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/arcgis/rest/services/PKK6/CadastreObjects/MapServer?f=pjson",
+    "reason": "Alternate official PKK6 metadata request timed out after 25 seconds."
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/api/features/1?text=55%3A36%3A150105%3A26&limit=11&tolerance=4",
+    "reason": "Alternate official legacy feature request timed out after 25 seconds."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v1/intersects?typeIntersect=fullObject",
+    "reason": "Alternate official NSPD intersection POST timed out after 30 seconds; no access-control bypass attempted."
   }
 ]

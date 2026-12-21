@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "4497",
+  "name": "Belém, Brazil",
+  "point": [
+    -1.38970580631718,
+    -48.4396741951685
+  ],
+  "bindings": [
+    {
+      "appCityId": "belem",
+      "runtimeConfig": {
+        "id": "belem",
+        "wupCityCode": "4497",
+        "label": "Belém, Brazil",
+        "currency": {
+          "locale": "pt-BR",
+          "code": "BRL"
+        },
+        "map": {
+          "initialView": {
+            "type": "center",
+            "zoom": 19
+          },
+          "defaultCenter": [
+            -1.38970580631718,
+            -48.4396741951685
+          ],
+          "defaultZoom": 19,
+          "parcelZoomRange": {
+            "min": 17,
+            "max": {
+              "$number": "Infinity"
+            }
+          },
+          "latLngPadding": 0.08
+        },
+        "projection": {
+          "datasetCrs": "EPSG:4326",
+          "definition": "+proj=longlat +datum=WGS84 +no_defs",
+          "fallbackLatLng": [
+            -1.38970580631718,
+            -48.4396741951685
+          ],
+          "fallbackDataset": [
+            -48.4396741951685,
+            -1.38970580631718
+          ]
+        },
+        "parcels": {
+          "strategy": "grid",
+          "gridSize": 0.001,
+          "source": "parcel-source",
+          "sourceId": "br-pa-iterpa-sigef-brasil-pa-layer98",
+          "idPrefix": "BR-PA-ITERPA-SIGEF-",
+          "requiresBackend": true,
+          "ownership": false,
+          "liveRadiusKm": 8,
+          "attribution": "ITERPA · SIGEF Brasil (PA) / INCRA · bounded rural land parcels"
+        },
+        "buildings": {
+          "source": "overture-tiles"
+        },
+        "sidebar": {
+          "disabledSections": [
+            "parcelBlocks",
+            "roads",
+            "areaMonitor"
+          ]
+        },
+        "parcelBuilder": {
+          "url": "https://urbangametheory.xyz/codechecker/"
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "br-pa-iterpa-sigef-brasil-pa-layer98",
+      "name": "ITERPA SIGEF Brasil (PA) land parcels",
+      "adapter": "arcgis",
+      "endpoint": "https://arcgisportal.iterpa.pa.gov.br/server/rest/services/SICARF/acervoFundiarioMapserver/MapServer/98/query",
+      "idField": "globalid",
+      "idType": "string",
+      "idPattern": "^\\{[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\\}$",
+      "objectIdField": "objectid_1",
+      "idPrefix": "BR-PA-ITERPA-SIGEF-",
+      "outFields": [
+        "objectid_1",
+        "globalid"
+      ],
+      "boundsQueryMode": "object-ids",
+      "idsQueryMode": "object-ids",
+      "queryFormat": "geojson",
+      "pageSize": 1000,
+      "idBatchSize": 20,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "timeoutMs": 15000,
+      "countryCode": "BR",
+      "stateCode": "PA",
+      "metricSrid": 32722,
+      "cityIds": [
+        "belem"
+      ],
+      "operator": "Instituto de Terras do Pará (ITERPA); INCRA SIGEF upstream",
+      "attribution": "ITERPA · SIGEF Brasil (PA) / INCRA · bounded rural land parcels",
+      "scope": "Pará state SIGEF rural/fundiary records. One complete polygon observed in Belém municipality 1501402; urban lot coverage and citywide completeness are unknown. No parcel coverage at the WUP locator is established.",
+      "licenceNote": "Public anonymous ArcGIS archive; no explicit dataset reuse licence established. Currentness, original publication vintage and programmatic reuse terms remain second-pass follow-ups.",
+      "capabilities": {
+        "bbox": true,
+        "exactId": true,
+        "areaEnumeration": true
+      },
+      "discovery": {
+        "jurisdiction": {
+          "countryCode": "BR",
+          "basis": "Official ITERPA SICARF links its Acervo Fundiário Público; layer 98 is SIGEF Brasil (PA). INCRA documentation identifies SIGEF records as certified or regularization georeferenced land parcels.",
+          "evidence": [
+            "https://sicarf.iterpa.pa.gov.br/informacoes/observacoes",
+            "https://arcgisportal.iterpa.pa.gov.br/server/rest/services/SICARF/acervoFundiarioMapserver/MapServer/98?f=pjson",
+            "https://www.gov.br/conecta/catalogo/apis/sigef-geo"
+          ]
+        },
+        "keepPublishedFields": true
+      },
+      "defaultForCity": true
+    }
+  ]
+}

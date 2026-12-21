@@ -1,11 +1,35 @@
 [
   {
-    "url": "https://zrzyhghj.zhoukou.gov.cn/sitesources/zrzyj/page_pc/fw/bdcdjzn/article7b5f27c4b75c4215b028d7e5be703ac5.html"
+    "url": "https://zrzyhghj.zhoukou.gov.cn/sitesources/zrzyj/page_pc/fw/bdcdjzn/article7b5f27c4b75c4215b028d7e5be703ac5.html",
+    "reason": "Inherited queue failure; current municipal custodian and viewer routes were checked instead. The page is a registration procedure, not a public parcel-vector endpoint."
   },
   {
-    "url": "https://www.zhoukou.gov.cn/page_pc/xwzx/zkyw/article28372389a4144b808367bc9ab4c7141f.html"
+    "url": "https://www.zhoukou.gov.cn/page_pc/xwzx/zkyw/article28372389a4144b808367bc9ab4c7141f.html",
+    "reason": "Inherited queue failure; the article confirms QR-linked electronic parcel maps for registered properties but publishes no anonymous polygon service."
   },
   {
-    "url": "https://zrzyhghj.zhoukou.gov.cn/sitesources/zrzyj/page_pc/dt/sjdt/articlecab1ce8d7c714a2a815a3badd3165bd0.html"
+    "url": "https://zrzyhghj.zhoukou.gov.cn/sitesources/zrzyj/page_pc/dt/sjdt/articlecab1ce8d7c714a2a815a3badd3165bd0.html",
+    "reason": "Inherited queue failure; the article confirms cadastral-map construction work but publishes no parcel endpoint or download."
+  },
+  {
+    "url": "https://www.zksbdc.cn/",
+    "reason": "Bounded anonymous HTTPS GET timed out after 30 seconds; no login, credentials or access-control bypass was attempted."
+  },
+  {
+    "url": "http://www.zksbdc.cn/",
+    "reason": "Bounded anonymous HTTP GET timed out after 20 seconds; no service configuration or geometry response."
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "Official national catalogue route returned HTTP 502; no retry beyond the bounded transient-failure policy and no bypass was attempted."
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/zhoukou/map.htm"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/zhoukou/js/map.js"
+  },
+  {
+    "url": "https://zrzyhghj.zhoukou.gov.cn/sitesources/zrzyj/page_pc/zksdlxxggfwpt/list1.html"
   }
 ]

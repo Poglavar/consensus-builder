@@ -8,6 +8,32 @@
     "reason": "418"
   },
   {
-    "url": "https://lzs.sczwfw.gov.cn/module/download/downfile.jsp?classid=0&filename=e78205bb1bf04f7da39b43d7300f2b5b.pdf"
+    "url": "https://lzs.sczwfw.gov.cn/module/download/downfile.jsp?classid=0&filename=e78205bb1bf04f7da39b43d7300f2b5b.pdf",
+    "reason": "Prior queue evidence recorded this route as unsuccessful; not retried because it is a service-list PDF rather than a polygon endpoint"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/luzhou/sclz/rest/services/HJX_SHYQZD_DB/MapServer?f=pjson",
+    "reason": "HTTP 200 with ArcGIS JSON error 499: 没有登录"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/luzhou/sclz/rest/services/HJX_SHYQZD_DB/MapServer/0/query",
+    "reason": "Bounded OBJECTID+geometry query returned ArcGIS error 500: service not started"
+  },
+  {
+    "url": "https://www.luzhoumap.com/luzhou/sclz/rest/services/HJX_SHYQZD_DB/MapServer",
+    "reason": "Without viewer token, alternate official host returned ArcGIS error 499: 没有登录"
+  },
+  {
+    "url": "http://1.117.102.29/luzhoutianditu/",
+    "reason": "Connection timed out after 15 seconds"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/luzhou/sclz/rest/services/HJX_SHYQZD_DB/MapServer"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/luzhou/sclz/rest/services?f=pjson"
+  },
+  {
+    "url": "https://sichuan.tianditu.gov.cn/portal/api/public/service/list?outfields=id,name,blurb,type,createdate&pageindex=1&pagesize=100"
   }
 ]

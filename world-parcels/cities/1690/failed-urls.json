@@ -1,11 +1,53 @@
 [
   {
-    "url": "https://sana.sy/governorates/hama/2183446/"
+    "url": "https://sana.sy/governorates/hama/2183446/",
+    "reason": "Supplied unsuccessful parcel-source route; current search found the official article, but it is registry-service prose with no public parcel geometry endpoint."
   },
   {
-    "url": "https://sana.sy/governorates/hama/2206045/"
+    "url": "https://sana.sy/governorates/hama/2206045/",
+    "reason": "Supplied unsuccessful parcel-source route; current search found the official article, but it is automation/reporting prose with no public parcel geometry endpoint."
   },
   {
-    "url": "https://hama.gov.sy/"
+    "url": "https://hama.gov.sy/",
+    "reason": "supplied prior failure; not retried"
+  },
+  {
+    "url": "https://ecsc.gov.sy/mobile",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gdrea.gov.sy/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://gdca.gov.sy/",
+    "reason": "HTTP 302 to a maintenance page followed by HTTP 200 maintenance HTML; no parcel viewer/API/layer exposed."
+  },
+  {
+    "url": "https://sana.sy/governorates/hama/2218458/"
+  },
+  {
+    "url": "https://sana.sy/locals/2522661/"
+  },
+  {
+    "url": "https://sana.sy/syria-and-the-world/2567908/"
+  },
+  {
+    "url": "https://www.arcgis.com/home/item.html?id=0c1ac506b0944309927da6e5f2ece759"
+  },
+  {
+    "url": "https://opensyria.org/datasets/geography"
+  },
+  {
+    "url": "https://download.geofabrik.de/asia/syria.html"
+  },
+  {
+    "url": "https://syrmarket.net/"
+  },
+  {
+    "url": "https://al-diwan.app/ar"
+  },
+  {
+    "url": "https://services6.arcgis.com/T8YQJgvRBuOztSrZ/ArcGIS/rest/services/Syria/FeatureServer"
   }
 ]

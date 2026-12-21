@@ -1,18 +1,51 @@
 [
   {
-    "url": "https://api-open.data.gov.sg/v1/public/api/datasets/d_4522da5e03b0051cd3f5b0f1ab9557e3/poll-download",
-    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+    "url": "https://www.onemap.gov.sg/docs/maps/landlot.html",
+    "reason": "Documentation route does not expose vector parcel geometry; the documented LandLot product is raster XYZ/WMS. Prior direct-route failure is not treated as absence because current first-party search still exposes the documentation."
   },
   {
-    "url": "https://www.onemap.gov.sg/docs/maps/landlot.html"
+    "url": "https://www.sla.gov.sg/geospatial/digitised-land-information/",
+    "reason": "Prior direct request was HTTP 403. First-party search indexing confirms that digitised cadastral data exists, but the page describes licensed delivery formats rather than an anonymous public polygon service."
   },
   {
-    "url": "https://www.sla.gov.sg/geospatial/digitised-land-information/"
+    "url": "https://www.sla.gov.sg/regulatory/property-boundaries/survey-maps-and-plans/",
+    "reason": "Prior direct request was HTTP 403. First-party search indexing confirms cadastral maps through INLIS, while the public polygon evidence came only from the already-known INLIS SLA product."
   },
   {
-    "url": "https://www.sla.gov.sg/regulatory/property-boundaries/survey-maps-and-plans/"
+    "url": "https://guide.data.gov.sg/developer-guide/dataset-apis/download-dataset",
+    "reason": "Prior route was unsuccessful and is generic API documentation; it yielded no distinct Singapore parcel service. The actual SLA download route is the frozen known source and is excluded."
   },
   {
-    "url": "https://guide.data.gov.sg/developer-guide/dataset-apis/download-dataset"
+    "url": "https://www.onemap.gov.sg/maps/service?REQUEST=GetCapabilities",
+    "reason": "HTTP 400 MissingParameterValue: service parameter is missing. The corrected WMS capabilities request succeeded, but only exposed raster layers."
+  },
+  {
+    "url": "https://www.onemap.gov.sg/maps/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=LandLot&QUERY_LAYERS=LandLot&STYLES=&SRS=EPSG:4326&BBOX=103.842,1.3478,103.844,1.3498&WIDTH=512&HEIGHT=512&X=256&Y=256&INFO_FORMAT=application/vnd.ogc.gml",
+    "reason": "HTTP 500: layer LandLot is not queryable; WMS returned no vector parcel geometry."
+  },
+  {
+    "url": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/Land_Parcel/FeatureServer/0",
+    "reason": "Public polygons were found, but item metadata identifies a 2019 Geography Unit / Ministry of Education copy of SLA data.gov.sg data with original lot numbers removed. It is a known-provider repackaging and not a qualifying new stable-ID source."
+  },
+  {
+    "url": "https://app.sla.gov.sg/inlis/prd/ez/sladc/gaas/gaasinlis/6/query",
+    "reason": "Anonymous request returned an XML SOAP Client Error. The current working viewer route is gaasbasemaplandlot/0/query/, which is the same known SLA product."
+  },
+  {
+    "url": "https://app.sla.gov.sg/inlis/prd/ez/sladc/gaas/gaasinlis/MapServer/6/query",
+    "reason": "HTTP 403 Missing Authentication Token on the standard MapServer path; no access control was bypassed."
+  },
+  {
+    "url": "https://sla-apigw.sla2.gov.sg/sladc/gaas/gaasbasemaplandlot?f=pjson",
+    "reason": "DNS resolution failed for the production API-gateway hostname exposed in the viewer JavaScript; the app.sla.gov.sg route was used instead."
+  },
+  {
+    "url": "https://api-open.data.gov.sg/v1/public/api/datasets/d_e7395d743076a2bcc487b0d12b9bf33b/poll-download"
+  },
+  {
+    "url": "https://app.sla.gov.sg/inlis/prd/ez/sladc/gaas/gaasbasemaplandlot/0/query/"
+  },
+  {
+    "url": "https://www.onemap.gov.sg/maps/service?SERVICE=WMS&REQUEST=GetCapabilities"
   }
 ]

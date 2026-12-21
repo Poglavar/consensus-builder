@@ -1,5 +1,46 @@
 [
   {
-    "url": "https://www.linqu.gov.cn/rdzt/yhyshj/zcwj/djcc/202505/P020250529397138888236.pdf"
+    "url": "https://www.linqu.gov.cn/rdzt/yhyshj/zcwj/djcc/202505/P020250529397138888236.pdf",
+    "reason": "Supplied failed URL; retained as historical evidence and not retried without a known fix."
+  },
+  {
+    "url": "https://jsj.weifang.gov.cn/",
+    "reason": "DNS resolution timed out; this does not establish absence of a registry."
+  },
+  {
+    "url": "https://www.wfzhzj.cn/",
+    "reason": "Connection timed out."
+  },
+  {
+    "url": "http://218.59.142.11:9100/",
+    "reason": "Connection timed out."
+  },
+  {
+    "url": "http://58.59.31.66:8000/catalog/portal/",
+    "reason": "Official directory-service route timed out."
+  },
+  {
+    "url": "https://wfdata.sd.gov.cn/",
+    "reason": "Connection timed out."
+  },
+  {
+    "url": "https://zwfw.jinan.gov.cn/",
+    "reason": "HTTP 403 WAF; Jinan route is not a Weifang parcel source."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/api/tablet/noLogin/getTbListPage",
+    "reason": "All bounded public catalog queries returned HTTP 200 with empty results; no parcel layer or geometry."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/resource/noLogin/getResourceOver",
+    "reason": "HTTP 200 returned summary counts only; no parcel layer or geometry."
+  },
+  {
+    "url": "https://www.sdmap.gov.cn/tdtsdservice/resource/noLogin/lastUpdateServiceList",
+    "reason": "HTTP 500 JSON service failure; no retry after the bounded transient attempt."
+  },
+  {
+    "url": "https://ywtb.dnr.shandong.gov.cn:8085/loginType",
+    "reason": "HTTPS on port 8085 returned an OpenSSL wrong-version error; the official HTTP route was tested separately and reached a login-oriented page. No TLS verification was disabled."
   }
 ]

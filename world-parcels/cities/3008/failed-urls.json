@@ -8,9 +8,11 @@
     "reason": "404"
   },
   {
-    "url": "https://gis.bcmm.gov.za/arcgis/rest/services?f=pjson"
+    "url": "https://gis.bcmm.gov.za/arcgis/rest/services?f=pjson",
+    "reason": "Retained municipal route did not yield a usable anonymous public parcel-service response."
   },
   {
-    "url": "https://gis.buffalocity.gov.za/arcgis/rest/services?f=pjson"
+    "url": "https://gis.buffalocity.gov.za/arcgis/rest/services?f=pjson",
+    "reason": "Retained municipal route did not yield a usable anonymous public parcel-service response."
   }
 ]

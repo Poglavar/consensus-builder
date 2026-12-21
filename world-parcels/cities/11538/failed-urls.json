@@ -1,14 +1,37 @@
 [
   {
-    "url": "https://www.jiangyin.gov.cn/doc/2025/10/15/1359858.shtml"
+    "url": "https://www.jiangyin.gov.cn/doc/2025/10/15/1359858.shtml",
+    "reason": "Historical failed URL supplied by the queue; not retried during this artifact-validation-only run."
   },
   {
-    "url": "https://www.jiangyin.gov.cn/doc/2025/08/05/1346255.shtml"
+    "url": "https://www.jiangyin.gov.cn/doc/2025/08/05/1346255.shtml",
+    "reason": "Historical failed URL supplied by the queue; not retried during this artifact-validation-only run."
   },
   {
-    "url": "https://www.jiangyin.gov.cn/uploadfiles/202502/14/2025021408411629144965.pdf"
+    "url": "https://www.jiangyin.gov.cn/uploadfiles/202502/14/2025021408411629144965.pdf",
+    "reason": "Historical failed URL supplied by the queue; not retried during this artifact-validation-only run."
   },
   {
-    "url": "https://www.jiangyin.gov.cn/uploadfiles/202602/06/2026020615581481876386.pdf"
+    "url": "https://www.jiangyin.gov.cn/uploadfiles/202602/06/2026020615581481876386.pdf",
+    "reason": "Historical failed URL supplied by the queue; not retried during this artifact-validation-only run."
+  },
+  {
+    "url": "https://map.mapjiangyin.com/tdt_jy/",
+    "reason": "The retained viewer was reachable, but it did not expose a cadastral parcel polygon or parcel identity; this is a source-purpose failure, not proof of absent cadastre."
+  },
+  {
+    "url": "https://map.mapjiangyin.com/tdt_jy/zrzy_jy/",
+    "reason": "The retained natural-resources viewer did not expose an anonymous cadastral parcel layer or positive parcel polygon."
+  },
+  {
+    "url": "https://map.mapjiangyin.com/",
+    "reason": "Retained natural-resources metadata requests from the official map returned HTTP 401 Unauthorized with 未提供访问令牌; no credentials or private token was used."
+  },
+  {
+    "url": "https://server.mars2d.cn/",
+    "reason": "Retained ArcGIS/GeoServer catalog content was generic Hefei POI, road and building data, not Jiangyin cadastral parcels."
+  },
+  {
+    "url": "https://smartcity1.mapjiangyin.com/KMap/rest/services/"
   }
 ]

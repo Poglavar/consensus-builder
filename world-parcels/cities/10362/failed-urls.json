@@ -1,14 +1,62 @@
 [
   {
-    "url": "https://www.yiyang.gov.cn/yiyang/36457/36466/36483/content_346880.html"
+    "url": "https://www.yiyang.gov.cn/yiyang/36457/36466/36483/content_346880.html",
+    "reason": "Inherited queue failure; current indexed/current municipal role evidence was used instead and no parcel geometry endpoint was exposed."
   },
   {
-    "url": "https://www.yiyang.gov.cn/yiyang/36457/36466/36483/content_346790.html"
+    "url": "https://www.yiyang.gov.cn/yiyang/36457/36466/36483/content_346790.html",
+    "reason": "Inherited queue failure; current indexed/current municipal role evidence was used instead and no parcel geometry endpoint was exposed."
   },
   {
-    "url": "https://www.yiyangbdc.com/"
+    "url": "https://www.yiyangbdc.com/",
+    "reason": "Inherited queue failure was fixed by a current bounded GET with a browser user-agent; it returned HTTP 200 but exposed no parcel dataset. Retained here as historical negative evidence, not a current access failure."
   },
   {
-    "url": "https://zwfw-new.hunan.gov.cn/hnzwfw/portal/NFWUohllSyC2fCCMNHNmog/index.html"
+    "url": "https://zwfw-new.hunan.gov.cn/hnzwfw/portal/NFWUohllSyC2fCCMNHNmog/index.html",
+    "reason": "Inherited queue failure was fixed by a current bounded GET; it returned HTTP 200 but requires an identity number and captcha and exposes no parcel geometry. No unsafe query was submitted."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/TDTHN/public/topWeb.html",
+    "reason": "Direct GET timed out after 25 seconds; no current viewer configuration or parcel endpoint was obtained."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/YIYANG/",
+    "reason": "Direct GET timed out after 60 seconds; no city-node viewer or parcel response."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/sc/YIYANG/portal/resources/index.html",
+    "reason": "Direct GET timed out after 15 seconds; no service-resource metadata or parcel layer."
+  },
+  {
+    "url": "https://hunan.tianditu.gov.cn/sc/YIYANG/portal/map/index.html",
+    "reason": "Direct GET timed out after 15 seconds; no map configuration or parcel response."
+  },
+  {
+    "url": "https://www.hunanbdc.com/",
+    "reason": "Direct GET timed out after 40 seconds; no regional registration shell or public parcel endpoint."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF; no national parcel service response. No access-control bypass attempted."
+  },
+  {
+    "url": "https://www.mnr.gov.cn/",
+    "reason": "DNS resolution failed; no national geodata response."
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "DNS resolution failed; no national real-estate registry-information response."
+  },
+  {
+    "url": "https://www.yiyangbdc.com/bsdt2.jhtml"
+  },
+  {
+    "url": "https://www.yiyangbdc.com/xzzx.jhtml"
+  },
+  {
+    "url": "https://www.yiyangbdc.com/yySearch.htm?q=%E5%9C%B0%E7%B1%8D%E5%9B%BE"
+  },
+  {
+    "url": "https://www.yiyangbdc.com/yySearch.htm?q=%E4%BB%A5%E5%9B%BE%E6%9F%A5%E6%88%BF"
   }
 ]

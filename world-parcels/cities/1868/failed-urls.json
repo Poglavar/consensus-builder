@@ -24,13 +24,19 @@
     "reason": "timeout"
   },
   {
-    "url": "https://www.mwanzacc.go.tz/storage/app/uploads/public/5bb/74d/e80/5bb74de803120412478265.pdf"
+    "url": "https://www.mwanzacc.go.tz/storage/app/uploads/public/5bb/74d/e80/5bb74de803120412478265.pdf",
+    "reason": "Prior route did not yield usable parcel polygon evidence."
   },
   {
-    "url": "https://www.lands.go.tz/landrent/"
+    "url": "https://www.lands.go.tz/landrent/",
+    "reason": "Prior route did not yield parcel polygons; it is a land-rent service, not a parcel geometry source."
   },
   {
     "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows",
     "reason": "The existing WFS adapter passed the bounded geometry, ID, paging, metric, and alignment checks for 87 polygons. The Ministry viewer identifies the exact candidate layer as “TP Drawing” and shows “Adjacent Survey” separately. This candidate is a planning drawing layer, not the surveyed cadastral parcel source required here. The qualifier’s exit code was 2 because classification failed; its other eight checks passed."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=taspro:qualified_spatial_units&outputFormat=application/json&srsName=EPSG:4326&maxFeatures=3&bbox=32.97000,-2.60000,33.00000,-2.57000,EPSG:4326&propertyName=uid,lot_number,block_number,region_name,district_name,locality_name,geom",
+    "reason": "No response within the bounded 30-second timeout; no geometry evidence returned."
   }
 ]

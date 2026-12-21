@@ -8,15 +8,91 @@
     "reason": "503"
   },
   {
-    "url": "https://settlement.gov.bd/Map/MapSearch"
+    "url": "https://settlement.gov.bd/Map/MapSearch",
+    "reason": "Supplied prior route; known settlement.gov.bd source was not retried or repackaged under new-source-only policy."
   },
   {
-    "url": "https://map.land.gov.bd/"
+    "url": "https://map.land.gov.bd/",
+    "reason": "Supplied prior route; known Smart Bhumi Naksha source was not retried or repackaged."
   },
   {
-    "url": "https://www.sherpur.gov.bd/en"
+    "url": "https://www.sherpur.gov.bd/en",
+    "reason": "Supplied prior route; current indexed local-language pages were used instead."
   },
   {
-    "url": "https://map.settlement.gov.bd/"
+    "url": "https://map.settlement.gov.bd/",
+    "reason": "Supplied prior route; current DLRS portal was used for discovery context only and exposes no verified parcel vector."
+  },
+  {
+    "url": "https://nsdi.gov.bd/data.json",
+    "reason": "HTTP 404; no NSDI DCAT catalog route."
+  },
+  {
+    "url": "https://nsdi.gov.bd/api/layers/",
+    "reason": "HTTP 404; no NSDI layer API at the advertised non-iPortal route."
+  },
+  {
+    "url": "https://api-core.dlrms-stg.land.gov.bd/api/public/upazilas/surveys?UPAZILA_BBS_CODE=88",
+    "reason": "HTTP 400 because DISTRICT_BBS_CODE is required; corrected Sherpur request returned HTTP 200 with zero rows."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/divisions",
+    "reason": "TLS failure: OpenSSL tlsv1 alert internal error before HTTP response."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/upazilas?DISTRICT_BBS_CODE=89",
+    "reason": "TLS failure: OpenSSL tlsv1 alert internal error before HTTP response."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/upazilas/surveys?DISTRICT_BBS_CODE=89&UPAZILA_BBS_CODE=88",
+    "reason": "TLS failure: OpenSSL tlsv1 alert internal error before HTTP response."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/map-mouzas/jl-numbers?DISTRICT_BBS_CODE=89&UPAZILA_BBS_CODE=88&SURVEY_ID=1",
+    "reason": "TLS failure: OpenSSL tlsv1 alert internal error before HTTP response."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/maps?DIVISION_BBS_CODE=45&DISTRICT_BBS_CODE=89&UPAZILA_BBS_CODE=88&SURVEY_ID=1&JL_NUMBER_ID=1",
+    "reason": "TLS failure: OpenSSL tlsv1 alert internal error before HTTP response."
+  },
+  {
+    "url": "https://api-gateway.dlrms.land.gov.bd/core-api/api/public/divisions",
+    "reason": "DNS resolution failure; no production gateway response."
+  },
+  {
+    "url": "https://zso.jamalpur.gov.bd/",
+    "reason": "Shell request failed ordinary TLS certificate verification; official web search returned the office page, but no parcel service was exposed."
+  },
+  {
+    "url": "https://zso.jamalpur.gov.bd/pages/officers",
+    "reason": "Shell request failed ordinary TLS certificate verification; official web search returned office metadata only."
+  },
+  {
+    "url": "https://dlrs.gov.bd/pages/static-pages/6922de04933eb65569e179ff",
+    "reason": "Shell request failed ordinary TLS certificate verification; indexed official content was available through web discovery and exposed no parcel endpoint."
+  },
+  {
+    "url": "https://dlrs.gov.bd/pages/static-pages/6922e0b8933eb65569e2854b",
+    "reason": "Shell request failed ordinary TLS certificate verification; indexed official content was available through web discovery and exposed no parcel endpoint."
+  },
+  {
+    "url": "https://www.sherpur.gov.bd/bn/site/page/n7Ko-%E0%A6%B6%E0%A7%87%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%B0-%E0%A6%AA%E0%A7%8C%E0%A6%B0%E0%A6%B8%E0%A6%AD%E0%A6%BE-%E0%A6%AE%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA",
+    "reason": "Web fetch timed out and shell TLS verification failed; indexed official page identifies a municipal map, not parcel vectors."
+  },
+  {
+    "url": "https://api-core.dlrms.land.gov.bd/api/public/maps",
+    "reason": "TLS internal-error alert before HTTP response."
+  },
+  {
+    "url": "https://api-core.dlrms-stg.land.gov.bd/api/public/maps"
+  },
+  {
+    "url": "https://nsdi.gov.bd/iportal/gateway/catalog/search.json"
+  },
+  {
+    "url": "https://settlement.gov.bd/Khatian/GetSheetJsonBySurvey"
+  },
+  {
+    "url": "https://map.land.gov.bd/getGeomByCode"
   }
 ]

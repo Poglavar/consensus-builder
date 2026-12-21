@@ -1,1 +1,68 @@
-[]
+[
+  {
+    "url": "https://cbs.manisa.bel.tr/",
+    "reason": "Bounded anonymous HTTPS GET timed out after 20 seconds; no viewer HTML or configuration was returned."
+  },
+  {
+    "url": "http://cbs.manisa.bel.tr/kentrehberi/",
+    "reason": "Bounded anonymous HTTP GET returned HTTP 504 Gateway Timeout."
+  },
+  {
+    "url": "https://cbs.manisa.bel.tr/kentrehberi/",
+    "reason": "Bounded anonymous HTTPS GET timed out after 5 seconds; no public parcel service response was returned."
+  },
+  {
+    "url": "https://harita.manisa.bel.tr/rehber/",
+    "reason": "Bounded anonymous HTTPS GET timed out after 20 seconds; no viewer HTML or configuration was returned."
+  },
+  {
+    "url": "http://harita.manisa.bel.tr/rehber/",
+    "reason": "Bounded anonymous HTTP GET returned HTTP 504 Gateway Timeout."
+  },
+  {
+    "url": "https://bulutkbs.gov.tr/Rehber/",
+    "reason": "Official Şehzadeler municipality-linked Kent Rehberi route timed out during bounded anonymous HTTPS retrieval; no configuration or parcel-vector response was recovered."
+  },
+  {
+    "url": "http://bulutkbs.gov.tr/Rehber/",
+    "reason": "Bounded anonymous HTTP GET could not connect within 5 seconds."
+  },
+  {
+    "url": "https://imar.sehzadeler.bel.tr/YapiBelgeleriWeb/Kullanici",
+    "reason": "HTTP 200 returned the D-İMAR application login/CAPTCHA page; it is not an anonymous public parcel-geometry endpoint, and no login or CAPTCHA bypass was attempted."
+  },
+  {
+    "url": "https://gis-prod-api.csb.gov.tr/trk_cbsgm_std_il_wfs?service=WFS&request=GetCapabilities",
+    "reason": "Official TUCBS WFS GetCapabilities request could not connect within 5 seconds; no layer list or parcel feature was observed."
+  },
+  {
+    "url": "https://tucbs-public-api.csb.gov.tr/",
+    "reason": "Official TUCBS public API root could not connect within 5 seconds; no data endpoint was inferred."
+  },
+  {
+    "url": "https://tucbs-public-api.csb.gov.tr/tucbs/",
+    "reason": "Official TUCBS public API path could not connect within 5 seconds; no data endpoint was inferred."
+  },
+  {
+    "url": "https://tucbs.gov.tr/",
+    "reason": "Direct bounded curl DNS resolution timed out; the official site was still documented from search results and no vector response was inferred."
+  },
+  {
+    "url": "https://www.manisa.bel.tr/t74_cografi-sistemler-sube-mudurlugu.aspx"
+  },
+  {
+    "url": "https://www.manisa.bel.tr/Haberler/45189_buyuksehirden-3-onemli-dijital-uygulama.aspx"
+  },
+  {
+    "url": "https://www.manisa.bel.tr/upload/teskilat/dosya/db34b5a75e3d448fb9e7ed2d178de185.pdf"
+  },
+  {
+    "url": "https://akillisehirekosistem.csb.gov.tr/DataBank/Detail?mId=3400330031003300&source=hp"
+  },
+  {
+    "url": "https://www.tkgm.gov.tr/izmir-bm/bagli-mudurlukler/manisa-kadastro-mudurlugu"
+  },
+  {
+    "url": "https://tucbs.gov.tr/wp-content/tucbs/bina_uyum/bina-docs.html"
+  }
+]

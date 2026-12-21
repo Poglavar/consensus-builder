@@ -4,7 +4,62 @@
     "reason": "404"
   },
   {
-    "url": "https://iieg.gob.mx/ns/wp-content/uploads/2019/11/Guadalajara_2017_Catastro.zip",
-    "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
+    "url": "https://mapa.guadalajara.gob.mx/",
+    "reason": "Direct HTTPS connection timed out after 5 seconds; official search/index content was available and the viewer config was retrieved from the public project repository."
+  },
+  {
+    "url": "https://visorurbano.com:8443/geoserver/gic/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "Direct WMS service connection timed out after 5 seconds."
+  },
+  {
+    "url": "https://visorurbano.com:8443/geoserver/gic/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Direct WFS service connection timed out after 5 seconds."
+  },
+  {
+    "url": "https://visorurbano.com:8443/geoserver/gic/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Direct GeoServer OWS connection timed out after 5 seconds."
+  },
+  {
+    "url": "http://visorurbano.guadalajara.gob.mx:8080/geoserver/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Official viewer configuration route timed out on HTTP port 8080."
+  },
+  {
+    "url": "http://visorurbano.guadalajara.gob.mx:8080/geoserver/gic/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "Official viewer configuration route timed out on HTTP port 8080."
+  },
+  {
+    "url": "http://mapa.guadalajara.gob.mx:8080/geoserver/leafletvisor/wms?service=WMS&version=1.1.1&request=GetCapabilities",
+    "reason": "Official map configuration route timed out on HTTP port 8080."
+  },
+  {
+    "url": "http://catastroarcgis.guadalajara.gob.mx:6080/arcgis/rest/services?f=pjson",
+    "reason": "Official historical ArcGIS route from viewer configuration timed out on port 6080; no service response."
+  },
+  {
+    "url": "https://visorurbano.guadalajara.gob.mx/mapa/",
+    "reason": "Current official viewer URL timed out from this run; no browser/service response."
+  },
+  {
+    "url": "https://visorurbano.com/mapa/",
+    "reason": "Official Visor Urbano viewer URL timed out from this run."
+  },
+  {
+    "url": "https://catastro.jalisco.gob.mx/eCarto/api/ecarto/GeoSearchQuery?k=fbffd348-31ea-4b7f-8522-a93338d80e7d&q=Guadalajara&d=2026-10-20T18%3A17&h=99942a057f0005bf62bca51039a130ad05e1e34",
+    "reason": "Public eCarto GeoSearch route returned HTTP 400 with an empty body; it is a municipality search route, not a parcel polygon response."
+  },
+  {
+    "url": "https://iieg.jalisco.gob.mx/datos-abiertos/es/organization/iieg?tags=informaci%C3%B3n+geogr%C3%A1fica",
+    "reason": "TLS connection failed with OpenSSL SSL_ERROR_SYSCALL; search results were still checked through the official indexed page."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/remoteWorkspace/wfs?service=WFS&version=1.1.0&request=GetCapabilities",
+    "reason": "HTTP 404; SEDATU does not expose a remoteWorkspace WFS service."
+  },
+  {
+    "url": "https://ide.sedatu.gob.mx/geoserver/remoteWorkspace/wms?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "HTTP 404; SEDATU does not proxy the remote WMS under a local workspace endpoint."
+  },
+  {
+    "url": "https://visorurbano.com:8443/geoserver/gic/wms"
   }
 ]

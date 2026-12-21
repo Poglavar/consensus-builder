@@ -1,0 +1,61 @@
+{
+  "sourceId": "ug-mlhud-ugnlis-nalisep-gulu-parcel-search",
+  "endpoint": "https://api.mlhud.go.ug/ugnlis-data-api/v1/nalisep-api-data/query-parcelle/query-parcelle/parcel-search",
+  "selector": {
+    "radioBlockRoad": "block",
+    "caddistrict": "cadreg4",
+    "county": "cad_co_aswa",
+    "city": "cad_mcp_gulu",
+    "block": "2",
+    "road": "",
+    "plot": "18",
+    "isFilterPlot": false
+  },
+  "nativeId": "62d8ec86-bdad-47d7-b003-1722390c12f5",
+  "municipality": "Gulu Municipality",
+  "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+      [
+        [
+          [
+            425075.00287226,
+            306594.6932328
+          ],
+          [
+            425160.19056668,
+            306595.66256976
+          ],
+          [
+            425157.62668315,
+            306540.63216079
+          ],
+          [
+            425155.36,
+            306494.61
+          ],
+          [
+            425155.24,
+            306458.73
+          ],
+          [
+            425009.35,
+            306444.99
+          ],
+          [
+            425005.59,
+            306505.52
+          ],
+          [
+            425068.99960011,
+            306520.15204096
+          ],
+          [
+            425075.00287226,
+            306594.6932328
+          ]
+        ]
+      ]
+    ]
+  }
+}

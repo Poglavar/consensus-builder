@@ -1,17 +1,58 @@
 [
   {
-    "url": "https://galsup.gov.ye/"
+    "url": "https://galsup.gov.ye/",
+    "reason": "Supplied prior failed route; current recheck on 2026-10-23 succeeded with HTTP 200, so the historical failure is not treated as current absence."
   },
   {
-    "url": "https://agoye.gov.ye/page.php?id=374"
+    "url": "https://agoye.gov.ye/page.php?id=374",
+    "reason": "Prior supplied route is registry-law prose, not a public parcel-vector service; no parcel endpoint was obtained."
   },
   {
-    "url": "https://cso-ye.org/%D9%85%D8%B1%D9%83%D8%B2-%D9%86%D8%B8%D9%85-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9/"
+    "url": "https://cso-ye.org/%D9%85%D8%B1%D9%83%D8%B2-%D9%86%D8%B8%D9%85-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9/",
+    "reason": "Prior supplied route; no usable parcel-vector service was established from it."
   },
   {
-    "url": "https://aqaralyemen.com/index.php"
+    "url": "https://aqaralyemen.com/index.php",
+    "reason": "Prior supplied route; commercial real-estate advertising is not cadastral parcel evidence. The current indexed map is similarly excluded."
   },
   {
-    "url": "https://galsup.gov.ye/wp-json/wp/v2/search?search=%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9&per_page=20"
+    "url": "https://galsup.gov.ye/wp-json/wp/v2/search?search=%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9&per_page=20",
+    "reason": "Prior supplied WordPress API route returned no usable response; current index.php rest_route searches were used instead."
+  },
+  {
+    "url": "https://galsup.gov.ye/wp-json/",
+    "reason": "404"
+  },
+  {
+    "url": "https://yrsgisc.gov.ye/",
+    "reason": "Current GET timed out during DNS/connect after 10 seconds; no parcel service was established."
+  },
+  {
+    "url": "https://geonode.wfp.org/geoserver/wfs?outputFormat=application%2Fjson&request=GetFeature&service=WFS&srsName=EPSG%3A4326&typename=geonode%3Ayem_adm2_polygon&version=1.0.0&bbox=44.16,13.31,44.19,13.35,EPSG:4326",
+    "reason": "Bounded anonymous WFS request timed out. The indexed layer is administrative districts rather than cadastral parcels."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&q=Yemen%20cadastral&num=100&sortField=modified&sortOrder=desc",
+    "reason": "Public ArcGIS catalog search returned zero items; the separately indexed Yemen boundary service was inspected and rejected as non-cadastral."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&q=Yemen%20parcel&num=100&sortField=modified&sortOrder=desc",
+    "reason": "Public ArcGIS catalog search returned zero items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&q=Yemen%20land%20registry&num=100&sortField=modified&sortOrder=desc",
+    "reason": "Public ArcGIS catalog search returned zero items."
+  },
+  {
+    "url": "https://www.arcgis.com/sharing/rest/search?f=json&q=Yemen%20%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9&num=100&sortField=modified&sortOrder=desc",
+    "reason": "Public ArcGIS catalog search returned zero items."
+  },
+  {
+    "url": "https://services3.arcgis.com/zzx360cQZtAqci2x/ArcGIS/rest/services/Yemen/FeatureServer/0",
+    "reason": "rejected-wrong-layer"
+  },
+  {
+    "url": "https://geonode.wfp.org/geoserver/wfs",
+    "reason": "rejected-wrong-purpose-and-timeout"
   }
 ]

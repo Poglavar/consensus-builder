@@ -6,5 +6,21 @@
   {
     "url": "https://pkk.rosreestr.ru/",
     "reason": "timeout during bounded attempt"
+  },
+  {
+    "url": "https://isogd.primorsky.ru/",
+    "reason": "Anonymous GET failed because the host did not resolve here; not evidence of absent cadastre."
+  },
+  {
+    "url": "https://isogd.primorsky.ru/agate_vladivostoksky_go/map",
+    "reason": "Viewer route inaccessible from the fetcher/shell; no bypass or credentials used."
+  },
+  {
+    "url": "https://geos.primorsky.ru/portal/",
+    "reason": "Anonymous GET timed out; no parcel endpoint inferred."
+  },
+  {
+    "url": "https://vladivostok.itpgrad.ru/",
+    "reason": "Initial TLS validation failed because the server omitted its current GlobalSign R46 intermediate; official GlobalSign intermediate/root were fetched over verified HTTPS and the same URL then returned HTTP 200."
   }
 ]

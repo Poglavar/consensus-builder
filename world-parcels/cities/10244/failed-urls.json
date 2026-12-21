@@ -1,5 +1,71 @@
 [
   {
-    "url": "https://zrzyj.bozhou.gov.cn/News/show/711875.html"
+    "url": "https://zrzyj.bozhou.gov.cn/News/show/711875.html",
+    "reason": "HTTP 405 Not Allowed from current WAF; this was the supplied failed URL and was rechecked once."
+  },
+  {
+    "url": "http://111.39.76.57:8001/bozhou/",
+    "reason": "Timeout after 15 seconds"
+  },
+  {
+    "url": "https://zrzyj.bozhou.gov.cn/",
+    "reason": "HTTP 405 Not Allowed from current WAF."
+  },
+  {
+    "url": "https://zrzyj.bozhou.gov.cn/Map/",
+    "reason": "HTTP 405 Not Allowed from current WAF; indexed page is standard-map imagery, not parcel vectors."
+  },
+  {
+    "url": "https://zrzyj.bozhou.gov.cn/XxgkContent/show/2935693.html",
+    "reason": "HTTP 405 Not Allowed from current WAF."
+  },
+  {
+    "url": "https://zrzyj.bozhou.gov.cn/XxgkContent/show/2546685.html",
+    "reason": "HTTP 405 Not Allowed from current WAF."
+  },
+  {
+    "url": "https://www.bozhou.gov.cn/",
+    "reason": "HTTP 405 Not Allowed from current WAF; no local parcel route exposed."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/bozhou/bsdt/appPage",
+    "reason": "HTTP 405 error page; incorrect non-tdt route did not expose the application JSON."
+  },
+  {
+    "url": "https://bz.ahzwfw.gov.cn/blsp-bsdt-web/enterprise/bz-bdc.do",
+    "reason": "HTTP 405 Not Allowed after the official HTTP link redirected to HTTPS; WAF returned no service configuration or geometry."
+  },
+  {
+    "url": "http://111.39.76.57:8001/bozhou/tdt/bsdt/appPage",
+    "reason": "Connection timeout after 15 seconds; legacy address was exposed by first-party portal JavaScript."
+  },
+  {
+    "url": "https://ahmap.gov.cn/",
+    "reason": "DNS resolution failure; no official parcel route."
+  },
+  {
+    "url": "https://ahmap.cn/",
+    "reason": "DNS resolution failure; no official parcel route."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 access-denial response; no national Bozhou parcel vector route."
+  },
+  {
+    "url": "https://mulu.tianditu.gov.cn/",
+    "reason": "HTTP 418 access-denial response; no national Bozhou parcel vector/download route."
+  },
+  {
+    "url": "https://zrzyt.ah.gov.cn/",
+    "reason": "HTTP 403 Forbidden; the reachable Anhui city-node alternative was checked instead."
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/bozhou/"
+  },
+  {
+    "url": "https://anhui.tianditu.gov.cn/bozhou/tdt/bsdt/appPage"
+  },
+  {
+    "url": "http://bz.ahzwfw.gov.cn/blsp-bsdt-web/enterprise/bz-bdc.do"
   }
 ]

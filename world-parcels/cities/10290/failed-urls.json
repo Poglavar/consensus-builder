@@ -7,5 +7,41 @@
   },
   {
     "url": "https://www.qingzhou.gov.cn/"
+  },
+  {
+    "url": "https://zyhgh.weifang.gov.cn/",
+    "reason": "Official Weifang Natural Resources and Planning Bureau domain identified in search results; direct GET failed with DNS resolution timeout after bounded timeout."
+  },
+  {
+    "url": "https://www.shandong.gov.cn/col/col94091/",
+    "reason": "Regional unified-government route referenced by official Shandong procedure material; direct TLS verification failed because the certificate subject did not match the requested host. TLS verification was not disabled."
+  },
+  {
+    "url": "https://www.baidu.com/s?wd=%E9%9D%92%E5%B7%9E%E5%B8%82%20%E5%9C%B0%E7%B1%8D%E5%9B%BE%20%E5%AE%97%E5%9C%B0%20%E6%9C%8D%E5%8A%A1",
+    "reason": "Chinese general-web discovery route redirected to a CAPTCHA; no CAPTCHA was attempted or bypassed."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=15&x=27168&y=12789&shape=shape",
+    "reason": "Current official cadastral-zone tile route returned HTTP 400 code 308010 (parameter error or missing parameter); no geometry was returned."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=8&x=212&y=99&shape=shape",
+    "reason": "The z=8 bounded Qingzhou tile request returned HTTP 400 code 308010; the same result was obtained at z=10/x=849/y=399, z=12/x=3396/y=1598, z=14/x=13584/y=6394 and z=16/x=54336/y=25578. This route was not treated as a citywide absence result."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=10&x=849&y=399&shape=shape",
+    "reason": "Current official cadastral-zone tile route returned HTTP 400 code 308010 and no geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=12&x=3396&y=1598&shape=shape",
+    "reason": "Current official cadastral-zone tile route returned HTTP 400 code 308010 and no geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=14&x=13584&y=6394&shape=shape",
+    "reason": "Current official cadastral-zone tile route returned HTTP 400 code 308010 and no geometry."
+  },
+  {
+    "url": "https://service.sdmap.gov.cn/service/djq063022?type=wvts&tablename=djq063022&z=16&x=54336&y=25578&shape=shape",
+    "reason": "Current official cadastral-zone tile route returned HTTP 400 code 308010 and no geometry."
   }
 ]

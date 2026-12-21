@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "url": "https://www.geospatial.jp/ckan/dataset/908edd07-4618-4631-a69d-c70dc6fbf520/resource/2eeff73b-3b0e-45d6-81a2-6c06a7c73b18/download/04102-3700-2025.zip",
+    "reason": "Initial bounded request without redirect following returned HTTP 302 HTML instead of the ZIP; the same stable URL was retried with redirect following and returned HTTP 200 with the ZIP payload. This was an access-method issue, not a source failure."
+  },
+  {
+    "url": "https://www.moj.go.jp/MINJI/minji05_00494.html",
+    "reason": "The web retrieval route returned HTTP 403. The candidate’s official CKAN metadata, G-spatial guidance and license PDF independently expose the source purpose and terms; no source rejection is inferred."
+  },
+  {
+    "url": "https://www.geospatial.jp/ckan/dataset/chibanzu",
+    "reason": "The web retrieval route returned HTTP 403 for this separate known Sendai chibanzu catalog page. Sendai’s official municipal page and the public CKAN API/resource routes remained accessible; this did not block the Miyagino Ward candidate."
+  }
+]

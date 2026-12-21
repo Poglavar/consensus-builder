@@ -1,11 +1,18 @@
 [
   {
-    "url": "https://survey.gov.lk/sdweb/pages_service_land_info.php?id=817122c8f9f9958a8a7688733ed95c9c58fcb688"
+    "url": "https://survey.gov.lk/sdweb/pages_service_land_info.php?id=817122c8f9f9958a8a7688733ed95c9c58fcb688",
+    "reason": "Prior unsuccessful parcel-source route supplied in the immutable queue evidence; current indexed page was used only for official LIS purpose context and no parcel endpoint was inferred from the prose page."
   },
   {
-    "url": "https://it.survey.gov.lk/nsdi/lis/kml_service_tmp.php"
+    "url": "https://it.survey.gov.lk/nsdi/lis/kml_service_tmp.php",
+    "reason": "Prior unsuccessful route supplied in the immutable queue evidence; current indexed page lists Cadastre(Galle).kmz, but no binary download was retried or retained because the working ArcGIS viewer route supplied observed polygons."
   },
   {
-    "url": "https://gisapps.nsdi.gov.lk/server/rest/services/SLNSDI/Planning_Cadastre/MapServer"
+    "url": "https://gisapps.nsdi.gov.lk/server/rest/services/SLNSDI/Planning_Cadastre/MapServer",
+    "reason": "Prior unsuccessful route supplied in the immutable queue evidence; the currently visible NSDI service is the frozen known source and was excluded rather than retried as a new source."
+  },
+  {
+    "url": "https://lis.survey.gov.lk/rgd/",
+    "reason": "Initial anonymous curl with the default User-Agent returned HTTP 406; the same public viewer then returned HTTP 200 with a normal browser User-Agent. This was an access-mode difference, not a source blocker."
   }
 ]

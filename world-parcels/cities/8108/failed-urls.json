@@ -1,9 +1,94 @@
 [
   {
-    "url": "https://kot-mataram.atrbpn.go.id/berita/pemeriksaan-tanah-di-kelurahan-karang-pule-wujud-komitmen-pelayanan-pertanahan-yang-profesional"
+    "url": "https://kot-mataram.atrbpn.go.id/berita/pemeriksaan-tanah-di-kelurahan-karang-pule-wujud-komitmen-pelayanan-pertanahan-yang-profesional",
+    "reason": "Prior failed URL supplied in queue evidence; unsuccessful article route, not evidence that the local registry is absent."
   },
   {
     "url": "https://bhumi.atrbpn.go.id/expapi/bhumigeos/umum/ows",
     "reason": "403"
+  },
+  {
+    "url": "https://tms1.inweb.id/internal/tile/53044/iyo1_persil_0012/16/54368/32978.png",
+    "reason": "HTTP connection reset; initial bounded tile request used a wrong tile coordinate and was not treated as a hit."
+  },
+  {
+    "url": "https://tms1.inweb.id/internal/tile/53044/iyo1_persil_0012/16/54368/32978.json",
+    "reason": "HTTP 500 Internal Server Error; no vector response."
+  },
+  {
+    "url": "https://tms1.inweb.id/internal/tile/53044/iyo1_persil_0012/15/27184/16489.json",
+    "reason": "HTTP 500 Internal Server Error; no vector response."
+  },
+  {
+    "url": "https://tms1.inweb.id/internal/tile/53044/iyo1_persil_0012/15/27184/16489.png",
+    "reason": "HTTP 500 Internal Server Error; no raster response."
+  },
+  {
+    "url": "https://tms1.inweb.id/internal/tile/53044/iyo1_persil_0012/16/53907/34337.png",
+    "reason": "HTTP 500 Internal Server Error; no raster or polygon."
+  },
+  {
+    "url": "https://tms1.inweb.id/internal/tile/53044/iyo1_persil_0012/16/53907/34337.json",
+    "reason": "HTTP 500 Internal Server Error; no vector response."
+  },
+  {
+    "url": "https://tms1.inweb.id/internal/tile/53044/iyo1_persil_0012/12/3369/2146.png",
+    "reason": "HTTP 500 Internal Server Error; no broader tile response."
+  },
+  {
+    "url": "https://mataram.inweb.id/iyo/data/view/?id=1",
+    "reason": "HTTP 403; guessed public data-view route did not expose the parcel dataset."
+  },
+  {
+    "url": "https://mataram.inweb.id/iyo/data/read/?id=1",
+    "reason": "HTTP 404; guessed data-read route did not expose the parcel dataset."
+  },
+  {
+    "url": "https://mataram.inweb.id/iyo/data/download/?id=1",
+    "reason": "HTTP 404; guessed data-download route did not expose the parcel dataset."
+  },
+  {
+    "url": "https://mataram.dasmap.com/api/iyo/layer/",
+    "reason": "HTTP 403; public API route did not expose layer metadata."
+  },
+  {
+    "url": "https://mataram.dasmap.com/api/iyo/wfs/",
+    "reason": "HTTP 403; public API route did not expose WFS metadata."
+  },
+  {
+    "url": "https://mataram.dasmap.com/api/iyo/layer/browse/",
+    "reason": "HTTP 403; public API route did not expose layer metadata."
+  },
+  {
+    "url": "https://mataram.dasmap.com/api/iyo/wfs/0/public/",
+    "reason": "HTTP 403; guessed public WFS route did not expose a layer."
+  },
+  {
+    "url": "https://tms2.inweb.id/internal/tile/53044/iyo1_persil_0012/16/53907/34337.png",
+    "reason": "500"
+  },
+  {
+    "url": "https://mataram.inweb.id/iyo/page/view/?id=4&title=Survei+GIS"
+  },
+  {
+    "url": "https://tms1.inweb.id/internal/tile/53044/iyo1_persil_0012/{z}/{x}/{y}.png"
+  },
+  {
+    "url": "https://mataram.inweb.id/internal/page/query/run/?data=1&format=.geojson"
+  },
+  {
+    "url": "https://mataram.dasmap.com/"
+  },
+  {
+    "url": "https://kot-mataram.atrbpn.go.id/"
+  },
+  {
+    "url": "https://simtaru.mataramkota.go.id/"
+  },
+  {
+    "url": "https://peta-digital.mataramkota.go.id/guide-trk"
+  },
+  {
+    "url": "https://kspservices.big.go.id/satupeta/rest/services/PUBLIK/PERIZINAN_DAN_PERTANAHAN/MapServer/12"
   }
 ]

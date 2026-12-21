@@ -1,18 +1,34 @@
 [
   {
-    "url": "https://tabora.go.tz/"
+    "url": "https://tabora.go.tz/",
+    "reason": "Retained prior local-government route was unsuccessful; no parcel service evidence was obtained."
   },
   {
-    "url": "https://landrent.lands.go.tz/"
+    "url": "https://landrent.lands.go.tz/",
+    "reason": "Retained prior route was unsuccessful for parcel geometry; the current land-rent page is a form, not a polygon service."
   },
   {
-    "url": "https://www.taboramc.go.tz/"
+    "url": "https://www.taboramc.go.tz/",
+    "reason": "Retained prior route was unsuccessful for parcel geometry; current municipal notices mention plots but expose no public polygon endpoint."
   },
   {
-    "url": "https://ccro.lands.go.tz/"
+    "url": "https://ccro.lands.go.tz/",
+    "reason": "Retained prior route was unsuccessful."
   },
   {
     "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows",
     "reason": "request failed"
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro:qualified_spatial_units&outputFormat=application/json&bbox=32.8010587839918,-5.03184443320171,32.8210587839918,-5.01184443320171,urn:ogc:def:crs:EPSG::4326&count=10",
+    "reason": "Timed out after 30 seconds with no response."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro:qualified_spatial_units&outputFormat=application/json&bbox=32.8010587839918,-5.03184443320171,32.8210587839918,-5.01184443320171,urn:ogc:def:crs:EPSG::4326&count=3&propertyName=uid,lot_number,polygon",
+    "reason": "HTTP 400 because polygon is not a field in the qualified_spatial_units schema."
+  },
+  {
+    "url": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=taspro:spatial_units&outputFormat=application/json&srsName=EPSG:4326&bbox=32.8010587839918,-5.03184443320171,32.8210587839918,-5.01184443320171,EPSG:4326&propertyName=id,uid,lot_id,lot_number,geom&count=3&sortBy=uid",
+    "reason": "Timed out after 30 seconds with no response; a narrower CSV UID request and exact-uid JSON requests succeeded."
   }
 ]

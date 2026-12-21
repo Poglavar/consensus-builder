@@ -1,8 +1,47 @@
 [
   {
-    "url": "https://www.jxfz.gov.cn/art/2026/5/7/art_75_4379128.html"
+    "url": "https://www.jxfz.gov.cn/art/2026/5/7/art_75_4379128.html",
+    "reason": "Current direct GET returned HTTP 403 with region-forbidden response. Indexed first-party content was retained only as custodian/scope evidence."
   },
   {
-    "url": "https://bdcdj.fuzhou.gov.cn/"
+    "url": "https://bdcdj.fuzhou.gov.cn/",
+    "reason": "Prior failed route supplied in queue evidence; it is the Fujian Fuzhou real-estate-registration site, not the Jiangxi Fuzhou/抚州 city. It was not treated as applicable coverage for Linchuan."
+  },
+  {
+    "url": "https://www.tdtfz.com/",
+    "reason": "403"
+  },
+  {
+    "url": "https://www.jxlc.gov.cn/",
+    "reason": "Current direct GET returned HTTP 403 with region-forbidden response. No local viewer or parcel service configuration was obtained."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/adf-gis-server/appcatalog/tree",
+    "reason": "Returned HTTP 200 portal HTML shell rather than the expected catalog JSON; no parcel catalog or geometry was returned."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/workorder/adf-gis-server/appcatalog/tree",
+    "reason": "Returned HTTP 404. The frontend's library route was not a usable public endpoint at this path."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/natural/adf-gis-server/appcatalog/tree",
+    "reason": "Returned the online-map HTML shell rather than catalog JSON; no parcel layer or geometry was returned."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/api/adf-gis-server/appcatalog/tree",
+    "reason": "Returned the provincial home HTML shell rather than catalog JSON; no parcel layer or geometry was returned."
+  },
+  {
+    "url": "https://tdtfz.com/",
+    "reason": "Non-www form of the same normalized host timed out after 20 seconds with no response body."
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/natural/onlineMap"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/workorder/cityNode/queryByTree"
+  },
+  {
+    "url": "https://jiangxi.tianditu.gov.cn/static/config.js and current online-map frontend bundles"
   }
 ]

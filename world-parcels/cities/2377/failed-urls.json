@@ -20,5 +20,37 @@
   },
   {
     "url": "https://www.catastro.hacienda.gob.es/documentos/publicaciones/ct/ct28/art6.pdf"
+  },
+  {
+    "url": "https://santiago.geocuba.cu/",
+    "reason": "DNS resolution timed out after a bounded request; no HTTP response, viewer JavaScript or parcel geometry."
+  },
+  {
+    "url": "http://santiago.geocuba.cu/",
+    "reason": "DNS resolution timed out; HTTP did not provide an alternate service route."
+  },
+  {
+    "url": "https://rrd.geocuba.cu/",
+    "reason": "DNS resolution timed out; national GeoCuba disaster-risk alternative was not a verified parcel service and no schema was reached."
+  },
+  {
+    "url": "https://geocuba.cu/",
+    "reason": "DNS resolution timed out; no official GeoCuba service configuration was reached."
+  },
+  {
+    "url": "http://www.iderc.cu/",
+    "reason": "DNS resolution failure; no national IDERC viewer or OGC capabilities response."
+  },
+  {
+    "url": "http://iderc.cu/",
+    "reason": "DNS resolution failure; no national IDERC service response."
+  },
+  {
+    "url": "http://www.iderc.co.cu/",
+    "reason": "Connection timeout; historical IDERC hostname did not respond."
+  },
+  {
+    "url": "http://iderc.co.cu/",
+    "reason": "DNS resolution failure; historical IDERC hostname unavailable."
   }
 ]

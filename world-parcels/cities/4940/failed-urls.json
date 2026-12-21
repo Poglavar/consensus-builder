@@ -1,36 +1,54 @@
 [
   {
-    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2"
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "reason": "Supplied prior evidence marked this parcel route unsuccessful; no repair detail was preserved, and it was not repeated because the current DFFE Erven route produced usable native polygons."
   },
   {
     "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2",
     "reason": "OSError: at least 2 GB free disk space is required for a qualification workspace"
   },
   {
-    "url": "https://stlm.gov.za/geographical-info/"
+    "url": "https://stlm.gov.za/geographical-info/",
+    "reason": "Supplied prior evidence marked this municipal page unsuccessful; the current recheck returned HTTP 200, so the failure is historical only and does not reject municipal registry presence."
   },
   {
-    "url": "https://stlm.gov.za/valuations/"
+    "url": "https://stlm.gov.za/valuations/",
+    "reason": "Supplied prior evidence marked this municipal valuations route unsuccessful; it is not the parcel-vector candidate."
   },
   {
-    "url": "https://ndagis.nda.agric.za/arcgis/rest/services/Mpumalanga/MapServer/30?f=pjson"
+    "url": "https://ndagis.nda.agric.za/arcgis/rest/services/Mpumalanga/MapServer/30?f=pjson",
+    "reason": "Supplied prior evidence marked this route unsuccessful; no current positive parcel response was available from the saved evidence."
   },
   {
-    "url": "https://csg.dlrrd.gov.za/data.htm"
+    "url": "https://csg.dlrrd.gov.za/data.htm",
+    "reason": "Supplied prior evidence marked this page unsuccessful; the current DFFE service metadata independently supplied the actionable layer evidence."
   },
   {
-    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/8dc745dca75849b3be0952916253af22/data?f=json"
+    "url": "https://csggis.dlrrd.gov.za/portal/sharing/rest/content/items/8dc745dca75849b3be0952916253af22/data?f=json",
+    "reason": "Supplied prior evidence marked this viewer-configuration request unsuccessful; no current retry was needed after the DFFE layer succeeded."
   },
   {
-    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2?f=pjson"
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2?f=pjson",
+    "reason": "Supplied prior evidence marked this layer-metadata request unsuccessful; no current retry was needed after the DFFE layer succeeded."
   },
   {
-    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/info/iteminfo"
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/info/iteminfo",
+    "reason": "Supplied prior evidence marked this item-information route unsuccessful; the live MapServer root and layer metadata succeeded."
   },
   {
-    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query"
+    "url": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2/query",
+    "reason": "Supplied prior evidence marked this query route unsuccessful; the current DFFE query route succeeded with Esri JSON."
   },
   {
-    "url": "https://csg.dlrrd.gov.za/"
+    "url": "https://csg.dlrrd.gov.za/",
+    "reason": "Supplied prior evidence marked this legacy CSG apex route unsuccessful; the current DFFE-hosted service and indexed official CSG pages supplied first-party evidence."
+  },
+  {
+    "url": "https://csg.dlrrd.gov.za/spatial.htm",
+    "reason": "Current direct curl failed TLS certificate-chain validation; no certificate exception or TLS bypass was used. Search-indexed official page content was used only for corroborating scope."
+  },
+  {
+    "url": "https://dffeportal.environment.gov.za/hosting/rest/services/CSG_Cadaster/CSG_Cadastral_Data/MapServer/2/query?f=geojson&where=1%3D1&geometry=29.4344%2C-25.7681%2C29.4444%2C-25.7581&geometryType=esriGeometryEnvelope&inSR=4148&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CPRCL_KEY%2CPRCL_TYPE%2CLSTATUS%2CWSTATUS&returnGeometry=true&resultRecordCount=3&orderByFields=OBJECTID%20ASC",
+    "reason": "HTTP 200 response contained provider error code 400 Failed to execute query. The advertised GeoJSON format was not usable for this request; Esri JSON succeeded and was retained."
   }
 ]

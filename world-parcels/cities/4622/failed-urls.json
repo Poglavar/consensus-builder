@@ -1,11 +1,45 @@
 [
   {
-    "url": "https://admgor.nnov.ru/subordinate/1/page/Baza-gotovyh-resheniy/Zemelnye-uchastki"
+    "url": "https://admgor.nnov.ru/subordinate/1/page/Baza-gotovyh-resheniy/Zemelnye-uchastki",
+    "reason": "The supplied failed URL was rechecked in search/open routes; the page is discoverable, but no parcel polygon endpoint is exposed and direct fetch was not usable."
   },
   {
-    "url": "https://admgor.nnov.ru/Gorod/Gradostroitelstvo/Granica-goroda"
+    "url": "https://admgor.nnov.ru/Gorod/Gradostroitelstvo/Granica-goroda",
+    "reason": "Supplied failed route; no usable parcel service was obtained."
   },
   {
-    "url": "https://nspd.gov.ru/map?thematic=PKK"
+    "url": "https://nspd.gov.ru/map?thematic=PKK",
+    "reason": "Official map route timed out through the web fetch route; no viewer configuration or anonymous parcel response was obtained."
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18/query?where=1%3D1&geometry=43.9223512678088%2C56.2978809840111&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CCAD_NUM&returnGeometry=true&outSR=4326&resultRecordCount=3&f=pjson",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18/query?where=1%3D1&geometry=43.85%2C56.25%2C44.0%2C56.35&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CCAD_NUM&returnGeometry=true&outSR=4326&resultRecordCount=3&f=pjson",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://nspd.gov.ru/api/geoportal/v2/search/geoportal?thematicSearchId=1&query=52%3A18%3A0000000%3A1",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://admgor.nnov.ru/documents/opendata",
+    "reason": "Official municipal open-data page was found but the current fetch returned an internal error; no cadastral parcel service was obtained from it."
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/arcgis/rest/services/PKK6/CadastreObjects/MapServer",
+    "reason": "Legacy official ArcGIS route identified from public GIS documentation; metadata request timed out/inaccessible, so no feature schema or polygon response was observed."
+  },
+  {
+    "url": "https://gisogdno.ru/",
+    "reason": "Official regional GISOGD portal linked by the regional government; direct request timed out and no public parcel service configuration could be inspected."
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18/query",
+    "reason": "The public ArcGIS query form was reachable, but no submitted query response was obtainable from the current request path."
+  },
+  {
+    "url": "https://maps.nso.ru/arcgis2/rest/services/Common/Boundary/MapServer/18"
   }
 ]

@@ -1,6 +1,9 @@
 // Parcels rebuilt from a vector-tile snapshot: tile-cut rows are followed into neighbouring tiles,
 // joined, given outline references, and village-seam overlaps resolved like any other source.
-import { describe, expect, it, vi } from 'vitest';
+import assert from 'node:assert/strict';
+import { mock } from 'node:test';
+// Qualification uses node --test; the backend suite uses Vitest. Keep the same assertions in both.
+const { describe, it } = await import(process.env.VITEST ? 'vitest' : 'node:test');
 import { PbfWriter } from 'pbf';
 import { area, bbox as geometryBbox, intersect } from '@turf/turf';
 import { createParcelSource } from '../parcels/sources.js';
@@ -71,7 +74,7 @@ function encodeTile(x, y, skip = new Set()) {
 
 function provider({ skip } = {}) {
     const urls = [];
-    const fetchImpl = vi.fn(async url => {
+    const fetchImpl = mock.fn(async url => {
         urls.push(String(url));
         const [, x, y] = String(url).match(/\/14\/(\d+)\/(\d+)\.pbf$/).map(Number);
         return new Response(encodeTile(x, y, skip));
@@ -85,76 +88,93 @@ describe('vector-tile snapshot parcels', () => {
         const { fetchImpl, urls } = provider();
         const source = createParcelSource(descriptor, { fetchImpl });
         const result = await source.queryBounds(view(3700, 50, 3900, 700));
-        expect(urls.some(url => url.endsWith(`/14/${X + 1}/${Y}.pbf`))).toBe(true);
+        assert.ok(urls.some(url => url.endsWith(`/14/${X + 1}/${Y}.pbf`)));
         const a = result.features.find(feature => feature.properties.sourceProperties.ulpin === 'A');
-        expect(a.id).toMatch(/^IN-MP-TEST-g1~/);
-        expect(a.properties.parcelNumber).toBe('10');
+        assert.match(a.id, /^IN-MP-TEST-g1~/);
+        assert.equal(a.properties.parcelNumber, '10');
         const [west, , east] = geometryBbox(a);
-        expect(west).toBeCloseTo(wgs(at(3800, 0))[0], 7);
-        expect(east).toBeCloseTo(wgs(at(4400, 0))[0], 7);
+        assert.ok(Math.abs(west - wgs(at(3800, 0))[0]) < 0.5e-7);
+        assert.ok(Math.abs(east - wgs(at(4400, 0))[0]) < 0.5e-7);
         const exact = await source.queryIds([a.id]);
-        expect(exact.features.map(feature => feature.id)).toEqual([a.id]);
-        expect(exact.features[0].geometry).toEqual(a.geometry);
-        expect((await source.queryIds([a.id.replace(/~[0-9a-f]{64}$/, `~${'0'.repeat(64)}`)])).absentIds).toHaveLength(1);
+        assert.deepEqual(exact.features.map(feature => feature.id), [a.id]);
+        assert.deepEqual(exact.features[0].geometry, a.geometry);
+        assert.equal((await source.queryIds([a.id.replace(/~[0-9a-f]{64}$/, `~${'0'.repeat(64)}`)])).absentIds.length, 1);
     });
 
     it('reuses decoded tiles for a repeated view', async () => {
         const { fetchImpl } = provider();
         const source = createParcelSource(descriptor, { fetchImpl });
         await source.queryBounds(view(900, 900, 1400, 1400));
-        const calls = fetchImpl.mock.calls.length;
+        const calls = fetchImpl.mock.callCount();
         await source.queryBounds(view(900, 900, 1400, 1400));
-        expect(fetchImpl.mock.calls.length).toBe(calls);
+        assert.equal(fetchImpl.mock.callCount(), calls);
+    });
+
+    it('cancels an oversized stream before reading its tail, regardless of Content-Length', async () => {
+        let reads = 0;
+        const cancel = mock.fn();
+        const fetchImpl = async () => new Response(new ReadableStream({
+            pull(controller) {
+                reads++;
+                controller.enqueue(new Uint8Array(1024 * 1024));
+                if (reads === 20) controller.close();
+            },
+            cancel
+        }, { highWaterMark: 0 }), { headers: { 'Content-Length': '1' } });
+        await assert.rejects(createParcelSource(descriptor, { fetchImpl }).queryBounds(view(900, 900, 1400, 1400)),
+            /Parcel tile exceeds the byte limit\./);
+        assert.equal(reads, 17);
+        assert.equal(cancel.mock.callCount(), 1);
     });
 
     it('refuses a row whose cut has no matching fragment in the neighbouring tile', async () => {
         const { fetchImpl } = provider({ skip: new Set([`A@${X + 1}`]) });
         const source = createParcelSource(descriptor, { fetchImpl });
-        await expect(source.queryBounds(view(3700, 50, 3900, 700))).rejects.toThrow(/do not close/);
+        await assert.rejects(source.queryBounds(view(3700, 50, 3900, 700)), /do not close/);
     });
 
     it('accepts a sliver the neighbouring tile dropped, but only up to about ten metres of cut', async () => {
         const { fetchImpl } = provider({ skip: new Set([`D@${X + 1}`]) });
         const result = await createParcelSource(descriptor, { fetchImpl }).queryBounds(view(3950, 1990, 4050, 2020));
-        expect(result.features.map(feature => feature.properties.sourceProperties.ulpin)).toEqual(['D']);
-        expect(result.droppedSliverCuts).toBe(1);
+        assert.deepEqual(result.features.map(feature => feature.properties.sourceProperties.ulpin), ['D']);
+        assert.equal(result.droppedSliverCuts, 1);
     });
 
     it('accepts a cut the neighbour matches up to a simplification gap, and refuses a longer one', async () => {
         const source = createParcelSource(descriptor, { fetchImpl: provider().fetchImpl });
         const f = await source.queryBounds(view(3950, 3250, 4050, 3300));
-        expect(f.features.map(feature => feature.properties.sourceProperties.ulpin)).toEqual(['F']);
-        expect(f.droppedSliverCuts).toBeGreaterThan(0);
-        await expect(source.queryBounds(view(3950, 3650, 4050, 3700))).rejects.toThrow(/do not close/);
+        assert.deepEqual(f.features.map(feature => feature.properties.sourceProperties.ulpin), ['F']);
+        assert.ok(f.droppedSliverCuts > 0);
+        await assert.rejects(source.queryBounds(view(3950, 3650, 4050, 3700)), /do not close/);
     });
 
     it('keeps two separate plots that share a key apart, with the same outline in every view', async () => {
         const source = createParcelSource(descriptor, { fetchImpl: provider().fetchImpl });
         const alone = await source.queryBounds(view(150, 2950, 350, 3150));
         const both = await source.queryBounds(view(150, 2950, 2150, 3150));
-        expect(alone.features).toHaveLength(1);
-        expect(both.features).toHaveLength(2);
-        expect(both.features.find(feature => feature.id === alone.features[0].id).geometry).toEqual(alone.features[0].geometry);
+        assert.equal(alone.features.length, 1);
+        assert.equal(both.features.length, 2);
+        assert.deepEqual(both.features.find(feature => feature.id === alone.features[0].id).geometry, alone.features[0].geometry);
     });
 
     it('cuts a village-seam overlap to the larger plot when overlap resolution is on', async () => {
         const { fetchImpl } = provider();
         const plain = await createParcelSource(descriptor, { fetchImpl }).queryBounds(view(900, 900, 1400, 1400));
         const raw = Object.fromEntries(plain.features.map(feature => [feature.properties.sourceProperties.ulpin, feature]));
-        expect(area(intersect(raw.B, raw.C))).toBeGreaterThan(100);
+        assert.ok(area(intersect(raw.B, raw.C)) > 100);
         const resolved = await createParcelSource({ ...descriptor, id: 'in-mp-test-tiles-ground', overlapResolution: OVERLAP_GROUND_POLICY },
             { fetchImpl: provider().fetchImpl }).queryBounds(view(900, 900, 1400, 1400));
         const byUlpin = Object.fromEntries(resolved.features.map(feature => [feature.properties.sourceProperties.ulpin, feature]));
-        expect(byUlpin.B.properties.geometryKind).toBe('derived-ground');
-        expect(byUlpin.C.properties.geometryKind).toBeUndefined();
+        assert.equal(byUlpin.B.properties.geometryKind, 'derived-ground');
+        assert.equal(byUlpin.C.properties.geometryKind, undefined);
         const shared = intersect(byUlpin.B, byUlpin.C);
-        expect(shared ? area(shared) : 0).toBeLessThan(0.01);
+        assert.ok((shared ? area(shared) : 0) < 0.01);
     });
 
     it('rejects a descriptor without a grouping key or outline identity', () => {
         const fetchImpl = async () => new Response(new Uint8Array());
-        expect(() => createParcelSource({ ...descriptor, groupFields: [] }, { fetchImpl })).toThrow(/Invalid vector-tile/);
-        expect(() => createParcelSource({ ...descriptor, identityKind: undefined }, { fetchImpl })).toThrow(/Invalid vector-tile/);
-        expect(() => createParcelSource({ ...descriptor, endpoint: 'http://tiles.example.test/{z}/{x}/{y}.pbf' }, { fetchImpl })).toThrow(/Invalid vector-tile/);
+        assert.throws(() => createParcelSource({ ...descriptor, groupFields: [] }, { fetchImpl }), /Invalid vector-tile/);
+        assert.throws(() => createParcelSource({ ...descriptor, identityKind: undefined }, { fetchImpl }), /Invalid vector-tile/);
+        assert.throws(() => createParcelSource({ ...descriptor, endpoint: 'http://tiles.example.test/{z}/{x}/{y}.pbf' }, { fetchImpl }), /Invalid vector-tile/);
     });
 });

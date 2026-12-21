@@ -13,5 +13,45 @@
   },
   {
     "url": "https://ssaa.ir; https//my.ssaa.ir/portal; https://shamim.ssaa.ir"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/; https://iransdi.ncc.gov.ir/layersf/irdv",
+    "reason": "TLS failure / 502"
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/",
+    "reason": "Current HTTPS request failed default certificate verification because the certificate was expired; web fetch also returned 502. TLS verification was not disabled."
+  },
+  {
+    "url": "https://iransdi.ncc.gov.ir/layersf/irdv",
+    "reason": "Current HTTPS request failed default certificate verification; no parcel schema or geometry."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/",
+    "reason": "HTTP request returned 403 Forbidden."
+  },
+  {
+    "url": "http://iransdi.ncc.gov.ir/layersf/irdv",
+    "reason": "HTTP request returned 403 Forbidden."
+  },
+  {
+    "url": "https://ncc.gov.ir/",
+    "reason": "Current HTTPS request failed default certificate verification because the certificate was expired; web fetch also timed out."
+  },
+  {
+    "url": "https://gharchak.ir/robots.txt",
+    "reason": "Auxiliary municipal discovery route timed out during DNS resolution; the municipal home page itself loaded successfully."
+  },
+  {
+    "url": "https://gharchak.ir/sitemap.xml",
+    "reason": "Auxiliary municipal discovery route timed out during DNS resolution; no parcel endpoint was inferred."
+  },
+  {
+    "url": "https://geopack.ir/IsipoGIS",
+    "reason": "Guessed product route returned 404; the public manual and vendor pages expose no current Qarchak parcel service URL."
+  },
+  {
+    "url": "https://geopack.ir/isipo",
+    "reason": "Guessed product route returned 404; the public manual and vendor pages expose no current Qarchak parcel service URL."
   }
 ]

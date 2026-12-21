@@ -1,5 +1,32 @@
 [
   {
-    "url": "https://www.shantou.gov.cn/stszrzyj/zljs/yhyshj/bszn/content/post_2342822.html"
+    "url": "https://www.shantou.gov.cn/stszrzyj/zljs/yhyshj/bszn/content/post_2342822.html",
+    "reason": "Supplied historical failed URL; not retried during validation-only retry."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/mapService/server/rest/services/Hosted/%E5%B9%BF%E4%B8%9C%E7%9C%81%E5%9C%B0%E7%BA%A7%E5%B8%82%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%88%92%E9%9D%A215/VectorTileServer?f=pjson",
+    "reason": "HTTP 418 provider WAF block; administrative vector tile and no parcel geometry."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/standard_map/mapInfo/getMapInfoList",
+    "reason": "Parcel-purpose searches returned empty arrays; other matches were non-parcel map products."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/standard_map/mapInfo/getMapInfoById?id=e992cd30904142bcb7fad289a91eb345",
+    "reason": "Returned raster/basic village map product, not a parcel polygon feature."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/mapService/server/rest/services?f=pjson",
+    "reason": "Service catalog only; no parcel layer or polygon response."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/mapService/server/rest/services/Hosted?f=pjson",
+    "reason": "Hosted catalog only; no identified Chenghai parcel layer or polygon response."
+  },
+  {
+    "url": "https://guangdong.tianditu.gov.cn/ggdt/"
+  },
+  {
+    "url": "https://www.gdzwfw.gov.cn/hlwbdcdj_gkcx/proxyWebService/nature"
   }
 ]

@@ -1,11 +1,30 @@
 [
   {
-    "url": "https://gisdawh.kcg.gov.tw/landeasy/page.cfm"
+    "url": "https://gisdawh.kcg.gov.tw/landeasy/page.cfm",
+    "reason": "Official municipal-linked cadastral viewer timed out after 20 seconds on two bounded attempts; no login, CAPTCHA, or access-control bypass was attempted."
   },
   {
-    "url": "https://landp.kcg.gov.tw/gis/Default"
+    "url": "https://landp.kcg.gov.tw/gis/Default",
+    "reason": "Previously attempted municipal GIS route did not yield a usable parcel service."
   },
   {
-    "url": "https://landp.kcg.gov.tw/Scripts/TMap.js"
+    "url": "https://landp.kcg.gov.tw/Scripts/TMap.js",
+    "reason": "Previously attempted municipal viewer JavaScript route did not yield a usable parcel service."
+  },
+  {
+    "url": "https://gisdawh.kcg.gov.tw/",
+    "reason": "Viewer host root timed out after 15 seconds; this is an availability blocker for recovering the current official viewer configuration, not evidence that cadastre is absent."
+  },
+  {
+    "url": "https://wfs.nlsc.gov.tw/WFS?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetFeature&TYPENAME=WFS%3ACADAS_MERGE&SRSNAME=EPSG%3A4326&outputFormat=GML&BBOX=120.3305%2C22.6340%2C120.3333%2C22.6355",
+    "reason": "HTTP 200 response body was exactly Permission Denied; NLSC capabilities identify the service as whitelist-restricted."
+  },
+  {
+    "url": "https://maps.nlsc.gov.tw/S09SOA/pro/Wfs_ajax_main.jsp",
+    "reason": "Viewer documentation fetch timed out in the web research client; the separate wfs.nlsc.gov.tw capabilities endpoint was reachable."
+  },
+  {
+    "url": "https://wfs.nlsc.gov.tw/WFS",
+    "reason": "DNS timeout; prior same request Permission Denied"
   }
 ]

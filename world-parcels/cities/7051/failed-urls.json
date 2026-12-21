@@ -1,8 +1,54 @@
 [
   {
-    "url": "https://maps8.stlouis-mo.gov/arcgis/rest/services/ASSESSOR/Assessor_Public_Parcels/MapServer/12"
+    "url": "https://maps8.stlouis-mo.gov/arcgis/rest/services/ASSESSOR/Assessor_Public_Parcels/MapServer/12",
+    "reason": "Previously recorded failed route for the Lots layer; not retried because the current layer-11 Parcels route was discovered and used instead."
   },
   {
-    "url": "https://www.stlouis-mo.gov/government/departments/assessor/records-mapping/index.cfm"
+    "url": "https://www.stlouis-mo.gov/government/departments/assessor/records-mapping/index.cfm",
+    "reason": "Previously recorded failed municipal prose route; the current public-data catalogue and GIS service were used instead."
+  },
+  {
+    "url": "https://www.stlouis-mo.gov/data/datasets/distribution.cfm?id=84",
+    "reason": "Direct GET timed out after 25 seconds in this environment; public search indexing still exposed the official current-parcel description."
+  },
+  {
+    "url": "https://dynamic.stlouis-mo.gov/opendata/downloads.cfm",
+    "reason": "Direct GET timed out after 25 seconds in this environment; public search indexing exposed the official current-parcel download description."
+  },
+  {
+    "url": "https://maps8.stlouis-mo.gov/arcgis/rest/services/ASSESSOR/Assessor_Public_Parcels/MapServer/11?f=pjson",
+    "reason": "Direct metadata GET timed out after 30 seconds; metadata was observed through the public web retrieval route and the query response was retrieved through the same ordinary public retrieval path."
+  },
+  {
+    "url": "https://maps8.stlouis-mo.gov/arcgis/rest/services/ASSESSOR/Assessor_Public_Parcels/MapServer/11/query",
+    "reason": "Direct bounded query timed out after 30 seconds; an ordinary public retrieval proxy fetched the same official GET without credentials or access-control bypass. Qualification should retry the direct URL."
+  },
+  {
+    "url": "https://stlgis.stlouis-mo.gov/arcgis/rest/services/public/STL_PUBLICMAP/MapServer?f=pjson",
+    "reason": "Direct GET timed out after 30 seconds; the City's current ArcGIS Online web-map configuration was readable and pointed to this older public-map service, but it was not needed after the current Assessor layer was found."
+  },
+  {
+    "url": "https://stlgis.stlouis-mo.gov/arcgis/rest/services/public/LRA_PARCELS/MapServer/0?f=pjson",
+    "reason": "Direct GET timed out after 30 seconds; this is a narrower land-reutilization subset and was not used as the city parcel source."
+  },
+  {
+    "url": "https://stlgis.stlouis-mo.gov/arcgis/rest/services?f=pjson",
+    "reason": "Direct HTTPS service-directory GET timed out; current official web-map configuration and maps8 service metadata supplied the actionable route."
+  },
+  {
+    "url": "http://stlgis.stlouis-mo.gov/arcgis/rest/services?f=pjson",
+    "reason": "Direct HTTP service-directory GET timed out; HTTP/HTTPS variation was not treated as a new source."
+  },
+  {
+    "url": "https://static.stlouis-mo.gov/open-data/ASSESSOR/sales_history/public-sales-history-2025.csv",
+    "reason": "Direct GET timed out; this is a tabular sales route and does not provide parcel polygons."
+  },
+  {
+    "url": "https://static.stlouis-mo.gov/open-data/ASSESSOR/",
+    "reason": "Direct GET timed out; directory listing did not expose a usable parcel polygon file."
+  },
+  {
+    "url": "https://static.stlouis-mo.gov/open-data/PLANNING/",
+    "reason": "Direct GET timed out; directory listing did not expose a usable parcel polygon file."
   }
 ]

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "3739",
+  "name": "Matsuyama",
+  "countryCode": "JP",
+  "point": [
+    33.8263081285138,
+    132.766078613925
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "jp-aigid-moj-matsuyama-2026",
+      "name": "Matsuyama 2026 Ministry of Justice registry-map parcel polygons (AIGID public-coordinate sheets)",
+      "adapter": "shapefile-range",
+      "endpoint": "https://gsic-opendata.s3.ap-northeast-1.amazonaws.com/aigid/aigid-moj/2026/38/aigid-moj-38201/38201_%E6%9D%BE%E5%B1%B1%E5%B8%82_%E5%85%AC%E5%85%B1%E5%BA%A7%E6%A8%994%E7%B3%BB_%E7%AD%86R_2026.shp.zip",
+      "geometryEndpoint": "https://gsic-opendata.s3.ap-northeast-1.amazonaws.com/aigid/aigid-moj/2026/38/aigid-moj-38201/38201_%E6%9D%BE%E5%B1%B1%E5%B8%82_%E5%85%AC%E5%85%B1%E5%BA%A7%E6%A8%994%E7%B3%BB_%E7%AD%86R_2026.shp.zip",
+      "geometryMemberProfile": "native-geometry-json-v1",
+      "geometryEtag": "\"29b6fac351c3217892e079519b42716c-6\"",
+      "geometryArchiveBytes": 48130654,
+      "geometryMember": {
+        "name": "38201_松山市_公共座標4系_筆R_2026.shp",
+        "dataStart": 5803124,
+        "compressedBytes": 41112965,
+        "uncompressedBytes": 95081312,
+        "crc32": 2734936429,
+        "records": 316467
+      },
+      "idPrefix": "jp-aigid-moj-matsuyama-2026/geometry-sha256-v1/",
+      "outFields": [],
+      "operator": "Japan Ministry of Justice; AIGID / G-spatial Information Center conversion and distribution",
+      "countryCode": "JP",
+      "cityIds": [
+        "matsuyama"
+      ],
+      "defaultForCity": true,
+      "metricSrid": 32653,
+      "sourceCrs": "EPSG:6672",
+      "nativeCrs": "EPSG:6672",
+      "returnsWGS84": true,
+      "geometryType": "Polygon",
+      "browserTransport": "relay",
+      "maxConcurrentQueries": 1,
+      "capabilities": {
+        "areaEnumeration": true,
+        "exactIds": true,
+        "geometryQuery": true
+      },
+      "rangeBytes": 4096,
+      "maxScanBytes": 67108864,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "maxResponseBytes": 16777216,
+      "catalogueUrl": "https://www.geospatial.jp/ckan/api/3/action/package_show?id=aigid-moj-38201",
+      "licenceUrl": "https://www.geospatial.jp/ckan/organization/moj-mapdata",
+      "licenceNote": "Current CKAN package reports CC0; preserve MOJ/AIGID attribution and converter caveats. Source terms and legal use remain a second-pass follow-up.",
+      "attribution": "Japan Ministry of Justice registry-office map data; AIGID / G-spatial Information Center conversion and distribution, Matsuyama public-coordinate sheets, 2026.",
+      "dataVersion": "2026 resource distribution; legal currency not established",
+      "scope": "Matsuyama municipality 38201 public-coordinate registry-map parcel sheets. Not citywide completeness. Only geometry member is requested; DBF attributes are never read. Exact reads stop at requested hashes. Whole-member spatial reads fail explicitly if the configured byte budget cannot accommodate the complete scan; prefixes are never reported as complete area coverage.",
+      "identityKind": "geometry-sha256-v1",
+      "identity": {
+        "kind": "deterministic-geometry-derived",
+        "native": false,
+        "recipe": "Preserve parsed native geometry type and coordinates, ring/coordinate order and binary-double precision; UTF-8 JSON.stringify({type: geometry.type, coordinates: geometry.coordinates}); lowercase SHA-256; prefix jp-aigid-moj-matsuyama-2026/geometry-sha256-v1/. No normalization, reprojection or rounding precedes the hash.",
+        "limits": "Geometry order, precision or publication changes may change IDs; these are not legal title identifiers."
+      },
+      "projection": {
+        "nativeAxes": "easting,northing",
+        "definition": "+proj=tmerc +lat_0=33 +lon_0=133.5 +k=0.9999 +x_0=0 +y_0=0 +ellps=GRS80 +units=m +no_defs",
+        "operation": "Inverse Japan Plane Rectangular CS IV on GRS80; geographic result displayed as WGS84 without fitted offset or unverified grid.",
+        "uncertainty": "Independent basemap alignment, JGD2011/WGS84 epoch and datum operation remain unverified."
+      },
+      "discovery": {
+        "sourcePurpose": "cadastral-parcels",
+        "jurisdiction": {
+          "countryCode": "JP",
+          "city": "Matsuyama",
+          "municipalityCode": "38201"
+        },
+        "evidenceUrls": [
+          "https://www.geospatial.jp/ckan/api/3/action/package_show?id=aigid-moj-38201"
+        ]
+      }
+    }
+  ]
+}

@@ -1,11 +1,34 @@
 [
   {
-    "url": "https://documentos.munihuancayo.gob.pe/documentos/webgdu23/funciones.html"
+    "url": "https://documentos.munihuancayo.gob.pe/documentos/webgdu23/funciones.html",
+    "reason": "Supplied prior unsuccessful municipal route; no current parcel-vector endpoint was established."
   },
   {
-    "url": "https://www.idemil.gob.pe/geoportal/rest/services/Hosted/HUANCAYO/MapServer/0"
+    "url": "https://www.idemil.gob.pe/geoportal/rest/services/Hosted/HUANCAYO/MapServer/0",
+    "reason": "Supplied prior unsuccessful HUANCAYO service route; not treated as evidence of absent cadastre."
   },
   {
-    "url": "https://www.idemil.gob.pe/geoportal/rest/services/Hosted/HUANCAYO/MapServer/0?f=pjson"
+    "url": "https://www.idemil.gob.pe/geoportal/rest/services/Hosted/HUANCAYO/MapServer/0?f=pjson",
+    "reason": "Supplied prior unsuccessful metadata route; query-string variant does not represent a new source."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/sicar/",
+    "reason": "Official MIDAGRI SICAR page timed out after a bounded 30-second anonymous request; no access-control bypass or repeated retries were used."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/info",
+    "reason": "Official MIDAGRI ArcGIS server-info route timed out in the web fetch environment."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/public/Catastro_Rural/MapServer/0?f=pjson",
+    "reason": "Official MIDAGRI Catastro_Rural layer metadata route timed out after a bounded request; no schema or geometry response was obtained."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/ExtractData/EXTRACT_PSAD/GPServer/export",
+    "reason": "Official MIDAGRI extraction task route timed out; no download was attempted through an alternate or authenticated route."
+  },
+  {
+    "url": "https://georural.midagri.gob.pe/geoservicios/rest/services/ExtractData/PSAD/GPServer/Extract%20Data%20Task",
+    "reason": "Official MIDAGRI extraction-task metadata route returned a service-fetch error; no parcel geometry response was obtained."
   }
 ]

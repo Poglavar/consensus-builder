@@ -1,11 +1,65 @@
 [
   {
-    "url": "https://ssaa.ir/"
+    "url": "https://ssaa.ir/",
+    "reason": "Current anonymous request timed out; no public parcel-vector endpoint returned."
   },
   {
     "url": "https://my.ssaa.ir/"
   },
   {
-    "url": "https://shamim.ssaa.ir/"
+    "url": "https://shamim.ssaa.ir/",
+    "reason": "Current anonymous request timed out; this is a positioning/service route and no parcel geometry returned."
+  },
+  {
+    "url": "https://simac.ir/",
+    "reason": "blocked"
+  },
+  {
+    "url": "https://sarein.ostan-ar.ir/News/46832/%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF%D8%B3%D8%A7%D8%B2%DB%8C-%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D8%B3%D8%B1%D8%B9%DB%8C%D9%86.html",
+    "reason": "Direct page open was inaccessible in the web reader/cache; the home page itself was reachable and showed the item title."
+  },
+  {
+    "url": "https://sarein.ostan-ar.ir/sitemap.xml",
+    "reason": "Not accessible in the web reader; no sitemap/configuration route observed."
+  },
+  {
+    "url": "https://sarein.ostan-ar.ir/robots.txt",
+    "reason": "Not accessible in the web reader; no route discovery information observed."
+  },
+  {
+    "url": "https://simacsupport.ir/",
+    "reason": "Current anonymous request timed out; no support/configuration route returned."
+  },
+  {
+    "url": "https://sareyn.simac.ir/",
+    "reason": "Guessed Sareyn tenant was inaccessible/unresolved; no public tenant service was observed."
+  },
+  {
+    "url": "https://sarein.simac.ir/",
+    "reason": "Alternative Sareyn transliteration tenant was inaccessible/unresolved; no public tenant service was observed."
+  },
+  {
+    "url": "https://ardabil.simac.ir/",
+    "reason": "Guessed Ardabil tenant was inaccessible/unresolved; no public tenant service was observed."
+  },
+  {
+    "url": "https://iransdi.ncc.org.ir/",
+    "reason": "Current anonymous route was inaccessible/DNS-unresolved; no national parcel service metadata returned."
+  },
+  {
+    "url": "https://ncc.gov.ir/",
+    "reason": "Current anonymous request timed out; no geodata service route returned."
+  },
+  {
+    "url": "https://my.ssaa.ir/portal",
+    "reason": "Current anonymous request timed out/login-oriented route; no public parcel geometry returned."
+  },
+  {
+    "url": "https://cadastre.mimt.gov.ir/",
+    "reason": "Prior evidence records timeout; not retried. It is a mining-rights cadastre, not ordinary land parcels."
+  },
+  {
+    "url": "https://mcs.mimt.gov.ir/",
+    "reason": "Prior evidence records timeout; not retried. It is a mining-rights cadastre, not ordinary land parcels."
   }
 ]

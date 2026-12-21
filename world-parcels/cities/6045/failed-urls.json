@@ -1,5 +1,17 @@
 [
   {
-    "url": "https://zrzyj.huhhot.gov.cn/ztzl/ztzl_50646/yhyshj2024/zcfg_67039/bdcdj/zcfg/202405/t20240530_1719863.html"
+    "url": "https://zrzyj.huhhot.gov.cn/ztzl/ztzl_50646/yhyshj2024/zcfg_67039/bdcdj/zcfg/202405/t20240530_1719863.html",
+    "reason": "Supplied prior failed route; current recheck returned HTTP 200 and confirmed the service announcement, but no public polygon endpoint was exposed."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "Current anonymous request returned HTTP 418 CloudWAF access blocked; no parcel layer could be inspected."
+  },
+  {
+    "url": "https://lbs.tianditu.gov.cn/server/search2.html",
+    "reason": "Current request timed out after 20 seconds; this is a national search-service documentation route, not evidence of missing cadastral data."
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
   }
 ]

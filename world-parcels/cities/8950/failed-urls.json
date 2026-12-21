@@ -1,8 +1,59 @@
 [
   {
-    "url": "https://www.yuncheng.gov.cn/doc/2023/06/01/347389.shtml"
+    "url": "https://www.yuncheng.gov.cn/doc/2023/06/01/347389.shtml",
+    "reason": "inherited failed route; not retried"
   },
   {
-    "url": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202609/t20260927_27404665.htm"
+    "url": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202609/t20260927_27404665.htm",
+    "reason": "inherited failed route; not retried"
+  },
+  {
+    "url": "https://www.yuncheng.gov.cn/",
+    "reason": "timeout after 15 seconds, 0 bytes"
+  },
+  {
+    "url": "https://ghhzrzyj.yuncheng.gov.cn/",
+    "reason": "timeout after 12 seconds; HTTP and IPv4 retries both timed out"
+  },
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/",
+    "reason": "timeout after 12 seconds; IPv4 retry also timed out"
+  },
+  {
+    "url": "https://rerc.com.cn/",
+    "reason": "DNS resolution failure"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index1",
+    "reason": "HTTP 502 Bad Gateway."
+  },
+  {
+    "url": "https://www.webmap.cn/tempStore.do?dataId=14525&method=siteDetail&sss=3&storeId=100",
+    "reason": "HTTP 502 Bad Gateway."
+  },
+  {
+    "url": "https://www.tianditu.gov.cn/",
+    "reason": "HTTP 418 CloudWAF interception; no bypass attempted."
+  },
+  {
+    "url": "https://www.yuncheng.gov.cn/zwfw_1/index.shtml"
+  },
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/zwgk/bzdt/gsdt1/"
+  },
+  {
+    "url": "https://zrzyt.shanxi.gov.cn/sxjy/detail/index?id=4a5832de-de90-4e88-9264-a8d3345af6e6&type=countryland"
+  },
+  {
+    "url": "https://www.webmap.cn/main.do?method=index2"
+  },
+  {
+    "url": "https://search.ngcc.cn/"
+  },
+  {
+    "url": "https://z.mnr.gov.cn/"
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
   }
 ]

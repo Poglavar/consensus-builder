@@ -1,20 +1,40 @@
 [
   {
-    "url": "https://mchafizabad.lgpunjab.org.pk/map/"
+    "url": "https://mchafizabad.lgpunjab.org.pk/map/",
+    "reason": "Supplied historical failed municipal route; not retried because it was already recorded as unsuccessful and no parcel endpoint was evidenced."
   },
   {
-    "url": "https://mchafizabad.lgpunjab.org.pk/wp-content/uploads/2024/05/Base-Map_MC-Hafizabad_2023-24.pdf"
+    "url": "https://mchafizabad.lgpunjab.org.pk/wp-content/uploads/2024/05/Base-Map_MC-Hafizabad_2023-24.pdf",
+    "reason": "Supplied historical PDF route; a base map is not evidence of accessible cadastral parcel polygons and the prior route was unsuccessful."
   },
   {
-    "url": "https://hafizabad.punjab.gov.pk/maps"
+    "url": "https://hafizabad.punjab.gov.pk/maps",
+    "reason": "timeout"
   },
   {
-    "url": "https://hafizabad.punjab.gov.pk/administration_hfd"
+    "url": "https://hafizabad.punjab.gov.pk/administration_hfd",
+    "reason": "Supplied historical failed administration route; not retried because it was not evidenced as a parcel service."
   },
   {
-    "url": "https://lis.pulse.gop.pk/"
+    "url": "https://lis.pulse.gop.pk/",
+    "reason": "Supplied historical failure; current retry succeeded with HTTP 200 and exposed the official viewer configuration, so this URL is not a source failure now."
   },
   {
-    "url": "https://jamabandi.punjab.gov.pk/CadastralMap.aspx"
+    "url": "https://jamabandi.punjab.gov.pk/CadastralMap.aspx",
+    "reason": "Supplied historical failed route; no current Pakistan parcel service was evidenced there. The search result for a similarly named .gov.in page is India and was excluded."
+  },
+  {
+    "url": "https://hafizabad.punjab.gov.pk/gis_maps",
+    "reason": "timeout"
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/10?f=pjson",
+    "reason": "Anonymous metadata request returned ArcGIS 499 Token Required; the official public-reader token route succeeded without credentials or access-control bypass."
+  },
+  {
+    "url": "https://gismaps.punjab-zameen.gov.pk/arcgis/rest/services/VendorMaps/Punjab_Cdastral_Maps/MapServer/10"
+  },
+  {
+    "url": "https://pmdfc.punjab.gov.pk/gis-map-16_cities-pcp"
   }
 ]

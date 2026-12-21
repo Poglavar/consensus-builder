@@ -2,5 +2,60 @@
   {
     "url": "https://map.nca.by/geoserver/pcm/ows?service=WFS&version=2.0.0&request=GetCapabilities",
     "reason": "403"
+  },
+  {
+    "url": "https://gismap.by/",
+    "reason": "403"
+  },
+  {
+    "url": "https://gismap.by/next/",
+    "reason": "403"
+  },
+  {
+    "url": "https://meta.geo.by/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "reason": "Not a failure for access, but the live capabilities contained no parcel/cadastral feature type; no usable parcel source."
+  },
+  {
+    "url": "https://meta.geo.by/geoserver/ows?service=WMS&version=1.3.0&request=GetCapabilities",
+    "reason": "Not a failure for access, but the live capabilities contained no parcel/cadastral map layer; no usable parcel source."
+  },
+  {
+    "url": "https://meta.geo.by/geoserver/ows",
+    "reason": "A direct catalog/service-root attempt returned HTTP 404 when used as an OGC service root; the working capabilities route was /geoserver/ows with request parameters."
+  },
+  {
+    "url": "https://meta.geo.by/geonetwork/srv/api/doc",
+    "reason": "HTTP 500 Service not found from the anonymous API-doc route."
+  },
+  {
+    "url": "https://meta.geo.by/geonetwork/srv/eng/api/doc",
+    "reason": "HTTP 302 to /geonetwork/signin; API documentation route requires authentication."
+  },
+  {
+    "url": "https://meta.geo.by/geonetwork/srv/eng/q?any=cadastral&fast=index&from=1&to=20",
+    "reason": "HTTP 500 Service not found; no anonymous catalog search response."
+  },
+  {
+    "url": "https://geo.maps.by/api/vectorTile",
+    "reason": "HTTP 200 returned a navigation VectorTileServer HTML/config response, not parcel geometry."
+  },
+  {
+    "url": "https://gis.maps.by/arcgis/rest/services?f=pjson",
+    "reason": "HTTP 404; the viewer's referenced ArcGIS route was not a live service directory at this path."
+  },
+  {
+    "url": "https://gagrzk.by/"
+  },
+  {
+    "url": "https://t.me/s/gomeloblzem?before=502"
+  },
+  {
+    "url": "https://geo.by/"
+  },
+  {
+    "url": "https://meta.geo.by/geonetwork/srv/eng/catalog.search"
+  },
+  {
+    "url": "https://geo.maps.by/map"
   }
 ]

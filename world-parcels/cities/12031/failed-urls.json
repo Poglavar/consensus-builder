@@ -9,6 +9,39 @@
     "url": "https://nagaland.gov.in/gov-websites"
   },
   {
-    "url": "https://www.lrsror.nagaland.gov.in/digital-map"
+    "url": "https://www.lrsror.nagaland.gov.in/digital-map",
+    "reason": "TLS hostname verification failed (certificate did not match www host); the official no-www URL was used instead."
+  },
+  {
+    "url": "https://lrs-api.stage.excellogics.co.in/api/district/all",
+    "reason": "The current viewer CSP mentions this stage host, but its certificate did not match the stage hostname. It was not used; the production api.lrsror.nagaland.gov.in host answered successfully."
+  },
+  {
+    "url": "https://api.lrsror.nagaland.gov.in/api/land-record/search/map",
+    "reason": "Bounded Block 1 POST without the viewer-required reCAPTCHA v3 token returned HTTP 500 and no geometry; no CAPTCHA bypass was attempted."
+  },
+  {
+    "url": "https://lrsror.nagaland.gov.in/main.7cb1b2ab096fce28.js"
+  },
+  {
+    "url": "https://api.lrsror.nagaland.gov.in/api/district/all"
+  },
+  {
+    "url": "https://api.lrsror.nagaland.gov.in/api/subdivision/district/FE0BD74B-8438-4447-ACD3-F97FBEF27A8D"
+  },
+  {
+    "url": "https://api.lrsror.nagaland.gov.in/api/area/subdivision/108C7331-127A-4EB1-A93F-0674E9640423"
+  },
+  {
+    "url": "https://api.lrsror.nagaland.gov.in/api/locality/area/9D4F3E03-0E3A-4E51-82D7-46E484D0E403"
+  },
+  {
+    "url": "https://nagalandgis.in/map-downloads/"
+  },
+  {
+    "url": "https://stategisportal.nic.in/stategisportal/Home/State/13"
+  },
+  {
+    "url": "https://dilrmp.gov.in/physicalProgressReports/clr/district-level/13"
   }
 ]

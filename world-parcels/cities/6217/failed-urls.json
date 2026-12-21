@@ -1,11 +1,41 @@
 [
   {
-    "url": "https://city.numazu.shizuoka.jp/shisei/office/ichiran/toshikei/machisidou.htm"
+    "url": "https://city.numazu.shizuoka.jp/shisei/office/ichiran/toshikei/machisidou.htm",
+    "reason": "Retained prior failed route; the current page documents a cadastral-survey section but exposes no public parcel polygon endpoint."
   },
   {
-    "url": "https://city.numazu.shizuoka.jp/faq/answer/syoumei/fukushi_01_18.htm"
+    "url": "https://city.numazu.shizuoka.jp/faq/answer/syoumei/fukushi_01_18.htm",
+    "reason": "Retained prior failed route; it is not a public cadastral polygon service."
   },
   {
-    "url": "https://city.numazu.shizuoka.jp/shisei/keikaku/various/toshikei/naiyou/soukatsu.htm"
+    "url": "https://city.numazu.shizuoka.jp/shisei/keikaku/various/toshikei/naiyou/soukatsu.htm",
+    "reason": "The page is a planning-summary map, not a cadastral parcel polygon source."
+  },
+  {
+    "url": "https://ckan.pref.shizuoka.jp/api/3/action/package_search",
+    "reason": "DNS resolution failed while checking the regional CKAN API; the accessible catalog HTML was checked instead."
+  },
+  {
+    "url": "https://opendata.pref.shizuoka.jp/api/3/action/package_search",
+    "reason": "Regional catalog API alternate route returned HTTP 404."
+  },
+  {
+    "url": "https://opendata.fude.maff.go.jp/2026/2026_222038.zip",
+    "reason": "The official MAFF API returned a signed URL, but two anonymous GET attempts returned HTTP 403 from CloudFront. The source is agricultural 筆ポリゴン data, not cadastral parcels."
+  },
+  {
+    "url": "https://restapi.fude.maff.go.jp/download/lambda-download"
+  },
+  {
+    "url": "https://www.city.numazu.shizuoka.jp/kurashi/todokede/shinsei/item/286.pdf"
+  },
+  {
+    "url": "https://www.city.numazu.shizuoka.jp/shisei/keikaku/various/toshikei/naiyou/soukatsu.htm"
+  },
+  {
+    "url": "https://opendata.pref.shizuoka.jp/dataset/chiiki/shizuoka/numazu/"
+  },
+  {
+    "url": "https://restapi.fude.maff.go.jp/getprefcitycd/lambda-getprefcitycd?issue_year=2026&pref_cd=22"
   }
 ]

@@ -1,11 +1,34 @@
 [
   {
-    "url": "https://asirgis.ars.gov.sa/server/rest/services/ALMostaksif/SubDivisionParcelS/FeatureServer/0?f=pjson"
+    "url": "https://asirgis.ars.gov.sa/server/rest/services/ALMostaksif/SubDivisionParcelS/FeatureServer/0?f=pjson",
+    "reason": "DNS resolution failure (Could not resolve host); no access-control bypass or alternate certificate handling used."
   },
   {
-    "url": "https://asirgis.ars.gov.sa/server/rest/services/AsirLayers/SubDivisionParcelSBalady/FeatureServer/0?f=pjson"
+    "url": "https://asirgis.ars.gov.sa/server/rest/services/AsirLayers/SubDivisionParcelSBalady/FeatureServer/0?f=pjson",
+    "reason": "DNS resolution failure (Could not resolve host); no access-control bypass or alternate certificate handling used."
   },
   {
-    "url": "https://mapservice.ars.gov.sa/Asir_GeoExplorer"
+    "url": "https://mapservice.ars.gov.sa/Asir_GeoExplorer",
+    "reason": "Normal TLS verification failed because the host did not provide a locally verifiable issuer chain; the indexed official page was not fetched with -k or another TLS bypass. Web retrieval also timed out."
+  },
+  {
+    "url": "https://ars.gov.sa/Asir_GeoExplorer",
+    "reason": "Normal TLS verification failed on the official root-host alternative; no certificate exception was used."
+  },
+  {
+    "url": "https://geocatalog.geoportal.sa/geonetwork/srv/api/search?_content_type=json&q=Land%20Parcels&from=1&to=30",
+    "reason": "HTTP 500 ServiceNotFoundEx; no public catalog-search response was obtained from this API route."
+  },
+  {
+    "url": "https://geocatalog.geoportal.sa/geonetwork/srv/eng/q?any=Land%20Parcels&from=1&to=30",
+    "reason": "HTTP 500 ServiceNotFoundEx; no public catalog-search response was obtained from this legacy route."
+  },
+  {
+    "url": "https://geocatalog.geoportal.sa/geonetwork/srv/api/q?any=Land%20Parcels&from=1&to=30",
+    "reason": "HTTP 500 ServiceNotFoundEx; no public catalog-search response was obtained from this API route."
+  },
+  {
+    "url": "https://geocatalog.geoportal.sa/geonetwork/srv/eng/api/q?any=Land%20Parcels&from=1&to=30",
+    "reason": "Redirected to GEOSA IAM login/recaptcha; no login, credentials or CAPTCHA interaction was attempted."
   }
 ]

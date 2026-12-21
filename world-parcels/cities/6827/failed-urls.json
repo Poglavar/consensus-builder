@@ -6,6 +6,32 @@
     "url": "https://dybdcdj.cn/sbjgzdt/4965.html"
   },
   {
-    "url": "https://dybdcdj.cn/fwzn/2949.html"
+    "url": "https://dybdcdj.cn/fwzn/2949.html",
+    "reason": "Direct curl returned HTTP/2 PROTOCOL_ERROR and then an empty reply after one HTTP/1.1 retry; the indexed first-party page was still used for its official viewer URL and scope statement."
+  },
+  {
+    "url": "https://bdczxmap.dysmt.cn/web/map",
+    "reason": "Connection timed out before HTTP response on HTTPS; same-host HTTP/1.1 and DNS-resolved HTTPS attempts also timed out, and the web reader marked the viewer inaccessible."
+  },
+  {
+    "url": "http://bdczxmap.dysmt.cn/web/map",
+    "reason": "Connection timed out before HTTP response on HTTP alternative transport."
+  },
+  {
+    "url": "https://www.dybdcdj.cn/",
+    "reason": "Web reader timed out; indexed official search results were available but no direct page response or parcel geometry was obtained."
+  },
+  {
+    "url": "https://dnr.sc.gov.cn/scdnr/zdxxpt/sc_zdxxgk.shtml",
+    "reason": "Web reader timed out; indexed official search results were available but no Deyang parcel endpoint was obtained."
+  },
+  {
+    "url": "https://www.webmap.cn/store.do?method=store&storeId=25"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap"
+  },
+  {
+    "url": "https://app.www.gov.cn/govdata/gov/202310/12/508153/article.html"
   }
 ]

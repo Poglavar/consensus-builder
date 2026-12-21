@@ -1,17 +1,50 @@
 [
   {
-    "url": "https://zrzyj.jiaozuo.gov.cn/"
+    "url": "https://zrzyj.jiaozuo.gov.cn/",
+    "reason": "403"
   },
   {
-    "url": "https://henan.tianditu.gov.cn/jiaozuo/LianXiWM.aspx"
+    "url": "https://henan.tianditu.gov.cn/jiaozuo/LianXiWM.aspx",
+    "reason": "Inherited historical URL retained as search evidence; it is a contact page, not a parcel-source route, and was not retried as a geometry endpoint."
   },
   {
-    "url": "https://www.jzmap.gov.cn/map.htm"
+    "url": "https://www.jzmap.gov.cn/map.htm",
+    "reason": "Inherited historical failed map route; current official Jiaozuo TianDiTu map.htm and its configuration were inspected instead, with no parcel layer found."
   },
   {
-    "url": "https://www.hnzwfw.gov.cn/portal/guide/56CFFA40475E238F82BD48FE478486D6"
+    "url": "https://www.hnzwfw.gov.cn/portal/guide/56CFFA40475E238F82BD48FE478486D6",
+    "reason": "Inherited historical URL was rechecked and now returned HTTP 200, but it is a registration procedure page and exposes no parcel geometry; it is not a successful parcel-source route."
   },
   {
-    "url": "https://zfcg.henan.gov.cn/cmsweb81e27e/jiaozuo/rootfiles/2025/08/15/42cd93342d564a8c9ffa3b1252735ae3.pdf"
+    "url": "https://zfcg.henan.gov.cn/cmsweb81e27e/jiaozuo/rootfiles/2025/08/15/42cd93342d564a8c9ffa3b1252735ae3.pdf",
+    "reason": "Inherited procurement contract is reachable/search-indexed and confirms cadastral data work, but it is a document, not an accessible parcel polygon dataset or service."
+  },
+  {
+    "url": "http://221.13.205.235:8080/arcgis/rest/services?f=pjson",
+    "reason": "timeout after 20s"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=cataLogStore&storeID=1533&storeName=%E7%84%A6%E4%BD%9C%E5%B8%82%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E5%92%8C%E8%A7%84%E5%88%92%E5%B1%80",
+    "reason": "502"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do?method=tianMap",
+    "reason": "418"
+  },
+  {
+    "url": "https://hnsgis.cn/",
+    "reason": "TLS verification failed: certificate expired"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcie"
+  },
+  {
+    "url": "https://henan.tianditu.gov.cn/hntdt/action/UsServiceResources/anonymous/queryResourceServcieByLike"
+  },
+  {
+    "url": "http://221.13.205.235:8080/arcgis/rest/services"
+  },
+  {
+    "url": "https://www.webmap.cn/commres.do"
   }
 ]

@@ -1,5 +1,124 @@
 [
   {
-    "url": "https://qqhr.zwfw.hlj.gov.cn/zczx/tzgg/art/2023/art_9d8896b4196c4befb3519117a2361f99.html"
+    "url": "https://qqhr.zwfw.hlj.gov.cn/zczx/tzgg/art/2023/art_9d8896b4196c4befb3519117a2361f99.html",
+    "reason": "Historical supplied failure; current recheck returned HTTP 200 registry/procedure content but no public parcel geometry endpoint."
+  },
+  {
+    "url": "http://www.hljqqhelr.gov.cn/",
+    "reason": "DNS resolution failed; this older registration-center domain is not evidence that Qiqihar lacks a cadastre."
+  },
+  {
+    "url": "https://www.hljqqhelr.gov.cn/",
+    "reason": "DNS resolution failed; this older registration-center domain is not evidence that Qiqihar lacks a cadastre."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaershi/",
+    "reason": "HTTP 404; incorrect guessed provincial-node path."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihar/",
+    "reason": "HTTP 404; incorrect English transliteration path. The actual official node is /qiqihaer/."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/services.json?orderBy=VISITCOUNT&orderType=DESC&currentPage=1&pageSize=100",
+    "reason": "HTTP 200 empty public service catalog (total=0); no parcel service."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/datas.json?orderBy=VISITCOUNT&orderType=DESC&currentPage=1&pageSize=100",
+    "reason": "HTTP 200 empty public data catalog (total=0); no parcel download."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/services.json?keywords=%E5%9C%B0%E7%B1%8D&currentPage=1&pageSize=20",
+    "reason": "HTTP 200 empty catalog query (total=0)."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/services.json?keywords=%E5%AE%97%E5%9C%B0&currentPage=1&pageSize=20",
+    "reason": "HTTP 200 empty catalog query (total=0)."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/services.json?keywords=%E4%B8%8D%E5%8A%A8%E4%BA%A7&currentPage=1&pageSize=20",
+    "reason": "HTTP 200 empty catalog query (total=0)."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/datas.json?keywords=%E5%9C%B0%E7%B1%8D&currentPage=1&pageSize=20",
+    "reason": "HTTP 200 empty catalog query (total=0)."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/datas.json?keywords=%E5%AE%97%E5%9C%B0&currentPage=1&pageSize=20",
+    "reason": "HTTP 200 empty catalog query (total=0)."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/datas.json?keywords=%E4%B8%8D%E5%8A%A8%E4%BA%A7&currentPage=1&pageSize=20",
+    "reason": "HTTP 200 empty catalog query (total=0)."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/maps.json?keywords=%E5%9C%B0%E7%B1%8D&currentPage=1&pageSize=20",
+    "reason": "HTTP 200 empty catalog query (total=0)."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/maps.json?keywords=%E5%AE%97%E5%9C%B0&currentPage=1&pageSize=20",
+    "reason": "HTTP 200 empty catalog query (total=0)."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/maps.json?keywords=%E4%B8%8D%E5%8A%A8%E4%BA%A7&currentPage=1&pageSize=20",
+    "reason": "HTTP 200 empty catalog query (total=0)."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/apps.json?keywords=%E5%9C%B0%E7%B1%8D&currentPage=1&pageSize=20",
+    "reason": "HTTP 200 empty catalog query (total=0)."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/apps.json?keywords=%E5%AE%97%E5%9C%B0&currentPage=1&pageSize=20",
+    "reason": "HTTP 200 empty catalog query (total=0)."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/apps.json?keywords=%E4%B8%8D%E5%8A%A8%E4%BA%A7&currentPage=1&pageSize=20",
+    "reason": "HTTP 200 empty catalog query (total=0)."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qqhrIserver/iserver/services/map-agscachev2-MAP2022/rest/maps/MAP2022?f=json",
+    "reason": "HTTP 200 HTML REST directory response for unsupported query-string JSON variant; the documented .json route was then used. No parcel geometry."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qqhrIserver/iserver/services/map-agscachev2-MAP2022/rest/maps/MAP2022?returnContent=true",
+    "reason": "HTTP 200 HTML REST directory response; no parcel geometry."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qqhrIserver/iserver/services/map-agscachev2-MAP2022/rest/maps/MAP2022/layers?f=json",
+    "reason": "HTTP 200 HTML REST directory response for unsupported query-string variant; the documented .json layers route was then used. No parcel geometry."
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/{services,datas,maps,apps}.json?keywords={地籍,宗地,不动产}&currentPage=1&pageSize=20",
+    "reason": "Each of the 12 exact keyword catalog URLs returned HTTP 200 with total=0; no matching resource."
+  },
+  {
+    "url": "https://qqhr.zwfw.hlj.gov.cn/"
+  },
+  {
+    "url": "https://qqhr.zwfw.hlj.gov.cn/yshjzq/yshjzczl/djcc/art/2023/art_9e465e2de9934294adb720a654245872.html"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web-ui/config.js"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/tdtserver/api/qqhr/config"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/maps.json?currentPage=1&pageSize=100&orderBy=%5B%7B%22orderField%22%3A%22VISITCOUNT%22%2C%22orderType%22%3A%22DESC%22%7D%5D"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qiqihaer/web/apps.json?orderBy=VISITCOUNT&orderType=DESC&currentPage=1&pageSize=100"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qqhrIserver/iserver/services.json"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qqhrIserver/iserver/services/map-agscachev2-MAP2022/rest/maps/MAP2022.json"
+  },
+  {
+    "url": "https://heilongjiang.tianditu.gov.cn/qqhrIserver/iserver/services/map-agscachev2-MAP2022/rest/maps/MAP2022/layers.json"
   }
 ]

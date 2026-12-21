@@ -1,5 +1,66 @@
 [
   {
-    "url": "https://geoportal.khabarovskadm.ru/"
+    "url": "https://geoportal.khabarovskadm.ru/",
+    "reason": "Queue-provided prior failure; current route remained unavailable and was not treated as evidence of absent cadastre."
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2",
+    "reason": "promising-but-blocked; no geometry observed; not a qualification candidate"
+  },
+  {
+    "url": "https://portal-gisogd.khv.gov.ru/",
+    "reason": "HTTPS connection timed out after 10 seconds; no viewer or service configuration."
+  },
+  {
+    "url": "http://portal-gisogd.khv.gov.ru/",
+    "reason": "HTTP connection timed out after 10 seconds."
+  },
+  {
+    "url": "https://khv27.ru/",
+    "reason": "HTTPS connection timed out after 8 seconds."
+  },
+  {
+    "url": "https://khv27.ru/search/?q=%D0%BA%D0%B0%D0%B4%D0%B0%D1%81%D1%82%D1%80",
+    "reason": "HTTPS connection timed out after 8 seconds; no search response."
+  },
+  {
+    "url": "https://khabarovskadm.ru/",
+    "reason": "Legacy city host timed out; no current parcel route exposed. This route was checked only while assessing the supplied failed-url cause."
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "TLS certificate verification failed with a self-signed certificate; no TLS exception used."
+  },
+  {
+    "url": "http://nspd.rosreestr.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "HTTP 200 returned only text/plain OK, not WFS capabilities or parcel features."
+  },
+  {
+    "url": "https://nspd.gov.ru/",
+    "reason": "Public web fetch timed out; current viewer JavaScript/configuration could not be followed."
+  },
+  {
+    "url": "https://nspd.gov.ru/api/wfs/v2?SERVICE=WFS&REQUEST=GetCapabilities",
+    "reason": "Public web fetch reported the URL as inaccessible; no WFS response."
+  },
+  {
+    "url": "https://nspd.rosreestr.gov.ru/geoserver",
+    "reason": "Public web fetch reported the URL as inaccessible; no catalog or layer metadata."
+  },
+  {
+    "url": "https://pkk.rosreestr.ru/arcgis/rest/services/PKK6/CadastreObjects/MapServer?f=pjson",
+    "reason": "HTTPS connection timed out after 10 seconds."
+  },
+  {
+    "url": "https://maps.rosreestr.ru/ArcGIS/rest/services/CadastreNew/Cadastre/MapServer?f=pjson",
+    "reason": "Legacy HTTPS ArcGIS route timed out after 10 seconds."
+  },
+  {
+    "url": "http://maps.rosreestr.ru/ArcGIS/rest/services/CadastreNew/Cadastre/MapServer?f=pjson",
+    "reason": "Legacy HTTP ArcGIS route timed out after 10 seconds."
+  },
+  {
+    "url": "https://www.khabkrai.ru/",
+    "reason": "Regional government root timed out during web fetch."
   }
 ]

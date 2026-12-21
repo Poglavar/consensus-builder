@@ -1,5 +1,65 @@
 [
   {
     "url": "https://tdt.wzmap.gov.cn/yueqing/static/html/typicalApp.html"
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/fapi/public/option/zt",
+    "reason": "HTTP 403 from the official viewer auxiliary thematic-layer catalog."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/fapi/public/option/ssfl",
+    "reason": "HTTP 403 from the official viewer auxiliary catalog."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/pubApi/tool/list",
+    "reason": "HTTP 403 from the official viewer tool catalog."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/fapi/public/option/mapAroundPointType",
+    "reason": "HTTP 403 from the official viewer point-analysis catalog."
+  },
+  {
+    "url": "https://wzdxzfcj.wzgt.gov.cn:9005/surveymetadataapis/api/DXZFv2/GetSubCityByAreaCode?areacode=330382",
+    "reason": "HTTP 401 without a public-map token; retry requires an authorized public token, which was not requested or bypassed."
+  },
+  {
+    "url": "https://wzdxzfcj.wzgt.gov.cn:9005/surveymetadataapis/api/DXZF330/GetLastHJXX?type=&area=330382&dataprecision=&year=&count=10",
+    "reason": "HTTP 401 without a public-map token; no geometry response."
+  },
+  {
+    "url": "https://wzdxzfcj.wzgt.gov.cn:9005/surveymetadataapis/api/Map/IntersectsPreResults",
+    "reason": "HTTP 200 application failure: server could not resolve wTenantInfo; no feature response."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/selfUseMapTemp/iserver/services/tdt_dt_jy/restjsr/v1/vectortile/maps/jy/style.json?type=MapBox_GL&styleonly=true",
+    "reason": "HTTP 403; style endpoint is a basemap/thematic style, not proven cadastral data."
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/selfUseMapTempmy/iserver/services/map-mvt-JYDT_CGCS2000/restjsr/v1/vectortile/maps/JYDT_CGCS2000/style.json?type=MapBox_GL&styleonly=true",
+    "reason": "HTTP 403; no parcel schema or polygon response."
+  },
+  {
+    "url": "https://www.yueqing.gov.cn/art/2024/4/11/art_1229145291_2032282.html"
+  },
+  {
+    "url": "https://pnr.sz.gov.cn:8001/d-suplicmap/dynamap_1/rest/services/LAND_CERTAIN/MapServer/0"
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/wenzhou/tdtmap.html/"
+  },
+  {
+    "url": "https://tdt.wzmap.gov.cn/pubApi/wzmap/v2023/maplist"
+  },
+  {
+    "url": "https://wzdxzfcj.wzgt.gov.cn:9005/330382/"
+  },
+  {
+    "url": "https://wzdxzfcj.wzgt.gov.cn:9005/surveymetadataapis/api/Dictionary/GetByCode?code=appConfigDXZF"
+  },
+  {
+    "url": "https://data.zjzwfw.gov.cn/dopServer/search/list"
+  },
+  {
+    "url": "https://webmap.cn/main.do?method=index2"
   }
 ]
