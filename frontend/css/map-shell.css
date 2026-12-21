@@ -61,10 +61,21 @@
    keeps its bottom edge and the credits and scale bar share the row from the corners. */
 .map-shell-cluster--bottom-right {
     bottom: var(--map-shell-edge);
-    left: 50%;
+    left: var(--map-shell-centre, 50%);
     transform: translateX(-50%);
     align-items: center;
     justify-content: center;
+}
+
+/* A docked panel runs down to the bottom-right corner on a wide map (--right-dock-bottom,
+   css/panels.css), so the pills and the status line centre in the map left of the dock instead
+   of under it. Below 900px the panels stop above the pills and the centre stays the map's. */
+@media (min-width: 900px) {
+    body:has(#parcel-info-panel.visible),
+    body:has(#road-info-panel.visible),
+    body:has(#proposal-details-panel.visible:not(.is-minimized)) {
+        --map-shell-centre: calc((100% - var(--right-dock-width) - 2 * var(--right-dock-gap)) / 2);
+    }
 }
 
 .map-shell-cluster--bottom-right .map-shell-button--labelled {
@@ -122,33 +133,19 @@ details[open] > summary.sheet-section-title::before {
     justify-content: space-between;
     gap: var(--cb-space-3);
     padding: var(--cb-space-2) var(--cb-space-3) calc(var(--cb-space-2) + env(safe-area-inset-bottom, 0px));
-    background: var(--cb-surface);
+    background: var(--cb-glass-sheet);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     border-top: 1px solid var(--cb-line);
     font-size: var(--cb-text-sm);
 }
 
 .map-editor-toolbar[hidden] { display: none; }
 
-.map-editor-toolbar-actions,
-#road-drawing-controls > div {
+.map-editor-toolbar-actions {
     display: flex;
     align-items: center;
     gap: var(--cb-space-2);
-}
-
-#road-drawing-controls {
-    margin: 0;
-    padding: var(--cb-space-2) var(--cb-space-3) calc(var(--cb-space-2) + env(safe-area-inset-bottom, 0px));
-}
-
-#road-drawing-controls > div {
-    justify-content: center;
-}
-
-#road-drawing-controls > div > .btn {
-    flex: 1 1 0;
-    max-width: 240px;
-    margin: 0;
 }
 
 /* Each 2D editor owns the dock while it is active. Its actual finish/cancel actions stay
@@ -177,7 +174,9 @@ body.three-mode-active :is(.map-editor-toolbar, .area-monitor-creation-panel) {
     border: 0;
     border-top: 1px solid var(--cb-line);
     border-radius: 0;
-    background: var(--cb-surface);
+    background: var(--cb-glass-sheet);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     color: var(--cb-text);
     box-shadow: var(--cb-shadow-md);
     z-index: var(--cb-z-notice);
@@ -225,27 +224,25 @@ body.three-mode-active :is(.map-editor-toolbar, .area-monitor-creation-panel) {
 }
 
 @media (max-width: 767.98px) {
-    /* utilities.css reads this inset in its important mobile full-bleed rule so view controls
-       remain reachable while the road editor is open. Other panels default to an inset of zero. */
-    body.corridor-drawing-active #road-info-panel {
-        --info-panel-mobile-inset: var(--map-mode-strip);
-        right: 0;
-        width: auto;
-        max-width: none;
+    /* The Leaflet corners (the basemap credit bottom-left, the scale bar bottom-right) stay in the
+       map while a bottom sheet is open: they sit on the sheet's top edge, which the sheet reports
+       as --map-sheet-occupied on #map-container (js/mobile-dock-sheet.js), and fall back to the
+       bottom bar's row when no sheet is open. The credit's text is the licence's, "OpenStreetMap"
+       (the OSMF attribution guideline asks for the name, not an abbreviation), one size smaller. */
+    #map-container .leaflet-bottom {
+        bottom: var(--map-sheet-occupied, var(--map-visible-bottom));
     }
 
-    /* At a narrow inset the title and cross-section label cannot share one row with the fixed
-       action circles. Keep title + actions together, then give Cross-section its own row. */
-    body.corridor-drawing-active #road-info-panel .road-panel-header {
-        flex-wrap: wrap;
+    .map-credits-control {
+        font-size: var(--cb-text-xs);
+        padding: 2px 6px;
     }
 
-    body.corridor-drawing-active #road-info-panel #editRoadCrossSectionButton {
-        order: 1;
-        flex: 1 0 100%;
-        box-sizing: border-box;
-        white-space: normal;
+    /* The status line too: one row above the credits, over the open sheet, in the map. */
+    #map-container .map-feedback-stack {
+        bottom: calc(var(--map-sheet-occupied, var(--map-visible-bottom)) + var(--cb-control-height) + var(--map-shell-gap));
     }
+
 }
 
 .leaflet-bottom {
@@ -419,7 +416,10 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
     max-height: min(var(--sheet-max-height, 70vh), 80vh);
     box-sizing: border-box;
     flex-direction: column;
-    background: var(--cb-surface);
+    /* Every panel over the map lets a little of it through (user rule 2026-10-17; --cb-glass-sheet). */
+    background: var(--cb-glass-sheet);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     border: 1px solid var(--cb-line-glass);
     border-radius: 12px;
     box-shadow: var(--cb-shadow-md);
@@ -441,7 +441,7 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 10px 12px 8px 16px;
+    padding: 8px 12px 8px 14px;
     border-bottom: 1px solid var(--cb-line);
     flex-shrink: 0;
 }
@@ -456,7 +456,7 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
 .map-sheet-body {
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 12px 16px 16px;
+    padding: 10px 14px 14px;
     overscroll-behavior: contain;
 }
 
@@ -484,6 +484,13 @@ body.three-mode-active .leaflet-control-attribution { visibility: hidden; }
 /* A section inside a sheet: a plain heading over its controls (the accordions are gone; the
    `.accordion-section[data-section]` wrapper stays because code and the city config find it). */
 .map-sheet-body > .accordion-section + .accordion-section {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--cb-line);
+}
+
+/* The base map row closes the Layers sheet like one more section. */
+.map-sheet-body > .map-sheet-base-map {
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid var(--cb-line);
@@ -1111,15 +1118,26 @@ body.app-loading .map-shell-cluster {
     }
 }
 
-/* Compact the profile before the search and the shared controls compete for the same space. */
-@media (max-width: 419.98px) {
+/* Phones: the avatar alone, no name, no link icon. Its ring says whether a wallet is connected
+   (data-wallet on the bubble, js/user-management.js): solid green when it is, a dashed neutral ring
+   when it is not. */
+@media (max-width: 767.98px) {
     #map-container .username-display {
         width: var(--map-shell-button-size);
         min-width: var(--map-shell-button-size);
         padding: 6px;
+        gap: 0;
         justify-content: center;
     }
-    #map-container .username-display .user-avatar { width: 28px; height: 28px; box-sizing: border-box; }
+    #map-container .username-display .user-avatar {
+        width: 28px;
+        height: 28px;
+        box-sizing: border-box;
+        border: 2px dashed var(--cb-line-strong);
+    }
+    #map-container .username-display[data-wallet="connected"] .user-avatar {
+        border: 2px solid var(--cb-success);
+    }
     #map-container .username-display .wallet-status-icon { display: none; }
     #map-container #username-text {
         position: absolute;

@@ -12,7 +12,11 @@
     <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:title" content="Consensus Builder · Free urban planning software">
     <meta property="og:description" content="Consensus Builder is a free map-based urban planning tool for real parcels, community zoning proposals, and open city planning.">
-    <meta property="og:image" content="https://urbangametheory.xyz/images/consensus-builder-logo-2.png">
+    <meta property="og:image" content="https://urbangametheory.xyz/images/og-default.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Detached houses on small parcels beside the same land readjusted into a courtyard block">
+    <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://urbangametheory.xyz/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Consensus Builder">
@@ -23,12 +27,14 @@
     <meta name="twitter:creator" content="@UrbanGameTheory">
     <meta name="twitter:title" content="Consensus Builder · Free urban planning software">
     <meta name="twitter:description" content="Consensus Builder is a free map-based urban planning tool for real parcels, community zoning proposals, and open city planning.">
-    <meta name="twitter:image" content="https://urbangametheory.xyz/images/consensus-builder-logo-2.png">
+    <meta name="twitter:image" content="https://urbangametheory.xyz/images/og-default.jpg">
     <meta name="twitter:url" content="https://urbangametheory.xyz/">
 
     <!-- Standard Meta Tags -->
-    <meta name="description" content="Consensus Builder is free urban planning software for real parcels, community zoning proposals, and open city planning—SimCity on the blockchain, a focused ArcGIS alternative for collaborative city planning.">
+    <meta name="description" content="Consensus Builder is free urban planning software: design changes on real cadastral parcels in 2D and 3D, publish proposals and let communities decide.">
     <link rel="canonical" href="https://urbangametheory.xyz/">
+    <!-- Structured data for search engines and LLM crawlers: the site, its publisher and the app. -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://urbangametheory.xyz/#website","name":"Consensus Builder","url":"https://urbangametheory.xyz/","publisher":{"@id":"https://urbangametheory.xyz/#org"},"inLanguage":["en","hr","es","sr"]},{"@type":"Organization","@id":"https://urbangametheory.xyz/#org","name":"Urban Game Theory","url":"https://urbangametheory.xyz/","logo":"https://urbangametheory.xyz/images/consensus-builder-logo-2.png","sameAs":["https://x.com/UrbanGameTheory"]},{"@type":"SoftwareApplication","name":"Consensus Builder","applicationCategory":"DesignApplication","operatingSystem":"Web browser","url":"https://urbangametheory.xyz/","description":"Consensus Builder is free urban planning software: design changes on real cadastral parcels in 2D and 3D, publish proposals and let communities decide.","image":"https://urbangametheory.xyz/images/og-default.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://urbangametheory.xyz/#org"}}]}</script>
     <!-- Google Search Console ownership verification; keep this tag when updating the page. -->
     <meta name="google-site-verification" content="TiaSv9B5pjjxxDyBZdWBED2xnUAGNL1vjWO6pkRiasw" />
 
@@ -116,6 +122,9 @@
                 'css/grain-score.css',
                 'css/proposal-editor.css',
                 'css/structure-geometry-editor.css',
+                'css/on-map-building.css',
+                'css/on-map-editor.css',
+                'css/on-map-reparcellization.css',
                 'css/station-geometry-editor.css',
                 'css/corridor-editor.css',
                 'css/corridor-render.css',
@@ -140,8 +149,10 @@
                 'css/ground-fallback.css',
                 'css/urban-blocks.css',
                 'css/urban-blocks-playground.css',
+                'css/schelling-plan.css',
                 'css/proposal-details.css',
-                'css/proposal-approval.css'
+                'css/proposal-approval.css',
+                'css/plans.css'
             ];
             var cacheBuster = (typeof window !== 'undefined' && typeof window.getCacheBustToken === 'function')
                 ? window.getCacheBustToken()
@@ -173,6 +184,9 @@
 
     <!-- Turf.js for geometric calculations -->
     <script src="vendor/turf-6.5.0/turf.min.js"></script>
+
+    <!-- PMTiles reader: buildings read in the browser from Overture's public tiles (js/overture-tiles.js) -->
+    <script src="vendor/pmtiles-4.4.1/pmtiles.js"></script>
 
     <!-- Viewport-safe layout helpers -->
     <script>
@@ -230,6 +244,8 @@
     <script>
         window.writeVersionedLocalScripts(['js/world/handoff.js']);
     </script>
+    <!-- The page's one h1 for search engines and screen readers; the map app has no visible title. -->
+    <h1 class="map-shell-sr-only">Consensus Builder: free urban planning software for real parcels</h1>
     <!-- Shared SVG defs. A Leaflet vector lives in its own inline <svg>, but `fill: url(#id)` is
          resolved against the whole document, so one running-bond paving pattern defined here can be
          referenced from the map's paths (see .corridor-strip--paved). -->
@@ -317,10 +333,66 @@
             </div>
         </section>
 
-        <!-- Floating status toast: the latest status line, always visible, small and out of the way.
-             The full status bar and its log live in the Activity sheet. -->
-        <div id="floating-status" class="floating-status cb-toast cb-toast--status">
-            <span class="cb-toast__spinner" aria-hidden="true"></span><span id="floating-status-text"></span>
+        <!-- The Schelling plan's own panel (js/schelling/schelling-layer.js): shown exactly while the
+             plan is, in the spot where the painting tool (an on-map editor) opens, so Propose reads as
+             the same panel's next step. Folding keeps the plan drawn; closing hides it. -->
+        <div class="schelling-panel-host" data-map-modes="2d">
+            <section id="schelling-panel" class="on-map-editor__panel on-map-editor__panel--layer schelling-panel" aria-labelledby="schelling-panel-title" hidden>
+                <header class="on-map-editor__header">
+                    <div class="on-map-editor__heading">
+                        <h2 id="schelling-panel-title" tabindex="-1" data-i18n-key="schellingPlan.title">Schelling plan</h2>
+                    </div>
+                    <button type="button" id="schelling-panel-collapse" class="btn btn-sm on-map-editor__toggle" aria-controls="schelling-panel-body" aria-expanded="true">
+                        <span data-i18n-key="onMapEditor.controls">Controls</span>
+                        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" id="schelling-panel-close" class="close-circle-btn" data-i18n-key="schellingPlan.closePanel" data-i18n-attr="title,aria-label" title="Close and hide the plan" aria-label="Close and hide the plan">×</button>
+                </header>
+                <div id="schelling-panel-body" class="on-map-editor__content schelling-plan-settings">
+                    <p id="schelling-plan-fixed" class="schelling-plan-settings__note"></p>
+                    <div class="schelling-plan-settings__range">
+                        <label for="schelling-plan-block" data-i18n-key="schellingPlan.blockFace">Local street spacing (block face)</label>
+                        <output id="schelling-plan-block-value" for="schelling-plan-block"></output>
+                        <input type="range" id="schelling-plan-block" min="60" max="240" step="10" value="120">
+                    </div>
+                    <p id="schelling-plan-blocks" class="schelling-plan-settings__note"></p>
+                    <div class="schelling-plan-settings__range">
+                        <label for="schelling-plan-street" data-i18n-key="schellingPlan.streetWidth">Local street width</label>
+                        <output id="schelling-plan-street-value" for="schelling-plan-street"></output>
+                        <input type="range" id="schelling-plan-street" min="8" max="20" step="1" value="12">
+                    </div>
+                    <div class="schelling-plan-settings__field">
+                        <label for="schelling-plan-plots" data-i18n-key="schellingPlan.plots">Plot size</label>
+                        <select id="schelling-plan-plots">
+                            <option value="1" data-i18n-key="schellingPlan.plotWhole">Whole blocks</option>
+                            <option value="2" data-i18n-key="schellingPlan.plotHalf">1/2 block</option>
+                            <option value="4">1/4</option>
+                            <option value="8">1/8</option>
+                            <option value="16">1/16</option>
+                            <option value="32">1/32</option>
+                            <option value="64">1/64</option>
+                        </select>
+                    </div>
+                    <p id="schelling-plan-plot-size" class="schelling-plan-settings__note"></p>
+                    <p id="schelling-plan-code" class="schelling-plan-settings__note schelling-plan-settings__code"></p>
+                    <p id="schelling-plan-status" class="schelling-plan-settings__note" role="status" aria-live="polite"></p>
+                    <details class="schelling-plan-settings__why">
+                        <summary data-i18n-key="schellingPlan.why">Why these numbers</summary>
+                        <p id="schelling-plan-why" class="schelling-plan-settings__note"></p>
+                    </details>
+                </div>
+                <footer class="on-map-editor__footer">
+                    <button type="button" id="schelling-plan-propose" class="btn btn-primary" data-i18n-key="schellingPlan.proposeFrom">Propose from this plan</button>
+                </footer>
+            </section>
+        </div>
+
+        <!-- Shared map feedback stack: measured by normal flow so a wrapped status and the view
+             hint sit above the bottom dock without fixed row offsets. The full status log is in Activity. -->
+        <div id="map-feedback-stack" class="map-feedback-stack">
+            <div id="floating-status" class="floating-status cb-toast cb-toast--status">
+                <span class="cb-toast__spinner" aria-hidden="true"></span><span id="floating-status-text"></span>
+            </div>
         </div>
 
         <!-- ===== Floating map shell (js/ui/map-shell.js, css/map-shell.css) =====
@@ -527,6 +599,21 @@
                         <p id="urban-blocks-status" class="sheet-note" role="status" aria-live="polite">Load OSM roads, then colour the enclosed blocks. Parcel data is optional.</p>
                         <button type="button" id="urban-blocks-refresh" class="btn" disabled>Refresh this area</button>
                         <button type="button" id="urban-blocks-browse" class="btn" data-i18n-key="urbanBlocks.browse" disabled>Browse blocks</button>
+                    </div>
+                </div>
+
+                <!-- The Schelling plan: meridians and parallels, drawn over any city (js/schelling/) -->
+                <div data-map-modes="2d" class="accordion-section" data-section="schelling-plan">
+                    <h3 class="sheet-section-title">
+                        <i class="fas fa-border-all" aria-hidden="true"></i>
+                        <span data-i18n-key="schellingPlan.title">Schelling plan</span>
+                    </h3>
+                    <div class="sheet-section-body">
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" id="showSchellingPlan">
+                                <span data-i18n-key="schellingPlan.toggle">Show the Schelling plan</span></label>
+                        </div>
+                        <p class="sheet-note" data-i18n-key="schellingPlan.layerNote">Its settings and Propose open in their own panel on the map.</p>
                     </div>
                 </div>
 
@@ -781,46 +868,48 @@
                         <div class="road-legend" id="road-legend" style="display: none;">
                             <div>
                                 <span class="legend-swatch" style="background:white; border:1px solid #ccc;"></span>
-                                <input type="number" id="legend-min-0" value="0" style="width:40px;">–<input type="number"
-                                    id="legend-max-0" value="3" style="width:40px;"> m
+                                <input type="number" id="legend-min-0" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="0" style="width:40px;">–<input type="number"
+                                    id="legend-max-0" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="3" style="width:40px;"> m
                             </div>
                             <div>
                                 <span class="legend-swatch" style="background:blue;"></span>
-                                <input type="number" id="legend-min-1" value="3" style="width:40px;">–<input type="number"
-                                    id="legend-max-1" value="5" style="width:40px;"> m
+                                <input type="number" id="legend-min-1" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="3" style="width:40px;">–<input type="number"
+                                    id="legend-max-1" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="5" style="width:40px;"> m
                             </div>
                             <div>
                                 <span class="legend-swatch" style="background:green;"></span>
-                                <input type="number" id="legend-min-2" value="5" style="width:40px;">–<input type="number"
-                                    id="legend-max-2" value="7" style="width:40px;"> m
+                                <input type="number" id="legend-min-2" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="5" style="width:40px;">–<input type="number"
+                                    id="legend-max-2" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="7" style="width:40px;"> m
                             </div>
                             <div>
                                 <span class="legend-swatch" style="background:yellow;"></span>
-                                <input type="number" id="legend-min-3" value="7" style="width:40px;">–<input type="number"
-                                    id="legend-max-3" value="9" style="width:40px;"> m
+                                <input type="number" id="legend-min-3" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="7" style="width:40px;">–<input type="number"
+                                    id="legend-max-3" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="9" style="width:40px;"> m
                             </div>
                             <div>
                                 <span class="legend-swatch" style="background:orange;"></span>
-                                <input type="number" id="legend-min-4" value="9" style="width:40px;">–<input type="number"
-                                    id="legend-max-4" value="12" style="width:40px;"> m
+                                <input type="number" id="legend-min-4" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="9" style="width:40px;">–<input type="number"
+                                    id="legend-max-4" aria-label="Upper width bound (m)" data-i18n-key="sidebar.roads.legendMaxLabel" data-i18n-attr="aria-label" value="12" style="width:40px;"> m
                             </div>
                             <div>
                                 <span class="legend-swatch" style="background:black;"></span>
-                                <input type="number" id="legend-min-5" value="12" style="width:40px;">+ m
+                                <input type="number" id="legend-min-5" aria-label="Lower width bound (m)" data-i18n-key="sidebar.roads.legendMinLabel" data-i18n-attr="aria-label" value="12" style="width:40px;">+ m
                             </div>
                         </div>
                     </details>
 </div>
                 </div>
+                <!-- Base map: the last row of the same scrolling body, not a pane of its own -->
+                <div class="map-sheet-base-map">
+                    <label class="sheet-field">
+                        <span class="sheet-field-label" data-i18n-key="sidebar.data.baseMapLabel">Base map:</span>
+                        <select id="tile-source-select">
+                            <option value="openstreetmap">OpenStreetMap</option>
+                            <option value="maptiler">MapTiler</option>
+                        </select>
+                    </label>
+                </div>
             </div>
-
-            <div class="map-sheet-body map-layer-view" data-map-modes="2d"><label class="sheet-field">
-                            <span class="sheet-field-label" data-i18n-key="sidebar.data.baseMapLabel">Base map:</span>
-                            <select id="tile-source-select">
-                                <option value="openstreetmap">OpenStreetMap</option>
-                                <option value="maptiler">MapTiler</option>
-                            </select>
-                        </label></div>
             <div id="model-layer-controls" class="map-sheet-body" data-map-modes="3d" hidden></div>
             <div class="map-sheet-body" data-map-modes="photo" hidden>
                 <div class="checkbox-group"><label><input id="aerial-city-visible" type="checkbox" checked><span data-i18n-key="mapShell.reorg.aerialLayer">Existing city (Google imagery)</span></label></div>
@@ -878,7 +967,7 @@
                     <div class="btn-group">
                         <button id="showProposalsButton" hidden class="btn btn-block btn-primary" onclick="showAllProposalsModal()"
                             data-i18n-key="sidebar.proposals.listButton" data-i18n-params='{"count":0}'>Proposals List (0)</button>
-                        <button id="planStatsButton" class="btn btn-block plan-stats-button">
+                        <button id="planStatsButton" class="btn btn-block plan-stats-button" disabled aria-disabled="true">
                             <i class="fas fa-chart-pie" aria-hidden="true"></i>
                             <span class="plan-stats-label"
                                 data-i18n-key="sidebar.proposals.planStats.buttonLabel">Plan Stats</span>
@@ -1348,7 +1437,16 @@
 
                 <!-- Proposals Tab -->
                 <div id="proposals-tab" class="parcel-tab-content" role="tabpanel" hidden>
+                    <!-- The parcel's proposals, or the named plans with a proposal on it (js/proposals/plans.js);
+                         js/parcels/ui/parcel-panel.js fills both and keeps the counts. -->
+                    <div class="cb-segmented cb-segmented--fill parcel-proposals-switch" role="group">
+                        <button type="button" class="cb-segmented__option" aria-pressed="true" data-parcel-proposals-view="proposals"><span
+                                data-i18n-key="panel.parcel.tabProposals">Proposals</span> <span class="parcel-proposals-switch__count" data-parcel-proposals-count="proposals"></span></button>
+                        <button type="button" class="cb-segmented__option" aria-pressed="false" data-parcel-proposals-view="plans"><span
+                                data-i18n-key="plans.title">Plans</span> <span class="parcel-proposals-switch__count" data-parcel-proposals-count="plans"></span></button>
+                    </div>
                     <div id="proposals-content"></div>
+                    <div id="parcel-plans-content" hidden></div>
                 </div>
 
                 <!-- Tools Tab: the parcel NFT first (Mint is the tab's one primary action; claim.js
@@ -1465,27 +1563,13 @@
             </div>
         </div>
 
-            <div id="road-drawing-controls" class="map-editor-toolbar" hidden>
-                <div class="cb-actions">
-                    <button id="undoRoadButton" class="btn" onclick="undoLastRoadOrTrackSegment()"
-                        data-i18n-key="panel.road.undoButton">Undo (U)</button>
-                    <button id="finishRoadButton" class="btn btn-success" onclick="finishRoadOrTrackDrawing()"
-                        data-i18n-key="panel.road.finishButtonShort">Finish road
-                        (F)</button>
-                    <button type="button" class="btn" onclick="cancelRoadOrTrackDrawing()" data-i18n-key="common.cancel">Cancel</button>
-                </div>
-            </div>
-
         <!-- Road Info Panel -->
         <div id="road-info-panel" class="info-panel right-dock-panel">
             <div class="road-panel-header">
                 <h3 id="road-panel-title" data-i18n-key="panel.road.title">Draw road</h3>
-                <button type="button" id="editRoadCrossSectionButton" class="btn btn-sm"
-                    onclick="openRoadDrawingCrossSectionEditor()"><i class="fas fa-road" aria-hidden="true"></i><span
-                        data-i18n-key="panel.road.crossSectionButton">Cross-section</span><span
-                        class="road-cross-section-width"></span></button>
+                <input type="file" id="corridorImportInput" accept=".osm,.json,.xodr" hidden>
                 <!-- In the header's flex row, not absolutely positioned over it: out of flow, the header
-                     could not reserve their width and the Cross-section button slid underneath them. -->
+                     could not reserve their width and the title slid underneath them. -->
                 <div class="road-panel-actions">
                     <button type="button" id="road-panel-minimize" class="close-circle-btn close-circle-btn--lg road-panel-minimize"
                         aria-label="Minimize" title="Minimize" aria-expanded="true"
@@ -1496,8 +1580,17 @@
                         onclick="cancelRoadOrTrackDrawing()">×</button>
                 </div>
             </div>
-
-            <!-- Road/Track drawing controls (shown when drawing) -->
+            <!-- The road's tools under the header, one row of equal buttons like the metric boxes
+                 below them: the cross-section editor (with the current width) and the import chooser. -->
+            <div class="cb-actions road-panel-tools">
+                <button type="button" id="editRoadCrossSectionButton" class="btn"
+                    onclick="openRoadDrawingCrossSectionEditor()"><i class="fas fa-road" aria-hidden="true"></i><span
+                        data-i18n-key="panel.road.crossSectionButton">Cross-section</span><span
+                        class="road-cross-section-width"></span></button>
+                <button type="button" id="importRoadsButton" class="btn"
+                    onclick="openCorridorImportChooser()"><i class="fas fa-file-import" aria-hidden="true"></i><span
+                        data-i18n-key="panel.road.importButton">Import…</span></button>
+            </div>
 
             <div class="road-metrics-grid">
                 <div class="metric-group">
@@ -1560,6 +1653,18 @@
                             onclick="showAcquiringDifficultyDialog()" aria-label="Help"></i>
                     </div>
                     <div class="metric-value" id="road-acquire-difficulty">—</div>
+                </div>
+            </div>
+            <!-- Undo · Finish · Cancel: the panel's last row while a road or track is drawn (shown by
+                 js/road-drawing.js). Part of the panel, so it docks, minimises and reads with it; the
+                 metrics above scroll and this row stays. -->
+            <div id="road-drawing-controls" class="road-panel-controls" hidden>
+                <div class="cb-actions">
+                    <button id="undoRoadButton" class="btn" onclick="undoLastRoadOrTrackSegment()"
+                        data-i18n-key="panel.road.undoButton">Undo (U)</button>
+                    <button id="finishRoadButton" class="btn btn-success" onclick="finishRoadOrTrackDrawing()"
+                        data-i18n-key="panel.road.finishButtonShort">Finish</button>
+                    <button type="button" class="btn" onclick="cancelRoadOrTrackDrawing()" data-i18n-key="common.cancel">Cancel</button>
                 </div>
             </div>
         </div>
@@ -1651,25 +1756,33 @@
             'js/optional-tools-loader.js',
             'js/shared-utils.js',
             'js/ui/banner-stack.js',
+            // bundle:start foundation
             'js/ui/modal-escape.js',
             'js/ui/dialogs.js',
             'js/persistent-storage.js',
             'js/i18n.js',
             'js/format.js',
             'js/multi-tab-guard.js',
+            // bundle:end foundation
             'js/versions.js',
+            // bundle:start environment-before-city
             'js/i18n-loader.js',
             'js/version-history.js',
             'js/environment.js',
             'js/wipe-local-data.js',
             'js/world/world-entry-model.js',
+            'data/boot-coverage.js',
+            'js/world/world-coverage.js?v=20261017-location-first',
             'js/metric-frame.js',
             'js/parcel-source-settings.js',
+            // bundle:end environment-before-city
             'js/city-config.js?v=20261008-africa-capitals',
+            // bundle:start environment-after-city
             'js/parcel-source-notice.js',
             'js/ui/world-entry.js',
             'js/city-switch-prompt.js',
             'js/ens/ens-name.js'
+            // bundle:end environment-after-city
         ]);
     </script>
     <!-- pako is DECODE-ONLY legacy support. Share links are short server-side ids now, and nothing
@@ -1722,10 +1835,12 @@
         window.writeVersionedLocalScripts([
             'js/solana/rpc-routing.js',
             'js/proposals/status.js',
+            'js/proposals/display-state.js',
             'js/proposals/epoch.js',
             'js/proposals/counts.js',
             'js/proposals/chain-status.js',
             'js/proposal-parcel-identity.js',
+            // bundle:start chain-clients
             'js/wallet-connection.js',
             'js/solana/wallet-adapter.js',
             'js/lens-core.js',
@@ -1756,7 +1871,9 @@
             'js/guest-policy.js',
             'js/map-screenshot.js',
             'js/og-metadata.js',
+            // bundle:end chain-clients
             'js/parcels/browser-client.js',
+            // bundle:start parcel-data-clients
             'js/data-source.js',
             'js/basemap.js?v=20261009-map-credits',
             'js/parcels/source-in-view.js',
@@ -1764,16 +1881,30 @@
             'js/parcels/utils/fetch-config.js',
             'js/parcels/controller.js',
             'js/parcels/activity-listener.js',
+            // bundle:end parcel-data-clients
+            // Existing buildings: shared height/extrusion rules, the provider core, Overture's tiles
+            // read in the browser, and the one client every /buildings/* request goes through.
+            'js/building-extrusion.js',
+            'js/footprint-provider.js',
+            'js/overture-tiles.js',
+            'js/building-source-client.js',
             'js/map-core.js?v=20261009-map-credits',
             'js/user-management.js',
             'js/site-intro.js',
             'js/map-controls.js',
+            // bundle:start map-ui
             'js/urban-blocks-model.js',
             'js/urban-blocks-controller.js',
             'js/urban-blocks-layout.js',
             'js/urban-blocks-links.js',
+            'js/urban-blocks-propose.js',
             'js/urban-blocks-playground.js',
             'js/urban-blocks-view.js',
+            'js/schelling/schelling-settings.js',
+            'js/schelling/schelling-streets.js',
+            'js/schelling/schelling-layer.js',
+            'js/schelling/schelling-propose.js',
+            'js/ui/busy-control.js',
             'js/ui/commands.js',
             'js/ui/map-shell.js',
             'js/bets/bets-link.js',
@@ -1791,7 +1922,6 @@
             'js/ui/ground-menu.js',
             'js/ui/selection-tray.js',
             'js/ui/search-model.js?v=20261008-point-parcels',
-            'js/world/world-coverage.js?v=20261009-city-detail',
             'js/world/globe-math.js',
             'js/world/globe-city-display.js?v=20261012-city-counts',
             'js/world/activity-model.js?v=20261008-mobile-globe',
@@ -1836,6 +1966,7 @@
             'js/parcels/schelling-grid.js',
             'js/parcels/ground-fallback.js',
             'js/parcels/source-progress.js',
+            'js/parcels/dgu-live.js',
             'js/parcels/fetch.js?v=20261008-point-parcels',
             'js/parcels/ground-service.js?v=20261008-point-parcels',
             'js/parcels/point-map.js?v=20261008-point-parcels',
@@ -1848,9 +1979,19 @@
             'js/parcels/route.js',
             'js/proposals/owner-acceptance.js',
             'js/proposals/selection.js',
+            // bundle:end map-ui
             'js/proposals/state.js',
+            'js/proposals/proposal-kind.js',
+            'js/proposals/publish-terms.js',
+            'js/proposals/publish-mint.js',
             'js/proposals/lifecycle.js',
             'js/proposals/parcel-id.js?v=20261008-geometry-reference',
+            // The road record form and its lane vocabulary load before the proposal store: a stored
+            // road is decoded through them at load. corridor-profile.js is a bare classic script, so
+            // it stays outside the bundles.
+            'js/corridor-profile.js',
+            'js/corridor-osm-form.js',
+            // bundle:start proposal-geometry
             'js/proposals/footprint-parts.js',
             'js/proposals/plan-order.js',
             'js/proposals/site-binding.js',
@@ -1871,16 +2012,21 @@
             'js/proposals/formation-edit.js',
             'js/proposals/corridor-levels.js',
             'js/map-edit-lock.js',
+            'js/single-building-geometry.js',
+            'js/on-map-placement.js',
+            'js/on-map-editor.js',
             'js/geometry-edit/history.js',
             'js/geometry-edit/handles.js',
             'js/proposals/plot-topology.js',
-            'js/proposals/plot-heal.js',
+            'js/proposals/plot-edit.js',
             'js/proposals/plot-cut.js',
             'js/proposals/drill-stack.js',
             'js/proposals/hover-ground.js',
             'vendor/noble-hashes-1.8.0/sha256.js',
             'vendor/noble-curves-1.2.0/ed25519.js',
+            'js/proposals/approval-regimes.js',
             'js/proposals/approval.js',
+            'js/proposals/approval-text.js',
             'js/proposals/approval-proof.js',
             'js/proposals/approval-providers.js',
             'js/proposals/approval-lens-authority.js',
@@ -1890,8 +2036,12 @@
             'js/reparcellization-ownership.js',
             'js/reparcellization-deal.js',
             'js/reparcellization-validation.js',
+            'js/reparcel-label-point.js',
             'js/reparcellization-allocation.js',
             'js/proposals/approval-review.js',
+            'js/proposals/approval-setup.js',
+            'js/proposals/lineage.js',
+            'js/proposals/freeform-conversion.js',
             'js/proposals/ownership-flow.js',
             'js/proposals/cadastre-ancestry.js',
             'js/proposals/claims.js',
@@ -1900,6 +2050,7 @@
             'js/footprint-geometry.js',
             'js/building-ground.js',
             'js/proposal-own-parcel.js',
+            // bundle:end proposal-geometry
             'js/proposals/geometry.js',
             'js/proposals/chain.js',
             'js/proposals/roads.js',
@@ -1909,12 +2060,14 @@
             'js/proposals/server-sync.js',
             'js/proposals/urban-rules.js',
             'js/proposals/display-text.js',
+            'js/proposals/plans.js',
             'js/proposals/panel-presentation.js',
             'js/proposals/list-ui.js',
             'js/proposals/map-action.js',
             'js/proposals/before-after.js',
             'js/proposals/road-actions-model.js',
             'js/proposals/road-actions.js',
+            'js/proposals/ground-rebase.js',
             'js/proposals/execution.js',
             'js/proposals/layer-render.js',
             'js/proposals/drill-ui.js',
@@ -1949,7 +2102,9 @@
             'js/default-floor-plans.js',
             'js/default-floor-plan-context.js',
             'js/suggested-layouts-2d.js',
+            'js/proposals/replay-status.js',
             'js/proposals/sharing-routes.js',
+            'js/proposals/plan-view.js',
             'js/proposals/chain-ref.js',
             'js/proposals/grain-score-rules.js',
             'js/proposals/chain-proposal-loader.js',
@@ -1969,7 +2124,6 @@
             'js/lens.js',
             'js/lens-picker.js',
             'js/road-supersession.js',
-            'js/proposal-supersession.js',
             'js/synthetic-parcel-identity.js',
             'js/corridor-geometry.js',
             'js/proposals/corridor-authoring.js',
@@ -2026,6 +2180,7 @@
                 initializeMapControls();
                 window.UrbanBlocksView.initialize();
                 initializeMapCore();
+                window.SchellingLayer.initialize();
                 if (typeof gameState !== 'undefined' && gameState.updateGameUI) {
                     gameState.updateGameUI();
                 }
@@ -2060,9 +2215,15 @@
     <!-- External JavaScript modules -->
     <script>
         window.writeVersionedLocalScripts([
+            'js/road-parcels.js',
             'js/legacy-road-centerlines.js',
             'js/corridor-lane-topology.js',
-            'js/corridor-profile.js',
+            'js/corridor-junction.js',
+            'js/corridor-junction-paint.js',
+            'js/corridor-transition.js',
+            'js/corridor-import-opendrive.js',
+            'js/corridor-import-osm.js',
+            'js/corridor-import.js',
             'js/corridor-footprint.js',
             'js/corridor-terrain-formation.js',
             'js/corridor-clearance.js',
@@ -2174,6 +2335,7 @@
             'js/area-monitor/ui.js?v=20260428a',
             'js/area-monitor/routing.js?v=20260404a',
             'js/unsaved-work-guard.js',
+            'js/app-routes.js',
             'js/boot-ready.js'
         ]);
     </script>
@@ -2362,8 +2524,8 @@
                             role="group" aria-labelledby="welcome-language-label"></div>
                     </div>
                     <div class="form-group">
-                        <input type="text" id="username-input" placeholder="Your username" required
-                            data-i18n-key="modal.welcome.usernamePlaceholder" data-i18n-attr="placeholder">
+                        <input type="text" id="username-input" placeholder="Your username" aria-label="Your username" required
+                            data-i18n-key="modal.welcome.usernamePlaceholder" data-i18n-attr="placeholder,aria-label">
                     </div>
                     <div id="takeover-section" class="takeover-section" hidden>
                         <p id="takeover-message"></p>

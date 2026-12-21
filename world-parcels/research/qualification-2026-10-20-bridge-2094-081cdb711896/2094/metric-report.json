@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "inputSha256": "422221fd861c05b3e248cf99a07c01d399436da07984ed098a66f61fcb0f428c",
+  "sourceCrs": "EPSG:4326",
+  "metricCrs": "EPSG:32733",
+  "method": "Shapely/GEOS validity, equality and STRtree candidate-pair intersections after pyproj transform; source geometry is never repaired, clipped or unioned.",
+  "featureCount": 3,
+  "validFeatureCount": 3,
+  "perFeature": [
+    {
+      "id": "23161d29bb1ff7a841d3b75094df48a6f2a1",
+      "geometrySha256": "269d4892b1535869ff7946191dd498dc3496fde0b5f196a9ad36e8a7ae27d2ed",
+      "boundsMetric": {
+        "minX": 419047.7759333351,
+        "minY": 8559674.359558092,
+        "maxX": 419053.67435457546,
+        "maxY": 8559680.485990126,
+        "widthM": 5.898421240330208,
+        "heightM": 6.126432033255696,
+        "aspectRatio": 1.038656240989788
+      },
+      "areaM2": 22.69297180610682,
+      "invalidReasons": []
+    },
+    {
+      "id": "2316847d502eb9994bc2a8a18b9238c558be",
+      "geometrySha256": "79aabc47e83f71ad6f2378b68b417ed43f2720d776baa252a78fb758361d0598",
+      "boundsMetric": {
+        "minX": 419162.31230964034,
+        "minY": 8557670.1508045,
+        "maxX": 419169.85297588166,
+        "maxY": 8557675.288617836,
+        "widthM": 7.5406662413151935,
+        "heightM": 5.137813337147236,
+        "aspectRatio": 1.4676800705846855
+      },
+      "areaM2": 20.042513770690185,
+      "invalidReasons": []
+    },
+    {
+      "id": "231690999a0fc2814ab3adaa2a29ee7790b0",
+      "geometrySha256": "4d861c40b8d93ad07b948dee99ef0e145536c4672e86005bf13a2faa30d24f5f",
+      "boundsMetric": {
+        "minX": 417765.84168758465,
+        "minY": 8559112.249969922,
+        "maxX": 417770.0957740098,
+        "maxY": 8559116.5631435,
+        "widthM": 4.254086425178684,
+        "heightM": 4.3131735771894455,
+        "aspectRatio": 1.013889504374204
+      },
+      "areaM2": 17.079314801283576,
+      "invalidReasons": []
+    }
+  ],
+  "invalidCount": 0,
+  "invalid": [],
+  "duplicateIdCount": 0,
+  "duplicateIds": [],
+  "conflictingSameIdGeometryCount": 0,
+  "conflictingSameIdGeometry": [],
+  "exactGeometryDuplicateCount": 0,
+  "exactGeometryDuplicates": [],
+  "overlapThresholdM2": 0.01,
+  "overlapPairCount": 0,
+  "totalMaterialOverlapM2": 0,
+  "maxMaterialOverlapM2": 0,
+  "maxOverlapFractionOfSmaller": 0,
+  "overlaps": [],
+  "subthresholdPositiveIntersectionPairCount": 0,
+  "subthresholdPositiveIntersectionTotalM2": 0,
+  "subthresholdPositiveIntersections": [],
+  "operationErrorCount": 0,
+  "operationErrors": [],
+  "geometryChangedOrRepaired": false,
+  "geometryPass": true
+}

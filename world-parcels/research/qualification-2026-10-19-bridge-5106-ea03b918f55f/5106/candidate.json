@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "5106",
+    "name": "Bombay Heights",
+    "country": "South Africa",
+    "countryCode": "ZA",
+    "countryIso3": "ZAF",
+    "point": [
+      30.411953219533,
+      -29.567660491012
+    ],
+    "currency": {
+      "locale": "en-ZA",
+      "code": "ZAR"
+    }
+  },
+  "descriptor": {
+    "id": "za-kzncogta-surveyor-general-cadastral-2026",
+    "name": "KwaZulu-Natal COGTA Surveyor General cadastral (March 2026)",
+    "adapter": "arcgis",
+    "endpoint": "https://giswebmaps1.kzncogta.gov.za/server/rest/services/Land_tenure_component_2026/MapServer/0",
+    "idField": "SGKEY",
+    "idType": "string",
+    "idPattern": "^[A-Z0-9]{21}$",
+    "objectIdField": "OBJECTID_1",
+    "idPrefix": "ZA-KZN-COGTA-SG-CADASTRAL-2026-SGKEY-",
+    "outFields": [
+      "OBJECTID_1",
+      "SGKEY"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 2000,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 30000,
+    "countryCode": "ZA",
+    "cityIds": [
+      "5106"
+    ],
+    "metricSrid": 32736,
+    "sourceCrs": "EPSG:4148",
+    "scope": "KZN provincial Surveyor General cadastral publication. Only bounded Bombay Heights evidence is qualified; provincial and citywide completeness and legal currentness are unverified.",
+    "attribution": "KwaZulu-Natal COGTA ILIS / Surveyor General cadastral (March 2026).",
+    "licenceUrl": "https://giswebmaps1.kzncogta.gov.za/server/rest/services/Land_tenure_component_2026/MapServer/0",
+    "licenceNote": "Anonymous public query access. No explicit reuse licence established; redistribution and attribution terms require second-pass review.",
+    "catalogueUrl": "https://gis.kznpidh.gov.za/home/"
+  },
+  "sampleIds": [
+    "ZA-KZN-COGTA-SG-CADASTRAL-2026-SGKEY-N0FT03730000021600000",
+    "ZA-KZN-COGTA-SG-CADASTRAL-2026-SGKEY-N0FT03730000021700000",
+    "ZA-KZN-COGTA-SG-CADASTRAL-2026-SGKEY-N0FT03730000021800000"
+  ],
+  "metricEpsg": 32736,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-layer-metadata.json",
+      "evidence/source-service-metadata.json"
+    ],
+    "reason": "Official first-party layer 0 is Surveyor General cadastral (March 2026), esriGeometryPolygon with SGKEY native cadastral keys, in the ILIS land tenure service. Other service layers are outside this descriptor."
+  },
+  "evidenceFiles": [
+    "evidence/source-layer-metadata.json",
+    "evidence/source-service-metadata.json",
+    "evidence/discovery-bounded-probe.json",
+    "evidence/discovery-safe-sample.geojson",
+    "evidence/currency-provenance.json"
+  ],
+  "inputBinding": {
+    "receiptCanonicalSha256": "f679ec9127ffa2d37392a73e751cc386e496856ccccbf41cc45dfba799bd0126",
+    "cityIdentitySha256": "10e06cedc779c8b32e2d6c1b883dff47ad9ecbd8bfeabc02e8695529fc6886a3",
+    "packetSha256": "9c5c6baf5b68621b0f554b4f99201a3a5df280a22894f65a745e699f54563b74"
+  },
+  "followUps": [
+    "Native CRS is declared EPSG:4148; datum operation, grids, wire-axis independent proof and survey alignment are not established. No fitted offsets or geometry modifications.",
+    "No historical or current-status filtering is inferred. SGKEY uniqueness beyond observed records, duplicates and historic semantics require second-pass review.",
+    "Holes, multipart, invalidity, overlaps, curves, service limits, rate limits and absent-ID handling require second-pass review.",
+    "Exact samples are adjacent near the queue point, not distributed across the city. No citywide completeness or source admission is claimed.",
+    "Production catalog and app-city binding are proposed only; existing catalog and city config are unchanged.",
+    "Reuse licence and attribution terms require second-pass review."
+  ]
+}

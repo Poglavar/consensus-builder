@@ -232,7 +232,7 @@ function proposalRecordForPersistence(record) {
     if (!record || typeof record !== 'object') return record;
     const root = typeof window !== 'undefined' ? window : globalThis;
     const depthApi = root && root.__formationDepth;
-    if (!depthApi || typeof depthApi.stripDerivedRecordData !== 'function') {
+    if (!depthApi || typeof depthApi.stripDerivedRecordData !== 'function' || typeof depthApi.encodeRoadRecord !== 'function') {
         throw new Error('Cannot persist proposal: the authored-record projection is unavailable.');
     }
     requireExactCadastreAnchors(record, 'persist');
@@ -252,7 +252,8 @@ function proposalRecordForPersistence(record) {
         throw new Error(`Cannot persist proposal: ${conflict?.field || conflict?.code || 'cadastral declaration'} is invalid.`);
     }
     const canonical = canonicalizeProposalCadastreAnchors(record);
-    const out = depthApi.stripDerivedRecordData(canonical);
+    // The row holds the road as its record (roads.md §11); the store itself holds the view.
+    const out = depthApi.encodeRoadRecord(depthApi.stripDerivedRecordData(canonical));
     return stripProposalCadastreAliases(out);
 }
 
@@ -1262,8 +1263,15 @@ const proposalStorage = {
 
         normalized.proposalId = this._coerceProposalId(normalized.proposalId);
         if (this.proposals && this.proposals.has(normalized.proposalId)) {
+            const baseId = normalized.proposalId;
             const suffix = Date.now().toString(36);
-            normalized.proposalId = `${normalized.proposalId}-${suffix}`;
+            let collisionIndex = 0;
+            do {
+                normalized.proposalId = collisionIndex === 0
+                    ? `${baseId}-${suffix}`
+                    : `${baseId}-${suffix}-${collisionIndex.toString(36)}`;
+                collisionIndex += 1;
+            } while (this.proposals.has(normalized.proposalId));
         }
         if (normalized.roadProposal) {
             normalized.roadProposal.id = normalized.proposalId;
@@ -1291,18 +1299,19 @@ const proposalStorage = {
         // §10 M8). Importing it here would apply it over this city's cadastre — or none, in explore.
         refuseForeignProposal(proposalCityOf({ city: proposal.city ?? proposal.proposal_data?.city, cadastreParcelIds: proposal.cadastreParcelIds }));
 
-        const { overwrite = true, preserveStatus = false, deferSave = false } = options;
+        const { overwrite = true, deferSave = false } = options;
         const normalized = this._normalizeProposal({ ...proposal });
 
-        if (!preserveStatus) {
-            const executed = getLifecycleStatus(normalized) === 'Executed';
-            normalized.lifecycleStatus = executed ? 'Executed' : 'Active';
-            // childParcelIds arriving on an imported proposal are just the uploader's produced-ids
-            // cache; they are NOT reproduced. On apply, children are re-derived from (parents +
-            // rule) and get freshly minted ids from the id subsystem. Child-id identity is a local
-            // concern of each apply — the consensus layer is parent-keyed — so we do not try to
-            // match the uploader's ids.
-        }
+        // The lifecycle is the record's own (the server's, for a published proposal), so it is
+        // kept as it arrives: a Cancelled or Expired record stays one. It used to be rewritten to
+        // Active unless the caller passed preserveStatus — a leftover from when lifecycle and
+        // application shared one field — so a cancelled proposal opened from a link read Active,
+        // was applied, and showed "Applied" and "Unapply".
+        // childParcelIds arriving on an imported proposal are just the uploader's produced-ids
+        // cache; they are NOT reproduced. On apply, children are re-derived from (parents + rule)
+        // and get freshly minted ids from the id subsystem. Child-id identity is a local concern of
+        // each apply — the consensus layer is parent-keyed — so we do not try to match the
+        // uploader's ids.
 
         // Importing only stores a definition. Even an Executed proposal has not been materialised
         // in this browser yet; an explicit single-proposal or shared-plan flow applies it afterward.
@@ -1414,6 +1423,22 @@ const proposalStorage = {
         return true;
     },
 
+    // A local draft's parcels re-derived from its geometry on today's ground (proposals/ground-rebase.js).
+    // Published records are never changed: they fork instead. The stamped effect fingerprint and
+    // ownership flow described the old parcels, so they go; publishing stamps them afresh.
+    setDraftCadastreParcelIds(proposalId, ids) {
+        const proposal = this.getProposal(proposalId);
+        if (!proposal || !Array.isArray(ids) || !ids.length) return false;
+        if (typeof isPublishedProposalRecord === 'function' && isPublishedProposalRecord(proposal)) return false;
+        proposal.cadastreParcelIds = ids.map(String);
+        delete proposal.effectHash;
+        delete proposal.ownershipFlow;
+        proposal.updatedAt = new Date().toISOString();
+        this._indexProposal(proposal);
+        this.save();
+        return true;
+    },
+
     setProposalApplied(proposalId, applied) {
         const proposal = this.getProposal(proposalId);
         if (!proposal) return false;
@@ -1431,10 +1456,13 @@ const proposalStorage = {
         const { existingHash = null } = context || {};
         const root = typeof window !== 'undefined' ? window : globalThis;
         const depthApi = root && root.__formationDepth;
-        if (!depthApi || typeof depthApi.stripDerivedRecordData !== 'function') {
+        if (!depthApi || typeof depthApi.stripDerivedRecordData !== 'function' || typeof depthApi.decodeRoadView !== 'function') {
             throw new Error('Cannot normalize proposal: the authored-record projection is unavailable.');
         }
         requireExactCadastreAnchors(proposal, 'load');
+        // A loaded road is its record (roads.md §11); what runs is the view decoded from it,
+        // before anything here reads the road's geometry (the land check does).
+        proposal = depthApi.decodeRoadView(proposal);
         // Remote, stored and newly authored records all enter the same strict representation.
         // Local live selection is a separate addProposal option and has already been projected.
         // This function never interprets an alias or asks the live fabric to explain record data.
@@ -2483,17 +2511,6 @@ const PROPOSAL_GOAL_LABELS = {
     parcelBased: 'Parcel-based',
     other: 'Other'
 };
-
-const PROPOSAL_INACTIVE_STATUSES = new Set([
-    'inactive',
-    'expired',
-    'cancelled',
-    'canceled',
-    'rejected',
-    'declined',
-    'void',
-    'archived'
-]);
 
 const PROPOSAL_LIST_FILTER_INPUT_DEBOUNCE_MS = 280;
 

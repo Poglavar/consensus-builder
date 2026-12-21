@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "8285",
+  "name": "Fortaleza",
+  "countryCode": "BR",
+  "point": [
+    -3.77755534613031,
+    -38.5613197865727
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "br-fortaleza-sefin-fiscal-lots-maps-wfs",
+      "name": "Fortaleza SEFIN Lotes Fiscais via Fortaleza em Mapas WFS proxy",
+      "adapter": "wfs",
+      "endpoint": "https://mapas.fortaleza.ce.gov.br/api/v1/ows",
+      "featureType": "LIMITES_ADMINISTRATIVOS:vw_Lotes_fiscais",
+      "version": "1.0.0",
+      "idField": "id",
+      "idType": "integer",
+      "idPrefix": "BR-FORTALEZA-SEFIN-LF-",
+      "geometryField": "The_geom",
+      "outFields": [
+        "id"
+      ],
+      "requestProperties": true,
+      "pageSize": 100,
+      "idBatchSize": 80,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "minRequestIntervalMs": 250,
+      "countryCode": "BR",
+      "cityIds": [
+        "fortaleza"
+      ],
+      "metricSrid": 32724,
+      "scope": "Municipal fiscal cadastral lots identified by SEFIN/IPPLAN metadata. Initial qualification tests only three bounded sample parcels near the unchanged WUP locator; citywide completeness and legal title are not established.",
+      "catalogueUrl": "https://mapas.fortaleza.ce.gov.br/mapa/750/lotes-fiscais",
+      "licenceUrl": "https://mapas.fortaleza.ce.gov.br/mapa/750/lotes-fiscais",
+      "licenceNote": "Public anonymous map/WFS access observed. No explicit reuse or redistribution licence established; terms and attribution remain a second-pass follow-up.",
+      "attribution": "Prefeitura Municipal de Fortaleza / SEFIN; Fortaleza em Mapas / IPPLAN.",
+      "discovery": {
+        "jurisdiction": {
+          "countryCode": "BR",
+          "admin1": [
+            "BR-CE"
+          ],
+          "basis": "First-party Lotes Fiscais metadata identifies the municipal CIM/CTM fiscal cadastre, source SEFIN.",
+          "evidence": [
+            "https://mapas.fortaleza.ce.gov.br/mapa/750/lotes-fiscais"
+          ]
+        }
+      }
+    }
+  ]
+}

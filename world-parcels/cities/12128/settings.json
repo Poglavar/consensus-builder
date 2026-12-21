@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "12128",
+  "name": "Taipei",
+  "countryCode": "TW",
+  "point": [
+    25.0220284820622,
+    121.463758329509
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "tw-taipei-land-cadastre-arcgis",
+      "name": "Taipei City dynamic cadastral land-number polygons",
+      "adapter": "arcgis",
+      "endpoint": "https://maps.land.gov.taipei/server/rest/services/Dynamic3857/LandNo/MapServer/0",
+      "countryCode": "TW",
+      "cityIds": [
+        "12128"
+      ],
+      "idField": "THEKEY",
+      "objectIdField": "OBJECTID",
+      "parcelNumberField": "THEKEY",
+      "idPrefix": "TW-TAIPEI-",
+      "idType": "string",
+      "idPattern": "^A[0-9]{12}$",
+      "outFields": [
+        "THEKEY",
+        "OBJECTID"
+      ],
+      "queryFormat": "geojson",
+      "boundsQueryMode": "offset",
+      "idsQueryMode": "offset",
+      "pageSize": 1000,
+      "idBatchSize": 80,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "maxConcurrentQueries": 2,
+      "metricSrid": 32651,
+      "capabilities": {
+        "bbox": true,
+        "exactId": true,
+        "areaEnumeration": true,
+        "geometry": "full-wgs84"
+      },
+      "operator": "Taipei City Government Land Administration Bureau",
+      "attribution": "Taipei City Government Land Administration Bureau",
+      "licenceNote": "Anonymous municipal viewer queries are available. Service-specific reuse terms are unconfirmed; related section-boundary open data does not grant rights to this parcel layer.",
+      "scope": "Three exact native-key parcels in the Taipei City Yongchang section were read. Municipal scope only; New Taipei, the preserved queue point, currentness and citywide completeness are unverified.",
+      "discovery": {
+        "jurisdiction": {
+          "basis": "Official Taipei cadastral viewer lists Dynamic3857/LandNo/MapServer sublayer 0 as 動態地號; polygon feature metadata and exact native-key reads confirm parcel records."
+        }
+      }
+    }
+  ]
+}

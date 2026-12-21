@@ -84,6 +84,45 @@ function findLocalCopyOfServerProposal(summary) {
     return null;
 }
 
+// A local copy of a published proposal follows the lifecycle the server reports for it: the server
+// holds the record, and import keeps what it sends (proposalStorage.importProposal). Only a terminal
+// lifecycle (Executed, Cancelled, Expired) is followed; Active never reopens a terminal state stored
+// here, since an owner decision can execute a proposal in this browser before the server hears of
+// it. A copy that becomes Cancelled cannot stand on the map (proposals/display-state.js), so an
+// applied one is unapplied — otherwise the map would keep geometry no badge or button admits to.
+const SERVER_TERMINAL_LIFECYCLES = new Set(['Executed', 'Cancelled', 'Expired']);
+
+async function followServerLifecycle(local, serverLifecycle) {
+    if (!local || !local.proposalId || typeof proposalStorage === 'undefined') return false;
+    const next = serverSyncLifecycleOf({ lifecycleStatus: serverLifecycle });
+    const key = String(local.proposalId);
+    let changed = false;
+    if (SERVER_TERMINAL_LIFECYCLES.has(next) && serverSyncLifecycleOf(local) !== next) {
+        console.info(`[${new Date().toISOString()}] [followServerLifecycle] ${key}: ${serverSyncLifecycleOf(local)} → ${next} (server)`);
+        proposalStorage.setProposalLifecycleStatus(key, next);
+        proposalStorage.save();
+        changed = true;
+    }
+    if (isApplied(local) && !window.__proposalDisplayState.isApplicable(local)) {
+        console.info(`[${new Date().toISOString()}] [followServerLifecycle] ${key}: unapplying, the server reports it ${next}`);
+        const unapplied = await ProposalManager.unapplyProposal(key);
+        if (!unapplied) console.error(`[${new Date().toISOString()}] [followServerLifecycle] ${key}: unapply failed; it stays on the map`);
+        changed = true;
+    }
+    return changed;
+}
+
+// Every local copy the server summaries name follows its server lifecycle (followServerLifecycle).
+async function followServerLifecycles(summaries) {
+    let changed = 0;
+    for (const summary of summaries) {
+        const local = findLocalCopyOfServerProposal(summary);
+        if (local && await followServerLifecycle(local, summary.lifecycleStatus)) changed += 1;
+    }
+    if (changed && typeof updateProposalList === 'function') updateProposalList();
+    return changed;
+}
+
 function isServerProposalDownloaded(summary) {
     return !!findLocalCopyOfServerProposal(summary);
 }
@@ -237,6 +276,9 @@ async function fetchServerProposalSummaries(cityCode) {
             serverProposalCache.proposals = summaries
                 .map(item => normalizeServerProposalSummary(item, city || undefined))
                 .filter(Boolean);
+            followServerLifecycles(serverProposalCache.proposals).catch(error => {
+                console.error(`[${new Date().toISOString()}] [followServerLifecycles] failed`, error);
+            });
             if (!window.__proposalCounts || window.__proposalCounts.summaryUpdatesAreaCount(q)) {
                 serverProposalCache.count = Number.isFinite(summaryPayload?.count)
                     ? Number(summaryPayload.count)
@@ -330,7 +372,7 @@ function getServerProposalId(proposal) {
 
 // `?city=` for a share link: the proposal's own city when given (the server files a record under
 // the city its site lies in), else the current one. The short code where a city has one (?city=zg),
-// else its id — the boot reads both (city-config.js getCityIdFromQuery). Only eight cities have a
+// else its id — the boot reads both (city-config.js resolveCityParam). Only eight cities have a
 // code, so a link to any other carried no city and opened in whatever city the recipient last used.
 function buildCityQueryParam(cityId) {
     const mgr = (typeof window !== 'undefined') ? window.CityConfigManager : null;
@@ -633,8 +675,6 @@ async function uploadProposalToServer(proposal) {
             });
         } catch (bindError) {
             console.warn(`[${new Date().toISOString()}] [uploadProposalToServer] preparation failed`, bindError);
-            // A site in another city's cadastre is an answer, not a failed check: say where to go.
-            if (bindError && bindError.code === 'site-in-other-city') return { ok: false, code: bindError.code, siteCity: bindError.siteCity, message: bindError.message };
             return { ok: false, code: bindError.code, message: publishBindingText('modal.createProposal.errors.bindingFailed',
                 'Could not check which parcels this proposal\'s site reaches into: {{reason}}', { reason: bindError.message || String(bindError) }) };
         }
@@ -662,8 +702,8 @@ async function uploadProposalToServer(proposal) {
         const response = await fetch(`${backendBase}/proposals/`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ...uploadProposal,
-                parcelSourceId: window.CityConfigManager?.getCityConfig?.(proposal.city)?.parcels?.sourceId ?? null })
+            // the source that bound the prepared artifact (the server's choice for the site's city)
+            body: JSON.stringify({ ...uploadProposal, parcelSourceId: bound.artifact?.parcelSourceId ?? null })
         });
 
         let errorBody = null;

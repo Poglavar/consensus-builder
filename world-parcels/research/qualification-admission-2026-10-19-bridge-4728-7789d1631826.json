@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-19",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "4728",
+      "appCityId": "embalenhle",
+      "cityName": "eMbalenhle",
+      "qualificationCityName": "eMbalenhle",
+      "cityId": "wup2025:4728",
+      "countryCode": "ZA",
+      "country": "South Africa",
+      "sourceId": "za-csg-property-viewer-erven",
+      "appCenterLatLon": [
+        -26.5505380330907,
+        29.0792274481313
+      ],
+      "wupPointLatLon": [
+        -26.5505380330907,
+        29.0792274481313
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "d7a49cf512ef84218b0ebb02254434fd0c5cb61a1b9ef76b3f8f626870d2f4c7",
+        "evidenceOriginalSha256": "d7a49cf512ef84218b0ebb02254434fd0c5cb61a1b9ef76b3f8f626870d2f4c7",
+        "evidenceExportSha256": "d7a49cf512ef84218b0ebb02254434fd0c5cb61a1b9ef76b3f8f626870d2f4c7"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "a48525157d1268ccf65fca35d86ff99e3124767e7ac597077c2c454e1d40375c",
+        "evidenceExportSha256": "83846d1827f9e30b734fc34015a07bb52c40686c4eb8fd7539a847ddbd400337",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "d7a49cf512ef84218b0ebb02254434fd0c5cb61a1b9ef76b3f8f626870d2f4c7",
+          "cacheSha256": "8b8ec1fdbb830db374381ce0ba5c70f43ee57b3a63bb4c563080a173d8e7677e",
+          "qualificationSha256": "a48525157d1268ccf65fca35d86ff99e3124767e7ac597077c2c454e1d40375c"
+        },
+        "featureCount": 1,
+        "sampleIds": [
+          "ZA-CSG-PV-ERVEN-M307T0IS003300019126000000-2d5e5597cc113d810e02fcfe29a252850a45d1a35480014feb96e364e5c58dd1"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "3c2d784603b3cf2d284a3175e1990b8c997c2206ac374a56a1834d978e7b829c",
+        "evidenceExportSha256": "c47d1709a85022e4adc637c22d1b63b527a4cb56f6b82bb9f64a3c937777a607",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32735",
+        "inputSha256": "8b8ec1fdbb830db374381ce0ba5c70f43ee57b3a63bb4c563080a173d8e7677e",
+        "featureCount": 1,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "8b8ec1fdbb830db374381ce0ba5c70f43ee57b3a63bb4c563080a173d8e7677e",
+        "evidenceOriginalSha256": "8b8ec1fdbb830db374381ce0ba5c70f43ee57b3a63bb4c563080a173d8e7677e",
+        "evidenceExportSha256": "8b8ec1fdbb830db374381ce0ba5c70f43ee57b3a63bb4c563080a173d8e7677e",
+        "featureCount": 1
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-19-bridge-4728-7789d1631826/4728/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-19-bridge-4728-7789d1631826/4728/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-19-bridge-4728-7789d1631826/4728/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-19-bridge-4728-7789d1631826/4728/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-19-bridge-4728-7789d1631826/4728/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-19-bridge-4728-7789d1631826/4728/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "c47d1709a85022e4adc637c22d1b63b527a4cb56f6b82bb9f64a3c937777a607",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "8b8ec1fdbb830db374381ce0ba5c70f43ee57b3a63bb4c563080a173d8e7677e",
+        "metricCrs": "EPSG:32735",
+        "featureCount": 1,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "za-csg-property-viewer-erven",
+        "adapter": "arcgis",
+        "endpoint": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+        "idField": "PRCL_KEY",
+        "idFields": null,
+        "idPrefix": "ZA-CSG-PV-ERVEN-",
+        "metricSrid": 32735,
+        "queryContract": {
+          "identityKind": "native-key-geometry-sha256-v1",
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "object-ids",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "existing_catalog_default",
+          "defaultForCity": true
+        }
+      },
+      "verifiedAt": "2026-10-19",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

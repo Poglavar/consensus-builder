@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "1150",
+    "name": "Ouahigouya",
+    "country": "Burkina Faso",
+    "countryCode": "BF",
+    "countryIso3": "BFA",
+    "point": [
+      -2.41591710525521,
+      13.5638530644145
+    ],
+    "currency": {
+      "locale": "fr-BF",
+      "code": "XOF"
+    }
+  },
+  "descriptor": {
+    "id": "bf-dgi-sif-cadastrebf-plan-cadastre-parcelles",
+    "name": "Burkina Faso DGI/SYCAD current cadastral parcel WFS",
+    "adapter": "wfs",
+    "endpoint": "https://sif.bf/geoserver/wfs",
+    "version": "1.1.0",
+    "featureType": "cadastrebf:plan_cadastre_parcelles",
+    "idField": "icad",
+    "idType": "string",
+    "idPrefix": "bf-dgi-sif-cadastrebf-plan-cadastre-parcelles/icad/",
+    "idPattern": "^[0-9]{2}-[0-9]{4}-[0-9]{2}-[0-9]{4}-[0-9]{3}-[0-9]{4}$",
+    "geometryField": "geom",
+    "outFields": [
+      "icad"
+    ],
+    "requestProperties": true,
+    "pageSize": 100,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 2,
+    "maxResponseBytes": 8388608,
+    "maxConcurrentQueries": 1,
+    "countryCode": "BF",
+    "cityIds": [
+      "1150"
+    ],
+    "metricSrid": 32630,
+    "sourceCrs": "EPSG:99999",
+    "responseCrs": "CRS:84",
+    "operator": "Direction Générale des Impôts du Burkina Faso / SYCAD",
+    "catalogueUrl": "https://www.sif.bf/",
+    "attribution": "Direction Générale des Impôts du Burkina Faso / SYCAD",
+    "licenceNote": "Anonymous official WFS access observed; explicit geometry redistribution and reuse terms remain unverified.",
+    "purpose": "cadastral-parcels",
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true,
+      "authoritativeAbsence": false,
+      "areaCompleteness": false
+    },
+    "defaultForCity": false,
+    "scope": "Three exact native parcel IDs in a bounded Ouahigouya sample. No municipal boundary or citywide completeness established.",
+    "identityPolicy": "Native icad only; GeoServer feature.id is transport metadata. No geometry deduplication or historic/status filtering.",
+    "crsNote": "Advertised native DefaultSRS EPSG:99999 is unresolved. Production wire request uses CRS:84 longitude,latitude; source geometry is preserved without transformation. Native datum and operation proof deferred."
+  },
+  "sampleIds": [
+    "bf-dgi-sif-cadastrebf-plan-cadastre-parcelles/icad/10-2901-00-0017-015-0007",
+    "bf-dgi-sif-cadastrebf-plan-cadastre-parcelles/icad/10-2901-00-0017-015-0002",
+    "bf-dgi-sif-cadastrebf-plan-cadastre-parcelles/icad/10-2901-00-0017-015-0011"
+  ],
+  "absentId": "bf-dgi-sif-cadastrebf-plan-cadastre-parcelles/icad/10-2901-00-9999-999-9999",
+  "metricEpsg": 32630,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-home.html",
+      "evidence/source-schema.xml",
+      "evidence/parcel-schema.xml",
+      "evidence/sif-home.html"
+    ],
+    "reason": "First-party DGI/SYCAD national cadastral-plan portal; current plan_cadastre_parcelles schema exposes native icad cadastral numbering and MultiPolygon geom. These are cadastral records, not sale offers or planning overlays."
+  },
+  "coverage": {
+    "scope": "bounded-sample",
+    "bbox": [
+      -2.421,
+      13.558,
+      -2.411,
+      13.568
+    ],
+    "citywideCompleteness": false,
+    "distributedAcrossCity": false,
+    "unchangedWupPoint": true
+  },
+  "currencyEvidence": "evidence/currency-config.json",
+  "followUps": [
+    "Native EPSG:99999, wire-axis and datum/operation/grid proof remain unresolved; observed CRS:84 response requires no local transformation.",
+    "Advertised extent excludes Ouahigouya despite live polygons; no authoritative municipal boundary or citywide coverage established.",
+    "Explicit absence, full bounded pagination, transfer ceilings, current versus historical semantics and wider overlaps need second-pass review.",
+    "Independent geometry quality and metric checks are retained as measured; source binding and reuse terms remain unverified."
+  ]
+}

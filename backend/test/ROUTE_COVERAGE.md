@@ -12,14 +12,12 @@ Current route-level coverage status for modules wired in [backend/index.js](../i
 | `routes/city-stats.js`    | Covered | `test/city-stats.test.js`    |
 | `routes/docs.js`          | Covered | `test/docs.test.js`          |
 | `routes/file-storage.js`  | Covered | `test/file-storage.test.js`  |
-| `routes/geo.js`           | Covered | `test/geo.test.js`           |
 | `routes/health.js`        | Covered | `test/health.test.js`        |
 | `routes/ipfs.js`          | Covered | `test/ipfs.test.js`          |
 | `routes/land-uses.js`     | Covered | `test/land-uses.test.js`     |
 | `routes/objects.js`       | Covered | `test/objects.test.js`       |
 | `routes/parcel-ba.js`     | Covered | `test/parcel-ba.test.js`     |
 | `routes/parcel-bg.js`     | Covered | `test/parcel-bg.test.js`     |
-| `routes/parcel-co.js`     | Covered | `test/parcel-co.test.js`     |
 | `routes/parcel-lj.js`     | Covered | `test/parcel-lj.test.js`     |
 | `routes/parcel-nyc.js`    | Covered | `test/parcel-nyc.test.js`    |
 | `routes/parcels.js`       | Covered | `test/parcels.test.js`       |

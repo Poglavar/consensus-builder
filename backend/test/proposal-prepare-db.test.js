@@ -2,7 +2,7 @@
 // the server builds a street's land, binds it to real parcels and signs the artifact without storing
 // it; the publication stores the artifact beside a row that carries exactly that land, site (same
 // on-chain site hash), binding and declaration. A street published unprepared is refused. Run with
-// RUN_DB_TESTS=1 (and PG* pointing at the local database).
+// RUN_DB_TESTS=1 (and DATABASE_URL pointing at the local database).
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import express from 'express';
@@ -30,14 +30,8 @@ live('prepare → publish on the real cadastre (rolled back)', () => {
     beforeAll(async () => {
         // this server's signing key (proposals/prepare.js), whatever the local .env holds
         process.env.PREPARE_SIGNING_KEY = 'c3'.repeat(32);
-        const { default: pg } = await import('pg');
-        client = new pg.Client({
-            host: process.env.PGHOST || 'localhost',
-            port: Number(process.env.PGPORT) || 5432,
-            user: process.env.PGUSER,
-            password: process.env.PGPASSWORD,
-            database: process.env.PGDATABASE || 'geodata'
-        });
+        const { createClient } = await import('../db/connection.cjs');
+        client = createClient();
         await client.connect();
         await client.query('BEGIN');
         // Every statement of both routes runs on this one transaction.
@@ -116,7 +110,7 @@ live('prepare → publish on the real cadastre (rolled back)', () => {
     });
 
     it('the scripts\' publish() prepares and publishes the server-built land (over HTTP)', async () => {
-        const server = await new Promise(resolve => { const listening = app.listen(0, '127.0.0.1', () => resolve(listening)); });
+        const server = await new Promise(resolve => { const listening = app.listen(0, () => resolve(listening)); });
         try {
             const backend = `http://127.0.0.1:${server.address().port}`;
             const draft = street();
@@ -133,7 +127,7 @@ live('prepare → publish on the real cadastre (rolled back)', () => {
         }
     });
 
-    it('files a publication under the city its site lies in, and refuses one only another city covers', async () => {
+    it('files a publication under the city its site lies in, whatever city it was drawn from', async () => {
         // drawn from Split's view (one countrywide cadastre): bound the same, stored as Zagreb's
         const fromSplit = { ...street(), city: 'split' };
         const prepared = await request(app).post('/proposals/prepare').send({ proposal: fromSplit });
@@ -146,10 +140,11 @@ live('prepare → publish on the real cadastre (rolled back)', () => {
         const { rows } = await client.query('SELECT city, proposal_data->>\'city\' AS data_city FROM proposal WHERE id = $1', [published.body.id]);
         expect(rows[0]).toEqual({ city: 'zagreb', data_city: 'zagreb' });
 
-        // drawn while New York was loaded: New York's parcels do not cover Zagreb
+        // drawn while New York was loaded: bound against Zagreb's cadastre and filed there
         const fromNewYork = await request(app).post('/proposals/prepare').send({ proposal: { ...street(), city: 'new_york' } });
-        expect(fromNewYork.status).toBe(422);
-        expect(fromNewYork.body).toMatchObject({ code: 'site-in-other-city', siteCity: 'zagreb' });
+        expect(fromNewYork.status, JSON.stringify(fromNewYork.body).slice(0, 400)).toBe(201);
+        expect(fromNewYork.body.artifact).toMatchObject({ city: 'zagreb', requestedCity: 'new_york', parcelSourceId: null });
+        expect(fromNewYork.body.artifact.binding.parcels).toEqual(prepared.body.artifact.binding.parcels);
     });
 
     it('refuses a street published unprepared, and one changed after preparing', async () => {

@@ -127,6 +127,29 @@
         return geometries;
     }
 
+    // Move several nodes at once — dragging a whole segment moves both of its ends. `moves` is
+    // [{ nodeId, coord }]. Applied to one copy, so plots that share either end stay shared.
+    function moveNodes(plots, topology, moves) {
+        const geometries = clonePlotGeometries(plots);
+        const nodes = (topology && topology.nodes) || [];
+        (Array.isArray(moves) ? moves : []).forEach(move => {
+            const node = nodes.find(n => n.id === (move && move.nodeId));
+            const coord = move && move.coord;
+            if (!node || !Array.isArray(coord) || coord.length < 2) return;
+            node.refs.forEach(ref => {
+                const geometry = geometries[ref.plot];
+                if (!geometry) return;
+                const ring = ringsOf(geometry)[ref.ring];
+                if (!ring || !ring[ref.vertex]) return;
+                ring[ref.vertex] = [coord[0], coord[1]];
+                if (!isClosedGeometry(geometry)) return;
+                if (ref.vertex === 0) ring[ring.length - 1] = [coord[0], coord[1]];
+                if (ref.vertex === ring.length - 1) ring[0] = [coord[0], coord[1]];
+            });
+        });
+        return geometries;
+    }
+
     // Insert a vertex on an edge, in every plot that shares it, so the boundary stays common.
     function insertNodeOnEdge(plots, topology, edgeId, coord) {
         const geometries = clonePlotGeometries(plots);
@@ -159,14 +182,13 @@
     // Removing a node is always allowed. It is not an error even when several plots share it, and
     // not even when it leaves a plot with too few corners to be a polygon: the boundary it defined
     // stops existing, and the land belongs to whatever remains around it. A plot reduced past a
-    // triangle is DISSOLVED (its geometry becomes null) rather than the removal being refused —
-    // plot-heal.js then hands its land to the neighbours, so nothing is ever orphaned. Take the
-    // idea to its end and removing every internal node leaves one plot covering the whole pool,
-    // which is exactly right.
+    // triangle is DISSOLVED (its geometry becomes null) rather than the removal being refused: the
+    // neighbours that shared the node drop it too, and their straightened boundary takes in the
+    // dissolved plot's land exactly, so nothing is orphaned (plot-edit.js checks that it is).
     //
     // Opt in with `options.dissolveDegenerate`. It is opt-in because it only makes sense where
-    // something ABSORBS the freed land: a parcellation heals afterwards, but a road centreline has
-    // no neighbour to give its points to, so there the old refusal is still the right answer.
+    // neighbours ABSORB the freed land: a parcellation's plots do, but a road centreline has no
+    // neighbour to give its points to, so there the old refusal is still the right answer.
     function removeNode(plots, topology, nodeId, options) {
         const opts = options || {};
         const geometries = clonePlotGeometries(plots);
@@ -420,7 +442,7 @@
     }
 
     const api = {
-        DEFAULT_TOLERANCE, buildTopology, moveNode, insertNodeOnEdge, removeNode, edgeMidpoints,
+        DEFAULT_TOLERANCE, buildTopology, moveNode, moveNodes, insertNodeOnEdge, removeNode, edgeMidpoints,
         classifyNodeRemoval,
         isClosedGeometry, shapesToPlots, plotsToShapes,
         boundaryIndexOf, classifyAgainstBoundary, annotateBoundary, isOnBoundary,

@@ -62,7 +62,7 @@ function isCorridorParcel(parcelOrId, layer = null) {
     const parcelId = (typeof parcelOrId === 'string' || typeof parcelOrId === 'number')
         ? parcelOrId.toString()
         : parcelIdFromLayer(parcelOrId || layer);
-    const liveFeature = parcelId ? liveBlockServices()?.fabric?.get?.(parcelId) : null;
+    const liveFeature = parcelId ? liveBlockPeek(parcelId) : null;
     if (!liveFeature) return false;
     const props = liveFeature.properties || {};
 
@@ -90,13 +90,21 @@ function liveBlockServices() {
     return { fabric, presenter };
 }
 
+// The committed fabric feature itself, for read-only checks: get() returns a defensive deep copy,
+// and block detection asks these questions for every parcel around every member of a block.
+function liveBlockPeek(parcelId) {
+    const fabric = liveBlockServices()?.fabric;
+    if (!fabric) return null;
+    return fabric.peek(String(parcelId));
+}
+
 function liveBlockLayerForId(parcelId) {
     const services = liveBlockServices();
     const id = parcelId === undefined || parcelId === null ? '' : String(parcelId);
     if (!services || !id) return null;
     // Both checks are required: fabric membership is the domain authority; presenter membership
     // is the only authority allowed to provide a layer for UI/geometry operations.
-    if (!services.fabric.get(id)) return null;
+    if (!liveBlockPeek(id)) return null;
     const layer = services.presenter.getLayer(id);
     if (!layer || services.presenter.getIdForLayer?.(layer) !== id) return null;
     return layer;
@@ -560,9 +568,143 @@ function buildNeighborMapFromEdges(parcels) {
     return { neighborMap, idToLayer };
 }
 
+// The same block graph as buildNeighborMapFromEdges, but computed one parcel at a time as a flood
+// fill reaches it (parcels/block-topology.js createNeighborGraph), for the paths that grow ONE
+// block from a seed. Each parcel is compared only with the live parcels whose bounds come within
+// BLOCK_NEIGHBOUR_SEARCH_PAD_M of its own, so the cost follows the block, not the ground loaded
+// around it. Ordinary parcels must have their live presenter layer; live corridor parcels are the
+// barriers, exactly as in buildNeighborMapFromEdges. Returns { get(id) -> neighbour layers }.
+const BLOCK_NEIGHBOUR_SEARCH_PAD_M = 1;
+
+// Search cell for the per-graph bounds index, in degrees (~80 x 110 m at Zagreb's latitude).
+const BLOCK_NEIGHBOUR_INDEX_CELL_DEG = 0.001;
+
+function paddedBox(box, padM) {
+    const padLat = padM / 111320;
+    const padLng = padM / (111320 * Math.cos(((box[1] + box[3]) / 2) * Math.PI / 180));
+    return [box[0] - padLng, box[1] - padLat, box[2] + padLng, box[3] + padLat];
+}
+
+function liveBlockNeighborGraph(seedId) {
+    const services = liveBlockServices();
+    const blockTopology = (typeof window !== 'undefined') ? window.__parcelBlockTopology : null;
+    if (!services || !blockTopology || typeof blockTopology.createNeighborGraph !== 'function') {
+        throw new Error('[parcel-blocks] live parcel fabric/presenter or block topology is not loaded; blocks cannot be detected');
+    }
+    const seedFeature = liveBlockPeek(seedId);
+    if (!seedFeature) throw new Error(`[parcel-blocks] seed parcel ${seedId} is not in the live fabric`);
+    // One frame for every parcel this graph compares, anchored at the seed: a block is far inside
+    // the frame's 60 km radius.
+    const frame = window.__metricFrame.frameFor([seedFeature]);
+    const ringsById = new Map();
+    const metricEntry = (id, feature) => {
+        if (!ringsById.has(id)) ringsById.set(id, metricRingsOfFeature(feature, frame));
+        return { id, rings: ringsById.get(id) };
+    };
+
+    // Read-only throughout: the committed features are frozen, and copying every candidate around
+    // every member was most of a widened detection's main-thread time. One scan of the search area
+    // builds a bounds index; every member's surroundings are then a lookup, not another scan. A
+    // member's neighbours and the roads on its boundary all touch it, so they intersect the area.
+    const index = blockTopology.createBoundsIndex(
+        services.fabric.peekBounds(blockSearchBounds(), { includeCorridors: true })
+            .map(feature => ({ id: parcelIdFromLayer(feature), feature, bounds: turf.bbox(feature) }))
+            .filter(entry => entry.id),
+        BLOCK_NEIGHBOUR_INDEX_CELL_DEG);
+    const boundsById = new Map();
+    const graph = blockTopology.createNeighborGraph(id => {
+        const feature = liveBlockPeek(id);
+        if (!feature) return null;
+        if (!boundsById.has(id)) boundsById.set(id, turf.bbox(feature));
+        const parcels = [];
+        const barriers = [];
+        index.query(paddedBox(boundsById.get(id), BLOCK_NEIGHBOUR_SEARCH_PAD_M)).forEach(({ id: candidateId, feature: candidate }) => {
+            if (candidateId === id) return;
+            if (isCorridorParcel(candidateId)) barriers.push(metricEntry(candidateId, candidate));
+            else if (liveBlockLayerForId(candidateId)) parcels.push(metricEntry(candidateId, candidate));
+        });
+        return { parcel: metricEntry(id, feature), parcels, barriers };
+    });
+
+    return {
+        get(id) {
+            return graph.neighborsOf(id)
+                .map(neighbour => liveBlockLayerForId(neighbour.id))
+                .filter(Boolean);
+        }
+    };
+}
+
 // Modify the countBlocks function to pre-calculate neighbors
-async function countBlocks() {
+// After a (Re)form Blocks run, parcels that load later are formed into blocks too: only those in
+// no block yet, plus the stored blocks they touch (proposals/block-enumeration.js reformComponents).
+// The same happens for parcels a map move brings into view, and for the members of a block that
+// road parcels marked later turn out to cross. A re-form waits until parcel fetching settles, so a
+// burst of tiles costs one pass.
+const blockReform = { active: false, running: false, pending: new Set() };
+
+function parcelsStillLoading() {
+    return !!(window.ParcelsState && typeof window.ParcelsState.isFetchingParcels === 'function'
+        && window.ParcelsState.isFetchingParcels());
+}
+
+async function flushBlockReform() {
+    if (!blockReform.active || blockReform.running || !blockReform.pending.size || parcelsStillLoading()) return;
+    const addedIds = Array.from(blockReform.pending);
+    blockReform.pending.clear();
+    blockReform.running = true;
+    try {
+        await countBlocks({ addedIds });
+    } finally {
+        blockReform.running = false;
+    }
+    flushBlockReform();
+}
+
+try {
+    window.addEventListener('parcelFabricCommitted', event => {
+        if (!blockReform.active) return;
+        (event.detail?.addedIds || []).forEach(id => blockReform.pending.add(String(id)));
+        flushBlockReform();
+    });
+    window.addEventListener('parcelFetchFinished', flushBlockReform);
+    window.addEventListener('roadParcelsMarked', event => {
+        if (!blockReform.active) return;
+        new Set((event.detail?.parcelIds || []).map(id => blockStorage.blockNameForParcel(id)).filter(Boolean)).forEach(name => {
+            (blockStorage.blocks.get(name)?.parcelIds || []).forEach(id => blockReform.pending.add(String(id)));
+            blockStorage.removeBlock(name);
+            blockPolygonCache.delete(name);
+        });
+        // New roads also split ground that formed no block before (it ran past the view).
+        queueVisibleBlockReform();
+    });
+} catch (_) { /* no window in node tests */ }
+
+// Called from the map's moveend: parcels already loaded but outside the last view count as arrivals.
+function queueVisibleBlockReform() {
+    if (!blockReform.active) return;
+    getVisibleNonCorridorParcels().forEach(layer => {
+        const id = parcelIdFromLayer(layer);
+        if (id && !blockStorage.blockNameForParcel(id)) blockReform.pending.add(String(id));
+    });
+    flushBlockReform();
+}
+
+// With `addedIds`, re-form only around newly loaded parcels; without, form every block in view.
+async function countBlocks({ addedIds = null } = {}) {
+    const reforming = Array.isArray(addedIds);
+    if (!reforming) {
+        blockReform.active = true;
+        blockReform.pending.clear();
+        if (typeof map !== 'undefined' && map && typeof map.on === 'function' && !map._blockReformMoveHooked) {
+            map.on('moveend', queueVisibleBlockReform);
+            map._blockReformMoveHooked = true;
+        }
+    }
+    // A re-form after loading runs unasked, so it reports only its result, never its progress.
+    const showProgress = reforming ? () => {} : updateStatus;
     if (!liveBlockServices()) {
+        if (reforming) return;
         updateStatus(tBlock('status.messages.no_parcels_loaded_please_refresh_data_first', {}, 'No parcels loaded. Please refresh data first.'));
         return;
     }
@@ -571,11 +713,12 @@ async function countBlocks() {
 
     const run = async () => {
         try {
-            updateStatus(tBlock('status.messages.filtering_visible_parcels', {}, 'Filtering visible parcels...'));
+            showProgress(tBlock('status.messages.filtering_visible_parcels', {}, 'Filtering visible parcels...'));
             await new Promise(resolve => setTimeout(resolve, 0));
 
             const currentParcels = getVisibleNonCorridorParcels();
             const totalParcelsInView = currentParcels.length;
+            if (reforming && totalParcelsInView === 0) return;
             if (totalParcelsInView === 0) {
                 const msg = 'No parcels in the current map view to form blocks from';
                 console.warn(msg);
@@ -586,7 +729,7 @@ async function countBlocks() {
 
             console.log(`Starting count with ${totalParcelsInView} parcels intersecting viewport.`);
             console.log('countBlocks: Parcels being processed:', currentParcels.map(p => parcelIdFromLayer(p)).filter(Boolean));
-            updateStatus(tBlock('status.messages.found_parcels_intersecting_viewport_building_edge_index', { count: totalParcelsInView }, 'Found {{count}} parcels intersecting viewport. Building edge index...'));
+            showProgress(tBlock('status.messages.found_parcels_intersecting_viewport_building_edge_index', { count: totalParcelsInView }, 'Found {{count}} parcels intersecting viewport. Building edge index...'));
             if (parcelsCountedLabel) {
                 parcelsCountedLabel.textContent = `Parcels processed: 0 / ${totalParcelsInView} (0%)`;
             }
@@ -594,7 +737,7 @@ async function countBlocks() {
 
             const { neighborMap } = buildNeighborMapFromEdges(currentParcels);
             console.log('Neighbor map (edge-index) built for', neighborMap.size, 'parcels');
-            updateStatus(tBlock('status.messages.neighbor_graph_built_finding_blocks', {}, 'Neighbor graph built. Finding blocks...'));
+            showProgress(tBlock('status.messages.neighbor_graph_built_finding_blocks', {}, 'Neighbor graph built. Finding blocks...'));
             await new Promise(resolve => setTimeout(resolve, 0));
 
             const blocksToRemove = new Set();
@@ -610,12 +753,14 @@ async function countBlocks() {
                 const id = parcelIdFromLayer(layer);
                 if (id) layersById.set(String(id), layer);
             });
-            const components = window.__blockEnumeration.floodComponents(
-                Array.from(layersById.keys()),
-                id => (findNeighbors(layersById.get(id), neighborMap) || [])
-                    .map(neighbour => parcelIdFromLayer(neighbour))
-                    .filter(Boolean)
-            );
+            const neighbourIds = id => (findNeighbors(layersById.get(id), neighborMap) || [])
+                .map(neighbour => parcelIdFromLayer(neighbour))
+                .filter(Boolean);
+            const components = reforming
+                ? window.__blockEnumeration.reformComponents(addedIds.filter(id => layersById.has(String(id))),
+                    id => blockStorage.blockNameForParcel(id), neighbourIds)
+                : window.__blockEnumeration.floodComponents(Array.from(layersById.keys()), neighbourIds);
+            if (reforming && !components.length) return;
 
             for (const component of components) {
                 const blockParcels = component.map(id => layersById.get(id)).filter(Boolean);
@@ -637,16 +782,22 @@ async function countBlocks() {
                     } else {
                         console.log(`countBlocks: Rejected incomplete block "${blockName}" with ${blockParcels.length} parcels (some parcels not fully visible):`,
                             blockParcels.map(p => parcelIdFromLayer(p)).filter(Boolean));
+                        // A newly loaded parcel joined a stored block to unfinished ground, so that
+                        // block was only ever a part of a larger one.
+                        if (reforming) blockParcels.forEach(p => {
+                            const oldBlock = blockStorage.blockNameForParcel(parcelIdFromLayer(p));
+                            if (oldBlock) blocksToRemove.add(oldBlock);
+                        });
                     }
                 }
 
                 parcelsProcessedCount += component.length;
                 const progress = Math.round((parcelsProcessedCount / totalNonCorridor) * 100);
-                if (parcelsCountedLabel) {
+                if (parcelsCountedLabel && !reforming) {
                     parcelsCountedLabel.textContent = `Parcels processed: ${parcelsProcessedCount} / ${totalNonCorridor} (${progress}%)`;
                 }
                 if (parcelsProcessedCount % 50 === 0) {
-                    updateStatus(tBlock('status.messages.counting_blocks_progress', { percent: progress }, 'Counting blocks... {{percent}}%'));
+                    showProgress(tBlock('status.messages.counting_blocks_progress', { percent: progress }, 'Counting blocks... {{percent}}%'));
                     await new Promise(resolve => setTimeout(resolve, 0));
                 }
             }
@@ -663,6 +814,14 @@ async function countBlocks() {
             // sheet and this button in the Tools sheet, so with the layer off the run produced
             // nothing visible at all. Switch it on, as highlightAndCenterBlock does.
             const blocksCheckbox = document.getElementById('parcelBlocksCheckbox');
+            if (reforming) {
+                if (blocksCheckbox && blocksCheckbox.checked) updateBlockLayer();
+                if (blockCount > 0) {
+                    updateStatus(tBlock('status.messages.blocks_reformed_after_loading', { count: blockCount },
+                        'More parcels loaded: {{count}} blocks formed or updated.'));
+                }
+                return;
+            }
             if (blocksCheckbox && !blocksCheckbox.checked && blockCount > 0 && typeof toggleBlocksVisibility === 'function') {
                 blocksCheckbox.checked = true;
                 toggleBlocksVisibility();
@@ -670,13 +829,17 @@ async function countBlocks() {
                 updateBlockLayer();
             }
 
-            updateStatus(`Finished count. Found ${blockCount} new blocks, removed ${blocksToRemove.size} blocks. Total non-corridor parcels processed: ${totalNonCorridor}.`);
+            const stillLoading = parcelsStillLoading()
+                ? ` ${tBlock('status.messages.blocks_update_as_parcels_load', {}, 'Parcels are still loading; blocks will update as they arrive.')}`
+                : '';
+            updateStatus(`Finished count. Found ${blockCount} new blocks, removed ${blocksToRemove.size} blocks. Total non-corridor parcels processed: ${totalNonCorridor}.${stillLoading}`);
         } catch (error) {
             console.error('Error during countBlocks:', error);
             updateStatus(tBlock('status.messages.error_occurred_while_counting_blocks_please_try_again', {}, 'Error occurred while counting blocks. Please try again.'));
         }
     };
 
+    if (reforming) return run();
     const button = document.querySelector('button[onclick="countBlocks()"]');
     if (typeof runWithButtonBusyState === 'function' && button) {
         return runWithButtonBusyState(button, { key: 'common.busy.forming', fallback: 'Forming...' }, run);
@@ -684,68 +847,31 @@ async function countBlocks() {
     return run();
 }
 
-// Modify the floodfill function to accept the neighborMap
-function floodfillBlock(startParcel, blockParcels, neighborMap) { // Changed last parameter
-    const queue = [startParcel];
-    const visited = new Set();
-
-    const result = {
-        isValid: true,
-        invalidParcel: null,
-        invalidParcelId: null,
-        invalidReason: null
+// Grow a block from `startParcel`. `neighborMap` answers get(id) -> neighbour layers: the
+// precomputed Map from buildNeighborMapFromEdges, or the per-parcel liveBlockNeighborGraph().
+// The fill itself is the pure growBlock in parcels/block-topology.js.
+function floodfillBlock(startParcel, blockParcels, neighborMap) {
+    const layers = new Map();
+    const startId = parcelIdFromLayer(startParcel);
+    if (startId) layers.set(startId, startParcel);
+    const grown = window.__parcelBlockTopology.growBlock({
+        seedId: startId,
+        neighborsOf: id => findNeighbors(layers.get(id), neighborMap)
+            .map(layer => {
+                const neighbourId = parcelIdFromLayer(layer);
+                if (neighbourId && !layers.has(neighbourId)) layers.set(neighbourId, layer);
+                return neighbourId;
+            })
+            .filter(Boolean),
+        isInside: id => isParcelFullyVisible(layers.get(id))
+    });
+    grown.ids.forEach(id => blockParcels.push(layers.get(id)));
+    return {
+        isValid: grown.isValid,
+        invalidParcel: grown.invalidId ? layers.get(grown.invalidId) || null : null,
+        invalidParcelId: grown.invalidId,
+        invalidReason: grown.invalidReason
     };
-
-    function markInvalid(parcel, reason) {
-        result.isValid = false;
-        result.invalidParcel = parcel || null;
-        result.invalidParcelId = parcel ? parcelIdFromLayer(parcel) : null;
-        result.invalidReason = reason || null;
-    }
-
-    // Check visibility of the starting parcel itself
-    if (!isParcelFullyVisible(startParcel)) {
-        markInvalid(startParcel, 'start_not_fully_visible');
-        return result; // Return immediately if starting parcel is not visible
-    }
-
-    while (queue.length > 0 && result.isValid) { // Stop if block becomes invalid
-        const currentParcel = queue.shift();
-
-        // Check for valid parcel structure
-        const parcelId = parcelIdFromLayer(currentParcel);
-        if (!parcelId) {
-            console.warn("Invalid parcel in floodfill queue:", currentParcel);
-            continue;
-        }
-
-        if (visited.has(parcelId)) continue;
-        visited.add(parcelId);
-
-        // Add to block parcels *before* checking visibility of neighbors
-        blockParcels.push(currentParcel);
-
-        // Find neighbors using the precomputed map
-        const neighbors = findNeighbors(currentParcel, neighborMap); // Use the map
-
-        for (const neighbor of neighbors) {
-            if (!neighbor) continue;
-            const neighborId = parcelIdFromLayer(neighbor);
-            if (!neighborId || visited.has(neighborId)) continue;
-
-            // Check if the neighbor is fully visible *before* adding to queue
-            // If any neighbor isn't fully visible, the whole block is invalid
-            if (!isParcelFullyVisible(neighbor)) {
-                markInvalid(neighbor, 'not_fully_visible');
-                break; // Break out of neighbor loop
-            }
-
-            queue.push(neighbor);
-        }
-    }
-
-    // The block is only valid if *all* its constituent parcels were fully visible
-    return result;
 }
 
 // Show the blocks list popup
@@ -953,8 +1079,10 @@ function clearBlocks() {
     // Get the number of blocks before clearing
     const numberOfBlocks = blockStorage.blocks.size;
 
-    // Clear blocks from storage
+    // Clear blocks from storage; parcels that load later are no longer formed into blocks.
     blockStorage.clear();
+    blockReform.active = false;
+    blockReform.pending.clear();
 
     // Clear legacy blocks layer from map (if still used)
     if (blockLayer) {
@@ -1483,9 +1611,12 @@ function buildBlockProposalListItem(proposal) {
         : isBuildingProposal
             ? (appliedOnMap ? tBlock('panel.block.proposals.buildingRemoveTooltip', {}, 'Unapply this building proposal') : tBlock('panel.block.proposals.buildingApplyTooltip', {}, 'Apply this building proposal'))
             : (appliedOnMap ? tBlock('panel.block.proposals.structureRemoveTooltip', {}, 'Unapply this structure proposal') : tBlock('panel.block.proposals.structureApplyTooltip', {}, 'Apply this structure proposal'));
+    // Apply / Unapply is offered as proposals/display-state.js decides for every list: a cancelled
+    // proposal is withdrawn and gets neither, whatever this browser's applied flag says.
+    const mapAction = window.__proposalDisplayState.of(proposal, { applied: appliedOnMap }).mapAction;
     let actionButtons = '';
-    if (typeof ProposalManager !== 'undefined' && (isRoadProposal || isBuildingProposal || isStructureProposal)) {
-        actionButtons = appliedOnMap
+    if (mapAction && typeof ProposalManager !== 'undefined' && (isRoadProposal || isBuildingProposal || isStructureProposal)) {
+        actionButtons = mapAction === 'unapply'
             ? `<button type="button" id="proposal-action-btn-${proposalIdOrHash}" class="btn btn-sm proposal-action-btn" onclick="event.stopPropagation(); removeProposalFromMap('${proposalIdOrHash}')" title="${actionTitle}">
                     <i class="fas fa-eye-slash" aria-hidden="true"></i> ${tBlock('panel.block.proposals.removeButton', {}, 'Remove from map')}
                 </button>`
@@ -1932,6 +2063,10 @@ function selectCurrentBlockIntoMultiSelection(startParcel, options = {}) {
             return failBlockDetection(tBlock('alerts.messages.block_seed_unresolved', {},
                 'Could not read the selected parcel’s id, so there is nothing to grow a block from.'));
         }
+        // Roads bound blocks: without their classification the fill would run down them, and a road
+        // seed would be taken for a plot. The background refresh after each parcel load may still be
+        // in flight, so wait for it before judging the seed or flooding.
+        await window.fetchCuratedRoadParcels(map.getBounds());
         if (isCorridorParcel(startParcelId, seedParcel)) {
             return failBlockDetection(tBlock('alerts.messages.block_seed_is_corridor', {},
                 'This is a road or track parcel. A block is the land BETWEEN corridors — start from a parcel inside one.'));
@@ -1946,10 +2081,11 @@ function selectCurrentBlockIntoMultiSelection(startParcel, options = {}) {
         // area, load the ground there, and try again — the completeness rule is unchanged (every
         // member must lie wholly inside ground that is loaded), only the area it is checked against
         // grows. Bounded so a block that is really a whole district still stops and explains.
+        // Neighbours are measured parcel by parcel as the fill reaches them, never over the whole
+        // search area: after three widenings that area held ~80,000 central-Zagreb parcels.
         const flood = () => {
-            const { neighborMap } = buildNeighborMapFromEdges(getVisibleNonCorridorParcels());
             const parcels = [];
-            return { parcels, result: floodfillBlock(seedParcel, parcels, neighborMap) };
+            return { parcels, result: floodfillBlock(seedParcel, parcels, liveBlockNeighborGraph(startParcelId)) };
         };
         let attempt = flood();
         const repository = window.CadastralParcelRepository;
@@ -1958,14 +2094,10 @@ function selectCurrentBlockIntoMultiSelection(startParcel, options = {}) {
             if (attempt.result && attempt.result.isValid) break;
             if (!repository || typeof repository.ensureBounds !== 'function') break;
             searchBounds = searchBounds.pad(BLOCK_SEARCH_EXPANSION_PAD);
-            try {
-                await repository.ensureBounds(searchBounds);
-                // Roads bound blocks: without their classification the fill would run down them.
-                if (typeof window.fetchCuratedRoadParcels === 'function') await window.fetchCuratedRoadParcels(searchBounds);
-            } catch (error) {
-                console.warn(`[${new Date().toISOString()}] [blockDetection] loading wider ground failed`, error);
-                break;
-            }
+            // A failure to load the wider ground is an error, not an answer: it propagates to the
+            // loud failure below instead of being reported as a block that runs past the view.
+            await repository.ensureBounds(searchBounds);
+            await window.fetchCuratedRoadParcels(searchBounds);
             blockSearchBoundsOverride = searchBounds;
             try { attempt = flood(); } finally { blockSearchBoundsOverride = null; }
         }
@@ -1988,12 +2120,17 @@ function selectCurrentBlockIntoMultiSelection(startParcel, options = {}) {
             // Deliberately NO camera move and NO selection change: this used to fly the map to the
             // offending parcel and select it, which threw away both the view and the selection the
             // user was working with to deliver what is only a message.
-            const message = reason === 'start_not_fully_visible'
-                ? tBlock('alerts.messages.block_seed_not_fully_visible', {},
-                    'Cannot form the block: the selected parcel itself runs past the edge of the view. Block detection only follows parcels that are entirely visible, so zoom out until this parcel fits, then press Detect block again.')
-                : tBlock('alerts.messages.block_neighbour_not_fully_visible', { id: idLabel },
-                    'Cannot form the block: parcel {{id}} belongs to it but runs past the edge of the view. Block detection only follows parcels that are entirely visible — zoom out until the whole block fits, then press Detect block again.');
-            return failBlockDetection(message);
+            // Only the two visibility outcomes have a message of their own; anything else is an
+            // internal failure and must not be dressed up as one of them.
+            if (reason === 'start_not_fully_visible') {
+                return failBlockDetection(tBlock('alerts.messages.block_seed_not_fully_visible', {},
+                    'Cannot form the block: the selected parcel itself runs past the edge of the view. Block detection only follows parcels that are entirely visible, so zoom out until this parcel fits, then press Detect block again.'));
+            }
+            if (reason === 'not_fully_visible' && invalidParcelId) {
+                return failBlockDetection(tBlock('alerts.messages.block_neighbour_not_fully_visible', { id: idLabel },
+                    'Cannot form the block: parcel {{id}} belongs to it but runs past the edge of the view. Block detection only follows parcels that are entirely visible — zoom out until the whole block fits, then press Detect block again.'));
+            }
+            throw new Error(`block flood fill returned no block (valid=${isValid}, members=${blockParcels.length}, reason=${reason || 'none'})`);
         }
 
         if (options.replaceSelection === true) {
@@ -2039,10 +2176,23 @@ function selectCurrentBlockIntoMultiSelection(startParcel, options = {}) {
         return true;
     };
 
+    // An internal failure fails loudly, as itself: logged with its stack, shown in the dialog, and
+    // rethrown. It is never reported as a block that runs past the edge of the view.
+    const runReportingFailure = async () => {
+        try {
+            return await run();
+        } catch (error) {
+            console.error(`[${new Date().toISOString()}] [blockDetection] FAILED`, error);
+            failBlockDetection(`${tBlock('status.messages.error_while_forming_block_from_selected_parcel', {},
+                'Error while forming block from selected parcel.')} ${error && error.message ? error.message : String(error)}`);
+            throw error;
+        }
+    };
+
     if (typeof runWithButtonBusyState === 'function' && button) {
-        return runWithButtonBusyState(button, { key: 'common.busy.selecting', fallback: 'Selecting...' }, run);
+        return runWithButtonBusyState(button, { key: 'common.busy.selecting', fallback: 'Selecting...' }, runReportingFailure);
     }
-    return run();
+    return runReportingFailure();
 }
 
 // Rewrite: Animate block formation from selected parcel, highlight accepted, label rejected
@@ -2056,11 +2206,9 @@ function detectBlockParcelIdsForParcel(parcelId) {
         const seed = liveBlockLayerForId(idStr);
         if (!seed) return null;
         if (isCorridorParcel(idStr, seed)) return null;
-        const nonCorridorParcels = getVisibleNonCorridorParcels();
-        if (!nonCorridorParcels.length) return null;
-        const { neighborMap } = buildNeighborMapFromEdges(nonCorridorParcels);
+        if (!getVisibleNonCorridorParcels().length) return null;
         const blockParcels = [];
-        const floodResult = floodfillBlock(seed, blockParcels, neighborMap);
+        const floodResult = floodfillBlock(seed, blockParcels, liveBlockNeighborGraph(idStr));
         if (!floodResult || !floodResult.isValid || !blockParcels.length) return null;
         const ids = blockParcels.map(parcelIdFromLayer).filter(Boolean).map(String);
         return { count: ids.length, parcelIds: ids };
@@ -2119,9 +2267,7 @@ function animateFloodfillFromSelected(options = {}) {
 
         try {
             console.log('floodfillFromSelected: Starting from parcel:', parcelIdFromLayer(startParcel));
-            const nonCorridorParcels = getVisibleNonCorridorParcels();
-            console.log('floodfillFromSelected: Parcels being processed:', nonCorridorParcels.map(parcelIdFromLayer).filter(Boolean));
-            const { neighborMap } = buildNeighborMapFromEdges(nonCorridorParcels);
+            const neighborMap = liveBlockNeighborGraph(parcelIdFromLayer(startParcel));
 
             const visited = new Set();
             const blockParcels = [];

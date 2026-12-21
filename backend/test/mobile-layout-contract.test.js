@@ -74,24 +74,88 @@ describe('the left-edge mode strip is never covered on phones', () => {
         expect(mediaBlock(panelsCss, '(max-width: 767.98px)')).toMatch(/--right-dock-width:\s*auto/);
     });
 
-    it('keeps the mobile road editor clear of the mode strip despite the full-bleed panel rule', () => {
-        const [block] = mediaBlocksContaining(mapShellCss, '(max-width: 767.98px)', 'body.corridor-drawing-active #road-info-panel');
-        expect(ruleBody(block, 'body\\.corridor-drawing-active #road-info-panel')).toContain('--info-panel-mobile-inset: var(--map-mode-strip);');
+    // 2026-10-16: the strip hangs from the top-left under the search box on phones, so every bottom
+    // sheet runs edge to edge and the strip is always in the upper third of the screen.
+    it('hangs the mode strip from the top clearance on phones, and nothing lifts it from below', () => {
+        const [block] = mediaBlocksContaining(mapCss, '(max-width: 767.98px)', '--map-mode-stack-bottom');
+        expect(ruleBody(block, '(?:^|\\n)\\s*body')).toMatch(/--map-mode-stack-bottom:\s*calc\(var\(--map-shell-top-clearance\)\s*\+\s*276px\)/);
+        expect(selectionTrayCss).not.toMatch(/body:has\(#selection-tray\)\s*\{[^}]*--map-mode-stack-bottom/);
+        expect(mapShellCss).not.toContain('--info-panel-mobile-inset: var(--map-mode-strip)');
     });
 
-    it('wraps the corridor road header so its fixed actions and cross-section control stay visible', () => {
-        const [block] = mediaBlocksContaining(mapShellCss, '(max-width: 767.98px)', 'body.corridor-drawing-active #road-info-panel .road-panel-header');
-        expect(ruleBody(block, 'body\\.corridor-drawing-active #road-info-panel \.road-panel-header')).toMatch(/flex-wrap:\s*wrap/);
-        const crossSection = ruleBody(block, 'body\\.corridor-drawing-active #road-info-panel #editRoadCrossSectionButton');
-        expect(crossSection).toMatch(/order:\s*1/);
-        expect(crossSection).toMatch(/flex:\s*1 0 100%/);
-        expect(crossSection).toMatch(/white-space:\s*normal/);
+    it('makes the road panel the full-width bottom block on the screen edge, at most half the screen', () => {
+        const [block] = mediaBlocksContaining(panelsCss, '(max-width: 767.98px)', '#map-container #road-info-panel');
+        const body = ruleBody(block, '#map-container #road-info-panel');
+        expect(body).toMatch(/bottom:\s*0;/);
+        expect(body).toMatch(/height:\s*auto/);
+        expect(body).toMatch(/max-height:\s*50dvh/);
+        expect(panelsCss + mapShellCss).not.toContain('--map-editor-toolbar-height');
+        expect(ruleBody(block, '#road-info-panel \\.mobile-dock-sheet-handle')).toMatch(/display:\s*none/);
     });
 
-    it('starts the 3D parcel panel right of the strip, not with a gap on the right', () => {
+    it('puts the road tools in one row under the panel header, not in it', () => {
+        const header = indexHtml.slice(indexHtml.indexOf('<div class="road-panel-header">'), indexHtml.indexOf('<div class="cb-actions road-panel-tools">'));
+        expect(header).not.toContain('editRoadCrossSectionButton');
+        expect(header).not.toContain('importRoadsButton');
+        const tools = indexHtml.slice(indexHtml.indexOf('<div class="cb-actions road-panel-tools">'), indexHtml.indexOf('<div class="road-metrics-grid">'));
+        expect(tools).toContain('id="editRoadCrossSectionButton"');
+        expect(tools).toContain('id="importRoadsButton"');
+        expect(ruleBody(panelsCss, '#road-info-panel \\.road-panel-tools \\.btn')).toMatch(/flex:\s*1 1 0/);
+        // the desktop panel fits its content
+        expect(ruleBody(panelsCss, '(?:^|\\n)#road-info-panel')).toMatch(/height:\s*auto/);
+    });
+
+    it('keeps every road metric box two lines tall, puts Undo / Finish / Cancel in the road panel as equal parts of its last row, and shows the map through phone panels', () => {
+        expect(ruleBody(utilitiesCss, '\\.road-metrics-grid \\.metric-group')).toMatch(/min-height:\s*calc\(2 \* 1\.3em \+ 18px\)/);
+        const panel = indexHtml.slice(indexHtml.indexOf('<div id="road-info-panel"'), indexHtml.indexOf('<div id="road-analysis-panel"'));
+        const controls = panel.indexOf('id="road-drawing-controls"');
+        expect(controls).toBeGreaterThan(panel.indexOf('<div class="road-metrics-grid">'));
+        expect(panel.slice(controls)).toMatch(/id="undoRoadButton"[\s\S]*id="finishRoadButton"[\s\S]*cancelRoadOrTrackDrawing/);
+        expect(indexHtml.match(/id="road-drawing-controls"/g)).toHaveLength(1);
+        expect(panel).not.toMatch(/id="road-drawing-controls"[^>]*map-editor-toolbar/);
+        expect(ruleBody(panelsCss, '#road-drawing-controls > \\.cb-actions > \\.btn')).toMatch(/flex:\s*1 1 0/);
+        // the metrics scroll, the controls row does not
+        expect(ruleBody(panelsCss, '#road-info-panel > \\.road-metrics-grid')).toMatch(/overflow-y:\s*auto/);
+        expect(ruleBody(panelsCss, '#road-info-panel\\.visible')).toMatch(/flex-direction:\s*column/);
+        // The map shows through every panel, on phones as on desktop (one rule per panel, no phone override).
+        expect(ruleBody(panelsCss, '(?:^|\\n)\\.info-panel')).toMatch(/background:\s*var\(--cb-glass-sheet\)/);
+        expect(ruleBody(mapShellCss, '(?:^|\\n)\\.map-sheet')).toMatch(/background:\s*var\(--cb-glass-sheet\)/);
+        const tokens = read('css/tokens.css');
+        expect(tokens.match(/--cb-glass-sheet:/g)).toHaveLength(2);
+        const [panelBlock] = mediaBlocksContaining(panelsCss, '(max-width: 767.98px)', '#road-info-panel .road-panel-actions .close-circle-btn--lg');
+        expect(ruleBody(panelBlock, '#road-info-panel \\.road-panel-actions \\.close-circle-btn--lg')).toMatch(/height:\s*34px/);
+        expect(indexHtml).toMatch(/data-i18n-key="panel\.road\.finishButtonShort">Finish<\/button>/);
+    });
+
+    it('docks the compact proposal card on the bar as a glass sheet with a short centred header', () => {
+        const [block] = mediaBlocksContaining(proposalDetailsCss, '(max-width: 767.98px)', '#proposal-details-panel.right-dock-panel.is-minimized');
+        const card = ruleBody(block, '#proposal-details-panel\\.right-dock-panel\\.is-minimized');
+        expect(card).toMatch(/inset:\s*auto 0 var\(--map-visible-bottom\) 0/);
+        expect(card).toMatch(/background:\s*var\(--cb-glass-sheet\)/);
+        expect(ruleBody(block, '#proposal-details-panel\\.is-minimized \\.panel-header')).toMatch(/align-items:\s*center/);
+        // every button has a border or a colour: the quiet role is outlined with the faint line
+        expect(ruleBody(primitivesCss, '\\.btn-quiet')).toMatch(/border-color:\s*var\(--cb-line\)/);
+        expect(ruleBody(primitivesCss, '\\.btn-quiet')).not.toMatch(/border-color:\s*transparent/);
+    });
+
+    it('keeps the credits in the map on the open sheet, one size smaller', () => {
+        const [block] = mediaBlocksContaining(mapShellCss, '(max-width: 767.98px)', '#map-container .leaflet-bottom');
+        expect(ruleBody(block, '#map-container \\.leaflet-bottom')).toMatch(/bottom:\s*var\(--map-sheet-occupied, var\(--map-visible-bottom\)\)/);
+        expect(ruleBody(block, '\\.map-credits-control')).toMatch(/font-size:\s*var\(--cb-text-xs\)/);
+    });
+
+    it('shows the avatar alone on phones with a ring that says whether a wallet is connected', () => {
+        const [block] = mediaBlocksContaining(mapShellCss, '(max-width: 767.98px)', '[data-wallet="connected"]');
+        expect(ruleBody(block, '#map-container \\.username-display \\.user-avatar')).toMatch(/border:\s*2px dashed/);
+        expect(ruleBody(block, '#map-container \\.username-display\\[data-wallet="connected"\\] \\.user-avatar')).toMatch(/border:\s*2px solid var\(--cb-success\)/);
+        expect(ruleBody(block, '#map-container \\.username-display \\.wallet-status-icon')).toMatch(/display:\s*none/);
+        expect(ruleBody(block, '#map-container #username-text')).toMatch(/clip-path/);
+    });
+
+    it('runs the 3D parcel panel edge to edge on phones', () => {
         const [block] = mediaBlocksContaining(mapCss, '(max-width: 767.98px)', '.three-mode-parcel-panel');
         const body = ruleBody(block, '#three-container \\.three-mode-parcel-panel');
-        expect(body).toMatch(/left:\s*var\(--map-mode-strip\)/);
+        expect(body).toMatch(/left:\s*12px/);
         expect(body).toMatch(/right:\s*12px/);
     });
 });
@@ -103,7 +167,7 @@ describe('proposal details and compact card on phones', () => {
         expect(reader).toMatch(/inset:\s*0/);
         expect(reader).toMatch(/height:\s*100dvh/);
         expect(mobile).toContain('#proposal-details-panel.right-dock-panel.is-minimized');
-        expect(mobile).toMatch(/inset:\s*auto\s+0\s+var\(--map-shell-bottom-clearance\)\s+0/);
+        expect(mobile).toMatch(/inset:\s*auto\s+0\s+var\(--map-visible-bottom\)\s+0/);
         expect(mobile).not.toMatch(/\.proposal-details-toggle[^}]*display:\s*none/);
         const [desktop] = mediaBlocksContaining(utilitiesCss, '(min-width: 768px)', '#proposal-details-panel.is-minimized');
         expect(desktop).toMatch(/bottom:\s*auto\s*!important/);
@@ -161,7 +225,17 @@ describe('3D and photo view', () => {
         expect(ruleBody(phone, '\\.map-shell-cluster--bottom-right')).toMatch(/background:\s*var\(--cb-glass-veil\)/);
         expect(ruleBody(phone, '\\.map-shell-cluster--bottom-right \\.map-shell-button--labelled')).toMatch(/background:\s*transparent/);
         expect(ruleBody(mapShellCss, '\\.map-shell-cluster--bottom-right')).not.toMatch(/background/);
-        expect(ruleBody(mapShellCss, '\\.map-shell-cluster--bottom-right')).toMatch(/left:\s*50%/);
+        // Centred on the map, or on the map left of the dock while a docked panel runs down to the
+        // bottom-right corner (the status line takes the same centre).
+        expect(ruleBody(mapShellCss, '\\.map-shell-cluster--bottom-right')).toMatch(/left:\s*var\(--map-shell-centre, 50%\)/);
+        expect(ruleBody(utilitiesCss, '\\.map-feedback-stack')).toMatch(/left:\s*var\(--map-shell-centre, 50%\)/);
+        const [wide] = mediaBlocksContaining(mapShellCss, '(min-width: 900px)', '--map-shell-centre:');
+        expect(wide).toMatch(/body:has\(#road-info-panel\.visible\)/);
+        expect(wide).toMatch(/--map-shell-centre:\s*calc\(\(100% - var\(--right-dock-width\) - 2 \* var\(--right-dock-gap\)\) \/ 2\)/);
+        const [dock] = mediaBlocksContaining(panelsCss, '(min-width: 900px)', '--right-dock-bottom:');
+        expect(dock).toMatch(/--right-dock-bottom:\s*var\(--right-dock-gap\)/);
+        expect(ruleBody(panelsCss, '#parcel-info-panel')).toMatch(/bottom:\s*var\(--right-dock-bottom\)/);
+        expect(ruleBody(panelsCss, '(?:^|\\n)#road-info-panel')).toMatch(/bottom:\s*var\(--right-dock-bottom\)/);
         expect(ruleBody(mapShellCss, '\\.map-shell-cluster--bottom-right \\.map-shell-button--labelled')).toMatch(/border-radius:\s*var\(--cb-radius-pill\)/);
     });
 
@@ -176,8 +250,18 @@ describe('3D and photo view', () => {
         expect(read('css/parcel-sources.css')).not.toMatch(/\.source-status-stack\s*\{/);
     });
 
-    it('lifts the view hint clear of the Google attribution, and hides the 2D scale bar', () => {
-        expect(photorealCss).toMatch(/#three-container:has\(\.photoreal-attribution\.visible\) \.three-view-hint\s*\{\s*bottom:\s*64px;/);
+    it('stacks map feedback in normal flow above the dock and hides the hint over the tile-load cover', () => {
+        expect(indexHtml).toMatch(/id="map-feedback-stack"[^>]*>[\s\S]*id="floating-status"/);
+        expect(ruleBody(utilitiesCss, '\.map-feedback-stack')).toMatch(/bottom:\s*var\(--map-shell-bottom-clearance\)/);
+        expect(ruleBody(utilitiesCss, '\.map-feedback-stack')).toMatch(/display:\s*flex/);
+        expect(ruleBody(utilitiesCss, '\.map-feedback-stack')).toMatch(/flex-direction:\s*column/);
+        expect(ruleBody(utilitiesCss, '\.map-feedback-stack')).toMatch(/gap:\s*var\(--cb-space-2\)/);
+        expect(utilitiesCss).toMatch(/body:has\(#selection-tray\) \.map-feedback-stack\s*\{\s*bottom:/);
+        expect(photorealCss).toMatch(/\.map-feedback-stack \.three-view-hint\s*\{[^}]*max-width:\s*100%;/s);
+        expect(photorealCss).not.toMatch(/\.three-view-hint\s*\{[^}]*bottom:/s);
+        expect(photorealCss).toMatch(/#map-container:has\(\.photoreal-cover\) \.three-view-hint\s*\{\s*display:\s*none;/);
+        expect(photorealCss).toMatch(/@keyframes three-view-hint-in\s*\{\s*from\s*\{\s*opacity:\s*0;\s*transform:\s*translateY\(6px\);\s*\}\s*to\s*\{\s*opacity:\s*1;\s*transform:\s*translateY\(0\);/);
+        expect(threeMode).toMatch(/feedbackStack\.insertBefore\(el, status\)/);
         expect(mapCss).toMatch(/body\.three-mode-active \.leaflet-control-scale\s*\{\s*display:\s*none;/);
     });
 });
@@ -243,5 +327,23 @@ describe('smaller fixes', () => {
         const [block] = mediaBlocksContaining(proposalsCss, '(max-width: 767.98px)', '.proposal-card-head');
         expect(ruleBody(block, '\\.proposal-card-head')).toMatch(/flex-wrap:\s*wrap/);
         expect(ruleBody(block, '\\.proposal-list-item--compact \\.proposal-list-title')).toMatch(/white-space:\s*normal/);
+    });
+});
+
+describe('the land readjustment tables hold their columns still', () => {
+    const reparcelCss = read('css/on-map-reparcellization.css');
+    const modalsCss = read('css/modals.css');
+
+    it('takes column widths from the headers, not the figures', () => {
+        expect(ruleBody(reparcelCss, '\\.reparcel-owners-table,\\s*\\.reparcel-newplots-table')).toMatch(/table-layout:\s*fixed/);
+        expect(ruleBody(reparcelCss, '\\.reparcel-col--figure')).toMatch(/width:/);
+        const designer = read('js/reparcellization.js');
+        expect(designer.match(/<th class="reparcel-col--figure">/g)?.length).toBeGreaterThanOrEqual(4);
+    });
+
+    it('turns the owners ledger into cards in a narrow panel: the container it queries exists', () => {
+        expect(modalsCss).toMatch(/@container reparcel-legend \(max-width: 420px\)/);
+        expect(ruleBody(reparcelCss, '(?:^|\\n)\\.reparcel-legend-panel')).toBeTruthy();
+        expect(reparcelCss).toMatch(/container:\s*reparcel-legend \/ inline-size/);
     });
 });

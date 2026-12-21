@@ -1,0 +1,23 @@
+{
+  "id": 0,
+  "name": "plots",
+  "type": "Feature Layer",
+  "geometryType": "esriGeometryPolygon",
+  "extent": {
+    "xmin": 4123672.8,
+    "ymin": -116851,
+    "xmax": 4124335.6,
+    "ymax": -115831.5,
+    "spatialReference": {
+      "wkid": 102100,
+      "latestWkid": 3857
+    }
+  },
+  "hasM": false,
+  "hasZ": false,
+  "objectIdField": "FID",
+  "spatialReference": {
+    "wkid": 102100,
+    "latestWkid": 3857
+  }
+}

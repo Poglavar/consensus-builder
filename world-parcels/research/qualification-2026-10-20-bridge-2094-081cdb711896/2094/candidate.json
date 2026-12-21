@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "2094",
+    "name": "Cubal",
+    "country": "Angola",
+    "countryCode": "AO",
+    "point": [
+      14.2480262090752,
+      -13.037189032799
+    ],
+    "pointOrder": "longitude,latitude",
+    "currency": {
+      "locale": "pt-AO",
+      "code": "AOA"
+    }
+  },
+  "descriptor": {
+    "id": "ao-benguela-agt-ggpen",
+    "adapter": "arcgis",
+    "name": "Benguela GGPEN/AGT property-registration polygons — Cubal",
+    "endpoint": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Benguela_AGT_Oficial_gdb/FeatureServer/0",
+    "idField": "ID_GGPEN",
+    "objectIdField": "OBJECTID",
+    "idType": "string",
+    "idPattern": "^[0-9a-f]{36}$",
+    "idPrefix": "AO-BENGUELA-GGPEN-",
+    "outFields": [
+      "OBJECTID",
+      "ID_GGPEN"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 500,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 45000,
+    "countryCode": "AO",
+    "cityIds": [
+      "cubal"
+    ],
+    "defaultForCity": true,
+    "metricSrid": 32733,
+    "sourceCrs": "EPSG:3857",
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactId": true,
+      "geometry": "full-wgs84"
+    },
+    "operator": "ANGOLA_GGPEN / AGT; selected by Ministry of Finance Inscreva Já public map",
+    "attribution": "ANGOLA_GGPEN / AGT — Benguela_AGT_Oficial_gdb; Inscreva Já property-registration application.",
+    "licenceNote": "Anonymous public access. Explicit reuse licence and required attribution unresolved; no reuse permission inferred.",
+    "scope": "Benguela provincial property-registration layer. Bounded Cubal discovery/exact samples only; citywide completeness, legal cadastral equivalence and currentness unproven. No inferred temporal or Inscricao filter.",
+    "catalogueUrl": "https://www.arcgis.com/sharing/rest/content/items/38b05aa56f7d479bb7aa987b1fc21b1e?f=json",
+    "metadataUrl": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Benguela_AGT_Oficial_gdb/FeatureServer/0?f=json"
+  },
+  "sampleIds": [
+    "AO-BENGUELA-GGPEN-2316847d502eb9994bc2a8a18b9238c558be",
+    "AO-BENGUELA-GGPEN-23161d29bb1ff7a841d3b75094df48a6f2a1",
+    "AO-BENGUELA-GGPEN-231690999a0fc2814ab3adaa2a29ee7790b0"
+  ],
+  "metricEpsg": 32733,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "Official operational property/land-registration polygons",
+    "evidence": [
+      "evidence/first-party-purpose-excerpts.json",
+      "evidence/current-layers.json",
+      "evidence/source-metadata.json",
+      "evidence/service-item.json"
+    ],
+    "reason": "Ministry of Finance property-inscription workflow includes undeveloped land and NIP; public map selects Benguela GGPEN/AGT systematic polygons. This supports operational parcel registration rather than sale listings, development proposals or planning overlays; formal legal cadastre equivalence remains unverified."
+  },
+  "evidenceFiles": [
+    "evidence/first-party-requests.json",
+    "evidence/discovery-safe-sample.geojson",
+    "evidence/currency-provenance.json"
+  ],
+  "followUps": [
+    "Native CRS/wire axes/datum-operation and grid proof deferred; no fitted offset or source coordinate changes.",
+    "City/municipality completeness and gaps are unknown; no citywide claim from bounded samples.",
+    "Wider native-ID uniqueness and stability across publisher updates remain unknown.",
+    "Paging/transfer-limit quality, overlaps and historical/Inscricao semantics require second-pass review; no invented status filter.",
+    "Legal cadastral equivalence, licence and attribution terms remain unresolved."
+  ]
+}

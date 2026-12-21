@@ -5,11 +5,11 @@
 
     const groups = {
         roadAnalysis: ['js/road-analysis.js'],
-        roadDetection: ['js/road-detection.js'],
-        singleBuilding: ['js/single-building-geometry.js', 'js/single-building.js'],
-        rowHouse: ['js/single-building-geometry.js', 'js/row-house.js'],
-        parcelBased: ['js/single-building-geometry.js', 'js/parcel-based.js'],
-        buildingUpload: ['js/single-building-geometry.js', 'js/single-building.js', 'js/building-upload.js']
+        roadDetection: ['js/osm-roads-source.js', 'js/road-detection.js'],
+        singleBuilding: ['js/single-building.js'],
+        rowHouse: ['js/row-house.js'],
+        parcelBased: ['js/parcel-based.js'],
+        buildingUpload: ['js/single-building.js', 'js/building-upload.js']
     };
     const loaded = new Set();
     const inFlight = new Map();
@@ -118,7 +118,7 @@
         .forEach(name => forward('roadDetection', name));
 
     [
-        'openSingleBuildingForParcels', 'singleBuildingOnSelectedBlock',
+        'openSingleBuildingForParcels',
         'createSingleBuildingProposal', 'createSingleBuildingFromUpload'
     ].forEach(name => forward('singleBuilding', name, {
         guardMapMode: name === 'openSingleBuildingForParcels'

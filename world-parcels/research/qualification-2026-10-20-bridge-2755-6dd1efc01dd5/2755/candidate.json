@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "city": {
+    "code": "2755",
+    "name": "Xangongo",
+    "country": "Angola",
+    "countryCode": "AO",
+    "iso3": "AGO",
+    "point": [
+      14.9761625433827,
+      -16.7479046011355
+    ],
+    "currency": {
+      "locale": "pt-AO",
+      "code": "AOA"
+    }
+  },
+  "descriptor": {
+    "id": "ao-agt-cunene-agt-layer-0",
+    "adapter": "arcgis",
+    "name": "ANGOLA_GGPEN Cunene AGT property-registration polygons",
+    "endpoint": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Cunene_AGT_gdb/FeatureServer/0",
+    "idField": "ID_GGPEN",
+    "objectIdField": "OBJECTID",
+    "idPrefix": "AO-CUNENE-AGT-",
+    "idType": "string",
+    "idPattern": "^[0-9a-f]{36}$",
+    "outFields": [
+      "OBJECTID",
+      "ID_GGPEN"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 500,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "countryCode": "AO",
+    "metricSrid": 32733,
+    "cityIds": [
+      "ondjiva",
+      "xangongo"
+    ],
+    "scope": "Cunene AGT fiscal/property-registration parcels. Xangongo evidence is five full polygons from one bounded window around the unchanged WUP point. Existing Ondjiva association is preserved. Citywide completeness and legal-title boundary authority remain unestablished.",
+    "catalogueUrl": "https://www.arcgis.com/sharing/rest/content/items/c93d6a26dd4b49b689719523f0723c0d?f=pjson",
+    "licenceNote": "Public query access is verified; publisher metadata has no explicit parcel-data reuse licence. Redistribution and attribution terms require second-pass review.",
+    "attribution": "ANGOLA_GGPEN — Cunene_AGT_gdb / Cunene_AGT layer 0; AGT property-registration workflow. IGCA/AGT/GGPEN maintenance responsibilities are unverified.",
+    "defaultForCity": true
+  },
+  "sampleIds": [
+    "AO-CUNENE-AGT-1901c502b6cb6a57c57ae1af23cecc5a3b13",
+    "AO-CUNENE-AGT-1901d7b080b4378c5b9e11ca81b529279ff7",
+    "AO-CUNENE-AGT-1901ce453ba8f4a15aff68fdd816144dc9d9",
+    "AO-CUNENE-AGT-19019eb01f042895940d0f664ded846fecf7",
+    "AO-CUNENE-AGT-1901477115695dcfe99d4852cf6312d9bcd0"
+  ],
+  "metricEpsg": 32733,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "kind": "fiscal-property-registration-parcels",
+    "evidence": [
+      "evidence/source-purpose-review.json",
+      "evidence/current-item.response.json",
+      "evidence/current-layer.response.json",
+      "evidence/first-party-client-purpose-extracts.json",
+      "evidence/first-party-client.js.response"
+    ],
+    "limitations": "Fiscal/property-registration parcels; legal-title authority and citywide completeness unverified."
+  },
+  "evidenceFiles": [
+    "evidence/source-purpose-review.json",
+    "evidence/currency-provenance.json",
+    "evidence/follow-ups.json",
+    "evidence/discovery-evidence-manifest.json",
+    "evidence/xangongo-bounded-recheck.response.json"
+  ],
+  "inputBinding": {
+    "receiptCanonicalSha256": "c1b54a04b094afe610333b762db63fa4d3eff89de9816070aed427efaf1ac121",
+    "cityIdentitySha256": "6848eb341c74dc515642d96fdd5894aafe961e05d94713fd9636c5adf1aca90c",
+    "coverageProbeSha256": "52da0c4a8006be87a1bb131273e5e61e1f4e455ec3ff472b7cbb12817ed8ab23"
+  }
+}

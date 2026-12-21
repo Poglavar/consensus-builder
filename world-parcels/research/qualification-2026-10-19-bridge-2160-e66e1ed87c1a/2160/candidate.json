@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "2160",
+    "name": "Kaya",
+    "country": "Burkina Faso",
+    "countryCode": "BF",
+    "countryIso3": "BFA",
+    "appCityId": "kaya",
+    "point": [
+      -1.08327470410994,
+      13.0797896978053
+    ],
+    "pointOrder": "longitude,latitude",
+    "currency": {
+      "locale": "fr-BF",
+      "code": "XOF"
+    }
+  },
+  "descriptor": {
+    "id": "bf-sif-cadastrebf-current-parcelles",
+    "name": "Burkina Faso SIF current cadastral parcels — Kaya bounded qualification",
+    "adapter": "wfs",
+    "endpoint": "https://sif.bf/geoserver/cadastrebf/wfs",
+    "featureType": "cadastrebf:plan_cadastre_parcelles",
+    "version": "1.1.0",
+    "geometryField": "geom",
+    "nativeIdMode": "feature-id",
+    "featureIdParameter": "featureID",
+    "idField": null,
+    "idType": "string",
+    "idPrefix": "bf-sif-cadastrebf-current-parcelles:",
+    "idPattern": "^plan_cadastre_parcelles\\.[0-9]+$",
+    "outFields": [],
+    "requestProperties": true,
+    "countryCode": "BF",
+    "cityIds": [
+      "kaya"
+    ],
+    "sourceCrs": "EPSG:99999",
+    "returnsWGS84": true,
+    "metricSrid": 32630,
+    "metricSridByCity": {
+      "kaya": 32630
+    },
+    "pageSize": 100,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 2,
+    "maxResponseBytes": 8388608,
+    "maxConcurrentQueries": 1,
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true,
+      "authoritativeAbsence": false,
+      "areaCompleteness": false
+    },
+    "operator": "Burkina Faso Direction générale des Impôts — SIF/SYC@D",
+    "catalogueUrl": "https://sif.bf/",
+    "attribution": "Direction générale des Impôts du Burkina Faso — SIF/SYC@D",
+    "licenceNote": "Anonymous access; capabilities Fees NONE and AccessConstraints NONE. Explicit redistribution licence and mandatory attribution remain unverified.",
+    "scope": "Only sampled current parcel polygons in bounded Kaya windows are evidenced. Commune-wide and citywide completeness are unverified; no administrative boundary inferred.",
+    "identityPolicy": "Exact case-sensitive GeoServer feature.id prefixed by source ID and colon. No row-order identity, geometry hashes, clipping, simplification, repair or fitted offsets.",
+    "crsNote": "Service advertises custom EPSG:99999. Production adapter requests CRS:84 longitude/latitude GeoJSON and preserves returned geometry. Native BFTM definition, datum operation, grids and independent alignment remain unverified."
+  },
+  "sampleIds": [
+    "bf-sif-cadastrebf-current-parcelles:plan_cadastre_parcelles.1842704",
+    "bf-sif-cadastrebf-current-parcelles:plan_cadastre_parcelles.1842705",
+    "bf-sif-cadastrebf-current-parcelles:plan_cadastre_parcelles.1842706"
+  ],
+  "metricEpsg": 32630,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/government-directory.json: official MEF cadastral and land-process entry links https://sif.bf/ (https://service-public.gov.bf/eservices).",
+      "evidence/wfs-capabilities.json: current cadastrebf:plan_cadastre_parcelles is distinct from historical parcels, sections and buildings.",
+      "evidence/wfs-schema.json: current cadastral parcel geometry schema, with commune and cadastral reference/status fields; no attribute values requested."
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/source-metadata.json",
+    "evidence/government-directory.json",
+    "evidence/wfs-capabilities.json",
+    "evidence/wfs-schema.json",
+    "evidence/source-exact.geojson",
+    "evidence/discovery-sample.geojson",
+    "evidence/discovery-bounded.geojson",
+    "evidence/currency-evidence.json",
+    "evidence/input-verification.json"
+  ],
+  "followUps": [
+    "Native EPSG:99999/BFTM definition, wire axis conventions, datum operation and grid availability require independent second-pass evidence. No source reprojection or fitted offset applied locally.",
+    "Discovery EPSG:4326 BBOX returned 74 polygons, of which 73 intersected the box; one starts 0.00000281410994 degrees east. Bounds filter semantics and strict intersection behavior remain unqualified.",
+    "Full commune-2301 extent, stable ordered paging to exhaustion and citywide completeness remain unverified. Initial exact reads cannot establish them.",
+    "Current layer is distinct from plan_cadastre_parcelles_hist; estactif validity and source freshness are not inferred from geometry-only reads.",
+    "Licence and required attribution remain unverified; anonymous access and NONE constraints are not a redistribution licence.",
+    "Metric quality findings describe three exact-read polygons only, not all Kaya parcels or survey accuracy."
+  ]
+}

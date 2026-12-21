@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-19",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "2495",
+      "appCityId": "thika",
+      "cityName": "Thika",
+      "qualificationCityName": "Thika",
+      "cityId": "wup2025:2495",
+      "countryCode": "KE",
+      "country": "Kenya",
+      "sourceId": "ke-jkuat-thika-rim-block20-ngoigwa",
+      "appCenterLatLon": [
+        -1.05581885409847,
+        37.0906067272474
+      ],
+      "wupPointLatLon": [
+        -1.05581885409847,
+        37.0906067272474
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "4353487d83f318770b748d58d8c7fbf2d5de0788494a2b8935add66c430c8f06",
+        "evidenceOriginalSha256": "4353487d83f318770b748d58d8c7fbf2d5de0788494a2b8935add66c430c8f06",
+        "evidenceExportSha256": "4353487d83f318770b748d58d8c7fbf2d5de0788494a2b8935add66c430c8f06"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "1be957d0844f68f57991c2097b7ca8cf1ae8d5945e6b49513d5ecf58122b0f5f",
+        "evidenceExportSha256": "aa09ba541441e7f240910fc99ec648c196dc20bde29ebe0e254cc05caedc0ca5",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": true
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            }
+          ],
+          "candidateSha256": "4353487d83f318770b748d58d8c7fbf2d5de0788494a2b8935add66c430c8f06",
+          "cacheSha256": "981a2a62023e39dfe2534061177798ae95c78ba6f387c644098c3f5359a64a29",
+          "qualificationSha256": "1be957d0844f68f57991c2097b7ca8cf1ae8d5945e6b49513d5ecf58122b0f5f"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-97",
+          "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-98",
+          "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-100"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "d81a9868bdaa0017eeed2b8af362073eaf8c9def9c7a24ece1b7a04aee9913fb",
+        "evidenceExportSha256": "acc5c08b3bfae993081cbd3ed09e4a6668ffb26a9deb54f1f88cf1de7534153a",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32737",
+        "inputSha256": "981a2a62023e39dfe2534061177798ae95c78ba6f387c644098c3f5359a64a29",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "981a2a62023e39dfe2534061177798ae95c78ba6f387c644098c3f5359a64a29",
+        "evidenceOriginalSha256": "981a2a62023e39dfe2534061177798ae95c78ba6f387c644098c3f5359a64a29",
+        "evidenceExportSha256": "981a2a62023e39dfe2534061177798ae95c78ba6f387c644098c3f5359a64a29",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-19-bridge-2495-959950ed8de2/2495/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-19-bridge-2495-959950ed8de2/2495/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-19-bridge-2495-959950ed8de2/2495/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-19-bridge-2495-959950ed8de2/2495/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-19-bridge-2495-959950ed8de2/2495/full-safe.geojson",
+        "alignment": "world-parcels/research/qualification-2026-10-19-bridge-2495-959950ed8de2/2495/alignment-report.json",
+        "independentAlignment": "world-parcels/research/qualification-2026-10-19-bridge-2495-959950ed8de2/2495/independent-alignment-report.json",
+        "alignmentEvidence": "world-parcels/research/qualification-2026-10-19-bridge-2495-959950ed8de2/2495/alignment-evidence.json",
+        "alignmentMetadata": "world-parcels/research/qualification-2026-10-19-bridge-2495-959950ed8de2/2495/alignment-metadata.json",
+        "alignmentNative": "world-parcels/research/qualification-2026-10-19-bridge-2495-959950ed8de2/2495/alignment-native.json",
+        "initialReview": "world-parcels/research/qualification-2026-10-19-bridge-2495-959950ed8de2/2495/initial-review.json"
+      },
+      "alignment": {
+        "status": "verified",
+        "report": {
+          "schemaVersion": 1,
+          "passed": true,
+          "sourceId": "ke-jkuat-thika-rim-block20-ngoigwa",
+          "cityCode": "2495",
+          "contractSha256": "ee5ce6c50184956e1844b063d4065e5f9b25cdf65929fb165025bc7e0562b504",
+          "evidenceSha256": "84c1b8aabf16690f35d3dbd392267d5143ea815dccbee91de472755b7971c195",
+          "metadataSha256": "48163d3f57fa17491a1224cd0d857315f71b6ac5d7b1bd3820374796d5094189",
+          "nativeSha256": "b39389873eadf51c0e751de38b12f25141505e11f1e2afd8c827b13a2fc3f742",
+          "cacheSha256": "981a2a62023e39dfe2534061177798ae95c78ba6f387c644098c3f5359a64a29",
+          "nativeCrs": "EPSG:3857",
+          "nativeAxisOrder": "east-north",
+          "outputCrs": "EPSG:4326",
+          "coordinateOperation": "Inverse of Popular Visualisation Pseudo-Mercator + axis order change (2D)",
+          "operationPipeline": "proj=pipeline step inv proj=webmerc lat_0=0 lon_0=0 x_0=0 y_0=0 ellps=WGS84 step proj=unitconvert xy_in=rad xy_out=deg",
+          "operationAccuracyM": 0,
+          "bestOperationAvailable": true,
+          "ballparkAllowed": false,
+          "toleranceM": 0.25,
+          "maxVertexDifferenceM": 1.466552501658096e-9,
+          "featureCount": 3,
+          "samples": [
+            {
+              "parcelId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-97",
+              "nativeVertexCount": 5,
+              "adapterVertexCount": 5,
+              "maxVertexDifferenceM": 1.466552501658096e-9,
+              "maxBoundaryDifferenceM": 1.441795075627096e-9
+            },
+            {
+              "parcelId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-98",
+              "nativeVertexCount": 5,
+              "adapterVertexCount": 5,
+              "maxVertexDifferenceM": 1.466552501658096e-9,
+              "maxBoundaryDifferenceM": 1.3451485890817542e-9
+            },
+            {
+              "parcelId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-100",
+              "nativeVertexCount": 6,
+              "adapterVertexCount": 6,
+              "maxVertexDifferenceM": 1.1247693879613309e-9,
+              "maxBoundaryDifferenceM": 9.378649593156126e-10
+            }
+          ],
+          "maxBoundaryDifferenceM": 1.441795075627096e-9,
+          "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+          "operationChoiceUnresolved": false,
+          "sourceGeometryChanged": false,
+          "fittedOffsetApplied": false,
+          "sourceGeoreferencing": "unverified",
+          "limitations": [
+            "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+            "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+          ]
+        },
+        "evidenceExportSha256": "afd8cba322eafb0a58078b01b890bb6019a39cc410f4f01713823a8b02fcc16a"
+      },
+      "independentMetricAudit": {
+        "sha256": "acc5c08b3bfae993081cbd3ed09e4a6668ffb26a9deb54f1f88cf1de7534153a",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "981a2a62023e39dfe2534061177798ae95c78ba6f387c644098c3f5359a64a29",
+        "metricCrs": "EPSG:32737",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "ke-jkuat-thika-rim-block20-ngoigwa",
+        "adapter": "geojson-snapshot",
+        "endpoint": "https://www.arcgis.com/sharing/rest/content/items/ea580568a6d84bc7b7e33e03efd1305c/data?f=json",
+        "idField": "FID",
+        "idFields": [
+          "FID"
+        ],
+        "idPrefix": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-",
+        "metricSrid": 32737,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": null,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-19",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "56",
+  "cityName": "Idi-Iroko",
+  "sourceId": "ng-ogun-sdi-geonode-parcels",
+  "candidateSha256": "39db33e3ed9935d6d6a818e6b848f4937a68867f6762fe2032288bd099859736",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 2
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 5,
+      "returnedCount": 5
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 5
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": false,
+      "errorType": "Error",
+      "code": "metric-report-failed"
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "metric",
+        "reason": "Not established during initial qualification; investigate in the second pass."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "fd09077eb178fc9f9d37ff0ea0869d98bba0b24097356cb81007d4cf5229ed18",
+  "featureCount": 5,
+  "sampleIds": [
+    "NG-OGUN-parcels.252",
+    "NG-OGUN-parcels.37",
+    "NG-OGUN-parcels.1531",
+    "NG-OGUN-parcels.3054",
+    "NG-OGUN-parcels.3055"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 4,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "geoserver.ogunstate.gov.ng",
+      "method": "GET",
+      "startedAt": "2026-10-20T05:09:37.321Z",
+      "queryHash": "b578e9dc3cb6b147913cf5dbbd47c44f7aa416724ebf683f0d5de5bb5f9f487e",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 1261
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "geoserver.ogunstate.gov.ng",
+      "method": "GET",
+      "startedAt": "2026-10-20T05:09:38.595Z",
+      "queryHash": "92e858f12b7323ee685737ebdca8ad043d4df906b817bf0cb46c6360ec836079",
+      "safeParamNames": [
+        "count",
+        "resourceId"
+      ],
+      "pageLimitParam": "count",
+      "pageLimit": 250,
+      "httpStatus": 200,
+      "elapsedMs": 239
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geoserver.ogunstate.gov.ng",
+      "method": "GET",
+      "startedAt": "2026-10-20T05:09:38.840Z",
+      "queryHash": "b578e9dc3cb6b147913cf5dbbd47c44f7aa416724ebf683f0d5de5bb5f9f487e",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 209
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "geoserver.ogunstate.gov.ng",
+      "method": "GET",
+      "startedAt": "2026-10-20T05:09:39.051Z",
+      "queryHash": "92e858f12b7323ee685737ebdca8ad043d4df906b817bf0cb46c6360ec836079",
+      "safeParamNames": [
+        "count",
+        "resourceId"
+      ],
+      "pageLimitParam": "count",
+      "pageLimit": 250,
+      "httpStatus": 200,
+      "elapsedMs": 206
+    }
+  ],
+  "failures": {
+    "metric": {
+      "errorType": "Error",
+      "code": "metric-report-failed"
+    }
+  },
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

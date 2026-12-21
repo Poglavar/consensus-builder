@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "56",
+    "id": "idi_iroko",
+    "name": "Idi-Iroko",
+    "country": "Nigeria",
+    "countryCode": "NG",
+    "iso3": "NGA",
+    "locId": 566,
+    "queueRank": 891,
+    "globalRank": 4781,
+    "point": [
+      2.75421560154201,
+      6.64250332772369
+    ],
+    "pointOrder": "longitude,latitude",
+    "currency": {
+      "locale": "en-NG",
+      "code": "NGN"
+    }
+  },
+  "descriptor": {
+    "id": "ng-ogun-sdi-geonode-parcels",
+    "name": "Ogun SDI / BLS cadastral parcels",
+    "adapter": "wfs",
+    "endpoint": "https://geoserver.ogunstate.gov.ng/geoserver/ows",
+    "version": "2.0.0",
+    "featureType": "geonode:parcels",
+    "geometryField": "geom",
+    "nativeIdMode": "feature-id",
+    "featureIdParameter": "resourceId",
+    "idField": null,
+    "idType": "string",
+    "idPattern": "^parcels\\.[0-9]+$",
+    "idPrefix": "NG-OGUN-",
+    "outFields": [],
+    "requestProperties": false,
+    "unfilteredSchemaProfile": "ng-ogun-parcels-v1",
+    "pageSize": 250,
+    "idBatchSize": 80,
+    "maxFeatures": 5000,
+    "maxBboxKm2": 25,
+    "maxResponseBytes": 8388608,
+    "minRequestIntervalMs": 250,
+    "countryCode": "NG",
+    "cityIds": [
+      "ijebu_ode",
+      "idi_iroko"
+    ],
+    "metricSrid": 32631,
+    "nativeCrs": "EPSG:26331",
+    "responseCrs": "CRS:84",
+    "returnsWGS84": true,
+    "scope": "Official Ogun cadastral land-ownership/status records. Initial Idi-Iroko qualification uses five known native IDs near the exact queue point; partial local evidence only. Citywide completeness, history/current semantics and survey accuracy remain unverified.",
+    "attribution": "Ogun State Spatial Data Infrastructure / Bureau of Lands and Survey (BLS). Source catalogue declares public_domain and No Constraints. Full geographic response polygons retained unchanged.",
+    "licence": "public_domain (first-party catalogue metadata)",
+    "licenceUrl": "https://gis.ogunstate.gov.ng/api/v2/resources/339",
+    "catalogueUrl": "https://gis.ogunstate.gov.ng/catalogue/#/dataset/339",
+    "capabilities": {
+      "exactIds": true,
+      "areaEnumeration": true
+    },
+    "defaultForCity": true
+  },
+  "metricEpsg": 32631,
+  "cellSizeDegrees": 0.001,
+  "sampleIds": [
+    "NG-OGUN-parcels.252",
+    "NG-OGUN-parcels.37",
+    "NG-OGUN-parcels.1531",
+    "NG-OGUN-parcels.3054",
+    "NG-OGUN-parcels.3055"
+  ],
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-metadata.json",
+      "https://gis.ogunstate.gov.ng/api/v2/resources/339"
+    ],
+    "reason": "First-party category is Land Registration; abstract identifies all private/public land ownership and status; geonode:parcels WFS link matches the frozen endpoint. BLS attribution. This is cadastral source evidence."
+  },
+  "coverage": {
+    "scope": "bounded-sample",
+    "distributedAcrossCity": false,
+    "citywideCompleteness": "unverified",
+    "bbox": [
+      2.76535,
+      6.6403,
+      2.76605,
+      6.64095
+    ],
+    "basis": "Retained bounded discovery window plus five known nearby IDs. No city boundary overlay or area enumeration during initial qualification.",
+    "evidenceFiles": [
+      "evidence/discovery-bounded-safe.geojson",
+      "evidence/live-bounded-safe.geojson",
+      "evidence/live-request-responses.json"
+    ]
+  },
+  "identityProvenance": {
+    "kind": "native",
+    "namespace": "ng-ogun-sdi-geonode-parcels",
+    "field": "feature.id",
+    "pattern": "^parcels\\.[0-9]+$",
+    "collisionPolicy": "Preserve distinct native IDs and complete geometry even with duplicate or near-duplicate outlines.",
+    "limits": "Independent reads can establish present repeatability; durability across provider edits remains unknown."
+  },
+  "alignmentReview": {
+    "file": "evidence/alignment-review.json",
+    "status": "follow-up-required"
+  },
+  "provenance": {
+    "file": "evidence/input-provenance.json",
+    "currencyFile": "evidence/currency-provenance.json"
+  },
+  "proposedBinding": {
+    "cityId": "idi_iroko",
+    "wupCityCode": "56",
+    "sourceId": "ng-ogun-sdi-geonode-parcels",
+    "existingCityIdsPreserved": [
+      "ijebu_ode"
+    ],
+    "activated": false,
+    "reason": "Candidate-only association; no catalog, city config or admission changes."
+  },
+  "followUps": [
+    "Native EPSG:26331 response axes, datum operation/grid availability and independent alignment proof are deferred; no fitted offset or geometry edits.",
+    "Interpret duplicate/current/history semantics from first-party documentation before applying any filter; no new parcel-status attributes requested or retained.",
+    "Area enumeration, transfer limits, forced pagination, explicit absence and runtime binding are second-pass checks. The 13 bounded cells would not establish citywide completeness.",
+    "Inspect tiny component and all duplicate/overlap findings in the independent metric report; no repair or deduplication."
+  ]
+}

@@ -216,3 +216,86 @@ describe('ProposalBeforeAfter session', () => {
         expect(h.sessions.map(s => s.disposed)).toEqual([1, 1]);
     });
 });
+
+describe('owner focus (what one owner puts in and gets out)', () => {
+    const readjustment = () => ({
+        approvalConfig: { rights: { parcels: [
+            { parcelId: 'A', owners: [{ ownerId: 'owner-a', share: '1/1' }] },
+            { parcelId: 'C', owners: [{ ownerId: 'owner-c', share: '1/2' }, { ownerId: 'owner-d', share: '1/2' }] }
+        ] } },
+        reparcellization: { polygons: [
+            { geometry: square(16, 45.8), owners: [{ ownerKey: 'owner-a', share: 1 }] },
+            { geometry: square(16.002, 45.8), owners: [{ ownerKey: 'owner-c', share: 0.5 }, { ownerKey: 'owner-d', share: 0.5 }] },
+            { geometry: square(16.004, 45.8), ownerKey: 'owner-d', owners: [] },
+            { owners: [{ ownerKey: 'owner-d', share: 1 }] }
+        ] }
+    });
+
+    it('takes the parcels from the rights snapshot and every plot the owner has any share of', () => {
+        const parts = BeforeAfter.ownerFocusParts(readjustment(), 'owner-d');
+        expect(parts.parcelIds).toEqual(['C']);
+        expect(parts.plots.map(f => f.properties.plot)).toEqual([2, 3]);
+        expect(BeforeAfter.ownerFocusParts(readjustment(), 'owner-a')).toMatchObject({ parcelIds: ['A'] });
+        expect(BeforeAfter.ownerFocusParts(readjustment(), 'nobody')).toEqual({ parcelIds: [], plots: [] });
+        expect(BeforeAfter.ownerFocusParts(null, 'owner-a')).toEqual({ parcelIds: [], plots: [] });
+    });
+
+    it('outlines several parcels on the before side', () => {
+        const layers = BeforeAfter.beforeLayers({
+            affectedIds: ['A', 'C'], originals: [feature('A'), feature('C'), feature('D')], presented: [],
+            focusParcelIds: ['A', 'C'], idOfFeature: f => f.properties.parcelId
+        });
+        expect(layers.focus.map(f => f.properties.parcelId)).toEqual(['A', 'C']);
+    });
+
+    it('frames the owner\'s land clear of the panel and starts the divider through it', async () => {
+        const h = harness({ originals: [feature('A'), feature('C', square(16.002, 45.8))] });
+        Object.assign(h.proposal, readjustment(), { cadastreParcelIds: ['A', 'C'] });
+        const fits = [];
+        Object.assign(h.deps.map, {
+            fitBounds: (bounds, options) => fits.push({ bounds, options }),
+            getSize: () => ({ x: 1000, y: 800 }),
+            // A projection where longitude 16.0 is x=200 and each 0.001° is 100 px.
+            latLngToContainerPoint: ([, lng]) => ({ x: 200 + (lng - 16) * 100000, y: 400 })
+        });
+        h.deps.fitPadding = () => ({ paddingTopLeft: [40, 40], paddingBottomRight: [520, 40] });
+        await h.instance.toggle('p-1', { focusOwnerId: 'owner-c' });
+        // Owner C's old parcel C and new plot 2 both sit in [16.002, 16.003].
+        expect(fits).toHaveLength(1);
+        fits[0].bounds.flat().forEach((value, i) => expect(value).toBeCloseTo([45.8, 16.002, 45.801, 16.003][i], 9));
+        expect(fits[0].options).toMatchObject({ paddingBottomRight: [520, 40], animate: false });
+        expect(h.sessions[0].options.percent).toBeCloseTo(45, 6);
+    });
+
+    it('leaves the view alone for a plain comparison', async () => {
+        const h = harness();
+        const fitBounds = vi.fn();
+        h.deps.map.fitBounds = fitBounds;
+        await h.instance.toggle('p-1');
+        expect(fitBounds).not.toHaveBeenCalled();
+        expect(h.sessions[0].options.percent).toBeUndefined();
+    });
+
+    it('focusBounds spans every coordinate and ignores features without geometry', () => {
+        BeforeAfter.focusBounds([feature('A', square(16, 45.8)), { type: 'Feature', geometry: null }, feature('B', square(16.004, 45.802))])
+            .flat().forEach((value, i) => expect(value).toBeCloseTo([45.8, 16, 45.803, 16.005][i], 9));
+        expect(BeforeAfter.focusBounds([])).toBeNull();
+    });
+
+    it('opens for one owner: their parcels before, their plots on the live map, and toggles by owner', async () => {
+        const h = harness({ originals: [feature('A'), feature('C')] });
+        Object.assign(h.proposal, readjustment(), { cadastreParcelIds: ['A', 'C'] });
+        expect(await h.instance.toggle('p-1', { focusOwnerId: 'owner-c' })).toBe(true);
+        expect(h.instance.activeFocus()).toBe('owner:owner-c');
+        const onHost = h.drawn.filter(d => d.target === h.deps.map);
+        expect(onHost).toHaveLength(1);
+        expect(onHost[0].collection.features.map(f => f.properties.plot)).toEqual([2]);
+        expect(onHost[0].options.style()).toEqual(BeforeAfter.FOCUS_AFTER_STYLE);
+        const focusBefore = h.drawn.filter(d => d.target === 'before-map').pop();
+        expect(focusBefore.collection.features.map(f => f.properties.parcelId)).toEqual(['C']);
+        await h.instance.toggle('p-1', { focusOwnerId: 'owner-a' });
+        expect(h.instance.activeFocus()).toBe('owner:owner-a');
+        await h.instance.toggle('p-1', { focusOwnerId: 'owner-a' });
+        expect(h.instance.isActive()).toBe(false);
+    });
+});

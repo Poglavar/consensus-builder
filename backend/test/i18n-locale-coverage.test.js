@@ -36,8 +36,16 @@ const DYNAMIC_KEY_PREFIXES = [
     'panel.proposal.market.next.',  // market-view.js lifecycle() nextKey (proposal-market-view.test.js pins the keys)
     'panel.proposal.market.state.', // and stateKey
     'panel.parcel.ownershipType.',
+    'panel.road.',                  // corridor-import.js: the import chooser's format labels and hints (corridor-import.test.js pins the six formats)
     'panel.proposal.bindingDrift.coverageKinds.', // plot-crossings.test.js checks all four kinds, all locales
+    'proposalApproval.schemes.',        // approval-regimes.js templates: proposal-approval-regimes.test.js words every scheme
+    'proposalApproval.rules.of.',       // approval-text.js: one noun per test kind (measure × class × scope)
+    'proposalApproval.rules.meter.',
+    'proposalApproval.regime.stages.',
+    'proposalApproval.regime.families.',
+    'proposalApproval.regime.basis.',
     'proposalDrafts.validation.issues.',
+    'proposalDrafts.placement.',
     'reparcellization.validation.',
     'proposals.roadDesignation.',
     'rowHouses.modal.',
@@ -154,6 +162,20 @@ describe('i18n locale coverage', () => {
     it('every allowlisted dynamic prefix names a real subtree of en.json', () => {
         const dead = DYNAMIC_KEY_PREFIXES.filter(prefix => !Object.keys(locales.en).some(key => key.startsWith(prefix)));
         expect(dead).toEqual([]);
+    });
+
+    it('defines all proposal apply failure messages in every locale', () => {
+        const keys = [
+            'outsideCadastre', 'outsideSite', 'groundUnavailable', 'groundMissing', 'undeclared',
+            'invalidGeometry', 'applyFailed', 'busy', 'storeUnavailable', 'notFound'
+        ];
+        for (const lang of LANGS) {
+            for (const key of keys) {
+                const value = locales[lang][`proposalApplyFailures.${key}`];
+                expect(value, `${lang}: proposalApplyFailures.${key}`).toEqual(expect.any(String));
+                expect(value.length).toBeGreaterThan(0);
+            }
+        }
     });
 
     it('every en key exists in hr, es and sr', () => {

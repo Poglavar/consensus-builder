@@ -18,6 +18,20 @@ function getChainCurrencySymbol() {
     return 'ETH';
 }
 
+// The stored form of the agents. ownedParcels mirrors the parcel owner rows, and a derived live
+// piece's owner row is memory-only (persistent-storage.js isMemoryOnlyKey: the replay rebuilds it),
+// so derived piece ids are left out of the stored list too.
+function agentRowsForStorage(agents) {
+    const derived = id => PersistentStorage.isDerivedParcelId(id);
+    return Array.from(agents.entries()).map(([id, agent]) => ({
+        id,
+        ...agent,
+        ...(Array.isArray(agent && agent.ownedParcels)
+            ? { ownedParcels: agent.ownedParcels.filter(parcelId => !derived(parcelId)) }
+            : {})
+    }));
+}
+
 // Agent storage and management
 const agentStorage = {
     agents: new Map(), // Key: agentId, Value: agent object
@@ -43,7 +57,7 @@ const agentStorage = {
     },
 
     serializeMutationDraft(draft) {
-        const serialize = agents => JSON.stringify(Array.from(agents.entries()).map(([id, agent]) => ({ id, ...agent })));
+        const serialize = agents => JSON.stringify(agentRowsForStorage(agents));
         const value = serialize(draft.agents);
         // Unchanged agents mean nothing durable to write for this store.
         if (value === serialize(this.agents)) return null;
@@ -62,11 +76,7 @@ const agentStorage = {
 
     // Save agents to PersistentStorage
     save() {
-        const data = Array.from(this.agents.entries()).map(([id, agent]) => ({
-            id,
-            ...agent
-        }));
-        PersistentStorage.setItem('consensus_agents', JSON.stringify(data));
+        PersistentStorage.setItem('consensus_agents', JSON.stringify(agentRowsForStorage(this.agents)));
     },
 
     // Load agents from PersistentStorage
@@ -1740,8 +1750,10 @@ function getProposalDisplayMeta(proposal, fallbackId = '') {
     }
 
     const baseId = proposalId || fallbackRaw || '';
-    // Legacy numeric local ids read as local-<n>; hash ids (p-…) are already unambiguous.
-    const displayId = !minted && /^\d+$/.test(baseId) ? `local-${baseId}` : (baseId || 'unknown');
+    // Legacy numeric local ids read as local-<n>; hash ids (p-…) are already unambiguous. A numeric
+    // id that is the record's server serial is a published proposal's, not a local one.
+    const isServerSerial = !!proposal && String(proposal.serverProposalId ?? '') === baseId;
+    const displayId = !minted && !isServerSerial && /^\d+$/.test(baseId) ? `local-${baseId}` : (baseId || 'unknown');
 
     return {
         minted,
@@ -1853,18 +1865,20 @@ function getAgentProposalTitle(proposal, fallbackId = '') {
 }
 
 // A proposal's rung on the lifecycle ladder as the shared badge (docs/design-language.md: Draft →
-// Published → Minted → Executed), decided the way the proposals list decides it: executed, else
-// minted, else published (it has a server serial), else draft. proposal may be null (a cached id
-// only), and then only minted can be known.
+// Published → Minted → Executed), from the same derivation as the proposals list and the details
+// panel (proposals/display-state.js), with its modifier (Cancelled, Expired…). proposal may be null
+// (a cached id only), and then only minted can be known.
 function agentProposalLifecycleBadgeHtml(proposal, minted) {
-    const executed = !!proposal && typeof getLifecycleStatus === 'function' && getLifecycleStatus(proposal) === 'Executed';
-    const published = !!proposal && typeof getSerialProposalId === 'function' && !!getSerialProposalId(proposal);
-    const rung = executed ? 'executed' : minted ? 'minted' : published ? 'published' : 'draft';
-    const label = rung === 'executed' ? translateText('panel.proposal.lifecycle.executed', 'Executed')
-        : rung === 'minted' ? translateText('panel.proposal.lifecycle.minted', 'Minted')
-            : rung === 'published' ? translateText('common.lifecycle.published', 'Published')
-                : translateText('common.lifecycle.draft', 'Draft');
-    return `<span class="cb-badge cb-badge--${rung}">${label}</span>`;
+    const displayState = window.__proposalDisplayState;
+    if (!proposal) {
+        const rung = minted ? 'minted' : 'draft';
+        return `<span class="cb-badge cb-badge--${rung}">${displayState.rungLabel(rung, translateText)}</span>`;
+    }
+    const state = displayState.of(proposal, { applied: false });
+    const modifier = state.modifier && typeof getProposalLifecycleLabel === 'function'
+        ? `<span class="cb-badge ${state.modifierTone}">${getProposalLifecycleLabel(state.modifier)}</span>`
+        : '';
+    return `<span class="cb-badge cb-badge--${state.rung}">${displayState.rungLabel(state.rung, translateText)}</span>${modifier}`;
 }
 
 // The proposal's type as a neutral badge beside the lifecycle one.

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "sourceId": "ke-jkuat-thika-rim-block20-ngoigwa",
+  "cityCode": "2495",
+  "contractSha256": "ee5ce6c50184956e1844b063d4065e5f9b25cdf65929fb165025bc7e0562b504",
+  "evidenceSha256": "84c1b8aabf16690f35d3dbd392267d5143ea815dccbee91de472755b7971c195",
+  "metadataSha256": "48163d3f57fa17491a1224cd0d857315f71b6ac5d7b1bd3820374796d5094189",
+  "nativeSha256": "b39389873eadf51c0e751de38b12f25141505e11f1e2afd8c827b13a2fc3f742",
+  "cacheSha256": "981a2a62023e39dfe2534061177798ae95c78ba6f387c644098c3f5359a64a29",
+  "nativeCrs": "EPSG:3857",
+  "nativeAxisOrder": "east-north",
+  "outputCrs": "EPSG:4326",
+  "coordinateOperation": "Inverse of Popular Visualisation Pseudo-Mercator + axis order change (2D)",
+  "operationPipeline": "proj=pipeline step inv proj=webmerc lat_0=0 lon_0=0 x_0=0 y_0=0 ellps=WGS84 step proj=unitconvert xy_in=rad xy_out=deg",
+  "operationAccuracyM": 0.0,
+  "bestOperationAvailable": true,
+  "ballparkAllowed": false,
+  "toleranceM": 0.25,
+  "maxVertexDifferenceM": 1.466552501658096e-09,
+  "featureCount": 3,
+  "samples": [
+    {
+      "parcelId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-97",
+      "nativeVertexCount": 5,
+      "adapterVertexCount": 5,
+      "maxVertexDifferenceM": 1.466552501658096e-09,
+      "maxBoundaryDifferenceM": 1.441795075627096e-09
+    },
+    {
+      "parcelId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-98",
+      "nativeVertexCount": 5,
+      "adapterVertexCount": 5,
+      "maxVertexDifferenceM": 1.466552501658096e-09,
+      "maxBoundaryDifferenceM": 1.3451485890817542e-09
+    },
+    {
+      "parcelId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-100",
+      "nativeVertexCount": 6,
+      "adapterVertexCount": 6,
+      "maxVertexDifferenceM": 1.1247693879613309e-09,
+      "maxBoundaryDifferenceM": 9.378649593156126e-10
+    }
+  ],
+  "maxBoundaryDifferenceM": 1.441795075627096e-09,
+  "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+  "operationChoiceUnresolved": false,
+  "sourceGeometryChanged": false,
+  "fittedOffsetApplied": false,
+  "sourceGeoreferencing": "unverified",
+  "limitations": [
+    "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+    "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+  ]
+}

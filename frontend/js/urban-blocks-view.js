@@ -189,6 +189,14 @@
                     win.showEphemeralMessage(t('linkMissing', 'This block’s outline has changed or is unavailable. Select a block on the map.'));
                 }
             }
+            if (selected) {
+                // A block wholly inside the detected area that is gone was split or merged, by a
+                // street proposed through it or one withdrawn: it must stop being selectable.
+                const current = state.blocks.features.find(block => block.id === selected.id);
+                const [w, s, e, n] = win.turf.bbox(selected), [cw, cs, ce, cn] = state.coverage;
+                if (current) { selected = current; selectedRoads = state.roads; }
+                else if (w > cw && s > cs && e < ce && n < cn) { clearSelection(); showList(); }
+            }
         } else if (!['roads', 'blocks'].includes(state.phase)) {
             // Inspection owns a separate polygon. Framing a large block can cross the loading
             // zoom limit or start another road request without losing the block being inspected.
@@ -199,7 +207,25 @@
         renderList(state, messages[state.phase]);
     }
 
-    const controller = win.UrbanBlocksController.create({ fetchRoads, detect, onChange: render });
+    // Applied road proposals are streets too: a street proposed through a block splits it. Tracks
+    // and designations (no centreline) are not streets, and bridges and tunnels do not split.
+    let streetsKey = '';
+    function proposedStreets() {
+        const proposals = win.proposalStorage?.getAllProposals?.() || [];
+        return proposals.filter(proposal => win.isAppliedCorridorProposal?.(proposal)
+            && !win.corridorIsTrack?.(proposal.roadProposal.definition))
+            .flatMap(proposal => win.corridorCenterlineOf(proposal.roadProposal.definition).flatMap(win.UrbanBlocksModel.groundRuns));
+    }
+    function extendRoads(roads) {
+        const streets = proposedStreets();
+        streetsKey = JSON.stringify(streets);
+        return win.UrbanBlocksModel.withProposedStreets(roads, streets);
+    }
+    function proposedStreetsChanged() {
+        if (JSON.stringify(proposedStreets()) !== streetsKey) controller.redetect();
+    }
+
+    const controller = win.UrbanBlocksController.create({ fetchRoads, detect, onChange: render, extendRoads });
     function viewport() {
         const b = win.map.getBounds();
         return { bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], zoom: win.map.getZoom() };
@@ -222,7 +248,7 @@
     }
     function openSharedPlayground(link) {
         win.UrbanBlocksPlayground.open({ block: selected, roads: selectedRoads, targetSideM: link.targetSideM,
-            parcels: playgroundParcels(), subdivision: link.subdivision, shareError: link.subdivisionError, shareBaseUrl: selectedLink() });
+            subdivision: link.subdivision, shareError: link.subdivisionError, shareBaseUrl: selectedLink() });
     }
     function followSharedLayout() {
         const link = win.UrbanBlocksLinks.parse(win.location.href);
@@ -273,7 +299,11 @@
     }
 
     function fitSelected() {
-        if (!selected || fitting || el('urban-block-panel').hidden) return;
+        // Frame only while the block panel is on screen. A tool that takes over the map (See how
+        // opens the playground through OnMapEditor) hides the panel with display:none; the resize
+        // that causes used to re-fit the block with no panel padding, under the tool's panel.
+        const panel = el('urban-block-panel');
+        if (!selected || fitting || panel.hidden || !panel.getClientRects().length) return;
         fitting = true;
         try {
             // Leaflet can still cache the previous viewport height during a phone resize. Fit
@@ -308,10 +338,6 @@
         button.setAttribute('aria-expanded', String(!collapsed));
     }
 
-    function playgroundParcels(parcels = win.CadastralParcelRepository?.list?.() || []) {
-        return win.UrbanBlocksModel.parcelsInBlock(selected, parcels, win.turf);
-    }
-
     function updateParcelCount() {
         if (!selected || !el('urban-block-parcels-value')) return;
         let count = null;
@@ -319,7 +345,6 @@
         try {
             const parcels = win.CadastralParcelRepository?.list?.() || [];
             count = win.UrbanBlocksModel.loadedParcelCount(selected, parcels, win.turf);
-            win.UrbanBlocksPlayground.updateParcels(playgroundParcels(parcels));
         } catch (error) {
             console.warn(`[${new Date().toISOString()}] [urban-blocks] Optional parcel count unavailable: ${error.message}`);
         }
@@ -336,7 +361,7 @@
         preview.textContent = t('seeHow', 'See how');
         preview.disabled = !selectedRoads;
         preview.addEventListener('click', () => win.UrbanBlocksPlayground.open({ block: feature, roads: selectedRoads,
-            parcels: playgroundParcels(), targetSideM, shareBaseUrl: selectedLink() }));
+            targetSideM, shareBaseUrl: selectedLink() }));
         summary.append(result, preview);
         const label = doc.createElement('label'); label.textContent = t('targetSize', 'Target block size');
         const input = doc.createElement('select'); input.id = 'urban-block-target-size';
@@ -381,6 +406,11 @@
         const note = doc.createElement('p'); note.className = 'urban-block-info-note';
         note.textContent = t('measurementNote', 'Measured between OSM road centrelines, including street space. Walking time is a perimeter estimate, not a routed walk.');
         content.append(note);
+        if (p.proposedStreets) {
+            const proposed = doc.createElement('p'); proposed.className = 'urban-block-info-note';
+            proposed.textContent = t('proposedStreetsNote', 'Bounded in part by streets from applied proposals.');
+            content.append(proposed);
+        }
         return content;
     }
 
@@ -471,6 +501,7 @@
         resizeObserver.observe(el('urban-block-panel'));
         resizeObserver.observe(win.map.getContainer());
         win.addEventListener('parcelFabricCommitted', updateParcelCount);
+        win.addEventListener('appliedCorridorsChanged', proposedStreetsChanged);
         win.addEventListener('hashchange', followSharedLayout);
         win.addEventListener('cityChanged', () => {
             if (linkedBlock?.city && linkedBlock.city !== win.CityConfigManager.getCurrentCityId()) {

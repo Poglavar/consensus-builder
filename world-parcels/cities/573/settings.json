@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "573",
+  "name": "Solwezi",
+  "countryCode": "ZM",
+  "point": [
+    -12.179874493285,
+    26.3946184624536
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "zm-nsdi-zilmis-lots",
+      "name": "Zambia NSDI SZI Land Cadastre — Solwezi WFS UPID profile",
+      "adapter": "wfs",
+      "endpoint": "https://gis.szi.gov.zm/gn/ows",
+      "featureType": "gn:Parcels",
+      "version": "2.0.0",
+      "geometryField": "the_geom",
+      "idField": "UPID",
+      "idType": "string",
+      "idPrefix": "ZM-SZI-UPID-",
+      "outFields": [
+        "UPID"
+      ],
+      "parcelNumberField": "UPID",
+      "requestProperties": true,
+      "pageSize": 100,
+      "idBatchSize": 5,
+      "maxFeatures": 3000,
+      "maxBboxKm2": 1,
+      "maxConcurrentQueries": 1,
+      "minRequestIntervalMs": 250,
+      "countryCode": "ZM",
+      "metricSrid": 32735,
+      "cityIds": [
+        "solwezi"
+      ],
+      "sourceCrs": "EPSG:32735",
+      "operator": "Ministry of Lands and Natural Resources (MLNR) / Zambia NSDI / Smart Zambia Institute",
+      "attribution": "MLNR / Zambia NSDI / Smart Zambia Institute — Land Cadastre",
+      "catalogueUrl": "https://znsdi.szi.gov.zm/srv/api/records/e6a52b47-0c0a-433b-9fd4-c1222dc3eec2",
+      "licenceNote": "Catalogue states Copyright and otherRestictions; no open reuse grant established. Attribution/reuse conditions remain second-pass follow-ups.",
+      "scope": "Initial exact native-UPID qualification within bounded Solwezi observations. Neither whole-city coverage, completeness, currentness nor legal title established.",
+      "capabilities": {
+        "areaEnumeration": true
+      },
+      "discovery": {
+        "jurisdiction": {
+          "basis": "First-party ZNSDI Land Cadastre record links the SZI Parcels layer; bounded source polygons lie around the unchanged Solwezi WUP point."
+        }
+      }
+    }
+  ]
+}

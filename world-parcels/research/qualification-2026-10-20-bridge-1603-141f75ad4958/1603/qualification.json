@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "1603",
+  "cityName": "Sengerema",
+  "sourceId": "tz-mlhhds-eardhi-taspro-qualified-spatial-units",
+  "candidateSha256": "b43b176d9b85a1ef6908c77925a7d01b4015f1c4c001bbc6c49e5cde7a0270d7",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 3
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "3d49127a45f0a46dda1a9c289ecd6d8f4952aa6160b3ac005c15bbbda485d907",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32736",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "3d49127a45f0a46dda1a9c289ecd6d8f4952aa6160b3ac005c15bbbda485d907",
+  "featureCount": 3,
+  "sampleIds": [
+    "tz-mlhhds-eardhi-taspro-qualified-spatial-units/id/910044",
+    "tz-mlhhds-eardhi-taspro-qualified-spatial-units/id/910043",
+    "tz-mlhhds-eardhi-taspro-qualified-spatial-units/id/989897"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 2,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "eardhi.lands.go.tz",
+      "method": "GET",
+      "startedAt": "2026-10-20T03:22:08.929Z",
+      "queryHash": "cae9f7cf4a8992dcd3b97b3d44505699db163fe71766d24869d251013ec2a784",
+      "safeParamNames": [
+        "count",
+        "cql_filter",
+        "maxFeatures",
+        "startIndex"
+      ],
+      "pageLimitParam": "count",
+      "pageLimit": 100,
+      "offsetParam": "startIndex",
+      "offset": 0,
+      "httpStatus": 200,
+      "elapsedMs": 802
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "eardhi.lands.go.tz",
+      "method": "GET",
+      "startedAt": "2026-10-20T03:22:09.740Z",
+      "queryHash": "cae9f7cf4a8992dcd3b97b3d44505699db163fe71766d24869d251013ec2a784",
+      "safeParamNames": [
+        "count",
+        "cql_filter",
+        "maxFeatures",
+        "startIndex"
+      ],
+      "pageLimitParam": "count",
+      "pageLimit": 100,
+      "offsetParam": "startIndex",
+      "offset": 0,
+      "httpStatus": 200,
+      "elapsedMs": 226
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

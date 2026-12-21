@@ -159,13 +159,14 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
     // the user scrolls / panes parcels into view.
     // A proposal on open ground has no (or not only) cadastral parents: with none, its area is
     // its site's (computeProposalArea prefers the site).
-    const totalArea = parentParcels.length
-        ? parentParcels.reduce((sum, ap) => {
-            const area = ap?.feature?.properties?.calculatedArea;
-            if (Number.isFinite(area)) return sum + area;
-            return sum;
-        }, 0)
-        : (typeof computeProposalArea === 'function' ? (Number(computeProposalArea(proposal)) || 0) : 0);
+    // An applied proposal's parents are replaced on the map and may not carry a measured area any
+    // more; then the site's area stands in, rather than a sum of nothing reading "0 m²".
+    // Cadastre records carry the measured area as calculated_area; live parcels as calculatedArea.
+    const parentAreas = parentParcels.map(ap => ap?.feature?.properties?.calculatedArea ?? ap?.feature?.properties?.calculated_area);
+    const siteArea = () => (typeof computeProposalArea === 'function' ? (Number(computeProposalArea(proposal)) || 0) : 0);
+    const totalArea = parentParcels.length && parentAreas.every(Number.isFinite)
+        ? parentAreas.reduce((sum, area) => sum + area, 0)
+        : (siteArea() || parentAreas.filter(Number.isFinite).reduce((sum, area) => sum + area, 0));
 
     const renderAncestorParcelItem = (parentParcelOrId) => {
         const parentParcel = (typeof parentParcelOrId === 'string')
@@ -203,14 +204,17 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
             && isProposalApplied(fullProposal || proposal) && parcelCompare.canCompare(fullProposal || proposal))
             ? `<button type="button" class="btn btn-quiet btn-sm btn-compare-parcel" data-focus-parcel="${safeAgentText(String(parcelId))}" aria-pressed="${parcelCompare.isActive(proposalKeyForCompare) && parcelCompare.activeFocus() === String(parcelId) ? 'true' : 'false'}"
                     title="${tProposal('mapCompare.sliderLabel', 'Before and after comparison')}"
-                    onclick="event.stopPropagation(); event.preventDefault(); toggleProposalBeforeAfter(${inlineJsArg(proposalKeyForCompare)}, { focusParcelId: ${inlineJsArg(String(parcelId))} });"><i class="fas fa-left-right" aria-hidden="true"></i> ${tProposal('mapCompare.toggle', 'Before / after')}</button>`
+                    onclick="event.stopPropagation(); event.preventDefault(); BusyControl.track(this, () => toggleProposalBeforeAfter(${inlineJsArg(proposalKeyForCompare)}, { focusParcelId: ${inlineJsArg(String(parcelId))} }));"><i class="fas fa-left-right" aria-hidden="true"></i> ${tProposal('mapCompare.toggle', 'Before / after')}</button>`
             : '';
         const parcelTooltip = isRemoved
             ? tProposal('panel.proposal.parcels.tooltipRemoved', 'Click to focus on where this parcel was')
             : tProposal('panel.proposal.parcels.tooltip', 'Click to view parcel details');
         const acceptedLabel = tProposal('panel.proposal.acceptance.accepted', 'Accepted');
         const pendingLabel = tProposal('panel.proposal.acceptance.pending', 'Pending');
-        const removedLabel = tProposal('panel.proposal.parcels.removed', 'Removed');
+        // A readjustment does not remove its parcels: it pools them into the new plots.
+        const removedLabel = (fullProposal || proposal).reparcellization
+            ? tProposal('panel.proposal.parcels.pooled', 'Pooled into the new plots')
+            : tProposal('panel.proposal.parcels.removed', 'Removed');
 
         // Store geometry data for removed parcels so we can focus on location
         const removedGeometry = isRemoved
@@ -271,6 +275,21 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
             roadName = liveFeature.properties.roadName || null;
         }
 
+        // A plot this readjustment made is named as the plan names it (plot number, area, who gets
+        // it), not by its internal synthetic id ("2897/2#c2-…-1").
+        const plotProps = liveFeature?.properties;
+        const plotOwners = Array.isArray(plotProps?.owners) && plotProps.owners.length
+            ? plotProps.owners.map(owner => owner?.displayName || owner?.ownerKey).filter(Boolean).join(', ')
+            : (plotProps?.displayName || '');
+        if ((fullProposal || proposal).reparcellization && plotProps && Number.isFinite(plotProps.syntheticIndex)
+            && String(plotProps.producedByProposalId || '') === String((fullProposal || proposal).proposalId || '')) {
+            const plotArea = Number.isFinite(plotProps.calculatedArea) ? CbFormat.formatArea(plotProps.calculatedArea) : '';
+            const plotLabel = tProposal('panel.proposal.parcels.newPlot', 'New plot {{n}}', { n: plotProps.syntheticIndex });
+            const plotDetail = [plotArea, plotOwners].filter(Boolean).join(' · ');
+            return `<div class="descendant-item" data-descendant-type="parcel" data-parcel-id="${safeAgentText(descendantKey)}" tabindex="0">
+            <span class="parcel-id-text" title="${safeAgentText(descendantKey)}">${safeAgentText(plotLabel)}</span>${plotDetail ? ` · ${safeAgentText(plotDetail)}` : ''}
+        </div>`;
+        }
         const label = parcelNumber ? `Parcel ${parcelNumber}` : `Parcel ${descendantKey}`;
         const roadSuffix = isRoad ? (roadName ? ` • Road: ${roadName}` : ' • Road') : '';
         return `<div class="descendant-item" data-descendant-type="parcel" data-parcel-id="${descendantKey}" tabindex="0">
@@ -346,10 +365,16 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
     // Road proposals should always be able to be applied
     const applyDisabledForType = isRoadProposal ? false : APPLY_DISABLED_TYPE_KEYS.has(normalizedTypeForActions);
 
-    const appliedState = isProposalApplied(fullProposal);
-    // Check multiple signals for minted state: explicit flag, onchain data, or tokenId-style proposalId
-    const isMinted = isProposalMinted(fullProposal);
+    // Badges and the Apply/Unapply action read ONE derived state (proposals/display-state.js), the
+    // one the proposal lists read: a cancelled proposal shows no "Applied" and offers no map action.
     const lifecycleKey = getProposalLifecycleKey(fullProposal);
+    const displayState = window.__proposalDisplayState.of(fullProposal, {
+        applied: !!isProposalApplied(fullProposal),
+        lifecycleKey,
+        serial: typeof getSerialProposalId === 'function' ? getSerialProposalId(fullProposal) : null
+    });
+    const appliedState = displayState.applied;
+    const isMinted = displayState.minted;
     const statusBadgeClass = getProposalLifecycleClass(lifecycleKey);
     const statusBadgeLabel = getProposalLifecycleLabel(lifecycleKey);
     const mapStatusBadgeClass = appliedState ? 'applied' : 'not-applied';
@@ -385,10 +410,17 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
     // Use stable proposalId only (hash support removed)
     const proposalKey = fullProposal.proposalId
         || proposal.proposalId;
+    const mapActionFailure = proposalKey
+        ? window.__proposalMapActionFailures?.[String(proposalKey)]
+        : '';
+    const mapActionFailureHtml = mapActionFailure
+        ? window.ProposalGroundRebase.failureNoticeHtml(String(proposalKey), mapActionFailure,
+            !!window.__proposalGroundForkOffers?.[String(proposalKey)], safeAgentText)
+        : '';
     const hasProposalManager = typeof ProposalManager !== 'undefined'
         && typeof ProposalManager.applyProposal === 'function'
         && typeof ProposalManager.unapplyProposal === 'function';
-    const canShowMapActions = !!proposalKey && supportsMapToggle && hasProposalManager;
+    const canShowMapActions = !!proposalKey && supportsMapToggle && hasProposalManager && displayState.mapAction !== null;
 
     let mapActionButtonHtml = '';
     if (canShowMapActions) {
@@ -443,13 +475,13 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
         : '';
     // A road's cross-section is edited like its nodes are: directly, on the applied road the click
     // selected (proposals/road-actions-model.js decides when). Unlike Fork it does not clone the
-    // proposal; it goes through updateLocalCorridorGeometry, which on a published/minted road edits
-    // the local copy and detaches its published pointers — the server's and the chain's copies stay
-    // as they were. That is the node handles' rule, not a new one.
+    // proposal; it goes through updateLocalCorridorGeometry, which edits one's own local road in
+    // place and saves an edit of a published/minted road as a counterproposal, leaving the published
+    // road as it is. That is the node handles' rule, not a new one.
     const roadActionFacts = (proposalKey && window.RoadActions)
         ? window.RoadActions.factsFor(fullProposal || proposal, { proposalKey: String(proposalKey), applied: appliedState === true })
         : null;
-    const crossSectionHint = tProposal('panel.road.crossSectionHint', 'Edit this road\'s lanes and widths. A published road is edited as your local copy; the published version stays unchanged.');
+    const crossSectionHint = tProposal('panel.road.crossSectionHint', 'Edit this road\'s lanes and widths. An edit of a published road is saved as a counterproposal; the published version stays unchanged.');
     const crossSectionButtonHtml = (roadActionFacts && window.RoadActionsModel
         && window.RoadActionsModel.isActionAvailable('crossSection', roadActionFacts))
         ? `
@@ -475,8 +507,9 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
     `
         : '';
 
-    // The editor's Approval tab (rights, rule, lens) for a proposal the editor can open; saving there
-    // creates a replacement record, so acceptances of this one do not carry over.
+    // The editor's Approval tab (rights, rule, lens) for a proposal the editor can open. Saving there
+    // updates one's own local record in place and forks a counterproposal of a published one
+    // (proposals/lineage.js editsInPlace); either way the acceptances given so far do not carry over.
     const approvalEditable = proposalKey
         && typeof editProposalApproval === 'function'
         && typeof getProposalEditCapability === 'function'
@@ -486,7 +519,9 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
         ? `
         <div class="approval-edit-action">
             <button type="button" class="btn btn-sm btn-edit-approval"
-                title="${safeAgentText(tProposal('panel.proposal.actions.editApprovalHint', 'Opens the editor on its Approval tab. Saving creates a replacement proposal; acceptances of this one do not carry over.'))}"
+                title="${safeAgentText(window.ProposalLineage?.editsInPlace?.(fullProposal || proposal) === true
+                    ? tProposal('panel.proposal.actions.editApprovalHint', 'Opens the editor on its Approval tab. Saving updates this proposal in place; acceptances given so far are cleared.')
+                    : tProposal('panel.proposal.actions.editApprovalHintCounterproposal', 'Opens the editor on its Approval tab. Saving creates a counterproposal; acceptances of this one do not carry over.'))}"
                 onclick="editProposalApproval(${inlineJsArg(proposalKey)})">
                 <i class="fas fa-user-check" aria-hidden="true"></i> ${hasApprovalSetup
                     ? tProposal('panel.proposal.actions.editApproval', 'Edit ownership and approval')
@@ -503,7 +538,7 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
         ? `
         <button type="button" class="btn btn-compare-proposal"
             aria-pressed="${beforeAfter.isActive(proposalKey) ? 'true' : 'false'}"
-            onclick="toggleProposalBeforeAfter(${inlineJsArg(proposalKey)})">
+            onclick="BusyControl.track(this, () => toggleProposalBeforeAfter(${inlineJsArg(proposalKey)}))">
             <i class="fas fa-left-right" aria-hidden="true"></i> ${tProposal('mapCompare.toggle', 'Before / after')}
         </button>
     `
@@ -543,11 +578,11 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
             connect: `<button type="button" class="btn btn-connect-proposal-support" onclick="handleWalletButtonClick()">${tProposal('panel.proposal.support.connect', 'Connect Solana wallet')}</button>`,
             donate: `<button type="button" class="btn btn-donate-proposal" onclick="openProposalBoostDialog(${inlineJsArg(proposalKey)}, 'donate')"><i class="fas fa-gift" aria-hidden="true"></i> ${tProposal('panel.proposal.support.donate', 'Donate USDC')}</button>`,
             pledge: `<button type="button" class="btn btn-pledge-proposal" onclick="openProposalBoostDialog(${inlineJsArg(proposalKey)}, 'pledge')"><i class="fas fa-hand-holding-dollar" aria-hidden="true"></i> ${tProposal('panel.proposal.boost.send', 'Pledge USDC')}</button>`,
-            revokePledge: `<button type="button" class="btn" onclick="settleProposalSupport(${inlineJsArg(proposalKey)}, 'revokePledge')">${tProposal('panel.proposal.support.revoke', 'Revoke my pledge')}</button>`,
-            releaseDonations: `<button type="button" class="btn" onclick="settleProposalSupport(${inlineJsArg(proposalKey)}, 'releaseDonations')">${tProposal('panel.proposal.support.release', 'Release donations')}</button>`,
-            fulfillPledge: `<button type="button" class="btn" onclick="settleProposalSupport(${inlineJsArg(proposalKey)}, 'fulfillPledge')">${tProposal('panel.proposal.support.fulfill', 'Fulfill my pledge')}</button>`,
-            refundMyDonations: `<button type="button" class="btn" onclick="settleProposalSupport(${inlineJsArg(proposalKey)}, 'refundMyDonations')">${tProposal('panel.proposal.support.refund', 'Refund my donations')}</button>`,
-            voidPledge: `<button type="button" class="btn" onclick="settleProposalSupport(${inlineJsArg(proposalKey)}, 'voidPledge')">${tProposal('panel.proposal.support.void', 'Clear my pledge')}</button>`
+            revokePledge: `<button type="button" class="btn" onclick="if (!BusyControl.isBusy(this)) BusyControl.track(this, () => settleProposalSupport(${inlineJsArg(proposalKey)}, 'revokePledge'))">${tProposal('panel.proposal.support.revoke', 'Revoke my pledge')}</button>`,
+            releaseDonations: `<button type="button" class="btn" onclick="if (!BusyControl.isBusy(this)) BusyControl.track(this, () => settleProposalSupport(${inlineJsArg(proposalKey)}, 'releaseDonations'))">${tProposal('panel.proposal.support.release', 'Release donations')}</button>`,
+            fulfillPledge: `<button type="button" class="btn" onclick="if (!BusyControl.isBusy(this)) BusyControl.track(this, () => settleProposalSupport(${inlineJsArg(proposalKey)}, 'fulfillPledge'))">${tProposal('panel.proposal.support.fulfill', 'Fulfill my pledge')}</button>`,
+            refundMyDonations: `<button type="button" class="btn" onclick="if (!BusyControl.isBusy(this)) BusyControl.track(this, () => settleProposalSupport(${inlineJsArg(proposalKey)}, 'refundMyDonations'))">${tProposal('panel.proposal.support.refund', 'Refund my donations')}</button>`,
+            voidPledge: `<button type="button" class="btn" onclick="if (!BusyControl.isBusy(this)) BusyControl.track(this, () => settleProposalSupport(${inlineJsArg(proposalKey)}, 'voidPledge'))">${tProposal('panel.proposal.support.void', 'Clear my pledge')}</button>`
         };
         return supportButtons[action] || '';
     };
@@ -568,14 +603,28 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
         <div class="proposal-actions proposal-actions-group proposal-primary-actions">
             ${mapActionButtonHtml}
             ${shareButtonHtml}
-            ${betButtonHtml}
             ${forkButtonHtml}
             <button type="button" class="btn btn-proposal-details" onclick="toggleProposalDetailsPanelMinimized(false)">
                 <i class="fas fa-circle-info" aria-hidden="true"></i> ${tProposal('panel.proposal.actions.details', 'Details')}
             </button>
         </div>
+        ${mapActionFailureHtml}
     `;
-    const additionalActionsHtml = crossSectionButtonHtml + editGeometryButtonHtml + compareButtonHtml + buyButtonHtml + driveButtonHtml;
+    // A Block or Row proposal is a rule on its parcels; leaving them is a conversion to one Freeform
+    // building (proposals/freeform-conversion.js, proposal-editor-shell.js).
+    const convertsToFreeform = proposalKey
+        && typeof convertProposalToFreeform === 'function'
+        && window.__freeformConversion?.convertsToFreeform(fullProposal || proposal) === true;
+    const convertToFreeformButtonHtml = convertsToFreeform
+        ? `
+        <button type="button" class="btn btn-convert-freeform"
+            onclick="convertProposalToFreeform(${inlineJsArg(proposalKey)})"
+            title="${safeAgentText(tProposal('panel.proposal.actions.convertToFreeformHint', 'Keep the rule\'s massing at the greatest height it allows, as one building you edit directly. The rule\'s parameters no longer apply afterwards.'))}">
+            <i class="fas fa-shapes" aria-hidden="true"></i> ${tProposal('proposalDrafts.freeform.title', 'Convert to freeform building')}
+        </button>
+    `
+        : '';
+    const additionalActionsHtml = crossSectionButtonHtml + editGeometryButtonHtml + convertToFreeformButtonHtml + compareButtonHtml + buyButtonHtml + driveButtonHtml;
 
     const escapedProposalDescription = proposalDisplayDescription && typeof escapeHtml === 'function'
         ? escapeHtml(proposalDisplayDescription)
@@ -900,26 +949,24 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
                 ${(() => {
             // One lifecycle badge from the ladder (docs/design-language.md), the same as the list
             // rows: Draft → Published → Minted → Executed; "Applied" when it is on this map; a
-            // modifier for expired / concluded / unfunded; the payout mode as a neutral badge.
-            const serial = typeof getSerialProposalId === 'function' ? getSerialProposalId(fullProposal) : null;
-            const ladder = lifecycleKey === 'executed' ? 'executed' : isMinted ? 'minted' : serial ? 'published' : 'draft';
-            const ladderLabel = ladder === 'executed' ? tProposal('panel.proposal.lifecycle.executed', 'Executed')
-                : ladder === 'minted' ? tProposal('panel.proposal.lifecycle.minted', 'Minted')
-                    : ladder === 'published' ? tProposal('common.lifecycle.published', 'Published')
-                        : tProposal('common.lifecycle.draft', 'Draft');
+            // modifier for cancelled / expired / concluded / unfunded; the payout mode as a neutral
+            // badge. All of it is displayState (proposals/display-state.js).
+            const ladder = displayState.rung;
+            const ladderLabel = window.__proposalDisplayState.rungLabel(ladder, tProposal);
             const ladderTitle = isMinted ? tProposal('panel.proposal.lifecycle.mintedHint', 'Minted on-chain') : '';
             const ladderBadge = (isMinted && mintedExplorerUrl)
                 ? `<a class="cb-badge cb-badge--minted cb-link--external" href="${mintedExplorerUrl}" target="_blank" rel="noopener noreferrer" title="${ladderTitle}">${ladderLabel}</a>`
                 : `<span class="cb-badge cb-badge--${ladder}" title="${ladderTitle}">${ladderLabel}</span>`;
-            const MODIFIERS = ['expired', 'inactive', 'vote-open', 'vote-concluded', 'accepted-not-funded'];
-            const modifier = MODIFIERS.includes(lifecycleKey)
-                ? `<span class="cb-badge ${lifecycleKey === 'vote-open' ? 'cb-badge--published' : 'cb-badge--expired'}">${statusBadgeLabel}</span>`
+            const modifier = displayState.modifier
+                ? `<span class="cb-badge ${displayState.modifierTone}">${statusBadgeLabel}</span>`
                 : '';
             const applied = appliedState
                 ? `<span class="cb-badge cb-badge--applied"><i class="fas fa-check" aria-hidden="true"></i> ${mapStatusBadgeLabel}</span>`
                 : '';
-            const payout = `<span class="cb-badge" title="${conditionalBadgeTitle}">${conditionalBadgeLabel}</span>`;
-            return ladderBadge + applied + modifier + payout;
+            // A vote pays nothing, so it has no payout mode to show.
+            const payout = isNonBindingProposal(fullProposal) ? ''
+                : `<span class="cb-badge" title="${conditionalBadgeTitle}">${conditionalBadgeLabel}</span>`;
+            return ladderBadge + proposalKindBadgeHtml(fullProposal, ladder !== 'draft') + applied + modifier + payout;
         })()}
                 ${agentBadgeHtml}
             </div>
@@ -929,6 +976,7 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
             <div class="proposal-description-row">
                 ${escapedProposalDescription ? `<p class="proposal-description-text">${escapedProposalDescription}</p>` : ''}
                 ${copiedFromHtml}
+                <div class="proposal-lineage" data-proposal-lineage hidden></div>
             </div>
             <div class="proposal-author-row">
                 <div class="metric-label">${tProposal('panel.proposal.metrics.author', 'Author:')}</div>
@@ -1013,8 +1061,10 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
             ${parcelSetRelationsHtml}
             ${window.ProposalApprovalRuntime?.uses(fullProposal || proposal) === true ? '<div class="approval-card-slot" data-approval-card-slot></div>' : ''}
             ${editApprovalButtonHtml}
-            ${parcelAcceptancePlaceholder}
-            ${ownerAcceptancePlaceholder}
+            ${typeof proposalRequiresDealConsent === 'function' && proposalRequiresDealConsent(fullProposal || proposal)
+                ? buildReadjustmentCashReviewHtml(fullProposal || proposal) : ''}
+            ${hasApprovalSetup ? '' : parcelAcceptancePlaceholder}
+            ${hasApprovalSetup ? '' : ownerAcceptancePlaceholder}
 
             <hr class="proposal-details-divider">
             <div class="metric-group">
@@ -1285,6 +1335,8 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
                 focusProposalDetails(relatedProposalId, { centerOnProposal: true, showDetails: true });
             });
         });
+        // Where this proposal came from and the counterproposals made from it (proposals/lineage.js).
+        window.ProposalLineage?.mount(detailsContent?.querySelector('[data-proposal-lineage]'), fullProposal || proposal);
         // Lazy append remaining ancestor parcels
         setupLazyList('proposal-parent-parcels-list', parentParcelItemsRemaining, renderAncestorParcelItem);
         // Lazy append remaining descendant parcels
@@ -1353,7 +1405,11 @@ function showProposalInfo(proposal, currentParcelId = null, preserveScrollPositi
     if (footer) {
         footer.innerHTML = primaryActionsHtml + (additionalActionsHtml
             ? `<div class="proposal-actions proposal-actions-group proposal-context-actions">${additionalActionsHtml}</div>`
-            : '') + proposalSupportButtonsHtml;
+            : '')
+            + proposalSupportButtonsHtml
+            // Betting is offered last (user decision 2026-10-16): the card is first about the
+            // proposal itself, so the bet sits on its own row under every other action.
+            + (betButtonHtml ? `<div class="proposal-actions proposal-actions-group proposal-bet-actions">${betButtonHtml}</div>` : '');
         const defaultActionButton = footer.querySelector('.proposal-action-default');
         if (defaultActionButton && typeof defaultActionButton.focus === 'function' && !defaultActionButton.disabled) {
             requestAnimationFrame(() => {
@@ -2012,7 +2068,7 @@ function renderProposalMarketCard(card, proposalAccount, lifecycle, summary) {
             ? (lifecycleModel.canOpen ? connectButton : muted(nextText))
             : !lifecycleModel.canOpen
                 ? muted(nextText)
-                : `<button type="button" class="btn" onclick="settleProposalMarket(${inlineJsArg(proposalAccount)}, 'createMarket')">${safeAgentText(t('bets.row.openMarket', 'Open the pool'))}</button>`;
+                : `<button type="button" class="btn" onclick="if (!BusyControl.isBusy(this)) BusyControl.track(this, () => settleProposalMarket(${inlineJsArg(proposalAccount)}, 'createMarket'))">${safeAgentText(t('bets.row.openMarket', 'Open the pool'))}</button>`;
         return;
     }
     if (yes) yes.textContent = money(model.yesPool);
@@ -2033,13 +2089,13 @@ function renderProposalMarketCard(card, proposalAccount, lifecycle, summary) {
         return;
     }
     if (model.resolved) {
-        controls.innerHTML = model.claimSides.map(side => `<button type="button" class="btn btn-success" onclick="settleProposalMarket(${inlineJsArg(proposalAccount)}, 'claim', ${side === 'yes' ? 1 : 0})">${safeAgentText(t('panel.proposal.market.collect', 'Collect {{side}} winnings', { side: marketSideLabel(side === 'yes' ? 1 : 0) }))}</button>`).join('')
+        controls.innerHTML = model.claimSides.map(side => `<button type="button" class="btn btn-success" onclick="if (!BusyControl.isBusy(this)) BusyControl.track(this, () => settleProposalMarket(${inlineJsArg(proposalAccount)}, 'claim', ${side === 'yes' ? 1 : 0}))">${safeAgentText(t('panel.proposal.market.collect', 'Collect {{side}} winnings', { side: marketSideLabel(side === 'yes' ? 1 : 0) }))}</button>`).join('')
             || muted(t('panel.proposal.market.nothingToCollect', 'Nothing to collect.'));
         controls.innerHTML += openBet;
         return;
     }
     if (lifecycleModel.canResolve) {
-        controls.innerHTML = `<button type="button" class="btn" onclick="settleProposalMarket(${inlineJsArg(proposalAccount)}, 'resolve')">${safeAgentText(t('panel.proposal.market.settle', "Settle {{outcome}} from the proposal's status", { outcome: marketSideLabel(lifecycleModel.expectedOutcome === 'yes' ? 1 : 0) }))}</button>`;
+        controls.innerHTML = `<button type="button" class="btn" onclick="if (!BusyControl.isBusy(this)) BusyControl.track(this, () => settleProposalMarket(${inlineJsArg(proposalAccount)}, 'resolve'))">${safeAgentText(t('panel.proposal.market.settle', "Settle {{outcome}} from the proposal's status", { outcome: marketSideLabel(lifecycleModel.expectedOutcome === 'yes' ? 1 : 0) }))}</button>`;
     } else if (lifecycleModel.canStake) {
         controls.innerHTML = `
             <button type="button" class="btn btn-yes btn-market-yes" onclick="openProposalMarketStakeDialog(${inlineJsArg(proposalAccount)}, 1)">${safeAgentText(t('panel.proposal.market.betYes', 'Bet yes'))}</button>

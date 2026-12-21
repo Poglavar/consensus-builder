@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "2160",
+  "cityName": "Kaya",
+  "sourceId": "bf-sif-cadastrebf-current-parcelles",
+  "candidateSha256": "0ffc57ecc29fb7a9e73cffe9cbc7c89089fd4616ead770dc1ad8e090a3dc46ba",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 3
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "94a1ca67a494d913b2c2728c82d3db829780bfc4b3e53617f82fc07d738bca85",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32630",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "94a1ca67a494d913b2c2728c82d3db829780bfc4b3e53617f82fc07d738bca85",
+  "featureCount": 3,
+  "sampleIds": [
+    "bf-sif-cadastrebf-current-parcelles:plan_cadastre_parcelles.1842704",
+    "bf-sif-cadastrebf-current-parcelles:plan_cadastre_parcelles.1842705",
+    "bf-sif-cadastrebf-current-parcelles:plan_cadastre_parcelles.1842706"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 2,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "sif.bf",
+      "method": "GET",
+      "startedAt": "2026-10-19T23:05:09.138Z",
+      "queryHash": "cd6023adccc2b3fae7ba8c26885bc56f30db2bf354ae4cb474a54b4206845a53",
+      "safeParamNames": [
+        "featureID",
+        "maxFeatures"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 875
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "sif.bf",
+      "method": "GET",
+      "startedAt": "2026-10-19T23:05:10.023Z",
+      "queryHash": "cd6023adccc2b3fae7ba8c26885bc56f30db2bf354ae4cb474a54b4206845a53",
+      "safeParamNames": [
+        "featureID",
+        "maxFeatures"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 168
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

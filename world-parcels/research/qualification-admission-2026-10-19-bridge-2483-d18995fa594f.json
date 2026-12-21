@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-19",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "2483",
+      "appCityId": "seweding",
+      "cityName": "Seweding",
+      "qualificationCityName": "Seweding",
+      "cityId": "wup2025:2483",
+      "countryCode": "ZA",
+      "country": "South Africa",
+      "sourceId": "za-mahikeng-landinformation-cadastre",
+      "appCenterLatLon": [
+        -25.8660980158163,
+        25.6094579612092
+      ],
+      "wupPointLatLon": [
+        -25.8660980158163,
+        25.6094579612092
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "09b1046dee66aa39dbf1d6abcec33a5db8b34138dee49a5a4e1fd4c5b4a4648e",
+        "evidenceOriginalSha256": "09b1046dee66aa39dbf1d6abcec33a5db8b34138dee49a5a4e1fd4c5b4a4648e",
+        "evidenceExportSha256": "09b1046dee66aa39dbf1d6abcec33a5db8b34138dee49a5a4e1fd4c5b4a4648e"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "c4f1dae2623194e6a3f6293d92259cf7a2586763467c9bc4d3dfd5272c9e2fd6",
+        "evidenceExportSha256": "df3955066dcf5434219cc79b1088d2b2f66d99372835ef7d71b13c92d6630f28",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "09b1046dee66aa39dbf1d6abcec33a5db8b34138dee49a5a4e1fd4c5b4a4648e",
+          "cacheSha256": "8c809a4dd4bee53bdae35d201d7411221bfdf92960ca23e2b00b1b5bc6cb44c3",
+          "qualificationSha256": "c4f1dae2623194e6a3f6293d92259cf7a2586763467c9bc4d3dfd5272c9e2fd6"
+        },
+        "featureCount": 2,
+        "sampleIds": [
+          "ZA-MAHIKENG-CADASTRE-N383T0IQ000000000097000000",
+          "ZA-MAHIKENG-CADASTRE-N383T0JO000000000302000001"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "c6ce6dd4610c14a3c37caf671e3b898bcb29e90821069ce86b4220ce490479fb",
+        "evidenceExportSha256": "78f63a0b528a2ce5b14920641c854aa68ff4c328415709549cf9a4756e128367",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32735",
+        "inputSha256": "8c809a4dd4bee53bdae35d201d7411221bfdf92960ca23e2b00b1b5bc6cb44c3",
+        "featureCount": 2,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "8c809a4dd4bee53bdae35d201d7411221bfdf92960ca23e2b00b1b5bc6cb44c3",
+        "evidenceOriginalSha256": "8c809a4dd4bee53bdae35d201d7411221bfdf92960ca23e2b00b1b5bc6cb44c3",
+        "evidenceExportSha256": "8c809a4dd4bee53bdae35d201d7411221bfdf92960ca23e2b00b1b5bc6cb44c3",
+        "featureCount": 2
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-19-bridge-2483-d18995fa594f/2483/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-19-bridge-2483-d18995fa594f/2483/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-19-bridge-2483-d18995fa594f/2483/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-19-bridge-2483-d18995fa594f/2483/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-19-bridge-2483-d18995fa594f/2483/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-19-bridge-2483-d18995fa594f/2483/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "78f63a0b528a2ce5b14920641c854aa68ff4c328415709549cf9a4756e128367",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "8c809a4dd4bee53bdae35d201d7411221bfdf92960ca23e2b00b1b5bc6cb44c3",
+        "metricCrs": "EPSG:32735",
+        "featureCount": 2,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "za-mahikeng-landinformation-cadastre",
+        "adapter": "arcgis",
+        "endpoint": "https://gis.mahikeng.gov.za/hosting/rest/services/LandInformation/Land_Information/MapServer/4",
+        "idField": "parcel_key",
+        "idFields": null,
+        "idPrefix": "ZA-MAHIKENG-CADASTRE-",
+        "metricSrid": 32735,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": {
+            "layer": [
+              "Farm"
+            ]
+          },
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "object-ids",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": false,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-19",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

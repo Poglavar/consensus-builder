@@ -157,11 +157,36 @@
         return dateFormatter(localeFor(options.lang), fmt).format(date);
     }
 
+    function separators(lang) {
+        const parts = numberFormatter(localeFor(lang), { minimumFractionDigits: 1 }).formatToParts(11111.5);
+        const of = type => (parts.find(p => p.type === type) || {}).value;
+        return { group: of('group') || ',', decimal: of('decimal') || '.' };
+    }
+
+    // The number a person typed, read by the UI language's own rules, the same ones numbers are
+    // shown with: "1.234,5" in Croatian and "1,234.5" in English are both 1234.5, and "2.500" is
+    // 2500 in Croatian, 2.5 in English. Spaces group digits too. Nothing is guessed: text that does
+    // not follow the language's rules is NaN (the caller refuses it), empty text is null, never 0.
+    function parseDecimal(text, options = {}) {
+        if (isFiniteNumber(text)) return text;
+        const raw = String(text === null || text === undefined ? '' : text).replace(/[\s\u00a0\u202f]/g, '');
+        if (!raw) return null;
+        const { group, decimal } = separators(options.lang);
+        const [whole, fraction, extra] = raw.split(decimal);
+        if (extra !== undefined) return NaN;
+        const groups = whole.split(group);
+        if (groups.length > 1 && (!groups[0] || groups[0].length > 3 || groups.slice(1).some(g => g.length !== 3))) return NaN;
+        const digits = groups.join('');
+        if (!/^\d*$/.test(digits) || !/^\d*$/.test(fraction || '') || !(digits || fraction)) return NaN;
+        return Number(`${digits || '0'}.${fraction || '0'}`);
+    }
+
     return Object.freeze({
         LOCALES,
         localeFor,
         currentLanguage,
         formatNumber,
+        parseDecimal,
         formatInteger,
         formatArea,
         formatLength,

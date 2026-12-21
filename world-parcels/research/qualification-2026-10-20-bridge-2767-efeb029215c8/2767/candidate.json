@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "description": "Initial parcel-availability-v1 qualification of reviewed bounded Singida candidate.",
+  "city": {
+    "code": "2767",
+    "name": "Singida",
+    "country": "United Republic of Tanzania",
+    "countryCode": "TZ",
+    "point": [
+      34.752503202644,
+      -4.82228125441536
+    ],
+    "currency": {
+      "locale": "sw-TZ",
+      "code": "TZS"
+    }
+  },
+  "descriptor": {
+    "id": "tz-eardhi-taspro-qualified-spatial-units",
+    "name": "Tanzania MLHHSD e-Ardhi / TASPRO qualified cadastral spatial units",
+    "adapter": "wfs",
+    "endpoint": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+    "featureType": "taspro:qualified_spatial_units",
+    "version": "1.0.0",
+    "idField": "uid",
+    "idType": "string",
+    "idPattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+    "idPrefix": "tz-eardhi-taspro-qualified-spatial-units/uid/",
+    "geometryField": "geom",
+    "requestProperties": true,
+    "outFields": [
+      "uid"
+    ],
+    "pageSize": 100,
+    "idBatchSize": 40,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "minRequestIntervalMs": 500,
+    "countryCode": "TZ",
+    "cityIds": [
+      "2767"
+    ],
+    "scope": "Bounded northwest Singida parcel cluster about 7.43 km from the unchanged queue point; discovery council context places the full observed parcels and queue point in the same provider council. Distributed urban coverage and municipal completeness are unestablished.",
+    "operator": "United Republic of Tanzania Ministry of Lands, Housing and Human Settlements Development (MLHHSD)",
+    "catalogueUrl": "https://eardhi.lands.go.tz/",
+    "attribution": "MLHHSD e-Ardhi / TASPRO",
+    "licenceNote": "Capabilities report Fees NONE and AccessConstraints NONE; explicit geometry redistribution and reuse licence remains unestablished.",
+    "defaultForCity": true,
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true,
+      "queryGeometry": true
+    },
+    "metricSrid": 32736,
+    "metricSridByCity": {
+      "2767": 32736
+    }
+  },
+  "sampleIds": [
+    "tz-eardhi-taspro-qualified-spatial-units/uid/06675f0b-c079-4bc5-a534-b04443dc6cdb",
+    "tz-eardhi-taspro-qualified-spatial-units/uid/2d490d03-34d6-47fe-8c8e-a7cd508b1cb4",
+    "tz-eardhi-taspro-qualified-spatial-units/uid/6a2b17a6-8345-4da8-a07b-1abaf902fe88"
+  ],
+  "metricEpsg": 32736,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "kind": "cadastral-parcels",
+    "evidence": [
+      "evidence/prior/prior-eardhi-home.html",
+      "evidence/prior/prior-eardhi-main.js",
+      "evidence/prior/prior-qualified-schema.xml",
+      "evidence/source-purpose.json"
+    ]
+  },
+  "alignmentEvidence": {
+    "file": "evidence/projection-evidence.json",
+    "sha256": "b260e4e583fc84d58d87521b4710e346ef009249d6d73091614325cb5af434fc"
+  },
+  "evidenceFiles": [
+    "evidence/prior-evidence-manifest.json",
+    "evidence/currency-provenance.json",
+    "evidence/source-purpose.json",
+    "evidence/projection-metadata.json",
+    "evidence/wire-sample.geojson"
+  ],
+  "followUps": [
+    "Native CRS, wire-axis and datum/operation/grid proof beyond observed WGS84 GeoJSON.",
+    "Current versus historical semantics and wider geometry validity, holes, overlaps and duplicates.",
+    "Provider pagination/completeness/transfer and rate behaviour beyond initial independent exact reads.",
+    "Broader bounded-city availability and final source/city binding; never infer citywide completeness.",
+    "Explicit reuse/redistribution licence and attribution terms before admission."
+  ]
+}

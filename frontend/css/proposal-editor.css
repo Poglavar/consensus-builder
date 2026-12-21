@@ -13,11 +13,12 @@
     min-width: 300px;
     overflow: hidden;
     color: var(--cb-text);
-    background: var(--cb-glass);
+    background: var(--cb-glass-sheet);
     border: 1px solid var(--cb-line-glass);
     border-radius: var(--cb-radius-lg);
     box-shadow: var(--cb-shadow-lg);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .proposal-editor-approval-status,
@@ -43,6 +44,12 @@
     color: var(--cb-danger-soft-ink);
     background: var(--cb-danger-soft);
     font-size: var(--cb-text-sm);
+}
+
+/* An apply error that carries its way forward (proposals/ground-rebase.js): the action sits under the text. */
+.proposal-map-action-error .btn-ground-rebase {
+    display: flex;
+    margin-top: 8px;
 }
 
 .proposal-editor-approval-list {
@@ -74,10 +81,70 @@
     overflow-wrap: anywhere;
 }
 
-.proposal-editor-approval-thresholds {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
+/* Agreement rules (proposals/approval-setup.js): the scheme's details, and custom tests as rows. */
+.approval-setup__rule {
+    margin: var(--cb-space-2) 0;
+    color: var(--cb-text-strong);
+    line-height: 1.45;
+}
+
+.approval-setup__regime {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cb-space-1);
+    margin: 0 0 var(--cb-space-2);
+    padding: var(--cb-space-2) var(--cb-space-3);
+    border: 1px solid var(--cb-line);
+    border-radius: var(--cb-radius-md);
+    background: var(--cb-surface-2);
+    font-size: var(--cb-text-sm);
+    line-height: 1.45;
+}
+
+.approval-setup__regime p,
+.approval-setup__allocation {
+    margin: 0;
+}
+
+.approval-setup__allocation {
+    padding-left: var(--cb-space-4);
+}
+
+.approval-setup__research {
+    background: var(--cb-warning-soft);
+    color: var(--cb-warning-soft-ink);
+}
+
+.approval-setup__sources,
+.approval-setup__caveat {
+    color: var(--cb-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.approval-setup__tests {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--cb-space-2);
+    margin-bottom: var(--cb-space-2);
+}
+
+.approval-setup__test {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cb-space-1);
+    width: 100%;
+}
+
+.approval-setup__test select,
+.approval-setup__test input {
+    min-width: 0;
+    font-size: var(--cb-text-sm);
+}
+
+.approval-setup__test input {
+    width: 5.5em;
 }
 
 .proposal-editor-shell.is-open {
@@ -320,7 +387,6 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: 9px;
     padding: 12px 16px 16px;
-    background: var(--cb-surface);
     border-top: 1px solid var(--cb-line);
 }
 
@@ -405,8 +471,7 @@ body.proposal-editor-open #proposal-details-panel.visible {
         font-size: var(--cb-text-lg);
     }
 
-    .proposal-editor-grid,
-    .proposal-editor-approval-thresholds {
+    .proposal-editor-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -453,17 +518,34 @@ body.proposal-editor-open #proposal-details-panel.visible {
     border: 0;
 }
 
+/* Two equal circles, never squeezed by their row (flex: none) and square by construction
+   (aspect-ratio), each with its mark drawn as strokes centred on the circle. */
 .road-edge-action {
     box-sizing: border-box;
     display: inline-flex;
+    flex: none;
     width: 16px;
-    height: 16px;
+    height: auto;
+    aspect-ratio: 1;
     align-items: center;
     justify-content: center;
-    line-height: 1;
-    font-size: 14px;
-    font-weight: 800;
+    border-radius: 50%;
     user-select: none;
+}
+
+.road-edge-action__glyph {
+    display: block;
+    width: 62%;
+    height: 62%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+.road-edge-bulldoze .road-edge-action__glyph {
+    transform: rotate(45deg);
 }
 
 .road-edge-add {
@@ -471,7 +553,6 @@ body.proposal-editor-open #proposal-details-panel.visible {
     color: var(--cb-success-soft-ink);
     background: var(--cb-success-soft);
     border: 2px solid var(--cb-success-hover);
-    border-radius: 50%;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
 }
 
@@ -494,7 +575,6 @@ body.proposal-editor-open #proposal-details-panel.visible {
     color: var(--cb-danger-soft-ink);
     background: var(--cb-danger-soft);
     border: 2px solid var(--cb-danger);
-    border-radius: 3px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
     opacity: 0.85;
 }
@@ -508,8 +588,6 @@ body.proposal-editor-open #proposal-details-panel.visible {
 @media (pointer: coarse) {
     .road-edge-action {
         width: 26px;
-        height: 26px;
-        font-size: 20px;
     }
 }
 

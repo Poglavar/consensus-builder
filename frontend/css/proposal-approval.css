@@ -53,6 +53,37 @@
     color: var(--cb-text-muted);
 }
 
+/* The named agreement scheme and the authority decisions its rules require. */
+.approval-card__regime {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cb-space-1) var(--cb-space-2);
+    margin: 0;
+}
+
+.approval-card__regime small {
+    flex-basis: 100%;
+    color: var(--cb-text-muted);
+}
+
+.approval-card__research {
+    background: var(--cb-warning-soft);
+    color: var(--cb-warning-soft-ink);
+}
+
+.approval-card__authorities {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cb-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.approval-card__authorities [data-approval-authority-state="approved"] { color: var(--cb-success-soft-ink); }
+.approval-card__authorities [data-approval-authority-state="pending"] { color: var(--cb-text-muted); }
+
 .approval-card__meter {
     display: flex;
     flex-direction: column;
@@ -108,6 +139,21 @@
 .approval-card__chain-line {
     margin: 0;
     font-weight: var(--cb-weight-medium);
+}
+
+/* "What each owner puts in and gets": one button per abstract owner, readable by anyone. */
+.approval-card__deals {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cb-space-1);
+    padding-top: var(--cb-space-2);
+    border-top: 1px solid var(--cb-line);
+}
+
+.approval-card__deals-title {
+    margin: 0;
+    color: var(--cb-text-muted);
+    font-size: var(--cb-text-sm);
 }
 
 .approval-card__you {
@@ -265,5 +311,10 @@
 
     .approval-card__actions .btn {
         flex: 1 1 100%;
+    }
+
+    /* Owner buttons are short labels: two to a row rather than one per line. */
+    .approval-card__deals .approval-card__actions .btn {
+        flex: 1 1 calc(50% - var(--cb-space-2));
     }
 }

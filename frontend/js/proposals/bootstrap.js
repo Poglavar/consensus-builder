@@ -50,7 +50,6 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof window !== 'undefined') {
-    window.showStructureProposalDialog = showStructureProposalDialog;
     window.handleProposalToolButton = handleProposalToolButton;
     window.selectLandUse = selectLandUse;
     window.onProposalLandUseChange = onProposalLandUseChange;
@@ -216,5 +215,6 @@ if (typeof window !== 'undefined') {
 
     window.formatProposalOfferValue = formatProposalOfferValue;
     window.handleProposalOfferInput = handleProposalOfferInput;
+    window.formatProposalOfferInput = formatProposalOfferInput;
     window.parseProposalOfferValue = parseProposalOfferValue;
 }

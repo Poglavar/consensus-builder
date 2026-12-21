@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "4158",
+    "id": "nzagi",
+    "name": "Nzagi",
+    "country": "Angola",
+    "countryCode": "AO",
+    "iso3": "AGO",
+    "point": [
+      21.364067681208,
+      -7.68899761064913
+    ],
+    "pointOrder": "longitude,latitude",
+    "currency": {
+      "locale": "pt-AO",
+      "code": "AOA"
+    }
+  },
+  "descriptor": {
+    "id": "ao-agt-lunda-norte-agt-layer-0",
+    "adapter": "arcgis",
+    "name": "ANGOLA_GGPEN Lunda Norte AGT property-registration parcels",
+    "endpoint": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Lunda_Norte_AGT_gdb/FeatureServer/0",
+    "idField": "ID_GGPEN",
+    "objectIdField": "OBJECTID",
+    "idPrefix": "AO-LUNDA-NORTE-AGT-",
+    "idType": "string",
+    "idPattern": "^[0-9a-f]{36}$",
+    "outFields": [
+      "OBJECTID",
+      "ID_GGPEN"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 500,
+    "idBatchSize": 80,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "countryCode": "AO",
+    "metricSrid": 32734,
+    "cityIds": [
+      "nzagi"
+    ],
+    "scope": "Bounded Nzagi fiscal/property-registration sample around the unchanged WUP locator. Citywide completeness, legal-title authority, currentness and survey accuracy are unverified.",
+    "catalogueUrl": "https://www.arcgis.com/sharing/rest/content/items/38daf097350942519bb7775e5daff7cc?f=pjson",
+    "licenceNote": "Anonymous public query access verified. Item licenseInfo and accessInformation are null. Reuse, redistribution and attribution terms remain second-pass follow-ups.",
+    "attribution": "ANGOLA_GGPEN — Lunda_Norte_AGT_gdb / Lunda_Norte_AGT layer 0; AGT property-registration context. Exact IGCA/AGT/GGPEN maintenance responsibilities are unverified.",
+    "defaultForCity": true,
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true,
+      "queryGeometry": true
+    }
+  },
+  "sampleIds": [
+    "AO-LUNDA-NORTE-AGT-10075e8c470969b4b9c4ff1e613456a9487a",
+    "AO-LUNDA-NORTE-AGT-1007a53330ef28770b6893d047a59f6229de",
+    "AO-LUNDA-NORTE-AGT-1007013e7053340d9230738693171d3be046"
+  ],
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "kind": "fiscal-property-registration",
+    "evidence": [
+      "evidence/source-purpose.json",
+      "evidence/source-metadata.json",
+      "evidence/publisher-item.json",
+      "evidence/government-purpose.html"
+    ],
+    "reason": "ANGOLA_GGPEN public Lunda_Norte_AGT polygon service schema identifies AGT registration, GGPEN polygon identity and inscription state. Government reporting connects GGPEN technology to AGT property-tax mapping. These are fiscal property-registration outlines; statutory legal boundary authority is unestablished."
+  },
+  "metricEpsg": 32734,
+  "cellSizeDegrees": 0.001,
+  "coverage": {
+    "scope": "bounded-sample",
+    "distributedAcrossCity": false,
+    "citywideCompleteness": false,
+    "bbox": [
+      21.354067681208,
+      -7.69899761064913,
+      21.374067681208,
+      -7.67899761064913
+    ],
+    "evidenceFile": "evidence/discovery-safe.geojson",
+    "evidenceSha256": "e5c39a2d1dd4af5329cba6139bb117b39e95d37540ec6612afcd5b0f885a4126",
+    "basis": "Three unchanged complete polygons from a capped discovery response near the exact city locator. exceededTransferLimit=true is not evidence of complete area coverage."
+  },
+  "provenance": {
+    "receiptCanonicalSha256": "b18923a5c3428ad67ae0a12a60bcc9578c4afd19047e0a7d8ca05e1479e4f095",
+    "cityIdentitySha256": "eb1a00ea2ef8cffbde21a18ac2645c66b81fba5ff8a1460b85c80e9aa02d85dc",
+    "currencyEvidenceFile": "evidence/currency-config.json",
+    "evidenceManifest": "evidence/input-evidence.json"
+  },
+  "followUps": [
+    "Independent native CRS, wire axes and transformation/datum/grid proof; no fitted offset or source geometry change is authorized.",
+    "Geometry validity, duplicate and overlap metrics are recorded without repair.",
+    "Area enumeration/paging and current/historic validity require second-pass review; initial exact reads do not imply currentness or citywide completeness.",
+    "New Nzagi production catalog/config/registry binding is proposed by this descriptor only; no activation is performed in this worker.",
+    "Public query access does not establish reuse/redistribution permission or cadastral legal-title authority."
+  ]
+}

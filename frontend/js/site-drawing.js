@@ -35,6 +35,7 @@
         server: null,
         serverError: null,
         serverPending: false,
+        structureBuildPending: false,
         serverSeq: 0,
         selectionIds: [],
         ground: null,
@@ -651,7 +652,7 @@
             complete: t('siteTool.coverage.complete', 'complete — the whole site lies on cadastral parcels'),
             partial: t('siteTool.coverage.partial', 'partial — part of the site is open ground (no parcel)'),
             none: t('siteTool.coverage.none', 'none — no parcels here; the whole site is open ground'),
-            unknown: t('siteTool.coverage.unknown', 'unknown — can\'t check parcels here')
+            unknown: t('siteTool.coverage.unknown', 'unknown — no cadastre on record here')
         };
         if (sum.coverage === 'partial' && sum.allOpen) {
             return `${prefix}: ${t('siteTool.coverage.partialAll', 'partial — the whole site is open ground: no parcel here, though the cadastre covers the area')}`;
@@ -729,7 +730,7 @@
         if (sum) {
             parts.push(`<p class="site-panel__coverage site-panel__coverage--${sum.coverage}">${escapeHtml(coverageText(sum))}</p>`);
             if (sum.openGround && sum.coverage !== 'none') {
-                parts.push(`<p class="site-panel__note">${escapeHtml(t('siteTool.binding.openGround', 'Hatched: open ground nobody can consent for; executing needs an authority\'s verdict.'))}</p>`);
+                parts.push(`<p class="site-panel__note">${escapeHtml(t('siteTool.binding.openGround', 'Hatched: open ground with no owner on record; executing needs an authority\'s verdict.'))}</p>`);
             }
         }
         const status = state.serverPending
@@ -738,7 +739,9 @@
                 ? t('siteTool.binding.serverFailed', 'Could not check with the server: {{reason}}', { reason: state.serverError })
                 : (state.server ? (state.server.coverage === 'none'
                     ? t('siteTool.binding.serverNoCadastre', 'Confirmed by the server: no cadastre covers this place.')
-                    : t('siteTool.binding.serverChecked', 'Checked against the full cadastre.'))
+                    : state.server.coverage === 'unknown'
+                        ? t('siteTool.binding.serverNoRecords', 'The server holds no cadastre for this place, so parcels and ownership are not established. The parcels on the map are only a preview.')
+                        : t('siteTool.binding.serverChecked', 'Checked against the full cadastre.'))
                     : t('siteTool.binding.previewOnly', 'Preview from the parcels loaded on the map.')));
         parts.push(`<p class="site-panel__status">${escapeHtml(status)}</p>`);
         return parts.join('');
@@ -1021,9 +1024,54 @@
         const context = siteContext();
         log(`build ${toolKey} on a ${Math.round(draftApi().siteAreaM2(state.site))} m² site (${(context.binding && context.binding.parcels.length) || 0} bound parcels, ${context.binding ? context.binding.source : 'no binding'})`);
         if (STRUCTURES.includes(toolKey)) {
+            if (state.structureBuildPending) return;
+            const restoreOptions = {
+                ring: state.ring.map(coordinate => coordinate.slice()),
+                selectionIds: context.selectionIds.slice(),
+                ground: state.ground
+            };
+            state.structureBuildPending = true;
+            // Release the SiteTool lock before creation: successful focus and the retained-draft
+            // path may synchronously open another map editor. Reacquire only if creation failed
+            // and no other editor has claimed the map in the meantime.
             teardown({ keepSynthetic: false });
-            Promise.resolve(win.instantCreateStructureFromSite(toolKey, context))
-                .catch(error => console.error('[SiteTool] structure creation failed', error));
+            const restoreSiteIfUnclaimed = () => {
+                if (isActive() || win.OnMapEditor?.isActive?.() || win.__mapEditLock?.isHeld?.()) return false;
+                try {
+                    const restored = start(restoreOptions);
+                    if (!restored) win.reportProposalDesignSaveFailure?.('proposalDrafts.errors.siteRestoreFailed');
+                    return restored;
+                }
+                catch (error) {
+                    console.warn('[SiteTool] could not restore the failed site design', error);
+                    win.reportProposalDesignSaveFailure?.('proposalDrafts.errors.siteRestoreFailed');
+                    return false;
+                }
+            };
+            if (typeof win.instantCreateStructureFromSite !== 'function') {
+                state.structureBuildPending = false;
+                if (typeof win.reportProposalDesignSaveFailure === 'function') {
+                    win.reportProposalDesignSaveFailure('proposalDrafts.design.unavailable');
+                } else notify(t('proposalDrafts.design.unavailable', 'This design editor is unavailable.'), 'error');
+                restoreSiteIfUnclaimed();
+                return;
+            }
+            let creation;
+            try { creation = win.instantCreateStructureFromSite(toolKey, context); }
+            catch (error) { creation = Promise.reject(error); }
+            Promise.resolve(creation)
+                .then(created => {
+                    state.structureBuildPending = false;
+                    if (!created) restoreSiteIfUnclaimed();
+                })
+                .catch(error => {
+                    state.structureBuildPending = false;
+                    if (typeof win.reportProposalDesignSaveFailure === 'function') {
+                        win.reportProposalDesignSaveFailure(error);
+                    } else notify(t('proposalDrafts.errors.designSaveFailed', 'Your changes could not be saved. Try again.'), 'error');
+                    console.error('[SiteTool] structure creation failed', error);
+                    restoreSiteIfUnclaimed();
+                });
             return;
         }
         if (toolKey === 'row' || toolKey === 'parcelBased') { enterPlots(toolKey); return; }

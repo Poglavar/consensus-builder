@@ -1,0 +1,80 @@
+{
+  "city": {
+    "code": "2264",
+    "name": "Shinyanga",
+    "point": [
+      33.4206960755592,
+      -3.66540303247698
+    ],
+    "countryCode": "TZ",
+    "currency": {
+      "locale": "sw-TZ",
+      "code": "TZS"
+    }
+  },
+  "descriptor": {
+    "id": "tz-eardhi-taspro-qualified-spatial-units",
+    "name": "Tanzania e-Ardhi TASPRO qualified cadastral spatial units — Shinyanga",
+    "adapter": "wfs",
+    "endpoint": "https://eardhi.lands.go.tz/map/geoserver/taspro/ows",
+    "featureType": "taspro:qualified_spatial_units",
+    "version": "2.0.0",
+    "idField": "uid",
+    "idType": "string",
+    "idPattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+    "idPrefix": "tz-eardhi-taspro-qualified-spatial-units/uid/",
+    "geometryField": "geom",
+    "requestProperties": true,
+    "outFields": [
+      "uid"
+    ],
+    "pageSize": 100,
+    "idBatchSize": 40,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "minRequestIntervalMs": 500,
+    "countryCode": "TZ",
+    "cityIds": [
+      "shinyanga"
+    ],
+    "metricSrid": 32736,
+    "scope": "Bounded Shinyanga Municipal Council qualified survey parcel availability; municipal completeness and current title status unestablished.",
+    "operator": "United Republic of Tanzania Ministry of Lands, Housing and Human Settlements Development / e-Ardhi TASPRO",
+    "catalogueUrl": "https://eardhi.lands.go.tz/",
+    "attribution": "MLHHSD e-Ardhi / TASPRO",
+    "licenceNote": "Anonymous public access; Fees NONE and AccessConstraints NONE do not establish redistribution rights. Explicit geometry reuse licence remains unverified.",
+    "defaultForCity": false,
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true,
+      "queryGeometry": true
+    }
+  },
+  "sampleIds": [
+    "tz-eardhi-taspro-qualified-spatial-units/uid/8c488e4d-fd85-4953-a9e9-330b5a3cd446",
+    "tz-eardhi-taspro-qualified-spatial-units/uid/437a7fa6-f5f6-4208-8ed9-281c64c6d747",
+    "tz-eardhi-taspro-qualified-spatial-units/uid/e8c8a7da-7a02-4eff-bbbc-9138847e5c08"
+  ],
+  "metricEpsg": 32736,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/source-purpose.json",
+      "evidence/source-metadata.json"
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/source-purpose.json",
+    "evidence/source-metadata.json",
+    "evidence/retained-safe-sample.geojson",
+    "evidence/currency-provenance.json"
+  ],
+  "qualificationFollowUps": [
+    "Current versus historic survey status, deleted/active field semantics, and native uid persistence across updates.",
+    "Independent native CRS, wire-axis, datum/operation/grid alignment proof; returned WGS84 geometry is preserved without offsets.",
+    "Full geometry validity/overlap review and city coverage. Initial qualification is not a citywide completeness claim.",
+    "Paging, bounds limits, explicit absence and production binding.",
+    "Geometry reuse licence and attribution confirmation before activation."
+  ]
+}

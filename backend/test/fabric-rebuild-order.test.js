@@ -91,6 +91,7 @@ describe('ProposalManager._rebuildPass — stable authored state', () => {
         const stateBeforeEachApply = [];
         const manager = {
             _resetDerivedFabric: vi.fn(),
+            _reconcileStructurePresentation: vi.fn(),
             applyProposal: vi.fn(async proposalId => {
                 stateBeforeEachApply.push(proposals.map(proposal => isApplied(proposal)));
                 const proposal = byId.get(String(proposalId));
@@ -108,6 +109,9 @@ describe('ProposalManager._rebuildPass — stable authored state', () => {
         const result = await manager._rebuildPass(proposals, { silent: true });
 
         expect(result).toEqual({ ok: true, applied: 3, failed: [], invalidated: [] });
+        expect(manager._reconcileStructurePresentation).toHaveBeenCalledWith(proposals, { silent: true });
+        expect(manager._reconcileStructurePresentation.mock.invocationCallOrder[0])
+            .toBeGreaterThan(manager.applyProposal.mock.invocationCallOrder.at(-1));
         expect(stateBeforeEachApply).toEqual([
             [true, true, true],
             [true, true, true],
@@ -138,6 +142,7 @@ describe('ProposalManager._rebuildPass — stable authored state', () => {
         const manager = {
             _lastApplyFailureByProposalId: new Map(),
             _resetDerivedFabric: vi.fn(),
+            _reconcileStructurePresentation: vi.fn(),
             applyProposal: vi.fn(async proposalId => {
                 if (proposalId === 'failed') return false;
                 beforeLater.push(proposals.map(item => isApplied(item)));
@@ -154,6 +159,7 @@ describe('ProposalManager._rebuildPass — stable authored state', () => {
         const result = await manager._rebuildPass(proposals, { silent: true });
 
         expect(result.failed.map(item => item.proposalId)).toEqual(['failed']);
+        expect(manager._reconcileStructurePresentation).not.toHaveBeenCalled();
         expect(beforeLater).toEqual([[true, true]]);
         expect(proposals.map(item => item.applied)).toEqual([true, true]);
         expect(proposals.map(item => item.appliedAt)).toEqual(['before-a', 'before-b']);
@@ -241,9 +247,9 @@ describe('ProposalManager.reapplyAppliedProposals — reload barrier', () => {
 
 // These harnesses stand in for `this`, so every collaborator applyProposal reaches for has to be on
 // them — adding one to the real object without adding it here is a TypeError, not a skipped step.
-// _collectAppliedAlternativesForExplicitApply is borrowed rather than stubbed: with no
-// collectAppliedProposalAlternatives global installed it returns [], which is exactly these tests'
-// premise (no alternative is standing), and borrowing keeps that premise honest if the guard changes.
+// _collectAppliedAlternativesForExplicitApply is borrowed rather than stubbed: these harnesses hold
+// no applied rival (claims.js appliedRivals), which is exactly these tests' premise, and borrowing
+// keeps that premise honest if the guard changes.
 // Applying from the proposal list used to run the WHOLE-PLAN rebuild just to materialise one
 // record — 13 s on a 112-road plan. It now derives only the ground whose take set changed, exactly
 // like a create or an edit. None of these harnesses carries `rebuildAppliedFabric`, so a fallback
@@ -268,6 +274,8 @@ describe('ProposalManager.applyProposal — canonical external mutation', () => 
             }),
             _refreshUIAfterProposalChange: vi.fn(),
             _collectAppliedAlternativesForExplicitApply: ProposalManager._collectAppliedAlternativesForExplicitApply,
+            _standDownAppliedRivals: ProposalManager._standDownAppliedRivals,
+            _reportStoodDownRivals: ProposalManager._reportStoodDownRivals,
             applyProposal: ProposalManager.applyProposal
         };
 
@@ -300,6 +308,8 @@ describe('ProposalManager.applyProposal — canonical external mutation', () => 
             }),
             _refreshUIAfterProposalChange() {},
             _collectAppliedAlternativesForExplicitApply: ProposalManager._collectAppliedAlternativesForExplicitApply,
+            _standDownAppliedRivals: ProposalManager._standDownAppliedRivals,
+            _reportStoodDownRivals: ProposalManager._reportStoodDownRivals,
             applyProposal: ProposalManager.applyProposal
         };
 
@@ -326,6 +336,8 @@ describe('ProposalManager.applyProposal — canonical external mutation', () => 
             deriveForNewProposal: vi.fn(async () => null),
             _refreshUIAfterProposalChange: vi.fn(),
             _collectAppliedAlternativesForExplicitApply: ProposalManager._collectAppliedAlternativesForExplicitApply,
+            _standDownAppliedRivals: ProposalManager._standDownAppliedRivals,
+            _reportStoodDownRivals: ProposalManager._reportStoodDownRivals,
             applyProposal: ProposalManager.applyProposal
         };
 

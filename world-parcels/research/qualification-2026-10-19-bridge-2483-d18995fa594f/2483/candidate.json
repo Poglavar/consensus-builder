@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "2483",
+    "name": "Seweding",
+    "country": "South Africa",
+    "countryCode": "ZA",
+    "iso3": "ZAF",
+    "locId": 710,
+    "point": [
+      25.6094579612092,
+      -25.8660980158163
+    ],
+    "pointOrder": "longitude,latitude",
+    "queueRank": 777,
+    "globalRank": 4175,
+    "population2025": 145930,
+    "population2025k": 145.93,
+    "currency": {
+      "locale": "en-ZA",
+      "code": "ZAR"
+    }
+  },
+  "descriptor": {
+    "id": "za-mahikeng-landinformation-cadastre",
+    "adapter": "arcgis",
+    "endpoint": "https://gis.mahikeng.gov.za/hosting/rest/services/LandInformation/Land_Information/MapServer/4",
+    "name": "Mahikeng LandInformation Cadastre — Farm parcels",
+    "operator": "Mahikeng Local Municipality",
+    "countryCode": "ZA",
+    "catalogueUrl": "https://gis.mahikeng.gov.za/hosting/rest/services/LandInformation/Land_Information/MapServer/4",
+    "attribution": "Mahikeng Local Municipality · LandInformation Cadastre · Farm parcels",
+    "cityIds": [
+      "seweding"
+    ],
+    "defaultForCity": false,
+    "idPrefix": "ZA-MAHIKENG-CADASTRE-",
+    "idField": "parcel_key",
+    "idType": "string",
+    "idPattern": "^[A-Z0-9]{26}$",
+    "objectIdField": "ESRI_OID",
+    "outFields": [
+      "ESRI_OID",
+      "parcel_key",
+      "layer"
+    ],
+    "attributeFilters": {
+      "layer": [
+        "Farm"
+      ]
+    },
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 500,
+    "idBatchSize": 80,
+    "maxFeatures": 2000,
+    "maxBboxKm2": 25,
+    "timeoutMs": 30000,
+    "metricSrid": 32735,
+    "nativeCrs": "EPSG:4148",
+    "responseCrs": "EPSG:4326",
+    "coordinateOrder": "longitude,latitude",
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true
+    },
+    "scope": "Farm class only; bounded native-ID availability, not urban erf or citywide completeness.",
+    "identityPolicy": "Native parcel_key in the municipal namespace; ESRI_OID is transport only. Exact duplicate native IDs may collapse only if unchanged geometry agrees. Preserve full Polygon/MultiPolygon geometry and genuine overlaps.",
+    "licenceNote": "Public anonymous government map access. Explicit vector redistribution/reuse licence and attribution requirements remain unverified."
+  },
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-classification.json",
+      "evidence/mahikeng-layer-4.json",
+      "evidence/mahikeng-root.json",
+      "evidence/csg-official-layer-3.json"
+    ]
+  },
+  "sampleIds": [
+    "ZA-MAHIKENG-CADASTRE-N383T0IQ000000000097000000",
+    "ZA-MAHIKENG-CADASTRE-N383T0JO000000000302000001"
+  ],
+  "metricEpsg": 32735,
+  "cellSizeDegrees": 0.001,
+  "provenance": {
+    "receiptCanonicalSha256": "f03179237947495ab8fa170781e0121efb432dd0abbbefe274f0426e1fbc02b2",
+    "cityIdentitySha256": "60a963f1a555f4653972074b872dd3c8b71de3d95a47696f9b9521260e46bec0",
+    "currencyEvidence": "evidence/currency-provenance.json"
+  },
+  "followUps": [
+    "EPSG:4148 source metadata and EPSG:4326 response request observed; datum operation, grid and native wire-axis proof remain unverified. No offset fitted or geometry changed.",
+    "World-like municipal display extent is unreliable; bounded farm presence does not establish citywide completeness or urban erf availability.",
+    "Current/historic status, update cadence, broader geometry quality, overlap semantics, paging, absence and binding remain second-pass checks.",
+    "Explicit parcel-vector reuse licence and required attribution remain unverified. CSG describes surveyed/approved farm portions, not necessarily registered."
+  ]
+}

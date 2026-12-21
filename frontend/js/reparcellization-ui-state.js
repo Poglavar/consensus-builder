@@ -7,7 +7,7 @@
         if (input.active !== true || input.editable || input.repeat) return null;
         if (input.ctrlKey || input.metaKey || input.altKey) return null;
         const key = String(input.key || '').toLowerCase();
-        if (key === 'f') return 'finish';
+        if (key === 'f' || key === 'enter') return 'finish';
         if (key === 'c') return 'cancel';
         if (key === 'u') return 'undo';
         return null;
@@ -137,7 +137,17 @@
         return `<span class="newplot-owner"><span class="legend-color" style="${swatchStyle}"></span>${esc(owner.displayName || unassignedLabel || 'Unassigned')}</span>`;
     }
 
+    // The owners a plot can be assigned to, by owner key: a plan that already gives public land a
+    // share lists it among its owners, and appending it again showed it twice.
+    function assignableOwnerChoices(owners, publicOwner) {
+        const choices = new Map();
+        for (const owner of owners || []) if (!choices.has(owner.ownerKey)) choices.set(owner.ownerKey, owner);
+        if (publicOwner && !choices.has(publicOwner.ownerKey)) choices.set(publicOwner.ownerKey, publicOwner);
+        return [...choices.values()];
+    }
+
     const api = {
+        assignableOwnerChoices,
         resolveDrawShortcut, resolveOwnerDisplayName, resolveOwnerLabel, genericOwnerKind,
         normalizePlotOwners, plotIsAssigned, readjustmentInputFeatures,
         safePlanColor, ownerLegendCellHtml, cashOfferInputHtml, newPlotOwnerHtml

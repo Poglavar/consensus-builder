@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "inputSha256": "f4215e182f5fa4322388a6db0639b8d577fc7b2269bf1ba40c6406ccb02e358c",
+  "sourceCrs": "EPSG:4326",
+  "metricCrs": "EPSG:32636",
+  "method": "Shapely/GEOS validity, equality and STRtree candidate-pair intersections after pyproj transform; source geometry is never repaired, clipped or unioned.",
+  "featureCount": 5,
+  "validFeatureCount": 0,
+  "perFeature": [
+    {
+      "id": "11",
+      "geometrySha256": null,
+      "boundsMetric": null,
+      "areaM2": null,
+      "invalidReasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "1361",
+      "geometrySha256": null,
+      "boundsMetric": null,
+      "areaM2": null,
+      "invalidReasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "1380",
+      "geometrySha256": null,
+      "boundsMetric": null,
+      "areaM2": null,
+      "invalidReasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "1573",
+      "geometrySha256": null,
+      "boundsMetric": null,
+      "areaM2": null,
+      "invalidReasons": [
+        "coordinates must be two-dimensional",
+        "Ring Self-intersection[34.7515623937356 0.272245550514811]"
+      ]
+    },
+    {
+      "id": "9",
+      "geometrySha256": null,
+      "boundsMetric": null,
+      "areaM2": null,
+      "invalidReasons": [
+        "coordinates must be two-dimensional"
+      ]
+    }
+  ],
+  "invalidCount": 5,
+  "invalid": [
+    {
+      "id": "11",
+      "reasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "1361",
+      "reasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "1380",
+      "reasons": [
+        "coordinates must be two-dimensional"
+      ]
+    },
+    {
+      "id": "1573",
+      "reasons": [
+        "coordinates must be two-dimensional",
+        "Ring Self-intersection[34.7515623937356 0.272245550514811]"
+      ]
+    },
+    {
+      "id": "9",
+      "reasons": [
+        "coordinates must be two-dimensional"
+      ]
+    }
+  ],
+  "duplicateIdCount": 0,
+  "duplicateIds": [],
+  "conflictingSameIdGeometryCount": 0,
+  "conflictingSameIdGeometry": [],
+  "exactGeometryDuplicateCount": 0,
+  "exactGeometryDuplicates": [],
+  "overlapThresholdM2": 0.01,
+  "overlapPairCount": 0,
+  "totalMaterialOverlapM2": 0,
+  "maxMaterialOverlapM2": 0,
+  "maxOverlapFractionOfSmaller": 0,
+  "overlaps": [],
+  "subthresholdPositiveIntersectionPairCount": 0,
+  "subthresholdPositiveIntersectionTotalM2": 0,
+  "subthresholdPositiveIntersections": [],
+  "operationErrorCount": 0,
+  "operationErrors": [],
+  "geometryChangedOrRepaired": false,
+  "geometryPass": false
+}

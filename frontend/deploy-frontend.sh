@@ -11,7 +11,7 @@
 set -euo pipefail
 
 # ---- Configuration ----
-SSH_HOST="${SSH_HOST:-do}"
+SSH_HOST="${SSH_HOST:-prod-de}"
 BRANCH="${BRANCH:-main}"
 REPO_URL='https://github.com/Poglavar/consensus-builder.git'   # HTTPS: no server deploy key needed
 REMOTE_REPO='/opt/consensus-builder'                           # server-side clone (deploy-only)
@@ -40,7 +40,7 @@ if [ -f "$SCRIPT_DIR/.deploy-build-counter" ] && grep -Eq '^[0-9]+$' "$SCRIPT_DI
 fi
 
 python3 "$SCRIPT_DIR/../scripts/build-carto-config.py" --env "${CARTO_ENV_FILE:-$SCRIPT_DIR/../.env}" --out "$SCRIPT_DIR/carto-config.js"
-python3 "$SCRIPT_DIR/../scripts/build-solana-rpc-config.py" --env "${SOLANA_ENV_FILE:-$SCRIPT_DIR/../backend/.env}" --out "$SCRIPT_DIR/rpc-config.js"
+python3 "$SCRIPT_DIR/../scripts/build-rpc-config.py" --env "${SOLANA_ENV_FILE:-$SCRIPT_DIR/../backend/.env}" --out "$SCRIPT_DIR/rpc-config.js"
 
 # ---- SSH connectivity ----
 echo -e "${YELLOW}🔍 Testing SSH connection...${NC}"
@@ -129,6 +129,18 @@ fi
 # Sync frontend/ -> docroot (server-local rsync). Keep dev/deploy artefacts out of the docroot.
 # HMLR routing releases are published by the separate metadata job and must survive frontend deploys.
 mkdir -p "$DOCROOT"
+# Two passes so HTML lands last. nginx serves ?build=deploy-N assets as immutable for a year
+# (backend/nginx/urbangametheory.xyz.nginx.conf); if the new index.html went live before the new
+# scripts, a visitor could fetch an OLD script under the NEW build URL and keep it for a year.
+# Pass 1 adds every changed non-HTML file without deleting anything (old pages still find their
+# files); pass 2 swaps in the HTML and deletes leftovers.
+rsync -a \
+    --exclude='*.html' \
+    --exclude='.git' --exclude='.gitignore' --exclude='node_modules' --exclude='.DS_Store' \
+    --exclude='/data/hmlr/' \
+    --exclude='deploy-frontend.sh' --exclude='rollback-frontend.sh' \
+    --exclude='Dockerfile' --exclude='.env' --exclude='.deploy-build-counter' \
+    "$STAGING_DIR/" "$DOCROOT/"
 rsync -a --delete \
     --exclude='.git' --exclude='.gitignore' --exclude='node_modules' --exclude='.DS_Store' \
     --exclude='/data/hmlr/' \

@@ -2,7 +2,10 @@
 
 /* Shared style for all info panels */
 .info-panel {
-    background: var(--cb-glass);
+    /* A little of the map shows through every panel (user rule 2026-10-17). */
+    background: var(--cb-glass-sheet);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     color: var(--cb-text);
     border-radius: var(--cb-radius-lg);
     box-shadow: var(--cb-shadow-sm);
@@ -28,6 +31,16 @@
 :root {
     --right-dock-width: 400px;
     --right-dock-gap: 10px;
+    /* Where the dock's panels end. On a map wide enough for the bottom pills to sit clear of the
+       column (pills recentre in the map left of it, css/map-shell.css) the panels run down to the
+       screen's bottom-right corner; on a narrower one they stop above the pills. */
+    --right-dock-bottom: var(--map-shell-bottom-clearance);
+}
+
+@media (min-width: 900px) {
+    :root {
+        --right-dock-bottom: var(--right-dock-gap);
+    }
 }
 
 .right-dock-panel {
@@ -161,7 +174,7 @@ from .right-dock-panel — do not re-declare one here.
 */
 #parcel-info-panel {
     position: absolute;
-    bottom: var(--map-shell-bottom-clearance);
+    bottom: var(--right-dock-bottom);
     right: 10px;
     height: 50vh;
     max-height: 50vh;
@@ -176,12 +189,6 @@ from .right-dock-panel — do not re-declare one here.
 #parcel-info-panel.visible {
     display: flex;
     flex-direction: column;
-}
-
-/* Opaque: see-through, the lower-left 3D/2D/Photo/cadastre buttons and the Leaflet attribution
-   (both on the map-chrome rung, under this panel's) showed through and read as if on top of it. */
-#parcel-info-panel.info-panel {
-    background: var(--cb-surface);
 }
 
 /* Credits occupy the lower left. Right-hand panels end just above the navigation row. */
@@ -219,33 +226,68 @@ Road info panel sits in the bottom right corner of the map. Its width comes from
 shared with every other right-hand panel. It used to size to its own content because pinning a width
 clipped the right-hand values in Croatian/Spanish (labels run ~30-40px longer than English) — that is
 handled properly now by .road-metrics-grid, where the label wraps and the value never shrinks, so a
-fixed width costs a taller row rather than a cut-off number. Its height is FIXED: the metrics
-change with every point drawn (a value that wraps its label adds a line), and a panel sized to them
-grew and climbed the map as the road was drawn. Tall enough for the drawing metrics down to Cost and
-Total Estimated Acquiring Difficulty, capped by the dock's column; what goes past it scrolls. On a
-phone the dock sheet's height applies (.right-dock-panel).
+fixed width costs a taller row rather than a cut-off number. Its height FITS ITS CONTENT (2026-10-16:
+a fixed 34rem left a blank third under the metrics): anchored to the bottom, a value that wraps its
+label raises the top edge by one line, and the dock's column caps it; what goes past it scrolls. On
+a phone it is the bottom sheet, up to half the screen (the phone block at the end of this file).
 */
 #road-info-panel {
     position: absolute;
-    bottom: var(--map-shell-bottom-clearance);
+    bottom: var(--right-dock-bottom);
     right: 10px;
-    height: min(34rem, calc(100% - var(--map-shell-top-clearance) - var(--map-shell-bottom-clearance)));
-    overflow-y: auto;
+    height: auto;
+    max-height: calc(100% - var(--map-shell-top-clearance) - var(--right-dock-bottom));
+    /* A column: header, tools, the metrics (which scroll) and the Undo · Finish · Cancel row,
+       which therefore never scrolls out of reach. */
+    overflow: hidden;
     display: none;
     border-radius: 12px;
     box-sizing: border-box;
-    padding: 15px 10px;
+    padding: 12px 10px;
 }
 
 #road-info-panel.visible {
-    display: block;
+    display: flex;
+    flex-direction: column;
+}
+
+#road-info-panel > * {
+    flex-shrink: 0;
+}
+
+#road-info-panel > .road-metrics-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* Undo · Finish · Cancel: the panel's last row, three equal buttons under a rule. */
+#road-info-panel .road-panel-controls {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--cb-line);
+}
+
+#road-info-panel .road-panel-controls[hidden] {
+    display: none;
+}
+
+#road-drawing-controls > .cb-actions {
+    display: flex;
+    gap: 8px;
+}
+
+#road-drawing-controls > .cb-actions > .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
 }
 
 #road-info-panel h3 {
     margin: 0 0 10px 0;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--cb-line);
-    font-size: 16px;
+    font-size: var(--cb-text-lg);
     color: var(--cb-text);
     display: flex;
     align-items: center;
@@ -285,6 +327,26 @@ phone the dock sheet's height applies (.right-dock-panel).
     margin: 0;
     padding: 0;
     border-bottom: none;
+}
+
+/* The tools row under the header (Cross-section · width, Import…): two equal buttons sharing one
+   row, the way the metric boxes pair up below them. */
+#road-info-panel .road-panel-tools {
+    margin: 0 0 10px 0;
+    /* Equal heights: a label that wraps to two lines must not leave its neighbour shorter. */
+    align-items: stretch;
+}
+
+#road-info-panel .road-panel-tools .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    /* Icon, label and width wrap as whole words onto a second centred line when the column is
+       too narrow for "Edit cross-section · 7.5 m" on one. */
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    font-size: var(--cb-text-sm);
 }
 
 /* Build palette (js/parcels/ui/proposal-actions.js): everything creatable on the selected
@@ -345,6 +407,12 @@ phone the dock sheet's height applies (.right-dock-panel).
     margin-bottom: 2px;
 }
 
+/* In the metric boxes the label sits beside its value; the 2px under it made a wrapped label's
+   box 2px taller than the fixed two-line height (css/utilities.css .road-metrics-grid). */
+#road-info-panel .road-metrics-grid .metric-group > .metric-label {
+    margin-bottom: 0;
+}
+
 #road-info-panel .metric-label.has-tooltip {
     text-decoration: underline;
     text-decoration-style: dashed;
@@ -391,12 +459,12 @@ phone the dock sheet's height applies (.right-dock-panel).
     padding-bottom: 0;
 }
 
-/* Ensure undo/finish buttons split the row evenly on small screens */
-#road-drawing-controls > div > .btn {
-    flex: 1 1 0;
-    margin: 0;
-    min-width: 0; /* allow shrinking in tight containers */
+#road-info-panel.is-minimized .road-panel-controls {
+    margin-top: 8px;
+    padding-top: 0;
+    border-top: none;
 }
+
 
 /* Parcel info panel now uses .panel-header structure */
 
@@ -421,6 +489,28 @@ phone the dock sheet's height applies (.right-dock-panel).
     border-radius: var(--cb-radius-sm);
     padding: var(--cb-space-2);
     box-sizing: border-box;
+}
+
+/* Desktop: the panel's text is chrome-sized (--cb-text-base), not the page's 16px, and the fact
+   boxes pad one step less (user 2026-10-16: the parcel panel read a size larger than the proposal
+   card above it). Phones keep the inherited touch size. */
+@media (min-width: 768px) {
+    #parcel-info-panel .panel-body {
+        font-size: var(--cb-text-base);
+    }
+
+    #parcel-info-panel .parcel-metric-row .metric-group {
+        padding: 6px var(--cb-space-2);
+    }
+
+    #parcel-info-panel .parcel-tabs .cb-tab {
+        font-size: var(--cb-text-md);
+    }
+
+    /* The road panel's metric boxes at the same chrome size (their two-line height is in em). */
+    #road-info-panel .road-metrics-grid {
+        font-size: var(--cb-text-base);
+    }
 }
 
 #parcel-info-panel .metric-label {
@@ -1415,7 +1505,7 @@ phone the dock sheet's height applies (.right-dock-panel).
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 5px 20px;
+    padding: 6px 14px;
     border-bottom: 1px solid var(--cb-line);
     background: var(--cb-surface-2);
     border-radius: 8px 8px 0 0;
@@ -1431,7 +1521,7 @@ phone the dock sheet's height applies (.right-dock-panel).
 
 .panel-header h3 {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: var(--cb-text-lg);
     font-weight: 600;
     color: var(--cb-text);
 }
@@ -1507,10 +1597,60 @@ phone the dock sheet's height applies (.right-dock-panel).
         height: min(50vh, calc(100dvh - var(--map-shell-top-clearance) - 20px - min(var(--mobile-dock-sheet-height, 66dvh), 100dvh - var(--map-shell-top-clearance) - var(--map-shell-bottom-clearance) - 8px)));
     }
     
-    /* Width and the half-screen cap come from .right-dock-panel; only the scroll behaviour is
-       specific to this panel. */
-    #road-info-panel {
-        overflow-y: auto;
+    /* The road panel is the phone's bottom block while a road is drawn: full width, on the
+       screen's bottom edge (the navigation bar stands down while drawing, css/map-shell.css), as
+       tall as its content and never more than half the screen, its own Undo / Finish / Cancel row
+       last. It collapses to its header and that row from the minimise circle, so it has no drag
+       handle. The mode strip hangs from the top-left on phones (css/map.css), so nothing on the
+       left needs clearing. */
+    #map-container #road-info-panel {
+        bottom: 0;
+        width: auto;
+        max-width: none;
+        height: auto;
+        max-height: 50dvh;
+        border-radius: 12px 12px 0 0;
+    }
+
+    #road-info-panel .mobile-dock-sheet-handle {
+        display: none;
+    }
+
+    /* A shorter header with smaller margins, so the half-screen sheet shows more metrics. */
+    #map-container #road-info-panel {
+        padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    #road-info-panel .road-panel-controls {
+        margin-top: 8px;
+        padding-top: 8px;
+    }
+
+    #road-info-panel .road-panel-header {
+        gap: 6px;
+        margin-bottom: 6px;
+        padding-bottom: 6px;
+    }
+
+    #road-info-panel .road-panel-header h3 {
+        font-size: 15px;
+    }
+
+    #road-info-panel .road-panel-actions .close-circle-btn--lg {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        min-height: 34px;
+        font-size: 17px;
+    }
+
+    #road-info-panel .road-panel-tools {
+        margin-bottom: 6px;
+    }
+
+    #road-info-panel .road-metrics-grid {
+        gap: 6px;
+        margin-top: 0;
     }
 
     #block-info-panel {

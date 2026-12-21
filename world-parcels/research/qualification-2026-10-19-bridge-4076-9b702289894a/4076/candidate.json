@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "4076",
+    "id": "ga_rankuwa",
+    "name": "Ga-Rankuwa",
+    "country": "South Africa",
+    "countryCode": "ZA",
+    "point": [
+      27.9690664592921,
+      -25.6024894237392
+    ],
+    "currency": {
+      "locale": "en-ZA",
+      "code": "ZAR"
+    }
+  },
+  "descriptor": {
+    "id": "za-csg-property-viewer-erven",
+    "adapter": "arcgis",
+    "endpoint": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "name": "Chief Surveyor-General Property Viewer Erven",
+    "operator": "Chief Surveyor-General, South Africa",
+    "countryCode": "ZA",
+    "catalogueUrl": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "attribution": "Chief Surveyor-General · Property Viewer Erven · adapted",
+    "idPrefix": "ZA-CSG-PV-ERVEN-",
+    "idField": "PRCL_KEY",
+    "objectIdField": "OBJECTID",
+    "idType": "string",
+    "idPattern": "^[A-Z0-9]{26}$",
+    "identityKind": "native-key-geometry-sha256-v1",
+    "outFields": [
+      "OBJECTID",
+      "PRCL_KEY"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 500,
+    "idBatchSize": 80,
+    "maxFeatures": 2000,
+    "maxBboxKm2": 2,
+    "metricSrid": 32735,
+    "cityIds": [
+      "ga_rankuwa"
+    ],
+    "defaultForCity": true,
+    "scope": "Bounded eastern Ga-Rankuwa Unit 5 surveyed and approved Erven samples only, about 3.2 km east of the unchanged queue locator. No citywide coverage, legal registration, current-ground status or survey accuracy is established.",
+    "licenceNote": "Public anonymous access; explicit parcel-geometry redistribution licence remains unestablished.",
+    "nativeCrs": "EPSG:4148",
+    "responseCrs": "EPSG:4326",
+    "coordinateOrder": "longitude,latitude",
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true
+    },
+    "timeoutMs": 25000
+  },
+  "sampleIds": [
+    "ZA-CSG-PV-ERVEN-GTSHT0JR067800006453000000-1942af57609e618b331799e1a5f0adf944fb6c807288df934a150b53f2ccd834",
+    "ZA-CSG-PV-ERVEN-GTSHT0JR067800006380000000-10fcafd19414f04e2dc37d7169f8f1ae256951943ede1ccc93aadc6f44707f5e",
+    "ZA-CSG-PV-ERVEN-GTSHT0JR067800006379000000-dcbf73e49f11822c238e277594bfde16b6ceaec67612d1a939a81590dc4864e9"
+  ],
+  "metricEpsg": 32735,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/source-purpose.json"
+    ],
+    "reason": "First-party Erven layer describes surveyed and approved urban parcels, not necessarily registered."
+  },
+  "coverage": {
+    "scope": "bounded-sample",
+    "bbox": [
+      28.000066,
+      -25.603489,
+      28.002066,
+      -25.601489
+    ],
+    "featureCount": 3,
+    "distributedAcrossCity": false,
+    "completeness": "Unestablished; eastern Unit 5 samples only. Queue locator remains unchanged."
+  },
+  "evidenceFiles": [
+    "evidence/source-metadata.json",
+    "evidence/source-purpose.json",
+    "evidence/sample-response.geojson",
+    "evidence/discovery-sample.geojson",
+    "evidence/discovery-comparison.json",
+    "evidence/preparation-requests.json",
+    "evidence/catalog-descriptor.json",
+    "evidence/currency-provenance.json",
+    "evidence/currency-config-excerpt.txt"
+  ],
+  "followUps": [
+    "Native CRS wire axes, datum transformation operation and grid proof; no fitted offsets.",
+    "Geometry validity, overlaps, holes and multipart behavior beyond the retained sample.",
+    "Area enumeration, paging limits, explicit absence and actual urban coverage; no citywide completeness.",
+    "LSTATUS/WSTATUS semantics, currentness, public redistribution licence, attribution conditions and source change risk.",
+    "Production city binding and parcel-act binding remain second-pass work."
+  ]
+}

@@ -72,6 +72,8 @@ function buildOwnerAcceptanceSectionHtml(proposal, parcelId, options = {}) {
     if (window.CantonMode && typeof window.CantonMode.isActive === 'function' && window.CantonMode.isActive()) {
         return '';
     }
+    // A community vote asks residents, through its organiser: owners have nothing to accept.
+    if (window.ProposalKind?.isCommunityVote(proposal)) return '';
     const proposalId = proposal && proposal.proposalId ? proposal.proposalId : '';
     const acceptanceState = getProposalOwnerAcceptanceState(proposal, parcelId, options);
     const entries = acceptanceState.entries || [];
@@ -217,9 +219,9 @@ function buildOwnerAcceptanceSectionHtml(proposal, parcelId, options = {}) {
             </div>`;
     }
 
-    const cashReview = proposalRequiresDealConsent(proposal) && (!firstParcel || firstParcel === parcelKey)
-        ? buildReadjustmentCashReviewHtml(proposal) : '';
-    return `${cashReview}<div class="${compact}">${recipientRowHtml}${rowsHtml}</div>`;
+    // A readjustment's money schedule covers the whole agreement, so the details panel shows it once
+    // under Land & ownership rather than inside the first parcel's owner rows.
+    return `<div class="${compact}">${recipientRowHtml}${rowsHtml}</div>`;
 }
 
 function buildReadjustmentCashReviewHtml(proposal) {
@@ -245,7 +247,12 @@ function buildReadjustmentCashReviewHtml(proposal) {
     const amountText = cents => (cents < 0
         ? t('panel.proposal.acceptance.moneyPays', 'pays in {{amount}}', { amount: money(-cents) })
         : t('panel.proposal.acceptance.moneyReceives', 'receives {{amount}}', { amount: money(cents) }));
-    const rows = deal.ledger.filter(owner => !owner.noOwner).map(owner => {
+    // Owners in label order (A, B, C…), then any recipient outside the ownership snapshot.
+    const outside = id => (rights?.ready && !rights.ownerIds.includes(id) ? 1 : 0);
+    const rows = deal.ledger.filter(owner => !owner.noOwner)
+        .sort((a, b) => outside(a.ownerKey) - outside(b.ownerKey)
+            || String(labels.get(a.ownerKey) || a.ownerKey).localeCompare(String(labels.get(b.ownerKey) || b.ownerKey), undefined, { numeric: true }))
+        .map(owner => {
         const net = owner.cashCents - (owner.payCents || 0);
         return `<li data-money-owner="${escapeHtml(owner.ownerKey)}" data-money-direction="${net < 0 ? 'pays' : 'receives'}">
         <span>${escapeHtml(String(labels.get(owner.ownerKey) || owner.ownerKey))}</span>
@@ -264,6 +271,7 @@ function buildReadjustmentCashReviewHtml(proposal) {
 }
 
 function buildParcelAcceptanceStatusHtml(proposal) {
+    if (window.ProposalKind?.isCommunityVote(proposal)) return '';
     refreshProposalAcceptanceValidity(proposal);
     const tProposalUI = getProposalI18nHelper();
     const parcelIds = Array.isArray(proposal?.cadastreParcelIds) ? proposal.cadastreParcelIds : [];
@@ -614,6 +622,106 @@ async function autoApplyExecutedProposalToMap(proposal) {
     }
 }
 
+function proposalApplyFailureReason(proposalId, error = null) {
+    try {
+        const manager = typeof ProposalManager === 'undefined' ? null : ProposalManager;
+        const info = manager?.getLastApplyFailureInfo?.(proposalId);
+        if (info?.message) return String(info.message);
+        const message = manager?.getLastApplyFailure?.(proposalId);
+        if (message) return String(message);
+    } catch (_) { }
+    return String(error?.message || error || '').trim();
+}
+
+// After a failed apply: 'applied' when a local draft's parcels were re-derived from its geometry
+// and it applied, 'fork' when a published record should be offered a new proposal with the same
+// geometry, else null. Never throws: a failed re-derivation leaves the original error standing.
+async function rebaseAfterApplyFailure(proposalId, proposal) {
+    const rebaseApi = window.ProposalGroundRebase;
+    if (!rebaseApi || !proposal) return null;
+    try {
+        const failure = typeof ProposalManager !== 'undefined' ? ProposalManager.getLastApplyFailureInfo?.(proposalId) : null;
+        const published = typeof isPublishedProposalRecord === 'function' && isPublishedProposalRecord(proposal);
+        const route = rebaseApi.rebaseRoute(proposal, failure, published);
+        if (route !== 'rederive') return route;
+        const result = await rebaseApi.rederiveAndApply(proposal, rebaseApi.browserDeps());
+        console.log(`[${new Date().toISOString()}] [applyProposalToMap] ${proposalId}: ground changed (${failure.code}); `
+            + `re-derived its parcels from its geometry → ${result.outcome} (${result.ids.length} parcels)`);
+        if (result.outcome !== 'applied') return null;
+        if (typeof showEphemeralMessage === 'function') {
+            showEphemeralMessage(rebaseApi.t('proposalGroundRebase.rederived',
+                'The cadastre changed under this draft: its parcels now follow its geometry ({{count}}).', { count: result.ids.length }), 5000, 'info');
+        }
+        return 'applied';
+    } catch (error) {
+        console.error(`[${new Date().toISOString()}] [applyProposalToMap] ${proposalId}: re-deriving its parcels failed`, error);
+        return null;
+    }
+}
+
+function reportProposalMapActionFailure(proposalId, reason = '', fallbackKey = 'applyFailedUnknown', action = 'apply', extra = {}) {
+    const t = typeof getProposalI18nHelper === 'function' ? getProposalI18nHelper() : null;
+    let fallback;
+    switch (fallbackKey) {
+        case 'unapplyUnavailable': fallback = t ? t('panel.proposal.actions.unapplyUnavailable', 'This proposal cannot be removed from the map.') : 'This proposal cannot be removed from the map.'; break;
+        case 'applyUnavailable': fallback = t ? t('panel.proposal.actions.applyUnavailable', 'This proposal cannot be applied to the map.') : 'This proposal cannot be applied to the map.'; break;
+        case 'applyUnsupported': fallback = t ? t('panel.proposal.actions.applyUnsupported', 'This proposal type does not support map application.') : 'This proposal type does not support map application.'; break;
+        case 'missingProposal': fallback = t ? t('panel.proposal.actions.missingProposal', 'No proposal was selected to apply.') : 'No proposal was selected to apply.'; break;
+        case 'applyFailedUnknown': fallback = t ? t('panel.proposal.actions.applyFailedUnknown', 'Could not apply this proposal. Please try again.') : 'Could not apply this proposal. Please try again.'; break;
+        default: fallback = t ? t('panel.proposal.actions.unapplyFailedUnknown', 'Could not remove this proposal from the map. Please try again.') : 'Could not remove this proposal from the map. Please try again.';
+    }
+    let message = fallback;
+    if (reason) {
+        const template = action === 'unapply'
+            ? (t ? t('panel.proposal.actions.unapplyFailed', 'Could not remove this proposal from the map: {{reason}}') : 'Could not remove this proposal from the map: {{reason}}')
+            : (t ? t('panel.proposal.actions.applyFailed', 'Could not apply this proposal: {{reason}}') : 'Could not apply this proposal: {{reason}}');
+        message = typeof template === 'string' ? template.replace('{{reason}}', String(reason)) : template;
+    }
+    if (proposalId) {
+        const failures = window.__proposalMapActionFailures || (window.__proposalMapActionFailures = Object.create(null));
+        failures[String(proposalId)] = message;
+        const forkOffers = window.__proposalGroundForkOffers || (window.__proposalGroundForkOffers = Object.create(null));
+        if (extra && extra.offerFork) forkOffers[String(proposalId)] = true;
+        else delete forkOffers[String(proposalId)];
+        const detailsContent = typeof document !== 'undefined' ? document.getElementById('proposal-details-content') : null;
+        if (detailsContent?.dataset?.proposalId === String(proposalId)) {
+            const panelError = [...document.querySelectorAll('[data-proposal-map-action-error]')]
+                .find(element => element.dataset.proposalMapActionError === String(proposalId));
+            let notice = panelError || null;
+            if (panelError) panelError.textContent = message;
+            else {
+                const footer = document.getElementById('proposal-details-footer');
+                if (footer?.appendChild && typeof document.createElement === 'function') {
+                    notice = document.createElement('div');
+                    notice.className = 'proposal-editor-approval-error proposal-map-action-error';
+                    notice.dataset.proposalMapActionError = String(proposalId);
+                    notice.setAttribute('role', 'alert');
+                    notice.textContent = message;
+                    footer.appendChild(notice);
+                }
+            }
+            // Ground changed under a published record: the way forward sits under the error.
+            if (notice && forkOffers[String(proposalId)] && window.ProposalGroundRebase && notice.insertAdjacentHTML) {
+                const escape = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+                notice.insertAdjacentHTML('beforeend', window.ProposalGroundRebase.offerButtonHtml(String(proposalId), escape));
+            }
+        }
+    }
+    if (typeof showEphemeralMessage === 'function') showEphemeralMessage(message, 8000, 'error');
+    return message;
+}
+
+function clearProposalMapActionFailure(proposalId) {
+    if (!proposalId || typeof window === 'undefined') return;
+    if (window.__proposalMapActionFailures) delete window.__proposalMapActionFailures[String(proposalId)];
+    if (window.__proposalGroundForkOffers) delete window.__proposalGroundForkOffers[String(proposalId)];
+    if (typeof document !== 'undefined') {
+        [...document.querySelectorAll('[data-proposal-map-action-error]')]
+            .filter(element => element.dataset.proposalMapActionError === String(proposalId))
+            .forEach(element => element.remove());
+    }
+}
+
 async function applyProposalToMap(proposalIdOrHash, options = {}) {
     const startTime = performance.now();
     const safeId = proposalIdOrHash ? String(proposalIdOrHash) : '';
@@ -621,6 +729,7 @@ async function applyProposalToMap(proposalIdOrHash, options = {}) {
 
     if (!safeId || typeof ProposalManager === 'undefined' || typeof ProposalManager.applyProposal !== 'function') {
         console.warn(`[applyProposalToMap] Invalid proposal id/hash or ProposalManager unavailable`);
+        reportProposalMapActionFailure(safeId, '', safeId ? 'applyUnavailable' : 'missingProposal');
         return false;
     }
 
@@ -633,6 +742,7 @@ async function applyProposalToMap(proposalIdOrHash, options = {}) {
     const { supportsMapToggle, isRoadProposal } = computeProposalCategoryFlags(proposal, { fallbackProposal: proposal });
     if (!supportsMapToggle) {
         console.debug(`[applyProposalToMap] Skipping unsupported map apply action for proposal ${safeId}`);
+        reportProposalMapActionFailure(safeId, '', 'applyUnsupported');
         return false;
     }
 
@@ -677,8 +787,17 @@ async function applyProposalToMap(proposalIdOrHash, options = {}) {
         const step4Duration = performance.now() - step4Time;
         console.debug(`[applyProposalToMap] Step 4: ProposalManager.applyProposal completed (${step4Duration.toFixed(2)}ms)`);
 
+        let rebase = null;
         if (applied === false) {
             console.warn(`[applyProposalToMap] Proposal application returned false`);
+            // Ground that changed under the stored parcels (proposals/ground-rebase.js): a local
+            // draft re-derives its parcels from its geometry and applies; a published record keeps
+            // its error and is offered a new proposal with the same geometry.
+            rebase = await rebaseAfterApplyFailure(safeId, proposal);
+        }
+        if (applied === false && rebase !== 'applied') {
+            const reason = proposalApplyFailureReason(safeId);
+            reportProposalMapActionFailure(safeId, reason, 'applyFailedUnknown', 'apply', { offerFork: rebase === 'fork' });
             if (button && originalButtonContent) {
                 button.innerHTML = originalButtonContent;
                 button.disabled = false;
@@ -687,6 +806,8 @@ async function applyProposalToMap(proposalIdOrHash, options = {}) {
         }
     } catch (error) {
         console.error(`[applyProposalToMap] Error applying proposal to map (${(performance.now() - startTime).toFixed(2)}ms):`, error);
+        const reason = proposalApplyFailureReason(safeId, error);
+        reportProposalMapActionFailure(safeId, reason);
         // Restore button on error
         if (button && originalButtonContent) {
             button.innerHTML = originalButtonContent;
@@ -694,6 +815,8 @@ async function applyProposalToMap(proposalIdOrHash, options = {}) {
         }
         return false;
     }
+
+    clearProposalMapActionFailure(safeId);
 
     const step5Time = performance.now();
     // Clear the preview overlay (dashed outline) when proposal is applied
@@ -1214,7 +1337,7 @@ async function recordAbstractProposalDecision(proposal, parcelId, ownerId, actor
         ? window.ReparcellizationValidation?.validate(proposal, { turf: window.turf }) : null;
     const canExecute = !withdraw && result.passed
         && (proposalRequiresDealConsent(proposal) ? lrValidation?.readyForApproval && lrValidation.fundingReady : proposal.funded !== false)
-        && !(typeof isVoteProposal === 'function' && isVoteProposal(proposal))
+        && !isNonBindingProposal(proposal)
         && proposalRecipientConsentSatisfied(proposal);
     if (canExecute) {
         proposal.lifecycleStatus = 'Executed';
@@ -1430,10 +1553,10 @@ async function acceptProposal(proposalId, parcelId, ownerKey, metadata = {}) {
 
         let proposalExecuted = false;
         // Proposals marked as not funded (e.g., ownership-transfer-from-me) cannot be executed.
-        // Vote proposals never execute or transfer — they only accumulate yes-votes in this same
-        // structure (so the tally UI is shared), staying "Open for voting" until they conclude.
+        // Votes never execute or transfer — an owner vote only accumulates yes-votes in this same
+        // structure (so the tally UI is shared), staying "Open for voting" until it concludes.
         const canExecute = proposal.funded !== false
-            && !isVoteProposal(proposal)
+            && !isNonBindingProposal(proposal)
             && proposalRecipientConsentSatisfied(proposal);
         // Execution counts only acceptances valid against the CURRENT effect — consent given to a
         // since-edited proposal must never carry it over the line (§12 step 4).

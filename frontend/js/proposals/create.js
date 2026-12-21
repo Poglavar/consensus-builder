@@ -21,28 +21,30 @@ function updateCreateProposalSubmitState() {
     const needsGeometry = goalRequiresGeometry(goalKey);
     const hasGeometry = proposalGeometrySubmitted || !needsGeometry;
 
+    const publishesInPlace = typeof proposalDialogOverrides !== 'undefined' && !!proposalDialogOverrides?.publishInPlace;
     if (btn) {
-        btn.disabled = !hasGeometry;
-        // Relabel the submit action for vote proposals (no ownership/parcel change), so the
-        // proposer sees the outcome ("Submit for voting" → status "Open for voting").
-        const facets = (typeof window !== 'undefined' && window.proposalFacets) || {};
-        const isVote = facets.ownership === 'no-change' && facets.parcels === 'as-is';
+        // A record published in place already has its design.
+        btn.disabled = !publishesInPlace && !hasGeometry;
+        // Relabel the submit action for either vote kind, so the proposer sees the outcome
+        // ("Submit for voting" → status "Open for voting").
+        const isVote = window.ProposalKind.isNonBinding({ kind: getSelectedProposalKind() });
         const t = typeof getProposalI18nHelper === 'function' ? getProposalI18nHelper() : null;
         const createsReplacement = !!(typeof window !== 'undefined'
             && window.pendingProposalReplacementSource?.proposalId);
-        btn.textContent = createsReplacement
-            ? (t ? t('proposalDrafts.actions.createReplacement', 'Create replacement proposal') : 'Create replacement proposal')
+        btn.textContent = publishesInPlace
+            ? (t ? t('modal.createProposal.publishSubmit', 'Save terms') : 'Save terms')
+            : createsReplacement
+            ? window.ProposalLineage.forkSubmitLabel(window.pendingProposalReplacementSource.proposalId,
+                { fork: window.pendingProposalReplacementSource.fork === true })
             : (isVote
                 ? (t ? t('panel.proposal.voting.submit', 'Submit for voting') : 'Submit for voting')
                 : (t ? t('modal.createProposal.submit', 'Create Proposal') : 'Create Proposal'));
     }
     if (hint) {
-        hint.textContent = (!hasGeometry) ? 'Please add a geometry first.' : '';
+        hint.textContent = (!publishesInPlace && !hasGeometry) ? 'Please add a geometry first.' : '';
     }
-    // Show/hide the vote expiry field alongside the relabel.
-    if (typeof updateVoteExpiryFieldVisibility === 'function') {
-        updateVoteExpiryFieldVisibility();
-    }
+    // The kind's terms follow the relabel.
+    applyProposalKindToDialog();
     refreshReparcellizationAgreementSubmit();
 }
 
@@ -57,15 +59,18 @@ function cloneProposalCreateValue(value) {
 }
 
 // A published editor draft is a new proposal snapshot, but its chosen rights, approval policy,
-// and exact lens selection (including an empty selection) are part of the authored terms.
+// and exact lens selection (including an empty selection) are part of the authored terms. Which
+// records carry an approval setup at all: ProposalPublishTerms.approvalSetupFor.
 function applyPublishingDraftApproval(proposal, draftFields = {}) {
     const hasDraftLens = Object.prototype.hasOwnProperty.call(draftFields, 'lens') && Array.isArray(draftFields.lens);
-    if (Object.prototype.hasOwnProperty.call(draftFields, 'approvalConfig')) {
+    const config = publishingApprovalSetup(proposal.kind ?? null, isReadjustmentRecord(proposal), draftFields);
+    if (config) {
         const approval = typeof window !== 'undefined' ? window.ProposalApproval : null;
-        const config = draftFields.approvalConfig || { schema: 'proposal-approval/v1', rights: null, policy: { type: 'unanimous' } };
         proposal.approvalConfig = approval?.normalizeConfig
             ? approval.normalizeConfig(config)
             : cloneProposalCreateValue(config);
+    } else {
+        delete proposal.approvalConfig;
     }
     if (hasDraftLens) proposal.lens = cloneProposalCreateValue(draftFields.lens);
 
@@ -78,6 +83,18 @@ function applyPublishingDraftApproval(proposal, draftFields = {}) {
         delete proposal.ownerAcceptanceHistory;
     }
     return hasDraftLens;
+}
+
+function isReadjustmentRecord(proposal) {
+    return proposal?.goal === 'reparcellization' || !!proposal?.reparcellization;
+}
+
+function publishingApprovalSetup(kind, readjustment, draftFields = {}) {
+    return window.ProposalPublishTerms.approvalSetupFor({
+        kind, readjustment,
+        approvalConfig: draftFields.approvalConfig || null,
+        fromDraft: Object.prototype.hasOwnProperty.call(draftFields, 'approvalConfig')
+    });
 }
 
 function shouldSkipUnsupportedApprovalMint({ selectedTool, proposalMainType, approvalConfig }, adapter) {
@@ -105,6 +122,22 @@ function refreshReparcellizationAgreementSubmit() {
 
 async function finishReparcellizationAgreementBatch(batch, draftId) {
     const t = getProposalI18nHelper();
+    // The agreements are the draft's layout split by owner, on the same plots. When that layout is
+    // one's own local record (proposals/lineage.js editsInPlace), the split is its edit: the layout
+    // comes off the map once, before the first agreement applies. A published layout stays
+    // standing, as any counterproposal's source does.
+    const layoutId = draftId ? window.proposalDraftStore?.getDraft(draftId)?.sourceProposalId : null;
+    let layoutReleased = !layoutId;
+    const releaseLocalLayout = async () => {
+        if (layoutReleased) return true;
+        const layout = proposalStorage.getProposal(String(layoutId));
+        if (!window.ProposalLineage.editsInPlace(layout) || !isProposalApplied(layout)) {
+            layoutReleased = true;
+            return true;
+        }
+        layoutReleased = await ProposalManager.unapplyProposal(layout.proposalId) === true;
+        return layoutReleased;
+    };
     const result = await window.ReparcellizationAgreements.resumeBatch(batch, {
         storage: proposalStorage,
         persistBatch(next) {
@@ -115,7 +148,7 @@ async function finishReparcellizationAgreementBatch(batch, draftId) {
                 window.proposalDraftStore.flush();
             }
         },
-        apply: id => ProposalManager.applyProposal(id),
+        apply: async id => (await releaseLocalLayout()) && ProposalManager.applyProposal(id),
         isApplied: proposal => typeof isProposalApplied === 'function' ? isProposalApplied(proposal) : proposal?.applied === true,
         applyFailure: id => ProposalManager.getLastApplyFailure?.(id)?.message
     });
@@ -146,17 +179,154 @@ async function finishReparcellizationAgreementBatch(batch, draftId) {
     return true;
 }
 
-// Show the "voting period (days)" input only for vote proposals, and clamp it to 1..365.
-function updateVoteExpiryFieldVisibility() {
-    const wrap = document.getElementById('proposalVoteExpiryWrap');
-    if (!wrap) return;
-    const facets = (typeof window !== 'undefined' && window.proposalFacets) || {};
-    const isVote = facets.ownership === 'no-change' && facets.parcels === 'as-is';
-    wrap.style.display = isVote ? '' : 'none';
-    const input = document.getElementById('proposalVoteExpiryDays');
-    if (input && !input.value) {
-        input.value = '365';
+// ---- Kind ("Who decides?", proposal-kinds.md) ----
+// The kind is chosen first in both create dialogs; the overlay's data-proposal-kind shows the terms
+// that belong to it (css/proposals.css): money for an owner deal, a voting period for a vote.
+// The owner offers their own parcels: always an owner deal, whatever the row shows.
+function isOwnerSaleOfferInDialog() {
+    return !!window.proposalOwnerOfferMode
+        || (typeof getSelectedProposalTool === 'function' && getSelectedProposalTool() === 'ownership-transfer-from-me');
+}
+
+function getSelectedProposalKind() {
+    const kinds = window.ProposalKind;
+    if (isOwnerSaleOfferInDialog()) return kinds.OWNER_DEAL;
+    const checked = document.querySelector('.create-proposal-modal input[name="proposalKind"]:checked');
+    return checked && kinds.KINDS.includes(checked.value) ? checked.value : kinds.DEFAULT_PUBLISH_KIND;
+}
+
+function proposalKindExplanation(kind, sale) {
+    const t = getProposalI18nHelper();
+    if (sale) return t('modal.createProposal.kind.explainSale', 'You offer your own parcels and a buyer pays. Binding.');
+    if (kind === 'owner-vote') return t('modal.createProposal.kind.explainOwnerVote', 'The owners of these parcels vote. Non-binding: nothing is paid and no one\'s land changes.');
+    if (kind === 'community-vote') return t('modal.createProposal.kind.explainCommunityVote', 'Residents take part through the organiser. Non-binding: nothing is paid and no one\'s land changes.');
+    return t('modal.createProposal.kind.explainOwnerDeal', 'The owners accept a binding deal, and you offer money for it.');
+}
+
+function applyProposalKindToDialog() {
+    const modal = document.querySelector('.create-proposal-modal');
+    if (!modal) return;
+    const kinds = window.ProposalKind;
+    const sale = isOwnerSaleOfferInDialog();
+    modal.querySelectorAll('input[name="proposalKind"]').forEach(input => {
+        input.disabled = sale && input.value !== kinds.OWNER_DEAL;
+        if (sale) input.checked = input.value === kinds.OWNER_DEAL;
+    });
+    const kind = getSelectedProposalKind();
+    modal.dataset.proposalKind = kind;
+    const explain = modal.querySelector('#proposalKindExplain');
+    if (explain) explain.textContent = proposalKindExplanation(kind, sale);
+}
+
+// Whether the chosen kind is a vote: it then needs no offer.
+function readProposalKindTerms() {
+    const kind = getSelectedProposalKind();
+    return { kind, nonBinding: window.ProposalKind.isNonBinding({ kind }) };
+}
+
+// The terms as the dialog holds them, for ProposalPublishTerms.publishFields.
+function readProposalTermsFromDialog(offer, offerCurrency) {
+    const field = id => document.getElementById(id);
+    const checked = id => field(id)?.checked === true;
+    const expiryMs = checked('proposalExpireCheckbox') ? parseExpiryTime(field('proposalExpiryTime')?.value) : 0;
+    return {
+        kind: getSelectedProposalKind(),
+        offer,
+        offerCurrency,
+        isConditional: checked('proposalConditionalCheckbox'),
+        expiresAt: expiryMs > 0 ? new Date(Date.now() + expiryMs).toISOString() : null,
+        decayEnabled: checked('proposalDecayCheckbox'),
+        decayPercent: parseInt(field('proposalDecayPercent')?.value, 10),
+        decayDurationMs: checked('proposalDecayCheckbox') ? parseExpiryTime(field('proposalDecayTime')?.value) : 0,
+        depositEnabled: checked('proposalDepositCheckbox'),
+        depositPercent: parseInt(field('proposalDepositPercent')?.value, 10),
+        voteExpiryDays: field('proposalVoteExpiryDays')?.value
+    };
+}
+
+// ---- Publishing in place (proposal-kinds.md) ----
+// A local record whose terms were never chosen gets them in the create dialog, its design sections
+// hidden (data-publish-in-place): saving appends the kind, terms and details to that same record.
+// Nothing about the design is re-created; the share dialog then uploads or mints the record.
+function openPublishTermsDialog(proposalId, { afterSave = null } = {}) {
+    const record = proposalStorage.getProposal(proposalId);
+    if (!record) return false;
+    showProposalDialog({
+        prefill: buildCopyPrefill(record),
+        publishInPlace: { proposalId: record.proposalId, afterSave }
+    });
+    return true;
+}
+
+function publishTermsInPlace(proposalId, afterSave) {
+    const record = proposalStorage.getProposal(proposalId);
+    if (!record) {
+        showProposalAlertMessage('cannot_share_this_proposal_right_now', 'Cannot share this proposal right now.');
+        return;
     }
+    const author = getProposalAuthorValue();
+    if (!author) {
+        showProposalAlertMessage('please_enter_an_author_name', 'Please enter an author name.');
+        return;
+    }
+    const description = (document.getElementById('proposalDescription')?.value || '').trim();
+    if (!description) {
+        showProposalAlertMessage('please_enter_a_description', 'Please enter a description.');
+        return;
+    }
+    const kindTerms = readProposalKindTerms();
+    // A readjustment's cash is its owner ledger, already on the record.
+    const readjustment = isReadjustmentRecord(record);
+    const offer = kindTerms.nonBinding ? 0
+        : (readjustment ? Number(record.offer) || 0 : window.parseProposalOfferValue(document.getElementById('proposalOffer')?.value));
+    if (!kindTerms.nonBinding && !readjustment && !(Number.isFinite(offer) && offer > 0)) {
+        showProposalAlertMessage('please_enter_a_valid_offer_amount', 'Please enter a valid offer amount.');
+        return;
+    }
+    if (kindTerms.kind === window.ProposalKind.OWNER_VOTE
+        && typeof window.isSolanaLensPath === 'function' && window.isSolanaLensPath()) {
+        showProposalAlertMessage('owner_vote_not_on_solana', 'Owner votes cannot be minted on Solana yet. Choose another kind, or keep the proposal off-chain.');
+        return;
+    }
+    // As at create: a Solana mint needs a lens the proposer chose, so ask for it here rather than
+    // let the share dialog fail later.
+    if (typeof window.isSolanaLensPath === 'function' && window.isSolanaLensPath()
+        && !(Array.isArray(record.lens) && record.lens.length)
+        && !window.LensCore.validateSolanaLens(getLensEntries()).ok) {
+        showProposalAlertMessage('solana_lens_required', 'Choose at least one lens member (the lens button) before minting on Solana.');
+        if (typeof showLensModal === 'function') showLensModal();
+        return;
+    }
+    const name = (document.getElementById('proposalName')?.value || '').trim() || record.title || record.name || '';
+    let fields;
+    try {
+        fields = window.ProposalPublishTerms.termsInPlace(record,
+            readProposalTermsFromDialog(offer, document.getElementById('proposalCurrency')?.value || 'USDT'), {
+                name, description, author,
+                epochYear: window.__proposalEpoch ? window.__proposalEpoch.readCreateDialogEpoch() : (record.epochYear ?? null)
+            });
+    } catch (error) {
+        showProposalAlertMessage('invalid_proposal_terms', error.message);
+        return;
+    }
+    const { approvalConfig, ...terms } = fields;
+    Object.assign(record, terms);
+    // The lens is part of what is published, as at create: the current one when the drawing has none.
+    if (!window.ProposalKind.isOwnerSaleOffer(record) && !(Array.isArray(record.lens) && record.lens.length)) {
+        const lensSnapshot = normalizeLensEntries(typeof getLensEntries === 'function' ? getLensEntries() : []);
+        if (lensSnapshot.length) record.lens = lensSnapshot;
+    }
+    if (approvalConfig) {
+        record.approvalConfig = window.ProposalApproval?.normalizeConfig
+            ? window.ProposalApproval.normalizeConfig(approvalConfig) : cloneProposalCreateValue(approvalConfig);
+    } else {
+        delete record.approvalConfig;
+    }
+    proposalStorage._indexProposal?.(record);
+    proposalStorage.save();
+    closeProposalDialog();
+    if (typeof updateProposalList === 'function') updateProposalList();
+    if (afterSave) afterSave(record.proposalId);
 }
 
 // ---- Owner offer ("Offer my land") ----
@@ -323,6 +493,8 @@ function onProposalOwnerOfferChange() {
         setProposalOwnershipMode('third-party');
         syncProposalFacets();
     }
+    // An owner offer is always an owner deal.
+    applyProposalKindToDialog();
 }
 
 function resolveProposalAuthorName() {
@@ -482,140 +654,26 @@ function updateProposalNameAndDescription(proposalType, forceUpdate = false) {
     }
 }
 
-async function createStructureProposalFromDialog(kind, parcelIds, geometry, blockName) {
-    const author = getProposalAuthorValue();
-    const title = (document.getElementById('proposalName')?.value || '').trim();
-    const description = (document.getElementById('proposalDescription')?.value || '').trim();
-    const offer = window.parseProposalOfferValue(document.getElementById('proposalOffer')?.value) || 0;
-    const offerCurrency = document.getElementById('proposalCurrency')?.value || 'USDT';
-    if (!author || !title || offer <= 0) {
-        showProposalAlertMessage('please_provide_author_name_and_a_valid_offer', 'Please provide author, name, and a valid offer.');
-        return;
-    }
-    if (!Array.isArray(parcelIds) || parcelIds.length === 0 || !geometry) {
-        showProposalAlertMessage('missing_parcels_or_geometry_for_this_proposal', 'Missing parcels or geometry for this proposal.');
-        return;
-    }
-
-    // Check for expiry option
-    const expireCheckbox = document.getElementById('proposalExpireCheckbox');
-    const expiryTimeInput = document.getElementById('proposalExpiryTime');
-    let expiresAt = null;
-    if (expireCheckbox && expireCheckbox.checked && expiryTimeInput) {
-        const expiryMs = parseExpiryTime(expiryTimeInput.value);
-        if (expiryMs > 0) {
-            expiresAt = new Date(Date.now() + expiryMs).toISOString();
-        }
-    }
-
-    // Check for decay option
-    const decayCheckbox = document.getElementById('proposalDecayCheckbox');
-    const decayPercentInput = document.getElementById('proposalDecayPercent');
-    const decayTimeInput = document.getElementById('proposalDecayTime');
-    let decayEnabled = false;
-    let decayPercent = 0;
-    let decayDurationMs = 0;
-    if (decayCheckbox && decayCheckbox.checked && decayPercentInput && decayTimeInput) {
-        decayEnabled = true;
-        decayPercent = Math.min(100, Math.max(1, parseInt(decayPercentInput.value, 10) || 50));
-        decayDurationMs = parseExpiryTime(decayTimeInput.value);
-    }
-
-    // Check for deposit option
-    const depositCheckbox = document.getElementById('proposalDepositCheckbox');
-    const depositPercentInput = document.getElementById('proposalDepositPercent');
-    let depositEnabled = false;
-    let depositPercent = 0;
-    if (depositCheckbox && depositCheckbox.checked && depositPercentInput) {
-        depositEnabled = true;
-        // Clamp between 10% and 200%
-        depositPercent = Math.min(200, Math.max(10, parseInt(depositPercentInput.value, 10) || 100));
-    }
-
-    let lakeGraphics = null;
-    let structureGeometry = geometry;
-    if (kind === 'lake') {
-        lakeGraphics = buildLakeGraphicsFromGeometry(geometry);
-        if (!lakeGraphics || !lakeGraphics.geometry) {
-            showProposalAlertMessage('parcels_not_contiguous', 'Parcels not contiguous');
-            return;
-        }
-        structureGeometry = lakeGraphics.geometry || geometry;
-    }
-
-    const selectedParcelIds = normalizeParcelIdList(parcelIds || []);
-    const fabric = typeof window !== 'undefined' ? window.LiveParcelFabric : null;
-    if (!fabric || typeof fabric.cadastreIdsForParcelIds !== 'function') {
-        throw new Error('Live parcel fabric is required to author proposal ground.');
-    }
-    const cadastreParcelIds = fabric.cadastreIdsForParcelIds(selectedParcelIds);
-
-    const proposal = {
-        author,
-        title,
-        name: title,
-        proposalName: title,
-        description: description || title,
-        offer,
-        offerCurrency,
-        budget: offer,
-        budgetCurrency: offerCurrency,
-        cadastreParcelIds,
-        city: getProposalCityId(),
-        type: 'structure',
-        structureProposal: {
-            kind: (kind === 'park' || kind === 'square' || kind === 'lake') ? kind : 'square',
-            geometry: structureGeometry,
-            blockName: blockName || null,
-            lakeGraphics: lakeGraphics || null
-        },
-        applied: false,
-        termsConfirmed: true,
-        createdAt: new Date().toISOString(),
-        expiresAt: expiresAt,
-        decayEnabled: decayEnabled,
-        decayPercent: decayPercent,
-        decayDurationMs: decayDurationMs,
-        depositEnabled: depositEnabled,
-        depositPercent: depositPercent
-    };
-
-    const lensSnapshot = normalizeLensEntries(typeof getLensEntries === 'function' ? getLensEntries() : []);
-    if (lensSnapshot.length) {
-        proposal.lens = lensSnapshot;
-    }
-
-    const proposalId = proposalStorage.addProposal(proposal);
-    if (!proposalId) {
-        showProposalAlertMessage('an_identical_proposal_already_exists', 'An identical proposal already exists.');
-        return;
-    }
-    const primaryParcelId = selectedParcelIds.length ? selectedParcelIds[0] : null;
-    // Close and update UI
-    closeProposalDialog();
-    try { if (typeof updateShowProposalsButton === 'function') updateShowProposalsButton(); } catch (_) { }
-
-    const applied = await ProposalManager.applyProposal(proposalId);
-    if (!applied) {
-        showProposalAlertMessage('failed_to_apply_proposal', 'The proposal was saved but could not be applied to the cadastral fabric.');
-    }
-
-    // Focus the stored snapshot after the canonical replay has materialized it.
-    if (typeof focusProposalDetails === 'function') {
-        focusProposalDetails(proposalId, { parcelId: primaryParcelId, centerOnProposal: true, presentation: 'compact' });
-    }
-}
-
 async function createProposal() {
     console.debug('[createProposal] START - Create proposal button clicked');
     const startTime = performance.now();
+    // Terms for a record that already exists: appended in place, nothing below re-creates it.
+    const publishInPlace = (typeof proposalDialogOverrides !== 'undefined') ? proposalDialogOverrides?.publishInPlace : null;
+    if (publishInPlace) return publishTermsInPlace(publishInPlace.proposalId, publishInPlace.afterSave);
     const t = getProposalI18nHelper();
     const publishingDraftId = (typeof window !== 'undefined' && window.pendingProposalDraftId)
         ? String(window.pendingProposalDraftId)
         : null;
     const publishingDraft = publishingDraftId ? window.proposalDraftStore?.getDraft?.(publishingDraftId) : null;
-    const publishingDraftFields = publishingDraft?.fields && typeof publishingDraft.fields === 'object'
+    // Set below when this save edits one's own local record in place (proposals/lineage.js).
+    let inPlaceSourceId = null;
+    const draftOwnFields = publishingDraft?.fields && typeof publishingDraft.fields === 'object'
         ? publishingDraft.fields : {};
+    // The dialog's own Ownership and approval row (dialog-create.js) is what the author chose last.
+    const dialogApproval = typeof window !== 'undefined' ? window.pendingProposalApprovalSetup : null;
+    const publishingDraftFields = dialogApproval
+        ? { ...draftOwnFields, approvalConfig: dialogApproval.approvalConfig, lens: dialogApproval.lens }
+        : draftOwnFields;
     const markDraftPublishFailed = (error) => {
         if (!publishingDraftId || !window.proposalDraftStore?.getDraft?.(publishingDraftId)) return;
         window.proposalDraftStore.markPublishFailed(publishingDraftId, error);
@@ -674,9 +732,10 @@ async function createProposal() {
     }
     const proposalName = (document.getElementById('proposalName') && document.getElementById('proposalName').value || '').trim();
     const description = document.getElementById('proposalDescription').value.trim();
-    const offer = proposalMainType === 'Reparcellization'
+    const kindTerms = readProposalKindTerms();
+    const offer = kindTerms.nonBinding ? 0 : (proposalMainType === 'Reparcellization'
         ? window.ReparcellizationAgreements.cashOfferTotal(pendingReparcelPlan)
-        : window.parseProposalOfferValue(document.getElementById('proposalOffer').value) || 0;
+        : window.parseProposalOfferValue(document.getElementById('proposalOffer').value) || 0);
     const offerCurrencySelect = document.getElementById('proposalCurrency');
     const offerCurrency = proposalMainType === 'Reparcellization' ? 'EUR'
         : (offerCurrencySelect && offerCurrencySelect.value ? offerCurrencySelect.value : 'USDT');
@@ -688,6 +747,13 @@ async function createProposal() {
     // Validation
     if (!author) {
         showProposalAlertMessage('please_enter_an_author_name', 'Please enter an author name.');
+        return;
+    }
+    // Owners have no way to cast a vote on Solana yet (proposal-kinds.md M3): minting one there
+    // would leave a vote nobody can take part in.
+    if (kindTerms.kind === window.ProposalKind.OWNER_VOTE
+        && typeof window.isSolanaLensPath === 'function' && window.isSolanaLensPath()) {
+        showProposalAlertMessage('owner_vote_not_on_solana', 'Owner votes cannot be minted on Solana yet. Choose another kind, or keep the proposal off-chain.');
         return;
     }
     // A Solana mint needs a lens the proposer chose; nothing substitutes one.
@@ -718,7 +784,7 @@ async function createProposal() {
         showProposalAlertMessage('please_enter_a_description', 'Please enter a description.');
         return;
     }
-    if (!Number.isFinite(offer) || offer < 0 || (offer === 0 && proposalMainType !== 'Reparcellization')) {
+    if (!kindTerms.nonBinding && (!Number.isFinite(offer) || offer < 0 || (offer === 0 && proposalMainType !== 'Reparcellization'))) {
         showProposalAlertMessage('please_enter_a_valid_offer_amount', 'Please enter a valid offer amount.');
         return;
     }
@@ -806,9 +872,8 @@ async function createProposal() {
             : isSolanaWalletConnected ? window.SolanaProposalChainBridge : window.ProposalChainBridge;
         if (shouldMintOnchain && shouldSkipUnsupportedApprovalMint({
             selectedTool, proposalMainType,
-            approvalConfig: Object.prototype.hasOwnProperty.call(publishingDraftFields, 'approvalConfig')
-                ? publishingDraftFields.approvalConfig || { schema: 'proposal-approval/v1', rights: null }
-                : null
+            approvalConfig: publishingApprovalSetup(kindTerms.kind,
+                selectedTool === 'reparcellization' || proposalMainType === 'Reparcellization', publishingDraftFields)
         }, approvalMintAdapter)) {
             shouldMintOnchain = false;
             const unsupportedMessage = t('proposalApproval.chainUnsupported', 'This approval setup is not supported by the current chain adapter.');
@@ -914,58 +979,13 @@ async function createProposal() {
         const bounds = calculateProposalBounds(finalParcelIds, siteContext ? { site: siteContext.site } : {});
         console.debug('[createProposal] Bounds calculation took:', (performance.now() - boundsStartTime).toFixed(2), 'ms');
 
-        // Check for expiry option
-        const expireCheckbox = document.getElementById('proposalExpireCheckbox');
-        const expiryTimeInput = document.getElementById('proposalExpiryTime');
-        let expiresAt = null;
-        if (expireCheckbox && expireCheckbox.checked && expiryTimeInput) {
-            const expiryMs = parseExpiryTime(expiryTimeInput.value);
-            if (expiryMs > 0) {
-                expiresAt = new Date(Date.now() + expiryMs).toISOString();
-            }
-        }
-
-        // A proposal that changes neither ownership nor parcels is a non-binding VOTE. It gets a
-        // voting deadline (default and max 1 year) instead of the short auction-style expiry above,
-        // and carries no offer/budget — the tally is a public record of support, nothing settles.
-        const voteFacets = (typeof window !== 'undefined' && window.proposalFacets) || {};
-        const isVoteCreate = voteFacets.ownership === 'no-change' && voteFacets.parcels === 'as-is';
-        const VOTE_MAX_DAYS = 365;
-        let voteExpiryDays = 0;
-        if (isVoteCreate) {
-            const voteExpiryInput = document.getElementById('proposalVoteExpiryDays');
-            const rawDays = voteExpiryInput ? parseInt(voteExpiryInput.value, 10) : NaN;
-            voteExpiryDays = (Number.isFinite(rawDays) && rawDays > 0) ? Math.min(rawDays, VOTE_MAX_DAYS) : VOTE_MAX_DAYS;
-            expiresAt = new Date(Date.now() + voteExpiryDays * 86400000).toISOString();
-        }
-
-        // Check for decay option
-        const decayCheckbox = document.getElementById('proposalDecayCheckbox');
-        const decayPercentInput = document.getElementById('proposalDecayPercent');
-        const decayTimeInput = document.getElementById('proposalDecayTime');
-        let decayEnabled = false;
-        let decayPercent = 0;
-        let decayDurationMs = 0;
-        if (decayCheckbox && decayCheckbox.checked && decayPercentInput && decayTimeInput) {
-            decayEnabled = true;
-            decayPercent = Math.min(100, Math.max(1, parseInt(decayPercentInput.value, 10) || 50));
-            decayDurationMs = parseExpiryTime(decayTimeInput.value);
-        }
-
-        // Check for deposit option
-        const depositCheckbox = document.getElementById('proposalDepositCheckbox');
-        const depositPercentInput = document.getElementById('proposalDepositPercent');
-        let depositEnabled = false;
-        let depositPercent = 0;
-        if (depositCheckbox && depositCheckbox.checked && depositPercentInput) {
-            depositEnabled = true;
-            // Clamp between 10% and 200%
-            depositPercent = Math.min(200, Math.max(10, parseInt(depositPercentInput.value, 10) || 100));
-        }
-
-        // Check for conditional proposal option (default to false if not available)
-        const conditionalCheckbox = document.getElementById('proposalConditionalCheckbox');
-        const isConditional = conditionalCheckbox ? conditionalCheckbox.checked : false;
+        // The kind and its terms become record fields through the one builder every publish path
+        // uses (proposals/publish-terms.js): a vote carries no money and runs to its deadline.
+        const termFields = window.ProposalPublishTerms.publishFields(
+            readProposalTermsFromDialog(offer, offerCurrency),
+            { saleOffer: isOwnerSaleOfferInDialog() }
+        );
+        const isConditional = termFields.isConditional;
 
         if (publishingDraftId && window.proposalDraftStore?.getDraft?.(publishingDraftId)) {
             window.proposalDraftStore.updateDraft(publishingDraftId, {
@@ -973,17 +993,9 @@ async function createProposal() {
                     name: proposalName || proposalType,
                     description,
                     selectedParcelIds: selectedLiveParcelIds,
-                    offer,
-                    offerCurrency,
                     acquisitionMode,
                     boundaryAdjustment: boundaryMode,
-                    isConditional,
-                    expiresAt,
-                    decayEnabled,
-                    decayPercent,
-                    decayDurationMs,
-                    depositEnabled,
-                    depositPercent
+                    ...termFields
                 }
             }, { coalesceKey: 'publish-form' });
         }
@@ -994,10 +1006,7 @@ async function createProposal() {
             name: proposalName || proposalType,
             proposalName: proposalName || proposalType,
             description: description || proposalName || proposalType,
-            offer,
-            offerCurrency,
-            budget: offer, // Add budget field - initially same as offer
-            budgetCurrency: offerCurrency,
+            ...termFields, // kind, money terms or voting period (proposals/publish-terms.js)
             acquisitionMode: acquisitionMode,
             boundaryAdjustment: boundaryMode,
             cadastreParcelIds: authoredCadastreParcelIds,
@@ -1008,20 +1017,10 @@ async function createProposal() {
             applied: false,
             bounds: bounds, // Store bounds for reliable positioning
             createdAt: new Date().toISOString(), // Add creation timestamp
-            expiresAt: expiresAt, // Expiry timestamp (null if no expiry)
-            decayEnabled: decayEnabled, // Whether amount decay is enabled
-            decayPercent: decayPercent, // Percentage of offer that decays (e.g., 50 means 50%)
-            decayDurationMs: decayDurationMs, // Duration over which decay happens (in ms)
-            depositEnabled: depositEnabled, // Whether deposit is enabled
-            depositPercent: depositPercent, // Percentage of offer deposited (10-200%)
-            isConditional: isConditional,
-            disbursementMode: isConditional ? 'conditional' : 'partial', // conditional = all must accept; partial = per-acceptance payouts
             // Which decade of the plan this builds — set in the dialog, sticky between creates.
             epochYear: (typeof window !== 'undefined' && window.__proposalEpoch)
                 ? window.__proposalEpoch.readCreateDialogEpoch()
                 : null,
-            isVote: isVoteCreate, // non-binding vote proposal (no ownership/parcel change, no funds)
-            voteExpiryDays: isVoteCreate ? voteExpiryDays : undefined, // voting period in days (≤365)
             // The city this proposal's parcels belong to. Stamped at creation, not at upload, so a
             // proposal made in Zagreb and uploaded later from New York is still labelled Zagreb —
             // and so a shared link can be recognised as cross-city even without a ?city= param.
@@ -1046,6 +1045,12 @@ async function createProposal() {
             if (immutableSourceId) {
                 proposal.sourceProposalId = String(immutableSourceId);
                 proposal.replacementOfProposalId = String(immutableSourceId);
+                // One's own local record is saved in place; a published one, or an explicit Fork,
+                // makes a new record that links back (proposals/lineage.js editsInPlace).
+                const editSource = proposalStorage.getProposal(String(immutableSourceId));
+                if (window.ProposalLineage.editsInPlace(editSource, { fork: source.fork === true })) {
+                    inPlaceSourceId = String(editSource.proposalId);
+                }
             }
             proposal.proposalDraftId = publishingDraftId;
             proposal.proposalDraftRevision = draft?.revision ?? source.revision ?? null;
@@ -1475,6 +1480,7 @@ async function createProposal() {
             ? window.proposalDraftStore?.getDraft?.(publishingDraftId)?.publish
             : null;
         let onchainResult = recoveredPublish?.onchainResult || null;
+        let mintedNow = false;
         if (onchainResult && recoveredPublish?.proposalOnchain) {
             proposal.onchain = { ...recoveredPublish.proposalOnchain };
             proposal.nft = recoveredPublish.proposalNft ? { ...recoveredPublish.proposalNft } : undefined;
@@ -1837,204 +1843,27 @@ async function createProposal() {
                         // Store screenshot on proposal for later use (e.g., minting from share dialog)
                         proposal.screenshotDataUrl = screenshotDataUrl;
 
-                        // Convert offer to native currency amount (ETH for EVM, SOL for Solana)
-                        // If currency is ETH or SOL, use the offer amount directly
-                        // Otherwise, set to 0 (no native funding, but proposal can still be minted)
-                        const nativeAmount = (offerCurrency === 'ETH' || offerCurrency === 'SOL') ? offer : 0;
-
-                        const storageLabel = (typeof window.getStorageProviderLabel === 'function') ? window.getStorageProviderLabel() : 'decentralized storage';
-                        console.debug(`[createProposal] Uploading proposal image to ${storageLabel}`);
-                        const ipfsStartTime = performance.now();
-                        updateStatus(`Uploading proposal image to ${storageLabel}...`);
-                        showProposalWaitingPopup(`Uploading proposal image to ${storageLabel}...`);
-                        const createdAtIso = proposal.createdAt || new Date().toISOString();
-                        proposal.createdAt = createdAtIso;
-
+                        // The one mint every publish path uses (proposals/publish-mint.js): metadata,
+                        // image upload, the active chain's mint, and the result on the record.
                         const lensEntriesForMint = getProposalLensEntries(proposal, { fallbackToGlobal: true });
-                        const lensAddressesForMint = lensEntriesForMint
-                            .filter(entry => entry && entry.address && entry.address.trim())
-                            .map(entry => entry.address.trim());
-                        // Skip lens requirement for ownership-transfer-from-me proposals; Solana validates its own lens below
-                        const isFromMeProposal = selectedTool === 'ownership-transfer-from-me';
-                        if (!lensAddressesForMint.length && !isFromMeProposal && !isSolanaWalletConnected && !cantonActive) {
-                            throw new Error('Cannot mint proposal: lens list is empty. Set your lens before minting.');
-                        }
-
-                        const goalKey = resolveProposalGoalKey(proposal, null) || proposalType || 'proposal';
-                        const goalLabel = goalKey.replace(/-/g, ' ');
-                        const metadataTitle = proposal.name || proposal.title || `${goalLabel} Proposal`;
-                        const metadataPayload = {
-                            name: metadataTitle,
-                            title: metadataTitle,
-                            description: description,
-                            image: '', // populated after image upload
-                            attributes: [
-                                {
-                                    trait_type: 'Goal',
-                                    value: goalLabel
-                                },
-                                {
-                                    trait_type: 'Conditional',
-                                    value: isConditional ? 'Yes' : 'No'
-                                },
-                                {
-                                    trait_type: 'Parcel Count',
-                                    value: parcelIdsForMinting.length
-                                },
-                                {
-                                    trait_type: 'Author',
-                                    value: author
-                                },
-                                {
-                                    trait_type: 'Offer',
-                                    value: `${offer} ${offerCurrency}`
-                                },
-                                // where it is: the city the authored record belongs to
-                                ...(proposal.city ? [{ trait_type: 'City', value: proposal.city }] : [])
-                            ],
-                            // Full authored content, including site, binding and cadastral evidence.
-                            properties: window.__chainRecord.metadataProperties({ ...proposal,
-                                type: mapGoalToBackendType(goalKey) || 'parcel', lens: lensAddressesForMint, isConditional })
+                        const showMintStatus = message => {
+                            updateStatus(message);
+                            showProposalWaitingPopup(message);
                         };
-
-                        const fileNameBase = `proposal-${Date.now()}`;
-                        const uploadChainId = isSolanaWalletConnected
-                            ? `solana-${solWm.getCluster ? solWm.getCluster() : 'devnet'}`
-                            : ((walletManager && typeof walletManager.getState === 'function')
-                                ? walletManager.getState()?.chainId
-                                : null);
-                        const assetUploadResult = await window.AssetService.uploadProposalAssets({
-                            imageData: screenshotDataUrl,
-                            metadata: metadataPayload,
-                            fileName: fileNameBase,
-                            chainId: uploadChainId,
-                            target: 'auto'
-                        });
-                        console.debug('[createProposal] IPFS upload took:', (performance.now() - ipfsStartTime).toFixed(2), 'ms');
-                        const metadataUri = assetUploadResult?.metadataUri || assetUploadResult?.metadataUrl || '';
-
-                        if (!metadataUri) {
-                            throw new Error('Metadata URI missing from asset upload response.');
-                        }
-
-                        console.debug('[createProposal] Minting proposal on blockchain');
                         const mintTxStartTime = performance.now();
-                        showProposalWaitingPopup('Waiting for transaction...');
                         waitingPopupVisible = true;
                         setProposalModalDimmed(true);
-                        updateStatus('Minting proposal on blockchain...');
-
-                        if (cantonActive && window.CantonProposalChainBridge) {
-                            // Canton (custodial): create via the backend; the current
-                            // Canton identity is the buyer, owner/lens auto-allocated.
-                            onchainResult = await window.CantonProposalChainBridge.mintProposal({
-                                parcelIds: parcelIdsForMinting,
-                                price: offer,
-                                imageURI: metadataUri
-                            });
-                        } else if (isSolanaWalletConnected && window.SolanaProposalChainBridge) {
-                            // The lens is exactly the members the proposer picked; an empty one is an error.
-                            const solanaLens = window.LensCore.validateSolanaLens(lensEntriesForMint);
-                            if (!solanaLens.ok) {
-                                throw new Error(t('alerts.messages.solana_lens_required', 'Choose at least one lens member (the lens button) before minting on Solana.'));
-                            }
-                            // An owner offer names an asking price; bids arrive as pledges and donations
-                            // from others, so nothing is escrowed from the owner's own wallet at mint.
-                            // An approval setup escrows nothing on chain: the contract would split it
-                            // equally per parcel, not by the deal's cash terms (land-readjustmend.md §20).
-                            const approvalSetup = window.ProposalApprovalRuntime?.uses(proposal) === true;
-                            const escrowAmount = proposal.proposalRole === 'owner-offer' || approvalSetup ? 0 : nativeAmount;
-                            // proposal_nft v3: the site and its binding give site_hash and open_ground
-                            // (frontend/js/proposals/site-hash.js). Owners of bound parcels always
-                            // consent; open ground (or an empty binding) also needs a lens member's
-                            // executed verdict, so verdict_may_execute is set exactly when there is open
-                            // ground. On such a proposal the verdict clears the open ground and never
-                            // stands in for the owners; permit-style skipping of consent stays off.
-                            const siteArgs = await window.__siteHash.chainSiteArgs({
-                                site: mintSite,
-                                binding: proposal.binding || null,
-                                parcelIds: parcelIdsForMinting
-                            });
-                            onchainResult = await window.SolanaProposalChainBridge.mintProposal({
-                                parcelIds: parcelIdsForMinting,
-                                isConditional: isConditional,
-                                solAmount: escrowAmount,
-                                imageURI: metadataUri,
-                                lens: solanaLens.keys,
-                                approvalSetup,
-                                verdictMayExecute: approvalSetup ? false : siteArgs.openGround,
-                                siteHash: siteArgs.siteHash,
-                                openGround: siteArgs.openGround
-                            });
-                        } else {
-                            onchainResult = await window.ProposalChainBridge.mintProposal({
-                                parcelIds: parcelIdsForMinting,
-                                isConditional: isConditional,
-                                ethAmount: nativeAmount,
-                                tokenAmount: 0n,
-                                imageURI: metadataUri,
-                                lens: lensAddressesForMint,
-                                // Vote proposals mint fund-less via mintVote with a voting deadline (EVM only).
-                                isVote: proposal.isVote === true,
-                                expiryDays: proposal.isVote === true ? proposal.voteExpiryDays : undefined
-                            });
-                        }
+                        const minted = await window.ProposalPublishMint.mint(proposal, {
+                            screenshotDataUrl,
+                            lensEntries: lensEntriesForMint,
+                            onStatus: showMintStatus
+                        });
+                        onchainResult = minted.onchainResult;
+                        mintedNow = true;
                         console.debug('[createProposal] Blockchain minting took:', (performance.now() - mintTxStartTime).toFixed(2), 'ms');
                         console.debug('[createProposal] Total on-chain minting process took:', (performance.now() - mintStartTime).toFixed(2), 'ms');
                         hideWaitingPopupSafe();
-
-                        proposal.onchain = {
-                            transactionHash: onchainResult.transactionHash,
-                            proposalId: onchainResult.proposalId,
-                            chainId: onchainResult.chainId,
-                            contractAddress: onchainResult.contractAddress,
-                            metadataUri,
-                            metadataUrl: assetUploadResult?.metadataGatewayUrl || null,
-                            imageUri: assetUploadResult?.imageUri || null,
-                            imageUrl: assetUploadResult?.imageGatewayUrl || null
-                        };
-                        proposal.nft = {
-                            chain: onchainResult.chainId || chainId || null,
-                            contract: onchainResult.contractAddress || null,
-                            tokenId: onchainResult.proposalId != null ? onchainResult.proposalId.toString() : null
-                        };
-
-                        const chainProposalIdValue = buildChainProposalId(onchainResult.chainId || chainId, onchainResult.contractAddress, onchainResult.proposalId);
-                        proposal.chainProposalId = chainProposalIdValue;
-                        proposal.tokenId = proposal.tokenId || (onchainResult.proposalId != null ? onchainResult.proposalId.toString() : null);
-                        proposal.onchain.chainProposalId = chainProposalIdValue;
-                        proposal.nft.chainProposalId = chainProposalIdValue;
-
-                        // Update stored proposal with on-chain data
-                        const stored = proposalStorage.getProposal(proposal.proposalId || proposal.proposalId);
-                        if (stored) {
-                            stored.onchain = { ...proposal.onchain };
-                            stored.nft = { ...proposal.nft };
-                            stored.chainProposalId = stored.chainProposalId || chainProposalIdValue;
-                            stored.tokenId = stored.tokenId || proposal.tokenId;
-                            stored.proposalId = stored.proposalId || hash || stored.proposalId;
-                            // After mint we have a permanent image URL — promote it from on-chain to the
-                            // top-level screenshotUrl and drop the local data URL to free localStorage.
-                            if (proposal.onchain.imageUrl) {
-                                stored.screenshotUrl = proposal.onchain.imageUrl;
-                                if (stored.screenshotDataUrl) delete stored.screenshotDataUrl;
-                            }
-                            if (typeof proposalStorage._indexProposal === 'function') {
-                                proposalStorage._indexProposal(stored);
-                            }
-                            if (typeof proposalStorage.save === 'function') {
-                                proposalStorage.save();
-                            }
-                            if (stored.screenshotUrl) {
-                                try {
-                                    document.dispatchEvent(new CustomEvent('proposalScreenshotUpdated', {
-                                        detail: { proposalId: stored.proposalId, screenshotUrl: stored.screenshotUrl }
-                                    }));
-                                } catch (_) { }
-                            }
-                        }
-
-                        updateStatus(`Proposal minted on blockchain! Transaction: ${onchainResult.transactionHash.substring(0, 10)}...`);
+                        updateStatus(`Proposal minted on blockchain! Transaction: ${String(onchainResult.transactionHash || '').substring(0, 10)}...`);
                     }
                 }
             } catch (error) {
@@ -2121,16 +1950,32 @@ async function createProposal() {
             waitingPopupVisible = true;
             setProposalModalDimmed(true);
         }
-        // A save always mints a new local snapshot. The source record is never rewritten; if this
-        // is an edit, replacement supersession parks that source before the canonical replay.
-        const proposalId = proposalStorage.addProposal(proposal);
+        // An edit of one's own local record rewrites it in place, and takes what stands on ground
+        // the edit changes off the map once the user agrees; every other save adds a new record.
+        let proposalId = null;
+        if (inPlaceSourceId) {
+            const dependents = ProposalManager.findEditDependents(inPlaceSourceId, proposal);
+            if (dependents.length && !(await window.confirmProposalEditDependents(dependents))) {
+                hideWaitingPopupSafe();
+                updateStatus(t('proposalDrafts.dependents.notSaved', 'The edit was not saved. The design has been reopened.'));
+                setProposalModalInteractivity(true);
+                setProposalCreateButtonState(false);
+                return;
+            }
+            const updated = await ProposalManager.updateProposalInPlace(inPlaceSourceId, proposal, {
+                unapplyIds: dependents.map(record => String(record.proposalId))
+            });
+            if (updated) proposalId = inPlaceSourceId;
+        } else {
+            proposalId = proposalStorage.addProposal(proposal);
+        }
         console.debug('[createProposal] Proposal save took:', (performance.now() - saveStartTime).toFixed(2), 'ms');
         if (proposalId === null) {
             hideWaitingPopupSafe();
             updateStatus('Unable to save proposal.');
             setProposalModalInteractivity(true);
             setProposalCreateButtonState(false);
-            markDraftPublishFailed(Object.assign(new Error('Unable to save the replacement proposal.'), { code: 'PROPOSAL_STORAGE_FAILED' }));
+            markDraftPublishFailed(Object.assign(new Error('Unable to save the proposal.'), { code: 'PROPOSAL_STORAGE_FAILED' }));
             return;
         }
         const storedForOnchain = proposalStorage.getProposal(proposalId);
@@ -2151,6 +1996,18 @@ async function createProposal() {
                 }
                 if (typeof proposalStorage.save === 'function') {
                     proposalStorage.save();
+                }
+            }
+        }
+        // A fresh mint is mirrored to the server for discovery and ENS, as every publish path does;
+        // a failed mirror leaves the independent chain proposal intact.
+        if (mintedNow && storedForOnchain) {
+            try {
+                await window.ProposalPublishMint.mirror(storedForOnchain);
+            } catch (mirrorError) {
+                console.error(`[${new Date().toISOString()}] [createProposal] server mirror after mint failed`, mirrorError);
+                if (typeof showEphemeralMessage === 'function') {
+                    showEphemeralMessage(t('modal.roadWidth.share.mintSavedChainOnly', 'Minted on-chain, but saving to the server failed — the ENS link may not resolve until you retry.'), 8000, 'error');
                 }
             }
         }
@@ -2221,8 +2078,8 @@ async function createProposal() {
             }
         }
 
-        // Records are the only source of live fabric. The canonical apply path flips the snapshot,
-        // handles replacement supersession, and derives the entire tessellation once.
+        // Records are the only source of live fabric. The canonical apply path flips the snapshot
+        // and derives the local tessellation once (an in-place save already stands applied).
         try {
             const applied = await ProposalManager.applyProposal(proposalId);
             if (!applied) throw new Error('The saved proposal could not be derived from the cadastral fabric.');
@@ -2287,6 +2144,9 @@ function buildUploadReadyProposal(proposal) {
     // below, because callers (the share dialog's Upload) project first and upload the projection.
     stampCurrentAuthor(proposal);
     const uploadProposal = { ...proposal };
+    // A fork of a draft that has been published since names the published record, so the original
+    // can list it as a counterproposal (proposals/lineage.js).
+    Object.assign(uploadProposal, window.ProposalLineage?.publishedSourceIds(proposal, id => proposalStorage.getProposal(id)) || {});
 
     // The complete selected cadastral scope was stamped at creation. Publishing never shrinks it to
     // the output geometry (a block may intentionally include parcels on which no building could be

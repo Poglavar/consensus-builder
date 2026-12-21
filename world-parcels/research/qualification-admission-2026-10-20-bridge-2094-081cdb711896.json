@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "2094",
+      "appCityId": "cubal",
+      "cityName": "Cubal",
+      "qualificationCityName": "Cubal",
+      "cityId": "wup2025:2094",
+      "countryCode": "AO",
+      "country": "Angola",
+      "sourceId": "ao-benguela-agt-ggpen",
+      "appCenterLatLon": [
+        -13.037189032799,
+        14.2480262090752
+      ],
+      "wupPointLatLon": [
+        -13.037189032799,
+        14.2480262090752
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "e213ef2f2bd900395ab0e801c9574cceedd48615153e2849c7a112af207b7a44",
+        "evidenceOriginalSha256": "e213ef2f2bd900395ab0e801c9574cceedd48615153e2849c7a112af207b7a44",
+        "evidenceExportSha256": "e213ef2f2bd900395ab0e801c9574cceedd48615153e2849c7a112af207b7a44"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "9af1be5771c1028f8d40ceb9b87d279d58e8efe6c8be9d6a84181f2795e97e68",
+        "evidenceExportSha256": "4c7b27f5ceb1fc33ce4ba122e81d19c3c8b16a3fe62d7fa1375769d0b40a186c",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "e213ef2f2bd900395ab0e801c9574cceedd48615153e2849c7a112af207b7a44",
+          "cacheSha256": "422221fd861c05b3e248cf99a07c01d399436da07984ed098a66f61fcb0f428c",
+          "qualificationSha256": "9af1be5771c1028f8d40ceb9b87d279d58e8efe6c8be9d6a84181f2795e97e68"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "AO-BENGUELA-GGPEN-2316847d502eb9994bc2a8a18b9238c558be",
+          "AO-BENGUELA-GGPEN-23161d29bb1ff7a841d3b75094df48a6f2a1",
+          "AO-BENGUELA-GGPEN-231690999a0fc2814ab3adaa2a29ee7790b0"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "b7e7c6796372310eb56a3d46e4c1b1578f0269aeb8d3c9af2519c436ab9c5d67",
+        "evidenceExportSha256": "23e72667aed3282a4cc39a40e5b6c6ff4a84299eb42b7165c80d67e533ac501a",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32733",
+        "inputSha256": "422221fd861c05b3e248cf99a07c01d399436da07984ed098a66f61fcb0f428c",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "422221fd861c05b3e248cf99a07c01d399436da07984ed098a66f61fcb0f428c",
+        "evidenceOriginalSha256": "422221fd861c05b3e248cf99a07c01d399436da07984ed098a66f61fcb0f428c",
+        "evidenceExportSha256": "422221fd861c05b3e248cf99a07c01d399436da07984ed098a66f61fcb0f428c",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-2094-081cdb711896/2094/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-2094-081cdb711896/2094/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-2094-081cdb711896/2094/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-2094-081cdb711896/2094/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-2094-081cdb711896/2094/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-2094-081cdb711896/2094/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "23e72667aed3282a4cc39a40e5b6c6ff4a84299eb42b7165c80d67e533ac501a",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "422221fd861c05b3e248cf99a07c01d399436da07984ed098a66f61fcb0f428c",
+        "metricCrs": "EPSG:32733",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "ao-benguela-agt-ggpen",
+        "adapter": "arcgis",
+        "endpoint": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Benguela_AGT_Oficial_gdb/FeatureServer/0",
+        "idField": "ID_GGPEN",
+        "idFields": null,
+        "idPrefix": "AO-BENGUELA-GGPEN-",
+        "metricSrid": 32733,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "object-ids",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": true,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

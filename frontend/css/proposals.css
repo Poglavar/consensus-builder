@@ -262,6 +262,27 @@
     color: var(--cb-text-muted);
 }
 
+/* Counterproposals and forks made from this proposal (proposals/lineage.js): a short list of
+   script links under the description, each opening that proposal in this panel. */
+.proposal-lineage {
+    margin-top: var(--cb-space-2);
+    font-size: var(--cb-text-sm);
+    color: var(--cb-text-muted);
+}
+
+.proposal-lineage__title {
+    margin: 0;
+}
+
+.proposal-lineage__list {
+    margin: var(--cb-space-1) 0 0;
+    padding-left: var(--cb-space-4);
+}
+
+.proposal-lineage__note {
+    color: var(--cb-text-faint);
+}
+
 /* Binding drift notice (binding-drift-panel.js): today's cadastre binds this published record's
    site differently; offers Re-bind, which publishes a new derived record. */
 .proposal-binding-drift {
@@ -2642,6 +2663,17 @@ textarea.proposal-description-input {
     padding: 0 14px 10px;
 }
 
+/* Share entire plan: "Who decides?" once for the plan, on the panel's 14px gutter. */
+.share-plan-kind {
+    padding: 0 14px 10px;
+}
+
+.share-plan-kind__hint {
+    margin: var(--cb-space-1) 0 0;
+    color: var(--cb-text-muted);
+    font-size: var(--cb-text-sm);
+}
+
 /* A segmented control rather than a dropdown: three options that are switched between constantly
    should cost one click, not two. */
 .share-plan-mode-switch {
@@ -2727,3 +2759,23 @@ body.share-plan-mode .leaflet-control-container .leaflet-control-zoom {
 .readjustment-cash-review strong { white-space: nowrap; }
 .readjustment-cash-review-total { border-top: 1px solid var(--border-color, var(--cb-line)); margin-top: 4px; }
 .readjustment-cash-review-invalid { color: var(--color-danger, var(--cb-danger)); font-size: 13px; }
+
+/* The kind ("Who decides?", proposal-kinds.md) picks the terms: money for an owner deal, a voting
+   period for a vote. create.js applyProposalKindToDialog sets data-proposal-kind on the overlay. */
+.create-proposal-modal[data-proposal-kind="owner-vote"] .proposal-deal-term,
+.create-proposal-modal[data-proposal-kind="community-vote"] .proposal-deal-term,
+.create-proposal-modal[data-proposal-kind="owner-deal"] .proposal-vote-term {
+    display: none;
+}
+
+/* Terms for a record that already exists (create.js openPublishTermsDialog): its design, site and
+   parcel summary are done, so only the kind, details and terms show. */
+.create-proposal-modal[data-publish-in-place] .proposal-design-only {
+    display: none;
+}
+
+.proposal-kind-explain {
+    margin: var(--cb-space-1) 0 0;
+    color: var(--cb-text-muted);
+    font-size: var(--cb-text-sm);
+}

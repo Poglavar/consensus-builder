@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "2767",
+      "appCityId": "singida",
+      "cityName": "Singida",
+      "qualificationCityName": "Singida",
+      "cityId": "wup2025:2767",
+      "countryCode": "TZ",
+      "country": "Tanzania",
+      "sourceId": "tz-eardhi-taspro-qualified-spatial-units",
+      "appCenterLatLon": [
+        -4.82228125441536,
+        34.752503202644
+      ],
+      "wupPointLatLon": [
+        -4.82228125441536,
+        34.752503202644
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "da516ec29cc4c9caf4fed0958690db0f144e0478cb38178a7a6c4da68698d5de",
+        "evidenceOriginalSha256": "da516ec29cc4c9caf4fed0958690db0f144e0478cb38178a7a6c4da68698d5de",
+        "evidenceExportSha256": "da516ec29cc4c9caf4fed0958690db0f144e0478cb38178a7a6c4da68698d5de"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "934ebd3f10ca4a0dfe2a37ab16e51e2d4586618851da861ef77f1801cd9a5bc9",
+        "evidenceExportSha256": "373d5825ff0f466951b1847e49344be7a154e45a24029623d952dc6cd8a9f3e6",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "native CRS must be a published EPSG code"
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "native CRS must be a published EPSG code"
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "da516ec29cc4c9caf4fed0958690db0f144e0478cb38178a7a6c4da68698d5de",
+          "cacheSha256": "46ca5c13d4d858d4d36702b94fc0a6ff00a56824232ea7c7625149247497233f",
+          "qualificationSha256": "934ebd3f10ca4a0dfe2a37ab16e51e2d4586618851da861ef77f1801cd9a5bc9"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "tz-eardhi-taspro-qualified-spatial-units/uid/06675f0b-c079-4bc5-a534-b04443dc6cdb",
+          "tz-eardhi-taspro-qualified-spatial-units/uid/2d490d03-34d6-47fe-8c8e-a7cd508b1cb4",
+          "tz-eardhi-taspro-qualified-spatial-units/uid/6a2b17a6-8345-4da8-a07b-1abaf902fe88"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "3d2fe607cffbd1de546e13bd1744f5e0808a5077e18d93daecb6c1c3dfc8b77d",
+        "evidenceExportSha256": "d4263eefacf2b5c49bfce20951b7c698d68b1b51d9af382daddfdda6230bd55c",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32736",
+        "inputSha256": "46ca5c13d4d858d4d36702b94fc0a6ff00a56824232ea7c7625149247497233f",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "46ca5c13d4d858d4d36702b94fc0a6ff00a56824232ea7c7625149247497233f",
+        "evidenceOriginalSha256": "46ca5c13d4d858d4d36702b94fc0a6ff00a56824232ea7c7625149247497233f",
+        "evidenceExportSha256": "46ca5c13d4d858d4d36702b94fc0a6ff00a56824232ea7c7625149247497233f",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-2767-efeb029215c8/2767/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-2767-efeb029215c8/2767/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-2767-efeb029215c8/2767/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-2767-efeb029215c8/2767/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-2767-efeb029215c8/2767/full-safe.geojson",
+        "alignment": "world-parcels/research/qualification-2026-10-20-bridge-2767-efeb029215c8/2767/alignment-report.json",
+        "alignmentEvidence": "world-parcels/research/qualification-2026-10-20-bridge-2767-efeb029215c8/2767/alignment-evidence.json",
+        "alignmentMetadata": "world-parcels/research/qualification-2026-10-20-bridge-2767-efeb029215c8/2767/alignment-metadata.json",
+        "alignmentNative": "world-parcels/research/qualification-2026-10-20-bridge-2767-efeb029215c8/2767/alignment-native.json",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-2767-efeb029215c8/2767/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "evidenceExportSha256": "0499b8a78ad2384a87e79a882d2e07c0b76c1a53d34af8a983e38706797a75c9",
+        "followUp": "native CRS must be a published EPSG code"
+      },
+      "independentMetricAudit": {
+        "sha256": "d4263eefacf2b5c49bfce20951b7c698d68b1b51d9af382daddfdda6230bd55c",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "46ca5c13d4d858d4d36702b94fc0a6ff00a56824232ea7c7625149247497233f",
+        "metricCrs": "EPSG:32736",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "tz-eardhi-taspro-qualified-spatial-units",
+        "adapter": "wfs",
+        "endpoint": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+        "idField": "uid",
+        "idFields": null,
+        "idPrefix": "tz-eardhi-taspro-qualified-spatial-units/uid/",
+        "metricSrid": 32736,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": "taspro:qualified_spatial_units",
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": true,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

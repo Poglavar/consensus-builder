@@ -219,7 +219,12 @@
     let proposalInteractionGroup = null; // selectable applied/unapplied proposal surfaces
     let proposalDraftGroup = null; // source-vs-draft comparison overlay; never mutates proposal state
     let latestProposalDraftPreviewDetail = null;
+    let onMapEditorModelPreviewGeneration = 0;
     let treesEnabled = true; // user toggle (default ON); real value loaded from storage on 3D init
+    let lifeGroup = null; // schematic people and vehicles (three-life.js), toggleable layer
+    let lifeLayer = null; // __threeLife instance owning the instanced meshes of the current scene
+    let lifeEnabled = true; // user toggle (default ON); real value loaded from storage on 3D init
+    let lifeToggleEl = null;
     // Plots an applied urban rule left out, drawn as see-through volumes. Default OFF: it answers
     // "why is there nothing on this plot", it is not part of the plan being looked at.
     let showIneligibleParcels = false;
@@ -1576,6 +1581,28 @@
         ineligibleRow.appendChild(ineligibleLabel);
         buildingModeControlsEl.appendChild(ineligibleRow);
 
+        // Schematic people and vehicles: a frontend-only layer every city can show, so it is not
+        // fetched from /decor/layers either. Same row shape as the plots toggle above.
+        lifeEnabled = loadLifeEnabledPref();
+        const lifeRow = document.createElement('div');
+        lifeRow.className = 'three-mode-trees-row three-mode-wide-row';
+        const lifeLabel = document.createElement('label');
+        lifeLabel.className = 'three-mode-trees-toggle three-mode-wide-toggle';
+        const lifeBox = document.createElement('input');
+        lifeBox.type = 'checkbox';
+        lifeBox.checked = lifeEnabled;
+        lifeBox.addEventListener('change', () => setLifeEnabled(lifeBox.checked));
+        const lifeText = document.createElement('span');
+        lifeText.className = 'three-mode-emphasis-label';
+        lifeText.textContent = threeI18n('threeMode.controls.life', 'People and traffic');
+        lifeLabel.title = threeI18n('threeMode.controls.lifeTooltip', 'Show or hide schematic people and vehicles moving through the 3D view');
+        lifeLabel.setAttribute('aria-label', lifeLabel.title);
+        lifeLabel.appendChild(lifeBox);
+        lifeLabel.appendChild(lifeText);
+        lifeRow.appendChild(lifeLabel);
+        buildingModeControlsEl.appendChild(lifeRow);
+        lifeToggleEl = lifeBox;
+
         // Where the context buildings came from, and how many heights are estimates (OSM).
         buildingsSourceNoteEl = document.createElement('p');
         buildingsSourceNoteEl.className = 'three-mode-source-note';
@@ -1907,15 +1934,23 @@
         }
     }
 
-    function addDraftPreviewFeature3D(feature, target, style, kind) {
+    function addDraftPreviewFeature3D(feature, target, style, kind, options = {}) {
         if (!feature?.geometry || !target) return;
-        const color = style === 'source' ? 0x64748b : 0x2563eb;
-        const opacity = style === 'source' ? 0.2 : 0.55;
+        if (kind === 'buildings' && feature.properties?.modelUrl && typeof options.isCurrent === 'function') {
+            placeUploadedModel(feature, target, buildingMaterials.ghost, {
+                isCurrent: options.isCurrent,
+                fitToFootprint: true,
+                cloneGeometry: true
+            });
+            return;
+        }
+        const color = { source: 0x64748b, envelope: 0x996600, excluded: 0x9a3412, draft: 0x2563eb }[style];
+        const opacity = { source: 0.2, envelope: 0.10, excluded: 0.28, draft: 0.55 }[style];
         const fill = new THREE.MeshLambertMaterial({
             color,
             transparent: true,
             opacity,
-            depthWrite: style !== 'source',
+            depthWrite: style === 'draft',
             polygonOffset: true,
             polygonOffsetFactor: -5,
             polygonOffsetUnits: -5,
@@ -1928,29 +1963,112 @@
             return;
         }
         const height = kind === 'buildings' ? estimateBuildingHeightMeters(feature) : 0;
-        polygonFeatureToMeshes(feature, fill, style === 'source' ? 0.22 : 0.38, height)
+        let meshes = polygonFeatureToMeshes(feature, fill, style === 'source' ? 0.22 : 0.38, height);
+        // Only the actual procedural building proposal gets a facade skin. Permitted envelopes,
+        // excluded plots, source/comparison geometry and green/road surfaces retain their own
+        // materials. Uploaded models return through placeUploadedModel above with authored mats.
+        if (style === 'draft' && kind === 'buildings' && !feature.properties?.modelUrl) {
+            try {
+                const point = feature.geometry.type === 'MultiPolygon'
+                    ? feature.geometry.coordinates[0][0][0] : feature.geometry.coordinates[0][0];
+                const metresPerUnit = Math.cos(point[1] * Math.PI / 180);
+                const ruleFloorHeight = feature.properties?.urbanRule?.floorHeightM;
+                const floorHeight = typeof ruleFloorHeight === 'number' && Number.isFinite(ruleFloorHeight) && ruleFloorHeight > 0
+                    ? ruleFloorHeight : (window.STOREY_HEIGHT_M || 3.3);
+                const city = window.CityConfigManager?.getCurrentCityId?.() || '';
+                meshes = prepareProceduralFacadeMeshes(meshes, feature, height, floorHeight, metresPerUnit, city, true);
+            } catch (_) { /* Keep the basic 3D preview if optional facade setup fails. */ }
+        }
+        meshes
             .forEach(mesh => { markOwnedMaterial(mesh, fill); mesh.renderOrder = style === 'source' ? 9100 : 9200; target.add(mesh); });
         polygonFeatureToBorderLines(feature, line, Math.max(0.5, height + 0.5))
             .forEach(border => { markOwnedMaterial(border, line); border.renderOrder = style === 'source' ? 9101 : 9201; target.add(border); });
     }
 
+    function activeOnMapEditorPreviewDetail() {
+        const editor = window.OnMapEditor;
+        if (!editor || typeof editor.isActive !== 'function' || typeof editor.getPreview !== 'function') return null;
+        try { return editor.isActive() ? (editor.getPreview() || null) : null; } catch (_) { return null; }
+    }
+
+    function addOnMapEditorContextPreview3D(detail, target) {
+        if (!detail || !target) return;
+        const surface = detail.groundSurface;
+        if (surface?.polygon) {
+            const material = new THREE.MeshLambertMaterial({
+                color: surface.treatment === 'green' ? 0x4f8b55 : 0x8a8d91,
+                transparent: true,
+                opacity: 0.3,
+                depthWrite: false,
+                polygonOffset: true,
+                polygonOffsetFactor: -4,
+                polygonOffsetUnits: -4,
+                side: THREE.DoubleSide
+            });
+            const feature = { type: 'Feature', properties: {}, geometry: surface.polygon };
+            polygonFeatureToMeshes(feature, material, 0.035, 0).forEach(mesh => {
+                markOwnedMaterial(mesh, material);
+                mesh.renderOrder = 9190;
+                target.add(mesh);
+            });
+        }
+        (detail.envelopes || []).forEach(feature => addDraftPreviewFeature3D(feature, target, 'envelope', 'buildings'));
+        (detail.excluded || []).forEach(feature => addDraftPreviewFeature3D(feature, target, 'excluded', 'buildings'));
+        if (detail.boundary?.geometry) {
+            const material = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.9, depthWrite: false });
+            polygonFeatureToBorderLines(detail.boundary, material, 0.12).forEach(border => {
+                markOwnedMaterial(border, material);
+                border.renderOrder = 9195;
+                target.add(border);
+            });
+        }
+    }
+
+    function resolvedProposalDraftPreviewDetail(detail, editorDetail) {
+        if (!editorDetail?.draftPreview) return detail || null;
+        // The live map editor owns the preview while it is open. The comparison detail stays
+        // cached so it can be restored as soon as that editor closes.
+        return { draftPreview: editorDetail.draftPreview, onMapEditor: editorDetail };
+    }
+
     function rebuildProposalDraftPreview3D(detail = latestProposalDraftPreviewDetail) {
         latestProposalDraftPreviewDetail = detail || null;
+        const modelPreviewGeneration = ++onMapEditorModelPreviewGeneration;
         if (!isActive || !proposalDraftGroup) return;
         disposeDraftPreviewChildren(proposalDraftGroup);
-        if (!detail) return;
+        const editorDetail = activeOnMapEditorPreviewDetail();
+        const previewDetail = resolvedProposalDraftPreviewDetail(latestProposalDraftPreviewDetail, editorDetail);
+        if (!previewDetail) { invalidateThreeView(); return; }
         const sourceGroup = new THREE.Group();
         const draftGroup = new THREE.Group();
         proposalDraftGroup.add(sourceGroup, draftGroup);
-        if (detail.sourceProposal) {
-            collectSourcePreviewFeatures(detail.sourceProposal)
+        if (previewDetail.sourceProposal) {
+            collectSourcePreviewFeatures(previewDetail.sourceProposal)
                 .forEach(feature => addDraftPreviewFeature3D(feature, sourceGroup, 'source', 'source'));
         }
-        if (detail.draftPreview) {
-            const draft = window.proposalDraftStore?.getDraft?.(detail.draftId) || null;
-            collectDraftPreviewFeatures(detail.draftPreview, draft)
-                .forEach(feature => addDraftPreviewFeature3D(feature, draftGroup, 'draft', detail.draftPreview.kind));
+        if (previewDetail.draftPreview) {
+            if (previewDetail.onMapEditor) addOnMapEditorContextPreview3D(previewDetail.onMapEditor, draftGroup);
+            const draft = previewDetail.onMapEditor ? null : (window.proposalDraftStore?.getDraft?.(previewDetail.draftId) || null);
+            const modelPreviewOptions = previewDetail.onMapEditor ? {
+                isCurrent: () => modelPreviewGeneration === onMapEditorModelPreviewGeneration
+                    && !!activeOnMapEditorPreviewDetail()
+                    && draftGroup.parent === proposalDraftGroup
+            } : {};
+            collectDraftPreviewFeatures(previewDetail.draftPreview, draft)
+                .forEach(feature => addDraftPreviewFeature3D(feature, draftGroup, 'draft', previewDetail.draftPreview.kind, modelPreviewOptions));
         }
+        invalidateThreeView();
+    }
+
+    function handleOnMapEditorPreviewChange() {
+        // Read the current editor state here rather than retaining event.detail: the event's null
+        // close notification means "restore the general preview", and late-loaded 3D gets the same
+        // result by asking the editor directly during scene construction.
+        rebuildProposalDraftPreview3D(latestProposalDraftPreviewDetail);
+    }
+
+    function mapSelectionBlockedByEditor() {
+        try { return window.__mapEditLock?.blocksSelection?.() === true; } catch (_) { return false; }
     }
 
     function proposalKey3D(proposal) {
@@ -3240,14 +3358,38 @@
     // Terrain roads are explicit station-to-station quads. ShapeGeometry/Earcut is intentionally
     // not used here: it may discard collinear densification vertices and span a whole 200 m road
     // with one tilted triangle, which is exactly the floating-at-one-end failure this path fixes.
+    // The strips a terrain run draws: a stretch's spans as they are, a transition zone's spans
+    // as FUNCTIONS of the fraction along the run (buildRuledStripPositions takes either), sliding
+    // from the wide profile's offsets to the narrow one's — the 3D counterpart of the 2D taper.
+    function corridorTerrainStripsFor(entry) {
+        const taper = entry && entry.taper;
+        if (!taper || typeof window.__corridorTransition === 'undefined') return corridorStripSpans(entry.profile);
+        const startIsWide = taper.widthStart >= taper.widthEnd;
+        const wide = startIsWide ? taper.profileStart : taper.profileEnd;
+        const narrow = startIsWide ? taper.profileEnd : taper.profileStart;
+        const wideSpans = corridorStripSpans(wide);
+        const mapped = window.__corridorTransition.mapSpans(wideSpans, corridorStripSpans(narrow));
+        return wideSpans.map((span, index) => {
+            const other = mapped[index];
+            const from = startIsWide ? span : other;
+            const to = startIsWide ? other : span;
+            if (Math.abs(from.left - from.right) < 1e-6 && Math.abs(to.left - to.right) < 1e-6) return null;
+            return {
+                ...span,
+                left: s => from.left + (to.left - from.left) * s,
+                right: s => from.right + (to.right - from.right) * s
+            };
+        }).filter(Boolean);
+    }
+
     function addTerrainStrip3D(targetGroup, formationProfile, strip, lane, laneType) {
         const helper = window.__corridorTerrainFormation;
         if (!helper || !formationProfile) return false;
         const kerb = Math.max(0, Number(lane && lane.height) || 0);
         const ruled = helper.buildRuledStripPositions(
             formationProfile,
-            Number(strip.left),
-            Number(strip.right),
+            typeof strip.left === 'function' ? strip.left : Number(strip.left),
+            typeof strip.right === 'function' ? strip.right : Number(strip.right),
             CORRIDOR_STRIP_Z,
             kerb
         );
@@ -3662,6 +3804,9 @@
         targetGroup.add(trunks, crowns);
     }
 
+    // A junction in 3D (corridor-profile.js junctionTreatmentFor): the carriageway surface as a
+    // sheet just above the strips it covers, the footway corners as kerb-high slabs in their own
+    // footway's material, then the paint — stop lines and zebras.
     function addCorridorJunctions3D(targetGroup, junctions, terrainHeightAt) {
         const asphalt = corridorLaneMaterial('driving');
         const white = new THREE.MeshBasicMaterial({ color: 0xffffff });
@@ -3673,6 +3818,27 @@
                     terrainZ + CORRIDOR_STRIP_Z + 0.16, 0)
                     .forEach(mesh => {
                         mesh.userData.isCorridorJunction = true;
+                        targetGroup.add(mesh);
+                    });
+            });
+            (junction.cornerPolygons || []).forEach(corner => {
+                const strip = corner.strip || { type: 'sidewalk' };
+                const lane = (typeof CORRIDOR_LANE_TYPES !== 'undefined' && CORRIDOR_LANE_TYPES[strip.type]) || {};
+                const kerb = Number(lane.height) || 0;
+                corridorStripMeshes3D(corridorStripToFeature(corner.polygon), corridorLaneMaterial(strip.type, strip.paving),
+                    terrainZ + CORRIDOR_STRIP_Z + 0.161, kerb)
+                    .forEach(mesh => {
+                        mesh.userData.isCorridorJunction = true;
+                        mesh.userData.laneType = strip.type;
+                        targetGroup.add(mesh);
+                    });
+            });
+            (junction.stopLinePolygons || []).forEach(polygon => {
+                polygonFeatureToMeshes(corridorStripToFeature(polygon), white,
+                    terrainZ + CORRIDOR_STRIP_Z + 0.17, 0)
+                    .forEach(mesh => {
+                        markOwnedMaterial(mesh, white);
+                        mesh.userData.isCorridorCrosswalk = true;
                         targetGroup.add(mesh);
                     });
             });
@@ -3771,15 +3937,17 @@
             (marking.lines || []).forEach(line => addCorridorMarkingPolyline(
                 positions, line, half, dash, terrainHeightAt));
         });
-        const bays = (typeof buildCorridorParkingBays === 'function')
-            ? buildCorridorParkingBays([entry.points], entry.profile, entry.frame) : [];
+        const furniture = { trims: entry.junctionTrims || null };
+        // A transition zone paints its lines only (above); bays and arrows follow a constant profile.
+        const bays = (!entry.taper && typeof buildCorridorParkingBays === 'function')
+            ? buildCorridorParkingBays([entry.points], entry.profile, entry.frame, furniture) : [];
         bays.forEach(bay => addCorridorMarkingPolyline(
             positions, bay.line, bay.kind === 'edge' ? 0.075 : 0.06, null, terrainHeightAt));
 
         // Direction arrows arrive as convex rings; a fan from vertex 0 triangulates each into the same
         // flat white mesh as the lines.
-        const arrows = (typeof buildCorridorDirectionArrows === 'function')
-            ? buildCorridorDirectionArrows([entry.points], entry.profile, entry.frame) : [];
+        const arrows = (!entry.taper && typeof buildCorridorDirectionArrows === 'function')
+            ? buildCorridorDirectionArrows([entry.points], entry.profile, entry.frame, furniture) : [];
         arrows.forEach(ring => {
             const pts = ring.map(point => latLngToXY(point.lat, point.lng));
             for (let i = 1; i < pts.length - 1; i++) {
@@ -4145,7 +4313,10 @@
             ? options.terrainReferences : new Map();
 
         const renderFlatSurface = function (points, entry) {
-            buildCorridorStrips([points], entry.profile, entry.frame).forEach(strip => {
+            const flatStrips = (entry.taper && typeof buildCorridorPieceStrips === 'function')
+                ? buildCorridorPieceStrips({ ...entry, points }, entry.frame)
+                : buildCorridorStrips([points], entry.profile, entry.frame);
+            flatStrips.forEach(strip => {
                 // Rail lanes render as real track in the existing-tram style, not a flat strip.
                 if (strip.type === 'rail') { addProposalTrack3D(targetGroup, points, strip); return; }
                 const lane = (typeof CORRIDOR_LANE_TYPES !== 'undefined' && CORRIDOR_LANE_TYPES[strip.type]) || {};
@@ -4173,20 +4344,61 @@
             });
         };
 
+        // Every junction once, own and shared alike, from ONE set over every applied corridor —
+        // exactly what the 2D map draws (corridor-render.js): the junction's corner geometry, and
+        // for each road where its lane lines stop. Grade-separated spans cross in plan but are not
+        // junctions, so they are left out of the arms, as in 2D.
+        const corridorKeyOf3D = proposal => (proposal && proposal.proposalId != null ? String(proposal.proposalId) : 'proposal');
+        const junctionsByCorridor = new Map();
+        let junctionSet = [];
+        if (typeof buildCorridorJunctionSet === 'function') {
+            try {
+                junctionSet = buildCorridorJunctionSet(proposalStorage.getAllProposals().filter(isAppliedCorridorProposal).map(proposal => {
+                    const definition = corridorProposalDefinition(proposal);
+                    const gradeSpans = (typeof gradeSeparationSpanRecords === 'function')
+                        ? gradeSeparationSpanRecords(definition.gradeSeparations || []) : [];
+                    const entries = [];
+                    const frameFor = window.__corridorFootprint.frameForDefinition(definition);
+                    const piecesFor = (typeof corridorRenderPieces === 'function')
+                        ? corridorRenderPieces(corridorRenderEntriesForDefinition(definition), frameFor, { junctions: definition.junctions })
+                        : corridorRenderEntriesForDefinition(definition);
+                    piecesFor.forEach(entry => {
+                        const runs = gradeSpans.length && typeof corridorSurfaceRuns === 'function'
+                            ? corridorSurfaceRuns([entry.points], gradeSpans) : [entry.points];
+                        runs.forEach(points => {
+                            if (Array.isArray(points) && points.length >= 2) entries.push({ segmentId: entry.segmentId, points, profile: entry.profile });
+                        });
+                    });
+                    return { corridorId: corridorKeyOf3D(proposal), entries };
+                }));
+            } catch (error) {
+                console.error('[three-mode] junction set failed; roads draw without junctions', error);
+                junctionSet = [];
+            }
+            junctionSet.forEach(treatment => (treatment.corridorIds || []).forEach(id => {
+                if (!junctionsByCorridor.has(String(id))) junctionsByCorridor.set(String(id), []);
+                junctionsByCorridor.get(String(id)).push(treatment);
+            }));
+        }
+
         proposalStorage.getAllProposals().filter(isAppliedCorridorProposal).forEach(proposal => {
             try {
             const definition = corridorProposalDefinition(proposal);
             const fallbackProfile = corridorProfileOf(definition);
             const centerline = corridorCenterlineOf(definition);
             if (!fallbackProfile || !centerline.length) return;
+            const corridorJunctions = junctionsByCorridor.get(corridorKeyOf3D(proposal)) || [];
 
             // Per-segment cross-sections, same as the 2D renderer: each segment draws with ITS
             // profile (width, lanes, tree groves). Rendering the whole centerline with the
             // default profile flattened every network to one width and dropped override-only
             // lanes (a segment's tree grove never made it into 3D).
-            const renderEntries = corridorRenderEntriesForDefinition(definition);
             // Everything this corridor draws is measured in its own frame (projections.md §2).
             const frame = window.__corridorFootprint.frameForDefinition(definition);
+            // Pieces, as in 2D: a stretch's body plus its transition zones (corridorRenderPieces).
+            const renderEntries = (typeof corridorRenderPieces === 'function')
+                ? corridorRenderPieces(corridorRenderEntriesForDefinition(definition), frame, { junctions: definition.junctions })
+                : corridorRenderEntriesForDefinition(definition);
             renderEntries.forEach(entry => { entry.frame = frame; });
             if (terrainMode && terrainExpectedKeysOut) {
                 renderEntries.forEach(function (entry) {
@@ -4302,7 +4514,7 @@
                 ? function (x, y) { return terrainHeightFromProfiles(proposalTerrainProfiles, x, y); }
                 : null;
             const surfaceMarkingsByEntry = (typeof buildCorridorLaneMarkingsForEntries === 'function')
-                ? buildCorridorLaneMarkingsForEntries(surfaceRenderEntries, frame)
+                ? buildCorridorLaneMarkingsForEntries(surfaceRenderEntries, frame, { junctions: corridorJunctions })
                 : surfaceRenderEntries.map(surfaceEntry => (
                     buildCorridorLaneMarkings([surfaceEntry.points], surfaceEntry.profile, frame)
                 ));
@@ -4315,7 +4527,7 @@
                         ? function (x, y) { return window.__corridorTerrainFormation.heightAt(runFormation, x, y); }
                         : null;
                     if (runFormation && typeof corridorStripSpans === 'function') {
-                        corridorStripSpans(entry.profile).forEach(strip => {
+                        corridorTerrainStripsFor(entry).forEach(strip => {
                             // A rail lane is drawn as real track, in the existing-tram style, riding
                             // the corridor terrain (runFormation) so it sits on the road in photo mode.
                             if (strip.type === 'rail') { addProposalTrack3D(targetGroup, points, strip, runFormation); return; }
@@ -4330,13 +4542,16 @@
                         // one run retains the established flat rendering instead of diving to datum.
                         renderFlatSurface(points, entry);
                     }
-                    const decorations = (typeof buildCorridorDecorations === 'function')
+                    const decorations = (!entry.taper && typeof buildCorridorDecorations === 'function')
                         ? buildCorridorDecorations([points], entry.profile, frame) : [];
                     addCorridorDecorations3D(targetGroup, decorations, runTerrainHeightAt);
                     addCorridorMarkings3D(targetGroup, {
                         ...entry,
                         points,
-                        markings: surfaceMarkingsByEntry[recordIndex] || []
+                        markings: surfaceMarkingsByEntry[recordIndex] || [],
+                        junctionTrims: (typeof corridorEntryJunctionTrims === 'function' && corridorJunctions.length)
+                            ? corridorEntryJunctionTrims(points.map(point => frame.latLngToMetric(point.lat, point.lng)), corridorJunctions, frame)
+                            : null
                     }, runTerrainHeightAt);
 
                     // The shader cut uses the exact successful run formation that produced the
@@ -4358,18 +4573,25 @@
             });
             addGradeSeparatedCorridors3D(
                 targetGroup, definition, renderEntries, fallbackProfile, proposalTerrainHeightAt);
-            // Junction patches sized per arm cover the seams where different widths meet.
-            const junctions = (typeof buildCorridorJunctionTreatmentsForEntries === 'function')
-                ? buildCorridorJunctionTreatmentsForEntries(surfaceRenderEntries, frame)
-                : ((typeof buildCorridorJunctionTreatments === 'function')
-                    ? buildCorridorJunctionTreatments(centerline, fallbackProfile, frame) : []);
-            addCorridorJunctions3D(targetGroup, junctions, proposalTerrainHeightAt);
             } catch (error) {
                 // One corrupt road must not strip the asphalt off EVERY road in 3D (the 2D renderer
                 // already isolates per-proposal failures the same way).
                 console.error('[three-mode] corridor strips failed for proposal', proposal?.proposalId, error);
             }
         });
+
+        // Junctions once each, over the roads that meet there — the corner geometry covers the
+        // seams where different widths meet and where the strips of two roads overlap.
+        if (junctionSet.length) {
+            const junctionTerrainHeightAt = terrainProfilesOut.length
+                ? function (x, y) { return terrainHeightFromProfiles(terrainProfilesOut, x, y); }
+                : null;
+            try {
+                addCorridorJunctions3D(targetGroup, junctionSet, junctionTerrainHeightAt);
+            } catch (error) {
+                console.error('[three-mode] junctions failed', error);
+            }
+        }
 
         // Track surfaces use a different renderer, but building-tunnel metadata is common to both
         // corridor kinds, so liners are added in a second pass over every applied corridor proposal.
@@ -4706,6 +4928,8 @@
     let nearbyProposalBuildings = [];
     let nearbyProposalBuildingsKey = null;
     let nearbyProposalBuildingsFetching = false;
+    // How the last /buildings/near ended ('loaded', 'empty', 'failed'): the status line's closing word.
+    let nearbyBuildingsOutcome = null;
     // How far out (metres) built context is fetched & rendered around the focus. User-adjustable
     // via the Radius slider in the 3D panel; dense cities (e.g. NYC) need a wider radius to look
     // right — at the tighter end a sparse spot like a park can yield only a handful of buildings.
@@ -4809,12 +5033,13 @@
         const selected = snapshotNavigation.resolveSceneLoadGeometry({
             proposalGeometry,
             appliedWorkGeometry,
-            entryAnchorGeometry
+            entryAnchorGeometry,
+            radiusMeters: buildingLoadRadiusM
         });
         sceneLoadGeometry = snapshotNavigation.captureSceneLoadAnchor(selected);
         sceneLoadGeometrySource = proposalGeometry
             ? 'proposal'
-            : (appliedWorkGeometry ? 'plan' : 'camera');
+            : (selected && selected === appliedWorkGeometry ? 'plan' : 'camera');
         sceneTreeLoadGeometry = snapshotNavigation.captureSceneLoadAnchor(
             proposalGeometry || entryAnchorGeometry
         );
@@ -4868,12 +5093,18 @@
     function updateBuildingsSourceNote() {
         if (!buildingsSourceNoteEl) return;
         const info = nearbyBuildingsProvenance;
-        if (!info || (info.source !== 'osm-3d' && info.source !== 'custom-3d')) { buildingsSourceNoteEl.hidden = true; return; }
+        if (!info || !['osm-3d', 'custom-3d', 'overture-tiles-3d'].includes(info.source)) { buildingsSourceNoteEl.hidden = true; return; }
         const heights = info.heights || { measured: 0, levels: 0, estimated: 0 };
         const total = heights.measured + heights.levels + heights.estimated;
-        const parts = [info.source === 'custom-3d'
-            ? threeI18n('sidebar.buildings.showCustom', 'Your building source')
-            : threeI18n('threeMode.buildingsSource.osm', 'OpenStreetMap buildings')];
+        // A server source is the person's own, or the city's own survey (Bogotá's cadastre).
+        const citySource = window.CityConfigManager?.getCurrentCityConfig?.()?.buildings?.source;
+        const parts = [info.source === 'overture-tiles-3d'
+            ? threeI18n('threeMode.buildingsSource.overture', 'Overture Maps buildings')
+            : info.source === 'custom-3d' && citySource === 'cadastre'
+                ? threeI18n('sidebar.buildings.showCadastre', 'Cadastre buildings')
+                : info.source === 'custom-3d'
+                    ? threeI18n('sidebar.buildings.showCustom', 'Your building source')
+                    : threeI18n('threeMode.buildingsSource.osm', 'OpenStreetMap buildings')];
         if (heights.estimated > 0) {
             parts.push(threeI18n('threeMode.buildingsSource.estimated', '{{count}} of {{total}} heights estimated',
                 { count: heights.estimated, total }).replace('{{count}}', heights.estimated).replace('{{total}}', total));
@@ -4923,19 +5154,11 @@
 
         nearbyProposalBuildingsFetching = true;
         updateBuildingsLoader();
-        const base = (typeof window !== 'undefined' && typeof window.getBackendBase === 'function') ? window.getBackendBase() : '';
-        // The 3D building source is city-specific (resolved server-side from this id).
-        let city;
-        try { city = window.CityConfigManager && window.CityConfigManager.getCurrentCityId(); } catch (_) { }
+        // The 3D building source is that of the city where the geometry lies: resolved server-side,
+        // or read in the browser from Overture's tiles (building-source-client.js).
         const signal = sceneAbort?.signal;
         const current = () => isActive && !signal?.aborted && sceneAbort?.signal === signal;
-        fetch(`${base}/buildings/near`, {
-            signal,
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ geometry, buffer_meters: buffer, city, source: window.CityConfigManager?.getBuildingSourceId?.() })
-        })
-            .then(r => r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))
+        window.BuildingSourceClient.request('/buildings/near', { geometry, buffer_meters: buffer }, { signal })
             .then(payload => {
                 if (!current()) return;
                 const rawBuildings = (payload && Array.isArray(payload.buildings)) ? payload.buildings : [];
@@ -4943,6 +5166,7 @@
                 nearbyProposalBuildingsKey = key;
                 nearbyProposalBuildingsFetching = false;
                 nearbyBuildingsProvenance = payload ? { source: payload.source, heights: payload.heights || null, partial: payload.partial === true } : null;
+                nearbyBuildingsOutcome = payload && payload.unavailable ? 'failed' : (nearbyProposalBuildings.length ? 'loaded' : 'empty');
                 updateBuildingsSourceNote();
                 // The upstream failed outright: an empty scene must not pass for a city without buildings.
                 if (payload && payload.unavailable) reportNearbyBuildingsUnavailable(payload.retryAfter);
@@ -4950,6 +5174,7 @@
                 const dupCount = rawBuildings.length - nearbyProposalBuildings.length;
                 console.log(`[3D] Loaded ${nearbyProposalBuildings.length} nearby 3D buildings (${sceneLoadGeometrySource}+${buffer}m${dupCount > 0 ? `, dropped ${dupCount} coincident duplicate${dupCount === 1 ? '' : 's'}` : ''})`);
                 if (isActive) rebuild3DBuildingsOnly({ family: 'existing' });
+                refreshLifeSurface();
                 updateBuildingsLoader();
                 ensureNearbyWater();
             })
@@ -4957,6 +5182,7 @@
                 if (!current() || err.name === 'AbortError') return;
                 console.warn('Failed to fetch nearby buildings:', err);
                 nearbyProposalBuildingsFetching = false;
+                nearbyBuildingsOutcome = 'failed';
                 updateBuildingsLoader();
                 reportNearbyBuildingsUnavailable(null);
                 ensureNearbyWater();
@@ -5093,15 +5319,13 @@
 
         nearbyTreesFetching = true;
         const base = (typeof window !== 'undefined' && typeof window.getBackendBase === 'function') ? window.getBackendBase() : '';
-        let city;
-        try { city = window.CityConfigManager && window.CityConfigManager.getCurrentCityId(); } catch (_) { }
         const signal = sceneAbort?.signal;
         const current = () => isActive && !signal?.aborted && sceneAbort?.signal === signal;
         fetch(`${base}/decor/near`, {
             signal,
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ geometry, buffer_meters: buffer, city, kinds: ['trees'] })
+            body: JSON.stringify({ geometry, buffer_meters: buffer, kinds: ['trees'] })
         })
             .then(r => r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))
             .then(payload => {
@@ -5129,6 +5353,338 @@
             rebuildTreesOnly();
         }
         invalidateThreeView();
+    }
+
+    // --- Life: schematic people and vehicles (three-life.js + life/*.js) ---
+    // A toggleable layer of to-scale figures walking sidewalks, footways and plazas, and vehicles
+    // driving applied-corridor lanes and existing streets (/osm-road). The pure graph and
+    // simulation modules do the work; this section gathers the scene's inputs, owns the toggle and
+    // the frame hook, and keeps the render loop on-demand whenever the layer is off. See 3d-life.md.
+    const LIFE_STORAGE_KEY = 'cb_3d_life_enabled';
+    let lifeOsmFeatures = null;     // /osm-road features for the current snapshot bounds; null until fetched
+    let lifeOsmKey = null;
+    let lifeOsmFetching = false;
+    let lifeQueryBounds = null;
+    let lifeAnchorBounds = null;    // where context buildings are loaded: the walkable surface stays inside it
+    let lifeFrameHook = null;
+
+    function loadLifeEnabledPref() {
+        try {
+            if (typeof PersistentStorage !== 'undefined' && PersistentStorage) {
+                const v = PersistentStorage.getItem(LIFE_STORAGE_KEY);
+                if (v === '0' || v === 'false') return false;
+                if (v === '1' || v === 'true') return true;
+            }
+        } catch (_) { }
+        return true; // default ON
+    }
+
+    // `?life=0|1` overrides the saved preference (tests, demos); reduced motion keeps the layer off.
+    function lifeUrlOverride() {
+        try {
+            const v = new URLSearchParams(window.location.search || '').get('life');
+            if (v === '0' || v === 'off' || v === 'false') return false;
+            if (v === '1' || v === 'on' || v === 'true') return true;
+        } catch (_) { }
+        return null;
+    }
+
+    function lifeShouldRun() {
+        const override = lifeUrlOverride();
+        if (override === false) return false;
+        if (window.__reducedMotion && override !== true) return false;
+        return override === true || lifeEnabled;
+    }
+
+    // Population caps; a phone gets half the crowd.
+    function lifeCaps() {
+        const small = typeof window !== 'undefined' && window.innerWidth > 0 && window.innerWidth < 700;
+        return small ? { vehicles: 50, people: 32 } : { vehicles: 100, people: 64 };
+    }
+
+    // Scene XY is EPSG:3857 metres, inflated by 1/cos(lat) against true metres while Z stays true.
+    function lifeMercatorK() {
+        if (!origin3857) return 1;
+        const lat = L.CRS.EPSG3857.unproject(L.point(origin3857.x, origin3857.y)).lat;
+        return 1 / Math.max(0.1, Math.cos(lat * Math.PI / 180));
+    }
+
+    function ensureLifeLayer() {
+        if (lifeLayer || !scene || !window.__threeLife) return;
+        lifeLayer = window.__threeLife.create({ THREE, k: lifeMercatorK() });
+        lifeGroup = lifeLayer.group;
+        lifeGroup.visible = false;
+        scene.add(lifeGroup);
+    }
+
+    // Everything the population moves on, in true metres: applied corridor lanes (with
+    // grade-separation heights), existing streets once OSM has answered, and the walkable surface
+    // painted from all of it — sidewalk bands, footways, plazas and park lawns are preferred,
+    // carriageways are only crossed, and building, structure and water footprints are never entered.
+    function lifeProjector() {
+        const k = lifeMercatorK();
+        return (lng, lat) => { const [x, y] = latLngToXY(lat, lng); return [x / k, y / k]; };
+    }
+
+    function lifeSurfaceBounds(project) {
+        const b = (Array.isArray(lifeAnchorBounds) && lifeAnchorBounds.length === 4) ? lifeAnchorBounds
+            : (Array.isArray(lifeQueryBounds) && lifeQueryBounds.length === 4) ? lifeQueryBounds : null;
+        if (!b) return null;
+        const corners = [project(b[0], b[1]), project(b[2], b[1]), project(b[2], b[3]), project(b[0], b[3])];
+        const xs = corners.map(c => c[0]), ys = corners.map(c => c[1]);
+        const pad = 10;
+        return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad];
+    }
+
+    // Footprints people never enter: context buildings, proposed buildings, water, lakes.
+    function addLifeBlockedFootprints(builder, project) {
+        const features = [];
+        (Array.isArray(nearbyProposalBuildings) ? nearbyProposalBuildings : []).forEach(f => features.push(f));
+        (Array.isArray(window.proposedBuildings) ? window.proposedBuildings : []).forEach(f => features.push(f));
+        (Array.isArray(nearbyWater) ? nearbyWater : []).forEach(piece => { if (piece && piece.geometry) features.push({ type: 'Feature', geometry: piece.geometry }); });
+        (Array.isArray(window.lakes) ? window.lakes : []).forEach(f => features.push(f));
+        let count = 0;
+        features.forEach(feature => { try { builder.addBlockedFeature(feature, project); count++; } catch (_) { } });
+        return count;
+    }
+
+    function buildLifeSurfaceFrom(graph, project) {
+        const api = window.__lifeSurface;
+        const bounds = lifeSurfaceBounds(project);
+        if (!api || !bounds || !graph) return null;
+        return api.buildWalkableSurface({ bounds, ...graph.surface });
+    }
+
+    function buildLifeGraph() {
+        const api = window.__lifeGraph;
+        if (!api || !origin3857) return null;
+        const k = lifeMercatorK();
+        const project = lifeProjector();
+        const builder = api.createGraphBuilder();
+        if (typeof isAppliedCorridorProposal === 'function' && typeof corridorStripSpans === 'function'
+            && typeof proposalStorage !== 'undefined' && typeof proposalStorage.getAllProposals === 'function') {
+            proposalStorage.getAllProposals().filter(isAppliedCorridorProposal).forEach(proposal => {
+                try {
+                    const definition = corridorProposalDefinition(proposal);
+                    const entries = corridorRenderEntriesForDefinition(definition);
+                    const records = (Array.isArray(definition?.gradeSeparations) ? definition.gradeSeparations : [])
+                        .filter(record => record && record.from && record.crossing && record.to);
+                    const zAt = records.length
+                        ? (x, y) => records.reduce((z, record) => z + gradeElevationAtXY(record, x * k, y * k), 0)
+                        : null;
+                    const sidewalkKerb = Number(typeof CORRIDOR_LANE_TYPES !== 'undefined' && CORRIDOR_LANE_TYPES.sidewalk && CORRIDOR_LANE_TYPES.sidewalk.height) || 0;
+                    builder.addCorridor({
+                        id: proposal.proposalId != null ? String(proposal.proposalId) : 'corridor',
+                        zLift: CORRIDOR_STRIP_Z, footZLift: CORRIDOR_STRIP_Z + sidewalkKerb, zAt,
+                        segments: entries.map(entry => ({
+                            id: entry.segmentId,
+                            points: entry.points.map(p => project(p.lng, p.lat)),
+                            spans: corridorStripSpans(entry.profile)
+                        }))
+                    });
+                } catch (error) { console.warn('[3D life] corridor skipped', error); }
+            });
+        }
+        (Array.isArray(window.parks) ? window.parks : []).forEach(park => {
+            try { builder.addPark(park, project); } catch (_) { }
+        });
+        (Array.isArray(window.squares) ? window.squares : []).forEach(square => {
+            try { builder.addSquare(square, project); } catch (_) { }
+        });
+        if (Array.isArray(lifeOsmFeatures)) builder.addOsmRoads(lifeOsmFeatures, project);
+        addLifeBlockedFootprints(builder, project);
+        return builder.build();
+    }
+
+    // Footprints arrive after the first build (buildings, water): repaint the surface under the
+    // existing crowd instead of respawning everyone.
+    let lifeSim = null;
+    function refreshLifeSurface() {
+        if (!lifeSim || !isActive || !scene) return;
+        try {
+            const t0 = performance.now();
+            const graph = buildLifeGraph();
+            const surface = buildLifeSurfaceFrom(graph, lifeProjector());
+            if (surface) {
+                lifeSim.replaceSurface(surface);
+                console.log(`[3D life] surface repainted: ${surface.stats.blocked} blocked cells from ${graph.stats.blocked} footprints, `
+                    + `${Math.round(surface.stats.preferredAreaM2)} m² preferred, ${lifeSim.people.length} people · ${(performance.now() - t0).toFixed(0)} ms`);
+            }
+            syncLifeVisibility();
+            invalidateThreeView();
+        } catch (error) { console.warn('[3D life] surface refresh failed', error); }
+    }
+
+    function lifeSeed() {
+        if (!origin3857) return 1;
+        return ((Math.round(origin3857.x) * 73856093) ^ (Math.round(origin3857.y) * 19349663)) >>> 0;
+    }
+
+    function setLifeHook(on) {
+        if (on && !lifeFrameHook && lifeLayer) {
+            lifeFrameHook = (now) => { lifeLayer.onFrame(now); };
+            window.registerThreeModeFrameHook(lifeFrameHook);
+        } else if (!on && lifeFrameHook) {
+            window.unregisterThreeModeFrameHook(lifeFrameHook);
+            lifeFrameHook = null;
+        }
+    }
+
+    // The hook runs only while a population is both simulated and visible, so an off or hidden
+    // layer lets the render loop fall back to on-demand frames.
+    function syncLifeVisibility() {
+        if (!lifeGroup || !lifeLayer) return;
+        const stats = lifeLayer.stats();
+        const show = lifeShouldRun() && !realisticLayerActive && (stats.vehicles + stats.people) > 0;
+        lifeGroup.visible = show;
+        setLifeHook(show);
+    }
+
+    function rebuildLifeOnly() {
+        if (!isActive || !scene) return;
+        ensureLifeLayer();
+        if (!lifeLayer) return;
+        setLifeHook(false);
+        lifeLayer.clear();
+        lifeSim = null;
+        if (lifeShouldRun() && window.__lifeAgents) {
+            const t0 = performance.now();
+            const graph = buildLifeGraph();
+            const surface = buildLifeSurfaceFrom(graph, lifeProjector());
+            if (graph && (graph.tracks.length || surface)) {
+                const caps = lifeCaps();
+                lifeSim = window.__lifeAgents.createSimulation(graph, surface, { seed: lifeSeed(), maxVehicles: caps.vehicles, maxPeople: caps.people });
+                lifeLayer.setSimulation(lifeSim);
+                const stats = lifeSim.stats();
+                const s = surface ? surface.stats : null;
+                console.log(`[3D life] ${stats.vehicles} vehicles on ${Math.round(stats.driveLength)} m of lanes, ${stats.people} people on `
+                    + (s ? `${Math.round(s.preferredAreaM2)} m² of preferred walking space (grid ${s.cellM} m, ${s.blocked} blocked cells)` : 'no surface')
+                    + (Array.isArray(lifeOsmFeatures) ? `, ${lifeOsmFeatures.length} OSM ways` : ', OSM streets pending')
+                    + ` · built in ${(performance.now() - t0).toFixed(0)} ms`);
+            }
+        }
+        syncLifeVisibility();
+        invalidateThreeView();
+    }
+
+    // Existing streets and footways for the snapshot bounds, fetched once per bounds; the layer
+    // rebuilds with them when they arrive. OSM is the source everywhere: /osm-road answers from
+    // the ingested table where a city has rows and otherwise from the backend's Overpass chain
+    // (the paid Tracestrack instance, whose key never leaves the server). Only when the backend
+    // itself cannot answer does the browser ask a public Overpass instance directly, so the layer
+    // still works with our server down; failing that, life runs on proposals and plazas alone.
+    // Public Overpass instances, tried in order: the main one answers a 3 km box in 5–40 s under
+    // load (measured 2026-10-15), the mirrors cover its outages.
+    const LIFE_OVERPASS_URLS = [
+        'https://overpass-api.de/api/interpreter',
+        'https://overpass.kumi.systems/api/interpreter',
+        'https://overpass.private.coffee/api/interpreter'
+    ];
+    const LIFE_OVERPASS_TIMEOUT_S = 60;
+    const LIFE_OVERPASS_MAX_SPAN_DEG = 0.03;   // ≈ 3 km; a city-wide entry is clipped around its centre
+
+    function overpassBoundsFor(bounds) {
+        let [w, s, e, n] = bounds.map(Number);
+        const cx = (w + e) / 2, cy = (s + n) / 2;
+        const halfLat = Math.min((n - s) / 2, LIFE_OVERPASS_MAX_SPAN_DEG / 2);
+        const halfLng = Math.min((e - w) / 2, LIFE_OVERPASS_MAX_SPAN_DEG / 2 / Math.max(0.2, Math.cos(cy * Math.PI / 180)));
+        return [cx - halfLng, cy - halfLat, cx + halfLng, cy + halfLat];
+    }
+
+    // Overpass ways → the /osm-road feature shape the graph builder reads.
+    function overpassWaysToFeatures(payload) {
+        const elements = (payload && Array.isArray(payload.elements)) ? payload.elements : [];
+        const features = [];
+        elements.forEach(el => {
+            if (!el || el.type !== 'way' || !Array.isArray(el.geometry) || el.geometry.length < 2) return;
+            const tags = el.tags || {};
+            if (!tags.highway) return;
+            const width = parseFloat(tags.width);
+            features.push({
+                type: 'Feature',
+                geometry: { type: 'LineString', coordinates: el.geometry.map(p => [p.lon, p.lat]) },
+                properties: { osm_id: el.id, highway_type: tags.highway, width_meters: Number.isFinite(width) && width > 0 ? width : null, tags, source: 'overpass' }
+            });
+        });
+        return features;
+    }
+
+    function fetchLifeOverpass(bounds) {
+        const [w, s, e, n] = overpassBoundsFor(bounds);
+        const query = `[out:json][timeout:${LIFE_OVERPASS_TIMEOUT_S}];way[highway](${s},${w},${n},${e});out body geom;`;
+        const tryInstance = (index) => {
+            if (index >= LIFE_OVERPASS_URLS.length) return Promise.reject(new Error('every Overpass instance failed'));
+            const url = LIFE_OVERPASS_URLS[index];
+            const controller = typeof AbortController === 'function' ? new AbortController() : null;
+            const timer = controller ? setTimeout(() => controller.abort(), (LIFE_OVERPASS_TIMEOUT_S + 10) * 1000) : null;
+            const t0 = performance.now();
+            return fetch(`${url}?data=${encodeURIComponent(query)}`, controller ? { signal: controller.signal } : undefined)
+                .then(response => (response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`))))
+                .then(payload => {
+                    const features = overpassWaysToFeatures(payload);
+                    console.log(`[3D life] Overpass ${new URL(url).host} answered in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+                    return features;
+                })
+                .catch(error => {
+                    console.warn(`[3D life] Overpass ${new URL(url).host} failed (${error && error.message ? error.message : error}); trying the next instance`);
+                    return tryInstance(index + 1);
+                })
+                .finally(() => { if (timer) clearTimeout(timer); });
+        };
+        return tryInstance(0);
+    }
+
+    function ensureLifeOsmRoads(bounds) {
+        if (!Array.isArray(bounds) || bounds.length !== 4 || !lifeShouldRun()) return;
+        const key = bounds.map(v => Number(v).toFixed(5)).join(',');
+        if (lifeOsmKey === key && (lifeOsmFeatures || lifeOsmFetching)) return;
+        lifeOsmKey = key;
+        lifeOsmFetching = true;
+        lifeOsmFeatures = null;
+        const base = (typeof window.getBackendBase === 'function') ? window.getBackendBase() : '';
+        const llBounds = L.latLngBounds([[bounds[1], bounds[0]], [bounds[3], bounds[2]]]);
+        const query = (typeof wgs84BboxParam === 'function') ? wgs84BboxParam(llBounds)
+            : `bbox=${bounds[0]},${bounds[1]},${bounds[2]},${bounds[3]}&crs=EPSG:4326`;
+        const settle = (features, source) => {
+            if (lifeOsmKey !== key) return;
+            lifeOsmFetching = false;
+            lifeOsmFeatures = Array.isArray(features) ? features : [];
+            console.log(`[3D life] ${lifeOsmFeatures.length} OSM ways from ${source}`);
+            if (isActive && scene) rebuildLifeOnly();
+        };
+        // Our server's answer stands, an empty one included (its own chain already tried public
+        // Overpass after Tracestrack); only a server that does not answer sends the browser there.
+        fetch(`${base}/osm-road?${query}`)
+            .then(response => (response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`))))
+            .then(collection => {
+                const features = (collection && Array.isArray(collection.features)) ? collection.features : [];
+                settle(features, collection && collection.source === 'overpass' ? 'the backend’s Overpass chain' : 'the ingested osm_road table');
+            }, error => {
+                console.warn(`[3D life] our server did not answer /osm-road (${error && error.message ? error.message : error}); asking a public Overpass instance`);
+                return fetchLifeOverpass(bounds).then(ways => settle(ways, 'a public Overpass instance'));
+            })
+            .catch(error => {
+                if (lifeOsmKey !== key) return;
+                lifeOsmFetching = false;
+                lifeOsmFeatures = [];
+                console.warn('[3D life] existing streets unavailable; life runs on proposals and plazas only', error);
+            });
+    }
+
+    function setLifeEnabled(on) {
+        lifeEnabled = !!on;
+        try { PersistentStorage.setItem(LIFE_STORAGE_KEY, lifeEnabled ? '1' : '0'); } catch (_) { }
+        if (lifeToggleEl && lifeToggleEl.checked !== lifeEnabled) lifeToggleEl.checked = lifeEnabled;
+        if (lifeEnabled) ensureLifeOsmRoads(lifeQueryBounds);
+        rebuildLifeOnly();
+    }
+
+    function disposeLife() {
+        setLifeHook(false);
+        if (lifeLayer) { try { lifeLayer.dispose(); } catch (_) { } }
+        lifeLayer = null;
+        lifeGroup = null;
+        lifeSim = null;
     }
 
     // --- Real-world water (sea, lakes, rivers, streams) ---
@@ -5232,6 +5788,7 @@
                 nearbyWaterFetching = false;
                 console.log(`[3D] Loaded ${nearbyWater.length} nearby water pieces (${sceneTreeLoadGeometrySource}+${buffer}m)`);
                 rebuildWaterOnly();
+                refreshLifeSurface();
             })
             .catch(err => {
                 if (!current() || err.name === 'AbortError') return;
@@ -5289,15 +5846,16 @@
         }
     }
 
-    // Ask the backend which scenery layers the active city has, then render toggles for them. Called
-    // on entering 3D (city may have changed); cities with no scenery get no toggles.
+    // Ask the backend which scenery layers the area in view has, then render toggles for them. Called
+    // on entering 3D; an area with no scenery gets no scenery toggles (water is everywhere).
     function refreshDecorToggles() {
         if (!decorTogglesEl) return;
-        let city;
-        try { city = window.CityConfigManager && window.CityConfigManager.getCurrentCityId(); } catch (_) { }
-        if (!city) { decorTogglesEl.innerHTML = ''; return; }
+        let bounds = null;
+        try { bounds = window.map && window.map.getBounds(); } catch (_) { bounds = null; }
+        if (!bounds) { decorTogglesEl.innerHTML = ''; return; }
+        const bbox = [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()].map(v => v.toFixed(5)).join(',');
         const base = (typeof window !== 'undefined' && typeof window.getBackendBase === 'function') ? window.getBackendBase() : '';
-        fetch(`${base}/decor/layers?city=${encodeURIComponent(city)}`)
+        fetch(`${base}/decor/layers?bbox=${bbox}`)
             .then(r => (r.ok ? r.json() : { layers: [] }))
             .then(payload => renderDecorToggles((payload && Array.isArray(payload.layers)) ? payload.layers : []))
             .catch(() => { /* leave whatever's there; toggles are non-critical */ });
@@ -5378,6 +5936,42 @@
         }));
     }
 
+    // Fit an uploaded glTF's native XY footprint to the authored polygon. Polygon coordinates
+    // already include the scene's Web-Mercator scale, so each horizontal axis is fitted directly;
+    // vertical scale uses the authored height in metres. `rotation` is counter-clockwise degrees,
+    // matching the single-building footprint editor.
+    function uploadedModelFit(feature, centerXY, nativeSize) {
+        const geometry = feature?.geometry;
+        if (!geometry || !centerXY || !nativeSize) return null;
+        const properties = feature.properties || {};
+        const rotationDeg = Number(properties.rotation) || 0;
+        const radians = rotationDeg * Math.PI / 180;
+        const cos = Math.cos(radians), sin = Math.sin(radians);
+        const points = [];
+        const coordinates = geometry.type === 'Polygon' ? [geometry.coordinates]
+            : geometry.type === 'MultiPolygon' ? geometry.coordinates : [];
+        coordinates.forEach(polygon => polygon.forEach(ring => ring.forEach(coordinate => {
+            const xy = latLngToXY(coordinate[1], coordinate[0]);
+            const dx = xy[0] - centerXY[0], dy = xy[1] - centerXY[1];
+            points.push([dx * cos + dy * sin, -dx * sin + dy * cos]);
+        })));
+        if (!points.length) return null;
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        points.forEach(([x, y]) => {
+            minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+            minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+        });
+        const width = maxX - minX, depth = maxY - minY;
+        const modelWidth = Number(nativeSize.x), modelDepth = Number(nativeSize.y), modelHeight = Number(nativeSize.z);
+        const requestedHeight = Number(properties.heightMeters ?? properties.height);
+        if (!(width > 0) || !(depth > 0) || !(modelWidth > 0) || !(modelDepth > 0) || !(modelHeight > 0)) return null;
+        const height = requestedHeight > 0 ? requestedHeight : null;
+        return {
+            scale: [width / modelWidth, depth / modelDepth, height ? height / modelHeight : 1],
+            rotation: radians
+        };
+    }
+
     function disposeGltfCache() {
         gltfModelCache.clear();
     }
@@ -5388,7 +5982,7 @@
 
     // Loads an uploaded building model and places it at the footprint centroid, grounded and
     // oriented (glTF Y-up → scene Z-up). Async: meshes pop in when the file finishes loading.
-    function placeUploadedModel(feat, targetGroup, buildingMaterial) {
+    function placeUploadedModel(feat, targetGroup, buildingMaterial, options = {}) {
         let cx = 0, cy = 0, lat = 0;
         try {
             const c = turf.centroid(feat);
@@ -5403,16 +5997,20 @@
             ? (resolveBackendAssetUrl(feat.properties.modelUrl) || feat.properties.modelUrl)
             : feat.properties.modelUrl;
         const gen = buildingsRenderGeneration;
+        const isCurrent = typeof options.isCurrent === 'function' ? options.isCurrent : () => true;
         const buildingOpacity = buildingOpacityOf(buildingMaterial);
-        const stale = () => !isActive || gen !== buildingsRenderGeneration || targetGroup !== proposedBuildingsGroup;
+        const isProposedBuilding = targetGroup === proposedBuildingsGroup;
+        const stale = () => !isActive || !isCurrent() || (isProposedBuilding && gen !== buildingsRenderGeneration);
         // The scene's XY is Web-Mercator (EPSG:3857), which inflates horizontal distance by
         // ~1/cos(lat) vs real meters, while extrude heights use raw meters. The glTF model is in
         // real meters, so scale its footprint (X/Y) by this factor to match surrounding buildings;
         // height (Z) stays 1:1.
-        const horizScale = 1 / Math.max(0.1, Math.cos(lat * Math.PI / 180));
+        const trackLoading = isProposedBuilding;
 
-        pendingModelLoads++;
-        updateBuildingsLoader();
+        if (trackLoading) {
+            pendingModelLoads++;
+            updateBuildingsLoader();
+        }
         loadGltfScene(url).then((scene) => {
             if (stale() || !scene) return;
             const inner = scene.clone(true);
@@ -5423,12 +6021,26 @@
             if (box.isEmpty()) return;
             const center = new THREE.Vector3();
             box.getCenter(center);
+            const size = new THREE.Vector3();
+            box.getSize(size);
             // Center the footprint on the origin and sit the base on the ground (z=0).
             inner.position.set(-center.x, -center.y, -box.min.z);
 
             const wrapper = new THREE.Group();
             wrapper.add(inner);
-            wrapper.scale.set(horizScale, horizScale, 1);
+            let fit = null;
+            if (options.fitToFootprint !== false) {
+                const nativeSize = { x: size.x, y: size.y, z: size.z };
+                const xyFit = uploadedModelFit(feat, [cx, cy], nativeSize);
+                if (xyFit) fit = xyFit;
+            }
+            if (fit) {
+                wrapper.scale.set(...fit.scale);
+                wrapper.rotation.z = fit.rotation;
+            } else {
+                const horizScale = 1 / Math.max(0.1, Math.cos(lat * Math.PI / 180));
+                wrapper.scale.set(horizScale, horizScale, 1);
+            }
             wrapper.position.set(cx, cy, 0);
 
             // Collect before attaching depth children: mutating an Object3D hierarchy during
@@ -5438,6 +6050,9 @@
                 if (node.isMesh && node.material) modelMeshes.push(node);
             });
             modelMeshes.forEach((node) => {
+                if (options.cloneGeometry && node.geometry?.clone) {
+                    node.geometry = markOwnedGeometry(node, node.geometry.clone());
+                }
                 // scene.clone(true) still shares glTF materials with the cache and other
                 // placements. Clone each one before applying this display mode, then use the
                 // same stable transparency path as generated building geometry.
@@ -5459,14 +6074,16 @@
             if (stale()) return;
             try {
                 const height = estimateBuildingHeightMeters(feat);
-                createBuildingSlices(feat, height, buildingMaterial, targetGroup);
+                const fallbackMaterial = isProposedBuilding ? buildingMaterial : cloneBuildingMaterial(buildingMaterial);
+                createBuildingSlices(feat, height, fallbackMaterial, targetGroup);
             } catch (_) { }
             if (typeof console !== 'undefined') console.warn('Building model load failed, used box fallback:', url, err);
         }).finally(() => {
-            if (stale()) return;
-            pendingModelLoads = Math.max(0, pendingModelLoads - 1);
-            updateBuildingsLoader();
-            invalidateThreeView();
+            if (trackLoading && !stale()) {
+                pendingModelLoads = Math.max(0, pendingModelLoads - 1);
+                updateBuildingsLoader();
+            }
+            if (!stale()) invalidateThreeView();
         });
     }
 
@@ -5540,6 +6157,21 @@
         targetGroup.add(lines);
     }
 
+    function prepareProceduralFacadeMeshes(meshes, owner, height, floorHeight, metresPerUnit, city, ownsMaterial = false) {
+        if (!owner || !meshes.length) return meshes;
+        const design = buildingFacades.buildingDesign(buildingFacades.buildingKey(owner, city), height, floorHeight);
+        const facadeMaterial = buildingFacades.configureMaterial(
+            ownsMaterial ? meshes[0].material : cloneBuildingMaterial(meshes[0].material), design, facadeState, THREE);
+        meshes.forEach(mesh => {
+            mesh.material = facadeMaterial;
+            mesh.geometry.setAttribute('cbFacadeCoord', new THREE.Float32BufferAttribute(
+                buildingFacades.wallCoordinates(mesh.geometry.attributes.position.array,
+                    mesh.geometry.attributes.normal.array, metresPerUnit), 3));
+            mesh.userData.cbFacadeOwned = true;
+        });
+        return meshes;
+    }
+
     function createBuildingSlices(buildingFeature, height, material, targetGroup, facadeSource = null) {
         if (!buildingFeature?.geometry) return;
         const hasFacade = !!facadeSource;
@@ -5554,17 +6186,7 @@
             if (!hasFacade || !meshes.length) return meshes;
             // Use the actual intersected parcel, not the source volume's parcel hint. This
             // changes the skin at ownership seams and keeps separate volumes on one parcel alike.
-            const design = buildingFacades.buildingDesign(buildingFacades.buildingKey(owner, city), height, floorHeight);
-            const facadeMaterial = buildingFacades.configureMaterial(
-                ownsMaterial ? meshes[0].material : cloneBuildingMaterial(meshes[0].material), design, facadeState, THREE);
-            meshes.forEach(mesh => {
-                mesh.material = facadeMaterial;
-                mesh.geometry.setAttribute('cbFacadeCoord', new THREE.Float32BufferAttribute(
-                    buildingFacades.wallCoordinates(mesh.geometry.attributes.position.array,
-                        mesh.geometry.attributes.normal.array, metresPerUnit), 3));
-                mesh.userData.cbFacadeOwned = true;
-            });
-            return meshes;
+            return prepareProceduralFacadeMeshes(meshes, owner, height, floorHeight, metresPerUnit, city, ownsMaterial);
         };
         if (!window.LiveParcelFabric) {
             const meshes = prepareFacades(polygonFeatureToMeshes(buildingFeature, material, 0, height));
@@ -6556,6 +7178,8 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         threeContainer.innerHTML = '';
         threeContainer.appendChild(renderer.domElement);
+        perfReadout = null;
+        ensurePerfReadout();
         ensureBuildingModeControls();
         // Populate scenery toggles for the active city (which layers it has ingested).
         refreshDecorToggles();
@@ -6648,6 +7272,12 @@
             Math.max(viewBounds[2], anchorBounds[2]), Math.max(viewBounds[3], anchorBounds[3])
         ];
         sceneParcelSnapshot = window.LiveParcelFabric.queryBounds(queryBounds, { includeCorridors: true });
+        // Existing streets for the life layer load alongside everything else and join the
+        // population when they arrive; nothing below waits for them. People keep to the band
+        // where buildings are loaded, so nobody walks through a block that is not drawn yet.
+        lifeQueryBounds = queryBounds;
+        lifeAnchorBounds = anchorBounds;
+        ensureLifeOsmRoads(queryBounds);
         // Loading the real-world context must not depend on a parcel or proposal mesh being
         // produced below. Explore has neither, but its frozen camera anchor is still a valid
         // /buildings/near query. Starting it here also leaves the rest of scene construction
@@ -6684,6 +7314,7 @@
         buildingWorkIncomplete = false;
         rebuildTreesOnly();
         rebuildWaterOnly();
+        try { rebuildLifeOnly(); } catch (error) { console.warn('[3D life] build failed', error); }
         rebuildProposalInteraction3D();
         rebuildProposalDraftPreview3D();
 
@@ -6853,7 +7484,13 @@
                     // on the status line, spinner gone, until the idle fade or the next message.
                     buildingsLoaderRelease();
                     buildingsLoaderRelease = null;
-                    if (typeof updateStatus === 'function') updateStatus(threeI18n('threeMode.overlay.buildingsLoaded', 'Buildings loaded'));
+                    // Said only when buildings came: an empty answer or a failure says so instead.
+                    const closing = nearbyBuildingsOutcome === 'failed'
+                        ? threeI18n('threeMode.overlay.buildingsFailed', 'Buildings could not be loaded')
+                        : nearbyBuildingsOutcome === 'empty'
+                            ? threeI18n('threeMode.overlay.noBuildings', 'No buildings found around here')
+                            : threeI18n('threeMode.overlay.buildingsLoaded', 'Buildings loaded');
+                    if (typeof updateStatus === 'function') updateStatus(closing);
                 }
                 buildingsLoaderText = '';
                 return;
@@ -6961,14 +7598,64 @@
     let loopRunning = false;
     let renderInvalidated = false;
     let lastPlaneDist = 0;
-    function invalidateThreeView() {
+    // While only frame hooks (the life layer, photo tiles) keep the loop alive and nothing is being
+    // moved, frames come at HOOK_IDLE_FPS instead of the display's rate: the same motion at a
+    // fraction of the battery cost. Any interaction or invalidation returns to full rate at once.
+    const HOOK_IDLE_FPS = 30;
+    let frameTimer = null;
+    function invalidateThreeView(delayMs) {
         renderInvalidated = true;
-        if (isActive && loopRunning && !document.hidden && !frameId) frameId = requestAnimationFrame(renderFrame);
+        if (!isActive || !loopRunning || document.hidden || frameId) return;
+        if (frameTimer) {
+            if (delayMs > 0) return; // a paced frame is already on its way
+            clearTimeout(frameTimer);
+            frameTimer = null;
+        }
+        if (delayMs > 0) {
+            frameTimer = setTimeout(() => {
+                frameTimer = null;
+                if (isActive && loopRunning && !document.hidden && !frameId) frameId = requestAnimationFrame(renderFrame);
+            }, delayMs);
+        } else {
+            frameId = requestAnimationFrame(renderFrame);
+        }
     }
+    // `?fps=1`: a model-mode frame-time readout (photo mode has its own). It keeps the WORST frame of
+    // each one-second window rather than the mean, because an isolated stall vanishes in an average.
+    let perfReadout = null;
+    const perfWindow = { start: 0, frames: 0, maxFrame: 0, maxHooks: 0, maxRender: 0, lastLog: 0 };
+    function ensurePerfReadout() {
+        let wanted = false;
+        try { wanted = !!new URLSearchParams(window.location.search || '').get('fps'); } catch (_) { }
+        if (!wanted || perfReadout || !threeContainer) return;
+        perfReadout = document.createElement('div');
+        perfReadout.className = 'photoreal-status three-perf-readout';
+        threeContainer.appendChild(perfReadout);
+    }
+    function recordPerfFrame(now, t0, t1, t2) {
+        const w = perfWindow;
+        if (!w.start) w.start = now;
+        w.frames++;
+        w.maxFrame = Math.max(w.maxFrame, t2 - t0);
+        w.maxHooks = Math.max(w.maxHooks, t1 - t0);
+        w.maxRender = Math.max(w.maxRender, t2 - t1);
+        if (now - w.start < 1000) return;
+        const fps = Math.round(w.frames * 1000 / (now - w.start));
+        const life = lifeLayer ? lifeLayer.stats() : null;
+        const text = `${fps} fps · worst frame ${w.maxFrame.toFixed(1)} ms · hooks ${w.maxHooks.toFixed(1)} ms · render ${w.maxRender.toFixed(1)} ms`
+            + ` · ${renderer ? renderer.info.render.calls : 0} draw calls`
+            + (life && (life.vehicles || life.people)
+                ? ` · life ${life.frameMs.toFixed(2)} ms (${life.vehicles} vehicles, ${life.people} people, ${life.drawCalls} draws)` : '');
+        if (perfReadout) perfReadout.textContent = text;
+        if (now - w.lastLog > 5000) { console.log('[3D perf] ' + text); w.lastLog = now; }
+        w.start = now; w.frames = 0; w.maxFrame = 0; w.maxHooks = 0; w.maxRender = 0;
+    }
+
     function renderFrame(now) {
         frameId = null;
         if (!isActive || !loopRunning || document.hidden) return;
         renderInvalidated = false;
+        const perfT0 = perfReadout ? performance.now() : 0;
         stepManualAutoRotate(now);
         const moving = controls ? controls.update() : false;
         if (camera) {
@@ -6983,8 +7670,13 @@
         for (const hook of frameHooks) {
             try { hook(now); } catch (error) { console.error('[3D] frame hook failed', error); }
         }
+        const perfT1 = perfReadout ? performance.now() : 0;
         renderScene();
-        if (renderInvalidated || moving || controls?.autoRotate || manualAutoRotateActive || frameHooks.length) invalidateThreeView();
+        if (perfReadout) recordPerfFrame(now, perfT0, perfT1, performance.now());
+        const hooksOnly = !renderInvalidated && !moving && !controls?.autoRotate && !manualAutoRotateActive && frameHooks.length > 0;
+        if (renderInvalidated || moving || controls?.autoRotate || manualAutoRotateActive || frameHooks.length) {
+            invalidateThreeView(hooksOnly ? Math.max(0, Math.round(1000 / HOOK_IDLE_FPS) - 4) : 0);
+        }
     }
     function startLoop() {
         cancelLoop();
@@ -7017,6 +7709,10 @@
         if (frameId) {
             try { cancelAnimationFrame(frameId); } catch (_) { }
             frameId = null;
+        }
+        if (frameTimer) {
+            clearTimeout(frameTimer);
+            frameTimer = null;
         }
     }
 
@@ -7069,6 +7765,8 @@
         corridorTerrainSampler = null;
         corridorTerrainReferenceGeneration += 1;
         disposeTerrainCorridorGroup();
+        disposeLife();
+        perfReadout = null;
         hideRenderingOverlay();
         isTransitioning3D = false;
         if (controls && controls.dispose) {
@@ -7189,10 +7887,14 @@
         try { typeof hideRoadAnalysisPanel === 'function' && hideRoadAnalysisPanel(); } catch (_) { }
         try { typeof hideOSMRoadSegmentListPopup === 'function' && hideOSMRoadSegmentListPopup(); } catch (_) { }
         try { typeof hideBlocksList === 'function' && hideBlocksList(); } catch (_) { }
-        try { typeof closeProposalDialog === 'function' && closeProposalDialog(); } catch (_) { }
+        // The proposal form is suspended underneath the active on-map editor. Closing it
+        // here would clear the parcel context that the editor is preparing for Done.
+        let onMapEditorActive = false;
+        try { onMapEditorActive = window.OnMapEditor?.isActive?.() === true; } catch (_) { }
+        try { !onMapEditorActive && typeof closeProposalDialog === 'function' && closeProposalDialog(); } catch (_) { }
         try {
             const blockifyModal = document.getElementById('blockify-modal');
-            if (blockifyModal && typeof closeBlockifyModal === 'function') closeBlockifyModal();
+            if (!onMapEditorActive && blockifyModal && typeof closeBlockifyModal === 'function') closeBlockifyModal();
         } catch (_) { }
         // Close share modals (e.g., shared proposal inspector/summary) so they don't block 3D controls.
         // They are CbDialogs (js/proposals/dialog-share.js): their header close-circle-btn is the
@@ -7239,8 +7941,9 @@
         viewAngleHintTimer = setTimeout(() => {
             viewAngleHintTimer = null;
             const host = document.getElementById('three-container');
+            const feedbackStack = document.getElementById('map-feedback-stack');
             // Gone from 3D while the timer ran: say nothing.
-            if (!host || !isActive) return;
+            if (!host || !feedbackStack || !isActive) return;
             viewAngleHintShown[key] = true;
             hideViewAngleHint();
             const el = document.createElement('div');
@@ -7253,7 +7956,9 @@
             el.textContent = coarsePointer
                 ? threeI18n('threeMode.hints.viewAngleTouch', 'Drag with two fingers to change the view angle')
                 : threeI18n('threeMode.hints.viewAngle', 'Press Ctrl (or Cmd) and drag to change the view angle');
-            host.appendChild(el);
+            const status = document.getElementById('floating-status');
+            if (status && status.parentNode === feedbackStack) feedbackStack.insertBefore(el, status);
+            else feedbackStack.appendChild(el);
             viewAngleHintHideTimer = setTimeout(hideViewAngleHint, VIEW_ANGLE_HINT_VISIBLE_MS);
         }, VIEW_ANGLE_HINT_DELAY_MS);
     }
@@ -7405,6 +8110,7 @@
     window.addEventListener('buildingsLayerUpdated', () => {
         if (!isActive) return;
         rebuild3DBuildingsOnly({ family: 'existing' });
+        refreshLifeSurface();
     });
 
     // Rebuild on proposed buildings updates. Invalidate the nearby cache too so the
@@ -7414,6 +8120,7 @@
         if (!isActive) return;
         rebuild3DBuildingsOnly();
         rebuildProposalInteraction3D();
+        refreshLifeSurface();
     });
 
     // Rebuild parks/squares/lakes/stations when their 2D state changes. The "flat" portion of each
@@ -7444,6 +8151,8 @@
             rebuildInteraction: rebuildProposalInteraction3D,
             onError: (label, error) => console.error(`[three-mode] Failed to rebuild ${label} in 3D`, error)
         }, eventName);
+        // Parks and plazas are where people wander, so the population follows a structure change.
+        try { rebuildLifeOnly(); } catch (error) { console.warn('[3D life] rebuild after structures failed', error); }
     }
 
     ['parksUpdated', 'squaresUpdated', 'lakesUpdated', 'stationsUpdated', 'buildingGroundsUpdated'].forEach(eventName => {
@@ -7573,6 +8282,9 @@
 
     function handleParcelClick(evt) {
         if (evt.button !== 0) return;
+        // An on-map editor owns map clicks while its edit lock is held. OrbitControls remain
+        // untouched, so users can still rotate and pan the 3D view around the live design.
+        if (mapSelectionBlockedByEditor()) { clickDownXY = null; return; }
         // Photo mode is view-only: clicks still pan/tilt the camera (orbit controls), but never
         // select a parcel or proposal — no isolation, no "Proposal info" panel. Model 3D keeps
         // full click interaction.
@@ -7927,6 +8639,7 @@
         if (flatGroup) flatGroup.visible = !realisticLayerActive;
         if (treesGroup) treesGroup.visible = treesEnabled && !realisticLayerActive;
         if (waterGroup) waterGroup.visible = waterEnabled && !realisticLayerActive;
+        syncLifeVisibility();
         // Photo mode is view-only: hide the model-mode building controls (radius / built / proposed)
         // and drop any isolation + the "Proposal info" panel, so the whole cut scene and all its
         // proposals are shown. Restored on return to model 3D.
@@ -8052,6 +8765,8 @@
     document.addEventListener('proposal-draft-preview-change', event => {
         rebuildProposalDraftPreview3D(event.detail || null);
     });
+
+    document.addEventListener('on-map-editor-preview-change', handleOnMapEditorPreviewChange);
 
     document.addEventListener('mapshell:sheetclosed', event => {
         if (event.detail?.id === 'layers-sheet') stopBuildingRadiusPreview?.();

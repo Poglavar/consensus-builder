@@ -20,6 +20,16 @@ const proposalClaims = (typeof window !== 'undefined' && window.__claims)
     ? window.__claims
     : require('./proposals/claims.js');
 
+// What saving an edit does to its source (in place, or a counterproposal fork): proposals/lineage.js.
+const proposalLineageApi = (typeof window !== 'undefined' && window.ProposalLineage)
+    ? window.ProposalLineage
+    : require('./proposals/lineage.js');
+
+// Which proposals may stand on a map at all (a cancelled one may not): proposals/display-state.js.
+const proposalDisplayStateApi = (typeof window !== 'undefined' && window.__proposalDisplayState)
+    ? window.__proposalDisplayState
+    : require('./proposals/display-state.js');
+
 // Open ground (PARCEL-OPTIONAL.md phase 3): hosting the part of a site no bound parcel covers, and
 // the geometric interaction index. Pure UMD module; namespaced global in the browser.
 const openGroundApi = (typeof window !== 'undefined' && window.__openGround)
@@ -250,31 +260,70 @@ async function _runProposalApplyWithSummary(proposalId, proposalData, runApply, 
     }
 }
 
+// Mutations the app runs by itself. Any other one queued while the boot replay is still running
+// is the user's own (apply, unapply, edit, delete): it waits in the FIFO behind the replay, and
+// the status line says so instead of leaving a spinning button unexplained.
+const _SYSTEM_MUTATION_KINDS = new Set(['rebuild-applied-fabric', 'cadastral-ground-arrived', 'cadastral-ground-release']);
+
+function _announceWaitingForReplay(manager, kind) {
+    if (manager?._reapplyInFlight !== true || _SYSTEM_MUTATION_KINDS.has(String(kind || ''))) return false;
+    const root = typeof window !== 'undefined' ? window : globalThis;
+    const key = 'proposalApplyStatus.waitingForReplay';
+    let message = '';
+    try { message = root.i18n?.t?.(key) || ''; } catch (_) { }
+    if (!message || message === key) message = 'Waiting for the applied plan to finish rebuilding…';
+    if (typeof root.updateStatus === 'function') {
+        try { root.updateStatus(message); } catch (_) { }
+    }
+    return true;
+}
+
 async function _runProposalMutationBoundary(manager, kind, proposalId, options, operation) {
     const supplied = options && options._parcelMutation;
     if (supplied) {
         return operation(supplied, { ...(options || {}), _parcelMutation: supplied });
     }
+    _announceWaitingForReplay(manager, kind);
     const browserRoot = typeof window !== 'undefined' ? window : globalThis;
     const mutatesMap = !options || options._mapMutation !== false;
     const proposalStore = typeof proposalStorage !== 'undefined' ? proposalStorage : null;
     const agents = typeof agentStorage !== 'undefined' ? agentStorage : (browserRoot.agentStorage || null);
     const storage = typeof PersistentStorage !== 'undefined' ? PersistentStorage : (browserRoot.PersistentStorage || null);
-    return parcelMutationCoordinator.run({
-        kind,
-        proposalId: _normalizeProposalId(proposalId)
-    }, async context => operation(context, {
-            ...(options || {}),
-            _parcelMutation: context
-        }), {
-        runtime: browserRoot,
-        proposalStore,
-        agentStore: agents,
-        storage,
-        fabric: mutatesMap ? browserRoot.LiveParcelFabric : null,
-        // undefined → the coordinator's PARCEL_MUTATION_TIMEOUT_MS (or a window override).
-        timeoutMs: options && options.mutationTimeoutMs
-    });
+    const reportsApply = ['apply', 'replay-apply', 'proposal-derive'].includes(kind);
+    if (reportsApply) manager._clearLastApplyFailure?.(proposalId);
+    try {
+        const result = await parcelMutationCoordinator.run({
+            kind,
+            proposalId: _normalizeProposalId(proposalId)
+        }, async context => operation(context, {
+                ...(options || {}),
+                _parcelMutation: context
+            }), {
+            runtime: browserRoot,
+            proposalStore,
+            agentStore: agents,
+            storage,
+            fabric: mutatesMap ? browserRoot.LiveParcelFabric : null,
+            // undefined → the coordinator's PARCEL_MUTATION_TIMEOUT_MS (or a window override).
+            timeoutMs: options && options.mutationTimeoutMs
+        });
+        if (reportsApply) {
+            if (result !== false) manager._clearLastApplyFailure?.(proposalId);
+            else if (!manager.getLastApplyFailure?.(proposalId)) {
+                manager._setLastApplyFailure?.(proposalId, _proposalApplyFailure('proposal-apply-failed'));
+            }
+        }
+        return result;
+    } catch (error) {
+        if (reportsApply) {
+            manager._setLastApplyFailure?.(proposalId, {
+                code: error?.code || 'proposal-apply-failed',
+                message: error?.message || _proposalApplyFailure('proposal-apply-failed').message,
+                missingIds: error?.parcelIds || []
+            });
+        }
+        throw error;
+    }
 }
 
 function _proposalStore(options) {
@@ -387,7 +436,7 @@ function _childGeometrySortKey(feature) {
 // -6. The registry is purged before replay; its entries therefore describe this fold only.
 function _createForeignIndexAllocator(fabric) {
     const next = new Map();
-    return (cadastreId, token) => {
+    const keyOf = (cadastreId, token) => {
         const base = String(cadastreId || '').trim();
         const producerToken = String(token || '').trim();
         if (!base || !producerToken) {
@@ -417,10 +466,23 @@ function _createForeignIndexAllocator(fabric) {
             else fabric.entriesForCadastre([base], { includeCorridors: true }).forEach(scan);
             next.set(key, max + 1);
         }
+        return key;
+    };
+    const allocate = (cadastreId, token) => {
+        const key = keyOf(cadastreId, token);
         const value = next.get(key);
         next.set(key, value + 1);
         return value;
     };
+    // The largest piece of a cut foreign parent keeps the parent's own index. Once the parent is
+    // consumed the fabric no longer shows that index, so a split would be handed it again and
+    // overwrite the carried piece (the square cut through a readjustment remainder, 2026-10-17,
+    // lost 14,782 m² that way). Callers reserve the carried index before allocating splits.
+    allocate.reserve = (cadastreId, token, index) => {
+        const key = keyOf(cadastreId, token);
+        if (Number.isInteger(index) && index >= next.get(key)) next.set(key, index + 1);
+    };
+    return allocate;
 }
 
 function _assignSyntheticChildIdentitiesImpl(proposalId, childFeatures, options = {}) {
@@ -565,6 +627,32 @@ function _flatGroundCoverageIsComplete(declaredCount, resolvedCount, coverage, f
         || !(area > 0) || !(ratio > 0) || !Number.isFinite(ratio)) return false;
     const boundedRatio = Math.max(0, Math.min(1, ratio));
     return area * (1 - boundedRatio) <= FLAT_GROUND_AREA_EPSILON_M2;
+}
+
+const _PROPOSAL_APPLY_FAILURE_TEXT = {
+    'proposal-footprint-outside-cadastre': ['outsideCadastre', 'The proposal geometry extends beyond its selected cadastral parcels. Keep it within the selected land, or create a proposal that includes the additional parcels.'],
+    'proposal-footprint-outside-site': ['outsideSite', 'The proposal geometry extends beyond its site. Keep it inside the site, or edit the site before applying.'],
+    'cadastral-ground-unavailable': ['groundUnavailable', 'Cadastral parcel data could not be loaded. Check your connection and try applying again.'],
+    'cadastral-ground-absent': ['groundMissing', 'Cadastral parcel data is unavailable for: {{parcels}}. This proposal cannot be applied until those parcels can be loaded.'],
+    'proposal-ground-undeclared': ['undeclared', 'This proposal has no cadastral parcels or open-ground site. Define its site before applying.'],
+    'proposal-footprint-invalid': ['invalidGeometry', 'The proposal geometry is missing or invalid. Edit its geometry before applying.'],
+    'proposal-apply-failed': ['applyFailed', 'The proposal could not be placed on the map because its geometry could not be derived from the selected land.'],
+    'proposal-map-busy': ['busy', 'Another map update is still running. Wait for it to finish and try again.'],
+    'proposal-store-unavailable': ['storeUnavailable', 'Proposals are not loaded yet. Wait for the city to finish loading and try again.'],
+    'proposal-not-found': ['notFound', 'This proposal is no longer available. Refresh the proposals list and try again.'],
+    'proposal-cancelled': ['cancelled', 'This proposal was withdrawn, so it cannot be applied to the map.']
+};
+
+function _proposalApplyFailure(code, params = {}) {
+    const [name, fallback] = _PROPOSAL_APPLY_FAILURE_TEXT[code] || _PROPOSAL_APPLY_FAILURE_TEXT['proposal-apply-failed'];
+    const key = `proposalApplyFailures.${name}`;
+    const root = typeof window !== 'undefined' ? window : globalThis;
+    let message = '';
+    try { message = root.i18n?.t?.(key, params) || ''; } catch (_) { }
+    if (!message || message === key) {
+        message = fallback.replace(/\{\{(\w+)\}\}/g, (_, field) => String(params[field] ?? ''));
+    }
+    return { code, message };
 }
 
 const _now = () => ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now());
@@ -801,13 +889,6 @@ const ProposalManager = {
             });
             try { this._refreshUIAfterProposalChange?.(_getProposalRecord(result.proposalId)); } catch (_) { }
             try { browserRoot.refreshRoadNodeHandles?.(); } catch (_) { }
-            if (result.supersession && typeof showEphemeralMessage === 'function') {
-                showEphemeralMessage(
-                    `Applied the replacement and removed “${result.supersession.sourceName}” from the map.`,
-                    5000,
-                    'success'
-                );
-            }
         }
         return result;
     },
@@ -868,6 +949,13 @@ const ProposalManager = {
                 fail(`A road needed by this junction disappeared (${change.proposalId}).`);
             }
             authoring.writeDefinition(target, change.definition);
+            // The joined road's LAND changes with the junction (the corner land its kerb returns
+            // need, a zone widening back to the new road — corridor-footprint.js reads the
+            // junction the plan just wrote into the definition): rebuild it and declare the
+            // parcels it now reaches, or the record keeps the land it had before the junction.
+            const joined = target.roadProposal.definition;
+            if (typeof rebuildRoadDefinitionFootprint === 'function') rebuildRoadDefinitionFootprint(joined);
+            if (typeof declareParcelsUnderRoadLand === 'function') declareParcelsUnderRoadLand(target, joined.polygon);
             authoring.detachPublishedIdentity(target);
             target.updatedAt = changedAt;
             store._indexProposal?.(target);
@@ -878,15 +966,6 @@ const ProposalManager = {
         if (!proposalId) fail('Could not save the new corridor.');
         const stored = _getProposalRecord(proposalId, options);
         if (!stored) fail('The new corridor was not available after it was saved.');
-
-        // A replacement and the source it parks belong to this same transaction. Use the
-        // state-only primitive here; its success toast is emitted only after commit above.
-        const supersededRecords = excludedIds
-            .map(id => _getProposalRecord(id, options))
-            .filter(Boolean);
-        const supersession = (typeof commitReplacementSupersession === 'function')
-            ? commitReplacementSupersession(stored, proposalId, id => _getProposalRecord(id, options))
-            : null;
 
         try { setProposalApplied(stored, true); } catch (_) { stored.applied = true; }
         store._indexProposal?.(stored);
@@ -921,8 +1000,9 @@ const ProposalManager = {
             }
         };
         const fabricStarted = _now();
+        // The joined roads are in the scope too: their land moved at the junction.
         const derived = await this.rematerializeCorridorScope(
-            [stored, ...supersededRecords],
+            [stored, ...changedRecords],
             {
                 _parcelMutation: options._parcelMutation,
                 deferSave: true,
@@ -952,12 +1032,6 @@ const ProposalManager = {
                 junctionRecords: plan.junctionRecords,
                 changedProposalIds: changedRecords.map(record => String(record.proposalId))
             },
-            supersession: supersession ? {
-                sourceId: supersession.sourceId,
-                sourceName: supersession.source?.title
-                    || supersession.source?.name
-                    || supersession.sourceId
-            } : null,
             timings: {
                 topologyMs,
                 recordsMs,
@@ -1063,7 +1137,7 @@ const ProposalManager = {
         this._rebuildInProgress = true;
         // A whole-plan derivation is the longest thing this app does — several seconds of ground
         // fetching before the first proposal can even be applied. The status LINES describe it, but
-        // each is superseded within a second; the spinner is the part that stays on screen for as
+        // each is replaced within a second; the spinner is the part that stays on screen for as
         // long as the work does.
         const spinnerHeld = (typeof window !== 'undefined' && typeof window.beginStatusActivity === 'function')
             ? window.beginStatusActivity()
@@ -1125,8 +1199,13 @@ const ProposalManager = {
 
             const stripsStarted = _now();
             _emitProposalProgress(opts.onProgress, { phase: 'corridor-strips' });
+            // The whole rebuild's presentation, once: members replay with deferPresentation, and
+            // _resetDerivedFabric's own afterCommit redraws the structure and building layers.
             opts._parcelMutation.afterCommit(() => {
                 try { if (typeof refreshAppliedCorridorStrips === 'function') refreshAppliedCorridorStrips(); } catch (_) { }
+                try { if (typeof refreshParcelStylesForAppliedProposals === 'function') refreshParcelStylesForAppliedProposals(); } catch (_) { }
+                try { if (typeof updateProposalList === 'function') updateProposalList(); } catch (_) { }
+                try { if (typeof updateShowProposalsButton === 'function') updateShowProposalsButton(); } catch (_) { }
             });
             // Built by _rebuildPass; defaulted here so a caller that supplies its own pass (tests
             // do) is not broken by the reporting.
@@ -1207,11 +1286,13 @@ const ProposalManager = {
         } catch (_) { footprint = null; }
 
         let complete = true;
+        let failure = null;
         if (footprint && footprint.geometry && openGroundApi.hasOpenGround(record)) {
             // On open ground the host IS the rest of the site (site − bound parcels, apply time),
             // so the footprint is fully hosted exactly when it lies inside its site. The binding,
             // not what happens to be loaded, says where the parcels end.
             complete = this._footprintInsideSite(record, footprint);
+            if (!complete) failure = _proposalApplyFailure('proposal-footprint-outside-site');
         } else if (footprint && footprint.geometry) {
             let resolved = null;
             try {
@@ -1230,10 +1311,25 @@ const ProposalManager = {
                 coverage,
                 footprintArea
             );
+            if (!complete) {
+                const code = !(footprintArea > 0) ? 'proposal-footprint-invalid'
+                    : !declared.length ? 'proposal-ground-undeclared'
+                        : !resolved ? 'cadastral-ground-unavailable'
+                            : 'proposal-footprint-outside-cadastre';
+                failure = _proposalApplyFailure(code);
+            }
         }
 
         const flat = Array.from(new Set((declared || []).map(String).filter(Boolean)));
-        return { cadastreParcelIds: flat, complete };
+        return { cadastreParcelIds: flat, complete, ...(failure ? { failure } : {}) };
+    },
+
+    // Read-only preflight for geometry editors. Application repeats the same check after loading
+    // the declared parcels; this never discovers new anchors or mutates the authored record.
+    getProposalGroundFailure(record) {
+        const resolution = this._resolveAndStampFlatCadastreAnchors(record);
+        return resolution.complete ? null
+            : (resolution.failure || _proposalApplyFailure('cadastral-ground-unavailable'));
     },
 
     // The authored footprint lies inside the record's site (shared-edge rounding aside). A
@@ -1263,14 +1359,16 @@ const ProposalManager = {
             await this._loadReplayGround(members, groundOptions);
         }
         const ids = new Set(proposalClaims.cadastreParcelIdsOf({ cadastreParcelIds: extraCadastreParcelIds }));
-        let complete = true;
-
+        const failed = [];
         members.forEach(record => {
             const resolution = this._resolveAndStampFlatCadastreAnchors(record);
             resolution.cadastreParcelIds.forEach(id => ids.add(id));
-            if (!resolution.complete) complete = false;
+            if (!resolution.complete) {
+                const failure = resolution.failure || _proposalApplyFailure('cadastral-ground-unavailable');
+                failed.push({ proposalId: record.proposalId, ...failure, reason: failure.message });
+            }
         });
-        return { cadastreParcelIds: Array.from(ids), complete };
+        return { cadastreParcelIds: Array.from(ids), complete: failed.length === 0, failed };
     },
 
     // State removal never rediscovers a proposal's land relationship from today's map geometry.
@@ -1446,7 +1544,7 @@ const ProposalManager = {
                 (_context, transactionOptions) => this.rematerializeCorridorScope(seedRecords, transactionOptions));
         }
         if (this._rebuildInProgress) {
-            return { ok: false, reentered: true, failed: [] };
+            return { ok: false, reentered: true, failed: [_proposalApplyFailure('proposal-map-busy')] };
         }
         const seeds = (Array.isArray(seedRecords) ? seedRecords : [seedRecords]).filter(Boolean);
         const seedResolution = await this._corridorScopeSeeds(seeds, opts.extraCadastreParcelIds || [], opts);
@@ -1468,7 +1566,7 @@ const ProposalManager = {
                 (_context, transactionOptions) => this.rematerializeFlatScope(seedRecords, transactionOptions));
         }
         if (this._rebuildInProgress) {
-            return { ok: false, reentered: true, failed: [] };
+            return { ok: false, reentered: true, failed: [_proposalApplyFailure('proposal-map-busy')] };
         }
 
         const seeds = (Array.isArray(seedRecords) ? seedRecords : [seedRecords]).filter(Boolean);
@@ -1478,7 +1576,7 @@ const ProposalManager = {
             return {
                 ok: false,
                 applied: 0,
-                failed: [{ reason: 'cadastral ground is incomplete' }],
+                failed: seedResolution.failed,
                 cadastreParcelIds: seedResolution.cadastreParcelIds,
                 proposalIds: []
             };
@@ -1593,21 +1691,26 @@ const ProposalManager = {
                         }
                         stood = await this.applyProposal(id, replayOptions);
                     } catch (error) {
+                        const failure = this.getLastApplyFailureInfo?.(id);
                         failed.push({
                             proposalId: id,
                             title: record.title || record.name || id,
+                            code: error?.code || failure?.code || null,
+                            missingIds: error?.missingIds || failure?.missingIds || [],
                             reason: String(error && error.message || error)
                         });
                     }
                     if (!stood) {
                         if (!failed.some(entry => String(entry.proposalId || '') === id)) {
-                            // getLastApplyFailure returns the message itself (a string). Reading
-                            // `.message` off it lost every real reason to the generic fallback.
-                            const failure = this.getLastApplyFailure?.(id);
+                            // Preserve the structured refusal through the local summary. Keeping
+                            // only its message made deriveForNewProposal overwrite its code and IDs.
+                            const failure = this.getLastApplyFailureInfo?.(id);
                             failed.push({
                                 proposalId: id,
                                 title: record.title || record.name || id,
-                                reason: failure || 'proposal could not be materialized locally'
+                                code: failure?.code || null,
+                                missingIds: failure?.missingIds || [],
+                                reason: failure?.message || 'proposal could not be materialized locally'
                             });
                         }
                         continue;
@@ -1624,9 +1727,11 @@ const ProposalManager = {
             }
 
             if (!failed.length) {
-                // Closure members replay with deferred presentation; their layers still changed
-                // (a park cut by a new square on the same ground). One redraw per kind replayed.
-                const replayedKinds = new Set(orderedReplay.map(record => {
+                this._reconcileStructurePresentation(seedById.values(), opts);
+                // Every removed or replayed output changes its presentation layer. Released
+                // records are no longer applied, so they are absent from orderedReplay even though
+                // their old rendered output must disappear. Redraw each affected kind after commit.
+                const affectedKinds = new Set(Array.from(seedById.values(), record => {
                     const classified = applyRoute?.classifyApplyRoute?.(record) || {};
                     return classified.route === 'building' ? 'building' : String(classified.goalKey || '');
                 }));
@@ -1638,7 +1743,7 @@ const ProposalManager = {
                     try { if (typeof scheduleCorridorStripRefresh === 'function') scheduleCorridorStripRefresh(); } catch (_) { }
                     const redraw = { park: 'updateParksLayer', square: 'updateSquaresLayer', lake: 'updateLakesLayer', station: 'updateTransitStationsLayer', building: 'updateProposedBuildingsLayer' };
                     const browserRoot = typeof window !== 'undefined' ? window : globalThis;
-                    replayedKinds.forEach(kind => {
+                    affectedKinds.forEach(kind => {
                         const name = redraw[kind];
                         try { if (name && typeof browserRoot[name] === 'function') browserRoot[name](); } catch (_) { }
                     });
@@ -1700,18 +1805,6 @@ const ProposalManager = {
             return prefetched;
         }
 
-        const backendBase = (() => {
-            try {
-                if (typeof getBackendBase === 'function') {
-                    const base = getBackendBase();
-                    if (base && typeof base === 'string') return base.replace(/\/$/, '');
-                }
-            } catch (_) { }
-            return 'https://api.urbangametheory.xyz';
-        })();
-        const city = (typeof CityConfigManager !== 'undefined' && CityConfigManager.getCurrentCityId)
-            ? CityConfigManager.getCurrentCityId() : undefined;
-
         // Chunked to stay under the endpoint's 400-region cap; each chunk's answer stands alone.
         const PREFETCH_CHUNK = 200;
         const batchCount = Math.ceil(regions.length / PREFETCH_CHUNK);
@@ -1724,13 +1817,7 @@ const ProposalManager = {
             const chunk = regions.slice(index, index + PREFETCH_CHUNK);
             try {
                 profile.requests += 1;
-                const response = await fetch(`${backendBase}/buildings/under`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                    body: JSON.stringify({ regions: chunk, city, source: window.CityConfigManager?.getBuildingSourceId?.() })
-                });
-                if (!response.ok) { console.warn('[replay] bulk building fetch HTTP', response.status); continue; }
-                const payload = await response.json();
+                const payload = await window.BuildingSourceClient.request('/buildings/under', { regions: chunk });
                 if (!payload || payload.supported === false || payload.truncated === true) {
                     if (payload && payload.truncated) console.warn('[replay] bulk building fetch truncated — falling back per proposal');
                     continue;
@@ -1773,7 +1860,7 @@ const ProposalManager = {
         const purpose = String(options.purpose || 'application');
         const service = _cadastralParcelRepository();
         if (!service || typeof service.ensureProposalGround !== 'function') {
-            throw new Error('Cadastral ground service is unavailable.');
+            throw Object.assign(new Error(_proposalApplyFailure('cadastral-ground-unavailable').message), { code: 'cadastral-ground-unavailable' });
         }
 
         const profile = await service.ensureProposalGround(members, {
@@ -1782,7 +1869,7 @@ const ProposalManager = {
             mutation: _fabricDraft(options) || undefined
         });
         if (Array.isArray(profile?.missingIds) && profile.missingIds.length) {
-            const error = new Error(`Cadastral ground is absent for: ${profile.missingIds.join(', ')}`);
+            const error = new Error(_proposalApplyFailure('cadastral-ground-absent', { parcels: profile.missingIds.join(', ') }).message);
             error.code = 'cadastral-ground-absent';
             error.parcelIds = profile.missingIds.slice();
             throw error;
@@ -2307,24 +2394,19 @@ const ProposalManager = {
         try { setProposalApplied(proposal, true, priorAppliedAt ? { appliedAt: priorAppliedAt } : {}); }
         catch (_) { proposal.applied = true; }
 
-        // Alternatives were parked as record-state changes above. Name the records as seeds so
-        // their proposal-owned output is removed and their immutable cadastral declarations extend
-        // the local scope. A geometry-only pseudo-record has no declaration to validate and caused
-        // every explicit conflict replacement to be refused as incomplete ground.
-        const supersededById = new Map();
-        const addSuperseded = record => {
-            const id = String(record?.proposalId || '');
-            if (!id || id === String(proposal.proposalId || '') || supersededById.has(id)) return;
-            supersededById.set(id, _getProposalRecord(id, options) || record);
-        };
-        (Array.isArray(options.supersededRecords) ? options.supersededRecords : [])
+        // Rivals were parked as record-state changes by the caller (applyProposal). Name the
+        // records as seeds so their proposal-owned output is removed and their immutable cadastral
+        // declarations extend the local scope. A geometry-only pseudo-record has no declaration to
+        // validate and caused every explicit conflict replacement to be refused as incomplete ground.
+        const releasedById = new Map();
+        (Array.isArray(options.releasedRecords) ? options.releasedRecords : [])
             .filter(Boolean)
-            .forEach(addSuperseded);
-        (Array.isArray(options.supersededIds) ? options.supersededIds : [])
-            .map(id => _getProposalRecord(id, options))
-            .filter(Boolean)
-            .forEach(addSuperseded);
-        const localSeeds = [proposal, ...supersededById.values()];
+            .forEach(record => {
+                const id = String(record?.proposalId || '');
+                if (!id || id === String(proposal.proposalId || '') || releasedById.has(id)) return;
+                releasedById.set(id, _getProposalRecord(id, options) || record);
+            });
+        const localSeeds = [proposal, ...releasedById.values()];
         const materialize = goalKey === 'road-track'
             ? this.rematerializeCorridorScope
             : this.rematerializeFlatScope;
@@ -2343,8 +2425,109 @@ const ProposalManager = {
         // Refusal is a transaction failure, not a successful mutation with a null result. Returning
         // false makes ParcelMutation discard the tentative applied flag, collection changes,
         // ownership writes and fabric edits together.
-        if (targetFailed) return false;
+        if (targetFailed) {
+            const failed = Array.isArray(summary?.failed) ? summary.failed : [];
+            const failure = failed.find(entry => String(entry.proposalId) === key) || failed[0];
+            if (failure?.message || failure?.reason) {
+                this._setLastApplyFailure?.(key, failure);
+            } else if (!this.getLastApplyFailure?.(key)) {
+                this._setLastApplyFailure?.(key, _proposalApplyFailure('proposal-apply-failed'));
+            }
+            return false;
+        }
         return { applied: true, goalKey, ...summary };
+    },
+
+    // Which applied records stand on ground an in-place edit of `proposalId` would change
+    // (proposals/claims.js editDependents), oldest first. Read-only: the editor names them and asks
+    // before it saves, and passes the confirmed ones to updateProposalInPlace as unapplyIds.
+    findEditDependents(proposalId, edited, options = {}) {
+        const store = _proposalStore(options);
+        const before = _getProposalRecord(proposalId, options);
+        if (!store || !before || !edited) return [];
+        const runtime = typeof window !== 'undefined' ? window : globalThis;
+        return proposalClaims.editDependents(before, edited, _peekProposals(store), {
+            planOrder: runtime.__planOrder || null,
+            area: runtime.turf && typeof runtime.turf.area === 'function' ? runtime.turf.area : null,
+            isApplied: appliedOf
+        });
+    },
+
+    // Save an edit of one's own local record IN PLACE (proposals/lineage.js editsInPlace): the
+    // record keeps its id and its place in the replay order, takes the edited content and stands on
+    // the map with it. Only the ground under its old and new versions is re-derived, the local
+    // scope a road edit uses (road-drawing.js runLocalCorridorGeometryUpdate). `unapplyIds` are the
+    // dependents the user agreed to take off the map (findEditDependents). They come off in the same
+    // transaction, so a refused edit leaves the record and its dependents exactly as they were.
+    async updateProposalInPlace(proposalId, edited, options = {}) {
+        if (!options._parcelMutation) {
+            const result = await _runProposalMutationBoundary(this, 'proposal-derive', proposalId, options,
+                (_context, transactionOptions) => this.updateProposalInPlace(proposalId, edited, transactionOptions));
+            return result === false ? null : result;
+        }
+        const store = _proposalStore(options);
+        const live = _getProposalRecord(proposalId, options);
+        if (!store || !live || !edited) {
+            this._setLastApplyFailure(proposalId, _proposalApplyFailure('proposal-not-found'));
+            return false;
+        }
+        const key = String(live.proposalId);
+        const before = JSON.parse(JSON.stringify(live));
+        const next = proposalLineageApi.inPlaceRecord(before, edited);
+        Object.keys(live).forEach(field => { delete live[field]; });
+        Object.assign(live, next);
+        live.updatedAt = new Date().toISOString();
+        try { setProposalApplied(live, true, before.appliedAt ? { appliedAt: before.appliedAt } : {}); }
+        catch (_) { live.applied = true; }
+        store._indexProposal?.(live);
+
+        const dependents = [];
+        for (const id of (Array.isArray(options.unapplyIds) ? options.unapplyIds : [])) {
+            const dependent = _getProposalRecord(id, options);
+            if (!dependent || String(dependent.proposalId) === key) continue;
+            const unapplied = await this._unapplyProposalTransactionBody(dependent.proposalId, { ...options, deferSave: true });
+            if (unapplied !== true) {
+                this._setLastApplyFailure(key, {
+                    code: 'edit-dependent-unapply-failed',
+                    message: `“${dependent.title || dependent.name || dependent.proposalId}” could not be taken off the map, so the edit was not saved.`
+                });
+                return false;
+            }
+            dependents.push(_getProposalRecord(dependent.proposalId, options) || dependent);
+        }
+        // The edited record is applied where it now stands, by the same rule as any apply: the
+        // applied records on that ground come off the map (applyProposal). A converted or moved
+        // design takes no other path.
+        const rivals = this._standDownAppliedRivals(live, options, dependents.map(record => record.proposalId));
+
+        const goalKey = (applyRoute && typeof applyRoute.normalizeGoalKey === 'function')
+            ? applyRoute.normalizeGoalKey(live.goal)
+            : String(live.goal || '');
+        const materialize = goalKey === 'road-track'
+            ? this.rematerializeCorridorScope
+            : this.rematerializeFlatScope;
+        const summary = await materialize.call(this, [before, live, ...dependents, ...rivals], {
+            _parcelMutation: options._parcelMutation,
+            silent: options.silent === true,
+            purpose: 'apply',
+            statusMode: 'apply'
+        });
+        const failed = Array.isArray(summary?.failed) ? summary.failed : [];
+        if (!summary || summary.ok !== true || failed.some(entry => String(entry.proposalId) === key)) {
+            const failure = failed.find(entry => String(entry.proposalId) === key) || failed[0];
+            if (failure?.message || failure?.reason) this._setLastApplyFailure?.(key, failure);
+            else if (!this.getLastApplyFailure?.(key)) this._setLastApplyFailure?.(key, _proposalApplyFailure('proposal-apply-failed'));
+            return false;
+        }
+        store.save?.();
+        options._parcelMutation.afterCommit?.(() => this._reportStoodDownRivals(rivals));
+        return {
+            ...summary,
+            applied: true,
+            proposalId: key,
+            goalKey,
+            unappliedIds: [...dependents, ...rivals].map(record => String(record.proposalId))
+        };
     },
 
     // Several consecutive corridors in one shared package are one change to the cadastral fabric,
@@ -2571,6 +2754,9 @@ const ProposalManager = {
                     replay: true,
                     forceMaterialize: true,
                     preserveAppliedSet: passOptions.preserveAppliedSet === true,
+                    // rebuildAppliedFabric refreshes the UI once after commit. Per member, the
+                    // Šibenik reload restyled every parcel layer 163 times in one 1-second task.
+                    deferPresentation: true,
                     _parcelMutation: passOptions._parcelMutation
                 };
                 if (demolitionBuildings && demolitionBuildings.has(String(key))) {
@@ -2620,6 +2806,7 @@ const ProposalManager = {
             // depth where it found it, or every later save in the session is silently suppressed.
             if (replayBatched) batchStore.endBatch();
         }
+        if (!failed.length) this._reconcileStructurePresentation(appliedList, passOptions);
         // Recorded, not yet printed: the caller adds the strip refresh and the pass count, so a
         // rebuild reports itself in ONE line instead of one per phase.
         this._lastRebuildProfile = {
@@ -2820,47 +3007,21 @@ const ProposalManager = {
         return null;
     },
 
-    _commitReplacementSupersession(proposalId, proposalData, options = {}) {
-        if (typeof commitReplacementSupersession !== 'function') return null;
-        const store = _proposalStore(options);
-        const transaction = commitReplacementSupersession(
-            proposalData,
-            proposalId,
-            id => _getProposalRecord(id, options)
-        );
-        if (!transaction) return null;
-        store?.save?.();
-        const source = transaction.source;
-        const sourceName = source.title || source.name || source.proposalName || source.proposalId || 'the previous proposal';
-        const announce = () => {
-            try {
-                if (typeof showEphemeralMessage === 'function') {
-                    showEphemeralMessage(`Applied the replacement and removed “${sourceName}” from the map.`, 5000, 'success');
-                }
-            } catch (_) { }
-        };
-        if (options._parcelMutation) options._parcelMutation.afterCommit(announce);
-        else announce();
-        return transaction;
-    },
-
     _collectAppliedAlternativesForExplicitApply(proposalData, candidateRecords = null, options = {}) {
         const store = _proposalStore(options);
         if (!proposalData || !store) return [];
         const runtime = typeof window !== 'undefined' ? window : globalThis;
-        const collect = runtime && runtime.collectAppliedProposalAlternatives;
-        if (typeof collect !== 'function') return [];
         try {
             // Shared-plan application supplies the records that were already standing before the
-            // plan began. Include the target so replacement-family links originating on it remain
-            // visible, without rescanning every parked/incoming record for every member. The full
-            // listing is a read-only scan (peek); the alternatives it yields are re-fetched through
-            // the draft below before anyone edits them.
+            // plan began, without rescanning every parked/incoming record for every member. The full
+            // listing is a read-only scan (peek); the rivals it yields are re-fetched through the
+            // draft below before anyone edits them. The rule is proposals/claims.js appliedRivals.
             const records = Array.isArray(candidateRecords)
-                ? [proposalData, ...candidateRecords.filter(record => record && record !== proposalData)]
+                ? candidateRecords.filter(record => record && record !== proposalData)
                 : _peekProposals(store);
-            const alternatives = collect(proposalData, records, {
-                planOrder: runtime.__planOrder || null
+            const alternatives = proposalClaims.appliedRivals(proposalData, records, {
+                planOrder: runtime.__planOrder || null,
+                isApplied: appliedOf
             });
             // Each alternative is about to be parked (applied=false, re-indexed): hand back the
             // draft's own copy so the edit is journaled, persisted and restorable.
@@ -2871,8 +3032,8 @@ const ProposalManager = {
         }
     },
 
-    // Shared plans never supersede unrelated work. This is the same live check the ordinary
-    // supersede:false path uses, exposed so a parked shared record can go straight through the
+    // Shared plans never stand down unrelated work: a plan member whose ground an applied record
+    // outside the plan holds is refused, so a parked shared record can go straight through the
     // one-boundary replay apply instead of first paying a separate mark-state transaction.
     validateSharedProposalGround(proposalId, planMemberIds, candidateRecords = null, options = {}) {
         const proposal = _getProposalRecord(proposalId, options);
@@ -2924,56 +3085,70 @@ const ProposalManager = {
         }
 
         const store = _proposalStore(applyOptions);
-        if (!store) return false;
+        if (!store) {
+            this._setLastApplyFailure(proposalId, _proposalApplyFailure('proposal-store-unavailable'));
+            return false;
+        }
         const proposal = _getProposalRecord(proposalId, applyOptions);
-        if (!proposal) return false;
+        if (!proposal) {
+            this._setLastApplyFailure(proposalId, _proposalApplyFailure('proposal-not-found'));
+            return false;
+        }
         if (appliedOf(proposal)) return true;
-
-        // Superseding is what an explicit Apply click means. Shared-plan application passes
-        // supersede:false and is refused before any draft state changes.
-        if (applyOptions.supersede === false) {
-            const validation = this.validateSharedProposalGround(
-                proposalId,
-                applyOptions.planMemberIds,
-                null,
-                applyOptions
-            );
-            if (!validation.ok) return false;
+        // A withdrawn proposal cannot stand on a map (proposals/display-state.js).
+        if (!proposalDisplayStateApi.isApplicable(proposal)) {
+            this._setLastApplyFailure(proposalId, _proposalApplyFailure('proposal-cancelled'));
+            return false;
         }
 
-        const switchedAlternatives = this._collectAppliedAlternativesForExplicitApply(
-            proposal,
-            null,
-            applyOptions
-        );
-        switchedAlternatives.forEach(alternative => {
-            setProposalApplied(alternative, false, { stamp: false });
-            store._indexProposal?.(alternative);
-        });
+        // Standing rivals down is what an explicit Apply click means: "this design, not that one".
+        // Shared-plan application validates with validateSharedProposalGround instead.
+        const switchedAlternatives = this._standDownAppliedRivals(proposal, applyOptions);
         setProposalApplied(proposal, true);
         store._indexProposal?.(proposal);
         const derived = await this.deriveForNewProposal(proposal, {
             ...applyOptions,
-            supersededRecords: switchedAlternatives
+            releasedRecords: switchedAlternatives
         });
         if (!derived || derived.ok !== true || !appliedOf(proposal)) return false;
         store.save?.();
 
         applyOptions._parcelMutation.afterCommit(() => {
-            if (switchedAlternatives.length) {
-                const names = switchedAlternatives
-                    .map(alternative => alternative.title || alternative.name || String(alternative.proposalId))
-                    .join('; ');
-                const message = `${switchedAlternatives.length} proposal(s) taken off the map — they stand on the same ground: ${names}`;
-                try {
-                    if (typeof showEphemeralMessage === 'function') showEphemeralMessage(message, 10000, 'warning');
-                    else if (typeof updateStatus === 'function') updateStatus(message);
-                } catch (_) { }
-            }
+            this._reportStoodDownRivals(switchedAlternatives);
             const refreshed = _getProposalRecord(proposalId) || proposal;
             this._refreshUIAfterProposalChange(refreshed);
         });
         return true;
+    },
+
+    // The applied records in the way of `proposal` (proposals/claims.js appliedRivals) are taken
+    // off the map, inside the caller's mutation: the one apply-conflict step of an explicit Apply
+    // and of a saved edit (updateProposalInPlace), whatever editor made it. `exceptIds` are
+    // records the caller already handles. Returns the records taken off, which the caller passes
+    // to the derivation as released seeds.
+    _standDownAppliedRivals(proposal, options = {}, exceptIds = []) {
+        const store = _proposalStore(options);
+        const except = new Set([String(proposal?.proposalId || ''), ...exceptIds.map(String)]);
+        const rivals = this._collectAppliedAlternativesForExplicitApply(proposal, null, options)
+            .filter(rival => rival && !except.has(String(rival.proposalId || '')));
+        rivals.forEach(rival => {
+            setProposalApplied(rival, false, { stamp: false });
+            store?._indexProposal?.(rival);
+        });
+        return rivals;
+    },
+
+    // Says which records came off the map because the applied one stands on their ground.
+    _reportStoodDownRivals(rivals) {
+        if (!Array.isArray(rivals) || !rivals.length) return;
+        const names = rivals
+            .map(alternative => alternative.title || alternative.name || String(alternative.proposalId))
+            .join('; ');
+        const message = `${rivals.length} proposal(s) taken off the map — they stand on the same ground: ${names}`;
+        try {
+            if (typeof showEphemeralMessage === 'function') showEphemeralMessage(message, 10000, 'warning');
+            else if (typeof updateStatus === 'function') updateStatus(message);
+        } catch (_) { }
     },
 
     async _applyProposalTransactionBody(proposalId, options = {}) {
@@ -3078,7 +3253,6 @@ const ProposalManager = {
         }, applyOptions);
 
         if (result && applyOptions.preserveAppliedSet !== true) {
-            this._commitReplacementSupersession(safeId, proposalData, applyOptions);
             try { this._clearLastApplyFailure(safeId); } catch (_) { }
         }
         return result;
@@ -3583,12 +3757,13 @@ const ProposalManager = {
                 if (!seen.has(id)) { seen.add(id); candidates.push(feature); }
             });
             if (groundHost) candidates = candidates.concat([groundHost]);
-            hits = order.computeBaseAncestry(footprint, candidates.map(feature => ({
+            // Ancestors and covered area are measured apart (plan-order.js measureCoverage).
+            const measured = order.measureCoverage(footprint, candidates.map(feature => ({
                 id: String(_getParcelIdFromFeature(feature)),
                 feature
             })));
-            const coveredArea = hits.reduce((sum, hit) => sum + (Number(hit.area) || 0), 0);
-            coverage = Math.max(0, Math.min(1, coveredArea / footprintArea));
+            hits = measured.hits;
+            coverage = Math.max(0, Math.min(1, measured.coveredArea / footprintArea));
         } catch (error) {
             const message = `Cannot apply ${formationLabel}: cadastral-scope coverage could not be evaluated.`;
             try { this._setLastApplyFailure(idLabel, { code: 'formation-ground-evaluation-failed', message, error: error?.message }); } catch (_) { }
@@ -3741,17 +3916,22 @@ function _shouldSkipUncutRemainder(parentParcelArea, pieceArea) {
     return Math.abs(parentArea - remainderArea) <= tolerance;
 }
 
+// The boot replay starts once the map core is ready: index.html runs initializeMapCore behind
+// PersistentStorage.ready, after every classic script has run (DOMContentLoaded). It used to wait
+// for window `load`, which also waits for every basemap tile image: with slow tiles that fired at
+// 85 s, and the replay and the map's applied plan waited with it.
+function startBootReplayWhenReady(root) {
+    root.document.addEventListener('DOMContentLoaded', () => {
+        if (typeof root.whenMapCoreReady !== 'function') {
+            throw new Error('[ProposalManager] whenMapCoreReady (map-core.js) is not loaded; the applied plan cannot be replayed.');
+        }
+        root.whenMapCoreReady().then(() => root.ProposalManager.reapplyAppliedProposals());
+    }, { once: true });
+}
+
 (function registerProposalReapplyHooks() {
     if (typeof window === 'undefined') return;
-
-    // Full reapply once on load (after parcels start arriving)
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            if (window.ProposalManager && typeof window.ProposalManager.reapplyAppliedProposals === 'function') {
-                window.ProposalManager.reapplyAppliedProposals();
-            }
-        }, 300);
-    });
+    startBootReplayWhenReady(window);
 })();
 
 
@@ -3762,12 +3942,13 @@ if (typeof window !== 'undefined') {
 
 // Also export for node, so the pure id-composition and remainder-guard helpers can be unit-tested
 // without a browser (backend/test/proposal-manager-ids.test.js). Everything above is unchanged for
-// the browser, which still loads this as a classic script; the load hook above already no-ops when
-// `window` is absent.
+// the browser, which still loads this as a classic script; the boot-replay hook above already no-ops
+// when `window` is absent.
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         ProposalManager,
         _flatGroundCoverageIsComplete,
-        _shouldSkipUncutRemainder
+        _shouldSkipUncutRemainder,
+        startBootReplayWhenReady
     };
 }

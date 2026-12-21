@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "4076",
+  "cityName": "Ga-Rankuwa",
+  "sourceId": "za-csg-property-viewer-erven",
+  "candidateSha256": "15d1582b3b1e126caaec8c2b51dadc188b84ca864b9568e80a417545035b7029",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 2
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "7180cde0e461f2d8679e20386844b95b4af519d872f996889dd81415db058c55",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32735",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "7180cde0e461f2d8679e20386844b95b4af519d872f996889dd81415db058c55",
+  "featureCount": 3,
+  "sampleIds": [
+    "ZA-CSG-PV-ERVEN-GTSHT0JR067800006453000000-1942af57609e618b331799e1a5f0adf944fb6c807288df934a150b53f2ccd834",
+    "ZA-CSG-PV-ERVEN-GTSHT0JR067800006380000000-10fcafd19414f04e2dc37d7169f8f1ae256951943ede1ccc93aadc6f44707f5e",
+    "ZA-CSG-PV-ERVEN-GTSHT0JR067800006379000000-dcbf73e49f11822c238e277594bfde16b6ceaec67612d1a939a81590dc4864e9"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 6,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "csggis.dlrrd.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-19T22:30:04.099Z",
+      "queryHash": "93d0d98e14a697a225864bf2acc47db7f3bfd217c592e69f7a96e0d333261e2a",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 8446
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "csggis.dlrrd.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-19T22:30:12.551Z",
+      "queryHash": "93d0d98e14a697a225864bf2acc47db7f3bfd217c592e69f7a96e0d333261e2a",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 6372
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "csggis.dlrrd.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-19T22:30:18.925Z",
+      "queryHash": "a8e6e27f9f8c50d3bdb5fcb583fa87cefbe1d88c3d45b95b62b0b9ec227a93f9",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 3,
+      "httpStatus": 200,
+      "elapsedMs": 244
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "csggis.dlrrd.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-19T22:30:19.175Z",
+      "queryHash": "93d0d98e14a697a225864bf2acc47db7f3bfd217c592e69f7a96e0d333261e2a",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 6526
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "csggis.dlrrd.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-19T22:30:25.702Z",
+      "queryHash": "93d0d98e14a697a225864bf2acc47db7f3bfd217c592e69f7a96e0d333261e2a",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 7432
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "csggis.dlrrd.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-19T22:30:33.136Z",
+      "queryHash": "a8e6e27f9f8c50d3bdb5fcb583fa87cefbe1d88c3d45b95b62b0b9ec227a93f9",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 3,
+      "httpStatus": 200,
+      "elapsedMs": 214
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

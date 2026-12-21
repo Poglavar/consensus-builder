@@ -1,0 +1,126 @@
+{
+  "type": "NativeParcelSamples",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-97",
+      "properties": {
+        "parcelId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-97",
+        "sourceId": "ke-jkuat-thika-rim-block20-ngoigwa",
+        "sourceParcelId": "97"
+      },
+      "geometry": {
+        "rings": [
+          [
+            [
+              4123740.7,
+              -116227.6
+            ],
+            [
+              4123720.7,
+              -116253.4
+            ],
+            [
+              4123699.8,
+              -116237.6
+            ],
+            [
+              4123719.7,
+              -116211.8
+            ],
+            [
+              4123740.7,
+              -116227.6
+            ]
+          ]
+        ],
+        "spatialReference": {
+          "wkid": 102100,
+          "latestWkid": 3857
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-98",
+      "properties": {
+        "parcelId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-98",
+        "sourceId": "ke-jkuat-thika-rim-block20-ngoigwa",
+        "sourceParcelId": "98"
+      },
+      "geometry": {
+        "rings": [
+          [
+            [
+              4123761.3,
+              -116243.4
+            ],
+            [
+              4123741.3,
+              -116269.5
+            ],
+            [
+              4123720.7,
+              -116253.4
+            ],
+            [
+              4123740.7,
+              -116227.6
+            ],
+            [
+              4123761.3,
+              -116243.4
+            ]
+          ]
+        ],
+        "spatialReference": {
+          "wkid": 102100,
+          "latestWkid": 3857
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-100",
+      "properties": {
+        "parcelId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-100",
+        "sourceId": "ke-jkuat-thika-rim-block20-ngoigwa",
+        "sourceParcelId": "100"
+      },
+      "geometry": {
+        "rings": [
+          [
+            [
+              4123802.9,
+              -116233.8
+            ],
+            [
+              4123820.6,
+              -116247.2
+            ],
+            [
+              4123820.8,
+              -116253.9
+            ],
+            [
+              4123803.6,
+              -116275.7
+            ],
+            [
+              4123782.7,
+              -116259.4
+            ],
+            [
+              4123802.9,
+              -116233.8
+            ]
+          ]
+        ],
+        "spatialReference": {
+          "wkid": 102100,
+          "latestWkid": 3857
+        }
+      }
+    }
+  ]
+}

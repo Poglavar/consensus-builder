@@ -35,13 +35,13 @@ async function recordFor(overrides = {}) {
 async function verifiedMirror(record, chainOverrides = {}) {
     record ||= await recordFor();
     const metadataUri = `ipfs://${CID}`;
-    const chain = { ref: { chainType: 'evm', chainId: '84532', contract: '0x9699AcBc70a32E5a7Ff30566dD496e080a4FAE2F', tokenId: '5' },
+    const chain = { ref: { chainType: 'evm', chainId: '84532', contract: '0xFf162bC8De48AA39582c9389D60a7487b6330342', tokenId: '5' },
         metadataUri, cadastreParcelIds: record.cadastreParcelIds, lens: record.lens, isConditional: record.isConditional, ...chainOverrides };
     return loadChainMirror(chain.ref, { readChain: async () => chain,
         readMetadata: async () => ({ properties: chainRecord.metadataProperties(record) }), now: () => new Date('2026-10-11T00:00:00Z') });
 }
 
-const validRef = { chainType: 'evm', chainId: '84532', contract: '0x9699AcBc70a32E5a7Ff30566dD496e080a4FAE2F', tokenId: '5' };
+const validRef = { chainType: 'evm', chainId: '84532', contract: '0xFf162bC8De48AA39582c9389D60a7487b6330342', tokenId: '5' };
 let pool;
 let app;
 let warn;
@@ -124,6 +124,8 @@ describe('chain metadata gateway reads', () => {
     it('constructs gateway URLs only from immutable content identifiers', () => {
         expect(metadataReadUrl(`ipfs://${CID}/proposal.json`, { IPFS_READ_GATEWAY: 'https://gateway.example/ipfs/' }))
             .toBe(`https://gateway.example/ipfs/${CID}/proposal.json`);
+        // Unset, it reads from the pinning service's gateway, the one the API is deployed with.
+        expect(metadataReadUrl(`ipfs://${CID}`, {})).toBe(`https://gateway.pinata.cloud/ipfs/${CID}`);
         expect(metadataReadUrl(`walrus://${'a'.repeat(43)}`, { WALRUS_AGGREGATOR_URL: 'https://walrus.example/' }))
             .toBe(`https://walrus.example/v1/blobs/${'a'.repeat(43)}`);
         for (const uri of ['https://evil.example/x', `ipfs://${CID}/../secret`, `ipfs://${CID}?redirect=https://evil.example`]) {

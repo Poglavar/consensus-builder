@@ -14,6 +14,44 @@ beforeAll(() => {
 const BASE = 'HR-335550-1791/25';
 const OTHER = 'HR-335550-1804/1';
 
+describe('the authored road is its record (roads.md §11)', () => {
+    const A = { lat: 45.8001, lng: 15.9701 };
+    const B = { lat: 45.8004, lng: 15.9712 };
+    const P = require('../../frontend/js/corridor-profile.js');
+    const osmForm = require('../../frontend/js/corridor-osm-form.js');
+    const profile = { strips: P.CORRIDOR_PROFILE_PRESETS[10].map(lane => ({ ...lane })) };
+
+    it('keeps the stretch fields in memory and encodes the OSM document only at the publish boundary', () => {
+        const authored = {
+            goal: 'road-track', cadastreParcelIds: [BASE], applied: true,
+            roadProposal: { definition: { points: [[A, B]], segments: [[A, B]], profile, width: 10, tunnels: [], metadata: { isRoad: true }, polygon: { type: 'Polygon', coordinates: [] }, surfaceFootprint: {}, demolishedBuildings: [] } }
+        };
+        // the in-memory projection (draft build, import, store entry): the view, minus derived data
+        const view = records.stripDerivedRecordData(authored).roadProposal.definition;
+        expect(view.points).toEqual([[A, B]]);
+        expect(view.osm).toBeUndefined();
+        expect(view.surfaceFootprint).toBeUndefined();
+        expect(view.demolishedBuildings).toBeUndefined();
+        // the stored shape: the OSM document and nothing else about the stretches
+        const record = records.encodeRoadRecord(records.stripDerivedRecordData(authored)).roadProposal.definition;
+        osmForm.VIEW_FIELDS.forEach(field => expect(record[field], field).toBeUndefined());
+        expect(record.osm.elements.filter(element => element.type === 'way')).toHaveLength(1);
+        expect(record).toMatchObject({ tunnels: [], metadata: { isRoad: true }, polygon: { type: 'Polygon' } });
+        expect(records.decodeRoadView({ roadProposal: { definition: record } }).roadProposal.definition.points).toEqual([[A, B]]);
+        // the publish body carries the record
+        const published = records.preparePublishRecord(authored).proposal.roadProposal.definition;
+        expect(published.osm).toBeTruthy();
+        expect(published.points).toBeUndefined();
+        // a record handed to the projection is left as it is (it is decoded on load, not here)
+        expect(records.stripDerivedRecordData({ roadProposal: { definition: record } }).roadProposal.definition).toEqual(record);
+    });
+
+    it('leaves a designation (land, no centre line) as it is', () => {
+        const designation = { kind: 'road', polygon: { type: 'Polygon', coordinates: [] }, width: 12 };
+        expect(records.stripDerivedRecordData({ goal: 'road-track', cadastreParcelIds: [BASE], roadProposal: { definition: designation } }).roadProposal.definition).toEqual(designation);
+    });
+});
+
 describe('proposal role reporting', () => {
     it('reports authored intent without observing materialized output', () => {
         expect(records.roleOf({ goal: 'single', childParcelIds: ['opaque-output'] }))
@@ -240,7 +278,7 @@ describe('site-first records', () => {
     it('keeps refusing parcel acts and records about nothing', () => {
         expect(records.conformanceOf({ goal: 'ownership-transfer', site: SITE, cadastreParcelIds: [] }).violations.map(v => v.code))
             .toContain('missing-cadastral-provenance');
-        expect(records.conformanceOf({ goal: 'park', isVote: true, site: SITE }).flat).toBe(false);
+        expect(records.conformanceOf({ goal: 'park', kind: 'owner-vote', site: SITE }).flat).toBe(false);
         expect(records.conformanceOf({ goal: 'park', cadastreParcelIds: [] }).flat).toBe(false);
     });
 

@@ -253,17 +253,19 @@ function initializeDecayCountdown() {
     decayCountdownInterval = setInterval(updateDecay, 1000);
 }
 
-// A proposal is a non-binding VOTE when it changes neither ownership nor parcel boundaries:
-// facets.ownership === 'no-change' AND facets.parcels === 'as-is'. Such a proposal alters
-// nobody's property, so owners cast yes-votes instead of binding acceptances — nothing transfers
-// or executes. Note: 'no-change' ownership alone is NOT sufficient (a reparcellization keeps
-// ownership 'no-change' while reshaping parcels — that is a binding change, not a vote).
-// Chain-loaded proposals carry an explicit boolean `isVote` (from getVoteInfo) which wins.
+// The kind (proposals/proposal-kind.js) is chosen at publish and says who decides
+// (proposal-kinds.md). An owner vote is the one where owners cast yes-votes instead of binding
+// acceptances; a community vote has no owner action at all. Neither ever executes or transfers.
+const proposalKindApiForLifecycle = (typeof ProposalKind === 'object' && ProposalKind)
+    ? ProposalKind
+    : require('./proposal-kind.js');
+
 function isVoteProposal(proposal) {
-    if (!proposal) return false;
-    if (typeof proposal.isVote === 'boolean') return proposal.isVote;
-    const facets = proposal.facets || {};
-    return facets.ownership === 'no-change' && facets.parcels === 'as-is';
+    return proposalKindApiForLifecycle.isOwnerVote(proposal);
+}
+
+function isNonBindingProposal(proposal) {
+    return proposalKindApiForLifecycle.isNonBinding(proposal);
 }
 
 // Status label for a vote proposal: "Open for voting" until the expiry deadline, then "Vote concluded".
@@ -277,9 +279,9 @@ function getProposalVoteStatusLabel(proposal) {
 
 function getProposalLifecycleKey(proposal) {
     if (!proposal) return 'active';
-    // Vote proposals have their own lifecycle: "Open for voting" until the deadline, then
+    // Both vote kinds have their own lifecycle: "Open for voting" until the deadline, then
     // "Vote concluded". They never execute, so this is checked before the executed/active keys.
-    if (isVoteProposal(proposal)) {
+    if (isNonBindingProposal(proposal)) {
         return isProposalExpired(proposal) ? 'vote-concluded' : 'vote-open';
     }
     // Check for ownership-transfer-from-me proposals which are accepted but not funded
@@ -289,7 +291,7 @@ function getProposalLifecycleKey(proposal) {
     const lifecycleField = lifecyclePhaseOf(proposal).toLowerCase();
     if (lifecycleField === 'executed') return 'executed';
     if (lifecycleField === 'expired') return 'expired';
-    if (PROPOSAL_INACTIVE_STATUSES.has(lifecycleField)) return 'inactive';
+    if (lifecycleField === 'cancelled') return 'cancelled';
     return 'active';
 }
 
@@ -304,8 +306,8 @@ function getProposalLifecycleLabel(key) {
             return t('panel.proposal.lifecycle.executed', 'Executed');
         case 'expired':
             return t('panel.proposal.lifecycle.expired', 'Expired');
-        case 'inactive':
-            return t('panel.proposal.lifecycle.inactive', 'Inactive');
+        case 'cancelled':
+            return t('panel.proposal.lifecycle.cancelled', 'Withdrawn');
         case 'accepted-not-funded':
             return t('panel.proposal.lifecycle.acceptedNotFunded', 'Accepted (Not funded)');
         default:
@@ -323,8 +325,8 @@ function getProposalLifecycleClass(key) {
             return 'executed';
         case 'expired':
             return 'expired';
-        case 'inactive':
-            return 'inactive';
+        case 'cancelled':
+            return 'cancelled';
         case 'accepted-not-funded':
             return 'accepted-not-funded';
         default:
@@ -332,29 +334,34 @@ function getProposalLifecycleClass(key) {
     }
 }
 
-// Offer formatting helpers
+// Offer formatting helpers. An offer may be a fraction (0.5 ETH); it is read and shown in the UI
+// language (CbFormat.parseDecimal / formatNumber), and regrouped only once the field is left, so
+// typing a decimal point is never undone mid-number.
+const offerFormat = () => (typeof CbFormat !== 'undefined' ? CbFormat : require('../format.js'));
+const OFFER_MAX_FRACTION_DIGITS = 8;
+
 function formatProposalOfferValue(value) {
     if (value === undefined || value === null || value === '') return '';
-    const cleanValue = value.toString().replace(/\D/g, '');
-    if (!cleanValue) return '';
-    const number = parseInt(cleanValue, 10);
-    // Grouped in the UI language; parseProposalOfferValue strips every non-digit back out.
-    return CbFormat.formatNumber(number, { maxFractionDigits: 0 });
+    const number = offerFormat().parseDecimal(value);
+    if (!Number.isFinite(number)) return String(value);
+    return offerFormat().formatNumber(number, { maxFractionDigits: OFFER_MAX_FRACTION_DIGITS });
 }
 
+// While typing: digits, separators and spaces only.
 function handleProposalOfferInput(input) {
-    const originalValue = input.value;
-    const formatted = formatProposalOfferValue(originalValue);
-
-    if (input.value !== formatted) {
-        input.value = formatted;
-    }
+    const cleaned = input.value.replace(/[^\d.,\s\u00a0\u202f]/g, '');
+    if (input.value !== cleaned) input.value = cleaned;
 }
 
+// On leaving the field: grouped in the UI language.
+function formatProposalOfferInput(input) {
+    input.value = formatProposalOfferValue(input.value);
+}
+
+// Empty is 0; text that is not a number is NaN, which the create dialog refuses.
 function parseProposalOfferValue(value) {
-    if (!value) return 0;
-    const cleanValue = value.toString().replace(/\D/g, '');
-    return parseInt(cleanValue, 10) || 0;
+    const number = offerFormat().parseDecimal(value);
+    return number === null ? 0 : number;
 }
 
 // Export the pure classification helper for headless unit tests (browser leaves `module` undefined,
@@ -362,8 +369,11 @@ function parseProposalOfferValue(value) {
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         isVoteProposal,
+        isNonBindingProposal,
         isProposalExpired,
         checkAndUpdateProposalExpiry,
-        parseExpiryTime
+        parseExpiryTime,
+        formatProposalOfferValue,
+        parseProposalOfferValue
     };
 }

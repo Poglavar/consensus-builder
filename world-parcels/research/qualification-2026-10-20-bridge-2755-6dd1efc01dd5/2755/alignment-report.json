@@ -1,0 +1,17 @@
+{
+  "purpose": "Explicit initial-pass deferral, not an alignment check result.",
+  "status": "not-run",
+  "passed": false,
+  "sourceId": "ao-agt-cunene-agt-layer-0",
+  "cityCode": "2755",
+  "sourceGeoreferencing": "unverified",
+  "metadataFile": "current-layer.response.json",
+  "nativeCrsMetadata": {
+    "wkid": 102100,
+    "latestWkid": 3857
+  },
+  "wireOutput": "Provider EPSG:4326 GeoJSON requested with unchanged XY rings.",
+  "reason": "Native storage CRS, wire axes, datum operation/grid proof and source survey accuracy are deferred under parcel-availability-v1. No native-coordinate comparison was performed.",
+  "fittedOffsetApplied": false,
+  "sourceGeometryChanged": false
+}

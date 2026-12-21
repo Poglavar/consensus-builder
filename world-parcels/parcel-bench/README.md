@@ -335,7 +335,33 @@ The study changes RGB alone at model input and cannot measure accuracy on a diff
 provider. Full metrics, per-block differences and hashes: `output/imagery-study-20261013/`; ledger methods
 `layered-imagery-*`. No final split was scored.
 
-Next (the living plan with status, success checks, ETA and spend is `PLAN.md`): colour augmentation,
-then flip/rotate test-time averaging, the larger encoder and a nearby same-climate donor for Split.
+The bounded reconstruction diagnostic (`plans/reconstruction-v3.json`, completed 2026-10-15) verified
+816 tile units against frozen inputs. Rim 1 plus the original source-only configuration chooser passes
+the Split own-city development gate: F1 0.2268 → 0.2607, change +0.0340 with a 95% paired block interval
+of +0.0157 to +0.0533. Its Zagreb-to-Split gain fails the precision guard, and Zagreb's own-city result
+fails both the F1 interval and precision guards, so this remains a Split specialization. Exact-map,
+marker/surface and no-merge probes are diagnostic only. Full per-seed, clipped/interior, density and
+association results: `output/reconstruction-study-20261015/report.json`.
+
+The three fresh margin-0 fits are also complete (`gpu/plans/selection-v3-margin.json`). Split transfer
+F1 improves 0.1561 → 0.1928, a change of +0.0367 with a 95% paired block interval of +0.0167 to
++0.0667, but fails the precision guard (−0.0330, interval −0.0842 to +0.0304). Margin 2 remains the
+default. Every journal, selected checkpoint/configuration, saved map and actual target-cache proof
+was verified; no final split was scored. Full results: `output/runs/selection-v3-margin-comparison/`.
+
+The six fresh matched-donor fits are complete under
+`gpu/plans/selection-v3-donors.json`, with common margin 2 and rim 0. Audited Zadar and Zagreb pools
+each contain 632 tiles and 27,344 parcel instances, matched exactly by tile parcel count. Source-city
+selection stayed separate from the paired Split development comparison. Nearby Zadar averages F1
+0.1958 versus 0.2064 for the matched Zagreb donor: change −0.0106, 95% paired block interval
+[−0.0247, +0.0074]. Precision falls by 0.0517 [−0.0684, −0.0304], and the interior-recall and seed
+robustness checks also fail. Retain the existing donor policy. The F1 difference remains unresolved;
+this result does not establish a general effect of climate or proximity. The twelve new selection rows
+and `output/runs/selection-v3-donors-comparison/` preserve the full comparison. All 1,795 donor output
+files passed byte-for-byte verification, and the GPU rental was deleted after backup. Šibenik's 48
+untouched final tiles remain unscored because the development policy failed advancement.
+
+The living plan is `PLAN.md`, including actual spend and the recovery-related rental-time overrun.
+Colour augmentation, target fine-tuning and larger encoders remain deferred.
 Broader selection, resolution augmentation and the longer-schedule trial are complete; the baseline
 default remains unchanged. Real satellite transfer, Ljubljana and a Spanish Csa city remain pending.

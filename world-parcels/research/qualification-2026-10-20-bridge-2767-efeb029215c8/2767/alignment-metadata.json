@@ -1,0 +1,18 @@
+{
+  "description": "Geographic wire observations only. Not a native storage CRS declaration.",
+  "metadataUrl": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+  "metadataFile": "prior/prior-capabilities.xml",
+  "metadataSha256": "92422b993d643b2ad13f41f63313ad40230b0b5a72cf3420f383afa829fa5648",
+  "wireCrs": "EPSG:4326",
+  "wireAxisOrder": "longitude-latitude",
+  "nativeCrs": null,
+  "nativeAxisOrder": null,
+  "sourceOperation": null,
+  "fittedOffsetApplied": false,
+  "metricCrs": "EPSG:32736",
+  "metricRationale": "WGS84 UTM zone 36S for diagnostics at longitude 34.7525 latitude -4.8223; not inferred source storage CRS.",
+  "uncertainties": [
+    "Native storage CRS, reference frame, datum and source transformation/grid proof remain unverified.",
+    "EPSG:4326 GeoJSON wire coordinates are preserved without fitted offsets, simplification or repair."
+  ]
+}

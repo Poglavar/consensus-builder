@@ -6,7 +6,9 @@
     if (root) root.UrbanBlocksSubdivision = api;
 })(typeof self !== 'undefined' ? self : null, function () {
     'use strict';
-    const EPS = 0.02, SNAP = 0.5, MAX_PAIRS = 12000, MAX_CUTS = 48, BEAM_WIDTH = 4;
+    const EPS = 0.02, SNAP = 0.5, MAX_PAIRS = 12000, MAX_CUTS = 48, BEAM_WIDTH = 4, RAY_SNAP = 12 * Math.PI / 180;
+    // Shape gates on what a cut creates; the original outline may already break them.
+    const MIN_CORNER = Math.PI / 3, MIN_RECTANGULARITY = 0.6, MAX_ARMS = 4;
     const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
     const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
     const cross = (a, b) => a[0] * b[1] - a[1] * b[0];
@@ -141,7 +143,7 @@
         // must not reward long wedges that merely happen to fit under the new value.
         const shapePenalty = 2 * (1 - rectangularity) + Math.max(0, Math.log(aspectRatio / 1.5))
             + 2 * sharpCorners + 0.5 * (1 - compactness);
-        return { areaM2, longestSideM, perimeterM, compactness, rectangularity, aspectRatio, shapePenalty,
+        return { areaM2, longestSideM, shortestSideM, perimeterM, compactness, rectangularity, aspectRatio, shapePenalty,
             acceptable: areaM2 <= options.targetAreaM2 + 0.1 && longestSideM <= options.maxSideM + EPS };
     }
 
@@ -153,8 +155,10 @@
         return forward < reverse ? forward : reverse;
     }
 
-    function face(rings, options) {
-        return { rings, properties: measure(rings, options), key: rings.map(canonical).join('/') };
+    // `streets` are the new street paths this layout has cut so far. A later cut may meet one
+    // of them as a T-junction, exactly as it may meet a real road on the original outline.
+    function face(rings, options, streets = []) {
+        return { rings, streets, properties: measure(rings, options), key: rings.map(canonical).join('/') };
     }
 
     function boundaryArc(from, to, ring) {
@@ -189,11 +193,25 @@
             if (!owner) return null;
             owner.push(hole);
         }
-        const children = rings.map(list => face(list, options));
+        const children = rings.map(list => face(list, options, [...(parent.streets || []), path]));
         const minArea = Math.max(40, options.targetAreaM2 * 0.05);
         if (children.some(child => child.properties.areaM2 < minArea)) return null;
         if (Math.abs(children[0].properties.areaM2 + children[1].properties.areaM2 - parent.properties.areaM2) > 0.1) return null;
         return children;
+    }
+
+    // A T-junction on a new street becomes a vertex of the two pieces it splits, but the piece
+    // across that street shares the edge without it. Insert the exact point there too, so
+    // neighbours share vertices and do not overlap by floating-point slivers.
+    function withVertices(piece, points, options) {
+        let changed = false;
+        const rings = piece.rings.map(ring => points.reduce((result, point) => {
+            const hit = nearest(point, result);
+            if (hit.distance >= EPS || result.some(vertex => same(vertex, point))) return result;
+            changed = true;
+            return [...result.slice(0, hit.index + 1), point, ...result.slice(hit.index + 1)];
+        }, ring));
+        return changed ? face(rings, options, piece.streets) : piece;
     }
 
     function circumferenceRoadRing(block, edges, project, turf) {
@@ -376,7 +394,7 @@
         if (!Number.isFinite(interval) || interval <= EPS || perimeter <= EPS) return [];
         // One ordered walk, seeded only by real road connections. Alley tips lie inside the
         // block, so their boundary entrance is the anchor. Repeated entrances count once.
-        const anchors = existing.filter(candidate => ['t', 'dead-end'].includes(candidate.kind)).flatMap(candidate => {
+        const anchors = existing.filter(candidate => ['t', 'dead-end', 'street-end'].includes(candidate.kind)).flatMap(candidate => {
             const border = nearest(candidate.path[0], ring);
             if (border.distance > SNAP) return [];
             return [{ point: border.point, along: border.along % perimeter,
@@ -410,6 +428,27 @@
             }
             previous = next;
             cursor = next.along;
+        }
+        return result;
+    }
+
+    // Interior angle of a ring at one of its vertices; Infinity when the point is not a vertex.
+    function cornerAngle(ring, point) {
+        const count = ring.length - 1, i = ring.slice(0, -1).findIndex(vertex => same(vertex, point));
+        if (i < 0) return Infinity;
+        const winding = Math.sign(ring.slice(1).reduce((sum, p, k) => sum + cross(ring[k], p), 0));
+        const toPrevious = sub(ring[(i + count - 1) % count], ring[i]), toNext = sub(ring[(i + 1) % count], ring[i]);
+        const angle = Math.atan2(cross(toNext, toPrevious) * winding, dot(toNext, toPrevious));
+        return angle < 0 ? angle + 2 * Math.PI : angle;
+    }
+
+    function inwardNormals(point, ring) {
+        const winding = Math.sign(ring.slice(1).reduce((sum, p, i) => sum + cross(ring[i], p), 0));
+        const result = [];
+        for (let i = 1; i < ring.length; i++) {
+            if (nearest(point, [ring[i - 1], ring[i]]).distance >= EPS) continue;
+            const tangent = unit(sub(ring[i], ring[i - 1]));
+            result.push([-tangent[1] * winding, tangent[0] * winding]);
         }
         return result;
     }
@@ -452,35 +491,85 @@
     function choicesForFace(parent, context) {
         if (context.cache.has(parent.key)) return context.cache.get(parent.key);
         const natural = candidatesForFace(parent, context.natural);
+        const rings = parent.rings, reach = length(rings[0]) * 2, alleys = natural.filter(candidate => candidate.path.length > 1);
+        const tryCut = (choices, a, b) => {
+            // A dead end is the road the cut extends, so it always leads the stored path.
+            if (b.kind === 'dead-end' && a.kind !== 'dead-end') [a, b] = [b, a];
+            const direction = unit(sub(b.point, a.point));
+            if (a.kind === 'dead-end' && dot(a.direction, direction) < 0) return;
+            if (b.kind === 'dead-end' && dot(b.direction, direction.map(v => -v)) < 0) return;
+            const path = [...a.path, ...b.path.slice().reverse()].filter((p, k, list) => !k || !same(p, list[k - 1]));
+            // A new street may extend an alley but never cross or run along another one.
+            const connector = [a.path.at(-1), b.path.at(-1)];
+            if (alleys.some(alley => alley !== a && alley !== b && alley.path.slice(1).some((q, k) =>
+                intersection(...connector, alley.path[k], q) || nearest(alley.path[k], connector).distance < EPS))) return;
+            const pieces = splitFace(parent, path, context.options);
+            if (!pieces) return;
+            // Where the new street meets the boundary it must leave usable corners, and it must
+            // not crowd a junction: a road T plus a crossing street is already four arms.
+            const street = pieces[0].streets.at(-1);
+            for (const [end, candidate] of [[street[0], a], [street.at(-1), b]]) {
+                if (candidate.path.length > 1) continue;
+                const arms = (candidate.kind === 't' ? 3 : 2) + 1
+                    + parent.streets.filter(other => same(other[0], end) || same(other.at(-1), end)).length;
+                if (arms > MAX_ARMS || pieces.some(piece => cornerAngle(piece.rings[0], end) < MIN_CORNER)) return;
+            }
+            // Nor may it leave a piece thinner or less rectangular than the one it cut, past a floor.
+            const minWidthM = Math.max(15, 0.3 * Math.sqrt(context.options.targetAreaM2));
+            if (pieces.some(piece => (piece.properties.shortestSideM < minWidthM
+                    && piece.properties.shortestSideM < parent.properties.shortestSideM - EPS)
+                || (piece.properties.rectangularity < MIN_RECTANGULARITY
+                    && piece.properties.rectangularity < parent.properties.rectangularity - 1e-6))) return;
+            const remaining = pieces.reduce((sum, piece) => sum + work(piece, context.options), 0);
+            if (remaining >= work(parent, context.options) - 1e-7) return;
+            const bending = bendCost(a, direction, rings[0]) + bendCost(b, direction.map(v => -v), rings[0]);
+            const cut = { points: [a.point, b.point], path, connectorIndex: a.path.length - 1,
+                fromKind: a.kind, toKind: b.kind, lengthM: distance(a.point, b.point), bending,
+                kind: cutKind(a.kind, b.kind) };
+            choices.push({ pieces, cut, score: solutionScore(pieces, [cut], context.options) });
+        };
+        // A new street leaves its start the way a street would: an alley or junction arm carries
+        // straight on, and any boundary point also offers the square-on direction. It ends where
+        // it first meets the boundary. A candidate within RAY_SNAP of that line is offered as
+        // the landing too, so two nearly facing junctions still connect.
         const evaluate = candidates => {
             const choices = [];
-            for (let i = 0; i < candidates.length; i++) for (let j = i + 1; j < candidates.length; j++) {
-                if (context.testedPairs >= MAX_PAIRS) { context.limited = true; return choices; }
-                context.testedPairs++;
-                const a = candidates[i], b = candidates[j], direction = unit(sub(b.point, a.point));
-                if (a.kind === 'dead-end' && dot(a.direction, direction) < 0) continue;
-                if (b.kind === 'dead-end' && dot(b.direction, direction.map(v => -v)) < 0) continue;
-                const path = [...a.path, ...b.path.slice().reverse()].filter((p, k, list) => !k || !same(p, list[k - 1]));
-                const pieces = splitFace(parent, path, context.options);
-                if (!pieces) continue;
-                const remaining = pieces.reduce((sum, piece) => sum + work(piece, context.options), 0);
-                if (remaining >= work(parent, context.options) - 1e-7) continue;
-                const addedLengthM = distance(a.point, b.point);
-                const bending = bendCost(a, direction, parent.rings[0]) + bendCost(b, direction.map(v => -v), parent.rings[0]);
-                const cut = { points: [a.point, b.point], path, connectorIndex: a.path.length - 1,
-                    fromKind: a.kind, toKind: b.kind, lengthM: addedLengthM,
-                    bending,
-                    kind: cutKind(a.kind, b.kind) };
-                choices.push({ pieces, cut, score: solutionScore(pieces, [cut], context.options) });
+            for (const a of candidates) {
+                const origin = a.path.at(-1);
+                const directions = a.kind === 'dead-end' ? [a.direction]
+                    : [...(a.directions || []), ...inwardNormals(origin, rings[0])];
+                for (const direction of directions) {
+                    if (context.testedPairs >= MAX_PAIRS) { context.limited = true; return choices; }
+                    context.testedPairs++;
+                    const hit = hits(origin, origin.map((v, i) => v + direction[i] * reach), rings)
+                        .find(item => distance(origin, item.point) > EPS);
+                    if (!hit) continue;
+                    tryCut(choices, a, { kind: 'perimeter', point: hit.point, path: [hit.point] });
+                    for (const b of candidates) {
+                        if (b === a) continue;
+                        const target = b.path.at(-1), offset = sub(target, origin);
+                        if (Math.hypot(...offset) > distance(origin, hit.point) + SNAP
+                            || dot(unit(offset), direction) < Math.cos(RAY_SNAP)) continue;
+                        tryCut(choices, a, b);
+                    }
+                }
             }
             return choices;
         };
-        let choices = evaluate(natural);
+        // Walk this piece's own perimeter, anchored by real roads and by the ends of new streets
+        // where they meet the old outline. Its points on a new street are T-junctions onto it and
+        // compete with the road points. The old outline keeps the previewed fallback points,
+        // which remain a last resort.
+        const streetEnds = parent.streets.flatMap(path => [path[0], path.at(-1)])
+            .filter(point => nearest(point, parent.rings[0]).distance <= SNAP)
+            .map(point => ({ id: `street-end-${pointKey(point)}`, kind: 'street-end', point, path: [point] }));
+        const onStreet = candidate => parent.streets.some(path => path.slice(1)
+            .some((q, i) => nearest(candidate.point, [path[i], q]).distance < EPS));
+        const streetPoints = perimeterCandidates(parent, [...natural, ...streetEnds], context.options.perimeterStepM).filter(onStreet);
+        let choices = evaluate([...natural, ...streetPoints]);
         if (!choices.length && !context.limited) {
             const fallback = candidatesForFace(parent, context.fallback);
-            if (fallback.length) {
-                choices = evaluate([...natural, ...fallback]);
-            }
+            if (fallback.length) choices = evaluate([...natural, ...streetPoints, ...fallback]);
         }
         const best = diverse(choices, choice => choice.score,
             choice => shapePreference(choice.pieces, [choice.cut]), 6);
@@ -606,7 +695,11 @@
                     if (choices.length) { parent = candidate; break; }
                 }
                 if (!parent) { completed.push(state); continue; }
-                for (const choice of choices) next.push({ pieces: [...state.pieces.filter(piece => piece !== parent), ...choice.pieces], cuts: [...state.cuts, choice.cut] });
+                for (const choice of choices) {
+                    const street = choice.pieces[0].streets.at(-1), ends = [street[0], street.at(-1)];
+                    next.push({ pieces: [...state.pieces.filter(piece => piece !== parent).map(piece => withVertices(piece, ends, options)),
+                        ...choice.pieces], cuts: [...state.cuts, choice.cut] });
+                }
             }
             if (!next.length) { beam = []; break; }
             beam = diverse(unique(next), state => stateScore(state, options),
@@ -644,7 +737,8 @@
                 if (children) { parentIndex = i; break; }
             }
             if (!children || distance(...points) < EPS) throw new Error('Shared splits do not fit this block.');
-            pieces = [...pieces.filter((_, i) => i !== parentIndex), ...children];
+            const street = children[0].streets.at(-1), ends = [street[0], street.at(-1)];
+            pieces = [...pieces.filter((_, i) => i !== parentIndex).map(piece => withVertices(piece, ends, options)), ...children];
             cuts.push({ path, points, connectorIndex, fromKind, toKind, lengthM: distance(...points),
                 kind: cutKind(fromKind, toKind) });
         }

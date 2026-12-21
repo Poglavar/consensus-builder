@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "3721",
+    "name": "Mtwara",
+    "country": "United Republic of Tanzania",
+    "countryCode": "TZ",
+    "countryIso3": "TZA",
+    "point": [
+      40.1796412441869,
+      -10.2869187959648
+    ],
+    "currency": {
+      "locale": "sw-TZ",
+      "code": "TZS"
+    }
+  },
+  "descriptor": {
+    "id": "tz-mlhhds-eardhi-taspro-qualified-spatial-units-mtwara",
+    "name": "Tanzania MLHHSD e-Ardhi TASPRO qualified cadastral parcels — Mtwara",
+    "adapter": "wfs",
+    "endpoint": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+    "featureType": "taspro:qualified_spatial_units",
+    "version": "1.0.0",
+    "idField": "id",
+    "idType": "integer",
+    "idPrefix": "tz-mlhhds-eardhi-taspro-qualified-spatial-units/id/",
+    "geometryField": "geom",
+    "requestProperties": true,
+    "outFields": [
+      "id"
+    ],
+    "pageSize": 100,
+    "idBatchSize": 40,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "minRequestIntervalMs": 500,
+    "countryCode": "TZ",
+    "cityIds": [
+      "mtwara"
+    ],
+    "scope": "Bounded Mtwara neighbourhood sample; citywide extent/completeness unknown.",
+    "operator": "Tanzania Ministry of Lands, Housing and Human Settlements Development (MLHHSD)",
+    "catalogueUrl": "https://eardhi.lands.go.tz/",
+    "attribution": "Tanzania MLHHSD e-Ardhi / TASPRO cadastral spatial units",
+    "licenceNote": "Anonymous official WFS reads observed; explicit geometry redistribution/reuse terms unestablished.",
+    "defaultForCity": false,
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true,
+      "queryGeometry": true
+    },
+    "metricSrid": 32737,
+    "metricSridByCity": {
+      "mtwara": 32737
+    }
+  },
+  "sampleIds": [
+    "tz-mlhhds-eardhi-taspro-qualified-spatial-units/id/1473229",
+    "tz-mlhhds-eardhi-taspro-qualified-spatial-units/id/1473228",
+    "tz-mlhhds-eardhi-taspro-qualified-spatial-units/id/1473227"
+  ],
+  "absentId": "tz-mlhhds-eardhi-taspro-qualified-spatial-units/id/0",
+  "metricEpsg": 32737,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/source-schema.xsd",
+      "evidence/authority-purpose.json"
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/source-metadata.json",
+    "evidence/source-schema.xsd",
+    "evidence/source-capabilities.xml",
+    "evidence/discovery-safe.geojson",
+    "evidence/transport-safe.geojson",
+    "evidence/queue-identity.json",
+    "evidence/authority-purpose.json",
+    "evidence/currency-provenance.json"
+  ],
+  "followUps": [
+    "Published EPSG:4326 and observed longitude,latitude output do not establish stored native CRS, datum, wire axes or authoritative operation/grid availability; no fitted offset or source geometry modification.",
+    "Active, deleted, version and parent parcel schema fields exist but their semantics and any history filters are unverified; request only id and geom in this initial pass.",
+    "Absent-ID behavior, actual live pagination, area enumeration and source/proposal binding are deferred; mocked contract tests are not live provider evidence.",
+    "Sample is one neighbourhood southeast of the unchanged WUP locator; exact-point and nearby zero windows do not establish absence. No city boundary or citywide completeness claim, including from 13 bounded cells.",
+    "Anonymous official WFS reads are available; explicit redistribution/reuse terms have not been established.",
+    "Independent metric validity/overlap results describe only returned samples, with no repair or geometry-based deduplication."
+  ],
+  "alignmentStatus": {
+    "nativeCrs": null,
+    "status": "unverified",
+    "fittedOffsetApplied": false,
+    "reason": "Published service/output CRS alone is not stored-native datum and operation proof; deferred to second pass."
+  }
+}

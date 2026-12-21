@@ -53,8 +53,8 @@
 
     const state = {
         modal: null,
+        session: null,
         map: null,
-        baseLayer: null,
         previewLayer: null,
         boundaryLayer: null,
         legendListEl: null,
@@ -69,6 +69,7 @@
         totalArea: 0,
         ownerShares: [],
         approvalConfig: null,
+        approvalLens: [],
         savedOwnerShares: [],
         savedLedgerMetadata: null,
         parcelOwnerIndex: new Map(),
@@ -150,7 +151,7 @@
         buildingFootprintLayer: null,
         // Node/edge editing of the plot boundaries (plot-topology.js). `nodes` holds the current
         // topology so a drag knows which plots a handle belongs to.
-        nodeEdit: { active: false, topology: null, layer: null, boundaryIndex: null },
+        nodeEdit: { active: false, topology: null, layer: null, boundaryIndex: null, focusRemove: null },
         // Undo stack for layout edits (Cmd/Ctrl+Z). Each entry is a snapshot of the plots and
         // their ownership taken BEFORE a mutating action, so undo restores the state the user
         // last saw rather than an intermediate drag frame.
@@ -329,6 +330,30 @@
         }
     }
 
+    // Keep the selected map mode visible when the settings group is collapsed.
+    function updateActiveModeHint() {
+        const mode = state.drawing.active
+            ? (state.drawing.joint ? t('reparcellization.modal.sharedCourtyard', 'Shared courtyard')
+                : state.drawing.mode === 'line'
+                    ? t('reparcellization.modal.drawLine', 'Draw a line')
+                    : t('reparcellization.modal.drawPlot', 'Draw plot'))
+            : state.erase.active
+                ? t('reparcellization.modal.eraseEdge', 'Erase a boundary')
+                : state.assignMode
+                    ? t('reparcellization.modal.assignOwners', 'Assign owners')
+                    : state.nodeEdit.active
+                        ? t('reparcellization.modal.editNodes', 'Edit boundaries (nodes)')
+                        : '';
+        const active = mode
+            ? t('reparcellization.modal.activeMode', '{{mode}} active', { mode })
+            : '';
+        if (state.activeModeEl) {
+            state.activeModeEl.textContent = active;
+            state.activeModeEl.hidden = !active;
+        }
+        state.session?.setHint?.(active || null);
+    }
+
     function destroyMap() {
         clearTimeout(state.resizeTimer);
         state.resizeTimer = null;
@@ -340,6 +365,7 @@
             state.previewLayer.remove();
             state.previewLayer = null;
         }
+        clearPlotNumbers();
         if (state.buildingFootprintLayer) {
             state.buildingFootprintLayer.remove();
             state.buildingFootprintLayer = null;
@@ -348,14 +374,7 @@
             state.boundaryLayer.remove();
             state.boundaryLayer = null;
         }
-        if (state.baseLayer) {
-            state.baseLayer.remove();
-            state.baseLayer = null;
-        }
-        if (state.map) {
-            state.map.remove();
-            state.map = null;
-        }
+        // The map belongs to the app. The editor owns only the overlays it added above it.
         state.hasFitBounds = false;
     }
 
@@ -424,9 +443,11 @@
         state.eraseBtn = null;
         destroyMap();
         if (state.modal) {
-            state.modal.remove();
+            state.session?.close?.();
             state.modal = null;
         }
+        state.session = null;
+        state.map = null;
         if (state.resizeHandler) {
             window.removeEventListener('resize', state.resizeHandler);
             state.resizeHandler = null;
@@ -435,14 +456,13 @@
             window.removeEventListener('keydown', state.escHandler);
             state.escHandler = null;
         }
-        if (typeof setProposalModalDimmed === 'function') {
-            setProposalModalDimmed(false);
-        }
         state.ownerShares = [];
         state.ownerReviewEl = null;
         state.reviewOwnerKey = '';
         state.shareDraftPending = false;
         state.approvalConfig = null;
+        state.approvalLens = [];
+        state.approvalRowEl = null;
         state.savedOwnerShares = [];
         state.savedLedgerMetadata = null;
         state.parcelOwnerIndex = new Map();
@@ -485,10 +505,6 @@
     }
 
     function buildModalStructure() {
-        // The editor wears the dialog primitive (css/primitives.css: overlay, card, header, body,
-        // footer, the phone bottom sheet); css/modals.css lays out the tools, map and ledger inside.
-        const overlay = document.createElement('div');
-        overlay.className = 'reparcel-modal-overlay cb-dialog-overlay';
         const parcelCount = state.selection.ids.length;
         const algorithmOption = getAlgorithmOptionByKey(state.algorithm) || getAlgorithmOptionByKey('sweep-line');
         const algorithmLabel = algorithmOption ? algorithmOption.label : t('reparcellization.modal.algorithms.sweepLine', 'Sweep line algorithm');
@@ -496,12 +512,10 @@
             algorithm: algorithmLabel,
             parcels: { key: 'reparcellization.modal.parcelCount', count: parcelCount }
         };
-        const titleKey = state.sitePool ? 'reparcellization.modal.subdivisionTitle' : 'reparcellization.modal.title';
         const titleText = state.sitePool
             ? t('reparcellization.modal.subdivisionTitle', 'Subdivision')
             : t('reparcellization.modal.title', 'Reparcellization');
         const subtitleText = t('reparcellization.modal.subtitle', '{{algorithm}} · {{parcels}}', subtitleParams);
-        const closeLabel = t('reparcellization.modal.closeAria', 'Close');
         const doneLabel = t('reparcellization.modal.done', 'Done');
         const cancelLabel = t('reparcellization.modal.cancel', 'Cancel');
         const allPublicLabel = t('reparcellization.modal.allPublic', 'All public');
@@ -515,6 +529,7 @@
 
         const algorithmControls = `
                     <div class="reparcel-controls" data-reparcel-alg-group>
+                      <div class="reparcel-secondary-controls" data-reparcel-secondary-controls>
                         <div class="cb-segmented reparcel-alg-options" role="radiogroup" aria-label="${t('reparcellization.modal.layoutTitle', 'Starting layout')}">${buildAlgorithmRadios(state.algorithm)}</div>
                         <div class="reparcel-courtyard-tools" data-reparcel-courtyard-tools hidden>
                             <span class="reparcel-courtyard-label">${t('reparcellization.modal.sharedCourtyard', 'Shared courtyard')}</span>
@@ -528,22 +543,26 @@
                                 ${tool('data-reparcel-line aria-pressed="false"', 'reparcellization.modal.drawLine', 'Draw a line', 'fa-slash')}
                                 ${tool('data-reparcel-erase aria-pressed="false"', 'reparcellization.modal.eraseEdge', 'Erase a boundary', 'fa-eraser')}
                                 ${tool('data-reparcel-nodes aria-pressed="false"', 'reparcellization.modal.editNodes', 'Edit boundaries (nodes)', 'fa-bezier-curve')}
-                                ${tool('data-reparcel-undo-edit disabled', 'reparcellization.modal.undoEdit', 'Undo (Cmd/Ctrl+Z)', 'fa-rotate-left')}
                                 ${tool('data-reparcel-shuffle', 'reparcellization.modal.shuffle', 'Shuffle ownership', 'fa-shuffle')}
                                 <label class="btn btn-icon" title="${uploadLabel}">
                                     <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
                                     <input type="file" accept=".geojson,.json,application/geo+json,application/json" data-reparcel-upload aria-label="${uploadLabel}" hidden>
                                 </label>
                                 <button type="button" class="btn btn-icon reparcel-assign-btn" data-reparcel-assign aria-pressed="false" data-i18n-key="reparcellization.modal.assignOwners" data-i18n-attr="title,aria-label" title="${assignOwnersLabel}" aria-label="${assignOwnersLabel}"><i class="fa-solid fa-user-tag" aria-hidden="true"></i></button>
-                                <button type="button" class="btn btn-sm reparcel-allpublic-btn" data-reparcel-all-public hidden data-i18n-key="reparcellization.modal.allPublic" data-i18n-attr="text" title="${allPublicLabel}">${allPublicLabel}</button>
                                 <span class="reparcel-tools-spacer"></span>
                             </div>
-                            <div class="reparcel-draw-toolbar" data-reparcel-draw-toolbar hidden>
-                                <button type="button" class="btn btn-sm" data-reparcel-undo>${t('reparcellization.modal.drawUndo', 'Undo point')} (U)</button>
-                                <button type="button" class="btn btn-sm btn-success" data-reparcel-finish>${t('reparcellization.modal.drawFinish', 'Finish plot')} (F)</button>
-                                <button type="button" class="btn btn-sm" data-reparcel-cancel-draw>${t('reparcellization.modal.drawCancel', 'Cancel')} (C)</button>
-                            </div>
                         </div>
+                      </div>
+                      <div class="reparcel-persistent-controls">
+                          ${tool('data-reparcel-undo-edit disabled', 'reparcellization.modal.undoEdit', 'Undo (Cmd/Ctrl+Z)', 'fa-rotate-left')}
+                          ${tool('data-reparcel-redo-edit disabled', 'reparcellization.modal.redoEdit', 'Redo', 'fa-rotate-right')}
+                          <button type="button" class="btn btn-sm reparcel-allpublic-btn" data-reparcel-all-public hidden data-i18n-key="reparcellization.modal.allPublic" data-i18n-attr="text" title="${allPublicLabel}">${allPublicLabel}</button>
+                      </div>
+                      <div class="reparcel-draw-toolbar" data-reparcel-draw-toolbar hidden>
+                          <button type="button" class="btn btn-sm" data-reparcel-undo>${t('reparcellization.modal.drawUndo', 'Undo point')} (U)</button>
+                          <button type="button" class="btn btn-sm btn-success" data-reparcel-finish>${t('reparcellization.modal.drawFinish', 'Finish plot')} (F)</button>
+                          <button type="button" class="btn btn-sm" data-reparcel-cancel-draw>${t('reparcellization.modal.drawCancel', 'Cancel')} (C)</button>
+                      </div>
                     </div>`;
 
         // Inputs and outputs are the two halves of a readjustment, so the panel shows both: what
@@ -562,75 +581,93 @@
                             </div>
                             <div class="reparcel-legend-list" data-reparcel-owners-table></div>
                             <div class="reparcel-cashtotal" data-reparcel-cashtotal></div>
+                            <div class="reparcel-approval-setup" data-reparcel-approval>
+                                <h3 class="cb-kicker">${t('proposalDrafts.approval.title', 'Ownership and approval')}</h3>
+                                <p class="reparcel-approval-setup__summary" data-reparcel-approval-summary></p>
+                                <ul class="reparcel-approval-setup__checks" data-reparcel-regime-check hidden></ul>
+                                <button type="button" class="btn btn-sm" data-reparcel-approval-setup>${t('proposalDrafts.approval.setUp', 'Set up…')}</button>
+                            </div>
                             <div class="reparcel-coverage" data-reparcel-coverage></div>
                             <div class="reparcel-status" data-reparcel-status></div>
                         </section>`;
-        overlay.innerHTML = `
-            <div class="reparcel-modal cb-dialog cb-dialog--xl" role="dialog" aria-modal="true" aria-labelledby="reparcel-title">
-                <div class="reparcel-header cb-dialog__header">
-                    <div class="reparcel-header__text">
-                        <h2 id="reparcel-title" class="cb-dialog__title" data-i18n-key="${titleKey}">${titleText}</h2>
-                        <p class="reparcel-subtitle" data-i18n-key="reparcellization.modal.subtitle" data-i18n-params='${JSON.stringify(subtitleParams)}'>${subtitleText}</p>
-                    </div>
-                    <button type="button" class="reparcel-close-btn close-circle-btn close-circle-btn--lg" data-i18n-key="reparcellization.modal.closeAria" data-i18n-attr="aria-label" aria-label="${closeLabel}">&times;</button>
-                </div>
-                <div class="reparcel-content cb-dialog__body">
-                    ${algorithmControls}
-                    <div class="reparcel-layout">
-                        <section class="reparcel-map-panel">
-                            <button type="button" class="btn btn-sm reparcel-compare-btn" data-reparcel-compare aria-pressed="false" hidden>${t('mapCompare.toggle', 'Before / After')}</button>
-                            <div id="reparcel-map" class="reparcel-map" aria-live="polite"></div>
-                        </section>
-                        ${sidePanel}
-                    </div>
-                </div>
-                <div class="reparcel-actions reparcel-actions--commit cb-dialog__footer">
-                    <button type="button" class="btn" data-reparcel-cancel data-i18n-key="reparcellization.modal.cancel" data-i18n-attr="text">${cancelLabel}</button>
-                    <button type="button" class="btn btn-primary" data-reparcel-commit disabled data-i18n-key="reparcellization.modal.done" data-i18n-attr="text">${doneLabel}</button>
-                </div>
-            </div>`;
-        document.body.appendChild(overlay);
-        state.modal = overlay;
-        state.legendListEl = overlay.querySelector('[data-reparcel-owners-table]');
-        state.ownerReviewEl = overlay.querySelector('[data-reparcel-owner-review]');
-        state.newPlotsListEl = overlay.querySelector('[data-reparcel-newplots-table]');
-        state.oldPlotsListEl = overlay.querySelector('[data-reparcel-oldplots-table]');
-        state.assignBtn = overlay.querySelector('[data-reparcel-assign]');
+        const tools = document.createElement('div');
+        tools.className = 'reparcel-tools';
+        tools.innerHTML = `
+            <div class="reparcel-tools-header"><div class="reparcel-tools-heading"><p class="reparcel-subtitle" data-i18n-key="reparcellization.modal.subtitle" data-i18n-params='${JSON.stringify(subtitleParams)}'>${subtitleText}</p><span class="reparcel-active-mode" data-reparcel-active-mode hidden></span></div>
+            <button type="button" class="btn btn-sm reparcel-compare-btn" data-reparcel-compare aria-pressed="false" hidden>${t('mapCompare.toggle', 'Before / After')}</button></div>
+            ${algorithmControls}`;
+        const content = document.createElement('div');
+        content.className = 'reparcel-content';
+        content.innerHTML = sidePanel;
+        const footer = document.createElement('div');
+        footer.className = 'reparcel-actions reparcel-actions--commit';
+        footer.innerHTML = `
+            <button type="button" class="btn" data-reparcel-cancel data-i18n-key="reparcellization.modal.cancel" data-i18n-attr="text">${cancelLabel}</button>
+            <button type="button" class="btn btn-primary" data-reparcel-commit disabled data-i18n-key="reparcellization.modal.done" data-i18n-attr="text">${doneLabel}</button>`;
+        const session = window.OnMapEditor?.open?.({
+            owner: 'reparcellization',
+            reserveToolsSpace: true,
+            id: window.getActiveProposalDesignDraft?.()?.id || 'reparcellization',
+            title: titleText,
+            content,
+            footer,
+            tools,
+            modes: ['2d'],
+            wide: true,
+            hints: { '2d': t('reparcellization.modal.mapHint', 'Edit plots and boundaries on the map; use the panel to review ownership and shares.') },
+            handleEscape: false,
+            onCancel: cancelModal
+        });
+        if (!session) return null;
+        session.root.classList.add('on-map-reparcellization');
+        session.tools?.classList?.add('reparcel-tools-map');
+        if (session.tools) session.tools.hidden = false;
+        state.session = session;
+        state.modal = session.root;
+        state.map = session.map;
+        const root = session.root;
+        state.legendListEl = root.querySelector('[data-reparcel-owners-table]');
+        state.ownerReviewEl = root.querySelector('[data-reparcel-owner-review]');
+        state.newPlotsListEl = root.querySelector('[data-reparcel-newplots-table]');
+        state.oldPlotsListEl = root.querySelector('[data-reparcel-oldplots-table]');
+        state.assignBtn = root.querySelector('[data-reparcel-assign]');
         if (state.assignBtn) state.assignBtn.addEventListener('click', () => toggleAssignMode());
-        state.plotsTabBtns = Array.from(overlay.querySelectorAll('[data-reparcel-plots-tab]'));
+        state.plotsTabBtns = Array.from(root.querySelectorAll('[data-reparcel-plots-tab]'));
         state.plotsTabBtns.forEach(btn => {
             btn.addEventListener('click', () => setPlotsTab(btn.getAttribute('data-reparcel-plots-tab')));
         });
-        state.coverageEl = overlay.querySelector('[data-reparcel-coverage]');
-        state.cashTotalEl = overlay.querySelector('[data-reparcel-cashtotal]');
-        state.nodesBtn = overlay.querySelector('[data-reparcel-nodes]');
-        state.undoEditBtn = overlay.querySelector('[data-reparcel-undo-edit]');
-        state.drawBtn = overlay.querySelector('[data-reparcel-draw]');
-        state.courtyardToolsEl = overlay.querySelector('[data-reparcel-courtyard-tools]');
-        overlay.querySelector('[data-reparcel-courtyard-building]').addEventListener('click', openBuiltFormPicker);
-        overlay.querySelector('[data-reparcel-courtyard-draw]').addEventListener('click', () => {
+        state.coverageEl = root.querySelector('[data-reparcel-coverage]');
+        state.approvalRowEl = root.querySelector('[data-reparcel-approval]');
+        state.approvalRowEl?.querySelector('[data-reparcel-approval-setup]')?.addEventListener('click', openApprovalSetup);
+        state.cashTotalEl = root.querySelector('[data-reparcel-cashtotal]');
+        state.nodesBtn = root.querySelector('[data-reparcel-nodes]');
+        state.undoEditBtn = root.querySelector('[data-reparcel-undo-edit]');
+        state.redoEditBtn = root.querySelector('[data-reparcel-redo-edit]');
+        state.drawBtn = root.querySelector('[data-reparcel-draw]');
+        state.courtyardToolsEl = root.querySelector('[data-reparcel-courtyard-tools]');
+        root.querySelector('[data-reparcel-courtyard-building]').addEventListener('click', openBuiltFormPicker);
+        root.querySelector('[data-reparcel-courtyard-draw]').addEventListener('click', () => {
             cancelDraw();
             clearNodeHandles();
             startDraw('polygon', { joint: true });
         });
-        state.lineBtn = overlay.querySelector('[data-reparcel-line]');
-        state.eraseBtn = overlay.querySelector('[data-reparcel-erase]');
-        state.compareBtn = overlay.querySelector('[data-reparcel-compare]');
+        state.lineBtn = root.querySelector('[data-reparcel-line]');
+        state.eraseBtn = root.querySelector('[data-reparcel-erase]');
+        state.compareBtn = root.querySelector('[data-reparcel-compare]');
         if (state.compareBtn) state.compareBtn.hidden = false;
-        state.drawToolbar = overlay.querySelector('[data-reparcel-draw-toolbar]');
-        state.finishBtn = overlay.querySelector('[data-reparcel-finish]');
-        state.undoBtn = overlay.querySelector('[data-reparcel-undo]');
-        state.subtitleEl = overlay.querySelector('.reparcel-subtitle');
+        state.drawToolbar = root.querySelector('[data-reparcel-draw-toolbar]');
+        state.finishBtn = root.querySelector('[data-reparcel-finish]');
+        state.undoBtn = root.querySelector('[data-reparcel-undo]');
+        state.subtitleEl = root.querySelector('.reparcel-subtitle');
         state.subtitleData = { algorithmLabel: subtitleParams.algorithm, parcelCount };
-        state.statusEl = overlay.querySelector('[data-reparcel-status]');
+        state.statusEl = root.querySelector('[data-reparcel-status]');
+        state.activeModeEl = root.querySelector('[data-reparcel-active-mode]');
 
-        const closeBtn = overlay.querySelector('.reparcel-close-btn');
-        const commitBtns = Array.from(overlay.querySelectorAll('[data-reparcel-commit]'));
+        const commitBtns = Array.from(root.querySelectorAll('[data-reparcel-commit]'));
         state.commitBtns = commitBtns;
 
         // X and Cancel are the same act: discard and leave (with a warning when there is work).
-        closeBtn.addEventListener('click', () => { cancelModal(); });
-        const cancelBtn = overlay.querySelector('[data-reparcel-cancel]');
+        const cancelBtn = root.querySelector('[data-reparcel-cancel]');
         if (cancelBtn) cancelBtn.addEventListener('click', () => { cancelModal(); });
         commitBtns.forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -651,20 +688,30 @@
             });
         });
 
-        Array.from(overlay.querySelectorAll('[data-reparcel-all-public]')).forEach((btn) => {
+        Array.from(root.querySelectorAll('[data-reparcel-all-public]')).forEach((btn) => {
             btn.addEventListener('click', assignPublicToAllSlices);
         });
 
-        state.resizeHandler = () => {
-            if (state.map) {
-                state.map.invalidateSize();
-            }
-            if (state.compare.active && state.compare.session) state.compare.session.sync();
-        };
-        window.addEventListener('resize', state.resizeHandler);
-
         state.escHandler = (event) => {
+            if (event.defaultPrevented) return;
+            const targetTag = (event.target && event.target.tagName) || '';
+            const typing = targetTag === 'INPUT' || targetTag === 'TEXTAREA' || targetTag === 'SELECT' || event.target?.isContentEditable;
+            if ((event.key === 'Delete' || event.key === 'Backspace') && !typing && !state.drawing.active
+                && typeof state.nodeEdit.focusRemove === 'function') {
+                event.preventDefault();
+                const remove = state.nodeEdit.focusRemove;
+                state.nodeEdit.focusRemove = null;
+                try { state.map.closePopup(); } catch (_) { }
+                remove();
+                return;
+            }
             if (event.key === 'Escape') {
+                // A node or boundary popup is the innermost thing open: close it, not the editor.
+                const popupOpen = !!(state.map && state.map._popup && state.map.hasLayer && state.map.hasLayer(state.map._popup));
+                if (popupOpen && !state.drawing.active) {
+                    try { state.map.closePopup(); } catch (_) { }
+                    return;
+                }
                 if (state.drawing.active) {
                     cancelDraw();
                     setStatus('', 'info');
@@ -698,13 +745,19 @@
         };
         window.addEventListener('keydown', state.escHandler);
 
-        const algorithmGroupEl = overlay.querySelector('[data-reparcel-alg-group]');
+        const algorithmGroupEl = root.querySelector('[data-reparcel-alg-group]');
         if (algorithmGroupEl) {
             algorithmGroupEl.addEventListener('change', (event) => {
                 const target = event.target;
                 if (!target || target.name !== 'reparcel-algorithm') return;
                 const option = getAlgorithmOptionByKey(target.value);
                 if (!option || option.disabled) return;
+                // Draw freely starts from what is on the map, owners included: switching used to
+                // wipe the layout down to one unassigned plot, so the first step of hand editing
+                // was redoing the automatic split by hand. Erase boundaries to start over.
+                state.carrySlices = option.key === 'manual' && state.slices.length
+                    ? JSON.parse(JSON.stringify(state.slices))
+                    : null;
                 state.algorithm = option.key;
                 state.subtitleData.algorithmLabel = option.label;
                 updateSubtitleWithOwners(state.ownerShares.filter(entry => !isNoOwnerEntry(entry)).length);
@@ -721,12 +774,12 @@
                 // tools inside this mode; the handles are the mode.
                 if (state.historyCtl) state.historyCtl.clear();
                 refreshPreview().then(() => {
-                    toggleNodeEditing(option.key === 'manual' || option.key === 'amend');
+                    toggleNodeEditing(EDITABLE_ALGORITHMS.includes(option.key));
                 }).catch(() => { });
             });
         }
 
-        const shuffleBtn = overlay.querySelector('[data-reparcel-shuffle]');
+        const shuffleBtn = root.querySelector('[data-reparcel-shuffle]');
         if (shuffleBtn) {
             shuffleBtn.addEventListener('click', shuffleOwnership);
         }
@@ -739,6 +792,7 @@
             // One shortcut and one button, both owned by the shared module.
             history.bindKeyboard(window);
             if (state.undoEditBtn) history.bindButton(state.undoEditBtn);
+            if (state.redoEditBtn) history.bindRedoButton(state.redoEditBtn);
         }
         if (state.drawBtn) {
             state.drawBtn.addEventListener('click', () => toggleDrawMode('polygon'));
@@ -756,7 +810,7 @@
         if (state.undoBtn) {
             state.undoBtn.addEventListener('click', undoLastPoint);
         }
-        const cancelDrawBtn = overlay.querySelector('[data-reparcel-cancel-draw]');
+        const cancelDrawBtn = root.querySelector('[data-reparcel-cancel-draw]');
         if (cancelDrawBtn) {
             cancelDrawBtn.addEventListener('click', () => { cancelDraw(); setStatus('', 'info'); });
         }
@@ -765,7 +819,7 @@
             state.compareBtn.addEventListener('click', toggleCompare);
         }
 
-        const uploadInput = overlay.querySelector('[data-reparcel-upload]');
+        const uploadInput = root.querySelector('[data-reparcel-upload]');
         if (uploadInput) {
             uploadInput.addEventListener('change', (e) => {
                 const file = e.target.files && e.target.files[0];
@@ -774,40 +828,26 @@
             });
         }
 
-        if (typeof setProposalModalDimmed === 'function') {
-            setProposalModalDimmed(true);
-        }
+        applyTranslations(root);
 
-        applyTranslations(overlay);
-
-        return overlay;
+        return session;
     }
 
     function initMap() {
-        const mapContainer = state.modal.querySelector('#reparcel-map');
-        const map = L.map(mapContainer, {
-            zoomControl: false,
-            attributionControl: false,
-            maxZoom: 23,
-            zoomSnap: 0.5,      // half-steps, so "a bit closer" is available
-            wheelPxPerZoomLevel: 80
-        });
-        // Zoom past the tile source: editing a boundary means placing a vertex to the metre, and
-        // z19 is not enough for that. maxNativeZoom keeps requesting z19 tiles and Leaflet scales
-        // them, so the imagery blurs but the geometry stays crisp and the handles stay separable.
-        const baseLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 23,
-            maxNativeZoom: 19,
-            minZoom: 3
-        });
-        baseLayer.addTo(map);
+        const map = state.session?.map || window.map;
+        if (!map) return false;
         // A pane above the plots for the editing tools. Insertion order is not enough to keep them
         // there: the preview layer calls bringToFront() on hover, so the moment the cursor crossed
         // a plot that plot jumped over the erase lines and swallowed their clicks — the eraser then
         // read as a tool for selecting parcels. A pane cannot be jumped over.
-        map.createPane('reparcelTools');
-        map.getPane('reparcelTools').style.zIndex = 620;
-        state.baseLayer = baseLayer;
+        const ensurePane = (name, zIndex) => {
+            let pane = map.getPane(name);
+            if (!pane && typeof map.createPane === 'function') pane = map.createPane(name);
+            if (pane?.style) pane.style.zIndex = String(zIndex);
+            return pane;
+        };
+        ensurePane('reparcelPlots', 655);
+        ensurePane('reparcelTools', 675);
         state.map = map;
         map.whenReady(() => {
             if (state.algorithm === 'sweep-line') {
@@ -815,10 +855,7 @@
                 updateSweepDirLine();
             }
         });
-        state.resizeTimer = setTimeout(() => {
-            state.resizeTimer = null;
-            if (state.map === map) map.invalidateSize();
-        }, 150);
+        return true;
     }
 
     function formatArea(area) {
@@ -930,13 +967,16 @@
         toggleEraseMode(false);
         pushHistory();
         // Clip the building's courtyard to this selection; a building may span a larger block.
-        if (!carvePlotIntoPlan(courtyard, computeProRataJointOwners(), 'form', { jointPool: true, derivation })) {
+        const carved = carvePlotIntoPlan(courtyard, computeProRataJointOwners(), 'form', { jointPool: true, derivation });
+        if (carved !== 'carved') {
             discardLastHistory();
-            setStatus(t('reparcellization.modal.status.courtyardError', 'Could not carve the courtyard. The layout has been kept.'), 'error');
+            if (carved === 'outside') {
+                setStatus(t('reparcellization.modal.status.courtyardError', 'Could not carve the courtyard. The layout has been kept.'), 'error');
+            }
             return;
         }
+        // Carving subtracts the courtyard from its neighbours; give them the corners it introduced.
         conformLayout();
-        settleSlices();
         updateLegend(state.ownerShares);
         drawPreview();
         updateCommitState();
@@ -1084,6 +1124,7 @@
         resyncJointSliceShares();
         const c = evaluatePlanCompleteness();
         ensureCommitAvailability(c.ok);
+        renderRegimeCheck(c.validation.regimeCheck);
         // NO auto-persist here. This used to write the plan to the draft on every state change —
         // every drawn plot, every owner assignment — which made the editor a live writer rather
         // than a workspace: Cancel had nothing left to discard, because the edits were already
@@ -1119,8 +1160,9 @@
             );
         } else {
             state.coverageEl.setAttribute('data-state', 'warn');
-            state.coverageEl.textContent = [...new Set(c.validation.errors.map(error =>
-                t(`reparcellization.validation.${error.code}`, error.message)))].join(' ');
+            state.coverageEl.textContent = [...new Set(c.validation.errors.map(error => (error.code === 'regime-allocation' && window.ProposalApprovalText
+                ? window.ProposalApprovalText.checkLines({ rules: [error.rule] }, t, key => state.ownerShares.find(owner => owner.ownerKey === key)?.displayName || key)[0]
+                : t(`reparcellization.validation.${error.code}`, error.message))))].join(' ');
         }
     }
 
@@ -1134,10 +1176,10 @@
             const thead = document.createElement('thead');
             thead.innerHTML = `<tr>
                 <th>${t('reparcellization.modal.colOwner', 'Owner')}</th>
-                <th>${t('reparcellization.modal.colContributed', 'Pooled')}</th>
-                <th>${t('reparcellization.modal.colAssigned', 'Assigned')}</th>
-                <th>${t('reparcellization.modal.colBalance', 'Balance')}</th>
-                <th>${t('reparcellization.modal.colCash', 'Cash (+ receives, − pays)')}</th>
+                <th class="reparcel-col--figure">${t('reparcellization.modal.colContributed', 'Pooled')}</th>
+                <th class="reparcel-col--figure">${t('reparcellization.modal.colAssigned', 'Assigned')}</th>
+                <th class="reparcel-col--figure">${t('reparcellization.modal.colBalance', 'Balance')}</th>
+                <th class="reparcel-col--cash">${t('reparcellization.modal.colCash', 'Cash (+ receives, − pays)')}</th>
             </tr>`;
             table.appendChild(thead);
             const tbody = document.createElement('tbody');
@@ -1207,7 +1249,7 @@
             table.className = 'reparcel-newplots-table';
             const thead = document.createElement('thead');
             thead.innerHTML = `<tr>
-                <th>${t('reparcellization.modal.colPlot', 'Plot')}</th>
+                <th class="reparcel-col--plot">${t('reparcellization.modal.colPlot', 'Plot')}</th>
                 <th>${t('reparcellization.modal.colOwners', 'Owners')}</th>
             </tr>`;
             table.appendChild(thead);
@@ -1402,7 +1444,8 @@
         if (!on || !state.map || !feature) return;
         state.inputHighlightLayer = L.geoJSON(feature, {
             style: { color: '#b45309', weight: 3, fillColor: '#f59e0b', fillOpacity: 0.35 },
-            interactive: false
+            interactive: false,
+            pane: 'reparcelTools'
         }).addTo(state.map);
     }
 
@@ -1424,7 +1467,7 @@
         const thead = document.createElement('thead');
         thead.innerHTML = `<tr>
             <th>${t('reparcellization.modal.colParcel', 'Parcel')}</th>
-            <th>${t('reparcellization.modal.colArea', 'Area')}</th>
+            <th class="reparcel-col--figure">${t('reparcellization.modal.colArea', 'Area')}</th>
         </tr>`;
         table.appendChild(thead);
         const tbody = document.createElement('tbody');
@@ -1678,46 +1721,45 @@
             });
     }
 
-    // Carve a polygon into the current plan: clip to the pool, subtract it from
-    // every overlapping plot, then add it as a new plot. Returns true on success.
+    // Carve a polygon into the current plan: clip to the pool, subtract it from every overlapping
+    // plot, then add it as a new plot. Returns 'carved', 'outside' (it does not reach the pooled
+    // land) or 'refused' (the result would not tile the pool; the status says why). The layout is
+    // only replaced on 'carved'.
     function carvePlotIntoPlan(polygonFeature, ownersForNew, source, flags = {}) {
-        if (typeof turf === 'undefined' || !state.superParcel) return false;
-        try {
-            const next = window.ReparcellizationPlanUtils.carveLayout({
-                pool: state.superParcel, slices: state.slices, polygon: polygonFeature,
-                owners: ownersForNew, source, jointPool: flags.jointPool === true, derivation: flags.derivation
-            }, turf);
-            if (!next) return false;
-            state.slices = next.map(slice => makePlotFromOwners(slice.geometry, slice.owners, slice.source, slice));
-            return true;
-        } catch (error) {
-            console.error('[reparcellization] Carve failed; layout retained', error);
-            setStatus(t('reparcellization.modal.status.courtyardError', 'Could not carve the courtyard. The layout has been kept.'), 'error');
-            return false;
+        if (typeof turf === 'undefined' || !state.superParcel) return 'refused';
+        const next = window.ReparcellizationPlanUtils.carveLayout({
+            pool: state.superParcel, slices: state.slices, polygon: polygonFeature,
+            owners: ownersForNew, source, jointPool: flags.jointPool === true, derivation: flags.derivation
+        }, turf);
+        if (!next) return 'outside';
+        const problem = tilingProblem(null, next.map(slice => slice.geometry), { pool: state.superParcel });
+        if (problem) {
+            setStatus(refusalText(problem), 'error');
+            return 'refused';
         }
+        state.slices = next.map(slice => makePlotFromOwners(slice.geometry, slice.owners, slice.source, slice));
+        return 'carved';
     }
 
-    // Settle the current plot list back onto the pool and drop whatever no longer has land.
-    //
-    // This is what lets the cutting tools stop deleting slivers. They used to discard any piece
-    // under 1 m², which quietly took that land OUT of the plan — and the apply gate wants the
-    // outputs to cover the inputs to within 5 m², so a few cuts near a corner could fail a plan for
-    // a reason invisible in the editor. Healing hands the scrap to the plot it borders most
-    // instead, so nothing is ever dropped on the floor.
-    function settleSlices(previous) {
-        const settled = healLayout(state.slices.map(slice => slice.geometry), previous);
-        if (!Array.isArray(settled)) { recomputeSliceAreas(); return; }
-        const kept = [];
-        state.slices.forEach((slice, index) => {
-            const geometry = settled[index];
-            if (geometry === undefined) { kept.push(slice); return; }
-            if (!geometry) return; // all of its land went to its neighbours
-            slice.geometry = geometry;
-            kept.push(slice);
+    // Every edit owns its result: it leaves the plots tiling the land they held, or it is not made.
+    // Nothing repairs a layout after an edit; plot-edit.js says whether an edit broke it. Returns
+    // null when the edit is sound, else the check, which the caller turns into a refusal.
+    function tilingProblem(previous, next, options) {
+        const edit = window.__plotEdit;
+        if (!edit || typeof turf === 'undefined') throw new Error('plot-edit.js and turf are required to check a plot edit');
+        const check = edit.checkTiling(previous, next, { turf }, options);
+        if (check.ok) return null;
+        console.error('[reparcellization] edit refused: the plots would not tile their land', {
+            folded: check.folded, overlaps: check.overlaps, gapM2: Math.round(check.gap),
+            outsideM2: Math.round(check.outside), overlapM2: Math.round(check.overlap)
         });
-        if (kept.length !== state.slices.length) state.selectedSliceIndex = null;
-        state.slices = kept;
-        recomputeSliceAreas();
+        return check;
+    }
+
+    function refusalText(check) {
+        return check.folded.length
+            ? t('reparcellization.modal.status.editFolds', 'Not changed: that would fold a plot over itself or over a neighbour.')
+            : t('reparcellization.modal.status.editBreaksTiling', 'Not changed: that would leave land with no plot, or in two plots.');
     }
 
     // Give every plot the vertices its neighbours already have on the same lines. The reasoning
@@ -1773,32 +1815,35 @@
             if (!groups.has(entry.sourceIndex)) groups.set(entry.sourceIndex, []);
             groups.get(entry.sourceIndex).push(entry.geometry);
         });
-        // Captured before anything is reassigned. `previous` lines up with the NEW plot list so the
-        // settle afterwards can be scoped: without it the whole plan is settled, and drawing one
-        // line across one plot clipped thirty unrelated ones. An edit should touch what it names.
-        const wasGeometry = state.slices.map(slice => slice.geometry);
+        // `previous` lines up with the NEW plot list, so the check covers only the plots the cut
+        // reached: the first piece of a split inherits its parent, the rest held nothing before,
+        // and the parent is counted once against pieces that must add back up to it.
         const next = [];
         const previous = [];
         state.slices.forEach((slice, index) => {
             const pieces = groups.get(index);
-            if (!pieces || !pieces.length) { next.push(slice); previous.push(wasGeometry[index]); return; }
+            if (!pieces || !pieces.length) { next.push({ slice, geometry: slice.geometry }); previous.push(slice.geometry); return; }
             if (pieces.length === 1) {
-                slice.geometry = pieces[0];
-                next.push(slice);
-                previous.push(wasGeometry[index]);
+                next.push({ slice, geometry: pieces[0] });
+                previous.push(slice.geometry);
                 return;
             }
             pieces.forEach((geometry, position) => {
-                next.push(makePlotFromOwners(geometry, cloneOwners(slice.owners), slice.source || 'manual', slice));
-                // The first piece inherits the parent it was cut from; the rest are new, which the
-                // scoped settle reads as "changed, and holding nothing before". The arithmetic
-                // balances — the parent is counted once and the pieces add back up to it.
-                previous.push(position === 0 ? wasGeometry[index] : null);
+                next.push({ parent: slice, geometry });
+                previous.push(position === 0 ? slice.geometry : null);
             });
         });
-        state.slices = next;
+        const problem = tilingProblem(previous, next.map(entry => entry.geometry));
+        if (problem) {
+            setStatus(refusalText(problem), 'error');
+            return false;
+        }
+        state.slices = next.map(entry => {
+            if (entry.slice) { entry.slice.geometry = entry.geometry; return entry.slice; }
+            return makePlotFromOwners(entry.geometry, cloneOwners(entry.parent.owners), entry.parent.source || 'manual', entry.parent);
+        });
         state.selectedSliceIndex = null;
-        settleSlices(previous);
+        recomputeSliceAreas();
         updateLegend(state.ownerShares);
         try {
             drawPreview();
@@ -1806,14 +1851,45 @@
         } finally {
             renderNodeHandles();
         }
+        return true;
     }
 
 
     // ── Manual plot drawing ──────────────────────────────────────────────
 
     // The two hand-edited starting layouts share the same drawing and boundary tools.
+    // Point the starting-layout control (and the subtitle) at `key` without recomputing the
+    // layout. Used when an edit or an undo changes which kind of layout is on the map.
+    function setAlgorithmKey(key) {
+        const option = getAlgorithmOptionByKey(key);
+        if (!option) return;
+        state.algorithm = option.key;
+        if (option.key === 'sweep-line') initSweepOrientation();
+        else destroySweepOrientation();
+        const radio = state.modal && state.modal.querySelector(`input[name="reparcel-algorithm"][value="${option.key}"]`);
+        if (radio) radio.checked = true;
+        if (state.subtitleData) state.subtitleData.algorithmLabel = option.label;
+        updateSubtitleWithOwners(state.ownerShares.filter(entry => !isNoOwnerEntry(entry)).length);
+        updateDrawToolButtons();
+        updateActiveModeHint();
+    }
+
+    // The automatic split is regenerated whenever the sweep handle moves, so a hand edit cannot
+    // live inside it. Instead of refusing the edit, the first one turns the automatic layout into
+    // a drawn one ("Draw freely") with the same plots and owners; undo turns it back.
+    function adoptLayoutForEditing() {
+        if (state.algorithm !== 'sweep-line') return false;
+        setAlgorithmKey('manual');
+        console.debug('[reparcellization] automatic layout adopted for hand editing', { plots: state.slices.length });
+        return true;
+    }
+
+    // Automatic layouts can be edited too: the first edit adopts the layout as a drawn one
+    // (adoptLayoutForEditing), so every tool is usable whatever the starting layout.
+    const EDITABLE_ALGORITHMS = ['manual', 'amend', 'sweep-line'];
+
     function updateDrawToolButtons() {
-        const enabled = state.ownershipMode === 'multiple' && ['manual', 'amend'].includes(state.algorithm);
+        const enabled = state.ownershipMode === 'multiple' && EDITABLE_ALGORITHMS.includes(state.algorithm);
         [state.drawBtn, state.lineBtn, state.eraseBtn].forEach(btn => { if (btn) btn.disabled = !enabled; });
         if (state.courtyardToolsEl) state.courtyardToolsEl.hidden = state.algorithm !== 'amend' || state.plotsTab === 'old';
         if (!enabled && state.erase.active) toggleEraseMode(false);
@@ -1864,11 +1940,12 @@
             }).addTo(state.map);
         } else if (latlngs.length >= 3) {
             state.drawing.tempLayer = L.polygon(latlngs, {
-                color: '#1B998B', weight: 2, dashArray: '5 4', fillColor: '#1B998B', fillOpacity: 0.25, interactive: false
+                color: '#1B998B', weight: 2, dashArray: '5 4', fillColor: '#1B998B', fillOpacity: 0.25,
+                interactive: false, pane: 'reparcelTools'
             }).addTo(state.map);
         } else {
             state.drawing.tempLayer = L.polyline(latlngs, {
-                color: '#1B998B', weight: 2, dashArray: '5 4', interactive: false
+                color: '#1B998B', weight: 2, dashArray: '5 4', interactive: false, pane: 'reparcelTools'
             }).addTo(state.map);
         }
     }
@@ -1882,7 +1959,8 @@
             const marker = L.marker(L.latLng(pt[1], pt[0]), {
                 draggable: true,
                 keyboard: false,
-                icon: getVertexIcon()
+                icon: getVertexIcon(),
+                pane: 'onMapEditorHandles'
             });
             marker.on('drag', () => {
                 const ll = marker.getLatLng();
@@ -2053,6 +2131,15 @@
         updateDrawToolbar();
     }
 
+    // Double-click finishes the shape where the last click landed, as in every drawing tool. The
+    // two clicks that make up the double-click have already placed that point (twice — both the
+    // plot and the cut paths drop consecutive duplicates).
+    function onDrawDblClick(e) {
+        if (!state.drawing.active) return;
+        if (e && e.originalEvent) L.DomEvent.stop(e.originalEvent);
+        onDrawFinish();
+    }
+
     function onDrawMouseMove(e) {
         if (!state.drawing.active || !e?.latlng) return;
         state.drawing.rawCursor = [e.latlng.lng, e.latlng.lat];
@@ -2128,7 +2215,11 @@
                 setStatus(cutFailureText(result.reason), 'error');
                 return;
             }
-            applyCutResult(result);
+            adoptLayoutForEditing();
+            if (!applyCutResult(result)) {
+                discardLastHistory();
+                return;
+            }
             console.debug('[reparcellization] cut', {
                 ends: (result.ends || []).map(end => end.kind),
                 crossings: (result.crossings || []).length,
@@ -2157,19 +2248,20 @@
             return;
         }
         const joint = state.drawing.joint;
-        const ok = carvePlotIntoPlan(polygon, joint ? computeProRataJointOwners() : [], 'manual', { jointPool: joint });
+        const carved = carvePlotIntoPlan(polygon, joint ? computeProRataJointOwners() : [], 'manual', { jointPool: joint });
         cancelDraw();
-        if (!ok) {
-            setStatus(t('reparcellization.modal.status.drawNoOverlap', 'The drawn plot is outside the pooled land.'), 'error');
+        if (carved !== 'carved') {
+            if (carved === 'outside') {
+                setStatus(t('reparcellization.modal.status.drawNoOverlap', 'The drawn plot is outside the pooled land.'), 'error');
+            }
             discardLastHistory();
             return;
         }
+        adoptLayoutForEditing();
         // Carving subtracts the new plot from whatever it overlapped, which leaves the neighbours
         // without the corners it just introduced — the same non-conforming borders the line tool
-        // is careful not to make. Node them, then settle: carving drops the sub-1 m² scraps it
-        // makes, and healing puts that land back into a neighbour instead of letting it leave.
+        // is careful not to make. Node them; no land moves.
         conformLayout();
-        settleSlices();
         setStatus(joint
             ? t('reparcellization.modal.status.courtyardCarved', 'Courtyard carved and assigned jointly.')
             : t('reparcellization.modal.status.drawSuccess', 'Plot added. Click it to assign owners.'), 'info');
@@ -2239,9 +2331,14 @@
         try { state.map.getContainer().style.cursor = 'crosshair'; } catch (_) { }
         state.drawing.cursor = null;
         state.map.on('click', onDrawClick);
+        state.map.on('dblclick', onDrawDblClick);
         state.map.on('mousemove', onDrawMouseMove);
+        // A double-click finishes the shape here, so it must not also zoom the map.
+        state.drawing.dblZoomWasOn = !!(state.map.doubleClickZoom && state.map.doubleClickZoom.enabled());
+        if (state.drawing.dblZoomWasOn) state.map.doubleClickZoom.disable();
         setDrawButtonsActive();
         updateDrawToolbar();
+        updateActiveModeHint();
         setStatus(state.drawing.joint
             ? t('reparcellization.modal.status.courtyardDrawHint', 'Draw the shared courtyard. Its ownership shares follow the private land assigned to each recipient.')
             : state.drawing.mode === 'line'
@@ -2277,11 +2374,15 @@
                 state.drawing.zoomHandler = null;
             }
             state.map.off('click', onDrawClick);
+            state.map.off('dblclick', onDrawDblClick);
             state.map.off('mousemove', onDrawMouseMove);
+            if (state.drawing.dblZoomWasOn && state.map.doubleClickZoom) state.map.doubleClickZoom.enable();
+            state.drawing.dblZoomWasOn = false;
             try { state.map.getContainer().style.cursor = ''; } catch (_) { }
         }
         setDrawButtonsActive();
         updateDrawToolbar();
+        updateActiveModeHint();
         // Back to the one manual system: the handles describe whatever the plots now are.
         if (state.nodeEdit.active) renderNodeHandles();
     }
@@ -2314,7 +2415,7 @@
 
     function eraseAvailable() {
         return !!(window.__plotTopology && window.__plotCut && state.map && state.slices.length
-            && state.ownershipMode === 'multiple' && ['manual', 'amend'].includes(state.algorithm));
+            && state.ownershipMode === 'multiple' && EDITABLE_ALGORITHMS.includes(state.algorithm));
     }
 
     function toggleEraseMode(force) {
@@ -2322,6 +2423,7 @@
         if (next === state.erase.active) return;
         if (next && !eraseAvailable()) return;
         state.erase.active = next;
+        updateActiveModeHint();
         if (state.eraseBtn) state.eraseBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
         if (next) {
             exitCompare();
@@ -2540,15 +2642,27 @@
         const factory = window.GeometryEditHistory;
         if (!factory) return null;
         state.historyCtl = factory.create({
+            // Undo has an inverse here: every snapshot is the whole layout, so replaying one that
+            // was undone puts back exactly what was there.
+            redo: true,
             capture: () => ({
                 slices: JSON.parse(JSON.stringify(state.slices || [])),
                 ownerShares: JSON.parse(JSON.stringify(state.ownerShares || [])),
-                selectedSliceIndex: state.selectedSliceIndex
+                selectedSliceIndex: state.selectedSliceIndex,
+                // The first hand edit of an automatic layout turns it into a drawn one; undoing
+                // that edit has to give the automatic layout (and its sweep handle) back.
+                algorithm: state.algorithm,
+                sweep: state.sweepHandle ? [state.sweepHandle.getLatLng().lat, state.sweepHandle.getLatLng().lng] : null
             }),
-            restore: (snapshot) => {
+            restore: (snapshot, direction) => {
                 state.slices = snapshot.slices;
                 state.ownerShares = snapshot.ownerShares;
                 state.selectedSliceIndex = snapshot.selectedSliceIndex;
+                if (snapshot.algorithm && snapshot.algorithm !== state.algorithm) setAlgorithmKey(snapshot.algorithm);
+                if (snapshot.sweep && state.sweepHandle) {
+                    state.sweepHandle.setLatLng(snapshot.sweep);
+                    updateSweepDirLine();
+                }
                 dismissOwnerPopup();
                 updateLegend(state.ownerShares);
                 drawPreview();
@@ -2556,15 +2670,27 @@
                 if (state.nodeEdit.active) renderNodeHandles();
                 // The erasable network describes the plots too, so it has to follow them back.
                 if (state.erase.active) renderEraseLayer();
-                setStatus(t('reparcellization.modal.status.undone', 'Undid the last change.'),
-                    'info', 'reparcellization.modal.status.undone');
+                if (direction === 'redo') {
+                    setStatus(t('reparcellization.modal.status.redone', 'Redid the change.'),
+                        'info', 'reparcellization.modal.status.redone');
+                } else {
+                    setStatus(t('reparcellization.modal.status.undone', 'Undid the last change.'),
+                        'info', 'reparcellization.modal.status.undone');
+                }
             },
-            onChange: (canUndo) => {
-                if (!state.undoEditBtn) return;
-                state.undoEditBtn.disabled = !canUndo;
-                state.undoEditBtn.title = canUndo
-                    ? t('reparcellization.modal.undoEdit', 'Undo (Cmd/Ctrl+Z)')
-                    : t('reparcellization.modal.undoNothing', 'Nothing to undo');
+            onChange: (canUndo, canRedo) => {
+                if (state.undoEditBtn) {
+                    state.undoEditBtn.disabled = !canUndo;
+                    state.undoEditBtn.title = canUndo
+                        ? t('reparcellization.modal.undoEdit', 'Undo (Cmd/Ctrl+Z)')
+                        : t('reparcellization.modal.undoNothing', 'Nothing to undo');
+                }
+                if (state.redoEditBtn) {
+                    state.redoEditBtn.disabled = !canRedo;
+                    state.redoEditBtn.title = canRedo
+                        ? t('reparcellization.modal.redoEdit', 'Redo')
+                        : t('reparcellization.modal.redoNothing', 'Nothing to redo');
+                }
             }
         });
         return state.historyCtl;
@@ -2609,12 +2735,18 @@
             state.erase.nodeEditWasActive = false;
             toggleEraseMode(false);
         }
+        const wasActive = state.nodeEdit.active;
         state.nodeEdit.active = next;
+        updateActiveModeHint();
         if (state.nodesBtn) state.nodesBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
         if (next) {
-            setStatus(t('reparcellization.modal.status.nodeHint',
-                'Drag a node to move it — shared nodes move every plot that touches them. Remove a node to dissolve the boundary it defines. The pooled outline itself is fixed and carries no nodes.'),
-                'info', 'reparcellization.modal.status.nodeHint');
+            // Re-arming handles that are already up (a layout switch does) must not talk over the
+            // status the switch just set.
+            if (!wasActive) {
+                setStatus(t('reparcellization.modal.status.nodeHint',
+                    'Drag a node, or grab a boundary segment and drag it. Pull a midpoint to bend a boundary. Click a node to remove it, or a boundary to erase it. The pooled outline is fixed.'),
+                    'info', 'reparcellization.modal.status.nodeHint');
+            }
             renderNodeHandles();
         } else {
             clearNodeHandles();
@@ -2629,6 +2761,7 @@
         const next = typeof force === 'boolean' ? force : !state.assignMode;
         if (next === state.assignMode) return;
         state.assignMode = next;
+        updateActiveModeHint();
         if (state.assignBtn) state.assignBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
         if (state.modal) state.modal.classList.toggle('reparcel-assign-mode', next);
         const allPublicBtn = state.modal && state.modal.querySelector('[data-reparcel-all-public]');
@@ -2695,6 +2828,7 @@
         state.nodeEdit.layer = factory.create({
             map: state.map,
             leaflet: L,
+            pane: 'onMapEditorHandles',
             getShapes: () => state.slices,
             topologyOf: list => topo.annotateBoundary(topo.buildTopology(list), boundaryIndex),
             classes: {
@@ -2722,8 +2856,21 @@
                 return {};
             },
             // No insertion on the outline: a new node there could only ever slide along a line
-            // that is not ours to reshape.
-            edgePolicy: edge => ({ insertable: !edge.onBoundary }),
+            // that is not ours to reshape. The same goes for dragging an outline segment.
+            edgePolicy: edge => ({ insertable: !edge.onBoundary, draggable: !edge.onBoundary }),
+            // Pull a midpoint to bend a boundary; grab a segment to move it whole.
+            dragMidpoints: true,
+            dragEdges: true,
+            onPreviewInsert: (edgeId, coord, topology) => {
+                previewGeometries(topo.insertNodeOnEdge(state.slices, topology, edgeId, coord));
+            },
+            onPreviewMany: (moves, topology) => {
+                previewGeometries(topo.moveNodes(state.slices, topology, moves));
+            },
+            onMoveMany: (moves, topology) => {
+                applyGeometries(topo.moveNodes(state.slices, topology, moves));
+            },
+            onEdgeClick: (edge, coord, latlng) => openEdgePopup(edge, latlng),
             onPreview: (nodeId, coord, topology) => {
                 previewGeometries(topo.moveNode(state.slices, topology, nodeId, coord));
             },
@@ -2817,8 +2964,56 @@
         try {
             marker.unbindPopup();
             marker.bindPopup(container, { className: 'reparcel-node-popup-wrap', closeButton: true, autoPan: true });
+            // While the popup is open, Delete/Backspace removes this node (see the key handler).
+            state.nodeEdit.focusRemove = onRemove;
+            marker.once('popupclose', () => {
+                if (state.nodeEdit.focusRemove === onRemove) state.nodeEdit.focusRemove = null;
+            });
             marker.openPopup();
         } catch (_) { /* a popup that will not open must not break the drag handle */ }
+    }
+
+    // A click on a boundary segment (not a drag): say what it separates, and offer to erase it —
+    // the same act as the eraser tool, without having to find the tool first.
+    function openEdgePopup(edge, latlng) {
+        if (!state.map || !latlng || !edge) return;
+        const plots = Array.isArray(edge.plots) ? edge.plots.filter(i => state.slices[i]) : [];
+        const container = document.createElement('div');
+        container.className = 'reparcel-node-popup';
+        const title = document.createElement('div');
+        title.className = 'reparcel-node-popup__title';
+        const hint = document.createElement('div');
+        hint.className = 'reparcel-node-popup__hint';
+        if (plots.length === 2) {
+            title.textContent = t('reparcellization.modal.edgeBetween', 'Boundary between {{a}} and {{b}}',
+                { a: plotLabel(plots[0]), b: plotLabel(plots[1]) });
+            hint.textContent = t('reparcellization.modal.edgeHint',
+                'Drag it to move this segment. Erasing it joins the two plots; the joined plot keeps the owners of the larger one.');
+        } else {
+            title.textContent = t('reparcellization.modal.edgeOwn', 'Boundary segment');
+            hint.textContent = t('reparcellization.modal.edgeOwnHint', 'Drag it to move this segment.');
+        }
+        container.appendChild(title);
+        container.appendChild(hint);
+        if (plots.length === 2) {
+            const erase = document.createElement('button');
+            erase.type = 'button';
+            erase.className = 'btn btn-danger btn-sm';
+            erase.textContent = t('reparcellization.modal.edgeErase', 'Erase this boundary');
+            erase.addEventListener('click', () => {
+                try { state.map.closePopup(); } catch (_) { }
+                if (mergePlots(plots)) {
+                    setStatus(t('reparcellization.modal.status.edgeErased', 'Boundary erased — the two plots are now one.'), 'info');
+                }
+            });
+            container.appendChild(erase);
+        }
+        try {
+            L.popup({ className: 'reparcel-node-popup-wrap', closeButton: true, autoPan: true })
+                .setLatLng(latlng)
+                .setContent(container)
+                .openOn(state.map);
+        } catch (_) { /* a popup that will not open must not break the editor */ }
     }
 
     // Paint a candidate geometry set without committing it (drag preview).
@@ -2837,52 +3032,13 @@
         });
     }
 
-    // Settle a candidate layout back onto the pool: clip anything outside it, resolve overlaps, and
-    // hand every unclaimed scrap to the plot it borders most. This is what lets an edit be allowed
-    // unconditionally — the land always ends up belonging to something.
-    // `previous` is the layout as it was before the edit, when the caller has it. With it, only the
-    // plots the edit could have disturbed are settled — the global pass is quadratic in the plot
-    // count and ran in full on every drag release. Without it (a cut, which rebuilds the list and
-    // has no index-for-index predecessor), the global pass is still the right answer.
-    function healLayout(geometries, previous) {
-        const heal = window.__plotHeal;
-        if (!heal || typeof heal.healTiling !== 'function' || !state.superParcel || typeof turf === 'undefined') {
-            return geometries;
-        }
-        try {
-            if (Array.isArray(previous) && typeof heal.healLocally === 'function') {
-                const local = heal.healLocally(previous, geometries, state.superParcel, { turf });
-                if (local && !local.fellBack) {
-                    if (local.changed) {
-                        console.debug('[reparcellization] layout healed (scoped)', {
-                            plots: local.scope, of: geometries.length, clipped: local.clipped,
-                            overlaps: local.overlaps, gapsFilled: local.gapsFilled, gapArea: Math.round(local.gapArea)
-                        });
-                    }
-                    return local.geometries;
-                }
-            }
-            const result = heal.healTiling(geometries, state.superParcel, { turf });
-            if (result.changed) {
-                console.debug('[reparcellization] layout healed', {
-                    clipped: result.clipped, overlaps: result.overlaps,
-                    gapsFilled: result.gapsFilled, gapArea: Math.round(result.gapArea)
-                });
-            }
-            return result.geometries;
-        } catch (error) {
-            console.warn('[reparcellization] could not heal the layout; keeping the edit as drawn', error);
-            return geometries;
-        }
-    }
-
     // What removing this node would do, in the plan's own terms. Runs the removal on a COPY and
     // measures it, so the popup cannot describe one thing while the button does another: both go
     // through classifyNodeRemoval, and the numbers come from the edit itself rather than an
     // estimate of it.
     function describeNodeRemoval(node, topology) {
         const topo = window.__plotTopology;
-        const heal = window.__plotHeal;
+        const edit = window.__plotEdit;
         if (!topo || !node) return null;
         const verdict = topo.classifyNodeRemoval(node, topology);
         const before = state.slices.map(slice => slice.geometry);
@@ -2903,12 +3059,10 @@
         if (verdict.kind === 'outline') return { kind: 'outline', moved: 0 };
         const result = topo.removeNode(state.slices, topology, node.id, { dissolveDegenerate: true });
         if (!result.removed) return { kind: 'straighten', moved: 0, refused: true };
-        // Measured on the removal itself, NOT on a healed copy. Healing an 82-plot layout takes
-        // 1.1 s, which is a frozen popup rather than a description — and it would not change the
-        // headline anyway: dropping a vertex hands one plot's triangle to the other, and the heal
-        // only redistributes the slivers that frees.
-        const shift = (heal && typeof heal.areaShift === 'function')
-            ? heal.areaShift(before, result.geometries, { turf }) : { moved: 0, perPlot: [] };
+        // Measured on the removal itself, which is exactly what the button commits: dropping a
+        // vertex hands one plot's triangle to the other.
+        const shift = (edit && typeof edit.areaShift === 'function')
+            ? edit.areaShift(before, result.geometries, { turf }) : { moved: 0, perPlot: [] };
         return { kind: 'straighten', moved: shift.moved, perPlot: shift.perPlot };
     }
 
@@ -2987,7 +3141,7 @@
     }
 
     // Straighten a boundary: drop the vertex from every plot that uses it, so both sides lose the
-    // same bend and stay in step. Healing settles anything that frees.
+    // same bend and stay in step, and the plots still tile the pool.
     function removeNodePerRing(node, topology) {
         const topo = window.__plotTopology;
         const result = topo.removeNode(state.slices, topology, node.id, { dissolveDegenerate: true });
@@ -3012,7 +3166,7 @@
         cuts.forEach(edge => (edge.plots || []).forEach(index => members.add(index)));
         if (members.size < 2) {
             // The boundary has only one plot on it — nothing to merge into. Removing the vertex is
-            // still the right gesture; healing settles whatever it frees.
+            // still the right gesture; the land stays with the plots on either side of the line.
             return removeNodePerRing(node, topology);
         }
 
@@ -3052,6 +3206,7 @@
         });
 
         pushHistory();
+        adoptLayoutForEditing();
         state.slices[keeper].geometry = merged;
         state.slices[keeper].source = 'manual';
         indices.filter(index => index !== keeper)
@@ -3081,15 +3236,24 @@
             return JSON.stringify(slice.geometry || null) !== JSON.stringify(geometry || null);
         });
         if (!changed) return false;
-        // Repair, do not refuse. Any edit can leave the layout momentarily untidy — a removed node
-        // drops a boundary, a drag pushes one plot over another — and the fix is to settle the
-        // land, not to forbid the gesture. Whatever is left unclaimed joins the plot it borders
-        // most; whatever is claimed twice goes to one of them.
-        const settled = healLayout(geometries, state.slices.map(slice => slice.geometry));
+        // The edit owns its result. Moving, inserting or removing a shared node keeps the plots
+        // tiling by itself; a drag across a neighbour's boundary folds a plot, and that is refused
+        // here — the handles go back where they were — rather than repaired.
+        const problem = tilingProblem(state.slices.map(slice => slice.geometry), geometries);
+        if (problem) {
+            setStatus(refusalText(problem), 'warning');
+            try {
+                drawPreview();
+            } finally {
+                renderNodeHandles();
+            }
+            return false;
+        }
         pushHistory();   // the pre-edit layout, captured before the assignment below
+        adoptLayoutForEditing();
         const dissolved = [];
         state.slices.forEach((slice, idx) => {
-            const geometry = settled[idx];
+            const geometry = geometries[idx];
             if (geometry === undefined) return;
             if (!geometry) { dissolved.push(idx); return; }
             slice.geometry = geometry;
@@ -3208,7 +3372,7 @@
         ownerList.className = 'reparcel-owner-popup__list';
 
         // Real owners plus the "Public land" option (land set aside for public use).
-        const assignableOwners = state.ownerShares.concat([getPublicLandOwner()]);
+        const assignableOwners = reparcellizationUiState.assignableOwnerChoices(state.ownerShares, getPublicLandOwner());
         assignableOwners.forEach((owner) => {
             const isAssigned = slice.owners.some(o => o.ownerKey === owner.ownerKey);
             const row = document.createElement('label');
@@ -3494,7 +3658,7 @@
             state.sweepDirLayer.setLatLngs(latlngs);
         } else {
             state.sweepDirLayer = L.polyline(latlngs, {
-                color: '#7A1CAC', weight: 2, dashArray: '4 4', interactive: false
+                color: '#7A1CAC', weight: 2, dashArray: '4 4', interactive: false, pane: 'reparcelTools'
             }).addTo(state.map);
         }
         // bringToFront throws if the path isn't attached to the DOM yet (map not laid
@@ -3520,9 +3684,14 @@
         // Default due north of the centroid → bearing 0 → unchanged vertical cuts.
         state.sweepHandle = L.marker(L.latLng(c[1] + offset, c[0]), {
             draggable: true, keyboard: false, icon: getSweepIcon(), riseOnHover: true,
-            title: t('reparcellization.modal.sweepHandleHint', 'Drag to rotate the parcel lines')
+            title: t('reparcellization.modal.sweepHandleHint', 'Drag to rotate the parcel lines'),
+            pane: 'onMapEditorHandles'
         });
         state.sweepHandle.on('drag', onSweepDrag);
+        // The node handles describe the plots; while the sweep regenerates them every frame they
+        // would point at shapes that no longer exist, so they step aside until the drop.
+        state.sweepHandle.on('dragstart', () => clearNodeHandles());
+        state.sweepHandle.on('dragend', () => { if (state.nodeEdit.active) renderNodeHandles(); });
         state.sweepHandle.addTo(state.map);
         updateSweepDirLine();
     }
@@ -3595,16 +3764,79 @@
         }
     }
 
+    function sliceIsUnassigned(slice) {
+        return !!slice && !(Array.isArray(slice.owners) && slice.owners.length) && !slice.ownerKey;
+    }
+
+    // Plots nobody owns yet were all one grey, so a fresh cut looked like nothing happened. They
+    // cycle through a few neutral tints from the stylesheet (on-map-reparcellization.css); pieces
+    // of one cut sit next to each other in the list, so they always differ.
+    function unassignedFill(index) {
+        const n = (Math.abs(index) % 4) + 1;
+        try {
+            const value = getComputedStyle(document.documentElement)
+                .getPropertyValue(`--reparcel-unassigned-fill-${n}`).trim();
+            if (value) return value;
+        } catch (_) { }
+        return '#cccccc';
+    }
+
+    function sliceFillColor(slice, index) {
+        if (sliceIsUnassigned(slice)) return unassignedFill(index);
+        return slice.color || '#888';
+    }
+
     // Base (un-highlighted) Leaflet style for a plot, matching drawPreview's style fn.
-    function sliceBaseStyle(slice) {
+    function sliceBaseStyle(slice, index) {
         const isMulti = Array.isArray(slice.owners) && slice.owners.length > 1;
         return {
             color: isMulti ? '#000' : '#333',
             weight: isMulti ? 2 : 1,
             fillOpacity: 0.55,
-            fillColor: slice.color || '#888',
+            fillColor: sliceFillColor(slice, index),
             dashArray: isMulti ? '6 3' : null
         };
+    }
+
+    // The label's radius in metres at the current zoom: the 22 px badge plus a little air.
+    function plotLabelRadiusM() {
+        const zoom = state.map?.getZoom?.();
+        const lat = state.map?.getCenter?.()?.lat;
+        if (!(typeof zoom === 'number' && Number.isFinite(zoom) && typeof lat === 'number' && Number.isFinite(lat))) return 1;
+        return 14 * 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom);
+    }
+
+    function clearPlotNumbers() {
+        if (state.plotNumberLayer) {
+            try { state.plotNumberLayer.remove(); } catch (_) { }
+            state.plotNumberLayer = null;
+        }
+        if (state.plotNumberZoomHandler && state.map) state.map.off('zoomend', state.plotNumberZoomHandler);
+        state.plotNumberZoomHandler = null;
+    }
+
+    // The New plots list numbers its rows; the same numbers on the map say which row is which plot.
+    // Each number sits in the clearest spot of its plot (reparcel-label-point.js): away from the
+    // edges and nodes, then off the faint old-parcel and building outlines. How much room the badge
+    // needs depends on the zoom, so the numbers move again after a zoom.
+    function drawPlotNumbers() {
+        clearPlotNumbers();
+        if (!state.map || !state.slices.length || state.plotsTab === 'old') return;
+        const guides = inputParcelFeatures().concat(collectAppliedBuildingFootprints()).map(feature => feature.geometry).filter(Boolean);
+        const radiusM = plotLabelRadiusM();
+        const markers = state.slices.map((slice, idx) => {
+            const point = window.ReparcelLabelPoint.labelPoint(slice.geometry, { guides, radiusM });
+            if (!point) return null;
+            return L.marker([point[1], point[0]], {
+                pane: 'reparcelPlots',
+                interactive: false,
+                keyboard: false,
+                icon: L.divIcon({ className: 'reparcel-plot-number', html: String(idx + 1), iconSize: [22, 22] })
+            });
+        }).filter(Boolean);
+        state.plotNumberLayer = L.layerGroup(markers).addTo(state.map);
+        state.plotNumberZoomHandler = () => drawPlotNumbers();
+        state.map.on('zoomend', state.plotNumberZoomHandler);
     }
 
     // Highlight (or restore) every visual piece of a plot when its legend row is
@@ -3619,7 +3851,7 @@
                     layer.setStyle({ color: '#111', weight: 4, fillOpacity: 0.8, dashArray: null });
                     if (typeof layer.bringToFront === 'function') layer.bringToFront();
                 } else {
-                    layer.setStyle(sliceBaseStyle(state.slices[sliceIndex] || {}));
+                    layer.setStyle(sliceBaseStyle(state.slices[sliceIndex] || {}, sliceIndex));
                 }
             }
             layerIndex++;
@@ -3658,6 +3890,7 @@
             { type: 'FeatureCollection', features: footprints },
             {
                 interactive: false,
+                pane: 'reparcelTools',
                 style: {
                     color: '#b91c1c',
                     weight: 2,
@@ -3684,6 +3917,7 @@
         if (!features.length) return;
         const showing = state.plotsTab === 'old';
         state.inputLayer = L.geoJSON({ type: 'FeatureCollection', features }, {
+            pane: 'reparcelPlots',
             style: showing
                 ? { color: '#92400e', weight: 2, fillColor: '#fde68a', fillOpacity: 0.45 }
                 : { color: '#9ca3af', weight: 1, dashArray: '4,4', fillOpacity: 0.06, fillColor: '#6b7280' },
@@ -3719,7 +3953,7 @@
             // selection — nothing here is editable, and offering the affordance would lie.
             state.previewLayer = L.geoJSON(
                 { type: 'FeatureCollection', features: state.slices.map(slice => ({ type: 'Feature', properties: {}, geometry: slice.geometry })) },
-                { style: { color: '#6b7280', weight: 1, opacity: 0.5, fillOpacity: 0.05, fillColor: '#6b7280' }, interactive: false }
+                { style: { color: '#6b7280', weight: 1, opacity: 0.5, fillOpacity: 0.05, fillColor: '#6b7280' }, interactive: false, pane: 'reparcelPlots' }
             ).addTo(state.map);
         } else if (state.slices.length) {
             const collection = {
@@ -3728,7 +3962,7 @@
                     type: 'Feature',
                     properties: {
                         ownerKey: slice.ownerKey,
-                        color: slice.color,
+                        color: sliceFillColor(slice, idx),
                         displayName: ownerDisplayName(slice.displayName),
                         percent: slice.percent,
                         sliceIndex: idx,
@@ -3755,6 +3989,7 @@
                 };
             };
             state.previewLayer = L.geoJSON(collection, {
+                pane: 'reparcelPlots',
                 style: feature => {
                     const props = feature.properties || {};
                     const selected = state.selectedSliceIndex === props.sliceIndex;
@@ -3799,6 +4034,7 @@
         // moved, so it must not look like the plot boundaries that can. Drawn after the plots so it
         // is never buried under a fill.
         state.boundaryLayer = L.geoJSON(state.superParcel, {
+            pane: 'reparcelTools',
             style: {
                 color: '#dc2626',
                 weight: 4,
@@ -3808,14 +4044,16 @@
             interactive: false
         }).addTo(state.map);
 
-        if (!state.hasFitBounds && state.boundaryLayer) {
-            try {
-                state.map.fitBounds(state.boundaryLayer.getBounds(), { padding: [20, 20] });
-                state.hasFitBounds = true;
-            } catch (err) {
-                console.warn('Failed to fit bounds for reparcellization preview', err);
+        if (!state.hasFitBounds && state.superParcel) {
+            if (state.session?.fitFeature) state.session.fitFeature(state.superParcel, { maxZoom: 21 });
+            else if (state.boundaryLayer) {
+                try { state.map.fitBounds(state.boundaryLayer.getBounds(), { padding: [20, 20] }); }
+                catch (err) { console.warn('Failed to fit bounds for reparcellization preview', err); }
             }
+            state.hasFitBounds = true;
         }
+
+        drawPlotNumbers();
 
         // Building-footprint guide on top of the plots (outlines guide the layout).
         drawBuildingFootprints();
@@ -3888,6 +4126,96 @@
                     : []
             }))
         };
+    }
+
+    // ── Ownership and approval ───────────────────────────────────────────
+    // Who owns which parcel (an uploaded rights file), the rule that passes the proposal and the lens
+    // that attests owners. Set here while designing, so a readjustment is created ready for owners to
+    // accept. The form is the editor's Approval tab (proposals/approval-setup.js).
+
+    // The plan against its scheme's distribution rules, one line each, under the approval row.
+    function renderRegimeCheck(check) {
+        const list = state.approvalRowEl?.querySelector('[data-reparcel-regime-check]');
+        if (!list) return;
+        const lines = check && window.ProposalApprovalText
+            ? window.ProposalApprovalText.checkLines(check, t, key => state.ownerShares.find(owner => owner.ownerKey === key)?.displayName || key) : [];
+        list.hidden = !lines.length;
+        list.innerHTML = check ? check.rules.map((rule, index) => `<li data-regime-rule="${rule.kind}${rule.per ? `-${rule.per}` : ''}" data-state="${rule.ok ? 'ok' : 'warn'}">${escapeHtml(lines[index])}</li>`).join('') : '';
+    }
+
+    function updateApprovalRow() {
+        const row = state.approvalRowEl;
+        const setup = window.ProposalApprovalSetup;
+        if (!row || !setup) return;
+        row.hidden = !!state.sitePool;
+        row.querySelector('[data-reparcel-approval-summary]').textContent = setup.summaryText(state.approvalConfig, state.approvalLens);
+        row.querySelector('[data-reparcel-approval-setup]').textContent = state.approvalConfig?.rights
+            ? t('proposalDrafts.approval.change', 'Change…')
+            : t('proposalDrafts.approval.setUp', 'Set up…');
+    }
+
+    function createDialogBehind() {
+        return !!document.querySelector('.create-proposal-modal');
+    }
+
+    function approvalCadastreIds() {
+        const ids = (state.selection?.ids || []).map(String);
+        return [...new Set(ids.map(id => state.cadastreIdsByLiveParcel.get(id) || cadastralIdentityForLiveParcel(id, state.selection)).filter(Boolean).map(String))];
+    }
+
+    function openApprovalSetup() {
+        window.ProposalApprovalSetup?.openDialog({
+            approvalConfig: state.approvalConfig,
+            lens: state.approvalLens,
+            cadastreParcelIds: approvalCadastreIds(),
+            onApply: setup => { applyApprovalSetup(setup).catch(error => console.error('[reparcellization] approval setup failed', error)); }
+        });
+    }
+
+    // The rights file says who the owners are, so applying it re-derives them. An automatic layout
+    // is re-split for the new owners; hand-drawn plots keep their shape, and a plot whose owner is
+    // no longer one of them goes back to unassigned for the author to reassign.
+    async function applyApprovalSetup(setup) {
+        state.approvalConfig = setup.approvalConfig;
+        state.approvalLens = setup.lens;
+        // The create dialog (when one is behind this editor) and the design draft carry the same
+        // setup (dialog-create.js, create.js). Without a dialog nothing is left pending for the next.
+        if (createDialogBehind()) {
+            window.pendingProposalApprovalSetup = { approvalConfig: setup.approvalConfig, lens: setup.lens };
+            if (typeof mountReparcellizationApprovalRow === 'function') mountReparcellizationApprovalRow(document.querySelector('.create-proposal-modal'));
+        }
+        const draft = window.getActiveProposalDesignDraft?.();
+        if (draft && window.proposalDraftStore?.getDraft?.(draft.id)) {
+            window.proposalDraftStore.updateDraft(draft.id, { fields: { approvalConfig: setup.approvalConfig, lens: setup.lens } }, { coalesceKey: 'reparcel-approval' });
+        }
+        const keysOf = shares => shares.filter(entry => !isNoOwnerEntry(entry)).map(entry => entry.ownerKey).sort().join('|');
+        const before = keysOf(state.ownerShares);
+        state.ownerShares = await buildOwnerShares(state.selection);
+        const changed = keysOf(state.ownerShares) !== before;
+        if (changed) {
+            if (state.algorithm === 'sweep-line') {
+                state.slices = computeSweepSlices();
+            } else {
+                const known = new Set(state.ownerShares.map(entry => entry.ownerKey));
+                state.slices = state.slices.map(slice => {
+                    const owners = Array.isArray(slice.owners) ? slice.owners : [];
+                    if (!owners.length || owners.every(owner => known.has(owner.ownerKey))) return slice;
+                    return createUnassignedPlot(slice.geometry, slice.source);
+                });
+            }
+            // The undo history describes owners that no longer exist.
+            if (state.historyCtl) state.historyCtl.clear();
+        }
+        updateSubtitleWithOwners(state.ownerShares.filter(entry => !isNoOwnerEntry(entry)).length);
+        updateLegend(state.ownerShares);
+        drawPreview();
+        updateCommitState();
+        if (state.nodeEdit.active) renderNodeHandles();
+        updateApprovalRow();
+        setStatus(changed
+            ? t('reparcellization.modal.status.ownersFromRights', 'The owners now come from the rights file: {{count}} owner(s). Check each plot\'s owners.', {
+                count: state.ownerShares.filter(entry => !isNoOwnerEntry(entry)).length })
+            : t('reparcellization.modal.status.approvalSaved', 'Ownership and approval saved.'), 'info');
     }
 
     function persistResult() {
@@ -4195,7 +4523,11 @@
         // Contribution percent is by value when value data is meaningful,
         // otherwise by area. poolUnitValue (€/m²) lets us value redrawn plots
         // at the pool average, so owners who pooled pricier land get more area.
-        const useValue = totalValue > 0;
+        // A scheme that distributes by area (approval-regimes.js) keeps it by area. Looked up here,
+        // not through a helper: readjustment-owner-identity.test.js runs this function on its own.
+        const scheme = state.approvalConfig?.regime;
+        const schemeBasis = scheme ? window.ProposalApprovalRegimes?.get(scheme.id, scheme.version)?.allocation?.basis : null;
+        const useValue = totalValue > 0 && schemeBasis !== 'area';
         state.totalValue = totalValue;
         state.poolUnitValue = useValue && totalArea > 0 ? totalValue / totalArea : 0;
         state.contributionBasis = useValue ? 'value' : 'area';
@@ -4324,14 +4656,26 @@
             setStatus(t('reparcellization.modal.status.amendHint',
                 'Keep the existing plots and owners. Carve a shared courtyard or edit the boundaries.'), 'info');
         } else if (state.algorithm === 'manual') {
-            // Manual: blank slate. Discard any sweep-line result and start from the
-            // undivided superparcel as a single unassigned plot to draw/split on.
-            state.slices = [createUnassignedPlot(state.superParcel.geometry, 'base')];
-            setStatus(
-                t('reparcellization.modal.status.manualHint', 'Draw plots on the map, then assign each to an owner.'),
-                'info',
-                'reparcellization.modal.status.manualHint'
-            );
+            const carried = state.carrySlices;
+            state.carrySlices = null;
+            if (Array.isArray(carried) && carried.length) {
+                // Continue from the layout that was on the map (see the algorithm switch).
+                state.slices = carried;
+                setStatus(
+                    t('reparcellization.modal.status.manualFromLayout',
+                        'Drawing freely from the current layout. Drag nodes or whole boundary segments, cut with the line tool, or click a boundary to erase it.'),
+                    'info',
+                    'reparcellization.modal.status.manualFromLayout'
+                );
+            } else {
+                // Nothing to continue from: the undivided pool as one unassigned plot.
+                state.slices = [createUnassignedPlot(state.superParcel.geometry, 'base')];
+                setStatus(
+                    t('reparcellization.modal.status.manualHint', 'Draw plots on the map, then assign each to an owner.'),
+                    'info',
+                    'reparcellization.modal.status.manualHint'
+                );
+            }
         } else {
             setStatus(
                 t('reparcellization.modal.status.algorithmUnavailable', 'Selected algorithm is not available yet.'),
@@ -4532,7 +4876,11 @@
             : null;
         let planPool = null;
         state.sitePool = null;
-        state.approvalConfig = options.approvalConfig || window.getActiveProposalDesignDraft?.()?.fields?.approvalConfig || null;
+        const pendingSetup = createDialogBehind() ? window.pendingProposalApprovalSetup : null;
+        state.approvalConfig = options.approvalConfig || pendingSetup?.approvalConfig
+            || window.getActiveProposalDesignDraft?.()?.fields?.approvalConfig || null;
+        state.approvalLens = options.lens || pendingSetup?.lens
+            || window.getActiveProposalDesignDraft?.()?.fields?.lens || [];
         const pendingPlan = window.pendingReparcellizationPlan || {};
         state.savedOwnerShares = JSON.parse(JSON.stringify(pendingPlan.ownerShares || []));
         state.savedLedgerMetadata = Object.fromEntries(['contributionBasis', 'totalValue', 'poolUnitValue']
@@ -4694,14 +5042,25 @@
             state.algorithm = 'manual';
         }
         state.totalArea = computeFeatureArea(superParcel);
-        buildModalStructure();
-        initMap();
+        const session = buildModalStructure();
+        if (!session || !initMap()) {
+            session?.close?.();
+            state.session = null;
+            state.modal = null;
+            state.map = null;
+            return false;
+        }
         await refreshPreview();
+        updateApprovalRow();
         // Manual IS the node/edge system — there are not two manual modes, one with handles and
         // one without. Draw-plot and split-with-line are tools used inside it.
-        if (state.algorithm === 'manual' || state.algorithm === 'amend') toggleNodeEditing(true);
+        // The handles are the editor: they are on from the start in every layout, so a boundary
+        // can be grabbed without first finding the right tool.
+        if (EDITABLE_ALGORITHMS.includes(state.algorithm)) toggleNodeEditing(true);
         // Baseline for "did anything change?" — taken AFTER the opening layout is generated, so
         // simply opening and closing is never treated as unsaved work.
+        state.session?.fitFeature?.(state.superParcel, { maxZoom: 21 });
+        state.hasFitBounds = true;
         state.openSignature = layoutSignature();
         if (state.historyCtl) state.historyCtl.clear();
         updateUndoAffordance();

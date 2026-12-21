@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "1150",
+      "appCityId": "ouahigouya",
+      "cityName": "Ouahigouya",
+      "qualificationCityName": "Ouahigouya",
+      "cityId": "wup2025:1150",
+      "countryCode": "BF",
+      "country": "Burkina Faso",
+      "sourceId": "bf-dgi-sif-cadastrebf-plan-cadastre-parcelles",
+      "appCenterLatLon": [
+        13.5638530644145,
+        -2.41591710525521
+      ],
+      "wupPointLatLon": [
+        13.5638530644145,
+        -2.41591710525521
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "501ac8152a82e4a80d7216913b5a48ad95c20104f2f6a790170b0626d198db5c",
+        "evidenceOriginalSha256": "501ac8152a82e4a80d7216913b5a48ad95c20104f2f6a790170b0626d198db5c",
+        "evidenceExportSha256": "501ac8152a82e4a80d7216913b5a48ad95c20104f2f6a790170b0626d198db5c"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "8e2e2b4e0d2f369d931d8af92a7310fb2a1ca113cf1b97926466742911fb259f",
+        "evidenceExportSha256": "6baece59dbbc33e6ce2acb9df7b61b9b199313707768380e082e6ce279203a25",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "501ac8152a82e4a80d7216913b5a48ad95c20104f2f6a790170b0626d198db5c",
+          "cacheSha256": "43a1bcab898cf687226b4b31f8c2ca0736561fc90d78427dcbc42f2f632d017f",
+          "qualificationSha256": "8e2e2b4e0d2f369d931d8af92a7310fb2a1ca113cf1b97926466742911fb259f"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "bf-dgi-sif-cadastrebf-plan-cadastre-parcelles/icad/10-2901-00-0017-015-0007",
+          "bf-dgi-sif-cadastrebf-plan-cadastre-parcelles/icad/10-2901-00-0017-015-0002",
+          "bf-dgi-sif-cadastrebf-plan-cadastre-parcelles/icad/10-2901-00-0017-015-0011"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "200108265c3c1603bb6e6a5c282736be4bcb7e78a84745544c6eb8c5ad373c7f",
+        "evidenceExportSha256": "330376a61a8091f1d63ba3d3054404aa56a856e467b18f8fe1f330b678ac5e75",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32630",
+        "inputSha256": "43a1bcab898cf687226b4b31f8c2ca0736561fc90d78427dcbc42f2f632d017f",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "43a1bcab898cf687226b4b31f8c2ca0736561fc90d78427dcbc42f2f632d017f",
+        "evidenceOriginalSha256": "43a1bcab898cf687226b4b31f8c2ca0736561fc90d78427dcbc42f2f632d017f",
+        "evidenceExportSha256": "43a1bcab898cf687226b4b31f8c2ca0736561fc90d78427dcbc42f2f632d017f",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-1150-38b8a92a22ab/1150/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-1150-38b8a92a22ab/1150/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-1150-38b8a92a22ab/1150/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-1150-38b8a92a22ab/1150/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-1150-38b8a92a22ab/1150/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-1150-38b8a92a22ab/1150/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "330376a61a8091f1d63ba3d3054404aa56a856e467b18f8fe1f330b678ac5e75",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "43a1bcab898cf687226b4b31f8c2ca0736561fc90d78427dcbc42f2f632d017f",
+        "metricCrs": "EPSG:32630",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "bf-dgi-sif-cadastrebf-plan-cadastre-parcelles",
+        "adapter": "wfs",
+        "endpoint": "https://sif.bf/geoserver/wfs",
+        "idField": "icad",
+        "idFields": null,
+        "idPrefix": "bf-dgi-sif-cadastrebf-plan-cadastre-parcelles/icad/",
+        "metricSrid": 32630,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": "cadastrebf:plan_cadastre_parcelles",
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": false,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

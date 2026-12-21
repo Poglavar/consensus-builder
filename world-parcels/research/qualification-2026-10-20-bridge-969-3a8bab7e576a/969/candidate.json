@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "969",
+    "name": "Kakamega",
+    "country": "Kenya",
+    "countryCode": "KE",
+    "iso3": "KEN",
+    "locId": 404,
+    "point": [
+      34.7488417467106,
+      0.287014404891848
+    ],
+    "currency": {
+      "locale": "en-KE",
+      "code": "KES"
+    }
+  },
+  "descriptor": {
+    "id": "ke-kakamega-arcgis-kml-old-town-parcels",
+    "adapter": "geojson-snapshot",
+    "snapshotFormat": "kmz-kml",
+    "endpoint": "https://www.arcgis.com/sharing/rest/content/items/b739b11826f74ea6b12edce54e7d718c/data",
+    "idPrefix": "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-",
+    "idField": "OBJECTID_1",
+    "idFields": [
+      "OBJECTID_1"
+    ],
+    "outFields": [
+      "OBJECTID_1"
+    ],
+    "kmlMember": "doc.kml",
+    "name": "Kakamega Old Town publisher parcel KMZ",
+    "countryCode": "KE",
+    "cityIds": [
+      "969"
+    ],
+    "metricSrid": 32636,
+    "sourceCrs": "EPSG:4326",
+    "returnsWGS84": true,
+    "bbox": [
+      34.74297095974524,
+      0.2669824048698758,
+      34.77233283873804,
+      0.2974471361643718
+    ],
+    "expectedSnapshotSha256": "d068689ed71f7c666393c2d9ac97b23dd598c69a71769c84de813344b8ad88a9",
+    "expectedSnapshotFeatures": 2245,
+    "maxSnapshotBytes": 1000000,
+    "maxDecompressedBytes": 8000000,
+    "maxSnapshotPoints": 200000,
+    "maxSnapshotFeatures": 3000,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "maxConcurrentQueries": 1,
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true
+    },
+    "defaultForCity": false,
+    "dataVersion": "Static item modified 2023-04-05; SHA-256 d068689ed71f7c666393c2d9ac97b23dd598c69a71769c84de813344b8ad88a9",
+    "scope": "Bounded Old Town/Kakamega Municipality parcel snapshot. No complete-city, complete-county or current legal-cadastre claim.",
+    "licenceNote": "No explicit parcel reuse grant in observed publisher metadata; permission, cadastral custody and attribution requirements remain second-pass follow-ups.",
+    "licenceUrl": "https://www.arcgis.com/sharing/rest/content/items/b739b11826f74ea6b12edce54e7d718c?f=json",
+    "catalogueUrl": "https://www.arcgis.com/sharing/rest/content/items/a9350fe62a46410c9c907fae594650be?f=json",
+    "attribution": "Public ArcGIS Kakamega Parcels publisher (account Ombuitau), linked parcels KML, 2023. Government cadastral custody unverified."
+  },
+  "sourceClassification": {
+    "isParcel": true,
+    "kind": "cadastral-parcels",
+    "evidence": [
+      "evidence/app-metadata.json",
+      "evidence/parcel-metadata.json",
+      "evidence/publisher-linkage.json"
+    ],
+    "reason": "Publisher directly describes town land parcel information and county town land parcels; public app links webmap to this fixed parcel export with systematic native OBJECTID_1 polygons. No evidence of sales listings, development-only proposals or a planning overlay. Legal custodian binding remains unverified."
+  },
+  "sampleIds": [
+    "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-1380",
+    "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-1361",
+    "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-1573",
+    "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-9",
+    "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-11"
+  ],
+  "absentId": "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-999999999",
+  "metricEpsg": 32636,
+  "cellSizeDegrees": 0.001,
+  "inputBinding": {
+    "cityIdentitySha256": "2b9b44ca648650a813147e20e9ef282b3f6c91e04377f92cdb62c7e12e65a9aa",
+    "receiptCanonicalSha256": "527798e40fad4c5e0140bcddce3e2c794ecaa7a8bd390a7951574e8724489820",
+    "sourceId": "ke-kakamega-arcgis-kml-old-town-parcels",
+    "endpoint": "https://www.arcgis.com/sharing/rest/content/items/b739b11826f74ea6b12edce54e7d718c/data"
+  },
+  "evidenceFiles": [
+    "evidence/app-metadata.json",
+    "evidence/app-data.json",
+    "evidence/webmap-data.json",
+    "evidence/parcel-metadata.json",
+    "evidence/publisher-linkage.json",
+    "evidence/source-requests.json",
+    "evidence/source-audit.json",
+    "evidence/source-safe-snapshot.geojson",
+    "evidence/bounded-point-response.geojson",
+    "evidence/currency-evidence.json"
+  ],
+  "followUps": [
+    "Verify original survey/native CRS, wire axes, datum transformation and independent positional alignment; KML convention alone establishes output axes, not survey accuracy. No alignmentEvidence input or successful alignment claimed.",
+    "Retain and assess the known source 1573 ring self-intersection unchanged; source contains one shell with 146 holes, not 147 separate parcels.",
+    "Government cadastral custody, explicit reuse licence and attribution requirements are unverified; no contact performed.",
+    "Source item modified April 2023, app modified October 2023; neither proves current legal validity or refresh continuity.",
+    "Old Town footprint is a bounded subarea; completeness, wider overlaps, historical semantics and source-to-city legal binding require second pass."
+  ]
+}

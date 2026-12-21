@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "4158",
+      "appCityId": "nzagi",
+      "cityName": "Nzagi",
+      "qualificationCityName": "Nzagi",
+      "cityId": "wup2025:4158",
+      "countryCode": "AO",
+      "country": "Angola",
+      "sourceId": "ao-agt-lunda-norte-agt-layer-0",
+      "appCenterLatLon": [
+        -7.68899761064913,
+        21.364067681208
+      ],
+      "wupPointLatLon": [
+        -7.68899761064913,
+        21.364067681208
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "4c9a83d2315aa74a44dd73d97da676f5b1eaef09e9968a9a710701349323120a",
+        "evidenceOriginalSha256": "4c9a83d2315aa74a44dd73d97da676f5b1eaef09e9968a9a710701349323120a",
+        "evidenceExportSha256": "4c9a83d2315aa74a44dd73d97da676f5b1eaef09e9968a9a710701349323120a"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "61db3abc6a9ad36515ff707d48891fc6e2bdbe48170b5d496f4ebeed2e428fe9",
+        "evidenceExportSha256": "9fb9fd069e8067e4360b496d3a1e5fd14ab22dd40d6784789fd6a55527fe8163",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": true,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "4c9a83d2315aa74a44dd73d97da676f5b1eaef09e9968a9a710701349323120a",
+          "cacheSha256": "8d4002543090e9a97de1c1179040199442ed2f4d483ddbefb3e6cb2e0f478c6c",
+          "qualificationSha256": "61db3abc6a9ad36515ff707d48891fc6e2bdbe48170b5d496f4ebeed2e428fe9"
+        },
+        "featureCount": 3,
+        "sampleIds": [
+          "AO-LUNDA-NORTE-AGT-10075e8c470969b4b9c4ff1e613456a9487a",
+          "AO-LUNDA-NORTE-AGT-1007a53330ef28770b6893d047a59f6229de",
+          "AO-LUNDA-NORTE-AGT-1007013e7053340d9230738693171d3be046"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "48a082fa2f3771fbd7b8f982f1421540f486e8e5b3fbebb489d109259450b9b7",
+        "evidenceExportSha256": "519ef55b0c17c83a0513f97f04f12367379e139afe5d123e8d6f09ddeb61bca8",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32734",
+        "inputSha256": "8d4002543090e9a97de1c1179040199442ed2f4d483ddbefb3e6cb2e0f478c6c",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "8d4002543090e9a97de1c1179040199442ed2f4d483ddbefb3e6cb2e0f478c6c",
+        "evidenceOriginalSha256": "8d4002543090e9a97de1c1179040199442ed2f4d483ddbefb3e6cb2e0f478c6c",
+        "evidenceExportSha256": "8d4002543090e9a97de1c1179040199442ed2f4d483ddbefb3e6cb2e0f478c6c",
+        "featureCount": 3
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-4158-a219abf88980/4158/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-4158-a219abf88980/4158/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-4158-a219abf88980/4158/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-4158-a219abf88980/4158/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-4158-a219abf88980/4158/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-4158-a219abf88980/4158/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "519ef55b0c17c83a0513f97f04f12367379e139afe5d123e8d6f09ddeb61bca8",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "8d4002543090e9a97de1c1179040199442ed2f4d483ddbefb3e6cb2e0f478c6c",
+        "metricCrs": "EPSG:32734",
+        "featureCount": 3,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": true,
+        "invalidCount": 0,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "ao-agt-lunda-norte-agt-layer-0",
+        "adapter": "arcgis",
+        "endpoint": "https://services-eu1.arcgis.com/7r9gTPdSG9MPi1LZ/arcgis/rest/services/Lunda_Norte_AGT_gdb/FeatureServer/0",
+        "idField": "ID_GGPEN",
+        "idFields": null,
+        "idPrefix": "AO-LUNDA-NORTE-AGT-",
+        "metricSrid": 32734,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": "object-ids",
+          "idsQueryMode": "object-ids",
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": "geojson",
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "existing_catalog_default",
+          "defaultForCity": true
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

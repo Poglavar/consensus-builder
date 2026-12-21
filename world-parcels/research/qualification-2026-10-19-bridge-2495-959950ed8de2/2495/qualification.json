@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "2495",
+  "cityName": "Thika",
+  "sourceId": "ke-jkuat-thika-rim-block20-ngoigwa",
+  "candidateSha256": "4353487d83f318770b748d58d8c7fbf2d5de0788494a2b8935add66c430c8f06",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 3
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 3,
+      "returnedCount": 3
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 3
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "981a2a62023e39dfe2534061177798ae95c78ba6f387c644098c3f5359a64a29",
+      "featureCount": 3,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32737",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "schemaVersion": 1,
+      "passed": true,
+      "sourceId": "ke-jkuat-thika-rim-block20-ngoigwa",
+      "cityCode": "2495",
+      "contractSha256": "ee5ce6c50184956e1844b063d4065e5f9b25cdf65929fb165025bc7e0562b504",
+      "evidenceSha256": "84c1b8aabf16690f35d3dbd392267d5143ea815dccbee91de472755b7971c195",
+      "metadataSha256": "48163d3f57fa17491a1224cd0d857315f71b6ac5d7b1bd3820374796d5094189",
+      "nativeSha256": "b39389873eadf51c0e751de38b12f25141505e11f1e2afd8c827b13a2fc3f742",
+      "cacheSha256": "981a2a62023e39dfe2534061177798ae95c78ba6f387c644098c3f5359a64a29",
+      "nativeCrs": "EPSG:3857",
+      "nativeAxisOrder": "east-north",
+      "outputCrs": "EPSG:4326",
+      "coordinateOperation": "Inverse of Popular Visualisation Pseudo-Mercator + axis order change (2D)",
+      "operationPipeline": "proj=pipeline step inv proj=webmerc lat_0=0 lon_0=0 x_0=0 y_0=0 ellps=WGS84 step proj=unitconvert xy_in=rad xy_out=deg",
+      "operationAccuracyM": 0,
+      "bestOperationAvailable": true,
+      "ballparkAllowed": false,
+      "toleranceM": 0.25,
+      "maxVertexDifferenceM": 1.466552501658096e-9,
+      "featureCount": 3,
+      "samples": [
+        {
+          "parcelId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-97",
+          "nativeVertexCount": 5,
+          "adapterVertexCount": 5,
+          "maxVertexDifferenceM": 1.466552501658096e-9,
+          "maxBoundaryDifferenceM": 1.441795075627096e-9
+        },
+        {
+          "parcelId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-98",
+          "nativeVertexCount": 5,
+          "adapterVertexCount": 5,
+          "maxVertexDifferenceM": 1.466552501658096e-9,
+          "maxBoundaryDifferenceM": 1.3451485890817542e-9
+        },
+        {
+          "parcelId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-100",
+          "nativeVertexCount": 6,
+          "adapterVertexCount": 6,
+          "maxVertexDifferenceM": 1.1247693879613309e-9,
+          "maxBoundaryDifferenceM": 9.378649593156126e-10
+        }
+      ],
+      "maxBoundaryDifferenceM": 1.441795075627096e-9,
+      "boundaryComparison": "Bidirectional boundary Hausdorff distance in a local WGS84 azimuthal equidistant frame; no clipping, simplification, repair or fitted displacement.",
+      "operationChoiceUnresolved": false,
+      "sourceGeometryChanged": false,
+      "fittedOffsetApplied": false,
+      "sourceGeoreferencing": "unverified",
+      "limitations": [
+        "CRS handling is checked independently; source survey accuracy and basemap accuracy are not established.",
+        "WGS84 is an ensemble: no observation epoch is inferred from an EPSG code."
+      ],
+      "reportFile": "alignment-report.json"
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "alignmentReport": "alignment-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "981a2a62023e39dfe2534061177798ae95c78ba6f387c644098c3f5359a64a29",
+  "featureCount": 3,
+  "sampleIds": [
+    "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-97",
+    "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-98",
+    "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-100"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 2,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "www.arcgis.com",
+      "method": "GET",
+      "startedAt": "2026-10-19T22:51:03.407Z",
+      "queryHash": "4c69ff2efa1b3fc9b956d1af9d53183619b7693342e0fec5910e46ed92f18f7e",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 257
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "www.arcgis.com",
+      "method": "GET",
+      "startedAt": "2026-10-19T22:51:03.828Z",
+      "queryHash": "4c69ff2efa1b3fc9b956d1af9d53183619b7693342e0fec5910e46ed92f18f7e",
+      "safeParamNames": [],
+      "httpStatus": 200,
+      "elapsedMs": 154
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

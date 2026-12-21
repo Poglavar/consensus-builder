@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "inputSha256": "8c809a4dd4bee53bdae35d201d7411221bfdf92960ca23e2b00b1b5bc6cb44c3",
+  "sourceCrs": "EPSG:4326",
+  "metricCrs": "EPSG:32735",
+  "method": "Shapely/GEOS validity, equality and STRtree candidate-pair intersections after pyproj transform; source geometry is never repaired, clipped or unioned.",
+  "featureCount": 2,
+  "validFeatureCount": 2,
+  "perFeature": [
+    {
+      "id": "N383T0IQ000000000097000000",
+      "geometrySha256": "68ebb547c31314ff35b8ce79d010ca2cd966a3b75ecfdf70de122fe4e7dd111a",
+      "boundsMetric": {
+        "minX": 359246.9638761041,
+        "minY": 7139890.551776417,
+        "maxX": 363095.4075566387,
+        "maxY": 7149314.210173624,
+        "widthM": 3848.443680534605,
+        "heightM": 9423.658397207037,
+        "aspectRatio": 2.448693336704346
+      },
+      "areaM2": 911760.9123574309,
+      "invalidReasons": []
+    },
+    {
+      "id": "N383T0JO000000000302000001",
+      "geometrySha256": "a2dc53211cc1fe6d5567468969ebb9dba3d10ff2dbfeb5a26b34881b44601095",
+      "boundsMetric": {
+        "minX": 336480.26012238,
+        "minY": 7114132.223685024,
+        "maxX": 379394.99142902525,
+        "maxY": 7157913.738939825,
+        "widthM": 42914.73130664526,
+        "heightM": 43781.51525480114,
+        "aspectRatio": 1.0201978183659666
+      },
+      "areaM2": 777852725.5348012,
+      "invalidReasons": []
+    }
+  ],
+  "invalidCount": 0,
+  "invalid": [],
+  "duplicateIdCount": 0,
+  "duplicateIds": [],
+  "conflictingSameIdGeometryCount": 0,
+  "conflictingSameIdGeometry": [],
+  "exactGeometryDuplicateCount": 0,
+  "exactGeometryDuplicates": [],
+  "overlapThresholdM2": 0.01,
+  "overlapPairCount": 0,
+  "totalMaterialOverlapM2": 0,
+  "maxMaterialOverlapM2": 0,
+  "maxOverlapFractionOfSmaller": 0,
+  "overlaps": [],
+  "subthresholdPositiveIntersectionPairCount": 0,
+  "subthresholdPositiveIntersectionTotalM2": 0,
+  "subthresholdPositiveIntersections": [],
+  "operationErrorCount": 0,
+  "operationErrors": [],
+  "geometryChangedOrRepaired": false,
+  "geometryPass": true
+}

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "4728",
+    "id": "embalenhle",
+    "name": "eMbalenhle",
+    "country": "South Africa",
+    "countryCode": "ZA",
+    "countryIso3": "ZAF",
+    "locId": 710,
+    "point": [
+      29.0792274481313,
+      -26.5505380330907
+    ],
+    "population2025": 146921,
+    "currency": {
+      "locale": "en-ZA",
+      "code": "ZAR"
+    }
+  },
+  "descriptor": {
+    "id": "za-csg-property-viewer-erven",
+    "adapter": "arcgis",
+    "endpoint": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "name": "Chief Surveyor-General Property Viewer Erven",
+    "operator": "Chief Surveyor-General, South Africa",
+    "countryCode": "ZA",
+    "catalogueUrl": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "attribution": "Chief Surveyor-General · Property Viewer Erven · adapted",
+    "idPrefix": "ZA-CSG-PV-ERVEN-",
+    "idField": "PRCL_KEY",
+    "objectIdField": "OBJECTID",
+    "idType": "string",
+    "idPattern": "^[A-Z0-9]{26}$",
+    "identityKind": "native-key-geometry-sha256-v1",
+    "outFields": [
+      "OBJECTID",
+      "PRCL_KEY"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 500,
+    "idBatchSize": 80,
+    "maxFeatures": 2000,
+    "maxBboxKm2": 2,
+    "metricSrid": 32735,
+    "cityIds": [
+      "embalenhle"
+    ],
+    "defaultForCity": true,
+    "scope": "One unchanged full Erven Polygon containing the exact eMbalenhle WUP locator. Initial exact-read availability only; no citywide completeness, currentness, legal title or survey accuracy is established.",
+    "licenceNote": "Public anonymous access; explicit parcel-geometry redistribution licence remains unestablished.",
+    "nativeCrs": "EPSG:4148",
+    "responseCrs": "EPSG:4326",
+    "coordinateOrder": "longitude,latitude",
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true
+    },
+    "timeoutMs": 45000,
+    "evidenceFile": "evidence/source-purpose.json"
+  },
+  "sampleIds": [
+    "ZA-CSG-PV-ERVEN-M307T0IS003300019126000000-2d5e5597cc113d810e02fcfe29a252850a45d1a35480014feb96e364e5c58dd1"
+  ],
+  "metricEpsg": 32735,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "evidence": [
+      "evidence/source-purpose.json",
+      "evidence/source-metadata.json",
+      "First-party Erven metadata describes surveyed urban parcels approved by the Surveyor-General, not necessarily registered."
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/source-purpose.json",
+    "evidence/source-metadata.json",
+    "evidence/seed-exact.response.geojson",
+    "evidence/preparation-requests.json",
+    "evidence/discovery-bounded.response.geojson",
+    "evidence/currency-provenance.json"
+  ],
+  "inputBinding": {
+    "receiptCanonicalSha256": "677e08ee0d0f5a3d52ca2d04838e2826529d58e09585f2dd1982f2c00c386b9d",
+    "cityIdentitySha256": "a38469e7eda1737d0dd1f1489ce703bd3e3972cfcbb6f1228fac152e45e6a521",
+    "packetSha256": "a16ba623522c67017cf5989cf35ce1c944a34ee513805255f5f271c88fa1cf12",
+    "reviewSha256": "9b78e2e57b300e023da812e5110e2bc3b874df7bf5eb035ca08819fed689738d"
+  },
+  "identityPolicy": "Existing production native-key-geometry-sha256-v1: case-sensitive PRCL_KEY plus SHA-256 of the complete unmodified GeoJSON geometry, with sorted geometry object keys and ECMAScript number serialization. OBJECTID is only a paging handle. Ring/vertex order, precision and polygon type are preserved; versions remain separate references.",
+  "followUps": [
+    "Native CRS metadata is EPSG:4148; EPSG:3857 is display CRS only. Wire EPSG:4326 longitude/latitude requested. No independent native-datum operation/grid or survey-accuracy proof in this initial pass; alignmentEvidence is intentionally absent.",
+    "LSTATUS/WSTATUS current/historic semantics and update currency remain unestablished; no inferred status filter.",
+    "Citywide coverage, complete area enumeration, duplicate/historic rows, overlaps and broader geometry quality remain second-pass work. No 13-cell or citywide claim.",
+    "Exact-read availability is demonstrated for the one reviewed native parcel only; native-key uniqueness and historical continuity are not asserted.",
+    "Explicit absence and full-geometry source binding are deferred; unchanged WUP identity must remain fixed.",
+    "Attribution retained; explicit parcel-geometry redistribution/reuse conditions remain unestablished."
+  ]
+}

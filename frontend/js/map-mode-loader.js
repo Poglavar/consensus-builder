@@ -8,7 +8,8 @@
             'js/three-floor-plans.js', 'js/three-building-facades.js', 'js/three-resources.js',
             'js/three-scene-work.js', 'js/three-structure-refresh.js', 'js/three-square-paving.js',
             'js/three-snapshot-navigation.js', 'js/three-keyboard-context.js', 'js/three-parcel-emphasis.js',
-            'js/elevated-rail-3d.js', 'js/three-focus-plan.js', 'js/three-mode.js'
+            'js/elevated-rail-3d.js', 'js/three-focus-plan.js',
+            'js/life/life-graph.js', 'js/life/life-surface.js', 'js/life/life-agents.js', 'js/three-life.js', 'js/three-mode.js'
         ],
         photo: ['js/photoreal-frame.js', 'js/photoreal-ground.js', 'js/photoreal-seam.js',
             'js/photoreal-protect.js', 'js/photoreal-attribution.js', 'js/photoreal-mode.js'],
@@ -52,6 +53,7 @@
     root.__ensurePhotorealMode = () => loadGroup('photo');
     function paint(state) {
         root.__mapModeState = state;
+        root.dispatchEvent(new CustomEvent('mapmodechange', { detail: state }));
         root.__pending3DMode = state.pending ? state.desired : null;
         if (root.updateModeButtonStates) { root.updateModeButtonStates(); return; }
         for (const [mode, id] of [['2d', 'mode-2d-toggle'], ['model', 'mode-3d-toggle'], ['photo', 'mode-realistic-toggle']]) {
@@ -62,6 +64,10 @@
             button.classList.toggle('mode-btn-loading', mode === state.desired && state.pending);
         }
     }
+    function canRequestMapMode(mode) {
+        if (root.roadDrawingMode && mode !== '2d') return false;
+        return !root.OnMapEditor || root.OnMapEditor.allowsMode(mode);
+    }
     const controller = root.__mapModeTransition.createController({
         loadModel: root.__ensure3DModeStack,
         loadPhoto: root.__ensurePhotorealMode,
@@ -70,13 +76,22 @@
         enterPhoto: options => root.PhotorealMode.activate(options),
         leavePhoto: options => root.PhotorealMode?.deactivate(options),
         onChange: paint,
-        onError: error => console.error('[map-mode] Mode transition failed', error)
+        onError: (error, mode) => {
+            console.error(`[${new Date().toISOString()}] [map-mode] Mode transition failed`, { mode, error });
+            const key = 'mapShell.viewFailed';
+            const translated = root.i18n?.t?.(key);
+            const message = translated && translated !== key ? translated : 'This view could not start. You are back on the 2D map.';
+            root.showEphemeralMessage?.(message, 8000, 'warning');
+        }
     });
-    root.requestMapMode = controller.request;
-    root.enterThreeMode = options => controller.request('model', options);
-    root.exitThreeMode = () => controller.request('2d');
+    root.requestMapMode = (mode, options) => {
+        if (!canRequestMapMode(mode)) return Promise.resolve(false);
+        return controller.request(mode, options);
+    };
+    root.enterThreeMode = options => root.requestMapMode('model', options);
+    root.exitThreeMode = () => root.requestMapMode('2d');
     for (const [mode, id] of [['2d', 'mode-2d-toggle'], ['model', 'mode-3d-toggle'], ['photo', 'mode-realistic-toggle']]) {
-        document.getElementById(id)?.addEventListener('click', () => controller.request(mode));
+        document.getElementById(id)?.addEventListener('click', () => root.requestMapMode(mode));
     }
     const aiButton = document.getElementById('mode-ai-toggle');
     aiButton?.addEventListener('click', function firstAiClick(event) {

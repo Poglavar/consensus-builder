@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "2286",
+  "name": "Krung Thep Maha Nakhon (Bangkok)",
+  "countryCode": "TH",
+  "point": [
+    13.7627110228256,
+    100.553838182764
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "th-treasury-bangkok-deed-parcels-zone47",
+      "name": "Thailand Treasury NPVC — Bangkok deed parcels, zone 47",
+      "adapter": "arcgis",
+      "endpoint": "https://p-gis.treasury.go.th/arcgis/rest/services/TD_ASSET/TD_Former_Staff_ViewData/MapServer/4",
+      "officialProxy": "th-treasury-assessprice",
+      "idPrefix": "TH-TREASURY-NPVC-L4|",
+      "compositeIdSeparator": "|",
+      "objectIdField": "OBJECTID",
+      "idFields": [
+        "CHANGWAT_CODE",
+        "AMPHUR_CODE",
+        "TUMBON_CODE",
+        "UTMMAP1",
+        "UTMMAP2",
+        "UTMMAP3",
+        "UTMMAP4",
+        "LAND_NO"
+      ],
+      "idFieldTypes": {
+        "CHANGWAT_CODE": "string",
+        "AMPHUR_CODE": "string",
+        "TUMBON_CODE": "string",
+        "UTMMAP1": "string",
+        "UTMMAP2": "integer",
+        "UTMMAP3": "string",
+        "UTMMAP4": "string",
+        "LAND_NO": "integer"
+      },
+      "outFields": [
+        "OBJECTID",
+        "CHANGWAT_CODE",
+        "AMPHUR_CODE",
+        "TUMBON_CODE",
+        "UTMMAP1",
+        "UTMMAP2",
+        "UTMMAP3",
+        "UTMMAP4",
+        "LAND_NO"
+      ],
+      "queryFormat": "geojson",
+      "pageSize": 2000,
+      "idBatchSize": 1,
+      "maxFeatures": 10000,
+      "maxBboxKm2": 25,
+      "maxConcurrentQueries": 1,
+      "sourceCrs": "EPSG:24047",
+      "metricSrid": 32647,
+      "countryCode": "TH",
+      "cityIds": [
+        "2286"
+      ],
+      "capabilities": {
+        "bbox": true,
+        "exactId": true,
+        "areaEnumeration": true,
+        "geometry": "full-wgs84"
+      },
+      "operator": "Treasury Department of Thailand / National Property Valuation Center",
+      "attribution": "Treasury Department of Thailand / National Property Valuation Center",
+      "licenceNote": "Official anonymous public viewer proxy; no explicit open reuse licence established. Confirm terms in second-pass review.",
+      "scope": "Bounded central Bangkok deed-parcel samples only. Parent layer names Bangkok province; no citywide, provincial or metropolitan completeness established."
+    }
+  ]
+}

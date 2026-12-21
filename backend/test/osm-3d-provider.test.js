@@ -30,6 +30,12 @@ describe('OSM 3D provider', () => {
         expect(byId.w3.z_max).toBeGreaterThan(0);
     });
 
+    it('answers truncated when the polygon is wider than one query, so its area is not claimed as covered', async () => {
+        const provider = createOsmProvider(null, 'lima', { fetchStaged: noStaged, fetchLive: live([building('w1', 10, 10)]) });
+        expect((await provider.footprints(box(9.99, 9.99, 0.05))).truncated).toBe(false);
+        expect((await provider.footprints(box(9.95, 9.95, 0.1))).truncated).toBe(true);
+    });
+
     it('prefers the staged copy over live Overpass', async () => {
         let liveCalls = 0;
         const provider = createOsmProvider({}, 'split', {
@@ -92,13 +98,22 @@ describe('building provider registry', () => {
             const provider = registry.resolve(city);
             expect(provider).toBeTruthy();
             expect(typeof provider.footprintsUnder).toBe('function');
-            expect(registry.resolveExact(city)).toBe(provider);
         }
         expect(registry.resolve('lima')).not.toBe(registry.resolve('zagreb'));
     });
 
-    it('keeps the Zagreb default for a missing city and refuses a malformed id', () => {
-        expect(registry.resolve(undefined)).toBe(registry.resolve('zagreb'));
+    it('gives no city the explore provider, not Zagreb, and refuses a malformed id', () => {
+        expect(registry.resolve(undefined)).toBe(registry.resolve('explore'));
+        expect(registry.resolve(undefined)).not.toBe(registry.resolve('zagreb'));
         expect(registry.resolve('../etc')).toBeNull();
+    });
+
+    it('picks the provider from where the request lies, never from a city it names', () => {
+        const at = (lon, lat) => ({ type: 'Point', coordinates: [lon, lat] });
+        expect(registry.forRequest({ geometry: at(15.9706, 45.81305) })).toBe(registry.resolve('zagreb'));
+        expect(registry.forRequest({ geometry: at(-73.9857, 40.7484) })).toBe(registry.resolve('new_york'));
+        expect(registry.forRequest({ geometry: at(-73.9857, 40.7484), city: 'zagreb' })).toBe(registry.resolve('new_york'));
+        expect(registry.forRequest({ geometry: at(90.4074, 23.7104) })).toBe(registry.resolve('explore'));
+        expect(registry.forRequest({})).toBe(registry.resolve('explore'));
     });
 });

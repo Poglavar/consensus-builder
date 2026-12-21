@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "city": {
+    "code": "2495",
+    "name": "Thika",
+    "country": "Kenya",
+    "countryCode": "KE",
+    "countryIso3": "KEN",
+    "point": [
+      37.0906067272474,
+      -1.05581885409847
+    ],
+    "currency": {
+      "locale": "en-KE",
+      "code": "KES"
+    }
+  },
+  "descriptor": {
+    "id": "ke-jkuat-thika-rim-block20-ngoigwa",
+    "name": "Thika RIM \u2014 Block 20 (Ngoigwa) plots",
+    "adapter": "geojson-snapshot",
+    "endpoint": "https://www.arcgis.com/sharing/rest/content/items/ea580568a6d84bc7b7e33e03efd1305c/data?f=json",
+    "snapshotFormat": "esri-webmap-feature-collection",
+    "webMapLayerId": "plots_shapefile_2208",
+    "featureCollectionLayerId": 0,
+    "featureCollectionLayerName": "plots",
+    "idPrefix": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-",
+    "idField": "FID",
+    "objectIdField": "FID",
+    "idFields": [
+      "FID"
+    ],
+    "outFields": [
+      "FID"
+    ],
+    "sourceCrs": "EPSG:3857",
+    "responseSrid": 4326,
+    "returnsWGS84": true,
+    "degenerateRingPolicy": "preserve-as-component",
+    "expectedSnapshotFeatures": 545,
+    "maxSnapshotBytes": 1000000,
+    "maxSnapshotFeatures": 1000,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "metricSrid": 32737,
+    "countryCode": "KE",
+    "cityIds": [
+      "2495"
+    ],
+    "maxConcurrentQueries": 2,
+    "bbox": [
+      37.04358,
+      -1.04964,
+      37.04954,
+      -1.04047
+    ],
+    "scope": "Only the 545 plots published as THIKA MUNICIPALITY BLOCK 20 (NGOINGWA). Queue point outside observed envelope; other Thika blocks and citywide completeness unknown.",
+    "authority": "JKUAT GE-GIS public ArcGIS publication; legal cadastral-custodian relationship unestablished.",
+    "attribution": "Public JKUAT GE-GIS THIKA RIM / Thika_RIM publication, Block 20 (Ngoigwa). Full native rings converted from Web Mercator to WGS84; public access does not establish legal title or survey accuracy.",
+    "catalogueUrl": "https://gegis-jkuat.maps.arcgis.com/apps/webappviewer/index.html?id=a14d07bb9cd44fb798c5758f1a65a721",
+    "licenceUrl": "https://www.arcgis.com/sharing/rest/content/items/ea580568a6d84bc7b7e33e03efd1305c?f=pjson",
+    "licenceNote": "Map metadata inherits generic Esri Master License text and basemap description. Parcel-specific reuse, attribution and redistribution terms remain unconfirmed; no licence inferred.",
+    "sourceRevision": {
+      "itemId": "ea580568a6d84bc7b7e33e03efd1305c",
+      "modified": 1607936806000,
+      "stability": "Exact native FID namespace is relative to this SHA-256-pinned decoded item-data body and layer revision; republishing may renumber IDs."
+    },
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true,
+      "geometryQuery": true
+    },
+    "expectedSnapshotSha256": "0b67a60a311541cd1577f65e87f3dd896f57b198106f63e631cbb6b48b26e1b4"
+  },
+  "sampleIds": [
+    "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-97",
+    "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-98",
+    "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-100"
+  ],
+  "absentId": "KE-JKUAT-THIKA-RIM-BLOCK20-PLOTS-FID-999999",
+  "metricEpsg": 32737,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-metadata.json: public publisher application THIKA RIM explicitly names THIKA MUNICIPALITY BLOCK 20 (NGOINGWA) and links the exact Web Map item.",
+      "evidence/source-metadata.json: linked plots FeatureCollection publishes 545 full parcel polygons with native esriFieldTypeOID FIDs; adjacent exempted_plots is excluded.",
+      "evidence/native-safe-snapshot.json: systematic Block 20 polygon fabric, rather than sale listings, development-only proposals, or a planning overlay. Legal custodian authority remains unestablished."
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/source-metadata.json",
+    "evidence/esri-layer-metadata.json",
+    "evidence/native-sample.json",
+    "evidence/native-safe-snapshot.json",
+    "evidence/input-integrity.json",
+    "evidence/currency-evidence.json"
+  ],
+  "followUps": [
+    "Only named Block 20 coverage is established. The immutable city point is outside the source envelope; 13 bounded cells cannot establish citywide completeness.",
+    "Current/historic validity is unestablished; publisher map and app revision timestamps are in 2020.",
+    "Legal cadastral custodian relationship and parcel-specific reuse terms are unconfirmed.",
+    "Three zero-area additional rings (FID 0,186,354) remain as zero-area components without repair. FID 33 has two tiny/native clockwise shells. Self-intersections, overlaps and full geometry quality are deferred.",
+    "Coordinate conversion uses declared Web Mercator latestWkid 3857; original surveying datum, epoch and real-world georeferencing accuracy remain unverified.",
+    "Native FIDs are revision-scoped and the body SHA-256/count/schema pin fails closed on a changed publication. No automatic revision migration is established.",
+    "Catalog/city activation and binding checks are deferred; no production catalog or city configuration has been changed."
+  ],
+  "alignmentEvidence": {
+    "file": "evidence/alignment-input.json",
+    "sha256": "2f22f04d853670d23710180dab42784996229399943e8a448ac019f39594e213"
+  }
+}

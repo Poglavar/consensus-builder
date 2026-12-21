@@ -239,6 +239,17 @@ function shareSingleProposal(proposalIdOrProposal) {
             return;
         }
 
+        // Sharing publishes, and publishing has one step (proposal-kinds.md): a local proposal
+        // whose terms were never chosen gets them first, appended to that same record in the create
+        // dialog, and is then shared; the share dialog uploads or mints it.
+        const terms = window.ProposalPublishTerms;
+        if (terms.needsTerms(proposal, { isPublished: record => window.isPublishedProposalRecord?.(record) === true })) {
+            window.openPublishTermsDialog(proposal.proposalId, {
+                afterSave: savedId => shareSingleProposal(savedId)
+            });
+            return;
+        }
+
         // If the proposal is already minted, still show the full share modal
         // (the upload modal handles minted state in the mint row UI)
 
@@ -557,12 +568,6 @@ function sharedPlanProgressView(event, tShare) {
                 status: tShare('plan.progress.buildingGroundReady',
                     'Affected-building data ready: {{covered}} areas loaded; {{fallback}} will be checked individually.', event)
             };
-        case 'rebuild-reset':
-            return {
-                title,
-                status: tShare('plan.progress.rebuildReset',
-                    'Clearing derived map output for {{members}} proposals…', event)
-            };
         case 'corridor-start':
             return {
                 title,
@@ -620,12 +625,6 @@ function sharedPlanProgressView(event, tShare) {
             return { title, status: tShare('plan.progress.presentation', 'Refreshing the map and proposal list…') };
         case 'corridor-strips':
             return { title, status: tShare('plan.progress.corridorStrips', 'Refreshing road and track surfaces…') };
-        case 'rebuild-ready':
-            return {
-                title,
-                status: tShare('plan.progress.rebuildReady',
-                    'Rebuild finished: {{members}} proposals, {{corridors}} corridors, {{failed}} failures.', event)
-            };
         default:
             return null;
     }
@@ -646,7 +645,7 @@ function reportSharedPlanProgress(event) {
 // Rebuilding that whole plan again made opening ONE proposal proportional to everything the user
 // happened to have applied locally (and, on a 26-member plan, paid the same 20-second replay twice).
 // Each parked member goes directly through the canonical replay materializer. It keeps the rollback
-// boundary, but avoids the explicit-click state transition and supersession pass that used to run
+// boundary, but avoids the explicit-click state transition and rival pass that used to run
 // before the same materializer. Package dependency order remains immutable inside each phase.
 async function materializeQueuedSharedProposals(proposalIds, options = {}) {
     // Package dependencies outrank URL and creation order. Ordinary packages form road-bounded
@@ -681,7 +680,7 @@ async function materializeQueuedSharedProposals(proposalIds, options = {}) {
         && typeof batchStore.endBatch === 'function');
     // Who belongs to THIS plan. A member standing on ground another member holds is the plan
     // working as designed — on a re-open that is nearly every member — so those are not the
-    // "someone else's applied work" the supersede refusal is protecting.
+    // "someone else's applied work" the shared-ground refusal is protecting.
     const planMemberIds = new Set(orderedIds.map(id => String(id)));
     const suppliedPlanMembership = options.planMemberIds;
     if (suppliedPlanMembership && typeof suppliedPlanMembership[Symbol.iterator] === 'function') {
@@ -832,7 +831,7 @@ async function materializeQueuedSharedProposals(proposalIds, options = {}) {
                 // Refuse unrelated holders in memory, then use the direct one-boundary materializer for
                 // every shared member. The old non-coordinated path first marked state in one full-map
                 // transaction and then replay-applied in a second; neither extra snapshot nor the
-                // explicit-Apply supersession path belongs to opening a plan link.
+                // explicit-Apply rival path belongs to opening a plan link.
                 if (!coordinatedPlanIdOfSharedRecord(record)
                     && ProposalManager && typeof ProposalManager.validateSharedProposalGround === 'function') {
                     const validation = ProposalManager.validateSharedProposalGround(
@@ -1075,8 +1074,9 @@ async function loadSharedProposalFromLink(sharedProposal, payload) {
         normalized.proposalId = targetHash;
 
         let stored = proposalStorage.getProposal(targetHash);
+        if (stored) await followServerLifecycle(stored, normalized.lifecycleStatus);
         if (!stored) {
-            const imported = proposalStorage.importProposal(normalized, { overwrite: false, preserveStatus: true });
+            const imported = proposalStorage.importProposal(normalized, { overwrite: false });
             stored = imported || proposalStorage.getProposal(targetHash);
         }
 
@@ -1289,6 +1289,8 @@ async function applySharedProposalsFromPayload(payload, selectedIds) {
         const actuallyApplied = [];
         const skipped = [];
         const failures = [];
+        // Members the server reports Cancelled: stored and opened, never applied, never "present".
+        const cancelled = [];
         let lastLoadedProposalIdFor3D = null;
 
         // ONE ordered pass (A6). Records are flat and the ground a formation consumes resolves
@@ -1314,6 +1316,12 @@ async function applySharedProposalsFromPayload(payload, selectedIds) {
                 skipDependencyFetch: true
             });
             const proposalId = (result && result.proposalId) || getProposalKey(proposal) || proposal.proposalId;
+
+            if (result && result.cancelled) {
+                cancelled.push(proposalId);
+                if (proposalId) lastLoadedProposalIdFor3D = proposalId;
+                continue;
+            }
 
             if (result && result.skipped) {
                 skipped.push(proposalId);
@@ -1348,7 +1356,7 @@ async function applySharedProposalsFromPayload(payload, selectedIds) {
             }
         }
 
-        if (actuallyApplied.length > 0 || skipped.length > 0 || failures.length > 0) {
+        if (actuallyApplied.length > 0 || skipped.length > 0 || cancelled.length > 0 || failures.length > 0) {
             if (typeof updateProposalLayer === 'function') {
                 updateProposalLayer();
             }
@@ -1361,7 +1369,7 @@ async function applySharedProposalsFromPayload(payload, selectedIds) {
             // fit its current derived bounds and open its details panel.
             let lastProposalId = null;
             let lastProposalOrd = -1;
-            [...actuallyApplied, ...skipped].forEach(pid => {
+            [...actuallyApplied, ...skipped, ...cancelled].forEach(pid => {
                 if (!pid) return;
                 const key = String(pid);
                 const ord = payloadOrder.has(key) ? payloadOrder.get(key) : -1;
@@ -1413,6 +1421,15 @@ async function applySharedProposalsFromPayload(payload, selectedIds) {
             if (skipped.length > 0) {
                 bodyLines.push(`<p>${tShare('summary.skippedCount', 'Skipped {{count}} duplicate proposals (already present).', {
                     count: skipped.length
+                })}</p>`);
+            }
+            if (cancelled.length > 0) {
+                const titleOf = id => {
+                    const record = proposalStorage.getProposal(id);
+                    return escapeHtml((record && (record.title || record.name)) || String(id));
+                };
+                bodyLines.push(`<p>${tShare('plan.cancelledToast', 'Not applied, withdrawn: {{titles}}.', {
+                    titles: cancelled.map(titleOf).join(', ')
                 })}</p>`);
             }
             if (failures.length > 0) {
@@ -1516,6 +1533,7 @@ async function importAndApplySharedProposal(sharedProposal, options = {}) {
     if (!normalized) return { applied: false, skipped: false, proposalId, reason: 'Unable to normalize shared proposal' };
 
     let existing = proposalStorage.getProposal(normalized.proposalId);
+    if (existing) await followServerLifecycle(existing, normalized.lifecycleStatus);
     if (existing && isProposalCurrentlyApplied(existing)) {
         return { applied: false, skipped: true, proposalId, reason: 'Already applied' };
     }
@@ -1560,6 +1578,13 @@ async function importAndApplySharedProposal(sharedProposal, options = {}) {
     // caller can defer all members to the plan's single batch commit.
     existing = proposalStorage.importProposal(normalized, { overwrite: true, deferSave: true });
     if (!existing) return { applied: false, skipped: false, proposalId, reason: 'Failed to import proposal' };
+
+    // A cancelled proposal is stored, so the link still opens it with its Cancelled badge, but it is
+    // not queued: it cannot stand on a map (proposals/display-state.js).
+    if (!window.__proposalDisplayState.isApplicable(existing)) {
+        if (options.deferSave !== true) proposalStorage.save?.();
+        return { applied: false, skipped: false, cancelled: true, proposalId: existing.proposalId || proposalId, reason: 'Cancelled' };
+    }
 
     // Import changes records only. Keep every queued member parked until the complete ordered set
     // is present; the caller then sends them through the direct scoped materializer one by one.
@@ -1723,6 +1748,12 @@ async function handleSharedPlanRoute(idParts, attempt = 0, options = {}) {
 
         const uniqueIncomingIds = Array.from(new Set(idParts.map(normalizeId).filter(Boolean)));
         const totalProposals = uniqueIncomingIds.length;
+        // Set while the link waits for the boot replay with the map usable (replay-status.js): a
+        // user who pans, zooms, clicks or types meanwhile keeps the view, so the link's framing and
+        // panel opening below step aside.
+        let replayTakeover = null;
+        let replayHidModal = false;
+        const userTookOver = () => !!(replayTakeover && replayTakeover.tookOver());
         const firstProposalId = uniqueIncomingIds[0];
 
         // Show the overlay BEFORE the city check: that check fetches the first proposal (the slowest
@@ -1762,6 +1793,8 @@ async function handleSharedPlanRoute(idParts, attempt = 0, options = {}) {
         const applied = [];
         const skipped = [];
         const failed = [];
+        // Members the server reports Cancelled: stored and opened, never applied, never "present".
+        const cancelled = [];
 
         const fetchProgressIds = new Set();
         const markFetchProgress = (rawId) => {
@@ -1819,12 +1852,30 @@ async function handleSharedPlanRoute(idParts, attempt = 0, options = {}) {
         // applied?" here therefore races with the exact interval this barrier exists to protect.
         // `reapplyAppliedProposals` is single-flight and returns its in-flight promise, so always
         // await it. A reload is a reader of the completed fabric, never a concurrent apply pass.
+        // The link's own records are in hand, so a rebuild still running needs no modal: the map
+        // stays usable and the status line counts the rebuild instead.
         if (typeof ProposalManager !== 'undefined' && typeof ProposalManager.reapplyAppliedProposals === 'function') {
-            updateProposalLoadOverlay({
-                title: tShare('plan.rebuildingPlanTitle', 'Rebuilding applied plan'),
-                status: tShare('plan.rebuildingPlan', 'Replaying its formations from the cadastre…')
-            });
-            await ProposalManager.reapplyAppliedProposals({ onProgress: reportSharedPlanProgress });
+            if (ProposalManager._initialReapplyDone !== true) {
+                hideProposalLoadOverlay();
+                replayHidModal = true;
+                replayTakeover = window.ReplayStatus.watchUserTakeover(document);
+            }
+            try {
+                await ProposalManager.reapplyAppliedProposals({
+                    onProgress: window.ReplayStatus.statusReporter(tShare,
+                        text => { if (typeof updateStatus === 'function') updateStatus(text, { transient: true }); })
+                });
+            } finally {
+                if (replayTakeover) replayTakeover.stop();
+            }
+        }
+
+        // Local copies of the linked records follow the lifecycle the server just sent for them
+        // (followServerLifecycle, server-sync.js), BEFORE the applied-state analysis below: a copy
+        // the server reports Cancelled is unapplied, so the link does not count it as standing.
+        for (const [id, record] of batchRecords.records) {
+            const local = findLocalCopyOfServerProposal({ serverProposalId: id, proposalId: record?.proposalId, id });
+            if (local) await followServerLifecycle(local, record?.lifecycleStatus);
         }
 
         const urlRequests3D = is3DModeRequestedFromUrl();
@@ -1975,6 +2026,10 @@ async function handleSharedPlanRoute(idParts, attempt = 0, options = {}) {
         // decision the user needs to confirm.
         const frameAppliedProposals = async (proposalIdToFocus) => {
             if (!proposalIdToFocus || typeof map === 'undefined' || !map) return;
+            if (userTookOver()) {
+                console.info(`[${new Date().toISOString()}] [handleSharedPlanRoute] the map was used while the plan rebuilt; not framing ${proposalIdToFocus}`);
+                return;
+            }
             try {
                 const in3D = typeof window.isThreeModeActive === 'function' && window.isThreeModeActive();
                 if (in3D && typeof window.focusThreeModeOnProposals === 'function') {
@@ -2082,6 +2137,15 @@ async function handleSharedPlanRoute(idParts, attempt = 0, options = {}) {
             const focusId = lastApplied ? (lastApplied.proposalId || lastApplied.serverProposalId) : null;
             await focusOnAppliedProposals(focusId);
             return { applied: [], skipped, failed: [] };
+        }
+
+        // What remains is the link's own import: modal again, as for the fetch.
+        if (replayHidModal) {
+            showProposalLoadOverlay(tShare('plan.fetchingPlan', 'Fetching plan…'), {
+                total: totalProposals,
+                title: tShare('plan.fetchingPlanTitle', 'Fetching proposal')
+            });
+            updateProposalLoadOverlay({ progress: { done: fetchProgressIds.size, total: totalProposals } });
         }
 
         // Fetch every record once, then use the same immutable record order as canonical replay.
@@ -2281,6 +2345,11 @@ async function handleSharedPlanRoute(idParts, attempt = 0, options = {}) {
                     }
                 } catch (_) { }
 
+                if (result && result.cancelled) {
+                    cancelled.push({ id: proposalId, label, ord: linkOrder.has(normalizeId(id)) ? linkOrder.get(normalizeId(id)) : -1 });
+                    continue;
+                }
+
                 if (result && result.skipped) {
                     skipped.push({ id: proposalId, label, ord: linkOrder.has(normalizeId(id)) ? linkOrder.get(normalizeId(id)) : -1 });
                     continue;
@@ -2430,7 +2499,7 @@ async function handleSharedPlanRoute(idParts, attempt = 0, options = {}) {
         // Link order is a presentation choice; fabric precedence remains immutable record order.
         const lastProposalId = selectSharedPlanFocusId(
             applied,
-            skipped,
+            [...skipped, ...cancelled],
             incomingAlreadyApplied,
             linkOrderForProposal
         );
@@ -2440,7 +2509,7 @@ async function handleSharedPlanRoute(idParts, attempt = 0, options = {}) {
             && typeof window.focusThreeModeOnProposals === 'function') {
             // The scene is up and the 2D map frozen under it: take the camera there instead.
             window.focusThreeModeOnProposals([lastProposalId]);
-        } else if (lastProposalId && typeof map !== 'undefined' && map) {
+        } else if (lastProposalId && typeof map !== 'undefined' && map && !userTookOver()) {
             try {
                 const beforeCenter = (typeof map.getCenter === 'function') ? map.getCenter() : null;
                 const beforeZoom = (typeof map.getZoom === 'function') ? map.getZoom() : null;
@@ -2459,7 +2528,7 @@ async function handleSharedPlanRoute(idParts, attempt = 0, options = {}) {
         // the proposal and centered the map; without this call, window.currentlyHighlightedProposal
         // stays null and no overlays are drawn. For a multi-id share we highlight the last one
         // (same semantics as centering, which uses the last applied id).
-        if (!options.suppressDetails && lastProposalId && typeof focusProposalDetails === 'function') {
+        if (!options.suppressDetails && lastProposalId && typeof focusProposalDetails === 'function' && !userTookOver()) {
             try {
                 await focusProposalDetails(lastProposalId, {
                     centerOnProposal: false, // camera has already been fit to bounds above
@@ -2534,13 +2603,18 @@ async function handleSharedPlanRoute(idParts, attempt = 0, options = {}) {
                     } catch (_) { }
                 }
             });
-        } else if (!options.suppressSummary && (applied.length > 0 || skipped.length > 0) && typeof showEphemeralMessage === 'function') {
+        } else if (!options.suppressSummary && (applied.length > 0 || skipped.length > 0 || cancelled.length > 0) && typeof showEphemeralMessage === 'function') {
             // Clean apply: lightweight feedback instead of a modal.
             const bits = [];
             const appliedOrPresent = applied.length + skipped.length;
             if (appliedOrPresent > 0) {
                 bits.push(tShare('plan.appliedToast', 'Applied {{count}} proposals.', {
                     count: appliedOrPresent
+                }));
+            }
+            if (cancelled.length > 0) {
+                bits.push(tShare('plan.cancelledToast', 'Not applied, withdrawn: {{titles}}.', {
+                    titles: cancelled.map(item => item.label).join(', ')
                 }));
             }
             showEphemeralMessage(bits.join(' '), 6000, 'info');

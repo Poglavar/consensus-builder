@@ -64,6 +64,14 @@ describe('ProposalDraftStore', () => {
         });
     });
 
+    it('carries who decides from the source, and leaves it unchosen for a local drawing', () => {
+        const { store } = harness();
+        const vote = store.createDraftFromProposal({ proposalId: 'p-vote', city: 'zagreb', goal: 'park', kind: 'owner-vote', voteExpiryDays: 30, cadastreParcelIds: ['a'] });
+        expect(vote.fields).toMatchObject({ kind: 'owner-vote', voteExpiryDays: 30 });
+        const drawing = store.createDraftFromProposal({ proposalId: 'p-drawing', city: 'zagreb', goal: 'park', offer: 0, cadastreParcelIds: ['a'] });
+        expect(drawing.fields).toMatchObject({ kind: null, voteExpiryDays: null });
+    });
+
     it('persists multiple drafts across reload and filters them by city', () => {
         const first = harness();
         first.store.createDraft({ cityId: 'zagreb', goal: 'park', fields: { name: 'Z1' } });
@@ -366,6 +374,30 @@ describe('site-first drafts in the store', () => {
         const record = store.buildProposalFromDraft(draft.id);
         expect(record.site).toEqual(SITE);
         expect(record.cadastreParcelIds).toEqual([]);
+    });
+
+    it('builds a drawn road on bare ground as a view the land check reads (the seam Finish crosses)', () => {
+        // The real road adapter serializes the draft, as the drawing tool's Finish does. It reads
+        // corridor-profile's globals and turf, put on window by the page.
+        Object.assign(globalThis, require('../../frontend/js/corridor-profile.js'));
+        globalThis.turf = require('@turf/turf');
+        const { registry } = require('../../frontend/js/proposal-editor-adapters.js');
+        const { store } = harness({ adapterRegistry: registry });
+        const segment = [{ lat: 45.8001, lng: 15.9820 }, { lat: 45.8004, lng: 15.9823 }];
+        const draft = store.createDraft({
+            cityId: 'zagreb', goal: 'road-track', proposalType: 'Road',
+            fields: { name: '', parentParcelIds: [] },
+            editorPayload: { kind: 'road', definition: {
+                points: [segment], segments: [segment], segmentIds: [null], width: 10, tunnels: [],
+                polygon: { type: 'Polygon', coordinates: [[[15.98195, 45.80005], [15.98235, 45.80035], [15.98240, 45.80030], [15.98200, 45.80000], [15.98195, 45.80005]]] },
+                metadata: { isCorridor: true, isRoad: true }
+            } }
+        });
+        const proposal = store.buildProposalFromDraft(draft.id, { allowInvalid: true });
+        expect(proposal.cadastreParcelIds).toEqual([]);
+        const definition = proposal.roadProposal.definition;
+        expect(definition.points).toEqual([segment]);
+        expect(definition.osm).toBeUndefined();
     });
 
     it('carries the site and tolerance of a source record into its draft', () => {

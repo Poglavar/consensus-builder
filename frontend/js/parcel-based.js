@@ -22,6 +22,8 @@
     // Modal state
     let parcelBasedModal = null;
     let parcelBasedMap = null;
+    let parcelBasedGenerationTimer = null;
+    let parcelBasedBoundary = null;
     let parcelBasedParcelLayer = null;
     let parcelBasedBuildingLayers = [];
     let parcelBasedEnvelopeLayers = [];
@@ -31,6 +33,7 @@
     let parcelBasedBuildOut = [];
     let parcelBasedBlockNameOverride = null;
     let parcelBasedBlock = null;
+    let parcelBasedDragState = null;
     let pendingParcelBasedProposalContext = null;
 
     // Default parameter values
@@ -59,22 +62,6 @@
     // Parameters to restore when the modal next opens, instead of the defaults. Set by
     // openParcelBasedForParcels({ initialParameters }); consumed once by showParcelBasedModal().
     let parcelBasedSeedParameters = null;
-
-    // 3D preview state
-    let parcelBased3D = {
-        handle: null,
-        renderer: null,
-        scene: null,
-        camera: null,
-        controls: null,
-        frameId: null,
-        container: null,
-        originHTRS: null,
-        modelGroup: null,
-        contextGroup: null,
-        resizeHandler: null,
-        hasCenteredOnce: false
-    };
 
     // Random colors for buildings
     const BUILDING_COLORS = [
@@ -334,6 +321,34 @@
             'The setback leaves no room to build on this plot.');
     }
 
+    function parcelBasedSiteFeature(features, authoredSite = null) {
+        if (authoredSite?.geometry) {
+            return {
+                type: 'Feature',
+                properties: { ...(authoredSite.properties || {}) },
+                geometry: JSON.parse(JSON.stringify(authoredSite.geometry))
+            };
+        }
+        const valid = (Array.isArray(features) ? features : []).filter(feature => feature?.geometry);
+        if (!valid.length) return null;
+        const asMultiPolygon = () => {
+            const coordinates = [];
+            valid.forEach(feature => {
+                const geometry = feature.geometry;
+                if (geometry.type === 'Polygon') coordinates.push(geometry.coordinates);
+                else if (geometry.type === 'MultiPolygon') coordinates.push(...geometry.coordinates);
+            });
+            return coordinates.length ? {
+                type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates }
+            } : null;
+        };
+        let site = valid[0];
+        for (const feature of valid.slice(1)) {
+            try { site = turf.union(site, feature) || site; } catch (_) { return asMultiPolygon(); }
+        }
+        return site;
+    }
+
     // Draw the example build-out solid, inside the permitted envelope drawn as a dashed outline —
     // the classic planning drawing, so the rule and a sample of it read in one picture. Parcels the
     // rule excludes are drawn hatched with the reason on hover, never left silently empty.
@@ -352,28 +367,34 @@
         (Array.isArray(excluded) ? excluded : []).forEach(entry => {
             if (!entry || !entry.feature || !entry.feature.geometry) return;
             const layer = L.geoJSON(entry.feature, {
+                pane: parcelBasedModal?.pane,
                 style: { fillColor: '#b0453a', fillOpacity: 0.16, color: '#b0453a', weight: 1.5, dashArray: '2, 5' }
             }).addTo(parcelBasedMap);
             layer.bindTooltip(excludedParcelReason(entry.status), { permanent: false, direction: 'center' });
             parcelBasedExcludedLayers.push(layer);
         });
 
-        if (!Array.isArray(envelopes) || envelopes.length === 0) return;
+        const permittedEnvelopes = Array.isArray(envelopes) ? envelopes : [];
         const houses = Array.isArray(buildOut) ? buildOut : [];
 
-        envelopes.forEach((envelope, index) => {
+        permittedEnvelopes.forEach((envelope, index) => {
             if (!envelope || !envelope.geometry) return;
             const color = envelope.properties?.color || colorForParcel(envelope.properties?.parcelId, index);
 
-            parcelBasedEnvelopeLayers.push(L.geoJSON(envelope, {
+            const envelopeLayer = L.geoJSON(envelope, {
+                pane: parcelBasedModal?.pane,
                 style: { fillColor: color, fillOpacity: 0.08, color, weight: 1, dashArray: '4, 4' }
-            }).addTo(parcelBasedMap));
+            }).addTo(parcelBasedMap);
+            envelopeLayer.on('mousedown touchstart', startParcelBasedDrag);
+            parcelBasedEnvelopeLayers.push(envelopeLayer);
 
             const house = houses[index];
             if (!house || !house.geometry) return;
             const layer = L.geoJSON(house, {
+                pane: parcelBasedModal?.pane,
                 style: { fillColor: color, fillOpacity: 0.6, color, weight: 2 }
             }).addTo(parcelBasedMap);
+            layer.on('mousedown touchstart', startParcelBasedDrag);
 
             const floors = house.properties?.floors || 1;
             const permitted = envelope.properties?.floors || floors;
@@ -388,8 +409,12 @@
 
         updateBuildingMetrics(envelopes, houses);
 
-        // Update 3D view
-        try { updateParcelBased3DScene(envelopes, houses); } catch (_) { }
+        parcelBasedModal?.setPreview({
+            draftPreview: { kind: 'buildings', features: houses },
+            boundary: parcelBasedBoundary,
+            envelopes: currentRuleKind === 'exact' ? [] : envelopes,
+            excluded: (Array.isArray(excluded) ? excluded : []).filter(entry => entry?.feature?.geometry).map(entry => entry.feature)
+        });
     }
 
     // Footprint and volume are the PERMITTED figures, read off the envelopes — they are what the
@@ -496,9 +521,6 @@
         setParcelBasedInfo('parcelBased.modal.generating', 'Generating buildings...');
 
         try {
-            // Ensure 3D is initialized
-            try { if (!parcelBased3D || !parcelBased3D.renderer) initParcelBased3DSimple(); } catch (_) { }
-
             const { buildings, excluded } = generateBuildingsForBlock(block, currentParcelRule(), currentVariationSeed);
 
             if (!buildings || buildings.length === 0) {
@@ -509,6 +531,8 @@
             parcelBasedBuildOut = buildOutFor(buildings);
             displayBuildingsInModal(buildings, parcelBasedBuildOut, excluded);
             autosaveParcelBasedDraft();
+            const freeformButton = document.getElementById('btn-parcelbased-freeform');
+            if (freeformButton) freeformButton.hidden = !parcelBasedConvertsToFreeform();
 
             const doneButton = document.getElementById('btn-parcelbased-done');
             if (doneButton) doneButton.disabled = false;
@@ -538,246 +562,144 @@
         }
     }
 
-    // --- 3D Preview ---
+    // ---- Dragging: a Detached rule stays on its parcels ----
+    // Grabbing any house drags the whole design; the drop asks (proposal-editor-shell.js
+    // chooseRuleDrop): run the same rule on the parcels mostly inside the dropped outline, convert to
+    // Freeform buildings (one Freeform proposal per house, since a Freeform stays one building), or
+    // put it back. The houses keep their stored massing and relative positions, moved by the drag.
 
-    async function ensureThreeForParcelBased() {
-        if (typeof THREE !== 'undefined') return true;
-        // THREE (incl. OrbitControls) comes from index.html's ESM bootstrap — never load a
-        // second copy here, an old UMD build would clobber the r184 global for the whole app.
-        if (typeof window.whenThreeReady === 'function') await window.whenThreeReady();
-        return typeof THREE !== 'undefined';
+    function parcelBasedLatLng(event) {
+        const nativeEvent = event?.originalEvent || event;
+        const touch = nativeEvent?.changedTouches?.[0] || nativeEvent?.touches?.[0];
+        const pointer = touch ? { clientX: touch.clientX, clientY: touch.clientY } : nativeEvent;
+        return event?.latlng || parcelBasedMap.containerPointToLatLng(parcelBasedMap.mouseEventToContainerPoint(pointer));
     }
 
-    function getParcelBasedProjector() {
-        const crs = (parcelBasedMap && parcelBasedMap.options && parcelBasedMap.options.crs) || L.CRS.EPSG3857;
-        if (!crs || typeof crs.project !== 'function' || typeof crs.unproject !== 'function') return null;
-        return {
-            project: (ll) => {
-                const p = crs.project(L.latLng(ll.lat, ll.lng));
-                return [p.x, p.y];
-            },
-            unproject: (xy) => {
-                const llOut = crs.unproject(L.point(xy[0], xy[1]));
-                return [llOut.lat, llOut.lng];
-            }
+    function movedParcelBasedFeature(feature, from, to) {
+        if (!feature?.geometry || !from || !to) return feature;
+        const geometry = window.SingleBuildingGeometry?.moveGeometry?.(feature.geometry, from, to);
+        return geometry ? { ...feature, geometry } : feature;
+    }
+
+    function startParcelBasedDrag(event) {
+        if (!parcelBasedMap || parcelBasedDragState || !generatedParcelBasedFeatures?.length) return;
+        L.DomEvent?.stopPropagation?.(event);
+        event?.originalEvent?.preventDefault?.();
+        parcelBasedDragState = {
+            start: event.latlng,
+            end: event.latlng,
+            mapWasDraggable: parcelBasedMap.dragging?.enabled?.() !== false
         };
+        parcelBasedMap.dragging?.disable?.();
+        document.addEventListener('mousemove', moveParcelBasedDrag);
+        document.addEventListener('mouseup', finishParcelBasedDrag);
+        document.addEventListener('touchmove', moveParcelBasedDrag, { passive: false });
+        document.addEventListener('touchend', finishParcelBasedDrag);
+        document.addEventListener('touchcancel', finishParcelBasedDrag);
     }
 
-    function computeParcelBasedOrigin(features, projector) {
-        try {
-            if (!features || !Array.isArray(features) || features.length === 0 || !projector) return [0, 0];
-            const coords = [];
-            features.forEach(feature => {
-                if (!feature || !feature.geometry) return;
-                const geom = feature.geometry;
-                if (geom.type === 'Polygon') {
-                    geom.coordinates.forEach(ring => {
-                        ring.forEach(coord => coords.push(coord));
-                    });
-                } else if (geom.type === 'MultiPolygon') {
-                    geom.coordinates.forEach(poly => {
-                        poly.forEach(ring => {
-                            ring.forEach(coord => coords.push(coord));
-                        });
-                    });
-                }
-            });
-            if (!coords.length) return [0, 0];
-            let sumX = 0, sumY = 0;
-            coords.forEach(([lng, lat]) => {
-                const [x, y] = projector.project(L.latLng(lat, lng));
-                sumX += x;
-                sumY += y;
-            });
-            return [sumX / coords.length, sumY / coords.length];
-        } catch (_) {
-            return [0, 0];
-        }
+    function moveParcelBasedDrag(event) {
+        if (!parcelBasedDragState || !parcelBasedMap) return;
+        if (event?.cancelable) event.preventDefault();
+        const drag = parcelBasedDragState;
+        drag.end = parcelBasedLatLng(event);
+        displayBuildingsInModal(
+            generatedParcelBasedFeatures.map(feature => movedParcelBasedFeature(feature, drag.start, drag.end)),
+            parcelBasedBuildOut.map(feature => movedParcelBasedFeature(feature, drag.start, drag.end)),
+            []
+        );
     }
 
-    async function initParcelBased3DSimple() {
-        const ok = await ensureThreeForParcelBased();
-        if (!ok) return;
-        const container = document.getElementById('parcelbased-3d');
-        if (!container) return;
-
-        disposeParcelBased3D();
-
-        const handle = window.ThreeEditScene.create({ container, defaultHeight: 200 });
-
-        const modelGroup = new THREE.Group();
-        handle.scene.add(modelGroup);
-
-        parcelBased3D.handle = handle;
-        parcelBased3D.container = handle.container;
-        parcelBased3D.renderer = handle.renderer;
-        parcelBased3D.scene = handle.scene;
-        parcelBased3D.camera = handle.camera;
-        parcelBased3D.controls = handle.controls;
-        parcelBased3D.modelGroup = modelGroup;
-        parcelBased3D.contextGroup = handle.contextGroup;
-        parcelBased3D.cameraFramed = false; // re-frame once on the first render of this fresh scene
-    }
-
-    function disposeParcelBased3D() {
-        if (parcelBased3D.handle && typeof parcelBased3D.handle.dispose === 'function') {
-            parcelBased3D.handle.dispose();
-        }
-        parcelBased3D.handle = null;
-        parcelBased3D.renderer = null;
-        parcelBased3D.scene = null;
-        parcelBased3D.camera = null;
-        parcelBased3D.controls = null;
-        parcelBased3D.frameId = null;
-        parcelBased3D.container = null;
-        parcelBased3D.originHTRS = null;
-        parcelBased3D.modelGroup = null;
-        parcelBased3D.contextGroup = null;
-        parcelBased3D.resizeHandler = null;
-    }
-
-    function loadParcelBasedContextBuildings(features, origin) {
-        if (!parcelBased3D.contextGroup || !window.ContextBuildings3D || !Array.isArray(features) || features.length === 0) return;
-        const projector = getParcelBasedProjector();
-        if (!projector) return;
-        let queryGeom = null;
-        try {
-            const fc = turf.featureCollection(features.filter(f => f && f.geometry));
-            if (fc.features.length === 0) return;
-            const bbox = turf.bbox(fc);
-            if (!bbox || bbox.some(v => !isFinite(v))) return;
-            const [minX, minY, maxX, maxY] = bbox;
-            queryGeom = {
-                type: 'Polygon',
-                coordinates: [[[minX, minY], [maxX, minY], [maxX, maxY], [minX, maxY], [minX, minY]]]
-            };
-        } catch (_) { return; }
-
-        const safeOrigin = Array.isArray(origin) ? origin : [0, 0];
-        const latLngToLocalXY = (lng, lat) => {
-            const [x, y] = projector.project(L.latLng(lat, lng));
-            return [x - safeOrigin[0], y - safeOrigin[1]];
-        };
-        try {
-            window.ContextBuildings3D.loadInto(parcelBased3D.contextGroup, {
-                geometry: queryGeom,
-                latLngToLocalXY
-            });
-        } catch (e) {
-            console.warn('[parcel-based] context buildings load failed:', e);
-        }
-    }
-
-    function clearThreeGroup(group) {
-        if (!group) return;
-        for (let i = group.children.length - 1; i >= 0; i--) {
-            const child = group.children[i];
-            try {
-                if (child.geometry && typeof child.geometry.dispose === 'function') child.geometry.dispose();
-            } catch (_) { }
-            try {
-                if (child.material) {
-                    if (Array.isArray(child.material)) {
-                        child.material.forEach(mat => { if (mat && typeof mat.dispose === 'function') mat.dispose(); });
-                    } else if (typeof child.material.dispose === 'function') {
-                        child.material.dispose();
-                    }
-                }
-            } catch (_) { }
-            try { group.remove(child); } catch (_) { }
-        }
-    }
-
-    // Extrude one polygon into the preview scene. `massing` draws the permitted envelope as a
-    // faint hull; the solid volume inside it is the example build-out.
-    function addParcelBasedVolume(feature, projector, origin, massing) {
-        const geom = feature.geometry;
-        if (geom.type !== 'Polygon') return 0;
-
-        const height = feature.properties?.height || DEFAULT_FLOOR_HEIGHT;
-        const color = feature.properties?.color || colorForParcel(feature.properties?.parcelId);
-        const ring = geom.coordinates[0];
-        if (!Array.isArray(ring) || ring.length < 4) return 0;
-
-        const shape = new THREE.Shape();
-        ring.forEach(([lng, lat], i) => {
-            const [x, y] = projector ? projector.project(L.latLng(lat, lng)) : [lng, lat];
-            const px = x - origin[0];
-            const py = y - origin[1];
-            if (i === 0) shape.moveTo(px, py); else shape.lineTo(px, py);
+    function parcelBasedParcelsUnderOutline(outline) {
+        const fabric = window.LiveParcelFabric;
+        const conversion = window.__freeformConversion;
+        const order = window.__planOrder;
+        if (!outline?.geometry || !fabric?.queryBounds || !conversion || !order?.intersectionArea) return [];
+        const candidates = fabric.queryBounds(turf.bbox(outline), { includeCorridors: false })
+            .filter(feature => !(typeof window.isRoadParcel === 'function' && window.isRoadParcel(fabric.featureId(feature))))
+            .map(feature => ({ id: fabric.featureId(feature), feature }));
+        return conversion.parcelsMostlyInside(outline, candidates, {
+            intersectionArea: order.intersectionArea,
+            area: feature => turf.area(feature)
         });
-
-        const extrudeGeom = new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false, steps: 1 });
-        const threeColor = new THREE.Color(color);
-        const material = new THREE.MeshLambertMaterial({
-            color: threeColor,
-            transparent: true,
-            opacity: massing ? 0.12 : 0.8,
-            depthWrite: !massing
-        });
-        parcelBased3D.modelGroup.add(new THREE.Mesh(extrudeGeom, material));
-
-        const edgeGeom = new THREE.EdgesGeometry(extrudeGeom);
-        const edgeMaterial = new THREE.LineBasicMaterial({
-            color: massing ? 0x8899aa : 0x333333,
-            transparent: massing,
-            opacity: massing ? 0.5 : 1
-        });
-        parcelBased3D.modelGroup.add(new THREE.LineSegments(edgeGeom, edgeMaterial));
-        return height;
     }
 
-    function updateParcelBased3DScene(envelopes, buildOut) {
-        if (!parcelBased3D.modelGroup || typeof THREE === 'undefined' || !Array.isArray(envelopes)) return;
-
-        clearThreeGroup(parcelBased3D.modelGroup);
-
-        const projector = getParcelBasedProjector();
-        const origin = computeParcelBasedOrigin(envelopes, projector);
-        parcelBased3D.originHTRS = origin;
-        loadParcelBasedContextBuildings(envelopes, origin);
-
-        const houses = Array.isArray(buildOut) ? buildOut : [];
-        let maxHeight = 0;
-
-        envelopes.forEach((envelope, idx) => {
-            if (!envelope || !envelope.geometry) return;
-            maxHeight = Math.max(maxHeight, addParcelBasedVolume(envelope, projector, origin, true));
-            const house = houses[idx];
-            // Under a build-exactly rule the build-out IS the massing; drawing it twice would just
-            // z-fight with itself.
-            if (house && house.geometry && house !== envelope) {
-                addParcelBasedVolume(house, projector, origin, false);
-            }
-        });
-
-        // Fit the camera only on the first render of the scene. On slider-driven updates
-        // (max floors / min distance regenerate the buildings), preserve the user's current
-        // orbit/zoom instead of re-fitting — re-fitting every input made the 3D view jump and
-        // flicker and made height changes hard to see.
-        if (!parcelBased3D.cameraFramed) {
-            fitParcelBasedCamera(maxHeight);
-            parcelBased3D.cameraFramed = true;
+    // Run the Detached rule, with its current parameters, on the parcels under the dropped outline.
+    function parcelBasedRuleAtOutline(outline) {
+        const ids = parcelBasedParcelsUnderOutline(outline);
+        if (!ids.length) {
+            return { ok: false, reason: translateParcelBasedText('proposalDrafts.freeform.noParcelsHere', 'No parcel lies mostly inside the dropped outline.') };
         }
+        const parcels = parcelBasedParcelsForIds(ids);
+        const nextBlock = { parcels, parcelIds: ids, site: null, valid: true, polygon: null };
+        const generated = parcels.length === ids.length
+            ? generateBuildingsForBlock(nextBlock, currentParcelRule(), currentVariationSeed)
+            : { buildings: [] };
+        if (!generated.buildings.length) {
+            return { ok: false, reason: translateParcelBasedText('proposalDrafts.freeform.ruleFailedHere', 'The {{rule}} rule cannot build a building on the parcels here.', { rule: window.ruleDropLabel?.('parcelBased') || 'Detached' }) };
+        }
+        parcelBasedBlock = nextBlock;
+        parcelBasedBlockNameOverride = describeParcelBasedParcelSelection(ids);
+        // The design's land moves with the rule (proposal-editor-shell.js moveActiveDesignToParcels).
+        window.moveActiveDesignToParcels?.(ids);
+        displayParcelsOnMap(nextBlock);
+        generateBuildingsInModal();
+        return { ok: true };
     }
 
-    function fitParcelBasedCamera(height = 20) {
-        if (!parcelBased3D.camera || !parcelBased3D.controls || !parcelBased3D.modelGroup) return;
+    // The footer's conversion (no drag) is offered only on one parcel: one house. A Detached record on
+    // several parcels cannot be rebuilt from its merged outline after a cadastre swap, so without a
+    // drag it gets the rule re-run, not a conversion.
+    function parcelBasedConvertsToFreeform() {
+        return (getActiveParcelBasedBlock()?.parcels?.length || 0) === 1 && (generatedParcelBasedFeatures?.length || 0) === 1;
+    }
 
-        const box = new THREE.Box3().setFromObject(parcelBased3D.modelGroup);
-        if (box.isEmpty()) return;
+    // Each house as it would stand converted: its stored massing (the envelope the record saves)
+    // and its own parcel as its ground, both moved by the drag offset (none without a drag).
+    function parcelBasedHouses(from = null, to = null) {
+        const parcels = getActiveParcelBasedBlock()?.parcels || [];
+        return (generatedParcelBasedFeatures || []).filter(feature => feature?.geometry).map(envelope => {
+            const parcelId = String(envelope.properties?.parcelId || '');
+            const parcel = parcels.find(candidate => String(candidate?.id || '') === parcelId
+                || (typeof ensureParcelId === 'function' && candidate?.feature && String(ensureParcelId(candidate.feature)) === parcelId));
+            const feature = movedParcelBasedFeature(envelope, from, to);
+            const ground = parcel?.feature?.geometry ? movedParcelBasedFeature(parcel.feature, from, to) : feature;
+            return { feature, site: window.__siteDraft?.siteFromFeatures?.([ground]) || ground.geometry };
+        });
+    }
 
-        const center = new THREE.Vector3();
-        box.getCenter(center);
-        const size = new THREE.Vector3();
-        box.getSize(size);
+    async function convertParcelBasedToFreeform(houses, confirm) {
+        const result = await window.convertActiveDesignToFreeformBuildings?.({ houses, typology: 'parcelBased', confirm });
+        if (result?.ok) closeParcelBasedModal({ preservePending: true });
+        return result || { ok: false };
+    }
 
-        const maxDim = Math.max(size.x, size.y, size.z, 50);
-        const dist = maxDim * 1.5;
-
-        parcelBased3D.camera.position.set(center.x + dist * 0.6, center.y + dist * 0.6, center.z + dist * 0.4);
-        parcelBased3D.controls.target.copy(center);
-        parcelBased3D.camera.lookAt(center);
+    async function finishParcelBasedDrag() {
+        if (!parcelBasedDragState) return;
+        const drag = parcelBasedDragState;
+        parcelBasedDragState = null;
+        if (drag.mapWasDraggable) parcelBasedMap?.dragging?.enable?.();
+        document.removeEventListener('mousemove', moveParcelBasedDrag);
+        document.removeEventListener('mouseup', finishParcelBasedDrag);
+        document.removeEventListener('touchmove', moveParcelBasedDrag);
+        document.removeEventListener('touchend', finishParcelBasedDrag);
+        document.removeEventListener('touchcancel', finishParcelBasedDrag);
+        const putBack = () => generateBuildingsInModal();
+        if (!drag.end || (drag.end.lat === drag.start.lat && drag.end.lng === drag.start.lng)) {
+            putBack();
+            return;
+        }
+        const outline = parcelBasedBoundary?.geometry ? movedParcelBasedFeature(parcelBasedBoundary, drag.start, drag.end) : null;
+        const houses = parcelBasedHouses(drag.start, drag.end);
+        const answer = typeof window.chooseRuleDrop === 'function'
+            ? await window.chooseRuleDrop({
+                typology: 'parcelBased',
+                buildings: houses.length,
+                tryConvert: async () => convertParcelBasedToFreeform(houses, false),
+                tryRule: async () => parcelBasedRuleAtOutline(outline)
+            })
+            : 'cancel';
+        if (answer === 'cancel' && parcelBasedModal) putBack();
     }
 
     // --- Modal management ---
@@ -788,40 +710,16 @@
             if (typeof updateStatus === 'function') {
                 updateStatus(translateParcelBasedText('proposalDrafts.noParcels', 'No parcels selected'));
             }
-            return;
+            return false;
         }
 
         parcelBasedBlock = block;
         const blockLabel = getParcelBasedDisplayName();
-
         console.log('[ParcelBased] showParcelBasedModal called for block:', blockLabel, 'with', block.parcels.length, 'parcels');
 
-        // Create modal if it doesn't exist
-        if (!document.getElementById('parcelbased-modal')) {
-            // The editor wears the dialog primitive (css/primitives.css: overlay, card, header,
-            // body, footer, the phone bottom sheet); css/modals.css only lays out its map, 3D
-            // preview and sidebar inside it, the same as the Urban rule editor.
-            const modalDiv = document.createElement('div');
-            modalDiv.id = 'parcelbased-modal';
-            modalDiv.className = 'cb-dialog-overlay';
-
+        if (!parcelBasedModal) {
             const container = document.createElement('div');
-            container.id = 'parcelbased-container';
-            container.className = 'cb-dialog cb-dialog--xl';
-            container.setAttribute('role', 'dialog');
-            container.setAttribute('aria-modal', 'true');
-            container.setAttribute('aria-labelledby', 'parcelbased-title');
-
             container.innerHTML = `
-                <div id="parcelbased-header" class="cb-dialog__header">
-                    <h2 id="parcelbased-title" class="cb-dialog__title" data-i18n-key="parcelBased.modal.title">Detached houses</h2>
-                    <button id="parcelbased-close" type="button" class="close-circle-btn close-circle-btn--lg" data-i18n-key="parcelBased.modal.closeAria" data-i18n-attr="aria-label" aria-label="Close parcel-based modal">×</button>
-                </div>
-                <div id="parcelbased-body" class="cb-dialog__body">
-                <div id="parcelbased-main">
-                    <div id="parcelbased-map"></div>
-                    <div id="parcelbased-3d"></div>
-                </div>
                 <div id="parcelbased-sidebar">
                     <h3 class="cb-kicker" data-i18n-key="parcelBased.modal.parametersTitle">Parameters</h3>
                     <div class="parameter-group">
@@ -869,72 +767,100 @@
                         </label>
                         <input type="range" id="parcelbased-minplot-slider" min="0" max="10000" value="${DEFAULT_MIN_PLOT_AREA_M2}" step="10">
                     </div>
-                    <div class="parameter-metrics">
-                        <div class="metric-row">
-                            <span data-i18n-key="parcelBased.modal.labels.buildingCount" data-i18n-attr="text">Buildings:</span>
-                            <span id="parcelbased-building-count-value">0</span>
+                    <details class="on-map-editor__more-options">
+                        <summary data-i18n-key="onMapEditor.moreOptions">${translateParcelBasedText('onMapEditor.moreOptions', 'More options')}</summary>
+                        <div class="parameter-metrics">
+                            <div class="metric-row">
+                                <span data-i18n-key="parcelBased.modal.labels.buildingCount" data-i18n-attr="text">Buildings:</span>
+                                <span id="parcelbased-building-count-value">0</span>
+                            </div>
+                            <div class="metric-row">
+                                <span data-i18n-key="parcelBased.modal.labels.totalArea" data-i18n-attr="text">Permitted Footprint (m²):</span>
+                                <span id="parcelbased-total-area-value">0</span>
+                            </div>
+                            <div class="metric-row">
+                                <span data-i18n-key="parcelBased.modal.labels.totalVolume" data-i18n-attr="text">Permitted Volume (m³):</span>
+                                <span id="parcelbased-total-volume-value">0</span>
+                            </div>
+                            <div class="metric-row">
+                                <span data-i18n-key="parcelBased.modal.labels.avgFloors" data-i18n-attr="text">Example Floors (avg):</span>
+                                <span id="parcelbased-avg-floors-value">0</span>
+                            </div>
                         </div>
-                        <div class="metric-row">
-                            <span data-i18n-key="parcelBased.modal.labels.totalArea" data-i18n-attr="text">Permitted Footprint (m²):</span>
-                            <span id="parcelbased-total-area-value">0</span>
+                        <div class="parameter-info">
+                            <p>
+                                <span data-i18n-key="parcelBased.modal.helper.ruleType">What the rule compels: at most this (nobody has to build), between a minimum and this, or exactly this (everyone builds the full envelope).</span>
+                                <span data-i18n-key="parcelBased.modal.helper.maxFloors">Max Floors: the permitted ceiling. The example build-out varies from 1 floor up to it.</span>
+                                <span data-i18n-key="parcelBased.modal.helper.minDistance">Min Distance: buildings are set back this distance from parcel borders.</span>
+                                <span data-i18n-key="parcelBased.modal.helper.minPlotArea">Min Plot Size: plots smaller than this cannot be built on under this rule, and are shown hatched. They have to be merged first.</span>
+                                <span data-i18n-key="parcelBased.modal.helper.regenerate">Click Regenerate for another example build-out. The permitted figures above never change.</span>
+                            </p>
                         </div>
-                        <div class="metric-row">
-                            <span data-i18n-key="parcelBased.modal.labels.totalVolume" data-i18n-attr="text">Permitted Volume (m³):</span>
-                            <span id="parcelbased-total-volume-value">0</span>
-                        </div>
-                        <div class="metric-row">
-                            <span data-i18n-key="parcelBased.modal.labels.avgFloors" data-i18n-attr="text">Example Floors (avg):</span>
-                            <span id="parcelbased-avg-floors-value">0</span>
-                        </div>
-                    </div>
-                    <div class="parameter-info">
-                        <p>
-                            <span data-i18n-key="parcelBased.modal.helper.ruleType">What the rule compels: at most this (nobody has to build), between a minimum and this, or exactly this (everyone builds the full envelope).</span>
-                            <span data-i18n-key="parcelBased.modal.helper.maxFloors">Max Floors: the permitted ceiling. The example build-out varies from 1 floor up to it.</span>
-                            <span data-i18n-key="parcelBased.modal.helper.minDistance">Min Distance: buildings are set back this distance from parcel borders.</span>
-                            <span data-i18n-key="parcelBased.modal.helper.minPlotArea">Min Plot Size: plots smaller than this cannot be built on under this rule, and are shown hatched. They have to be merged first.</span>
-                            <span data-i18n-key="parcelBased.modal.helper.regenerate">Click Regenerate for another example build-out. The permitted figures above never change.</span>
-                        </p>
-                    </div>
-                </div>
+                    </details>
                 </div>
                 <div id="parcelbased-controls" class="cb-dialog__footer">
                     <div id="parcelbased-info" data-i18n-attr="text" role="status" aria-live="polite"></div>
                     <div id="parcelbased-buttons">
+                        <button type="button" class="btn btn-quiet" id="btn-parcelbased-cancel" data-i18n-key="cancel" data-i18n-attr="text">Cancel</button>
                         <button type="button" class="btn" id="btn-parcelbased-regenerate" data-i18n-key="parcelBased.modal.regenerate" data-i18n-attr="text">Regenerate</button>
+                        <button type="button" class="btn" id="btn-parcelbased-freeform" hidden data-i18n-key="proposalDrafts.freeform.title" data-i18n-attr="text">Convert to freeform building</button>
                         <button type="button" class="btn btn-primary" id="btn-parcelbased-done" data-i18n-key="parcelBased.modal.done" data-i18n-attr="text">Done</button>
                     </div>
                 </div>
             `;
 
-            modalDiv.appendChild(container);
-            document.body.appendChild(modalDiv);
-
+            const content = container.querySelector('#parcelbased-sidebar');
+            const footer = container.querySelector('#parcelbased-controls');
+            footer?.classList.remove('cb-dialog__footer');
+            parcelBasedModal = window.OnMapEditor?.open({
+                owner: 'parcel-based',
+                id: 'parcelbased',
+                title: translateParcelBasedText('parcelBased.modal.title', 'Detached houses'),
+                content,
+                footer,
+                modes: ['2d', 'model'],
+                wide: false,
+                hints: {
+                    '2d': translateParcelBasedText('parcelBased.modal.helper.minDistance', 'Buildings stay this distance from parcel borders.'),
+                    model: translateParcelBasedText('parcelBased.modal.helper.regenerate', 'Regenerate an example build-out; permitted figures stay the same.')
+                },
+                onCancel: requestCloseParcelBasedModal
+            });
+            if (!parcelBasedModal) return false;
+            parcelBasedMap = parcelBasedModal.map;
             setParcelBasedInfo('parcelBased.modal.generating', 'Generating buildings...');
 
             // Apply translations
             try {
                 if (typeof window !== 'undefined' && window.i18n && typeof window.i18n.applyTranslations === 'function') {
-                    window.i18n.applyTranslations(container);
+                    window.i18n.applyTranslations(parcelBasedModal.content);
                 }
             } catch (_) { }
 
+            parcelBasedDesignChanges().start(document);
             document.dispatchEvent(new CustomEvent('parcelBasedModalOpened'));
             document.dispatchEvent(new CustomEvent('urbanRuleModalOpened'));
 
             // Add event listeners
-            document.getElementById('parcelbased-close').addEventListener('click', requestCloseParcelBasedModal);
-            document.addEventListener('keydown', handleParcelBasedKeydown);
             const doneButton = document.getElementById('btn-parcelbased-done');
             if (doneButton) {
                 doneButton.addEventListener('click', saveParcelBasedDesignForProposal);
                 doneButton.disabled = true;
             }
 
+            const cancelButton = document.getElementById('btn-parcelbased-cancel');
+            if (cancelButton) cancelButton.addEventListener('click', requestCloseParcelBasedModal);
+
             const regenerateButton = document.getElementById('btn-parcelbased-regenerate');
             if (regenerateButton) {
                 regenerateButton.addEventListener('click', rerollParcelBasedBuildOut);
             }
+            // One house on one parcel converts like a Freeform building (proposal-editor-shell.js).
+            document.getElementById('btn-parcelbased-freeform')?.addEventListener('click', async () => {
+                if (!parcelBasedConvertsToFreeform()) return;
+                const result = await convertParcelBasedToFreeform(parcelBasedHouses(), true);
+                if (!result.ok && !result.cancelled) setParcelBasedInfo('', result.reason || '');
+            });
 
             const ruleTypeSelect = document.getElementById('parcelbased-ruletype-select');
             if (ruleTypeSelect) {
@@ -980,25 +906,6 @@
             // No outside-click close: a stray click on the backdrop would throw the design away.
             // The editor is left only via the X (discard, after confirming) or Done (save).
 
-            // Ensure 3D canvas is interactive
-            const threeDiv = document.getElementById('parcelbased-3d');
-            if (threeDiv) {
-                threeDiv.style.pointerEvents = 'auto';
-            }
-        }
-
-        // Initialize the map if needed
-        if (!parcelBasedMap) {
-            parcelBasedMap = L.map('parcelbased-map', {
-                zoomControl: true,
-                dragging: true,
-                scrollWheelZoom: true
-            });
-
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19,
-                attribution: '© OpenStreetMap contributors'
-            }).addTo(parcelBasedMap);
         }
 
         // Display the parcels on the map
@@ -1050,9 +957,12 @@
         syncRuleKindControls();
 
         // Generate buildings immediately
-        setTimeout(() => {
+        parcelBasedGenerationTimer = setTimeout(() => {
+            parcelBasedGenerationTimer = null;
+            if (!parcelBasedModal || parcelBasedBlock !== block) return;
             generateBuildingsInModal();
         }, 500);
+        return true;
     }
 
     function displayParcelsOnMap(block) {
@@ -1068,9 +978,11 @@
             type: 'FeatureCollection',
             features: features
         };
+        parcelBasedBoundary = parcelBasedSiteFeature(features, block.site);
 
         // Add the parcels to the map with distinct styling to show borders
         parcelBasedParcelLayer = L.geoJSON(featureCollection, {
+            pane: parcelBasedModal?.pane,
             style: {
                 fillColor: '#f0f0f0',
                 fillOpacity: 0.3,
@@ -1080,59 +992,61 @@
             }
         }).addTo(parcelBasedMap);
 
-        // Fit the map to the bounds of the block
-        parcelBasedMap.fitBounds(parcelBasedParcelLayer.getBounds(), {
-            padding: [50, 50]
-        });
-
-        // Initialize 3D preview
-        try { initParcelBased3DSimple(); } catch (e) { console.warn('3D init failed', e); }
+        parcelBasedModal?.fitFeature(parcelBasedBoundary || featureCollection, { maxZoom: 21 });
     }
 
     // The X / Esc path. Closing NEVER saves — only "Done" (saveParcelBasedDesignForProposal) does.
     // When the editor is running a commit-on-confirm session (a geometry edit, or a Build-palette
     // creation) the design would be lost, so ask first; declining keeps the editor open.
+    // Did the user change the design since the editor opened? As in the Block editor
+    // (building-blocks.js blockifyDesignChanges): the generated first design is not a change, and
+    // a drop put back where it was leaves the design as it was, so closing then asks nothing.
+    let parcelBasedDesignChangeTracker = null;
+    function parcelBasedDesignChanges() {
+        if (!parcelBasedDesignChangeTracker) {
+            parcelBasedDesignChangeTracker = window.DesignChangeTracker.createDesignChangeTracker({
+                signature: () => window.DesignChangeTracker.featuresSignature(generatedParcelBasedFeatures || [])
+            });
+        }
+        return parcelBasedDesignChangeTracker;
+    }
+
     async function requestCloseParcelBasedModal() {
         if (typeof window !== 'undefined' && typeof window.confirmDiscardProposalDesignSession === 'function') {
             const proceed = await window.confirmDiscardProposalDesignSession({
                 hasDesign: Array.isArray(generatedParcelBasedFeatures) && generatedParcelBasedFeatures.length > 0
+                    && parcelBasedDesignChanges().changed()
             });
             if (!proceed) return;
         }
         closeParcelBasedModal();
     }
 
-    // Escape closes the editor exactly like the X does (discard, after confirming).
-    function handleParcelBasedKeydown(event) {
-        if (event.key !== 'Escape') return;
-        if (!document.getElementById('parcelbased-modal')) return;
-        event.preventDefault();
-        requestCloseParcelBasedModal();
-    }
-
-    // Pure teardown: the design is committed (or not) by the caller — "Done" saves first,
-    // X/Esc discards the design session first.
     function closeParcelBasedModal(options = {}) {
         const { preservePending = false } = options;
-        document.removeEventListener('keydown', handleParcelBasedKeydown);
-
-        // Remove the map instance
-        if (parcelBasedMap) {
-            if (parcelBasedParcelLayer) {
-                parcelBasedMap.removeLayer(parcelBasedParcelLayer);
-                parcelBasedParcelLayer = null;
-            }
-            [parcelBasedEnvelopeLayers, parcelBasedBuildingLayers, parcelBasedExcludedLayers].forEach(layers => {
-                layers.forEach(layer => {
-                    if (parcelBasedMap && layer) parcelBasedMap.removeLayer(layer);
-                });
-            });
-            parcelBasedEnvelopeLayers = [];
-            parcelBasedBuildingLayers = [];
-            parcelBasedExcludedLayers = [];
-            parcelBasedMap.remove();
-            parcelBasedMap = null;
+        if (parcelBasedGenerationTimer !== null) {
+            clearTimeout(parcelBasedGenerationTimer);
+            parcelBasedGenerationTimer = null;
         }
+
+        if (parcelBasedMap) {
+            [parcelBasedParcelLayer].forEach(layer => {
+                if (layer) { try { parcelBasedMap.removeLayer(layer); } catch (_) { } }
+            });
+            [parcelBasedEnvelopeLayers, parcelBasedBuildingLayers, parcelBasedExcludedLayers].forEach(layers => {
+                layers.forEach(layer => { if (layer) { try { parcelBasedMap.removeLayer(layer); } catch (_) { } } });
+            });
+        }
+        parcelBasedParcelLayer = null;
+        parcelBasedEnvelopeLayers = [];
+        parcelBasedBuildingLayers = [];
+        parcelBasedExcludedLayers = [];
+        parcelBasedBoundary = null;
+        parcelBasedMap = null;
+        if (parcelBasedDesignChangeTracker) parcelBasedDesignChangeTracker.stop();
+        const editorSession = parcelBasedModal;
+        parcelBasedModal = null;
+        editorSession?.close();
 
         // Clear state
         generatedParcelBasedFeatures = [];
@@ -1140,21 +1054,8 @@
         parcelBasedBlock = null;
         parcelBasedBlockNameOverride = null;
 
-        // Dispose 3D resources
-        disposeParcelBased3D();
-
-        // Remove the modal from DOM
-        const modal = document.getElementById('parcelbased-modal');
-        if (modal) {
-            modal.remove();
-            document.dispatchEvent(new CustomEvent('parcelBasedModalClosed'));
-            document.dispatchEvent(new CustomEvent('urbanRuleModalClosed'));
-        }
-
-        // Force a reflow of the main map
-        if (typeof map !== 'undefined' && map) {
-            map.invalidateSize();
-        }
+        document.dispatchEvent(new CustomEvent('parcelBasedModalClosed'));
+        document.dispatchEvent(new CustomEvent('urbanRuleModalClosed'));
 
         // Reset parameters to defaults
         currentMaxFloors = DEFAULT_MAX_FLOORS;
@@ -1272,14 +1173,14 @@
 
     // Entry point for opening parcel-based modal from parcels. `initialParameters` (optional)
     // reopens the editor on a previously-saved design — used by "Copy into new proposal".
-    function openParcelBasedForParcels({ blockName, parcelIds, initialParameters = null }) {
+    function openParcelBasedForParcels({ blockName, parcelIds, initialParameters = null, site = null }) {
         parcelBasedSeedParameters = initialParameters || null;
         const ids = Array.from(new Set((Array.isArray(parcelIds) ? parcelIds : []).map(String).filter(Boolean)));
         if (!ids.length) {
             if (typeof updateStatus === 'function') {
                 updateStatus('Select parcels before launching the parcel-based tool.');
             }
-            return;
+            return false;
         }
 
         const liveParcels = parcelBasedParcelsForIds(ids);
@@ -1287,17 +1188,22 @@
             if (typeof updateStatus === 'function') {
                 updateStatus(translateParcelBasedText('status.messages.could_not_resolve_parcel_data_for_the_selected_parcels', 'Could not resolve parcel data for the selected parcels.'));
             }
-            return;
+            return false;
         }
 
         parcelBasedBlock = {
             parcels: liveParcels,
             parcelIds: ids,
+            site: site?.geometry ? {
+                type: 'Feature',
+                properties: { ...(site.properties || {}) },
+                geometry: JSON.parse(JSON.stringify(site.geometry))
+            } : null,
             valid: true,
             polygon: null
         };
         parcelBasedBlockNameOverride = blockName || describeParcelBasedParcelSelection(ids);
-        showParcelBasedModal();
+        return showParcelBasedModal() === true;
     }
 
     // Export to window

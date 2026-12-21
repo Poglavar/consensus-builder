@@ -12,14 +12,14 @@ vi.mock('../proposals/binding.js', async (importOriginal) => {
     const actual = await importOriginal();
     return {
         ...actual,
-        checkProposalBinding: vi.fn(async (_db, record, declared, { site, toleranceM, derive, city }) => {
+        checkProposalBinding: vi.fn(async (_db, record, declared, { site, toleranceM, derive, city, parcelSourceId }) => {
             if (record.roadProposal && !record.roadProposal.definition.polygon) throw new Error('bound before the land was built');
             const parcels = [{ parcelId: 'HR-335649-100', overlapM2: 120.5, intrusionM: 6.2 }];
             return {
                 ok: true,
                 site,
                 // placed for real (publication-city.js): only the cadastre is stubbed
-                city: actual.publicationCityOf({ site, city }),
+                ...actual.publicationCityOf({ site, city, parcelSourceId }),
                 binding: { coverage: 'complete', subject: 'site', toleranceM, parcels, touched: [], source: { kind: 'hr-cadastre' }, computedAt: new Date().toISOString() },
                 ...(derive ? { cadastreParcelIds: parcels.map(hit => hit.parcelId) } : {})
             };
@@ -44,6 +44,7 @@ const { checkProposalBinding } = await import('../proposals/binding.js');
 const require = createRequire(import.meta.url);
 const siteHashApi = require('../../frontend/js/proposals/site-hash.js');
 const metricFrame = require('../../frontend/js/metric-frame.js');
+const corridorOsmForm = require('../../frontend/js/corridor-osm-form.js');
 
 // The cadastre revision lookup is all preparation may ask the database; every statement is recorded,
 // and anything else (an INSERT above all: preparing stores nothing) fails the test.
@@ -88,7 +89,7 @@ describe('prepareProposal', () => {
         const land = artifact.corridor.polygon;
         expect(land.type).toBe('Polygon');
         expect(stableStringify(land)).not.toBe(stableStringify(bogus));
-        expect(artifact.corridor.constructionFrame).toMatchObject({ kind: 'local-tmerc', algorithm: 'corridor-footprint/2' });
+        expect(artifact.corridor.constructionFrame).toMatchObject({ kind: 'local-tmerc', algorithm: 'corridor-footprint/3' });
         // the anchor is the authored centre line's own (bbox midpoint), not a city's
         expect(artifact.corridor.constructionFrame.anchor).toEqual([15.97085, 45.8006]);
         expect(proposal.roadProposal.definition.polygon).toEqual(land);
@@ -137,14 +138,34 @@ describe('prepareProposal', () => {
         expect(db.statements).toEqual([]);
     });
 
+    it('prepares the record (the OSM document, no stretch fields) from a body in either shape, to one digest and one land', async () => {
+        const osmForm = require('../../frontend/js/corridor-osm-form.js');
+        const asView = road();
+        const asRecord = { ...asView, roadProposal: { definition: osmForm.toRecord(clone(asView.roadProposal.definition)) } };
+        expect(asRecord.roadProposal.definition.points).toBeUndefined();
+        expect(isConstructedCorridor(asRecord)).toBe(true);
+        const fromView = await prepareProposal(cadastreDb(), clone(asView), { city: 'zagreb', ...sign });
+        const fromRecord = await prepareProposal(cadastreDb(), clone(asRecord), { city: 'zagreb', ...sign });
+        expect(fromView.artifact.inputs).toBe(fromRecord.artifact.inputs);
+        expect(fromView.artifact.corridor.polygon).toEqual(fromRecord.artifact.corridor.polygon);
+        const stored = fromView.proposal.roadProposal.definition;
+        expect(stored.osm).toEqual(asRecord.roadProposal.definition.osm);
+        osmForm.VIEW_FIELDS.forEach(field => expect(stored[field], field).toBeUndefined());
+        expect(stored.polygon).toEqual(fromView.artifact.corridor.polygon);
+    });
+
     it('refuses a partial corridor: nothing is bound or stored', async () => {
         const db = cadastreDb();
         const broken = road({ points: [A, { lat: Number.NaN, lng: 15.971 }, C], segments: [[A, { lat: Number.NaN, lng: 15.971 }, C]] });
         await expect(prepareProposal(db, broken, { city: 'zagreb', ...sign })).rejects.toMatchObject({ code: 'invalid-site', status: 400 });
-        const widthless = road({ width: undefined });
-        await expect(prepareProposal(db, widthless, { city: 'zagreb', ...sign })).rejects.toMatchObject({ code: 'invalid-site', status: 400 });
         expect(checkProposalBinding).not.toHaveBeenCalled();
         expect(db.statements).toEqual([]);
+        // a road that says nothing about its cross-section is recorded with the class default
+        const widthless = road({ width: undefined });
+        const { proposal } = await prepareProposal(db, widthless, { city: 'zagreb', ...sign });
+        const way = proposal.roadProposal.definition.osm.elements.find(element => element.type === 'way');
+        expect(way.tags.lanes).toBeUndefined();
+        expect(corridorOsmForm.toView(proposal.roadProposal.definition).profile.strips.length).toBeGreaterThan(0);
     });
 
     it('passes a site proposal through, binding the authored site', async () => {
@@ -197,11 +218,15 @@ describe('verifyPreparation', () => {
             mutate(body);
             return verify(body, extra).then(() => null, error => error);
         };
-        const moved = await refusal(body => { body.roadProposal.definition.points[1].lng += 1e-6; body.roadProposal.definition.segments[0][1].lng += 1e-6; });
+        const node = elements => elements.find(element => element.type === 'node' && Math.abs(element.lat - B.lat) < 1e-9);
+        const way = elements => elements.find(element => element.type === 'way');
+        const moved = await refusal(body => { node(body.roadProposal.definition.osm.elements).lon += 1e-6; });
         expect(moved).toMatchObject({ code: PREPARE_CODES.mismatch, status: 422 });
         expect(moved.message).toMatch(/geometry/);
-        expect(await refusal(body => { body.roadProposal.definition.width = 13; })).toMatchObject({ code: PREPARE_CODES.mismatch });
-        expect(await refusal(body => { body.roadProposal.definition.profile = { lanes: [] }; })).toMatchObject({ code: PREPARE_CODES.mismatch });
+        expect(await refusal(body => { way(body.roadProposal.definition.osm.elements).tags['width:lanes'] = '4|4'; })).toMatchObject({ code: PREPARE_CODES.mismatch });
+        expect(await refusal(body => { way(body.roadProposal.definition.osm.elements).tags['cb:lanes'] = 'driving:3:forward'; })).toMatchObject({ code: PREPARE_CODES.mismatch });
+        // the prepared record spelled as stretches again is the same record
+        expect(await refusal(body => { body.roadProposal.definition = require('../../frontend/js/corridor-osm-form.js').toView(body.roadProposal.definition); })).toBeNull();
         expect((await refusal(body => { body.toleranceM = 0.5; })).message).toMatch(/tolerance/);
         expect((await refusal(() => {}, { city: 'split' })).message).toMatch(/city/);
         expect((await refusal(body => { body.parcelSourceId = 'some-source'; })).message).toMatch(/parcel source/);

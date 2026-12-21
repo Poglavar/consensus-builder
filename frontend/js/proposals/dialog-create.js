@@ -130,6 +130,8 @@ function renderPreviewOverlay(proposal, { blink = false } = {}) {
         const centerlines = (typeof corridorCenterlineOf === 'function') ? corridorCenterlineOf(corridorDefinition) : [];
         if (profile && centerlines.length) {
             renderCorridorRails(centerlines, profile, groups.preview, {
+                // The road's own metric frame (projections.md §2), the one it is drawn in on the map.
+                frame: window.__corridorFootprint.frameForDefinition(corridorDefinition),
                 railColor: '#FF8A00',
                 sleeperColor: '#FFC266',
                 pane: groups.preview?.__paneName || (window.__proposalHighlightPanes && window.__proposalHighlightPanes.preview) || undefined
@@ -437,6 +439,36 @@ function setProposalModalInteractivity(enabled) {
     modal.classList.toggle('proposal-modal-disabled', !enabled);
 }
 
+// The "Who decides?" row (proposal-kinds.md), first in both create dialogs. The overlay's
+// data-proposal-kind (create.js applyProposalKindToDialog) shows the terms that belong to the kind:
+// rows marked .proposal-deal-term for an owner deal, .proposal-vote-term for a vote.
+function proposalKindRowHtml(t) {
+    const kinds = window.ProposalKind;
+    const labels = {
+        'owner-deal': t('modal.createProposal.kind.ownerDeal', 'Owner deal'),
+        'owner-vote': t('modal.createProposal.kind.ownerVote', 'Owner vote'),
+        'community-vote': t('modal.createProposal.kind.communityVote', 'Community vote')
+    };
+    const options = kinds.KINDS.map(kind => `<label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalKind" value="${kind}"${kind === kinds.DEFAULT_PUBLISH_KIND ? ' checked' : ''} onchange="applyProposalKindToDialog(); updateCreateProposalSubmitState()"><span>${labels[kind]}</span></label>`).join('');
+    return `<div class="proposal-choices" id="proposalKindGroup">
+                    <div class="cb-kicker" id="proposalKindHeading">${t('modal.createProposal.kind.heading', 'Who decides?')}</div>
+                    <div class="cb-segmented" role="radiogroup" aria-labelledby="proposalKindHeading">${options}</div>
+                    <p class="proposal-kind-explain" id="proposalKindExplain" aria-live="polite"></p>
+                </div>`;
+}
+
+function proposalVoteTermRowHtml(t) {
+    return `<div class="proposal-option-row proposal-option-row--split proposal-vote-term" id="proposalVoteExpiryWrap">
+                                <div class="proposal-option-toggle">
+                                    <label for="proposalVoteExpiryDays">${t('modal.createProposal.options.voteExpiry', 'Voting period')}</label>
+                                </div>
+                                <div class="proposal-option-value proposal-option-value--end">
+                                    <input type="number" id="proposalVoteExpiryDays" class="proposal-option-number" min="1" max="365" value="365">
+                                    <span class="proposal-option-suffix">${t('modal.createProposal.options.voteExpiryDaysSuffix', 'days (max 365)')}</span>
+                                </div>
+                            </div>`;
+}
+
 // Cash is authored per owner in the LR ledger; the generic offer input cannot change that total.
 function refreshReparcellizationCashTerms(modal) {
     const plan = window.pendingReparcellizationPlan;
@@ -458,6 +490,8 @@ function refreshReparcellizationCashTerms(modal) {
         input.closest('.form-group')?.appendChild(hint);
     }
     input.setAttribute('aria-describedby', 'reparcel-cash-terms');
+    // The readjustment's plan has just arrived or changed: its approval row follows it.
+    mountReparcellizationApprovalRow(modal);
 }
 
 // Agreements are a proposal decision, after the geometry editor has finished its layout.
@@ -522,6 +556,75 @@ function mountReparcellizationAgreementOptions(modal) {
     modal.querySelector('#proposalOptionsSection').before(fieldset);
 }
 
+// The cadastral parcels a readjustment in this dialog declares: the site's, or the selection's
+// live pieces projected to the cadastre (the same rule createProposal stamps).
+function pendingReadjustmentCadastreIds() {
+    const site = window.pendingProposalSiteContext;
+    if (site?.site && Array.isArray(site.cadastreParcelIds)) return site.cadastreParcelIds.map(String);
+    const plan = window.pendingReparcellizationPlan;
+    const ids = Array.isArray(plan?.parcelIds) && plan.parcelIds.length ? plan.parcelIds
+        : (typeof getCurrentParcelSelectionContext === 'function' ? getCurrentParcelSelectionContext().ids || [] : []);
+    try { return window.LiveParcelFabric.cadastreIdsForParcelIds(ids.map(String)); } catch (_) { return ids.map(String); }
+}
+
+// What the dialog will create the readjustment with: the row's own edit, else the editor draft's.
+function pendingReadjustmentApproval() {
+    if (window.pendingProposalApprovalSetup) return window.pendingProposalApprovalSetup;
+    const draft = window.pendingProposalDraftId && window.proposalDraftStore?.getDraft?.(window.pendingProposalDraftId);
+    return { approvalConfig: draft?.fields?.approvalConfig || null, lens: Array.isArray(draft?.fields?.lens) ? draft.fields.lens : [] };
+}
+
+// "Ownership and approval" for a readjustment being created: who owns which parcel, the rule that
+// passes it and the lens that attests owners, set here rather than through a replacement proposal
+// afterwards. The form is the editor's Approval tab (proposals/approval-setup.js).
+function mountReparcellizationApprovalRow(modal) {
+    if (!modal || !window.pendingReparcellizationPlan || !window.ProposalApprovalSetup) return;
+    const t = getProposalI18nHelper();
+    let row = modal.querySelector('[data-reparcel-approval-row]');
+    if (!row) {
+        row = document.createElement('div');
+        row.className = 'form-group reparcel-approval-row';
+        row.dataset.reparcelApprovalRow = '';
+        const title = document.createElement('span');
+        title.className = 'reparcel-approval-row__title';
+        title.textContent = t('proposalDrafts.approval.title', 'Ownership and approval');
+        const summary = document.createElement('p');
+        summary.className = 'reparcel-agreement-hint';
+        summary.dataset.reparcelApprovalSummary = '';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-sm';
+        button.dataset.reparcelApprovalSetup = '';
+        button.addEventListener('click', () => openReparcellizationApprovalSetup(modal));
+        row.append(title, summary, button);
+        const anchor = modal.querySelector('.reparcel-agreement-options') || modal.querySelector('#proposalOptionsSection');
+        if (!anchor) return;
+        anchor.before(row);
+    }
+    const { approvalConfig, lens } = pendingReadjustmentApproval();
+    row.querySelector('[data-reparcel-approval-summary]').textContent = window.ProposalApprovalSetup.summaryText(approvalConfig, lens);
+    row.querySelector('[data-reparcel-approval-setup]').textContent = approvalConfig?.rights
+        ? t('proposalDrafts.approval.change', 'Change…')
+        : t('proposalDrafts.approval.setUp', 'Set up…');
+}
+
+function openReparcellizationApprovalSetup(modal) {
+    const { approvalConfig, lens } = pendingReadjustmentApproval();
+    window.ProposalApprovalSetup.openDialog({
+        approvalConfig, lens,
+        cadastreParcelIds: pendingReadjustmentCadastreIds(),
+        onApply: setup => {
+            window.pendingProposalApprovalSetup = setup;
+            // An editor draft behind this dialog keeps the same setup, so reopening it agrees.
+            const draftId = window.pendingProposalDraftId;
+            if (draftId && window.proposalDraftStore?.getDraft?.(draftId)) {
+                window.proposalDraftStore.updateDraft(draftId, { fields: { approvalConfig: setup.approvalConfig, lens: setup.lens } }, { coalesceKey: 'create-dialog-approval' });
+            }
+            mountReparcellizationApprovalRow(modal);
+        }
+    });
+}
+
 function showProposalDialog(overrides = null) {
     // No guest gate here: creating stays on this device (guest-policy.js). Minting, publishing and
     // sharing ask for a profile name; "Offer my land" asks for proof of ownership.
@@ -553,7 +656,12 @@ function showProposalDialog(overrides = null) {
     // Editing a proposal already on the map (opened via its "Details" button) reuses this same
     // full-property dialog, only reframed: the source id is staged in pendingProposalReplacementSource.
     const isEditingExisting = !!(typeof window !== 'undefined' && window.pendingProposalReplacementSource && window.pendingProposalReplacementSource.proposalId);
-    const modalTitle = isEditingExisting
+    // Terms for a record that already exists (create.js openPublishTermsDialog): its design is
+    // done, so the design sections hide and no parcel selection is needed.
+    const publishInPlace = proposalDialogOverrides?.publishInPlace || null;
+    const modalTitle = publishInPlace
+        ? t('modal.createProposal.publishTitle', 'Before publishing')
+        : isEditingExisting
         ? t('modal.createProposal.editTitle', 'Proposal')
         : t('modal.createProposal.title', 'Create Proposal');
     const closeAriaLabel = t('modal.createProposal.closeAria', 'Close proposal dialog');
@@ -646,8 +754,6 @@ function showProposalDialog(overrides = null) {
     const conditionalHelperOffText = t('modal.createProposal.options.conditionalHelperOff', 'Payout only when all parcels accept');
     const expireAfterLabel = t('modal.createProposal.options.expireAfter', 'Expire after');
     const expiryPlaceholder = t('modal.createProposal.options.expiryPlaceholder', '00h:05m:00s');
-    const voteExpiryLabel = t('modal.createProposal.options.voteExpiry', 'Voting period');
-    const voteExpiryDaysSuffix = t('modal.createProposal.options.voteExpiryDaysSuffix', 'days (max 365)');
     const decayLabel = t('modal.createProposal.options.decay', 'Offer Decay');
     const decayHelperText = t('modal.createProposal.options.decayHelper', 'Offer amount will decrease with time to entice acceptance.');
     const decayPercentSuffix = t('modal.createProposal.options.decayPercentSuffix', '% over');
@@ -669,8 +775,11 @@ function showProposalDialog(overrides = null) {
         explain: t('modal.createProposal.ownerOffer.explain', 'You offer your own parcels and invite bids. Bids arrive as pledges and donations on this proposal; nobody else can accept it. When a bid suits you, you execute the offer by saying yes on your parcels. The offer amount is your asking price.'),
         recheck: t('modal.createProposal.ownerOffer.recheck', 'Check again')
     };
-    const submitLabel = isEditingExisting
-        ? t('proposalDrafts.actions.createReplacement', 'Create replacement proposal')
+    const submitLabel = publishInPlace
+        ? t('modal.createProposal.publishSubmit', 'Save terms')
+        : isEditingExisting
+        ? window.ProposalLineage.forkSubmitLabel(window.pendingProposalReplacementSource.proposalId,
+            { fork: window.pendingProposalReplacementSource.fork === true })
         : t('modal.createProposal.submit', 'Create Proposal');
     const cancelLabel = t('common.cancel', 'Cancel');
 
@@ -713,7 +822,7 @@ function showProposalDialog(overrides = null) {
     const mintsOnLabel = t('modal.createProposal.mintTarget.mintsOn', 'Mints on');
     const noWalletTooltip = t('modal.createProposal.mintTarget.noWalletTooltip', 'No wallet connected; the proposal stays in this browser.');
     const mintChainHtml = `
-        <div class="proposal-mint-target ${mintTarget.onchain ? 'proposal-mint-target--onchain' : 'proposal-mint-target--offchain'}"
+        <div class="proposal-mint-target proposal-design-only ${mintTarget.onchain ? 'proposal-mint-target--onchain' : 'proposal-mint-target--offchain'}"
              title="${mintTarget.identity ? String(mintTarget.identity) : noWalletTooltip}">
             <i class="fas ${mintTarget.onchain ? 'fa-link' : 'fa-link-slash'}" aria-hidden="true"></i>
             <span>${mintTarget.onchain ? mintsOnLabel : ''} <b>${mintTarget.label}</b></span>
@@ -727,7 +836,7 @@ function showProposalDialog(overrides = null) {
     const siteContext = (!ownershipOnly && proposalDialogOverrides && proposalDialogOverrides.siteContext
         && proposalDialogOverrides.siteContext.site) ? proposalDialogOverrides.siteContext : null;
     window.pendingProposalSiteContext = siteContext;
-    if (!siteContext && !agreementBatch && (!selectedParcels.length || selectedFeatures.length !== parcelIds.length)) {
+    if (!publishInPlace && !siteContext && !agreementBatch && (!selectedParcels.length || selectedFeatures.length !== parcelIds.length)) {
         updateStatus(noParcelsMessage);
         return;
     }
@@ -745,7 +854,7 @@ function showProposalDialog(overrides = null) {
         mode: 'multiple'
     } : computeOwnershipStatsFromSelection(selection);
     const totalOwners = siteContext ? siteParcelIds.length : (ownershipStats.ownerCount || selectedParcels.length);
-    const siteSummaryHtml = siteContext ? `<p class="proposal-site-summary">${siteParcelIds.length
+    const siteSummaryHtml = siteContext ? `<p class="proposal-site-summary proposal-design-only">${siteParcelIds.length
         ? t('modal.createProposal.site.bound', 'Site of {{area}} m², bound parcels: {{count}}. Publishing checks the binding against the full cadastre.', { area: CbFormat.formatNumber(siteArea, { maxFractionDigits: 0 }), count: siteParcelIds.length })
         : t('modal.createProposal.site.unbound', 'Site of {{area}} m² on ground without parcels: no owner can consent, so it can only execute through an authority\'s verdict.', { area: CbFormat.formatNumber(siteArea, { maxFractionDigits: 0 }) })}</p>` : '';
     const toleranceLabel = t('modal.createProposal.tolerance.label', 'Parcel intrusion tolerance (m)');
@@ -795,89 +904,92 @@ function showProposalDialog(overrides = null) {
                     <img id="proposalAuthorAvatar" class="proposal-author-avatar" alt="${authorAvatarAlt}" />
                     <input type="text" id="proposalAuthor" class="proposal-author-name" placeholder="${authorPlaceholder}" disabled>
                 </div>
-                <div class="proposal-choices" id="proposalMainTypeGroup" hidden>
-                    <div class="cb-kicker" id="proposalMainTypeHeading">${proposalTypeLabel}</div>
-                    <div class="cb-segmented" role="group" aria-labelledby="proposalMainTypeHeading">
-                        <button type="button" class="cb-segmented__option" aria-pressed="true" data-proposal-main-type="Purchase" onclick="setProposalMainType('Purchase')">${proposalTypeLabels.Purchase}</button>
-                        <button type="button" class="cb-segmented__option" aria-pressed="false" data-proposal-main-type="Urban Rule" onclick="handleUrbanRuleMainTypeClick()">${proposalTypeLabels['Urban Rule']}</button>
-                        <button type="button" class="cb-segmented__option" aria-pressed="false" data-proposal-main-type="Reparcellization" onclick="setProposalMainType('Reparcellization')">${proposalTypeLabels.Reparcellization}</button>
-                        <button type="button" class="cb-segmented__option" aria-pressed="false" data-proposal-main-type="Joint Investment" disabled>${proposalTypeLabels['Joint Investment']}</button>
-                    </div>
-                </div>
-                <input type="hidden" id="proposalMainType" value="Purchase">
-                <div class="proposal-choices" id="proposalGoalGroup">
-                    <div class="proposal-goal-section" data-goal-section="land-use">
-                        <div class="cb-kicker" id="proposalLandUseHeading">${goalSectionLabels.landUse}</div>
-                        <div class="cb-segmented" role="radiogroup" aria-labelledby="proposalLandUseHeading" id="proposalLandUseGroup">
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="as-is" checked onchange="onProposalLandUseChange()"><span>${asIsLandUseLabel}</span></label>
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="square" onchange="onProposalLandUseChange()"><i class="fa-solid fa-chess-board" aria-hidden="true"></i><span>${goalLabels.square}</span></label>
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="park" onchange="onProposalLandUseChange()"><i class="fa-solid fa-tree" aria-hidden="true"></i><span>${goalLabels.park}</span></label>
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="lake" onchange="onProposalLandUseChange()"><i class="fa-solid fa-water" aria-hidden="true"></i><span>${goalLabels.lake}</span></label>
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="single" onchange="onProposalLandUseChange()"><i class="fa-solid fa-building" aria-hidden="true"></i><span>${goalLabels.single}</span></label>
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="road-track" onchange="onProposalLandUseChange()"><i class="fa-solid fa-road" aria-hidden="true"></i><span>${goalLabels.roadTrack}</span></label>
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="urban-rule" onchange="onProposalLandUseChange()"><i class="fa-solid fa-scroll" aria-hidden="true"></i><span>${goalLabels.urbanRule}</span></label>
+                ${proposalKindRowHtml(t)}
+                <div class="proposal-design-fields proposal-design-only">
+                    <div class="proposal-choices" id="proposalMainTypeGroup" hidden>
+                        <div class="cb-kicker" id="proposalMainTypeHeading">${proposalTypeLabel}</div>
+                        <div class="cb-segmented" role="group" aria-labelledby="proposalMainTypeHeading">
+                            <button type="button" class="cb-segmented__option" aria-pressed="true" data-proposal-main-type="Purchase" onclick="setProposalMainType('Purchase')">${proposalTypeLabels.Purchase}</button>
+                            <button type="button" class="cb-segmented__option" aria-pressed="false" data-proposal-main-type="Urban Rule" onclick="handleUrbanRuleMainTypeClick()">${proposalTypeLabels['Urban Rule']}</button>
+                            <button type="button" class="cb-segmented__option" aria-pressed="false" data-proposal-main-type="Reparcellization" onclick="setProposalMainType('Reparcellization')">${proposalTypeLabels.Reparcellization}</button>
+                            <button type="button" class="cb-segmented__option" aria-pressed="false" data-proposal-main-type="Joint Investment" disabled>${proposalTypeLabels['Joint Investment']}</button>
                         </div>
                     </div>
-                    <div class="proposal-goal-section" data-goal-section="parcels">
-                        <div class="cb-kicker" id="proposalParcelsHeading">${goalSectionLabels.parcels}</div>
-                        <div class="cb-segmented" role="radiogroup" aria-labelledby="proposalParcelsHeading" id="proposalParcelsGroup">
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalParcelsMode" value="as-is" checked onchange="onProposalParcelsChange()"><span>${parcelsOptions.asIs}</span></label>
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalParcelsMode" value="readjust" onchange="onProposalParcelsChange()"><i class="fa-solid fa-vector-square" aria-hidden="true"></i><span>${parcelsOptions.readjust}</span></label>
-                        </div>
-                        <div class="proposal-facet-static" id="proposalParcelsStatic" style="display:none;"></div>
-                    </div>
-                    <div class="proposal-goal-section" data-goal-section="ownership">
-                        <div class="cb-kicker" id="proposalOwnershipHeading">${goalSectionLabels.ownership}</div>
-                        <div class="cb-segmented" role="radiogroup" aria-labelledby="proposalOwnershipHeading" id="proposalOwnershipGroup">
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalOwnership" value="no-change" checked onchange="onProposalOwnershipChange()"><span>${ownershipRecipients.noChange}</span></label>
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalOwnership" value="to-me" onchange="onProposalOwnershipChange()"><span>${ownershipRecipients.toMe}</span></label>
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalOwnership" value="to-city" onchange="onProposalOwnershipChange()"><span>${ownershipRecipients.toCity}</span></label>
-                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalOwnership" value="third-party" onchange="onProposalOwnershipChange()"><span>${ownershipRecipients.thirdParty}</span></label>
-                            <label class="cb-segmented__option proposal-radio proposal-ownership-perslice" style="display:none;"><input type="radio" name="proposalOwnership" value="per-slice" onchange="onProposalOwnershipChange()"><span>${ownershipRecipients.perSlice}</span></label>
-                        </div>
-                        <div class="proposal-facet-static" id="proposalOwnershipStatic" style="display:none;"></div>
-                        <div class="proposal-inset" id="proposalRecipientOptions" style="display:none;">
-                            <div class="cb-segmented" role="radiogroup" aria-label="${ownershipRecipients.thirdParty}">
-                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalRecipientScope" value="any" checked onchange="onProposalRecipientScopeChange()"><span>${recipientScopeLabels.any}</span></label>
-                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalRecipientScope" value="specific" onchange="onProposalRecipientScopeChange()"><span>${recipientScopeLabels.specific}</span></label>
+                    <input type="hidden" id="proposalMainType" value="Purchase">
+                    <div class="proposal-choices" id="proposalGoalGroup">
+                        <div class="proposal-goal-section" data-goal-section="land-use">
+                            <div class="cb-kicker" id="proposalLandUseHeading">${goalSectionLabels.landUse}</div>
+                            <div class="cb-segmented" role="radiogroup" aria-labelledby="proposalLandUseHeading" id="proposalLandUseGroup">
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="as-is" checked onchange="onProposalLandUseChange()"><span>${asIsLandUseLabel}</span></label>
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="square" onchange="onProposalLandUseChange()"><i class="fa-solid fa-chess-board" aria-hidden="true"></i><span>${goalLabels.square}</span></label>
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="park" onchange="onProposalLandUseChange()"><i class="fa-solid fa-tree" aria-hidden="true"></i><span>${goalLabels.park}</span></label>
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="lake" onchange="onProposalLandUseChange()"><i class="fa-solid fa-water" aria-hidden="true"></i><span>${goalLabels.lake}</span></label>
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="single" onchange="onProposalLandUseChange()"><i class="fa-solid fa-building" aria-hidden="true"></i><span>${goalLabels.single}</span></label>
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="road-track" onchange="onProposalLandUseChange()"><i class="fa-solid fa-road" aria-hidden="true"></i><span>${goalLabels.roadTrack}</span></label>
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalLandUse" value="urban-rule" onchange="onProposalLandUseChange()"><i class="fa-solid fa-scroll" aria-hidden="true"></i><span>${goalLabels.urbanRule}</span></label>
                             </div>
-                            <input type="text" id="proposalRecipientAddress" class="proposal-recipient-input" placeholder="${recipientPlaceholder}" oninput="onProposalOwnershipChange()">
+                        </div>
+                        <div class="proposal-goal-section" data-goal-section="parcels">
+                            <div class="cb-kicker" id="proposalParcelsHeading">${goalSectionLabels.parcels}</div>
+                            <div class="cb-segmented" role="radiogroup" aria-labelledby="proposalParcelsHeading" id="proposalParcelsGroup">
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalParcelsMode" value="as-is" checked onchange="onProposalParcelsChange()"><span>${parcelsOptions.asIs}</span></label>
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalParcelsMode" value="readjust" onchange="onProposalParcelsChange()"><i class="fa-solid fa-vector-square" aria-hidden="true"></i><span>${parcelsOptions.readjust}</span></label>
+                            </div>
+                            <div class="proposal-facet-static" id="proposalParcelsStatic" style="display:none;"></div>
+                        </div>
+                        <div class="proposal-goal-section" data-goal-section="ownership">
+                            <div class="cb-kicker" id="proposalOwnershipHeading">${goalSectionLabels.ownership}</div>
+                            <div class="cb-segmented" role="radiogroup" aria-labelledby="proposalOwnershipHeading" id="proposalOwnershipGroup">
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalOwnership" value="no-change" checked onchange="onProposalOwnershipChange()"><span>${ownershipRecipients.noChange}</span></label>
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalOwnership" value="to-me" onchange="onProposalOwnershipChange()"><span>${ownershipRecipients.toMe}</span></label>
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalOwnership" value="to-city" onchange="onProposalOwnershipChange()"><span>${ownershipRecipients.toCity}</span></label>
+                                <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalOwnership" value="third-party" onchange="onProposalOwnershipChange()"><span>${ownershipRecipients.thirdParty}</span></label>
+                                <label class="cb-segmented__option proposal-radio proposal-ownership-perslice" style="display:none;"><input type="radio" name="proposalOwnership" value="per-slice" onchange="onProposalOwnershipChange()"><span>${ownershipRecipients.perSlice}</span></label>
+                            </div>
+                            <div class="proposal-facet-static" id="proposalOwnershipStatic" style="display:none;"></div>
+                            <div class="proposal-inset" id="proposalRecipientOptions" style="display:none;">
+                                <div class="cb-segmented" role="radiogroup" aria-label="${ownershipRecipients.thirdParty}">
+                                    <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalRecipientScope" value="any" checked onchange="onProposalRecipientScopeChange()"><span>${recipientScopeLabels.any}</span></label>
+                                    <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalRecipientScope" value="specific" onchange="onProposalRecipientScopeChange()"><span>${recipientScopeLabels.specific}</span></label>
+                                </div>
+                                <input type="text" id="proposalRecipientAddress" class="proposal-recipient-input" placeholder="${recipientPlaceholder}" oninput="onProposalOwnershipChange()">
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="form-group proposal-owner-offer" id="proposalOwnerOfferGroup" hidden>
-                    <div class="proposal-owner-offer-row">
-                        <label class="proposal-owner-offer-toggle"><input type="checkbox" id="proposalOwnerOfferCheckbox" disabled onchange="onProposalOwnerOfferChange()"><span>${ownerOfferLabels.label}</span></label>
-                        <button type="button" class="btn btn-sm" onclick="refreshOwnerOfferMode()">${ownerOfferLabels.recheck}</button>
+                    <div class="form-group proposal-owner-offer" id="proposalOwnerOfferGroup" hidden>
+                        <div class="proposal-owner-offer-row">
+                            <label class="proposal-owner-offer-toggle"><input type="checkbox" id="proposalOwnerOfferCheckbox" disabled onchange="onProposalOwnerOfferChange()"><span>${ownerOfferLabels.label}</span></label>
+                            <button type="button" class="btn btn-sm" onclick="refreshOwnerOfferMode()">${ownerOfferLabels.recheck}</button>
+                        </div>
+                        <p class="proposal-owner-offer-status" id="proposalOwnerOfferStatus" aria-live="polite"></p>
+                        <p class="proposal-owner-offer-explain" id="proposalOwnerOfferExplain" hidden>${ownerOfferLabels.explain}</p>
                     </div>
-                    <p class="proposal-owner-offer-status" id="proposalOwnerOfferStatus" aria-live="polite"></p>
-                    <p class="proposal-owner-offer-explain" id="proposalOwnerOfferExplain" hidden>${ownerOfferLabels.explain}</p>
-                </div>
-                <div class="proposal-choices" id="proposalOwnershipTransferGroup" style="display:none;">
-                    <div class="cb-kicker" id="proposalTransferHeading">${t('modal.createProposal.ownershipTransfer.label', 'Transfer direction')}</div>
-                    <div class="cb-segmented" role="group" aria-labelledby="proposalTransferHeading">
-                        <button type="button" class="cb-segmented__option proposal-ownership-transfer-button" aria-pressed="true" data-transfer-direction="to-me" onclick="setOwnershipTransferDirection('to-me')">${ownershipTransferLabels.toMe}</button>
-                        <button type="button" class="cb-segmented__option proposal-ownership-transfer-button" aria-pressed="false" data-transfer-direction="from-me" onclick="setOwnershipTransferDirection('from-me')">${ownershipTransferLabels.fromMe}</button>
+                    <div class="proposal-choices" id="proposalOwnershipTransferGroup" style="display:none;">
+                        <div class="cb-kicker" id="proposalTransferHeading">${t('modal.createProposal.ownershipTransfer.label', 'Transfer direction')}</div>
+                        <div class="cb-segmented" role="group" aria-labelledby="proposalTransferHeading">
+                            <button type="button" class="cb-segmented__option proposal-ownership-transfer-button" aria-pressed="true" data-transfer-direction="to-me" onclick="setOwnershipTransferDirection('to-me')">${ownershipTransferLabels.toMe}</button>
+                            <button type="button" class="cb-segmented__option proposal-ownership-transfer-button" aria-pressed="false" data-transfer-direction="from-me" onclick="setOwnershipTransferDirection('from-me')">${ownershipTransferLabels.fromMe}</button>
+                        </div>
                     </div>
-                </div>
-                <div class="proposal-choices" id="proposalAcquisitionGroup">
-                    <div class="cb-kicker" id="proposalAcquisitionHeading">${acquisitionLabel}</div>
-                    <div class="cb-segmented" role="radiogroup" aria-labelledby="proposalAcquisitionHeading">
-                        <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalAcquisition" value="full" checked onchange="setProposalAcquisitionMode('full')"><span>${acquisitionOptions.full}</span></label>
-                        <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalAcquisition" value="partial" onchange="setProposalAcquisitionMode('partial')"><span class="proposal-acquisition-partial-label">${acquisitionOptions.partial}</span></label>
+                    <div class="proposal-choices" id="proposalAcquisitionGroup">
+                        <div class="cb-kicker" id="proposalAcquisitionHeading">${acquisitionLabel}</div>
+                        <div class="cb-segmented" role="radiogroup" aria-labelledby="proposalAcquisitionHeading">
+                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalAcquisition" value="full" checked onchange="setProposalAcquisitionMode('full')"><span>${acquisitionOptions.full}</span></label>
+                            <label class="cb-segmented__option proposal-radio"><input type="radio" name="proposalAcquisition" value="partial" onchange="setProposalAcquisitionMode('partial')"><span class="proposal-acquisition-partial-label">${acquisitionOptions.partial}</span></label>
+                        </div>
                     </div>
-                </div>
-                <div class="form-group proposal-inset" id="proposalTypologyGroup" style="display:none;">
-                    <div class="cb-kicker" id="proposalTypologyHeading">${proposalTypologyLabel}</div>
-                    <div class="cb-tiles" role="group" aria-labelledby="proposalTypologyHeading">
-                        <button type="button" class="cb-tile proposal-typology-button" aria-pressed="false" data-proposal-typology="block" onclick="handleUrbanRuleTypologyClick('block', { skipLaunch: true })"><i class="cb-tile__icon fa-solid fa-city" aria-hidden="true"></i><span class="cb-tile__label">${typologyOptions.block}</span></button>
-                        <button type="button" class="cb-tile proposal-typology-button" aria-pressed="false" data-proposal-typology="row" onclick="handleUrbanRuleTypologyClick('row', { skipLaunch: true })"><i class="cb-tile__icon fa-solid fa-grip" aria-hidden="true"></i><span class="cb-tile__label">${typologyOptions.row}</span></button>
-                        <button type="button" class="cb-tile proposal-typology-button" aria-pressed="false" data-proposal-typology="parcelBased" onclick="handleUrbanRuleTypologyClick('parcelBased', { skipLaunch: true })"><i class="cb-tile__icon fa-solid fa-house" aria-hidden="true"></i><span class="cb-tile__label">${typologyOptions.parcelBased}</span></button>
+                    <div class="form-group proposal-inset" id="proposalTypologyGroup" style="display:none;">
+                        <div class="cb-kicker" id="proposalTypologyHeading">${proposalTypologyLabel}</div>
+                        <div class="cb-tiles" role="group" aria-labelledby="proposalTypologyHeading">
+                            <button type="button" class="cb-tile proposal-typology-button" aria-pressed="false" data-proposal-typology="block" onclick="handleUrbanRuleTypologyClick('block', { skipLaunch: true })"><i class="cb-tile__icon fa-solid fa-city" aria-hidden="true"></i><span class="cb-tile__label">${typologyOptions.block}</span></button>
+                            <button type="button" class="cb-tile proposal-typology-button" aria-pressed="false" data-proposal-typology="row" onclick="handleUrbanRuleTypologyClick('row', { skipLaunch: true })"><i class="cb-tile__icon fa-solid fa-grip" aria-hidden="true"></i><span class="cb-tile__label">${typologyOptions.row}</span></button>
+                            <button type="button" class="cb-tile proposal-typology-button" aria-pressed="false" data-proposal-typology="parcelBased" onclick="handleUrbanRuleTypologyClick('parcelBased', { skipLaunch: true })"><i class="cb-tile__icon fa-solid fa-house" aria-hidden="true"></i><span class="cb-tile__label">${typologyOptions.parcelBased}</span></button>
+                        </div>
                     </div>
-                </div>
-                <div class="form-group proposal-inset" id="proposalGeometryGroup" style="display:none;">
-                    <div id="proposalGeometryStatus" class="proposal-geometry-status">${t('modal.createProposal.geometry.status.noGeometry', 'No geometry: please define a geometry')}</div>
-                    <div class="proposal-geometry-buttons" id="proposalGeometryButtons"></div>
+                    <div class="form-group proposal-inset" id="proposalGeometryGroup" style="display:none;">
+                        <div id="proposalGeometryStatus" class="proposal-geometry-status">${t('modal.createProposal.geometry.status.noGeometry', 'No geometry: please define a geometry')}</div>
+                        <div class="proposal-geometry-buttons" id="proposalGeometryButtons"></div>
+                    </div>
                 </div>
                 <input type="hidden" id="proposalType" value="">
                 <input type="hidden" id="proposalAcquisitionMode" value="full">
@@ -921,10 +1033,10 @@ function showProposalDialog(overrides = null) {
                         <i id="proposalOptionsChevron" class="fas fa-chevron-down proposal-collapsible-chevron" aria-hidden="true"></i>
                     </div>
                     <div id="proposalOptionsContent" style="display:none;">
-                        <div class="form-group">
+                        <div class="form-group proposal-deal-term">
                             <label for="proposalOffer">${offerLabel}</label>
                             <div class="proposal-offer-row">
-                                <input type="text" id="proposalOffer" placeholder="${offerPlaceholder}" inputmode="numeric" oninput="handleProposalOfferInput(this)">
+                                <input type="text" id="proposalOffer" placeholder="${offerPlaceholder}" inputmode="decimal" oninput="handleProposalOfferInput(this)" onchange="formatProposalOfferInput(this)">
                                 <select id="proposalCurrency">
                                     <option value="EUR">EUR</option>
                                     <option value="USD">USD</option>
@@ -936,7 +1048,7 @@ function showProposalDialog(overrides = null) {
                             </div>
                         </div>
                         <div class="form-group proposal-options-section">
-                            <div class="proposal-option-row" id="proposalOptionConditional">
+                            <div class="proposal-option-row proposal-deal-term" id="proposalOptionConditional">
                                 <div class="proposal-option-toggle">
                                     <input type="checkbox" id="proposalConditionalCheckbox" checked>
                                     <label for="proposalConditionalCheckbox">${conditionalLabel}</label>
@@ -945,7 +1057,7 @@ function showProposalDialog(overrides = null) {
                                     ${conditionalHelperOnText}
                                 </div>
                             </div>
-                            <div class="proposal-option-row proposal-option-row--split" id="proposalOptionExpire">
+                            <div class="proposal-option-row proposal-option-row--split proposal-deal-term" id="proposalOptionExpire">
                                 <div class="proposal-option-toggle">
                                     <input type="checkbox" id="proposalExpireCheckbox" onchange="toggleExpiryInput()">
                                     <label for="proposalExpireCheckbox">${expireAfterLabel}</label>
@@ -954,23 +1066,15 @@ function showProposalDialog(overrides = null) {
                                     <input type="text" id="proposalExpiryTime" class="proposal-option-time" value="${expiryPlaceholder}" placeholder="${expiryPlaceholder}" disabled>
                                 </div>
                             </div>
-                            <div class="proposal-option-row proposal-option-row--split" id="proposalVoteExpiryWrap" style="display:none;">
-                                <div class="proposal-option-toggle">
-                                    <label for="proposalVoteExpiryDays">${voteExpiryLabel}</label>
-                                </div>
-                                <div class="proposal-option-value proposal-option-value--end">
-                                    <input type="number" id="proposalVoteExpiryDays" class="proposal-option-number" min="1" max="365" value="365">
-                                    <span class="proposal-option-suffix">${voteExpiryDaysSuffix}</span>
-                                </div>
-                            </div>
-                            <div class="proposal-option-row" id="proposalOptionDecay">
+                            ${proposalVoteTermRowHtml(t)}
+                            <div class="proposal-option-row proposal-deal-term" id="proposalOptionDecay">
                                 <div class="proposal-option-toggle">
                                     <input type="checkbox" id="proposalDecayCheckbox" onchange="toggleDecayInput()">
                                     <label for="proposalDecayCheckbox">${decayLabel}</label>
                                 </div>
                                 <div class="proposal-option-helper">${decayHelperText}</div>
                             </div>
-                            <div class="proposal-option-row proposal-option-row--split proposal-decay-inputs" id="proposalOptionDecayInputs">
+                            <div class="proposal-option-row proposal-option-row--split proposal-decay-inputs proposal-deal-term" id="proposalOptionDecayInputs">
                                 <div class="proposal-option-value proposal-option-value--indent">
                                     <input type="text" id="proposalDecayPercent" class="proposal-option-number" value="50" pattern="[0-9]*" inputmode="numeric" disabled>
                                     <span class="proposal-option-suffix">${decayPercentSuffix}</span>
@@ -979,7 +1083,7 @@ function showProposalDialog(overrides = null) {
                                     <input type="text" id="proposalDecayTime" class="proposal-option-time" value="${decayTimePlaceholder}" placeholder="${decayTimePlaceholder}" disabled>
                                 </div>
                             </div>
-                            <div class="proposal-option-row" id="proposalOptionDeposit">
+                            <div class="proposal-option-row proposal-deal-term" id="proposalOptionDeposit">
                                 <div class="proposal-option-toggle">
                                     <input type="checkbox" id="proposalDepositCheckbox" onchange="toggleDepositInput()">
                                     <label for="proposalDepositCheckbox">${depositLabel}</label>
@@ -989,19 +1093,19 @@ function showProposalDialog(overrides = null) {
                                     <span class="proposal-option-suffix">${depositHelperText}</span>
                                 </div>
                             </div>
-                            <div class="proposal-tolerance-row" id="proposalToleranceRow">
+                            <div class="proposal-tolerance-row proposal-design-only" id="proposalToleranceRow">
                                 <label for="proposalToleranceM">${toleranceLabel}</label>
                                 <input type="number" id="proposalToleranceM" min="0" max="1" step="0.01" value="${toleranceValue}" inputmode="decimal">
                                 <p class="proposal-tolerance-help">${toleranceHelp}</p>
                             </div>
-                            <div class="proposal-option-row" id="proposalOptionAreaProportional">
+                            <div class="proposal-option-row proposal-deal-term" id="proposalOptionAreaProportional">
                                 <div class="proposal-option-toggle">
                                     <input type="checkbox" id="proposalAreaProportionalCheckbox" checked disabled>
                                     <label for="proposalAreaProportionalCheckbox">${areaProportionalText}</label>
                                 </div>
                             </div>
                         </div>
-                        <div class="proposal-summary collapsible collapsed" id="proposalSummarySection">
+                        <div class="proposal-summary proposal-design-only collapsible collapsed" id="proposalSummarySection">
                             <div class="collapsible-header proposal-collapsible-header" tabindex="0" role="button" aria-expanded="false" aria-controls="proposalSummaryContent" onclick="(function(e){
                                 var section = document.getElementById('proposalSummarySection');
                                 var content = document.getElementById('proposalSummaryContent');
@@ -1064,6 +1168,7 @@ function showProposalDialog(overrides = null) {
     if (!dialogApi) return;
     const modal = dialogApi.overlay;
     modal.__proposalDialog = dialogApi;
+    if (publishInPlace) modal.dataset.publishInPlace = '';
     decorateProposalDialogChrome(dialogApi, {
         submitId: 'createProposalSubmitButton',
         lensTooltip,
@@ -1421,15 +1526,6 @@ function showProposalDialog(overrides = null) {
         }
     }
 
-    // Pre-fill the offer amount with a random value between 1 and 1,000,000 EUR
-    const offerInput = document.getElementById('proposalOffer');
-    if (offerInput) {
-        const minOfferEur = 1;
-        const maxOfferEur = 1000000;
-        const randomOffer = Math.floor(Math.random() * (maxOfferEur - minOfferEur + 1)) + minOfferEur;
-        offerInput.value = window.formatProposalOfferValue(randomOffer);
-    }
-
     // Apply user-provided defaults when available
     const authorInput = document.getElementById('proposalAuthor');
     if (authorInput && overridePrefill.author) {
@@ -1465,9 +1561,22 @@ function showProposalDialog(overrides = null) {
     if (descriptionInputEl && overridePrefill.description) {
         descriptionInputEl.value = overridePrefill.description;
     }
-    if (offerInput && Number.isFinite(overridePrefill.offer)) {
+    const offerInput = document.getElementById('proposalOffer');
+    // No offer stays an empty field: a prefilled 0 reads as a chosen price.
+    if (offerInput && Number.isFinite(overridePrefill.offer) && overridePrefill.offer > 0) {
         offerInput.value = window.formatProposalOfferValue ? window.formatProposalOfferValue(overridePrefill.offer) : overridePrefill.offer;
     }
+    // A land readjustment is a deal its owners accept (land in, land and cash out): it opens on
+    // owner deal unless its source chose otherwise.
+    const prefillKind = overridePrefill.kind || (window.pendingReparcellizationPlan ? window.ProposalKind.OWNER_DEAL : null);
+    const kindInput = prefillKind
+        ? document.querySelector(`.create-proposal-modal input[name="proposalKind"][value="${CSS.escape(prefillKind)}"]`) : null;
+    if (kindInput) {
+        kindInput.checked = true;
+        applyProposalKindToDialog();
+    }
+    const voteDaysInput = document.getElementById('proposalVoteExpiryDays');
+    if (voteDaysInput && Number.isFinite(overridePrefill.voteExpiryDays)) voteDaysInput.value = String(overridePrefill.voteExpiryDays);
 
     // Restore the currency + the advanced Options toggles. Used by "Copy into new proposal" so a
     // fork starts from the source's terms, not the defaults. Each toggle drives its own enable
@@ -1542,6 +1651,7 @@ function showProposalDialog(overrides = null) {
 
     refreshReparcellizationCashTerms(modal);
     mountReparcellizationAgreementOptions(modal);
+    mountReparcellizationApprovalRow(modal);
 
     // Focus the default Land use radio (not a text input) to avoid triggering mobile keyboards
     const defaultLandUseRadio = modal.querySelector('input[name="proposalLandUse"]:checked')
@@ -1605,6 +1715,8 @@ function showProposalDialog(overrides = null) {
 function decorateProposalDialogChrome(dialogApi, { submitId, lensTooltip, hintId = null }) {
     const submit = dialogApi.getActionButton('create');
     if (submit) submit.id = submitId;
+    // The kind row starts on its default; its terms follow before the dialog is first seen.
+    applyProposalKindToDialog();
     const close = dialogApi.header ? dialogApi.header.querySelector('.close-circle-btn') : null;
     if (close) close.classList.add('proposal-modal-close');
     if (!dialogApi.footer) return;
@@ -1676,6 +1788,7 @@ function finishProposalDialogClose() {
         }
         window.pendingProposalDraftId = null;
         window.pendingProposalReplacementSource = null;
+        window.pendingProposalApprovalSetup = null;
     }
 
     // If this was a road/track proposal, the multi-parcel selection was seeded just for the modal;
@@ -1717,217 +1830,6 @@ function finishProposalDialogClose() {
         window.pendingSingleBuildingFeature = null;
         window.pendingSingleBuildingFeatures = null;
     }
-}
-
-function showStructureProposalDialog({ kind, parcelIds, geometry, blockName }) {
-    const t = getProposalI18nHelper();
-    const parcelLookupError = t('modal.createProposal.errors.couldNotDetermineParcels', 'Could not determine parcels for this block.');
-    const parcelsNotContiguous = t('modal.createProposal.errors.parcelsNotContiguous', 'Parcels not contiguous');
-    const unknownParcelLabel = t('modal.createProposal.unknownParcel', 'Unknown');
-    const validKind = (kind === 'park' || kind === 'square' || kind === 'lake') ? kind : 'square';
-    const selectedParcels = (parcelIds || []).map(id => multiParcelSelection.findParcelById(id)).filter(Boolean);
-    const selectedFeatures = (parcelIds || []).map(id => window.LiveParcelFabric?.get?.(String(id))).filter(Boolean);
-    if (selectedParcels.length === 0 || selectedFeatures.length !== (parcelIds || []).length) {
-        updateStatus(parcelLookupError);
-        return;
-    }
-
-    const contiguity = (typeof areParcelsContiguous === 'function') ? areParcelsContiguous(parcelIds) : { contiguous: true };
-    const oneArea = (typeof window === 'undefined' || !window.__parcelContiguity?.isContiguous)
-        ? geometry?.type === 'Polygon' || (geometry?.type === 'MultiPolygon' && geometry.coordinates?.length === 1)
-        : window.__parcelContiguity.isContiguous(geometry);
-    if (!contiguity.contiguous || !oneArea) {
-        if (typeof showProposalAlertMessage === 'function') {
-            showProposalAlertMessage('parcels_not_contiguous', parcelsNotContiguous);
-        } else {
-            updateStatus(parcelsNotContiguous);
-        }
-        return;
-    }
-
-    const totalArea = selectedFeatures.reduce((sum, feature) => sum + (feature.properties?.calculatedArea || 0), 0);
-    const parcelLabel = t('modal.roadWidth.proposalList.typeLabels.parcel', 'Parcel');
-    const parcelListHTML = selectedFeatures.map(feature => {
-        const number = getParcelDisplayNumberFromProperties(feature.properties, unknownParcelLabel) || unknownParcelLabel;
-        const area = CbFormat.formatArea(feature.properties?.calculatedArea || 0);
-        return `<div class="proposal-parcel-item"><span class="parcel-number">${parcelLabel} ${number}</span> <span class="parcel-area">(${area})</span></div>`;
-    }).join('');
-
-    const modalTitle = validKind === 'park'
-        ? t('modal.createProposal.titlePark', 'Create Park Proposal')
-        : validKind === 'square'
-            ? t('modal.createProposal.titleSquare', 'Create Square Proposal')
-            : t('modal.createProposal.titleLake', 'Create Lake Proposal');
-    const closeAriaLabel = t('modal.createProposal.closeAria', 'Close proposal dialog');
-    const authorLabel = t('modal.createProposal.authorLabel', 'Author');
-    const authorPlaceholder = t('modal.createProposal.authorPlaceholder', 'Your name');
-    const authorAvatarAlt = t('modal.createProposal.authorAvatarAlt', 'Author avatar');
-    const nameLabel = t('modal.createProposal.nameLabel', 'Name');
-    const typeLabel = t('modal.createProposal.typeLabel', 'Type');
-    const typeDisplay = validKind === 'park'
-        ? t('modal.createProposal.typePark', 'Park')
-        : validKind === 'square'
-            ? t('modal.createProposal.typeSquare', 'Square')
-            : t('modal.createProposal.typeLake', 'Lake');
-    const namePlaceholder = t('modal.createProposal.namePlaceholder', 'Name your {{kind}}', { kind: typeDisplay.toLowerCase() });
-    const descriptionLabel = t('modal.createProposal.descriptionLabel', 'Description');
-    const descriptionPlaceholder = t('modal.createProposal.descriptionPlaceholderStructure', 'Describe your {{kind}}…', { kind: typeDisplay.toLowerCase() });
-    const offerLabel = t('modal.createProposal.offerLabel', 'Offer');
-    const offerPlaceholder = t('modal.createProposal.offerPlaceholder', '0');
-    const optionsLabel = t('modal.createProposal.optionsLabel', 'Options');
-    const expireAfterLabel = t('modal.createProposal.options.expireAfter', 'Expire after');
-    const expiryPlaceholder = t('modal.createProposal.options.expiryPlaceholder', '00h:05m:00s');
-    const decayLabel = t('modal.createProposal.options.decay', 'Offer Decay');
-    const decayHelperText = t('modal.createProposal.options.decayHelper', 'Offer amount will decrease with time to entice acceptance.');
-    const decayPercentSuffix = t('modal.createProposal.options.decayPercentSuffix', '% over');
-    const decayTimePlaceholder = t('modal.createProposal.options.decayTimePlaceholder', '00h:05m:00s');
-    const depositLabel = t('modal.createProposal.options.deposit', 'Deposit');
-    const depositHelperText = t('modal.createProposal.options.depositHelper', '% of offer');
-    const areaProportionalText = t('modal.createProposal.options.areaProportional', 'Payouts are proportional to parcel area');
-    const summaryParcelsLabel = t('modal.createProposal.summary.parcels', 'Parcels Selected:');
-    const summaryAreaLabel = t('modal.createProposal.summary.area', 'Total Area:');
-    const summarySelectedLabel = t('modal.createProposal.summary.selected', 'Selected Parcels:');
-    const lensTooltip = t('modal.createProposal.lensTooltip', 'Open lens modal');
-    const submitLabel = t('modal.createProposal.submit', 'Create Proposal');
-    const cancelLabel = t('common.cancel', 'Cancel');
-
-    const defaultName = generateStructureName(validKind);
-    const bodyHtml = `
-                <div class="form-group">
-                    <div class="proposal-author-row">
-                        <label for="proposalAuthor">${authorLabel}</label>
-                        <img id="proposalAuthorAvatar" class="proposal-author-avatar" alt="${authorAvatarAlt}" />
-                        <input type="text" id="proposalAuthor" placeholder="${authorPlaceholder}" disabled>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="proposalName">${nameLabel}</label>
-                    <input type="text" id="proposalName" value="${defaultName}" placeholder="${namePlaceholder}">
-                </div>
-                <div class="form-group">
-                    <label for="proposalType">${typeLabel}</label>
-                    <input type="text" id="proposalType" value="${typeDisplay}" disabled>
-                </div>
-                <div class="form-group">
-                    <label for="proposalDescription">${descriptionLabel}</label>
-                    <textarea id="proposalDescription" class="proposal-description-input" rows="2" placeholder="${descriptionPlaceholder}"></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="proposalOffer">${offerLabel}</label>
-                    <div class="proposal-offer-row">
-                        <input type="text" id="proposalOffer" placeholder="${offerPlaceholder}" inputmode="numeric" oninput="handleProposalOfferInput(this)">
-                        <select id="proposalCurrency">
-                            <option value="EUR">EUR</option>
-                            <option value="USD">USD</option>
-                            <option value="ETH">ETH</option>
-                            <option value="ARS">ARS</option>
-                            <option value="USDC">USDC</option>
-                            <option value="USDT" selected>USDT</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group proposal-options-section">
-                    <label>${optionsLabel}</label>
-                    <div class="proposal-option-row proposal-option-row--split">
-                        <div class="proposal-option-toggle">
-                            <input type="checkbox" id="proposalExpireCheckbox" onchange="toggleExpiryInput()">
-                            <label for="proposalExpireCheckbox">${expireAfterLabel}</label>
-                        </div>
-                        <div>
-                            <input type="text" id="proposalExpiryTime" class="proposal-option-time" value="${expiryPlaceholder}" placeholder="${expiryPlaceholder}" disabled>
-                        </div>
-                    </div>
-                    <div class="proposal-option-row">
-                        <div class="proposal-option-toggle">
-                            <input type="checkbox" id="proposalDecayCheckbox" onchange="toggleDecayInput()">
-                            <label for="proposalDecayCheckbox">${decayLabel}</label>
-                        </div>
-                        <div class="proposal-option-helper">${decayHelperText}</div>
-                    </div>
-                    <div class="proposal-option-row proposal-option-row--split proposal-decay-inputs">
-                        <div class="proposal-option-value proposal-option-value--indent">
-                            <input type="text" id="proposalDecayPercent" class="proposal-option-number" value="50" pattern="[0-9]*" inputmode="numeric" disabled>
-                            <span class="proposal-option-suffix">${decayPercentSuffix}</span>
-                        </div>
-                        <div>
-                            <input type="text" id="proposalDecayTime" class="proposal-option-time" value="${decayTimePlaceholder}" placeholder="${decayTimePlaceholder}" disabled>
-                        </div>
-                    </div>
-                    <div class="proposal-option-row">
-                        <div class="proposal-option-toggle">
-                            <input type="checkbox" id="proposalDepositCheckbox" onchange="toggleDepositInput()">
-                            <label for="proposalDepositCheckbox">${depositLabel}</label>
-                        </div>
-                        <div class="proposal-option-value">
-                            <input type="text" id="proposalDepositPercent" class="proposal-option-number" value="100" pattern="[0-9]*" inputmode="numeric" disabled>
-                            <span class="proposal-option-suffix">${depositHelperText}</span>
-                        </div>
-                    </div>
-                    <div class="proposal-option-row">
-                        <div class="proposal-option-toggle">
-                            <input type="checkbox" id="proposalAreaProportionalCheckbox" checked disabled>
-                            <label for="proposalAreaProportionalCheckbox">${areaProportionalText}</label>
-                        </div>
-                    </div>
-                </div>
-                <div class="proposal-summary">
-                    <div class="summary-stats">
-                        <p><strong>${summaryParcelsLabel}</strong> ${selectedParcels.length}</p>
-                        <p><strong>${summaryAreaLabel}</strong> ${CbFormat.formatArea(totalArea)}</p>
-                    </div>
-                    <div class="parcel-list">
-                        <h4>${summarySelectedLabel}</h4>
-                        ${parcelListHTML}
-                    </div>
-                </div>`;
-
-    // The same shared chrome and identity classes as the main create dialog (showProposalDialog).
-    const dialogApi = window.CbDialog.open({
-        title: modalTitle,
-        className: 'proposal-modal-content',
-        overlayClassName: 'create-proposal-modal',
-        footerClassName: 'proposal-modal-footer',
-        closeLabel: closeAriaLabel,
-        closeOnBackdrop: false,
-        autofocus: false,
-        body: bodyHtml,
-        actions: [
-            { id: 'cancel', label: cancelLabel, role: 'secondary' },
-            {
-                id: 'create',
-                label: submitLabel,
-                role: 'primary',
-                keepOpen: true,
-                onClick: () => createStructureProposalFromDialog(
-                    validKind,
-                    Array.isArray(parcelIds) ? parcelIds : [],
-                    geometry || null,
-                    blockName || ''
-                )
-            }
-        ],
-        onClose: onProposalDialogClosed
-    });
-    if (!dialogApi) return;
-    dialogApi.overlay.__proposalDialog = dialogApi;
-    decorateProposalDialogChrome(dialogApi, { submitId: 'create-structure-proposal-btn', lensTooltip });
-    if (typeof refreshLensPatternPreviews === 'function') {
-        refreshLensPatternPreviews();
-    }
-
-    // Prefill author and random offer
-    populateProposalAuthorUI();
-
-    // Pre-fill description with default text
-    const proposalTypeName = typeDisplay;
-    updateProposalDescription(proposalTypeName);
-    const offerInput = document.getElementById('proposalOffer');
-    if (offerInput) {
-        const minOfferEur = 1000, maxOfferEur = 100000;
-        offerInput.value = window.formatProposalOfferValue(Math.floor(Math.random() * (maxOfferEur - minOfferEur + 1)) + minOfferEur);
-    }
-    attachProposalCurrencyHandlers();
-    document.getElementById('proposalName').focus();
 }
 
 function showWalkUploadGateModal(options = {}) {

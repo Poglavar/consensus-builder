@@ -21,129 +21,8 @@ const OSS_TOKEN = '7effb6395af73ee111123d3d1317471357a1f012d4df977d3ab05ebdc184a
 const ROAD_USAGE_CODES = new Set(['520', '521', '522', '523', '524', '526', '544', '545', '547']);
 const HTRS_WFS_CONVERSION = { sourceSrid: 'EPSG:3765', suppressHTRSWarning: true };
 
-// ============================================================================
-// Road Parcels Storage Module
-// Centralized storage for road parcel IDs using a single array in PersistentStorage
-// ============================================================================
-const ROAD_PARCELS_KEY = 'roadParcels';
-
-// In-memory cache for fast lookups
-let roadParcelsSet = new Set();
-let roadParcelsLoaded = false;
-
-/**
- * Load road parcels from PersistentStorage into memory
- */
-function loadRoadParcels() {
-    if (roadParcelsLoaded) return;
-    try {
-        const stored = PersistentStorage.getItem(ROAD_PARCELS_KEY);
-        if (stored) {
-            const arr = JSON.parse(stored);
-            if (Array.isArray(arr)) {
-                // New writes enter through markRoadFeature(), which resolves explicit cadastral
-                // provenance before touching this registry. Stored values are identifiers, not a
-                // second geometry source, and are never reinterpreted from their spelling.
-                roadParcelsSet = new Set(arr.map(String).filter(Boolean));
-            }
-        }
-        roadParcelsLoaded = true;
-    } catch (e) {
-        console.warn('Failed to load roadParcels from storage:', e);
-        roadParcelsSet = new Set();
-        roadParcelsLoaded = true;
-    }
-}
-
-/**
- * Save road parcels to PersistentStorage
- */
-function saveRoadParcels() {
-    try {
-        const arr = Array.from(roadParcelsSet);
-        PersistentStorage.setItem(ROAD_PARCELS_KEY, JSON.stringify(arr));
-    } catch (e) {
-        console.warn('Failed to save roadParcels to storage:', e);
-    }
-}
-
-/**
- * Check if a parcel is marked as a road
- * @param {string} parcelId
- * @returns {boolean}
- */
-function isRoadParcel(parcelId) {
-    if (!parcelId) return false;
-    loadRoadParcels();
-    return roadParcelsSet.has(String(parcelId));
-}
-
-/**
- * Mark a parcel as a road
- * @param {string} parcelId
- */
-function addRoadParcel(parcelId) {
-    if (!parcelId) return;
-    loadRoadParcels();
-    const id = String(parcelId);
-    if (!roadParcelsSet.has(id)) {
-        roadParcelsSet.add(id);
-        saveRoadParcels();
-    }
-}
-
-/**
- * Remove road status from a parcel
- * @param {string} parcelId
- */
-function removeRoadParcel(parcelId) {
-    if (!parcelId) return;
-    loadRoadParcels();
-    const id = String(parcelId);
-    if (roadParcelsSet.has(id)) {
-        roadParcelsSet.delete(id);
-        saveRoadParcels();
-    }
-}
-
-/**
- * Clear all road parcels
- */
-function clearAllRoadParcels() {
-    roadParcelsSet.clear();
-    roadParcelsLoaded = true;
-    PersistentStorage.removeItem(ROAD_PARCELS_KEY);
-}
-
-/**
- * Get all road parcel IDs
- * @returns {string[]}
- */
-function getAllRoadParcels() {
-    loadRoadParcels();
-    return Array.from(roadParcelsSet);
-}
-
-/**
- * Get the count of road parcels
- * @returns {number}
- */
-function getRoadParcelCount() {
-    loadRoadParcels();
-    return roadParcelsSet.size;
-}
-
-/**
- * Repaint all road parcels with road styling after parcels are loaded
- * Call this after browser reload once parcels are available
- */
-// Expose road parcels API globally
-window.isRoadParcel = isRoadParcel;
-window.addRoadParcel = addRoadParcel;
-window.removeRoadParcel = removeRoadParcel;
-window.clearAllRoadParcels = clearAllRoadParcels;
-window.getAllRoadParcels = getAllRoadParcels;
-window.getRoadParcelCount = getRoadParcelCount;
+// The road-parcel registry (isRoadParcel, addRoadParcel, ...) and the curated road fetch live in
+// js/road-parcels.js, which always loads; this optional tool holds the road DETECTORS.
 
 // ============================================================================
 
@@ -512,9 +391,10 @@ function toggleWFSPolygons() {
 
 window.toggleWFSPolygons = toggleWFSPolygons;
 
-// Function to fetch road data from OpenStreetMap using Overpass API
+// Road and railway data from OpenStreetMap, through our backend (/osm-road: the ingested table, else
+// its Tracestrack-first Overpass chain; js/osm-roads-source.js). Public Overpass is asked directly
+// only when our server itself does not answer.
 async function fetchOSMRoads() {
-    const status = document.getElementById('status');
     updateStatus('Fetching road data from OpenStreetMap...');
 
     try {
@@ -531,28 +411,26 @@ async function fetchOSMRoads() {
             return cachedData;
         }
 
-        // Overpass API query for roads (highway) and railways; exclude footpaths explicitly
-        const overpassQuery = `
-            [out:json][timeout:60];
-            (
-                way[highway][name](${south},${west},${north},${east});
-                way[highway~"^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|service|living_street)$"](${south},${west},${north},${east});
-                way[railway](${south},${west},${north},${east});
-            );
-            out body geom;
-        `;
-
-        const overpassUrl = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(overpassQuery)}`;
-
-        const response = await fetch(overpassUrl);
-        if (!response.ok) {
-            throw new Error(`Failed to fetch OSM data: ${response.statusText}`);
+        let data;
+        try {
+            const base = typeof getBackendBase === 'function' ? getBackendBase() : '';
+            const answer = await window.OsmRoadsSource.fetchFromBackend([west, south, east, north], { base });
+            if (answer.tooLarge) {
+                const key = 'status.messages.zoom_in_to_fetch_osm_roads';
+                const text = window.i18n && typeof window.i18n.t === 'function' ? window.i18n.t(key) : null;
+                updateStatus(typeof text === 'string' && text && text !== key ? text : 'Zoom in to fetch OSM roads: this view is too large');
+                return null;
+            }
+            data = { elements: answer.elements };
+            if (answer.partial) console.warn(`[${new Date().toISOString()}] [road-detection] OSM roads incomplete for this view (a part could not be fetched or hit the cap)`);
+            // A partial answer is not cached, so the next fetch asks again for what is missing.
+            if (!answer.partial) cacheOSMData(data, south, west, north, east);
+        } catch (error) {
+            if (!error || !error.backendUnavailable) throw error;
+            console.warn(`[${new Date().toISOString()}] [road-detection] ${error.message}; asking public Overpass directly`);
+            data = await fetchOSMRoadsFromPublicOverpass(south, west, north, east);
+            cacheOSMData(data, south, west, north, east);
         }
-
-        const data = await response.json();
-
-        // Cache the result
-        cacheOSMData(data, south, west, north, east);
 
         updateStatus(`Fetched ${data.elements.length} roads from OpenStreetMap`);
         return data;
@@ -561,6 +439,25 @@ async function fetchOSMRoads() {
         updateStatus(`Error fetching OSM data: ${error.message}`);
         return null;
     }
+}
+
+// The fallback for when our server is down: the public Overpass server, from the browser.
+async function fetchOSMRoadsFromPublicOverpass(south, west, north, east) {
+    // Overpass API query for roads (highway) and railways; exclude footpaths explicitly
+    const overpassQuery = `
+        [out:json][timeout:60];
+        (
+            way[highway][name](${south},${west},${north},${east});
+            way[highway~"^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|service|living_street)$"](${south},${west},${north},${east});
+            way[railway](${south},${west},${north},${east});
+        );
+        out body geom;
+    `;
+    const response = await fetch(`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(overpassQuery)}`);
+    if (!response.ok) {
+        throw new Error(`Failed to fetch OSM data: ${response.statusText}`);
+    }
+    return response.json();
 }
 
 // Function to store OSM data in cache
@@ -1299,49 +1196,6 @@ function clearDetectedRoads() {
 }
 
 // Run all available detection strategies sequentially and restore a clear map view when done
-// ---------------------------------------------------------------------------
-// Curated road source (city-config `curatedRoads`): the backend serves the parcels the
-// road_parcel_classification materialized view already marked as roads (Zagreb only for now).
-// One bbox fetch replaces the whole client-side OSM/GUP/WFS detection for such cities, and it
-// auto-runs in the background after every parcel ingest so roads appear without the Tools sheet.
-// ---------------------------------------------------------------------------
-
-let curatedRoadFetchTimer = null;
-
-function curatedRoadsAvailable() {
-    try { return window.CadastralParcelRepository?.roadClassificationAvailable?.() === true; }
-    catch (_) { return false; }
-}
-
-// `bounds` defaults to the view; block detection passes the wider ground it has just loaded, whose
-// roads must be known before a flood fill may cross it.
-async function fetchCuratedRoadParcels(bounds) {
-    const ground = window.CadastralParcelRepository;
-    if (!ground?.ensureRoadIds || !curatedRoadsAvailable() || typeof map === 'undefined' || !map) return 0;
-    const result = await ground.ensureRoadIds(bounds || map.getBounds());
-    let added = 0;
-    result.ids.forEach(parcelId => {
-        if (!isRoadParcel(parcelId)) {
-            addRoadParcel(String(parcelId));
-            added += 1;
-        }
-    });
-    if (added > 0) updateParcelStyles();
-    console.log(`[${new Date().toISOString()}] [curated-roads] ${result.ids.length} road parcels in view, ${added} newly marked`);
-    return added;
-}
-
-// Auto-run: parcels land in bursts per moveend, so debounce like the buildings viewport fetch.
-function scheduleCuratedRoadRefresh() {
-    if (!curatedRoadsAvailable()) return;
-    if (curatedRoadFetchTimer) clearTimeout(curatedRoadFetchTimer);
-    curatedRoadFetchTimer = setTimeout(() => {
-        curatedRoadFetchTimer = null;
-        fetchCuratedRoadParcels().catch(error => console.error('[curated-roads] background fetch failed', error));
-    }, 800);
-}
-window.addEventListener('parcelDataLoaded', scheduleCuratedRoadRefresh);
-window.fetchCuratedRoadParcels = fetchCuratedRoadParcels;
 
 async function detectExistingRoads() {
     const controlButton = document.getElementById('detectExistingRoadsButton');

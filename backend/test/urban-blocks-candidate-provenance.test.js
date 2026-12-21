@@ -190,7 +190,7 @@ describe('urban block perimeter candidate provenance', () => {
         expect(sparse.candidates.features.some(feature => feature.properties.provenance?.approachPath)).toBe(false);
     });
 
-    it('plans only cuts whose perimeter endpoints appear in the preview candidates', () => {
+    it('starts perimeter cuts only at previewed points or on earlier new streets', () => {
         const block = turf.polygon([[...[ [0, 0], [300, 0], [300, 200], [0, 200], [0, 0] ].map(highLatPoint)]]);
         const planInput = { block, roads: turf.featureCollection([
             highLatRoad('top-boundary', [[0, 200], [300, 200]]),
@@ -205,12 +205,19 @@ describe('urban block perimeter candidate provenance', () => {
 
         expect(plan.stats.fallbackCount).toBe(preview.stats.fallbackCount);
         expect(perimeterPreview.length).toBeGreaterThan(0);
-        for (const layout of plan.layouts) for (const cut of layout.cuts.features) {
-            for (const [endpoint, kind] of [[cut.geometry.coordinates[0], cut.properties.fromKind],
-                [cut.geometry.coordinates.at(-1), cut.properties.toKind]]) {
+        // Outline points are the previewed ones; a T-junction onto a new street lies on an earlier cut.
+        const onEarlierCut = (endpoint, earlier) => earlier.some(cut => turf.pointToLineDistance(
+            turf.point(endpoint), turf.lineString(cut.properties.splitPath), { units: 'meters' }) < 0.02);
+        let streetEndpoints = 0;
+        for (const layout of plan.layouts) layout.cuts.features.forEach((cut, index) => {
+            // A cut starts at a candidate; its far end may be wherever its ray met the boundary.
+            for (const [endpoint, kind] of [[cut.geometry.coordinates[0], cut.properties.fromKind]]) {
                 if (kind !== 'perimeter') continue;
-                expect(perimeterPreview.some(candidate => distanceMetres(endpoint, candidate.geometry.coordinates) < 0.02)).toBe(true);
+                const previewed = perimeterPreview.some(candidate => distanceMetres(endpoint, candidate.geometry.coordinates) < 0.02);
+                if (!previewed) streetEndpoints++;
+                expect(previewed || onEarlierCut(endpoint, layout.cuts.features.slice(0, index))).toBe(true);
             }
-        }
+        });
+        expect(streetEndpoints).toBeGreaterThan(0);
     });
 });

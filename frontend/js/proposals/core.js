@@ -85,7 +85,10 @@ function flattenObject(node, prefix = '', out = {}) {
 
 function showProposalAlertMessage(key, fallback, params = {}, alertOptions = {}) {
     const translate = getProposalI18nHelper();
-    const message = translate(`alerts.messages.${key}`, fallback, params);
+    // The dialog turns this slot into an anchor; translation must not replace it with URL text.
+    const values = alertOptions.linkUrl ? { ...params, txLink: '{{txLink}}' } : params;
+    let message = translate(`alerts.messages.${key}`, fallback, values);
+    if (alertOptions.linkUrl && !message.includes('{{txLink}}')) message += '\n{{txLink}}';
     // The shared dialog (js/ui/dialogs.js via showStyledAlert), never the browser's.
     window.showStyledAlert(message, alertOptions);
     return message;
@@ -438,13 +441,13 @@ function generateStructureName(kind) {
     return `${_randomFrom(adj)} ${_randomFrom(noun)}`;
 }
 
+// The city id the API files and filters by, for an id or any short code the city config knows
+// (CityConfigManager.resolveCityParam: zg, st, ny, ...); an unknown value passes through.
 function normalizeCityCodeForApi(code) {
     const raw = (code || '').toString().trim().toLowerCase();
     if (!raw) return 'city';
-    if (raw === 'zg' || raw === 'zgb') return 'zagreb';
-    if (raw === 'bg') return 'belgrade';
-    if (raw === 'ba' || raw === 'caba' || raw === 'ar-ba') return 'buenos_aires';
-    return raw;
+    const manager = typeof globalThis !== 'undefined' ? globalThis.CityConfigManager : null;
+    return (manager && typeof manager.resolveCityParam === 'function' && manager.resolveCityParam(raw)) || raw;
 }
 
 // Bring one card in the proposal list up to date with the fact that it is now downloaded.
@@ -537,10 +540,9 @@ async function handleProposalDownloadClick(event) {
 
     try {
         const proposal = await fetchServerProposalById(proposalId, resolveCurrentCityCode());
-        // preserveStatus: false → resets `Applied` to `Active` (Executed stays Executed) and nested
-        // road/building/structure/reparcel statuses to `unapplied`. Prevents the parcelDataLoaded
-        // auto-apply from immediately re-applying a freshly downloaded server proposal.
-        const imported = proposalStorage.importProposal(proposal, { overwrite: true, preserveStatus: false });
+        // Import parks the record (applied: false) and keeps its lifecycle. Parking prevents the
+        // parcelDataLoaded auto-apply from immediately re-applying a freshly downloaded proposal.
+        const imported = proposalStorage.importProposal(proposal, { overwrite: true });
         if (!imported) {
             throw new Error('Unable to store proposal locally');
         }
@@ -1138,7 +1140,10 @@ async function handleProposalRouteFromUrl(attempt = 0) {
                             releaseDeepLinkParcelFetch();
                             return;
                         }
-                        await handleSharedPlanRoute(ids);
+                        // A plan link opens the plan hatched on the map with its panel; Apply plan
+                        // there applies it (handleSharedPlanRoute), the same as opening it in the app.
+                        releaseDeepLinkParcelFetch();
+                        await window.PlanView.open(slug, { plan });
                         return;
                     }
                 }
@@ -1222,6 +1227,10 @@ async function handleUserAcceptProposal(proposalId, parcelId, ownerKey = null) {
     const proposal = proposalStorage.getProposal(proposalId);
     if (!proposal) {
         showProposalAlertMessage('proposal_not_found', 'Proposal not found.');
+        return;
+    }
+    if (window.ProposalKind?.isCommunityVote(proposal)) {
+        showProposalAlertMessage('community_vote_has_no_owner_action', 'A community vote is decided by residents through its organiser; owners have nothing to accept.');
         return;
     }
 

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "3401",
+    "name": "Paardekraal Ext 2",
+    "country": "South Africa",
+    "countryCode": "ZA",
+    "iso3": "ZAF",
+    "point": [
+      27.2695405341925,
+      -25.6209313148614
+    ],
+    "currency": {
+      "locale": "en-ZA",
+      "code": "ZAR"
+    }
+  },
+  "descriptor": {
+    "id": "za-csg-csggis-property-viewer-erven",
+    "adapter": "arcgis",
+    "endpoint": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "name": "Chief Surveyor-General Property Viewer Erven",
+    "operator": "Chief Surveyor-General, South Africa",
+    "countryCode": "ZA",
+    "catalogueUrl": "https://csggis.dlrrd.gov.za/server/rest/services/Property_Viewer/MapServer/2",
+    "attribution": "Chief Surveyor-General · Property Viewer Erven · adapted",
+    "idPrefix": "ZA-CSG-CSGGIS-ERVEN-",
+    "idField": "PRCL_KEY",
+    "objectIdField": "OBJECTID",
+    "idType": "string",
+    "idPattern": "^[A-Z0-9]{26}$",
+    "identityKind": "native-key-geometry-sha256-v1",
+    "outFields": [
+      "OBJECTID",
+      "PRCL_KEY"
+    ],
+    "queryFormat": "geojson",
+    "boundsQueryMode": "object-ids",
+    "idsQueryMode": "object-ids",
+    "pageSize": 500,
+    "idBatchSize": 80,
+    "maxFeatures": 2000,
+    "maxBboxKm2": 2,
+    "metricSrid": 32735,
+    "cityIds": [
+      "paardekraal_ext_2"
+    ],
+    "defaultForCity": true,
+    "scope": "Surveyed and approved urban cadastral Erven at the unchanged Paardekraal Ext 2 queue locality. Three bounded exact-ID samples only; citywide coverage and completeness are unestablished. Not necessarily registered; legal title, survey accuracy and current-ground status are unestablished.",
+    "licenceNote": "Anonymous access is verified. Explicit geometry reuse and redistribution terms remain unestablished; attribution is Chief Surveyor-General.",
+    "nativeCrs": "EPSG:4148",
+    "responseCrs": "EPSG:4326",
+    "coordinateOrder": "longitude,latitude",
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true
+    }
+  },
+  "sampleIds": [
+    "ZA-CSG-CSGGIS-ERVEN-N373T0JQ006100007832000000-48c737f570a5b310487865c19ab55e3c3ab02d7d23e5fec6d110a81d6ab0e0c9",
+    "ZA-CSG-CSGGIS-ERVEN-N373T0JQ006100007800000000-5620d7c000b1cfeb0adc2dc385c2603b2808b356006476d9632859ae0b1119fe",
+    "ZA-CSG-CSGGIS-ERVEN-N373T0JQ006100021900000000-a216cdd2911b7de8d777f28caff6c5b213bcbe24aa4835760866b1c9f8cc6bf4"
+  ],
+  "metricEpsg": 32735,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/source-metadata.json",
+      "evidence/source-purpose.json"
+    ]
+  },
+  "evidenceFiles": [
+    "evidence/source-metadata.json",
+    "evidence/source-metadata-request.json",
+    "evidence/source-purpose.json",
+    "evidence/native-key-sample.json",
+    "evidence/native-key-sample-request.json",
+    "evidence/discovery-safe-sample.geojson",
+    "evidence/currency-provenance.json",
+    "evidence/follow-ups.json"
+  ],
+  "identityProvenance": {
+    "nativeIdField": "PRCL_KEY",
+    "identityKind": "native-key-geometry-sha256-v1",
+    "recipe": "idPrefix + PRCL_KEY + \"-\" + SHA256(complete GeoJSON geometry serialized with recursively sorted object keys and unchanged array order/ECMAScript numbers)",
+    "transportField": "OBJECTID is a paging handle only; never durable identity",
+    "statusPolicy": "No LSTATUS/WSTATUS filter: semantics unestablished. Distinct outlines sharing a native key remain distinct references; identical key and geometry coalesce."
+  },
+  "limitations": [
+    "Initial parcel-availability-v1 only. Three native-key samples at the unchanged queue locality; neither the discovery corridor nor any later bounded cells establishes citywide completeness.",
+    "Native EPSG:4148 is declared; provider returns EPSG:4326 longitude/latitude. No independent native-wire-axis, datum-operation or grid/alignment proof is claimed.",
+    "Anonymous access and Chief Surveyor-General attribution are evidenced; no explicit reuse/redistribution grant is established."
+  ]
+}

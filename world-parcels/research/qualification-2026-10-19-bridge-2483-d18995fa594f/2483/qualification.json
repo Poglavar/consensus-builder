@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 2,
+  "status": "technical-qualified",
+  "cityCode": "2483",
+  "cityName": "Seweding",
+  "sourceId": "za-mahikeng-landinformation-cadastre",
+  "candidateSha256": "09b1046dee66aa39dbf1d6abcec33a5db8b34138dee49a5a4e1fd4c5b4a4648e",
+  "checks": {
+    "classification": {
+      "passed": true,
+      "evidenceCount": 4
+    },
+    "exactIds": {
+      "passed": true,
+      "requestedCount": 2,
+      "returnedCount": 2
+    },
+    "stableGeometry": {
+      "passed": true,
+      "independentRead": true,
+      "comparedCount": 2
+    },
+    "explicitAbsence": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "sampling": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "completeness": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "binding": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    },
+    "metric": {
+      "passed": true,
+      "reportPath": "metric-report.json",
+      "inputSha256": "8c809a4dd4bee53bdae35d201d7411221bfdf92960ca23e2b00b1b5bc6cb44c3",
+      "featureCount": 2,
+      "sourceCrs": "EPSG:4326",
+      "metricCrs": "EPSG:32735",
+      "invalidCount": 0,
+      "duplicateIdCount": 0,
+      "conflictingSameIdGeometryCount": 0,
+      "exactGeometryDuplicateCount": 0,
+      "overlapPairCount": 0,
+      "operationErrorCount": 0,
+      "geometryChangedOrRepaired": false,
+      "geometryPass": true
+    },
+    "alignment": {
+      "passed": false,
+      "reason": "Deferred to second-pass review."
+    }
+  },
+  "initialQualification": {
+    "policy": "parcel-availability-v1",
+    "passed": true,
+    "requiredChecks": [
+      "classification",
+      "exactIds",
+      "stableGeometry"
+    ],
+    "status": "follow-up-required",
+    "followUp": [
+      {
+        "check": "explicitAbsence",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "sampling",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "completeness",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "binding",
+        "reason": "Deferred to second-pass review."
+      },
+      {
+        "check": "alignment",
+        "reason": "Deferred to second-pass review."
+      }
+    ],
+    "usableGeographicPolygons": true
+  },
+  "geometryReport": "metric-report.json",
+  "cacheFile": "full-safe.geojson",
+  "cacheSha256": "8c809a4dd4bee53bdae35d201d7411221bfdf92960ca23e2b00b1b5bc6cb44c3",
+  "featureCount": 2,
+  "sampleIds": [
+    "ZA-MAHIKENG-CADASTRE-N383T0IQ000000000097000000",
+    "ZA-MAHIKENG-CADASTRE-N383T0JO000000000302000001"
+  ],
+  "cellSizeDegrees": 0.001,
+  "sampledCells": [],
+  "sampledPoints": [],
+  "requestCount": 6,
+  "requestLimit": 300,
+  "requests": [
+    {
+      "stage": "exact-id-first-read",
+      "host": "gis.mahikeng.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-19T19:54:42.890Z",
+      "queryHash": "07c1ed29f381050d4cd660e115fa1d140f751befc3f76c1afe93105f7374f278",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 1105
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "gis.mahikeng.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-19T19:54:44.000Z",
+      "queryHash": "07c1ed29f381050d4cd660e115fa1d140f751befc3f76c1afe93105f7374f278",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 518
+    },
+    {
+      "stage": "exact-id-first-read",
+      "host": "gis.mahikeng.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-19T19:54:44.520Z",
+      "queryHash": "d0516168cc1acd60df38170568dfc372125077dbec89c7df2249c1e21119b10d",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 2,
+      "httpStatus": 200,
+      "elapsedMs": 1078
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "gis.mahikeng.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-19T19:54:45.605Z",
+      "queryHash": "07c1ed29f381050d4cd660e115fa1d140f751befc3f76c1afe93105f7374f278",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 605
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "gis.mahikeng.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-19T19:54:46.211Z",
+      "queryHash": "07c1ed29f381050d4cd660e115fa1d140f751befc3f76c1afe93105f7374f278",
+      "safeParamNames": [
+        "where"
+      ],
+      "httpStatus": 200,
+      "elapsedMs": 537
+    },
+    {
+      "stage": "exact-id-independent-read",
+      "host": "gis.mahikeng.gov.za",
+      "method": "GET",
+      "startedAt": "2026-10-19T19:54:46.749Z",
+      "queryHash": "d0516168cc1acd60df38170568dfc372125077dbec89c7df2249c1e21119b10d",
+      "safeParamNames": [
+        "objectIds",
+        "where"
+      ],
+      "idListParam": "objectIds",
+      "idListCount": 2,
+      "httpStatus": 200,
+      "elapsedMs": 1058
+    }
+  ],
+  "failures": {},
+  "limitations": [
+    "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+    "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+  ]
+}

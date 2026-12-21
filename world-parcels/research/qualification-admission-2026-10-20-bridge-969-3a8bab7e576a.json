@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-10-20",
+  "cityCount": 1,
+  "scope": "1 technically qualified city/source bindings admitted to the app. Qualification is bounded: it does not establish citywide completeness, legal title, survey accuracy or currentness.",
+  "refused": [],
+  "cities": [
+    {
+      "cityCode": "969",
+      "appCityId": "kakamega",
+      "cityName": "Kakamega",
+      "qualificationCityName": "Kakamega",
+      "cityId": "wup2025:969",
+      "countryCode": "KE",
+      "country": "Kenya",
+      "sourceId": "ke-kakamega-arcgis-kml-old-town-parcels",
+      "appCenterLatLon": [
+        0.287014404891848,
+        34.7488417467106
+      ],
+      "wupPointLatLon": [
+        0.287014404891848,
+        34.7488417467106
+      ],
+      "candidate": {
+        "qualificationRecordedSha256": "b9734871e040c1d097721cf5d36c3d73b61753efb23e1deee70992c8c2b395d9",
+        "evidenceOriginalSha256": "b9734871e040c1d097721cf5d36c3d73b61753efb23e1deee70992c8c2b395d9",
+        "evidenceExportSha256": "b9734871e040c1d097721cf5d36c3d73b61753efb23e1deee70992c8c2b395d9"
+      },
+      "qualification": {
+        "status": "technical-qualified",
+        "evidenceOriginalSha256": "4163fb7f6c4838089faa7baef746252f26b0b4933431d94f24864d49dc476db8",
+        "evidenceExportSha256": "4163fb7f6c4838089faa7baef746252f26b0b4933431d94f24864d49dc476db8",
+        "gates": {
+          "classification": true,
+          "exactIds": true,
+          "stableGeometry": true,
+          "explicitAbsence": false,
+          "sampling": false,
+          "completeness": false,
+          "binding": false,
+          "metric": false,
+          "alignment": false
+        },
+        "initialQualificationReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "metric",
+              "reason": "Independent geometry quality findings require follow-up; the unchanged parcel evidence remains available."
+            },
+            {
+              "check": "alignment",
+              "reason": "Deferred to second-pass review."
+            }
+          ]
+        },
+        "warnings": [
+          {
+            "check": "explicitAbsence",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "sampling",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "completeness",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "binding",
+            "reason": "Deferred to second-pass review."
+          },
+          {
+            "check": "metric",
+            "reason": "Independent geometry quality findings require follow-up; the unchanged parcel evidence remains available."
+          },
+          {
+            "check": "alignment",
+            "reason": "Deferred to second-pass review."
+          }
+        ],
+        "producerInitialReview": {
+          "policy": "parcel-availability-v1",
+          "passed": true,
+          "requiredChecks": [
+            "classification",
+            "exactIds",
+            "stableGeometry"
+          ],
+          "status": "follow-up-required",
+          "followUp": [
+            {
+              "check": "explicitAbsence",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "sampling",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "completeness",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "binding",
+              "reason": "Deferred to second-pass review."
+            },
+            {
+              "check": "metric",
+              "reason": "Detailed geometry audit has unresolved findings; retained for the second pass."
+            },
+            {
+              "check": "alignment",
+              "reason": "independent alignment qualification check is missing or false"
+            }
+          ],
+          "candidateSha256": "b9734871e040c1d097721cf5d36c3d73b61753efb23e1deee70992c8c2b395d9",
+          "cacheSha256": "f4215e182f5fa4322388a6db0639b8d577fc7b2269bf1ba40c6406ccb02e358c",
+          "qualificationSha256": "4163fb7f6c4838089faa7baef746252f26b0b4933431d94f24864d49dc476db8"
+        },
+        "featureCount": 5,
+        "sampleIds": [
+          "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-1380",
+          "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-1361",
+          "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-1573",
+          "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-9",
+          "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-11"
+        ],
+        "cellSizeDegrees": 0.001,
+        "limitations": [
+          "Local bounded source qualification is not citywide completeness, legal title, survey accuracy, or currentness.",
+          "Projection, geometry, completeness and binding findings are recorded for second-pass review; initial qualification does not establish survey accuracy."
+        ]
+      },
+      "metric": {
+        "evidenceOriginalSha256": "454dc349cc4f59a23f11f590b497d0681607efe7096010f30eb442b89fda937a",
+        "evidenceExportSha256": "1dad1dfec863a8d18f386bac0fbba13b03775f857f9eabe61496860b562459b6",
+        "sourceCrs": "EPSG:4326",
+        "metricCrs": "EPSG:32636",
+        "inputSha256": "f4215e182f5fa4322388a6db0639b8d577fc7b2269bf1ba40c6406ccb02e358c",
+        "featureCount": 5,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": false,
+        "invalidCount": 5,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "cache": {
+        "sha256": "f4215e182f5fa4322388a6db0639b8d577fc7b2269bf1ba40c6406ccb02e358c",
+        "evidenceOriginalSha256": "f4215e182f5fa4322388a6db0639b8d577fc7b2269bf1ba40c6406ccb02e358c",
+        "evidenceExportSha256": "f4215e182f5fa4322388a6db0639b8d577fc7b2269bf1ba40c6406ccb02e358c",
+        "featureCount": 5
+      },
+      "evidenceFiles": {
+        "candidate": "world-parcels/research/qualification-2026-10-20-bridge-969-3a8bab7e576a/969/candidate.json",
+        "qualification": "world-parcels/research/qualification-2026-10-20-bridge-969-3a8bab7e576a/969/qualification.json",
+        "metric": "world-parcels/research/qualification-2026-10-20-bridge-969-3a8bab7e576a/969/metric-report.json",
+        "independentMetricAudit": "world-parcels/research/qualification-2026-10-20-bridge-969-3a8bab7e576a/969/independent-metric-audit.json",
+        "cache": "world-parcels/research/qualification-2026-10-20-bridge-969-3a8bab7e576a/969/full-safe.geojson",
+        "initialReview": "world-parcels/research/qualification-2026-10-20-bridge-969-3a8bab7e576a/969/initial-review.json"
+      },
+      "alignment": {
+        "status": "follow-up-required",
+        "followUp": "Deferred to second-pass review."
+      },
+      "independentMetricAudit": {
+        "sha256": "1dad1dfec863a8d18f386bac0fbba13b03775f857f9eabe61496860b562459b6",
+        "method": "Independent metric report bound to the unchanged full-safe cache; geometry quality findings are retained for follow-up.",
+        "inputSha256": "f4215e182f5fa4322388a6db0639b8d577fc7b2269bf1ba40c6406ccb02e358c",
+        "metricCrs": "EPSG:32636",
+        "featureCount": 5,
+        "geometryChangedOrRepaired": false,
+        "geometryPass": false,
+        "invalidCount": 5,
+        "duplicateIdCount": 0,
+        "conflictingSameIdGeometryCount": 0,
+        "exactGeometryDuplicateCount": 0,
+        "overlapPairCount": 0,
+        "operationErrorCount": 0
+      },
+      "sourceProfile": {
+        "id": "ke-kakamega-arcgis-kml-old-town-parcels",
+        "adapter": "geojson-snapshot",
+        "endpoint": "https://www.arcgis.com/sharing/rest/content/items/b739b11826f74ea6b12edce54e7d718c/data",
+        "idField": "OBJECTID_1",
+        "idFields": [
+          "OBJECTID_1"
+        ],
+        "idPrefix": "KE-KAKAMEGA-ARCGIS-KML-OBJECTID_1-",
+        "metricSrid": 32636,
+        "queryContract": {
+          "identityKind": null,
+          "lookupCellSize": null,
+          "attributeFilters": null,
+          "attributeExclusions": null,
+          "attributeNotNull": null,
+          "attributeNull": null,
+          "featureType": null,
+          "boundsQueryMode": null,
+          "idsQueryMode": null,
+          "boundsSrid": null,
+          "boundsProjection": null,
+          "queryFormat": null,
+          "nativeGeometryMode": null,
+          "disjointParts": null,
+          "overlapResolution": null,
+          "zoom": null,
+          "layer": null,
+          "groupFields": null,
+          "extent": null
+        },
+        "evidence": [],
+        "activationDecision": {
+          "policy": "newly_qualified_city_default",
+          "candidateDefaultForCity": false,
+          "defaultForCity": true,
+          "scope": "admitted_city_ids",
+          "reason": "new source descriptor promoted after initial parcel-availability qualification; catalog scope is limited to admitted cities"
+        }
+      },
+      "verifiedAt": "2026-10-20",
+      "primaryReview": {
+        "status": "admitted",
+        "method": "Initial qualification policy parcel-availability-v1: parcel classification, exact-ID reads and stable geometry passed; unresolved source-quality details are recorded for follow-up."
+      }
+    }
+  ]
+}

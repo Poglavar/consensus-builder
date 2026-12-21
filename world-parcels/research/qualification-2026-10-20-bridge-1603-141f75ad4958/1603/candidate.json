@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 2,
+  "city": {
+    "code": "1603",
+    "name": "Sengerema",
+    "country": "United Republic of Tanzania",
+    "countryCode": "TZ",
+    "iso3": "TZA",
+    "appCityId": "sengerema",
+    "point": [
+      32.6443597417617,
+      -2.64955674242765
+    ],
+    "currency": {
+      "locale": "sw-TZ",
+      "code": "TZS"
+    }
+  },
+  "descriptor": {
+    "id": "tz-mlhhds-eardhi-taspro-qualified-spatial-units",
+    "name": "Tanzania MLHHSD e-Ardhi qualified cadastral spatial units — Sengerema",
+    "adapter": "wfs",
+    "endpoint": "https://eardhi.lands.go.tz/map/geoserver/taspro/wfs",
+    "featureType": "taspro:qualified_spatial_units",
+    "version": "1.0.0",
+    "idField": "id",
+    "idType": "integer",
+    "idPrefix": "tz-mlhhds-eardhi-taspro-qualified-spatial-units/id/",
+    "geometryField": "geom",
+    "requestProperties": true,
+    "outFields": [
+      "id"
+    ],
+    "pageSize": 100,
+    "idBatchSize": 40,
+    "maxFeatures": 10000,
+    "maxBboxKm2": 25,
+    "minRequestIntervalMs": 500,
+    "countryCode": "TZ",
+    "cityIds": [
+      "sengerema"
+    ],
+    "scope": "Bounded Sengerema parcel samples near the exact WUP locator. Citywide and district completeness remain unknown.",
+    "operator": "Tanzania Ministry of Lands, Housing and Human Settlements Development (MLHHSD)",
+    "catalogueUrl": "https://eardhi.lands.go.tz/",
+    "attribution": "Tanzania MLHHSD e-Ardhi / TASPRO",
+    "licenceNote": "Anonymous public WFS access. Explicit geometry redistribution/reuse licence not established; second-pass review required.",
+    "defaultForCity": true,
+    "capabilities": {
+      "areaEnumeration": true,
+      "exactIds": true,
+      "queryGeometry": true
+    },
+    "metricSrid": 32736,
+    "metricSridByCity": {
+      "sengerema": 32736
+    }
+  },
+  "sampleIds": [
+    "tz-mlhhds-eardhi-taspro-qualified-spatial-units/id/910044",
+    "tz-mlhhds-eardhi-taspro-qualified-spatial-units/id/910043",
+    "tz-mlhhds-eardhi-taspro-qualified-spatial-units/id/989897"
+  ],
+  "metricEpsg": 32736,
+  "cellSizeDegrees": 0.001,
+  "sourceClassification": {
+    "isParcel": true,
+    "purpose": "cadastral-parcels",
+    "evidence": [
+      "evidence/schema.xml: fresh first-party qualified_spatial_units schema provides lot_id, lot_number, legal_area, reg_plan_number, registration_datetime, survey_date and survey_plan_id, establishing cadastral survey/registry records rather than sale listings or planning overlays.",
+      "evidence/receipt-bounded-parcels.geojson: full MultiPolygon records with native numeric id near the unchanged Sengerema queue point.",
+      "evidence/source-metadata.json: official endpoint, safe-field schema interpretation and bounded scope."
+    ]
+  },
+  "provenance": {
+    "receiptCanonicalSha256": "fc0a39203342f049fa0300da35adb0a7562816f47165e9f36e145f0b88862350",
+    "cityIdentitySha256": "b433b0b2e90474db03d80977ffdb01595e19ae86817c2419fab178c4fc5e1bae",
+    "evidenceFiles": [
+      {
+        "file": "evidence/receipt-schema.xml",
+        "sha256": "5957ebc1096bcba91da0ebcdd621496069841b6c63b89cb3ea284394d5cca8f8",
+        "origin": "accepted discovery receipt"
+      },
+      {
+        "file": "evidence/receipt-bounded-parcels.geojson",
+        "sha256": "d0288b9be6e7f39a09860d7612aae0071d6014eb5cca571bfeadc7f75f787492",
+        "origin": "accepted discovery receipt"
+      },
+      {
+        "file": "evidence/receipt-exact-native-id.geojson",
+        "sha256": "571bab9c8db34068f782214ea29381183db29b264a7bbe8e82032f6c74e6ad0b",
+        "origin": "accepted discovery receipt"
+      }
+    ],
+    "currencyEvidence": "evidence/currency-provenance.json"
+  },
+  "followUps": [
+    "Native storage CRS, source wire axes, datum, published transformation operation and grid evidence remain unverified. EPSG:4326 output declaration is not native survey accuracy proof; no alignment fit or geometry adjustment applied.",
+    "Initial qualification repeats three exact native IDs only. No 13-cell sampling or area completeness claim; full bounded paging and broader duplicate/history/active/deleted semantics remain second-pass work.",
+    "Wider geometry validity, real overlaps, city/municipal coverage, binding and explicit geometry reuse terms remain second-pass work."
+  ]
+}
