@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "cityCode": "3649",
+  "name": "Abengourou",
+  "countryCode": "CI",
+  "point": [
+    6.73099190007859,
+    -3.49838850498311
+  ],
+  "bindings": [],
+  "sources": [
+    {
+      "id": "ci-abengourou-ecommunes-parcellaire",
+      "name": "Commune d’Abengourou — Dioulakro 2 municipal parcels",
+      "adapter": "divo-ecommunes-xml",
+      "endpoint": "https://abengourou.ecommunes.ci/MapServer/AgentLot.aspx/Query",
+      "layer": "Parcellaire_DIOULAKRO_2_(2A)",
+      "idPrefix": "ci-abengourou-ecommunes/Parcellaire_DIOULAKRO_2_(2A)/feature-id/",
+      "idField": "Feature/@ID",
+      "identityKind": "native-feature-id",
+      "outFields": [],
+      "sourceCrs": "EPSG:32630",
+      "responseSrid": 32630,
+      "boundsSrid": 32630,
+      "metricSrid": 32630,
+      "nativeAxisOrder": "east-north",
+      "outputCrs": "EPSG:4326",
+      "nativeExtent": [
+        440669.874427734,
+        739159.9712,
+        450929.709603648,
+        752104.975200001
+      ],
+      "nativeTileSizeM": 500,
+      "maxNativeQueries": 64,
+      "maxFeatures": 10000,
+      "maxResponseBytes": 16777216,
+      "maxBboxKm2": 4,
+      "maxConcurrentQueries": 1,
+      "timeoutMs": 45000,
+      "idLookupBoundsNative": {
+        "764FC80CCC0648D5A54782DA8D81D98A": [
+          444770.876,
+          743889.199,
+          445070.876,
+          744189.199
+        ],
+        "7BB2C8EC14184CDD978B106B2E660327": [
+          444770.876,
+          743889.199,
+          445070.876,
+          744189.199
+        ],
+        "5D1C2E90B80A4D81B8A410E31EFB56ED": [
+          444770.876,
+          743889.199,
+          445070.876,
+          744189.199
+        ]
+      },
+      "capabilities": {
+        "bbox": true,
+        "exactId": true,
+        "areaEnumeration": true,
+        "geometry": "full-wgs84",
+        "explicitAbsence": false
+      },
+      "exactIdMethod": "fresh-native-spatial-query-and-feature-id-match",
+      "exactIdScope": "Reviewed layer only. Fresh spatial query in known locator windows, matching Feature/@ID. Unknown IDs remain unresolved; no global absence claim.",
+      "countryCode": "CI",
+      "cityIds": [
+        "abengourou"
+      ],
+      "defaultForCity": true,
+      "operator": "Commune d’Abengourou / E-Commune, CNTIG platform",
+      "attribution": "Commune d’Abengourou / E-Commune; CNTIG platform.",
+      "licenceNote": "Anonymous municipal viewer; no explicit geometry reuse licence established. Licence and redistribution permission require second-pass review.",
+      "scope": "Bounded Dioulakro 2 layer around the exact queue point. Fifteen layers advertised; only this layer implemented and sampled. Service extent is a request guard, not parcel coverage. No citywide completeness, legal title or currentness claim.",
+      "catalogueUrl": "https://abengourou.ecommunes.ci/Communication/Index",
+      "metadataUrl": "https://abengourou.ecommunes.ci/MapServer/AgentLot.aspx"
+    }
+  ]
+}

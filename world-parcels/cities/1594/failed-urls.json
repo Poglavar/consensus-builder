@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "url": "https://map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/MapServer/0/query",
+    "reason": "Multiple bounded, count-only, ID-only and projected-coordinate query variants returned HTTP 400 Failed to execute query; one variant returned Pagination is not supported."
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Vector/CadasterNew/FeatureServer/0/query",
+    "reason": "Bounded WGS84, projected, count-only, ID-only and attribute-only query variants returned HTTP 400 Unable to perform query operation."
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Layouts/ZILMIS_NDC/MapServer/1",
+    "reason": "HTTP 500 json error while following the advertised Plots group child layer."
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Layouts/ZILMIS_NDC/MapServer/2",
+    "reason": "HTTP 500 json error while following the advertised Plots group child layer."
+  },
+  {
+    "url": "https://www.map.gov.zm/arcgis/rest/services/NSDI_Layouts/ZILMIS_NDC/MapServer/3",
+    "reason": "HTTP 500 json error while following the advertised Plots group child layer."
+  },
+  {
+    "url": "https://gis.szi.gov.zm/gn/ows",
+    "reason": "Existing production WFS adapter qualified three Chilanga UPIDs with repeatable exact reads and unchanged usable polygons. Qualifier exited 0; 11 focused tests passed. Evidence hashes verified. CRS alignment, wider completeness, historical identity semantics and reuse terms remain follow-ups; no binding enabled."
+  }
+]
